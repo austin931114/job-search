@@ -78,12 +78,12 @@
 
   <h2 id="linux">2 Linux <span class="tag src-advice">Documented</span></h2>
   <div class="card">
-    <p><b>Boot order:</b> firmware (BIOS or UEFI), bootloader (GRUB), kernel with initramfs, init (systemd), services and login.</p>
+    <p><b>Boot order:</b> firmware (BIOS or UEFI), bootloader (GRUB), kernel with initramfs (the initramfs finds and mounts the real root file system), init (systemd, process 1), services and login.</p>
     <table>
       <tr><th>Question</th><th>Command</th></tr>
       <tr><td>Is the CPU busy, and with what?</td><td><code>top</code>, <code>uptime</code> (load average over 1, 5, 15 minutes: compare with the CPU count). High <code>wa</code> means waiting on disk</td></tr>
       <tr><td>Is memory short?</td><td><code>free -m</code>, <code>vmstat 1</code>. <code>dmesg</code> shows "Out of memory: Killed process" when the OOM killer acts</td></tr>
-      <tr><td>Is the disk full?</td><td><code>df -h</code> (space), <code>df -i</code> (inodes), <code>du -sh /path/*</code> (what uses it), <code>lsof | grep deleted</code> (deleted files still held open)</td></tr>
+      <tr><td>Is the disk full?</td><td><code>df -h</code> (space), <code>df -i</code> (inodes), <code>du -sh /path/*</code> (what uses it), <code>lsof +L1</code> (deleted files still held open)</td></tr>
       <tr><td>Is the disk slow?</td><td><code>iostat -x 1</code></td></tr>
       <tr><td>What listens on which port?</td><td><code>ss -tlnp</code></td></tr>
       <tr><td>Why did a service fail?</td><td><code>systemctl status name</code>, <code>journalctl -u name -n 50</code></td></tr>
@@ -124,7 +124,7 @@
       <li><b>Instance store</b> data is lost on stop. <b>gp3</b> baseline: 3,000 IOPS and 125 MiB/s.</li>
       <li><b>Load balancer codes:</b> 502 bad response from target, 503 no registered targets, 504 target too slow (idle timeout default 60 seconds).</li>
       <li><b>S3:</b> 11 nines of durability, strong read-after-write consistency.</li>
-      <li><b>Lambda:</b> 900 second maximum timeout. In a VPC it needs a NAT gateway to reach the internet.</li>
+      <li><b>Lambda:</b> 1,800 second (30 minute) maximum timeout for a standard function. Older material says 900 seconds. In a VPC it needs a NAT gateway to reach the internet.</li>
       <li><b>CloudTrail</b> records API calls (who, what, when). <b>CloudWatch</b> holds metrics, logs, and alarms.</li>
       <li><b>RTO</b> is the maximum time to restore service. <b>RPO</b> is the maximum data loss measured in time.</li>
       <li><b>Disaster recovery, cheapest to fastest:</b> backup and restore, pilot light, warm standby, multi-site active-active.</li>
@@ -143,13 +143,13 @@
     </table>
     <ul>
       <li><b>Backups:</b> automated retention 0 to 35 days. Point-in-time recovery creates a new instance.</li>
-      <li><b>Parameter groups:</b> dynamic parameters apply at once. Static parameters need a reboot (<code>pending-reboot</code>).</li>
+      <li><b>Parameter groups:</b> dynamic parameters apply at once. Static parameters need a reboot (the parameter group shows <code>pending-reboot</code>).</li>
       <li><b>Cannot connect:</b> timeout means security group, route, or public access setting. "Too many connections" means <code>max_connections</code> is reached: pool connections (RDS Proxy) or raise the limit.</li>
       <li><b>storage-full:</b> add storage. Prevent with storage autoscaling and a FreeStorageSpace alarm.</li>
-      <li><b>High CPU:</b> Performance Insights shows the SQL. <code>EXPLAIN</code> shows the plan. A full scan on a selective filter needs an index.</li>
+      <li><b>High CPU:</b> CloudWatch Database Insights shows the SQL (it replaced Performance Insights, which ended on 2026-07-31). <code>EXPLAIN</code> shows the plan. A full scan on a selective filter needs an index.</li>
       <li><b>Aurora:</b> 6 copies of data across 3 Availability Zones. Cluster endpoint for writes, reader endpoint for reads.</li>
       <li><b>DynamoDB capacity:</b> 1 RCU = one strongly consistent read per second up to 4 KB (eventually consistent costs half). 1 WCU = one write per second up to 1 KB. Sizes round up.</li>
-      <li><b>DynamoDB limits:</b> 400 KB item. Throttling with spare table capacity means a hot partition.</li>
+      <li><b>DynamoDB limits:</b> 400 KB item. One partition serves at most 3,000 read units and 1,000 write units per second. Throttling with spare table capacity means a hot partition.</li>
       <li><b>Indexes:</b> GSI = any key, created any time, eventually consistent only. LSI = same partition key, created with the table, supports strong consistency.</li>
       <li><b>DMS:</b> full load, then change data capture from the source transaction log.</li>
       <li><b>SQL:</b> INNER JOIN keeps matches. LEFT JOIN keeps all left rows. WHERE filters rows, HAVING filters groups. A deadlock is two transactions that each wait for the other: the engine rolls one back.</li>
@@ -161,12 +161,12 @@
   <div class="card">
     <ul>
       <li><b>Redshift:</b> the leader node plans queries. Compute nodes store data in slices and run the steps.</li>
-      <li><b>Distribution styles:</b> KEY (same key on the same slice, good for joins), ALL (copy on every node, small dimension tables), EVEN (round-robin), AUTO.</li>
+      <li><b>Distribution styles:</b> KEY (same key on the same slice, good for joins), ALL (copy on every node, for slow-changing tables), EVEN (round-robin), AUTO.</li>
       <li><b>Maintenance:</b> VACUUM reclaims deleted rows and re-sorts. ANALYZE refreshes statistics.</li>
-      <li><b>COPY errors:</b> <code>STL_LOAD_ERRORS</code> or <code>SYS_LOAD_ERROR_DETAIL</code>.</li>
+      <li><b>COPY errors:</b> <code>STL_LOAD_ERRORS</code> (main provisioned clusters only) or <code>SYS_LOAD_ERROR_DETAIL</code> (everywhere, including Serverless).</li>
       <li><b>Disk full:</b> cross joins and large intermediate results, unvacuumed tables, skewed distribution.</li>
       <li><b>Spectrum:</b> queries S3 through external tables.</li>
-      <li><b>Athena:</b> pay per data scanned. Partition and use Parquet to scan less. New partitions need <code>MSCK REPAIR TABLE</code>, <code>ALTER TABLE ADD PARTITION</code>, a crawler, or partition projection.</li>
+      <li><b>Athena:</b> pay per data scanned on engine version 3, with a 10 MB minimum per query (Capacity Reservations and the DuckDB preview engine bill for compute). Partition and use Parquet to scan less. New partitions need <code>MSCK REPAIR TABLE</code>, <code>ALTER TABLE ADD PARTITION</code>, a crawler, or partition projection.</li>
       <li><b>Athena errors:</b> <code>HIVE_PARTITION_SCHEMA_MISMATCH</code> = partition schema differs from table schema. Access Denied = check read access to the data, write access to the result location, and the KMS key.</li>
       <li><b>Glue:</b> crawlers infer schema into the Data Catalog. Job bookmarks process only new data. Driver out-of-memory usually comes from many small files or from collecting data to the driver.</li>
       <li><b>Kinesis shard limits:</b> write 1 MB per second or 1,000 records per second. Read 2 MB per second. Default retention 24 hours, maximum 365 days.</li>
@@ -174,7 +174,7 @@
       <li><b>Firehose</b> buffers by size and by time before delivery.</li>
       <li><b>OpenSearch health:</b> green all shards assigned, yellow a replica unassigned, red a primary unassigned.</li>
     </ul>
-    <p class="small">Sources: <a href="https://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html" target="_blank" rel="noopener">Redshift distribution</a>, <a href="https://docs.aws.amazon.com/athena/latest/ug/performance-tuning.html" target="_blank" rel="noopener">Athena performance</a>, <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html" target="_blank" rel="noopener">Glue bookmarks</a>, <a href="https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html" target="_blank" rel="noopener">Kinesis limits</a>.</p>
+    <p class="small">Sources: <a href="https://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html" target="_blank" rel="noopener">Redshift distribution</a>, <a href="https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html" target="_blank" rel="noopener">Athena performance</a>, <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html" target="_blank" rel="noopener">Glue bookmarks</a>, <a href="https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html" target="_blank" rel="noopener">Kinesis limits</a>.</p>
   </div>
 
   <h2 id="ml">6 AI and machine learning <span class="tag src-advice">Documented</span></h2>
@@ -187,8 +187,8 @@
       <li><b>SageMaker inference options:</b> real-time endpoint (low latency), serverless (intermittent traffic), asynchronous (large payloads, long processing), batch transform (whole data sets, no endpoint).</li>
       <li><b>SageMaker logs:</b> CloudWatch log groups <code>/aws/sagemaker/TrainingJobs</code> and <code>/aws/sagemaker/Endpoints/name</code>.</li>
       <li><b>SageMaker failures:</b> AccessDenied on S3 = execution role or KMS key. ResourceLimitExceeded = service quota for that instance type and use. Endpoint health check failure = the container must answer <code>GET /ping</code> on port 8080 and serve <code>/invocations</code>.</li>
-      <li><b>Model output:</b> <code>model.tar.gz</code> in S3.</li>
-      <li><b>Bedrock errors:</b> ThrottlingException 429 (quota: back off, raise quota, cross-Region inference, provisioned throughput). AccessDeniedException 403 (IAM permission or model access). ValidationException 400 (wrong request: fix it, do not retry).</li>
+      <li><b>Model output:</b> <code>model.tar.gz</code> in S3 by default.</li>
+      <li><b>Bedrock errors:</b> ThrottlingException 429 (account quota: back off with jitter, request a quota increase, Provisioned Throughput or Reserved Tier). ServiceUnavailable 503 (capacity, not your quota: retry, or use cross-Region inference). AccessDeniedException 403 (IAM permission, SCP, or model access not set up. Most models are enabled on first use in 2026). ValidationException 400 (wrong request: fix it, do not retry).</li>
       <li><b>RAG or fine-tuning:</b> RAG adds retrieved documents to the prompt and suits facts that change. Fine-tuning changes model behavior.</li>
       <li><b>Terms:</b> embedding (vector for meaning), token (unit of text), context window (maximum tokens per request), temperature (randomness), top-p (sampling cutoff), hallucination (unsupported output), guardrails (content and grounding filters).</li>
     </ul>
@@ -199,8 +199,8 @@
   <div class="card">
     <ul>
       <li><b>EMR nodes:</b> primary (coordinates), core (tasks and HDFS data), task (tasks only, safe for Spot).</li>
-      <li><b>Storage:</b> HDFS is on the cluster and is lost with it. EMRFS reads and writes S3.</li>
-      <li><b>HDFS:</b> NameNode holds metadata, DataNodes hold blocks. Default replication 3, default block size 128 MB.</li>
+      <li><b>Storage:</b> HDFS is on the cluster and is lost with it. EMRFS reads and writes S3. From EMR 7.10.0, S3A is the default S3 connector.</li>
+      <li><b>HDFS:</b> NameNode holds metadata, DataNodes hold blocks. Apache Hadoop defaults: replication 3, block size 128 MB. EMR sets replication by cluster size: 1 below four core nodes, 2 below ten, 3 otherwise.</li>
       <li><b>YARN:</b> ResourceManager allocates, NodeManagers launch containers.</li>
       <li><b>Spark:</b> the driver plans and schedules, executors run tasks. Transformations are lazy, actions run the plan.</li>
       <li><b>Shuffle:</b> wide transformations (<code>groupByKey</code>, <code>join</code>, <code>repartition</code>) move data between partitions. <code>coalesce</code> reduces partitions without a full shuffle.</li>

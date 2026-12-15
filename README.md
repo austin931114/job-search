@@ -29,7 +29,7 @@ Question counts by topic: networking 24, Linux 22, AWS core 24, databases 24, an
 ## How reliable the content is
 
 - **Verified:** the facts in `research/03-assessment-fact-bank.md`. Three independent checks read the live page for each claim.
-- **Documented:** the technical quiz questions. Each has a link to AWS documentation, an RFC, a man page, or an Apache project page. All 137 links returned HTTP 200 on 2026-12-15. The facts were not verified one by one, so open the link when a number matters.
+- **Fact-checked:** the 154 technical quiz questions. On 2026-12-15, 7 review agents opened the cited source for every question. The review found 1 wrong answer key (the AWS Lambda maximum timeout is now 1,800 seconds), which is fixed. It also led to wording fixes in 38 other questions and 43 replaced source links. Each question links to AWS documentation, an RFC, a man page, or an Apache project page. 145 of the 153 links in the pages return HTTP 200 to a plain request. The other 8 are AWS Knowledge Center pages on repost.aws, which refuse automated requests and open in a browser.
 - **Reported:** interview stages, interview questions, and pay figures come from candidate reports, H-1B filings, and Levels.fyi. Each is labelled in the file.
 - **Unknown:** Amazon publishes no question content, question count, scoring method, or pass mark for the assessment.
 
