@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fact sheet</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .toc a { display: inline-block; margin: 2px 10px 2px 0; }
+  td code { white-space: nowrap; }
+  @media print { header.top, .toc { display: none; } .card { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fact sheet</h1>
+  <p class="lead">The facts behind the practice questions, by area. Read one section, then take the matching quiz.</p>
+
+  <div class="card">
+    <p><span class="tag src-amazon">Verified</span> A research run on 2026-12-15 read the live AWS or Amazon page for each fact in sections 8 and 9, and three independent checks agreed.</p>
+    <p><span class="tag src-advice">Documented</span> Sections 1 to 7 come from AWS documentation, RFCs, and Linux man pages. Each linked page returned HTTP 200 on 2026-12-15. The research run did not verify these facts one by one, so open the link when a number matters.</p>
+    <div class="toc small">
+      <a href="#net">1 Networking</a><a href="#linux">2 Linux</a><a href="#core">3 AWS core</a><a href="#db">4 Databases</a><a href="#an">5 Analytics</a><a href="#ml">6 AI and ML</a><a href="#bd">7 Big data</a><a href="#sup">8 Support practice</a><a href="#lp">9 Leadership Principles</a>
+    </div>
+  </div>
+
+  <h2 id="net">1 Networking <span class="tag src-advice">Documented</span></h2>
+  <div class="card">
+    <h3>What happens when you open https://www.example.com</h3>
+    <ol>
+      <li><b>DNS.</b> The browser and operating system check their caches. The recursive resolver asks a root server, then the TLD server (.com), then the authoritative server, and returns the A or AAAA record. Resolvers cache the answer for its TTL.</li>
+      <li><b>TCP.</b> Three-way handshake to port 443: SYN, SYN-ACK, ACK.</li>
+      <li><b>TLS.</b> The client and server agree on a version and cipher. The server sends its certificate. The client checks the date, the trust chain, and that the hostname is in the certificate. Both sides derive session keys.</li>
+      <li><b>HTTP.</b> The client sends the request. A load balancer or proxy may forward it to a target. The server returns a status code and a body.</li>
+      <li><b>Render.</b> The browser parses the HTML and requests the other resources.</li>
+    </ol>
+    <h3>DNS records</h3>
+    <table>
+      <tr><th>Type</th><th>Holds</th></tr>
+      <tr><td>A, AAAA</td><td>IPv4 address, IPv6 address</td></tr>
+      <tr><td>CNAME</td><td>Another name. Not allowed at the zone apex. Route 53 alias records solve this for AWS resources</td></tr>
+      <tr><td>MX, TXT</td><td>Mail servers. Free text such as SPF and domain verification</td></tr>
+      <tr><td>NS, SOA</td><td>Name servers for the zone. Zone settings</td></tr>
+      <tr><td>PTR</td><td>Reverse lookup: address to name</td></tr>
+    </table>
+    <h3>Connection errors</h3>
+    <table>
+      <tr><th>Symptom</th><th>Meaning</th><th>Look at</th></tr>
+      <tr><td>Connection timed out</td><td>No reply. Packets are dropped on the path</td><td>Security group, network ACL, route table, host firewall</td></tr>
+      <tr><td>Connection refused</td><td>The host replied with a reset. Nothing listens on the port</td><td>Is the service running? <code>ss -tlnp</code></td></tr>
+      <tr><td>Name resolution error</td><td>DNS failed</td><td><code>dig</code>, resolver settings, record</td></tr>
+      <tr><td>Certificate warning</td><td>Expired, untrusted, or hostname not in the certificate</td><td><code>curl -v</code>, <code>openssl s_client</code></td></tr>
+    </table>
+    <h3>HTTP status codes</h3>
+    <table>
+      <tr><td>301, 302, 304</td><td>Moved permanently. Temporary redirect. Not modified (use the cached copy)</td></tr>
+      <tr><td>400, 401, 403, 404</td><td>Bad request. Not authenticated. Authenticated but not allowed. Not found</td></tr>
+      <tr><td>408, 429</td><td>Request timeout. Too many requests (rate limit, retry with backoff)</td></tr>
+      <tr><td>500, 502, 503, 504</td><td>Server error. Bad response from upstream. Service unavailable. Upstream did not answer in time</td></tr>
+    </table>
+    <h3>Numbers</h3>
+    <table>
+      <tr><td>Ports</td><td>SSH 22, SMTP 25, DNS 53, HTTP 80, NTP 123, HTTPS 443, SQL Server 1433, MySQL 3306, RDP 3389, PostgreSQL 5432, Redis 6379</td></tr>
+      <tr><td>Private ranges</td><td>10.0.0.0/8, 172.16.0.0/12 (172.16 to 172.31), 192.168.0.0/16</td></tr>
+      <tr><td>CIDR sizes</td><td>/24 = 256, /25 = 128, /26 = 64, /27 = 32, /28 = 16 addresses</td></tr>
+      <tr><td>OSI layers</td><td>1 physical, 2 data link (Ethernet), 3 network (IP), 4 transport (TCP, UDP), 5 session, 6 presentation, 7 application (HTTP, DNS)</td></tr>
+    </table>
+    <h3>Tools</h3>
+    <table>
+      <tr><td><code>ping</code></td><td>ICMP reachability and round-trip time. A blocked ping does not prove the host is down</td></tr>
+      <tr><td><code>traceroute</code>, <code>mtr</code></td><td>Each hop on the path, and where packets stop or loss begins</td></tr>
+      <tr><td><code>dig</code>, <code>nslookup</code></td><td>DNS answers. <code>dig +trace</code> follows the delegation. <code>dig @server</code> asks one server</td></tr>
+      <tr><td><code>curl -v</code></td><td>DNS, TCP, TLS, and HTTP steps of one request, with headers and status</td></tr>
+      <tr><td><code>nc -zv host port</code>, <code>telnet</code></td><td>Whether a TCP port accepts a connection</td></tr>
+      <tr><td><code>tcpdump</code></td><td>Raw packets. Shows a SYN with no reply, or a reset</td></tr>
+    </table>
+  </div>
+
+  <h2 id="linux">2 Linux <span class="tag src-advice">Documented</span></h2>
+  <div class="card">
+    <p><b>Boot order:</b> firmware (BIOS or UEFI), bootloader (GRUB), kernel with initramfs, init (systemd), services and login.</p>
+    <table>
+      <tr><th>Question</th><th>Command</th></tr>
+      <tr><td>Is the CPU busy, and with what?</td><td><code>top</code>, <code>uptime</code> (load average over 1, 5, 15 minutes: compare with the CPU count). High <code>wa</code> means waiting on disk</td></tr>
+      <tr><td>Is memory short?</td><td><code>free -m</code>, <code>vmstat 1</code>. <code>dmesg</code> shows "Out of memory: Killed process" when the OOM killer acts</td></tr>
+      <tr><td>Is the disk full?</td><td><code>df -h</code> (space), <code>df -i</code> (inodes), <code>du -sh /path/*</code> (what uses it), <code>lsof | grep deleted</code> (deleted files still held open)</td></tr>
+      <tr><td>Is the disk slow?</td><td><code>iostat -x 1</code></td></tr>
+      <tr><td>What listens on which port?</td><td><code>ss -tlnp</code></td></tr>
+      <tr><td>Why did a service fail?</td><td><code>systemctl status name</code>, <code>journalctl -u name -n 50</code></td></tr>
+      <tr><td>Where is a process stuck?</td><td><code>strace -p PID</code></td></tr>
+    </table>
+    <h3>SSH failures</h3>
+    <table>
+      <tr><td>Connection timed out</td><td>Port 22 is blocked: security group, network ACL, route, no public IP</td></tr>
+      <tr><td>Connection refused</td><td><code>sshd</code> is not running, or it listens on another port</td></tr>
+      <tr><td>Permission denied (publickey)</td><td>Wrong user name, wrong key, or wrong permissions: <code>~/.ssh</code> 700, <code>authorized_keys</code> 600</td></tr>
+      <tr><td>Host key verification failed</td><td>The server key differs from <code>known_hosts</code>. Confirm why, then <code>ssh-keygen -R host</code></td></tr>
+    </table>
+    <h3>Shell facts</h3>
+    <table>
+      <tr><td>Permissions</td><td>read 4, write 2, execute 1. <code>chmod 640</code> = owner read and write, group read, others none</td></tr>
+      <tr><td>Signals</td><td>SIGHUP 1, SIGKILL 9 (cannot be caught), SIGTERM 15 (default, lets the process clean up)</td></tr>
+      <tr><td>Exit status</td><td><code>$?</code>: 0 is success. <code>$$</code> shell PID, <code>$#</code> argument count</td></tr>
+      <tr><td>Redirects</td><td><code>&gt; file 2&gt;&amp;1</code> sends output and errors to the file. <code>|</code> pipes output to the next command</td></tr>
+      <tr><td>Cron</td><td>minute, hour, day of month, month, day of week. <code>*/15 2 * * 1-5</code> = every 15 minutes in the 02:00 hour, Monday to Friday</td></tr>
+      <tr><td>Search</td><td><code>grep -in text file</code>, <code>find /path -type f -size +1G</code>, <code>awk '{print $1}'</code>, <code>sed 's/a/b/'</code></td></tr>
+    </table>
+  </div>
+
+  <h2 id="core">3 AWS core, access, and networking <span class="tag src-advice">Documented</span></h2>
+  <div class="card">
+    <table>
+      <tr><th></th><th>Security group</th><th>Network ACL</th></tr>
+      <tr><td>Applies to</td><td>A resource (network interface)</td><td>A subnet</td></tr>
+      <tr><td>State</td><td>Stateful: replies pass automatically</td><td>Stateless: both directions need rules, including ephemeral ports</td></tr>
+      <tr><td>Rules</td><td>Allow only</td><td>Allow and deny, evaluated by rule number</td></tr>
+    </table>
+    <ul>
+      <li><b>Public subnet:</b> its route table has a route to an internet gateway. <b>NAT gateway:</b> outbound internet for private subnets, no inbound.</li>
+      <li><b>Subnets:</b> AWS reserves 5 addresses in each. <b>VPC peering</b> is not transitive.</li>
+      <li><b>IAM evaluation:</b> an explicit deny wins. Otherwise an explicit allow is needed. No allow means deny.</li>
+      <li><b>S3 403 causes:</b> missing IAM or bucket permission, explicit deny, Block Public Access, KMS key permission, object ownership, VPC endpoint policy, organization SCP.</li>
+      <li><b>EC2 status checks:</b> system check failure = AWS host or network (stop and start to move hosts). Instance check failure = guest operating system (boot, disk, network configuration).</li>
+      <li><b>Instance store</b> data is lost on stop. <b>gp3</b> baseline: 3,000 IOPS and 125 MiB/s.</li>
+      <li><b>Load balancer codes:</b> 502 bad response from target, 503 no registered targets, 504 target too slow (idle timeout default 60 seconds).</li>
+      <li><b>S3:</b> 11 nines of durability, strong read-after-write consistency.</li>
+      <li><b>Lambda:</b> 900 second maximum timeout. In a VPC it needs a NAT gateway to reach the internet.</li>
+      <li><b>CloudTrail</b> records API calls (who, what, when). <b>CloudWatch</b> holds metrics, logs, and alarms.</li>
+      <li><b>RTO</b> is the maximum time to restore service. <b>RPO</b> is the maximum data loss measured in time.</li>
+      <li><b>Disaster recovery, cheapest to fastest:</b> backup and restore, pilot light, warm standby, multi-site active-active.</li>
+      <li><b>Well-Architected pillars:</b> operational excellence, security, reliability, performance efficiency, cost optimization, sustainability.</li>
+      <li><b>Throttling:</b> retry with exponential backoff and jitter.</li>
+    </ul>
+    <p class="small">Sources: <a href="https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html" target="_blank" rel="noopener">VPC security</a>, <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html" target="_blank" rel="noopener">IAM policy evaluation</a>, <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html" target="_blank" rel="noopener">S3 403 errors</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html" target="_blank" rel="noopener">EC2 status checks</a>, <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html" target="_blank" rel="noopener">ALB troubleshooting</a>.</p>
+  </div>
+
+  <h2 id="db">4 Databases <span class="tag src-advice">Documented</span></h2>
+  <div class="card">
+    <table>
+      <tr><th></th><th>RDS Multi-AZ</th><th>RDS read replica</th></tr>
+      <tr><td>Purpose</td><td>High availability, automatic failover</td><td>Read scaling</td></tr>
+      <tr><td>Replication</td><td>Synchronous</td><td>Asynchronous, can lag</td></tr>
+    </table>
+    <ul>
+      <li><b>Backups:</b> automated retention 0 to 35 days. Point-in-time recovery creates a new instance.</li>
+      <li><b>Parameter groups:</b> dynamic parameters apply at once. Static parameters need a reboot (<code>pending-reboot</code>).</li>
+      <li><b>Cannot connect:</b> timeout means security group, route, or public access setting. "Too many connections" means <code>max_connections</code> is reached: pool connections (RDS Proxy) or raise the limit.</li>
+      <li><b>storage-full:</b> add storage. Prevent with storage autoscaling and a FreeStorageSpace alarm.</li>
+      <li><b>High CPU:</b> Performance Insights shows the SQL. <code>EXPLAIN</code> shows the plan. A full scan on a selective filter needs an index.</li>
+      <li><b>Aurora:</b> 6 copies of data across 3 Availability Zones. Cluster endpoint for writes, reader endpoint for reads.</li>
+      <li><b>DynamoDB capacity:</b> 1 RCU = one strongly consistent read per second up to 4 KB (eventually consistent costs half). 1 WCU = one write per second up to 1 KB. Sizes round up.</li>
+      <li><b>DynamoDB limits:</b> 400 KB item. Throttling with spare table capacity means a hot partition.</li>
+      <li><b>Indexes:</b> GSI = any key, created any time, eventually consistent only. LSI = same partition key, created with the table, supports strong consistency.</li>
+      <li><b>DMS:</b> full load, then change data capture from the source transaction log.</li>
+      <li><b>SQL:</b> INNER JOIN keeps matches. LEFT JOIN keeps all left rows. WHERE filters rows, HAVING filters groups. A deadlock is two transactions that each wait for the other: the engine rolls one back.</li>
+    </ul>
+    <p class="small">Sources: <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html" target="_blank" rel="noopener">RDS Multi-AZ</a>, <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html" target="_blank" rel="noopener">RDS backups</a>, <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html" target="_blank" rel="noopener">Aurora storage</a>, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/provisioned-capacity-mode.html" target="_blank" rel="noopener">DynamoDB capacity</a>, <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html" target="_blank" rel="noopener">DynamoDB indexes</a>.</p>
+  </div>
+
+  <h2 id="an">5 Analytics <span class="tag src-advice">Documented</span></h2>
+  <div class="card">
+    <ul>
+      <li><b>Redshift:</b> the leader node plans queries. Compute nodes store data in slices and run the steps.</li>
+      <li><b>Distribution styles:</b> KEY (same key on the same slice, good for joins), ALL (copy on every node, small dimension tables), EVEN (round-robin), AUTO.</li>
+      <li><b>Maintenance:</b> VACUUM reclaims deleted rows and re-sorts. ANALYZE refreshes statistics.</li>
+      <li><b>COPY errors:</b> <code>STL_LOAD_ERRORS</code> or <code>SYS_LOAD_ERROR_DETAIL</code>.</li>
+      <li><b>Disk full:</b> cross joins and large intermediate results, unvacuumed tables, skewed distribution.</li>
+      <li><b>Spectrum:</b> queries S3 through external tables.</li>
+      <li><b>Athena:</b> pay per data scanned. Partition and use Parquet to scan less. New partitions need <code>MSCK REPAIR TABLE</code>, <code>ALTER TABLE ADD PARTITION</code>, a crawler, or partition projection.</li>
+      <li><b>Athena errors:</b> <code>HIVE_PARTITION_SCHEMA_MISMATCH</code> = partition schema differs from table schema. Access Denied = check read access to the data, write access to the result location, and the KMS key.</li>
+      <li><b>Glue:</b> crawlers infer schema into the Data Catalog. Job bookmarks process only new data. Driver out-of-memory usually comes from many small files or from collecting data to the driver.</li>
+      <li><b>Kinesis shard limits:</b> write 1 MB per second or 1,000 records per second. Read 2 MB per second. Default retention 24 hours, maximum 365 days.</li>
+      <li><b>Kinesis symptoms:</b> throttling on one shard = skewed partition key. Rising iterator age = slow consumer.</li>
+      <li><b>Firehose</b> buffers by size and by time before delivery.</li>
+      <li><b>OpenSearch health:</b> green all shards assigned, yellow a replica unassigned, red a primary unassigned.</li>
+    </ul>
+    <p class="small">Sources: <a href="https://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html" target="_blank" rel="noopener">Redshift distribution</a>, <a href="https://docs.aws.amazon.com/athena/latest/ug/performance-tuning.html" target="_blank" rel="noopener">Athena performance</a>, <a href="https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html" target="_blank" rel="noopener">Glue bookmarks</a>, <a href="https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html" target="_blank" rel="noopener">Kinesis limits</a>.</p>
+  </div>
+
+  <h2 id="ml">6 AI and machine learning <span class="tag src-advice">Documented</span></h2>
+  <div class="card">
+    <ul>
+      <li><b>Overfitting:</b> high training score, low validation score. <b>Underfitting:</b> low on both.</li>
+      <li><b>Precision</b> = TP / (TP + FP). <b>Recall</b> = TP / (TP + FN). Accuracy misleads on imbalanced classes.</li>
+      <li><b>Data splits:</b> train to fit, validation to tune, test for one final check.</li>
+      <li><b>Learning rate:</b> too high makes loss oscillate or diverge. Too low makes training slow.</li>
+      <li><b>SageMaker inference options:</b> real-time endpoint (low latency), serverless (intermittent traffic), asynchronous (large payloads, long processing), batch transform (whole data sets, no endpoint).</li>
+      <li><b>SageMaker logs:</b> CloudWatch log groups <code>/aws/sagemaker/TrainingJobs</code> and <code>/aws/sagemaker/Endpoints/name</code>.</li>
+      <li><b>SageMaker failures:</b> AccessDenied on S3 = execution role or KMS key. ResourceLimitExceeded = service quota for that instance type and use. Endpoint health check failure = the container must answer <code>GET /ping</code> on port 8080 and serve <code>/invocations</code>.</li>
+      <li><b>Model output:</b> <code>model.tar.gz</code> in S3.</li>
+      <li><b>Bedrock errors:</b> ThrottlingException 429 (quota: back off, raise quota, cross-Region inference, provisioned throughput). AccessDeniedException 403 (IAM permission or model access). ValidationException 400 (wrong request: fix it, do not retry).</li>
+      <li><b>RAG or fine-tuning:</b> RAG adds retrieved documents to the prompt and suits facts that change. Fine-tuning changes model behavior.</li>
+      <li><b>Terms:</b> embedding (vector for meaning), token (unit of text), context window (maximum tokens per request), temperature (randomness), top-p (sampling cutoff), hallucination (unsupported output), guardrails (content and grounding filters).</li>
+    </ul>
+    <p class="small">Sources: <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html" target="_blank" rel="noopener">SageMaker deployment options</a>, <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/logging-cloudwatch.html" target="_blank" rel="noopener">SageMaker logs</a>, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html" target="_blank" rel="noopener">Bedrock error codes</a>, <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html" target="_blank" rel="noopener">Bedrock Knowledge Bases</a>.</p>
+  </div>
+
+  <h2 id="bd">7 Big data <span class="tag src-advice">Documented</span></h2>
+  <div class="card">
+    <ul>
+      <li><b>EMR nodes:</b> primary (coordinates), core (tasks and HDFS data), task (tasks only, safe for Spot).</li>
+      <li><b>Storage:</b> HDFS is on the cluster and is lost with it. EMRFS reads and writes S3.</li>
+      <li><b>HDFS:</b> NameNode holds metadata, DataNodes hold blocks. Default replication 3, default block size 128 MB.</li>
+      <li><b>YARN:</b> ResourceManager allocates, NodeManagers launch containers.</li>
+      <li><b>Spark:</b> the driver plans and schedules, executors run tasks. Transformations are lazy, actions run the plan.</li>
+      <li><b>Shuffle:</b> wide transformations (<code>groupByKey</code>, <code>join</code>, <code>repartition</code>) move data between partitions. <code>coalesce</code> reduces partitions without a full shuffle.</li>
+      <li><b>Failures:</b> "Container killed by YARN for exceeding memory limits" = raise executor memory or overhead, or use more partitions. One very slow task = data skew. <code>collect()</code> on large data = driver out of memory.</li>
+      <li><b>Hive:</b> partitions are directories by column value. Buckets are a fixed number of files by hash.</li>
+      <li><b>EMR step failed:</b> read the step <code>stderr</code> log, then the YARN container logs.</li>
+    </ul>
+    <p class="small">Sources: <a href="https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html" target="_blank" rel="noopener">EMR node types</a>, <a href="https://spark.apache.org/docs/latest/rdd-programming-guide.html" target="_blank" rel="noopener">Spark programming guide</a>, <a href="https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html" target="_blank" rel="noopener">HDFS design</a>.</p>
+  </div>
+
+  <h2 id="sup">8 Support practice and incident handling <span class="tag src-amazon">Verified</span></h2>
+  <div class="card">
+    <h3>Case severity and first-response targets</h3>
+    <table>
+      <tr><th>Severity (code)</th><th>AWS definition</th><th>Business Support+</th><th>Enterprise Support</th><th>Unified Operations</th></tr>
+      <tr><td>General guidance (low)</td><td>General development question or feature request</td><td colspan="3">24 hours</td></tr>
+      <tr><td>System impaired (normal)</td><td>Non-critical functions behave abnormally, or a time-sensitive development question</td><td colspan="3">12 hours</td></tr>
+      <tr><td>Production system impaired (high)</td><td>Important functions are impaired or degraded</td><td colspan="3">4 hours</td></tr>
+      <tr><td>Production system down (urgent)</td><td>Business significantly impacted. Important functions not available</td><td colspan="3">1 hour</td></tr>
+      <tr><td>Business-critical system down (critical)</td><td>Business at risk. Critical functions not available</td><td>Less than 30 minutes</td><td>Less than 15 minutes</td><td>5 minutes</td></tr>
+    </table>
+    <p class="small">These are first-response targets, not resolution times. The plan lineup changed in December 2025. Developer Support, Business Support, and Enterprise On-Ramp end on 2027-01-01, except in AWS GovCloud (US). Sources: <a href="https://docs.aws.amazon.com/awssupport/latest/user/case-management.html" target="_blank" rel="noopener">case management</a>, <a href="https://aws.amazon.com/premiumsupport/plans/" target="_blank" rel="noopener">support plans</a>, <a href="https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html" target="_blank" rel="noopener">plan features</a>.</p>
+    <h3>Plans</h3>
+    <ul>
+      <li><b>Business Support+:</b> 24x7 phone, web, and chat access to Cloud Support Engineers, AI-assisted responses, minimum $29 a month per account.</li>
+      <li><b>Enterprise Support:</b> adds a designated Technical Account Manager, AWS Security Incident Response access, and AWS Countdown event management.</li>
+      <li><b>Unified Operations:</b> adds a Domain Specialist Engineer, critical workload reviews with personalized runbooks, and one AWS Countdown Premium subscription.</li>
+    </ul>
+    <h3>A good support case (AWS guidance)</h3>
+    <p>Describe the problem in as much detail as possible. Include the resource information. Include timestamps and logs for performance problems. For guidance requests, describe the environment and the purpose.</p>
+    <h3>Terms from the Well-Architected Framework</h3>
+    <table>
+      <tr><td>Event, incident, problem</td><td>An event is an observation of a change. An incident is an event that needs a response. A problem is an event that needs a response and either recurs or cannot be resolved now</td></tr>
+      <tr><td>Playbook</td><td>The investigation steps for a failure scenario. Each result decides the next step, until the issue is found or escalated</td></tr>
+      <tr><td>Runbook</td><td>The procedure for a known outcome. It should be reversible and include a way to verify the result</td></tr>
+      <tr><td>Post-incident analysis</td><td>Run one for every customer-impacting event. Look for several contributing factors, not one root cause. Keep it blameless</td></tr>
+      <tr><td>Correction of error (COE)</td><td>What happened, the impact, the root cause, supporting data, pillar implications, lessons learned, corrective actions. It asks about detection, diagnosis, mitigation, and prevention</td></tr>
+      <tr><td>5 Whys</td><td>Ask why at each level, about the cause and not the person. If the answer is human error, ask why the error was possible</td></tr>
+      <tr><td>Game day</td><td>A simulated failure to test systems, processes, and team response. Define the scenario, prepare the environment, run it, analyze the results</td></tr>
+      <tr><td>RTO and RPO</td><td>Maximum acceptable delay before service is restored. Maximum acceptable time since the last data recovery point</td></tr>
+    </table>
+    <p class="small">Sources: <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/concepts.html" target="_blank" rel="noopener">Well-Architected concepts</a>, <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops07-bp01.html" target="_blank" rel="noopener">OPS07-BP01 post-incident analysis</a>.</p>
+  </div>
+
+  <h2 id="lp">9 Leadership Principles <span class="tag src-amazon">Verified</span></h2>
+  <div class="card">
+    <p>Amazon's page lists 16 principles in this order: Customer Obsession. Ownership. Invent and Simplify. Are Right, A Lot. Learn and Be Curious. Hire and Develop the Best. Insist on the Highest Standards. Think Big. Bias for Action. Frugality. Earn Trust. Dive Deep. Have Backbone; Disagree and Commit. Deliver Results. Strive to be Earth's Best Employer. Success and Scale Bring Broad Responsibility.</p>
+    <p>Phrases from the official text that matter most for support work:</p>
+    <ul>
+      <li><b>Customer Obsession:</b> "Leaders start with the customer and work backwards."</li>
+      <li><b>Ownership:</b> "They never say 'that's not my job.'"</li>
+      <li><b>Bias for Action:</b> "Many decisions and actions are reversible and do not need extensive study."</li>
+      <li><b>Earn Trust:</b> "Leaders listen attentively, speak candidly, and treat others respectfully. They are vocally self-critical, even when doing so is awkward or embarrassing."</li>
+      <li><b>Dive Deep:</b> "Leaders operate at all levels, stay connected to the details, audit frequently, and are skeptical when metrics and anecdote differ."</li>
+      <li><b>Insist on the Highest Standards:</b> "Leaders ensure that defects do not get sent down the line and that problems are fixed so they stay fixed."</li>
+      <li><b>Have Backbone; Disagree and Commit:</b> "Once a decision is determined, they commit wholly."</li>
+    </ul>
+    <p class="small">Source: <a href="https://www.aboutamazon.com/about-us/leadership-principles" target="_blank" rel="noopener">aboutamazon.com/about-us/leadership-principles</a>. The wording of principles 1 to 14 was verified. Read the page for principles 15 and 16.</p>
+  </div>
+
+  <footer class="note">Unofficial study notes written for one candidate. Not affiliated with Amazon.</footer>
+</main>
+<script src="common.js"></script>
+<script>window.Prep.nav('cheatsheet.html');</script>
+</body>
+</html>
