@@ -27,12 +27,14 @@
       <label class="check"><input type="radio" name="mode" value="practice" checked> <span><b>Practice.</b> You see the answer, the reason, and the source after each question.</span></label>
       <label class="check"><input type="radio" name="mode" value="test"> <span><b>Test.</b> No feedback until the end. You can go back and change answers. Use this to copy the real format.</span></label>
       <label class="check"><input type="radio" name="mode" value="missed"> <span><b>Missed questions.</b> Only questions you answered wrong before (<span id="missedCount">0</span> stored).</span></label>
+      <label class="check"><input type="radio" name="mode" value="due"> <span><b>Second pass.</b> Questions you last answered 1 or more days ago (<span id="dueCount">0</span> due). A second self-test 1 to 2 days after the first is the spacing the research supports for a test about a week away.</span></label>
       <div class="row" style="margin-top:10px">
         <label>Questions: <select id="count">
           <option>10</option><option selected>24</option><option>40</option><option value="all">All in topics</option>
         </select></label>
         <label class="check" style="padding:0"><input type="checkbox" id="unseenFirst" checked> <span>Unseen questions first</span></label>
       </div>
+      <label class="check" style="margin-top:8px"><input type="checkbox" id="recallFirst" checked> <span><b>Recall first.</b> Hide the options until you have tried to answer from memory. Studies disagree on whether recall or multiple-choice practice helps more, and this format gets the benefit of both. It does not apply in test mode.</span></label>
     </div>
 
     <div class="row">
@@ -134,6 +136,7 @@
     });
     box.addEventListener('change', poolInfo);
     $('missedCount').textContent = missedIds().length;
+    $('dueCount').textContent = dueIds().length;
     poolInfo();
     renderHistory();
   }
@@ -152,6 +155,12 @@
   function missedIds() {
     var st = P.load(); var stats = st.qstats || {};
     return Object.keys(stats).filter(function (id) { return stats[id].last === 0 && byId[id]; });
+  }
+  var DUE_MS = 20 * 60 * 60 * 1000; // about one day, so a next-morning session counts
+  function dueIds() {
+    var stats = P.load().qstats || {}, now = Date.now();
+    return Object.keys(stats).filter(function (id) { return byId[id] && stats[id].t && now - stats[id].t >= DUE_MS; })
+      .sort(function (a, b) { return stats[a].t - stats[b].t; });
   }
   function renderHistory() {
     var st = P.load(); var h = (st.techHistory || []).slice().reverse();
@@ -179,18 +188,21 @@
     else if (mode === 'missed') {
       pool = missedIds().map(function (id) { return byId[id]; });
       if (!pool.length) { alert('No missed questions are stored yet.'); return; }
+    } else if (mode === 'due') {
+      pool = dueIds().map(function (id) { return byId[id]; });
+      if (!pool.length) { alert('No questions are due yet. Questions become due about one day after you answer them.'); return; }
     } else {
       var ts = selectedTopics();
       if (!ts.length) { alert('Choose at least one topic.'); return; }
       pool = ALL.filter(function (q) { return ts.indexOf(q.t) >= 0; });
     }
     pool = P.shuffle(pool);
-    if (!forceIds && mode !== 'missed' && $('unseenFirst').checked) {
+    if (!forceIds && mode !== 'missed' && mode !== 'due' && $('unseenFirst').checked) {
       var stats = P.load().qstats || {};
       pool.sort(function (a, b) { return ((stats[a.id] || {}).n || 0) - ((stats[b.id] || {}).n || 0); });
     }
     var c = $('count').value;
-    if (c !== 'all' && !forceIds && mode !== 'missed') {
+    if (c !== 'all' && !forceIds && mode !== 'missed' && mode !== 'due') {
       // Keep a balanced spread across the selected topics.
       var want = parseInt(c, 10), picked = [], buckets = {};
       pool.forEach(function (q) { (buckets[q.t] = buckets[q.t] || []).push(q); });
@@ -202,8 +214,9 @@
       pool = P.shuffle(picked);
     }
     session = {
-      mode: mode === 'missed' ? 'practice' : mode,
+      mode: (mode === 'missed' || mode === 'due') ? 'practice' : mode,
       label: forceIds ? 'retry' : mode,
+      recall: mode !== 'test' && $('recallFirst').checked,
       items: pool.map(function (q) {
         var order = P.shuffle(q.o.map(function (_, idx) { return idx; }));
         return { q: q, order: order, picked: [], checked: false };
@@ -229,7 +242,14 @@
     $('qHint').textContent = multi ? 'Select all that apply (' + q.a.length + ' answers).' : 'Select one answer.';
     var box = $('qOpts'); box.innerHTML = '';
     var locked = s.mode === 'practice' && item.checked;
-    item.order.forEach(function (idx, pos) {
+    var hidden = s.recall && !item.revealed && !item.checked;
+    if (hidden) {
+      $('qHint').textContent = 'Answer from memory first. Say or write your answer, then show the options.';
+      var rv = P.el('button', { id: 'reveal' }, 'Show the options');
+      rv.onclick = function () { item.revealed = true; renderQ(); };
+      box.appendChild(rv);
+    }
+    (hidden ? [] : item.order).forEach(function (idx, pos) {
       var b = P.el('button', { 'class': 'opt' });
       var sel = item.picked.indexOf(idx) >= 0;
       if (sel) b.classList.add('sel');
@@ -293,7 +313,7 @@
     P.update(function (s) {
       s.qstats = s.qstats || {};
       var r = s.qstats[item.q.id] || { n: 0, r: 0, last: 0 };
-      r.n++; r.r += ok; r.last = ok;
+      r.n++; r.r += ok; r.last = ok; r.t = Date.now();
       s.qstats[item.q.id] = r;
     });
   }

@@ -16,7 +16,7 @@
       <span class="tag">35 to 45 minutes in the real test</span>
       <h3>Technical quiz</h3>
       <p id="pTech" class="muted small"></p>
-      <p>Multiple choice with an explanation and a source link for each answer. Practice mode, test mode, and a missed-questions mode.</p>
+      <p>Multiple choice with an explanation and a source link for each answer. Practice, test, missed-questions, and second-pass modes, with a recall-first option.</p>
       <a class="btn primary" href="technical.html">Open the quiz</a>
     </div>
     <div class="card">
@@ -59,18 +59,39 @@
     </ul>
   </div>
 
-  <h2>Study plan to 2026-12-21</h2>
+  <h2>How to prepare: what the evidence supports</h2>
   <div class="card">
     <table>
-      <tr><th>Day</th><th>Read</th><th>Practice</th><th>Target</th></tr>
-      <tr><td>1</td><td>Fact sheet sections 1 and 2</td><td>Quiz: Networking, Linux (practice mode)</td><td>See all 46 questions once</td></tr>
-      <tr><td>2</td><td>Fact sheet sections 3 and 4</td><td>Quiz: AWS core, Databases. Then missed-questions mode</td><td>80% on each topic</td></tr>
-      <tr><td>3</td><td>Fact sheet sections 5 and 6</td><td>Quiz: Analytics, AI and ML. Work styles parts 1 and 2</td><td>80% on each topic. 0 inconsistent pairs</td></tr>
-      <tr><td>4</td><td>Fact sheet section 8</td><td>Simulation: all item types. Paste 2 written replies into Claude for feedback</td><td>Every "most effective" choice right</td></tr>
-      <tr><td>5</td><td>Your weakest two sections</td><td>Quiz in test mode, 30 questions, all planned topics. One AWS official practice question set</td><td>85% in test mode</td></tr>
-      <tr><td>6</td><td>Fact sheet, quick pass</td><td>Missed-questions mode until empty. Then take the real assessment while rested</td><td>No missed questions left</td></tr>
+      <tr><th>Rule</th><th>Evidence</th><th>In these pages</th></tr>
+      <tr><td><b>Test yourself. Do not reread.</b></td><td>A meta-analysis of 118 articles found that practice testing beats rereading by about half a standard deviation (g = 0.51). <a href="https://pubmed.ncbi.nlm.nih.gov/25150680/" target="_blank" rel="noopener">Rowland 2014</a> and Adesope, Trevisan, and Sundararajan 2017 (Review of Educational Research 87(3), DOI 10.3102/0034654316689306)</td><td>Read a fact sheet section once, then go to the quiz</td></tr>
+      <tr><td><b>Recall first, then look at the options.</b></td><td>Studies disagree on whether recall practice or multiple-choice practice helps more. Answering from memory and then checking the options is safe under both views. <a href="https://pubmed.ncbi.nlm.nih.gov/24059563/" target="_blank" rel="noopener">Smith and Karpicke 2014</a></td><td>The "Recall first" option in the quiz, on by default</td></tr>
+      <tr><td><b>Test each topic a second time 1 to 2 days later.</b></td><td>For a test about a week away, the best review gap tested was 1 day. The gain for multiple-choice recognition is small. <a href="https://pubmed.ncbi.nlm.nih.gov/19076480/" target="_blank" rel="noopener">Cepeda et al. 2008</a></td><td>The "Second pass" mode in the quiz</td></tr>
+      <tr><td><b>Do the last full practice set at least 1 day before the test.</b></td><td>Practice tests taken 1 to 6 days before the final test showed a larger effect than those taken less than 1 day before (g = 0.82 against 0.56, a comparison across studies). Adesope et al. 2017</td><td>Day 5 in the plan below</td></tr>
+      <tr><td><b>Spend about 80% of the time on the technical test.</b></td><td>It is the only module with knowledge you can study. Amazon says the other modules need no advance preparation. The percentage is a judgment, not a measured result</td><td>The plan below</td></tr>
     </table>
-    <p class="muted small">The invitation asks you to finish within a week of 2026-12-14. Move the days closer together if you start late.</p>
+    <p><b>What Amazon says:</b> "For all other roles, no advance preparation is required to complete the assessment(s). Just be yourself and do your best." Amazon publishes no topic list for support engineering roles and no retake rule on its assessments page or its assessment FAQ. <a href="https://atoz.amazon/en-us/jobs/hiring-process/assessments" target="_blank" rel="noopener">Assessments page</a>, <a href="https://atoz.amazon/en-us/faq/assessment" target="_blank" rel="noopener">assessment FAQ</a></p>
+    <p class="muted small">Not verified by the research: studies on how situational judgment tests and work style surveys are scored, and whether coaching changes scores. The advice for those two modules rests on Amazon's own pages and on inference.</p>
+  </div>
+
+  <h2>Six-day plan</h2>
+  <div class="card">
+    <table>
+      <tr><th>Day</th><th>First pass (read once, then quiz with "Recall first")</th><th>Second pass and other work</th></tr>
+      <tr><td>1</td><td>Fact sheet sections 1 and 2. Quiz: Networking, Linux</td><td>Read Amazon's assessments page and the 16 Leadership Principles. Take one official AWS practice set cold, to find weak areas</td></tr>
+      <tr><td>2</td><td>Fact sheet sections 3 and 4. Quiz: AWS core, Databases</td><td>None</td></tr>
+      <tr><td>3</td><td>Fact sheet sections 5 and 6. Quiz: Analytics, AI and ML</td><td>Quiz "Second pass" mode (Networking and Linux are due)</td></tr>
+      <tr><td>4</td><td>Fact sheet section 8. Simulation: all item types. Work styles parts 1 and 2</td><td>Quiz "Second pass" mode (AWS core and Databases are due)</td></tr>
+      <tr><td>5</td><td>None</td><td>Quiz "Second pass" mode (Analytics, AI and ML). The other official AWS practice sets. One quiz in test mode, 40 questions. Note one past experience for each Leadership Principle</td></tr>
+      <tr><td>6</td><td>None</td><td>Quiz "Missed questions" mode only. Then take the real assessment while rested</td></tr>
+    </table>
+    <p class="muted small">The invitation asks you to finish within a week of 2026-12-14. If you start late, keep the order and keep at least one night between the first and second pass of a topic. Target: 80% or more in each topic before the real test.</p>
+    <h3>Topic maps from AWS</h3>
+    <p>Amazon publishes no syllabus for this test. These AWS certification exam guides are the closest first-party topic lists. No AWS page links them to the hiring test.</p>
+    <ul>
+      <li><a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html" target="_blank" rel="noopener">Data Engineer Associate (DEA-C01) exam guide</a> for Analytics. Its troubleshooting skills are in <a href="https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain3.html" target="_blank" rel="noopener">Domain 3, Data Operations and Support</a>.</li>
+      <li><a href="https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html" target="_blank" rel="noopener">Machine Learning Engineer Associate (MLA-C02) exam guide</a> for AI and Machine Learning. It covers SageMaker AI and Bedrock, including RAG, knowledge bases, guardrails, and agents.</li>
+      <li><a href="https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html" target="_blank" rel="noopener">CloudOps Engineer Associate (SOA-C03) exam guide</a> for operations and database operations. AWS lists Cloud Support Engineer as a candidate role for it.</li>
+    </ul>
   </div>
 
   <h2>How to get feedback</h2>
@@ -84,7 +105,7 @@
 
   <h2>Official free practice material</h2>
   <div class="card">
-    <p>These AWS question sets use the same multiple-choice style. They need a free AWS Builder ID.</p>
+    <p>Each set has 20 questions written by AWS, with feedback and recommended reading on every question. They copy the style of AWS certification exams. No source says they match the hiring test. They need a free AWS Builder ID.</p>
     <ul>
       <li><a href="https://skillbuilder.aws/learn/2JS5H1Z9KP/official-practice-question-set-aws-certified-data-engineer--associate-deac01--english/VX268Y5VBA" target="_blank" rel="noopener">Data Engineer Associate practice question set</a> (analytics and databases)</li>
       <li><a href="https://skillbuilder.aws/learn/FCCHUGZKPJ/official-practice-question-set-aws-certified-machine-learning--associate-mlac02--english/6HKC8HDE5C" target="_blank" rel="noopener">Machine Learning Engineer Associate practice question set</a></li>
