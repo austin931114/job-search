@@ -2,108 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Study guide - program manager practice</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moved</title>
+<meta name="robots" content="noindex">
 </head>
 <body>
-<main class="wide">
-<div class="guide">
-  <aside class="toc-side" aria-label="Sections" id="tocSide"><span class="eyebrow">Sections</span></aside>
-  <div class="guide-body">
-    <h1>Study guide</h1>
-    <p class="lead">The facts behind the practice questions, in order of importance, each with its sources.</p>
-    <div class="callout tip">
-      <span class="label">How to use this page</span>
-      <ol>
-        <li>The sections are in order of importance. Start at the top and stop when you run out of time.</li>
-        <li>Take a section's quiz first, cold. Then read only the parts you missed. Testing yourself first helps more than reading first.</li>
-        <li>Tap any word with a dotted underline for a short refresher. The <a href="terms.html">Terms</a> page has them all.</li>
-        <li>Answer each "Check yourself" question out loud before you open it.</li>
-      </ol>
-    </div>
-    <div class="card small">
-      <p style="margin:0"><span class="tag src-advice">Documented</span> Each section lists the pages its facts come from: PMI exam outlines, the Scrum Guide, US government project and cost guides, Uptime Institute, The Green Grid, ASHRAE, and the employers' own pages. Open the source when a number matters.</p>
-      <nav class="toc-top" aria-label="Sections" id="tocTop"></nav>
-    </div>
-    <div id="sections"></div>
-  </div>
-</div>
-<footer class="note">Unofficial study notes. Not affiliated with any employer named here.</footer>
-</main>
-<script src="data/files.js"></script>
-<script src="core.js"></script>
+<p>This page moved into the one practice site: <a id="go" href="../site/guide.html?role=pm">open it there</a>.</p>
+<script src="../site/data/migrate.js"></script>
 <script>
-window.Prep.ready(function (T) {
-  var P = window.Prep, Gloss = window.Gloss;
-  P.nav('guide.html');
-  var G = window.GUIDE || [], byId = {};
-  G.forEach(function (g) { byId[g.id] = g; });
-  var Q = window.QUESTIONS || [];
-  // Topic sections in study order, then extra sections (such as how the employers hire).
-  var order = (T.topics || []).map(function (t) { return { id: t.id, name: t.name, tier: t.tier, minutes: t.minutes }; })
-    .concat((T.extraGuide || []).map(function (t) { return { id: t.id, name: t.name, tier: t.tier || 'less', minutes: t.minutes, extra: true }; }))
-    .filter(function (t) { return byId[t.id]; });
-
-  function block(b) {
-    var h = b.h ? '<h3>' + P.esc(b.h) + '</h3>' : '';
-    if (b.p != null) return h + '<p>' + P.fmt(b.p) + '</p>';
-    if (b.ul) return h + '<ul>' + b.ul.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ul>';
-    if (b.ol) return h + '<ol>' + b.ol.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ol>';
-    if (b.table) {
-      var t = b.table;
-      return h + '<div class="tw"><table>' + (t.head ? '<tr>' + t.head.map(function (x) { return '<th>' + P.fmt(x) + '</th>'; }).join('') + '</tr>' : '') +
-        t.rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + P.fmt(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
-    }
-    if (b.code != null) return h + '<pre class="exhibit">' + P.esc(b.code) + '</pre>';
-    if (b.flow) return h + '<ol class="flow">' + b.flow.map(function (x) { return '<li><span>' + P.fmt(x) + '</span></li>'; }).join('') + '</ol>' + (b.cap ? '<p class="flow-cap">' + P.fmt(b.cap) + '</p>' : '');
-    if (b.trap) return '<div class="callout trap"><span class="label">' + P.esc(b.h || 'Common trap') + '</span><p>' + P.fmt(b.trap) + '</p></div>';
-    if (b.tip) return '<div class="callout tip"><span class="label">' + P.esc(b.h || 'Tip') + '</span><p>' + P.fmt(b.tip) + '</p></div>';
-    return '';
-  }
-
-  var html = '', side = '<span class="eyebrow">Sections</span>', top = {}, lastTier = null;
-  order.forEach(function (t, i) {
-    var g = byId[t.id], n = i + 1, nq = Q.filter(function (q) { return q.t === t.id; }).length;
-    if (t.tier !== lastTier) { side += '<span class="toc-group">' + P.tierTag(t.tier) + '</span>'; lastTier = t.tier; }
-    side += '<a href="#' + t.id + '"><span class="num-dot">' + n + '</span>' + P.esc(t.name) + '</a>';
-    (top[t.tier] = top[t.tier] || []).push('<a href="#' + t.id + '"><span class="num-dot">' + n + '</span>' + P.esc(t.name) + '</a>');
-    html += '<section class="topic" id="' + t.id + '" data-topic="' + t.id + '">' +
-      '<div class="topic-head"><span class="num">' + n + '</span><div><p class="tier-line">' + P.tierTag(t.tier) + (t.minutes ? ' <span>About ' + P.mins(t.minutes) + ' with the quiz</span>' : '') + '</p>' +
-      '<h2>' + P.esc(g.title) + '</h2>' + (g.sub ? '<p class="sub">' + P.fmt(g.sub) + '</p>' : '') + '</div></div>' +
-      '<div class="card"><div class="callout"><span class="label">In one minute</span><ul>' + g.summary.map(function (s) { return '<li>' + P.fmt(s) + '</li>'; }).join('') + '</ul></div>' +
-      g.blocks.map(block).join('') + '</div>' +
-      '<div class="card recall"><h3>Check yourself</h3><p class="muted small">Answer out loud first, then open the answer.</p>' +
-      g.check.map(function (c) { return '<details><summary>' + P.fmt(c.q) + '</summary><p class="ans">' + P.fmt(c.a) + '</p></details>'; }).join('') +
-      (nq ? '<div class="row" style="margin-top:0.9rem"><a class="btn primary" href="' + P.esc(P.href('quiz.html', 'topics=' + t.id + '&count=all&start=1')) + '">Quiz me on this (' + nq + ' questions) <span class="arrow" aria-hidden="true">→</span></a></div>' : '') +
-      '</div>' +
-      '<div class="card learn"><h3 class="part-title">Sources</h3><ul class="refs">' + g.sources.map(function (s) {
-        return '<li><a href="' + P.esc(s.url) + '" target="_blank" rel="noopener"><span class="rt">' + P.esc(s.title) + '</span><span class="rs">' + P.esc(P.sourceLabel(s.url)) + '</span>' + (s.why ? '<span class="rw">' + P.esc(s.why) + '</span>' : '') + '</a></li>';
-      }).join('') + '</ul></div></section>';
-  });
-  document.getElementById('sections').innerHTML = html || '<div class="card">No study guide sections loaded.</div>';
-  document.getElementById('tocSide').innerHTML = side;
-  document.getElementById('tocTop').innerHTML = Object.keys(top).map(function (k) { return '<div class="toc-row">' + P.tierTag(k) + top[k].join('') + '</div>'; }).join('');
-  Array.prototype.forEach.call(document.querySelectorAll('section.topic'), Gloss.markSection);
-
-  var links = document.querySelectorAll('.toc-side a'), byHref = {};
-  Array.prototype.forEach.call(links, function (a) { byHref[a.getAttribute('href').slice(1)] = a; });
-  var sections = Array.prototype.slice.call(document.querySelectorAll('section.topic')), current = null, queued = false;
-  function spy() {
-    queued = false;
-    if (!sections.length) return;
-    var line = Math.min(160, innerHeight * 0.3), cur = sections[0].id;
-    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = s.id; });
-    if (cur === current) return;
-    current = cur;
-    Array.prototype.forEach.call(links, function (a) { a.classList.remove('here'); a.removeAttribute('aria-current'); });
-    if (byHref[cur]) { byHref[cur].classList.add('here'); byHref[cur].setAttribute('aria-current', 'true'); }
-  }
-  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
-  addEventListener('resize', spy);
-  spy();
-  if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
-}, { gloss: true });
+// Old address of the pm-prep pages. Opens the same page of the shared site with the role set, and maps old
+// guide anchors and term ids to the shared ids. Progress saved by the old pages is copied in by the site itself.
+(function () {
+  var role = 'pm', page = 'guide.html', hash = location.hash;
+  var M = ((window.MIGRATE || {}).tracks || []).filter(function (x) { return x.role === role; })[0] || { prefix: '', terms: {} };
+  var q = new URLSearchParams(location.search);
+  if (q.get('topics') === 'all') q.delete('topics');
+  q.set('role', role);
+  if (page === 'guide.html' && hash.length > 1) hash = '#' + M.prefix + '-' + hash.slice(1);
+  if (page === 'terms.html' && hash.indexOf('#g-') === 0) hash = '#g-' + (M.terms[hash.slice(3)] || hash.slice(3));
+  var url = '../site/' + page + '?' + q.toString().replace(/%2C/g, ',') + hash;
+  document.getElementById('go').setAttribute('href', url);
+  location.replace(url);
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behavioral</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<style>
+  .vals td { vertical-align: top; }
+  .vals .vsrc { font-size: 0.8125rem; color: var(--muted); }
+  .vals .vq { font-style: italic; }
+  .vals .vlabel { display: block; font-size: 0.8125rem; color: var(--warn); font-weight: 600; }
+  .about p { margin: 0.35rem 0; }
+  .plist { list-style: none; padding: 0; margin: 0.4rem 0 0; }
+  .plist li { display: flex; gap: 0.75rem; align-items: baseline; justify-content: space-between; padding: 0.6rem 0; border-top: 1px solid var(--hair); max-width: none; margin: 0; }
+  .plist li:first-child { border-top: 0; }
+  .plist .pq { flex: 1; }
+  .plist .pm { display: block; font-size: 0.8125rem; color: var(--muted); margin-top: 0.15rem; }
+  .plist button { flex: none; }
+  .written { color: var(--good); font-weight: 700; }
+  .ans { border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 1rem; margin: 0.6rem 0; background: var(--card); width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; display: block; line-height: 1.5; }
+  .ans.right { border-color: var(--good); background: var(--good-soft); }
+  .ans.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .ans[disabled] { cursor: default; opacity: 1; }
+  .bank td, .bank th { font-size: 14px; vertical-align: top; }
+  .bank textarea { min-height: 4rem; }
+  .timer.over { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Behavioral practice</h1>
+  <p class="lead" id="lead"></p>
+
+  <div id="home">
+    <div class="card" id="howCard">
+      <h2 style="margin-top:0" id="howTitle">How to use this page</h2>
+      <ol id="how"></ol>
+      <p class="muted small" id="scoreNote" hidden></p>
+      <div id="howExtra"></div>
+    </div>
+
+    <div class="card" id="empCard">
+      <h2 style="margin-top:0">Employer</h2>
+      <p class="muted small" id="asOf"></p>
+      <div class="emp-pick" id="empPick" role="group" aria-label="Employer"></div>
+      <div id="empInfo"></div>
+    </div>
+
+    <div class="card" id="bankCard" hidden>
+      <h2 style="margin-top:0">Your story bank</h2>
+      <p class="muted small">Saved in this browser only. Keep names of people and employers out of anything you copy into another tool.</p>
+      <div id="bank"></div>
+      <div class="row" style="margin-top:10px"><button id="addStory">Add a story</button></div>
+    </div>
+
+    <div class="card" id="promptCard">
+      <h2 style="margin-top:0">Prompts</h2>
+      <div id="scope"></div>
+      <p class="muted small" id="promptNote">These prompts are original practice prompts. None is an employer's interview question.</p>
+      <div class="row" id="promptBtns"></div>
+      <div id="promptList"></div>
+    </div>
+
+    <div class="card" id="drillCard">
+      <h2 style="margin-top:0">Choice drills</h2>
+      <p class="muted small" id="drillNote"></p>
+      <div class="row" id="drillBtns"></div>
+    </div>
+
+    <div class="card" id="themeCard" hidden></div>
+
+    <div class="card" id="mapCard" hidden>
+      <h2 style="margin-top:0">Story map</h2>
+      <p class="muted small">Each row is a prompt. A filled cell means you saved a story for it. One strong story can answer several prompts.</p>
+      <div class="tw"><table class="story-map" id="map"></table></div>
+    </div>
+
+    <div class="card" id="progressCard"></div>
+    <div class="card small" id="sourcesCard" hidden></div>
+  </div>
+
+  <!-- STAR story builder -->
+  <div id="builder" class="hidden">
+    <div class="spread"><button id="bBack">Back</button><span class="muted small" id="bPos"></span></div>
+    <div class="card">
+      <span class="tag" id="bTheme"></span> <span id="bFrom"></span>
+      <div class="q-text" id="bQ"></div>
+      <p class="small muted" id="bVals"></p>
+      <p class="small" id="bTip"></p>
+      <details id="bLookBox"><summary id="bLookSum">What a strong answer shows</summary><ul id="bLook"></ul><p class="small" id="bAvoid"></p></details>
+      <div class="star" id="bStar"></div>
+      <div class="muted small" id="bWc"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="bCheck">Check my story</button>
+        <button id="bTimer" hidden>Start 2-minute timer</button><span class="timer" id="bClock" aria-live="polite" hidden>2:00</span>
+        <button id="bCopy">Copy for Claude feedback</button>
+        <button id="bPrev">Previous prompt</button>
+        <button id="bNext">Next prompt</button>
+      </div>
+      <div id="bFb"></div>
+    </div>
+  </div>
+
+  <!-- One free-text draft per prompt -->
+  <div id="draftView" class="hidden">
+    <div class="spread"><div><span class="tag" id="dTheme"></span> <span class="muted small" id="dPos"></span></div><button id="dQuit">Stop</button></div>
+    <div class="bar" style="margin:10px 0"><span id="dProg" style="width:0"></span></div>
+    <div class="card">
+      <div class="q-text" id="dQ"></div>
+      <p class="label small"><b id="dLookLabel">What the interviewer is listening for</b></p>
+      <ul class="bh-listen" id="dListen"></ul>
+      <textarea class="bh-draft" id="dDraft" placeholder="Notes for your answer: S, T, A, R. Your draft is saved in this browser."></textarea>
+      <div class="muted small" id="dWc"></div>
+      <details id="dModelBox"><summary id="dModelSum">Show an outline of a strong answer</summary><div id="dModel"></div></details>
+      <div class="row" style="margin-top:12px"><button id="dCopy">Copy for Claude feedback</button><button class="primary" id="dNext">Next</button></div>
+      <p class="muted small">"Copy for Claude feedback" copies the prompt, what the interviewer listens for, and your notes. Paste it into a Claude session to get feedback on your answer.</p>
+    </div>
+  </div>
+
+  <!-- Run prompts against the story bank -->
+  <div id="run" class="hidden">
+    <div class="spread"><div><span class="tag" id="rTag"></span> <span class="muted small" id="rPos"></span></div><button id="rQuit">End</button></div>
+    <div class="bar" style="margin:10px 0"><span id="rProg" style="width:0"></span></div>
+    <div class="card">
+      <p class="muted small" id="rVal"></p>
+      <div class="q-text" id="rQ"></div>
+      <div class="row small" style="margin-top:8px"><button id="rTimer">Start 2-minute timer</button><span class="muted" id="rClock"></span></div>
+      <div class="star">
+        <label for="rStory">Story you will use</label>
+        <select id="rStory"></select>
+        <label for="rNotes">Notes (optional): the one number, the one decision you made, the one lesson</label>
+        <textarea id="rNotes"></textarea>
+      </div>
+      <div id="rFb"></div>
+      <div class="row" style="margin-top:12px"><button class="primary" id="rDone">I answered it</button><button class="primary hidden" id="rNext">Next</button></div>
+    </div>
+  </div>
+  <div id="runEnd" class="hidden">
+    <div class="card" id="runReport"></div>
+    <div class="row"><button class="primary" id="runBack">Back to start</button><button id="runCopy">Copy results for Claude</button></div>
+  </div>
+
+  <!-- Choice drills -->
+  <div id="drill" class="hidden">
+    <div class="spread"><span><span class="tag" id="cTag"></span> <span class="muted small" id="cPos"></span></span><button id="cQuit">Stop</button></div>
+    <div class="bar" style="margin:10px 0"><span id="cProg" style="width:0"></span></div>
+    <div class="card">
+      <div class="q-text" id="cQ"></div>
+      <p class="muted" id="cAsk"></p>
+      <div id="cBody"></div>
+      <div id="cFb"></div>
+      <div class="row" style="margin-top:12px"><button class="primary hidden" id="cNext">Next</button></div>
+    </div>
+  </div>
+  <div id="drillEnd" class="hidden">
+    <div class="card" id="drillReport"></div>
+    <div class="row"><button class="primary" id="drillBack">Back to start</button><button id="drillCopy">Copy results for Claude</button></div>
+  </div>
+
+  <footer class="note">Unofficial practice. Not affiliated with any employer named here. Value names belong to their employers; the summaries are paraphrases unless quoted. The prompts and drill items are original, not any employer's questions. Your stories are stored only in this browser. Nothing is sent anywhere.</footer>
+</main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script>
+Prep.ready(function (R) {
+  'use strict';
+  Prep.nav('behavioral.html');
+  var P = Prep, $ = function (id) { return document.getElementById(id); };
+  var B = window.BEHAVIORAL;
+  if (!B) return;
+  var ROLE = P.role, RB = B.byRole[ROLE] || B.byRole.all;
+  var EMP = {}, VALUE = {}, VALUE_EMP = {};
+  B.employers.forEach(function (e) { EMP[e.id] = e; e.values.forEach(function (v) { VALUE[v.id] = v; VALUE_EMP[v.id] = e.id; }); });
+  var KIND_NAME = { pair: 'Two ways to act', match: 'Which value does this show?', pick: 'Choose the stronger answer' };
+
+  // ------------------------------------------------------------ state
+  // beh = { emp: {role: id}, stories: {promptId: {s,t,a,r,text,bank,notes,at}}, bank: [{title,st,a,r}],
+  //         done: {promptId: {got,max,at}}, choices: {pair|match|pick: {at,right,n}}, converted: {role: date} }
+  function beh() { return P.load().beh || {}; }
+  function put(fn) { P.update(function (s) { s.beh = s.beh || {}; fn(s.beh); }); }
+  function hasText(o) { return !!o && ['s', 't', 'a', 'r', 'text', 'bank', 'notes'].some(function (k) { return o[k] && String(o[k]).trim(); }); }
+
+  // Progress saved by the old one-role pages (copied to behOld by common.js) is read into beh once per role.
+  function convert() {
+    var s = P.load(), old = s.behOld || {}, changed = false;
+    s.beh = s.beh || {};
+    var b = s.beh;
+    b.converted = b.converted || {};
+    Object.keys(old).forEach(function (role) {
+      if (b.converted[role]) return;
+      var o = old[role] || {}, map = B.idMap[role] || {};
+      changed = true; b.converted[role] = P.today();
+      b.stories = b.stories || {}; b.emp = b.emp || {}; b.choices = b.choices || {}; b.done = b.done || {};
+      function id(k) { return map[k] || k; }
+      function story(k, rec) {
+        var o2 = {};
+        ['s', 't', 'a', 'r'].forEach(function (x) { var v = rec[x] != null ? rec[x] : rec[x.toUpperCase()]; if (v) o2[x] = v; });
+        if (rec.at) o2.at = rec.at;
+        if (!hasText(o2)) return;
+        var cur = b.stories[id(k)] || {};
+        Object.keys(o2).forEach(function (x) { if (!cur[x]) cur[x] = o2[x]; });
+        b.stories[id(k)] = cur;
+      }
+      function choice(kind, r) {
+        if (!r) return;
+        var c = { at: r.at, right: r.right != null ? r.right : r.ok, n: r.n };
+        if (!b.choices[kind] || String(c.at) > String(b.choices[kind].at)) b.choices[kind] = c;
+      }
+      var ob = o.beh;
+      if (ob) {
+        if (typeof ob.emp === 'string' && b.emp[role] == null) b.emp[role] = EMP[ob.emp] ? ob.emp : '';
+        if (Array.isArray(ob.stories)) b.bank = (b.bank || []).concat(ob.stories);
+        else Object.keys(ob.stories || {}).forEach(function (k) { story(k, ob.stories[k]); });
+        Object.keys(ob.notes || {}).forEach(function (k) { story(k, ob.notes[k]); });
+        Object.keys(ob.done || {}).forEach(function (k) { if (!b.done[id(k)]) b.done[id(k)] = ob.done[k]; });
+        choice('match', ob.match); choice('pick', ob.pick);
+      }
+      Object.keys(o.bh || {}).forEach(function (k) {
+        var t = o.bh[k]; if (!t || !String(t).trim()) return;
+        var cur = b.stories[id(k)] || {};
+        if (!cur.text) cur.text = t;
+        b.stories[id(k)] = cur;
+      });
+      if (o.stories && !Array.isArray(o.stories)) Object.keys(o.stories).forEach(function (k) { story(k, o.stories[k]); });
+      choice('pair', o.pairs);
+    });
+    if (changed) P.save(s);
+  }
+  convert();
+
+  // ------------------------------------------------------------ helpers
+  function roleShort(r) { var x = P.roleById(r); return x ? x.short || x.name : r; }
+  function inRole(it) { return ROLE === 'all' || it.roles.indexOf(ROLE) >= 0; }
+  function fromTag(it) { return inRole(it) && ROLE !== 'all' ? '' : ' <span class="from-role">' + P.esc(it.roles.map(roleShort).join(', ')) + '</span>'; }
+  function view(p) {
+    // The wording of a merged prompt for this role, if it has one.
+    var v = (p.variants || []).filter(function (x) { return x.role === ROLE; })[0];
+    if (!v) return p;
+    var o = {}; Object.keys(p).forEach(function (k) { o[k] = p[k]; });
+    Object.keys(v).forEach(function (k) { if (k !== 'role' && k !== 'from') o[k] = v[k]; });
+    return o;
+  }
+  function rb(p) {
+    // The page settings that apply to a prompt: the current role's, or (role=all) the prompt's own role.
+    if (RB.checksFrom !== 'prompt') return RB;
+    for (var i = 0; i < p.roles.length; i++) { var x = B.byRole[p.roles[i]]; if (x && x.checks) return x; }
+    return B.byRole.pm;
+  }
+  function words(t) { t = (t || '').trim(); return t ? t.split(/\s+/).length : 0; }
+  function links(urls, label) {
+    return (urls || []).filter(Boolean).map(function (u) { return '<a href="' + P.esc(u) + '" target="_blank" rel="noopener">' + P.esc(label || P.sourceLabel(u)) + '</a>'; }).join(', ');
+  }
+  function fill(t, vars) { return String(t).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; }); }
+  function show(id) {
+    ['home', 'builder', 'draftView', 'run', 'runEnd', 'drill', 'drillEnd'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); });
+    window.scrollTo(0, 0);
+  }
+  function empThemes(e) {
+    var seen = {}, any = false;
+    (e ? e.values : []).forEach(function (v) { (v.themes || []).forEach(function (t) { seen[t] = true; any = true; }); });
+    return any ? seen : null;
+  }
+  function sharesRole(it, e) { return it.roles.some(function (r) { return e.roles.indexOf(r) >= 0; }); }
+  function promptFits(p, e) {
+    if (p.emp.indexOf(e.id) >= 0) return true;
+    if (p.values.some(function (v) { return VALUE_EMP[v] === e.id; })) return true;
+    var th = empThemes(e);
+    if (p.themeKey && th && th[p.themeKey]) return true;
+    if (!p.emp.length && !p.values.length) return !(p.themeKey && th) && sharesRole(p, e);
+    return false;
+  }
+  function choiceFits(c, e) {
+    if (c.employer) return c.employer === e.id;
+    var th = empThemes(e);
+    if (c.themeKey && th) return !!th[c.themeKey];
+    return sharesRole(c, e);
+  }
+
+  // ------------------------------------------------------------ employer
+  var empId = (function () {
+    var want = P.params.get('employer'), saved = (beh().emp || {})[ROLE];
+    if (want && EMP[want]) return want;
+    if (saved != null && (saved === '' || EMP[saved])) return saved;
+    return RB.defaultEmp || '';
+  })();
+  function curEmp() { return empId ? EMP[empId] : null; }
+  function roleEmployers() {
+    return B.employers.filter(function (e) { return ROLE === 'all' || P.scope() === 'all' || e.roles.indexOf(ROLE) >= 0; });
+  }
+  function renderEmp() {
+    var list = roleEmployers();
+    $('asOf').textContent = 'Values as each employer stated them on its own pages, read on ' + B.asOf + ' unless a different date is shown. Open the source before an interview: these pages change.';
+    $('empPick').innerHTML = '<button data-e=""' + (!empId ? ' class="sel" aria-pressed="true"' : ' aria-pressed="false"') + '>All employers</button>' + list.map(function (e) {
+      return '<button data-e="' + P.esc(e.id) + '"' + (e.id === empId ? ' class="sel" aria-pressed="true"' : ' aria-pressed="false"') + '>' + P.esc(e.name) + '</button>';
+    }).join('');
+    var e = curEmp(), box = $('empInfo');
+    if (!e) { box.innerHTML = '<p class="muted">Choose an employer to see its stated values and only the prompts and drill items mapped to them. With "All employers", every item ' + (ROLE === 'all' ? '' : 'of this role ') + 'is shown.</p>'; return; }
+    var mine = function (x) { return ROLE === 'all' || x.role === ROLE || (x.roles || []).indexOf(ROLE) >= 0; };
+    var h = '<h3>' + P.esc(e.name) + '</h3>';
+    var posts = e.posts.filter(mine);
+    (posts.length ? posts : e.posts).forEach(function (p) {
+      h += '<p class="small"><b>Target role:</b> ' + P.esc(p.title) + (ROLE === 'all' || p.role !== ROLE ? ' <span class="from-role">' + P.esc(roleShort(p.role)) + '</span>' : '') + (p.detail ? '<br><span class="muted">' + P.esc(p.detail) + '</span>' : '') + '</p>';
+    });
+    var vals = e.values.filter(mine).concat(e.values.filter(function (v) { return !mine(v); }));
+    if (RB.valuesNote) h += '<p class="muted small">' + P.esc(RB.valuesNote) + '</p>';
+    h += '<div class="tw"><table class="vals"><tr><th>Value</th><th>What it says</th><th>Source</th></tr>' + vals.map(function (v) {
+      var txt = v.quote ? '<span class="vq">"' + P.esc(v.quote) + '"</span>' : P.fmt(v.text || '');
+      if (v.themes && B.themes) txt += '<br><span class="vsrc">Practice themes: ' + v.themes.map(function (t) { return P.esc(B.themes[t] || t); }).join(', ') + '</span>';
+      (v.also || []).forEach(function (a) { txt += '<br><span class="vsrc">' + P.esc(roleShort(a.role)) + ' wording:</span> ' + P.fmt(a.text); });
+      var src = links([v.src]) + (v.read ? ', read ' + P.esc(v.read) : '') + (v.basis === 'reported' ? ' <span class="tag src-rep">Not confirmed</span>' : '');
+      (v.also || []).forEach(function (a) { if (a.src && a.src !== v.src) src += ', ' + links([a.src]); });
+      return '<tr><td><b>' + P.esc(v.name) + '</b>' + (v.label ? '<span class="vlabel">' + P.esc(v.label) + '</span>' : '') + (!mine(v) || ROLE === 'all' ? ' <span class="from-role">' + P.esc((v.roles || [v.role]).map(roleShort).join(', ')) + '</span>' : '') + '</td><td>' + txt + '</td><td class="vsrc">' + src + '</td></tr>';
+    }).join('') + '</table></div>';
+    function about(a) {
+      return '<p class="small"><b>' + P.esc(a.label) + ':</b> ' + P.fmt(a.text) + (a.basis === 'reported' ? ' <span class="tag src-rep">Candidate reports</span>' : '') +
+        (a.src && a.src.length ? '<br><span class="muted">Source: ' + links(a.src, a.srcLabel) + (a.read ? ', read ' + P.esc(a.read) : '') + '</span>' : '') + '</p>';
+    }
+    var ab = e.about.filter(mine), other = e.about.filter(function (a) { return !mine(a); });
+    h += '<div class="about">' + ab.map(about).join('') + '</div>';
+    if (other.length) h += '<details><summary>Notes from other roles (' + other.length + ')</summary><div class="about">' + other.map(function (a) { return about(a).replace('</b> ', '</b> <span class="from-role">' + P.esc(roleShort(a.role)) + '</span> '); }).join('') + '</div></details>';
+    e.conflicts.forEach(function (c) { h += '<div class="feedback note"><b>Sources disagree.</b> ' + P.fmt(c.text) + '<br><span class="small">Sources: ' + links(c.src) + '</span></div>'; });
+    box.innerHTML = h;
+  }
+  $('empPick').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-e]'); if (!b) return;
+    empId = b.getAttribute('data-e');
+    put(function (s) { s.emp = s.emp || {}; s.emp[ROLE] = empId; });
+    renderHome();
+  });
+
+  // ------------------------------------------------------------ prompt lists
+  function scoped(items) {
+    var sc = P.scope();
+    if (ROLE === 'all' || sc === 'all') return items.slice();
+    var mine = items.filter(inRole);
+    if (sc !== 'related') return mine;
+    var cl = {}; mine.forEach(function (p) { if (p.cluster) cl[p.cluster] = true; });
+    return mine.concat(items.filter(function (p) { return !inRole(p) && cl[p.cluster]; }));
+  }
+  function visiblePrompts() {
+    var e = curEmp(), list = scoped(B.prompts);
+    return e ? list.filter(function (p) { return promptFits(p, e); }) : list;
+  }
+  function visibleChoices(kind) {
+    var e = curEmp(), list = scoped(B.choices).filter(function (c) { return !kind || c.kind === kind; });
+    return e ? list.filter(function (c) { return choiceFits(c, e); }) : list;
+  }
+  function written(p) { var s = (beh().stories || {})[p.id]; return hasText(s) ? s : null; }
+  function draftedEnough(p) {
+    var s = written(p); if (!s) return false;
+    var n = words(s.s) + words(s.t) + words(s.a) + words(s.r) + words(s.text);
+    return n >= (RB.drafted || 1) || !!s.bank;
+  }
+  function clusterLabel(id) { var c = B.clusters.filter(function (x) { return x.id === id; })[0]; return c ? c.label : id; }
+
+  function renderPrompts() {
+    var list = visiblePrompts(), d = beh().done || {};
+    var h = '';
+    if (!list.length) h = '<p class="muted">No prompts for this employer in this view. Choose "All employers" or widen the view above.</p>';
+    else if (RB.mode === 'draft') {
+      h = '<div class="tw"><table><tr><th>Theme</th><th>Prompt</th><th>Draft</th><th></th></tr>' + list.map(function (p0) {
+        var p = view(p0);
+        return '<tr><td>' + P.esc(p.theme) + '</td><td>' + P.esc(p.q) + fromTag(p0) + '</td><td>' + (written(p0) && written(p0).text ? '<span class="written">Saved</span>' : '') + '</td><td><button class="small" data-open="' + p0.id + '">Draft</button></td></tr>';
+      }).join('') + '</table></div>';
+    } else {
+      h = '<ul class="plist">' + list.map(function (p0) {
+        var p = view(p0), s = written(p0), meta = [];
+        if (RB.mode === 'bank') { if (d[p0.id]) meta.push('Answered ' + d[p0.id].at + ', ' + d[p0.id].got + ' of ' + d[p0.id].max + ' points shown'); }
+        else meta.push(s ? '<span class="written">Story saved' + (s.at ? ', ' + P.esc(s.at) : '') + '</span>' : 'Not written yet');
+        if (p.valueText) meta.push('Maps to: ' + P.esc(p.valueText));
+        else if (p0.values.length) meta.push('Fits: ' + p0.values.map(function (v) { return VALUE[v] ? P.esc(EMP[VALUE_EMP[v]].name + ', ' + VALUE[v].name) : ''; }).filter(Boolean).join('; '));
+        if (P.scope() !== 'role' || ROLE === 'all') meta.push('Group: ' + P.esc(clusterLabel(p0.cluster)));
+        return '<li><span class="pq"><span class="tag">' + P.esc(p.theme) + '</span> ' + P.esc(p.q) + fromTag(p0) + '<span class="pm">' + meta.join('. ') + '</span></span>' +
+          (RB.mode === 'bank' ? '' : '<button class="small" data-open="' + p0.id + '">' + (s ? 'Edit' : 'Write') + '</button>') + '</li>';
+      }).join('') + '</ul>';
+    }
+    $('promptList').innerHTML = '<p class="muted small">' + list.length + ' prompt' + (list.length === 1 ? '' : 's') + ' shown' + (curEmp() ? ' for ' + P.esc(curEmp().name) : '') + '.</p>' + h;
+    var btn = '';
+    if (RB.mode === 'draft') btn = '<button class="primary" id="goDraft">Start, in a random order</button><button id="goNew">Only prompts I have not done</button>';
+    else if (RB.mode === 'bank') btn = '<button class="primary" id="goRun">Start the prompts (' + list.length + ')</button>';
+    else btn = '<button class="primary" id="goStory">Write the next unwritten story</button>';
+    $('promptBtns').innerHTML = btn;
+    $('promptBtns').hidden = !list.length;
+  }
+  $('promptList').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-open]'); if (!b) return;
+    var list = visiblePrompts(), id = b.getAttribute('data-open');
+    var i = list.map(function (p) { return p.id; }).indexOf(id);
+    if (RB.mode === 'draft') beginDraft(list.slice(i).concat(list.slice(0, i)));
+    else openStory(list, i);
+  });
+  $('promptBtns').addEventListener('click', function (ev) {
+    var id = ev.target.id, list = visiblePrompts();
+    if (id === 'goStory') {
+      var i = 0; for (var k = 0; k < list.length; k++) if (!written(list[k])) { i = k; break; }
+      openStory(list, i);
+    } else if (id === 'goDraft') beginDraft(P.shuffle(list));
+    else if (id === 'goNew') {
+      var q = list.filter(function (p) { var s = written(p); return !(s && s.text && s.text.trim()); });
+      if (!q.length) { alert('You have a draft for every prompt.'); return; }
+      beginDraft(P.shuffle(q));
+    } else if (id === 'goRun') beginRun(list);
+  });
+
+  // ------------------------------------------------------------ STAR builder
+  var bList = [], bi = 0, cur = null, tId = null, left = 120;
+  function starOf(p) { return rb(p).star || B.byRole.all.star; }
+  function openStory(list, i) {
+    bList = list; bi = i; cur = list[i];
+    var p = view(cur), S = rb(cur), st = (beh().stories || {})[cur.id] || {};
+    $('bPos').textContent = 'Prompt ' + (i + 1) + ' of ' + list.length;
+    $('bTheme').textContent = p.theme || '';
+    $('bFrom').innerHTML = fromTag(cur);
+    $('bQ').textContent = p.q;
+    var v = '';
+    if (p.valueText) v = 'Maps to: ' + P.esc(p.valueText);
+    else if (cur.values.length) v = 'Values this can show: ' + cur.values.map(function (x) { return VALUE[x] ? P.esc(EMP[VALUE_EMP[x]].name + ': ' + VALUE[x].name) : ''; }).filter(Boolean).join('; ');
+    $('bVals').innerHTML = v;
+    $('bTip').innerHTML = p.tip ? '<b>Tip:</b> ' + P.fmt(p.tip) : '';
+    $('bLookBox').hidden = !(S.lookClosed && p.look.length);
+    $('bLookSum').textContent = S.lookLabel || 'What a strong answer shows';
+    $('bLook').innerHTML = p.look.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('');
+    $('bAvoid').innerHTML = p.avoid.length ? '<b>' + P.esc(S.avoidLabel || 'Avoid') + ':</b> ' + p.avoid.map(P.fmt).join(' ') : '';
+    $('bStar').innerHTML = starOf(cur).map(function (x) {
+      return '<label for="f' + x[0] + '">' + x[1] + ' <small>' + P.esc(x[2]) + '</small></label><textarea id="f' + x[0] + '"' + (x[0] === 'a' ? ' style="min-height:8rem"' : '') + '></textarea>';
+    }).join('');
+    ['s', 't', 'a', 'r'].forEach(function (k) { $('f' + k).value = st[k] || ''; $('f' + k).addEventListener('input', saveStory); });
+    var timer = RB.timer && RB.timer.kind === 'countdown';
+    $('bTimer').hidden = !timer; $('bClock').hidden = !timer;
+    stopCountdown(); $('bClock').textContent = '2:00'; $('bClock').classList.remove('over');
+    $('bFb').innerHTML = '';
+    count();
+    show('builder');
+  }
+  function readStory() { var o = {}; ['s', 't', 'a', 'r'].forEach(function (k) { o[k] = $('f' + k).value; }); return o; }
+  function count() {
+    var o = readStory(), n = words(o.s) + words(o.t) + words(o.a) + words(o.r), wpm = rb(cur).wpm || 140;
+    $('bWc').textContent = n + ' words, about ' + (Math.round(n / wpm * 10) / 10) + ' minutes spoken at ' + wpm + ' words a minute';
+  }
+  function saveStory() {
+    var o = readStory(), id = cur.id;
+    put(function (b) {
+      b.stories = b.stories || {};
+      var s = b.stories[id] || {};
+      ['s', 't', 'a', 'r'].forEach(function (k) { if (o[k].trim()) s[k] = o[k]; else delete s[k]; });
+      s.at = P.today();
+      if (hasText(s)) b.stories[id] = s; else delete b.stories[id];
+    });
+    count();
+  }
+  function runChecks(list, v) {
+    var W = { s: words(v.s), t: words(v.t), a: words(v.a), r: words(v.r) }, n = W.s + W.t + W.a + W.r;
+    var all = [v.s, v.t, v.a, v.r].join(' ');
+    return list.map(function (c) {
+      var ok = false, vars = { n: n, a: W.a, pct: n ? Math.round(100 * W.a / n) : 0 };
+      if (c.k === 'parts') ok = ['s', 't', 'a', 'r'].every(function (k) { return c.min ? W[k] >= c.min[k] : !!v[k].trim(); });
+      else if (c.k === 'actionLongest') ok = c.strict ? W.a > W.s && W.a > W.t && W.a > W.r : W.a > 0 && W.a >= Math.max(W.s, W.t, W.r);
+      else if (c.k === 'iOverWe') {
+        var txt = c.scope === 'a' ? v.a : all;
+        vars.i = (txt.match(new RegExp(c.i, c.iFlags || 'g')) || []).length;
+        vars.we = (txt.match(new RegExp(c.we, c.flags || 'g')) || []).length;
+        ok = vars.i > vars.we;
+      } else if (c.k === 'iInAction') ok = /\bI\b/.test(v.a);
+      else if (c.k === 'number') ok = /\d/.test(v.r);
+      else if (c.k === 'words') ok = n >= c.min && n <= c.max;
+      else if (c.k === 'stShort') ok = c.maxWords != null ? W.s + W.t < c.maxWords : n > 0 && (W.s + W.t) / n < c.maxShare;
+      else if (c.k === 'actionShare') ok = n > 0 && W.a / n >= c.min;
+      else if (c.k === 'learned') ok = new RegExp(c.re, c.flags || '').test(v.r);
+      return { label: fill(c.label, vars), ok: !!ok };
+    });
+  }
+  $('bCheck').addEventListener('click', function () {
+    saveStory();
+    var v = readStory(), S = rb(cur), p = view(cur), n = words(v.s) + words(v.t) + words(v.a) + words(v.r);
+    if (S.minToCheck && n < S.minToCheck) { alert('Write the four parts first. Aim for 200 to 350 words in all.'); return; }
+    var res = runChecks(S.checks || B.byRole.pm.checks, v), got = res.filter(function (c) { return c.ok; }).length;
+    var h = '<div class="feedback ' + (got === res.length ? 'good' : got >= res.length - 2 ? 'note' : 'bad') + '"><b>' + got + ' of ' + res.length + ' checks passed.</b>' +
+      (ROLE === 'all' || S !== RB ? ' <span class="small">Checks of the ' + P.esc(roleShort(cur.roles[0])) + ' role.</span>' : '') + '</div><ul class="checks">' +
+      res.map(function (c) { return '<li><span class="' + (c.ok ? 'ok">Yes' : 'no">Not yet') + '</span> ' + P.esc(c.label) + '</li>'; }).join('') + '</ul>';
+    if (S.checksNote) h += '<p class="muted small">' + P.esc(S.checksNote) + '</p>';
+    if (!S.lookClosed) {
+      if (p.look.length) h += '<h3>' + P.esc(S.lookLabel || 'What a strong answer shows') + '</h3><ul>' + p.look.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ul>';
+      if (p.avoid.length) h += '<h3>' + P.esc(S.avoidLabel || 'Avoid') + '</h3><ul>' + p.avoid.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ul>';
+    }
+    if (S.rubric) h += '<h3>Check these yourself</h3>' + S.rubric.map(function (r) { return '<label class="check"><input type="checkbox"> <span>' + P.esc(r) + '</span></label>'; }).join('');
+    $('bFb').innerHTML = h;
+    renderHome();
+  });
+  function copyIntro(S) { var e = curEmp(); return fill(S.copy || B.byRole.all.copy, { at: e ? ' at ' + e.name : '' }); }
+  $('bCopy').addEventListener('click', function () {
+    var v = readStory(), p = view(cur), S = rb(cur);
+    var vals = p.valueText ? p.valueText : cur.values.map(function (x) { return VALUE[x] ? '- ' + EMP[VALUE_EMP[x]].name + ': ' + VALUE[x].name : ''; }).filter(Boolean).join('\n');
+    P.copyText(copyIntro(S) + '\n\nPROMPT\n' + p.q + (vals ? '\n\nVALUES IT SHOULD SHOW\n' + vals : '') +
+      '\n\nSITUATION\n' + v.s + '\n\nTASK\n' + v.t + '\n\nACTION\n' + v.a + '\n\nRESULT\n' + v.r +
+      (p.look.length ? '\n\nWHAT A STRONG ANSWER SHOWS\n' + p.look.map(function (x) { return '- ' + x; }).join('\n') : ''), this);
+  });
+  $('bNext').addEventListener('click', function () { openStory(bList, (bi + 1) % bList.length); });
+  $('bPrev').addEventListener('click', function () { openStory(bList, (bi - 1 + bList.length) % bList.length); });
+  $('bBack').addEventListener('click', function () { stopCountdown(); renderHome(); show('home'); });
+  function stopCountdown() { clearInterval(tId); tId = null; $('bTimer').textContent = (RB.timer && RB.timer.label) || 'Start 2-minute timer'; }
+  $('bTimer').addEventListener('click', function () {
+    if (tId) { stopCountdown(); return; }
+    var T = RB.timer; left = T.seconds;
+    $('bClock').textContent = P.fmtDur(left); $('bClock').classList.remove('over');
+    $('bTimer').textContent = 'Stop timer';
+    tId = setInterval(function () {
+      left--;
+      $('bClock').textContent = (left < 0 ? '-' : '') + Math.floor(Math.abs(left) / 60) + ':' + ('0' + Math.abs(left) % 60).slice(-2);
+      if (left <= 0) $('bClock').classList.add('over');
+      if (left <= T.stopAt) stopCountdown();
+    }, 1000);
+  });
+
+  // ------------------------------------------------------------ free-text drafts
+  var dq = [], di = 0;
+  function beginDraft(list) { dq = list; di = 0; showDraft(); show('draftView'); }
+  function showDraft() {
+    var p0 = dq[di], p = view(p0), S = rb(p0).mode === 'draft' ? rb(p0) : B.byRole['dc-tech'];
+    $('dTheme').textContent = p.theme || '';
+    $('dPos').innerHTML = 'Prompt ' + (di + 1) + ' of ' + dq.length + fromTag(p0);
+    $('dProg').style.width = (di / dq.length * 100) + '%';
+    $('dQ').textContent = p.q;
+    $('dLookLabel').textContent = S.lookLabel;
+    $('dListen').innerHTML = p.look.map(function (l) { return '<li>' + P.fmt(l) + '</li>'; }).join('');
+    $('dModel').innerHTML = (p.model ? '<ol>' + p.model.map(function (m) { return '<li>' + P.fmt(m) + '</li>'; }).join('') + '</ol>' : '<p class="muted">No outline was written for this prompt.</p>') +
+      (p.avoid.length ? '<p><b>Avoid:</b> ' + p.avoid.map(P.fmt).join(' ') + '</p>' : '') +
+      (p.src ? '<p class="small">Why this theme: ' + links([p.src]) + '</p>' : '');
+    $('dModelBox').open = false;
+    $('dDraft').value = ((beh().stories || {})[p0.id] || {}).text || '';
+    dCount();
+    $('dNext').textContent = di + 1 < dq.length ? 'Next' : 'Finish';
+  }
+  function dCount() { $('dWc').textContent = words($('dDraft').value) + ' words'; }
+  $('dDraft').addEventListener('input', function () {
+    var id = dq[di].id, v = $('dDraft').value;
+    put(function (b) {
+      b.stories = b.stories || {};
+      var s = b.stories[id] || {};
+      if (v.trim()) s.text = v; else delete s.text;
+      s.at = P.today();
+      if (hasText(s)) b.stories[id] = s; else delete b.stories[id];
+    });
+    dCount();
+  });
+  $('dNext').addEventListener('click', function () { di++; if (di < dq.length) { showDraft(); window.scrollTo(0, 0); } else { renderHome(); show('home'); } });
+  $('dQuit').addEventListener('click', function () { renderHome(); show('home'); });
+  $('dCopy').addEventListener('click', function () {
+    var p = view(dq[di]);
+    P.copyText(B.byRole['dc-tech'].copy + '\n\nPROMPT\n' + p.q + '\n\nLISTENING FOR\n' + p.look.map(function (l) { return '- ' + l; }).join('\n') + '\n\nMY NOTES\n' + $('dDraft').value, this);
+  });
+
+  // ------------------------------------------------------------ story bank and prompt runs (free-form bank)
+  function renderBank() {
+    var S = beh().bank || [];
+    if (!S.length) { $('bank').innerHTML = '<p class="muted">No stories yet. Add at least 6 before you start the prompts.</p>'; return; }
+    var h = '<div class="tw"><table class="bank"><tr><th>Title</th><th>Situation and task</th><th>Action</th><th>Result</th><th></th></tr>';
+    S.forEach(function (s, i) {
+      h += '<tr><td><input data-i="' + i + '" data-k="title" value="' + P.esc(s.title || '') + '" placeholder="Short title" aria-label="Title of story ' + (i + 1) + '"></td>' +
+        ['st', 'a', 'r'].map(function (k) { return '<td><textarea data-i="' + i + '" data-k="' + k + '" aria-label="' + k + ' of story ' + (i + 1) + '">' + P.esc(s[k] || '') + '</textarea></td>'; }).join('') +
+        '<td><button data-del="' + i + '" class="small">Delete</button></td></tr>';
+    });
+    $('bank').innerHTML = h + '</table></div>';
+  }
+  $('bank').addEventListener('input', function (ev) {
+    var x = ev.target; if (!x.hasAttribute('data-k')) return;
+    var i = +x.getAttribute('data-i'), k = x.getAttribute('data-k');
+    put(function (b) { b.bank = b.bank || []; if (b.bank[i]) b.bank[i][k] = x.value; });
+  });
+  $('bank').addEventListener('click', function (ev) {
+    var x = ev.target.closest('[data-del]'); if (!x) return;
+    if (confirm('Delete this story?')) { put(function (b) { (b.bank || []).splice(+x.getAttribute('data-del'), 1); }); renderBank(); }
+  });
+  $('addStory').addEventListener('click', function () { put(function (b) { (b.bank = b.bank || []).push({ title: '', st: '', a: '', r: '' }); }); renderBank(); });
+
+  var rq = [], ri = 0, results = [], rId = null;
+  function beginRun(list) {
+    rq = P.shuffle(list);
+    if (!rq.length) { alert('No prompts for this employer.'); return; }
+    if ((beh().bank || []).length < 3 && !confirm('Your story bank has fewer than 3 stories. Start anyway?')) return;
+    ri = 0; results = [];
+    show('run'); showRun();
+  }
+  function stopElapsed() { clearInterval(rId); rId = null; $('rClock').textContent = ''; $('rTimer').textContent = 'Start 2-minute timer'; }
+  function valueLine(p) {
+    var v = p.values.map(function (x) { return VALUE[x] ? VALUE[x].name : ''; }).filter(Boolean);
+    return v.length ? v.join('; ') : p.valueText || p.theme || '';
+  }
+  function showRun() {
+    stopElapsed();
+    var p0 = rq[ri], p = view(p0);
+    $('rTag').textContent = p0.emp.map(function (e) { return EMP[e] ? EMP[e].name : e; }).join(', ') || p.theme;
+    $('rPos').innerHTML = 'Prompt ' + (ri + 1) + ' of ' + rq.length + fromTag(p0);
+    $('rProg').style.width = (ri / rq.length * 100) + '%';
+    $('rVal').innerHTML = 'Value: <b>' + P.esc(valueLine(p0)) + '</b>';
+    $('rQ').textContent = p.q;
+    $('rStory').innerHTML = '<option value="">Choose a story</option>' + (beh().bank || []).map(function (s, i) { return '<option value="' + i + '">' + P.esc(s.title || ('Story ' + (i + 1))) + '</option>'; }).join('');
+    $('rNotes').value = ''; $('rNotes').readOnly = false; $('rFb').innerHTML = '';
+    $('rDone').classList.remove('hidden'); $('rNext').classList.add('hidden');
+    window.scrollTo(0, 0);
+  }
+  $('rTimer').addEventListener('click', function () {
+    if (rId) { stopElapsed(); return; }
+    var t0 = Date.now(), T = (B.byRole['data-ai'].timer || {}).seconds || 120;
+    $('rTimer').textContent = 'Stop timer';
+    rId = setInterval(function () {
+      var s = Math.round((Date.now() - t0) / 1000), l = T - s;
+      $('rClock').textContent = l >= 0 ? l + ' seconds left' : 'Over by ' + (-l) + ' seconds. Wrap up with the result.';
+    }, 500);
+  });
+  $('rDone').addEventListener('click', function () {
+    var p = view(rq[ri]), S = B.byRole['data-ai'];
+    stopElapsed();
+    var h = '<h3>' + P.esc(S.lookLabel) + '</h3><div id="rRub">' + p.look.map(function (c, i) { return '<label class="check"><input type="checkbox" data-r="' + i + '"> <span>' + P.fmt(c) + '</span></label>'; }).join('') + '</div>';
+    if (p.avoid.length) h += '<p class="small"><b>' + P.esc(S.avoidLabel) + ':</b></p><ul class="small">' + p.avoid.map(function (a) { return '<li>' + P.fmt(a) + '</li>'; }).join('') + '</ul>';
+    if (p.why) h += '<p class="muted small">' + P.fmt(p.why) + '</p>';
+    h += '<div class="row"><button id="rCopyOne">Copy for Claude feedback</button></div>';
+    $('rFb').innerHTML = h; $('rNotes').readOnly = true;
+    $('rDone').classList.add('hidden'); $('rNext').classList.remove('hidden');
+    $('rNext').textContent = ri + 1 < rq.length ? 'Next' : 'See summary';
+    $('rCopyOne').addEventListener('click', function () {
+      var si = $('rStory').value, s = si === '' ? null : (beh().bank || [])[+si];
+      P.copyText(S.copy + '\n\nPROMPT\n' + p.q + '\n\nVALUE\n' + valueLine(rq[ri]) +
+        '\n\nMY STORY\n' + (s ? 'Situation and task: ' + s.st + '\nAction: ' + s.a + '\nResult: ' + s.r : '(none chosen)') + '\n\nMY NOTES\n' + $('rNotes').value +
+        '\n\nWHAT A STRONG ANSWER SHOWS\n' + p.look.map(function (c) { return '- ' + c; }).join('\n'), this);
+    });
+  });
+  $('rNext').addEventListener('click', function () {
+    var p = view(rq[ri]), got = $('rRub').querySelectorAll('input:checked').length, si = $('rStory').value, notes = $('rNotes').value;
+    var title = si === '' ? '' : (((beh().bank || [])[+si] || {}).title || 'Story ' + (+si + 1));
+    results.push({ id: p.id, q: p.q, got: got, max: p.look.length, story: si });
+    put(function (b) {
+      b.done = b.done || {}; b.done[p.id] = { got: got, max: p.look.length, at: P.today() };
+      if (title || notes.trim()) {
+        b.stories = b.stories || {};
+        var s = b.stories[p.id] || {};
+        if (title) s.bank = title;
+        if (notes.trim()) s.notes = notes;
+        s.at = P.today(); b.stories[p.id] = s;
+      }
+    });
+    ri++; if (ri < rq.length) showRun(); else endRun();
+  });
+  $('rQuit').addEventListener('click', endRun);
+  function endRun() {
+    stopElapsed(); show('runEnd');
+    if (!results.length) { $('runReport').innerHTML = '<p>No prompts answered.</p>'; return; }
+    var used = {}, S = beh().bank || [];
+    results.forEach(function (r) { if (r.story !== '') used[r.story] = (used[r.story] || 0) + 1; });
+    var h = '<h2 style="margin-top:0">Summary</h2><table><tr><th>Prompt</th><th>Points shown</th></tr>' + results.map(function (r) { return '<tr><td>' + P.esc(r.q) + '</td><td>' + r.got + ' of ' + r.max + '</td></tr>'; }).join('') + '</table>';
+    h += '<h3>Stories used</h3><ul>' + (Object.keys(used).map(function (k) { return '<li>' + P.esc((S[+k] || {}).title || 'Story ' + (+k + 1)) + ': ' + used[k] + ' time(s)</li>'; }).join('') || '<li>None chosen.</li>') + '</ul>';
+    h += '<p class="muted small">If one story covers most prompts, add stories so each value has its own example.</p>';
+    $('runReport').innerHTML = h;
+  }
+  $('runCopy').addEventListener('click', function () {
+    if (!results.length) return;
+    P.copyText('Behavioral practice summary (' + P.today() + '):\n' + results.map(function (r) { return '- ' + r.q + ': ' + r.got + '/' + r.max; }).join('\n') + '\n\nPlease tell me which values my stories cover weakly and what kind of story to add.', this);
+  });
+  $('runBack').addEventListener('click', function () { renderHome(); show('home'); });
+
+  // ------------------------------------------------------------ choice drills
+  var cq = [], ci = 0, ans = [], cKind = '', lastReport = '';
+  function valName(id) { return VALUE[id] ? VALUE[id].name : id; }
+  function renderDrills() {
+    var kinds = ['pair', 'match', 'pick'].filter(function (k) { return visibleChoices(k).length; });
+    var all = ['pair', 'match', 'pick'].filter(function (k) { return scoped(B.choices).some(function (c) { return c.kind === k; }); });
+    $('drillCard').hidden = !all.length;
+    $('drillNote').textContent = kinds.length ? 'Each drill picks items in a random order. The result of your last run is saved in this browser.' : 'No drill items for this employer. Choose "All employers".';
+    $('drillBtns').innerHTML = kinds.map(function (k) {
+      return '<button class="primary" data-kind="' + k + '">' + KIND_NAME[k] + ' (' + visibleChoices(k).length + ')</button>';
+    }).join('');
+  }
+  $('drillBtns').addEventListener('click', function (ev) { var b = ev.target.closest('[data-kind]'); if (b) startDrill(b.getAttribute('data-kind')); });
+  function startDrill(kind) {
+    cKind = kind; cq = P.shuffle(visibleChoices(kind)); ci = 0; ans = [];
+    if (!cq.length) return;
+    show('drill'); showChoice();
+  }
+  function lock(sel, rightFn, chosen) {
+    [].forEach.call($('cBody').querySelectorAll(sel), function (x) {
+      x.classList.add('locked'); x.disabled = true;
+      x.classList.add(rightFn(x) ? 'right' : (x === chosen ? 'wrong' : 'x'));
+    });
+  }
+  function afterAnswer(html) {
+    $('cFb').innerHTML = html;
+    $('cNext').classList.remove('hidden');
+    $('cNext').textContent = ci + 1 < cq.length ? 'Next' : 'See result';
+  }
+  function showChoice() {
+    var it = cq[ci];
+    $('cPos').innerHTML = 'Item ' + (ci + 1) + ' of ' + cq.length + fromTag(it);
+    $('cProg').style.width = Math.round(100 * ci / cq.length) + '%';
+    $('cFb').innerHTML = ''; $('cNext').classList.add('hidden');
+    if (it.kind === 'pair') {
+      var v = VALUE[it.value], e = EMP[it.employer];
+      $('cTag').textContent = e.name + ': ' + (v ? v.name : '');
+      $('cQ').textContent = it.situation;
+      $('cAsk').textContent = 'Which is closer to what the value asks for?';
+      var flip = Math.random() < 0.5;
+      $('cBody').innerHTML = '<div class="pair">' + (flip ? ['b', 'a'] : ['a', 'b']).map(function (k) { return '<button class="opt" data-k="' + k + '">' + P.esc(it[k].t) + '</button>'; }).join('') + '</div>';
+      [].forEach.call($('cBody').querySelectorAll('button'), function (b) {
+        b.addEventListener('click', function () {
+          if (b.disabled) return;
+          var ok = !!it[b.getAttribute('data-k')].fit;
+          ans.push({ it: it, ok: ok });
+          lock('button', function (x) { return !!it[x.getAttribute('data-k')].fit; }, b);
+          afterAnswer('<div class="feedback ' + (ok ? 'good' : 'bad') + '"><b>' + (ok ? 'Yes.' : 'The other one fits better.') + '</b> ' + P.fmt(it.note) +
+            (it.src ? ' <a href="' + P.esc(it.src) + '" target="_blank" rel="noopener">' + P.esc(e.name) + ' source</a>' : '') + '</div>');
+        });
+      });
+    } else if (it.kind === 'match') {
+      var em = EMP[it.employer];
+      var opts = em.values.filter(function (x) { return x.role === 'solutions'; });
+      $('cTag').textContent = em.name;
+      $('cAsk').textContent = 'Which ' + em.name + ' value does this behavior show most directly?';
+      $('cQ').innerHTML = P.fmt(it.t);
+      $('cBody').innerHTML = P.shuffle(opts).map(function (x) { return '<button class="opt" data-k="' + x.id + '">' + P.esc(x.name) + '</button>'; }).join('');
+      [].forEach.call($('cBody').querySelectorAll('button'), function (b) {
+        b.addEventListener('click', function () {
+          if (b.disabled) return;
+          var k = b.getAttribute('data-k'), ok = k === it.a || (it.also || []).indexOf(k) >= 0;
+          ans.push({ it: it, k: k, ok: ok });
+          lock('button', function (x) { return x.getAttribute('data-k') === it.a; }, b);
+          afterAnswer('<div class="feedback ' + (ok ? 'good' : 'bad') + '"><p class="verdict-line">' + (ok ? (k === it.a ? 'Correct' : 'Also fits') : 'Not quite') + '</p>' +
+            '<p><b>' + P.esc(valName(it.a)) + '.</b> ' + P.fmt(it.why) + '</p>' +
+            '<div class="learn-more"><a href="' + P.esc(it.src) + '" target="_blank" rel="noopener">Source: ' + P.esc(P.sourceLabel(it.src)) + '</a></div></div>');
+        });
+      });
+    } else {
+      $('cTag').textContent = it.theme;
+      $('cQ').innerHTML = P.fmt(it.q);
+      $('cAsk').textContent = 'Which answer is stronger?';
+      var fl = Math.random() < 0.5;
+      $('cBody').innerHTML = (fl ? ['weak', 'strong'] : ['strong', 'weak']).map(function (k) { return '<button class="ans" data-k="' + k + '">' + P.fmt(it[k]) + '</button>'; }).join('');
+      [].forEach.call($('cBody').querySelectorAll('button'), function (b) {
+        b.addEventListener('click', function () {
+          if (b.disabled) return;
+          var ok = b.getAttribute('data-k') === 'strong';
+          ans.push({ it: it, ok: ok });
+          lock('button', function (x) { return x.getAttribute('data-k') === 'strong'; }, b);
+          afterAnswer('<div class="feedback ' + (ok ? 'good' : 'bad') + '"><b>' + (ok ? 'Yes.' : 'The other answer is stronger.') + '</b> ' + P.fmt(it.why) + '</div>');
+        });
+      });
+    }
+  }
+  $('cNext').addEventListener('click', function () { ci++; if (ci < cq.length) { showChoice(); window.scrollTo(0, 0); } else endDrill(); });
+  $('cQuit').addEventListener('click', endDrill);
+  function endDrill() {
+    show('drillEnd');
+    var right = ans.filter(function (a) { return a.ok; }).length, miss = ans.filter(function (a) { return !a.ok; });
+    var h = '<h2 style="margin-top:0">' + KIND_NAME[cKind] + ': result</h2><div class="score-big">' + right + ' / ' + ans.length + '</div>';
+    if (!ans.length) { $('drillReport').innerHTML = '<p>No answers recorded.</p>'; lastReport = ''; return; }
+    if (cKind === 'pair') {
+      h += miss.length ? '<h3>Review these</h3><ul>' + miss.map(function (a) { return '<li><b>' + P.esc(EMP[a.it.employer].name + ', ' + valName(a.it.value)) + '</b>: ' + P.esc(a.it.situation) + '<br><span class="muted small">' + P.fmt(a.it.note) + '</span></li>'; }).join('') + '</ul>' : '<p>No misses.</p>';
+      h += '<p class="muted small">This drill teaches how each value reads in practice. It does not predict an interview result.</p>';
+      lastReport = 'Two ways to act drill, ' + P.today() + ': ' + right + '/' + ans.length + '.\nMissed:\n' + (miss.map(function (a) { return '- [' + EMP[a.it.employer].name + ', ' + valName(a.it.value) + '] ' + a.it.situation; }).join('\n') || '- none') + '\n\nPlease explain the values I misread and suggest which kind of story shows each.';
+    } else if (cKind === 'match') {
+      var by = {};
+      ans.forEach(function (x) { var b = by[x.it.employer] = by[x.it.employer] || [0, 0]; b[1]++; if (x.ok) b[0]++; });
+      h += '<table><tr><th>Employer</th><th>Right</th></tr>' + Object.keys(by).map(function (k) { return '<tr><td>' + P.esc(EMP[k].name) + '</td><td>' + by[k][0] + ' of ' + by[k][1] + '</td></tr>'; }).join('') + '</table>';
+      h += '<h3>Missed (' + miss.length + ')</h3>' + (miss.length ? '<table><tr><th>Behavior</th><th>You chose</th><th>Value</th></tr>' + miss.map(function (x) {
+        return '<tr><td>' + P.fmt(x.it.t) + '</td><td>' + P.esc(valName(x.k)) + '</td><td><b>' + P.esc(EMP[x.it.employer].name + ': ' + valName(x.it.a)) + '</b><br><span class="small">' + P.fmt(x.it.why) + '</span></td></tr>';
+      }).join('') + '</table>' : '<p class="muted">None.</p>');
+      h += '<div class="feedback note">The point is not to name values in the interview. It is to know which of your own stories shows each value, so you can choose the right story when a question points at one.</div>';
+      lastReport = 'Behavioral drill, which value does this show, ' + P.today() + ': ' + right + '/' + ans.length + '.\nMissed:\n' +
+        (miss.map(function (x) { return '- [' + EMP[x.it.employer].name + '] ' + x.it.t + ' (I chose ' + valName(x.k) + ', it shows ' + valName(x.it.a) + ')'; }).join('\n') || '- none') +
+        '\n\nPlease explain the values I mixed up and suggest which kind of story shows each.';
+    } else {
+      if (miss.length) h += '<h3>Review</h3><ul>' + miss.map(function (a) { return '<li><b>' + P.esc(a.it.theme) + '.</b> ' + P.fmt(a.it.why) + '</li>'; }).join('') + '</ul>';
+      h += '<p class="muted small">The stronger answers share four habits: one real event, "I" for your own actions, a number in the result, and what changed afterwards. Use them in your own answers.</p>';
+      lastReport = 'Choose the stronger answer drill, ' + P.today() + ': ' + right + '/' + ans.length + '.\nMissed themes:\n' + (miss.map(function (a) { return '- ' + a.it.theme + ': ' + a.it.q; }).join('\n') || '- none') + '\n\nPlease explain what made the stronger answers stronger, and how to apply that to my own stories.';
+    }
+    $('drillReport').innerHTML = h;
+    put(function (b) { b.choices = b.choices || {}; b.choices[cKind] = { at: P.today(), right: right, n: ans.length }; });
+  }
+  $('drillBack').addEventListener('click', function () { renderHome(); show('home'); });
+  $('drillCopy').addEventListener('click', function () { if (lastReport) P.copyText(lastReport, this); });
+
+  // ------------------------------------------------------------ story map, theme bank, progress
+  function renderMap() {
+    $('mapCard').hidden = !RB.storyMap;
+    if (!RB.storyMap) return;
+    var emps = B.employers.filter(function (e) { return e.roles.indexOf(ROLE) >= 0; });
+    var h = '<tr><th>Prompt</th>' + emps.map(function (e) { return '<th>' + P.esc(e.name) + '</th>'; }).join('') + '</tr>';
+    B.prompts.filter(inRole).forEach(function (p0) {
+      var has = !!written(p0);
+      h += '<tr><td>' + P.esc(view(p0).q) + '</td>' + emps.map(function (e) {
+        return p0.emp.indexOf(e.id) < 0 ? '<td></td>' : '<td class="' + (has ? 'has">Story' : 'none">Needed') + '</td>';
+      }).join('') + '</tr>';
+    });
+    $('map').innerHTML = h;
+  }
+  function renderThemes() {
+    $('themeCard').hidden = !RB.themes;
+    if (!RB.themes) return;
+    var e = curEmp(), th = e && empThemes(e), rows = '';
+    var mine = scoped(B.prompts).filter(function (p) { return p.themeKey; });
+    Object.keys(B.themes).forEach(function (t) {
+      if (th && !th[t]) return;
+      var ps = mine.filter(function (p) { return p.themeKey === t; });
+      if (!ps.length) return;
+      var n = ps.filter(draftedEnough).length;
+      rows += '<tr><td>' + P.esc(B.themes[t]) + '</td><td>' + ps.length + '</td><td>' + (n ? '<span class="ok">' + n + ' drafted</span>' : '<span class="muted">None yet</span>') + '</td></tr>';
+    });
+    $('themeCard').innerHTML = '<h2 style="margin-top:0">Your story bank by theme</h2><p class="muted small">A theme counts as drafted when one of its answers has ' + (RB.drafted || 60) + ' words or more.</p><table><tr><th>Theme</th><th>Questions</th><th>Your answers</th></tr>' + rows + '</table>' +
+      (RB.partsNote ? '<p class="muted small">' + P.esc(RB.partsNote) + '</p>' : '');
+  }
+  function renderProgress() {
+    var b = beh(), mine = B.prompts.filter(inRole), h = '<h2 style="margin-top:0">Your progress</h2>';
+    var n = mine.filter(function (p) { return written(p); }).length;
+    if (RB.mode === 'bank') {
+      var d = b.done || {};
+      h += '<p>' + (b.bank || []).length + ' stories in your bank. ' + mine.filter(function (p) { return d[p.id]; }).length + ' of ' + mine.length + ' prompts answered at least once.</p>';
+    } else h += '<p>' + n + ' of ' + mine.length + ' prompts have a ' + (RB.mode === 'draft' ? 'draft' : 'story') + (ROLE === 'all' ? ' (all roles)' : '') + '.</p>';
+    ['pair', 'match', 'pick'].forEach(function (k) {
+      var c = (b.choices || {})[k];
+      if (c && (ROLE === 'all' || B.choices.some(function (x) { return x.kind === k && inRole(x); }))) h += '<p>' + KIND_NAME[k] + ': ' + P.esc(c.at) + ', ' + c.right + ' of ' + c.n + ' right.</p>';
+    });
+    var btn = '';
+    if (RB.mode !== 'bank' && n) btn += '<button id="copyBank">Copy my ' + (RB.mode === 'draft' ? 'drafts' : 'stories') + ' for Claude</button>';
+    if (n) btn += '<button id="clearStories" class="small">' + (RB.mode === 'draft' ? 'Clear my drafts' : 'Clear my stories') + (ROLE === 'all' ? '' : ' for this role') + '</button>';
+    if (RB.links) btn += RB.links.map(function (l) { return '<a class="btn" href="' + P.esc(P.href(l[1])) + '">' + P.esc(l[0]) + '</a>'; }).join('');
+    if (btn) h += '<div class="row">' + btn + '</div>';
+    $('progressCard').innerHTML = h;
+    var c = $('copyBank');
+    if (c) c.onclick = function () {
+      var e = curEmp(), lines = ['My practice behavioral stories' + (ROLE === 'all' ? '' : ' for the ' + roleShort(ROLE) + ' role') + (e ? ', employer ' + e.name : '') + ' (' + P.today() + ')', ''];
+      mine.forEach(function (p0) {
+        var s = written(p0); if (!s) return;
+        var p = view(p0);
+        lines.push('## ' + (p.theme ? p.theme + ': ' : '') + p.q);
+        if (s.text) lines.push(s.text);
+        ['s', 't', 'a', 'r'].forEach(function (k) { if (s[k]) lines.push(k.toUpperCase() + ': ' + s[k]); });
+        lines.push('');
+      });
+      lines.push('Please review each story. Be direct. Say where the action is vague, where "we" hides my own part, and where the result has no number. Then tell me which competencies or values still have no story.');
+      P.copyText(lines.join('\n'), this);
+    };
+    var x = $('clearStories');
+    if (x) x.onclick = function () {
+      var shared = mine.filter(function (p) { return written(p) && p.roles.length > 1; }).length;
+      if (!confirm('Delete the ' + n + ' ' + (RB.mode === 'draft' ? 'drafts' : 'stories') + ' saved for ' + (ROLE === 'all' ? 'every role' : 'this role') + ' in this browser?' + (shared ? ' ' + shared + ' of them belong to prompts shared with another role and go too.' : ''))) return;
+      put(function (s) { mine.forEach(function (p) { if (s.stories) delete s.stories[p.id]; }); });
+      renderHome();
+    };
+  }
+
+  // ------------------------------------------------------------ page
+  function renderHome() {
+    var counts = {};
+    if (ROLE !== 'all') {
+      var mine = B.prompts.filter(inRole), cl = {};
+      mine.forEach(function (p) { cl[p.cluster] = true; });
+      counts = { role: mine.length, related: mine.length + B.prompts.filter(function (p) { return !inRole(p) && cl[p.cluster]; }).length, all: B.prompts.length };
+    }
+    renderEmp(); renderPrompts(); renderDrills(); renderMap(); renderThemes(); renderProgress();
+    if (RB.mode === 'bank') renderBank();
+    scopeCounts(counts);
+  }
+  var scopeDone = false;
+  function scopeCounts(counts) {
+    if (scopeDone) {
+      [].forEach.call($('scope').querySelectorAll('[data-scope]'), function (b) { var m = b.querySelector('.muted'); if (m && counts[b.getAttribute('data-scope')] != null) m.textContent = counts[b.getAttribute('data-scope')]; });
+      return;
+    }
+    scopeDone = true;
+    P.scopeBar($('scope'), function () { renderHome(); }, counts);
+  }
+
+  document.title = (RB.title || 'Behavioral practice') + (R ? ': ' + (R.short || R.name) : '');
+  $('title').textContent = RB.title || 'Behavioral practice';
+  $('lead').textContent = RB.lead;
+  if (RB.can) { $('howTitle').textContent = 'What this drill can and cannot do'; $('how').outerHTML = '<ul id="how">' + RB.can.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>'; }
+  else $('how').innerHTML = (RB.how || []).map(function (c) { return '<li>' + c + '</li>'; }).join('');
+  if (RB.scoring) { $('scoreNote').hidden = false; $('scoreNote').innerHTML = P.fmt(RB.scoring); }
+  var extra = '';
+  if (RB.diagram) extra += '<div data-diagram="' + P.esc(RB.diagram) + '"></div>';
+  if (RB.bhStar) extra += '<div class="bh-star"><div><b>S</b>The setting, in one or two sentences</div><div><b>T</b>Your job in it</div><div><b>A</b>What you did, step by step. Say "I"</div><div><b>R</b>The outcome, with a number if you have one, and what you learned</div></div>';
+  $('howExtra').innerHTML = extra;
+  P.mount($('howExtra'));
+  P.roleLinks($('howCard'));
+  $('bankCard').hidden = RB.mode !== 'bank';
+  if (RB.sourcesCard) { $('sourcesCard').hidden = false; $('sourcesCard').innerHTML = RB.sourcesCard; }
+  renderHome();
+}, { need: ['behavioral', 'diagrams'] });
+</script>
+</body>
+</html>

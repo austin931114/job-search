@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work styles</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main>
+  <h1>Work styles practice</h1>
+  <p class="lead">Original practice items. These are not Amazon's questions. Amazon says its work style assessment is built on the Leadership Principles and asks you to pick which of two statements describes you, or to rate how well a statement fits you.</p>
+  <p class="muted small" id="roleNote" hidden></p>
+
+  <div id="start">
+    <div class="card">
+      <h2 style="margin-top:0">What this drill can and cannot do</h2>
+      <ul>
+        <li><b>It can</b> show which Leadership Principle each statement reflects, show where two of your answers disagree, and show how long you take per item.</li>
+        <li><b>It cannot</b> predict your result. Amazon does not publish how it scores the survey.</li>
+        <li><b>Amazon's advice</b> is: "Try not to overthink them or spend too much time on any one question. We want to get to know the authentic you, as there are many types of successful people at Amazon." Answer as you really work.</li>
+        <li><b>Amazon's stated purpose</b> for the assessment is "to guide hiring of people who are engaged, positive, and have a sense of ownership over their work and events that happen to them."</li>
+        <li><b>The best preparation</b> is to read all 16 principles and connect each one to something you did. Do not rehearse an ideal-employee persona.</li>
+      </ul>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="goPairs">Part 1: choose between two statements</button>
+        <button class="primary" id="goRate">Part 2: rate statements</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">The 16 Leadership Principles</h2>
+      <p class="muted small">Names are from Amazon's page. The one-line notes are short summaries in plain words, not Amazon's wording. Read the official text at <a id="lpSrc" target="_blank" rel="noopener"></a>, or in the <a href="guide.html#sup-lp">study guide section on the principles</a>.</p>
+      <div class="tw"><table id="lpTable"></table></div>
+    </div>
+    <div class="card" id="last"></div>
+  </div>
+
+  <div id="run" class="hidden">
+    <div class="spread"><span class="muted small" id="pos"></span><button id="quit">Stop</button></div>
+    <div class="bar" style="margin:10px 0"><span id="prog" style="width:0"></span></div>
+    <div class="card">
+      <p class="muted" id="prompt"></p>
+      <div id="body"></div>
+    </div>
+  </div>
+
+  <div id="done" class="hidden">
+    <div class="card" id="report"></div>
+    <div class="row"><button class="primary" id="back">Back to start</button><button id="copy">Copy results for Claude</button></div>
+  </div>
+
+  <footer class="note">Unofficial practice. It is not affiliated with Amazon and does not contain Amazon's assessment content. Complete the real assessment on your own, as Amazon requires.</footer>
+</main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script>
+Prep.ready(function (R) {
+  'use strict';
+  Prep.nav('workstyles.html');
+  var P = Prep, $ = function (id) { return document.getElementById(id); };
+  var W = window.WORKSTYLES;
+  if (!W) return;
+  P.roleLinks(document.querySelector('main'));
+  if (!R || (R.modules || []).indexOf('workstyles') < 0) {
+    $('roleNote').hidden = false;
+    $('roleNote').textContent = 'This drill belongs to Amazon\'s online assessment (the support role). It works under any role.';
+  }
+  var LP = {};
+  W.lp.forEach(function (x) { LP[x.key] = [x.name, x.text]; });
+  $('lpSrc').href = W.src; $('lpSrc').textContent = W.src.replace(/^https:\/\/(www\.)?/, '');
+  $('lpTable').innerHTML = W.lp.map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td><b>' + P.esc(x.name) + '</b></td><td>' + P.esc(x.text) + '</td></tr>'; }).join('');
+  $('goPairs').textContent = 'Part 1: choose between two statements (' + W.pairs.length + ')';
+  $('goRate').textContent = 'Part 2: rate statements (' + W.rate.length + ')';
+  var SCALE = W.scale;
+
+  var mode, queue, idx, answers, t0, lastReport = '';
+  function start(m) {
+    mode = m; idx = 0; answers = [];
+    queue = P.shuffle(m === 'pairs' ? W.pairs : W.rate);
+    $('start').classList.add('hidden'); $('done').classList.add('hidden'); $('run').classList.remove('hidden');
+    show();
+  }
+  function show() {
+    var it = queue[idx]; t0 = Date.now();
+    $('pos').textContent = 'Item ' + (idx + 1) + ' of ' + queue.length;
+    $('prog').style.width = (idx / queue.length * 100) + '%';
+    if (mode === 'pairs') {
+      var flip = Math.random() < 0.5, first = flip ? it.b : it.a, second = flip ? it.a : it.b;
+      $('prompt').textContent = 'Which statement describes you better?';
+      $('body').innerHTML = '<div class="pair"><button class="opt" data-c="' + (flip ? 'b' : 'a') + '">' + P.esc(first.t) + '</button><button class="opt" data-c="' + (flip ? 'a' : 'b') + '">' + P.esc(second.t) + '</button></div>';
+    } else {
+      $('prompt').textContent = 'How well does this statement describe you?';
+      $('body').innerHTML = '<div class="q-text">' + P.esc(it.t) + '</div><div class="scale">' + SCALE.map(function (s, i) { return '<button data-c="' + (i + 1) + '">' + (i + 1) + '. ' + s + '</button>'; }).join('') + '</div>';
+    }
+    [].forEach.call($('body').querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        answers.push({ it: it, c: b.getAttribute('data-c'), ms: Date.now() - t0 });
+        idx++; if (idx < queue.length) show(); else report();
+      });
+    });
+  }
+
+  function report() {
+    $('run').classList.add('hidden'); $('done').classList.remove('hidden');
+    if (!answers.length) { $('report').innerHTML = '<p>No answers recorded.</p>'; lastReport = ''; return; }
+    var avg = Math.round(answers.reduce(function (a, x) { return a + x.ms; }, 0) / answers.length / 100) / 10;
+    var slow = answers.filter(function (x) { return x.ms > 30000; }).length;
+    var h = '<h2 style="margin-top:0">' + (mode === 'pairs' ? 'Part 1 report' : 'Part 2 report') + '</h2>';
+    h += '<p><b>Pace:</b> ' + avg + ' seconds per item on average. ' + (slow ? slow + ' item(s) took over 30 seconds. Amazon advises candidates not to spend too long on any one question.' : 'No item took over 30 seconds.') + '</p>';
+    var text = (mode === 'pairs' ? 'Work styles practice, part 1 (forced choice)' : 'Work styles practice, part 2 (ratings)') + ', ' + P.today() + '. Pace ' + avg + ' s per item.\n';
+
+    if (mode === 'pairs') {
+      var lean = {}, against = [], tension = [];
+      answers.forEach(function (x) {
+        var ch = x.it[x.c], other = x.it[x.c === 'a' ? 'b' : 'a'];
+        if (ch.fit) lean[ch.lp] = (lean[ch.lp] || 0) + 1;
+        if (!ch.fit) against.push(x);
+        else if (other.fit) tension.push(x);
+      });
+      h += '<h3>Choices that work against a principle (' + against.length + ')</h3>';
+      if (against.length) {
+        h += '<table><tr><th>You chose</th><th>Principle</th><th>Note</th></tr>' + against.map(function (x) { var ch = x.it[x.c]; return '<tr><td>' + P.esc(ch.t) + '</td><td>' + P.esc(LP[ch.lp][0]) + '</td><td>' + P.esc(x.it.note) + '</td></tr>'; }).join('') + '</table>';
+        h += '<div class="feedback note">If a choice here is how you really work, do not hide it in the real survey. Think about when that habit helps and when it hurts, and prepare one example where you did the opposite.</div>';
+      } else h += '<p class="muted">None.</p>';
+      h += '<h3>Where two principles compete: your lean</h3>' + (tension.length ? '<table><tr><th>You chose</th><th>Over</th><th>Note</th></tr>' + tension.map(function (x) { var ch = x.it[x.c], o = x.it[x.c === 'a' ? 'b' : 'a']; return '<tr><td><b>' + P.esc(LP[ch.lp][0]) + '</b><br>' + P.esc(ch.t) + '</td><td><b>' + P.esc(LP[o.lp][0]) + '</b><br>' + P.esc(o.t) + '</td><td>' + P.esc(x.it.note) + '</td></tr>'; }).join('') + '</table>' : '<p class="muted">None answered.</p>');
+      h += '<h3>Principles you chose most often</h3><table>' + Object.keys(lean).sort(function (a, b) { return lean[b] - lean[a]; }).map(function (k) { return '<tr><td>' + P.esc(LP[k][0]) + '</td><td>' + lean[k] + '</td></tr>'; }).join('') + '</table>';
+      text += 'Choices against a principle:\n' + (against.map(function (x) { return '- ' + x.it[x.c].t + ' (' + LP[x.it[x.c].lp][0] + ')'; }).join('\n') || '- none') + '\nLeans:\n' + tension.map(function (x) { return '- chose ' + LP[x.it[x.c].lp][0] + ' over ' + LP[x.it[x.c === 'a' ? 'b' : 'a'].lp][0]; }).join('\n');
+    } else {
+      var byKey = {};
+      answers.forEach(function (x) { (byKey[x.it.k] = byKey[x.it.k] || {})[x.it.rev ? 'rev' : 'pos'] = x; });
+      var rows = [], conflicts = 0;
+      Object.keys(byKey).forEach(function (k) {
+        var p = byKey[k].pos, r = byKey[k].rev; if (!p || !r) return;
+        var pv = +p.c, rv = +r.c, gap = Math.abs(pv - (6 - rv)), status;
+        // A consistent person who rates the positive statement high rates the reverse statement low.
+        if (gap >= 2) { status = '<span style="color:var(--bad);font-weight:700">Inconsistent</span>'; conflicts++; }
+        else if (pv <= 2 && rv >= 4) status = '<span style="color:var(--warn);font-weight:700">Consistent, against the principle</span>';
+        else status = '<span style="color:var(--good);font-weight:700">Consistent</span>';
+        rows.push('<tr><td>' + P.esc(LP[p.it.lp][0]) + '</td><td>' + P.esc(p.it.t) + '<br><b>' + pv + '</b></td><td>' + P.esc(r.it.t) + '<br><b>' + rv + '</b></td><td>' + status + '</td></tr>');
+        text += '- ' + LP[p.it.lp][0] + ': positive ' + pv + ', reverse ' + rv + (gap >= 2 ? ' (inconsistent)' : '') + '\n';
+      });
+      var vals = answers.map(function (x) { return +x.c; });
+      var same = vals.length > 1 && vals.every(function (v) { return v === vals[0]; });
+      h += '<h3>Consistency check</h3><p>Each behavior appeared twice: once as a statement that fits a principle, and once as a statement that works against it. A person who answers honestly rates the two in opposite directions.</p>';
+      h += '<p><b>' + conflicts + ' of ' + rows.length + ' pairs are inconsistent.</b></p>';
+      if (same) h += '<div class="feedback bad">You gave the same rating to every statement. The reverse statements make that pattern contradictory. Read each statement before you rate it.</div>';
+      h += '<table><tr><th>Principle</th><th>Fits the principle</th><th>Works against it</th><th>Result</th></tr>' + rows.join('') + '</table>';
+      h += '<div class="feedback note">Inconsistent pairs are the main thing to fix. They usually come from rating fast without reading, or from choosing the answer that sounds good. Read the two statements again and decide which one is true for you.</div>';
+    }
+    $('report').innerHTML = h;
+    lastReport = text + '\nPlease tell me what this pattern suggests and which Leadership Principle stories I should prepare.';
+    P.update(function (s) { s.ws = s.ws || {}; s.ws[mode] = { at: P.today(), n: answers.length, avg: avg }; });
+  }
+
+  function renderLast() {
+    var ws = P.load().ws || {}, h = '<h2 style="margin-top:0">Your last runs</h2>';
+    if (!ws.pairs && !ws.rate) h += '<p class="muted">No runs yet.</p>';
+    if (ws.pairs) h += '<p>Part 1: ' + P.esc(ws.pairs.at) + ', ' + ws.pairs.n + ' items, ' + ws.pairs.avg + ' seconds per item.</p>';
+    if (ws.rate) h += '<p>Part 2: ' + P.esc(ws.rate.at) + ', ' + ws.rate.n + ' items, ' + ws.rate.avg + ' seconds per item.</p>';
+    $('last').innerHTML = h;
+  }
+
+  $('goPairs').addEventListener('click', function () { start('pairs'); });
+  $('goRate').addEventListener('click', function () { start('rate'); });
+  $('quit').addEventListener('click', report);
+  $('back').addEventListener('click', function () { $('done').classList.add('hidden'); $('start').classList.remove('hidden'); renderLast(); });
+  $('copy').addEventListener('click', function () { if (lastReport) P.copyText(lastReport, this); });
+  renderLast();
+}, { need: ['workstyles'] });
+</script>
+</body>
+</html>

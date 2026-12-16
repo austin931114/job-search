@@ -3,108 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Terms - program manager practice</title>
-<link rel="stylesheet" href="style.css">
+<title>Moved</title>
+<meta name="robots" content="noindex">
 </head>
 <body>
-<main>
-  <h1>Terms</h1>
-  <p class="lead">Every term the study guide and the quiz use. Each says what it is, gives an example, names what it is often confused with, and says what an interviewer tends to probe.</p>
-  <div class="card gl-tools">
-    <label class="gl-search"><span class="sr-only">Find a term</span>
-      <input type="search" id="find" placeholder="Find a term, for example critical path" autocomplete="off" spellcheck="false">
-    </label>
-    <label class="check gl-brief"><input type="checkbox" id="brief"> <span><b>Quick review.</b> Show only what each term is and what to say in an interview.</span></label>
-    <p class="muted small" id="count" aria-live="polite"></p>
-  </div>
-  <nav class="toc-top gl-jump" aria-label="Topics" id="jump"></nav>
-  <div id="list"></div>
-  <footer class="note">Unofficial study notes. Not affiliated with any employer named here. Nothing on this page leaves your computer.</footer>
-</main>
-<script src="data/files.js"></script>
-<script src="core.js"></script>
+<p>This page moved into the one practice site: <a id="go" href="../site/terms.html?role=pm">open it there</a>.</p>
+<script src="../site/data/migrate.js"></script>
 <script>
-// The terms page. The logic follows aws-support-prep/glossary.html.
-window.Prep.ready(function (T) {
-  var P = window.Prep, LIST = window.GLOSSARY || [];
-  P.nav('terms.html');
-  var GROUPS = (T.topics || []).map(function (t) { return [t.id, t.name, t.tier]; });
-  var BY = {};
-  LIST.forEach(function (g) { BY[g.id] = g; });
-  function line(label, text, cls) {
-    return text ? '<p class="' + (cls || 'gl-detail') + '"><span class="gp-k">' + label + '</span> ' + P.fmt(text) + '</p>' : '';
-  }
-  function entry(g) {
-    var rel = (g.see || []).filter(function (r) { return BY[r]; });
-    return '<article class="gl" id="g-' + P.esc(g.id) + '">' +
-      '<h3>' + P.esc(g.term) + (g.full ? ' <span class="gl-full">' + P.esc(g.full) + '</span>' : '') + '</h3>' +
-      '<p class="gp-short">' + P.fmt(g.short) + '</p>' +
-      (g.more ? '<p class="gl-detail">' + P.fmt(g.more) + '</p>' : '') +
-      line('Example', g.ex) + line('Not the same as', g.vs) + line('For the interview', g.test, 'gp-test') +
-      (rel.length ? '<p class="gl-detail gl-rel"><span class="gp-k">Related</span> ' + rel.map(function (r) {
-        return '<a class="term-chip" href="#g-' + P.esc(r) + '">' + P.esc(BY[r].term) + '</a>';
-      }).join('') + '</p>' : '') + '</article>';
-  }
-  var html = '', jump = '';
-  GROUPS.forEach(function (grp) {
-    var items = LIST.filter(function (g) { return g.topic === grp[0]; });
-    if (!items.length) return;
-    items.sort(function (a, b) { return a.term.toLowerCase() < b.term.toLowerCase() ? -1 : 1; });
-    var gid = 'topic-' + grp[0];
-    html += '<section class="gl-group" id="' + gid + '" data-topic="' + grp[0] + '">' +
-      '<div class="gl-head"><p class="tier-line">' + P.tierTag(grp[2]) + ' <span>' + items.length + ' terms</span> <span>·</span> <a href="guide.html#' + grp[0] + '">Study guide ' + P.TOPICS[grp[0]].n + '</a></p>' +
-      '<h2>' + P.esc(grp[1]) + '</h2></div>' +
-      '<div class="card gl-card">' + items.map(entry).join('') + '</div></section>';
-    jump += '<a href="#' + gid + '">' + P.esc(grp[1]) + '</a>';
-  });
-  document.getElementById('list').innerHTML = html || '<div class="card">No terms loaded.</div>';
-  document.getElementById('jump').innerHTML = jump;
-
-  var find = document.getElementById('find'), count = document.getElementById('count');
-  function filter() {
-    var q = find.value.trim().toLowerCase(), shown = 0, total = 0;
-    LIST.forEach(function (g) {
-      var el = document.getElementById('g-' + g.id);
-      if (!el) return;
-      var hay = [g.term, g.full || '', (g.match || []).join(' '), g.short].join(' ').toLowerCase();
-      var on = !q || hay.indexOf(q) >= 0, inView = !el.closest('.gl-group.hidden');
-      el.hidden = !on;
-      if (inView) { total++; if (on) shown++; }
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.gl-group'), function (s) { s.hidden = !s.querySelector('.gl:not([hidden])'); });
-    count.textContent = q ? shown + ' of ' + total + ' terms match' : total + ' terms';
-  }
-  find.addEventListener('input', filter);
-  filter();
-
-  // terms.html?topic=planning&brief=1 shows one topic in quick review.
-  var only = P.params.get('topic');
-  if (only && document.getElementById('topic-' + only)) {
-    Array.prototype.forEach.call(document.querySelectorAll('.gl-group'), function (s) { if (s.getAttribute('data-topic') !== only) s.classList.add('hidden'); });
-    document.getElementById('jump').innerHTML = '<a href="terms.html">Show all topics</a>';
-    filter();
-  }
-  if (P.params.get('brief') === '1') P.update(function (s) { s.glBrief = true; });
-  var brief = document.getElementById('brief');
-  brief.checked = !!(P.load().glBrief);
-  document.body.classList.toggle('gl-brief-on', brief.checked);
-  brief.addEventListener('change', function () {
-    document.body.classList.toggle('gl-brief-on', brief.checked);
-    P.update(function (s) { s.glBrief = brief.checked; });
-  });
-  function showTarget() {
-    var el = location.hash && document.getElementById(location.hash.slice(1));
-    if (!el) return;
-    if (el.hidden || el.closest('[hidden]') || el.closest('.hidden')) {
-      find.value = '';
-      Array.prototype.forEach.call(document.querySelectorAll('.gl-group.hidden'), function (s) { s.classList.remove('hidden'); });
-      filter();
-    }
-    el.scrollIntoView();
-  }
-  addEventListener('hashchange', showTarget);
-  showTarget();
-});
+// Old address of the pm-prep pages. Opens the same page of the shared site with the role set, and maps old
+// guide anchors and term ids to the shared ids. Progress saved by the old pages is copied in by the site itself.
+(function () {
+  var role = 'pm', page = 'terms.html', hash = location.hash;
+  var M = ((window.MIGRATE || {}).tracks || []).filter(function (x) { return x.role === role; })[0] || { prefix: '', terms: {} };
+  var q = new URLSearchParams(location.search);
+  if (q.get('topics') === 'all') q.delete('topics');
+  q.set('role', role);
+  if (page === 'guide.html' && hash.length > 1) hash = '#' + M.prefix + '-' + hash.slice(1);
+  if (page === 'terms.html' && hash.indexOf('#g-') === 0) hash = '#g-' + (M.terms[hash.slice(3)] || hash.slice(3));
+  var url = '../site/' + page + '?' + q.toString().replace(/%2C/g, ',') + hash;
+  document.getElementById('go').setAttribute('href', url);
+  location.replace(url);
+})();
 </script>
 </body>
 </html>

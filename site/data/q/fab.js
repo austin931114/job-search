@@ -1,0 +1,255 @@
+// Quiz questions, primary topic Semiconductor fab basics. Original practice questions written from the source in s.
+// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+  {
+    "id": "fab-01",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "An engineer explains how one patterned layer is built on a wafer. Which order of front-end steps is right?",
+    "o": [
+      "Etch, deposit a film, coat photoresist, expose in lithography",
+      "Deposit a thin film, coat photoresist, expose the pattern in lithography, etch away the unprotected material",
+      "Coat photoresist, etch, expose in lithography, deposit a film",
+      "Expose in lithography, deposit a film, implant ions, coat photoresist"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A film is deposited first. Photoresist is coated on top, light projected through a reticle prints the pattern into the resist, and etch then removes material the resist no longer protects. This cycle repeats for dozens of layers, with steps such as ion implantation added where needed.",
+    "w": [
+      "Etching before any pattern exists has nothing to define what to remove.",
+      "",
+      "Lithography must come before etch, because the exposed and developed resist is what tells etch where to cut.",
+      "Exposure needs photoresist already on the wafer. Coating resist last leaves nothing to pattern."
+    ],
+    "s": "https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps",
+    "from": [
+      "pm-prep:fab-01"
+    ]
+  },
+  {
+    "id": "fab-02",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A new product adds more metal wiring layers. Lithography reports that images print sharply on high areas of the wafer but blur on low areas. Which process step addresses the root cause?",
+    "o": [
+      "Ion implantation, to change the conductivity of the low areas",
+      "Chemical mechanical planarization (CMP), to polish the surface flat before the next lithography step",
+      "A longer etch, to deepen the low areas further",
+      "More metrology sampling, to measure the blur on every wafer"
+    ],
+    "a": [
+      1
+    ],
+    "e": "High resolution lithography has a small depth of focus, so the surface must be nearly flat for the image to print on high and low areas at once. CMP polishes the deposited film back until step heights are gone, giving a flat surface for the next level. It made many wiring levels possible.",
+    "w": [
+      "Implant changes electrical properties of silicon. It does not change surface height.",
+      "",
+      "Deeper low areas make the height difference larger, which makes the focus problem worse.",
+      "Metrology measures the problem. It does not remove the step height that causes it."
+    ],
+    "s": "https://www.cnfusers.cornell.edu/sites/default/files/Equipment-Resources/CMP%20Primer.pdf",
+    "from": [
+      "pm-prep:fab-02"
+    ]
+  },
+  {
+    "id": "fab-03",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A new etch recipe for your product is qualified on only one tool in a group of four identical etchers. That tool will start a 36-hour preventive maintenance tomorrow. What is the main risk for your product?",
+    "o": [
+      "None, because three identical tools remain available",
+      "Higher scrap, because the other three tools will run the recipe without qualification",
+      "It is single-path: with its only qualified tool down, your lots wait with no path",
+      "Lower yield on other products, because they lose a tool"
+    ],
+    "a": [
+      2
+    ],
+    "e": "A single-path operation is a recipe that can run on only one specific tool, often because of qualification. Identical hardware does not help if the other tools are not qualified for the recipe. A long PM on the only qualified tool leaves the operation with no path.",
+    "w": [
+      "The other three tools are not qualified for this recipe, so they cannot run it.",
+      "Running an unqualified recipe is not allowed. The real effect is waiting, not scrap.",
+      "",
+      "Other products may queue more, but the direct risk named here is your own lots having no qualified tool."
+    ],
+    "s": "https://www.inficon.com/en/news/the-impact-of-tool-qualification-on-cycle-time",
+    "from": [
+      "pm-prep:fab-03"
+    ]
+  },
+  {
+    "id": "fab-04",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "At one lithography operation, the theoretical cycle time per lot (load, process and unload, no waiting) is 2 hours. Lots actually spend 20 hours at that operation from arrival to completion. What is the x-factor, and what does it mean?",
+    "o": [
+      "0.1, which means the tool is 10 times faster than planned",
+      "18, which is the number of hours of waiting",
+      "10, which means lots spend 10 times the theoretical time, mostly waiting in queue",
+      "22, which is the total of waiting and processing"
+    ],
+    "a": [
+      2
+    ],
+    "e": "X-factor is actual cycle time divided by theoretical cycle time: 20 / 2 = 10. An x-factor of 10 means 18 of every 20 hours are spent waiting. High utilization, variability and few qualified tools all push it up.",
+    "w": [
+      "This divides theoretical by actual, which is the inverse of the definition.",
+      "18 hours is the queue time, not the x-factor. X-factor is a ratio.",
+      "",
+      "Adding the hours does not give a ratio. Actual time is 20 hours, theoretical is 2."
+    ],
+    "s": "https://www.inficon.com/en/news/the-three-fundamental-drivers-of-fab-cycle-time",
+    "from": [
+      "pm-prep:fab-04"
+    ]
+  },
+  {
+    "id": "fab-05",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A single-path operation runs at 90% utilization and has a theoretical time of 2 hours per lot. A queueing model gives these x-factors at 90% utilization. If you qualify a second tool and load stays at 90% per tool, about how long will a lot spend at this operation?",
+    "x": "Qualified tools   X-factor at 90% utilization\n1                 10.00\n2                  5.29\n3                  3.75",
+    "o": [
+      "About 10.6 hours, down from 20 hours",
+      "About 7.5 hours, down from 20 hours",
+      "About 5.3 hours, down from 10 hours",
+      "Still 20 hours, because utilization did not change"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Cycle time = x-factor x theoretical time. One tool: 10.00 x 2 = 20 hours. Two tools: 5.29 x 2 = 10.58 hours, a cut of 47%. This is why getting key operations to at least dual-path is a common fab goal.",
+    "w": [
+      "",
+      "7.5 hours is the three-tool case, 3.75 x 2.",
+      "This forgets to multiply the x-factor by the 2-hour theoretical time.",
+      "More qualified tools lower queue time even at the same utilization per tool. That is the point of the table."
+    ],
+    "s": "https://www.inficon.com/en/news/the-impact-of-tool-qualification-on-cycle-time",
+    "from": [
+      "pm-prep:fab-05"
+    ]
+  },
+  {
+    "id": "fab-06",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "One week (168 hours) of SEMI E10 state data for a deposition tool is below. Using total uptime = (productive + standby + engineering) / total time, what is the tool's uptime?",
+    "x": "State                 Hours\nProductive            110\nStandby                20\nEngineering             8\nScheduled downtime     18\nUnscheduled downtime   12\nTotal                 168",
+    "o": [
+      "65.5%",
+      "77.4%",
+      "89.3%",
+      "82.1%"
+    ],
+    "a": [
+      3
+    ],
+    "e": "(110 + 20 + 8) / 168 = 138 / 168 = 82.1%. Engineering time counts as up time in this measure because the tool could do its job. A manufacturing view that leaves engineering out gives (110 + 20) / 168 = 77.4%, so always state which formula a KPI uses.",
+    "w": [
+      "65.5% is productive time alone, 110 / 168. That is closer to utilization than to uptime.",
+      "77.4% leaves engineering out of the numerator, which is the manufacturing measure, not total uptime.",
+      "89.3% is (168 - 18) / 168, which counts only scheduled downtime as down. Unscheduled downtime is also down time.",
+      ""
+    ],
+    "s": "https://www.inficon.com/en/news/what-do-we-mean-when-we-refer-to-tool-availability",
+    "from": [
+      "pm-prep:fab-06"
+    ]
+  },
+  {
+    "id": "fab-07",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A wafer has 500 die. At electrical test, 430 die pass the functional test. Of those, 410 also meet the speed specification. Which figure is the parametric die yield?",
+    "o": [
+      "86%",
+      "95.3%",
+      "82%",
+      "410 die"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Functional die yield is the share of chips that pass a yes or no functional test: 430 / 500 = 86%. Parametric yield is the share of chips that meet performance specifications such as speed: 410 / 500 = 82%.",
+    "w": [
+      "86% is functional die yield, 430 / 500. It ignores the speed specification.",
+      "95.3% is 410 / 430, a share of the functional die, not of all die on the wafer.",
+      "",
+      "Yield is a percentage of all die, not a count."
+    ],
+    "s": "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/4aff1e21de13870355ef44dbe71f45c6_lecture10.pdf",
+    "from": [
+      "pm-prep:fab-07"
+    ]
+  },
+  {
+    "id": "fab-08",
+    "t": "fab",
+    "topics": [
+      "fab"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "You are the program manager for a new memory product. You need one weekly KPI that shows whether the tool set is ready to run the new recipes at volume without cycle time blowing up. Which is the best choice?",
+    "o": [
+      "Count of tools installed in the fab",
+      "Average utilization across all tools in the fab",
+      "Number of process engineers assigned to the product",
+      "Share of the product's operations that have at least two qualified tools, with a list of the single-path ones"
+    ],
+    "a": [
+      3
+    ],
+    "e": "A new recipe is often qualified on one tool first, which creates single-path operations, and single-path operations can roughly double cycle time on a loaded tool. Tracking the share of operations at dual-path or better, and listing the single-path ones, points the team at the qualifications that matter.",
+    "w": [
+      "Installed tools say nothing about whether they are qualified to run the new recipes.",
+      "A fab-wide average hides the specific loaded, single-path operations that drive cycle time for this product.",
+      "Headcount is an input, not a measure of whether tools are ready.",
+      ""
+    ],
+    "s": "https://www.inficon.com/en/news/the-impact-of-tool-qualification-on-cycle-time",
+    "from": [
+      "pm-prep:fab-08"
+    ]
+  }
+]);

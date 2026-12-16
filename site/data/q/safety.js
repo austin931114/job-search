@@ -1,0 +1,377 @@
+// Quiz questions, primary topic Safety and procedure. Original practice questions written from the source in s.
+// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+  {
+    "id": "sf-01",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "q": "A coworker says: \"I touched the board and felt no shock, so there was no ESD damage.\" Why is this wrong?",
+    "o": [
+      "ESD only damages power supplies",
+      "Many parts are damaged by less than 100 V, far below the level a person can feel",
+      "ESD cannot happen in a data center",
+      "Only a shock you can see causes damage"
+    ],
+    "a": [
+      1
+    ],
+    "e": "ESDA says many devices are damaged below 100 V, and many disk drive parts below 10 V. People usually feel a discharge only at a few thousand volts (secondary sources give about 3,000 V). So a discharge you never felt can still kill or weaken a part.",
+    "w": [
+      "Boards, DIMMs, CPUs and drives are all sensitive.",
+      "",
+      "Charge builds up in any room where people walk and handle plastic.",
+      "A visible spark needs far more voltage than it takes to damage a chip."
+    ],
+    "s": "https://www.esda.org/assets/Documents/FundamentalsPart1.pdf",
+    "from": [
+      "technician-prep:sf-01"
+    ]
+  },
+  {
+    "id": "sf-02",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "q": "What is a latent ESD defect?",
+    "o": [
+      "A part that is dead on arrival",
+      "A part that was weakened by a discharge, still works, but may fail early",
+      "A part with a missing label",
+      "A failure caused by heat"
+    ],
+    "a": [
+      1
+    ],
+    "e": "ESDA classes damage as catastrophic (the part stops working, usually caught at test) or latent (the part is degraded but still works, and its life may be shorter). Latent damage is hard to detect, which is why you handle parts correctly even when the server seems fine afterward.",
+    "w": [
+      "A dead part is catastrophic damage, not latent.",
+      "",
+      "Labels have nothing to do with ESD damage.",
+      "Heat damage is a different failure mode."
+    ],
+    "s": "https://www.esda.org/assets/Documents/FundamentalsPart1.pdf",
+    "from": [
+      "technician-prep:sf-02"
+    ]
+  },
+  {
+    "id": "sf-03",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "q": "Why does a wrist strap ground cord have a resistor, most often 1 megohm, in it?",
+    "o": [
+      "To make the strap more comfortable",
+      "To limit current through your body if you touch a live circuit",
+      "To make static build up faster",
+      "To measure your heart rate"
+    ],
+    "a": [
+      1
+    ],
+    "e": "ESDA says most cords have a current-limiting resistor, most commonly 1 megohm. It still drains static, but it limits current if you touch something live. ESDA also says not to use wrist straps near circuits of 250 V or more.",
+    "w": [
+      "Comfort is not the reason.",
+      "",
+      "The cord drains static. It does not build it up.",
+      "A wrist strap does not measure anything."
+    ],
+    "s": "https://esda.org/assets/Documents/Fundamentals-of-ESD-Part-3-Basic-ESD-Control-Procedures-and-Materials.pdf",
+    "from": [
+      "technician-prep:sf-03"
+    ]
+  },
+  {
+    "id": "sf-04",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "q": "How often should a wrist strap that you wear every day be tested, if there is no continuous monitor?",
+    "o": [
+      "Once a year",
+      "Daily",
+      "Only when it looks damaged",
+      "Never"
+    ],
+    "a": [
+      1
+    ],
+    "e": "ESDA says wrist straps used daily should be tested daily, at a test station, unless a continuous monitor is used. A broken cord looks the same as a good one, so the test is the only way to know.",
+    "w": [
+      "A year leaves months of unprotected work if the cord breaks.",
+      "",
+      "A broken conductor inside the cord is invisible.",
+      "Untested straps give false confidence."
+    ],
+    "s": "https://esda.org/assets/Documents/Fundamentals-of-ESD-Part-3-Basic-ESD-Control-Procedures-and-Materials.pdf",
+    "from": [
+      "technician-prep:sf-04"
+    ]
+  },
+  {
+    "id": "sf-05",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "q": "A customer asks you to open the rack PDU and replace a breaker because the electrician is busy. You are a server technician. What do you do?",
+    "o": [
+      "Do it carefully with insulated gloves",
+      "Decline, explain it needs a qualified electrical worker, and escalate to your lead",
+      "Do it with the PDU still powered so servers stay up",
+      "Ask a coworker to hold the panel while you do it"
+    ],
+    "a": [
+      1
+    ],
+    "e": "OSHA 1910.333 says only qualified persons may work on parts that are not deenergized, and live parts must be deenergized and locked out before work. Server technicians swap cord-connected parts under vendor procedures. PDU internals, breakers, UPS and switchgear are for qualified electrical staff.",
+    "w": [
+      "Gloves do not make you a qualified person or make the work allowed.",
+      "",
+      "Working live is the most dangerous choice and needs a qualified person.",
+      "A second unqualified person does not reduce the hazard."
+    ],
+    "s": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+    "from": [
+      "technician-prep:sf-05"
+    ]
+  },
+  {
+    "id": "sf-06",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "q": "Before working near exposed energized parts, what does OSHA 1910.333 say about rings and watches?",
+    "o": [
+      "Nothing",
+      "Conductive jewelry and clothing may not be worn if they might contact exposed energized parts",
+      "Only gold jewelry is allowed",
+      "Watches are fine if they are waterproof"
+    ],
+    "a": [
+      1
+    ],
+    "e": "1910.333(c)(8) bans conductive articles of jewelry and clothing, such as rings, watch bands, key chains and necklaces, where they might contact exposed energized parts. A ring can also catch on a rail. Many sites ask you to remove jewelry before rack work.",
+    "w": [
+      "The standard has a specific rule for this.",
+      "",
+      "Gold conducts electricity.",
+      "Water resistance has nothing to do with electrical conduction."
+    ],
+    "s": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+    "from": [
+      "technician-prep:sf-06"
+    ]
+  },
+  {
+    "id": "sf-07",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "q": "Does OSHA set a maximum weight that one worker may lift?",
+    "o": [
+      "Yes, 50 lb",
+      "Yes, 35 lb",
+      "No; OSHA has no lifting limit standard, and the NIOSH equation (load constant 51 lb) is voluntary guidance",
+      "Yes, 100 lb with a back belt"
+    ],
+    "a": [
+      2
+    ],
+    "e": "An OSHA interpretation letter from 2013 says OSHA has no standard limiting how much a person may lift. The letter notes the NIOSH lifting equation gives a maximum load of 51 lb, which is then reduced for distance, height, twisting and frequency. Employers set their own limits: postings in this area use 25 lb to 50 lb for one person.",
+    "w": [
+      "50 lb appears in some job postings, but it is not an OSHA rule.",
+      "This is not an OSHA rule.",
+      "",
+      "There is no such rule, and belts do not raise a limit."
+    ],
+    "s": "https://www.osha.gov/laws-regs/standardinterpretations/2013-06-04-0",
+    "from": [
+      "technician-prep:sf-07"
+    ]
+  },
+  {
+    "id": "sf-08",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "q": "According to the HPE ProLiant service guide, how many people are required to install a server into a rack?",
+    "o": [
+      "One, if it is a 1U server",
+      "At least two for all rack server installations",
+      "Three for all servers",
+      "None; use the rails alone"
+    ],
+    "a": [
+      1
+    ],
+    "e": "HPE says a minimum of two people are required for all rack server installations, and a third may be needed if the server goes above chest height. The server is unstable until it is fastened to the rails.",
+    "w": [
+      "HPE says two for all rack server installs, whatever the height.",
+      "",
+      "Three may be needed above chest height, but two is the minimum.",
+      "Someone must lift and guide the server onto the rails."
+    ],
+    "s": "https://support.hpe.com/hpesc/public/api/document/c04504814",
+    "from": [
+      "technician-prep:sf-08"
+    ]
+  },
+  {
+    "id": "sf-09",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "q": "Data halls are loud. Under OSHA 1910.95, at what 8-hour average noise level must an employer run a hearing conservation program?",
+    "o": [
+      "70 dBA",
+      "85 dBA",
+      "90 dBA",
+      "110 dBA"
+    ],
+    "a": [
+      1
+    ],
+    "e": "85 dBA as an 8-hour time-weighted average is the action level for a hearing conservation program, including free hearing protection. 90 dBA for 8 hours is the permissible exposure limit. Wear the hearing protection your site provides.",
+    "w": [
+      "70 dBA is below the action level.",
+      "",
+      "90 dBA is the permissible exposure limit, not the action level.",
+      "110 dBA is far above both levels."
+    ],
+    "s": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.95",
+    "from": [
+      "technician-prep:sf-09"
+    ]
+  },
+  {
+    "id": "sf-10",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "q": "Under NIST SP 800-88 Rev. 2, degaussing a hard drive is which kind of sanitization?",
+    "o": [
+      "Clear",
+      "Purge",
+      "Destroy",
+      "It is not sanitization"
+    ],
+    "a": [
+      1
+    ],
+    "e": "NIST defines clear (logical overwrite, protects against simple recovery), purge (recovery infeasible even with lab techniques) and destroy (purge plus the media can no longer store data). NIST's FAQ says degaussing is a physical purge technique, not destroy. Failed drives stay in custody until they are sanitized or destroyed under your site process.",
+    "w": [
+      "Clear uses normal read and write commands.",
+      "",
+      "Destroy also makes the media unusable. Degaussing is listed as purge.",
+      "It is a recognized purge method."
+    ],
+    "s": "https://csrc.nist.gov/files/pubs/sp/800/88/r2/final/docs/sp800-88r2-faq.pdf",
+    "from": [
+      "technician-prep:sf-10"
+    ]
+  },
+  {
+    "id": "sf-11",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "q": "You climb a stepladder to reach overhead cable tray. What does OSHA 1910.23 require?",
+    "o": [
+      "Carry tools in both hands",
+      "Face the ladder and keep at least one hand on it while climbing; do not stand on the top cap",
+      "Stand on the top cap for extra height",
+      "Lean the ladder on a rack"
+    ],
+    "a": [
+      1
+    ],
+    "e": "1910.23 says to face the ladder, use at least one hand to grasp it when going up or down, not carry objects that make you lose balance, and not use the top step or cap of a stepladder. Inspect the ladder before use.",
+    "w": [
+      "You need a hand free for the ladder.",
+      "",
+      "The top step and cap are not for standing.",
+      "A rack is not a ladder support and may move."
+    ],
+    "s": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.23",
+    "from": [
+      "technician-prep:sf-11"
+    ]
+  },
+  {
+    "id": "sf-12",
+    "t": "safety",
+    "topics": [
+      "safety"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "q": "Uptime Institute's 2026 outage report looked at outages where human error played a part. Which cause did the most respondents name?",
+    "o": [
+      "Staff failing to follow procedures",
+      "Cosmic rays",
+      "Software licensing",
+      "Too many technicians on shift"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In the 2026 report, 59% of respondents named staff failing to follow procedures, and 36% named incorrect procedures. Uptime treats human error as a factor in about nine out of ten outages. This is why interviewers test whether you follow the written procedure and stop when it does not match.",
+    "w": [
+      "",
+      "This is not in the report.",
+      "This is not in the report.",
+      "Insufficient staff (25%) was named, which is the opposite of this."
+    ],
+    "s": "https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2026.AnnualOutageAnalysis.pdf",
+    "from": [
+      "technician-prep:sf-12"
+    ]
+  }
+]);

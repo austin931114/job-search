@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<style>
+  .topic-group > h3 { margin: 0.9rem 0 0.1rem; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+  .topic-group:first-child > h3 { margin-top: 0; }
+  #presets button { margin: 0 0.3rem 0.3rem 0; }
+  #qHead .from-role { margin-left: 0.35rem; }
+  .again { margin: 0 0 0.4rem; font-weight: 600; color: var(--warn); }
+  #history td .from-role { margin-top: 0.2rem; }
+</style>
+</head>
+<body>
+<main>
+  <div id="setup">
+    <h1 id="title">Quiz</h1>
+    <p class="lead" id="lead"></p>
+    <div id="scopeBox"></div>
+
+    <div class="card">
+      <h3>1. Choose topics</h3>
+      <div id="topics"></div>
+      <div class="row small" id="presets" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h3>2. Choose a mode</h3>
+      <label class="check"><input type="radio" name="mode" value="practice" checked> <span><b>Practice.</b> After each question you see the answer, the reason, why each other option is wrong, a diagram when one fits, and links to the study guide and the source.</span></label>
+      <label class="check"><input type="radio" name="mode" value="test"> <span><b>Test.</b> No feedback until the end. You can go back and change answers. Use this to practice without help. For a timed screen, allow about 1 minute per question.</span></label>
+      <label class="check"><input type="radio" name="mode" value="missed"> <span><b>Missed questions.</b> Only questions you answered wrong, or right while marked "I'm guessing", the last time (<span id="missedCount">0</span> in the selected topics).</span></label>
+      <label class="check"><input type="radio" name="mode" value="due"> <span><b>Second pass.</b> Questions you last answered 1 or more days ago (<span id="dueCount">0</span> due in the selected topics). A second self-test 1 to 2 days after the first is the spacing the research supports for <span class="tw-word">a test</span> about a week away. With <span class="tw-word">a test</span> tomorrow, use Missed questions instead.</span></label>
+      <div class="row" style="margin-top:10px">
+        <label>Questions: <select id="count">
+          <option>10</option><option selected>24</option><option>40</option><option value="all">All in topics</option>
+        </select></label>
+        <label class="check" style="padding:0"><input type="checkbox" id="unseenFirst" checked> <span>Unseen questions first</span></label>
+      </div>
+      <label class="check" style="margin-top:8px"><input type="checkbox" id="recallFirst" checked> <span><b>Recall first.</b> Hide the options until you have tried to answer from memory. An interviewer gives you no options, and studies disagree on whether recall or multiple-choice practice helps more, so this format gets the benefit of both. It does not apply in test mode.</span></label>
+    </div>
+
+    <div class="row">
+      <button class="primary" id="start">Start</button>
+      <span class="muted small" id="poolInfo"></span>
+    </div>
+
+    <h2>Your history</h2>
+    <div id="history" class="card"></div>
+  </div>
+
+  <div id="quiz" class="hidden">
+    <div class="spread">
+      <div id="qHead"><span class="tag" id="qTopic"></span><span class="muted small" id="qProgress"></span><span id="qFrom"></span></div>
+      <button id="quit" class="small">End now</button>
+    </div>
+    <div class="bar" style="margin:10px 0"><span id="qBar" style="width:0"></span></div>
+    <div class="card">
+      <p class="small again hidden" id="qAgain"></p>
+      <div class="q-text" id="qText"></div>
+      <div id="qEx"></div>
+      <div class="muted small" id="qHint"></div>
+      <div id="qOpts"></div>
+      <div id="qFeedback"></div>
+      <p class="small muted kbd-hint">Keys: <span class="kbd">A</span> to <span class="kbd">D</span> or <span class="kbd">1</span> to <span class="kbd">4</span> to choose, <span class="kbd">Enter</span> to show the options, check, and go on.</p>
+      <div class="spread" style="margin-top:12px">
+        <button id="prev">Back</button>
+        <div class="row">
+          <label class="check guess" id="guessWrap"><input type="checkbox" id="guess"> <span>I'm guessing</span></label>
+          <button id="check" class="primary">Check answer</button>
+          <button id="next" class="primary">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="results" class="hidden">
+    <h1>Results</h1>
+    <div class="card">
+      <div class="score-big" id="rScore"></div>
+      <div class="muted" id="rLine"></div>
+      <div id="rTopics"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="primary" id="again">New quiz</button>
+        <button id="retryMissed">Retry the ones I missed or guessed</button>
+        <button id="copyRes">Copy results for Claude</button>
+      </div>
+      <p class="small muted">"Copy results for Claude" puts your score and missed questions on the clipboard. Paste it into a Claude session to get a study plan for your weak topics. This is for practice only: take every real assessment and interview yourself.</p>
+    </div>
+    <h2>Review</h2>
+    <div class="row small"><label class="check" style="padding:0"><input type="checkbox" id="onlyWrong" checked> <span>Show only wrong answers and guesses</span></label></div>
+    <div id="rReview"></div>
+  </div>
+
+  <footer class="note">Unofficial practice. Not affiliated with any employer named here. Progress is stored only in this browser. Nothing is sent anywhere.</footer>
+</main>
+
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script>
+// The quiz. Ported from aws-support-prep/technical.html (the fullest of the 7 quiz pages): four modes, recall first,
+// an "I'm guessing" box, a reason for every wrong answer, term cards that hold back the term a question asks
+// about, diagrams and videos in the feedback, and exhibits from the analyst, data-ai and pm quizzes.
+Prep.ready(function (R) {
+  var P = window.Prep;
+  document.title = R ? (R.quizName || R.quizTitle || 'Quiz') : 'Quiz';
+  P.nav('quiz.html');
+
+  // Without gloss.js the quiz still runs, only without term cards.
+  var Gloss = window.Gloss || {
+    mark: function () { return {}; }, found: function () { return []; }, chips: function () { return document.createDocumentFragment(); },
+    hold: function () {}, brief: function () {}, newTab: function () {}, close: function () {}, terms: {}, list: []
+  };
+  Gloss.newTab(true); // the full term list opens in a new tab, so a quiz in progress is not lost
+
+  var $ = function (id) { return document.getElementById(id); };
+  var ALL = window.QUESTIONS || [];
+  var byId = {};
+  ALL.forEach(function (q) { byId[q.id] = q; });
+  var session = null;
+
+  // ---------- page text for the role ----------
+  $('title').textContent = R ? R.quizTitle || 'Quiz' : 'Quiz';
+  $('lead').textContent = R ? R.quizLead || '' : 'Multiple-choice practice from the question bank of every role. Every question is original and written from the source linked beside its answer. None is an employer\'s question.';
+  Array.prototype.forEach.call(document.querySelectorAll('.tw-word'), function (n) { n.textContent = P.testWord() === 'test' ? 'a test' : 'an interview'; });
+  // What the old quiz of each role said under the score.
+  var PASS = {
+    support: 'Amazon publishes no pass mark. Aim for 80% or more in each topic before you take the real test.',
+    pm: 'There is no pass mark for an interview. A topic under 80% is a topic to read in the study guide and retry.',
+    analyst: 'No employer for this role publishes a pass mark. The 80% line in each topic is a practice target, not a known cut-off.',
+    solutions: 'No employer for this role publishes a written test or a pass mark. Use the score to find weak topics, then redo what you missed.',
+    'data-ai': 'No employer for this role publishes a pass mark. 80% per topic is a study target, not a known cut-off.',
+    'dc-capacity': 'No employer in this family publishes a knowledge test or a pass mark. 80% or more in each topic you will be asked about is a working target, not a sourced one.',
+    'dc-tech': 'No employer publishes a pass mark for a technician interview. Aim for 80% or more in each topic. The target is a judgment, not a sourced figure.'
+  };
+
+  // ---------- topics ----------
+  function topicName(t) { return P.topicInfo(t).name; }
+  // The study guide section for a topic: the role's own, else one the shared guide or another role's profile names.
+  function guideId(t) {
+    var id = P.topicInfo(t).guide || P.guideFor(t);
+    if (id) return id;
+    for (var i = 0; i < P.ROLES.length; i++) {
+      var x = (P.ROLES[i].topics || []).filter(function (o) { return o.id === t && o.guide; })[0];
+      if (x) return x.guide;
+    }
+    return '';
+  }
+  function guideHref(t) {
+    var id = guideId(t), page = 'guide.html' + (id ? '#' + id : '');
+    if (P.role === 'all') return P.href(page);
+    var mine = P.topicInfo(t).tier !== 'skip';
+    return P.href(page, mine ? (P.scope() !== 'role' ? 'scope=' + P.scope() : '') : 'scope=' + (P.scope() === 'all' ? 'all' : 'related'));
+  }
+  // Questions in the current scope, the topics on offer, and the ones selected.
+  var POOL = [], MINE = [], OTHER = [];
+  function hasTopic(q, t) { return (q.topics || [q.t]).indexOf(t) >= 0; }
+  function computePool() {
+    POOL = P.forRole(ALL);
+    var used = {};
+    POOL.forEach(function (q) { (q.topics || [q.t]).forEach(function (t) { used[t] = true; }); });
+    if (R) {
+      MINE = P.roleTopics();
+      OTHER = P.scope() === 'role' ? [] : Object.keys(used).filter(function (t) { return MINE.indexOf(t) < 0; })
+        .sort(function (a, b) { return P.topicRank(a) - P.topicRank(b); });
+    } else {
+      MINE = P.roleTopics().filter(function (t) { return used[t]; });
+      OTHER = [];
+    }
+  }
+  function offered() { return MINE.concat(OTHER); }
+  function tierList(tiers) { return MINE.filter(function (t) { return tiers.indexOf(P.topicInfo(t).tier) >= 0; }); }
+  function defaultTopics() {
+    var more = R ? tierList(['more']) : [];
+    return more.length ? more : MINE.slice();
+  }
+  // The topic a question counts under: its primary topic when selected, else its highest-priority selected topic.
+  function homeTopic(q, ts) {
+    if (!ts || ts.indexOf(q.t) >= 0) return q.t;
+    var hit = (q.topics || []).filter(function (t) { return ts.indexOf(t) >= 0; });
+    hit.sort(function (a, b) { return P.topicRank(a) - P.topicRank(b); });
+    return hit[0] || q.t;
+  }
+
+  // ---------- setup ----------
+  var first = true;
+  function topicRow(t, stats, checked) {
+    var qs = POOL.filter(function (q) { return hasTopic(q, t); });
+    var seen = 0, right = 0, tries = 0;
+    qs.forEach(function (q) { var s = stats[q.id]; if (s) { seen++; right += s.r; tries += s.n; } });
+    var pct = tries ? Math.round(100 * right / tries) : null;
+    var info = P.topicInfo(t), tag = '';
+    if (R && info.tier !== 'skip') {
+      tag = R.id === 'analyst' && info.tier !== 'more' && info.who ? '<span class="tier tier-less">' + P.esc(info.who) + '</span>' : P.tierTag(info.tier);
+    }
+    var lab = P.el('label', { 'class': 'check' });
+    lab.innerHTML = '<input type="checkbox" value="' + P.esc(t) + '"' + (checked ? ' checked' : '') + '> <span><b>' + P.esc(info.name) + '</b> ' + tag +
+      ' <span class="muted small">' + qs.length + ' question' + (qs.length === 1 ? '' : 's') + ', ' + seen + ' seen' + (pct === null ? '' : ', ' + pct + '% right so far') + '</span>' +
+      ' <a class="small" href="' + P.esc(guideHref(t)) + '">Study guide' + (info.n ? ' ' + info.n : '') + '</a></span>';
+    return lab;
+  }
+  function renderSetup() {
+    var keep = first ? null : selectedTopics();
+    computePool();
+    var stats = P.load().qstats || {};
+    var want = keep || defaultTopics();
+    var box = $('topics'); box.innerHTML = '';
+    [[MINE, R ? 'Topics of this role' : 'All topics'], [OTHER, 'Topics of other roles']].forEach(function (g) {
+      if (!g[0].length) return;
+      var div = P.el('div', { 'class': 'topic-group' });
+      if (OTHER.length) div.appendChild(P.el('h3', null, g[1]));
+      g[0].forEach(function (t) { div.appendChild(topicRow(t, stats, want.indexOf(t) >= 0)); });
+      box.appendChild(div);
+    });
+    box.onchange = poolInfo;
+    renderPresets();
+    poolInfo();
+    renderHistory();
+    first = false;
+  }
+  function renderPresets() {
+    var box = $('presets'); box.innerHTML = '';
+    function add(label, list) {
+      var b = P.el('button', { type: 'button' }, P.esc(label));
+      b.onclick = function () { setTopics(list); };
+      box.appendChild(b);
+    }
+    if (R) {
+      var T = P.tiers(), more = tierList(['more']), less = tierList(['less']);
+      var who = [];
+      if (R.id === 'analyst') MINE.forEach(function (t) { var w = P.topicInfo(t).who; if (w && P.topicInfo(t).tier !== 'more' && who.indexOf(w) < 0) who.push(w); });
+      if (more.length) add(who.length ? T.more + ' only' : T.more, more);
+      if (who.length) {
+        who.forEach(function (w) { add(T.more + ' + ' + w, MINE.filter(function (t) { var i = P.topicInfo(t); return i.tier === 'more' || i.who === w; })); });
+      } else if (more.length && less.length) add(T.more + ' and ' + T.less.toLowerCase(), more.concat(less));
+      (R.quizPresets || []).forEach(function (p) { add(p[0], p[1]); });
+    }
+    add(OTHER.length ? 'All, every group' : 'All', offered());
+    add('None', []);
+  }
+  function selectedTopics() {
+    return Array.prototype.slice.call(document.querySelectorAll('#topics input:checked')).map(function (i) { return i.value; });
+  }
+  function setTopics(list) {
+    Array.prototype.forEach.call(document.querySelectorAll('#topics input'), function (i) { i.checked = list.indexOf(i.value) >= 0; });
+    poolInfo();
+  }
+  function inSelected(q, ts) { ts = ts || selectedTopics(); return (q.topics || [q.t]).some(function (t) { return ts.indexOf(t) >= 0; }); }
+  function topicPool() { var ts = selectedTopics(); return POOL.filter(function (q) { return inSelected(q, ts); }); }
+  function poolInfo() {
+    var ts = selectedTopics();
+    $('poolInfo').textContent = topicPool().length + ' questions in the selected topics';
+    $('missedCount').textContent = missedIds().filter(function (id) { return inSelected(byId[id], ts); }).length;
+    $('dueCount').textContent = dueIds().filter(function (id) { return inSelected(byId[id], ts); }).length;
+  }
+  function inScope() { var o = {}; POOL.forEach(function (q) { o[q.id] = true; }); return o; }
+  function missedIds() {
+    var stats = P.load().qstats || {}, ok = inScope();
+    return Object.keys(stats).filter(function (id) { return stats[id].last === 0 && ok[id]; });
+  }
+  var DUE_MS = 20 * 60 * 60 * 1000; // about one day, so a next-morning session counts
+  function dueIds() {
+    var stats = P.load().qstats || {}, now = Date.now(), ok = inScope();
+    return Object.keys(stats).filter(function (id) { return ok[id] && stats[id].t && now - stats[id].t >= DUE_MS; })
+      .sort(function (a, b) { return stats[a].t - stats[b].t; });
+  }
+  function renderHistory() {
+    var h = (P.load().quizHistory || []).slice().reverse();
+    if (!h.length) { $('history').innerHTML = '<span class="muted">No quizzes yet.</span>'; return; }
+    var html = '<div class="tw"><table><tr><th>When</th><th>Role</th><th>Mode</th><th>Score</th><th>By topic</th></tr>';
+    h.slice(0, 12).forEach(function (r) {
+      var parts = Object.keys(r.byTopic || {}).map(function (t) { return P.esc(topicName(t)) + ' ' + r.byTopic[t][0] + '/' + r.byTopic[t][1]; });
+      var rr = r.role ? P.roleById(r.role) : null;
+      html += '<tr><td>' + P.esc(r.when) + '</td><td class="small">' + P.esc(rr ? rr.short || rr.name : (r.role === 'all' ? 'All roles' : r.role || '')) + '</td><td>' + P.esc(r.mode) + '</td><td>' + r.right + '/' + r.total +
+        (r.total ? ' (' + Math.round(100 * r.right / r.total) + '%)' : '') + '</td><td class="small">' + parts.join('<br>') + '</td></tr>';
+    });
+    html += '</table></div><button id="clearHist" class="small">Clear quiz history and question stats</button>';
+    $('history').innerHTML = html;
+    $('clearHist').onclick = function () {
+      if (confirm('Delete the quiz history and per-question stats of every role stored in this browser? Scenario, plan, and behavioral progress stay.')) {
+        P.update(function (s) { delete s.quizHistory; delete s.qstats; });
+        renderSetup();
+      }
+    };
+  }
+
+  // ---------- quiz ----------
+  // start() runs the setup's choice. start(ids, 'retry') reruns missed questions; start(ids, 'list') runs the
+  // questions of an ids= link in the given order, in practice mode unless the link asks for test.
+  function start(forceIds, how) {
+    var mode = document.querySelector('input[name="mode"]:checked').value;
+    var ts = selectedTopics(), pool;
+    if (forceIds) {
+      pool = forceIds.map(function (id) { return byId[id]; }).filter(Boolean);
+      mode = how === 'list' && mode === 'test' ? 'test' : 'practice';
+      if (!pool.length) { alert('None of the questions in the link exist.'); return; }
+    }
+    else if (!ts.length) { alert('Choose at least one topic.'); return; }
+    else if (mode === 'missed') {
+      pool = missedIds().map(function (id) { return byId[id]; }).filter(function (q) { return inSelected(q, ts); });
+      if (!pool.length) { alert('No missed questions are stored for the selected topics.'); return; }
+    } else if (mode === 'due') {
+      pool = dueIds().map(function (id) { return byId[id]; }).filter(function (q) { return inSelected(q, ts); });
+      if (!pool.length) { alert('No questions in the selected topics are due yet. Questions become due about one day after you answer them.'); return; }
+    } else {
+      pool = topicPool();
+      if (!pool.length) { alert('The selected topics have no questions in this scope.'); return; }
+    }
+    if (how !== 'list') pool = P.shuffle(pool);
+    if (!forceIds && mode !== 'missed' && mode !== 'due' && $('unseenFirst').checked) {
+      var stats = P.load().qstats || {};
+      pool.sort(function (a, b) { return ((stats[a.id] || {}).n || 0) - ((stats[b.id] || {}).n || 0); });
+    }
+    var c = $('count').value;
+    if (c !== 'all' && !forceIds && mode !== 'missed' && mode !== 'due') {
+      // Keep a balanced spread across the selected topics.
+      var want = parseInt(c, 10), picked = [], buckets = {};
+      pool.forEach(function (q) { var k = homeTopic(q, ts); (buckets[k] = buckets[k] || []).push(q); });
+      var keys = Object.keys(buckets), i = 0;
+      while (picked.length < want && keys.some(function (k) { return buckets[k].length; })) {
+        var k = keys[i % keys.length]; i++;
+        if (buckets[k].length) picked.push(buckets[k].shift());
+      }
+      pool = P.shuffle(picked);
+    }
+    session = {
+      mode: (mode === 'missed' || mode === 'due') ? 'practice' : mode,
+      label: forceIds ? (how === 'list' ? (mode === 'test' ? 'test' : 'list') : 'retry') : mode,
+      recall: mode !== 'test' && $('recallFirst').checked,
+      topics: how === 'list' ? null : forceIds && session ? session.topics : ts,
+      cur: -1, since: 0,
+      items: pool.map(function (q) {
+        var order = P.shuffle(q.o.map(function (_, idx) { return idx; }));
+        return { q: q, order: order, picked: [], checked: false, spent: 0 };
+      }),
+      i: 0
+    };
+    $('setup').classList.add('hidden'); $('results').classList.add('hidden'); $('quiz').classList.remove('hidden');
+    renderQ();
+    window.scrollTo(0, 0);
+  }
+  function home(item) { return homeTopic(item.q, session.topics); }
+  // Time on the question shown now is added to its item when you check it or move away.
+  function tick() {
+    var s = session, now = Date.now();
+    if (s && s.cur >= 0 && s.items[s.cur]) s.items[s.cur].spent += now - s.since;
+    if (s) s.since = now;
+  }
+
+  function isRight(item) {
+    var a = item.q.a.slice().sort().join(','), p = item.picked.slice().sort().join(',');
+    return a === p;
+  }
+
+  // A term in the question whose definition repeats most of the right answer is the thing the question asks
+  // about, so its definition waits for the answer (Gloss.hold). Words already in the question do not count,
+  // and neither do short or common ones, except three-letter acronyms and numbers.
+  var STOP = ' about after also because been before being both could does each even from have into just like more most must only other over same some such than that their them then there these they this those under used uses using very what when where which while will with without would your data amazon ';
+  function keyWords(s) {
+    var out = {};
+    String(s || '').split(/[^A-Za-z0-9]+/).forEach(function (w) {
+      var keep = /^[A-Z]{3}$/.test(w) || /^\d{2,}$/.test(w);
+      w = w.toLowerCase();
+      if (!keep && (w.length < 4 || STOP.indexOf(' ' + w + ' ') >= 0)) return;
+      out[w.replace(/ies$/, 'y').replace(/([^s])s$/, '$1')] = true;
+    });
+    return out;
+  }
+  // A rare word says more than a common one: "alias" appears in one definition, "rule" in nine.
+  var DF = null;
+  function weight(w) {
+    if (!DF) {
+      DF = {};
+      (Gloss.list || []).forEach(function (g) { Object.keys(keyWords(g.short)).forEach(function (k) { DF[k] = (DF[k] || 0) + 1; }); });
+    }
+    return Math.log(((Gloss.list || []).length || 1) / (1 + (DF[w] || 0)));
+  }
+  function askedTerms(q, seen) {
+    var stem = keyWords(q.q), ans = keyWords(q.a.map(function (i) { return q.o[i]; }).join(' '));
+    var key = Object.keys(ans).filter(function (w) { return !stem[w]; });
+    var total = key.reduce(function (t, w) { return t + weight(w); }, 0);
+    if (!(total > 0)) return [];
+    return Object.keys(seen || {}).filter(function (id) {
+      var g = (Gloss.terms || {})[id]; if (!g) return false;
+      var d = keyWords(g.short), hit = key.filter(function (w) { return d[w]; });
+      var got = hit.reduce(function (t, w) { return t + weight(w); }, 0);
+      // Over a third of the answer's weight, from at least two telling words; or the answer's only word, if rare.
+      return (got / total >= 0.35 && got >= 8) || (key.length === 1 && hit.length === 1 && DF[hit[0]] <= 2);
+    });
+  }
+  // A small mark on an item that comes from another role.
+  function fromRole(q) {
+    if (P.inRole(q)) return '';
+    var names = (q.roles || []).slice(0, 2).map(function (r) { var x = P.roleById(r); return x ? x.short || x.name : r; });
+    return '<span class="from-role">From ' + P.esc(names.join(', ')) + '</span>';
+  }
+
+  function renderQ() {
+    var s = session, item = s.items[s.i], q = item.q, multi = q.a.length > 1;
+    var t = home(item);
+    if (s.cur !== s.i) { s.cur = s.i; s.since = Date.now(); }
+    $('qAgain').textContent = item.repeat ? (item.repeat === 'guess' ? 'Again: you guessed this one earlier.' : 'Again: you missed this one earlier.') : '';
+    $('qAgain').classList.toggle('hidden', !item.repeat);
+    $('qTopic').textContent = topicName(t);
+    $('qTopic').setAttribute('data-topic', t);
+    $('qProgress').textContent = 'Question ' + (s.i + 1) + ' of ' + s.items.length;
+    $('qFrom').innerHTML = fromRole(q);
+    $('qBar').style.width = Math.round(100 * s.i / s.items.length) + '%';
+    Gloss.close();
+    $('qText').innerHTML = P.fmt(q.q);
+    $('qEx').innerHTML = q.x ? P.exhibit(q.x) : '';
+    var seen = Gloss.mark($('qText'), { topic: q.t }) || {};
+    $('qHint').textContent = multi ? 'Select all that apply (' + q.a.length + ' answers).' : 'Select one answer.';
+    var box = $('qOpts'); box.innerHTML = '';
+    var locked = s.mode === 'practice' && item.checked;
+    Gloss.brief(!locked); // before the answer, term taps show only the definition
+    Gloss.hold(locked ? [] : askedTerms(q, seen), function () {
+      if (!item.guess) { item.guess = true; $('guess').checked = true; }
+    });
+    var hidden = s.recall && !item.revealed && !item.checked;
+    if (hidden) {
+      $('qHint').textContent = 'Answer from memory first. Say or write your answer, then show the options.';
+      var rv = P.el('button', { id: 'reveal' }, 'Show the options');
+      rv.onclick = function () { item.revealed = true; renderQ(); };
+      box.appendChild(rv);
+    }
+    (hidden ? [] : item.order).forEach(function (idx, pos) {
+      var b = P.el('button', { 'class': 'opt' });
+      var sel = item.picked.indexOf(idx) >= 0;
+      if (sel) b.classList.add('sel');
+      if (locked) {
+        b.classList.add('locked');
+        if (q.a.indexOf(idx) >= 0) b.classList.add('right');
+        else if (sel) b.classList.add('wrong');
+      }
+      b.innerHTML = '<span class="mark">' + String.fromCharCode(65 + pos) + '</span><span>' + P.fmt(q.o[idx]) + '</span>';
+      b.onclick = function () {
+        if (locked) return;
+        if (multi) {
+          var at = item.picked.indexOf(idx);
+          if (at >= 0) item.picked.splice(at, 1); else item.picked.push(idx);
+        } else { item.picked = [idx]; }
+        renderQ();
+      };
+      box.appendChild(b);
+    });
+    // Answers are buttons and cannot hold term buttons, so their terms sit in a row of their own. The row starts
+    // closed: looking up a word in the answers can give the answer away, so it is there for when you are stuck.
+    var ids = hidden || locked ? [] : (Gloss.found(q.o.join('\n'), q.t) || []).filter(function (id) { return !seen[id]; });
+    if (ids.length) {
+      var look = P.el('details', { 'class': 'term-help' });
+      look.appendChild(P.el('summary', null, 'Stuck on a word in the answers? Look it up'));
+      look.appendChild(Gloss.chips(ids));
+      look.appendChild(P.el('p', { 'class': 'note' }, 'Looking one up marks this question as a guess, so it comes back for review.'));
+      look.addEventListener('click', function (e) {
+        if (e.target.closest('[data-g]') && !item.guess) { item.guess = true; $('guess').checked = true; }
+      });
+      look.open = !!item.lookOpen;
+      look.addEventListener('toggle', function () { item.lookOpen = look.open; });
+      box.appendChild(look);
+    }
+    $('guessWrap').classList.toggle('hidden', hidden || locked);
+    $('guess').checked = !!item.guess;
+    var fb = $('qFeedback'); fb.innerHTML = '';
+    if (locked) fb.appendChild(feedbackNode(item));
+    $('prev').style.visibility = s.i > 0 ? 'visible' : 'hidden';
+    var last = s.i === s.items.length - 1;
+    if (s.mode === 'practice') {
+      $('check').classList.toggle('hidden', item.checked);
+      $('check').disabled = !item.picked.length;
+      $('next').classList.toggle('hidden', !item.checked);
+      $('next').textContent = last ? 'See results' : 'Next';
+    } else {
+      $('check').classList.add('hidden');
+      $('next').classList.remove('hidden');
+      $('next').textContent = last ? 'Finish and see results' : 'Next';
+    }
+  }
+
+  // Feedback: the verdict, the right answer, why, the diagram that explains it, and where to read or watch more.
+  // After a miss it also says why your choice is wrong and gives a one-line refresher of the terms behind the
+  // question: explained feedback teaches more than the right answer alone (see research/05).
+  function feedbackNode(item) {
+    var q = item.q, ok = isRight(item), W = q.w || [];
+    var d = P.el('div', { 'class': 'feedback ' + (ok ? 'good' : 'bad'), role: 'status' });
+    var html = '<p class="verdict-line">' + (ok ? (item.guess ? 'Correct, but you were guessing' : 'Correct') : 'Not quite') + '</p>';
+    if (ok && item.guess) html += '<p class="small">It stays on your list of questions to redo.</p>';
+    if (!ok) {
+      html += q.a.length > 1
+        ? '<div class="answer-line"><b>Answers:</b><ul>' + q.a.map(function (i) { return '<li>' + P.fmt(q.o[i]) + '</li>'; }).join('') + '</ul></div>'
+        : '<p class="answer-line"><b>Answer:</b> ' + P.fmt(q.o[q.a[0]]) + '</p>';
+    }
+    html += '<p class="why">' + P.fmt(q.e) + '</p>';
+    var mine = item.picked.filter(function (i) { return q.a.indexOf(i) < 0 && W[i]; });
+    if (mine.length) {
+      html += '<div class="why-not"><p class="label">Why your answer is wrong</p><ul>' + mine.map(function (i) {
+        return '<li><b>' + P.fmt(q.o[i]) + '</b> ' + P.fmt(W[i]) + '</li>';
+      }).join('') + '</ul></div>';
+    }
+    var rest = item.order.filter(function (i) { return q.a.indexOf(i) < 0 && mine.indexOf(i) < 0 && W[i]; });
+    if (rest.length) {
+      html += '<details class="others"><summary>Why the other answers are wrong</summary><ul>' + rest.map(function (i) {
+        return '<li><b>' + P.fmt(q.o[i]) + '</b> ' + P.fmt(W[i]) + '</li>';
+      }).join('') + '</ul></details>';
+    }
+    if (!ok || item.guess) {
+      var ids = (Gloss.found([q.q].concat(q.a.map(function (i) { return q.o[i]; })).join('\n'), q.t) || []).slice(0, 4);
+      if (ids.length) {
+        html += '<div class="refresh"><p class="label">Terms behind this question</p><ul>' + ids.map(function (id) {
+          var g = Gloss.terms[id];
+          return '<li><button type="button" class="term-chip" data-g="' + P.esc(id) + '" aria-expanded="false">' + P.esc(g.term) + '</button> <span>' + P.fmt(g.short) + '</span></li>';
+        }).join('') + '</ul></div>';
+      }
+    }
+    d.innerHTML = html;
+    Gloss.mark(d, { topic: q.t });
+    var dg = window.DIAGRAMS && window.DIAGRAMS.forQuestion(q.id);
+    var fig = dg && window.DIAGRAMS.figure(dg);
+    if (fig) {
+      if (ok) {
+        var det = P.el('details');
+        det.appendChild(P.el('summary', null, 'See the diagram'));
+        det.appendChild(fig);
+        d.appendChild(det);
+      } else d.appendChild(fig);
+    }
+    var t = session ? home(item) : q.t, info = P.topicInfo(t), links = [];
+    links.push('<a href="' + P.esc(guideHref(t)) + '" target="_blank" rel="noopener">Study guide: ' + (info.n ? info.n + ' ' : '') + P.esc(info.name) + '</a>');
+    var vf = P.videoFor(q.id), vid = vf && vf.v;
+    if (vid) links.push('<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(vid.id) + (vid.start ? '&amp;t=' + vid.start + 's' : '') + '" target="_blank" rel="noopener">Watch: ' + P.esc(vid.title) + (vid.seconds ? ' (' + P.fmtDur(vid.seconds) + ')' : '') + ' ↗</a>');
+    if (q.s) links.push('<a href="' + P.esc(q.s) + '" target="_blank" rel="noopener">Source: ' + P.esc(P.sourceLabel(q.s)) + ' ↗</a>');
+    d.insertAdjacentHTML('beforeend', '<div class="learn-more">' + links.join('') + '</div>');
+    return d;
+  }
+
+  $('check').onclick = function () {
+    var item = session.items[session.i];
+    if (!item.picked.length) return;
+    tick();
+    item.checked = true;
+    record(item);
+    // A miss or a guess comes back once, at the end of this session.
+    if ((!isRight(item) || item.guess) && !item.repeat && !item.requeued) {
+      item.requeued = true;
+      session.items.push({ q: item.q, order: P.shuffle(item.order), picked: [], checked: false, spent: 0, repeat: isRight(item) ? 'guess' : 'miss' });
+    }
+    renderQ();
+  };
+  $('guess').onchange = function () { session.items[session.i].guess = $('guess').checked; };
+  $('next').onclick = function () {
+    tick();
+    if (session.i < session.items.length - 1) { session.i++; renderQ(); window.scrollTo(0, 0); }
+    else finish();
+  };
+  $('prev').onclick = function () { if (session.i > 0) { tick(); session.i--; renderQ(); } };
+  $('quit').onclick = function () { if (confirm('End the quiz now and see results for the questions you answered?')) finish(); };
+
+  // Scores one answer: the per-question stats, and the answer log when common.js keeps one. A repeat within the
+  // session is not recorded, so a question you just saw the answer to stays on the redo list.
+  function record(item) {
+    if (item.repeat) return;
+    var ok = isRight(item) ? 1 : 0;
+    if (P.record) P.record({ kind: 'quiz', id: item.q.id, topic: item.q.t, chosen: item.picked.slice(), ok: !!ok, guess: !!item.guess,
+      mode: session.label, secs: Math.round(item.spent / 100) / 10 });
+    P.update(function (s) {
+      s.qstats = s.qstats || {};
+      var r = s.qstats[item.q.id] || { n: 0, r: 0, last: 0 };
+      // A lucky guess counts as right in the score but stays on the redo list, like a miss.
+      r.n++; r.r += ok; r.last = ok && !item.guess ? 1 : 0; r.t = Date.now();
+      s.qstats[item.q.id] = r;
+    });
+  }
+
+  // ---------- results ----------
+  function finish() {
+    var s = session;
+    tick(); s.cur = -1;
+    var firsts = s.items.filter(function (it) { return !it.repeat; });
+    var answered = firsts.filter(function (it) { return s.mode === 'practice' ? it.checked : it.picked.length; });
+    if (s.mode === 'test') answered.forEach(record);
+    if (!answered.length) { backToSetup(); return; }
+    var right = 0, byTopic = {};
+    answered.forEach(function (it) {
+      var ok = isRight(it); if (ok) right++;
+      var t = home(it), b = byTopic[t] = byTopic[t] || [0, 0];
+      b[1]++; if (ok) b[0]++;
+    });
+    var total = answered.length, pct = Math.round(100 * right / total);
+    P.update(function (st) {
+      st.quizHistory = st.quizHistory || [];
+      st.quizHistory.push({ when: P.today(), mode: s.label, right: right, total: total, byTopic: byTopic, role: P.role });
+    });
+    $('rScore').textContent = right + ' / ' + total + '  (' + pct + '%)';
+    var skipped = firsts.length - total;
+    $('rLine').textContent = (skipped ? skipped + ' not answered. ' : '') + (PASS[P.role] || 'No employer publishes a pass mark for these questions. 80% or more in each topic is a practice target, not a known cut-off.');
+    var th = '<div class="tw"><table><tr><th>Topic</th><th>Score</th><th style="width:40%"></th></tr>';
+    Object.keys(byTopic).forEach(function (t) {
+      var b = byTopic[t], p = Math.round(100 * b[0] / b[1]);
+      th += '<tr><td>' + P.esc(topicName(t)) + '</td><td>' + b[0] + '/' + b[1] + ' (' + p + '%)</td><td><div class="bar ' + (p >= 80 ? 'good' : p < 60 ? 'bad' : '') + '"><span style="width:' + p + '%"></span></div></td></tr>';
+    });
+    $('rTopics').innerHTML = th + '</table></div>';
+    session.answered = answered;
+    Gloss.brief(false);
+    Gloss.hold([]);
+    renderReview();
+    $('quiz').classList.add('hidden'); $('results').classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+
+  function renderReview() {
+    var only = $('onlyWrong').checked, box = $('rReview'); box.innerHTML = '';
+    var list = session.answered.filter(function (it) { return !only || !isRight(it) || it.guess; });
+    if (!list.length) { box.innerHTML = '<div class="card muted">Nothing to show. All answers were right, with no guesses.</div>'; return; }
+    list.forEach(function (it) {
+      var q = it.q, c = P.el('div', { 'class': 'card' });
+      var h = '<span class="tag" data-topic="' + P.esc(home(it)) + '">' + P.esc(topicName(home(it))) + '</span>' + fromRole(q) +
+        '<div class="q-text">' + P.fmt(q.q) + '</div>' + (q.x ? P.exhibit(q.x) : '');
+      q.o.forEach(function (o, idx) {
+        var cls = q.a.indexOf(idx) >= 0 ? 'right' : (it.picked.indexOf(idx) >= 0 ? 'wrong' : '');
+        var you = it.picked.indexOf(idx) >= 0 ? ' <span class="muted small">(your answer)</span>' : '';
+        h += '<div class="opt locked ' + cls + '"><span>' + P.fmt(o) + you + '</span></div>';
+      });
+      c.innerHTML = h;
+      Gloss.mark(c.querySelector('.q-text'), { topic: q.t });
+      c.appendChild(feedbackNode(it));
+      box.appendChild(c);
+    });
+  }
+  $('onlyWrong').onchange = renderReview;
+
+  function backToSetup() {
+    $('quiz').classList.add('hidden'); $('results').classList.add('hidden'); $('setup').classList.remove('hidden');
+    Gloss.hold([]); Gloss.brief(false);
+    renderSetup(); window.scrollTo(0, 0);
+  }
+  $('again').onclick = backToSetup;
+  $('retryMissed').onclick = function () {
+    var ids = session.answered.filter(function (it) { return !isRight(it) || it.guess; }).map(function (it) { return it.q.id; });
+    if (!ids.length) { alert('You missed none and guessed none.'); return; }
+    start(ids);
+  };
+  $('copyRes').onclick = function () {
+    var a = session.answered, right = a.filter(isRight).length;
+    var head = (R ? R.title + ': ' + (R.quizTitle || 'Quiz').toLowerCase() : 'Interview practice, all roles: quiz') + ' results (' + P.today() + ')';
+    var lines = [head, 'Score: ' + right + '/' + a.length, '', 'Questions I missed:'];
+    a.filter(function (it) { return !isRight(it); }).forEach(function (it, n) {
+      lines.push((n + 1) + '. [' + topicName(home(it)) + '] ' + it.q.q + (it.q.x ? '\n' + it.q.x : ''));
+      lines.push('   My answer: ' + (it.picked.map(function (i) { return it.q.o[i]; }).join(' | ') || '(none)'));
+      lines.push('   Correct: ' + it.q.a.map(function (i) { return it.q.o[i]; }).join(' | '));
+    });
+    lines.push('', 'Please explain the concepts behind my misses and give me a short study plan for the weak topics.');
+    P.copyText(lines.join('\n'), $('copyRes'));
+  };
+  $('start').onclick = function () { start(); };
+
+  // Keyboard: letters or numbers choose, Enter shows the options, checks, and moves on.
+  document.addEventListener('keydown', function (e) {
+    if (!session || $('quiz').classList.contains('hidden') || e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+    if (e.target.closest && e.target.closest('.gloss-pop')) return; // keys inside an open term explanation stay there
+    if (e.key === 'Enter') {
+      if (tag === 'button' || tag === 'a' || tag === 'summary') return; // let the focused control act
+      var rv = $('reveal');
+      if (rv) rv.click();
+      else if (!$('check').classList.contains('hidden') && !$('check').disabled) $('check').click();
+      else if (!$('next').classList.contains('hidden')) $('next').click();
+      e.preventDefault();
+      return;
+    }
+    var k = e.key.toLowerCase(), pos = 'abcdefgh'.indexOf(k);
+    if (pos < 0 && k >= '1' && k <= '8') pos = parseInt(k, 10) - 1;
+    if (pos < 0 || k.length !== 1) return;
+    var opts = document.querySelectorAll('#qOpts .opt');
+    if (opts[pos]) { opts[pos].click(); e.preventDefault(); }
+  });
+
+  if (!ALL.length) $('setup').insertAdjacentHTML('afterbegin', '<div class="feedback bad">No questions loaded. Keep the whole <code>site</code> folder together.</div>');
+
+  // Links from the study guide and the start page set up the quiz, for example
+  // quiz.html?role=analyst&topics=sql&start=1 (10-question practice) or quiz.html?role=pm&mode=due.
+  // topics=all picks every topic on offer. A topic outside this role widens the scope so it can be shown.
+  // ids=a,b,c with start=1 runs exactly those questions, of any role, in that order (topics and count are ignored).
+  var params = P.params;
+  var want = params.get('topics'), m = params.get('mode'), c = params.get('count'), go = params.get('start');
+  var ids = (params.get('ids') || '').split(',').filter(function (id) { return byId[id]; });
+  var list = want && want !== 'all' ? want.split(',').filter(Boolean) : null;
+  if (list && R && P.scope() !== 'all') {
+    // Is a requested topic missing from the topics this scope offers?
+    var missing = function (sc) {
+      if (sc === 'role') return list.some(function (t) { return P.roleTopics().indexOf(t) < 0; });
+      var used = {};
+      P.forRole(ALL, sc).forEach(function (q) { (q.topics || [q.t]).forEach(function (t) { used[t] = true; }); });
+      return list.some(function (t) { return P.roleTopics().indexOf(t) < 0 && !used[t]; });
+    };
+    if (missing(P.scope())) params.set('scope', missing('related') ? 'all' : 'related');
+  }
+  var sc = P.scope(), qs = P.forRole(ALL, 'role').length;
+  P.scopeBar($('scopeBox'), function () { renderSetup(); }, R ? {
+    role: qs, related: P.forRole(ALL, 'related').length, all: ALL.length
+  } : null);
+  renderSetup();
+  if (want || m || c || go) {
+    if (want) setTopics(want === 'all' ? offered() : list);
+    var radio = m && document.querySelector('input[name="mode"][value="' + m.replace(/[^a-z]/g, '') + '"]');
+    if (radio) radio.checked = true;
+    if (c && /^(all|\d+)$/.test(c)) {
+      if (!Array.prototype.some.call($('count').options, function (o) { return o.value === c; })) $('count').appendChild(P.el('option', { value: c }, c));
+      $('count').value = c;
+    } else if (go) $('count').value = '10';
+    poolInfo();
+  }
+  // Clean the address but keep the role and the scope, so a reload shows the same setup.
+  ['topics', 'mode', 'count', 'start', 'ids'].forEach(function (k) { params.delete(k); });
+  if (sc === 'role') params.delete('scope');
+  params.set('role', P.role);
+  history.replaceState(null, '', location.pathname + '?' + params.toString().replace(/%2C/g, ',') + location.hash);
+  if (go && ids.length) start(ids, 'list');
+  else if (go) start();
+}, { need: ['questions', 'diagrams', 'media'], gloss: true });
+</script>
+</body>
+</html>

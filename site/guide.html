@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study guide</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<style>
+  .topic-head .tier-line .from-role { margin-left: 0.1rem; }
+  .toc-side a .from-role, .toc-top a .from-role { margin-left: auto; }
+  .also-in h3 { margin: 0; font-size: 0.875rem; font-weight: 600; }
+  .also-in li { margin: 0.2rem 0; }
+  .also-in .from-role { margin-left: 0.35rem; }
+  .guide-legend p { margin: 0.35rem 0; }
+</style>
+</head>
+<body>
+<main class="wide">
+<div class="guide">
+  <aside class="toc-side" aria-label="Sections" id="tocSide"><span class="eyebrow">Sections</span></aside>
+
+  <div class="guide-body">
+    <h1 id="title">Study guide</h1>
+    <p class="lead" id="lead">The facts behind the practice questions, in order of importance.</p>
+    <div id="scope"></div>
+
+    <div class="callout tip">
+      <span class="label">How to use this page</span>
+      <ol id="howto"></ol>
+    </div>
+
+    <div class="card small guide-legend">
+      <div id="legend"></div>
+      <nav class="toc-top" aria-label="Sections" id="tocTop"></nav>
+    </div>
+
+    <div id="sections"></div>
+
+    <footer class="note">Unofficial study notes. Original practice, not an employer's questions. Not affiliated with any employer or vendor named here. Video thumbnails load from YouTube when you scroll to them. Nothing else on this page leaves your computer.</footer>
+  </div>
+</div>
+</main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script>
+// The study guide. Ported from aws-support-prep/cheatsheet.html (and the other tracks' cheatsheet.html and
+// analyst-prep/guide.html): each section keeps its markup in window.GUIDE[].html. pm-prep's sections are data
+// (blocks), drawn by the block renderer from pm-prep/guide.html. The role's sections come first, in the role's order.
+Prep.ready(function (R) {
+  var P = window.Prep, Gloss = window.Gloss;
+  P.nav('guide.html');
+  var G = window.GUIDE || [], Q = window.QUESTIONS || [], BY = {};
+  G.forEach(function (g, i) { g._i = i; BY[g.id] = g; });
+  var word = P.testWord();
+  var box = document.getElementById('sections');
+
+  // ------------------------------------------------------------ page head
+  document.getElementById('title').textContent = 'Study guide';
+  document.getElementById('lead').innerHTML = R
+    ? '<b>' + P.esc(R.name) + '.</b> The facts behind this role\'s practice questions, in order of importance.'
+    : 'The facts behind every role\'s practice questions, role by role. <a href="index.html?pick=1">Pick a role</a> to see only its sections, in its order.';
+  document.getElementById('howto').innerHTML = [
+    'Take a section\'s quiz first, cold. Then read only the parts a quiz miss sends you to. Testing yourself helps more than reading again.',
+    'The sections are in order of importance. Start at the top and stop when you run out of time.',
+    'Tap any word with a dotted underline for a short refresher: what it is, an example, what it is often confused with, and what to remember for the ' + word + '. The <a href="' + P.esc(P.href('terms.html')) + '">Terms</a> page has them all.',
+    'Answer each "Check yourself" question out loud before you open it.',
+    'Skip the videos and reading unless a quiz answer surprises you.'
+  ].map(function (s) { return '<li>' + s + '</li>'; }).join('');
+
+  // ------------------------------------------------------------ which sections, in which order
+  function owner(g) { return P.roleById((g.roles || [])[0]); }
+  // The topic that places a section: the owner's topic whose guide is this section, else its first topic the owner studies.
+  function topicOf(g, r) {
+    r = r || owner(g);
+    var ts = (r && r.topics) || [];
+    var t = ts.filter(function (x) { return x.guide === g.id; })[0];
+    if (t) return t.id;
+    var ids = ts.map(function (x) { return x.id; });
+    return (g.topics || []).filter(function (x) { return ids.indexOf(x) >= 0; })[0] || (g.topics || [])[0] || '';
+  }
+  function roleOrder(g) { var r = owner(g); return r ? r.order || 99 : 99; }
+  function mine(g) { return R ? P.inRole(g) : true; }
+  function build() {
+    var sc = P.scope(), out = [];
+    if (!R) {
+      return G.slice().sort(function (a, b) { return roleOrder(a) - roleOrder(b) || (a.order || 0) - (b.order || 0) || a._i - b._i; });
+    }
+    (R.topics || []).forEach(function (t) {
+      var g = BY[t.guide];
+      if (g && P.inRole(g) && out.indexOf(g) < 0) out.push(g);
+    });
+    G.filter(function (g) { return P.inRole(g) && out.indexOf(g) < 0; })
+      .sort(function (a, b) { return (a.order || 0) - (b.order || 0) || a._i - b._i; })
+      .forEach(function (g) { out.push(g); });
+    if (sc !== 'role') P.forRole(G, sc).forEach(function (g) { if (out.indexOf(g) < 0) out.push(g); });
+    return out;
+  }
+
+  // ------------------------------------------------------------ labels
+  // A tier tag in the labels of the given role; the old analyst page showed the employer for non-core topics.
+  function tierTag(tier, r, t) {
+    if (!r || !tier || tier === 'skip') return '';
+    var label = (tier !== 'more' && t && t.who) ? t.who : (r.tiers || {})[tier];
+    return label ? '<span class="tier tier-' + tier + '">' + P.esc(label) + '</span>' : '';
+  }
+  function info(g) {
+    var r = R && P.inRole(g) ? R : owner(g), topic = topicOf(g, r);
+    var t = (r && (r.topics || []).filter(function (x) { return x.id === topic; })[0]) || null;
+    var tier = t ? (t.tier || 'less') : '';
+    return {
+      topic: topic, tier: tier, tag: tierTag(tier, r, t), minutes: t ? t.minutes : 0,
+      other: !!R && !P.inRole(g), group: !R ? P.roleName(g.roles[0]) : (!P.inRole(g) ? 'From other roles' : (tier ? tier : 'Other sections'))
+    };
+  }
+  function shortName(r) { var p = P.roleById(r); return p ? p.short || p.name : r; }
+  function fromRole(g) {
+    return (g.roles || []).map(function (r) { return '<span class="from-role" title="' + P.esc(P.roleName(r)) + '">' + P.esc(shortName(r)) + '</span>'; }).join(' ');
+  }
+
+  // ------------------------------------------------------------ pm-prep block sections
+  function block(b) {
+    var h = b.h ? '<h3>' + P.esc(b.h) + '</h3>' : '';
+    if (b.p != null) return h + '<p>' + P.fmt(b.p) + '</p>';
+    if (b.ul) return h + '<ul>' + b.ul.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ul>';
+    if (b.ol) return h + '<ol>' + b.ol.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ol>';
+    if (b.table) {
+      var t = b.table;
+      return h + '<div class="tw"><table>' + (t.head ? '<tr>' + t.head.map(function (x) { return '<th>' + P.fmt(x) + '</th>'; }).join('') + '</tr>' : '') +
+        t.rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + P.fmt(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
+    }
+    if (b.code != null) return h + '<pre class="exhibit">' + P.esc(b.code) + '</pre>';
+    if (b.flow) return h + '<ol class="flow">' + b.flow.map(function (x) { return '<li><span>' + P.fmt(x) + '</span></li>'; }).join('') + '</ol>' + (b.cap ? '<p class="flow-cap">' + P.fmt(b.cap) + '</p>' : '');
+    if (b.trap) return '<div class="callout trap"><span class="label">' + P.esc(b.h || 'Common trap') + '</span><p>' + P.fmt(b.trap) + '</p></div>';
+    if (b.tip) return '<div class="callout tip"><span class="label">' + P.esc(b.h || 'Tip') + '</span><p>' + P.fmt(b.tip) + '</p></div>';
+    return '';
+  }
+  // Questions on a topic, counted as the quiz will show them: this role's, or every role's for another role's section.
+  function nQuestions(topic, other) {
+    return Q.filter(function (q) { return q.t === topic && (other || !R || P.inRole(q)); }).length;
+  }
+  function quizHref(topic, other) {
+    return P.href('quiz.html', 'topics=' + topic + '&count=all&start=1' + (other ? '&scope=all' : ''));
+  }
+  function blocksBody(g, inf) {
+    var nq = nQuestions(inf.topic, inf.other);
+    return '<div class="card">' + (g.summary && g.summary.length ? '<div class="callout"><span class="label">In one minute</span><ul>' +
+        g.summary.map(function (s) { return '<li>' + P.fmt(s) + '</li>'; }).join('') + '</ul></div>' : '') +
+      (g.blocks || []).map(block).join('') + '</div>' +
+      ((g.check && g.check.length) || nq ? '<div class="card recall"><h3>Check yourself</h3><p class="muted small">Answer out loud first, then open the answer.</p>' +
+        (g.check || []).map(function (c) { return '<details><summary>' + P.fmt(c.q) + '</summary><p class="ans">' + P.fmt(c.a) + '</p></details>'; }).join('') +
+        (nq ? '<div class="row" style="margin-top:0.9rem"><a class="btn primary" href="' + P.esc(quizHref(inf.topic, inf.other)) + '">Quiz me on this (' + nq + ' questions) <span class="arrow" aria-hidden="true">→</span></a></div>' : '') +
+        '</div>' : '') +
+      (Array.isArray(g.sources) && g.sources.length ? '<div class="card learn"><h3 class="part-title">Sources</h3><ul class="refs">' + g.sources.map(function (s) {
+        return '<li><a href="' + P.esc(s.url) + '" target="_blank" rel="noopener"><span class="rt">' + P.esc(s.title) + '</span><span class="rs">' + P.esc(P.sourceLabel(s.url)) + '</span>' + (s.why ? '<span class="rw">' + P.esc(s.why) + '</span>' : '') + '</a></li>';
+      }).join('') + '</ul></div>' : '');
+  }
+
+  // ------------------------------------------------------------ the same topic in other roles
+  function sameTopic(g, onPage) {
+    var mineRoles = g.roles || [];
+    var others = G.filter(function (o) {
+      if (o === g || (o.roles || []).some(function (r) { return mineRoles.indexOf(r) >= 0; })) return false;
+      return (o.topics || []).some(function (t) { return (g.topics || []).indexOf(t) >= 0; });
+    });
+    if (!others.length) return '';
+    // A section whose main topic is a shared topic first, the better sourced first (data-ai's SQL section leads
+    // for SQL: it has the most reading), then by role.
+    function lead(o) { return (g.topics || []).indexOf((o.topics || [])[0]) >= 0 ? 0 : 1; }
+    function reading(o) { var M = (window.MEDIA || {})[o.id] || {}; return (M.docs || []).length + (M.videos || []).length + (Array.isArray(o.sources) ? o.sources.length : 0); }
+    others.sort(function (a, b) { return lead(a) - lead(b) || reading(b) - reading(a) || roleOrder(a) - roleOrder(b) || a._i - b._i; });
+    return '<aside class="also-in" data-nogloss><h3>Same topic in other roles</h3><ul>' + others.map(function (o) {
+      var href = onPage[o.id] ? '#' + o.id : P.href('guide.html#' + o.id, '', o.roles[0]);
+      return '<li><a href="' + P.esc(href) + '">' + P.esc(o.title) + '</a>' + fromRole(o) + '</li>';
+    }).join('') + '</ul></aside>';
+  }
+
+  // Plain links inside another role's section open the quiz or scenarios with every role's items.
+  function widenLinks(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('a[href]'), function (a) {
+      var h = a.getAttribute('href');
+      if (!/^(quiz|scenarios)\.html/.test(h) || /[?&]scope=/.test(h)) return;
+      var at = h.indexOf('#'), hash = at >= 0 ? h.slice(at) : '', base = at >= 0 ? h.slice(0, at) : h;
+      a.setAttribute('href', base + (base.indexOf('?') >= 0 ? '&' : '?') + 'scope=all' + hash);
+    });
+  }
+
+  // ------------------------------------------------------------ the legend of source tags
+  var LEGEND = [
+    ['src-amazon', 'Verified', 'A research run read the live source page for each fact, and independent checks agreed.'],
+    ['src-advice', 'Documented', 'From official documentation, standards, and manuals. The facts were not verified one by one, so open the link when a number matters.'],
+    ['src-emp', 'Employer page', 'From the employer\'s own careers pages and postings.'],
+    ['src-rep', 'Not confirmed', 'From search snippets or a single read that could not be checked.']
+  ];
+
+  // ------------------------------------------------------------ render
+  function render() {
+    var list = build(), onPage = {}, html = '', side = '<span class="eyebrow">Sections</span>', topRows = [], lastGroup = null;
+    list.forEach(function (g) { onPage[g.id] = true; });
+    var tagsSeen = {};
+    list.forEach(function (g, i) {
+      var inf = info(g), n = i + 1;
+      g._inf = inf;
+      (String(g.tag || '').match(/src-[a-z]+/g) || []).forEach(function (c) { tagsSeen[c] = true; });
+      if (inf.group !== lastGroup) {
+        var label = !R || inf.other || !inf.tier ? '<span class="tier tier-skip">' + P.esc(inf.group) + '</span>' : tierTag(inf.tier, R, null);
+        side += '<span class="toc-group">' + label + '</span>';
+        topRows.push({ label: label, links: [] });
+        lastGroup = inf.group;
+      }
+      var link = '<a href="#' + P.esc(g.id) + '" data-topic="' + P.esc(inf.topic) + '"><span class="num-dot">' + n + '</span>' + P.esc(g.title) + '</a>';
+      side += link;
+      topRows[topRows.length - 1].links.push(link);
+      var when = g.when ? '<span>' + P.esc(g.when) + '</span>' : (inf.minutes ? '<span>About ' + P.mins(inf.minutes) + ' with the quiz</span>' : '');
+      html += '<section class="topic" id="' + P.esc(g.id) + '" data-topic="' + P.esc(inf.topic) + '"' + (inf.other ? ' data-other="1"' : '') + '>' +
+        '<div class="topic-head"><span class="num">' + n + '</span>' +
+        '<div><p class="tier-line">' + inf.tag + (inf.other || !R ? ' ' + fromRole(g) : '') + (when ? ' ' + when : '') + '</p>' +
+        '<h2>' + P.esc(g.title) + '</h2>' + (g.sub ? '<p class="sub">' + P.fmt(g.sub) + '</p>' : '') + '</div>' +
+        (g.tag || '') + '</div>' +
+        (g.blocks ? blocksBody(g, inf) : (g.html || '')) +
+        sameTopic(g, onPage) +
+        '</section>';
+    });
+    box.innerHTML = html || '<div class="card">No study guide sections for this choice. Try <b>All roles</b> above.</div>';
+    document.getElementById('tocSide').innerHTML = side;
+    document.getElementById('tocTop').innerHTML = topRows.map(function (r) { return '<div class="toc-row">' + r.label + r.links.join('') + '</div>'; }).join('');
+    document.getElementById('legend').innerHTML = LEGEND.filter(function (l) { return tagsSeen[l[0]]; }).map(function (l) {
+      return '<p><span class="tag ' + l[0] + '">' + l[1] + '</span> ' + l[2] + '</p>';
+    }).join('') + (list.some(function (g) { return g.blocks; }) ? '<p>Data-driven sections list the pages their facts come from under <b>Sources</b>.</p>' : '');
+
+    // Each quiz button with data-qbtn says how many questions its topic has.
+    Array.prototype.forEach.call(box.querySelectorAll('[data-qbtn]'), function (a) {
+      var other = !!a.closest('[data-other]'), n = nQuestions(a.getAttribute('data-qbtn'), other);
+      a.firstChild.textContent = a.firstChild.textContent.replace(/ $/, '') + ' (' + n + ' questions) ';
+    });
+    Array.prototype.forEach.call(box.querySelectorAll('section[data-other]'), widenLinks);
+    P.roleLinks(box);
+    P.mount(box);
+    // Hide learning cards that have no videos or reading.
+    Array.prototype.forEach.call(box.querySelectorAll('.learn'), function (c) { if (!c.children.length) c.classList.add('hidden'); });
+    // Terms with a dotted underline open a short refresher: each term at its first use in a section.
+    if (Gloss) Array.prototype.forEach.call(box.querySelectorAll('section.topic'), Gloss.markSection);
+    setupSpy();
+  }
+
+  // ------------------------------------------------------------ mark the section being read in the side list
+  var links = [], byHref = {}, sections = [], current = null, queued = false;
+  function setupSpy() {
+    links = document.querySelectorAll('.toc-side a'); byHref = {}; current = null;
+    Array.prototype.forEach.call(links, function (a) { byHref[a.getAttribute('href').slice(1)] = a; });
+    sections = Array.prototype.slice.call(box.querySelectorAll('section.topic'));
+    spy();
+  }
+  // The current section is the last one whose top has passed a line near the top of the window.
+  function spy() {
+    queued = false;
+    if (!sections.length) return;
+    var line = Math.min(160, innerHeight * 0.3), cur = sections[0].id;
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = s.id; });
+    if (cur === current) return;
+    current = cur;
+    Array.prototype.forEach.call(links, function (a) { a.classList.remove('here'); a.removeAttribute('aria-current'); });
+    if (byHref[cur]) { byHref[cur].classList.add('here'); byHref[cur].setAttribute('aria-current', 'true'); }
+  }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+  addEventListener('resize', spy);
+
+  // ------------------------------------------------------------ the address
+  // An old anchor (#sql) finds the role's section that came from it; a section of another role widens the list.
+  function target() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (!h) return null;
+    if (BY[h]) return BY[h];
+    return G.filter(function (g) { return mine(g) && String(g.from || '').split('#')[1] === h; })[0] ||
+      G.filter(function (g) { return mine(g) && (g.topics || [])[0] === h; })[0] || null;
+  }
+  (function widen() {
+    var g = target();
+    if (!R || !g || P.inRole(g)) return;
+    var need = P.isRelated(g) ? 'related' : 'all', sc = P.scope();
+    if (sc === 'all' || sc === need) return;
+    P.params.set('scope', need);
+    history.replaceState(null, '', location.pathname + '?' + P.params.toString() + location.hash);
+  })();
+  function counts() {
+    if (!R) return null;
+    return { role: G.filter(function (g) { return P.inRole(g); }).length, related: P.forRole(G, 'related').length, all: G.length };
+  }
+  P.scopeBar(document.getElementById('scope'), function () { render(); }, counts());
+  render();
+  function showTarget() {
+    var g = target(), el = g && document.getElementById(g.id);
+    if (el) el.scrollIntoView();
+  }
+  addEventListener('hashchange', showTarget);
+  showTarget();
+}, { need: ['guide', 'diagrams', 'media', 'questions'], gloss: true });
+</script>
+</body>
+</html>

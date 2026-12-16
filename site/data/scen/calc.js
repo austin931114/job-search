@@ -1,0 +1,302 @@
+// Scenario items of type calc. Original practice items; basis original marks an item written without a source.
+window.SCEN = (window.SCEN || []).concat([
+  {
+    "id": "dcc-c01",
+    "type": "calc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "How many servers fit on one rack circuit",
+    "scenario": "A customer wants to fill a cabinet with servers that each draw 0.75 kW at peak. The cabinet has one 208 V three-phase circuit on a 30 A breaker, and the servers run at a power factor of 0.95. The load is continuous. Use the 80% rule.",
+    "parts": [
+      {
+        "label": "Usable apparent power of the circuit",
+        "unit": "kVA",
+        "answer": 8.646,
+        "show": "8.6",
+        "tol": 0.1
+      },
+      {
+        "label": "Usable real power at power factor 0.95",
+        "unit": "kW",
+        "answer": 8.214,
+        "show": "8.2",
+        "tol": 0.1
+      },
+      {
+        "label": "Most whole servers the circuit can carry",
+        "unit": "servers",
+        "answer": 10,
+        "show": "10",
+        "tol": 0,
+        "why": "8.2 ÷ 0.75 = 10.95, and you cannot install 0.95 of a server, so round down."
+      }
+    ],
+    "work": "Step 1. Continuous limit: 30 A × 0.8 = 24 A.\nStep 2. Three-phase kVA = V × A × 1.732 ÷ 1,000 = 208 × 24 × 1.732 ÷ 1,000 = 8.65 kVA.\nStep 3. kW = kVA × power factor = 8.65 × 0.95 = 8.21 kW.\nStep 4. Servers = 8.21 ÷ 0.75 = 10.9, so 10 servers.\n\nSay it in one line: \"One 30 A, 208 V three-phase circuit gives about 8.2 kW of continuous load, so 10 of these servers per circuit. For 12 servers, the cabinet needs a second circuit, which also gives the A and B feeds a 2N customer would want.\"",
+    "src": "https://www.vertiv.com/en-us/support/faqs/power-distribution/power-definitions-and-terms/",
+    "from": [
+      "datacenter-ops-prep:c01"
+    ]
+  },
+  {
+    "id": "dcc-c02",
+    "type": "calc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "Sellable power in a 2N hall",
+    "scenario": "A hall has two UPS systems of 1,200 kW each in a 2N design. Customers have contracted 950 kW. Your company keeps a safety margin of 10% of usable capacity. How much power can sales still offer?",
+    "parts": [
+      {
+        "label": "Usable capacity, with redundancy kept whole",
+        "unit": "kW",
+        "answer": 1200,
+        "show": "1,200",
+        "tol": 0
+      },
+      {
+        "label": "Safety margin",
+        "unit": "kW",
+        "answer": 120,
+        "show": "120",
+        "tol": 0
+      },
+      {
+        "label": "Power still available to sell",
+        "unit": "kW",
+        "answer": 130,
+        "show": "130",
+        "tol": 0
+      }
+    ],
+    "work": "Step 1. In 2N, one side must carry the whole load, so usable capacity is one side: 1,200 kW (not 2,400 kW installed).\nStep 2. Margin = 10% × 1,200 = 120 kW.\nStep 3. Sellable = 1,200 − 120 − 950 contracted = 130 kW.\n\nSell against contracts, not against metered draw: customers can ramp up to what they reserved at any time.",
+    "src": "https://download.se.com/files?p_Doc_Ref=SPD_NRAN-6C25XM_EN",
+    "from": [
+      "datacenter-ops-prep:c02"
+    ]
+  },
+  {
+    "id": "dcc-c03",
+    "type": "calc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "When does the hall run out, and when must you act",
+    "scenario": "A hall has 1,000 kW of usable power. Contracts total 760 kW today. Over the last 12 months, net new contracts averaged 30 kW per month, and sales expects the same pace. Adding the next block of capacity takes 6 months from approval to ready for customers.",
+    "parts": [
+      {
+        "label": "Months until contracts reach usable capacity",
+        "unit": "months",
+        "answer": 8,
+        "show": "8",
+        "tol": 0.1
+      },
+      {
+        "label": "Latest month to approve the next block, counting from today",
+        "unit": "month",
+        "answer": 2,
+        "show": "2",
+        "tol": 0,
+        "why": "8 months to run out minus 6 months to build = approve by month 2."
+      }
+    ],
+    "work": "Step 1. Remaining = 1,000 − 760 = 240 kW.\nStep 2. Months = 240 ÷ 30 = 8.\nStep 3. Latest approval = 8 − 6 = month 2.\n\nWhat to add when you present it: the forecast is only as good as the 30 kW per month assumption, so show a range (for example 20 and 40 kW per month gives 12 and 6 months). Also check that cooling and space do not run out first; the limit that binds first sets the date.",
+    "src": "https://download.se.com/files?p_Doc_Ref=SPD_NRAN-6C25XM_EN",
+    "from": [
+      "datacenter-ops-prep:c03"
+    ]
+  },
+  {
+    "id": "dcc-c04",
+    "type": "calc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "What PUE costs in dollars",
+    "scenario": "A site runs an average IT load of 1,000 kW all year (8,760 hours) at a PUE of 1.4. Power costs $0.08 per kWh.",
+    "parts": [
+      {
+        "label": "Average total facility power",
+        "unit": "kW",
+        "answer": 1400,
+        "show": "1,400",
+        "tol": 0
+      },
+      {
+        "label": "Annual facility energy",
+        "unit": "kWh",
+        "answer": 12264000,
+        "show": "12,264,000",
+        "tol": 1000
+      },
+      {
+        "label": "Annual energy cost",
+        "unit": "$",
+        "answer": 981120,
+        "show": "$981,120",
+        "tol": 100
+      },
+      {
+        "label": "Part of that cost that is overhead, not IT",
+        "unit": "$",
+        "answer": 280320,
+        "show": "$280,320",
+        "tol": 100
+      }
+    ],
+    "work": "Step 1. Total power = IT × PUE = 1,000 × 1.4 = 1,400 kW.\nStep 2. Energy = 1,400 × 8,760 = 12,264,000 kWh.\nStep 3. Cost = 12,264,000 × $0.08 = $981,120.\nStep 4. Overhead power = 1,400 − 1,000 = 400 kW. 400 × 8,760 × $0.08 = $280,320.\n\nSo each 0.1 of PUE on this site is worth about $70,080 a year (100 kW × 8,760 × $0.08).",
+    "src": "https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf",
+    "from": [
+      "datacenter-ops-prep:c04"
+    ]
+  },
+  {
+    "id": "dcc-c05",
+    "type": "calc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "Reorder point and order size for rack PDUs",
+    "scenario": "Your team installs about 20 rack PDUs a week, 1,040 a year. The supplier's lead time is 6 weeks. You hold 30 units of safety stock. Placing an order costs $200 in admin and freight setup, and holding one PDU in stock for a year costs $25.",
+    "parts": [
+      {
+        "label": "Reorder point",
+        "unit": "units",
+        "answer": 150,
+        "show": "150",
+        "tol": 0
+      },
+      {
+        "label": "Economic order quantity, √(2DS ÷ H)",
+        "unit": "units",
+        "answer": 129,
+        "show": "129",
+        "tol": 1.5
+      }
+    ],
+    "work": "Reorder point = demand per week × lead time in weeks + safety stock = 20 × 6 + 30 = 150. When stock on hand falls to 150, order.\n\nEOQ = √(2 × annual demand × order cost ÷ annual holding cost per unit) = √(2 × 1,040 × 200 ÷ 25) = √16,640 = 129.\n\nIn practice you would round to the supplier's pack or pallet size, and the EOQ assumes steady demand and a fixed lead time. If the lead time grows to 10 weeks, the reorder point grows to 230.",
+    "src": "https://ecampusontario.pressbooks.pub/fundamentalsopsmgmt/chapter/8-5-inventory-models-for-certain-demand-economic-order-quantity-eoq-model/",
+    "from": [
+      "datacenter-ops-prep:c05"
+    ]
+  },
+  {
+    "id": "dcc-c06",
+    "type": "calc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "Ten-year cost of two UPS bids",
+    "scenario": "Two bids for a UPS that will carry an 800 kW IT load around the clock for 10 years. Power costs $0.08 per kWh. Ignore the cost of cooling the losses and ignore discounting.\n\nBid A: price $400,000, efficiency 94.0%, maintenance $18,000 a year.\nBid B: price $460,000, efficiency 96.5%, maintenance $12,000 a year.\n\nLoss = input − output = 800 ÷ efficiency − 800.",
+    "parts": [
+      {
+        "label": "Bid A losses",
+        "unit": "kW",
+        "answer": 51.06,
+        "show": "51.06",
+        "tol": 0.2
+      },
+      {
+        "label": "Bid A annual cost of losses",
+        "unit": "$",
+        "answer": 35786,
+        "show": "$35,786",
+        "tol": 150
+      },
+      {
+        "label": "Bid A ten-year total cost",
+        "unit": "$",
+        "answer": 937855,
+        "show": "$937,855",
+        "tol": 1500
+      },
+      {
+        "label": "Bid B ten-year total cost",
+        "unit": "$",
+        "answer": 783341,
+        "show": "$783,341",
+        "tol": 1500
+      }
+    ],
+    "work": "Bid A. Input = 800 ÷ 0.94 = 851.06 kW, so losses = 51.06 kW. 51.06 × 8,760 × $0.08 = $35,786 a year. Ten years: $400,000 + $357,855 + $180,000 = $937,855.\nBid B. Input = 800 ÷ 0.965 = 829.02 kW, so losses = 29.02 kW. 29.02 × 8,760 × $0.08 = $20,334 a year. Ten years: $460,000 + $203,341 + $120,000 = $783,341.\n\nBid B costs $60,000 more to buy and $154,514 less over ten years. Its extra price pays back in about 2.8 years ($60,000 ÷ ($15,452 energy + $6,000 maintenance) a year).\n\nA fuller comparison would add the cooling energy for the losses, a discount rate, lead time, warranty, and service coverage near the site.",
+    "src": "https://www.vertiv.com/en-us/support/faqs/power-distribution/power-definitions-and-terms/",
+    "from": [
+      "datacenter-ops-prep:c06"
+    ]
+  },
+  {
+    "id": "dcc-c07",
+    "type": "calc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "Density of an LTL shipment",
+    "scenario": "You ship one pallet of spare parts by LTL. The pallet is 48 × 40 × 60 inches and weighs 450 lb. The carrier quoted $640. Freight class in the NMFC depends partly on density, in pounds per cubic foot.",
+    "parts": [
+      {
+        "label": "Volume",
+        "unit": "cubic feet",
+        "answer": 66.67,
+        "show": "66.67",
+        "tol": 0.2
+      },
+      {
+        "label": "Density",
+        "unit": "lb per cubic foot",
+        "answer": 6.75,
+        "show": "6.75",
+        "tol": 0.05
+      },
+      {
+        "label": "Cost per pound",
+        "unit": "$",
+        "answer": 1.42,
+        "show": "$1.42",
+        "tol": 0.01
+      }
+    ],
+    "work": "Volume = 48 × 40 × 60 = 115,200 cubic inches ÷ 1,728 = 66.67 cubic feet.\nDensity = 450 ÷ 66.67 = 6.75 lb per cubic foot.\nCost per pound = $640 ÷ 450 = $1.42.\n\nNMFC class rises as density falls: lighter, bulkier freight costs more per pound to move. Classes run from 50 to 500, and the exact class comes from the NMFC item for the commodity. Measure the real pallet: a wrong class leads to a reclassification charge.",
+    "src": "https://help.nmfta.org/hc/en-us/articles/38930897853851-Classification-FAQ-What-is-a-freight-class",
+    "from": [
+      "datacenter-ops-prep:c07"
+    ]
+  },
+  {
+    "id": "dcc-c08",
+    "type": "calc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "Back-schedule a switchgear order",
+    "scenario": "A new hall needs its main switchgear on site in week 52 of the project. The supplier quotes: 6 weeks for submittal drawings and your approval, 40 weeks of manufacturing, 2 weeks of factory witness testing, and 3 weeks of freight.",
+    "parts": [
+      {
+        "label": "Latest week to place the order",
+        "unit": "week",
+        "answer": 1,
+        "show": "1",
+        "tol": 0
+      },
+      {
+        "label": "If drawing approval slips 4 weeks and nothing else changes, the arrival week",
+        "unit": "week",
+        "answer": 56,
+        "show": "56",
+        "tol": 0
+      }
+    ],
+    "work": "Total lead time = 6 + 40 + 2 + 3 = 51 weeks. Latest order = 52 − 51 = week 1.\nA 4 week slip in approval pushes every later step: arrival = 52 + 4 = week 56, unless the supplier can shorten manufacturing or you pay to expedite freight.\n\nThis is why owners buy long-lead electrical gear themselves (owner-furnished, contractor-installed) and track suppliers by milestone, not only by ship date.",
+    "src": "https://ww3.rics.org/uk/en/journals/construction-journal/what-is-owner-furnished-contractor-installed-procurement.html",
+    "from": [
+      "datacenter-ops-prep:c08"
+    ]
+  }
+]);

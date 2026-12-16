@@ -3,210 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Behavioral drill - Data and AI engineer interview practice</title>
-<link rel="stylesheet" href="style.css">
-<style>
-  .star { display: grid; gap: 8px; margin-top: 10px; }
-  .star label { font-weight: 600; font-size: 14px; }
-  .star textarea { min-height: 64px; width: 100%; }
-  .vals { margin: 0; padding-left: 1.1rem; }
-  .vals li { margin: 4px 0; }
-  .val-q { font-style: italic; }
-  .emp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
-  .emp-tabs button.on { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
-  .bank td, .bank th { font-size: 14px; vertical-align: top; }
-  .ok { color: var(--good); font-weight: 700; }
-</style>
+<title>Moved</title>
+<meta name="robots" content="noindex">
 </head>
 <body>
-<main>
-  <h1>Behavioral drill</h1>
-  <p class="lead">Practice prompts tied to each employer's own stated values. You build one story bank from your real work, then answer each prompt out loud in about 2 minutes. The prompts are original. None is an employer's question.</p>
-
-  <div id="start">
-    <div class="card">
-      <h2 style="margin-top:0">How to use this drill</h2>
-      <ol>
-        <li><b>Build the story bank first.</b> Write 6 to 8 real stories from your work in the STAR shape: situation, task, the action you took, and the result with a number. One story can serve several values.</li>
-        <li><b>Pick an employer.</b> Read its values in its own words. The link opens the employer's page.</li>
-        <li><b>Answer each prompt out loud.</b> Choose a story from your bank, say it in about 2 minutes, then tick what your answer showed.</li>
-        <li><b>Copy for Claude.</b> The button copies the prompt, the value, and your notes for a review of the answer.</li>
-      </ol>
-      <p class="muted small" id="scoreNote"></p>
-    </div>
-
-    <div class="card">
-      <h2 style="margin-top:0">Your story bank</h2>
-      <p class="muted small">Saved in this browser only. Keep names of people and employers out of anything you copy into another tool.</p>
-      <div id="bank"></div>
-      <div class="row" style="margin-top:10px"><button id="addStory">Add a story</button></div>
-    </div>
-
-    <div class="card">
-      <h2 style="margin-top:0">Choose an employer</h2>
-      <div class="emp-tabs" id="emps"></div>
-      <div id="empInfo"></div>
-      <div class="row" style="margin-top:12px"><button class="primary" id="go">Start the prompts</button></div>
-    </div>
-    <div class="card" id="histCard"></div>
-  </div>
-
-  <div id="run" class="hidden">
-    <div class="spread"><div><span class="tag" id="tag"></span><span class="muted small" id="pos"></span></div><button id="quit">End</button></div>
-    <div class="bar" style="margin:10px 0"><span id="prog" style="width:0"></span></div>
-    <div class="card">
-      <p class="muted small" id="valLine"></p>
-      <div class="q-text" id="prompt"></div>
-      <div class="row small" style="margin-top:8px"><button id="timer">Start 2-minute timer</button><span class="muted" id="clock"></span></div>
-      <div class="star">
-        <label for="useStory">Story you will use</label>
-        <select id="useStory"></select>
-        <label for="notes">Notes (optional): the one number, the one decision you made, the one lesson</label>
-        <textarea id="notes"></textarea>
-      </div>
-      <div id="fb"></div>
-      <div class="row" style="margin-top:12px">
-        <button class="primary" id="done">I answered it</button>
-        <button id="next" class="hidden primary">Next</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="end" class="hidden">
-    <div class="card" id="report"></div>
-    <div class="row"><button class="primary" id="back">Back to start</button><button id="copyAll">Copy results for Claude</button></div>
-  </div>
-
-  <footer class="note">Unofficial practice. Not affiliated with any employer named here. The values are quoted from each employer's own page, linked beside them. Progress is stored only in this browser.</footer>
-</main>
-
-<script src="common.js"></script>
-<script src="data/behavioral.js"></script>
+<p>This page moved into the one practice site: <a id="go" href="../site/behavioral.html?role=data-ai">open it there</a>.</p>
+<script src="../site/data/migrate.js"></script>
 <script>
+// Old address of the data-ai-prep pages. Opens the same page of the shared site with the role set, and maps old
+// guide anchors and term ids to the shared ids. Progress saved by the old pages is copied in by the site itself.
 (function () {
-  var P = window.Prep; P.nav('behavioral.html');
-  var $ = function (id) { return document.getElementById(id); };
-  var B = window.BEHAVIORAL || { employers: [], prompts: [] };
-  var EMP = B.employers, PROMPTS = B.prompts;
-  var pick = EMP.length ? EMP[0].id : null, queue = [], idx = 0, results = [], tId = null;
-  if (B.scoring) $('scoreNote').innerHTML = P.fmt(B.scoring);
-
-  function st() { return P.load().beh || { stories: [], done: {} }; }
-  function put(fn) { P.update(function (s) { s.beh = s.beh || { stories: [], done: {} }; fn(s.beh); }); }
-
-  // ---------- story bank ----------
-  function renderBank() {
-    var S = st().stories;
-    if (!S.length) { $('bank').innerHTML = '<p class="muted">No stories yet. Add at least 6 before you start the prompts.</p>'; return; }
-    var h = '<table class="bank"><tr><th>Title</th><th>Situation and task</th><th>Action</th><th>Result</th><th></th></tr>';
-    S.forEach(function (s, i) {
-      h += '<tr><td><input data-i="' + i + '" data-k="title" value="' + P.esc(s.title || '') + '" placeholder="Short title"></td>' +
-        ['st', 'a', 'r'].map(function (k) { return '<td><textarea data-i="' + i + '" data-k="' + k + '">' + P.esc(s[k] || '') + '</textarea></td>'; }).join('') +
-        '<td><button data-del="' + i + '" class="small">Delete</button></td></tr>';
-    });
-    $('bank').innerHTML = h + '</table>';
-    [].forEach.call($('bank').querySelectorAll('[data-k]'), function (x) {
-      x.addEventListener('input', function () { var i = +x.getAttribute('data-i'), k = x.getAttribute('data-k'); put(function (b) { b.stories[i][k] = x.value; }); });
-    });
-    [].forEach.call($('bank').querySelectorAll('[data-del]'), function (x) {
-      x.addEventListener('click', function () { if (confirm('Delete this story?')) { put(function (b) { b.stories.splice(+x.getAttribute('data-del'), 1); }); renderBank(); } });
-    });
-  }
-  $('addStory').addEventListener('click', function () { put(function (b) { b.stories.push({ title: '', st: '', a: '', r: '' }); }); renderBank(); });
-
-  // ---------- employers ----------
-  function renderEmps() {
-    $('emps').innerHTML = EMP.map(function (e) { return '<button data-e="' + e.id + '"' + (e.id === pick ? ' class="on"' : '') + '>' + P.esc(e.name) + '</button>'; }).join('');
-    [].forEach.call($('emps').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { pick = b.getAttribute('data-e'); renderEmps(); }); });
-    var e = EMP.filter(function (x) { return x.id === pick; })[0];
-    if (!e) { $('empInfo').innerHTML = '<p class="muted">The prompt file did not load. Keep the <code>data</code> folder next to this page.</p>'; return; }
-    var n = PROMPTS.filter(function (p) { return p.emp === e.id; }).length;
-    $('empInfo').innerHTML = '<p><b>' + P.esc(e.role) + '</b></p>' + (e.note ? '<p>' + P.fmt(e.note) + '</p>' : '') +
-      '<ul class="vals">' + e.values.map(function (v) { return '<li><b>' + P.esc(v.name) + '.</b> ' + (v.quote ? '<span class="val-q">"' + P.esc(v.quote) + '"</span>' : '') + '</li>'; }).join('') + '</ul>' +
-      '<p class="small">Source: <a href="' + P.esc(e.src) + '" target="_blank" rel="noopener">' + P.esc(P.sourceLabel(e.src)) + '</a>' + (e.read ? ', read ' + P.esc(e.read) : '') + '. ' + n + ' prompts.</p>';
-  }
-
-  // ---------- run ----------
-  function begin() {
-    queue = P.shuffle(PROMPTS.filter(function (p) { return p.emp === pick; }));
-    if (!queue.length) { alert('No prompts for this employer.'); return; }
-    if (st().stories.length < 3 && !confirm('Your story bank has fewer than 3 stories. Start anyway?')) return;
-    idx = 0; results = [];
-    $('start').classList.add('hidden'); $('end').classList.add('hidden'); $('run').classList.remove('hidden');
-    show();
-  }
-  function stopTimer() { clearInterval(tId); tId = null; $('clock').textContent = ''; $('timer').textContent = 'Start 2-minute timer'; }
-  function show() {
-    stopTimer();
-    var p = queue[idx], e = EMP.filter(function (x) { return x.id === p.emp; })[0];
-    var v = e.values.filter(function (x) { return x.id === p.value; })[0] || { name: p.value };
-    $('tag').textContent = e.name;
-    $('pos').textContent = 'Prompt ' + (idx + 1) + ' of ' + queue.length;
-    $('prog').style.width = (idx / queue.length * 100) + '%';
-    $('valLine').innerHTML = 'Value: <b>' + P.esc(v.name) + '</b>';
-    $('prompt').textContent = p.q;
-    $('useStory').innerHTML = '<option value="">Choose a story</option>' + st().stories.map(function (s, i) { return '<option value="' + i + '">' + P.esc(s.title || ('Story ' + (i + 1))) + '</option>'; }).join('');
-    $('notes').value = ''; $('notes').readOnly = false; $('fb').innerHTML = '';
-    $('done').classList.remove('hidden'); $('next').classList.add('hidden');
-    window.scrollTo(0, 0);
-  }
-  $('timer').addEventListener('click', function () {
-    if (tId) { stopTimer(); return; }
-    var t0 = Date.now(); $('timer').textContent = 'Stop timer';
-    tId = setInterval(function () {
-      var s = Math.round((Date.now() - t0) / 1000), left = 120 - s;
-      $('clock').textContent = left >= 0 ? left + ' seconds left' : 'Over by ' + (-left) + ' seconds. Wrap up with the result.';
-    }, 500);
-  });
-  $('done').addEventListener('click', function () {
-    var p = queue[idx];
-    stopTimer();
-    var h = '<h3>Tick what your answer showed</h3><div id="rub">' + p.look.map(function (c, i) { return '<label class="check"><input type="checkbox" data-r="' + i + '"> <span>' + P.fmt(c) + '</span></label>'; }).join('') + '</div>';
-    if (p.avoid && p.avoid.length) h += '<p class="small"><b>Weak answers often:</b></p><ul class="small">' + p.avoid.map(function (a) { return '<li>' + P.fmt(a) + '</li>'; }).join('') + '</ul>';
-    if (p.why) h += '<p class="muted small">' + P.fmt(p.why) + '</p>';
-    h += '<div class="row"><button id="copyOne">Copy for Claude feedback</button></div>';
-    $('fb').innerHTML = h; $('notes').readOnly = true;
-    $('done').classList.add('hidden'); $('next').classList.remove('hidden');
-    $('next').textContent = idx + 1 < queue.length ? 'Next' : 'See summary';
-    $('copyOne').addEventListener('click', function () {
-      var si = $('useStory').value, s = si === '' ? null : st().stories[+si];
-      P.copyText('Please review a practice behavioral answer for a data or AI engineer interview. Be direct. Say whether the story fits the value, what an interviewer would probe next, and how to make the result more specific.\n\nPROMPT\n' + p.q + '\n\nVALUE\n' + $('valLine').textContent +
-        '\n\nMY STORY\n' + (s ? 'Situation and task: ' + s.st + '\nAction: ' + s.a + '\nResult: ' + s.r : '(none chosen)') + '\n\nMY NOTES\n' + $('notes').value +
-        '\n\nWHAT A STRONG ANSWER SHOWS\n' + p.look.map(function (c) { return '- ' + c; }).join('\n'), this);
-    });
-  });
-  $('next').addEventListener('click', function () {
-    var p = queue[idx], got = $('rub').querySelectorAll('input:checked').length;
-    results.push({ id: p.id, q: p.q, got: got, max: p.look.length, story: $('useStory').value });
-    put(function (b) { b.done = b.done || {}; b.done[p.id] = { got: got, max: p.look.length, at: P.today() }; });
-    idx++; if (idx < queue.length) show(); else end();
-  });
-  $('quit').addEventListener('click', end);
-  function end() {
-    stopTimer();
-    $('run').classList.add('hidden'); $('end').classList.remove('hidden');
-    if (!results.length) { $('report').innerHTML = '<p>No prompts answered.</p>'; return; }
-    var used = {}; results.forEach(function (r) { if (r.story !== '') used[r.story] = (used[r.story] || 0) + 1; });
-    var S = st().stories;
-    var h = '<h2 style="margin-top:0">Summary</h2><table><tr><th>Prompt</th><th>Points shown</th></tr>' + results.map(function (r) { return '<tr><td>' + P.esc(r.q) + '</td><td>' + r.got + ' of ' + r.max + '</td></tr>'; }).join('') + '</table>';
-    h += '<h3>Stories used</h3><ul>' + (Object.keys(used).map(function (k) { return '<li>' + P.esc((S[+k] || {}).title || 'Story ' + (+k + 1)) + ': ' + used[k] + ' time(s)</li>'; }).join('') || '<li>None chosen.</li>') + '</ul>';
-    h += '<p class="muted small">If one story covers most prompts, add stories so each value has its own example.</p>';
-    $('report').innerHTML = h;
-    $('copyAll').onclick = function () {
-      P.copyText('Behavioral practice summary (' + P.today() + '):\n' + results.map(function (r) { return '- ' + r.q + ': ' + r.got + '/' + r.max; }).join('\n') + '\n\nPlease tell me which values my stories cover weakly and what kind of story to add.', this);
-    };
-  }
-  $('back').addEventListener('click', function () { $('end').classList.add('hidden'); $('start').classList.remove('hidden'); renderHist(); });
-  $('go').addEventListener('click', begin);
-
-  function renderHist() {
-    var d = st().done || {}, rows = PROMPTS.filter(function (p) { return d[p.id]; });
-    var h = '<h2 style="margin-top:0">Prompts done</h2>';
-    h += rows.length ? '<p>' + rows.length + ' of ' + PROMPTS.length + ' prompts answered at least once.</p>' : '<p class="muted">None yet.</p>';
-    $('histCard').innerHTML = h;
-  }
-
-  renderBank(); renderEmps(); renderHist();
+  var role = 'data-ai', page = 'behavioral.html', hash = location.hash;
+  var M = ((window.MIGRATE || {}).tracks || []).filter(function (x) { return x.role === role; })[0] || { prefix: '', terms: {} };
+  var q = new URLSearchParams(location.search);
+  if (q.get('topics') === 'all') q.delete('topics');
+  q.set('role', role);
+  if (page === 'guide.html' && hash.length > 1) hash = '#' + M.prefix + '-' + hash.slice(1);
+  if (page === 'terms.html' && hash.indexOf('#g-') === 0) hash = '#g-' + (M.terms[hash.slice(3)] || hash.slice(3));
+  var url = '../site/' + page + '?' + q.toString().replace(/%2C/g, ',') + hash;
+  document.getElementById('go').setAttribute('href', url);
+  location.replace(url);
 })();
 </script>
 </body>

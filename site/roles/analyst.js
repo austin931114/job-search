@@ -1,0 +1,426 @@
+// Role profile: Data and business analyst. Carried over from analyst-prep/ (study plan, tiers, topics, page text).
+// Items in data/ carry this id in their roles field. To add a role, add a file like this one and list it in data/files.js.
+window.ROLES = window.ROLES || [];
+window.ROLES.push({
+  "id": "analyst",
+  "order": 3,
+  "blurb": "Data, business and operations analyst roles: Capital One, Freddie Mac, Cisco, Navy Federal, Fairfax County.",
+  "name": "Data and business analyst",
+  "short": "Analyst",
+  "testWord": "interview",
+  "title": "Analyst interview practice",
+  "lead": "Practice for data, business, and operations analyst interviews at Capital One, Freddie Mac, Cisco, Navy Federal Credit Union, and Fairfax County. All questions and scenarios here are original, written from official documentation and the employers' own pages. None is an employer's real question.",
+  "tiers": {
+    "more": "Core",
+    "less": "By employer",
+    "skip": "Optional"
+  },
+  "tierNotes": {
+    "more": "About 2 hours 10 minutes, for every role",
+    "less": "Before each interview"
+  },
+  "quizTitle": "Quiz",
+  "quizLead": "Multiple-choice practice for analyst screens and interviews. Every question is original and written from the public source linked beside its answer. None is an employer's question.",
+  "topics": [
+    {
+      "id": "sql",
+      "name": "SQL",
+      "tier": "more",
+      "minutes": 45,
+      "guide": "ana-sql",
+      "who": "All roles"
+    },
+    {
+      "id": "stats",
+      "name": "Statistics and experiments",
+      "tier": "more",
+      "minutes": 35,
+      "guide": "ana-stats",
+      "who": "All roles"
+    },
+    {
+      "id": "excel",
+      "name": "Excel",
+      "tier": "more",
+      "minutes": 20,
+      "guide": "ana-excel",
+      "who": "All roles"
+    },
+    {
+      "id": "bi",
+      "name": "Power BI and Tableau",
+      "tier": "more",
+      "minutes": 30,
+      "guide": "ana-bi",
+      "who": "All roles"
+    },
+    {
+      "id": "case",
+      "name": "Business cases",
+      "tier": "less",
+      "guide": "ana-case",
+      "who": "Capital One"
+    },
+    {
+      "id": "payments",
+      "name": "Payment networks",
+      "tier": "less",
+      "guide": "ana-pay",
+      "who": "Capital One"
+    },
+    {
+      "id": "credit",
+      "name": "Mortgage credit risk",
+      "tier": "less",
+      "minutes": 50,
+      "guide": "ana-credit",
+      "who": "Freddie Mac"
+    },
+    {
+      "id": "salesops",
+      "name": "Sales operations",
+      "tier": "less",
+      "minutes": 25,
+      "guide": "ana-sales",
+      "who": "Cisco"
+    },
+    {
+      "id": "ba",
+      "name": "Requirements, delivery, and balance sheet risk",
+      "tier": "less",
+      "minutes": 25,
+      "guide": "ana-ba",
+      "who": "Navy Federal"
+    },
+    {
+      "id": "govdata",
+      "name": "Public sector data",
+      "tier": "less",
+      "minutes": 20,
+      "guide": "ana-gov",
+      "who": "Fairfax County"
+    }
+  ],
+  "related": [
+    "python",
+    "modeling",
+    "analysis",
+    "pipelines",
+    "databases",
+    "analytics"
+  ],
+  "planTitle": "Study plan",
+  "planIntro": "Do the core steps once, in order. Then, before each interview, do that employer's steps. For each topic: skim its terms (about 5 minutes), take its quiz and tap any underlined word you do not remember, then read the guide only for what you missed. Times assume about a minute per quiz question.",
+  "plan": [
+    {
+      "key": "sql",
+      "tier": "more",
+      "minutes": 45,
+      "name": "SQL",
+      "why": "Named in the Freddie Mac, Navy Federal, and Fairfax County postings. Do the 6 SQL exercises after the quiz; write each query before you look at the model.",
+      "links": [
+        [
+          "Terms",
+          "terms.html?topic=sql&brief=1"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=sql&count=all&start=1"
+        ],
+        [
+          "Exercises",
+          "scenarios.html?types=sql"
+        ],
+        [
+          "Guide",
+          "guide.html#ana-sql"
+        ]
+      ],
+      "topics": [
+        "sql"
+      ],
+      "types": [
+        "sql"
+      ]
+    },
+    {
+      "key": "stats",
+      "tier": "more",
+      "minutes": 35,
+      "name": "Statistics and experiments",
+      "why": "p-values, intervals, test design, and reading a result. Named in the Freddie Mac quantitative and Fairfax postings.",
+      "links": [
+        [
+          "Terms",
+          "terms.html?topic=stats&brief=1"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=stats&count=all&start=1"
+        ],
+        [
+          "Guide",
+          "guide.html#ana-stats"
+        ]
+      ],
+      "topics": [
+        "stats"
+      ]
+    },
+    {
+      "key": "excel",
+      "tier": "more",
+      "minutes": 20,
+      "name": "Excel",
+      "why": "Lookups, SUMIFS, references, PivotTables. Named in the Freddie Mac credit risk and Fairfax postings.",
+      "links": [
+        [
+          "Terms",
+          "terms.html?topic=excel&brief=1"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=excel&count=all&start=1"
+        ],
+        [
+          "Guide",
+          "guide.html#ana-excel"
+        ]
+      ],
+      "topics": [
+        "excel"
+      ]
+    },
+    {
+      "key": "bi",
+      "tier": "more",
+      "minutes": 30,
+      "name": "Power BI and Tableau",
+      "why": "Star schema, measures, DAX, level of detail. Power BI for Fairfax; Tableau for Freddie Mac.",
+      "links": [
+        [
+          "Terms",
+          "terms.html?topic=bi&brief=1"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=bi&count=all&start=1"
+        ],
+        [
+          "Guide",
+          "guide.html#ana-bi"
+        ]
+      ],
+      "topics": [
+        "bi"
+      ]
+    },
+    {
+      "key": "co",
+      "tier": "less",
+      "minutes": 85,
+      "name": "Capital One: cases and payment networks",
+      "why": "Capital One says business analyst candidates face a mini case and then 2 to 3 more cases on Power Day, with \"a good deal of math\". Do the case scenarios out loud.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#ana-case"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=case,payments&count=all&start=1"
+        ],
+        [
+          "Cases",
+          "scenarios.html?types=case,rank"
+        ]
+      ],
+      "topics": [
+        "case",
+        "payments"
+      ],
+      "types": [
+        "case",
+        "rank"
+      ]
+    },
+    {
+      "key": "fm",
+      "tier": "less",
+      "minutes": 50,
+      "name": "Freddie Mac: mortgage credit risk",
+      "why": "LTV, DTI, delinquency, vintages, expected loss, CECL, credit risk transfer. Then the two credit SQL exercises.",
+      "links": [
+        [
+          "Terms",
+          "terms.html?topic=credit&brief=1"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=credit&count=all&start=1"
+        ],
+        [
+          "Scenarios",
+          "scenarios.html?topic=credit"
+        ],
+        [
+          "Guide",
+          "guide.html#ana-credit"
+        ]
+      ],
+      "topics": [
+        "credit"
+      ],
+      "scenTopic": "credit"
+    },
+    {
+      "key": "cs",
+      "tier": "less",
+      "minutes": 25,
+      "name": "Cisco: sales operations",
+      "why": "Forecast categories, pipeline coverage, quota capacity, bookings versus revenue. The posting stresses process and program execution more than coding.",
+      "links": [
+        [
+          "Terms",
+          "terms.html?topic=salesops&brief=1"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=salesops&count=all&start=1"
+        ],
+        [
+          "Scenarios",
+          "scenarios.html?topic=salesops"
+        ],
+        [
+          "Guide",
+          "guide.html#ana-sales"
+        ]
+      ],
+      "topics": [
+        "salesops"
+      ],
+      "scenTopic": "salesops"
+    },
+    {
+      "key": "nf",
+      "tier": "less",
+      "minutes": 25,
+      "name": "Navy Federal: requirements and ALM",
+      "why": "User stories, acceptance criteria, Scrum roles, UAT, and NCUA interest rate risk. The posting says an assessment may be required.",
+      "links": [
+        [
+          "Terms",
+          "terms.html?topic=ba&brief=1"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=ba&count=all&start=1"
+        ],
+        [
+          "Scenarios",
+          "scenarios.html?topic=ba"
+        ],
+        [
+          "Guide",
+          "guide.html#ana-ba"
+        ]
+      ],
+      "topics": [
+        "ba"
+      ],
+      "scenTopic": "ba"
+    },
+    {
+      "key": "ff",
+      "tier": "less",
+      "minutes": 20,
+      "name": "Fairfax County: public sector data",
+      "why": "Panel interview that may include an exercise. Privacy, small counts, survey margins, and dashboards for program managers.",
+      "links": [
+        [
+          "Terms",
+          "terms.html?topic=govdata&brief=1"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=govdata&count=all&start=1"
+        ],
+        [
+          "Scenarios",
+          "scenarios.html?topic=govdata"
+        ],
+        [
+          "Guide",
+          "guide.html#ana-gov"
+        ]
+      ],
+      "topics": [
+        "govdata"
+      ],
+      "scenTopic": "govdata"
+    },
+    {
+      "key": "beh",
+      "tier": "less",
+      "minutes": 45,
+      "name": "Behavioral stories for that employer",
+      "why": "Read its stated values, then build and time one story per prompt. Every employer here asks for examples from your work.",
+      "links": [
+        [
+          "Behavioral drill",
+          "behavioral.html"
+        ],
+        [
+          "Hiring stages",
+          "guide.html#ana-hiring"
+        ]
+      ],
+      "behavioral": true
+    },
+    {
+      "key": "redo",
+      "tier": "less",
+      "minutes": 20,
+      "name": "The day before: redo your misses",
+      "why": "Use the quiz's missed-questions mode, then the interview-day checklist below.",
+      "links": [
+        [
+          "Quiz",
+          "quiz.html"
+        ]
+      ],
+      "missed": true
+    }
+  ],
+  "checklistTitle": "Interview-day checklist",
+  "checklist": "<ul>\n      <li>Reread the posting. Pick two duties and have one story for each.</li>\n      <li>For a case: paper and pen, a calculator if allowed, and the structure profit = revenue - cost ready.</li>\n      <li>For a live SQL or Excel exercise: restate the output, ask about edge cases, build in steps, and check row counts.</li>\n      <li>For video interviews (Capital One requires video; Cisco uses Webex; Navy Federal may use Teams): test the camera and link 15 minutes early.</li>\n      <li>Fairfax County: your application is what was scored, so reread your own supplemental answers.</li>\n      <li>Have two questions for them about how the team measures success.</li>\n    </ul>",
+  "background": "<p><b>Why this order.</b> Every posting in this track asks for at least one of SQL, Excel, or a BI tool, and the quantitative roles ask for statistics. Those four come first because they pay off in every interview. Each employer's own topic comes next, in the order its interviews are likely to come.</p>\n    <p><b>Where the facts come from.</b> Hiring stages and values come from the employers' careers pages and postings, read on 2026-12-16. Technical facts come from official documentation, linked on every quiz question. A research run checked 17 claims about Capital One, Freddie Mac, and Cisco with three independent reads each; the rest were read once. The full note is <code>research/11-analyst-hiring.md</code> in this repository.</p>\n    <p><b>What could not be confirmed.</b> No employer here publishes a scoring rubric or pass mark. Navy Federal's interview format comes from search snippets, not a direct read, and its job 34692 could not be found. Fairfax County's class specification for Statistical and Data Specialist II could not be found. Capital One's interview articles are written mainly for students and early-career candidates; a senior role may differ. Two facts changed recently: the 2027 conforming loan limit is $855,400, and a court vacated the Regulation II 21-cent debit cap in October 2026, pending its mandate.</p>",
+  "footer": "Unofficial study notes. Not affiliated with any employer named here. Nothing on this page leaves your computer.",
+  "scenarioTitle": "Scenarios",
+  "scenarioLead": "Work samples in the forms analyst hiring uses: read a table or chart, write a SQL query against sample tables, work a business case to a number and a recommendation, and write a short summary. Every item is original. None is an employer's question.",
+  "scenarioTypes": {
+    "mc": "Read the data",
+    "sql": "SQL exercise",
+    "case": "Business case",
+    "rank": "Put in order",
+    "judge": "Most and least effective",
+    "write": "Written summary"
+  },
+  "scenarioNotes": {
+    "mc": "A table or chart and one best reading of it.",
+    "sql": "Sample tables, a question, and a query you write.",
+    "case": "A business problem worked step by step to a number and a recommendation.",
+    "rank": "Steps of a method in the right order.",
+    "judge": "A workplace situation and four responses.",
+    "write": "A finding explained to a manager in a few sentences."
+  },
+  "scenarioHowTitle": "How the checking works",
+  "scenarioHow": "<ul>\n<li><b>Read the data</b> and <b>most and least effective</b> items are scored, with a reason under every option.</li>\n<li><b>SQL exercises</b> do not run your query. The page looks for the clauses a correct query needs, then shows a model query, the result it returns on the sample rows, and why. Each model query was run against the sample rows in SQLite when the item was written. Compare your result with the expected one line by line.</li>\n<li><b>Business cases</b> check each number you enter and show the working. A case interview also scores how you structure the problem and explain it aloud, which a page cannot hear. Say your reasoning out loud as you go, then compare it with the model answer.</li>\n<li><b>Written summaries</b> get keyword checks, a self-check list, and a model answer. \"Copy for Claude feedback\" copies the task, your answer, and the criteria.</li>\n</ul>\n<p class=\"muted small\">No employer in this track publishes how it scores a work sample. Use the reasons to learn the method, not to memorize answers.</p>",
+  "hideTierTags": true,
+  "old": {
+    "dir": "analyst-prep",
+    "key": "analystPrep.v1",
+    "prefix": "ana"
+  }
+});

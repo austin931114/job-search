@@ -1,0 +1,1404 @@
+// Scenario items of type mc. Original practice items; basis original marks an item written without a source.
+window.SCEN = (window.SCEN || []).concat([
+  {
+    "id": "sup-m01",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [],
+    "title": "Choose the severity",
+    "scenario": "A customer's checkout API returns errors for about 20% of requests. Orders still go through on retry. No workaround removes the errors. Which AWS Support severity matches the official definition best?",
+    "options": [
+      {
+        "t": "General guidance",
+        "why": "This level is for a general development question or a feature request."
+      },
+      {
+        "t": "System impaired",
+        "why": "This level is for non-critical functions that behave abnormally, or a time-sensitive development question. Checkout is an important production function."
+      },
+      {
+        "t": "Production system impaired",
+        "why": "Correct. The definition is \"important functions of your application are impaired or degraded\". The function works in part."
+      },
+      {
+        "t": "Business-critical system down",
+        "why": "This level means the business is at risk and critical functions are not available. Here the function is degraded, not unavailable."
+      }
+    ],
+    "a": 2,
+    "src": "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
+    "from": [
+      "aws-support-prep:m01"
+    ]
+  },
+  {
+    "id": "sup-m02",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [],
+    "title": "Read the metrics",
+    "scenario": "An application logs \"Too many connections\" every few minutes. The customer says the database is \"overloaded\" and wants a bigger instance. You have these one-hour averages for the RDS instance.",
+    "exhibit": "Metric                 09:00   10:00   11:00   12:00\nCPUUtilization (%)        31      34      33      35\nFreeableMemory (GB)       11      11      10      11\nDatabaseConnections      148     150     150     150\nReadIOPS                 420     450     440     460\nmax_connections setting  150     150     150     150",
+    "options": [
+      {
+        "t": "CPU is the bottleneck. Move to a larger instance class.",
+        "why": "CPU stays near 33%. It is not the limit."
+      },
+      {
+        "t": "Connections sit at the `max_connections` limit of 150. Look for a connection leak or missing pooling before you resize.",
+        "why": "Correct. The only metric at its limit is the connection count. CPU and memory have room."
+      },
+      {
+        "t": "Memory is exhausted. Add swap.",
+        "why": "About 11 GB is free the whole time."
+      },
+      {
+        "t": "Storage is slow. Raise provisioned IOPS.",
+        "why": "Read IOPS is steady and nothing shows a storage limit."
+      }
+    ],
+    "a": 1,
+    "basis": "original",
+    "from": [
+      "aws-support-prep:m02"
+    ]
+  },
+  {
+    "id": "sup-m03",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [],
+    "title": "The first question to ask",
+    "scenario": "A customer writes one line: \"Our website is slow. Fix ASAP.\" No other detail. What is the most useful first reply?",
+    "options": [
+      {
+        "t": "Ask when it started, which URL and Region, the resource IDs behind it, what changed just before, and what share of users see it.",
+        "why": "Correct. These scoping questions decide where to look. Time, scope, and recent change narrow most problems."
+      },
+      {
+        "t": "Ask the customer to upgrade the instance type.",
+        "why": "A fix with no diagnosis is a guess."
+      },
+      {
+        "t": "Ask for full administrator access to the account.",
+        "why": "Support does not need or ask for customer credentials."
+      },
+      {
+        "t": "Reply that \"slow\" is not enough information and wait.",
+        "why": "True, but it does not tell the customer what you need."
+      }
+    ],
+    "a": 0,
+    "basis": "original",
+    "from": [
+      "aws-support-prep:m03"
+    ]
+  },
+  {
+    "id": "sup-m04",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [],
+    "title": "Read the chart",
+    "scenario": "A customer says: \"Traffic to our Kinesis stream must have spiked. Our dashboard is 2 hours behind.\" You look at two metrics for the last 6 hours. Each `#` is one unit.",
+    "exhibit": "IncomingRecords (per minute, thousands)\n10:00  ##########\n11:00  ##########\n12:00  ###########\n13:00  ##########\n14:00  ##########\n15:00  ##########\n\nGetRecords.IteratorAgeMilliseconds (minutes behind)\n10:00  #\n11:00  #\n12:00  ####\n13:00  ############\n14:00  ####################\n15:00  ##############################",
+    "options": [
+      {
+        "t": "Traffic spiked. Add shards.",
+        "why": "Incoming records are flat at about 10 thousand per minute. No spike exists."
+      },
+      {
+        "t": "Input is steady and iterator age climbs from 12:00. The consumer slowed down or is failing. Check the consumer application from 12:00.",
+        "why": "Correct. Flat input with rising iterator age means the reader fell behind. Look at what changed in the consumer at 12:00."
+      },
+      {
+        "t": "The stream is losing data. Raise the retention period first.",
+        "why": "Raising retention can protect data, but the chart shows a slow consumer as the cause. Diagnose that first."
+      },
+      {
+        "t": "The producer uses a bad partition key.",
+        "why": "A skewed key causes write throttling on one shard. The chart shows a read delay, not write errors."
+      }
+    ],
+    "a": 1,
+    "basis": "original",
+    "from": [
+      "aws-support-prep:m04"
+    ]
+  },
+  {
+    "id": "sup-m05",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [],
+    "title": "Combine three sources",
+    "scenario": "A customer reports: \"Users cannot log in since this morning. We changed nothing.\" You have three pieces of information.",
+    "exhibit": "Source 1, customer monitoring: login errors start at 09:13 UTC.\nSource 2, application log: \"connect to auth-db:5432 timed out\".\nSource 3, API history: 09:12 UTC, user deploy-bot, RevokeSecurityGroupIngress on the database security group, port 5432.",
+    "options": [
+      {
+        "t": "The database ran out of memory at 09:13.",
+        "why": "Nothing in the three sources shows a memory problem."
+      },
+      {
+        "t": "A security group rule for port 5432 was removed at 09:12, one minute before the timeouts. Show the customer this event and the steps to restore the rule.",
+        "why": "Correct. A timeout matches dropped packets, the port matches, and the time matches."
+      },
+      {
+        "t": "The users typed wrong passwords.",
+        "why": "The log shows a network timeout to the database, not an authentication failure."
+      },
+      {
+        "t": "DNS for auth-db failed.",
+        "why": "A DNS failure gives a name resolution error. The log shows a connection timeout."
+      }
+    ],
+    "a": 1,
+    "basis": "original",
+    "from": [
+      "aws-support-prep:m05"
+    ]
+  },
+  {
+    "id": "sup-m09",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [],
+    "title": "What a response target promises",
+    "scenario": "A customer opened a \"Production system down\" case. Your first reply came 40 minutes later and asked for the error text and the instance ID. One hour after opening the case, the customer writes: \"Your plan promises a fix within one hour, and the hour is over.\" What is accurate to tell them?",
+    "options": [
+      {
+        "t": "The one-hour target is for the first response to the case, not for the fix. Then say what you are doing now and when they will hear from you next.",
+        "why": "Correct. AWS publishes first-response targets: it makes every reasonable effort to respond to the initial request within the time for that severity. After correcting the facts, move the case forward instead of arguing about the clock."
+      },
+      {
+        "t": "Agree that the fix is late, and promise it within the next hour.",
+        "why": "There was no fix time to miss, and you cannot promise one before you know the cause."
+      },
+      {
+        "t": "Say that response targets apply only to the top severity, \"Business-critical system down\".",
+        "why": "Every severity has a first-response target. Only the top one differs between the paid plans."
+      },
+      {
+        "t": "Suggest they open a second case for the same problem, so that two engineers work on it.",
+        "why": "A duplicate case splits the information and slows the work. One case with full details is faster."
+      }
+    ],
+    "a": 0,
+    "src": "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
+    "from": [
+      "aws-support-prep:m09"
+    ]
+  },
+  {
+    "id": "sup-m07",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [],
+    "title": "After the incident",
+    "scenario": "An outage is over. Your team writes the post-incident analysis. One engineer ran a wrong command during the incident. According to AWS Well-Architected guidance, how should the analysis treat this?",
+    "options": [
+      {
+        "t": "Name the engineer as the root cause and close the analysis.",
+        "why": "AWS lists \"a single root cause\" and blame as anti-patterns."
+      },
+      {
+        "t": "Ask why the wrong command was possible, look for the missing check or safeguard, and list all contributing factors.",
+        "why": "Correct. The guidance is blameless, looks for several contributing factors, and treats human error as a sign of a missing validation or fail-safe."
+      },
+      {
+        "t": "Leave the command out of the document to protect the engineer.",
+        "why": "Blameless does not mean hiding facts. The facts are needed to fix the process."
+      },
+      {
+        "t": "Skip the analysis, because service is restored.",
+        "why": "AWS recommends an analysis for every customer-impacting event."
+      }
+    ],
+    "a": 1,
+    "src": "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops07-bp01.html",
+    "from": [
+      "aws-support-prep:m07"
+    ]
+  },
+  {
+    "id": "sup-m08",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [],
+    "title": "Playbook or runbook",
+    "scenario": "An alarm fires and the cause is unknown. Which document do you open first, in the terms of the AWS Well-Architected Framework?",
+    "options": [
+      {
+        "t": "A runbook, because it lists the steps to reach a known outcome.",
+        "why": "A runbook is for a known procedure, such as a failover or a restore."
+      },
+      {
+        "t": "A playbook, because it lists the investigation steps for a failure scenario.",
+        "why": "Correct. A playbook guides the investigation. The result of each step decides the next one, until you find the issue or escalate."
+      },
+      {
+        "t": "A correction of error document.",
+        "why": "A correction of error is written after the incident."
+      },
+      {
+        "t": "The service level agreement.",
+        "why": "The agreement states commitments. It does not help you diagnose."
+      }
+    ],
+    "a": 1,
+    "src": "https://docs.aws.amazon.com/wellarchitected/latest/framework/concepts.html",
+    "from": [
+      "aws-support-prep:m08"
+    ]
+  },
+  {
+    "id": "pm-m01",
+    "type": "mc",
+    "roles": [
+      "pm"
+    ],
+    "topics": [],
+    "title": "Read the schedule",
+    "scenario": "This is the task list for a cage build. Durations are in working days. Which path is critical, and how long is the project?",
+    "exhibit": "Task  Duration  Depends on\nA     3         -\nB     5         A\nC     2         A\nD     4         C\nE     3         B, D\nF     1         E",
+    "options": [
+      {
+        "t": "A-B-E-F, 12 days",
+        "why": "A-B-E-F takes 3 + 5 + 3 + 1 = 12 days, but A-C-D-E-F takes 3 + 2 + 4 + 3 + 1 = 13 days, so it is longer and sets the end date."
+      },
+      {
+        "t": "A-C-D-E-F, 13 days",
+        "why": "Correct. The longest path through the network sets the project duration: 3 + 2 + 4 + 3 + 1 = 13. B has 1 day of float, because E cannot start until D finishes on day 9."
+      },
+      {
+        "t": "A-B-E-F, 13 days",
+        "why": "The duration is right, but the path is wrong: A-B-E-F sums to 12, so B has 1 day of float and is not critical."
+      },
+      {
+        "t": "All tasks are critical, 18 days",
+        "why": "18 is the sum of every duration, which assumes all work happens in sequence. B and the C-D chain run in parallel after A."
+      }
+    ],
+    "a": 1,
+    "src": "https://www.gao.gov/products/gao-16-89g",
+    "from": [
+      "pm-prep:pm-m01"
+    ]
+  },
+  {
+    "id": "pm-m02",
+    "type": "mc",
+    "roles": [
+      "pm"
+    ],
+    "topics": [],
+    "title": "Read the earned value",
+    "scenario": "At the end of month 4 of a fixed-scope tooling project, finance gives you these numbers. What do they say?",
+    "exhibit": "Budget at completion (BAC)   $800,000\nPlanned value (PV)           $400,000\nEarned value (EV)            $320,000\nActual cost (AC)             $360,000",
+    "options": [
+      {
+        "t": "Behind schedule and over budget: SPI = 0.80, CPI = 0.89.",
+        "why": "Correct. SPI = EV / PV = 320 / 400 = 0.80, and CPI = EV / AC = 320 / 360 = 0.89. Both below 1 mean behind schedule and over budget for the work done."
+      },
+      {
+        "t": "Ahead of schedule and under budget, because actual cost is below planned value.",
+        "why": "Comparing AC with PV mixes cost and schedule. Earned value compares each with EV, the value of the work actually done."
+      },
+      {
+        "t": "On budget, because $360,000 spent is less than half of the $800,000 budget.",
+        "why": "Spend against the total budget says nothing about how much work that spend bought. EV shows only $320,000 of work for $360,000."
+      },
+      {
+        "t": "Behind schedule but under budget: SPI = 0.80, CPI = 1.13.",
+        "why": "The CPI is inverted. CPI = EV / AC = 0.89, not AC / EV."
+      }
+    ],
+    "a": 0,
+    "src": "https://www.gao.gov/products/gao-20-195g",
+    "from": [
+      "pm-prep:pm-m02"
+    ]
+  },
+  {
+    "id": "pm-m03",
+    "type": "mc",
+    "roles": [
+      "pm"
+    ],
+    "topics": [],
+    "title": "Which limit binds this hall",
+    "scenario": "A team asks how many more racks of a new design fit in hall 2. Each new rack draws 12 kW. Read the hall data. How many new racks can the hall take?",
+    "exhibit": "Hall 2 capacity report\nOpen rack positions          40\nUsable IT power left         300 kW\nCooling capacity left        360 kW\nNew rack draw                12 kW each",
+    "options": [
+      {
+        "t": "40 racks, the number of open positions.",
+        "why": "40 racks at 12 kW would need 480 kW, more than the 300 kW of power or the 360 kW of cooling left."
+      },
+      {
+        "t": "30 racks, limited by cooling.",
+        "why": "360 / 12 = 30 for cooling, but power allows only 300 / 12 = 25, which is lower."
+      },
+      {
+        "t": "25 racks, limited by power.",
+        "why": "Correct. Usable capacity is set by the most restrictive resource: power allows 25, cooling 30, space 40. The other 15 positions would be stranded space."
+      },
+      {
+        "t": "55 racks, from adding power and cooling.",
+        "why": "Power and cooling are not additive. Each rack needs both, so the smaller limit applies."
+      }
+    ],
+    "a": 2,
+    "src": "https://www.datacenterknowledge.com/business/a-forgotten-data-center-cost-lost-capacity",
+    "from": [
+      "pm-prep:pm-m03"
+    ]
+  },
+  {
+    "id": "pm-m04",
+    "type": "mc",
+    "roles": [
+      "pm"
+    ],
+    "topics": [],
+    "title": "Read the risk register",
+    "scenario": "You have time to work on one risk this week. Probability and impact are scored 1 to 5. Which one should you work first, and why?",
+    "exhibit": "ID  Risk                                     P  I  Owner     Response\nR1  Generator delivery slips past test date  4  5  Vendor PM  none yet\nR2  Badge access delays for new staff        5  2  Security   tracked\nR3  Fiber route damage during civil work     2  5  Carrier    mitigated\nR4  Cooling unit firmware bug at commission  3  3  OEM        none yet",
+    "options": [
+      {
+        "t": "R2, because it has the highest probability.",
+        "why": "High probability alone is not the measure. Its impact is low, so its score of 10 is below R1's 20."
+      },
+      {
+        "t": "R3, because fiber damage would be the most visible failure.",
+        "why": "Its impact is high, but its probability is low and it already has a mitigation in place."
+      },
+      {
+        "t": "R1, because it has the highest probability times impact and no response yet.",
+        "why": "Correct. R1 scores 4 x 5 = 20, the highest, and it has no response. A high score with no plan is the first gap to close."
+      },
+      {
+        "t": "R4, because firmware problems are hard to predict.",
+        "why": "It needs a response too, but it scores 9, well below R1."
+      }
+    ],
+    "a": 2,
+    "src": "https://www.nasa.gov/reference/6-4-technical-risk-management/",
+    "from": [
+      "pm-prep:pm-m04"
+    ]
+  },
+  {
+    "id": "pm-m05",
+    "type": "mc",
+    "roles": [
+      "pm"
+    ],
+    "topics": [],
+    "title": "Choose the redundancy",
+    "scenario": "A hall has a design IT load that needs 4 UPS modules (N = 4). The owner wants the hall to keep full load if any one UPS module fails or is taken down for maintenance, at the lowest module count. How many modules?",
+    "options": [
+      {
+        "t": "4 modules (N)",
+        "why": "With exactly N modules, losing any one drops capacity below the load."
+      },
+      {
+        "t": "5 modules (N+1)",
+        "why": "Correct. N+1 adds one spare module, so any one module can fail or be maintained while 4 still carry the load."
+      },
+      {
+        "t": "8 modules (2N)",
+        "why": "2N survives much more, including the loss of a whole system, but the question asks for the lowest count that survives one module."
+      },
+      {
+        "t": "6 modules (N+2)",
+        "why": "N+2 survives two module losses at once. One is all the owner asked for."
+      }
+    ],
+    "a": 1,
+    "src": "https://uptimeinstitute.com/uptime_assets/d60e4b92ffa912e586a68d76617c4f12c3700681477064382a03207927a1ee96-00001A.pdf",
+    "from": [
+      "pm-prep:pm-m05"
+    ]
+  },
+  {
+    "id": "pm-m06",
+    "type": "mc",
+    "roles": [
+      "pm"
+    ],
+    "topics": [],
+    "title": "A metric that went the wrong way",
+    "scenario": "After a virtualization project, the IT load in a data center fell from 1,000 kW to 700 kW. Total facility power fell from 1,600 kW to 1,260 kW. A director asks why the efficiency report got worse. What is the best answer?",
+    "options": [
+      {
+        "t": "PUE rose from 1.60 to 1.80 because cooling and power losses did not fall as fast as the IT load. The site uses less energy in total, which is the result that matters.",
+        "why": "Correct. PUE = 1,600 / 1,000 = 1.60 before and 1,260 / 700 = 1.80 after. Lower IT load with a fixed overhead raises PUE even though total energy fell by 340 kW."
+      },
+      {
+        "t": "The meters are wrong, because PUE cannot rise when total power falls.",
+        "why": "PUE is a ratio. It rises when the overhead falls less, in proportion, than the IT load."
+      },
+      {
+        "t": "PUE fell from 1.60 to 1.40, so the report is wrong.",
+        "why": "1,260 / 700 = 1.80, not 1.40."
+      },
+      {
+        "t": "The virtualization project failed and should be reversed.",
+        "why": "Total energy fell by 340 kW. PUE measures overhead relative to IT load, not whether the site does more work per watt."
+      }
+    ],
+    "a": 0,
+    "src": "https://datacenters.lbl.gov/sites/default/files/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf",
+    "from": [
+      "pm-prep:pm-m06"
+    ]
+  },
+  {
+    "id": "ana-m01",
+    "type": "mc",
+    "roles": [
+      "analyst"
+    ],
+    "topics": [
+      "credit"
+    ],
+    "topic": "credit",
+    "who": "Freddie Mac",
+    "title": "Two loan vintages",
+    "scenario": "The chart shows the share of loans 60 or more days delinquent by months since origination, for loans made in 2024 and in 2025. What is the best reading?",
+    "chart": {
+      "kind": "line",
+      "title": "60+ day delinquency by months since origination",
+      "x": [
+        "3",
+        "6",
+        "9",
+        "12",
+        "15",
+        "18"
+      ],
+      "suffix": "%",
+      "zero": true,
+      "series": [
+        {
+          "name": "2024 vintage",
+          "values": [
+            0.1,
+            0.25,
+            0.4,
+            0.55,
+            0.65,
+            0.72
+          ]
+        },
+        {
+          "name": "2025 vintage",
+          "values": [
+            0.12,
+            0.34,
+            0.58,
+            0.81,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    "options": [
+      {
+        "t": "The 2025 vintage is performing worse at the same age, so look at what changed in its loans, such as credit scores, LTV, or DTI mix.",
+        "why": "Correct. Comparing at the same months since origination removes the effect of age. At 12 months, 2025 is at 0.81% against 0.55%."
+      },
+      {
+        "t": "The 2024 vintage is worse, because its line goes further right.",
+        "why": "The 2024 line is longer only because those loans are older. At every age both have, 2025 is higher."
+      },
+      {
+        "t": "Both vintages are the same, because both lines rise.",
+        "why": "Delinquency always rises with age at first. The question is how fast, and 2025 rises faster."
+      },
+      {
+        "t": "Delinquency is falling, because the 2025 line stops at 12 months.",
+        "why": "The line stops because the 2025 loans are only 12 months old."
+      }
+    ],
+    "a": 0,
+    "e": "Vintage curves compare loans at the same age, so a younger vintage that runs above an older one at every age is an early warning.",
+    "src": "https://www.freddiemac.com/fmac-resources/research/pdf/general_user_guide_july_2026.pdf",
+    "from": [
+      "analyst-prep:m01"
+    ]
+  },
+  {
+    "id": "ana-m02",
+    "type": "mc",
+    "roles": [
+      "analyst"
+    ],
+    "topics": [
+      "stats"
+    ],
+    "topic": "stats",
+    "who": "All roles",
+    "title": "Before you read the lift",
+    "scenario": "An A/B test was set to split users 50/50. Before reading the result, what should you check in this table?",
+    "exhibit": "Group | Users | Purchases | Conversion\nControl | 50,210 | 2,410 | 4.80%\nTreatment | 44,950 | 2,337 | 5.20%",
+    "options": [
+      {
+        "t": "Nothing; treatment wins by 0.4 points.",
+        "why": "The groups are far from equal in size, which suggests a problem in how users were assigned."
+      },
+      {
+        "t": "The split: 44,950 against 50,210 is far from 50/50. Find out why before trusting the lift.",
+        "why": "Correct. With about 95,000 users, a true 50/50 split would give groups within a few hundred of each other. A gap of over 5,000 is a sample ratio mismatch: some users were lost or assigned unevenly, which can bias the comparison."
+      },
+      {
+        "t": "Whether conversion is above 5%.",
+        "why": "The level of conversion does not show whether the test is valid."
+      },
+      {
+        "t": "Whether the treatment group had more purchases in total.",
+        "why": "Totals depend on group size. Rates are what you compare, and only once the split is trusted."
+      }
+    ],
+    "a": 1,
+    "e": "Check that the experiment ran as designed, starting with the split, before you read any effect.",
+    "src": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm",
+    "from": [
+      "analyst-prep:m02"
+    ]
+  },
+  {
+    "id": "ana-m03",
+    "type": "mc",
+    "roles": [
+      "analyst"
+    ],
+    "topics": [
+      "salesops"
+    ],
+    "topic": "salesops",
+    "who": "Cisco",
+    "title": "End-of-quarter pipeline",
+    "scenario": "Six weeks remain in the quarter. The team needs $2.4 million more bookings to hit quota. The chart shows open pipeline closing this quarter by forecast category. Which statement is best supported?",
+    "chart": {
+      "kind": "bar",
+      "title": "Open pipeline closing this quarter, $ thousands",
+      "x": [
+        "Pipeline",
+        "Best Case",
+        "Commit"
+      ],
+      "series": [
+        {
+          "name": "Open pipeline",
+          "values": [
+            3100,
+            1400,
+            1300
+          ]
+        }
+      ]
+    },
+    "options": [
+      {
+        "t": "The team is safe: total pipeline is $5.8 million, more than twice the gap.",
+        "why": "Most of it is early-stage Pipeline, which closes at a much lower rate than Commit."
+      },
+      {
+        "t": "Commit alone ($1.3 million) does not cover the $2.4 million gap, so hitting quota depends on converting Best Case deals in six weeks.",
+        "why": "Correct. Commit plus Best Case is $2.7 million, just above the gap, so most Best Case deals must close."
+      },
+      {
+        "t": "The team will miss quota by exactly $1.1 million.",
+        "why": "That assumes nothing outside Commit closes, which is too certain."
+      },
+      {
+        "t": "Pipeline should be ignored at this point in the quarter.",
+        "why": "Early-stage deals rarely close in six weeks, but they still matter for next quarter."
+      }
+    ],
+    "a": 1,
+    "e": "Weigh pipeline by category: Commit is most likely to close, then Best Case, then Pipeline.",
+    "src": "https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce",
+    "from": [
+      "analyst-prep:m03"
+    ]
+  },
+  {
+    "id": "ana-m04",
+    "type": "mc",
+    "roles": [
+      "analyst"
+    ],
+    "topics": [
+      "govdata"
+    ],
+    "topic": "govdata",
+    "who": "Fairfax County",
+    "title": "Calls to a service line",
+    "scenario": "A manager says call volume to a county service line \"jumped 30% in December, so we need more staff now\". The chart shows calls by month for two years. What is the best reading?",
+    "chart": {
+      "kind": "line",
+      "title": "Calls per month",
+      "x": [
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "zero": true,
+      "series": [
+        {
+          "name": "2025",
+          "values": [
+            410,
+            400,
+            395,
+            420,
+            430,
+            560
+          ]
+        },
+        {
+          "name": "2026",
+          "values": [
+            415,
+            405,
+            400,
+            425,
+            440,
+            572
+          ]
+        }
+      ]
+    },
+    "options": [
+      {
+        "t": "Demand has grown 30% and will stay high.",
+        "why": "December was also about 30% above November last year, so the jump is seasonal."
+      },
+      {
+        "t": "The December rise repeats every year; compared with last December, calls are up about 2%. Plan seasonal staffing rather than a permanent increase.",
+        "why": "Correct. 572 against 560 is a 2.1% year-over-year rise. Comparing the same month a year earlier removes the seasonal pattern."
+      },
+      {
+        "t": "Calls are falling, because 2026 is close to 2025.",
+        "why": "Every 2026 month is slightly above the same month in 2025."
+      },
+      {
+        "t": "Nothing can be read without a full year of data.",
+        "why": "Two years of the same months are enough to see that December is high both times."
+      }
+    ],
+    "a": 1,
+    "e": "For seasonal data, compare with the same period last year before you call a change a trend.",
+    "src": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc443.htm",
+    "from": [
+      "analyst-prep:m04"
+    ]
+  },
+  {
+    "id": "ana-m05",
+    "type": "mc",
+    "roles": [
+      "analyst"
+    ],
+    "topics": [
+      "govdata"
+    ],
+    "topic": "govdata",
+    "who": "Fairfax County",
+    "title": "A satisfaction score that rose",
+    "scenario": "A program dashboard shows average client satisfaction up from 3.9 to 4.4 out of 5. The survey details are below. What is the main caution?",
+    "exhibit": "Year | Clients served | Surveys returned | Response rate | Average score\n2025 | 1,200 | 480 | 40% | 3.9\n2026 | 1,250 | 150 | 12% | 4.4",
+    "options": [
+      {
+        "t": "The response rate fell from 40% to 12%, so the 2026 average may reflect only the most satisfied clients.",
+        "why": "Correct. When few people respond, those who do can differ from those who do not. The rise may come from who answered, not from better service."
+      },
+      {
+        "t": "The score cannot rise above 4.",
+        "why": "The scale runs to 5."
+      },
+      {
+        "t": "More clients were served, so the score must be right.",
+        "why": "The number served does not fix who answered the survey."
+      },
+      {
+        "t": "150 surveys is too few to compute an average.",
+        "why": "An average can be computed. The concern is whether the 150 represent all clients."
+      }
+    ],
+    "a": 0,
+    "e": "Before reading a change in a survey result, check whether the response rate or the way the survey was given changed.",
+    "src": "https://www.census.gov/programs-surveys/acs/methodology/sample-size-and-data-quality/response-rates.html",
+    "from": [
+      "analyst-prep:m05"
+    ]
+  },
+  {
+    "id": "ana-m06",
+    "type": "mc",
+    "roles": [
+      "analyst"
+    ],
+    "topics": [
+      "ba"
+    ],
+    "topic": "ba",
+    "who": "Navy Federal",
+    "title": "An interest rate shock result",
+    "scenario": "An asset liability model reports net economic value (NEV) under rate shocks. Using NCUA's revised NEV Supervisory Test thresholds, what is this credit union's classification in the +300 basis point shock?",
+    "exhibit": "Scenario | NEV ratio | Change in NEV from base\nBase | 11.0% | 0%\n+100 bp | 9.8% | -12%\n+200 bp | 8.4% | -25%\n+300 bp | 6.6% | -42%",
+    "options": [
+      {
+        "t": "Low",
+        "why": "Low needs post-shock NEV above 7% and sensitivity below 40%. Here NEV is 6.6% and sensitivity 42%."
+      },
+      {
+        "t": "Moderate",
+        "why": "Correct. Post-shock NEV of 6.6% falls in the 4% to 7% band and sensitivity of 42% falls in the 40% to 65% band."
+      },
+      {
+        "t": "High",
+        "why": "High needs post-shock NEV below 4% or sensitivity above 65%."
+      },
+      {
+        "t": "Extreme",
+        "why": "NCUA removed the extreme classification in 2022."
+      }
+    ],
+    "a": 1,
+    "e": "The supervisory test reads the +300 bp shock: the NEV ratio after the shock and the percent change from base.",
+    "src": "https://ncua.gov/regulation-supervision/letters-credit-unions-other-guidance/updates-interest-rate-risk-supervisory-framework-0",
+    "from": [
+      "analyst-prep:m06"
+    ]
+  },
+  {
+    "id": "sol-m01",
+    "type": "mc",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [],
+    "title": "Which question uncovers impact",
+    "scenario": "Discovery call. The prospect says: \"Our deploys are slow.\" Which follow-up question best uncovers business impact?",
+    "options": [
+      {
+        "t": "\"Which CI tool do you use today?\"",
+        "why": "Useful later, but it asks about tools, not about what slow deploys cost the business."
+      },
+      {
+        "t": "\"What happens to the business when a fix takes a week to reach production instead of a day?\"",
+        "why": "Correct. It invites the prospect to describe the cost in their own terms, which is what a metric and a business case are built from."
+      },
+      {
+        "t": "\"Would faster deploys be valuable to you?\"",
+        "why": "A closed, leading question. The answer is always yes and tells you nothing."
+      },
+      {
+        "t": "\"Did you know our customers deploy 10 times faster?\"",
+        "why": "A pitch, not a question. It skips their situation entirely."
+      }
+    ],
+    "a": 1,
+    "src": "https://handbook.gitlab.com/handbook/sales/command-of-the-message/",
+    "from": [
+      "solutions-prep:m01"
+    ]
+  },
+  {
+    "id": "sol-m02",
+    "type": "mc",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [],
+    "title": "Read the usage table",
+    "scenario": "A customer bought 500 seats 5 months ago. Their sponsor says the rollout \"is going fine\". You have this monthly data.",
+    "exhibit": "Month              1     2     3     4     5\nSeats assigned    120   260   410   470   480\nMonthly active     95   180   210   205   190\nSupport tickets     4     9    14    18    22",
+    "options": [
+      {
+        "t": "Adoption is healthy: 480 of 500 seats are assigned.",
+        "why": "Assigned seats are not use. Active users are 190, about 40% of assigned seats, and falling."
+      },
+      {
+        "t": "Active use is flat and falling while seats and tickets grow. Ask what blocks the new users, starting with the ticket themes.",
+        "why": "Correct. Seats assigned and actual use have split since month 3, and tickets rise as use falls, which points to a blocker the users hit."
+      },
+      {
+        "t": "The customer needs more seats.",
+        "why": "Most assigned seats are not in active use, so more seats would not help."
+      },
+      {
+        "t": "Support is the problem, so escalate to the support manager.",
+        "why": "Ticket volume is a symptom. You do not yet know the cause."
+      }
+    ],
+    "a": 1,
+    "src": "https://handbook.gitlab.com/handbook/customer-experience/csm/health-score-triage/",
+    "from": [
+      "solutions-prep:m02"
+    ]
+  },
+  {
+    "id": "sol-m03",
+    "type": "mc",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [],
+    "title": "Plan a 45-minute panel demo",
+    "scenario": "You must present a 45-minute demo to a panel acting as a prospect. The recruiter's brief names three pains: slow releases, security findings found late, and no view of team throughput. Which plan is best?",
+    "options": [
+      {
+        "t": "Ten minutes of company slides, then a tour of every product area in menu order, then questions.",
+        "why": "Slides and a menu tour do not connect to the three pains in the brief."
+      },
+      {
+        "t": "Recap the three pains and agree the goal (3 min); show one workflow that solves all three, ending on the result (25 min); recap value per pain and propose a next step (7 min); questions (10 min).",
+        "why": "Correct. It starts from their pains, shows the outcome, leaves time for questions, and ends with a next step."
+      },
+      {
+        "t": "Show the most advanced feature first to impress the panel, then take questions.",
+        "why": "Impressive features that solve none of their pains do not move a buyer."
+      },
+      {
+        "t": "Skip the demo and spend 45 minutes asking discovery questions.",
+        "why": "Discovery matters, but the brief asks for a demo. Confirm the pains briefly, then show."
+      }
+    ],
+    "a": 1,
+    "src": "https://handbook.gitlab.com/job-families/sales/customer-success-engineer/",
+    "from": [
+      "solutions-prep:m03"
+    ]
+  },
+  {
+    "id": "sol-m04",
+    "type": "mc",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [],
+    "title": "Why the CRM record is missing",
+    "scenario": "Onboarding a sales engagement platform connected to Salesforce. A rep created a new Contact in Salesforce 3 minutes ago and cannot find it in the platform. The integration is healthy. What is the most likely reason?",
+    "options": [
+      {
+        "t": "The integration polls Salesforce for new records on an interval, 10 minutes by default, so the record has not been pulled yet.",
+        "why": "Correct. Outreach documents that it pulls new records and updates from the CRM every 10 minutes by default."
+      },
+      {
+        "t": "Contacts never sync from Salesforce.",
+        "why": "Contacts are among the objects the documented integration syncs."
+      },
+      {
+        "t": "The rep must re-enter the contact manually.",
+        "why": "Manual entry creates duplicates. Wait for the next poll first."
+      },
+      {
+        "t": "Salesforce Professional Edition blocks all syncing.",
+        "why": "Edition affects API access, but the integration here is healthy and other records sync."
+      }
+    ],
+    "a": 0,
+    "src": "https://support.outreach.io/hc/en-us/articles/204659768",
+    "from": [
+      "solutions-prep:m04"
+    ]
+  },
+  {
+    "id": "sol-m05",
+    "type": "mc",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [],
+    "title": "Where the checkout breaks",
+    "scenario": "A merchant using a direct API integration with Affirm says customers finish checkout at Affirm and return to the store, but the orders never show as paid. Which step is most likely missing?",
+    "options": [
+      {
+        "t": "The merchant never sends the returned `checkout_token` to Affirm to authorize the transaction.",
+        "why": "Correct. Approval returns a `checkout_token` to the confirmation URL. The merchant must send it to Affirm to authorize and store the `transaction_id`."
+      },
+      {
+        "t": "The customer did not see the promotional messaging.",
+        "why": "Messaging affects whether shoppers choose Affirm, not whether a finished checkout is authorized."
+      },
+      {
+        "t": "Affirm did not approve any customer.",
+        "why": "The customers returned to the store after checkout, which happens after approval."
+      },
+      {
+        "t": "The merchant must call `affirm.checkout.open()` again on return.",
+        "why": "That opens a new checkout. The returned token is what completes this one."
+      }
+    ],
+    "a": 0,
+    "src": "https://docs.affirm.com/payments/docs/direct-api-overview",
+    "from": [
+      "solutions-prep:m05"
+    ]
+  },
+  {
+    "id": "sol-m06",
+    "type": "mc",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [],
+    "title": "Which DORA number to show",
+    "scenario": "A customer's VP of engineering asks: \"How long does it take a merged change to reach production?\" In GitLab terms, which metric answers that?",
+    "options": [
+      {
+        "t": "Deployment frequency.",
+        "why": "It counts deployments per day. It says nothing about how long one change waits."
+      },
+      {
+        "t": "Lead time for changes.",
+        "why": "Correct. GitLab measures it from merge request merge time to code running in production."
+      },
+      {
+        "t": "Value stream analytics lead time, from issue created to issue closed.",
+        "why": "That includes planning and coding time, so it answers a wider question."
+      },
+      {
+        "t": "Change failure rate.",
+        "why": "It measures how often deployments cause incidents, not speed."
+      }
+    ],
+    "a": 1,
+    "src": "https://docs.gitlab.com/user/analytics/dora_metrics/",
+    "from": [
+      "solutions-prep:m06"
+    ]
+  },
+  {
+    "id": "sol-m07",
+    "type": "mc",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [],
+    "title": "Reimbursements in NetSuite",
+    "scenario": "A Ramp customer's controller asks where employee reimbursements will appear in NetSuite after go-live. What should the implementer say, based on Ramp's documentation?",
+    "options": [
+      {
+        "t": "As credit card transactions on the Ramp card account.",
+        "why": "Ramp documents that card transactions sync as credit card transactions. Reimbursements are handled differently."
+      },
+      {
+        "t": "As vendor bills, with the employee as the vendor, paid by a bill payment.",
+        "why": "Correct. Ramp documents reimbursements as vendor bills with the employee as vendor; a batch produces one bill payment applied to them."
+      },
+      {
+        "t": "As journal entries only.",
+        "why": "Ramp uses journal entries for accruals of unsynced card transactions, not for reimbursements."
+      },
+      {
+        "t": "They do not sync, and must be keyed in by hand.",
+        "why": "They do sync. Keying them in would create duplicates."
+      }
+    ],
+    "a": 1,
+    "src": "https://support.ramp.com/hc/en-us/articles/4435677996947-NetSuite-overview",
+    "from": [
+      "solutions-prep:m07"
+    ]
+  },
+  {
+    "id": "dcc-m01",
+    "type": "mc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "Choose a supplier from a weighted scorecard",
+    "scenario": "You are comparing three bids for 24 medium-voltage transformers. Before the bids opened, the team agreed these weights: total cost 40%, lead time 30%, quality and warranty 20%, supplier risk 10%. Scores are 1 to 5, higher is better. The project needs the transformers on site in 60 weeks.",
+    "exhibit": "Criterion (weight)          Bid X     Bid Y     Bid Z\nTotal cost, 10 yr (40%)       5         4         3\nLead time (30%)               2         4         5\n  quoted weeks               72        56        48\nQuality, warranty (20%)       4         4         3\nSupplier risk (10%)           3         4         2\n  note                  one plant  two plants  new to US\nWeighted score              3.7       4.0       3.7",
+    "options": [
+      {
+        "t": "Bid X, because it has the lowest total cost.",
+        "why": "Its 72 week lead time misses the 60 week need date. Lowest cost does not help if the hall opens 12 weeks late."
+      },
+      {
+        "t": "Bid Y: highest weighted score, and its 56 weeks meets the 60 week need with 4 weeks of float. Ask Z to explain its risk if a second source is needed.",
+        "why": "Best. It wins on the weights agreed before the bids, meets the date, and keeps a fallback."
+      },
+      {
+        "t": "Bid Z, because it is the fastest.",
+        "why": "Speed is one criterion. Z scores lowest on cost, quality, and risk, and is new to the US market, which matters for warranty service."
+      },
+      {
+        "t": "Change the weights to 60% cost so that the cheapest bid wins.",
+        "why": "Changing weights after seeing the bids makes the evaluation unfair and hard to defend in an audit."
+      }
+    ],
+    "a": 1,
+    "workLabel": "Model recommendation",
+    "work": "Weighted score = sum of weight × score.\nX: 0.4 × 5 + 0.3 × 2 + 0.2 × 4 + 0.1 × 3 = 2.0 + 0.6 + 0.8 + 0.3 = 3.7\nY: 0.4 × 4 + 0.3 × 4 + 0.2 × 4 + 0.1 × 4 = 4.0\nZ: 0.4 × 3 + 0.3 × 5 + 0.2 × 3 + 0.1 × 2 = 1.2 + 1.5 + 0.6 + 0.2 = 3.5\nThe exhibit shows Z as 3.7. That total is wrong: Z is 3.5. It does not change the ranking here, but always recompute a scorecard you are handed.\n\nRecommendation (three lines): \"Award to Y. It scores highest on the agreed weights (4.0 against X 3.7 and Z 3.5) and its 56 week lead time meets our week 60 need with 4 weeks of float. X is cheaper over 10 years but arrives 12 weeks late; Z is fastest but carries the most risk. Next step: negotiate liquidated damages tied to the 56 week date and a milestone schedule.\"",
+    "src": "https://www.cips.org/intelligence-hub/supplier-relationship-management/performance",
+    "from": [
+      "datacenter-ops-prep:m01"
+    ]
+  },
+  {
+    "id": "dcc-m02",
+    "type": "mc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "The switchgear will ship late",
+    "scenario": "The supplier of the main switchgear for a new hall writes that factory testing found a defect and shipment moves from week 40 to week 46. Commissioning starts in week 44, and the first customer is contracted to move in on week 52. What do you do first?",
+    "options": [
+      {
+        "t": "Tell the customer the hall will open 6 weeks late.",
+        "why": "Too early. You do not yet know whether the 6 weeks reach the customer date. Find the effect first."
+      },
+      {
+        "t": "Find the effect on the critical path with the project team: what slips if the gear arrives in week 46, how much float exists between week 46 and week 52, and what can be resequenced. Then ask the supplier for a recovery plan with dates.",
+        "why": "Best. You learn whether the delay matters, and you get options with a cost and a date for each before anyone escalates."
+      },
+      {
+        "t": "Cancel the order and buy from another supplier.",
+        "why": "A new order of switchgear takes far longer than 6 weeks. Cancelling turns a 6 week slip into a much larger one."
+      },
+      {
+        "t": "Apply liquidated damages and wait.",
+        "why": "Damages may apply under the contract, but they compensate; they do not recover the schedule. Recovery comes first."
+      }
+    ],
+    "a": 1,
+    "workLabel": "Model approach",
+    "work": "1. Confirm the facts in writing: the defect, the new ship date, and the supplier's confidence in it.\n2. Map the effect: arrival week 46 + transport and setting + commissioning. Is there float before week 52?\n3. Options, each with a cost and a date: expedited freight, partial shipment of the sections that passed testing, second shift at the factory, resequencing commissioning, temporary power for testing.\n4. Decide with the project lead, then tell stakeholders what changed, the effect, and the plan.\n5. Record it for the supplier scorecard and check the contract for delay remedies.",
+    "src": "https://ww3.rics.org/uk/en/journals/construction-journal/what-is-owner-furnished-contractor-installed-procurement.html",
+    "from": [
+      "datacenter-ops-prep:m02"
+    ]
+  },
+  {
+    "id": "dcc-m03",
+    "type": "mc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "Which room needs capacity first",
+    "scenario": "You are asked which data hall will run out first. Each row shows how much of the hall's usable capacity is committed today, and its growth per month.",
+    "exhibit": "Hall   Power used   Cooling used   Space used   Growth per month\nH1        78%           71%          88%       1% of each\nH2        84%           93%          70%       1% of each\nH3        90%           82%          65%       1% of each",
+    "options": [
+      {
+        "t": "H1, because its space is 88% used.",
+        "why": "H1 binds at 88% (space), 12 points from full."
+      },
+      {
+        "t": "H2, because its cooling is 93% used.",
+        "why": "Correct. H2 binds at 93% cooling, 7 points from full, so it runs out in about 7 months. Its free power is stranded by cooling."
+      },
+      {
+        "t": "H3, because its power is 90% used.",
+        "why": "H3 binds at 90% power, 10 points from full: second to run out."
+      },
+      {
+        "t": "They all run out together, because growth is the same.",
+        "why": "Same growth, different starting points. The highest single resource decides."
+      }
+    ],
+    "a": 1,
+    "src": "https://download.se.com/files?p_Doc_Ref=SPD_NRAN-6C25XM_EN",
+    "from": [
+      "datacenter-ops-prep:m03"
+    ]
+  },
+  {
+    "id": "dcc-m04",
+    "type": "mc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "An invoice is on hold",
+    "scenario": "A supplier writes that its invoice has not been paid after 45 days, on net 30 terms. Accounts payable shows the invoice on hold. You pull the three records.",
+    "exhibit": "Purchase order   PO-4471   40 rack PDUs   $1,200 each   $48,000\nGoods receipt    GR-9012   36 rack PDUs received\nInvoice          INV-338   40 rack PDUs   $1,200 each   $48,000",
+    "options": [
+      {
+        "t": "The price on the invoice does not match the purchase order.",
+        "why": "Both show $1,200 a unit."
+      },
+      {
+        "t": "The invoice bills 40 units but only 36 were received, so the three-way match fails on quantity.",
+        "why": "Correct. Find out whether 4 units are missing, still in transit, or were received but not entered. Then either correct the receipt or ask for a credit or a revised invoice for 36."
+      },
+      {
+        "t": "Net 30 terms mean the invoice is not due yet.",
+        "why": "Net 30 means due 30 days after the invoice date; 45 days is past due."
+      },
+      {
+        "t": "The supplier is not set up in the system.",
+        "why": "Nothing in the records suggests that. The match itself shows the problem."
+      }
+    ],
+    "a": 1,
+    "src": "https://learn.microsoft.com/en-us/dynamics365/finance/accounts-payable/three-way-matching-policies",
+    "from": [
+      "datacenter-ops-prep:m04"
+    ]
+  },
+  {
+    "id": "dcc-m05",
+    "type": "mc",
+    "roles": [
+      "dc-capacity"
+    ],
+    "topics": [],
+    "title": "Who bears the loss at sea",
+    "scenario": "You bought a large transformer from an overseas maker on FOB, named port of loading, Incoterms 2020. The transformer was damaged by a storm during the ocean voyage. Under the Incoterms rule alone, who bears the risk of that loss?",
+    "options": [
+      {
+        "t": "The seller, because the goods had not arrived.",
+        "why": "Under FOB, delivery happens when the goods are on board the vessel at the port of loading, and risk passes then."
+      },
+      {
+        "t": "The buyer, because risk passed when the goods were placed on board at the port of loading.",
+        "why": "Correct. This is why buyers on FOB terms arrange their own cargo insurance for the ocean leg."
+      },
+      {
+        "t": "The ocean carrier, always.",
+        "why": "Carrier liability is limited by the carriage contract and law; the Incoterms rule decides risk between seller and buyer."
+      },
+      {
+        "t": "Nobody, because Incoterms do not cover risk.",
+        "why": "Risk of loss is one of the main things an Incoterms rule sets. Incoterms do not decide title or payment."
+      }
+    ],
+    "a": 1,
+    "src": "https://www.trade.gov/know-your-incoterms",
+    "from": [
+      "datacenter-ops-prep:m05"
+    ]
+  },
+  {
+    "id": "dct-m01",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "title": "Read the BMC event log",
+    "scenario": "Ticket: \"Host rebooted twice overnight.\" You pull the BMC event log with `ipmitool sel elist`. What is the most likely cause, and what do you do first?",
+    "exhibit": "Composed example log\n 1a | 12/14/2026 | 23:02:11 | Memory #0x87 | Correctable ECC | Asserted | DIMM A3\n 1b | 12/14/2026 | 23:40:56 | Memory #0x87 | Correctable ECC | Asserted | DIMM A3\n 1c | 12/15/2026 | 01:13:20 | Memory #0x87 | Correctable ECC | Asserted | DIMM A3\n 1d | 12/15/2026 | 02:05:47 | Memory #0x87 | Uncorrectable ECC | Asserted | DIMM A3\n 1e | 12/15/2026 | 02:05:49 | System Event | OEM System Boot Event | Asserted\n 1f | 12/15/2026 | 04:31:02 | Memory #0x87 | Uncorrectable ECC | Asserted | DIMM A3\n 20 | 12/15/2026 | 04:31:04 | System Event | OEM System Boot Event | Asserted",
+    "options": [
+      {
+        "t": "A failing DIMM in slot A3. Save the log, confirm the slot and serial, and follow the memory replacement process (cold swap, server drained).",
+        "why": "Correct. Rising correctable errors on one DIMM, then uncorrectable errors right before each reboot, point at that module. Save the evidence before anything else."
+      },
+      {
+        "t": "A power supply fault. Replace PSU 1.",
+        "why": "No power supply event appears. The reboots line up with memory errors."
+      },
+      {
+        "t": "A software crash. Reinstall the operating system.",
+        "why": "The hardware log shows an uncorrectable memory error seconds before each reboot. That is a hardware cause."
+      },
+      {
+        "t": "Clear the event log and watch whether it happens again.",
+        "why": "Clearing destroys the evidence and the pattern is already clear."
+      }
+    ],
+    "a": 0,
+    "src": "https://docs.kernel.org/driver-api/edac.html",
+    "from": [
+      "technician-prep:m01"
+    ]
+  },
+  {
+    "id": "dct-m02",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "title": "Read the power supply LEDs",
+    "scenario": "A Lenovo SR650 V3 shows a yellow system error LED. At the rear you see the LEDs below. The server is still running. What do you conclude?",
+    "exhibit": "PSU 1: input LED green, output LED green, error LED off\nPSU 2: input LED off,   output LED off,   error LED off",
+    "options": [
+      {
+        "t": "PSU 2 has failed. Order a replacement.",
+        "why": "The input LED is off, so the supply is getting no AC. That is a feed or cord problem until proven otherwise."
+      },
+      {
+        "t": "PSU 2 has no input power. Check its power cord at both ends and whether the PDU outlet or feed it uses is live.",
+        "why": "Correct. Input off means no AC is reaching the supply. Check the cheap and likely causes first: a loose cord or a dead PDU outlet or feed."
+      },
+      {
+        "t": "Both supplies have failed.",
+        "why": "PSU 1 shows normal input and output, and the server is running on it."
+      },
+      {
+        "t": "The system board has failed.",
+        "why": "Nothing points at the board. The evidence is on the input side of PSU 2."
+      }
+    ],
+    "a": 1,
+    "src": "https://pubs.lenovo.com/sr650-v3/power_supply_leds",
+    "from": [
+      "technician-prep:m02"
+    ]
+  },
+  {
+    "id": "dct-m03",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "title": "A degraded software RAID array",
+    "scenario": "A Linux host alerts on its software RAID. You run `cat /proc/mdstat`. What is the state, and what is the safe next step?",
+    "exhibit": "Composed example output\nPersonalities : [raid1]\nmd0 : active raid1 sdb1[1](F) sda1[0]\n      976630464 blocks super 1.2 [2/1] [U_]\n\nunused devices: <none>",
+    "options": [
+      {
+        "t": "The array is healthy.",
+        "why": "`[2/1]` means one of two members is working, and `[U_]` shows one missing. `(F)` marks sdb1 as failed."
+      },
+      {
+        "t": "sdb1 has failed and the mirror runs on sda alone. Confirm the physical drive for sdb by serial, then fail, remove, replace and add it back under the change process.",
+        "why": "Correct. The mirror has no redundancy left, so the next pull must be the right drive. Match the serial (`lsblk -o NAME,SERIAL`) to the label before removal."
+      },
+      {
+        "t": "sda1 has failed. Replace sda.",
+        "why": "`(F)` is on sdb1, not sda1. Pulling sda would take the only working member and lose the array."
+      },
+      {
+        "t": "Run `mdadm --create` to make a new array.",
+        "why": "Create builds a new array and can destroy the data. This is a member replacement."
+      }
+    ],
+    "a": 1,
+    "src": "https://www.kernel.org/doc/html/latest/admin-guide/md.html",
+    "from": [
+      "technician-prep:m03"
+    ]
+  },
+  {
+    "id": "dct-m04",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "title": "Link down after a cable move",
+    "scenario": "After a recabling job, one server port shows no link. The switch side shows the readings below for the 25G SR optic on that port. What is the most likely cause?",
+    "exhibit": "Composed example DOM readings\nPort   Temp(C)  Tx(dBm)  Rx(dBm)  Rx Low Alarm  Rx Low Warn\nEth1/7  38.2    -1.1     -40.0     -13.9         -9.9",
+    "options": [
+      {
+        "t": "The switch optic is overheating.",
+        "why": "38 C is a normal module temperature."
+      },
+      {
+        "t": "No light reaches the switch receiver: check the patch at the server end, the polarity (Tx and Rx swapped) and the cleanliness, one change at a time.",
+        "why": "Correct. The switch transmits normally, but Rx is at the floor value. Light from the server is not arriving. A recabling job makes a swapped pair or wrong port likely."
+      },
+      {
+        "t": "The switch optic transmitter is dead.",
+        "why": "Tx is -1.1 dBm, which is a normal transmit level."
+      },
+      {
+        "t": "The link is fine; -40 dBm is normal.",
+        "why": "-40 dBm is far below the low alarm of -13.9 dBm. It means no usable light."
+      }
+    ],
+    "a": 1,
+    "src": "https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-17/226619-troubleshoot-transceivers-in-cisco-ios.html",
+    "from": [
+      "technician-prep:m04"
+    ]
+  },
+  {
+    "id": "dct-m05",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "title": "A drive that is about to fail",
+    "scenario": "A hard drive in a RAID 6 array logged read errors. You run `smartctl -a /dev/sdd`. What does the evidence say?",
+    "exhibit": "Composed example output (abridged)\nSMART overall-health self-assessment test result: PASSED\nID# ATTRIBUTE_NAME          VALUE WORST THRESH RAW_VALUE\n  5 Reallocated_Sector_Ct   088   088   010    312\n197 Current_Pending_Sector  100   100   000    48\n198 Offline_Uncorrectable   100   100   000    48",
+    "options": [
+      {
+        "t": "The drive is healthy because the health test says PASSED.",
+        "why": "PASSED only means no attribute crossed its vendor threshold yet. Hundreds of reallocated sectors and 48 pending sectors show a drive that is wearing out."
+      },
+      {
+        "t": "The drive is degrading: many sectors were remapped and 48 are pending or uncorrectable. Raise it for a proactive replacement with the array owner.",
+        "why": "Correct. Attributes 5, 197 and 198 with non-zero raw values are classic early warnings. RAID 6 still has redundancy, so this is a planned swap, not a rush."
+      },
+      {
+        "t": "The cable is bad.",
+        "why": "A cable fault shows as interface CRC errors (attribute 199), not as pending sectors on the media."
+      },
+      {
+        "t": "Pull the drive now without telling anyone.",
+        "why": "Changes are coordinated. Pulling a drive without the owner knowing can collide with other work, such as a rebuild."
+      }
+    ],
+    "a": 1,
+    "src": "https://linux.die.net/man/8/smartctl",
+    "from": [
+      "technician-prep:m05"
+    ]
+  },
+  {
+    "id": "dct-m06",
+    "type": "mc",
+    "roles": [
+      "dc-tech"
+    ],
+    "topics": [],
+    "title": "Server does not power on",
+    "scenario": "A server was just installed. You press the power button and nothing happens. The front power LED is blinking fast, about four times a second. Both power supplies show input LED green. What should you do?",
+    "options": [
+      {
+        "t": "Replace the power supplies.",
+        "why": "Both supplies show input power, and the LED pattern points at a start-up state, not a power fault."
+      },
+      {
+        "t": "Wait until the management controller finishes starting (the LED changes to a slow blink), then press the power button again.",
+        "why": "Correct. On the Lenovo SR650 V3, a fast blink means the XCC is initializing and the server is not ready to power on. A slow blink means standby."
+      },
+      {
+        "t": "Hold the power button for 30 seconds.",
+        "why": "A long press is a force-off on many servers. It does not speed up the controller start."
+      },
+      {
+        "t": "Reseat all DIMMs.",
+        "why": "Nothing points at memory yet. The server has not tried to start."
+      }
+    ],
+    "a": 1,
+    "src": "https://pubs.lenovo.com/sr650-v3/server_front_panel_leds",
+    "from": [
+      "technician-prep:m06"
+    ]
+  }
+]);

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interview practice</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<main id="main">
+  <p class="muted" id="loading">Loading.</p>
+</main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script>
+// Home: without ?role (or with ?pick=1) it lists the roles. With ?role=<id> it is that role's start page:
+// the study plan with live progress, the practice pages, related items from other roles, and the background.
+Prep.ready(function (R) {
+  var P = Prep, esc = P.esc, s = P.load();
+  var main = document.getElementById('main');
+  var Q = window.QUESTIONS || [], S = window.SCEN || [], G = window.GLOSSARY || [], GD = window.GUIDE || [];
+  var B = window.BEHAVIORAL || {}, PROMPTS = B.prompts || [];
+  var stats = s.qstats || {}, scen = (s.scen && s.scen.items) || {};
+  var picking = !P.params.has('role') || P.params.get('pick') === '1' || P.role === 'all';
+  P.nav('index.html');
+
+  function inR(it, r) { return (it.roles || []).indexOf(r) >= 0; }
+  function counts(r) {
+    return {
+      q: Q.filter(function (x) { return inR(x, r); }), s: S.filter(function (x) { return inR(x, r); }),
+      g: G.filter(function (x) { return inR(x, r); }), gd: GD.filter(function (x) { return inR(x, r); })
+    };
+  }
+  function answered(qs) { return qs.filter(function (q) { return stats[q.id]; }).length; }
+
+  // ------------------------------------------------------------ role picker
+  if (picking) {
+    document.title = 'Interview practice';
+    var last = s.role && s.role !== 'all' ? P.roleById(s.role) : null;
+    var h = '<h1>Interview practice</h1>' +
+      '<p class="lead">Pick the role you are preparing for. Every page then shows that role\'s study plan, questions, scenarios, terms and guide first, from one shared knowledge base. All questions and scenarios are original. None are an employer\'s.</p>' +
+      (last ? '<p><a class="btn primary" href="' + esc(P.href('index.html', '', last.id)) + '">Continue: ' + esc(last.name) + '</a></p>' : '') +
+      '<div class="role-grid">';
+    P.ROLES.forEach(function (r) {
+      var c = counts(r.id), done = s.plan && s.plan[r.id] ? Object.keys(s.plan[r.id]).length : 0;
+      var seen = answered(c.q);
+      h += '<a class="card role-card' + (last && last.id === r.id ? ' current' : '') + '" href="' + esc(P.href('index.html', '', r.id)) + '">' +
+        '<h3>' + esc(r.name) + '</h3><p>' + esc(r.blurb || '') + '</p>' +
+        '<span class="counts">' + c.q.length + ' questions, ' + c.s.length + ' scenarios, ' + c.g.length + ' terms, ' + c.gd.length + ' guide sections' +
+        (seen || done ? '<br>' + seen + ' questions answered, ' + done + ' of ' + r.plan.length + ' plan steps ticked' : '') + '</span></a>';
+    });
+    h += '</div>';
+    var shared = { q: Q.filter(function (x) { return x.roles.length > 1; }).length, g: G.filter(function (x) { return x.roles.length > 1; }).length };
+    h += '<div class="card"><h2 style="margin-top:0">Everything, all roles</h2>' +
+      '<p>' + Q.length + ' questions, ' + S.length + ' scenarios, ' + G.length + ' terms and ' + GD.length + ' guide sections. ' + shared.q + ' questions and ' + shared.g + ' terms are shared by two or more roles.</p>' +
+      '<p class="row">' + [['guide.html', 'Study guide'], ['terms.html', 'Terms'], ['quiz.html', 'Quiz'], ['scenarios.html', 'Scenarios'], ['behavioral.html', 'Behavioral']].map(function (p) {
+        return '<a class="btn" href="' + esc(P.href(p[0], '', 'all')) + '">' + p[1] + '</a>';
+      }).join(' ') + '</p></div>' +
+      '<div class="card"><h3 style="margin-top:0">How it works</h3><ul>' +
+      '<li><b>One knowledge base.</b> A question, term or guide section is stored once and tagged with every role it serves. A term that several roles use has one card with all of its sources.</li>' +
+      '<li><b>Role first.</b> Each page lists the chosen role\'s items first, in its study order. A switch on each page adds related items from other roles, or shows all roles.</li>' +
+      '<li><b>Progress</b> is saved in this browser only. Progress from the old one-role pages is copied in the first time a page opens. Nothing is sent anywhere.</li>' +
+      '<li><b>Feedback.</b> Each page has a "Copy for Claude" button that copies your results or your written answer with the criteria.</li></ul></div>' +
+      '<footer class="note">Unofficial practice. Not affiliated with any employer named here. Take every real assessment and interview yourself.</footer>';
+    main.innerHTML = h;
+    return;
+  }
+
+  // ------------------------------------------------------------ start page of one role
+  var c = counts(R.id), mineQ = c.q, mineS = c.s;
+  document.title = R.title;
+  var planDone = function () { return ((P.load().plan || {})[R.id]) || {}; };
+  function linkLabel(label, href) {
+    var m = /^quiz\.html\?(.*)$/.exec(href);
+    if (m) {
+      var pr = new URLSearchParams(m[1]), ts = (pr.get('topics') || '').split(',').filter(Boolean);
+      if (ts.length && pr.get('mode') !== 'missed') {
+        var n = mineQ.filter(function (q) { return q.topics.some(function (t) { return ts.indexOf(t) >= 0; }); }).length;
+        return label + ', ' + n + ' questions';
+      }
+    }
+    m = /^scenarios\.html\?(.*)$/.exec(href);
+    if (m) {
+      var p2 = new URLSearchParams(m[1]), ty = (p2.get('types') || '').split(',').filter(Boolean), tp = p2.get('topic');
+      var k = mineS.filter(function (x) { return (!ty.length || ty.indexOf(x.type) >= 0) && (!tp || x.topic === tp || (x.topics || []).indexOf(tp) >= 0); }).length;
+      return label + ', ' + k + ' items';
+    }
+    return label;
+  }
+  function linkHref(href) {
+    if (href.charAt(0) === '#') return href;
+    var at = href.indexOf('?'), hashAt = href.indexOf('#');
+    var page = href.split(/[?#]/)[0], q = at >= 0 ? href.slice(at + 1, hashAt > at ? hashAt : undefined) : '', hash = hashAt >= 0 ? href.slice(hashAt) : '';
+    return P.href(page + hash, q);
+  }
+  function stepStat(st) {
+    var out = [];
+    if (st.topics && !st.missed) {
+      var qs = mineQ.filter(function (q) { return q.topics.some(function (t) { return st.topics.indexOf(t) >= 0; }); }), done = 0, r = 0, tries = 0;
+      qs.forEach(function (q) { var x = stats[q.id]; if (x) { done++; r += x.r; tries += x.n; } });
+      if (done) out.push(done + ' of ' + qs.length + ' answered, ' + Math.round(100 * r / tries) + '% right');
+    }
+    if (st.types || st.scenTopic) {
+      var all = mineS.filter(function (x) { return (!st.types || st.types.indexOf(x.type) >= 0) && (!st.scenTopic || x.topic === st.scenTopic); });
+      var n = all.filter(function (x) { return scen[x.id]; }).length;
+      if (n) out.push(n + ' of ' + all.length + ' scenarios done');
+    }
+    if (st.missed) {
+      var miss = mineQ.filter(function (q) { return stats[q.id] && stats[q.id].last === 0; }).length;
+      out.push(Object.keys(stats).length ? (miss ? miss + ' to redo now' : 'No misses to redo') : '');
+    }
+    if (st.behavioral) {
+      var beh = s.beh || {}, stories = beh.stories || {};
+      var mine = PROMPTS.filter(function (p) { return inR(p, R.id); });
+      var w = mine.filter(function (p) { return stories[p.id]; }).length;
+      var ch = Object.keys(beh.choices || {}).map(function (k) { var x = beh.choices[k]; return x && x.n ? x.right + ' of ' + x.n + ' right in the last drill' : ''; }).filter(Boolean);
+      if (w) out.push(w + ' of ' + mine.length + ' stories written');
+      if (ch.length) out.push(ch[0]);
+    }
+    if (st.workstyles) {
+      var ws = s.ws || {};
+      if (ws.pairs || ws.rate) out.push([ws.pairs ? 'Part 1 done' : '', ws.rate ? 'Part 2 done' : ''].filter(Boolean).join(', '));
+    }
+    return out.filter(Boolean).join('. ');
+  }
+
+  var h = '<h1>' + esc(R.title) + '</h1><p class="lead">' + R.lead + '</p>' +
+    '<p class="small muted">Role: ' + esc(R.name) + '. <a href="index.html?pick=1">Change the role</a></p>';
+  // Study plan.
+  h += '<section class="card prio" id="priority" aria-labelledby="prioTitle"><div class="spread"><h2 id="prioTitle">' + esc(R.planTitle || 'Study plan') + '</h2>' +
+    '<span class="small muted" id="prioCount"></span></div><p class="intro">' + (R.planIntro || '') + '</p>' +
+    '<div class="bar" id="prioBar" role="progressbar" aria-label="Important steps done" aria-valuemin="0"><span style="width:0"></span></div>';
+  var from = 0;
+  ['more', 'less'].forEach(function (tr) {
+    var list = R.plan.filter(function (x) { return x.tier === tr; });
+    if (!list.length) return;
+    var total = list.reduce(function (a, x) { return a + (typeof x.minutes === 'number' ? x.minutes : 0); }, 0);
+    var note = (R.tierNotes || {})[tr] || (total ? 'About ' + P.mins(total) : '');
+    h += '<div class="tier-group" data-tier="' + tr + '"><h3>' + P.tierTag(tr) + ' ' + esc(note) + '</h3><ol class="prio-steps" style="--from:' + from + '">';
+    list.forEach(function (st) {
+      h += '<li><input type="checkbox" id="p-' + esc(st.key) + '" data-key="' + esc(st.key) + '">' +
+        '<label class="st" for="p-' + esc(st.key) + '"><span>' + esc(st.name) + '</span><small>' + (st.why || '') + '</small><small class="stat">' + esc(stepStat(st)) + '</small></label>' +
+        '<span class="time">' + esc(P.mins(st.minutes)) + '</span><span class="links">' +
+        st.links.map(function (l) { return '<a href="' + esc(linkHref(l[1])) + '">' + esc(linkLabel(l[0], l[1])) + '</a>'; }).join('') + '</span></li>';
+    });
+    h += '</ol></div>';
+    from += list.length;
+  });
+  if (R.skip && R.skip.length) h += '<div class="tier-group" data-tier="skip"><h3>' + P.tierTag('skip') + '</h3><ul class="skip-list">' + R.skip.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>';
+  h += '</section>';
+
+  // Practice pages.
+  var hist = (s.quizHistory || []).filter(function (x) { return x.role === R.id; }), lastQ = hist[hist.length - 1];
+  var diagrams = 0; c.gd.forEach(function (g) { diagrams += ((g.html || '').match(/data-diagram=/g) || []).length; });
+  var zh = c.g.filter(function (x) { return x.zh; }).length;
+  var cards = [
+    ['guide.html', 'Study guide', c.gd.length + ' sections' + (diagrams ? ', ' + diagrams + ' diagrams' : ''), 'The facts behind the questions, in this role\'s order. Read a section when a quiz answer sends you there.'],
+    ['terms.html', 'Terms', c.g.length + ' terms' + (zh ? ', ' + zh + ' with Mandarin' : ''), 'What each term is, an example, what it is often confused with, and what to remember for the ' + P.testWord() + '.'],
+    ['quiz.html', R.quizName || 'Quiz', mineQ.length + ' questions, ' + answered(mineQ) + ' answered' + (lastQ ? '. Last session: ' + lastQ.right + ' of ' + lastQ.total : ''), 'Multiple choice. Each answer shows why, and links to the study guide and the source.'],
+    ['scenarios.html', R.scenarioName || 'Scenarios', mineS.length + ' items, ' + mineS.filter(function (x) { return scen[x.id]; }).length + ' done', (R.scenarioLead || '').replace(/<[^>]+>/g, '')]
+  ];
+  var bp = PROMPTS.filter(function (p) { return inR(p, R.id); });
+  cards.push(['behavioral.html', 'Behavioral', bp.length + ' prompts', 'Employer values, prompts, a STAR story builder with checks, and choice drills.']);
+  if ((R.modules || []).indexOf('workstyles') >= 0) cards.push(['workstyles.html', 'Work styles', (s.ws && (s.ws.pairs || s.ws.rate) ? 'Done before' : 'Not run yet'), 'Forced-choice and rating items mapped to the Leadership Principles, with a consistency report.']);
+  h += '<h2>Practice pages</h2><div class="grid">' + cards.map(function (x) {
+    return '<div class="card tool-card"><h3>' + esc(x[1]) + '</h3><p class="muted small">' + esc(x[2]) + '</p><p>' + esc(x[3]) + '</p>' +
+      '<a class="btn primary" href="' + esc(P.href(x[0])) + '">Open</a></div>';
+  }).join('') + '</div>';
+
+  // Related items from other roles.
+  var relQ = Q.filter(function (x) { return !inR(x, R.id) && P.isRelated(x); }).length;
+  var relG = G.filter(function (x) { return !inR(x, R.id) && P.isRelated(x); }).length;
+  var relGD = GD.filter(function (x) { return !inR(x, R.id) && P.isRelated(x); });
+  h += '<div class="card"><h3 style="margin-top:0">Related from other roles</h3>' +
+    '<p>Other roles have ' + relQ + ' questions, ' + relG + ' terms and ' + relGD.length + ' guide sections on this role\'s topics or on topics close to them (' +
+    (R.related || []).map(function (t) { return esc(P.topicInfo(t).name); }).join(', ') + '). They are hidden by default. Turn them on with the switch at the top of each page, or open them here:</p>' +
+    '<p class="row"><a class="btn" href="' + esc(P.href('quiz.html', 'scope=related')) + '">Quiz with related</a> <a class="btn" href="' + esc(P.href('terms.html', 'scope=related')) + '">Terms with related</a> <a class="btn" href="' + esc(P.href('guide.html', 'scope=related')) + '">Guide with related</a></p></div>';
+
+  // Hiring stages (structured for the program manager role).
+  if (R.stages && R.stages.length) {
+    h += '<h2 id="stages">Hiring stages by employer</h2>';
+    R.stages.forEach(function (e) {
+      h += '<div class="card"><h3 style="margin-top:0">' + esc(e.name) + '</h3><p class="small">' + esc(e.roles || '') + '</p><ol class="stage-list">' +
+        (e.stages || []).map(function (st) { return '<li><b>' + esc(st.name) + '</b> <span class="basis basis-' + esc(st.basis) + '">' + esc(st.basis) + '</span> ' + esc(st.what) + '</li>'; }).join('') + '</ol>' +
+        (e.focus ? '<p><b>Study focus:</b> ' + esc(e.focus) + '</p>' : '') +
+        (e.sources && e.sources.length ? '<p class="small muted">Sources: ' + e.sources.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(P.sourceLabel(u)) + '</a>'; }).join(', ') + '</p>' : '') + '</div>';
+    });
+  }
+  if (R.checklist) h += '<h2 id="checklist">' + esc(R.checklistTitle || 'Checklist') + '</h2>' + (/^\s*<(div|ul|ol|table)/.test(R.checklist) ? R.checklist : '<div class="card">' + R.checklist + '</div>');
+  if (R.background) h += '<h2 id="background">Background</h2>' + R.background;
+  if (R.footer) h += '<footer class="note">' + R.footer + '</footer>';
+  main.innerHTML = h;
+  P.roleLinks(main);
+
+  // Ticks, saved per role.
+  var box = document.getElementById('priority');
+  function paint() {
+    var done = planDone(), more = 0, moreAll = 0, all = 0;
+    Array.prototype.forEach.call(box.querySelectorAll('input[data-key]'), function (cb) {
+      var on = !!done[cb.getAttribute('data-key')], isMore = !!cb.closest('[data-tier="more"]');
+      cb.checked = on; cb.closest('li').classList.toggle('done', on);
+      if (on) all++;
+      if (isMore) { moreAll++; if (on) more++; }
+    });
+    var bar = document.getElementById('prioBar');
+    bar.setAttribute('aria-valuemax', moreAll); bar.setAttribute('aria-valuenow', more);
+    bar.firstChild.style.width = (moreAll ? Math.round(100 * more / moreAll) : 0) + '%';
+    document.getElementById('prioCount').textContent = more === moreAll ? 'All ' + moreAll + ' important steps done' + (all > more ? ', plus ' + (all - more) + ' more' : '') : more + ' of ' + moreAll + ' important steps done';
+  }
+  box.addEventListener('change', function (e) {
+    var key = e.target.getAttribute('data-key'); if (!key) return;
+    P.update(function (st) {
+      st.plan = st.plan || {}; st.plan[R.id] = st.plan[R.id] || {};
+      if (e.target.checked) st.plan[R.id][key] = true; else delete st.plan[R.id][key];
+    });
+    paint();
+  });
+  paint();
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+}, { need: ['questions', 'scenarios', 'terms', 'guide', 'behavioral'] });
+</script>
+</body>
+</html>

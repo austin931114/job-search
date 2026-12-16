@@ -1,0 +1,383 @@
+// Quiz questions, primary topic Power chain and redundancy. Original practice questions written from the source in s.
+// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+  {
+    "id": "pw-01",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "q": "Put the usual power path of a large data center in order, from the utility to the server.",
+    "o": [
+      "Utility, medium-voltage switchgear, transformer, low-voltage switchgear, UPS, room PDU, remote power panel, rack PDU",
+      "Utility, UPS, transformer, medium-voltage switchgear, room PDU, rack PDU, remote power panel",
+      "Utility, transformer, room PDU, UPS, medium-voltage switchgear, rack PDU",
+      "Utility, low-voltage switchgear, medium-voltage switchgear, UPS, rack PDU, room PDU"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Power arrives at medium voltage and is switched there, a transformer steps it down to low voltage (typically 480 V or lower in North America), and low-voltage switchgear feeds the UPS. After the UPS, room PDUs feed remote power panels, which feed branch circuits to the rack PDU in each cabinet. Voltage only goes down along the path.",
+    "w": [
+      "",
+      "The UPS works at low voltage, so it sits after the transformer, not before it. The rack PDU is the last step, after the remote power panel.",
+      "The UPS protects everything downstream of it, so the room PDU comes after the UPS. Medium-voltage switchgear comes first, at the utility voltage.",
+      "Medium-voltage switchgear handles the utility voltage, so it comes before the low-voltage gear. The room PDU feeds the rack PDU, not the other way around."
+    ],
+    "s": "https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/ASHRAE_TC0909_Power_White_Paper_22_June_2016_REVISED.pdf",
+    "from": [
+      "datacenter-ops-prep:pw-01"
+    ]
+  },
+  {
+    "id": "pw-03",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "q": "A rack is fed by a 208 V three-phase circuit on a 30 A breaker. Under the 80% rule for continuous loads, about how much power can the rack draw all day?",
+    "o": [
+      "10.8 kVA",
+      "8.6 kVA",
+      "6.2 kVA",
+      "5.0 kVA"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Three-phase kVA = volts × amps × 1.732 ÷ 1,000. The continuous limit is 80% of 30 A, which is 24 A. 208 × 24 × 1.732 ÷ 1,000 = 8.6 kVA. A capacity analyst checks every rack circuit against this kind of number, not against the full breaker rating.",
+    "w": [
+      "This is the full 30 A rating: 208 × 30 × 1.732 ÷ 1,000. A continuous load may use only 80% of it.",
+      "",
+      "This is the single-phase figure for the full 30 A (208 × 30 ÷ 1,000). The circuit is three-phase, so it carries 1.732 times more.",
+      "This is the single-phase figure at 80%. The 1.732 factor for three-phase power is missing."
+    ],
+    "s": "https://www.vertiv.com/en-us/support/faqs/power-distribution/power-definitions-and-terms/",
+    "from": [
+      "datacenter-ops-prep:pw-03"
+    ]
+  },
+  {
+    "id": "pw-04",
+    "t": "power",
+    "topics": [
+      "power",
+      "rack"
+    ],
+    "roles": [
+      "dc-capacity",
+      "dc-tech"
+    ],
+    "q": "Why does a capacity plan count a 30 A rack circuit as 24 A of usable load?",
+    "o": [
+      "The rack PDU loses 20% of its power as heat",
+      "A breaker that carries a continuous load is limited to 80% of its rating unless it is listed for 100%",
+      "Utilities bill only 80% of the demand",
+      "Power factor is usually 0.8"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The National Electrical Code treats a load that runs for 3 hours or more as continuous, and a standard breaker may carry only 80% of its rating for such a load. Data center IT load runs around the clock, so planners use the 80% figure as the usable limit of every branch circuit. The IAEI source explains it from the 2014 NEC: the breaker must be rated at least the noncontinuous load plus 125% of the continuous load, which is the same as loading it to 80%. The 2026 NEC changed how continuous loads enter load calculations, so name the code edition when you quote the rule.",
+    "w": [
+      "A rack PDU distributes power and loses very little. The 80% figure is a code limit on the breaker, not a loss.",
+      "",
+      "Utility billing has nothing to do with the rating of a branch circuit inside the building.",
+      "Power factor converts kVA to kW. Many modern server power supplies run near 0.95 or higher, and the rule exists whatever the power factor."
+    ],
+    "s": "https://iaeimagazine.org/magazine/2016/07/19/100-vs-80-choosing-the-right-ocpd-solution/",
+    "from": [
+      "datacenter-ops-prep:pw-04",
+      "technician-prep:rk-07"
+    ]
+  },
+  {
+    "id": "pw-05",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "q": "A critical load of 1,500 kW is fed by four 500 kW UPS modules on one shared output bus. Which design is this?",
+    "o": [
+      "N",
+      "N+1",
+      "2N",
+      "2N+1"
+    ],
+    "a": [
+      1
+    ],
+    "e": "N is the capacity the load needs: three 500 kW modules. The fourth module is spare, so the system is N+1 parallel redundant. One module can fail or be serviced and the other three still carry the load.",
+    "w": [
+      "N would be exactly three modules, with nothing spare.",
+      "",
+      "2N needs two complete, separate systems that can each carry the whole load: six modules on two buses, not four on one.",
+      "2N+1 needs two full systems plus a spare: at least seven modules."
+    ],
+    "s": "https://www.se.com/us/en/download/document/SPD_SADE-5TPL8X_EN/",
+    "from": [
+      "datacenter-ops-prep:pw-05"
+    ]
+  },
+  {
+    "id": "pw-06",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "q": "In a 2N design with an A side and a B side, why is each side kept at or below 50% of its capacity in normal operation?",
+    "o": [
+      "To extend the life of the batteries",
+      "So that either side can carry the whole load if the other side fails",
+      "Because the utility limits each feed to 50%",
+      "Because servers draw from both cords at once and so double their load"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Dual-corded servers split their load across both sides. If side B fails, side A suddenly carries everything. That only works if A was at 50% or less before the failure. Load above 50% per side breaks the redundancy, even though nothing has failed yet.",
+    "w": [
+      "Battery life depends on temperature and cycling. It is not the reason for the 50% limit.",
+      "",
+      "The limit comes from the design, not from the utility.",
+      "A dual-corded server splits its load between the cords. It does not double it."
+    ],
+    "s": "https://www.se.com/us/en/download/document/SPD_SADE-5TPL8X_EN/",
+    "from": [
+      "datacenter-ops-prep:pw-06"
+    ]
+  },
+  {
+    "id": "pw-07",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "q": "A 240 kW load is fed by three 120 kW UPS modules in a parallel redundant (N+1) system. How loaded is each module in normal operation?",
+    "o": [
+      "33%",
+      "50%",
+      "About 67%",
+      "100%"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Three modules share 240 kW, so each carries 80 kW of its 120 kW: about 67%. If one module fails, the other two each carry 120 kW, which is 100% of their rating. Spreading N+1 over more, smaller modules raises normal loading: four 80 kW modules would each run at 75%.",
+    "w": [
+      "33% is one module's share of the modules, not its load.",
+      "50% is the loading of each module in a 2 × 240 kW design.",
+      "",
+      "100% is what each of the two remaining modules carries after one fails."
+    ],
+    "s": "https://www.se.com/us/en/download/document/SPD_SADE-5TPL8X_EN/",
+    "from": [
+      "datacenter-ops-prep:pw-07"
+    ]
+  },
+  {
+    "id": "pw-08",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "q": "What does Uptime Institute require of a Tier III data center that Tier II does not?",
+    "o": [
+      "A generator",
+      "Redundant capacity components such as an extra UPS module",
+      "A redundant distribution path, so that any component can be taken out for maintenance without shutting down IT",
+      "Automatic response to any single failure with no effect on IT"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Tier III is \"Concurrently Maintainable\": it adds a second delivery path for power and cooling to Tier II's redundant components, so every component and path can be shut down for planned work while IT keeps running.",
+    "w": [
+      "Tier I already requires an engine generator.",
+      "Redundant capacity components are the Tier II requirement.",
+      "",
+      "Surviving any single unplanned failure without IT impact is Fault Tolerance, the Tier IV requirement."
+    ],
+    "s": "https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/",
+    "from": [
+      "datacenter-ops-prep:pw-08"
+    ]
+  },
+  {
+    "id": "pw-09",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "q": "A salesperson says a site is \"Tier IV, so it guarantees 99.995% uptime.\" What is wrong with that statement?",
+    "o": [
+      "Nothing. Each tier is defined by an uptime percentage",
+      "Uptime Institute defines tiers by the topology of the infrastructure, and removed expected downtime figures from the Tier Standard in 2009",
+      "Tier IV is the lowest tier",
+      "Only Tier III sites are certified"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The Tier Standard is outcome-based: it says what the infrastructure must survive (planned maintenance for Tier III, a single fault for Tier IV), not an availability figure. Percentages such as 99.995% still circulate in secondary sources, but they are not in the standard and are not a guarantee. An SLA in the contract is what sets a commitment.",
+    "w": [
+      "This is the common mistake the question is testing. The percentages come from secondary sources, not from the current standard.",
+      "",
+      "Tier IV is the highest tier, Fault Tolerance.",
+      "Uptime Institute certifies all four tiers, for design documents, the constructed facility, and operational sustainability."
+    ],
+    "s": "https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/",
+    "from": [
+      "datacenter-ops-prep:pw-09"
+    ]
+  },
+  {
+    "id": "pw-10",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "q": "What does a UPS do when utility power fails?",
+    "o": [
+      "It starts the generator and then shuts off",
+      "It carries the load from its batteries until the generator is up and the transfer switch moves the load to it",
+      "It carries the load for the whole outage, however long",
+      "It reduces the load by turning off half of the servers"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A generator needs seconds to start and come up to speed. The UPS fills that gap from batteries (or a flywheel), so the IT load sees no interruption. The transfer switch then moves the building to the generator. Battery runtime is usually sized in minutes, not hours.",
+    "w": [
+      "The generator controls start the generator. The UPS keeps carrying the load; shutting it off would drop the IT load.",
+      "",
+      "Batteries are sized for minutes. Hours of runtime come from the generator and its fuel.",
+      "A UPS conditions and bridges power. It does not decide which servers to turn off."
+    ],
+    "s": "https://www.se.com/us/en/download/document/SPD_SADE-5TPL8X_EN/",
+    "from": [
+      "datacenter-ops-prep:pw-10"
+    ]
+  },
+  {
+    "id": "pw-11",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "q": "Which equipment usually stays in service longest, so that a capacity plan must assume it outlives several generations of servers?",
+    "o": [
+      "Servers",
+      "Rack PDUs",
+      "Generators, switchgear, and transformers",
+      "Computer room PDUs"
+    ],
+    "a": [
+      2
+    ],
+    "e": "ASHRAE TC 9.9 gives typical lifetimes of 20 years or more for generators, switchgear, transformers, and panelboards; 15 to 20 years for a large central UPS; 8 to 20 years for room PDUs and RPPs; 8 to 12 years for rack PDUs; and 3 to 8 years for servers. A power system bought today will feed hardware that does not exist yet, often at a higher density.",
+    "w": [
+      "Servers are the shortest-lived item, at about 3 to 8 years.",
+      "Rack PDUs last about 8 to 12 years.",
+      "",
+      "Room PDUs last about 8 to 20 years, less than the switchgear upstream."
+    ],
+    "s": "https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/ASHRAE_TC0909_Power_White_Paper_22_June_2016_REVISED.pdf",
+    "from": [
+      "datacenter-ops-prep:pw-11"
+    ]
+  },
+  {
+    "id": "pw-12",
+    "t": "power",
+    "topics": [
+      "power",
+      "rack"
+    ],
+    "roles": [
+      "dc-capacity",
+      "dc-tech"
+    ],
+    "q": "A 2N site can only deliver its redundancy if what is true of the IT equipment?",
+    "o": [
+      "It runs at 50% CPU utilization",
+      "It is dual-corded, with one cord on the A side and one on the B side",
+      "It uses DC power",
+      "It has a power factor of 1.0"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Two full power systems help only if the server can draw from both. A dual-corded server with one cord on each side keeps running when either side fails. A single-corded device needs a static or rack-mounted transfer switch to get the same protection.",
+    "w": [
+      "CPU utilization changes how much power a server draws, not whether it is protected by both sides.",
+      "",
+      "AC or DC does not decide redundancy; the number of independent feeds does.",
+      "Power factor affects the kVA a load needs, not whether it survives the loss of a side."
+    ],
+    "s": "https://www.se.com/us/en/download/document/SPD_SADE-5TPL8X_EN/",
+    "from": [
+      "datacenter-ops-prep:pw-12",
+      "technician-prep:rk-16"
+    ]
+  },
+  {
+    "id": "pw-13",
+    "t": "power",
+    "topics": [
+      "power"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "q": "Which design uses three or more UPS modules, each with its own input and output feeders, and connects the load through several PDUs so that the load is spread across modules instead of duplicated?",
+    "o": [
+      "Capacity (N)",
+      "Isolated redundant",
+      "Distributed redundant",
+      "System plus system (2N)"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Distributed redundant, also called tri-redundant, gives each module its own output bus and spreads the load so that the loss of any one module is picked up by the others. It reaches concurrent maintainability with less equipment than 2N, but its load balancing must be managed carefully.",
+    "w": [
+      "A capacity (N) system has no redundant module at all.",
+      "An isolated redundant design has a main module and a separate reserve module that catches the load when the main one fails, not three or more modules sharing load.",
+      "",
+      "2N duplicates the whole system, with two complete sides."
+    ],
+    "s": "https://www.se.com/us/en/download/document/SPD_SADE-5TPL8X_EN/",
+    "from": [
+      "datacenter-ops-prep:pw-13"
+    ]
+  }
+]);

@@ -1,0 +1,723 @@
+// Term cards, primary topic APIs and integrations. A merged card keeps the other wording under also.
+// Fields: id, term, full, topic, topics, roles, match (aliases), short, more, ex, vs, test, see, zh/py/zhTw/zhSrc (Mandarin), from.
+window.GLOSSARY = (window.GLOSSARY || []).concat([
+  {
+    "id": "rest-api",
+    "term": "REST API",
+    "full": "Representational State Transfer application programming interface",
+    "topic": "api",
+    "match": [
+      "REST API",
+      "REST APIs",
+      "RESTful"
+    ],
+    "short": "An API where each thing (a user, an issue, an order) has a URL and you act on it with standard HTTP methods such as `GET`, `POST`, `PUT`, `PATCH`, and `DELETE`.",
+    "more": "`GET` reads, `POST` creates or triggers an action, `PUT` replaces, `PATCH` changes part of a record, and `DELETE` removes. The server answers with a status code and usually a JSON body. Collections such as `/projects` return lists in pages.",
+    "ex": "`GET /api/v4/projects/42/issues?state=opened&per_page=50` lists open issues of project 42, 50 per page.",
+    "vs": "A webhook is the reverse direction: the service calls your URL when something happens, instead of you calling its API.",
+    "test": "When a customer reports a failing call, ask for four things: the method, the full URL, the status code, and the response body.",
+    "see": [
+      "http-status-code",
+      "idempotent",
+      "pagination"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:rest-api"
+    ]
+  },
+  {
+    "id": "idempotent",
+    "term": "Idempotent method",
+    "topic": "api",
+    "match": [
+      "idempotent",
+      "idempotency",
+      "safe method",
+      "safe methods"
+    ],
+    "short": "A request that has the same intended effect on the server whether you send it once or many times, so it is safe to retry.",
+    "more": "`GET`, `HEAD`, `OPTIONS`, `PUT`, and `DELETE` are idempotent. `POST` and `PATCH` are not guaranteed to be. Safe methods such as `GET` and `HEAD` go further: they are meant only to read. The status code may differ on a repeat; a second `DELETE` can return 404.",
+    "ex": "`PUT /users/42` with the full record, sent three times, leaves one user 42. `POST /orders` sent three times can create three orders.",
+    "vs": "An idempotency key is a header that makes a non-idempotent `POST` safe to retry; idempotent methods do not need one.",
+    "test": "Before you tell a customer to retry, check the method. Retrying `PUT` or `DELETE` is safe; retrying `POST` can duplicate data unless the API supports idempotency keys.",
+    "see": [
+      "idempotency-key",
+      "rest-api",
+      "webhook"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:idempotent"
+    ]
+  },
+  {
+    "id": "retry-after",
+    "term": "Retry-After",
+    "topic": "api",
+    "match": [
+      "Retry-After"
+    ],
+    "short": "A response header that tells the client how long to wait before trying again.",
+    "more": "The value is either a number of seconds, such as `120`, or an HTTP date. It is sent with 429 Too Many Requests and 503 Service Unavailable. Support across clients and servers is not consistent, so check that the client honours it.",
+    "ex": "`HTTP/1.1 429 Too Many Requests` with `Retry-After: 120` means wait 2 minutes.",
+    "test": "When a script gets 429, the first fix is to read `Retry-After` and sleep that long, not to retry in a tight loop.",
+    "see": [
+      "rate-limit",
+      "http-status-code"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:retry-after"
+    ]
+  },
+  {
+    "id": "content-type",
+    "term": "Content-Type",
+    "topic": "api",
+    "match": [
+      "Content-Type",
+      "media type",
+      "media types",
+      "Accept header"
+    ],
+    "short": "The request or response header that names the format of the body, such as `application/json`.",
+    "more": "If the request body is JSON but the header says otherwise, or is missing, a server can answer 415 Unsupported Media Type. The `Accept` request header is different: it says which formats the client wants back. A 415 response may list the accepted types in `Accept-Post`.",
+    "ex": "`Content-Type: application/json; charset=UTF-8` on a `POST` with a JSON body.",
+    "vs": "`Content-Type` describes what you send. `Accept` describes what you want to receive.",
+    "test": "A 415 almost always means the `Content-Type` header. Check it first in `curl -v` output, on the lines that start with `>`.",
+    "see": [
+      "curl-verbose",
+      "http-status-code",
+      "rest-api"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:content-type"
+    ]
+  },
+  {
+    "id": "pagination",
+    "term": "Pagination",
+    "topic": "api",
+    "match": [
+      "pagination",
+      "paginate",
+      "paginated",
+      "keyset pagination",
+      "cursor pagination",
+      "Link header"
+    ],
+    "short": "Returning a long list in pages, so the client fetches it in several requests instead of one huge response.",
+    "more": "Offset pagination uses page numbers, such as `page` and `per_page`. Keyset or cursor pagination returns a pointer to the next item, so speed does not depend on the size of the list. Many APIs put the next page URL in a `Link` header with `rel=\"next\"`.",
+    "ex": "GitLab: `per_page` defaults to 20 with a maximum of 100. Above 10,000 records it omits `x-total`, `x-total-pages`, and `rel=\"last\"`.",
+    "vs": "Offset pagination lets you jump to page 50. Keyset pagination only goes forward and back, but stays fast on large lists.",
+    "test": "Tell a customer to follow the `next` link until it is absent rather than build page URLs from a total count.",
+    "see": [
+      "rest-api",
+      "rate-limit"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:pagination"
+    ]
+  },
+  {
+    "id": "rate-limit",
+    "term": "Rate limit",
+    "topic": "api",
+    "match": [
+      "rate limit",
+      "rate limits",
+      "rate limiting",
+      "rate-limited",
+      "throttled"
+    ],
+    "short": "A cap on how many requests a client may send in a time window; requests over the cap are rejected with 429.",
+    "more": "Providers count by user, by token, or by IP address. Many send headers that show the limit and how much is left. GitLab sends `RateLimit-Limit`, `RateLimit-Remaining`, and `RateLimit-Reset`, and adds `Retry-After` on a 429.",
+    "ex": "GitLab returns `429` with the body `Retry later` and `Retry-After: 37` when a user goes over the authenticated API limit.",
+    "vs": "A 503 also means try later, but it is about the server being unavailable, not about your request count.",
+    "test": "Ask the customer for the response headers, not just the status. `RateLimit-Remaining` and `Retry-After` show how close they are and how long to wait.",
+    "see": [
+      "retry-after",
+      "pagination",
+      "http-status-code"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:rate-limit"
+    ]
+  },
+  {
+    "id": "idempotency-key",
+    "term": "Idempotency key",
+    "topic": "api",
+    "match": [
+      "idempotency key",
+      "idempotency keys",
+      "Idempotency-Key"
+    ],
+    "short": "A unique value the client sends with a `POST` so the server can spot a retry of the same request and not act twice.",
+    "more": "The client makes one key per operation, often a UUID, and reuses it on every retry of that operation. The IETF draft says a reused key with a different body should get 422, and a reused key while the first request is still running should get 409. The header is still an Internet-Draft, not an RFC.",
+    "ex": "`Idempotency-Key: \"8e03978e-40d5-43e8-bc93-6894a57f9324\"` on `POST /payments`.",
+    "vs": "An event ID on a webhook does the same job in the other direction: it lets the receiver skip duplicate deliveries.",
+    "test": "For any create call that touches money or orders, ask whether the API supports idempotency keys and whether the client reuses the key on retries.",
+    "see": [
+      "idempotent",
+      "webhook"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:idempotency-key"
+    ]
+  },
+  {
+    "id": "api-key",
+    "term": "API key",
+    "topic": "api",
+    "match": [
+      "API key",
+      "API keys",
+      "access token",
+      "access tokens",
+      "personal access token",
+      "personal access tokens"
+    ],
+    "short": "A long secret string, created once, that a script sends with each request to prove which account it acts for.",
+    "more": "It usually lives until someone revokes it or it hits a set expiry. GitLab personal, project, and group access tokens are of this kind and go in a `PRIVATE-TOKEN` header or as `Authorization: Bearer`. GitLab returns 401 when the token is missing or invalid.",
+    "ex": "`curl --header \"PRIVATE-TOKEN: <your_token>\" https://gitlab.example.com/api/v4/projects`",
+    "vs": "An OAuth 2.0 access token is issued by an authorization server, is short lived (GitLab OAuth tokens last two hours), and carries scopes a user or admin approved.",
+    "test": "For a quick test or a single internal script, a key is simple. For a third party app acting for many users, recommend OAuth 2.0.",
+    "see": [
+      "oauth-2",
+      "bearer-token",
+      "scope"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:api-key"
+    ]
+  },
+  {
+    "id": "oauth-2",
+    "term": "OAuth 2.0",
+    "topic": "api",
+    "match": [
+      "OAuth",
+      "OAuth 2.0",
+      "OAuth2"
+    ],
+    "short": "A standard way for an app to get a limited, expiring access token to an API, without ever seeing the user's password.",
+    "more": "There are four roles: the resource owner (usually the user), the client (the app), the authorization server (issues tokens), and the resource server (the API). The client gets a token through a grant, such as the authorization code grant or the client credentials grant, then sends it on each API call.",
+    "ex": "A BI tool asks the user to approve `read_api` access in the provider's sign in page, then calls the API with the token it receives.",
+    "vs": "OAuth 2.0 is about access to an API. OpenID Connect adds a layer on top that also tells the app who the user is.",
+    "test": "Name the four roles and say which grant fits: authorization code when a user is present, client credentials for a server job with no user.",
+    "see": [
+      "authorization-code-grant",
+      "client-credentials-grant",
+      "scope",
+      "oidc"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:oauth-2"
+    ]
+  },
+  {
+    "id": "authorization-code-grant",
+    "term": "Authorization code grant",
+    "topic": "api",
+    "match": [
+      "authorization code grant",
+      "authorization code flow",
+      "authorization code"
+    ],
+    "short": "The OAuth 2.0 flow where the user signs in and approves access in a browser, and the app swaps a short lived code for tokens.",
+    "more": "The app redirects the browser to the authorization server with its client ID, scopes, a `state` value, and a redirect URI. After the user approves, the server redirects back with a code. The app sends the code to the token endpoint and gets an access token and often a refresh token. The code should expire within 10 minutes and works only once.",
+    "ex": "`https://auth.example.com/authorize?response_type=code&client_id=bi-tool&scope=read_api&state=x81k&redirect_uri=https://bi.example.com/cb`",
+    "vs": "The client credentials grant has no user and no browser step.",
+    "test": "Walk through the steps in order: redirect to sign in, user approves, code comes back, app swaps the code for tokens. Point out that the code is single use.",
+    "see": [
+      "oauth-2",
+      "refresh-token",
+      "client-credentials-grant"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:authorization-code-grant"
+    ]
+  },
+  {
+    "id": "client-credentials-grant",
+    "term": "Client credentials grant",
+    "topic": "api",
+    "match": [
+      "client credentials",
+      "client credentials grant"
+    ],
+    "short": "The OAuth 2.0 flow for a server acting as itself: it sends its client ID and secret to the token endpoint and gets an access token.",
+    "more": "There is no user and no browser step. Only confidential clients, ones that can keep a secret, may use it. The response should not include a refresh token, so the client simply requests a new access token when the old one expires.",
+    "ex": "`POST /oauth/token` with `grant_type=client_credentials` and the client ID and secret, returning `{\"access_token\":\"...\",\"expires_in\":3600}`.",
+    "vs": "The authorization code grant acts for a user who signed in and approved.",
+    "test": "Recommend it for nightly syncs and service to service calls. Never put the client secret in a browser or mobile app.",
+    "see": [
+      "oauth-2",
+      "authorization-code-grant",
+      "scope"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:client-credentials-grant"
+    ]
+  },
+  {
+    "id": "refresh-token",
+    "term": "Refresh token",
+    "topic": "api",
+    "match": [
+      "refresh token",
+      "refresh tokens"
+    ],
+    "short": "A long lived credential the app sends to the authorization server to get a new access token when the old one expires.",
+    "more": "It goes only to the authorization server, never to the API. A refreshed access token has the same or a narrower scope. The server decides whether to issue one at all.",
+    "ex": "`POST /oauth/token` with `grant_type=refresh_token&refresh_token=tGzv3JOkF0XG5Qx2TlKWIA`",
+    "vs": "The access token is what the API checks on each call. The refresh token only buys a new access token.",
+    "test": "Integrations that break exactly after the token lifetime usually never use their refresh token. Check for `invalid_token` on a 401.",
+    "see": [
+      "oauth-2",
+      "bearer-token",
+      "authorization-code-grant"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:refresh-token"
+    ]
+  },
+  {
+    "id": "scope",
+    "term": "Scope",
+    "topic": "api",
+    "local": true,
+    "match": [
+      "scope",
+      "scopes"
+    ],
+    "short": "A named permission attached to an OAuth access token, such as `read_api` or `write_repository`, that limits what the token can do.",
+    "more": "The client asks for scopes as a space separated list. The authorization server may grant fewer and must then say so. A call that needs a scope the token lacks gets 403 with `error=\"insufficient_scope\"`.",
+    "ex": "`scope=read_api read_user` in the authorization request.",
+    "vs": "A role or permission inside the app controls what the user may do. A scope limits what this one token may do, even for an admin user.",
+    "test": "If reads work and writes return 403, check the token's scopes before the user's role.",
+    "see": [
+      "oauth-2",
+      "bearer-token",
+      "api-key"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:scope"
+    ]
+  },
+  {
+    "id": "bearer-token",
+    "term": "Bearer token",
+    "topic": "api",
+    "match": [
+      "bearer token",
+      "bearer tokens",
+      "Bearer",
+      "Authorization header"
+    ],
+    "short": "A token that works for whoever presents it, sent in the `Authorization: Bearer` header.",
+    "more": "The server sends `WWW-Authenticate` with an error code when it rejects one: `invalid_token` with 401 for an expired or revoked token, `insufficient_scope` with 403 for missing permission, and `invalid_request` with 400 for a malformed request. Use TLS for every call and do not put tokens in URLs, because URLs get logged.",
+    "ex": "`Authorization: Bearer mF_9.B5f-4.1JqM`",
+    "vs": "401 `invalid_token` means get a new token. 403 `insufficient_scope` means get a token with more scope.",
+    "test": "Anyone who copies a bearer token can use it. Treat a pasted token as leaked and ask the customer to revoke it.",
+    "see": [
+      "jwt",
+      "scope",
+      "refresh-token"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:bearer-token"
+    ]
+  },
+  {
+    "id": "jwt",
+    "term": "JWT",
+    "full": "JSON Web Token",
+    "topic": "api",
+    "match": [
+      "JWT",
+      "JWTs",
+      "JSON Web Token",
+      "JSON Web Tokens"
+    ],
+    "short": "A compact token made of three base64url parts joined by dots: a header, a JSON set of claims, and a signature.",
+    "more": "Common claims are `iss` (who issued it), `sub` (who it is about), `aud` (who it is for), `exp` (when it expires), and `iat` (when it was issued). A signed JWT shows the claims were not changed, but anyone can read them; hiding them needs an encrypted JWT. Checkers may allow a small leeway, a few minutes at most, for clock skew.",
+    "ex": "`eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiI0MiIsImV4cCI6MTc2NjAwMDAwMH0.<signature>`",
+    "vs": "A JWT is a format. A bearer token is a way of using a token. A JWT access token is usually both.",
+    "test": "Decode the payload to debug: an `exp` in the past or the wrong `aud` explains many 401 errors.",
+    "see": [
+      "bearer-token",
+      "oidc",
+      "oauth-2"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:jwt"
+    ]
+  },
+  {
+    "id": "saml",
+    "term": "SAML 2.0",
+    "full": "Security Assertion Markup Language 2.0",
+    "topic": "api",
+    "match": [
+      "SAML",
+      "SAML 2.0",
+      "SAML SSO",
+      "SSO",
+      "single sign-on",
+      "identity provider",
+      "identity providers",
+      "IdP",
+      "service provider",
+      "SP-initiated",
+      "IdP-initiated"
+    ],
+    "short": "An XML standard for single sign-on: the identity provider (IdP), such as Okta or Entra ID, tells the service provider (SP), the app, who the user is.",
+    "more": "In SP-initiated sign in, the user starts at the app, which redirects the browser to the IdP with an `AuthnRequest`; the IdP posts a signed response back. In IdP-initiated sign in, the user starts at the IdP portal and clicks the app, with no request from the app. `RelayState` carries where the user was headed.",
+    "ex": "A user opens `https://gitlab.com/groups/acme`, is sent to Okta, signs in, and is posted back to GitLab signed in.",
+    "vs": "OpenID Connect does the same job with JSON tokens on top of OAuth 2.0. SCIM creates and removes accounts; SAML only signs users in.",
+    "test": "For a SAML failure, ask for the error text and the assertion from a SAML debugging tool. Check certificate fingerprint, NameID, and clock sync.",
+    "see": [
+      "saml-assertion",
+      "oidc",
+      "scim"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:saml"
+    ]
+  },
+  {
+    "id": "saml-assertion",
+    "term": "SAML assertion",
+    "topic": "api",
+    "local": true,
+    "match": [
+      "assertion",
+      "assertions",
+      "SAML assertion",
+      "SAML assertions",
+      "NameID",
+      "NotBefore",
+      "NotOnOrAfter"
+    ],
+    "short": "The signed XML statement the identity provider sends that says who the user is, when they signed in, and for which app.",
+    "more": "It names a subject, usually by a NameID, and holds statements such as attributes like email. Conditions limit it to a time window, `NotBefore` to `NotOnOrAfter`, and to an audience, the app it is meant for. When sent by browser POST, it must be signed.",
+    "ex": "`<saml:Conditions NotBefore=\"2026-12-16T10:00:00Z\" NotOnOrAfter=\"2026-12-16T10:05:00Z\">`",
+    "vs": "An OIDC ID token carries similar facts as a JWT instead of XML.",
+    "test": "Errors that say the assertion is not yet valid or has expired point at clock differences between the IdP and the app.",
+    "see": [
+      "saml",
+      "jwt"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:saml-assertion"
+    ]
+  },
+  {
+    "id": "oidc",
+    "term": "OpenID Connect",
+    "full": "",
+    "topic": "api",
+    "match": [
+      "OpenID Connect",
+      "OIDC",
+      "ID token",
+      "ID tokens"
+    ],
+    "short": "A sign in layer on top of OAuth 2.0 that gives the app an ID token, a JWT that says who the user is.",
+    "more": "The app asks for the `openid` scope. The ID token must hold `iss`, `sub`, `aud`, `exp`, and `iat`. The app checks the issuer, that `aud` contains its client ID, the signature, and the expiry, and checks `nonce` if it sent one.",
+    "ex": "An authorization request with `scope=openid email` returns an ID token whose `sub` is `24400320`.",
+    "vs": "An OAuth access token is for calling an API. An ID token is for the app to learn who signed in.",
+    "test": "Say it in one line: OAuth 2.0 is for access, OIDC adds identity, SAML is the older XML option for sign in.",
+    "see": [
+      "oauth-2",
+      "jwt",
+      "saml"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:oidc"
+    ]
+  },
+  {
+    "id": "scim",
+    "term": "SCIM",
+    "full": "System for Cross-domain Identity Management",
+    "topic": "api",
+    "match": [
+      "SCIM",
+      "provisioning",
+      "deprovisioning",
+      "deprovision"
+    ],
+    "short": "A REST API standard that an identity provider uses to create, update, and deactivate user accounts and groups in an app.",
+    "more": "The main endpoints are `/Users` and `/Groups`, with JSON bodies of type `application/scim+json`. A duplicate `userName` gets 409, and setting `active` to false usually suspends the user. In GitLab, SCIM needs group SAML SSO set up first, and removing a user in the IdP revokes group membership at the next sync.",
+    "ex": "`GET /scim/v2/Users?filter=userName eq \"bjensen\"`",
+    "vs": "SSO checks a user at sign in. SCIM creates and removes the account itself, so a user who left loses access even without signing in again.",
+    "test": "When a customer asks why a departed user still has access, the answer is usually that they have SSO but no SCIM.",
+    "see": [
+      "saml",
+      "rest-api",
+      "http-status-code"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:scim"
+    ]
+  },
+  {
+    "id": "webhook",
+    "term": "Webhook",
+    "topic": "api",
+    "match": [
+      "webhook",
+      "webhooks"
+    ],
+    "short": "An HTTP request that a service sends to your URL when an event happens, so you do not have to poll for changes.",
+    "more": "The service sends a `POST` with a JSON body and expects a quick 2xx reply. Receivers should reply fast, queue the work, and expect duplicates, because a timeout causes a retry. GitLab disables a webhook for a while after 4 failures in a row and for good after 40.",
+    "ex": "GitLab posts a push event to `https://ci.example.com/hooks/gitlab` with header `X-Gitlab-Event: Push Hook`.",
+    "vs": "Polling asks the API every few minutes whether anything changed. A webhook is pushed to you once, when it changes.",
+    "test": "Say three things: verify the signature, reply 2xx fast and do the work afterward, and skip repeats by event ID.",
+    "see": [
+      "webhook-signature",
+      "idempotency-key",
+      "rest-api"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:webhook"
+    ]
+  },
+  {
+    "id": "webhook-signature",
+    "term": "Webhook signature",
+    "topic": "api",
+    "match": [
+      "webhook signature",
+      "webhook signatures",
+      "signing token",
+      "HMAC"
+    ],
+    "short": "A hash of the webhook body made with a shared secret, sent in a header so the receiver can prove the request came from the real sender.",
+    "more": "GitLab sends `webhook-signature` as an HMAC-SHA256 over the message ID, timestamp, and raw body. The receiver computes the same value and compares in constant time, and checks `webhook-timestamp` is recent to block replays. GitLab's older secret token is sent as plain text in `X-Gitlab-Token` and is weaker.",
+    "ex": "`webhook-signature: v1,K5oZfzN95Z9UVu1EsfQmfVNQhnkZ2pj9o9NDN/H/pI4=`",
+    "vs": "A plain shared secret header only proves the sender knows the secret. A signature also proves the body was not changed.",
+    "test": "If every signature check fails, ask whether the code hashes the raw body or re-serialized JSON.",
+    "see": [
+      "webhook",
+      "certificate"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:webhook-signature"
+    ]
+  },
+  {
+    "id": "curl-verbose",
+    "term": "curl -v",
+    "topic": "api",
+    "match": [
+      "curl -v",
+      "--verbose",
+      "verbose output"
+    ],
+    "short": "The curl option that prints the request and response headers and connection details, the first thing to ask a customer for when a call fails.",
+    "more": "Lines that start with `>` are headers curl sent. Lines with `<` are headers curl received. Lines with `*` are extra notes from curl about what it is doing. Note that `-d` sends a `POST` as `application/x-www-form-urlencoded`, while `--json` sets `Content-Type` and `Accept` to `application/json`.",
+    "ex": "`> Authorization: Bearer eyJ...` then `< HTTP/1.1 401 Unauthorized` then `< WWW-Authenticate: Bearer error=\"invalid_token\"`",
+    "test": "Ask for `curl -v` with the token masked. It shows the method, headers sent, status, and response headers in one paste.",
+    "see": [
+      "content-type",
+      "certificate",
+      "http-status-code"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:curl-verbose"
+    ]
+  },
+  {
+    "id": "ip-allowlist",
+    "term": "IP allowlist",
+    "topic": "api",
+    "match": [
+      "IP allowlist",
+      "IP allowlists",
+      "allowlist",
+      "allowlisted",
+      "IP restriction",
+      "IP address restriction"
+    ],
+    "short": "A list of IP address ranges allowed to reach a service; requests from any other address are refused.",
+    "more": "Ranges are written in CIDR notation, such as `203.0.113.0/24`. In GitLab, a group IP restriction covers the UI, the API, and Git over SSH and HTTP, and a blocked user may simply see a 404. Proxies must pass the real client IP, and some clients connect over IPv6.",
+    "ex": "GitLab group setting: `192.168.1.0/24` and `203.0.113.5/32`, one per line.",
+    "vs": "Authentication proves who the caller is. An allowlist checks only where the call comes from.",
+    "test": "When calls work from a laptop but fail from a cloud job, ask what egress IP the job uses and whether it is on the allowlist.",
+    "see": [
+      "certificate",
+      "http-status-code"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:ip-allowlist"
+    ]
+  },
+  {
+    "id": "api-deprecation",
+    "term": "API deprecation",
+    "topic": "api",
+    "match": [
+      "deprecation",
+      "deprecated",
+      "Sunset header",
+      "Deprecation header"
+    ],
+    "short": "Announcing that an API version or endpoint should no longer be used and will later be turned off.",
+    "more": "The `Deprecation` header (RFC 9745) says a resource is or will be deprecated; it does not change how the resource works. The `Sunset` header (RFC 8594) gives the date it is expected to stop responding, but it is a hint, not a guarantee. A `Link` with `rel=\"deprecation\"` points to the migration guide.",
+    "ex": "`Deprecation: @1688169599` and `Sunset: Sun, 30 Jun 2024 23:59:59 UTC`",
+    "test": "Advise customers to log these headers in their integration so a version shutdown is never a surprise.",
+    "see": [
+      "rest-api",
+      "http-status-code"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "solutions-prep:api-deprecation"
+    ]
+  }
+]);
