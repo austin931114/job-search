@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/git-sync.mjs\" pull",
+            "timeout": 300,
+            "statusMessage": "Syncing with GitHub"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/git-sync.mjs\" push",
+            "timeout": 300,
+            "statusMessage": "Saving changes to GitHub"
+          }
+        ]
+      }
+    ]
+  }
+}

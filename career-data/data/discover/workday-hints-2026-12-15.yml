@@ -1,0 +1,25 @@
+companies:
+  - name: Equinix
+    workday: https://equinix.wd1.myworkdayjobs.com/External
+  - name: CyrusOne
+    workday: https://cyrusone.wd1.myworkdayjobs.com/CyrusOneCareerPortal
+  - name: QTS Data Centers
+    workday: https://qtsdatacenters.wd5.myworkdayjobs.com/QTS
+  - name: Vantage Data Centers
+    workday: https://vantagedc.wd1.myworkdayjobs.com/Vantage
+  - name: STACK Infrastructure
+    workday: https://stackinfra.wd108.myworkdayjobs.com/STACK_AMER
+  - name: Aligned Data Centers
+    workday: https://aligneddc.wd12.myworkdayjobs.com/aligneddc
+  - name: NTT Global Data Centers
+    workday: https://nttglobaldatacenters.wd501.myworkdayjobs.com/External
+  - name: Trane Technologies
+    workday: https://tranetechnologies.wd12.myworkdayjobs.com/Trane_Technologies_Careers
+  - name: nVent
+    workday: https://nvent.wd5.myworkdayjobs.com/nVent
+  - name: NVIDIA
+    workday: https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite
+  - name: Switch
+    slug: switch-data-centers
+  - name: Arista Networks
+    slug: AristaNetworks
