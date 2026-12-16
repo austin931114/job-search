@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study guide - Data center capacity and procurement practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wide">
+<div class="guide">
+  <aside class="toc-side" aria-label="Sections">
+    <span class="eyebrow">Sections</span>
+    <span class="toc-group"><span class="tier tier-more">Core</span></span>
+    <a href="#power" data-topic="power"><span class="num-dot">1</span>Power chain</a>
+    <a href="#cooling" data-topic="cooling"><span class="num-dot">2</span>Cooling</a>
+    <a href="#capacity" data-topic="capacity"><span class="num-dot">3</span>Capacity and colocation</a>
+    <span class="toc-group"><span class="tier tier-less">By role</span></span>
+    <a href="#proc" data-topic="procurement"><span class="num-dot">4</span>Procurement</a>
+    <a href="#supply" data-topic="supply"><span class="num-dot">5</span>Supply and logistics</a>
+    <a href="#analysis" data-topic="analysis"><span class="num-dot">6</span>Excel and SQL</a>
+    <a href="#interview" data-topic="interview"><span class="num-dot">7</span>The interview</a>
+  </aside>
+
+  <div class="guide-body">
+    <h1>Study guide</h1>
+    <p class="lead">The facts behind the practice questions, with diagrams of the power and cooling chain, check-yourself prompts, and official reading.</p>
+
+    <div class="callout tip">
+      <span class="label">How to use this page</span>
+      <ol>
+        <li>Sections 1 to 3 matter for every role here. Sections 4 to 6 matter for the roles that name them. Section 7 is for everyone.</li>
+        <li>Tap any word with a dotted underline for a short refresher. The <a href="glossary.html">Terms</a> page has them all.</li>
+        <li>Read a section once, in about 5 to 10 minutes, then press its quiz button.</li>
+        <li>When you answer a number aloud in an interview, say the formula and the units first.</li>
+      </ol>
+    </div>
+
+    <div class="card small">
+      <p style="margin-top:0"><span class="tag src-advice">Documented</span> Facts come from standards bodies, vendor white papers, federal regulations, and official documentation, each linked in its section. Market figures and lead times are dated; check them before you quote them.</p>
+      <nav class="toc-top" aria-label="Sections">
+        <div class="toc-row"><span class="tier tier-more">Core</span><a href="#power" data-topic="power"><span class="num-dot">1</span>Power</a><a href="#cooling" data-topic="cooling"><span class="num-dot">2</span>Cooling</a><a href="#capacity" data-topic="capacity"><span class="num-dot">3</span>Capacity</a></div>
+        <div class="toc-row"><span class="tier tier-less">By role</span><a href="#proc" data-topic="procurement"><span class="num-dot">4</span>Procurement</a><a href="#supply" data-topic="supply"><span class="num-dot">5</span>Supply</a><a href="#analysis" data-topic="analysis"><span class="num-dot">6</span>Excel and SQL</a><a href="#interview" data-topic="interview"><span class="num-dot">7</span>Interview</a></div>
+      </nav>
+    </div>
+
+    <!-- ============================================================ 1 -->
+    <section class="topic" id="power" data-topic="power">
+      <div class="topic-head">
+        <span class="num">1</span>
+        <div><p class="tier-line"><span class="tier tier-more">Core</span> <span>About 35 minutes with the quiz</span></p><h2>Power chain and redundancy</h2><p class="sub">How power reaches a server, how much a circuit carries, and what N+1, 2N, and the tiers mean.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>Power flows utility, medium-voltage switchgear, transformer, low-voltage switchgear with the generator transfer, UPS, PDU, RPP or busway, rack PDU, server.</li>
+            <li>kW = kVA × power factor. Three-phase kVA = volts × amps × 1.732 ÷ 1,000. A continuous load may use 80% of a standard breaker.</li>
+            <li>N+1 has one spare module on a shared bus. 2N has two complete systems, so only half the installed capacity is usable.</li>
+          </ul>
+        </div>
+
+        <h3>From the utility to the server</h3>
+        <ol>
+          <li><b>Utility feed</b> at medium or high voltage, often two feeds from different substations.</li>
+          <li><b>Medium-voltage switchgear</b> routes and protects the incoming power.</li>
+          <li><b>Transformer</b> steps it down, typically to 480 V in North America.</li>
+          <li><b>Low-voltage switchgear</b> distributes 480 V. An <b>ATS</b> or paralleling gear moves the load to the <b>generators</b> when the utility fails, within seconds.</li>
+          <li><b>UPS</b> carries the critical load from batteries or flywheels for the seconds to minutes before the generators are ready, and conditions the power.</li>
+          <li><b>PDU</b> in the hall steps 480 V down to 208/120 V or 415/240 V and feeds <b>RPPs</b> or <b>busway</b>.</li>
+          <li><b>Branch circuits</b> feed the <b>rack PDUs</b>, one on the A side and one on the B side, and servers plug into them.</li>
+        </ol>
+        <div data-diagram="power-chain"></div>
+
+        <h3>Units and the 80% rule</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>kW</td><td>Real power: what does work and what is billed. Capacity is sold in kW</td></tr>
+          <tr><td>kVA</td><td>Apparent power, volts × amps ÷ 1,000. Transformers and UPS frames are rated in kVA</td></tr>
+          <tr><td>Power factor</td><td>kW ÷ kVA. A 500 kVA UPS at power factor 0.9 delivers 450 kW</td></tr>
+          <tr><td>Three-phase</td><td>kVA = V × A × 1.732 ÷ 1,000. 208 V × 24 A × 1.732 ÷ 1,000 = 8.6 kVA</td></tr>
+          <tr><td>80% rule</td><td>The NEC treats a load that runs 3 hours or more as continuous. A standard breaker is sized at 125% of it, which means a 30 A breaker carries 24 A. Name the code edition when you quote it</td></tr>
+          <tr><td>kWh</td><td>Energy: kW × hours. 8 kW for a year = 8 × 8,760 = 70,080 kWh</td></tr>
+        </table></div>
+        <div data-diagram="power-triangle"></div>
+
+        <h3>Redundancy</h3>
+        <div class="tw"><table>
+          <tr><th>Design</th><th>What it is</th><th>Usable share of installed</th></tr>
+          <tr><td>N</td><td>Exactly enough for the load</td><td>100%, no redundancy</td></tr>
+          <tr><td>N+1</td><td>One spare module on a shared output bus</td><td>N ÷ (N+1), e.g. 3 of 4 modules</td></tr>
+          <tr><td>Distributed redundant</td><td>Three or more blocks, each with its own output; the others pick up a failed block's load</td><td>About 67% with three blocks</td></tr>
+          <tr><td>2N</td><td>Two complete systems, A and B, each able to carry everything</td><td>50%</td></tr>
+          <tr><td>2N+1</td><td>2N with a spare module on each side</td><td>Under 50%</td></tr>
+        </table></div>
+        <div data-diagram="power-redundancy"></div>
+
+        <h3>Uptime Institute tiers</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>Tier I</td><td>Basic capacity: dedicated space, a UPS, cooling, and an engine generator</td></tr>
+          <tr><td>Tier II</td><td>Redundant capacity components (N+1), one path</td></tr>
+          <tr><td>Tier III</td><td>Concurrently maintainable: any component or path can be shut down for planned work without stopping IT</td></tr>
+          <tr><td>Tier IV</td><td>Fault tolerant: an unplanned failure of any one component or path does not affect IT</td></tr>
+        </table></div>
+        <div data-diagram="power-tiers"></div>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>"Tier IV means 99.995% uptime." The tier standard defines topology, not an availability percentage; downtime figures were removed from it in 2009. The availability commitment is in the contract's SLA.</p>
+        </div>
+      </div>
+
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>How much continuous load can a 208 V three-phase 30 A circuit carry?</summary><p class="ans">80% of 30 A is 24 A. 208 × 24 × 1.732 ÷ 1,000 = about 8.6 kVA, or about 8.2 kW at power factor 0.95.</p></details>
+        <details><summary>Why is a 2N hall with 2,000 kW installed sold as 1,000 kW?</summary><p class="ans">Each side must be able to carry the whole load if the other fails, so only one side's capacity is usable.</p></details>
+        <details><summary>What is the one-line difference between Tier III and Tier IV?</summary><p class="ans">Tier III survives planned maintenance of any component; Tier IV also survives an unplanned failure of any one component or path.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" data-qbtn="power" href="technical.html?topics=power&amp;count=all&amp;start=1">Quiz me on power <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="power"></div>
+    </section>
+
+    <!-- ============================================================ 2 -->
+    <section class="topic" id="cooling" data-topic="cooling">
+      <div class="topic-head">
+        <span class="num">2</span>
+        <div><p class="tier-line"><span class="tier tier-more">Core</span> <span>About 25 minutes with the quiz</span></p><h2>Cooling and efficiency</h2><p class="sub">How heat leaves the hall, what temperatures are allowed, and what PUE measures.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>Nearly all the power IT equipment draws becomes heat in the room, so cooling must grow with power.</li>
+            <li>ASHRAE recommends 18 to 27 °C at the server inlet for classes A1 to A4. Warmer set points mean more economizer hours and a lower PUE.</li>
+            <li>PUE = total facility energy ÷ IT energy, measured over a year.</li>
+          </ul>
+        </div>
+
+        <h3>How heat leaves the hall</h3>
+        <ol>
+          <li>Servers draw cool air from the <b>cold aisle</b> and exhaust hot air into the <b>hot aisle</b>.</li>
+          <li><b>CRAH</b> units pass the hot air over a chilled water coil. <b>CRAC</b> units do the same with their own refrigeration (DX).</li>
+          <li>Chilled water returns to the <b>chillers</b>, which reject the heat to <b>cooling towers</b> or dry coolers.</li>
+          <li>When outdoor conditions allow, an <b>economizer</b> cools with outside air or water and the chillers run less or not at all.</li>
+          <li>For dense AI racks, <b>liquid cooling</b> (rear-door coils, direct-to-chip, immersion) carries heat away in water or fluid. Direct-to-chip is often hybrid: the liquid takes most of the heat and room air takes the rest.</li>
+        </ol>
+        <div data-diagram="cooling-loop"></div>
+
+        <h3>ASHRAE ranges (inlet air)</h3>
+        <div class="tw"><table>
+          <tr><th>Class</th><th>Recommended</th><th>Allowable</th></tr>
+          <tr><td>A1</td><td>18 to 27 °C</td><td>15 to 32 °C</td></tr>
+          <tr><td>A2</td><td>18 to 27 °C</td><td>10 to 35 °C</td></tr>
+          <tr><td>A3</td><td>18 to 27 °C</td><td>5 to 40 °C</td></tr>
+          <tr><td>A4</td><td>18 to 27 °C</td><td>5 to 45 °C</td></tr>
+          <tr><td>H1 (high density)</td><td>18 to 22 °C</td><td>15 to 25 °C</td></tr>
+        </table></div>
+        <p class="small muted">Design to the recommended range. The allowable range is what equipment is tested to work in, not a design target. Liquid cooling classes W17 to W+ name the facility water temperature in °C.</p>
+        <div data-diagram="cooling-aisle"></div>
+
+        <h3>Efficiency metrics</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>PUE</td><td>Total facility energy ÷ IT energy. 13,140 MWh ÷ 8,760 MWh = 1.50. Measure over a full year; a single cold night flatters it</td></tr>
+          <tr><td>WUE</td><td>Site water use ÷ IT energy, in liters per kWh</td></tr>
+          <tr><td>CUE</td><td>Carbon emissions from the energy ÷ IT energy, in kg CO2e per kWh</td></tr>
+        </table></div>
+        <div data-diagram="cooling-pue"></div>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Buying more cooling units to fix hot spots when the units are not full. If exhaust mixes with supply air, contain the aisles and close gaps with blanking panels first.</p>
+        </div>
+      </div>
+
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>What is the difference between a CRAH and a CRAC?</summary><p class="ans">A CRAH uses chilled water from a central plant; a CRAC has its own compressor and refrigerant (DX).</p></details>
+        <details><summary>A site reports PUE 1.12 from one January night. What do you ask?</summary><p class="ans">Over what period, and where the meters are. PUE should be an energy ratio over a full year.</p></details>
+        <details><summary>Why does a warmer supply temperature save energy?</summary><p class="ans">Chillers work less at warmer water temperatures, and the economizer can run more hours.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" data-qbtn="cooling" href="technical.html?topics=cooling&amp;count=all&amp;start=1">Quiz me on cooling <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="cooling"></div>
+    </section>
+
+    <!-- ============================================================ 3 -->
+    <section class="topic" id="capacity" data-topic="capacity">
+      <div class="topic-head">
+        <span class="num">3</span>
+        <div><p class="tier-line"><span class="tier tier-more">Core</span> <span>About 30 minutes with the quiz</span></p><h2>Capacity planning and colocation terms</h2><p class="sub">What can be sold, what blocks it, and how colocation is priced and leased.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>Sellable power = usable capacity (redundancy intact) − safety margin − contracted power. Never sell installed capacity.</li>
+            <li>A hall has five limits: space, power, power distribution, cooling, cooling distribution. The first to run out strands the rest.</li>
+            <li>Colocation is priced as space, power, connectivity, and services; power is often the largest part.</li>
+          </ul>
+        </div>
+
+        <h3>The capacity stack</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>Installed</td><td>Everything in place, including redundant units</td></tr>
+          <tr><td>Usable</td><td>What can be carried with redundancy intact: one side of 2N</td></tr>
+          <tr><td>Safety margin</td><td>Kept unused on purpose. Schneider Electric calls 10% to 20% typical, 30% or more with weak change control</td></tr>
+          <tr><td>Contracted</td><td>Reserved by customers and drawable at any time</td></tr>
+          <tr><td>Drawn</td><td>What the meters show; usually below contracted</td></tr>
+          <tr><td>Sellable</td><td>Usable − margin − contracted</td></tr>
+        </table></div>
+        <div data-diagram="capacity-stack"></div>
+        <p><b>Worked example.</b> A 2N hall has 2,000 kW installed, so 1,000 kW usable. With a 15% margin, 850 kW can be committed. Customers have contracted 700 kW, so 150 kW is sellable, even if the meters show only 450 kW drawn.</p>
+
+        <h3>Four kinds of excess capacity</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>Spare</td><td>Can be used now for new equipment</td></tr>
+          <tr><td>Idle</td><td>Held for the maximum draw that installed equipment could reach</td></tr>
+          <tr><td>Safety margin</td><td>Kept free on purpose</td></tr>
+          <tr><td>Stranded</td><td>Cannot be used because another limit ran out, such as cooling</td></tr>
+        </table></div>
+        <div data-diagram="capacity-limits"></div>
+
+        <h3>Forecasting a run-out date</h3>
+        <p>Months left = sellable kW ÷ monthly growth. Decision date = run-out date − lead time for new capacity. 240 kW left at 30 kW a month gives 8 months; if new capacity takes 6 months, decide by month 2. Show a range of growth rates.</p>
+
+        <h3>Colocation commercial terms</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>Retail</td><td>Cabinets and cages, short terms, higher price per kW</td></tr>
+          <tr><td>Wholesale</td><td>About 5 to 40 MW blocks, longer leases, lower price per kW</td></tr>
+          <tr><td>Hyperscale</td><td>About 40 to 100+ MW for one tech tenant, often powered shell or built to suit</td></tr>
+          <tr><td>Flat-rate power</td><td>Billed on committed kW, whatever is drawn</td></tr>
+          <tr><td>Metered power</td><td>Billed on kWh used</td></tr>
+          <tr><td>MRC and NRC</td><td>Monthly recurring and one-time charges. 2 MW at $150 per kW per month = $300,000 MRC</td></tr>
+          <tr><td>NNN</td><td>Tenant pays rent plus taxes, insurance, maintenance, and utilities</td></tr>
+          <tr><td>Market</td><td>CBRE reported Northern Virginia vacancy at 0.24% in H1 2026, with power delivery timelines constraining supply</td></tr>
+        </table></div>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Treating drawn power as free capacity. Customers can draw up to their contract at any time; the gap between drawn and contracted is a ramp risk, not inventory.</p>
+        </div>
+      </div>
+
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>A hall has free power and space, but cooling is 94% loaded. What is the free power called?</summary><p class="ans">Stranded capacity: blocked by the cooling limit.</p></details>
+        <details><summary>What is the difference between flat-rate and metered power?</summary><p class="ans">Flat-rate bills the committed kW every month; metered bills the kWh used.</p></details>
+        <details><summary>How do you turn a run-out date into a decision date?</summary><p class="ans">Subtract the lead time to deliver new capacity.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" data-qbtn="capacity" href="technical.html?topics=capacity&amp;count=all&amp;start=1">Quiz me on capacity <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="capacity"></div>
+    </section>
+
+    <!-- ============================================================ 4 -->
+    <section class="topic" id="proc" data-topic="procurement">
+      <div class="topic-head">
+        <span class="num">4</span>
+        <div><p class="tier-line"><span class="tier tier-less">By role</span> <span>About 30 minutes with the quiz</span></p><h2>Procurement and sourcing</h2><p class="sub">For Microsoft, Vantage, and Aligned: from requirement to paid invoice.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>RFI to learn the market; RFQ for price on a fixed spec; RFP for proposals judged on more than price.</li>
+            <li>Level bids to the same scope before comparing, then compare on total cost of ownership with weights set in advance.</li>
+            <li>Pay only on a three-way match: PO, receipt, and invoice agree.</li>
+          </ul>
+        </div>
+
+        <h3>The sourcing cycle</h3>
+        <ol>
+          <li>Define the requirement with engineering: specification, quantity, need date, site.</li>
+          <li>Research the market; send an RFI to find capable suppliers.</li>
+          <li>Set evaluation criteria and weights before bids arrive.</li>
+          <li>Issue the RFQ or RFP.</li>
+          <li>Level the bids and evaluate on TCO and the criteria.</li>
+          <li>Negotiate, award, and sign: price, dates, warranty, liquidated damages.</li>
+          <li>Issue the PO, track the acknowledged date, manage change orders, and score the supplier.</li>
+        </ol>
+        <div data-diagram="proc-cycle"></div>
+
+        <h3>Terms that come up</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>OFCI</td><td>Owner buys, contractor installs. Used for long-lead switchgear, generators, transformers, UPSs, and cooling so the owner can order early and standardize</td></tr>
+          <tr><td>Bid leveling</td><td>Adjusting bids to the same scope: freight, startup, spares, warranty, exceptions</td></tr>
+          <tr><td>TCO</td><td>Price + freight + installation + energy + maintenance + end of life. For a 1,000 kW UPS, 2 points of efficiency is worth about $15,000 a year at $0.08 per kWh</td></tr>
+          <tr><td>Change order</td><td>A written change to the contract's scope, price, or schedule</td></tr>
+          <tr><td>Back charge</td><td>Cost charged back to a supplier for work the buyer did or fixed because of them</td></tr>
+          <tr><td>Liquidated damages</td><td>A pre-agreed amount per day of delay, used when delay damage is real but hard to prove. Not a penalty</td></tr>
+          <tr><td>Sole source</td><td>Only one possible supplier; document why</td></tr>
+          <tr><td>Supplier scorecard</td><td>On-time in-full, quality, cost, responsiveness, safety, measured against agreed dates</td></tr>
+        </table></div>
+        <div data-diagram="proc-tco"></div>
+
+        <h3>Purchase to pay</h3>
+        <p>Requisition, PO, supplier acknowledgment, receipt, invoice, three-way match, payment. A mismatch is held and resolved by correcting whichever record is wrong.</p>
+        <div data-diagram="proc-match"></div>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Ranking raw bid totals. A bid can be cheapest only because it left out freight or startup, or because its equipment uses more power for ten years.</p>
+        </div>
+      </div>
+
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>When do you send an RFI rather than an RFP?</summary><p class="ans">When you want market, capability, and price information for planning and do not yet intend to award.</p></details>
+        <details><summary>What three documents does a three-way match compare?</summary><p class="ans">The purchase order, the receiving record, and the invoice.</p></details>
+        <details><summary>Why do owners buy generators themselves under OFCI?</summary><p class="ans">To order long-lead equipment early, standardize across sites, and use volume. The owner then carries the delivery risk.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" data-qbtn="procurement" href="technical.html?topics=procurement&amp;count=all&amp;start=1">Quiz me on procurement <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="proc"></div>
+    </section>
+
+    <!-- ============================================================ 5 -->
+    <section class="topic" id="supply" data-topic="supply">
+      <div class="topic-head">
+        <span class="num">5</span>
+        <div><p class="tier-line"><span class="tier tier-less">By role</span> <span>About 30 minutes with the quiz</span></p><h2>Lead times, inventory, and logistics</h2><p class="sub">For Vantage, Aligned, Legrand, Nebius, and Oracle supply roles.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>Back-schedule from the need date: order date = need date − commissioning − installation − lead time.</li>
+            <li>Reorder point = demand during lead time + safety stock. EOQ = √(2DS ÷ H).</li>
+            <li>Incoterms 2020 has 11 rules and sets where risk passes; it does not set title or payment.</li>
+          </ul>
+        </div>
+
+        <h3>Long-lead equipment</h3>
+        <p>A 2026 CRE Finance Council primer lists transformers at 70 to 100 weeks, switchgear at 52 to 70, generators at 40 to 52, and advanced cooling at 35 to 40. Lead times move with the market, so treat these as dated examples.</p>
+        <div data-diagram="supply-leadtime"></div>
+
+        <h3>Inventory</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>Reorder point</td><td>6 a day × 10 days + 20 safety stock = 80</td></tr>
+          <tr><td>Safety stock</td><td>Extra stock against variation in demand or lead time</td></tr>
+          <tr><td>EOQ</td><td>√(2 × 250,000 × 150 ÷ 12) = 2,500 units, 100 orders a year</td></tr>
+          <tr><td>ABC</td><td>A items: 10% to 20% of items, 50% to 70% of spend. Control them most</td></tr>
+          <tr><td>Cycle counting</td><td>Count part of the stock on a rolling schedule; A items most often</td></tr>
+        </table></div>
+        <div data-diagram="supply-reorder"></div>
+
+        <h3>Freight and trade</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>Incoterms 2020</td><td>Any mode: EXW, FCA, CPT, CIP, DAP, DPU, DDP. Sea and inland waterway: FAS, FOB, CFR, CIF. EXW puts the least on the seller; DDP the most</td></tr>
+          <tr><td>UCC FOB</td><td>US domestic. FOB shipping point: risk passes to the buyer at the carrier. FOB destination: the seller carries risk to delivery</td></tr>
+          <tr><td>LTL and FTL</td><td>LTL shares a trailer, usually 1 to 6 pallets. FTL is one shipper's trailer</td></tr>
+          <tr><td>Freight class</td><td>NMFC class 50 to 500, set by density, handling, stowability, and liability</td></tr>
+          <tr><td>Accessorials</td><td>Liftgate, inside delivery, appointment, limited access. Audit them</td></tr>
+          <tr><td>Demurrage, detention</td><td>Demurrage: container on the terminal past free time. Detention: keeping the container or equipment too long</td></tr>
+          <tr><td>HTS</td><td>10-digit US import code; the first 6 digits are the international Harmonized System. Sets the duty</td></tr>
+          <tr><td>Bill of lading</td><td>The carrier's receipt. Note damage on it before signing</td></tr>
+        </table></div>
+        <div data-diagram="supply-incoterms"></div>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Mixing UCC FOB and Incoterms FOB. Under Incoterms, FOB is a sea-only rule; for a container or a truck, FCA is usually the right choice.</p>
+        </div>
+      </div>
+
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>A hall must be energized in week 96. Lead time 60 weeks, installation 10, commissioning 6. Latest order week?</summary><p class="ans">96 − 6 − 10 − 60 = week 20.</p></details>
+        <details><summary>What does an Incoterm not decide?</summary><p class="ans">Title, price, and payment terms.</p></details>
+        <details><summary>What sets an NMFC freight class?</summary><p class="ans">Density, handling, stowability, and liability.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" data-qbtn="supply" href="technical.html?topics=supply&amp;count=all&amp;start=1">Quiz me on supply <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="supply"></div>
+    </section>
+
+    <!-- ============================================================ 6 -->
+    <section class="topic" id="analysis" data-topic="analysis">
+      <div class="topic-head">
+        <span class="num">6</span>
+        <div><p class="tier-line"><span class="tier tier-less">By role</span> <span>About 25 minutes with the quiz</span></p><h2>Excel and SQL analysis</h2><p class="sub">The functions and queries an analyst screen is likely to touch, and how to work a scenario.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>XLOOKUP for exact lookups with a not-found value; SUMIFS for conditional totals; a PivotTable for many groups.</li>
+            <li>LEFT JOIN keeps every row on the left; WHERE filters rows before grouping, HAVING filters groups after.</li>
+            <li>In a scenario: clarify, state assumptions, compute, give options with cost and date, recommend.</li>
+          </ul>
+        </div>
+
+        <h3>Excel</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>XLOOKUP</td><td><code>=XLOOKUP(key, keys, values, "not found")</code>. Exact match by default</td></tr>
+          <tr><td>VLOOKUP</td><td>Defaults to approximate match; add FALSE for exact</td></tr>
+          <tr><td>SUMIFS</td><td><code>=SUMIFS(sum_range, range1, crit1, range2, crit2)</code>. Sum range first</td></tr>
+          <tr><td>PivotTable</td><td>Totals by group, drill-down, refresh after the source changes</td></tr>
+          <tr><td>FORECAST.ETS</td><td>Exponential smoothing with seasonality; FORECAST.LINEAR for a straight line</td></tr>
+          <tr><td>IFERROR</td><td>Traps every error type, so test the known case with IF when you can</td></tr>
+        </table></div>
+
+        <h3>SQL</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>LEFT JOIN</td><td>All rows from the left table; nulls where the right has no match</td></tr>
+          <tr><td>GROUP BY, HAVING</td><td><code>SELECT site, SUM(kw) FROM contracts GROUP BY site HAVING SUM(kw) &gt; 5000</code></td></tr>
+          <tr><td>Window</td><td><code>SUM(kw) OVER (PARTITION BY site)</code> keeps every row</td></tr>
+          <tr><td>COALESCE</td><td>First non-null value: <code>COALESCE(metered_kw, contracted_kw)</code></td></tr>
+        </table></div>
+        <div data-diagram="analysis-join"></div>
+
+        <h3>Working a scenario out loud</h3>
+        <ol>
+          <li>Ask one clarifying question: the need date, the budget, or the hard limit.</li>
+          <li>State your assumptions and units.</li>
+          <li>Compute, showing the formula.</li>
+          <li>Give two or three options, each with a cost, a date, and a risk.</li>
+          <li>Recommend one and say what would change your mind.</li>
+        </ol>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Trusting a total someone hands you. Recompute scorecards and check row counts after every join.</p>
+        </div>
+      </div>
+
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>Why can a VLOOKUP return the wrong row?</summary><p class="ans">Without FALSE it does an approximate match, which needs sorted data.</p></details>
+        <details><summary>Where does a condition on SUM(kw) go?</summary><p class="ans">In HAVING, because WHERE runs before grouping.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" data-qbtn="analysis" href="technical.html?topics=analysis&amp;count=all&amp;start=1">Quiz me on Excel and SQL <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="analysis"></div>
+    </section>
+
+    <!-- ============================================================ 7 -->
+    <section class="topic" id="interview" data-topic="interview">
+      <div class="topic-head">
+        <span class="num">7</span>
+        <div><p class="tier-line"><span class="tier tier-more">Core</span> <span>About 70 minutes with the drill</span></p><h2>The interview</h2><p class="sub">What the employers publish about how they hire, and how to answer behavioral questions.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>Only Microsoft and Google publish how they interview. Both use structured interviews: the same questions for every candidate, scored consistently.</li>
+            <li>Microsoft recommends STAR(R): Situation, Task, Action, Result, Reflection.</li>
+            <li>The other employers publish values. Match one story to each value before the interview.</li>
+          </ul>
+        </div>
+
+        <h3>What is published</h3>
+        <div class="tw"><table>
+          <tr><th>Employer</th><th>Published about hiring</th></tr>
+          <tr><td>Microsoft</td><td>Most often 2 to 4 conversations of up to an hour; structured; may ask how you would approach a task; STAR(R)</td></tr>
+          <tr><td>Google</td><td>Structured interviews scored against rubrics; behavioral and hypothetical questions; role-related knowledge, problem solving, leadership</td></tr>
+          <tr><td>CoreSite</td><td>Six values; background check and drug test after offer. No stages published</td></tr>
+          <tr><td>Vantage</td><td>Trust, accountability, respect, agility. No stages published</td></tr>
+          <tr><td>Aligned</td><td>Seven values ("The Aligned DNA"). No stages published</td></tr>
+          <tr><td>Legrand</td><td>Five values. No stages published</td></tr>
+          <tr><td>Hines, Oracle, Nebius</td><td>Hiring pages could not be read or say nothing on stages</td></tr>
+        </table></div>
+        <div data-diagram="star"></div>
+
+        <h3>A strong behavioral answer</h3>
+        <ul>
+          <li>One real event, not a habit. About 2 minutes.</li>
+          <li>Most of the time on what you did: "I", with the steps in order.</li>
+          <li>A result with a number, and what changed afterwards.</li>
+          <li>For Microsoft, end with the reflection: what you learned or would do differently.</li>
+        </ul>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Answering with traits ("I am very detail-oriented") instead of an example. Rubric-based scoring needs evidence.</p>
+        </div>
+      </div>
+
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>What does the extra R in Microsoft's STAR(R) stand for?</summary><p class="ans">Reflection: what you learned.</p></details>
+        <details><summary>What three attributes does Google's structured interviewing guide name?</summary><p class="ans">Role-related knowledge, problem solving, and leadership.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="behavioral.html">Open the behavioral drill <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="interview"></div>
+    </section>
+
+    <footer class="note">Unofficial study notes. Not affiliated with any employer or standards body named here. Nothing on this page leaves your computer except when you open a reading link.</footer>
+  </div>
+</div>
+</main>
+<script src="common.js"></script>
+<script src="data/q-power.js"></script>
+<script src="data/q-cooling.js"></script>
+<script src="data/q-capacity.js"></script>
+<script src="data/q-procurement.js"></script>
+<script src="data/q-supply.js"></script>
+<script src="data/q-analysis.js"></script>
+<script src="data/diagrams.js"></script>
+<script src="data/media.js"></script>
+<script src="data/glossary.js"></script>
+<script src="gloss.js"></script>
+<script>
+(function () {
+  var P = window.Prep;
+  P.nav('cheatsheet.html');
+  P.mount();
+  // Each quiz button says how many questions its topic has.
+  var Q = window.QUESTIONS || [];
+  Array.prototype.forEach.call(document.querySelectorAll('[data-qbtn]'), function (a) {
+    var t = a.getAttribute('data-qbtn'), n = Q.filter(function (q) { return q.t === t; }).length;
+    a.firstChild.textContent = a.firstChild.textContent.replace(/ $/, '') + ' (' + n + ' questions) ';
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('section.topic'), window.Gloss.markSection);
+  Array.prototype.forEach.call(document.querySelectorAll('.learn'), function (c) { if (!c.children.length) c.classList.add('hidden'); });
+
+  var links = document.querySelectorAll('.toc-side a'), byId = {};
+  Array.prototype.forEach.call(links, function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.topic')), current = null, queued = false;
+  function spy() {
+    queued = false;
+    var line = Math.min(160, innerHeight * 0.3), cur = sections[0].id;
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = s.id; });
+    if (cur === current) return;
+    current = cur;
+    Array.prototype.forEach.call(links, function (a) { a.classList.remove('here'); a.removeAttribute('aria-current'); });
+    byId[cur].classList.add('here'); byId[cur].setAttribute('aria-current', 'true');
+  }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+  addEventListener('resize', spy);
+  spy();
+})();
+</script>
+</body>
+</html>

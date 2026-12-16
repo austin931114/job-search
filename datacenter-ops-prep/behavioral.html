@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behavioral drill - Data center capacity and procurement practice</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .emp-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0; }
+  .emp-row button.on { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+  .val { border: 1px solid var(--line); border-radius: 12px; padding: 0.7rem 0.9rem; margin: 0.5rem 0; background: var(--card); }
+  .val h4 { margin: 0 0 0.2rem; font-size: 1rem; }
+  .val p { margin: 0.2rem 0; }
+  .val .themes { font-size: 0.8125rem; color: var(--muted); }
+  .bq { border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; margin: 0.7rem 0; background: var(--card); }
+  .bq .q-text { margin: 0.3rem 0 0.5rem; }
+  .bq textarea { min-height: 4.2rem; margin: 0.2rem 0 0.5rem; }
+  .bq textarea.tall { min-height: 8.5rem; }
+  .bq label.part { display: block; font-weight: 600; font-size: 0.875rem; margin-top: 0.3rem; }
+  .bq label.part span { font-weight: 400; color: var(--muted); }
+  ul.checks { list-style: none; padding: 0; margin: 8px 0; }
+  ul.checks li { padding: 3px 0; }
+  .ok { color: var(--good); font-weight: 700; }
+  .no { color: var(--bad); font-weight: 700; }
+  .ans { border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 1rem; margin: 0.6rem 0; background: var(--card); width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; display: block; line-height: 1.5; }
+  .ans.right { border-color: var(--good); background: var(--good-soft); }
+  .ans.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .ans[disabled] { cursor: default; opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Behavioral drill</h1>
+  <p class="lead">Practice for the behavioral part of the interviews, tied to what each employer says it values. The values and their sources come from the employers' own pages. The practice questions are original and are not taken from any employer's interviews.</p>
+
+  <div id="start">
+    <div class="card">
+      <h2 style="margin-top:0">What this drill can and cannot do</h2>
+      <ul>
+        <li><b>It can</b> show what each employer says it values, give you questions on each theme, check the shape of your answer (length, your own actions, a measured result), and keep your notes in this browser.</li>
+        <li><b>It cannot</b> tell you what a given interviewer will ask or how an answer is scored. Where an employer publishes how it evaluates answers, the employer's section says so and links the page.</li>
+        <li><b>Use real events only.</b> Write each answer from something you did. A story you can be asked five follow-up questions about is worth more than a polished one you cannot defend.</li>
+        <li><b>Format.</b> Situation, Task, Action, Result (STAR). Spend most of the time on what you did, say "I" for your own actions, and end with a number.</li>
+      </ul>
+      <div data-diagram="star"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Choose an employer</h2>
+      <p class="muted small" id="asOf"></p>
+      <div class="emp-row" id="emps"></div>
+      <div id="empBox"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Choose a part</h2>
+      <div class="row">
+        <button class="primary" id="goPick"></button>
+        <button class="primary" id="goWrite"></button>
+      </div>
+      <p class="muted small" style="margin-bottom:0">Part 1 takes about 10 minutes. Part 2 takes about 10 minutes for each answer you write. Aim for 6 to 8 written stories that cover every theme of your target employer.</p>
+    </div>
+
+    <div class="card" id="bank"></div>
+  </div>
+
+  <div id="run" class="hidden">
+    <div class="spread"><span class="muted small" id="pos"></span><button id="quit">Stop</button></div>
+    <div class="bar" style="margin:10px 0"><span id="prog" style="width:0"></span></div>
+    <div class="card">
+      <span class="tag" id="theme"></span>
+      <div class="q-text" id="pq"></div>
+      <p class="muted small">Which answer is stronger?</p>
+      <div id="pbody"></div>
+      <div id="pfb"></div>
+      <div class="row" style="margin-top:12px"><button class="primary hidden" id="pnext">Next</button></div>
+    </div>
+  </div>
+
+  <div id="done" class="hidden">
+    <div class="card" id="report"></div>
+    <div class="row"><button class="primary" id="back">Back to start</button></div>
+  </div>
+
+  <div id="write" class="hidden">
+    <div class="spread"><h2 style="margin:0">Write your answers</h2><button id="wback">Back to start</button></div>
+    <p class="muted small" id="wnote"></p>
+    <div id="wlist"></div>
+  </div>
+
+  <footer class="note">Unofficial practice. It is not affiliated with any employer named here and contains no employer's interview content. Your notes are stored only in this browser. Nothing is sent anywhere.</footer>
+</main>
+
+<script src="common.js"></script>
+<script src="data/diagrams.js"></script>
+<script src="data/behavioral.js"></script>
+<script>
+(function () {
+  var P = window.Prep; P.nav('behavioral.html'); P.mount();
+  var B = window.BEHAVIORAL || { employers: [], prompts: [], picks: [], themes: {} };
+  var $ = function (id) { return document.getElementById(id); };
+  var st = P.load().beh || {};
+  var emp = null;
+
+  function store(fn) { P.update(function (s) { s.beh = s.beh || {}; fn(s.beh); }); }
+  function notes() { return (P.load().beh || {}).notes || {}; }
+  function themeName(t) { return B.themes[t] || t; }
+  function empThemes(e) {
+    var seen = {};
+    (e ? e.values : []).forEach(function (v) { (v.themes || []).forEach(function (t) { seen[t] = true; }); });
+    return seen;
+  }
+  function inScope(item) { return !emp || empThemes(emp)[item.theme]; }
+
+  // ---------- employers ----------
+  function renderEmps() {
+    $('asOf').textContent = 'Values as each employer stated them on its own pages on ' + (B.asOf || 'the research date') + '. Open the source before an interview: these pages change.';
+    var h = '<button data-e=""' + (!emp ? ' class="on"' : '') + '>All themes</button>';
+    B.employers.forEach(function (e) { h += '<button data-e="' + P.esc(e.id) + '"' + (emp && emp.id === e.id ? ' class="on"' : '') + '>' + P.esc(e.name) + '</button>'; });
+    $('emps').innerHTML = h;
+    [].forEach.call($('emps').querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-e');
+        emp = id ? B.employers.filter(function (e) { return e.id === id; })[0] : null;
+        store(function (s) { s.emp = id; });
+        renderEmps();
+      });
+    });
+    var box = $('empBox');
+    if (!emp) {
+      box.innerHTML = '<p class="muted">Choose an employer to see its stated values and the questions that match them. With "All themes", both parts use every question.</p>';
+    } else {
+      var e = emp, v = '<h3>' + P.esc(e.name) + '</h3>' + (e.roles ? '<p class="muted small">Target role: ' + P.esc(e.roles) + '</p>' : '');
+      if (e.note) v += '<p>' + P.fmt(e.note) + '</p>';
+      e.values.forEach(function (x) {
+        v += '<div class="val"><h4>' + P.esc(x.name) + '</h4>' + (x.says ? '<p>' + P.fmt(x.says) + '</p>' : '') +
+          '<p class="themes">Practice themes: ' + (x.themes || []).map(themeName).map(P.esc).join(', ') + '</p></div>';
+      });
+      if (e.src) v += '<p class="small">Source: <a href="' + P.esc(e.src) + '" target="_blank" rel="noopener">' + P.esc(e.srcLabel || P.sourceLabel(e.src)) + ' ↗</a></p>';
+      if (e.process) v += '<h3>Hiring process</h3><p>' + P.fmt(e.process) + '</p>' + (e.processSrc ? '<p class="small">Source: <a href="' + P.esc(e.processSrc) + '" target="_blank" rel="noopener">' + P.esc(P.sourceLabel(e.processSrc)) + ' ↗</a></p>' : '');
+      box.innerHTML = v;
+    }
+    var np = B.picks.filter(inScope).length, nw = B.prompts.filter(inScope).length;
+    $('goPick').textContent = 'Part 1: choose the stronger answer (' + np + ')';
+    $('goWrite').textContent = 'Part 2: write your own answers (' + nw + ')';
+    renderBank();
+  }
+
+  // ---------- story bank ----------
+  function words(t) { t = (t || '').trim(); return t ? t.split(/\s+/).length : 0; }
+  function total(n) { return n ? words(n.s) + words(n.t) + words(n.a) + words(n.r) : 0; }
+  function renderBank() {
+    var N = notes(), rows = '';
+    Object.keys(B.themes).forEach(function (t) {
+      if (emp && !empThemes(emp)[t]) return;
+      var ps = B.prompts.filter(function (p) { return p.theme === t; });
+      var drafted = ps.filter(function (p) { return total(N[p.id]) >= 60; }).length;
+      rows += '<tr><td>' + P.esc(themeName(t)) + '</td><td>' + ps.length + '</td><td>' + (drafted ? '<span class="ok">' + drafted + ' drafted</span>' : '<span class="muted">None yet</span>') + '</td></tr>';
+    });
+    $('bank').innerHTML = '<h2 style="margin-top:0">Your story bank</h2><p class="muted small">A theme counts as drafted when one of its answers has 60 words or more.</p><table><tr><th>Theme</th><th>Questions</th><th>Your answers</th></tr>' + rows + '</table>' +
+      '<div class="row" style="margin-top:10px"><button id="copyBank">Copy all my answers for Claude</button><button id="clearBank" class="small">Clear my answers</button></div>';
+    $('copyBank').onclick = function () {
+      var N2 = notes(), out = ['My behavioral answers for a data center capacity, procurement, or logistics role' + (emp ? ' at ' + emp.name : '') + ' (' + P.today() + ').', ''];
+      B.prompts.forEach(function (p) {
+        var n = N2[p.id]; if (!total(n)) return;
+        out.push('QUESTION [' + themeName(p.theme) + ']: ' + p.q, 'Situation: ' + (n.s || ''), 'Task: ' + (n.t || ''), 'Action: ' + (n.a || ''), 'Result: ' + (n.r || ''), '');
+      });
+      if (out.length === 2) { alert('No answers written yet.'); return; }
+      out.push('Please review each answer. Be direct. Say where the action is vague, where "we" hides my own part, and where the result has no number. Then tell me which themes still have no story.');
+      P.copyText(out.join('\n'), this);
+    };
+    $('clearBank').onclick = function () {
+      if (confirm('Delete the behavioral answers stored in this browser?')) { store(function (s) { delete s.notes; }); renderBank(); }
+    };
+  }
+
+  // ---------- part 1: choose the stronger answer ----------
+  var queue, idx, score, missed;
+  function startPick() {
+    queue = P.shuffle(B.picks.filter(inScope)); idx = 0; score = 0; missed = [];
+    if (!queue.length) { alert('No items for this employer.'); return; }
+    $('start').classList.add('hidden'); $('run').classList.remove('hidden');
+    showPick();
+  }
+  function showPick() {
+    var it = queue[idx], flip = Math.random() < 0.5;
+    $('pos').textContent = 'Item ' + (idx + 1) + ' of ' + queue.length;
+    $('prog').style.width = (idx / queue.length * 100) + '%';
+    $('theme').textContent = themeName(it.theme);
+    $('pq').innerHTML = P.fmt(it.q);
+    var order = flip ? ['weak', 'strong'] : ['strong', 'weak'];
+    $('pbody').innerHTML = order.map(function (k) { return '<button class="ans" data-k="' + k + '">' + P.fmt(it[k]) + '</button>'; }).join('');
+    $('pfb').innerHTML = ''; $('pnext').classList.add('hidden');
+    [].forEach.call($('pbody').querySelectorAll('button'), function (b) {
+      b.addEventListener('click', function () {
+        var ok = b.getAttribute('data-k') === 'strong';
+        if (ok) score++; else missed.push(it);
+        [].forEach.call($('pbody').querySelectorAll('button'), function (x) {
+          x.disabled = true;
+          x.classList.add(x.getAttribute('data-k') === 'strong' ? 'right' : (x === b ? 'wrong' : 'x'));
+        });
+        $('pfb').innerHTML = '<div class="feedback ' + (ok ? 'good' : 'bad') + '"><b>' + (ok ? 'Yes.' : 'The other answer is stronger.') + '</b> ' + P.fmt(it.why) + '</div>';
+        $('pnext').classList.remove('hidden');
+        $('pnext').textContent = idx + 1 < queue.length ? 'Next' : 'See result';
+      });
+    });
+    window.scrollTo(0, 0);
+  }
+  $('pnext').addEventListener('click', function () { idx++; if (idx < queue.length) showPick(); else endPick(); });
+  function endPick() {
+    $('run').classList.add('hidden'); $('done').classList.remove('hidden');
+    var n = Math.min(idx, queue.length);
+    var h = '<h2 style="margin-top:0">Part 1 result</h2><div class="score-big">' + score + ' / ' + n + '</div>';
+    if (missed.length) h += '<h3>Review</h3><ul>' + missed.map(function (it) { return '<li><b>' + P.esc(themeName(it.theme)) + '.</b> ' + P.fmt(it.why) + '</li>'; }).join('') + '</ul>';
+    h += '<p class="muted small">The stronger answers share four habits: one real event, "I" for your own actions, a number in the result, and what changed afterwards. Use them in Part 2.</p>';
+    $('report').innerHTML = h;
+    store(function (s) { s.pick = { at: P.today(), right: score, n: n }; });
+  }
+  $('quit').addEventListener('click', endPick);
+  $('back').addEventListener('click', function () { $('done').classList.add('hidden'); $('start').classList.remove('hidden'); renderEmps(); });
+
+  // ---------- part 2: write your own answers ----------
+  var PARTS = [['s', 'Situation', 'the context, in 1 or 2 sentences'], ['t', 'Task', 'what you had to achieve'], ['a', 'Action', 'what you did, step by step'], ['r', 'Result', 'the outcome, with a number, and what changed afterwards']];
+  function startWrite() {
+    $('start').classList.add('hidden'); $('write').classList.remove('hidden');
+    $('wnote').textContent = (emp ? 'Questions for the themes ' + emp.name + ' states. ' : 'Questions for every theme. ') + 'Each draft is saved in this browser as you type. Write from a real event.';
+    var N = notes(), box = $('wlist'); box.innerHTML = '';
+    B.prompts.filter(inScope).forEach(function (p) {
+      var n = N[p.id] || {}, d = P.el('div', { 'class': 'bq', id: 'bq-' + p.id });
+      var h = '<span class="tag">' + P.esc(themeName(p.theme)) + '</span><div class="q-text">' + P.fmt(p.q) + '</div>';
+      h += '<details><summary>What a strong answer shows</summary><ul>' + p.shows.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ul>' + (p.trap ? '<p class="small"><b>Common trap.</b> ' + P.fmt(p.trap) + '</p>' : '') + '</details>';
+      PARTS.forEach(function (pt) {
+        h += '<label class="part" for="' + p.id + '-' + pt[0] + '">' + pt[1] + ' <span>' + pt[2] + '</span></label><textarea id="' + p.id + '-' + pt[0] + '"' + (pt[0] === 'a' ? ' class="tall"' : '') + '></textarea>';
+      });
+      h += '<div class="row"><button class="primary" data-act="check">Check my answer</button><button data-act="copy">Copy for Claude feedback</button><span class="muted small" data-wc></span></div><div data-fb></div>';
+      d.innerHTML = h;
+      box.appendChild(d);
+      PARTS.forEach(function (pt) {
+        var ta = d.querySelector('#' + p.id + '-' + pt[0]); ta.value = n[pt[0]] || '';
+        ta.addEventListener('input', function () {
+          store(function (s) { s.notes = s.notes || {}; (s.notes[p.id] = s.notes[p.id] || {})[pt[0]] = ta.value; });
+          count();
+        });
+      });
+      function vals() { var o = {}; PARTS.forEach(function (pt) { o[pt[0]] = d.querySelector('#' + p.id + '-' + pt[0]).value; }); return o; }
+      function count() { var v = vals(), w = total(v); d.querySelector('[data-wc]').textContent = w + ' words, about ' + (Math.round(w / 140 * 10) / 10) + ' minutes spoken'; }
+      count();
+      d.querySelector('[data-act="check"]').addEventListener('click', function () {
+        var v = vals(), w = total(v), all = [v.s, v.t, v.a, v.r].join(' ');
+        if (w < 40) { alert('Write the answer first. Aim for 200 to 350 words in all.'); return; }
+        var i = (all.match(/\bI\b|\bI'(m|d|ve|ll)\b|\bmy\b/g) || []).length, we = (all.match(/\b(we|our|us)\b/gi) || []).length;
+        var checks = [
+          ['All four parts are filled in', [v.s, v.t, v.a, v.r].every(function (x) { return words(x) >= 5; })],
+          ['Length is 200 to 350 words, about 1.5 to 2.5 minutes spoken (yours: ' + w + ')', w >= 200 && w <= 350],
+          ['The action is at least half of the answer (yours: ' + Math.round(100 * words(v.a) / w) + '%)', words(v.a) / w >= 0.5],
+          ['The situation and task together are under a third of the answer', (words(v.s) + words(v.t)) / w < 0.34],
+          ['The result has a number', /\d/.test(v.r)],
+          ['"I" and "my" appear more often than "we" and "our" (yours: ' + i + ' against ' + we + ')', i > we],
+          ['The result says what changed afterwards or what you learned', /(since then|afterwards|after that|now|still|learned|adopted|became|standard|next time|today)/i.test(v.r)]
+        ];
+        var got = checks.filter(function (c) { return c[1]; }).length;
+        d.querySelector('[data-fb]').innerHTML = '<div class="feedback ' + (got === checks.length ? 'good' : got >= checks.length - 2 ? 'note' : 'bad') + '"><b>' + got + ' of ' + checks.length + ' checks passed.</b></div><ul class="checks">' +
+          checks.map(function (c) { return '<li><span class="' + (c[1] ? 'ok">Yes' : 'no">No') + '</span> ' + P.esc(c[0]) + '</li>'; }).join('') + '</ul>' +
+          '<p class="muted small">These checks count words and look for patterns. They cannot judge whether the story is true, relevant, or clear. The 200 to 350 word range is a working target for a 2 minute answer at about 140 words a minute, not an employer rule.</p>';
+      });
+      d.querySelector('[data-act="copy"]').addEventListener('click', function () {
+        var v = vals();
+        P.copyText('Please review my practice answer to a behavioral interview question for a data center capacity, procurement, or logistics role' + (emp ? ' at ' + emp.name : '') + '. Be direct. Score each criterion from 1 to 5, quote the weak sentences, ask me the three follow-up questions an interviewer would ask, and rewrite the weakest two sentences.\n\nQUESTION\n' + p.q +
+          '\n\nMY ANSWER\nSituation: ' + v.s + '\nTask: ' + v.t + '\nAction: ' + v.a + '\nResult: ' + v.r + '\n\nCRITERIA\n' + p.shows.map(function (x) { return '- ' + x; }).join('\n') + '\n- My own actions are clear ("I", not "we")\n- The result has a number\n- The answer fits in about 2 minutes', this);
+      });
+    });
+    window.scrollTo(0, 0);
+  }
+  $('wback').addEventListener('click', function () { $('write').classList.add('hidden'); $('start').classList.remove('hidden'); renderEmps(); window.scrollTo(0, 0); });
+  $('goPick').addEventListener('click', startPick);
+  $('goWrite').addEventListener('click', startWrite);
+
+  if (!B.employers.length) $('start').insertAdjacentHTML('afterbegin', '<div class="feedback bad">The behavioral data file did not load. Keep the <code>data</code> folder next to this page.</div>');
+  // A link such as behavioral.html?employer=coresite opens that employer.
+  var want = new URLSearchParams(location.search).get('employer') || st.emp;
+  if (want) emp = B.employers.filter(function (e) { return e.id === want; })[0] || null;
+  renderEmps();
+})();
+</script>
+</body>
+</html>
