@@ -179,14 +179,14 @@ window.SIM = [
     { t: 'DNS for auth-db failed.', why: 'A DNS failure gives a name resolution error. The log shows a connection timeout.' }
   ], a: 1 },
 
-{ id: 'm06', type: 'mc', title: 'Response targets',
-  scenario: 'A customer on the Unified Operations plan opens a case for a business-critical system that is down. What is the published first-response target?',
+{ id: 'm09', type: 'mc', title: 'What a response target promises',
+  scenario: 'A customer opened a "Production system down" case. Your first reply came 40 minutes later and asked for the error text and the instance ID. One hour after opening the case, the customer writes: "Your plan promises a fix within one hour, and the hour is over." What is accurate to tell them?',
   options: [
-    { t: '1 hour', why: '1 hour is the target for "Production system down" on the paid plans.' },
-    { t: '30 minutes', why: 'Less than 30 minutes is the Business Support+ target for a business-critical system down.' },
-    { t: '15 minutes', why: 'Less than 15 minutes is the Enterprise Support target for a business-critical system down.' },
-    { t: '5 minutes', why: 'Correct. Unified Operations lists 5 minutes for a business-critical system down. This is a first-response target, not a resolution time.' }
-  ], a: 3,
+    { t: 'The one-hour target is for the first response to the case, not for the fix. Then say what you are doing now and when they will hear from you next.', why: 'Correct. AWS publishes first-response targets: it makes every reasonable effort to respond to the initial request within the time for that severity. After correcting the facts, move the case forward instead of arguing about the clock.' },
+    { t: 'Agree that the fix is late, and promise it within the next hour.', why: 'There was no fix time to miss, and you cannot promise one before you know the cause.' },
+    { t: 'Say that response targets apply only to the top severity, "Business-critical system down".', why: 'Every severity has a first-response target. Only the top one differs between the paid plans.' },
+    { t: 'Suggest they open a second case for the same problem, so that two engineers work on it.', why: 'A duplicate case splits the information and slows the work. One case with full details is faster.' }
+  ], a: 0,
   src: 'https://docs.aws.amazon.com/awssupport/latest/user/case-management.html' },
 
 { id: 'm07', type: 'mc', title: 'After the incident',

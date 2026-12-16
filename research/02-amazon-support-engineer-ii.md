@@ -22,6 +22,8 @@ No search for leaked or copied test questions was run. The topic lists below com
 
 Choose **Databases, Analytics, and AI & Machine Learning**. Swap Analytics for Big Data only if you have real Spark or Hadoop experience.
 
+**Update, 2026-12-15:** after reading the resume, the choice became **AI & Machine Learning, Analytics, and Big Data**. The resume shows Spark at two jobs (Spark ETL pipelines, and the design of a distributed Spark platform) but no database administration such as backup, restore, or migration. The practice pages now put Big data with the More important topics and Databases with the Less important ones.
+
 - **Big Data means the Hadoop stack.** Amazon's current Big Data posting (job 10604683) requires "Hadoop ecosystems (Apache Spark, Apache Hive)" and data lake architecture. Older interview reports for that team list Spark internals, HDFS replication, and YARN.
 - **Databases covers SQL work.** Amazon's support skills map lists SQL versus NoSQL versus data warehouse, writing a SQL query, performance, backup, restore, and migration.
 - **AI & Machine Learning matches a basic qualification.** The posting requires "Experience building with AI and AI agents in daily engineering work". No source describes this profile's questions.

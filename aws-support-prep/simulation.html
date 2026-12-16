@@ -87,12 +87,25 @@
 
 <script src="common.js"></script>
 <script src="data/sim.js"></script>
+<script src="data/glossary.js"></script>
+<script src="gloss.js"></script>
 <script>
 (function () {
   var P = window.Prep; P.nav('simulation.html');
+  Gloss.newTab(true); // the full term list opens in a new tab, so work in progress is not lost
   var ITEMS = window.SIM || [];
   var TYPES = { judge: 'Most and least effective response', mc: 'Diagnosis, charts, and sources', rank: 'Put in order', write: 'Written reply' };
+  // How much each type matters with one day to study (see the start page).
+  var TIER = { judge: 'more', mc: 'more', rank: 'more', write: 'less' };
+  // A link such as simulation.html?types=judge,mc,rank selects those types.
+  var want = (new URLSearchParams(location.search).get('types') || '').split(',').filter(function (t) { return TYPES[t]; });
   var $ = function (id) { return document.getElementById(id); };
+  // Terms in the scenario, the responses and the feedback get a dotted underline that opens a short refresher.
+  // Each box is marked whenever it is redrawn; takeRecords drops the changes the marking itself makes.
+  ['scenario', 'body', 'fb'].forEach(function (id) {
+    var box = $(id), obs = new MutationObserver(function () { Gloss.mark(box); obs.takeRecords(); });
+    obs.observe(box, { childList: true });
+  });
   var queue = [], idx = 0, cur = null, view = null, session = [];
 
   function saved() { var s = P.load(); return s.sim || { items: {}, drafts: {} }; }
@@ -103,7 +116,8 @@
     Object.keys(TYPES).forEach(function (t) {
       var all = ITEMS.filter(function (i) { return i.type === t; });
       var doneN = all.filter(function (i) { return sv.items[i.id]; }).length;
-      h += '<label class="check"><input type="checkbox" value="' + t + '" checked> <span><b>' + TYPES[t] + '</b> <span class="muted small">' + all.length + ' items, ' + doneN + ' done</span></span></label>';
+      var on = !want.length || want.indexOf(t) >= 0;
+      h += '<label class="check"><input type="checkbox" value="' + t + '"' + (on ? ' checked' : '') + '> <span><b>' + TYPES[t] + '</b> ' + P.tierTag(TIER[t]) + ' <span class="muted small">' + all.length + ' items, ' + doneN + ' done</span></span></label>';
     });
     $('types').innerHTML = h;
     var rows = ITEMS.filter(function (i) { return sv.items[i.id]; }).map(function (i) {

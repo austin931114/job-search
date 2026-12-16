@@ -2,7 +2,7 @@
 
 A research run asked for the best evidence-based way to prepare in about 6 days. It read Amazon and AWS pages and peer-reviewed papers on 2026-12-15. Three independent checks voted on each claim. 25 claims survived, all confirmed. The run was told not to look for leaked or copied assessment questions.
 
-The practice pages in `../aws-support-prep/` apply these findings: the quiz has a recall-first option and a second-pass mode, and the start page has the six-day plan.
+The practice pages in `../aws-support-prep/` apply these findings: the quiz has a recall-first option and a second-pass mode. The start page had the six-day plan below until 2026-12-15, when the candidate chose to take the assessment the next day. It now has a priority list for one day of study instead.
 
 ## Summary
 
