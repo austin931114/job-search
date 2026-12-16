@@ -78,7 +78,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             [
               "GitLab",
               "Yes, 7 stages in the candidate handbook",
-              "Three operating principles since November 2026; CREDIT kept as heritage"
+              "Three operating principles since mid-2026; CREDIT kept as heritage"
             ],
             [
               "Twilio",

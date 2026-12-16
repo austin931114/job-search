@@ -270,7 +270,7 @@ window.ROLES.push({
     "Amazon": "Behavioral questions follow the Leadership Principles. Each loop interviewer asks two or three. Amazon recommends the STAR structure, \"I\" rather than \"we\", and metrics.",
     "Google": "Every candidate is assessed with clear rubrics, and the questions are role-related and open-ended. Google recommends STAR (its \"A\" is \"Activity\") and allows no AI tools during interviews.",
     "Twilio": "Twilio tells candidates to bring its values to life with real stories. Each interview takes 45 to 60 minutes.",
-    "GitLab": "GitLab replaced its CREDIT values with three operating principles in November 2026. Know both: lead with the new three, and recognize CREDIT if an interviewer mentions it.",
+    "GitLab": "GitLab replaced its CREDIT values with three operating principles in 2026. Know both: lead with the new three, and recognize CREDIT if an interviewer mentions it.",
     "Verizon": "Verizon uses structured behavioral interviews: the same questions for every candidate, of three kinds: behavioral, situational and knowledge.",
     "Eaton": "Eaton's interview tips say interviews ask for real examples in the STAR form, and the Result should include what you learned.",
     "Micron": "Micron's university page says to expect \"Tell me about a time\" questions and, for some roles, technical assessments. No page covers experienced hires.",

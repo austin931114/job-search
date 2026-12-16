@@ -152,7 +152,7 @@ No scenario repeats. The closest pairs are the two SQL exercise sets (analyst q0
 
 Only 4 passages were near-identical (one WHERE versus HAVING sentence, one join row and one RANK example, one "several contributing factors" sentence, GitLab's three operating principles). Rewriting sections into merged prose would mean new writing without a new source, so it is left as a follow-up. The guide page shows, under each section, the sections of other roles on the same topic.
 
-Conflicts the owner should know about, left as written in each track: Google's interview attributes (datacenter-ops cites re:Work's "role-related knowledge, problem solving, leadership"; pm-prep and research note 10 say Google's current hiring pages no longer use them), Navy Federal's values (analyst found no list; data-ai read Service, Integrity, Community), and the date GitLab replaced CREDIT ("November 2026" in pm-prep, "late 2026" in solutions).
+Conflicts the owner should know about, left as written in each track: Google's interview attributes (datacenter-ops cites re:Work's "role-related knowledge, problem solving, leadership"; pm-prep and research note 10 say Google's current hiring pages no longer use them), Navy Federal's values (analyst found no list; data-ai read Service, Integrity, Community), and the date GitLab replaced CREDIT ("November 2026" in pm-prep, "late 2026" in solutions; settled on 2026-12-16 in note 17: page added 2026-06-10, old values page removed 2026-10-30).
 
 ### Behavioral content
 
