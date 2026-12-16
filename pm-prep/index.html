@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Program manager interview practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1 id="title">Program manager interview practice</h1>
+  <p class="lead" id="lead"></p>
+
+  <section class="card prio" id="priority" aria-labelledby="prioTitle">
+    <div class="spread">
+      <h2 id="prioTitle">Study plan</h2>
+      <span class="small muted" id="prioCount"></span>
+    </div>
+    <p class="intro" id="planIntro"></p>
+    <div class="bar" id="prioBar" role="progressbar" aria-label="More important steps done" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span style="width:0"></span></div>
+    <div id="tiers"></div>
+  </section>
+
+  <h2>Practice pages</h2>
+  <div class="grid" id="tools"></div>
+
+  <h2 id="stages">How these employers hire</h2>
+  <p class="muted">Each stage is tagged by where the fact comes from. <span class="basis basis-official">Employer</span> means the employer's own page or posting. <span class="basis basis-reported">Reported</span> means only candidate reports. <span class="basis basis-unknown">Unknown</span> means no source was found.</p>
+  <div id="employers"></div>
+
+  <h2>Before each interview</h2>
+  <div class="card" id="checklist"></div>
+
+  <footer class="note" id="foot">Unofficial practice. Not affiliated with any employer named here, and it contains no employer's interview or assessment questions. Take every real assessment and interview yourself. Progress is stored only in this browser.</footer>
+</main>
+<script src="data/files.js"></script>
+<script src="core.js"></script>
+<script>
+window.Prep.ready(function (T) {
+  var P = window.Prep, $ = function (id) { return document.getElementById(id); };
+  P.nav('index.html');
+  $('lead').innerHTML = P.fmt(T.lead || '');
+  $('planIntro').innerHTML = P.fmt(T.planIntro || '');
+  var s = P.load(), Q = window.QUESTIONS || [], stats = s.qstats || {}, S = window.SIM || [], sim = (s.sim && s.sim.items) || {};
+
+  function topicStat(t) {
+    var qs = Q.filter(function (q) { return q.t === t; }), done = 0, r = 0, tries = 0;
+    qs.forEach(function (q) { var x = stats[q.id]; if (x) { done++; r += x.r; tries += x.n; } });
+    return done ? done + ' of ' + qs.length + ' answered, ' + Math.round(100 * r / tries) + '% right' : '';
+  }
+  // Plan steps: each topic (terms, quiz, guide), plus the extra steps in track.js, sorted by tier then by order.
+  var steps = (T.topics || []).map(function (t) {
+    var nq = Q.filter(function (q) { return q.t === t.id; }).length;
+    return { key: t.id, tier: t.tier, name: t.name, why: t.why, min: t.minutes, stat: topicStat(t.id), order: t.order || 0,
+      links: [['Terms', P.href('terms.html', 'topic=' + t.id + '&brief=1')], ['Quiz, ' + nq + ' questions', P.href('quiz.html', 'topics=' + t.id + '&count=all&start=1')], ['Guide', P.href('guide.html#' + t.id)]] };
+  }).concat((T.steps || []).map(function (x) {
+    var stat = '';
+    if (x.simTypes) {
+      var all = S.filter(function (i) { return x.simTypes.indexOf(i.type) >= 0; }), n = all.filter(function (i) { return sim[i.id]; }).length;
+      stat = n ? n + ' of ' + all.length + ' done' : '';
+    }
+    if (x.key === 'redo') {
+      var missed = Object.keys(stats).filter(function (id) { return stats[id].last === 0 && Q.some(function (q) { return q.id === id; }); }).length;
+      stat = Object.keys(stats).length ? (missed ? missed + ' to redo now' : 'No misses to redo') : '';
+    }
+    if (x.key === 'stories') {
+      var st = s.stories || {}, n2 = Object.keys(st).filter(function (k) { return st[k] && (st[k].S || st[k].A || st[k].R); }).length;
+      stat = n2 ? n2 + ' stories written' : '';
+    }
+    return { key: x.key, tier: x.tier, name: x.name, why: x.why, min: x.minutes, stat: stat, order: x.order || 0, links: x.links || [] };
+  }));
+  var tiers = ['more', 'less', 'skip'], h = '', from = 0;
+  tiers.forEach(function (tr) {
+    var list = steps.filter(function (x) { return x.tier === tr; }).sort(function (a, b) { return a.order - b.order; });
+    if (!list.length) return;
+    var total = list.reduce(function (a, x) { return a + (x.min || 0); }, 0);
+    h += '<div class="tier-group" data-tier="' + tr + '"><h3>' + P.tierTag(tr) + (total ? ' About ' + P.mins(total) : '') + '</h3><ol class="prio-steps" style="--from:' + from + '">';
+    list.forEach(function (x) {
+      h += '<li><input type="checkbox" id="p-' + x.key + '" data-key="' + x.key + '">' +
+        '<label class="st" for="p-' + x.key + '"><span>' + P.esc(x.name) + '</span><small>' + P.fmt(x.why || '') + '</small><small class="stat">' + P.esc(x.stat || '') + '</small></label>' +
+        '<span class="time">' + (x.min ? P.mins(x.min) : '') + '</span>' +
+        '<span class="links">' + x.links.map(function (l) { return '<a href="' + P.esc(l[1]) + '">' + P.esc(l[0]) + '</a>'; }).join('') + '</span></li>';
+    });
+    h += '</ol></div>';
+    from += list.length;
+  });
+  $('tiers').innerHTML = h;
+
+  var box = $('priority');
+  function paint() {
+    var done = ((P.load().prio || {}).done) || {}, more = 0, moreAll = 0, all = 0;
+    Array.prototype.forEach.call(box.querySelectorAll('input[data-key]'), function (cb) {
+      var on = !!done[cb.getAttribute('data-key')], isMore = !!cb.closest('[data-tier="more"]');
+      cb.checked = on; cb.closest('li').classList.toggle('done', on);
+      if (on) all++;
+      if (isMore) { moreAll++; if (on) more++; }
+    });
+    var bar = $('prioBar');
+    bar.setAttribute('aria-valuemax', moreAll); bar.setAttribute('aria-valuenow', more);
+    bar.firstChild.style.width = (moreAll ? Math.round(100 * more / moreAll) : 0) + '%';
+    $('prioCount').textContent = more === moreAll ? 'All ' + moreAll + ' important steps done' + (all > more ? ', plus ' + (all - more) + ' more' : '') : more + ' of ' + moreAll + ' important steps done';
+  }
+  box.addEventListener('change', function (e) {
+    var key = e.target.getAttribute('data-key'); if (!key) return;
+    P.update(function (st) { st.prio = st.prio || {}; st.prio.done = st.prio.done || {}; if (e.target.checked) st.prio.done[key] = true; else delete st.prio.done[key]; });
+    paint();
+  });
+  paint();
+
+  // Practice page cards.
+  var seen = Q.filter(function (q) { return stats[q.id]; }).length, hist = s.quizHistory || [], last = hist[hist.length - 1];
+  var cards = [
+    ['guide.html', 'Study guide', (window.GUIDE || []).length + ' sections in order of importance, each with sources and "Check yourself" questions.'],
+    ['terms.html', 'Terms', (window.GLOSSARY || []).length + ' term cards with an example and what an interviewer tends to probe.'],
+    ['quiz.html', 'Quiz', Q.length + ' questions, ' + seen + ' seen' + (last ? '. Last session: ' + last.right + ' of ' + last.total : '') + '. Every answer explains why each option is right or wrong and links its source.'],
+    ['scenarios.html', 'Scenarios', S.length + ' items, ' + S.filter(function (i) { return sim[i.id]; }).length + ' done: judgment calls, reading a schedule or a capacity report, ordering steps, and written status reports and replies.'],
+    ['behavioral.html', 'Behavioral', (window.STORIES || []).length + ' story prompts with a STAR builder, ' + (window.PAIRS || []).length + ' "two ways to act" items, and each employer\'s stated values.']
+  ];
+  $('tools').innerHTML = cards.map(function (c) {
+    return '<div class="card tool-card"><h3>' + P.esc(c[1]) + '</h3><p class="muted small">' + P.esc(c[2]) + '</p><a class="btn primary" href="' + c[0] + '">Open</a></div>';
+  }).join('');
+
+  // Hiring stages by employer.
+  var B = { official: ['basis-official', 'Employer'], reported: ['basis-reported', 'Reported'], unknown: ['basis-unknown', 'Unknown'] };
+  $('employers').innerHTML = (T.employers || []).map(function (e) {
+    return '<div class="card"><h3 style="margin-top:0">' + P.esc(e.name) + '</h3><p class="muted small">' + P.esc(e.roles || '') + '</p>' +
+      '<ol class="stage-list">' + (e.stages || []).map(function (st) {
+        var b = B[st.basis] || B.unknown;
+        return '<li><b>' + P.esc(st.name) + '</b> <span class="basis ' + b[0] + '">' + b[1] + '</span>' + (st.what ? '<br><span class="small">' + P.fmt(st.what) + '</span>' : '') + '</li>';
+      }).join('') + '</ol>' +
+      (e.focus ? '<p class="small"><b>Study focus:</b> ' + P.fmt(e.focus) + '</p>' : '') +
+      (e.sources && e.sources.length ? '<p class="small muted">Sources: ' + e.sources.map(function (u) { return '<a href="' + P.esc(u) + '" target="_blank" rel="noopener">' + P.esc(P.sourceLabel(u)) + '</a>'; }).join(', ') + '</p>' : '') + '</div>';
+  }).join('');
+
+  $('checklist').innerHTML = (T.checklist || []).map(function (c) { return '<label class="check"><input type="checkbox"> <span>' + P.fmt(c) + '</span></label>'; }).join('');
+});
+</script>
+</body>
+</html>
