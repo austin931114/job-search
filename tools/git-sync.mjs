@@ -105,6 +105,7 @@ function count(range) {
 }
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const sentence = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
 function listOf(items) {
   const shown = items.slice(0, 3).join('; ');
@@ -256,14 +257,14 @@ function rebaseOnUpstream() {
   if (result.ok) return true;
   const clashes = git(['diff', '--name-only', '--diff-filter=U']).out.split('\n').filter(Boolean);
   const aborted = git(['rebase', '--abort']).ok;
-  const where = clashes.length
-    ? ` in ${clashes.slice(0, 3).join(', ')}${clashes.length > 3 ? ' and more' : ''}`
-    : '';
+  const what = clashes.length
+    ? `${clashes.slice(0, 3).join(', ')}${clashes.length > 3 ? ' and more' : ''}`
+    : 'the same lines';
   tell(
-    `GitHub has commits that clash with this computer's${where}. Nothing was pushed, and the local commits are kept.` +
+    `this computer and GitHub both changed ${what}, and the changes clash. Nothing was pushed; the local commits are kept.` +
       (aborted ? '' : ' The rebase could not be undone: run "git rebase --abort".') +
       ' Ask Claude to merge origin/main and push.',
-    `The sync could not put local commits on top of ${UPSTREAM}${where} (${reason(result.err)}). ` +
+    `The sync could not put local commits on top of ${UPSTREAM}: both sides changed ${what} (${reason(result.err)}). ` +
       `Before other work, rebase onto ${UPSTREAM} with the -c identity options in AGENTS.md, resolve the conflicts, push, ` +
       'and tell the owner what was merged.',
   );
@@ -362,11 +363,11 @@ function finish() {
     return;
   }
   const output = {};
-  if (userNotes.length) output.systemMessage = `Sync: ${userNotes.join(' ')}`;
+  if (userNotes.length) output.systemMessage = `Sync: ${userNotes.map(sentence).join(' ')}`;
   if (MODE === 'pull' && assistantNotes.length) {
     output.hookSpecificOutput = {
       hookEventName: 'SessionStart',
-      additionalContext: `GitHub sync at session start (tools/git-sync.mjs): ${assistantNotes.join(' ')}`,
+      additionalContext: `GitHub sync at session start (tools/git-sync.mjs): ${assistantNotes.map(sentence).join(' ')}`,
     };
   }
   if (Object.keys(output).length) process.stdout.write(`${JSON.stringify(output)}\n`);
