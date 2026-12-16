@@ -1679,7 +1679,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "Whether an AWS account may use a given Bedrock model; in commercial Regions most models are enabled on first use, with no request to submit.",
     "more": "The first call to a third-party model sold through AWS Marketplace starts a subscription in the background. That needs `aws-marketplace:Subscribe` permission and a valid payment method, and can take up to 15 minutes. Some Anthropic models also need a one-time use case form.",
-    "ex": "A new account's first `InvokeModel` call to a third-party model returns `AccessDeniedException`. The caller's role lacks the AWS Marketplace subscribe permissions, so the subscription never started.",
+    "ex": "A new account's calls to a third-party model may work for a few minutes, then return `AccessDeniedException`. The caller's role lacks the AWS Marketplace subscribe permissions, so the background subscription failed.",
     "test": "`AccessDeniedException` although IAM allows the call: check for a service control policy (SCP) or permissions boundary that blocks the model, and that the first-use AWS Marketplace subscription succeeded.",
     "see": [
       "bedrock-access-denied",

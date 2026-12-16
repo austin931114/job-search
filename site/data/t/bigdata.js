@@ -907,7 +907,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "An EMR cluster setting that makes terminate requests from the console, CLI, or API fail until someone turns it off, to prevent accidental shutdown.",
     "more": "It does not stop a Spot Instance from being reclaimed, and a cluster set to end after its last step still ends. HDFS data can still be lost, so keep important output in S3.",
     "ex": "A cleanup script runs `terminate-clusters` on every cluster. The call fails for the protected long-running cluster, which keeps running.",
-    "test": "Termination protection never ends a cluster. A cluster that ended by itself was set to end after its steps or when idle, failed a step with the terminate action, or lost its primary node.",
+    "test": "Termination protection never ends a cluster. A cluster that ended by itself was set to end after its steps or when idle, failed a step with the terminate action, or lost its primary node. With protection on, a step that fails with the terminate action ends the cluster only if the cluster is also set to end after its steps.",
     "see": [
       "emr-auto-termination",
       "emr-step",

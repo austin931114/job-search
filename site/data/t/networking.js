@@ -2032,7 +2032,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "The device swaps each private source address and port for its own, remembers the mapping, and translates replies back. Outside hosts cannot start a connection inward, because no mapping exists.",
     "ex": "An instance in a private subnet downloads updates through a NAT gateway. The update server sees the NAT gateway's Elastic IP address, not the instance's private address.",
     "vs": "An internet gateway gives an instance with a public IP two-way internet access; NAT allows only connections started from inside.",
-    "test": "No internet from a private subnet: check its route to the NAT gateway, and that the NAT gateway sits in a public subnet. NAT never accepts connections started from outside; to serve users, use a load balancer.",
+    "test": "No internet from a private subnet: check its route to the NAT gateway, and that a zonal NAT gateway sits in a public subnet. A regional NAT gateway needs no public subnet. NAT never accepts connections started from outside; to serve users, use a load balancer.",
     "see": [
       "nat-gateway",
       "internet-gateway",

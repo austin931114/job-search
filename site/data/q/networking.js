@@ -214,7 +214,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Only TCP has a handshake; UDP just sends each datagram, which is why it starts faster.",
       "Both use port numbers: a DNS server, for example, listens on UDP port 53 and on TCP port 53."
     ],
-    "s": "https://www.rfc-editor.org/rfc/rfc9293",
+    "s": "https://www.rfc-editor.org/rfc/rfc1122",
     "from": [
       "aws-support-prep:net-06"
     ]
