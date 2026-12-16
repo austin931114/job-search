@@ -2,6 +2,39 @@
 
 Draft only: nothing was submitted, no account was created, no password was typed, and no email or message was sent.
 
+## 0. Afternoon update (added after "do everything you can first")
+
+**New best find: Salesforce, Forward Deployed Engineer (FDE) (Mid/Senior Level), JR349466. Score 4.2, Apply.**
+- Location: "Virginia - Remote", or Herndon (OK list) or McLean (borderline), among 35 locations. Remote type "Office - Flexible". Travel about 25%, exactly your limit.
+- Pay as posted: "$88,970 - $287,910 annually" base; DC metro "$97,860 - $316,750". One band covers mid and senior.
+- Asks for 3+ years (6-10 for senior), customer-facing technical delivery as a hard requirement, Python, LLMs and prompt engineering. Applications end 2027-03-31.
+- Weakest requirement: the Salesforce platform (Agentforce, Apex, Data 360) and Snowflake or Databricks.
+- Salesforce asks applicants to apply to at most 3 of its roles in 12 months. One Glassdoor report mentions a HackerRank round.
+- https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site/job/California---San-Francisco/Forward-Deployed-Engineer--All-Levels-_JR349466
+
+**Two more full evaluations (reports 017 to 019 are now in the tracker as Evaluated):**
+
+| # | Employer | Title | Job ID | Location | Pay as posted | Score | Weakest requirement | Closes |
+|---|---|---|---|---|---|---|---|---|
+| 017 | Salesforce | Forward Deployed Engineer | JR349466 | Virginia remote or Herndon; travel about 25% | $88,970-$287,910 | 4.2 Apply | Salesforce platform, Snowflake or Databricks | 2027-03-31 |
+| 019 | Freddie Mac | Credit Risk Data Analyst Professional | JR17693 | McLean, borderline commute; Freddie Mac's careers site describes in-office five days a week | $98,000-$146,000 + incentive | 3.7 Consider | Credit risk and mortgage life cycle | Not stated |
+| 018 | TransUnion | DevOps Engineer (Cloud & Hybrid Infrastructure) | 19043198 | Reston, hybrid at least 2 days a week | $78,750-$131,250 | 3.6 Consider | On-premises infrastructure, patching; DevOps is not one of your ranked roles | Not stated |
+
+Files: `career-data/reports/017-salesforce-2026-12-16.md`, `018-transunion-...`, `019-freddie-mac-...`; CVs in `career-data/output/` with the same numbers; drafts in `career-data/application-drafts/`. All three CVs passed `verify-cv-facts.mjs`. All three forms are behind a Workday sign-in.
+
+**Boards checked in the browser this afternoon:**
+- HPE: Site Reliability Engineer I - Sales Operations (1203341), Herndon hybrid 2 days, 0-3 years, $77,500-$179,000 including 25% sales pay. MARGINAL about 3.3 (sales lab and demo support, some hardware installs). Presales Consultant 1203412 fails (8-10 years, on site).
+- TransUnion: Customer Engagement Consultant, Fraud Solutions (19042370), Reston hybrid, 3+ years, $72,300-$105,000. MARGINAL about 3.1. Others fail (Technical Account Manager 6+ years; FP&A Analyst II and Sales Success Specialist top out at $90,000).
+- NVIDIA: nothing fits (senior or manager titles; the SRE role is 8+ years, $187,500+).
+- nVent: field service and sales roles only.
+- SingleStore Forward Deployment Engineer (8329227): fails, 10+ years, $120,000-$200,000.
+- Employers the scanner could not search: OpenAI (all roles above the pay ceiling except a remote sales-compensation analyst that needs 5+ years in that field), Salesforce (the FDE above), Genesys (nothing; its Virginia program manager needs 10+ years). Langfuse and LivePerson boards are empty. Not checked: Zendesk, Talkdesk, Shopify, Aiven, Zep AI, Maxim AI, and the Europe-based defaults (Vinted, Revolut, Bosch, Tiqets, MessageBird, Make.com, Cognigy).
+- HPE, TransUnion's two MARGINAL roles and the QTS and Cisco finds are in the pipeline as pending.
+
+**Housekeeping:** file sync (likely iCloud) had made exact " 2" copies of 42 of today's files, and the auto-sync committed them. I removed them from git (identical copies; the originals stay). Another 278 such copies sit in `.claude/worktrees/` from another session; I left those alone.
+
+**Note on the daily cap:** the house rule is up to 10 full evaluations a day. Today ran 14 (Bechtel first, then 10, then these 3 after you asked me to do everything I could).
+
 ## 1. What to apply to first
 
 All four "Apply" roles below have a public form except Navy Federal (Oracle sign-in). Each has a tailored CV PDF in `career-data/output/` and an application draft (form answers, a cover letter if the form has a field) in `career-data/application-drafts/`.
