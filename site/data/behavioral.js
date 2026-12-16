@@ -257,7 +257,7 @@ window.BEHAVIORAL = {
     },
     {
      "role": "support",
-     "title": "Cloud Support Engineer II (online assessment)",
+     "title": "Support Engineer II, AWS Support Engineering (online assessment)",
      "from": "support:index.html#background"
     },
     {
@@ -357,7 +357,7 @@ window.BEHAVIORAL = {
      "role": "support",
      "kind": "note",
      "label": "Online assessment",
-     "text": "The Work Styles Survey (about 10 minutes) is built on the Leadership Principles: pick which of two statements describes you, or rate how well a statement fits. The Work Simulation (about 20 minutes) asks for decisions based on the same principles. Amazon publishes no scoring method or pass mark. All 16 principles are in the study guide section on the Leadership Principles and on the work styles page.",
+     "text": "The Work Styles Survey (about 10 minutes in your invitation; Amazon's assessments page says 10 to 20 minutes in general) is built on the Leadership Principles: pick which of two statements describes you, or rate how well a statement fits. The Work Simulation (about 20 minutes in your invitation; Amazon's page says 20 minutes to one hour in general) asks for decisions based on the same principles. Amazon publishes no scoring method or pass mark. All 16 principles are in the study guide section on the Leadership Principles and on the work styles page.",
      "src": [
       "https://atoz.amazon/en-us/jobs/hiring-process/assessments",
       "https://www.aboutamazon.com/about-us/leadership-principles"
@@ -664,7 +664,7 @@ window.BEHAVIORAL = {
     {
      "id": "capitalone-excellence-strategically-bold",
      "name": "Excellence: Strategically Bold",
-     "text": "Breakout ideas and entrepreneurial thinking, while respecting the strategic plan.",
+     "text": "Breakout innovation and entrepreneurial thinking, while respecting the strategic plan.",
      "role": "analyst",
      "src": "https://www.capitalonecareers.com/how-we-work",
      "from": "analyst:capitalone"
@@ -679,7 +679,7 @@ window.BEHAVIORAL = {
     },
     {
      "id": "capitalone-do-the-right-thing-responsible",
-     "name": "Do the right thing: Responsible",
+     "name": "Excellence: Responsible",
      "text": "Act ethically and thoughtfully, whatever your role or level.",
      "role": "analyst",
      "src": "https://www.capitalonecareers.com/how-we-work",
@@ -688,7 +688,7 @@ window.BEHAVIORAL = {
     {
      "id": "capitalone-do-the-right-thing-vulnerable",
      "name": "Do the right thing: Vulnerable",
-     "text": "Treats admitting what you do not know as courage, not weakness.",
+     "text": "Treats vulnerability as courage, not weakness: show up as yourself, speak your truth, and share your ideas.",
      "role": "analyst",
      "src": "https://www.capitalonecareers.com/how-we-work",
      "from": "analyst:capitalone"
@@ -717,6 +717,7 @@ window.BEHAVIORAL = {
      "label": "Interview format",
      "text": "Capital One says business analyst candidates usually get a mini case, then a virtual Power Day with two or three more cases, a product strategy conversation, and one or two job fit or behavioral interviews (\"Tell me about a time\"). It names problem solving, influence, and results focus as behavioral themes. It publishes no scoring rubric.",
      "src": [
+      "https://www.capitalonecareers.com/cracking-the-business-analyst-interview-students-101-cdev",
       "https://www.capitalonecareers.com/what-to-expect-during-your-capital-one-interview-students-101"
      ],
      "from": "analyst:capitalone"
@@ -728,6 +729,7 @@ window.BEHAVIORAL = {
      "text": "Values from Capital One's careers site. Interview format from its own interview-preparation articles, written mainly for student and early-career candidates.",
      "src": [
       "https://www.capitalonecareers.com/how-we-work",
+      "https://www.capitalonecareers.com/cracking-the-business-analyst-interview-students-101-cdev",
       "https://www.capitalonecareers.com/what-to-expect-during-your-capital-one-interview-students-101"
      ],
      "from": "analyst:capitalone"
@@ -797,7 +799,8 @@ window.BEHAVIORAL = {
      "label": "Interview format",
      "text": "Four steps: apply, a screen with a Talent Advisor, a series of interviews with the hiring leader and team, then selection, offer, and reference checks. Freddie Mac says to expect technical questions, specific examples from your work, and behavioral questions tied to its values and competencies. It says STAR is not formally used there but can help you structure an answer.",
      "src": [
-      "https://careers.freddiemac.com/us/en/blogarticle/understanding-freddie-macs-recruitment-process"
+      "https://careers.freddiemac.com/us/en/blogarticle/understanding-freddie-macs-recruitment-process",
+      "https://careers.freddiemac.com/us/en/blogarticle/ask-the-talent-team-what-is-competency-based-interviewing"
      ],
      "from": "analyst:freddiemac"
     },
@@ -805,7 +808,7 @@ window.BEHAVIORAL = {
      "role": "analyst",
      "kind": "basis",
      "label": "How solid this is",
-     "text": "Values, competencies, and the four hiring steps from Freddie Mac's careers site. Both postings showed as no longer posted on 2026-12-16; their text was still in the page source.",
+     "text": "Values, competencies, and the four hiring steps from Freddie Mac's careers site. Both postings were still open on Freddie Mac's Workday job site on 2026-12-16.",
      "src": [
       "https://careers.freddiemac.com/us/en/values-and-competencies",
       "https://careers.freddiemac.com/us/en/blogarticle/understanding-freddie-macs-recruitment-process"
@@ -858,7 +861,7 @@ window.BEHAVIORAL = {
      "name": "From the posting",
      "text": "Process optimization, program execution, communication and presentation, licensing and order support, SOPs and training.",
      "role": "analyst",
-     "src": "https://www.cisco.com/c/m/en_us/about/purpose/reporting-hub/people/employee-experience.html",
+     "src": "https://careers.cisco.com/global/en/job/2023574",
      "from": "analyst:cisco"
     }
    ],
@@ -920,7 +923,7 @@ window.BEHAVIORAL = {
      "name": "From the posting",
      "text": "\"Make our mission your passion.\" Duties: user stories and acceptance criteria, reports and dashboards, core banking platforms, agile delivery.",
      "role": "analyst",
-     "src": "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/working-at-navy-federal",
+     "src": "https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/job/32243",
      "from": "analyst:navyfederal"
     },
     {
@@ -1018,7 +1021,7 @@ window.BEHAVIORAL = {
      "name": "One Fairfax",
      "text": "All residents deserve an equitable opportunity to succeed.",
      "role": "analyst",
-     "src": "https://www.fairfaxcounty.gov/familyservices/domestic-and-sexual-violence-services/strategic-plan",
+     "src": "https://www.fairfaxcounty.gov/topics/one-fairfax",
      "from": "analyst:fairfax"
     },
     {
@@ -1026,7 +1029,7 @@ window.BEHAVIORAL = {
      "name": "Effective and efficient government",
      "text": "Manage resources responsibly, respond to needs, and provide exceptional services.",
      "role": "analyst",
-     "src": "https://www.fairfaxcounty.gov/familyservices/domestic-and-sexual-violence-services/strategic-plan",
+     "src": "https://www.fairfaxcounty.gov/strategicplan/effective-efficient-government",
      "from": "analyst:fairfax"
     },
     {
@@ -1045,7 +1048,8 @@ window.BEHAVIORAL = {
      "label": "Interview format",
      "text": "Applications are screened against minimum, then preferred qualifications. The 10 to 15 closest matches form the Referred List; at least half plus one are interviewed, usually by a panel of three or more. The posting says: panel interview, and may include an exercise. Public-sector panels often follow structured interview practice: the same questions in the same order for every candidate, scored on a common scale.",
      "src": [
-      "https://www.fairfaxcounty.gov/hr/hiring-process-overview"
+      "https://www.fairfaxcounty.gov/hr/hiring-process-overview",
+      "https://www.governmentjobs.com/careers/fairfaxcounty/jobs/5450585/statistical-and-data-specialist-ii"
      ],
      "from": "analyst:fairfax"
     },
@@ -1095,7 +1099,7 @@ window.BEHAVIORAL = {
      "also": [
       {
        "role": "pm",
-       "text": "Move fast and learn fast, without lowering quality. One of three operating principles that replaced the CREDIT values in November 2026.",
+       "text": "Move fast and learn fast, without lowering quality. One of three operating principles that replaced the CREDIT values in 2026.",
        "src": "https://handbook.gitlab.com/handbook/company/operating-principles/",
        "from": "pm:gitlab-speed"
       }
@@ -1153,8 +1157,9 @@ window.BEHAVIORAL = {
      "role": "solutions",
      "kind": "how",
      "label": "How answers are judged",
-     "text": "Interviewers ask \"tell me about a time\" questions, expect Situation, Task, Action, Result, and rate values alignment on a four-point scorecard. The handbook says CREDIT values were set aside in late 2026 in favor of these three operating principles, which rest on a baseline called Culture of Excellence.",
+     "text": "Interviewers ask \"tell me about a time\" questions, expect Situation, Task, Action, Result, and rate values alignment on a four-point scorecard. The handbook says CREDIT values were set aside in 2026 in favor of these three operating principles, which rest on a baseline called Culture of Excellence.",
      "src": [
+      "https://handbook.gitlab.com/handbook/hiring/conducting-a-gitlab-interview/",
       "https://handbook.gitlab.com/handbook/company/operating-principles/"
      ],
      "basis": "employer",
@@ -1164,7 +1169,7 @@ window.BEHAVIORAL = {
      "role": "pm",
      "kind": "evaluation",
      "label": "How it evaluates",
-     "text": "GitLab replaced its CREDIT values with three operating principles in November 2026. Know both: lead with the new three, and recognize CREDIT if an interviewer mentions it.",
+     "text": "GitLab replaced its CREDIT values with three operating principles in 2026. Know both: lead with the new three, and recognize CREDIT if an interviewer mentions it.",
      "src": [
       "https://handbook.gitlab.com/handbook/hiring/candidate-faq/",
       "https://handbook.gitlab.com/job-families/sales/professional-services-program-manager/",
@@ -1175,7 +1180,7 @@ window.BEHAVIORAL = {
    ],
    "conflicts": [
     {
-     "text": "When GitLab replaced the CREDIT values: \"November 2026\" in the program manager role, \"late 2026\" in the solutions role. Both cite the handbook's operating principles page.",
+     "text": "When GitLab replaced the CREDIT values: earlier drafts said \"November 2026\" (program manager role) and \"late 2026\" (solutions role). The page itself gives no date. The handbook's git history shows the operating principles page was added on 2026-06-10 and the old values page was deleted on 2026-10-30, so both roles now say 2026.",
      "src": [
       "https://handbook.gitlab.com/handbook/company/operating-principles/"
      ],
@@ -1301,7 +1306,8 @@ window.BEHAVIORAL = {
      "label": "How answers are judged",
      "text": "Outreach publishes no interview stages or scoring method. The posting asks candidates to embody these three values and measures the role on on-time go-live, budget and margin, utilization, customer sign-off, and AI agent adoption at handoff.",
      "src": [
-      "https://www.outreach.ai/company/values"
+      "https://www.outreach.ai/company/values",
+      "https://jobs.lever.co/outreach/752b3b1a-dcee-4c74-844d-c17705f46f37"
      ],
      "basis": "employer",
      "from": "solutions:outreach"
@@ -1419,7 +1425,7 @@ window.BEHAVIORAL = {
     {
      "id": "dataiku-team",
      "name": "Accountable camaraderie",
-     "text": "Think, act, and celebrate as a team, and hold each other to account.",
+     "text": "Think, act, and celebrate as a team, trusting and supporting each other.",
      "role": "solutions",
      "src": "https://www.dataiku.com/careers/",
      "basis": "employer",
@@ -1544,7 +1550,7 @@ window.BEHAVIORAL = {
      "label": "How answers are judged",
      "text": "Ramp publishes no interview stages or scoring method. Its careers page says it only hires builders.",
      "src": [
-      "https://ramp.com/about-us"
+      "https://ramp.com/careers"
      ],
      "basis": "employer",
      "from": "solutions:ramp"
@@ -1610,7 +1616,7 @@ window.BEHAVIORAL = {
      "label": "How answers are judged",
      "text": "Rescale publishes its stages: human resume review, recruiter call, a 45-minute hiring manager interview, then team interviews that may include an assessment. It publishes no scoring method.",
      "src": [
-      "https://rescale.com/company/about/"
+      "https://rescale.com/company/careers/"
      ],
      "basis": "employer",
      "from": "solutions:rescale"
@@ -1635,7 +1641,7 @@ window.BEHAVIORAL = {
     {
      "id": "schneider-incl",
      "name": "Inclusion",
-     "text": "Every voice is heard.",
+     "text": "Makes every voice heard.",
      "role": "solutions",
      "src": "https://careers.se.com/",
      "basis": "reported",
@@ -1644,7 +1650,7 @@ window.BEHAVIORAL = {
     {
      "id": "schneider-mastery",
      "name": "Mastery",
-     "text": "Rely on expertise and know-how.",
+     "text": "Drives excellence.",
      "role": "solutions",
      "src": "https://careers.se.com/",
      "basis": "reported",
@@ -1653,7 +1659,7 @@ window.BEHAVIORAL = {
     {
      "id": "schneider-purpose",
      "name": "Purpose",
-     "text": "Not read on a Schneider page.",
+     "text": "Gives meaning to our work.",
      "role": "solutions",
      "src": "https://careers.se.com/",
      "basis": "reported",
@@ -1662,7 +1668,7 @@ window.BEHAVIORAL = {
     {
      "id": "schneider-action",
      "name": "Action",
-     "text": "Act with accountability and speed, with the customer in mind.",
+     "text": "Turns ideas into results.",
      "role": "solutions",
      "src": "https://careers.se.com/",
      "basis": "reported",
@@ -1671,7 +1677,7 @@ window.BEHAVIORAL = {
     {
      "id": "schneider-cur",
      "name": "Curiosity",
-     "text": "Curiosity sparks new ideas.",
+     "text": "Curiosity sparks innovation.",
      "role": "solutions",
      "src": "https://careers.se.com/",
      "basis": "reported",
@@ -1680,7 +1686,7 @@ window.BEHAVIORAL = {
     {
      "id": "schneider-team",
      "name": "Teamwork",
-     "text": "Not read on a Schneider page.",
+     "text": "Brings it all together.",
      "role": "solutions",
      "src": "https://careers.se.com/",
      "basis": "reported",
@@ -1692,7 +1698,7 @@ window.BEHAVIORAL = {
      "role": "solutions",
      "kind": "how",
      "label": "How answers are judged",
-     "text": "Not confirmed on a page opened by the research: the careers site refused automated reads. Value names come from search-index text of the careers page. The one-line notes below are plain readings of each name, not Schneider's wording. Open the careers page in a browser to read the real definitions.",
+     "text": "The careers page names six IMPACT values and gives one line for each. The notes below use that wording. The page does not say how interview answers are judged.",
      "src": [
       "https://careers.se.com/"
      ],
@@ -1812,9 +1818,10 @@ window.BEHAVIORAL = {
      "role": "data-ai",
      "kind": "note",
      "label": "What the employer says",
-     "text": "Coinbase lists 10 cultural tenets on its Mission and Culture page. Its hiring blog says the recruiter screen asks how you align with the tenets and the mission, and a 30-minute vendor assessment scores \"cognitive ability and culture alignment\". The text below was read from a 2026-09-27 archived copy because coinbase.com refused automated requests.",
+     "text": "Coinbase lists 10 cultural tenets on its Mission and Culture page. Its hiring blog says the recruiter screen may ask how you align with the tenets and the mission, and a 30-minute vendor assessment scores \"cognitive ability and culture alignment\". The text below was read from a 2026-09-27 archived copy because coinbase.com refused automated requests.",
      "src": [
-      "https://www.coinbase.com/mission"
+      "https://www.coinbase.com/mission",
+      "https://www.coinbase.com/blog/how-to-interview-at-coinbase"
      ],
      "read": "2026-12-16 (archived copy of 2026-09-27)",
      "from": "data-ai:coinbase"
@@ -1877,7 +1884,7 @@ window.BEHAVIORAL = {
      "name": "Own the customer experience (from the postings)",
      "quote": "",
      "role": "data-ai",
-     "src": "https://corporate.comcast.com/values/integrity/our-code-of-conduct/who-we-are",
+     "src": "https://jobs.comcast.com/job/reston/data-engineer-2-reston-va-freewheel/45483/104610282464",
      "read": "2026-12-16",
      "from": "data-ai:comcast:cx"
     },
@@ -1886,7 +1893,7 @@ window.BEHAVIORAL = {
      "name": "Know your stuff (from the postings)",
      "quote": "",
      "role": "data-ai",
-     "src": "https://corporate.comcast.com/values/integrity/our-code-of-conduct/who-we-are",
+     "src": "https://jobs.comcast.com/job/reston/data-engineer-2-reston-va-freewheel/45483/104610282464",
      "read": "2026-12-16",
      "from": "data-ai:comcast:know"
     },
@@ -1895,7 +1902,7 @@ window.BEHAVIORAL = {
      "name": "Win as a team (from the postings)",
      "quote": "",
      "role": "data-ai",
-     "src": "https://corporate.comcast.com/values/integrity/our-code-of-conduct/who-we-are",
+     "src": "https://jobs.comcast.com/job/reston/data-engineer-2-reston-va-freewheel/45483/104610282464",
      "read": "2026-12-16",
      "from": "data-ai:comcast:win"
     }
@@ -1907,7 +1914,8 @@ window.BEHAVIORAL = {
      "label": "What the employer says",
      "text": "Comcast's Code of Conduct lists four values. Both data postings also list what \"Employees at all levels are expected to\" do, such as \"Own the customer experience\", \"Know your stuff\" and \"Win as a team\". Comcast publishes no interview guide and no STAR advice on its careers site.",
      "src": [
-      "https://corporate.comcast.com/values/integrity/our-code-of-conduct/who-we-are"
+      "https://corporate.comcast.com/values/integrity/our-code-of-conduct/who-we-are",
+      "https://jobs.comcast.com/job/reston/data-engineer-2-reston-va-freewheel/45483/104610282464"
      ],
      "read": "2026-12-16",
      "from": "data-ai:comcast"
@@ -1970,7 +1978,7 @@ window.BEHAVIORAL = {
      "name": "Customer First (company page)",
      "quote": "At ePlus, our sound guidance and deep expertise are grounded in our customer-first mentality.",
      "role": "data-ai",
-     "src": "https://job-boards.greenhouse.io/eplusinc/jobs/4375334009",
+     "src": "https://www.eplus.com/who-we-are",
      "read": "2026-12-16",
      "from": "data-ai:eplus:cust"
     }
@@ -1982,7 +1990,8 @@ window.BEHAVIORAL = {
      "label": "What the employer says",
      "text": "The posting lists four \"Corporate Values\" and says: \"At ePlus, we believe technology is a people business.\" The company page adds \"Customer First. Services Led. Results Driven.\" The role supports customers' Azure production environments, so expect questions on troubleshooting, customer communication and on-call.",
      "src": [
-      "https://job-boards.greenhouse.io/eplusinc/jobs/4375334009"
+      "https://job-boards.greenhouse.io/eplusinc/jobs/4375334009",
+      "https://www.eplus.com/who-we-are"
      ],
      "read": "2026-12-16",
      "from": "data-ai:eplus"
@@ -2209,7 +2218,8 @@ window.BEHAVIORAL = {
      "label": "What the employer says",
      "text": "Microsoft is the one employer in this family that publishes how it interviews. Its interview tips page recommends the STAR(R) model: Situation, Task, Action, Result, and Reflection, what you learned. Its hiring page says most interviews are 2 to 4 conversations of up to an hour with potential teammates and cross-functional colleagues, using structured interviews and a consistent framework. It also says you may be asked how you would approach a role-related task or scenario, and that you should state your assumptions and ask clarifying questions.",
      "src": [
-      "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips"
+      "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips",
+      "https://careers.microsoft.com/v2/global/en/hiring-tips"
      ],
      "srcLabel": "Microsoft Careers: interview tips",
      "read": "2026-12-16",
@@ -2221,7 +2231,8 @@ window.BEHAVIORAL = {
      "label": "Hiring process",
      "text": "Stages Microsoft lists: application, application review, an optional short screening call, interviews (most often 2 to 4 conversations), offer, pre-onboarding. Some roles add work samples. Microsoft says candidates must show their own skills without outside help unless told otherwise. The Site Procurement Manager posting names RFI and RFP processes, pricing and negotiation strategy, purchase and change orders, supplier audits, and the supplier scorecard and business review process, and it requires the Microsoft Cloud background check.",
      "src": [
-      "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips"
+      "https://careers.microsoft.com/v2/global/en/hiring-tips",
+      "https://apply.careers.microsoft.com/careers/job/1970393557070157"
      ],
      "read": "2026-12-16",
      "from": "dc-capacity:microsoft"
@@ -2310,7 +2321,7 @@ window.BEHAVIORAL = {
      "role": "dc-capacity",
      "kind": "note",
      "label": "What the employer says",
-     "text": "Vantage names four core values on its careers page. A posting for its Senior Procurement Analyst role also says \"We operate with No Ego and No Arrogance.\" Vantage publishes no interview stages. The two requisition numbers in the job list (R24371, R25496) could not be opened on 2026-12-16.",
+     "text": "Vantage names four core values on its careers page. A posting for its Senior Procurement Analyst role also says \"We operate with No Ego and No Arrogance.\" Vantage publishes no interview stages. On 2026-12-16 both requisitions in the job list were open on Vantage's own job board: R24371 is this Senior Procurement Analyst role in Ashburn, and R25496 is a Senior Sustainability Specialist role.",
      "src": [
       "https://vantage-dc.com/company/careers"
      ],
@@ -2321,9 +2332,9 @@ window.BEHAVIORAL = {
      "role": "dc-capacity",
      "kind": "process",
      "label": "Hiring process",
-     "text": "Not published. The Senior Procurement Analyst posting (read on a Built In mirror) centers on the owner-furnished, contractor-installed equipment package: switchgear, transformers, electrical skids, CRAHs, chillers, generators, and UPSs; RFIs and RFQs; analyzing and negotiating quotes, change orders, and back charges; and entering POs and reviewing invoices.",
+     "text": "Not published. The Senior Procurement Analyst posting (read on Vantage's own job board, requisition R24371) centers on the owner-furnished, contractor-installed equipment package: switchgear, transformers, electrical skids, CRAHs, chillers, generators, and UPSs; RFIs and RFQs; analyzing and negotiating quotes, change orders, and back charges; and entering POs and reviewing invoices.",
      "src": [
-      "https://builtin.com/job/senior-procurement-analyst-na/8936185"
+      "https://vantagedc.wd1.myworkdayjobs.com/Vantage/job/Ashburn-Virginia/Senior-Procurement-Analyst--NA_R24371"
      ],
      "read": "2026-12-16",
      "from": "dc-capacity:vantage"
@@ -2656,7 +2667,7 @@ window.BEHAVIORAL = {
     {
      "id": "google-leadership",
      "name": "Working with people and leadership style",
-     "text": "Show how you work with people and teams, and how you lead. Google's research guide calls this \"emergent leadership\" for individual contributors: stepping up when needed, stepping back when someone else is better placed.",
+     "text": "Show how you work with people and teams, and how you lead. Google's research guide calls this \"emergent leadership\" for individual contributors: taking initiative, working well across teams, and a steady drive to keep developing.",
      "role": "pm",
      "src": "https://www.google.com/about/careers/applications/interview-tips/",
      "from": "pm:google-leadership"
