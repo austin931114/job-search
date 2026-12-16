@@ -7,6 +7,8 @@
 // While it runs, anyone on the same network can open the pages, so use it on a network you trust.
 // It only reads the top-level index.html, the site folder, and the redirect pages left in the old
 // track folders listed in OLD. Everything else (.git, serve.js, README.md, research, private) is 404.
+// The pages also send each answer to /api/answers, which appends it to private/answers.jsonl on this computer
+// (git-ignored), so the laptop and an iPad share one record. GET /api/answers returns that log.
 // It needs no packages.
 'use strict';
 const http = require('http');
@@ -37,11 +39,118 @@ function send(res, code, text) {
   res.end(text);
 }
 
+// ---------------------------------------------------------------- answer log (POST and GET /api/answers)
+// The pages send each answer here. One JSON line per answer is appended to private/answers.jsonl, which
+// .gitignore keeps out of the public repository. Only this computer and devices on a private network may
+// read or write the log, a request may carry at most 500 answers in 256 KB, and only known fields are kept.
+const ANSWERS = process.env.ANSWERS_FILE || path.join(root, 'private', 'answers.jsonl');
+const ROLES = ['support', 'pm', 'analyst', 'solutions', 'data-ai', 'dc-capacity', 'dc-tech', 'all'];
+const KINDS = ['quiz', 'scen', 'ws', 'ws-run', 'beh-choice', 'beh-story'];
+const MAX_BODY = 256 * 1024, MAX_ITEMS = 500;
+// Field name -> check. Anything else in an entry is dropped.
+const SHORT = (v) => typeof v === 'string' && v.length <= 80 && /^[A-Za-z0-9_.:,/ -]*$/.test(v);
+const NUM = (v) => typeof v === 'number' && isFinite(v) && v >= 0 && v <= 1e7;
+const FIELDS = {
+  v: (v) => Number.isInteger(v) && v >= 1 && v <= 99,
+  uid: (v) => typeof v === 'string' && /^[a-z0-9]{6,40}$/.test(v),
+  at: (v) => typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(v),
+  dev: (v) => typeof v === 'string' && /^[a-z0-9]{6,40}$/.test(v),
+  role: (v) => ROLES.indexOf(v) >= 0,
+  kind: (v) => KINDS.indexOf(v) >= 0,
+  id: SHORT, topic: SHORT, type: SHORT, mode: SHORT, drill: SHORT,
+  chosen: (v) => (Array.isArray(v) && v.length <= 20 && v.every((x) => Number.isInteger(x) && x >= 0 && x < 100)) || SHORT(v) || (Number.isInteger(v) && v >= 0 && v < 100),
+  ok: (v) => typeof v === 'boolean', guess: (v) => typeof v === 'boolean', repeat: (v) => typeof v === 'boolean',
+  secs: NUM, got: NUM, max: NUM, n: NUM, avg: NUM, checks: NUM, of: NUM, words: NUM
+};
+const REQUIRED = ['uid', 'at', 'role', 'kind'];
+// Loopback and private network addresses (IPv4 and IPv6), with or without the ::ffff: prefix.
+function privateAddress(a) {
+  a = String(a || '').replace(/^::ffff:/, '');
+  return a === '::1' || /^127\./.test(a) || /^10\./.test(a) || /^192\.168\./.test(a) || /^172\.(1[6-9]|2\d|3[01])\./.test(a) ||
+    /^f[cd][0-9a-f]{2}:/i.test(a) || /^fe80:/i.test(a);
+}
+// Writes go only to a folder that .gitignore names, so results never reach the public repository.
+function logIgnored() {
+  if (process.env.ANSWERS_FILE) return true;
+  try { return fs.readFileSync(path.join(root, '.gitignore'), 'utf8').split(/\r?\n/).some((l) => l.trim() === 'private/'); } catch (e) { return false; }
+}
+let known = null; // uids already in the log, so a resent answer is stored once
+function loadKnown() {
+  if (known) return known;
+  known = new Set();
+  try {
+    fs.readFileSync(ANSWERS, 'utf8').split('\n').forEach((l) => { try { const e = JSON.parse(l); if (e && e.uid) known.add(e.uid); } catch (err) { /* skip a bad line */ } });
+  } catch (e) { /* no log yet */ }
+  return known;
+}
+function json(res, code, obj) {
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+  res.end(JSON.stringify(obj));
+}
+function clean(e) {
+  if (!e || typeof e !== 'object' || Array.isArray(e)) return null;
+  const out = {};
+  for (const k of Object.keys(e)) {
+    if (!FIELDS[k]) continue;
+    if (!FIELDS[k](e[k])) return null;
+    out[k] = e[k];
+  }
+  return REQUIRED.every((k) => k in out) ? out : null;
+}
+function api(req, res) {
+  if (!privateAddress(req.socket.remoteAddress)) return json(res, 403, { error: 'Only this computer and the private network may use the answer log.' });
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    fs.readFile(ANSWERS, (err, buf) => {
+      res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+      res.end(req.method === 'HEAD' ? undefined : (err ? '' : buf));
+    });
+    return;
+  }
+  if (req.method !== 'POST') { res.setHeader('Allow', 'GET, HEAD, POST'); return json(res, 405, { error: 'Method not allowed' }); }
+  // A page of another site cannot send JSON here without a preflight this server never answers; a form post has no JSON type.
+  if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return json(res, 415, { error: 'Send application/json.' });
+  const origin = req.headers.origin;
+  if (origin && origin !== 'http://' + req.headers.host) return json(res, 403, { error: 'Cross-site request refused.' });
+  if (!logIgnored()) return json(res, 500, { error: 'private/ is not in .gitignore, so nothing is written.' });
+  let size = 0, chunks = [], over = false;
+  req.on('data', (c) => {
+    if (over) return;
+    size += c.length;
+    if (size > MAX_BODY) {
+      over = true;
+      res.writeHead(413, { 'Content-Type': 'application/json; charset=utf-8', Connection: 'close' });
+      res.end(JSON.stringify({ error: 'Too large: at most ' + MAX_BODY + ' bytes.' }));
+      return;
+    }
+    chunks.push(c);
+  });
+  req.on('end', () => {
+    if (over) return;
+    let body;
+    try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch (e) { return json(res, 400, { error: 'Not JSON.' }); }
+    const list = Array.isArray(body) ? body : [body];
+    if (!list.length || list.length > MAX_ITEMS) return json(res, 400, { error: 'Send 1 to ' + MAX_ITEMS + ' answers.' });
+    const ok = list.map(clean);
+    const badAt = ok.indexOf(null);
+    if (badAt >= 0) return json(res, 400, { error: 'Answer ' + badAt + ' has a missing or invalid field.' });
+    const seen = loadKnown(), fresh = ok.filter((e) => { if (seen.has(e.uid)) return false; seen.add(e.uid); return true; });
+    if (!fresh.length) return json(res, 200, { saved: 0, duplicate: ok.length });
+    fs.mkdir(path.dirname(ANSWERS), { recursive: true }, (err) => {
+      if (err) return json(res, 500, { error: 'Cannot create the log folder.' });
+      fs.appendFile(ANSWERS, fresh.map((e) => JSON.stringify(e)).join('\n') + '\n', (err2) => {
+        if (err2) { fresh.forEach((e) => seen.delete(e.uid)); return json(res, 500, { error: 'Cannot write the log.' }); }
+        json(res, 201, { saved: fresh.length, duplicate: ok.length - fresh.length });
+      });
+    });
+  });
+}
+
 const seen = new Set();
 const server = http.createServer((req, res) => {
-  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   let rel;
   try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch (e) { return send(res, 400, 'Bad request'); }
+  if (rel === '/api/answers') return api(req, res);
+  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   if (rel.endsWith('/')) rel += 'index.html';
   const parts = rel.split(/[\\/]/).filter(Boolean);
   // No hidden files, no "..", no colons (Windows data streams), no device names, only the file types the pages use.

@@ -559,12 +559,13 @@ Prep.ready(function (R) {
   $('quit').onclick = function () { if (confirm('End the quiz now and see results for the questions you answered?')) finish(); };
 
   // Scores one answer: the per-question stats, and the answer log when common.js keeps one. A repeat within the
-  // session is not recorded, so a question you just saw the answer to stays on the redo list.
+  // session goes to the answer log marked repeat, and nowhere else, so a question you just saw the answer to stays
+  // on the redo list; the study page skips repeats too.
   function record(item) {
-    if (item.repeat) return;
     var ok = isRight(item) ? 1 : 0;
     if (P.record) P.record({ kind: 'quiz', id: item.q.id, topic: item.q.t, chosen: item.picked.slice(), ok: !!ok, guess: !!item.guess,
-      mode: session.label, secs: Math.round(item.spent / 100) / 10 });
+      mode: session.label, secs: Math.round(item.spent / 100) / 10, repeat: item.repeat ? true : undefined });
+    if (item.repeat) return;
     P.update(function (s) {
       s.qstats = s.qstats || {};
       var r = s.qstats[item.q.id] || { n: 0, r: 0, last: 0 };

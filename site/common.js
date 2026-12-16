@@ -4,7 +4,8 @@
 // role=all shows every role's items. Each page asks ready() for the kinds of data it needs; data/files.js
 // lists the files of each kind. Progress is saved in this browser only (localStorage, key prepSite.v1).
 // The first time a page runs, progress saved by the old one-role pages is copied in (see migrate()).
-// The pages send nothing anywhere. Video thumbnails load from YouTube's image server when shown.
+// Opened through node serve.js, the pages send each answer to that server's /api/answers (see record()); nothing goes
+// anywhere else. Video thumbnails load from YouTube's image server when shown.
 (function () {
   'use strict';
   var KEY = 'prepSite.v1';
@@ -380,6 +381,66 @@
     }
   }
 
+  // ------------------------------------------------------------ answer log
+  // Each answer is kept in this browser (state.log, at most LOG_MAX entries) and, when the page is opened through
+  // node serve.js, sent to /api/answers, which appends it to private/answers.jsonl on that computer (git-ignored).
+  // Answers not sent yet wait in state.outbox and go out with the next answer or page load, so the log also works
+  // with the server off. Opened as a file, the pages keep the local log only. Nothing goes to any other address.
+  var LOG_MAX = 20000;
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  function served() { return /^https?:$/.test(location.protocol) && !!window.fetch; }
+  // record({ kind: 'quiz', id, topic, chosen, ok, guess, mode, secs }) or { kind: 'scen', id, type, topic, got, max, secs } and so on.
+  function record(e) {
+    var x = {}, k;
+    for (k in e) if (Object.prototype.hasOwnProperty.call(e, k) && e[k] !== undefined && e[k] !== null && e[k] !== '') x[k] = e[k];
+    if (typeof x.secs === 'number') x.secs = Math.max(0, Math.round(x.secs * 10) / 10);
+    x.v = 1; x.uid = uid(); x.at = new Date().toISOString(); x.role = role;
+    update(function (s) {
+      s.device = s.device || uid();
+      x.dev = s.device;
+      (s.log = s.log || []).push(x);
+      if (s.log.length > LOG_MAX) s.log.splice(0, s.log.length - LOG_MAX);
+      (s.outbox = s.outbox || []).push(x);
+    });
+    flush();
+    return x;
+  }
+  var flushing = false;
+  function flush() {
+    if (!served() || flushing) return;
+    var box = load().outbox || [];
+    if (!box.length) return;
+    var part = box.slice(0, 200);
+    flushing = true;
+    fetch('/api/answers', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(part) }).then(function (r) {
+      flushing = false;
+      // 400 means the server refused these entries for good, so they leave the outbox too; the local log keeps them.
+      if (!r.ok && r.status !== 400) return;
+      var sent = {};
+      part.forEach(function (p) { sent[p.uid] = true; });
+      update(function (s) { s.outbox = (s.outbox || []).filter(function (p) { return !sent[p.uid]; }); });
+      if ((load().outbox || []).length) flush();
+    }, function () { flushing = false; });
+  }
+  // answers(cb): every recorded answer, oldest first, no duplicates. Served by serve.js, that is the server log of
+  // every device plus this browser's unsent ones; otherwise this browser's log. cb(list, 'server' | 'local').
+  function answers(cb) {
+    var local = load().log || [];
+    function merge(lines) {
+      var seen = {}, all = [];
+      lines.concat(local).forEach(function (e) { if (e && e.uid && !seen[e.uid]) { seen[e.uid] = true; all.push(e); } });
+      all.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+      return all;
+    }
+    if (!served()) { cb(merge([]), 'local'); return; }
+    fetch('/api/answers', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) {
+      if (t == null) { cb(merge([]), 'local'); return; }
+      var lines = [];
+      t.split('\n').forEach(function (l) { if (l) { try { lines.push(JSON.parse(l)); } catch (e) { /* skip a bad line */ } } });
+      cb(merge(lines), 'server');
+    }, function () { cb(merge([]), 'local'); });
+  }
+
   // ------------------------------------------------------------ loading
   // ready(fn, { need: ['questions', 'terms'], gloss: true }) loads the base files, then the kinds asked for,
   // then gloss.js when asked, and calls fn() once everything ran. A file that fails is named on the page.
@@ -408,7 +469,7 @@
           var note = el('div', { 'class': 'feedback bad' }, (files.length ? 'These data files did not load: ' + failed.map(function (f) { return '<code>' + esc(f) + '</code>'; }).join(', ') + '.' : 'The file list <code>data/files.js</code> did not load.') + ' Keep the whole <code>site</code> folder together.');
           var m = document.querySelector('main'); if (m) m.insertBefore(note, m.firstChild);
         }
-        if (!indexed) { indexed = true; indexRoles(); migrate(); }
+        if (!indexed) { indexed = true; indexRoles(); migrate(); flush(); }
         if (opts.gloss) {
           // Term cards for this role first, then terms of other roles on this role's topics.
           var all = window.GLOSSARY || [];
@@ -434,6 +495,6 @@
     inRole: inRole, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, tiers: tiers, tierTag: tierTag, testWord: testWord,
     href: href, roleLinks: roleLinks, nav: nav, scopeBar: scopeBar,
     sourceLabel: sourceLabel, videoCard: videoCard, docItem: docItem, media: media, videoFor: videoFor, mount: mount, guideFor: guideFor,
-    ready: ready, migrate: migrate
+    ready: ready, migrate: migrate, record: record, flush: flush, answers: answers
   };
 })();

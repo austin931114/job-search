@@ -30,7 +30,7 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 | `site/behavioral.html` | Employer values, prompts, a STAR builder with each role's checks and timers, and choice drills |
 | `site/workstyles.html` | The Amazon work styles drill with a consistency report (support role) |
 
-The pages are plain HTML, CSS and JavaScript and need no server and no build step. Progress is saved in this browser only (localStorage key `prepSite.v1`). The first time a page opens, progress saved by the old one-role pages (keys such as `awsSupportPrep.v1`) is copied in and the old keys are left as they were. The only network requests are video thumbnails from YouTube's image server, when a video card scrolls into view.
+The pages are plain HTML, CSS and JavaScript and need no server and no build step. Progress is saved in this browser (localStorage key `prepSite.v1`), with a log of every answer. Opened through `serve.js`, the pages also send each answer to that computer's answer log (see below). The first time a page opens, progress saved by the old one-role pages (keys such as `awsSupportPrep.v1`) is copied in and the old keys are left as they were. The only other network requests are video thumbnails from YouTube's image server, when a video card scrolls into view.
 
 The old folders now hold only small pages with the old file names, which open the same page of the site with the role set, so old bookmarks keep working.
 
@@ -69,9 +69,26 @@ It loads the data the way a page does and checks duplicate ids, missing fields, 
 node serve.js
 ```
 
-It prints an address such as `http://192.168.68.52:8080`. Open it on the other device. Press Ctrl+C to stop. `node serve.js 8081` uses another port. Each device keeps its own progress.
+It prints an address such as `http://192.168.68.52:8080`. Open it on the other device. Press Ctrl+C to stop. `node serve.js 8081` uses another port.
 
-While it runs, anyone on the same network can open the pages, so use it on a network you trust. It serves only the top-level `index.html`, the `site` folder and the redirect pages of the old folders, read-only. Everything else, including `.git`, `serve.js`, `README.md`, `research/` and `private/`, returns 404.
+While it runs, anyone on the same network can open the pages, so use it on a network you trust. It serves only the top-level `index.html`, the `site` folder and the redirect pages of the old folders, read-only. Everything else, including `.git`, `serve.js`, `README.md`, `research/`, `tests/` and `private/`, returns 404.
+
+### The answer log
+
+Every answer is recorded: quiz answers (question, topic, options chosen, right or wrong, the "I'm guessing" tick, mode, seconds), scenario results (points of the maximum), work styles answers and behavioral drill answers. Each entry also has the time, the role and a random id for the browser.
+
+- Each browser keeps its own log, so recording works with no server.
+- Opened through `serve.js`, a page sends each answer to `POST /api/answers`, which appends one JSON line to `private/answers.jsonl` on this computer. `private/` is in `.gitignore`, and the server writes nothing if it is not. Answers that could not be sent wait in the browser and go out with the next answer or page load. An answer sent twice is stored once.
+- `GET /api/answers` returns the whole log, so the laptop and an iPad share one history. Any other address under `private/` returns 404.
+- Only this computer and private network addresses (10.x, 172.16 to 31.x, 192.168.x, and IPv6 local addresses) may read or write the log. A request may carry at most 500 answers in 256 KB, must be `application/json` from the same site, and only known fields with valid values are kept.
+
+Test the server and both endpoints with:
+
+```sh
+node tests/serve-test.js
+```
+
+It starts `serve.js` on a free port with a temporary log file, so `private/` is not touched, and runs 41 checks.
 
 ## Research notes
 

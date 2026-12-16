@@ -216,7 +216,7 @@ Prep.ready(function (R) {
   function noun(it) { return NOUN[home(it)] || 'answer'; }
 
   function show() {
-    cur = queue[idx]; view = { submitted: false };
+    cur = queue[idx]; view = { submitted: false }; shownAt = Date.now();
     $('typeTag').textContent = label(cur.type) + (cur.area ? ' · ' + cur.area : '');
     $('pos').innerHTML = 'Item ' + (idx + 1) + ' of ' + queue.length + (cur.who ? ' · ' + P.esc(cur.who) : '') + fromTag(cur);
     $('prog').style.width = (idx / queue.length * 100) + '%';
@@ -239,8 +239,10 @@ Prep.ready(function (R) {
     window.scrollTo(0, 0);
   }
 
+  var shownAt = Date.now();
   function finish(got, max) {
     view.submitted = true;
+    if (P.record) P.record({ kind: 'scen', id: cur.id, type: cur.type, topic: cur.topics && cur.topics[0], got: got, max: max, secs: (Date.now() - shownAt) / 1000 });
     session.push({ id: cur.id, title: cur.title, type: cur.type, got: got, max: max });
     var id = cur.id;
     store(function (s) { s.items[id] = { got: got, max: max, at: P.today() }; });

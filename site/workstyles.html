@@ -96,6 +96,7 @@ Prep.ready(function (R) {
     [].forEach.call($('body').querySelectorAll('button'), function (b) {
       b.addEventListener('click', function () {
         answers.push({ it: it, c: b.getAttribute('data-c'), ms: Date.now() - t0 });
+        if (P.record) P.record({ kind: 'ws', mode: mode, id: it.id || it.k, chosen: b.getAttribute('data-c'), secs: (Date.now() - t0) / 1000 });
         idx++; if (idx < queue.length) show(); else report();
       });
     });
@@ -151,6 +152,7 @@ Prep.ready(function (R) {
     $('report').innerHTML = h;
     lastReport = text + '\nPlease tell me what this pattern suggests and which Leadership Principle stories I should prepare.';
     P.update(function (s) { s.ws = s.ws || {}; s.ws[mode] = { at: P.today(), n: answers.length, avg: avg }; });
+    if (P.record) P.record({ kind: 'ws-run', mode: mode, n: answers.length, avg: typeof avg === 'number' ? avg : undefined });
   }
 
   function renderLast() {

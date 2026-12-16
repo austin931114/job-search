@@ -699,12 +699,13 @@ Prep.ready(function (R) {
       $('cQ').textContent = it.situation;
       $('cAsk').textContent = 'Which is closer to what the value asks for?';
       var flip = Math.random() < 0.5;
+      cShown = Date.now();
       $('cBody').innerHTML = '<div class="pair">' + (flip ? ['b', 'a'] : ['a', 'b']).map(function (k) { return '<button class="opt" data-k="' + k + '">' + P.esc(it[k].t) + '</button>'; }).join('') + '</div>';
       [].forEach.call($('cBody').querySelectorAll('button'), function (b) {
         b.addEventListener('click', function () {
           if (b.disabled) return;
           var ok = !!it[b.getAttribute('data-k')].fit;
-          ans.push({ it: it, ok: ok });
+          ans.push({ it: it, ok: ok }); recChoice(it, ok, b.getAttribute('data-k'));
           lock('button', function (x) { return !!it[x.getAttribute('data-k')].fit; }, b);
           afterAnswer('<div class="feedback ' + (ok ? 'good' : 'bad') + '"><b>' + (ok ? 'Yes.' : 'The other one fits better.') + '</b> ' + P.fmt(it.note) +
             (it.src ? ' <a href="' + P.esc(it.src) + '" target="_blank" rel="noopener">' + P.esc(e.name) + ' source</a>' : '') + '</div>');
@@ -716,12 +717,13 @@ Prep.ready(function (R) {
       $('cTag').textContent = em.name;
       $('cAsk').textContent = 'Which ' + em.name + ' value does this behavior show most directly?';
       $('cQ').innerHTML = P.fmt(it.t);
+      cShown = Date.now();
       $('cBody').innerHTML = P.shuffle(opts).map(function (x) { return '<button class="opt" data-k="' + x.id + '">' + P.esc(x.name) + '</button>'; }).join('');
       [].forEach.call($('cBody').querySelectorAll('button'), function (b) {
         b.addEventListener('click', function () {
           if (b.disabled) return;
           var k = b.getAttribute('data-k'), ok = k === it.a || (it.also || []).indexOf(k) >= 0;
-          ans.push({ it: it, k: k, ok: ok });
+          ans.push({ it: it, k: k, ok: ok }); recChoice(it, ok, k);
           lock('button', function (x) { return x.getAttribute('data-k') === it.a; }, b);
           afterAnswer('<div class="feedback ' + (ok ? 'good' : 'bad') + '"><p class="verdict-line">' + (ok ? (k === it.a ? 'Correct' : 'Also fits') : 'Not quite') + '</p>' +
             '<p><b>' + P.esc(valName(it.a)) + '.</b> ' + P.fmt(it.why) + '</p>' +
@@ -733,12 +735,13 @@ Prep.ready(function (R) {
       $('cQ').innerHTML = P.fmt(it.q);
       $('cAsk').textContent = 'Which answer is stronger?';
       var fl = Math.random() < 0.5;
+      cShown = Date.now();
       $('cBody').innerHTML = (fl ? ['weak', 'strong'] : ['strong', 'weak']).map(function (k) { return '<button class="ans" data-k="' + k + '">' + P.fmt(it[k]) + '</button>'; }).join('');
       [].forEach.call($('cBody').querySelectorAll('button'), function (b) {
         b.addEventListener('click', function () {
           if (b.disabled) return;
           var ok = b.getAttribute('data-k') === 'strong';
-          ans.push({ it: it, ok: ok });
+          ans.push({ it: it, ok: ok }); recChoice(it, ok, b.getAttribute('data-k'));
           lock('button', function (x) { return x.getAttribute('data-k') === 'strong'; }, b);
           afterAnswer('<div class="feedback ' + (ok ? 'good' : 'bad') + '"><b>' + (ok ? 'Yes.' : 'The other answer is stronger.') + '</b> ' + P.fmt(it.why) + '</div>');
         });
@@ -747,6 +750,9 @@ Prep.ready(function (R) {
   }
   $('cNext').addEventListener('click', function () { ci++; if (ci < cq.length) { showChoice(); window.scrollTo(0, 0); } else endDrill(); });
   $('cQuit').addEventListener('click', endDrill);
+  // Each drill answer goes to the answer log (common.js record), with the seconds since the item was shown.
+  var cShown = Date.now();
+  function recChoice(it, ok, k) { if (P.record) P.record({ kind: 'beh-choice', id: it.id, type: it.kind, drill: it.employer, chosen: k, ok: ok, secs: (Date.now() - cShown) / 1000 }); }
   function endDrill() {
     show('drillEnd');
     var right = ans.filter(function (a) { return a.ok; }).length, miss = ans.filter(function (a) { return !a.ok; });
