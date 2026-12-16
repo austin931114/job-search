@@ -1,6 +1,42 @@
 # job-search
 
-Research notes and practice material for a job search in data, AI, and cloud support roles. Written with Claude in December 2026.
+A job search in data, AI, and cloud support roles: the career-ops tracker and its data, search research, and practice material for the AWS support online assessment. Written with Claude in December 2026.
+
+## Job search with career-ops
+
+The job search runs on [career-ops](https://github.com/career-ops-hq/career-ops), an open-source job search tool driven by an AI coding assistant. This repository holds everything except the tool's own code.
+
+| Folder | Content |
+|---|---|
+| `career-data/` | career-ops' data folder: the CV (`cv.md`), profile and limits (`config/profile.yml`, `modes/_profile.md`), house rules (`modes/_custom.md`), the employer list the scanner reads (`portals.yml`), the application tracker (`data/applications.md`), postings waiting for review (`data/pipeline.md`), evaluation reports (`reports/`), tailored CVs (`output/`) and saved job descriptions (`jds/`) |
+| `research_notes/` | Search write-ups. Start with `research_notes/job-search-2026-12-15/REPORT.md`, whose section 6 lists the open questions, then `NEW-SOURCES.md` |
+| `reports/` | Write-ups on the AWS support role and its assessment |
+| `career-ops/` | The tool itself. It is not in this repository: each computer downloads its own copy (below) |
+
+**Daily routine:** scan the employer list, triage the new postings, then run full evaluations for up to 10 a day that score 4.0 or higher. The tool drafts; it never submits an application.
+
+### Set up on another computer
+
+Install Git, Node.js 22.13 or newer, the GitHub CLI and an AI coding assistant such as Claude Code. Run `gh auth login` and let it set up Git, so that pushes work. Then, in a terminal, in a folder that OneDrive, iCloud Drive or Dropbox does not sync:
+
+```sh
+git clone https://github.com/austin931114/job-search.git
+cd job-search
+git clone --branch career-ops-v1.41.0 https://github.com/career-ops-hq/career-ops.git career-ops
+cd career-ops
+npm install
+npx playwright install chromium
+node -e "require('fs').writeFileSync('.career-ops-data', '../career-data\n')"
+node doctor.mjs
+```
+
+The `node -e` line tells career-ops to keep its data in `career-data/`. `node doctor.mjs` should end with "All checks passed". Then open the assistant in the `job-search` folder. If the app offers a git worktree, choose the folder itself: `career-ops/` is not in git, so a worktree has no copy of it.
+
+On the first laptop, this repository is the `job` folder in OneDrive's Desktop. If another computer signs in to the same OneDrive, work in the clone there, not in the OneDrive copy: two computers running git in one synced folder can corrupt it.
+
+### Automatic sync
+
+Claude Code runs `tools/git-sync.mjs` through `.claude/settings.json`. When a session starts, it commits anything left over, then pulls what the other computer pushed. After each reply, it commits every change and pushes it to `main`. It commits nothing, and says where to look, if it finds anything shaped like a password, API key or token, a secrets file such as `.env`, or a file over 50 MB. It never force-pushes: if both computers changed the same lines, it stops and asks for a merge. Use one computer at a time. To sync by hand, run `node tools/git-sync.mjs push`.
 
 ## Practice pages for the AWS support online assessment
 

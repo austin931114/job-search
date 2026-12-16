@@ -1,3 +1,35 @@
-# Personal notes stay on this computer. The GitHub repository is public.
+# This repository is public: anyone can read what is committed here,
+# including the CV, profile and tracker in career-data/.
+# Files in private/ stay on this computer.
 private/
+
+# career-ops program code. Each computer downloads its own copy (see README.md).
+/career-ops/
+
+# Rebuildable download cache (about 100 MB) and temporary lock files.
+/career-data/data/cache/
+*.lock
+
+# Short-lived files career-ops writes and then removes: backups taken before it
+# rewrites a file, half-finished atomic writes, report-number reservations and
+# batch scratch space. Git history already keeps every earlier version.
+*.bak
+*.bak-*
+*.tmp
+/career-data/reports/*-RESERVED.md
+/career-data/batch/tmp/
+
+# Claude Code files that only apply to this computer.
+/.claude/settings.local.json
+/.claude/launch.json
+/.claude/worktrees/
+
+# Secrets and installed packages never go in git.
+.env
+.env.*
+node_modules/
+
+# System files.
 .DS_Store
+Thumbs.db
+desktop.ini
