@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analyst interview practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Analyst interview practice</h1>
+  <p class="lead">Practice for data, business, and operations analyst interviews at Capital One, Freddie Mac, Cisco, Navy Federal Credit Union, and Fairfax County. All questions and scenarios here are original, written from official documentation and the employers' own pages. None is an employer's real question.</p>
+
+  <section class="card prio" id="priority" aria-labelledby="prioTitle">
+    <div class="spread">
+      <h2 id="prioTitle">Study plan</h2>
+      <span class="small muted" id="prioCount"></span>
+    </div>
+    <p class="intro">Do the core steps once, in order. Then, before each interview, do that employer's steps. For each topic: skim its terms (about 5 minutes), take its quiz and tap any underlined word you do not remember, then read the guide only for what you missed. Times assume about a minute per quiz question.</p>
+    <div class="bar" id="prioBar" role="progressbar" aria-label="Steps done" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0"><span style="width:0"></span></div>
+
+    <div class="tier-group" data-tier="more">
+      <h3><span class="tier tier-more">Core</span> About 2 hours 10 minutes, for every role</h3>
+      <ol class="prio-steps">
+        <li><input type="checkbox" id="p-sql" data-key="sql">
+          <label class="st" for="p-sql"><span>SQL</span><small>Named in the Freddie Mac, Navy Federal, and Fairfax County postings. Do the 6 SQL exercises after the quiz; write each query before you look at the model.</small><small class="stat" data-topic-stat="sql"></small></label>
+          <span class="time">45 min</span>
+          <span class="links"><a href="glossary.html?topic=sql&amp;brief=1">Terms</a><a href="quiz.html?topics=sql&amp;count=all&amp;start=1">Quiz, 15 questions</a><a href="scenarios.html?types=sql">Exercises</a><a href="guide.html#sql">Guide</a></span></li>
+        <li><input type="checkbox" id="p-stats" data-key="stats">
+          <label class="st" for="p-stats"><span>Statistics and experiments</span><small>p-values, intervals, test design, and reading a result. Named in the Freddie Mac quantitative and Fairfax postings.</small><small class="stat" data-topic-stat="stats"></small></label>
+          <span class="time">35 min</span>
+          <span class="links"><a href="glossary.html?topic=stats&amp;brief=1">Terms</a><a href="quiz.html?topics=stats&amp;count=all&amp;start=1">Quiz, 10 questions</a><a href="guide.html#stats">Guide</a></span></li>
+        <li><input type="checkbox" id="p-excel" data-key="excel">
+          <label class="st" for="p-excel"><span>Excel</span><small>Lookups, SUMIFS, references, PivotTables. Named in the Freddie Mac credit risk and Fairfax postings.</small><small class="stat" data-topic-stat="excel"></small></label>
+          <span class="time">20 min</span>
+          <span class="links"><a href="glossary.html?topic=excel&amp;brief=1">Terms</a><a href="quiz.html?topics=excel&amp;count=all&amp;start=1">Quiz, 8 questions</a><a href="guide.html#excel">Guide</a></span></li>
+        <li><input type="checkbox" id="p-bi" data-key="bi">
+          <label class="st" for="p-bi"><span>Power BI and Tableau</span><small>Star schema, measures, DAX, level of detail. Power BI for Fairfax; Tableau for Freddie Mac.</small><small class="stat" data-topic-stat="bi"></small></label>
+          <span class="time">30 min</span>
+          <span class="links"><a href="glossary.html?topic=bi&amp;brief=1">Terms</a><a href="quiz.html?topics=bi&amp;count=all&amp;start=1">Quiz, 8 questions</a><a href="guide.html#bi">Guide</a></span></li>
+      </ol>
+    </div>
+
+    <div class="tier-group" data-tier="less">
+      <h3><span class="tier tier-less">By employer</span> Before each interview</h3>
+      <ol class="prio-steps">
+        <li><input type="checkbox" id="p-co" data-key="co">
+          <label class="st" for="p-co"><span>Capital One: cases and payment networks</span><small>Capital One says business analyst candidates face a mini case and then 2 to 3 more cases on Power Day, with "a good deal of math". Do the case scenarios out loud.</small><small class="stat" data-topic-stat="case,payments"></small></label>
+          <span class="time">1 h 25 min</span>
+          <span class="links"><a href="guide.html#case">Guide</a><a href="quiz.html?topics=case,payments&amp;count=all&amp;start=1">Quiz, 16 questions</a><a href="scenarios.html?types=case,rank">Cases</a></span></li>
+        <li><input type="checkbox" id="p-fm" data-key="fm">
+          <label class="st" for="p-fm"><span>Freddie Mac: mortgage credit risk</span><small>LTV, DTI, delinquency, vintages, expected loss, CECL, credit risk transfer. Then the two credit SQL exercises.</small><small class="stat" data-topic-stat="credit"></small></label>
+          <span class="time">50 min</span>
+          <span class="links"><a href="glossary.html?topic=credit&amp;brief=1">Terms</a><a href="quiz.html?topics=credit&amp;count=all&amp;start=1">Quiz, 15 questions</a><a href="scenarios.html?topic=credit">Scenarios</a><a href="guide.html#credit">Guide</a></span></li>
+        <li><input type="checkbox" id="p-cs" data-key="cs">
+          <label class="st" for="p-cs"><span>Cisco: sales operations</span><small>Forecast categories, pipeline coverage, quota capacity, bookings versus revenue. The posting stresses process and program execution more than coding.</small><small class="stat" data-topic-stat="salesops"></small></label>
+          <span class="time">25 min</span>
+          <span class="links"><a href="glossary.html?topic=salesops&amp;brief=1">Terms</a><a href="quiz.html?topics=salesops&amp;count=all&amp;start=1">Quiz, 7 questions</a><a href="scenarios.html?topic=salesops">Scenarios</a><a href="guide.html#sales">Guide</a></span></li>
+        <li><input type="checkbox" id="p-nf" data-key="nf">
+          <label class="st" for="p-nf"><span>Navy Federal: requirements and ALM</span><small>User stories, acceptance criteria, Scrum roles, UAT, and NCUA interest rate risk. The posting says an assessment may be required.</small><small class="stat" data-topic-stat="ba"></small></label>
+          <span class="time">25 min</span>
+          <span class="links"><a href="glossary.html?topic=ba&amp;brief=1">Terms</a><a href="quiz.html?topics=ba&amp;count=all&amp;start=1">Quiz, 6 questions</a><a href="scenarios.html?topic=ba">Scenarios</a><a href="guide.html#ba">Guide</a></span></li>
+        <li><input type="checkbox" id="p-ff" data-key="ff">
+          <label class="st" for="p-ff"><span>Fairfax County: public sector data</span><small>Panel interview that may include an exercise. Privacy, small counts, survey margins, and dashboards for program managers.</small><small class="stat" data-topic-stat="govdata"></small></label>
+          <span class="time">20 min</span>
+          <span class="links"><a href="glossary.html?topic=govdata&amp;brief=1">Terms</a><a href="quiz.html?topics=govdata&amp;count=all&amp;start=1">Quiz, 4 questions</a><a href="scenarios.html?topic=govdata">Scenarios</a><a href="guide.html#gov">Guide</a></span></li>
+        <li><input type="checkbox" id="p-beh" data-key="beh">
+          <label class="st" for="p-beh"><span>Behavioral stories for that employer</span><small>Read its stated values, then build and time one story per prompt. Every employer here asks for examples from your work.</small><small class="stat" id="behStat"></small></label>
+          <span class="time">45 min</span>
+          <span class="links"><a href="behavioral.html">Behavioral drill</a><a href="guide.html#hiring">Hiring stages</a></span></li>
+        <li><input type="checkbox" id="p-redo" data-key="redo">
+          <label class="st" for="p-redo"><span>The day before: redo your misses</span><small>Use the quiz's missed-questions mode, then the interview-day checklist below.</small></label>
+          <span class="time">20 min</span>
+          <span class="links"><a href="quiz.html">Quiz</a></span></li>
+      </ol>
+    </div>
+
+    <div class="tier-group" data-tier="skip">
+      <h3><span class="tier tier-skip">Optional</span></h3>
+      <ul>
+        <li><b>The data-reading and judgment scenarios</b> for every topic: charts, tables, and "most and least effective" choices.</li>
+        <li><b>The background</b> at the bottom of this page: where the facts come from and what could not be confirmed.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card tool-card">
+      <span class="tag">In order of importance</span>
+      <h3>Study guide</h3>
+      <p class="muted small">12 sections</p>
+      <p>The facts behind the questions, with check-yourself prompts and official reading.</p>
+      <a class="btn primary" href="guide.html">Open the study guide</a>
+    </div>
+    <div class="card tool-card">
+      <span class="tag">Tap any underlined word</span>
+      <h3>Terms</h3>
+      <p id="pTerms" class="muted small"></p>
+      <p>What each term is, an example, what it is confused with, and what to say in an interview.</p>
+      <a class="btn primary" href="glossary.html">Open the terms</a>
+    </div>
+    <div class="card tool-card">
+      <span class="tag">Every answer explained</span>
+      <h3>Quiz</h3>
+      <p id="pQuiz" class="muted small"></p>
+      <p>Each question explains the right answer, says why each wrong option is wrong, and links its source.</p>
+      <a class="btn primary" href="quiz.html">Open the quiz</a>
+    </div>
+    <div class="card tool-card">
+      <span class="tag">Work samples</span>
+      <h3>Scenarios</h3>
+      <p id="pScen" class="muted small"></p>
+      <p>SQL on sample tables, business cases step by step, charts and tables to read, judgment calls, and short write-ups.</p>
+      <a class="btn primary" href="scenarios.html">Open the scenarios</a>
+    </div>
+    <div class="card tool-card">
+      <span class="tag">Tied to stated values</span>
+      <h3>Behavioral</h3>
+      <p id="pBeh" class="muted small"></p>
+      <p>Each employer's values in its own terms, practice prompts, a story builder, and a 2-minute timer.</p>
+      <a class="btn primary" href="behavioral.html">Open the drill</a>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2 style="margin-top:0">Interview-day checklist</h2>
+    <ul>
+      <li>Reread the posting. Pick two duties and have one story for each.</li>
+      <li>For a case: paper and pen, a calculator if allowed, and the structure profit = revenue - cost ready.</li>
+      <li>For a live SQL or Excel exercise: restate the output, ask about edge cases, build in steps, and check row counts.</li>
+      <li>For video interviews (Capital One requires video; Cisco uses Webex; Navy Federal may use Teams): test the camera and link 15 minutes early.</li>
+      <li>Fairfax County: your application is what was scored, so reread your own supplemental answers.</li>
+      <li>Have two questions for them about how the team measures success.</li>
+    </ul>
+  </section>
+
+  <section class="card small">
+    <h2 style="margin-top:0">Background</h2>
+    <p><b>Why this order.</b> Every posting in this track asks for at least one of SQL, Excel, or a BI tool, and the quantitative roles ask for statistics. Those four come first because they pay off in every interview. Each employer's own topic comes next, in the order its interviews are likely to come.</p>
+    <p><b>Where the facts come from.</b> Hiring stages and values come from the employers' careers pages and postings, read on 2026-12-16. Technical facts come from official documentation, linked on every quiz question. A research run checked 17 claims about Capital One, Freddie Mac, and Cisco with three independent reads each; the rest were read once. The full note is <code>research/11-analyst-hiring.md</code> in this repository.</p>
+    <p><b>What could not be confirmed.</b> No employer here publishes a scoring rubric or pass mark. Navy Federal's interview format comes from search snippets, not a direct read, and its job 34692 could not be found. Fairfax County's class specification for Statistical and Data Specialist II could not be found. Capital One's interview articles are written mainly for students and early-career candidates; a senior role may differ. Two facts changed recently: the 2027 conforming loan limit is $855,400, and a court vacated the Regulation II 21-cent debit cap in October 2026, pending its mandate.</p>
+  </section>
+  <footer class="note">Unofficial study notes. Not affiliated with any employer named here. Nothing on this page leaves your computer.</footer>
+</main>
+<script src="common.js"></script>
+<script src="data/q-sql.js"></script>
+<script src="data/q-stats.js"></script>
+<script src="data/q-excel.js"></script>
+<script src="data/q-bi.js"></script>
+<script src="data/q-case.js"></script>
+<script src="data/q-payments.js"></script>
+<script src="data/q-credit.js"></script>
+<script src="data/q-salesops.js"></script>
+<script src="data/q-ba.js"></script>
+<script src="data/q-govdata.js"></script>
+<script src="data/scen.js"></script>
+<script src="data/glossary.js"></script>
+<script src="data/behavioral.js"></script>
+<script>
+(function () {
+  var P = window.Prep; P.nav('index.html');
+  var s = P.load(), Q = window.QUESTIONS || [], S = window.SCEN || [], stats = s.qstats || {};
+  function $(id) { return document.getElementById(id); }
+  var seen = Q.filter(function (q) { return stats[q.id]; }).length;
+  $('pQuiz').textContent = Q.length + ' questions, ' + seen + ' seen';
+  $('pTerms').textContent = (window.GLOSSARY || []).length + ' terms, grouped by topic';
+  var sv = (s.scen && s.scen.items) || {};
+  $('pScen').textContent = S.length + ' items, ' + S.filter(function (i) { return sv[i.id]; }).length + ' done';
+  var B = window.BEHAVIORAL, stories = (s.beh && s.beh.stories) || {}, nStories = Object.keys(stories).length;
+  $('pBeh').textContent = B.prompts.length + ' prompts for ' + Object.keys(B.employers).length + ' employers, ' + nStories + ' stories saved';
+  $('behStat').textContent = nStories ? nStories + ' stories saved' : '';
+  // Quiz progress per topic: how many seen, and the share answered right on the last try.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-topic-stat]'), function (n) {
+    var topics = n.getAttribute('data-topic-stat').split(','), qs = Q.filter(function (q) { return topics.indexOf(q.t) >= 0; });
+    var done = qs.filter(function (q) { return stats[q.id]; }), right = done.filter(function (q) { return stats[q.id].last; }).length;
+    if (done.length) n.textContent = done.length + ' of ' + qs.length + ' seen, ' + Math.round(100 * right / done.length) + '% right on the last try';
+  });
+  // Checked steps are saved in this browser.
+  var plan = s.plan || {}, boxes = document.querySelectorAll('.prio-steps input[type=checkbox]');
+  function bar() {
+    var n = 0; Array.prototype.forEach.call(boxes, function (b) { if (b.checked) n++; });
+    $('prioBar').firstElementChild.style.width = (100 * n / boxes.length) + '%';
+    $('prioBar').setAttribute('aria-valuenow', n); $('prioBar').setAttribute('aria-valuemax', boxes.length);
+    $('prioCount').textContent = n + ' of ' + boxes.length + ' steps done';
+  }
+  Array.prototype.forEach.call(boxes, function (b) {
+    b.checked = !!plan[b.getAttribute('data-key')];
+    b.addEventListener('change', function () { var k = b.getAttribute('data-key'), v = b.checked; P.update(function (st) { st.plan = st.plan || {}; st.plan[k] = v; }); bar(); });
+  });
+  bar();
+})();
+</script>
+</body>
+</html>
