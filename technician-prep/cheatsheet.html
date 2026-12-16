@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study guide - Data center technician interview practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wide">
+<div class="guide">
+  <aside class="toc-side" aria-label="Sections">
+    <span class="eyebrow">Sections</span>
+    <span class="toc-group"><span class="tier tier-more">More important</span></span>
+    <a href="#hw" data-topic="hardware"><span class="num-dot">1</span>Server hardware</a>
+    <a href="#diag" data-topic="diag"><span class="num-dot">2</span>Fault diagnosis</a>
+    <a href="#safe" data-topic="safety"><span class="num-dot">3</span>Safety and procedure</a>
+    <a href="#stor" data-topic="storage"><span class="num-dot">4</span>Drives and RAID</a>
+    <a href="#rack" data-topic="rack"><span class="num-dot">5</span>Rack, power, cabling</a>
+    <span class="toc-group"><span class="tier tier-less">Less important</span></span>
+    <a href="#cli" data-topic="linuxnet"><span class="num-dot">6</span>Linux and network</a>
+    <a href="#hire" data-topic="hire"><span class="num-dot">7</span>How hiring works</a>
+  </aside>
+
+  <div class="guide-body">
+    <h1>Study guide</h1>
+    <p class="lead">The facts behind the practice questions, in order of importance, with diagrams of a server and a rack.</p>
+
+    <div class="callout tip">
+      <span class="label">How to use this page</span>
+      <ol>
+        <li>Start at the top and stop when you run out of time.</li>
+        <li>Tap any word with a dotted underline for a short refresher, with the Mandarin term where one is known. The <a href="glossary.html">Terms</a> page has them all.</li>
+        <li>Read a section once, in about 10 minutes. Then press its quiz button.</li>
+        <li>LED colours and blink patterns differ by vendor and model. Learn the idea, and in the job read the table for the exact server.</li>
+      </ol>
+    </div>
+
+    <div class="card small">
+      <p style="margin-top:0"><span class="tag src-amazon">Verified</span> The quiz facts for sections 1 to 6 were checked one by one against their source pages on 2026-12-16 by a separate review. Twelve wording problems were found and fixed; every marked answer was confirmed.</p>
+      <p style="margin-bottom:0"><span class="tag src-advice">Documented</span> Section 7 and the diagram captions come from the research notes (vendor manuals, OSHA, ESDA, NIST, CompTIA, job postings). Items marked "forum only" rest on candidate reports. The diagrams are original drawings.</p>
+      <nav class="toc-top" aria-label="Sections">
+        <div class="toc-row"><span class="tier tier-more">More important</span><a href="#hw" data-topic="hardware"><span class="num-dot">1</span>Hardware</a><a href="#diag" data-topic="diag"><span class="num-dot">2</span>Diagnosis</a><a href="#safe" data-topic="safety"><span class="num-dot">3</span>Safety</a><a href="#stor" data-topic="storage"><span class="num-dot">4</span>RAID</a><a href="#rack" data-topic="rack"><span class="num-dot">5</span>Rack</a></div>
+        <div class="toc-row"><span class="tier tier-less">Less important</span><a href="#cli" data-topic="linuxnet"><span class="num-dot">6</span>Linux</a><a href="#hire" data-topic="hire"><span class="num-dot">7</span>Hiring</a></div>
+      </nav>
+    </div>
+
+    <!-- ============================================================ 1 -->
+    <section class="topic" id="hw" data-topic="hardware">
+      <div class="topic-head">
+        <span class="num">1</span>
+        <div><p class="tier-line"><span class="tier tier-more">More important</span> <span>About 40 minutes with the quiz</span></p><h2>Server hardware and parts</h2><p class="sub">What is inside a rack server, and which parts you may swap while it runs.</p></div>
+        <span class="tag src-amazon">Verified</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>A 2U server has drives at the front, a fan wall in the middle, two processors with their DIMMs, and risers, power supplies and ports at the rear. Air flows front to back.</li>
+            <li><b>Hot-swap</b> parts (drives, redundant power supplies, many fans) can change while the server runs. <b>Cold-swap</b> parts (DIMMs, processors, system board) need power off and all cords out.</li>
+            <li>The <b>BMC</b> (iDRAC, iLO, XCC, iBMC) is a separate controller that works when the OS is down.</li>
+          </ul>
+        </div>
+        <div data-diagram="hw-inside"></div>
+        <h3>Swap rules from the Lenovo SR650 V3 manual</h3>
+        <div class="tw"><table class="kv">
+          <tr><th>Part</th><th>Rule</th></tr>
+          <tr><td>Drive</td><td>Hot-swap. Back up data and the RAID configuration first. Do not run more than two minutes with a bay empty.</td></tr>
+          <tr><td>Power supply</td><td>Hot-swap only if another supply carries the load. Replace one at a time; wait for the new unit's output LED before touching the other.</td></tr>
+          <tr><td>Fan</td><td>Hot-swap. Finish within 30 seconds with power on.</td></tr>
+          <tr><td>DIMM</td><td>Cold. Power off, unplug, wait about 20 seconds, ESD strap. Press both ends until both clips lock.</td></tr>
+          <tr><td>Processor</td><td>FRU, trained technicians only. Never touch the socket or contacts.</td></tr>
+          <tr><td>CMOS battery</td><td>CR2032, a consumable. Set the date and time again afterward.</td></tr>
+        </table></div>
+        <p>Lenovo marks hot-swap parts in orange. Its parts list tiers are Tier 1 CRU (customer), Tier 2 CRU (optional), F (FRU, trained technicians) and C (consumable). Memory population order differs by vendor: Supermicro X13 boards fill blue slots first; Dell and HPE fill white first.</p>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>"Power supplies are hot-swap" is only true when there are two. A single supply is a scheduled shutdown.</p>
+        </div>
+        <p class="small muted">Sources: <a href="https://pubs.lenovo.com/sr650-v3/installation_guidelines" target="_blank" rel="noopener">Lenovo installation guidelines</a>, <a href="https://pubs.lenovo.com/sr665/parts_list" target="_blank" rel="noopener">Lenovo parts list tiers</a>, <a href="https://pubs.lenovo.com/sr650-v3/remove_a_memory_module" target="_blank" rel="noopener">DIMM removal</a>, <a href="https://www.supermicro.com/support/resources/memory/X13_B13_memory_config_guide.pdf" target="_blank" rel="noopener">Supermicro X13 memory guide</a>.</p>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>Name three hot-swap parts and three cold-swap parts.</summary><p class="ans">Hot: drives, redundant power supplies, fans. Cold: DIMMs, processors, system board.</p></details>
+        <details><summary>Why must an empty drive bay get a filler?</summary><p class="ans">An open bay lets air bypass the parts it should cool. Lenovo limits an empty bay to two minutes.</p></details>
+        <details><summary>What is the BMC called at Dell, HPE and Lenovo?</summary><p class="ans">iDRAC, iLO and XCC.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=hardware&amp;count=all&amp;start=1">Quiz me on hardware (12 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 2 -->
+    <section class="topic" id="diag" data-topic="diag">
+      <div class="topic-head">
+        <span class="num">2</span>
+        <div><p class="tier-line"><span class="tier tier-more">More important</span> <span>About 40 minutes with the quiz</span></p><h2>Fault diagnosis</h2><p class="sub">Read the LEDs and the event log, then test one theory at a time.</p></div>
+        <span class="tag src-amazon">Verified</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>Before touching anything, read the front panel, the power supply LEDs and the BMC event log (SEL), and save the log in the ticket.</li>
+            <li>Corrected memory errors were fixed by ECC; a rising count predicts failure. Uncorrected errors could not be fixed.</li>
+            <li>Swap test: move the suspect part. If the fault follows it, the part is bad. If it stays, suspect the slot.</li>
+          </ul>
+        </div>
+        <div data-diagram="hw-panels"></div>
+        <h3>CompTIA Server+ troubleshooting order (SK0-005, objective 4.1)</h3>
+        <ol>
+          <li>Identify the problem and scope: ask, check changes, collect logs, back up, escalate if needed.</li>
+          <li>Establish a theory of probable cause (question the obvious).</li>
+          <li>Test the theory. If it fails, form a new one.</li>
+          <li>Establish a plan of action and notify impacted users.</li>
+          <li>Implement the solution or escalate: one change at a time, reverse a change that did not help.</li>
+          <li>Verify full system functionality.</li>
+          <li>Perform a root cause analysis.</li>
+          <li>Document findings, actions and outcomes.</li>
+        </ol>
+        <div data-diagram="diag-memory"></div>
+        <h3>Reading examples</h3>
+        <ul>
+          <li><b>Lenovo front power LED:</b> fast blink (about 4 per second) = XCC starting, not ready; slow blink (about 1 per second) = standby; solid = on.</li>
+          <li><b>Lenovo power supply:</b> input green = AC present; output green = normal; error yellow = fault. Input off = check the cord and feed first.</li>
+          <li><b>Supermicro X14DBT information LED:</b> red solid = overheat; red 1 Hz = fan fail; red 0.25 Hz = power fail.</li>
+          <li><b>IPMI thresholds:</b> lnr, lcr, lnc below; unc, ucr, unr above.</li>
+          <li><b>Clock resets after power loss:</b> CMOS battery.</li>
+        </ul>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Clearing the event log "to see if it comes back" destroys the evidence. Save it first.</p>
+        </div>
+        <p class="small muted">Sources: <a href="https://lecbyo.files.cmp.optimizely.com/download/1eba6d54bef111ef9480da43816a42bf" target="_blank" rel="noopener">CompTIA Server+ SK0-005 objectives</a>, <a href="https://pubs.lenovo.com/sr650-v3/server_front_panel_leds" target="_blank" rel="noopener">Lenovo front panel LEDs</a>, <a href="https://docs.kernel.org/driver-api/edac.html" target="_blank" rel="noopener">Linux EDAC</a>, <a href="https://www.ibm.com/docs/POWER8/p8eih/p8eih_ipmi_syshealth.htm" target="_blank" rel="noopener">IBM IPMI health</a>.</p>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>Errors on DIMM A1 move to B1 after you swap the modules. What failed?</summary><p class="ans">The DIMM. The fault followed the module.</p></details>
+        <details><summary>Which Server+ step comes right before documentation?</summary><p class="ans">Perform a root cause analysis.</p></details>
+        <details><summary>Power supply input LED is off. What do you check first?</summary><p class="ans">The cord at both ends and whether the PDU outlet or feed is live.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=diag&amp;count=all&amp;start=1">Quiz me on diagnosis (12 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 3 -->
+    <section class="topic" id="safe" data-topic="safety">
+      <div class="topic-head">
+        <span class="num">3</span>
+        <div><p class="tier-line"><span class="tier tier-more">More important</span> <span>About 30 minutes with the quiz</span></p><h2>Safety and procedure</h2><p class="sub">ESD, electrical scope, lifting, media and following the written steps.</p></div>
+        <span class="tag src-amazon">Verified</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li><b>ESD:</b> many parts die below 100 V; you feel a discharge only at thousands. Wear a tested wrist strap (1 megohm resistor in the cord). Not near circuits of 250 V or more.</li>
+            <li><b>Electrical:</b> only qualified persons work on live parts (OSHA 1910.333). PDU internals, breakers, UPS: escalate.</li>
+            <li><b>Procedure:</b> confirm the target, follow the steps, stop and ask when the hardware does not match.</li>
+          </ul>
+        </div>
+        <div data-diagram="bf-workflow"></div>
+        <div class="tw"><table class="kv">
+          <tr><th>Topic</th><th>Fact</th></tr>
+          <tr><td>Lifting</td><td>OSHA has no lifting limit standard. Postings here use 25 lb to 50 lb for one person. HPE: at least two people for any rack server install.</td></tr>
+          <tr><td>Jewelry</td><td>OSHA 1910.333(c)(8): no conductive jewelry where it may touch live parts.</td></tr>
+          <tr><td>Ladders</td><td>Face the ladder, one hand on it, never stand on the top cap (1910.23).</td></tr>
+          <tr><td>Noise</td><td>Hearing conservation at 85 dBA 8-hour average; limit 90 dBA (1910.95).</td></tr>
+          <tr><td>Failed drives</td><td>Data-bearing. NIST SP 800-88 Rev. 2: clear, purge (degauss, crypto erase), destroy.</td></tr>
+          <tr><td>Why procedure matters</td><td>Uptime 2026: human error is a factor in about nine of ten outages; 59% of respondents named failure to follow procedures.</td></tr>
+        </table></div>
+        <h3>Shift handover (HSE)</h3>
+        <p>Outgoing staff prepare, both sides exchange face to face, written plus verbal, and the incoming person cross-checks. Say exactly what is half done: what is unplugged, drained or rebuilding, and what must not be touched.</p>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Following a wrong ticket is not "following procedure". When the serial number and the ticket disagree, stop and confirm.</p>
+        </div>
+        <p class="small muted">Sources: <a href="https://www.esda.org/assets/Documents/FundamentalsPart1.pdf" target="_blank" rel="noopener">ESDA fundamentals</a>, <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333" target="_blank" rel="noopener">OSHA 1910.333</a>, <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final" target="_blank" rel="noopener">NIST SP 800-88 Rev. 2</a>, <a href="https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm" target="_blank" rel="noopener">HSE shift handover</a>, <a href="https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/2026.AnnualOutageAnalysis.pdf" target="_blank" rel="noopener">Uptime 2026 outage analysis</a>.</p>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>Why does a wrist strap cord have a resistor?</summary><p class="ans">To limit current through your body if you touch something live.</p></details>
+        <details><summary>A customer asks you to open a PDU. What do you say?</summary><p class="ans">No: that is work for a qualified electrical worker. Record the issue, check the load display, escalate.</p></details>
+        <details><summary>Is degaussing purge or destroy?</summary><p class="ans">Purge, under NIST SP 800-88 Rev. 2.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=safety&amp;count=all&amp;start=1">Quiz me on safety (12 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 4 -->
+    <section class="topic" id="stor" data-topic="storage">
+      <div class="topic-head">
+        <span class="num">4</span>
+        <div><p class="tier-line"><span class="tier tier-more">More important</span> <span>About 30 minutes with the quiz</span></p><h2>Drives and RAID</h2><p class="sub">How many drives can fail, and how to swap one safely.</p></div>
+        <span class="tag src-amazon">Verified</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>RAID 0: none survive. RAID 1: mirror. RAID 5: 3 drives minimum, survives 1. RAID 6: 4 minimum, survives 2. RAID 10: 4 minimum, half the capacity.</li>
+            <li>A <b>degraded</b> array has lost redundancy. Pulling the wrong drive can lose the array.</li>
+            <li>Confirm the target twice: locate LED and serial number. Do not reboot during a rebuild.</li>
+          </ul>
+        </div>
+        <div data-diagram="raid-levels"></div>
+        <h3>Tools</h3>
+        <ul>
+          <li><b>Linux md:</b> <code>cat /proc/mdstat</code>; replace with <code>mdadm --fail</code>, <code>--remove</code>, then <code>--add</code>. <code>mdadm --detail --test</code> exits 0 OK, 1 degraded, 2 unusable.</li>
+          <li><b>Broadcom StorCLI:</b> <code>/c0/eall/sall show</code>, <code>start locate</code>, <code>show rebuild</code>.</li>
+          <li><b>smartctl:</b> a failing health status means failed or failing within 24 hours. Attributes 5, 197, 198 rising are early warnings.</li>
+          <li><b>Supermicro SYS-822GA-NGR3 carrier LED:</b> red solid = failed; red 1 Hz = rebuild; red 4 Hz = identify.</li>
+        </ul>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>RAID is not a backup. A deleted file is deleted on every member.</p>
+        </div>
+        <p class="small muted">Sources: <a href="https://www.redhat.com/sysadmin/raid-intro" target="_blank" rel="noopener">Red Hat RAID intro</a>, <a href="https://man.archlinux.org/man/mdadm.8.en" target="_blank" rel="noopener">mdadm</a>, <a href="https://docs.broadcom.com/doc/12352476" target="_blank" rel="noopener">StorCLI reference</a>, <a href="https://linux.die.net/man/8/smartctl" target="_blank" rel="noopener">smartctl</a>.</p>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>Eight 4 TB drives in RAID 6: usable capacity?</summary><p class="ans">24 TB: two drives' worth goes to parity.</p></details>
+        <details><summary>What do <code>[2/1] [U_]</code> in /proc/mdstat mean?</summary><p class="ans">Two members expected, one working: the mirror is degraded.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=storage&amp;count=all&amp;start=1">Quiz me on drives and RAID (12 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 5 -->
+    <section class="topic" id="rack" data-topic="rack">
+      <div class="topic-head">
+        <span class="num">5</span>
+        <div><p class="tier-line"><span class="tier tier-more">More important</span> <span>About 40 minutes with the quiz</span></p><h2>Rack, power, and cabling</h2><p class="sub">Units, weight, two feeds, airflow, and clean fiber.</p></div>
+        <span class="tag src-amazon">Verified</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>1U = 1.75 in (44.45 mm). Heaviest gear at the bottom. Extend only one device at a time.</li>
+            <li>Each server's two power supplies go to two independent feeds, A and B.</li>
+            <li>Fiber: inspect, clean, re-inspect before every connection. Never look into a fiber or optic.</li>
+          </ul>
+        </div>
+        <div data-diagram="rack-elevation"></div>
+        <div data-diagram="power-ab"></div>
+        <div class="tw"><table class="kv">
+          <tr><th>Topic</th><th>Fact</th></tr>
+          <tr><td>Inlet temperature</td><td>ASHRAE recommended 18 to 27 C (64.4 to 80.6 F), measured at the server front.</td></tr>
+          <tr><td>Blanking panels</td><td>Close empty U so hot exhaust does not recirculate to the inlets.</td></tr>
+          <tr><td>Connectors</td><td>IEC C13/C14 10 A; C19/C20 16 A (IEC), often 20 A in North America.</td></tr>
+          <tr><td>80 percent rule</td><td>A 30 A circuit carries at most 24 A continuously.</td></tr>
+          <tr><td>Fiber colours</td><td>Single-mode yellow; OM3 and OM4 aqua; APC connector green, UPC blue: never mate them.</td></tr>
+          <tr><td>Reach</td><td>10GBASE-SR 300 m on OM3, 400 m on OM4.</td></tr>
+          <tr><td>Optic readings</td><td>Rx near -40 dBm means no light arrives.</td></tr>
+          <tr><td>Labels</td><td>Both ends, naming both termination points.</td></tr>
+        </table></div>
+        <div data-diagram="diag-link"></div>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Plugging both power cords into the same PDU makes the server look redundant but it is not.</p>
+        </div>
+        <p class="small muted">Sources: <a href="https://opencompute.org/documents/open-rack-base-specification-version-3-pdf" target="_blank" rel="noopener">OCP Open Rack V3</a>, <a href="https://www.ibm.com/docs/en/STAKKZ/safety_rack.html" target="_blank" rel="noopener">IBM rack safety</a>, <a href="https://www.cisco.com/c/en/us/support/docs/optical/synchronous-digital-hierarchy-sdh/51834-cleanfiber2.html" target="_blank" rel="noopener">Cisco fiber cleaning</a>, <a href="https://thefoa.org/tech/ref/termination/cleaning.html" target="_blank" rel="noopener">FOA cleaning</a>, <a href="https://kb.netapp.com/on-prem/ontap/OHW/OHW-KBs/What_are_AC_power_cables_and_common_IEC_60320_connector_types" target="_blank" rel="noopener">NetApp IEC connectors</a>.</p>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>How tall is a 2U server?</summary><p class="ans">3.5 in (88.9 mm).</p></details>
+        <details><summary>A link is down after recabling and switch Rx is -40 dBm. Where do you look?</summary><p class="ans">The path into the switch: the patch at the server end, Tx and Rx swapped, dirt. One change at a time.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=rack&amp;count=all&amp;start=1">Quiz me on rack, power and cabling (16 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 6 -->
+    <section class="topic" id="cli" data-topic="linuxnet">
+      <div class="topic-head">
+        <span class="num">6</span>
+        <div><p class="tier-line"><span class="tier tier-less">Less important</span> <span>About 20 minutes with the quiz</span></p><h2>Linux and network commands</h2><p class="sub">The crash cart commands. Read-only first.</p></div>
+        <span class="tag src-amazon">Verified</span>
+      </div>
+      <div class="card">
+        <div class="tw"><table class="kv">
+          <tr><th>Command</th><th>Use</th></tr>
+          <tr><td><code>ip link show eth0</code></td><td>NO-CARRIER and state DOWN: no physical link.</td></tr>
+          <tr><td><code>ethtool eth0</code></td><td>Speed, duplex, link detected. <code>-S</code> counters, <code>-m</code> optic data, <code>-p</code> blink the port LED.</td></tr>
+          <tr><td><code>lsblk -o NAME,SIZE,SERIAL</code></td><td>Drives with serials, to match labels.</td></tr>
+          <tr><td><code>lspci</code></td><td>Is the card on the PCI bus?</td></tr>
+          <tr><td><code>dmesg</code>, <code>journalctl -k</code></td><td>Kernel messages: link changes, I/O errors.</td></tr>
+          <tr><td><code>ipmitool -I lanplus -H &lt;bmc&gt; -U &lt;user&gt; sel elist</code></td><td>The BMC event log. Avoid <code>-P</code> on the command line.</td></tr>
+          <tr><td><code>ipmitool fru print</code></td><td>Serial and part numbers.</td></tr>
+        </table></div>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p><code>ipmitool sel clear</code>, <code>ethtool -r</code> and <code>ip link set down</code> change state. Use read-only commands unless the ticket says otherwise.</p>
+        </div>
+        <p class="small muted">Sources: <a href="https://man.archlinux.org/man/ethtool.8.en" target="_blank" rel="noopener">ethtool</a>, <a href="https://man7.org/linux/man-pages/man8/lsblk.8.html" target="_blank" rel="noopener">lsblk</a>, <a href="https://man7.org/linux/man-pages/man8/lspci.8.html" target="_blank" rel="noopener">lspci</a>, <a href="https://linux.die.net/man/1/ipmitool" target="_blank" rel="noopener">ipmitool</a>.</p>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <details><summary>How do you find which physical port is eth3?</summary><p class="ans"><code>ethtool -p eth3</code> blinks its LED.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=linuxnet&amp;count=all&amp;start=1">Quiz me on Linux and network (11 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <!-- ============================================================ 7 -->
+    <section class="topic" id="hire" data-topic="hire">
+      <div class="topic-head">
+        <span class="num">7</span>
+        <div><p class="tier-line"><span class="tier tier-less">Less important</span> <span>About 10 minutes</span></p><h2>How hiring works</h2><p class="sub">What employers publish, and what only candidates report.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <ul>
+          <li><b>EZSVS USA</b> publishes no hiring steps. Its careers page values learning agility, communication and customer focus. An expired 2024 Sterling posting asked for server and component installation, troubleshooting, networking basics, power and airflow knowledge as an asset, A+ and CCNA as an asset, fluent English and preferred Mandarin. The two current postings were not found.</li>
+          <li><b>AWS</b> lists online application, assessments, phone screening and an interview loop.</li>
+          <li><b>Postings</b> (Microsoft, Google, AWS) ask for basic hardware knowledge, following written instructions, safety culture, documentation, escalation, 12-hour or 24/7 shifts, and lifting 25 lb to 50 lb.</li>
+          <li><b>Forum only:</b> candidates describe a screen, then technical and behavioral interviews of about 45 to 60 minutes, roughly half each, with questions on components, RAID, Linux, networking and troubleshooting. No first-hand report of a hands-on hardware test in Northern Virginia was found.</li>
+          <li><b>CompTIA A+ and Server+</b> are the public topic maps closest to this work. Server+ SK0-005 is live; SK0-006 is in beta with launch planned for summer 2027.</li>
+        </ul>
+        <p class="small muted">Sources: <a href="https://www.ezsvs.com/careers/" target="_blank" rel="noopener">EZSVS careers</a>, <a href="https://www.career.com/job/ezsvs-usa-inc/data-center-technician/j202409080203322593649" target="_blank" rel="noopener">expired EZSVS posting (mirror)</a>, <a href="https://atoz.amazon/en-us/jobs/hiring-process" target="_blank" rel="noopener">Amazon hiring process</a>, <a href="https://www.comptia.org/en-us/certifications/server/" target="_blank" rel="noopener">CompTIA Server+</a>.</p>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <details><summary>What does the EZSVS posting list as an asset, not a requirement?</summary><p class="ans">A+ and CCNA certifications, and power and airflow knowledge.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="behavioral.html">Practice the behavioral drill <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <footer class="note">Unofficial study notes. Not affiliated with any employer or vendor named here. Nothing on this page leaves your computer.</footer>
+  </div>
+</div>
+</main>
+<script src="common.js"></script>
+<script src="data/diagrams.js"></script>
+<script src="data/glossary.js"></script>
+<script src="gloss.js"></script>
+<script>
+(function () {
+  var P = window.Prep;
+  P.nav('cheatsheet.html');
+  P.mount();
+  Array.prototype.forEach.call(document.querySelectorAll('section.topic'), window.Gloss.markSection);
+
+  var links = document.querySelectorAll('.toc-side a');
+  var byId = {};
+  Array.prototype.forEach.call(links, function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.topic')), current = null, queued = false;
+  function spy() {
+    queued = false;
+    var line = Math.min(160, innerHeight * 0.3), cur = sections[0].id;
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = s.id; });
+    if (cur === current) return;
+    current = cur;
+    Array.prototype.forEach.call(links, function (a) { a.classList.remove('here'); a.removeAttribute('aria-current'); });
+    byId[cur].classList.add('here'); byId[cur].setAttribute('aria-current', 'true');
+  }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+  addEventListener('resize', spy);
+  spy();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data center technician interview practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Data center technician interview practice</h1>
+  <p class="lead">Practice for entry-level server break-fix and data center technician interviews in Northern Virginia, such as the EZSVS USA Server Break-Fix Technician role in Ashburn. All questions and scenarios here are original and written from public vendor manuals, standards and regulations. None come from any employer's interview.</p>
+
+  <section class="card prio" id="priority" aria-labelledby="prioTitle">
+    <div class="spread">
+      <h2 id="prioTitle">Study plan</h2>
+      <span class="small muted" id="prioCount"></span>
+    </div>
+    <p class="intro">Work down the list and stop when you run out of time. For each topic: skim its terms (about 5 minutes), take its quiz and tap any underlined word you do not remember, then read the guide section only for what you missed. You have no hands-on hardware experience, so the guide diagrams of server internals and the rack matter more for you than for most candidates.</p>
+    <div class="bar" id="prioBar" role="progressbar" aria-label="More important steps done" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span style="width:0"></span></div>
+
+    <div class="tier-group" data-tier="more">
+      <h3><span class="tier tier-more">More important</span> About 4 hours</h3>
+      <ol class="prio-steps">
+        <li>
+          <input type="checkbox" id="p-hw" data-key="hw">
+          <label class="st" for="p-hw"><span>Server hardware and parts</span><small>Every posting asks for basic knowledge of server components. Learn what is inside a 2U server, which parts are hot-swap, and how a DIMM, drive, fan and power supply are replaced.</small><small class="stat" data-topic-stat="hardware"></small></label>
+          <span class="time">40 min</span>
+          <span class="links"><a href="glossary.html?topic=hardware&amp;brief=1">Terms</a><a href="technical.html?topics=hardware&amp;count=all&amp;start=1">Quiz, 12 questions</a><a href="cheatsheet.html#hw">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-diag" data-key="diag">
+          <label class="st" for="p-diag"><span>Fault diagnosis</span><small>Break-fix work starts from LEDs and the BMC event log. Learn to read them, and the troubleshooting order CompTIA teaches.</small><small class="stat" data-topic-stat="diag"></small></label>
+          <span class="time">40 min</span>
+          <span class="links"><a href="glossary.html?topic=diag&amp;brief=1">Terms</a><a href="technical.html?topics=diag&amp;count=all&amp;start=1">Quiz, 12 questions</a><a href="cheatsheet.html#diag">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-safe" data-key="safe">
+          <label class="st" for="p-safe"><span>Safety and procedure</span><small>Postings name safety culture, lifting limits and following procedures. Uptime Institute reports that failure to follow procedures is the top human-error cause of outages.</small><small class="stat" data-topic-stat="safety"></small></label>
+          <span class="time">30 min</span>
+          <span class="links"><a href="glossary.html?topic=safety&amp;brief=1">Terms</a><a href="technical.html?topics=safety&amp;count=all&amp;start=1">Quiz, 12 questions</a><a href="cheatsheet.html#safe">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-stor" data-key="stor">
+          <label class="st" for="p-stor"><span>Drives and RAID</span><small>Drive swaps are the most common break-fix job. Know RAID 0, 1, 5, 6 and 10, and why a wrong pull from a degraded array is the costliest mistake.</small><small class="stat" data-topic-stat="storage"></small></label>
+          <span class="time">30 min</span>
+          <span class="links"><a href="glossary.html?topic=storage&amp;brief=1">Terms</a><a href="technical.html?topics=storage&amp;count=all&amp;start=1">Quiz, 12 questions</a><a href="cheatsheet.html#stor">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-rack" data-key="rack">
+          <label class="st" for="p-rack"><span>Rack, power, and cabling</span><small>The EZSVS posting asks for power, airflow and optical knowledge. Learn rack units, A and B feeds, blanking panels, fiber types and fiber cleaning.</small><small class="stat" data-topic-stat="rack"></small></label>
+          <span class="time">40 min</span>
+          <span class="links"><a href="glossary.html?topic=rack&amp;brief=1">Terms</a><a href="technical.html?topics=rack&amp;count=all&amp;start=1">Quiz, 16 questions</a><a href="cheatsheet.html#rack">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-sim" data-key="sim">
+          <label class="st" for="p-sim"><span>Scenarios</span><small>Interviewers ask "what would you do if". Practice reading a log, putting replacement steps in order, and choosing the safe action.</small><small class="stat" id="simStat"></small></label>
+          <span class="time">40 min</span>
+          <span class="links"><a href="simulation.html?types=judge,mc,rank">Practice, 15 items</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-bh" data-key="bh">
+          <label class="st" for="p-bh"><span>Behavioral drill</span><small>About half of a typical process is behavioral. Draft one true story for each of the first six prompts, out loud, in English. Practice the "why this job" answer in Mandarin too, since the role prefers Mandarin.</small><small class="stat" id="bhStat"></small></label>
+          <span class="time">30 min</span>
+          <span class="links"><a href="behavioral.html">Practice, 12 prompts</a></span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="tier-group" data-tier="less">
+      <h3><span class="tier tier-less">Less important</span> About 1 hour 15 minutes, if you have time</h3>
+      <ol class="prio-steps" style="--from: 7">
+        <li>
+          <input type="checkbox" id="p-cli" data-key="cli">
+          <label class="st" for="p-cli"><span>Linux and network commands</span><small>Your strongest area. A quick pass on the crash cart commands: <code>ip link</code>, <code>ethtool</code>, <code>lsblk</code>, <code>lspci</code>, <code>ipmitool</code>.</small><small class="stat" data-topic-stat="linuxnet"></small></label>
+          <span class="time">20 min</span>
+          <span class="links"><a href="glossary.html?topic=linuxnet&amp;brief=1">Terms</a><a href="technical.html?topics=linuxnet&amp;count=all&amp;start=1">Quiz, 11 questions</a><a href="cheatsheet.html#cli">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-write" data-key="write">
+          <label class="st" for="p-write"><span>Handover note and work log</span><small>Written handover and ticket notes are daily work on 12-hour shifts. Write one of each and compare with the model.</small><small class="stat" id="writeStat"></small></label>
+          <span class="time">20 min</span>
+          <span class="links"><a href="simulation.html?types=write">Practice, 2 items</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-zh" data-key="zh">
+          <label class="st" for="p-zh"><span>Mandarin terms</span><small>Turn on "Mandarin recall" on the terms page and say each term in Chinese before you reveal it. Vendors differ: Lenovo says 电源模块 and Dell 电源设备单元 for a power supply.</small></label>
+          <span class="time">20 min</span>
+          <span class="links"><a href="glossary.html">Terms</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-redo" data-key="redo">
+          <label class="st" for="p-redo"><span>Before the interview: redo your misses</span><small>Do this last, a few hours after the quizzes. Then go through the interview-day checklist.</small><small class="stat" id="missedStat"></small></label>
+          <span class="time">15 min</span>
+          <span class="links"><a href="technical.html?topics=hardware,diag,safety,storage,rack,linuxnet&amp;mode=missed&amp;count=all&amp;start=1">Missed questions</a><a href="#checklist">Checklist</a></span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="tier-group" data-tier="skip">
+      <h3><span class="tier tier-skip">Can skip</span></h3>
+      <ul class="skip-list">
+        <li><b>A CompTIA certification before applying.</b> The EZSVS posting lists A+ and CCNA as an asset, not a requirement. The study guide uses the A+ and Server+ objectives as a topic map only.</li>
+        <li><b>Electrical theory.</b> Technicians are not qualified electrical workers. Know where your scope ends.</li>
+        <li><b>The background</b> at the bottom of this page.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card tool-card">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.3 4.5 4 4.5v13c4.3 0 6.5.5 8 2 1.5-1.5 3.7-2 8-2v-13c-4.3 0-6.5.5-8 2z"/><path d="M12 6.5v13"/></svg></span>
+      <span class="tag">Start here if hardware is new</span>
+      <h3>Study guide</h3>
+      <p class="muted small">7 sections, 8 diagrams</p>
+      <p>Server internals, the rack, power, RAID and the break-fix workflow, each with a diagram and check-yourself prompts.</p>
+      <a class="btn primary" href="cheatsheet.html">Open the study guide</a>
+    </div>
+    <div class="card tool-card">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h9M5 10h14M5 14.5h9M5 19h14"/></svg></span>
+      <span class="tag">English and Mandarin</span>
+      <h3>Terms</h3>
+      <p id="pTerms" class="muted small"></p>
+      <p>Every term in the guide and the quiz, with the Mandarin term used by mainland vendors where a vendor page shows it.</p>
+      <a class="btn primary" href="glossary.html">Open the terms</a>
+    </div>
+    <div class="card tool-card">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 12.3l2.4 2.4 4.8-5.2"/></svg></span>
+      <span class="tag">Technical questions</span>
+      <h3>Quiz</h3>
+      <p id="pTech" class="muted small"></p>
+      <p>Multiple choice. Each answer explains why, gives a reason for every wrong option, and links the source.</p>
+      <a class="btn primary" href="technical.html">Open the quiz</a>
+    </div>
+    <div class="card tool-card">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7.5L7 19.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
+      <span class="tag">"What would you do if"</span>
+      <h3>Scenarios</h3>
+      <p id="pSim" class="muted small"></p>
+      <p>Fault diagnosis from a log, ordering replacement steps, safety judgment, and a shift handover note with a model answer.</p>
+      <a class="btn primary" href="simulation.html">Open the scenarios</a>
+    </div>
+    <div class="card tool-card">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 19.5c1.2-3.3 3.8-5 7-5s5.8 1.7 7 5"/></svg></span>
+      <span class="tag">STAR answers</span>
+      <h3>Behavioral drill</h3>
+      <p id="pBh" class="muted small"></p>
+      <p>Prompts on procedure, mistakes, safety, shifts and handover, with what interviewers listen for and a model outline.</p>
+      <a class="btn primary" href="behavioral.html">Open the drill</a>
+    </div>
+  </div>
+
+  <h2 id="checklist">Interview-day checklist</h2>
+  <div class="card">
+    <label class="check"><input type="checkbox"> <span>Know the posting: shift pattern (often 12 hours, nights and weekends), lifting limit, site location, and pay range.</span></label>
+    <label class="check"><input type="checkbox"> <span>Have two true stories ready: one where you followed a procedure carefully, one where you owned a mistake.</span></label>
+    <label class="check"><input type="checkbox"> <span>Say plainly that you have no hands-on hardware experience, then show what you studied and how fast you learn.</span></label>
+    <label class="check"><input type="checkbox"> <span>For "what would you do" questions, say the order: confirm the target, read the evidence, follow the procedure, stop and ask if it does not match, verify, document.</span></label>
+    <label class="check"><input type="checkbox"> <span>Never guess about electrical work: say it goes to a qualified electrician.</span></label>
+    <label class="check"><input type="checkbox"> <span>Be ready to answer in Mandarin if asked, including the names of common parts.</span></label>
+    <label class="check"><input type="checkbox"> <span>Wear closed shoes if a site tour or hands-on test is possible. No hands-on test was found in the research, but it is possible.</span></label>
+    <label class="check"><input type="checkbox"> <span>Ask your own questions: shift schedule, training period, which server vendors they support.</span></label>
+  </div>
+
+  <h2 id="background">Background <span class="tier tier-skip">Can skip</span></h2>
+  <p class="muted">Why the plan is in this order, and where the facts come from. Full notes: <code>research/15-datacenter-technician-hiring.md</code>.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">What hiring looks like</h3>
+    <div class="tw"><table>
+      <tr><th>Employer</th><th>What is known</th><th>Source</th></tr>
+      <tr><td>EZSVS USA</td><td>Singapore-based data center lifecycle services firm with a US office in Sterling, VA. Its careers page lists no hiring steps. An expired 2024 Sterling technician posting: 12-hour shifts, from $66,913 a year, A+ and CCNA an asset, "Fluent English is required. Mandarin is preferred." The two current postings named for this track were not found online.</td><td><span class="tag src-amazon">Employer page</span> <span class="tag src-advice">Job mirror</span></td></tr>
+      <tr><td>AWS</td><td>Hiring page lists online application, assessments, phone screening, interview loop. An Ashburn technician posting: lift up to 40 lb, group lift above that, 24/7 shifts.</td><td><span class="tag src-amazon">Employer page</span></td></tr>
+      <tr><td>Microsoft</td><td>Entry posting: high school diploma plus basic computer hardware knowledge, 25 lb unassisted lift, 12-hour shifts, background checks.</td><td><span class="tag src-advice">Job mirror</span></td></tr>
+      <tr><td>Google</td><td>Reston posting: component-level repair, about 1 year preferred, 50 lb lift.</td><td><span class="tag src-advice">Job mirror</span></td></tr>
+      <tr><td>Candidate reports</td><td>A screen, then technical and behavioral interviews, roughly half each. Topics reported: server components, RAID, Linux basics, networking, troubleshooting. No first-hand report of a hands-on test in Northern Virginia was found.</td><td><span class="tag src-advice">Forum only</span></td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Why this order</h3>
+    <ul>
+      <li><b>Hardware, diagnosis and safety first.</b> Every posting read asks for hardware basics and safe work, and these are your gaps.</li>
+      <li><b>Scenarios and behavior before Linux.</b> You already know Linux and networking from data engineering work; the new skill is the technician's judgment.</li>
+      <li><b>Test yourself, do not reread.</b> Practice testing beats rereading in many studies. Each topic ends in its quiz.</li>
+      <li>The times are a judgment, not a measured result. No employer publishes a pass mark.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">How to get feedback</h3>
+    <ul>
+      <li><b>In the page.</b> Every quiz answer explains why and links the source. Every scenario choice shows a reason. Written notes are checked against a list and shown next to a model answer.</li>
+      <li><b>From Claude.</b> Each page has a "Copy for Claude" button. Paste the result into a Claude session and ask for feedback or more questions.</li>
+      <li><b>Progress</b> is saved in this browser only. Nothing is sent anywhere.</li>
+    </ul>
+  </div>
+
+  <footer class="note">Unofficial practice written on 2026-12-16. It is not affiliated with EZSVS, AWS, Microsoft, Google, Lenovo, Dell, HPE, Supermicro, CompTIA or any other employer or vendor, and contains no interview or exam content from any of them. The facts come from public documentation, linked beside each answer.</footer>
+</main>
+
+<script src="common.js"></script>
+<script src="data/q-hardware.js"></script>
+<script src="data/q-diag.js"></script>
+<script src="data/q-safety.js"></script>
+<script src="data/q-storage.js"></script>
+<script src="data/q-rack.js"></script>
+<script src="data/q-linuxnet.js"></script>
+<script src="data/sim.js"></script>
+<script src="data/glossary.js"></script>
+<script src="data/behavioral.js"></script>
+<script>
+(function () {
+  var P = window.Prep; P.nav('index.html');
+  var s = P.load(), Q = window.QUESTIONS || [], stats = s.qstats || {};
+  var seen = Q.filter(function (q) { return stats[q.id]; }).length;
+  var hist = s.techHistory || [], last = hist[hist.length - 1];
+  document.getElementById('pTech').textContent = Q.length + ' questions, ' + seen + ' seen' + (last ? '. Last session: ' + last.right + ' of ' + last.total : '');
+  var sim = (s.sim && s.sim.items) || {}, S = window.SIM || [];
+  var G = window.GLOSSARY || [];
+  document.getElementById('pTerms').textContent = G.length + ' terms, ' + G.filter(function (g) { return g.zh; }).length + ' with a Mandarin term';
+  document.getElementById('pSim').textContent = S.length + ' items, ' + S.filter(function (i) { return sim[i.id]; }).length + ' done';
+  var B = window.BEHAVIORAL || [], bh = s.bh || {};
+  var bhDone = B.filter(function (b) { return bh[b.id]; }).length;
+  document.getElementById('pBh').textContent = B.length + ' prompts, ' + bhDone + ' drafted';
+
+  var box = document.getElementById('priority');
+  function setText(id, text) { var n = document.getElementById(id); if (n) n.textContent = text; }
+
+  Array.prototype.forEach.call(box.querySelectorAll('[data-topic-stat]'), function (n) {
+    var t = n.getAttribute('data-topic-stat'), qs = Q.filter(function (q) { return q.t === t; }), done = 0, r = 0, tries = 0;
+    qs.forEach(function (q) { var x = stats[q.id]; if (x) { done++; r += x.r; tries += x.n; } });
+    n.textContent = done ? done + ' of ' + qs.length + ' answered, ' + Math.round(100 * r / tries) + '% right' : '';
+  });
+  function simDone(types) {
+    var all = S.filter(function (i) { return types.indexOf(i.type) >= 0; });
+    var n = all.filter(function (i) { return sim[i.id]; }).length;
+    return n ? n + ' of ' + all.length + ' done' : '';
+  }
+  setText('simStat', simDone(['judge', 'mc', 'rank']));
+  setText('writeStat', simDone(['write']));
+  setText('bhStat', bhDone ? bhDone + ' of ' + B.length + ' drafted' : '');
+  var missed = Object.keys(stats).filter(function (id) { return stats[id].last === 0 && Q.some(function (q) { return q.id === id; }); }).length;
+  setText('missedStat', Object.keys(stats).length ? (missed ? missed + ' to redo now' : 'No misses to redo') : '');
+
+  function paint() {
+    var done = ((P.load().prio || {}).done) || {}, more = 0, moreAll = 0, all = 0;
+    Array.prototype.forEach.call(box.querySelectorAll('input[data-key]'), function (cb) {
+      var on = !!done[cb.getAttribute('data-key')], isMore = !!cb.closest('[data-tier="more"]');
+      cb.checked = on;
+      cb.closest('li').classList.toggle('done', on);
+      if (on) all++;
+      if (isMore) { moreAll++; if (on) more++; }
+    });
+    var bar = document.getElementById('prioBar');
+    bar.setAttribute('aria-valuemax', moreAll); bar.setAttribute('aria-valuenow', more);
+    bar.firstChild.style.width = Math.round(100 * more / moreAll) + '%';
+    setText('prioCount', more === moreAll ? 'All ' + moreAll + ' important steps done' + (all > more ? ', plus ' + (all - more) + ' more' : '') : more + ' of ' + moreAll + ' important steps done');
+  }
+  box.addEventListener('change', function (e) {
+    var key = e.target.getAttribute('data-key');
+    if (!key) return;
+    P.update(function (st) {
+      st.prio = st.prio || {}; st.prio.done = st.prio.done || {};
+      if (e.target.checked) st.prio.done[key] = true; else delete st.prio.done[key];
+    });
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
