@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behavioral - program manager practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Behavioral practice</h1>
+  <p class="lead">Build a bank of true stories from your own work, tied to what each employer says it values, then practice choosing between two ways to act. The prompts are original and generic. They are not any employer's questions.</p>
+
+  <div id="home">
+    <div class="card">
+      <h2 style="margin-top:0">How to use this page</h2>
+      <ol>
+        <li><b>Write 6 to 8 stories</b> in the story builder, one per competency. Use real events only. An interviewer will ask follow-up questions, and an invented story does not survive them.</li>
+        <li><b>Say each story out loud</b> in about 2 minutes. Situation and task short, action long, result with a number.</li>
+        <li><b>Map each story to the values</b> of the employer you are meeting next. One story often fits several values.</li>
+        <li><b>Do the "two ways to act" drill</b> to learn how each employer's values read in practice.</li>
+      </ol>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="goStories">Story builder</button>
+        <button class="primary" id="goPairs">Two ways to act</button>
+        <button id="copyBank">Copy my story bank for Claude</button>
+      </div>
+      <p class="muted small">Your stories stay in this browser. "Copy my story bank for Claude" puts them on the clipboard so you can ask for feedback. This is for practice only: in the interview, every word is yours.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Your story bank</h2>
+      <div id="bank"></div>
+    </div>
+
+    <h2>What each employer says it looks for</h2>
+    <p class="muted">Value names are the employers' own. The one-line summaries are in our words, not theirs. Open the link to read the original.</p>
+    <div id="values"></div>
+  </div>
+
+  <div id="storyView" class="hidden">
+    <div class="spread"><button id="backFromStory">Back</button><span class="muted small" id="storyPos"></span></div>
+    <div class="card">
+      <span class="tag" id="storyComp"></span>
+      <div class="q-text" id="storyPrompt"></div>
+      <p class="small muted" id="storyValues"></p>
+      <div class="star">
+        <label for="sS">Situation <small>One or two sentences: where, when, what was at stake.</small></label>
+        <textarea id="sS"></textarea>
+        <label for="sT">Task <small>What you were responsible for.</small></label>
+        <textarea id="sT"></textarea>
+        <label for="sA">Action <small>What you did, step by step, with "I". This is the longest part.</small></label>
+        <textarea id="sA" style="min-height:8rem"></textarea>
+        <label for="sR">Result <small>What changed, with a number. What you learned or would change.</small></label>
+        <textarea id="sR"></textarea>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="checkStory">Check my story</button>
+        <button id="prevStory">Previous prompt</button>
+        <button id="nextStory">Next prompt</button>
+      </div>
+      <div id="storyFb"></div>
+    </div>
+  </div>
+
+  <div id="pairView" class="hidden">
+    <div class="spread"><span class="muted small" id="pairPos"></span><button id="quitPairs">Stop</button></div>
+    <div class="bar" style="margin:10px 0"><span id="pairProg" style="width:0"></span></div>
+    <div class="card">
+      <span class="tag" id="pairValue"></span>
+      <div class="q-text" id="pairSituation"></div>
+      <p class="muted">Which is closer to what the value asks for?</p>
+      <div class="pair" id="pairBody"></div>
+      <div id="pairFb"></div>
+      <div class="row" style="margin-top:12px"><button class="primary hidden" id="pairNext">Next</button></div>
+    </div>
+  </div>
+
+  <div id="pairDone" class="hidden">
+    <div class="card" id="pairReport"></div>
+    <div class="row"><button class="primary" id="pairBack">Back</button></div>
+  </div>
+
+  <footer class="note">Unofficial practice. Not affiliated with any employer named here. Value names belong to their employers; the summaries are paraphrases.</footer>
+</main>
+<script src="data/files.js"></script>
+<script src="core.js"></script>
+<script>
+window.Prep.ready(function (T) {
+  var P = window.Prep, $ = function (id) { return document.getElementById(id); };
+  P.nav('behavioral.html');
+  var VALUES = window.VALUES || [], STORIES = window.STORIES || [], PAIRS = window.PAIRS || [];
+  var VBY = {};
+  VALUES.forEach(function (v) { VBY[v.id] = v; });
+
+  function show(id) {
+    ['home', 'storyView', 'pairView', 'pairDone'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); });
+    window.scrollTo(0, 0);
+  }
+  function bank() { return P.load().stories || {}; }
+
+  // ---------- home ----------
+  function renderHome() {
+    var b = bank(), rows = STORIES.map(function (s, i) {
+      var st = b[s.id], done = st && (st.S || st.A || st.R);
+      return '<li><span><b>' + P.esc(s.competency) + '</b><br><span class="who">' + (done ? 'Written' + (st.at ? ', ' + P.esc(st.at) : '') : 'Not written yet') + '</span></span><button data-i="' + i + '" class="small">' + (done ? 'Edit' : 'Write') + '</button></li>';
+    });
+    var n = STORIES.filter(function (s) { var st = b[s.id]; return st && (st.S || st.A || st.R); }).length;
+    $('bank').innerHTML = '<p class="muted small">' + n + ' of ' + STORIES.length + ' prompts have a story.</p><ul class="story-list">' + rows.join('') + '</ul>';
+    Array.prototype.forEach.call($('bank').querySelectorAll('button[data-i]'), function (btn) {
+      btn.onclick = function () { openStory(+btn.getAttribute('data-i')); };
+    });
+    var emps = [];
+    VALUES.forEach(function (v) { if (emps.indexOf(v.employer) < 0) emps.push(v.employer); });
+    var ev = T.evaluation || {};
+    $('values').innerHTML = emps.map(function (e) {
+      var vs = VALUES.filter(function (v) { return v.employer === e; });
+      return '<div class="card"><h3 style="margin-top:0">' + P.esc(e) + '</h3>' + (ev[e] ? '<p class="small">' + P.fmt(ev[e]) + '</p>' : '') +
+        '<div class="tw"><table class="kv">' + vs.map(function (v) {
+          return '<tr><td><a href="' + P.esc(v.url) + '" target="_blank" rel="noopener">' + P.esc(v.name) + '</a></td><td>' + P.fmt(v.text) + '</td></tr>';
+        }).join('') + '</table></div></div>';
+    }).join('');
+  }
+
+  // ---------- story builder ----------
+  var si = 0;
+  function openStory(i) {
+    si = i; var s = STORIES[i], st = bank()[s.id] || {};
+    $('storyPos').textContent = 'Prompt ' + (i + 1) + ' of ' + STORIES.length;
+    $('storyComp').textContent = s.competency;
+    $('storyPrompt').textContent = s.prompt;
+    $('storyValues').innerHTML = (s.values || []).length ? 'Fits: ' + s.values.map(function (v) { return VBY[v] ? P.esc(VBY[v].employer + ', ' + VBY[v].name) : ''; }).filter(Boolean).join('; ') : '';
+    ['S', 'T', 'A', 'R'].forEach(function (k) { $('s' + k).value = st[k] || ''; });
+    $('storyFb').innerHTML = '';
+    show('storyView');
+  }
+  function saveStory() {
+    var s = STORIES[si];
+    P.update(function (st) {
+      st.stories = st.stories || {};
+      st.stories[s.id] = { S: $('sS').value, T: $('sT').value, A: $('sA').value, R: $('sR').value, at: P.today() };
+    });
+  }
+  ['S', 'T', 'A', 'R'].forEach(function (k) { $('s' + k).addEventListener('input', saveStory); });
+  function words(t) { t = (t || '').trim(); return t ? t.split(/\s+/).length : 0; }
+  $('checkStory').onclick = function () {
+    saveStory();
+    var s = STORIES[si], S = $('sS').value, Tk = $('sT').value, A = $('sA').value, R = $('sR').value;
+    var all = [S, Tk, A, R].join(' '), total = words(all);
+    var iCount = (A.match(/\bI\b/g) || []).length, weCount = (A.match(/\bwe\b/gi) || []).length;
+    var checks = [
+      ['All four parts are written', S.trim() && Tk.trim() && A.trim() && R.trim()],
+      ['Action is the longest part', words(A) >= Math.max(words(S), words(Tk), words(R))],
+      ['Action says "I" more often than "we" (' + iCount + ' to ' + weCount + ')', iCount > weCount],
+      ['Result has a number', /\d/.test(R)],
+      ['Total length fits about 2 minutes out loud (150 to 350 words, yours: ' + total + ')', total >= 150 && total <= 350],
+      ['Situation and task are short (under 80 words together)', words(S) + words(Tk) < 80]
+    ];
+    var got = checks.filter(function (c) { return c[1]; }).length;
+    var h = '<div class="feedback ' + (got === checks.length ? 'good' : got >= checks.length - 2 ? 'note' : 'bad') + '"><b>' + got + ' of ' + checks.length + ' structure checks passed.</b></div><ul class="checks">' +
+      checks.map(function (c) { return '<li><span class="' + (c[1] ? 'ok">Yes' : 'no">Not yet') + '</span> ' + P.esc(c[0]) + '</li>'; }).join('') + '</ul>';
+    h += '<h3>What a strong answer to this prompt shows</h3><ul>' + s.look.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ul>';
+    if (s.weak && s.weak.length) h += '<h3>Common weak patterns</h3><ul>' + s.weak.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ul>';
+    h += '<div class="row"><button id="copyStory">Copy this story for Claude feedback</button></div>';
+    $('storyFb').innerHTML = h;
+    $('copyStory').onclick = function () {
+      P.copyText('Please review my practice interview story for a program manager role. Be direct. Say whether it answers the prompt, whether my own actions are clear, whether the result is measurable, and what follow-up questions an interviewer would ask. Do not rewrite it into an invented story.\n\nPROMPT\n' + s.prompt + '\n\nSITUATION\n' + S + '\n\nTASK\n' + Tk + '\n\nACTION\n' + A + '\n\nRESULT\n' + R + '\n\nWHAT A STRONG ANSWER SHOWS\n' + s.look.map(function (x) { return '- ' + x; }).join('\n'), this);
+    };
+  };
+  $('nextStory').onclick = function () { openStory((si + 1) % STORIES.length); };
+  $('prevStory').onclick = function () { openStory((si - 1 + STORIES.length) % STORIES.length); };
+  $('backFromStory').onclick = function () { renderHome(); show('home'); };
+  $('goStories').onclick = function () {
+    var b = bank(), first = 0;
+    for (var i = 0; i < STORIES.length; i++) { var st = b[STORIES[i].id]; if (!(st && (st.S || st.A || st.R))) { first = i; break; } }
+    if (STORIES.length) openStory(first);
+  };
+  $('copyBank').onclick = function () {
+    var b = bank(), lines = ['My practice story bank for program manager interviews (' + P.today() + ')', ''];
+    STORIES.forEach(function (s) {
+      var st = b[s.id]; if (!(st && (st.S || st.A || st.R))) return;
+      lines.push('## ' + s.competency + ': ' + s.prompt, 'S: ' + st.S, 'T: ' + st.T, 'A: ' + st.A, 'R: ' + st.R, '');
+    });
+    lines.push('Please tell me which competencies are weak or missing, and which story fits each value of the employer I name next.');
+    P.copyText(lines.join('\n'), this);
+  };
+
+  // ---------- two ways to act ----------
+  var queue = [], pi = 0, answers = [];
+  $('goPairs').onclick = function () {
+    if (!PAIRS.length) return;
+    queue = P.shuffle(PAIRS); pi = 0; answers = []; show('pairView'); showPair();
+  };
+  function showPair() {
+    var p = queue[pi], v = VBY[p.value];
+    $('pairPos').textContent = 'Item ' + (pi + 1) + ' of ' + queue.length;
+    $('pairProg').style.width = Math.round(100 * pi / queue.length) + '%';
+    $('pairValue').textContent = v ? v.employer + ': ' + v.name : 'General';
+    $('pairSituation').textContent = p.situation;
+    var flip = Math.random() < 0.5, first = flip ? 'b' : 'a', second = flip ? 'a' : 'b';
+    $('pairBody').innerHTML = [first, second].map(function (k) { return '<button class="opt" data-k="' + k + '">' + P.esc(p[k].t) + '</button>'; }).join('');
+    $('pairFb').innerHTML = ''; $('pairNext').classList.add('hidden');
+    Array.prototype.forEach.call($('pairBody').querySelectorAll('button'), function (b) {
+      b.onclick = function () {
+        if (!$('pairNext').classList.contains('hidden')) return;
+        var k = b.getAttribute('data-k'), ok = !!p[k].fit;
+        answers.push({ p: p, ok: ok });
+        Array.prototype.forEach.call($('pairBody').querySelectorAll('button'), function (x) {
+          x.classList.add('locked'); x.classList.add(p[x.getAttribute('data-k')].fit ? 'right' : (x === b ? 'wrong' : 'x'));
+        });
+        $('pairFb').innerHTML = '<div class="feedback ' + (ok ? 'good' : 'bad') + '"><b>' + (ok ? 'Yes.' : 'The other one fits better.') + '</b> ' + P.fmt(p.note) +
+          (v ? ' <a href="' + P.esc(v.url) + '" target="_blank" rel="noopener">' + P.esc(v.employer) + ' source ↗</a>' : '') + '</div>';
+        $('pairNext').classList.remove('hidden');
+        $('pairNext').textContent = pi + 1 < queue.length ? 'Next' : 'See result';
+      };
+    });
+  }
+  $('pairNext').onclick = function () { pi++; if (pi < queue.length) showPair(); else pairEnd(); };
+  $('quitPairs').onclick = pairEnd;
+  function pairEnd() {
+    show('pairDone');
+    var ok = answers.filter(function (a) { return a.ok; }).length;
+    var miss = answers.filter(function (a) { return !a.ok; });
+    $('pairReport').innerHTML = '<h2 style="margin-top:0">Result</h2><div class="score-big">' + ok + ' / ' + answers.length + '</div>' +
+      (miss.length ? '<h3>Review these</h3><ul>' + miss.map(function (a) { var v = VBY[a.p.value]; return '<li><b>' + P.esc(v ? v.employer + ', ' + v.name : '') + '</b>: ' + P.esc(a.p.situation) + '<br><span class="muted small">' + P.fmt(a.p.note) + '</span></li>'; }).join('') + '</ul>' : '<p>No misses.</p>') +
+      '<p class="muted small">This drill teaches how each value reads in practice. It does not predict an interview result.</p>';
+    P.update(function (s) { s.pairs = { at: P.today(), ok: ok, n: answers.length }; });
+  }
+  $('pairBack').onclick = function () { renderHome(); show('home'); };
+
+  renderHome();
+});
+</script>
+</body>
+</html>

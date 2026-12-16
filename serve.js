@@ -5,14 +5,17 @@
 //
 // It prints the address to open on the other device. Press Ctrl+C to stop it.
 // While it runs, anyone on the same network can open the pages, so use it on a network you trust.
-// It only reads files inside aws-support-prep/ and needs no packages.
+// It only reads the top-level index.html and the files inside the track folders listed in TRACKS,
+// and needs no packages.
 'use strict';
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
-const root = path.join(__dirname, 'aws-support-prep');
+const root = __dirname;
+// The practice track folders. A folder that does not exist on this branch simply returns 404.
+const TRACKS = ['aws-support-prep', 'pm-prep', 'analyst-prep', 'solutions-prep', 'data-ai-prep', 'datacenter-ops-prep', 'technician-prep'];
 const port = Number(process.argv[2]) || 8080; // Windows reserves some ports, such as 8000 on this computer
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -37,13 +40,21 @@ const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   let rel;
   try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch (e) { return send(res, 400, 'Bad request'); }
+  // The landing page asks which track folders exist on this copy, so it can mark the others.
+  if (rel === '/tracks.json') {
+    const have = TRACKS.filter((t) => fs.existsSync(path.join(root, t, 'index.html')));
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+    return res.end(JSON.stringify(have));
+  }
   if (rel.endsWith('/')) rel += 'index.html';
   const parts = rel.split(/[\\/]/).filter(Boolean);
   // No hidden files, no "..", no colons (Windows data streams), no device names, only the file types the pages use.
   if (rel.includes('\0') || parts.some((p) => p.startsWith('.') || p.includes(':') || DEVICE.test(p))) return send(res, 404, 'Not found');
   const file = path.join(root, ...parts);
   const type = TYPES[path.extname(file).toLowerCase()];
-  if (!type || !file.startsWith(root + path.sep)) return send(res, 404, 'Not found');
+  // Only the landing page at the top, and files inside a track folder.
+  const allowed = (parts.length === 1 && parts[0] === 'index.html') || (parts.length > 1 && TRACKS.indexOf(parts[0]) >= 0);
+  if (!type || !allowed || !file.startsWith(root + path.sep)) return send(res, 404, 'Not found');
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) return send(res, 404, 'Not found');
     const who = req.socket.remoteAddress || '';

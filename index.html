@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interview practice by role</title>
+<link rel="stylesheet" href="aws-support-prep/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">Interview practice by role</a></header>
+<main>
+  <h1>Interview practice by role</h1>
+  <p class="lead">One practice track per kind of role applied for. Each track has a study plan, a study guide, term cards, a quiz with a reason for every answer, scenario practice, and behavioral practice. All questions are original. None are an employer's.</p>
+  <p class="muted small" id="status">Open a track to start. Each track keeps its own progress in this browser.</p>
+  <div class="grid" id="tracks"></div>
+  <footer class="note">Unofficial practice. Not affiliated with any employer named here. Take every real assessment and interview yourself. Nothing on these pages is sent anywhere.</footer>
+</main>
+<script>
+// The seven track folders. A folder that is not on this copy of the repository is marked as missing when the
+// page is served by node serve.js. Opened as a file, the page cannot check, so every link is shown.
+(function () {
+  var TRACKS = [
+    { dir: 'aws-support-prep', name: 'Cloud and technical support engineer', roles: 'Amazon Support Engineer II, AWS Support Engineering: online assessment practice.' },
+    { dir: 'pm-prep', name: 'Program and project manager', roles: 'Google TPM I and II (colocation infrastructure), Micron, GitLab, Twilio, Verizon, DataBank, Eaton, Amazon infrastructure program manager.' },
+    { dir: 'analyst-prep', name: 'Data, business and operations analyst', roles: 'Data, business and operations analyst roles from the job search.' },
+    { dir: 'solutions-prep', name: 'Solutions, customer success and forward deployed engineer', roles: 'Customer-facing technical roles from the job search.' },
+    { dir: 'data-ai-prep', name: 'Data, analytics and applied AI engineer', roles: 'Data engineering, analytics engineering and applied AI roles from the job search.' },
+    { dir: 'datacenter-ops-prep', name: 'Data center capacity, procurement and supply chain', roles: 'Data center capacity, procurement and supply chain roles from the job search.' },
+    { dir: 'technician-prep', name: 'Data center technician', roles: 'Data center technician roles from the job search.' }
+  ];
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var box = document.getElementById('tracks');
+  box.innerHTML = TRACKS.map(function (t) {
+    return '<div class="card tool-card" id="t-' + t.dir + '"><h3>' + esc(t.name) + '</h3><p class="muted small">' + esc(t.roles) + '</p>' +
+      '<p class="small muted" data-state></p><a class="btn primary" href="' + t.dir + '/index.html">Open</a></div>';
+  }).join('');
+  if (!/^https?:$/.test(location.protocol) || !window.fetch) return;
+  // serve.js answers /tracks.json with the folders that exist, so no request for a missing folder is made.
+  fetch('tracks.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (have) {
+    if (!have) return;
+    TRACKS.forEach(function (t) {
+      if (have.indexOf(t.dir) >= 0) return;
+      var card = document.getElementById('t-' + t.dir);
+      card.querySelector('[data-state]').textContent = 'Not on this copy of the repository yet.';
+      var a = card.querySelector('a'); a.classList.remove('primary'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.textContent = 'Not available';
+    });
+    document.getElementById('status').textContent = have.length + ' of ' + TRACKS.length + ' tracks are on this copy. Each track keeps its own progress in this browser.';
+  }, function () {});
+})();
+</script>
+</body>
+</html>

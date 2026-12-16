@@ -2,6 +2,39 @@
 
 Research notes and practice material for a job search in data, AI, and cloud support roles. Written with Claude in December 2026.
 
+## Practice tracks
+
+`index.html` at the top of the repository links one practice track per kind of role. A track that is not on this copy of the repository shows as "Not available" when the page is served with `node serve.js`.
+
+| Folder | Track |
+|---|---|
+| `aws-support-prep/` | Cloud and technical support engineer (Amazon Support Engineer II online assessment) |
+| `pm-prep/` | Program and project manager |
+| `analyst-prep/` | Data, business and operations analyst |
+| `solutions-prep/` | Solutions, customer success and forward deployed engineer |
+| `data-ai-prep/` | Data, analytics and applied AI engineer |
+| `datacenter-ops-prep/` | Data center capacity, procurement and supply chain |
+| `technician-prep/` | Data center technician |
+
+## Practice pages for program and project manager interviews
+
+Open `pm-prep/index.html` in a browser. Like the AWS pages, they need no server and save progress only in the browser. They load nothing from the internet.
+
+| Page | Content |
+|---|---|
+| `pm-prep/index.html` | A study plan in order of importance with times and progress, links to each page, and one card per employer (Google, Amazon, Micron, GitLab, Twilio, Verizon, DataBank, Eaton) with its hiring stages, each tagged Employer, Reported or Unknown by source |
+| `pm-prep/guide.html` | Study guide: how these employers hire, then 8 topic sections in order of importance, each with a one-minute summary, tables, worked examples, traps, "Check yourself" questions and sources |
+| `pm-prep/terms.html` | 114 term cards in 8 topics, with an example, what each is confused with, and what an interviewer tends to probe |
+| `pm-prep/quiz.html` | 84 multiple-choice questions in 8 topics (planning 12, risk 10, stakeholders 10, data center 14, vendors 10, cost 10, delivery 10, fab 8), with an explanation, a reason for every wrong option, and a source link on each |
+| `pm-prep/scenarios.html` | 21 scenario items: most and least effective response, reading a schedule, risk register or capacity report, ordering steps, and written answers with a model |
+| `pm-prep/behavioral.html` | A STAR story builder with 12 prompts, each employer's stated values, and 14 "two ways to act" items |
+
+`node pm-prep/check.js` (run from the top of the repository) checks every data file of the track: answer keys, one reason per option, source links, required fields, and the writing style rules. The research behind the track is in `research/10-program-manager-hiring.md`.
+
+Every question links to its source: US government project and cost guides (GAO, NASA, DOJ, DoD, FAR), the Scrum and Kanban guides, Uptime Institute, The Green Grid, ASHRAE, US DOE, Equinix and CoreSite documentation, university course pages, Atlassian and the GitLab handbook. PMI's learning pages refused automated requests, so no PMI page is cited; PMI's exam outlines were used only to set which topics are in scope. Each content writer recomputed every number with a script, and the checker passes, but no second, independent review has read each question against its source yet, as was done for the AWS quiz.
+
+**These are original practice questions. They are not any employer's interview or assessment questions, and this project is not affiliated with any employer named.**
+
 ## Practice pages for the AWS support online assessment
 
 Open `aws-support-prep/index.html` in a browser. The pages are plain HTML, CSS, and JavaScript, and they need no server. Progress is saved in the browser's local storage. The only network requests are the video thumbnails in the study guide, which load from YouTube's image server (`i.ytimg.com`) when you scroll to them. Videos open on YouTube only when you click one.
@@ -31,9 +64,9 @@ Question counts by topic: networking 27, Linux 22, AWS core 27, databases 26, an
 node serve.js
 ```
 
-It prints an address such as `http://192.168.68.52:8080`. Open that address in Safari on the iPad, and add it to the Home Screen if you like. Press Ctrl+C to stop the server. Each device keeps its own progress.
+It serves the top-level `index.html` and every track folder. It prints an address such as `http://192.168.68.52:8080`. Open that address in Safari on the iPad, and add it to the Home Screen if you like. Press Ctrl+C to stop the server. Each device keeps its own progress.
 
-While it runs, anyone on the same network can open the pages, so use it on a network you trust. It serves only the files in `aws-support-prep/`, read-only. If the iPad cannot connect, check that both devices are on the same Wi-Fi and not on a guest network, and that Windows Firewall allows Node.js.
+While it runs, anyone on the same network can open the pages, so use it on a network you trust. It serves only the top-level `index.html` and the files in the track folders listed above, read-only. If the iPad cannot connect, check that both devices are on the same Wi-Fi and not on a guest network, and that Windows Firewall allows Node.js.
 
 ## Research notes
 
@@ -44,6 +77,7 @@ While it runs, anyone on the same network can open the pages, so use it on a net
 | `research/03-assessment-fact-bank.md` | 25 claims about AWS Support practice, incident handling, and the Leadership Principles, each verified against a live AWS or Amazon page on 2026-12-15 |
 | `research/04-preparation-method.md` | Evidence review on how to prepare: what Amazon says about each module, AWS exam guides as topic maps, and research on self-testing, practice format, and spacing, with a ranked action list and a six-day rule set |
 | `research/05-test-focus-and-relearning.md` | What the online technical test asks, judged from 21 candidate reports and AWS's own material (troubleshooting, not memorized ports, codes, or flags), and how to relearn in one day (pretest, explained feedback, term cards, sleep), with how the practice pages apply it |
+| `research/10-program-manager-hiring.md` | What eight employers with program and project manager openings publish about their hiring stages, scoring and values, checked on 2026-12-16, with each fact's evidence tier and what the research did not answer |
 
 ## How reliable the content is
 
@@ -53,6 +87,18 @@ While it runs, anyone on the same network can open the pages, so use it on a net
 - **Unknown:** Amazon publishes no question content, question count, scoring method, or pass mark for the assessment.
 
 ## Check the practice data
+
+From the top of the repository:
+
+```sh
+node check-data.js
+```
+
+It counts the questions, simulation items and terms in each track folder that exists, and lists the others as missing. The AWS line must read `aws-support-prep: 166 questions, 29 simulation items, 523 terms`. The program manager line must read `pm-prep: 84 questions, 21 simulation items, 114 terms, 12 story prompts, 14 value pairs`. It exits with an error if a data file is listed but missing or does not run.
+
+For the program manager track's full format check, run `node pm-prep/check.js`.
+
+The older check for the AWS track alone still works:
 
 ```sh
 cd aws-support-prep
