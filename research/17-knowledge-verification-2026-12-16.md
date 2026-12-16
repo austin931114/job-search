@@ -142,7 +142,7 @@ Not settled: Cisco's three Guiding Principles carry placeholder texts ("Cisco's 
 
 ## Every change
 
-Grouped by role; an item tagged support is listed under support. "Finding" is what the checker found; the source is the page that settled it. 84 items, in commits 9adbbc7, 3a4e419, 4d3dfa5, c947ab3, ba40f98, f09050d, b5da2cb and ad2de54.
+Grouped by role; an item tagged support is listed under support. "Finding" is what the checker found; the source is the page that settled it. 84 items, in commits 8ecef68, 63aadee, 6c55fdd, 1bb055f, cde4e16, 9742741, c88ec93 and 0230869.
 
 ### support
 
