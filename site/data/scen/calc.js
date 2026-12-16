@@ -180,7 +180,7 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "work": "Reorder point = demand per week × lead time in weeks + safety stock = 20 × 6 + 30 = 150. When stock on hand falls to 150, order.\n\nEOQ = √(2 × annual demand × order cost ÷ annual holding cost per unit) = √(2 × 1,040 × 200 ÷ 25) = √16,640 = 129.\n\nIn practice you would round to the supplier's pack or pallet size, and the EOQ assumes steady demand and a fixed lead time. If the lead time grows to 10 weeks, the reorder point grows to 230.",
-    "src": "https://ecampusontario.pressbooks.pub/fundamentalsopsmgmt/chapter/8-5-inventory-models-for-certain-demand-economic-order-quantity-eoq-model/",
+    "src": "https://biz.libretexts.org/Courses/Lumen_Learning/Book:_Saylor_BUS300:_Operations_Management_(Lumen)/09:_Inventory/9.04:_Inventory_Control",
     "from": [
       "datacenter-ops-prep:c05"
     ]
@@ -225,7 +225,7 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "work": "Bid A. Input = 800 ÷ 0.94 = 851.06 kW, so losses = 51.06 kW. 51.06 × 8,760 × $0.08 = $35,786 a year. Ten years: $400,000 + $357,855 + $180,000 = $937,855.\nBid B. Input = 800 ÷ 0.965 = 829.02 kW, so losses = 29.02 kW. 29.02 × 8,760 × $0.08 = $20,334 a year. Ten years: $460,000 + $203,341 + $120,000 = $783,341.\n\nBid B costs $60,000 more to buy and $154,514 less over ten years. Its extra price pays back in about 2.8 years ($60,000 ÷ ($15,452 energy + $6,000 maintenance) a year).\n\nA fuller comparison would add the cooling energy for the losses, a discount rate, lead time, warranty, and service coverage near the site.",
-    "src": "https://www.vertiv.com/en-us/support/faqs/power-distribution/power-definitions-and-terms/",
+    "src": "https://se.com/uk/en/faqs/FAQ000244215",
     "from": [
       "datacenter-ops-prep:c06"
     ]

@@ -276,7 +276,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Cleaning does not fix the angle mismatch.",
       "Multimode is almost always UPC; the rule holds everywhere."
     ],
-    "s": "https://www.belden.com/blog/upc-or-apc",
+    "s": "https://www.l-com.com/resources/blog/apc-vs-upc-fiber-connectors",
     "from": [
       "technician-prep:rk-12"
     ]

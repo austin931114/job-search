@@ -52,14 +52,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Back-schedule from the need date: 96 − 6 (commissioning) − 10 (installation) − 60 (lead time) = week 20. Any slip after that comes out of the energization date unless a step is shortened. Lead time is the time from placing the order to delivery.",
+    "e": "Back-schedule from the need date: 96 − 6 (commissioning) − 10 (installation) − 60 (lead time) = week 20. Any slip after that comes out of the energization date unless a step is shortened. Here the lead time runs from placing the order to delivery. APICS defines lead time more broadly, from recognizing the need for an order to receiving the goods.",
     "w": [
       "That subtracts only the lead time, ignoring installation and commissioning.",
       "",
       "That subtracts lead time and commissioning but not installation.",
       "That subtracts lead time and installation but not commissioning."
     ],
-    "s": "https://www.cips.org/intelligence-hub/glossary-of-terms",
+    "s": "https://scm.ncsu.edu/scm-articles/article/lead-times-cycle-times",
     "from": [
       "datacenter-ops-prep:su-02"
     ]

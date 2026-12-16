@@ -887,7 +887,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Does it name the main risk of the chosen bid and how to manage it?"
     ],
     "model": "Subject: Transformer award: recommend Bid Y\n\nI recommend awarding the 24 transformers to Bid Y.\n\nY scored 4.0 on the weights we agreed before opening bids (cost 40%, lead time 30%, quality 20%, risk 10%), against 3.7 for X and 3.5 for Z. Y quotes 56 weeks, which meets our week 60 need with 4 weeks of float, and it builds in two plants, which lowers supply risk.\n\nX is the cheapest over 10 years but quotes 72 weeks, 12 weeks past our need date. Z is fastest at 48 weeks but is new to the US market and scored lowest on quality and risk.\n\nNext steps: negotiate liquidated damages tied to the 56 week date and a milestone schedule (drawings, factory test, ship), and keep Z as the fallback if Y slips at the drawing stage.\n\n[Your name]",
-    "src": "https://www.cips.org/intelligence-hub/supplier-relationship-management/performance",
+    "src": "https://www.acquisition.gov/far/15.304",
     "from": [
       "datacenter-ops-prep:w03"
     ]

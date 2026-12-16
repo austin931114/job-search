@@ -442,7 +442,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "62 x 8 = 496 kW, so 104 kW of the 600 kW power capacity is also stranded."
     ],
-    "s": "https://www.datacenterknowledge.com/business/a-forgotten-data-center-cost-lost-capacity",
+    "s": "https://download.se.com/files?p_Doc_Ref=SPD_NRAN-6C25XM_EN",
     "from": [
       "pm-prep:dc-14"
     ]

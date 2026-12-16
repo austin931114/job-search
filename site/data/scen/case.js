@@ -218,7 +218,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Did you adjust for the new reps before dividing?",
       "Did you explain where the 4x coverage comes from?"
     ],
-    "src": "https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce",
+    "src": "https://www.hubspot.com/startups/resources/know-your-numbers/what-is-pipeline-coverage",
     "from": [
       "analyst-prep:c04"
     ]

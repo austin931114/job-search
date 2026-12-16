@@ -307,7 +307,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A power supply fault would not reset the clock while the server is unplugged.",
       "The boot drive stores the OS, not the hardware clock."
     ],
-    "s": "https://www.dell.com/support/kbdoc/en-us/000227413/poweredge-coin-cell-cmos-battery-changes",
+    "s": "https://www.dell.com/community/en/conversations/poweredge-hardware-general/14g-intel-poweredge-coin-cell-battery-changes/675171dfe3abe2116e829c94",
     "from": [
       "technician-prep:dg-10"
     ]

@@ -226,7 +226,7 @@ window.SCEN = (window.SCEN || []).concat([
     "items": [
       {
         "t": "Restate the goal and ask clarifying questions",
-        "why": "Capital One says strong candidates ask clarifying questions. Agree on the objective before any math."
+        "why": "Capital One tells candidates not to be afraid to ask clarifying questions. Agree on the objective before any math."
       },
       {
         "t": "Lay out a structure: the drivers you will look at",
@@ -234,11 +234,11 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "t": "Work the numbers aloud, with units",
-        "why": "Capital One expects a good deal of math and wants to hear how you think."
+        "why": "Capital One says there will be a quantitative element and asks you to bring them along through your thought process."
       },
       {
         "t": "Give a recommendation with the reasons",
-        "why": "Capital One says the answer should be a recommendation on what the business owner should do and why."
+        "why": "Capital One says to lead with a recommendation on the best path, then support it with evidence."
       },
       {
         "t": "Name the risks and the next step",
@@ -246,7 +246,7 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "e": "Clarify, structure, compute, recommend, then qualify.",
-    "src": "https://www.capitalonecareers.com/7-tips-to-ace-your-case-interview-101",
+    "src": "https://www.capitalonecareers.com/strategy-interviewing",
     "from": [
       "analyst-prep:r01"
     ]

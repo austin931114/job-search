@@ -74,8 +74,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "recovery"
     ],
     "short": "The array copying or recalculating data onto a replacement drive.",
-    "more": "The array is still exposed during the rebuild. Large drives take hours. HPE says wait for 100% before rebooting.",
-    "ex": "Supermicro SYS-822GA-NGR3: red LED blinking 1 Hz means rebuild.",
+    "more": "The array is still exposed during the rebuild. Large drives take hours. Wait until it reaches 100% before rebooting.",
+    "ex": "Supermicro SYS-822GA-NGR3: red LED blinking 1 Hz means rebuild (drives with RSTe support).",
     "vs": "A hot spare starts a rebuild on its own without a technician.",
     "test": "Do not reboot or pull drives during a rebuild.",
     "see": [

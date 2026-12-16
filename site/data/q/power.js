@@ -59,7 +59,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "This is the single-phase figure for the full 30 A (208 × 30 ÷ 1,000). The circuit is three-phase, so it carries 1.732 times more.",
       "This is the single-phase figure at 80%. The 1.732 factor for three-phase power is missing."
     ],
-    "s": "https://www.vertiv.com/en-us/support/faqs/power-distribution/power-definitions-and-terms/",
+    "s": "https://www.se.com/ca/en/faqs/FA156194/",
     "from": [
       "datacenter-ops-prep:pw-03"
     ]
@@ -279,7 +279,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Batteries are sized for minutes. Hours of runtime come from the generator and its fuel.",
       "A UPS conditions and bridges power. It does not decide which servers to turn off."
     ],
-    "s": "https://www.se.com/us/en/download/document/SPD_SADE-5TPL8X_EN/",
+    "s": "https://download.se.com/files?p_Doc_Ref=SPD_DBOY-78KRZE_EN&p_File_Name=DBOY-78KRZE_R2_EN.pdf",
     "from": [
       "datacenter-ops-prep:pw-10"
     ]

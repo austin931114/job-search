@@ -83,14 +83,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Profit is revenue minus cost. With revenue flat, the whole fall came from cost, so split cost into its parts and find which one moved. Proposing a fix before you know the cause is the most common case mistake.",
+    "e": "Profit is revenue minus cost. With revenue flat, the whole fall came from cost, so split cost into its parts and find which one moved. Find the cause before you propose a fix.",
     "w": [
       "",
       "A price change is a solution. Revenue did not fall, so the cause sits in cost.",
       "Market size matters for growth questions. It does not explain a profit fall with flat revenue.",
       "Cutting staff is a solution to a cause you have not found yet."
     ],
-    "s": "https://www.capitalonecareers.com/7-tips-to-ace-your-case-interview-101",
+    "s": "https://ocs.yale.edu/channels/the-case-interview/",
     "from": [
       "analyst-prep:cs-03"
     ]
@@ -152,7 +152,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "20% is the starting rate, not the change."
     ],
-    "s": "https://www.capitalonecareers.com/en/cracking-the-business-analyst-interview-students-101-cdev",
+    "s": "https://data.europa.eu/apps/data-visualisation-guide/percentages-versus-percentage-points",
     "from": [
       "analyst-prep:cs-05"
     ]
@@ -183,7 +183,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "$750 has no basis in the numbers given.",
       ""
     ],
-    "s": "https://www.capitalonecareers.com/7-tips-to-ace-your-case-interview-101",
+    "s": "https://executiveeducation.wharton.upenn.edu/thought-leadership/wharton-online-insights/why-customer-lifetime-value-matters/",
     "from": [
       "analyst-prep:cs-06"
     ]
