@@ -2,6 +2,15 @@
 
 Draft only: nothing was submitted, no account was created, no password was typed, and no email or message was sent.
 
+## Submitted 2026-12-16 (with your approval in chat)
+
+You approved, and I submitted, four public Greenhouse forms, each with its tailored CV and cover letter. Each one showed a "Thank you for applying" confirmation page. The gender, race, veteran and disability questions were left blank. The tracker marks them Applied.
+
+- Honeycomb, Forward Deployed Engineer (job 5492289008)
+- Backblaze, Solutions Engineer, req 342 (job 5456407008); desired salary answered "$110,000 to $130,000 USD base, depending on the full package"
+- Yugabyte, Technical Support Engineer (job 4683728006); education entered as UC Berkeley, Master's Degree, Engineering, 2023 to 2024
+- SingleStore, Support Engineer (job 8230462); hours are noon to 9 PM Eastern
+
 ## 0. Afternoon update (added after "do everything you can first")
 
 **New best find: Salesforce, Forward Deployed Engineer (FDE) (Mid/Senior Level), JR349466. Score 4.2, Apply.**
