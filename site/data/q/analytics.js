@@ -513,17 +513,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Query data in S3 through external tables, without loading it into Redshift",
       "Load S3 files into Redshift tables in parallel",
       "Export query results to S3 as Parquet files",
-      "Update and delete rows in S3 files through external tables"
+      "Update and delete rows in plain CSV or Parquet files in S3 through external tables"
     ],
     "a": [
       0
     ],
-    "e": "Spectrum runs SQL on files that stay in S3, through external tables defined in a catalog such as the Glue Data Catalog, and can join them with tables stored in the cluster. That lets a warehouse query data lake files, such as older history, without loading them. External tables do not accept UPDATE or DELETE.",
+    "e": "Spectrum runs SQL on files that stay in S3, through external tables defined in a catalog such as the Glue Data Catalog, and can join them with tables stored in the cluster. That lets a warehouse query data lake files, such as older history, without loading them. Plain external tables over files such as CSV or Parquet do not accept UPDATE or DELETE. Only Apache Iceberg tables accept them. Iceberg is an open table format that keeps a record of which files make up the table.",
     "w": [
       "",
       "That is `COPY`, which loads the data into the cluster. Spectrum queries the files where they are.",
       "That is `UNLOAD`, which writes query results out to S3.",
-      "Redshift cannot run UPDATE or DELETE on external tables. The files in S3 must be rewritten instead."
+      "Redshift cannot run UPDATE or DELETE on plain external tables. The files in S3 must be rewritten instead. Only Apache Iceberg tables accept these writes."
     ],
     "s": "https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html",
     "from": [

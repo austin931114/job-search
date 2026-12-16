@@ -338,7 +338,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "DataNodes store the blocks. The NameNode only records where they are.",
       "",
-      "YARN keeps container logs on the nodes and can collect them into storage. The NameNode stores no logs.",
+      "YARN keeps container logs on the nodes and can collect them into storage. The NameNode stores no application logs.",
       "Hive table definitions live in the Hive metastore or the Glue Data Catalog, not in the NameNode."
     ],
     "s": "https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html",

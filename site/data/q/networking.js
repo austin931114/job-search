@@ -834,7 +834,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "A NAT gateway cannot have a security group at all, and no rule could make it accept connections that start outside.",
       "NAT gateways offer no port forwarding: connections through them must always start from inside the VPC.",
-      "A public NAT gateway belongs in a public subnet; wherever it sits, it never accepts connections that start outside."
+      "A zonal public NAT gateway sits in a public subnet, and a regional one needs no subnet at all; wherever it sits, it never accepts connections that start outside."
     ],
     "s": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
     "from": [

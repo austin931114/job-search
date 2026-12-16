@@ -396,7 +396,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "`iostat -x` reports each block device separately: reads and writes per second, how long requests wait (`await`) and the queue length. Compare the busy volume with its provisioned IOPS and throughput in CloudWatch; a volume held at its limit needs a higher limit or a faster volume type.",
     "w": [
       "",
-      "`vmstat` shows I/O wait for the whole system, with no breakdown by device, so it cannot name the volume.",
+      "`vmstat 1` shows I/O wait for the whole system, with no breakdown by device, so it cannot name the volume.",
       "`df` shows how full each file system is, not how busy the device under it is.",
       "`free` reports memory; it has no figures for disks."
     ],
