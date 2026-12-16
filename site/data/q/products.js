@@ -365,7 +365,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Affirm applies a partial refund to the end of the loan, deducting it from the final month or months, so the near-term payment amount may not change. The `partially_refunded` state confirms the refund went through and the loan still has a positive balance.",
     "w": [
       "The `partially_refunded` state shows the refund succeeded.",
-      "Downloading a report does not change the customer's loan; the refund is withheld from the merchant's next settlement on its own.",
+      "Downloading a report does not change the customer's loan.",
       "Void only applies to uncaptured amounts, and this money was already captured.",
       ""
     ],

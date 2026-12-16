@@ -362,7 +362,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "kaia"
     ],
     "short": "Outreach's conversation intelligence feature that joins meetings, records them, and gives a live transcript, notes, and action items.",
-    "more": "The Kaia assistant joins Zoom or Microsoft Teams meetings as a participant about a minute before start; one platform per org. It captures spoken audio only, not meeting chat, and for phone calls works only with Outreach Voice.",
+    "more": "The Kaia assistant joins Zoom or Microsoft Teams meetings as a participant about a minute before start. It captures spoken audio only, not meeting chat, and for phone calls works only with Outreach Voice.",
     "ex": "After a discovery call, the rep opens the Kaia recording, searches the transcript for \"pricing\", and sends the action items in the follow-up email.",
     "test": "Be ready to explain recording consent settings and that a waiting room means someone must admit the Kaia assistant.",
     "see": [
