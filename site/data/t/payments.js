@@ -1,0 +1,108 @@
+// Term cards, primary topic Payment networks. A merged card keeps the other wording under also.
+// Fields: id, term, full, topic, topics, roles, match (aliases), short, more, ex, vs, test, see, zh/py/zhTw/zhSrc (Mandarin), from.
+window.GLOSSARY = (window.GLOSSARY || []).concat([
+  {
+    "id": "interchange",
+    "term": "interchange",
+    "topic": "payments",
+    "match": [
+      "interchange",
+      "interchange fee",
+      "interchange fees"
+    ],
+    "short": "A fee paid by the merchant's bank to the card issuer on each card purchase, set by the network.",
+    "ex": "A 2% rate on a $100 purchase pays the issuer about $2.",
+    "vs": "Network fees go to the network, not the issuer.",
+    "test": "Regulation II caps debit interchange for issuers with $10 billion or more in assets; a court vacated the 21-cent cap in 2026, pending its mandate.",
+    "see": [
+      "four-party",
+      "reg-ii"
+    ],
+    "topics": [
+      "payments"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:interchange"
+    ]
+  },
+  {
+    "id": "four-party",
+    "term": "four-party network",
+    "topic": "payments",
+    "match": [
+      "four-party",
+      "three-party"
+    ],
+    "short": "A network where the issuer, acquirer, merchant, and cardholder are separate parties and the network sits between banks.",
+    "ex": "Visa and Mastercard run four-party networks.",
+    "vs": "In a three-party network, such as Discover's main card business, the network also issues cards and acquires merchants.",
+    "test": "Capital One's 2025 10-K describes Discover Network's issuer rate as the three-party counterpart of interchange.",
+    "see": [
+      "interchange"
+    ],
+    "topics": [
+      "payments"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:four-party"
+    ]
+  },
+  {
+    "id": "reg-ii",
+    "term": "Regulation II",
+    "topic": "payments",
+    "match": [
+      "Regulation II",
+      "Reg II",
+      "Durbin"
+    ],
+    "short": "The Federal Reserve rule on debit card interchange fees and routing.",
+    "ex": "The rule text caps large-issuer debit interchange at 21 cents plus 5 basis points, plus 1 cent for fraud prevention.",
+    "vs": "It covers debit only, not credit.",
+    "test": "Say 'the rule text sets' rather than 'the current cap is': the cap was vacated in court in 2026, pending the mandate.",
+    "see": [
+      "interchange"
+    ],
+    "topics": [
+      "payments"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:reg-ii"
+    ]
+  },
+  {
+    "id": "authorization",
+    "term": "authorization",
+    "topic": "payments",
+    "match": [
+      "authorization rate",
+      "approval rate"
+    ],
+    "local": true,
+    "short": "The issuer's approval or decline of a card transaction in real time.",
+    "ex": "An authorization rate of 96% means 4 of every 100 attempts were declined.",
+    "vs": "Settlement moves the money later.",
+    "test": "Split declines by reason before calling a drop fraud.",
+    "see": [
+      "interchange"
+    ],
+    "topics": [
+      "payments"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:authorization"
+    ]
+  }
+]);

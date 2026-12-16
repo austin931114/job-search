@@ -1,0 +1,237 @@
+// Term cards, primary topic Mortgage credit risk. A merged card keeps the other wording under also.
+// Fields: id, term, full, topic, topics, roles, match (aliases), short, more, ex, vs, test, see, zh/py/zhTw/zhSrc (Mandarin), from.
+window.GLOSSARY = (window.GLOSSARY || []).concat([
+  {
+    "id": "ltv",
+    "term": "LTV",
+    "full": "Loan-to-value ratio",
+    "topic": "credit",
+    "match": [
+      "LTV",
+      "loan-to-value"
+    ],
+    "short": "The loan amount divided by the property's value.",
+    "ex": "$240,000 on a $300,000 home is 80% LTV.",
+    "vs": "CLTV adds all loans on the property, such as a second lien.",
+    "test": "Higher LTV means less equity and higher loss severity.",
+    "see": [
+      "dti",
+      "fico"
+    ],
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:ltv"
+    ]
+  },
+  {
+    "id": "dti",
+    "term": "DTI",
+    "full": "Debt-to-income ratio",
+    "topic": "credit",
+    "match": [
+      "DTI",
+      "debt-to-income"
+    ],
+    "short": "Monthly debt payments divided by gross monthly income.",
+    "ex": "$2,700 of payments on $6,000 income is a 45% DTI.",
+    "vs": "DTI measures ability to pay; LTV measures collateral cover.",
+    "test": "Freddie Mac's loan-level data reports DTI and treats values above 65% as not available.",
+    "see": [
+      "ltv"
+    ],
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:dti"
+    ]
+  },
+  {
+    "id": "fico",
+    "term": "credit score",
+    "topic": "credit",
+    "match": [
+      "credit score",
+      "FICO"
+    ],
+    "short": "A number, often 300 to 850, summarizing how likely a borrower is to repay.",
+    "ex": "Delinquency rates usually fall as scores rise.",
+    "vs": "A score summarizes history; DTI and LTV describe this loan.",
+    "test": "Compare risk by score band, not by average score.",
+    "see": [
+      "ltv",
+      "dti"
+    ],
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:fico"
+    ]
+  },
+  {
+    "id": "vintage",
+    "term": "vintage",
+    "topic": "credit",
+    "match": [
+      "vintage",
+      "vintages"
+    ],
+    "local": true,
+    "short": "The group of loans made in the same period, tracked together over time.",
+    "ex": "Compare the 2024 and 2025 vintages at 12 months since origination.",
+    "vs": "Calendar-month delinquency mixes loans of many ages.",
+    "test": "Always compare vintages at the same age.",
+    "see": [
+      "roll-rate"
+    ],
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:vintage"
+    ]
+  },
+  {
+    "id": "roll-rate",
+    "term": "roll rate",
+    "topic": "credit",
+    "match": [
+      "roll rate",
+      "roll rates"
+    ],
+    "short": "The share of loans in one delinquency state that move to a worse state the next month.",
+    "ex": "2 of 4 current loans became 30 days late: a 50% roll rate.",
+    "vs": "A cure rate is the share that moves back to current.",
+    "test": "Say how you treat loans that pay off or leave the data.",
+    "see": [
+      "vintage"
+    ],
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:roll-rate"
+    ]
+  },
+  {
+    "id": "pd-lgd-ead",
+    "term": "PD, LGD, EAD",
+    "full": "Probability of default, loss given default, exposure at default",
+    "topic": "credit",
+    "match": [
+      "PD",
+      "LGD",
+      "EAD",
+      "expected loss"
+    ],
+    "local": true,
+    "short": "Expected loss = PD x LGD x EAD.",
+    "ex": "1.5% x 25% x $300 million = $1.125 million.",
+    "vs": "LGD is a share of the exposure lost; severity is often used for the same idea in mortgages.",
+    "test": "State each input with its unit.",
+    "see": [
+      "cecl"
+    ],
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:pd-lgd-ead"
+    ]
+  },
+  {
+    "id": "cecl",
+    "term": "CECL",
+    "full": "Current expected credit loss",
+    "topic": "credit",
+    "match": [
+      "CECL"
+    ],
+    "short": "The US accounting standard (ASU 2016-13) that reserves for all expected credit losses over a loan's contractual term.",
+    "ex": "A lender books a reserve on the day a loan is made.",
+    "vs": "The older incurred loss method waited for a loss to be probable.",
+    "test": "CECL uses past events, current conditions, and reasonable and supportable forecasts.",
+    "see": [
+      "pd-lgd-ead"
+    ],
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:cecl"
+    ]
+  },
+  {
+    "id": "crt",
+    "term": "credit risk transfer",
+    "topic": "credit",
+    "match": [
+      "credit risk transfer",
+      "CRT",
+      "STACR"
+    ],
+    "short": "Freddie Mac programs, such as STACR and ACIS, that pass part of mortgage credit risk to private investors.",
+    "ex": "STACR notes lose principal when reference pool losses exceed set levels.",
+    "vs": "Mortgage insurance covers single loans; CRT covers a pool.",
+    "test": "Freddie Mac started CRT in 2013.",
+    "see": [
+      "pd-lgd-ead"
+    ],
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:crt"
+    ]
+  },
+  {
+    "id": "model-risk",
+    "term": "model risk management",
+    "topic": "credit",
+    "match": [
+      "model risk",
+      "model validation"
+    ],
+    "short": "Controls over how models are built, validated, used, and monitored.",
+    "ex": "An independent team tests a loss model before it is used for reserves.",
+    "vs": "Model validation is one part; governance and monitoring are others.",
+    "test": "FHFA's Advisory Bulletin 2013-07 sets model risk expectations for Freddie Mac.",
+    "see": [],
+    "topics": [
+      "credit"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-prep:model-risk"
+    ]
+  }
+]);

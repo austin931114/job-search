@@ -3,111 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Behavioral drill - Data center technician interview practice</title>
-<link rel="stylesheet" href="style.css">
+<title>Moved</title>
+<meta name="robots" content="noindex">
 </head>
 <body>
-<main>
-  <h1>Behavioral drill</h1>
-  <p class="lead">Short practice for the "tell me about a time" part of a technician interview. Each prompt says what an interviewer for a hands-on, shift-based role is likely listening for, gives you a box to draft your answer, and shows an outline of a strong answer. These are original prompts, not any employer's questions.</p>
-
-  <div id="start">
-    <div class="card">
-      <h2 style="margin-top:0">How to use it</h2>
-      <ul>
-        <li><b>Answer from your own work.</b> You have no hardware job, so use data engineering work: an outage you handled, a runbook you followed, a mistake you owned, a handover between teams. Interviewers for entry-level technician roles ask about behavior because they do not expect hardware experience.</li>
-        <li><b>Use the STAR order:</b> Situation, Task, Action, Result. Spend most of the time on what you did.</li>
-        <li><b>Say it out loud</b> in 60 to 90 seconds. Write only a few notes in the box. Then open the outline and compare.</li>
-        <li><b>The themes</b> come from what operators and contractors write in their technician postings and careers pages: safety, following procedure, attention to detail, reliability on shifts, documentation, teamwork, and learning fast. The research note lists the sources.</li>
-      </ul>
-      <div class="bh-star"><div><b>S</b>The setting, in one or two sentences</div><div><b>T</b>Your job in it</div><div><b>A</b>What you did, step by step. Say "I"</div><div><b>R</b>The outcome, with a number if you have one, and what you learned</div></div>
-      <div class="row" style="margin-top:12px">
-        <button class="primary" id="go">Start, in a random order</button>
-        <button id="goNew">Only prompts I have not done</button>
-        <button id="reset">Clear my drafts</button>
-      </div>
-    </div>
-    <div class="card" id="list"></div>
-  </div>
-
-  <div id="run" class="hidden">
-    <div class="spread"><div><span class="tag" id="theme"></span><span class="muted small" id="pos"></span></div><button id="quit">Stop</button></div>
-    <div class="bar" style="margin:10px 0"><span id="prog" style="width:0"></span></div>
-    <div class="card">
-      <div class="q-text" id="prompt"></div>
-      <p class="label small"><b>What the interviewer is listening for</b></p>
-      <ul class="bh-listen" id="listen"></ul>
-      <textarea class="bh-draft" id="draft" placeholder="Notes for your answer: S, T, A, R. Your draft is saved in this browser."></textarea>
-      <div class="muted small" id="wc"></div>
-      <details id="modelBox"><summary>Show an outline of a strong answer</summary><div id="model"></div></details>
-      <div class="row" style="margin-top:12px">
-        <button id="copy">Copy for Claude feedback</button>
-        <button class="primary" id="next">Next</button>
-      </div>
-      <p class="muted small">"Copy for Claude feedback" copies the prompt, what the interviewer listens for, and your notes. Paste it into a Claude session to get feedback on your answer.</p>
-    </div>
-  </div>
-
-  <footer class="note">Unofficial practice written for one candidate. Not affiliated with any employer. Answer real interviews as yourself.</footer>
-</main>
-
-<script src="common.js"></script>
-<script src="data/behavioral.js"></script>
+<p>This page moved into the one practice site: <a id="go" href="../site/behavioral.html?role=dc-tech">open it there</a>.</p>
+<script src="../site/data/migrate.js"></script>
 <script>
+// Old address of the technician-prep pages. Opens the same page of the shared site with the role set, and maps old
+// guide anchors and term ids to the shared ids. Progress saved by the old pages is copied in by the site itself.
 (function () {
-  var P = window.Prep; P.nav('behavioral.html');
-  var ITEMS = window.BEHAVIORAL || [], $ = function (id) { return document.getElementById(id); };
-  var queue = [], idx = 0;
-  function drafts() { return (P.load().bh || {}); }
-
-  function renderList() {
-    var d = drafts();
-    $('list').innerHTML = '<h2 style="margin-top:0">' + ITEMS.length + ' prompts</h2><table><tr><th>Theme</th><th>Prompt</th><th>Draft</th></tr>' + ITEMS.map(function (it) {
-      return '<tr><td>' + P.esc(it.theme) + '</td><td>' + P.esc(it.q) + '</td><td>' + (d[it.id] && d[it.id].trim() ? 'Saved' : '') + '</td></tr>';
-    }).join('') + '</table>';
-  }
-  function begin(onlyNew) {
-    var d = drafts();
-    queue = P.shuffle(ITEMS.filter(function (it) { return !onlyNew || !(d[it.id] && d[it.id].trim()); }));
-    if (!queue.length) { alert('You have a draft for every prompt.'); return; }
-    idx = 0;
-    $('start').classList.add('hidden'); $('run').classList.remove('hidden');
-    show();
-  }
-  function show() {
-    var it = queue[idx];
-    $('theme').textContent = it.theme;
-    $('pos').textContent = 'Prompt ' + (idx + 1) + ' of ' + queue.length;
-    $('prog').style.width = (idx / queue.length * 100) + '%';
-    $('prompt').textContent = it.q;
-    $('listen').innerHTML = it.listen.map(function (l) { return '<li>' + P.fmt(l) + '</li>'; }).join('');
-    $('model').innerHTML = '<ol>' + it.model.map(function (m) { return '<li>' + P.fmt(m) + '</li>'; }).join('') + '</ol>' +
-      (it.avoid ? '<p><b>Avoid:</b> ' + P.fmt(it.avoid) + '</p>' : '') +
-      (it.src ? '<p class="small">Why this theme: <a href="' + P.esc(it.src) + '" target="_blank" rel="noopener">' + P.esc(P.sourceLabel(it.src)) + ' ↗</a></p>' : '');
-    $('modelBox').open = false;
-    $('draft').value = drafts()[it.id] || '';
-    count();
-    $('next').textContent = idx + 1 < queue.length ? 'Next' : 'Finish';
-    window.scrollTo(0, 0);
-  }
-  function count() { var t = $('draft').value.trim(); $('wc').textContent = (t ? t.split(/\s+/).length : 0) + ' words'; }
-  $('draft').addEventListener('input', function () {
-    var id = queue[idx].id, v = $('draft').value;
-    P.update(function (s) { s.bh = s.bh || {}; s.bh[id] = v; });
-    count();
-  });
-  $('next').addEventListener('click', function () { idx++; if (idx < queue.length) show(); else stop(); });
-  $('quit').addEventListener('click', stop);
-  function stop() { $('run').classList.add('hidden'); $('start').classList.remove('hidden'); renderList(); }
-  $('go').addEventListener('click', function () { begin(false); });
-  $('goNew').addEventListener('click', function () { begin(true); });
-  $('reset').addEventListener('click', function () { if (confirm('Delete your behavioral drafts stored in this browser?')) { P.update(function (s) { delete s.bh; }); renderList(); } });
-  $('copy').addEventListener('click', function () {
-    var it = queue[idx];
-    P.copyText('Please give me direct feedback on my practice answer for a data center technician interview. Score each point the interviewer listens for from 1 to 5 and suggest one stronger sentence.\n\nPROMPT\n' + it.q + '\n\nLISTENING FOR\n' + it.listen.map(function (l) { return '- ' + l; }).join('\n') + '\n\nMY NOTES\n' + $('draft').value, this);
-  });
-  if (!ITEMS.length) $('list').innerHTML = '<div class="feedback bad">The prompt file did not load. Keep the <code>data</code> folder next to this page.</div>';
-  else renderList();
+  var role = 'dc-tech', page = 'behavioral.html', hash = location.hash;
+  var M = ((window.MIGRATE || {}).tracks || []).filter(function (x) { return x.role === role; })[0] || { prefix: '', terms: {} };
+  var q = new URLSearchParams(location.search);
+  if (q.get('topics') === 'all') q.delete('topics');
+  q.set('role', role);
+  if (page === 'guide.html' && hash.length > 1) hash = '#' + M.prefix + '-' + hash.slice(1);
+  if (page === 'terms.html' && hash.indexOf('#g-') === 0) hash = '#g-' + (M.terms[hash.slice(3)] || hash.slice(3));
+  var url = '../site/' + page + '?' + q.toString().replace(/%2C/g, ',') + hash;
+  document.getElementById('go').setAttribute('href', url);
+  location.replace(url);
 })();
 </script>
 </body>

@@ -1,0 +1,316 @@
+// Quiz questions, primary topic Statistics and experiments. Original practice questions written from the source in s.
+// Fields: id, t (primary topic), topics, roles, q, x (exhibit), o (options), a (right option indexes), e (explanation),
+// w (why each option is wrong, empty for right ones), s (source), from (old track:id of every source question).
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+  {
+    "id": "st-01",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A test of a new checkout page gives p = 0.03. Which statement is correct?",
+    "o": [
+      "There is a 3% chance the new page is no better",
+      "If the new page truly made no difference, results at least this extreme would occur about 3% of the time",
+      "The new page raises conversion by 3%",
+      "There is a 97% chance the new page is better"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A p-value is computed assuming the null hypothesis is true. It is the probability of a result at least as extreme as the one observed under that assumption. It is not the probability that the null hypothesis is true, and it says nothing about the size of the effect.",
+    "w": [
+      "That reads the p-value as the probability of the null hypothesis, which it is not.",
+      "",
+      "The p-value is not an effect size.",
+      "This again reads the p-value as a probability about the hypothesis. It is a probability about the data, computed as if the null hypothesis were true."
+    ],
+    "s": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm",
+    "from": [
+      "analyst-prep:st-01"
+    ]
+  },
+  {
+    "id": "st-02",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "The 95% confidence interval for the difference in conversion rate (new minus old) is -0.4 to +2.1 percentage points. At the 5% level, is the difference significant?",
+    "o": [
+      "Yes, because most of the interval is above zero",
+      "Yes, because the upper end is above 2",
+      "No, because the interval includes zero",
+      "It cannot be told from an interval"
+    ],
+    "a": [
+      2
+    ],
+    "e": "A two-sided test at level 0.05 and a 95% confidence interval agree: the null value is rejected only if it falls outside the interval. Zero, meaning no difference, is inside, so the test does not reject it. The NIST handbook states this correspondence between tests and intervals.",
+    "w": [
+      "Where most of the interval lies does not decide significance. Whether zero is inside does.",
+      "The upper end alone says nothing about whether zero is excluded.",
+      "",
+      "An interval answers the question directly, as the handbook shows."
+    ],
+    "s": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc15.htm",
+    "from": [
+      "analyst-prep:st-02"
+    ]
+  },
+  {
+    "id": "st-03",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "An analyst declares that a new fraud rule lowers losses, but in fact it has no effect. What kind of error is this?",
+    "o": [
+      "A rounding error",
+      "Type II error, a false negative",
+      "Sampling bias",
+      "Type I error, a false positive"
+    ],
+    "a": [
+      3
+    ],
+    "e": "A Type I error rejects a true null hypothesis: you claim an effect that is not there. Its probability is the significance level, alpha. A Type II error fails to reject a false null hypothesis: you miss a real effect. Its probability is beta, and power is 1 - beta.",
+    "w": [
+      "This is a decision error, not arithmetic.",
+      "A Type II error misses a real effect. Here there was no effect to miss.",
+      "Sampling bias is a flaw in how the data were collected, not a decision error.",
+      ""
+    ],
+    "s": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm",
+    "from": [
+      "analyst-prep:st-03"
+    ]
+  },
+  {
+    "id": "st-04",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A survey estimate has a margin of error of plus or minus 4 points. Roughly how many times the sample would you need to cut it to plus or minus 2 points?",
+    "o": [
+      "4 times",
+      "2 times",
+      "8 times",
+      "16 times"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The standard error of a mean or proportion falls with the square root of the sample size. Halving the margin of error needs the square root of n to double, so n must grow 4 times.",
+    "w": [
+      "",
+      "Doubling n shrinks the margin only by a factor of about 1.41.",
+      "8 times n shrinks the margin by about 2.8.",
+      "16 times n would cut it to about 1 point."
+    ],
+    "s": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
+    "from": [
+      "analyst-prep:st-04"
+    ]
+  },
+  {
+    "id": "st-05",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Treatment B has the higher approval rate overall, but A has the higher rate in each segment. What explains this?",
+    "x": "Segment | A approved / applied | B approved / applied\nPrime | 81 / 87 (93%) | 234 / 270 (87%)\nSubprime | 192 / 263 (73%) | 55 / 80 (69%)\nTotal | 273 / 350 (78%) | 289 / 350 (83%)",
+    "o": [
+      "A data entry error",
+      "Simpson's paradox: B received far more prime applicants, who are approved more often in both groups",
+      "B is better, because totals beat segments",
+      "The sample is too small to say anything"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A wins in each segment, but B's applicants are mostly prime (270 of 350) while A's are mostly subprime (263 of 350). The mix of segments, not the treatment, drives B's higher total. Compare within segments, or adjust for the mix, before you conclude.",
+    "w": [
+      "The numbers add up. The reversal comes from the mix, not from an error.",
+      "",
+      "Totals that mix different segments can reverse the within-segment result. That is the point of the paradox.",
+      "Each segment has 80 or more applicants, and the reversal is about the mix, not the size."
+    ],
+    "s": "https://plato.stanford.edu/entries/paradox-simpson/",
+    "from": [
+      "analyst-prep:st-05"
+    ]
+  },
+  {
+    "id": "st-06",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Across 50 branches, those with more staff training hours have higher customer satisfaction. A manager wants to require more training everywhere. What is the strongest objection?",
+    "o": [
+      "The correlation may be too small",
+      "Satisfaction cannot be measured",
+      "Correlation does not show cause: busier, better-funded branches may both train more and satisfy customers more",
+      "Fifty branches is too many to compare"
+    ],
+    "a": [
+      2
+    ],
+    "e": "An association between two variables can come from a third variable that drives both, or from cause running the other way. A controlled test, such as giving extra training to randomly chosen branches, can show whether training causes the gain.",
+    "w": [
+      "Size is not the issue. Even a strong correlation does not prove cause.",
+      "Satisfaction surveys measure it every day.",
+      "",
+      "More units make a comparison more reliable, not less."
+    ],
+    "s": "https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm",
+    "from": [
+      "analyst-prep:st-06"
+    ]
+  },
+  {
+    "id": "st-07",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Household income in a county is strongly right-skewed. Which summary best describes a typical household?",
+    "o": [
+      "The mean, because it uses every value",
+      "The maximum",
+      "The mode of the raw values",
+      "The median, because a few very high incomes pull the mean up"
+    ],
+    "a": [
+      3
+    ],
+    "e": "In a right-skewed distribution the long upper tail pulls the mean above the median. The median, the middle value, is not moved by a few extreme values, which is why agencies report median household income.",
+    "w": [
+      "Using every value is the problem here: the few largest values move the mean the most.",
+      "The maximum describes the top, not the typical.",
+      "With continuous income values the mode is unstable and rarely reported.",
+      ""
+    ],
+    "s": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm",
+    "from": [
+      "analyst-prep:st-07"
+    ]
+  },
+  {
+    "id": "st-08",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "An A/B test on 2 million users finds a statistically significant lift in click rate from 4.00% to 4.02%. What should you report?",
+    "o": [
+      "The difference is real but tiny; judge whether 0.02 points is worth the cost of the change",
+      "The new design is a clear success",
+      "The test failed",
+      "The p-value proves the effect is large"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With a very large sample, even a tiny difference becomes statistically significant. Significance says the effect is unlikely to be zero; whether it matters is a business question about its size. Report the effect and its confidence interval, not only the p-value.",
+    "w": [
+      "",
+      "Significance is not size.",
+      "The test worked: it detected a small effect.",
+      "A small p-value can come from a small effect measured on a large sample."
+    ],
+    "s": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm",
+    "from": [
+      "analyst-prep:st-08"
+    ]
+  },
+  {
+    "id": "st-09",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A regression of monthly card spend (in dollars) on income (in thousands of dollars) gives a slope of 12. How do you read it?",
+    "o": [
+      "Each $1 of income adds $12 of spend",
+      "On average, each additional $1,000 of income is associated with $12 more monthly spend",
+      "Income causes spend to rise 12%",
+      "12% of spend is explained by income"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The slope is the change in the fitted outcome for a one-unit change in the predictor, in the units of each. Income is in thousands, so one unit is $1,000. From observational data the slope describes an association, not a proven cause.",
+    "w": [
+      "This ignores that income is measured in thousands.",
+      "",
+      "A slope in dollars is not a percent, and a regression on observed data does not prove cause.",
+      "That describes R-squared, not the slope."
+    ],
+    "s": "https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm",
+    "from": [
+      "analyst-prep:st-09"
+    ]
+  },
+  {
+    "id": "st-10",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "An A/B test was planned for 14 days. The analyst checks every day and stops on day 4, the first day p drops below 0.05. What is the problem?",
+    "o": [
+      "None; significance was reached",
+      "The p-value should be above 0.05",
+      "Four days is too long",
+      "Checking repeatedly and stopping at the first significant result raises the false positive rate above 5%"
+    ],
+    "a": [
+      3
+    ],
+    "e": "Each look is another chance for noise to cross the line. Stopping at the first crossing makes a false positive more likely than the stated alpha. Fix the sample size or duration in advance, or use a method built for repeated looks.",
+    "w": [
+      "The stated 5% error rate holds only for one planned look.",
+      "A p-value below the threshold is what triggered the early stop; the threshold itself is fine.",
+      "The issue is stopping early, not running long.",
+      ""
+    ],
+    "s": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm",
+    "from": [
+      "analyst-prep:st-10"
+    ]
+  }
+]);

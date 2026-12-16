@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<style>
+  .gl h3 .from-role { margin-left: 0.35rem; font-family: inherit; }
+  .gl-roles { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; margin-left: 0.35rem; vertical-align: middle; }
+  .also-wording .also-item { margin: 0.5rem 0 0; padding: 0.5rem 0.7rem; border-left: 2px solid var(--hair-strong); }
+  .also-wording .also-item p { margin: 0.25rem 0 0; }
+  .also-wording .also-item .also-term { font-weight: 600; }
+  .gl-only { margin: 0.5rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Terms</h1>
+  <p class="lead" id="lead">Every term the study guide and the quiz use, explained for someone who learned it once and forgot. Each one says what it is, gives an example, names what it is often confused with, and says what to remember.</p>
+
+  <div id="scope"></div>
+
+  <div class="card gl-tools">
+    <label class="gl-search"><span class="sr-only">Find a term</span>
+      <input type="search" id="find" placeholder="Find a term" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="check gl-brief"><input type="checkbox" id="brief"> <span id="briefText"><b>Quick review.</b> Show only what each term is and what to remember.</span></label>
+    <label class="check gl-brief" id="zhRow" hidden><input type="checkbox" id="zhHide"> <span><b>Mandarin recall.</b> Hide each Chinese term until you tap it, so you can say it first.</span></label>
+    <p class="muted small" id="count" aria-live="polite"></p>
+  </div>
+
+  <nav class="toc-top gl-jump" aria-label="Topics" id="jump"></nav>
+  <div id="list"></div>
+
+  <footer class="note" id="foot">Unofficial study notes. Original practice, not an employer's questions. Not affiliated with any employer or vendor named here. Nothing on this page leaves your computer.</footer>
+</main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script>
+// The terms page. Ported from aws-support-prep/glossary.html, with technician-prep's Mandarin line and recall
+// toggle and pm-prep/terms.html's hash handling. Terms are grouped by topic in the role's study order.
+Prep.ready(function (R) {
+  var P = window.Prep;
+  P.nav('terms.html');
+  var ALL = window.GLOSSARY_ALL || window.GLOSSARY || [];
+  var BYALL = {};
+  ALL.forEach(function (g) { BYALL[g.id] = g; });
+  var word = P.testWord();
+  var ROLE_BY_DIR = {};
+  P.ROLES.forEach(function (r) { if (r.old && r.old.dir) ROLE_BY_DIR[r.old.dir] = r.id; });
+
+  document.getElementById('lead').textContent = 'Every term the study guide and the quiz use' + (R ? ' for the ' + R.name.toLowerCase() + ' role' : ', for every role') +
+    ', explained for someone who learned it once and forgot. Each one says what it is, gives an example, names what it is often confused with, and says what to remember for the ' + word + '.';
+  document.getElementById('briefText').innerHTML = '<b>Quick review.</b> Show only what each term is and what to remember for the ' + word + '.';
+
+  var find = document.getElementById('find'), count = document.getElementById('count');
+  var list = document.getElementById('list'), jumpBox = document.getElementById('jump');
+  var only = P.params.get('topic');
+  var shown = [], SHOWN = {};
+
+  // The tier label of a topic for a role: an employer name where the old analyst page showed one.
+  function tierLabel(t, r) {
+    if (!r || t.tier === 'skip') return '';
+    var T = r.tiers || P.tiers();
+    var label = (t.tier !== 'more' && t.who) ? t.who : T[t.tier];
+    return label ? '<span class="tier tier-' + t.tier + '">' + P.esc(label) + '</span>' : '';
+  }
+  // The topic a card is listed under: the first of its topics that this role studies, else its own topic.
+  function groupOf(g) {
+    var ts = g.topics && g.topics.length ? g.topics : [g.topic];
+    if (R) {
+      var mine = P.roleTopics(), best = null, rank = 1e9;
+      ts.forEach(function (t) { var i = mine.indexOf(t); if (i >= 0 && i < rank) { rank = i; best = t; } });
+      if (best) return best;
+    }
+    return g.topic || ts[0];
+  }
+  function roleOfFrom(from) {
+    var dir = String(from || '').split(':')[0];
+    return ROLE_BY_DIR[dir] || dir;
+  }
+  function shortName(r) { var p = P.roleById(r); return p ? p.short || p.name : r; }
+  function rolesTag(g) {
+    return '<span class="gl-roles">' + (g.roles || []).map(function (r) { return '<span class="from-role" title="' + P.esc(P.roleName(r)) + '">' + P.esc(shortName(r)) + '</span>'; }).join('') + '</span>';
+  }
+
+  function line(label, text, cls) {
+    return text ? '<p class="' + (cls || 'gl-detail') + '"><span class="gp-k">' + label + '</span> ' + P.fmt(text) + '</p>' : '';
+  }
+  // The Mandarin term: Simplified Chinese as used in mainland China, pinyin, a Taiwan variant when it differs,
+  // and where the pairing was read. zhSrc is a URL; without one the pairing is common usage, not sourced.
+  function zhLine(g) {
+    if (!g.zh) return '';
+    return '<p class="gl-zh"><span class="gp-k">Mandarin</span> <button type="button" class="zh-term" lang="zh-Hans">' + P.esc(g.zh) + '</button>' +
+      (g.py ? ' <span class="zh-py">' + P.esc(g.py) + '</span>' : '') +
+      (g.zhTw ? ' <span class="zh-tw">Taiwan: <span lang="zh-Hant">' + P.esc(g.zhTw) + '</span></span>' : '') +
+      (g.zhSrc ? ' <a class="zh-src" href="' + P.esc(g.zhSrc) + '" target="_blank" rel="noopener">source</a>' : ' <span class="zh-src">common usage, not sourced</span>') + '</p>';
+  }
+  // A card in view links to its anchor; a card outside the current list opens the list for all roles.
+  function seeHref(id) {
+    return SHOWN[id] ? '#g-' + id : P.href('terms.html#g-' + id, 'scope=all');
+  }
+  function alsoBlock(g) {
+    var a = g.also || [];
+    if (!a.length) return '';
+    return '<details class="also-wording gl-detail"><summary>Other wording (' + a.length + ')</summary>' + a.map(function (x) {
+      return '<div class="also-item"><p><span class="also-term">' + P.esc(x.term || g.term) + '</span> <span class="from-role">' + P.esc(shortName(roleOfFrom(x.from))) + '</span></p>' +
+        (x.short ? '<p>' + P.fmt(x.short) + '</p>' : '') + (x.more ? '<p>' + P.fmt(x.more) + '</p>' : '') +
+        line('Example', x.ex) + line('Not the same as', x.vs) + line('For the ' + word, x.test, 'gl-detail') + '</div>';
+    }).join('') + '</details>';
+  }
+  function entry(g, sc) {
+    var rel = (g.see || []).filter(function (r) { return BYALL[r]; });
+    return '<article class="gl" id="g-' + P.esc(g.id) + '">' +
+      '<h3>' + P.esc(g.term) + (sc !== 'role' ? rolesTag(g) : '') + (g.full ? ' <span class="gl-full">' + P.esc(g.full) + '</span>' : '') + '</h3>' + zhLine(g) +
+      '<p class="gp-short">' + P.fmt(g.short) + '</p>' +
+      (g.more ? '<p class="gl-detail">' + P.fmt(g.more) + '</p>' : '') +
+      line('Example', g.ex) + line('Not the same as', g.vs) + line('For the ' + word, g.test, 'gp-test') +
+      (rel.length ? '<p class="gl-detail gl-rel"><span class="gp-k">Related</span> ' + rel.map(function (r) {
+        return '<a class="term-chip" href="' + P.esc(seeHref(r)) + '">' + P.esc(BYALL[r].term) + '</a>';
+      }).join('') + '</p>' : '') + alsoBlock(g) +
+      '</article>';
+  }
+
+  function render() {
+    var sc = P.scope();
+    shown = P.forRole(ALL, sc);
+    SHOWN = {};
+    shown.forEach(function (g) { SHOWN[g.id] = true; });
+    var groups = {};
+    shown.forEach(function (g) { var t = groupOf(g); (groups[t] = groups[t] || []).push(g); });
+    // The role's topics in study order, then the other topics that have terms (related topics first).
+    var order = P.roleTopics().filter(function (t) { return groups[t]; });
+    Object.keys(groups).filter(function (t) { return order.indexOf(t) < 0; })
+      .sort(function (a, b) { return P.topicRank(a) - P.topicRank(b); }).forEach(function (t) { order.push(t); });
+    var html = '', jump = '';
+    order.forEach(function (topic) {
+      var items = groups[topic].slice().sort(function (a, b) { return a.term.toLowerCase() < b.term.toLowerCase() ? -1 : 1; });
+      var t = P.topicInfo(topic), gid = 'topic-' + topic, sec = P.guideFor(topic);
+      var link = sec ? '<a href="' + P.esc(P.href('guide.html#' + sec)) + '">Study guide' + (t.n ? ' ' + t.n : '') + '</a>' : '';
+      html += '<section class="gl-group" id="' + gid + '" data-topic="' + P.esc(topic) + '">' +
+        '<div class="gl-head"><p class="tier-line">' + tierLabel(t, R) + ' <span>' + items.length + ' terms</span>' + (link ? ' <span>·</span> ' + link : '') + '</p>' +
+        '<h2>' + P.esc(t.name) + '</h2></div>' +
+        '<div class="card gl-card">' + items.map(function (g) { return entry(g, sc); }).join('') + '</div></section>';
+      jump += '<a href="#' + gid + '" data-topic="' + P.esc(topic) + '">' + P.esc(t.name) + '</a>';
+    });
+    list.innerHTML = html || '<div class="card">No terms for this choice. Try <b>All roles</b> above.</div>';
+    jumpBox.innerHTML = jump;
+    // terms.html?topic=networking&brief=1 shows one topic in quick review.
+    if (only) {
+      if (document.getElementById('topic-' + only)) {
+        Array.prototype.forEach.call(list.querySelectorAll('.gl-group'), function (s) { if (s.getAttribute('data-topic') !== only) s.classList.add('hidden'); });
+        jumpBox.innerHTML = '<p class="gl-only"><a class="small" href="' + P.esc(P.href('terms.html', sc !== 'role' ? 'scope=' + sc : '')) + '">Show all topics</a></p>';
+      } else {
+        jumpBox.innerHTML = '<p class="gl-only small">No terms on ' + P.esc(P.topicInfo(only).name) + ' in this list.' +
+          (sc !== 'all' ? ' Choose <b>' + (sc === 'role' ? 'Plus related' : 'All roles') + '</b> above to look wider.' : '') + ' ' + jump + '</p>';
+      }
+    }
+    // Mandarin recall: shown for a role that studies Mandarin terms, or when any card in view has one.
+    document.getElementById('zhRow').hidden = !((R && R.mandarin) || shown.some(function (g) { return g.zh; }));
+    filter();
+  }
+
+  // Find: match the term, its full name, the ways it is written, its first sentence, or its Mandarin.
+  function filter() {
+    var q = find.value.trim().toLowerCase(), n = 0, total = 0;
+    shown.forEach(function (g) {
+      var el = document.getElementById('g-' + g.id);
+      if (!el) return;
+      var hay = [g.term, g.full || '', (g.match || []).join(' '), g.short, g.zh || '', g.zhTw || '', g.py || ''].join(' ').toLowerCase();
+      var on = !q || hay.indexOf(q) >= 0, inView = !el.closest('.gl-group.hidden');
+      el.hidden = !on;
+      if (inView) { total++; if (on) n++; }
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('.gl-group'), function (s) { s.hidden = !s.querySelector('.gl:not([hidden])'); });
+    count.textContent = q ? n + ' of ' + total + ' terms match' : total + ' terms';
+  }
+  find.addEventListener('input', filter);
+
+  function counts() {
+    if (!R) return null;
+    return { role: P.forRole(ALL, 'role').length, related: P.forRole(ALL, 'related').length, all: ALL.length };
+  }
+  // A link to a card of another role (from a popup or an old address) widens the list so the card shows.
+  (function widen() {
+    var h = location.hash.slice(1);
+    if (!R || h.indexOf('g-') !== 0 || !BYALL[h.slice(2)]) return;
+    var g = BYALL[h.slice(2)], sc = P.scope();
+    var need = P.inRole(g) ? 'role' : P.isRelated(g) ? 'related' : 'all';
+    var rank = { role: 0, related: 1, all: 2 };
+    if (rank[need] <= rank[sc]) return;
+    P.params.set('scope', need);
+    history.replaceState(null, '', location.pathname + '?' + P.params.toString() + location.hash);
+  })();
+  P.scopeBar(document.getElementById('scope'), function () { render(); showTarget(); }, counts());
+
+  render();
+
+  if (P.params.get('brief') === '1') P.update(function (s) { s.glBrief = true; });
+  var brief = document.getElementById('brief');
+  brief.checked = !!(P.load().glBrief);
+  document.body.classList.toggle('gl-brief-on', brief.checked);
+  brief.addEventListener('change', function () {
+    document.body.classList.toggle('gl-brief-on', brief.checked);
+    P.update(function (s) { s.glBrief = brief.checked; });
+  });
+
+  // Mandarin recall: the Chinese term is covered until tapped.
+  var zhHide = document.getElementById('zhHide');
+  zhHide.checked = !!(P.load().zhHide);
+  document.body.classList.toggle('zh-hide-on', zhHide.checked);
+  zhHide.addEventListener('change', function () {
+    document.body.classList.toggle('zh-hide-on', zhHide.checked);
+    Array.prototype.forEach.call(document.querySelectorAll('.zh-term.shown'), function (b) { b.classList.remove('shown'); });
+    P.update(function (s) { s.zhHide = zhHide.checked; });
+  });
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.zh-term');
+    if (b) b.classList.toggle('shown');
+  });
+
+  // Opening a link such as terms.html#g-tcp clears the search and shows the topic, so the term is visible.
+  function showTarget() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    if (el.hidden || el.closest('[hidden]') || el.closest('.hidden')) {
+      find.value = '';
+      Array.prototype.forEach.call(list.querySelectorAll('.gl-group.hidden'), function (s) { s.classList.remove('hidden'); });
+      filter();
+    }
+    el.scrollIntoView();
+  }
+  addEventListener('hashchange', showTarget);
+  showTarget();
+}, { need: ['terms', 'guide'] });
+</script>
+</body>
+</html>

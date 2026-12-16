@@ -5,8 +5,11 @@
 //
 // It prints the address to open on the other device. Press Ctrl+C to stop it.
 // While it runs, anyone on the same network can open the pages, so use it on a network you trust.
-// It only reads the top-level index.html and the files inside the track folders listed in TRACKS,
-// and needs no packages.
+// It only reads the top-level index.html, the site folder, and the redirect pages left in the old
+// track folders listed in OLD. Everything else (.git, serve.js, README.md, research, private) is 404.
+// The pages also send each answer to /api/answers, which appends it to private/answers.jsonl on this computer
+// (git-ignored), so the laptop and an iPad share one record. GET /api/answers returns that log.
+// It needs no packages.
 'use strict';
 const http = require('http');
 const fs = require('fs');
@@ -14,9 +17,10 @@ const path = require('path');
 const os = require('os');
 
 const root = __dirname;
-// The practice track folders. A folder that does not exist on this branch simply returns 404.
-const TRACKS = ['aws-support-prep', 'pm-prep', 'analyst-prep', 'solutions-prep', 'data-ai-prep', 'datacenter-ops-prep', 'technician-prep'];
-const port = Number(process.argv[2]) || 8080; // Windows reserves some ports, such as 8000 on this computer
+// The site, and the old one-role track folders, which now hold only pages that redirect into the site.
+const SITE = 'site';
+const OLD = ['aws-support-prep', 'pm-prep', 'analyst-prep', 'solutions-prep', 'data-ai-prep', 'datacenter-ops-prep', 'technician-prep'];
+const port = Number(process.argv[2]) || Number(process.env.PORT) || 8080; // Windows reserves some ports, such as 8000 on this computer
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -35,31 +39,136 @@ function send(res, code, text) {
   res.end(text);
 }
 
+// ---------------------------------------------------------------- answer log (POST and GET /api/answers)
+// The pages send each answer here. One JSON line per answer is appended to private/answers.jsonl, which
+// .gitignore keeps out of the public repository. Only this computer and devices on a private network may
+// read or write the log, a request may carry at most 500 answers in 256 KB, and only known fields are kept.
+const ANSWERS = process.env.ANSWERS_FILE || path.join(root, 'private', 'answers.jsonl');
+const ROLES = ['support', 'pm', 'analyst', 'solutions', 'data-ai', 'dc-capacity', 'dc-tech', 'all'];
+const KINDS = ['quiz', 'scen', 'ws', 'ws-run', 'beh-choice', 'beh-story'];
+const MAX_BODY = 256 * 1024, MAX_ITEMS = 500;
+// Field name -> check. Anything else in an entry is dropped.
+const SHORT = (v) => typeof v === 'string' && v.length <= 80 && /^[A-Za-z0-9_.:,/ -]*$/.test(v);
+const NUM = (v) => typeof v === 'number' && isFinite(v) && v >= 0 && v <= 1e7;
+const FIELDS = {
+  v: (v) => Number.isInteger(v) && v >= 1 && v <= 99,
+  uid: (v) => typeof v === 'string' && /^[a-z0-9]{6,40}$/.test(v),
+  at: (v) => typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/.test(v),
+  dev: (v) => typeof v === 'string' && /^[a-z0-9]{6,40}$/.test(v),
+  role: (v) => ROLES.indexOf(v) >= 0,
+  kind: (v) => KINDS.indexOf(v) >= 0,
+  id: SHORT, topic: SHORT, type: SHORT, mode: SHORT, drill: SHORT,
+  chosen: (v) => (Array.isArray(v) && v.length <= 20 && v.every((x) => Number.isInteger(x) && x >= 0 && x < 100)) || SHORT(v) || (Number.isInteger(v) && v >= 0 && v < 100),
+  ok: (v) => typeof v === 'boolean', guess: (v) => typeof v === 'boolean', repeat: (v) => typeof v === 'boolean',
+  secs: NUM, got: NUM, max: NUM, n: NUM, avg: NUM, checks: NUM, of: NUM, words: NUM
+};
+const REQUIRED = ['uid', 'at', 'role', 'kind'];
+// Loopback and private network addresses (IPv4 and IPv6), with or without the ::ffff: prefix.
+function privateAddress(a) {
+  a = String(a || '').replace(/^::ffff:/, '');
+  return a === '::1' || /^127\./.test(a) || /^10\./.test(a) || /^192\.168\./.test(a) || /^172\.(1[6-9]|2\d|3[01])\./.test(a) ||
+    /^f[cd][0-9a-f]{2}:/i.test(a) || /^fe80:/i.test(a);
+}
+// Writes go only to a folder that .gitignore names, so results never reach the public repository.
+function logIgnored() {
+  if (process.env.ANSWERS_FILE) return true;
+  try { return fs.readFileSync(path.join(root, '.gitignore'), 'utf8').split(/\r?\n/).some((l) => l.trim() === 'private/'); } catch (e) { return false; }
+}
+let known = null; // uids already in the log, so a resent answer is stored once
+function loadKnown() {
+  if (known) return known;
+  known = new Set();
+  try {
+    fs.readFileSync(ANSWERS, 'utf8').split('\n').forEach((l) => { try { const e = JSON.parse(l); if (e && e.uid) known.add(e.uid); } catch (err) { /* skip a bad line */ } });
+  } catch (e) { /* no log yet */ }
+  return known;
+}
+function json(res, code, obj) {
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+  res.end(JSON.stringify(obj));
+}
+function clean(e) {
+  if (!e || typeof e !== 'object' || Array.isArray(e)) return null;
+  const out = {};
+  for (const k of Object.keys(e)) {
+    if (!FIELDS[k]) continue;
+    if (!FIELDS[k](e[k])) return null;
+    out[k] = e[k];
+  }
+  return REQUIRED.every((k) => k in out) ? out : null;
+}
+function api(req, res) {
+  if (!privateAddress(req.socket.remoteAddress)) return json(res, 403, { error: 'Only this computer and the private network may use the answer log.' });
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    fs.readFile(ANSWERS, (err, buf) => {
+      res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+      res.end(req.method === 'HEAD' ? undefined : (err ? '' : buf));
+    });
+    return;
+  }
+  if (req.method !== 'POST') { res.setHeader('Allow', 'GET, HEAD, POST'); return json(res, 405, { error: 'Method not allowed' }); }
+  // A page of another site cannot send JSON here without a preflight this server never answers; a form post has no JSON type.
+  if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return json(res, 415, { error: 'Send application/json.' });
+  const origin = req.headers.origin;
+  if (origin && origin !== 'http://' + req.headers.host) return json(res, 403, { error: 'Cross-site request refused.' });
+  if (!logIgnored()) return json(res, 500, { error: 'private/ is not in .gitignore, so nothing is written.' });
+  let size = 0, chunks = [], over = false;
+  req.on('data', (c) => {
+    if (over) return;
+    size += c.length;
+    if (size > MAX_BODY) {
+      over = true;
+      res.writeHead(413, { 'Content-Type': 'application/json; charset=utf-8', Connection: 'close' });
+      res.end(JSON.stringify({ error: 'Too large: at most ' + MAX_BODY + ' bytes.' }));
+      return;
+    }
+    chunks.push(c);
+  });
+  req.on('end', () => {
+    if (over) return;
+    let body;
+    try { body = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch (e) { return json(res, 400, { error: 'Not JSON.' }); }
+    const list = Array.isArray(body) ? body : [body];
+    if (!list.length || list.length > MAX_ITEMS) return json(res, 400, { error: 'Send 1 to ' + MAX_ITEMS + ' answers.' });
+    const ok = list.map(clean);
+    const badAt = ok.indexOf(null);
+    if (badAt >= 0) return json(res, 400, { error: 'Answer ' + badAt + ' has a missing or invalid field.' });
+    const seen = loadKnown(), fresh = ok.filter((e) => { if (seen.has(e.uid)) return false; seen.add(e.uid); return true; });
+    if (!fresh.length) return json(res, 200, { saved: 0, duplicate: ok.length });
+    fs.mkdir(path.dirname(ANSWERS), { recursive: true }, (err) => {
+      if (err) return json(res, 500, { error: 'Cannot create the log folder.' });
+      fs.appendFile(ANSWERS, fresh.map((e) => JSON.stringify(e)).join('\n') + '\n', (err2) => {
+        if (err2) { fresh.forEach((e) => seen.delete(e.uid)); return json(res, 500, { error: 'Cannot write the log.' }); }
+        json(res, 201, { saved: fresh.length, duplicate: ok.length - fresh.length });
+      });
+    });
+  });
+}
+
 const seen = new Set();
 const server = http.createServer((req, res) => {
-  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   let rel;
   try { rel = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch (e) { return send(res, 400, 'Bad request'); }
-  // The landing page asks which track folders exist on this copy, so it can mark the others.
-  if (rel === '/tracks.json') {
-    const have = TRACKS.filter((t) => fs.existsSync(path.join(root, t, 'index.html')));
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
-    return res.end(JSON.stringify(have));
-  }
+  if (rel === '/api/answers') return api(req, res);
+  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Method not allowed');
   if (rel.endsWith('/')) rel += 'index.html';
   const parts = rel.split(/[\\/]/).filter(Boolean);
   // No hidden files, no "..", no colons (Windows data streams), no device names, only the file types the pages use.
   if (rel.includes('\0') || parts.some((p) => p.startsWith('.') || p.includes(':') || DEVICE.test(p))) return send(res, 404, 'Not found');
   const file = path.join(root, ...parts);
   const type = TYPES[path.extname(file).toLowerCase()];
-  // Only the landing page at the top, and files inside a track folder.
-  const allowed = (parts.length === 1 && parts[0] === 'index.html') || (parts.length > 1 && TRACKS.indexOf(parts[0]) >= 0);
+  // Only the landing page at the top, files inside the site folder, and the redirect pages of the old folders.
+  const allowed = (parts.length === 1 && parts[0] === 'index.html') || (parts.length > 1 && parts[0] === SITE) ||
+    (parts.length === 2 && OLD.indexOf(parts[0]) >= 0 && path.extname(parts[1]) === '.html');
   if (!type || !allowed || !file.startsWith(root + path.sep)) return send(res, 404, 'Not found');
   fs.stat(file, (err, st) => {
     if (err || !st.isFile()) return send(res, 404, 'Not found');
     const who = req.socket.remoteAddress || '';
     if (!seen.has(who)) { seen.add(who); console.log('Connected: ' + who.replace(/^::ffff:/, '')); }
-    res.writeHead(200, { 'Content-Type': type, 'Content-Length': st.size, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+    // The browser checks each file on every load (no-cache) and gets a short 304 when it has not changed.
+    const tag = '"' + st.size.toString(36) + '-' + Math.floor(st.mtimeMs).toString(36) + '"';
+    if (req.headers['if-none-match'] === tag) { res.writeHead(304, { ETag: tag, 'Cache-Control': 'no-cache' }); return res.end(); }
+    res.writeHead(200, { 'Content-Type': type, 'Content-Length': st.size, ETag: tag, 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
     if (req.method === 'HEAD') return res.end();
     fs.createReadStream(file).on('error', () => res.destroy()).pipe(res);
   });

@@ -1,0 +1,97 @@
+// Tests serve.js: which files it serves, and the answer log endpoints (POST and GET /api/answers).
+// Run from the repository root: node tests/serve-test.js
+// It starts serve.js on a free port with ANSWERS_FILE set to a temporary file, so private/ is not touched.
+'use strict';
+const { spawn } = require('child_process');
+const fs = require('fs'), os = require('os'), path = require('path'), http = require('http'), net = require('net');
+const ROOT = path.join(__dirname, '..');
+let pass = 0, fail = 0;
+function check(name, ok, detail) {
+  if (ok) pass++; else fail++;
+  console.log((ok ? 'ok    ' : 'FAIL  ') + name + (ok || detail == null ? '' : ' (' + detail + ')'));
+}
+function freePort() { return new Promise((r) => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); }); }
+function req(port, method, p, body, headers) {
+  return new Promise((resolve) => {
+    const h = Object.assign({}, headers || {});
+    if (body != null && !h['Content-Type']) h['Content-Type'] = 'application/json';
+    const r = http.request({ host: '127.0.0.1', port, method, path: p, headers: h }, (res) => {
+      let data = ''; res.on('data', (c) => { data += c; }); res.on('end', () => resolve({ status: res.statusCode, body: data, headers: res.headers }));
+    });
+    r.on('error', (e) => resolve({ status: 0, body: String(e) }));
+    if (body != null) r.write(typeof body === 'string' ? body : JSON.stringify(body));
+    r.end();
+  });
+}
+const uid = (n) => 'test' + String(n).padStart(6, '0');
+const entry = (n, extra) => Object.assign({ v: 1, uid: uid(n), at: '2026-12-16T10:00:00.000Z', dev: 'testdevice', role: 'support', kind: 'quiz',
+  id: 'net-01', topic: 'networking', chosen: [1], ok: true, guess: false, mode: 'practice', secs: 12.5 }, extra || {});
+
+(async function () {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'serve-test-'));
+  const file = path.join(dir, 'answers.jsonl');
+  const port = await freePort();
+  const srv = spawn(process.execPath, [path.join(ROOT, 'serve.js'), String(port)], { env: Object.assign({}, process.env, { ANSWERS_FILE: file }), stdio: 'ignore' });
+  for (let i = 0; i < 50; i++) { const r = await req(port, 'GET', '/site/index.html'); if (r.status === 200) break; await new Promise((r2) => setTimeout(r2, 100)); }
+  try {
+    // Files served and refused.
+    for (const p of ['/', '/index.html', '/site/index.html', '/site/data/files.js', '/aws-support-prep/index.html']) check('GET ' + p + ' is 200', (await req(port, 'GET', p)).status === 200);
+    for (const p of ['/.git/HEAD', '/.git/config', '/serve.js', '/README.md', '/research/16-one-site-design.md', '/private/answers.jsonl', '/.gitignore',
+      '/check-data.js', '/tests/serve-test.js', '/site/../serve.js', '/%2e%2e/serve.js', '/aws-support-prep/data/sim.js']) {
+      const r = await req(port, 'GET', p); check('GET ' + p + ' is 404', r.status === 404, r.status);
+    }
+    // The log starts empty.
+    let r = await req(port, 'GET', '/api/answers');
+    check('GET /api/answers on an empty log is 200 and empty', r.status === 200 && r.body === '', r.status + ' ' + r.body.slice(0, 40));
+    // One answer, then a batch.
+    r = await req(port, 'POST', '/api/answers', [entry(1)]);
+    check('POST one answer is 201, saved 1', r.status === 201 && JSON.parse(r.body).saved === 1, r.status + ' ' + r.body);
+    r = await req(port, 'POST', '/api/answers', [entry(2, { kind: 'scen', id: 'sup-j01', type: 'judge', got: 1, max: 2 }), entry(3, { kind: 'ws', mode: 'pairs', chosen: 'a' })]);
+    check('POST a batch of 2 is 201, saved 2', r.status === 201 && JSON.parse(r.body).saved === 2, r.status + ' ' + r.body);
+    // The same answer again is stored once.
+    r = await req(port, 'POST', '/api/answers', [entry(1)]);
+    check('POST a resent answer saves 0 and reports 1 duplicate', r.status === 200 && JSON.parse(r.body).duplicate === 1, r.status + ' ' + r.body);
+    // GET returns the 3 lines, and unknown fields were dropped.
+    r = await req(port, 'POST', '/api/answers', [entry(4, { secret: 'x' })]);
+    r = await req(port, 'GET', '/api/answers');
+    const lines = r.body.trim().split('\n').map((l) => JSON.parse(l));
+    check('GET /api/answers returns 4 lines in order', lines.length === 4 && lines.map((e) => e.uid).join() === [1, 2, 3, 4].map(uid).join(), lines.length);
+    check('unknown fields are dropped', lines[3].secret === undefined && lines[3].id === 'net-01');
+    check('the log file is the one written', fs.readFileSync(file, 'utf8').trim().split('\n').length === 4);
+    // Refused requests write nothing.
+    const before = fs.readFileSync(file, 'utf8');
+    const bad = [
+      ['not JSON', 'not json', null, 400],
+      ['wrong content type', JSON.stringify([entry(10)]), { 'Content-Type': 'text/plain' }, 415],
+      ['empty list', [], null, 400],
+      ['missing uid', [Object.assign(entry(11), { uid: undefined })], null, 400],
+      ['bad role', [entry(12, { role: 'admin' })], null, 400],
+      ['bad kind', [entry(13, { kind: 'shell' })], null, 400],
+      ['bad id characters', [entry(14, { id: '<script>' })], null, 400],
+      ['bad ok type', [entry(15, { ok: 'yes' })], null, 400],
+      ['negative seconds', [entry(16, { secs: -1 })], null, 400],
+      ['too many answers', Array.from({ length: 501 }, (x, i) => entry(100 + i)), null, 400],
+      ['body over 256 KB', JSON.stringify([entry(20, { id: 'x' })]) + ' '.repeat(300 * 1024), null, 413],
+      ['cross-site origin', [entry(21)], { 'Content-Type': 'application/json', Origin: 'http://evil.example' }, 403]
+    ];
+    for (const [name, body, headers, code] of bad) {
+      r = await req(port, 'POST', '/api/answers', body, headers || undefined);
+      check('POST refused: ' + name + ' is ' + code, r.status === code, r.status + ' ' + r.body.slice(0, 80));
+    }
+    r = await req(port, 'PUT', '/api/answers', [entry(30)]);
+    check('PUT /api/answers is 405', r.status === 405, r.status);
+    r = await req(port, 'DELETE', '/api/answers');
+    check('DELETE /api/answers is 405', r.status === 405, r.status);
+    r = await req(port, 'POST', '/site/index.html', [entry(31)]);
+    check('POST to a page is 405', r.status === 405, r.status);
+    check('refused requests wrote nothing', fs.readFileSync(file, 'utf8') === before);
+    // The same origin, as a page served by serve.js sends it, is accepted.
+    r = await req(port, 'POST', '/api/answers', [entry(40)], { 'Content-Type': 'application/json', Origin: 'http://127.0.0.1:' + port });
+    check('POST with the same origin is 201', r.status === 201, r.status + ' ' + r.body);
+  } finally {
+    srv.kill();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  console.log('\n' + pass + ' passed, ' + fail + ' failed');
+  process.exit(fail ? 1 : 0);
+})();

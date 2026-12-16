@@ -1,0 +1,502 @@
+// Shared helpers for every page of the practice site. One site, one shared knowledge base, filtered by role.
+//
+// The role comes from the address (?role=support) or, when the address has none, from the last role picked.
+// role=all shows every role's items. Each page asks ready() for the kinds of data it needs; data/files.js
+// lists the files of each kind. Progress is saved in this browser only (localStorage, key prepSite.v1).
+// The first time a page runs, progress saved by the old one-role pages is copied in (see migrate()).
+// Opened through node serve.js, the pages send each answer to that server's /api/answers (see record()); nothing goes
+// anywhere else. Video thumbnails load from YouTube's image server when shown.
+(function () {
+  'use strict';
+  var KEY = 'prepSite.v1';
+  var params = new URLSearchParams(location.search);
+
+  // ------------------------------------------------------------ storage
+  function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function load() { return read(KEY) || {}; }
+  function save(state) { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* storage may be blocked */ } }
+  function update(fn) { var s = load(); fn(s); save(s); return s; }
+
+  // ------------------------------------------------------------ text helpers
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  // Escape, then turn `code` into <code> and **bold** into <b>.
+  function fmt(s) {
+    return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  }
+  function shuffle(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function el(tag, attrs, html) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === 'class') e.className = attrs[k];
+      else if (k.indexOf('on') === 0) e.addEventListener(k.slice(2), attrs[k]);
+      else e.setAttribute(k, attrs[k]);
+    });
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function copyText(text, btn) {
+    function done() {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(function () { btn.textContent = old; }, 1500);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { alert('Copy failed. Select the text and copy it by hand.'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function mins(m) {
+    if (typeof m !== 'number') return String(m || '');
+    if (m < 60) return m + ' min';
+    var h = Math.floor(m / 60), r = m % 60;
+    return h + ' h' + (r ? ' ' + r + ' min' : '');
+  }
+  function fmtDur(sec) {
+    if (!sec) return '';
+    sec = Math.round(sec);
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+    return h ? h + ':' + pad(m) + ':' + pad(s) : m + ':' + pad(s);
+  }
+
+  // An exhibit. Text whose lines hold " | " becomes a table (the first line is the header, and a line of
+  // dashes is skipped). Several tables are separated by a blank line, and a line with no bar is a caption.
+  // Anything else is shown as preformatted text.
+  function table(text) {
+    var blocks = String(text).split(/\n\s*\n/), html = '';
+    blocks.forEach(function (b) {
+      var lines = b.split('\n').filter(function (l) { return l.trim(); });
+      var rows = lines.filter(function (l) { return l.indexOf('|') >= 0; });
+      if (rows.length < 2) { html += '<pre>' + esc(b) + '</pre>'; return; }
+      var cap = lines.filter(function (l) { return l.indexOf('|') < 0; });
+      var head = true, t = '';
+      rows.forEach(function (l) {
+        var cells = l.replace(/^\s*\|/, '').replace(/\|\s*$/, '').split('|').map(function (c) { return c.trim(); });
+        if (cells.every(function (c) { return /^:?-{2,}:?$/.test(c) || c === ''; })) return;
+        t += '<tr>' + cells.map(function (c) { return head ? '<th>' + esc(c) + '</th>' : '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
+        head = false;
+      });
+      html += '<div class="tw exhibit">' + (cap.length ? '<p class="ex-cap">' + cap.map(fmt).join(' ') + '</p>' : '') + '<table>' + t + '</table></div>';
+    });
+    return html;
+  }
+  // An exhibit as the old tracks showed it: a table when the text is bar-separated, else fixed-width text.
+  function exhibit(text) {
+    if (!text) return '';
+    return /\|/.test(text) && !/^\s*(SELECT|WITH|CREATE|INSERT)\b/im.test(text) ? table(text) : '<pre class="exhibit">' + esc(text) + '</pre>';
+  }
+
+  // ------------------------------------------------------------ roles and topics
+  var ROLES = [], ROLE_BY = {}, TOPICS = {};
+  var role = 'all', R = null;
+  function indexRoles() {
+    ROLES = (window.ROLES || []).slice().sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
+    ROLES.forEach(function (r) { ROLE_BY[r.id] = r; });
+    (window.TOPIC_LIST || []).forEach(function (t, i) { TOPICS[t.id] = { id: t.id, name: t.name, color: t.color || ((i % 9) + 1), n: i }; });
+    var asked = params.get('role');
+    var last = (load().role || '');
+    role = asked && (asked === 'all' || ROLE_BY[asked]) ? asked : (ROLE_BY[last] || last === 'all' ? last : 'all');
+    R = ROLE_BY[role] || null;
+    if (asked && asked !== last && (asked === 'all' || ROLE_BY[asked])) update(function (s) { s.role = asked; });
+    // Topic colors: one of 9 palette slots per topic.
+    var css = Object.keys(TOPICS).map(function (k) { return '[data-topic="' + k + '"]{--topic:var(--tc' + TOPICS[k].color + ')}'; }).join('');
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  }
+  function roleTopics(r) {
+    r = r === undefined ? R : r;
+    return r ? (r.topics || []).map(function (t) { return t.id; }) : Object.keys(TOPICS);
+  }
+  function topicInfo(id, r) {
+    r = r === undefined ? R : r;
+    var base = TOPICS[id] || { id: id, name: id, color: 1 };
+    var t = r && (r.topics || []).filter(function (x) { return x.id === id; })[0];
+    return {
+      id: id, name: (t && t.name) || base.name, color: base.color,
+      tier: t ? (t.tier || 'less') : 'skip', n: t ? r.topics.indexOf(t) + 1 : 0,
+      minutes: t ? t.minutes : 0, why: t ? t.why : '', guide: t ? t.guide : '', who: t ? t.who : ''
+    };
+  }
+  // Priority of a topic for the current role: its place in the profile, or after all of them.
+  function topicRank(id) {
+    var ids = roleTopics();
+    var i = ids.indexOf(id);
+    if (i >= 0) return i;
+    var rel = R && R.related ? R.related.indexOf(id) : -1;
+    return rel >= 0 ? 100 + rel : 1000 + (TOPICS[id] ? TOPICS[id].n : 0);
+  }
+  function itemRank(it) {
+    var ts = it.topics || (it.topic ? [it.topic] : it.t ? [it.t] : []);
+    return ts.length ? Math.min.apply(null, ts.map(topicRank)) : 999;
+  }
+  function inRole(it, r) {
+    r = r === undefined ? role : r;
+    return r === 'all' || (it.roles || []).indexOf(r) >= 0;
+  }
+  // Related: an item of another role on a topic this role studies, or on a topic the profile lists as related.
+  function isRelated(it) {
+    if (!R || inRole(it)) return false;
+    var mine = roleTopics().concat(R.related || []);
+    return (it.topics || [it.topic || it.t]).some(function (t) { return mine.indexOf(t) >= 0; });
+  }
+  // scope: 'role' (default), 'related' (role plus related items), or 'all'.
+  function scope() {
+    var s = params.get('scope');
+    return role === 'all' ? 'all' : (s === 'related' || s === 'all' ? s : 'role');
+  }
+  function forRole(items, sc) {
+    sc = sc || scope();
+    var out = items.filter(function (it) { return sc === 'all' || inRole(it) || (sc === 'related' && isRelated(it)); });
+    return out.map(function (it, i) { return [it, i]; }).sort(function (a, b) {
+      var ra = inRole(a[0]) ? 0 : 1, rb = inRole(b[0]) ? 0 : 1;
+      return ra - rb || itemRank(a[0]) - itemRank(b[0]) || a[1] - b[1];
+    }).map(function (p) { return p[0]; });
+  }
+  function roleName(id) { return id === 'all' ? 'All roles' : (ROLE_BY[id] ? ROLE_BY[id].name : id); }
+  // Labels of the tiers for the current role.
+  function tiers() { return (R && R.tiers) || { more: 'More important', less: 'Less important', skip: 'Can skip' }; }
+  function tierTag(t) { var T = tiers(); return T[t] ? '<span class="tier tier-' + t + '">' + T[t] + '</span>' : ''; }
+  // "test" for an online assessment, "interview" otherwise.
+  function testWord() { return (R && R.testWord) || 'interview'; }
+
+  // ------------------------------------------------------------ links
+  var PAGES = ['index.html', 'guide.html', 'terms.html', 'quiz.html', 'scenarios.html', 'behavioral.html', 'workstyles.html'];
+  // href('quiz.html', 'topics=sql&start=1') or href('guide.html#ana-sql'): the link keeps the current role.
+  function href(page, extra, r) {
+    r = r || role;
+    var hash = '', at = page.indexOf('#');
+    if (at >= 0) { hash = page.slice(at); page = page.slice(0, at); }
+    var q = new URLSearchParams(extra || '');
+    if (!q.has('role')) q.set('role', r);
+    var qs = q.toString().replace(/%2C/g, ',');
+    return page + (qs ? '?' + qs : '') + hash;
+  }
+  // Add the current role to plain links between the site's own pages, such as those inside guide sections.
+  function roleLinks(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll('a[href]'), function (a) {
+      var h = a.getAttribute('href');
+      if (!h || /^([a-z]+:|\/\/|#)/i.test(h) || /[?&]role=/.test(h)) return;
+      var page = h.split(/[?#]/)[0];
+      if (PAGES.indexOf(page) < 0) return;
+      var q = h.indexOf('?') >= 0 ? h.slice(h.indexOf('?') + 1).split('#')[0] : '';
+      var hash = h.indexOf('#') >= 0 ? h.slice(h.indexOf('#')) : '';
+      a.setAttribute('href', href(page + hash, q));
+    });
+  }
+
+  // The top bar: the site, the role, and the pages this role uses.
+  function nav(here) {
+    var pages = [['index.html', 'Start'], ['guide.html', 'Study guide'], ['terms.html', 'Terms'], ['quiz.html', (R && R.quizName) || 'Quiz'],
+      ['scenarios.html', (R && R.scenarioName) || 'Scenarios']];
+    if (!R || !R.noBehavioral) pages.push(['behavioral.html', 'Behavioral']);
+    var mods = R ? (R.modules || []) : ROLES.reduce(function (a, r) { return a.concat(r.modules || []); }, []);
+    if (mods.indexOf('workstyles') >= 0) pages.push(['workstyles.html', 'Work styles']);
+    pages.push(['study.html', 'Study next']);
+    var h = '<a class="brand" href="index.html">Interview practice</a>' +
+      '<a class="role-chip" href="index.html?pick=1" title="Change the role">' + esc(R ? R.short || R.name : 'All roles') + '</a>' +
+      '<nav aria-label="Pages">';
+    pages.forEach(function (p) {
+      h += '<a href="' + esc(href(p[0])) + '"' + (p[0] === here ? ' class="here" aria-current="page"' : '') + '>' + p[1] + '</a>';
+    });
+    h += '</nav>';
+    var header = document.createElement('header');
+    header.className = 'top';
+    header.innerHTML = h;
+    document.body.insertBefore(header, document.body.firstChild);
+    document.title = document.title + (R ? ': ' + (R.short || R.name) : '');
+  }
+
+  // A row of buttons that switch between this role only, this role plus related items, and all roles.
+  // onChange(scope) is called after the address is updated; pages re-render from Prep.scope().
+  function scopeBar(box, onChange, counts) {
+    if (!box) return;
+    if (role === 'all') { box.innerHTML = '<p class="small muted">Showing every role. <a href="index.html?pick=1">Pick a role</a> to filter.</p>'; return; }
+    var cur = scope();
+    var opts = [['role', 'This role'], ['related', 'Plus related from other roles'], ['all', 'All roles']];
+    box.innerHTML = '<div class="scope" role="group" aria-label="Which items to show">' + opts.map(function (o) {
+      return '<button type="button" data-scope="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '"' + (o[0] === cur ? ' class="on"' : '') + '>' +
+        o[1] + (counts && counts[o[0]] != null ? ' <span class="muted">' + counts[o[0]] + '</span>' : '') + '</button>';
+    }).join('') + '</div>';
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-scope]'); if (!b) return;
+      var s = b.getAttribute('data-scope');
+      if (s === 'role') params.delete('scope'); else params.set('scope', s);
+      history.replaceState(null, '', location.pathname + '?' + params.toString() + location.hash);
+      Array.prototype.forEach.call(box.querySelectorAll('[data-scope]'), function (x) {
+        var on = x.getAttribute('data-scope') === s; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on);
+      });
+      if (onChange) onChange(s);
+    });
+  }
+
+  // ------------------------------------------------------------ sources and media
+  function sourceLabel(url) {
+    var m = /^https?:\/\/([^\/]+)(\/[^?#]*)?/.exec(url || '');
+    if (!m) return url;
+    var S = window.SITES || {}, host = m[1], site = S[host] || host.replace(/^www\./, '');
+    var SV = window.AWS_SERVICES || {};
+    if (host === 'docs.aws.amazon.com') {
+      var seg = ((m[2] || '').split('/')[1] || '').toLowerCase();
+      if (SV[seg]) return site + ' · ' + SV[seg];
+    }
+    if (host === 'www.sumologic.com' && /^\/help\//.test(m[2] || '')) return 'Sumo Logic documentation';
+    return site;
+  }
+  // A video card. The thumbnail is the only thing loaded from outside, and only when it scrolls into view.
+  function videoCard(v) {
+    var url = 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + (v.start ? '&t=' + v.start + 's' : '');
+    var year = v.published ? v.published.slice(0, 4) : '';
+    var a = el('a', { 'class': 'vcard', href: url, target: '_blank', rel: 'noopener' });
+    a.innerHTML =
+      '<div class="thumb"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="https://i.ytimg.com/vi/' + esc(v.id) + '/hqdefault.jpg">' +
+      '<span class="play" aria-hidden="true"></span>' + (v.seconds ? '<span class="dur">' + fmtDur(v.seconds) + '</span>' : '') + '</div>' +
+      '<div class="meta"><span class="vt">' + esc(v.title) + '</span>' +
+      '<span class="vc">' + esc(v.channel) + (year ? ' · ' + year : '') + (v.start ? ' · starts at ' + fmtDur(v.start) : '') + '</span>' +
+      (v.why ? '<span class="vw">' + esc(v.why) + '</span>' : '') + '</div>';
+    var img = a.querySelector('img');
+    img.addEventListener('error', function () { img.remove(); });
+    return a;
+  }
+  function docItem(d) {
+    var li = el('li');
+    li.innerHTML = '<a href="' + esc(d.url) + '" target="_blank" rel="noopener"><span class="rt">' + esc(d.title) + '</span>' +
+      '<span class="rs">' + esc(d.site || sourceLabel(d.url)) + '</span>' + (d.why ? '<span class="rw">' + esc(d.why) + '</span>' : '') + '</a>';
+    return li;
+  }
+  // Videos and reading for one study guide section, from data/media.js.
+  function media(key) {
+    var M = (window.MEDIA || {})[key];
+    var box = document.createDocumentFragment();
+    if (!M) return box;
+    box.appendChild(el('p', { 'class': 'learn-note' }, tierTag('skip') + ' <span>Open a video or a page only when a quiz answer surprises you.</span>'));
+    if (M.videos && M.videos.length) {
+      box.appendChild(el('h3', { 'class': 'part-title' }, 'Watch'));
+      var g = el('div', { 'class': 'media-grid' });
+      M.videos.forEach(function (v) { g.appendChild(videoCard(v)); });
+      box.appendChild(g);
+    }
+    if (M.docs && M.docs.length) {
+      box.appendChild(el('h3', { 'class': 'part-title' }, 'Read more'));
+      var ul = el('ul', { 'class': 'refs' });
+      M.docs.forEach(function (d) { ul.appendChild(docItem(d)); });
+      box.appendChild(ul);
+    }
+    return box;
+  }
+  // The video that explains a quiz question, if any: { v, key }.
+  function videoFor(qid) {
+    var M = window.MEDIA || {};
+    for (var k in M) {
+      var vs = M[k].videos || [];
+      for (var i = 0; i < vs.length; i++) if ((vs[i].qs || []).indexOf(qid) >= 0) return { v: vs[i], key: k };
+    }
+    return null;
+  }
+  // Fill every [data-diagram] and [data-media] placeholder.
+  function mount(root) {
+    root = root || document;
+    Array.prototype.forEach.call(root.querySelectorAll('[data-diagram]'), function (n) {
+      var f = window.DIAGRAMS && window.DIAGRAMS.figure(n.getAttribute('data-diagram'));
+      if (f) n.parentNode.replaceChild(f, n);
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-media]'), function (n) {
+      n.appendChild(media(n.getAttribute('data-media')));
+    });
+  }
+  // The study guide section for a topic and the current role: the role's own section first.
+  function guideFor(topic) {
+    var t = topicInfo(topic);
+    if (t.guide) return t.guide;
+    var G = window.GUIDE || [];
+    var mine = G.filter(function (g) { return (g.topics || []).indexOf(topic) >= 0 && inRole(g); })[0];
+    var any = G.filter(function (g) { return (g.topics || []).indexOf(topic) >= 0; })[0];
+    return (mine || any || {}).id || '';
+  }
+
+  // ------------------------------------------------------------ progress carried over from the old pages
+  // window.MIGRATE (data/migrate.js) holds, for each old track, its storage key, its role, and how its
+  // question, scenario and term ids map to the shared ids. Old keys are read, never changed or deleted.
+  function migrate() {
+    var M = window.MIGRATE;
+    if (!M || !M.tracks) return;
+    var s = load(), changed = false;
+    s.migrated = s.migrated || {};
+    M.tracks.forEach(function (t) {
+      if (s.migrated[t.key]) return;
+      var o = read(t.key);
+      if (!o) return;
+      changed = true;
+      s.migrated[t.key] = today();
+      var qm = t.q || {}, sm = t.s || {};
+      // Quiz answers: add the counts; the latest answer decides "last".
+      Object.keys(o.qstats || {}).forEach(function (old) {
+        var id = qm[old] || old;
+        var a = o.qstats[old], b = (s.qstats = s.qstats || {})[id];
+        if (!b) { s.qstats[id] = { n: a.n || 0, r: a.r || 0, last: a.last || 0, t: a.t || 0 }; return; }
+        b.n += a.n || 0; b.r += a.r || 0;
+        if ((a.t || 0) > (b.t || 0)) { b.last = a.last || 0; b.t = a.t; }
+      });
+      (o.techHistory || o.quizHistory || []).forEach(function (h) {
+        var byTopic = {};
+        Object.keys(h.byTopic || {}).forEach(function (k) { byTopic[(t.topics || {})[k] || k] = h.byTopic[k]; });
+        (s.quizHistory = s.quizHistory || []).push({ when: h.when, mode: h.mode, right: h.right, total: h.total, byTopic: byTopic, role: t.role });
+      });
+      var sim = o.sim || o.scen;
+      if (sim) {
+        s.scen = s.scen || { items: {}, drafts: {} };
+        Object.keys(sim.items || {}).forEach(function (k) { if (sm[k]) s.scen.items[sm[k]] = sim.items[k]; });
+        Object.keys(sim.drafts || {}).forEach(function (k) { if (sm[k] && !s.scen.drafts[sm[k]]) s.scen.drafts[sm[k]] = sim.drafts[k]; });
+      }
+      // Study plan ticks keep their step keys, under the role.
+      var done = (o.prio && o.prio.done) || o.plan || {};
+      s.plan = s.plan || {}; s.plan[t.role] = s.plan[t.role] || {};
+      Object.keys(done).forEach(function (k) { if (done[k]) s.plan[t.role][(t.steps || {})[k] || k] = true; });
+      if (o.glBrief) s.glBrief = true;
+      if (o.zhHide) s.zhHide = true;
+      if (o.ws) s.ws = o.ws;
+      // Behavioral drafts are kept as they were saved; behavioral.html reads them into the shared format.
+      var beh = {};
+      ['beh', 'bh', 'stories', 'pairs'].forEach(function (k) { if (o[k] != null) beh[k] = o[k]; });
+      if (Object.keys(beh).length) { s.behOld = s.behOld || {}; s.behOld[t.role] = beh; }
+    });
+    if (changed) {
+      (s.quizHistory || []).sort(function (a, b) { return String(a.when).localeCompare(String(b.when)); });
+      save(s);
+    }
+  }
+
+  // ------------------------------------------------------------ answer log
+  // Each answer is kept in this browser (state.log, at most LOG_MAX entries) and, when the page is opened through
+  // node serve.js, sent to /api/answers, which appends it to private/answers.jsonl on that computer (git-ignored).
+  // Answers not sent yet wait in state.outbox and go out with the next answer or page load, so the log also works
+  // with the server off. Opened as a file, the pages keep the local log only. Nothing goes to any other address.
+  var LOG_MAX = 20000;
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  function served() { return /^https?:$/.test(location.protocol) && !!window.fetch; }
+  // record({ kind: 'quiz', id, topic, chosen, ok, guess, mode, secs }) or { kind: 'scen', id, type, topic, got, max, secs } and so on.
+  function record(e) {
+    var x = {}, k;
+    for (k in e) if (Object.prototype.hasOwnProperty.call(e, k) && e[k] !== undefined && e[k] !== null && e[k] !== '') x[k] = e[k];
+    if (typeof x.secs === 'number') x.secs = Math.max(0, Math.round(x.secs * 10) / 10);
+    x.v = 1; x.uid = uid(); x.at = new Date().toISOString(); x.role = role;
+    update(function (s) {
+      s.device = s.device || uid();
+      x.dev = s.device;
+      (s.log = s.log || []).push(x);
+      if (s.log.length > LOG_MAX) s.log.splice(0, s.log.length - LOG_MAX);
+      // Opened as a file the page cannot reach a server, so only a served page queues answers to send.
+      if (served()) { (s.outbox = s.outbox || []).push(x); if (s.outbox.length > LOG_MAX) s.outbox.splice(0, s.outbox.length - LOG_MAX); }
+    });
+    flush();
+    return x;
+  }
+  var flushing = false;
+  function flush() {
+    if (!served() || flushing) return;
+    var box = load().outbox || [];
+    if (!box.length) return;
+    var part = box.slice(0, 200);
+    flushing = true;
+    fetch('/api/answers', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(part) }).then(function (r) {
+      flushing = false;
+      // 400 means the server refused these entries for good, so they leave the outbox too; the local log keeps them.
+      if (!r.ok && r.status !== 400) return;
+      var sent = {};
+      part.forEach(function (p) { sent[p.uid] = true; });
+      update(function (s) { s.outbox = (s.outbox || []).filter(function (p) { return !sent[p.uid]; }); });
+      if ((load().outbox || []).length) flush();
+    }, function () { flushing = false; });
+  }
+  // answers(cb): every recorded answer, oldest first, no duplicates. Served by serve.js, that is the server log of
+  // every device plus this browser's unsent ones; otherwise this browser's log. cb(list, 'server' | 'local').
+  function answers(cb) {
+    var local = load().log || [];
+    function merge(lines) {
+      var seen = {}, all = [];
+      lines.concat(local).forEach(function (e) { if (e && e.uid && !seen[e.uid]) { seen[e.uid] = true; all.push(e); } });
+      all.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
+      return all;
+    }
+    if (!served()) { cb(merge([]), 'local'); return; }
+    fetch('/api/answers', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) {
+      if (t == null) { cb(merge([]), 'local'); return; }
+      var lines = [];
+      t.split('\n').forEach(function (l) { if (l) { try { lines.push(JSON.parse(l)); } catch (e) { /* skip a bad line */ } } });
+      cb(merge(lines), 'server');
+    }, function () { cb(merge([]), 'local'); });
+  }
+
+  // ------------------------------------------------------------ loading
+  // ready(fn, { need: ['questions', 'terms'], gloss: true }) loads the base files, then the kinds asked for,
+  // then gloss.js when asked, and calls fn() once everything ran. A file that fails is named on the page.
+  function ready(fn, opts) {
+    opts = opts || {};
+    function go() {
+      var F = window.DATA_FILES || {};
+      var files = (F.base || []).slice();
+      (opts.need || []).forEach(function (k) { files = files.concat(F[k] || []); });
+      if (opts.gloss && (opts.need || []).indexOf('terms') < 0) files = files.concat(F.terms || []);
+      var failed = [];
+      // Files load 6 at a time; within a batch, async = false keeps the list order, and batches run in turn.
+      (function batch(i) {
+        if (i >= files.length) { finish(); return; }
+        var part = files.slice(i, i + 6), left = part.length;
+        part.forEach(function (f) {
+          var s = document.createElement('script');
+          s.src = f; s.async = false;
+          s.onload = function () { if (--left === 0) batch(i + 6); };
+          s.onerror = function () { failed.push(f); if (--left === 0) batch(i + 6); };
+          document.head.appendChild(s);
+        });
+      })(0);
+      function finish() {
+        if (!files.length || failed.length) {
+          var note = el('div', { 'class': 'feedback bad' }, (files.length ? 'These data files did not load: ' + failed.map(function (f) { return '<code>' + esc(f) + '</code>'; }).join(', ') + '.' : 'The file list <code>data/files.js</code> did not load.') + ' Keep the whole <code>site</code> folder together.');
+          var m = document.querySelector('main'); if (m) m.insertBefore(note, m.firstChild);
+        }
+        if (!indexed) { indexed = true; indexRoles(); migrate(); flush(); }
+        if (opts.gloss) {
+          // Term cards for this role first, then terms of other roles on this role's topics.
+          var all = window.GLOSSARY || [];
+          window.GLOSSARY_ALL = all;
+          window.GLOSSARY = role === 'all' ? all : all.filter(function (g) { return inRole(g); }).concat(all.filter(function (g) { return isRelated(g); }));
+          var g = document.createElement('script');
+          g.src = 'gloss.js';
+          g.onload = function () { fn(R); };
+          g.onerror = function () { fn(R); };
+          document.head.appendChild(g);
+        } else fn(R);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  }
+  var indexed = false;
+
+  window.Prep = {
+    KEY: KEY, load: load, save: save, update: update, esc: esc, fmt: fmt, shuffle: shuffle, el: el, copyText: copyText,
+    today: today, mins: mins, fmtDur: fmtDur, table: table, exhibit: exhibit, params: params,
+    get role() { return role; }, get R() { return R; }, get ROLES() { return ROLES; }, roleById: function (id) { return ROLE_BY[id] || null; },
+    get TOPICS() { return TOPICS; }, roleTopics: roleTopics, topicInfo: topicInfo, topicRank: topicRank, itemRank: itemRank,
+    inRole: inRole, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, tiers: tiers, tierTag: tierTag, testWord: testWord,
+    href: href, roleLinks: roleLinks, nav: nav, scopeBar: scopeBar,
+    sourceLabel: sourceLabel, videoCard: videoCard, docItem: docItem, media: media, videoFor: videoFor, mount: mount, guideFor: guideFor,
+    ready: ready, migrate: migrate, record: record, flush: flush, answers: answers
+  };
+})();

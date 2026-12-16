@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study next</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<style>
+  .next { border: 1px solid var(--accent); }
+  .next h2 { margin-top: 0; }
+  .next .btn { margin-top: 0.4rem; }
+  .settings dt { font-weight: 600; margin-top: 0.4rem; }
+  .settings dd { margin: 0.1rem 0 0; color: var(--muted); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .few { color: var(--muted); font-size: 0.8125rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Study next</h1>
+  <p class="lead" id="lead">One next step, worked out from your recorded answers by fixed rules in this page. Nothing is sent anywhere to compute it.</p>
+  <div id="out"><p class="muted">Loading your answers.</p></div>
+</main>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script>
+// Rule-based study advice. Every number below is a design choice, not a research result
+// (research note 07 on practice tools found no source that fixes them). Change them here.
+var SETTINGS = {
+  masteryDays: 2,          // A question is mastered after right answers (not guessed) on this many different days.
+  schedule: [1, 3, 7],     // Days to wait after the 1st, 2nd and 3rd day with a right answer before the question is due again.
+  minAnswers: 10,          // A topic's percent right is shown only after this many answers.
+  setSize: 20,             // Most questions in the one next set.
+  trendDays: 10            // Days shown in the trend.
+};
+var LABELS = {
+  masteryDays: 'Mastered means right, without "I\'m guessing", on this many different days',
+  schedule: 'Days until a question is due again, after the 1st, 2nd and 3rd day it was answered right',
+  minAnswers: 'Answers a topic needs before its percent right is shown',
+  setSize: 'Most questions in the suggested set',
+  trendDays: 'Days shown in the trend'
+};
+
+Prep.ready(function (R) {
+  var P = Prep, esc = P.esc;
+  P.nav('study.html');
+  var out = document.getElementById('out');
+  var Q = window.QUESTIONS || [], S = window.SCEN || [];
+  var byId = {}; Q.forEach(function (q) { byId[q.id] = q; });
+  var DAY = 86400000;
+  function day(iso) { var d = new Date(iso); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function dayStart(iso) { var d = new Date(iso); d.setHours(0, 0, 0, 0); return d.getTime(); }
+
+  P.answers(function (log, source) {
+    var role = P.role, s = P.load(), qstats = s.qstats || {};
+    var mine = role === 'all' ? Q : Q.filter(function (q) { return q.roles.indexOf(role) >= 0; });
+    // Repeats inside one quiz session are left out: a right answer seconds after seeing the answer is not recall.
+    var quizLog = log.filter(function (e) { return e.kind === 'quiz' && !e.repeat && byId[e.id]; });
+    var roleLog = quizLog.filter(function (e) { return role === 'all' || byId[e.id].roles.indexOf(role) >= 0; });
+
+    // The state of each question from its answers, oldest first.
+    var now = Date.now(), today = dayStart(new Date().toISOString());
+    function stateOf(q) {
+      var es = roleLog.filter(function (e) { return e.id === q.id; });
+      var st = { q: q, n: es.length, right: 0, days: {}, last: null, lastRightDay: 0 };
+      es.forEach(function (e) {
+        st.last = e;
+        if (e.ok && !e.guess) { st.right++; st.days[day(e.at)] = true; st.lastRightDay = Math.max(st.lastRightDay, dayStart(e.at)); }
+      });
+      var k = Object.keys(st.days).length;
+      st.rightDays = k;
+      if (!es.length) {
+        // Progress from before the answer log: the quiz kept only counts and the last result.
+        var o = qstats[q.id];
+        st.status = !o ? 'unseen' : o.last === 0 ? 'missed' : 'learning';
+        st.old = !!o;
+        return st;
+      }
+      if (!st.last.ok || st.last.guess) st.status = 'missed';
+      else if (k >= SETTINGS.masteryDays) st.status = 'mastered';
+      else st.status = 'learning';
+      // Due: right before, and the wait for its stage has passed. After the last stage nothing is due.
+      st.due = st.status !== 'missed' && k >= 1 && k <= SETTINGS.schedule.length && today - st.lastRightDay >= SETTINGS.schedule[k - 1] * DAY;
+      if (!st.due && st.status !== 'missed' && k >= 1 && k <= SETTINGS.schedule.length) st.nextDue = st.lastRightDay + SETTINGS.schedule[k - 1] * DAY;
+      return st;
+    }
+    var states = mine.map(stateOf);
+
+    // Topics in the role's order, then the rest.
+    var topics = P.roleTopics().slice();
+    mine.forEach(function (q) { if (topics.indexOf(q.t) < 0 && !q.topics.some(function (t) { return topics.indexOf(t) >= 0; })) topics.push(q.t); });
+    function topicOf(q) { for (var i = 0; i < topics.length; i++) if (q.topics.indexOf(topics[i]) >= 0) return topics[i]; return q.t; }
+    var T = {};
+    topics.forEach(function (t) { T[t] = { id: t, all: [], missed: [], due: [], mastered: 0, unseen: [], answers: 0, right: 0 }; });
+    states.forEach(function (st) {
+      var t = T[topicOf(st.q)]; if (!t) return;
+      t.all.push(st);
+      if (st.status === 'missed') t.missed.push(st);
+      if (st.due) t.due.push(st);
+      if (st.status === 'mastered') t.mastered++;
+      if (st.status === 'unseen') t.unseen.push(st);
+    });
+    roleLog.forEach(function (e) { var t = T[topicOf(byId[e.id])]; if (t) { t.answers++; if (e.ok && !e.guess) t.right++; } });
+
+    // ---------------------------------------------------------- the one next action
+    function quizLink(list, extra) {
+      return P.href('quiz.html', 'ids=' + list.map(function (st) { return st.q.id; }).join(',') + '&start=1' + (extra || ''));
+    }
+    var next = null, order = topics.filter(function (t) { return T[t] && T[t].all.length; });
+    // 1. Missed and due questions, in the role's topic order.
+    for (var i = 0; i < order.length && !next; i++) {
+      var t = T[order[i]];
+      if (t.missed.length || t.due.length) {
+        var set = t.missed.concat(t.due.filter(function (st) { return t.missed.indexOf(st) < 0; })).slice(0, SETTINGS.setSize);
+        next = { title: P.topicInfo(t.id).name + ': ' + [t.due.length ? t.due.length + ' due' : '', t.missed.length ? t.missed.length + ' missed' : ''].filter(Boolean).join(' + '),
+          why: 'Missed questions come first, then questions whose wait has passed. The set holds ' + set.length + ' questions.', href: quizLink(set), label: 'Start these ' + set.length };
+      }
+    }
+    // 2. Questions not answered yet, in the role's topic order.
+    for (var j = 0; j < order.length && !next; j++) {
+      var u = T[order[j]];
+      if (u.unseen.length) {
+        var set2 = u.unseen.slice(0, SETTINGS.setSize);
+        next = { title: P.topicInfo(u.id).name + ': ' + u.unseen.length + ' not answered yet',
+          why: 'Nothing is missed or due. This is the first topic in this role\'s study order with new questions.', href: quizLink(set2), label: 'Start ' + set2.length + ' new questions' };
+      }
+    }
+    // 3. Scenarios below full points.
+    var sc = (s.scen && s.scen.items) || {};
+    if (!next) {
+      var low = S.filter(function (x) { return P.inRole(x) && (!sc[x.id] || sc[x.id].got < sc[x.id].max); });
+      if (low.length) next = { title: 'Scenarios: ' + low.length + ' not done or below full points', why: 'Every question is mastered or waiting for its next day.',
+        href: P.href('scenarios.html'), label: 'Open the scenarios' };
+    }
+    if (!next) {
+      var soon = states.filter(function (st) { return st.nextDue; }).sort(function (a, b) { return a.nextDue - b.nextDue; })[0];
+      next = { title: 'Nothing is due now', why: soon ? 'The next question is due on ' + day(new Date(soon.nextDue).toISOString()) + '.' : 'Every question is mastered.', href: P.href('index.html'), label: 'Back to the study plan' };
+    }
+
+    var h = '<section class="card next"><p class="small muted">Next step' + (role === 'all' ? ', all roles' : ', ' + esc(P.roleName(role))) + '</p>' +
+      '<h2>' + esc(next.title) + '</h2><p>' + esc(next.why) + '</p><a class="btn primary" href="' + esc(next.href) + '">' + esc(next.label) + '</a></section>';
+
+    // ---------------------------------------------------------- where the answers came from
+    var oldOnly = states.filter(function (st) { return st.old; }).length;
+    h += '<p class="small muted">Using ' + roleLog.length + ' recorded answers for this role, ' +
+      (source === 'server' ? 'from every device that sent answers to this computer\'s answer log, plus this browser.' : 'from this browser only. Open the pages through <code>node serve.js</code> to combine devices.') +
+      (oldOnly ? ' ' + oldOnly + ' questions have progress from before the log, with no dates: a missed one counts as missed, the others as learning.' : '') + '</p>';
+
+    // ---------------------------------------------------------- topics
+    var totals = { missed: 0, due: 0, mastered: 0, unseen: 0, all: 0 };
+    h += '<h2>By topic</h2><div class="tw"><table><tr><th>Topic</th><th class="num">Questions</th><th class="num">Percent right</th><th class="num">Missed</th><th class="num">Due</th><th class="num">Mastered</th><th class="num">Not answered</th><th></th></tr>';
+    order.forEach(function (id) {
+      var t = T[id], info = P.topicInfo(id);
+      totals.missed += t.missed.length; totals.due += t.due.length; totals.mastered += t.mastered; totals.unseen += t.unseen.length; totals.all += t.all.length;
+      var pct = t.answers >= SETTINGS.minAnswers ? Math.round(100 * t.right / t.answers) + '%' : '<span class="few">too few answers (' + t.answers + ')</span>';
+      var set = t.missed.concat(t.due.filter(function (st) { return t.missed.indexOf(st) < 0; }));
+      h += '<tr><td>' + esc(info.name) + ' ' + (info.tier !== 'skip' ? P.tierTag(info.tier) : '') + '</td><td class="num">' + t.all.length + '</td><td class="num">' + pct + '</td><td class="num">' + t.missed.length +
+        '</td><td class="num">' + t.due.length + '</td><td class="num">' + t.mastered + '</td><td class="num">' + t.unseen.length + '</td><td>' +
+        (set.length ? '<a href="' + esc(quizLink(set.slice(0, SETTINGS.setSize))) + '">Redo ' + Math.min(set.length, SETTINGS.setSize) + '</a>' : '') + '</td></tr>';
+    });
+    h += '<tr><th>All</th><th class="num">' + totals.all + '</th><th></th><th class="num">' + totals.missed + '</th><th class="num">' + totals.due + '</th><th class="num">' + totals.mastered + '</th><th class="num">' + totals.unseen + '</th><th></th></tr></table></div>';
+    // Weakest topics: lowest percent right among topics with enough answers.
+    var weak = order.map(function (id) { return T[id]; }).filter(function (t) { return t.answers >= SETTINGS.minAnswers; })
+      .sort(function (a, b) { return a.right / a.answers - b.right / b.answers; }).slice(0, 3);
+    h += '<p>' + (weak.length ? '<b>Weakest topics:</b> ' + weak.map(function (t) { return esc(P.topicInfo(t.id).name) + ' ' + Math.round(100 * t.right / t.answers) + '%'; }).join(', ') + '.'
+      : 'No topic has ' + SETTINGS.minAnswers + ' answers yet, so no topic is called weak.') + '</p>';
+
+    // ---------------------------------------------------------- trend by day
+    var byDay = {};
+    roleLog.forEach(function (e) { var d = day(e.at); var x = byDay[d] = byDay[d] || { n: 0, r: 0 }; x.n++; if (e.ok && !e.guess) x.r++; });
+    var days = Object.keys(byDay).sort().slice(-SETTINGS.trendDays);
+    h += '<h2>Trend by day</h2>';
+    if (days.length) {
+      h += '<div class="tw"><table><tr><th>Day</th><th class="num">Answers</th><th class="num">Right, not guessed</th><th style="width:40%"></th></tr>' + days.map(function (d) {
+        var x = byDay[d], p = Math.round(100 * x.r / x.n);
+        return '<tr><td>' + d + '</td><td class="num">' + x.n + '</td><td class="num">' + p + '%</td><td><div class="bar ' + (p >= 80 ? 'good' : p < 60 ? 'bad' : '') + '"><span style="width:' + p + '%"></span></div></td></tr>';
+      }).join('') + '</table></div>';
+    } else h += '<p class="muted">No answers recorded yet for this role.</p>';
+
+    // ---------------------------------------------------------- scenarios
+    var mineS = S.filter(function (x) { return P.inRole(x); });
+    var doneS = mineS.filter(function (x) { return sc[x.id]; }), fullS = doneS.filter(function (x) { return sc[x.id].got >= sc[x.id].max; });
+    h += '<h2>Scenarios</h2><p>' + doneS.length + ' of ' + mineS.length + ' done, ' + fullS.length + ' with full points. <a href="' + esc(P.href('scenarios.html')) + '">Open the scenarios</a></p>';
+
+    // ---------------------------------------------------------- settings
+    h += '<h2>The rules and their settings</h2><p>These are design choices, not research results. The research behind this page found no source that fixes these numbers. Change them in <code>site/study.html</code>.</p><ul>' +
+      '<li>A question is done for a session only after a right answer: in practice mode a miss comes back once at the end of the session.</li>' +
+      '<li>A right answer with "I\'m guessing" ticked counts as missed.</li>' +
+      '<li>The repeat of a miss inside the same session is recorded but not counted here, so the question is still missed until a later session.</li>' +
+      '<li>A fixed schedule decides when a question is due again. No fitted model is used, because there is no long answer history to fit.</li></ul><dl class="settings">' +
+      Object.keys(SETTINGS).map(function (k) { return '<dt>' + esc(LABELS[k]) + '</dt><dd>' + esc(Array.isArray(SETTINGS[k]) ? SETTINGS[k].join(', ') + ' days' : SETTINGS[k]) + ' <code>' + k + '</code></dd>'; }).join('') + '</dl>';
+    out.innerHTML = h;
+  });
+}, { need: ['questions', 'scenarios'] });
+</script>
+</body>
+</html>

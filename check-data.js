@@ -1,39 +1,221 @@
-// Counts the practice data in every track folder that exists on this copy of the repository.
-// Run from the repository root: node check-data.js
-// A track folder that is missing is listed as missing, not as an error. A data file that does not run is an error.
-// For the deeper format checks of a track, run that track's own checker, for example node pm-prep/check.js.
-const fs = require('fs');
-const path = require('path');
-const vm = require('vm');
+// Checks the shared practice data in site/. Run from the repository root: node check-data.js
+// It loads every file listed in site/data/files.js the way a page does, then checks:
+// duplicate ids, missing fields, answer keys, a reason for every wrong option, a source on every item
+// (or basis 'original' on a scenario written without one), links between items (term see lists, guide links,
+// diagrams, media, role plan links), role tags that point to no profile, topics that do not exist, data files
+// on disk that no list names, that every item of the 7 old tracks is in the shared base (from fields), and the
+// writing rules (no em dash, no en dash, no emoji) in every site file. Exits 1 on any problem.
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const ROOT = __dirname, SITE = path.join(ROOT, 'site');
+const problems = [], notes = [];
+const bad = (where, msg) => problems.push(where + ': ' + msg);
+const isStr = (s) => typeof s === 'string' && s.trim().length > 0;
+const isUrl = (s) => typeof s === 'string' && /^https:\/\/\S+$/.test(s);
 
-const TRACKS = ['aws-support-prep', 'pm-prep', 'analyst-prep', 'solutions-prep', 'data-ai-prep', 'datacenter-ops-prep', 'technician-prep'];
-let failed = false;
-
-for (const t of TRACKS) {
-  const dir = path.join(__dirname, t, 'data');
-  if (!fs.existsSync(dir)) { console.log(t + ': missing'); continue; }
-  const c = { window: {}, console: console };
-  vm.createContext(c);
-  // A track may list its data files in data/files.js (window.TRACK_FILES); otherwise every .js file in data/ is loaded.
-  let files = fs.readdirSync(dir).filter((f) => f.endsWith('.js')).sort().map((f) => 'data/' + f);
-  const list = path.join(dir, 'files.js');
-  if (fs.existsSync(list)) {
-    try {
-      vm.runInContext(fs.readFileSync(list, 'utf8'), c);
-      if (Array.isArray(c.window.TRACK_FILES)) files = c.window.TRACK_FILES;
-    } catch (e) { console.log(t + ': data/files.js does not run: ' + e.message); failed = true; continue; }
-  }
-  for (const f of files) {
-    const p = path.join(__dirname, t, f);
-    if (!fs.existsSync(p)) { console.log(t + ': ' + f + ' is listed but missing'); failed = true; continue; }
-    try { vm.runInContext(fs.readFileSync(p, 'utf8'), c, { filename: p }); } catch (e) { console.log(t + ': ' + f + ' does not run: ' + e.message); failed = true; }
-  }
-  const n = (x) => (Array.isArray(x) ? x.length : 0);
-  const w = c.window;
-  const parts = [n(w.QUESTIONS) + ' questions', n(w.SIM) + ' simulation items', n(w.GLOSSARY) + ' terms'];
-  if (w.WORKSTYLES) parts.push(n(w.WORKSTYLES) + ' work style items');
-  if (w.STORIES) parts.push(n(w.STORIES) + ' story prompts');
-  if (w.PAIRS) parts.push(n(w.PAIRS) + ' value pairs');
-  console.log(t + ': ' + parts.join(', '));
+// ---------------------------------------------------------------- load
+const ctx = { window: {}, console: console };
+vm.createContext(ctx);
+function run(rel) {
+  const p = path.join(SITE, rel);
+  if (!fs.existsSync(p)) return bad(rel, 'listed in data/files.js but missing');
+  try { vm.runInContext(fs.readFileSync(p, 'utf8'), ctx, { filename: p }); } catch (e) { bad(rel, 'does not run: ' + e.message); }
 }
-process.exit(failed ? 1 : 0);
+run('data/files.js');
+const F = ctx.window.DATA_FILES || {};
+const listed = new Set(['data/files.js']);
+Object.keys(F).forEach((k) => (F[k] || []).forEach((f) => { listed.add(f); run(f); }));
+function walk(dir) { return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : [path.join(dir, d.name)])); }
+['data', 'roles'].forEach((d) => walk(path.join(SITE, d)).filter((f) => f.endsWith('.js')).forEach((f) => {
+  const rel = path.relative(SITE, f).split(path.sep).join('/');
+  if (!listed.has(rel)) bad(rel, 'not listed in data/files.js, so no page loads it');
+}));
+const W = ctx.window;
+const Q = W.QUESTIONS || [], S = W.SCEN || [], G = W.GLOSSARY || [], GD = W.GUIDE || [], ROLES = W.ROLES || [];
+const MEDIA = W.MEDIA || {}, DIAG = (W.DIAGRAMS && W.DIAGRAMS.list) || {}, TOPICS = W.TOPIC_LIST || [];
+const B = W.BEHAVIORAL || {};
+const roleIds = new Set(ROLES.map((r) => r.id)), topicIds = new Set(TOPICS.map((t) => t.id));
+const qIds = new Set(Q.map((q) => q.id)), gIds = new Set(G.map((g) => g.id)), gdIds = new Set(GD.map((g) => g.id)), sIds = new Set(S.map((s) => s.id));
+
+const PAGES = new Set(fs.readdirSync(SITE).filter((f) => f.endsWith('.html')));
+function uniqueIds(list, kind) {
+  const seen = {};
+  list.forEach((x, i) => { const id = x && x.id; if (!isStr(id)) bad(kind + ' #' + i, 'no id'); else if (seen[id]) bad(kind + ' ' + id, 'duplicate id'); else seen[id] = true; });
+}
+function tags(x, where) {
+  if (!Array.isArray(x.roles) || !x.roles.length) bad(where, 'no roles');
+  else x.roles.forEach((r) => { if (!roleIds.has(r)) bad(where, 'role ' + r + ' has no profile in site/roles'); });
+  if (x.topics) x.topics.forEach((t) => { if (!topicIds.has(t)) bad(where, 'topic ' + t + ' is not in data/topics.js'); });
+}
+
+// ---------------------------------------------------------------- roles and topics
+uniqueIds(TOPICS, 'topic'); uniqueIds(ROLES, 'role');
+ROLES.forEach((r) => {
+  const w = 'role ' + r.id;
+  ['name', 'short', 'title', 'lead'].forEach((k) => { if (!isStr(r[k])) bad(w, 'no ' + k); });
+  (r.topics || []).forEach((t) => {
+    if (!topicIds.has(t.id)) bad(w, 'topic ' + t.id + ' is not in data/topics.js');
+    if (['more', 'less', 'skip'].indexOf(t.tier) < 0) bad(w, 'topic ' + t.id + ' has no tier');
+    if (t.guide && !gdIds.has(t.guide)) bad(w, 'topic ' + t.id + ' points to missing guide section ' + t.guide);
+    if (!Q.some((q) => q.roles.indexOf(r.id) >= 0 && q.topics.indexOf(t.id) >= 0)) bad(w, 'topic ' + t.id + ' has no question for this role');
+  });
+  (r.related || []).forEach((t) => { if (!topicIds.has(t)) bad(w, 'related topic ' + t + ' is not in data/topics.js'); });
+  if (!Array.isArray(r.plan) || !r.plan.length) bad(w, 'no study plan');
+  (r.plan || []).forEach((st) => (st.links || []).forEach((l) => checkLink(l[1], w + ' plan step ' + st.key)));
+  if (!r.scenarioTypes || !Object.keys(r.scenarioTypes).length) bad(w, 'no scenario types');
+});
+
+// A link between the site's own pages: the page must exist and its anchor or filter must point to something.
+function checkLink(href, where) {
+  if (!href || /^(https?:|mailto:)/.test(href)) return;
+  if (href[0] === '#') return;
+  const m = /^([^?#]*)(\?[^#]*)?(#.*)?$/.exec(href.replace(/&amp;/g, '&'));
+  const page = m[1], q = new URLSearchParams((m[2] || '').slice(1)), hash = (m[3] || '').slice(1);
+  if (!PAGES.has(page)) return bad(where, 'link to missing page ' + href);
+  if (page === 'guide.html' && hash && !gdIds.has(hash)) bad(where, 'link to missing guide section ' + href);
+  if (page === 'terms.html' && hash.indexOf('g-') === 0 && !gIds.has(hash.slice(2))) bad(where, 'link to missing term ' + href);
+  ['topics', 'topic'].forEach((k) => (q.get(k) || '').split(',').filter((t) => t && t !== 'all').forEach((t) => { if (!topicIds.has(t)) bad(where, 'link to missing topic ' + t); }));
+  (q.get('types') || '').split(',').filter(Boolean).forEach((t) => { if (!S.some((s) => s.type === t)) bad(where, 'link to missing scenario type ' + t); });
+  if (q.get('role') && q.get('role') !== 'all' && !roleIds.has(q.get('role'))) bad(where, 'link to missing role ' + q.get('role'));
+}
+
+// ---------------------------------------------------------------- questions
+uniqueIds(Q, 'question');
+Q.forEach((q) => {
+  const w = 'question ' + q.id;
+  tags(q, w);
+  if (!isStr(q.t) || !Array.isArray(q.topics) || q.topics[0] !== q.t) bad(w, 't must be the first of topics');
+  if (!isStr(q.q)) bad(w, 'no question text (q)');
+  if (!Array.isArray(q.o) || q.o.length < 2 || !q.o.every(isStr)) return bad(w, 'needs 2 or more options (o)');
+  if (new Set(q.o).size !== q.o.length) bad(w, 'two options are the same');
+  if (!Array.isArray(q.a) || !q.a.length || !q.a.every((i) => Number.isInteger(i) && i >= 0 && i < q.o.length)) return bad(w, 'bad answer indexes (a)');
+  if (!isStr(q.e)) bad(w, 'no explanation (e)');
+  if (!Array.isArray(q.w) || q.w.length !== q.o.length) return bad(w, 'w must have one entry per option');
+  q.w.forEach((r, i) => {
+    const right = q.a.indexOf(i) >= 0;
+    if (right && r !== '') bad(w, 'right option ' + i + ' has a wrong-answer reason');
+    if (!right && !isStr(r)) bad(w, 'wrong option ' + i + ' has no reason');
+  });
+  if (!isUrl(q.s)) bad(w, 'no https source (s)');
+  if (q.x != null && !isStr(q.x)) bad(w, 'exhibit (x) must be text');
+  if (!Array.isArray(q.from) || !q.from.length) bad(w, 'no from');
+});
+
+// ---------------------------------------------------------------- scenarios
+uniqueIds(S, 'scenario');
+const TYPES = ['judge', 'mc', 'rank', 'write', 'sql', 'calc', 'debug', 'design', 'case'];
+const opts = (o) => Array.isArray(o) && o.length >= 2 && o.every((x) => x && isStr(x.t) && isStr(x.why));
+S.forEach((s) => {
+  const w = 'scenario ' + s.id;
+  tags(s, w);
+  if (TYPES.indexOf(s.type) < 0) return bad(w, 'unknown type ' + s.type);
+  if (!isStr(s.title)) bad(w, 'no title');
+  if (!isStr(s.scenario)) bad(w, 'no scenario text');
+  if (s.src != null ? !isUrl(s.src) : s.basis !== 'original') bad(w, 'needs an https src, or basis original when written without a source');
+  if (s.type === 'judge') { if (!opts(s.options)) bad(w, 'options need t and why'); else if (!(s.best >= 0 && s.worst >= 0 && s.best < s.options.length && s.worst < s.options.length && s.best !== s.worst)) bad(w, 'bad best or worst'); }
+  if (s.type === 'mc' || s.type === 'debug') { if (!opts(s.options)) bad(w, 'options need t and why'); else if (!(Number.isInteger(s.a) && s.a >= 0 && s.a < s.options.length)) bad(w, 'bad answer index (a)'); }
+  if (s.type === 'rank' && !(Array.isArray(s.items) && s.items.length >= 3 && s.items.every((x) => isStr(x.t) && isStr(x.why)))) bad(w, 'needs 3 or more items with t and why');
+  if (s.type === 'write') {
+    if (!Array.isArray(s.checks) || !s.checks.length) bad(w, 'no checks');
+    (s.checks || []).forEach((c, i) => {
+      if (!c || !isStr(c.label)) return bad(w, 'check ' + i + ' has no label');
+      if (c.len) return;
+      try { new RegExp(c.re || c.not, 'i'); } catch (e) { bad(w, 'check ' + i + ' has a bad pattern'); }
+    });
+    if (!isStr(s.model)) bad(w, 'no model answer');
+  }
+  if (s.type === 'calc' && !(Array.isArray(s.parts) && s.parts.length && s.parts.every((p) => isStr(p.label) && typeof p.answer === 'number'))) bad(w, 'parts need a label and a numeric answer');
+  if (s.type === 'case' && !(Array.isArray(s.steps) && s.steps.every((st) => st.a != null && isStr(st.how)))) bad(w, 'every step needs an answer and its working');
+  if (s.type === 'sql' && !(isStr(s.model) && (isStr(s.result) || isStr(s.expect)))) bad(w, 'needs a model query and its result');
+  if (s.type === 'design' && !(isStr(s.model) && Array.isArray(s.checks) && s.checks.length)) bad(w, 'needs a model answer and a rubric');
+  if (!Array.isArray(s.from) || !s.from.length) bad(w, 'no from');
+});
+
+// ---------------------------------------------------------------- terms
+uniqueIds(G, 'term');
+let termNoGuide = 0;
+G.forEach((g) => {
+  const w = 'term ' + g.id;
+  tags(g, w);
+  if (!/^[a-z0-9-]+$/.test(g.id)) bad(w, 'id must use lowercase letters, digits and hyphens');
+  ['term', 'topic', 'short'].forEach((k) => { if (!isStr(g[k])) bad(w, 'no ' + k); });
+  if (!Array.isArray(g.match) || !g.match.every(isStr)) bad(w, 'match must be a list of text');
+  (g.see || []).forEach((r) => { if (!gIds.has(r)) bad(w, 'see links to missing term ' + r); });
+  (g.also || []).forEach((a) => { if (!isStr(a.from)) bad(w, 'other wording without its source track'); });
+  // Terms carry no source link of their own; their source is the guide section of their topic.
+  if (!GD.some((s) => s.topics.indexOf(g.topic) >= 0)) termNoGuide++;
+});
+if (termNoGuide) notes.push(termNoGuide + ' terms have a topic with no guide section');
+
+// ---------------------------------------------------------------- guide, media, diagrams
+uniqueIds(GD, 'guide section');
+GD.forEach((s) => {
+  const w = 'guide ' + s.id;
+  tags(s, w);
+  if (!isStr(s.title)) bad(w, 'no title');
+  if (!isStr(s.html) && !Array.isArray(s.blocks)) bad(w, 'no html and no blocks');
+  const body = s.html || JSON.stringify(s.blocks || []);
+  (body.match(/href=\\?"([^"\\]*)/g) || []).forEach((m) => checkLink(m.replace(/^href=\\?"/, ''), w));
+  (body.match(/data-diagram=\\?"([^"\\]*)/g) || []).forEach((m) => { const k = m.replace(/^data-diagram=\\?"/, ''); if (!DIAG[k]) bad(w, 'missing diagram ' + k); });
+  (body.match(/data-media=\\?"([^"\\]*)/g) || []).forEach((m) => { const k = m.replace(/^data-media=\\?"/, ''); if (!MEDIA[k]) bad(w, 'missing media list ' + k); });
+  const nSrc = Array.isArray(s.sources) ? s.sources.length : s.sources;
+  if (!nSrc && !/href=\\?"https:/.test(body) && !MEDIA[s.id]) bad(w, 'no source link');
+});
+Object.keys(MEDIA).forEach((k) => {
+  if (!gdIds.has(k)) bad('media ' + k, 'no guide section with this id');
+  (MEDIA[k].videos || []).forEach((v) => (v.qs || []).forEach((id) => { if (!qIds.has(id)) bad('media ' + k, 'video ' + v.id + ' lists missing question ' + id); }));
+  (MEDIA[k].docs || []).forEach((d) => { if (!isUrl(d.url)) bad('media ' + k, 'reading without an https link'); });
+});
+Object.keys(DIAG).forEach((k) => (DIAG[k].qs || []).forEach((id) => { if (!qIds.has(id)) bad('diagram ' + k, 'lists missing question ' + id); }));
+
+// ---------------------------------------------------------------- behavioral
+const prompts = B.prompts || [];
+uniqueIds(prompts, 'behavioral prompt');
+prompts.forEach((p) => tags(p, 'behavioral prompt ' + p.id));
+(B.employers || []).forEach((e, i) => { if (e.roles) tags({ roles: e.roles }, 'employer ' + (e.id || i)); });
+(B.choices || []).forEach((c, i) => { if (c.roles) tags({ roles: c.roles }, 'behavioral choice ' + (c.id || i)); });
+if (!prompts.length) bad('data/behavioral.js', 'no prompts');
+
+// ---------------------------------------------------------------- every item of the 7 old tracks is here
+// Counts of the old track data at the merge (2026-12-16). Each old item is named in the from list of one shared item.
+const OLD = {
+  'aws-support-prep': { q: 166, s: 29, g: 523 }, 'pm-prep': { q: 84, s: 21, g: 114 }, 'analyst-prep': { q: 89, s: 23, g: 65 },
+  'solutions-prep': { q: 134, s: 25, g: 244 }, 'data-ai-prep': { q: 139, s: 20, g: 241 }, 'datacenter-ops-prep': { q: 74, s: 21, g: 105 },
+  'technician-prep': { q: 75, s: 17, g: 51 }
+};
+[['q', Q, 'questions'], ['s', S, 'scenarios'], ['g', G, 'terms']].forEach(([k, list, name]) => {
+  const per = {}, seen = new Set();
+  list.forEach((x) => (x.from || []).forEach((f) => {
+    if (seen.has(f)) bad(name, f + ' is named by two shared items'); seen.add(f);
+    const t = f.split(':')[0]; per[t] = (per[t] || 0) + 1;
+  }));
+  Object.keys(OLD).forEach((t) => { if ((per[t] || 0) !== OLD[t][k]) bad(name, t + ' had ' + OLD[t][k] + ', the shared base names ' + (per[t] || 0)); });
+});
+
+// ---------------------------------------------------------------- writing rules in every site file
+walk(SITE).concat([path.join(ROOT, 'index.html'), path.join(ROOT, 'README.md')]).filter((f) => /\.(js|html|css|md)$/.test(f)).forEach((f) => {
+  const rel = path.relative(ROOT, f);
+  fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+    if (/[\u2013\u2014]/.test(line)) bad(rel + ':' + (i + 1), 'em dash or en dash');
+    if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}]/u.test(line)) bad(rel + ':' + (i + 1), 'emoji');
+  });
+});
+
+// ---------------------------------------------------------------- report
+const n = (x) => x.length;
+console.log('Roles: ' + ROLES.map((r) => r.id).join(', '));
+console.log('Shared base: ' + n(Q) + ' questions, ' + n(S) + ' scenarios, ' + n(G) + ' terms, ' + n(GD) + ' guide sections, ' +
+  Object.keys(DIAG).length + ' diagrams, ' + Object.keys(MEDIA).length + ' media lists, ' + n(prompts) + ' behavioral prompts, ' + n(TOPICS) + ' topics');
+ROLES.forEach((r) => {
+  const c = (list) => list.filter((x) => (x.roles || []).indexOf(r.id) >= 0).length;
+  console.log('  ' + r.id + ': ' + c(Q) + ' questions, ' + c(S) + ' scenarios, ' + c(G) + ' terms, ' + c(GD) + ' guide sections, ' + c(prompts) + ' prompts');
+});
+console.log('Shared by 2 or more roles: ' + Q.filter((q) => q.roles.length > 1).length + ' questions, ' + G.filter((g) => g.roles.length > 1).length + ' terms');
+notes.forEach((x) => console.log('Note: ' + x));
+if (problems.length) {
+  console.log('\n' + problems.length + ' problems:');
+  problems.slice(0, 200).forEach((p) => console.log('  ' + p));
+  if (problems.length > 200) console.log('  ... and ' + (problems.length - 200) + ' more');
+  process.exit(1);
+}
+console.log('No problems found.');

@@ -1,0 +1,231 @@
+// Every topic id in the shared base, with its name. Role profiles list the topics each role studies, in order.
+window.TOPIC_LIST = [
+  {
+    "id": "networking",
+    "name": "Networking"
+  },
+  {
+    "id": "linux",
+    "name": "Linux"
+  },
+  {
+    "id": "bigdata",
+    "name": "Big data"
+  },
+  {
+    "id": "analytics",
+    "name": "Analytics"
+  },
+  {
+    "id": "aiml",
+    "name": "AI and machine learning"
+  },
+  {
+    "id": "databases",
+    "name": "Databases"
+  },
+  {
+    "id": "aws-core",
+    "name": "AWS core"
+  },
+  {
+    "id": "planning",
+    "name": "Scope, schedule and critical path"
+  },
+  {
+    "id": "risk",
+    "name": "Risk, issues and change control"
+  },
+  {
+    "id": "stakeholders",
+    "name": "Stakeholders, communication and status reporting"
+  },
+  {
+    "id": "datacenter",
+    "name": "Data center and colocation basics"
+  },
+  {
+    "id": "vendors",
+    "name": "Vendors, contracts and procurement"
+  },
+  {
+    "id": "cost",
+    "name": "Budget, earned value and KPIs"
+  },
+  {
+    "id": "delivery",
+    "name": "Agile, Scrum and hybrid delivery"
+  },
+  {
+    "id": "fab",
+    "name": "Semiconductor fab basics"
+  },
+  {
+    "id": "sql",
+    "name": "SQL"
+  },
+  {
+    "id": "stats",
+    "name": "Statistics and experiments"
+  },
+  {
+    "id": "excel",
+    "name": "Excel"
+  },
+  {
+    "id": "bi",
+    "name": "Power BI and Tableau"
+  },
+  {
+    "id": "case",
+    "name": "Business cases"
+  },
+  {
+    "id": "payments",
+    "name": "Payment networks"
+  },
+  {
+    "id": "credit",
+    "name": "Mortgage credit risk"
+  },
+  {
+    "id": "salesops",
+    "name": "Sales operations"
+  },
+  {
+    "id": "ba",
+    "name": "Requirements, delivery, and balance sheet risk"
+  },
+  {
+    "id": "govdata",
+    "name": "Public sector data"
+  },
+  {
+    "id": "discovery",
+    "name": "Discovery and qualification"
+  },
+  {
+    "id": "demo",
+    "name": "Demos, proof of value, and objections"
+  },
+  {
+    "id": "cs",
+    "name": "Customer success and onboarding"
+  },
+  {
+    "id": "api",
+    "name": "APIs and integrations"
+  },
+  {
+    "id": "obs",
+    "name": "Logs and observability"
+  },
+  {
+    "id": "devsecops",
+    "name": "DevSecOps and CI/CD"
+  },
+  {
+    "id": "dsml",
+    "name": "Data science platform"
+  },
+  {
+    "id": "products",
+    "name": "Other employers' products"
+  },
+  {
+    "id": "python",
+    "name": "Practical Python"
+  },
+  {
+    "id": "modeling",
+    "name": "Data modeling"
+  },
+  {
+    "id": "pipelines",
+    "name": "Pipelines and data quality"
+  },
+  {
+    "id": "dbt",
+    "name": "dbt"
+  },
+  {
+    "id": "streaming",
+    "name": "Batch and streaming"
+  },
+  {
+    "id": "cloud",
+    "name": "Cloud data platforms"
+  },
+  {
+    "id": "llm",
+    "name": "LLM applications"
+  },
+  {
+    "id": "ops",
+    "name": "Azure cloud operations"
+  },
+  {
+    "id": "power",
+    "name": "Power chain and redundancy"
+  },
+  {
+    "id": "cooling",
+    "name": "Cooling and efficiency"
+  },
+  {
+    "id": "capacity",
+    "name": "Capacity planning and colocation terms"
+  },
+  {
+    "id": "procurement",
+    "name": "Procurement and sourcing"
+  },
+  {
+    "id": "supply",
+    "name": "Lead times, inventory, and logistics"
+  },
+  {
+    "id": "analysis",
+    "name": "Excel and SQL analysis"
+  },
+  {
+    "id": "hardware",
+    "name": "Server hardware and parts"
+  },
+  {
+    "id": "diag",
+    "name": "Fault diagnosis"
+  },
+  {
+    "id": "safety",
+    "name": "Safety and procedure"
+  },
+  {
+    "id": "storage",
+    "name": "Drives and RAID"
+  },
+  {
+    "id": "rack",
+    "name": "Rack, power, and cabling"
+  },
+  {
+    "id": "linuxnet",
+    "name": "Linux and network commands"
+  },
+  {
+    "id": "support",
+    "name": "Support practice"
+  },
+  {
+    "id": "lp",
+    "name": "Amazon Leadership Principles"
+  },
+  {
+    "id": "behavioral",
+    "name": "Behavioral answers"
+  },
+  {
+    "id": "hiring",
+    "name": "Hiring process"
+  }
+];
