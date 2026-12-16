@@ -750,7 +750,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "local": true,
     "short": "GitLab's set of AI features, split into the agentic Duo Agent Platform and older non-agentic add-on features.",
-    "more": "The Agent Platform became generally available in GitLab 18.8 and is paid with GitLab Credits; it offers agents, flows such as Fix CI/CD Pipeline, and Agentic Chat. Non-agentic features such as Code Suggestions and Root Cause Analysis need Premium or Ultimate plus the Duo Pro or Duo Enterprise add-on.",
+    "more": "The Agent Platform became generally available in GitLab 18.8 and is paid with GitLab Credits; it offers agents, flows such as Fix CI/CD Pipeline, and Agentic Chat. Non-agentic features such as Code Suggestions need Premium or Ultimate plus the Duo Pro or Duo Enterprise add-on. Root Cause Analysis needs Premium or Ultimate plus Duo Enterprise; Duo Pro does not include it.",
     "ex": "A developer runs the Fix CI/CD Pipeline flow on a failed job and gets a proposed change to `.gitlab-ci.yml`.",
     "vs": "Duo Pro and Duo Enterprise are per-seat add-ons. The Agent Platform is billed by GitLab Credits used.",
     "test": "Say that Duo naming and packaging change often, and check the current docs before quoting a feature or price.",

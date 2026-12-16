@@ -1193,7 +1193,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "null ordering"
     ],
     "short": "Where NULLs land in ORDER BY, which differs by engine unless you write NULLS FIRST or NULLS LAST.",
-    "more": "PostgreSQL treats NULL as larger than any value: NULLS LAST for ASC and NULLS FIRST for DESC. BigQuery defaults to NULLS FIRST for ASC and NULLS LAST for DESC. Databricks SQL places NULLs first by default.",
+    "more": "PostgreSQL treats NULL as larger than any value: NULLS LAST for ASC and NULLS FIRST for DESC. BigQuery defaults to NULLS FIRST for ASC and NULLS LAST for DESC. Databricks SQL works the same way: NULLs first for ASC and last for DESC.",
     "ex": "In PostgreSQL, `ORDER BY rev DESC LIMIT 2` can return a NULL-revenue account first.",
     "vs": "",
     "test": "Write the null order explicitly in every top-N query.",

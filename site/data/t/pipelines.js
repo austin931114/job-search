@@ -407,7 +407,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sla_miss_callback"
     ],
     "short": "An Airflow 3.1 feature that runs a callback when a DAG run passes a time threshold.",
-    "more": "You set a reference point (`DAGRUN_QUEUED_AT`, `DAGRUN_LOGICAL_DATE`, or `FIXED_DATETIME`), an interval, and a callback. The SLA feature from Airflow 2 was removed in 3.0, and Deadline Alerts were added in 3.1. The docs mark them as experimental.",
+    "more": "You set a reference point (such as `DAGRUN_QUEUED_AT`, `DAGRUN_LOGICAL_DATE`, `FIXED_DATETIME`, or `AVERAGE_RUNTIME`), an interval, and a callback. The SLA feature from Airflow 2 was removed in 3.0, and Deadline Alerts were added in 3.1. The docs mark them as experimental.",
     "ex": "Alert to Slack if a run has not finished 15 minutes after it was queued.",
     "vs": "`on_failure_callback` fires when a task or run fails; a deadline fires when a run is late, even if it is still running.",
     "test": "Do not propose `sla` on Airflow 3; name Deadline Alerts and the version.",
@@ -636,7 +636,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The standard checks: uniqueness, not null, accepted values, referential integrity, freshness, and volume.",
     "more": "dbt ships `unique`, `not_null`, `accepted_values`, and `relationships`. Freshness comes from source freshness, and volume needs a custom test. A dbt data test is a select that returns failing rows and passes when it returns none.",
-    "ex": "A singular test: `select 1 from {{ ref('fct_orders') }} having count(*) < 1000` fails when the day is too small.",
+    "ex": "A singular test: `select 1 from {{ ref('fct_orders') }} having count(*) < 1000` fails when the table has fewer than 1,000 rows.",
     "vs": "Unit tests check transformation logic on fixed inputs; data tests check the data that was built.",
     "test": "Point out that an empty table passes unique and not null, so you need a volume check.",
     "see": [

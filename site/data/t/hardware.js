@@ -173,7 +173,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The finned metal block on a processor that moves heat into the airflow.",
     "more": "It needs a thin, even layer of thermal grease. A badly seated heat sink causes overheating and throttling.",
-    "ex": "Lenovo applies about 0.1 ml of grease in four dots before fitting a new heat sink.",
+    "ex": "Lenovo's guide: when you fit a new processor to a reused heat sink, put four dots of grease on top of the processor, each about 0.1 ml. A new heat sink comes with grease already applied.",
     "vs": "Fans move the air; the heat sink transfers the heat into it.",
     "test": "Server+ lists an improperly seated heat sink as a cause of overheating.",
     "see": [

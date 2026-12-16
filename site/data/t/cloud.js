@@ -244,7 +244,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "target lag"
     ],
     "short": "A Snowflake table that materializes a SELECT query and keeps the result up to date.",
-    "more": "Target lag sets how fresh the data must be, for example 10 minutes behind the base tables. Refresh mode can be INCREMENTAL, FULL, or ADAPTIVE, and Snowflake infers the dependency graph of a chain of dynamic tables.",
+    "more": "Target lag sets how fresh the data must be, for example 10 minutes behind the base tables. Refresh mode can be AUTO (the default), INCREMENTAL, FULL, or ADAPTIVE, and Snowflake infers the dependency graph of a chain of dynamic tables.",
     "ex": "`TARGET_LAG = '10 minutes'` keeps a daily revenue table at most about 10 minutes behind.",
     "vs": "Streams and tasks need you to write the change processing and schedule; dynamic tables are declarative.",
     "test": "Explain target lag, and that actual lag can exceed it when refreshes run long.",

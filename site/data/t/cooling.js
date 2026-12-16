@@ -40,7 +40,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "computer room air handler"
     ],
     "short": "A cooling unit with fans and a chilled water coil; it moves room air over the coil and sends the heat away in the water.",
-    "more": "The cold water comes from a central chiller plant. Vantage names CRAHs among long-lead equipment.",
+    "more": "The cold water comes from a central chiller plant. Vantage lists CRAHs among the equipment its procurement team buys.",
     "ex": "Twelve 150 kW CRAH units line the walls of a data hall fed by a chilled water loop.",
     "vs": "A CRAC makes its own cold with a compressor.",
     "test": "Ask whether the hall is chilled water (CRAH) or DX (CRAC) when you talk about cooling capacity.",

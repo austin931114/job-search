@@ -315,7 +315,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "vendor scorecards"
     ],
     "short": "A regular measure of a supplier's performance on agreed measures, such as on-time in-full delivery, quality, cost, responsiveness, and safety.",
-    "more": "Reviewed in business reviews with the supplier. CIPS defines OTIF as deliveries on the agreed date with no short shipments or defects.",
+    "more": "Reviewed in business reviews with the supplier. CIPS defines OTIF as delivery of the whole order on the promised date and time.",
     "ex": "Supplier X: 88% OTIF, 1.5% defect rate, 2 safety incidents this quarter.",
     "vs": "A weighted evaluation compares bids before award.",
     "test": "Measure against the date the supplier confirmed.",
