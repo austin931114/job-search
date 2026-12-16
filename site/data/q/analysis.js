@@ -124,7 +124,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "TODAY returns the current date.",
       "CONCAT joins text."
     ],
-    "s": "https://support.microsoft.com/en-us/office/forecasting-functions-reference-897a2fe9-6595-4680-a0b0-93e0308d5f6e",
+    "s": "https://support.microsoft.com/en-us/office/forecast-ets-function-15389b8b-677e-4fbd-bd95-21d464333f41",
     "from": [
       "datacenter-ops-prep:an-05"
     ]

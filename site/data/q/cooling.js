@@ -184,7 +184,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Between the backs is the hot aisle, where exhaust leaves the equipment.",
       "",
       "The ceiling plenum can carry hot return air, but it is not an aisle.",
-      "A corridor is a grey area outside the controlled environment."
+      "A corridor is outside the data hall. It is not an aisle between rows of racks."
     ],
     "s": "https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/ASHRAE_TC0909_Power_White_Paper_22_June_2016_REVISED.pdf",
     "from": [
@@ -274,7 +274,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "e": "The 2024 DOE data center design guide calls several liquid-cooled solutions hybrid: the majority, but not all, of the heat load from IT equipment is captured by the liquid, and the rest is removed by traditional air cooling. Memory, drives, and power supplies may still be air-cooled. A plan must track both the liquid loop capacity and the air capacity the remainder uses.",
     "w": [
-      "Only full immersion approaches remove nearly all heat by liquid. Direct-to-chip leaves a share in the air.",
+      "Only some approaches, such as full immersion, remove practically all heat by liquid. Typical direct-to-chip leaves a share in the air.",
       "",
       "Liquid cooling does not add heat; it moves it more efficiently.",
       "Uncontrolled outside air can break the ASHRAE ranges for temperature and humidity."

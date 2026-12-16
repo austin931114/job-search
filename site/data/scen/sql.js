@@ -227,7 +227,7 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "model": "WITH r AS (\n  SELECT rep, region, bookings,\n         DENSE_RANK() OVER (PARTITION BY region ORDER BY bookings DESC) AS rnk\n  FROM rep_sales\n)\nSELECT region, rep, bookings, rnk\nFROM r\nWHERE rnk <= 2\nORDER BY region, rnk, rep;",
     "result": "region | rep | bookings | rnk\nEast | Lee | 610 | 1\nEast | Raj | 610 | 1\nEast | Ann | 540 | 2\nWest | Kim | 720 | 1\nWest | Sam | 480 | 2",
-    "e": "Lee and Raj tie at 610, so DENSE_RANK gives both 1 and Ann 2. With RANK, Ann would get 3 and drop out. With ROW_NUMBER, one of Lee or Raj would be cut at random. Ask the interviewer how to treat ties before you choose; that question itself is part of a good answer.",
+    "e": "Lee and Raj tie at 610, so DENSE_RANK gives both 1 and Ann 2. With RANK, Ann would get 3 and drop out. With ROW_NUMBER, Lee and Raj would get 1 and 2 in no set order, and Ann would get 3 and drop out. Ask the interviewer how to treat ties before you choose; that question itself is part of a good answer.",
     "rubric": [
       "Does Ann appear?",
       "Which function would you use if the business wanted exactly 2 people per region?"
@@ -424,7 +424,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Handles the first 6 days, where the window is partial, by showing NULL or labeling the partial count.",
       "Knows the default frame with ORDER BY is RANGE UNBOUNDED PRECEDING, a running average, not a 7-day one."
     ],
-    "notes": "In ROWS mode, `6 PRECEDING` means 6 rows before the current row, so without the calendar join the day 7 window would reach back to day 1 across the gap and average 7 rows spread over 8 days. The LEFT JOIN from the calendar adds day 5 with COALESCE to 0, so every window is exactly 7 calendar days. In PostgreSQL, `generate_series(1, 10)` can replace the recursive CTE. RANGE BETWEEN 6 PRECEDING AND CURRENT ROW over day_num is another fix, because RANGE offsets compare values, not row counts.",
+    "notes": "In ROWS mode, `6 PRECEDING` means 6 rows before the current row, so without the calendar join the day 8 window would reach back to day 1 across the gap and average 7 rows spread over 8 days. The LEFT JOIN from the calendar adds day 5 with COALESCE to 0, so every window is exactly 7 calendar days. In PostgreSQL, `generate_series(1, 10)` can replace the recursive CTE. RANGE BETWEEN 6 PRECEDING AND CURRENT ROW over day_num keeps the window to 7 calendar days, because RANGE offsets compare values, not row counts. But without the calendar it skips day 5 instead of counting it as 0, so it does not follow this business rule.",
     "src": "https://www.postgresql.org/docs/current/sql-expressions.html",
     "from": [
       "data-ai-prep:sql-s05"

@@ -90,7 +90,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "This reverses the two.",
       "Both are written in DAX."
     ],
-    "s": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures",
+    "s": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-calculations-options",
     "from": [
       "analyst-prep:bi-03"
     ]

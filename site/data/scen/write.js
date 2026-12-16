@@ -491,7 +491,7 @@ window.SCEN = (window.SCEN || []).concat([
     "topic": "stats",
     "who": "All roles",
     "title": "Summarize a test result",
-    "scenario": "Write 60 to 120 words to a product manager. A new application page was tested against the old one on 40,000 applicants. Completion rose from 61.0% to 62.1%. The 95% confidence interval for the difference is -0.2 to +2.4 percentage points. The new page costs about $80,000 to roll out.",
+    "scenario": "Write 60 to 120 words to a product manager. A new application page was tested against the old one on 20,000 applicants. Completion rose from 61.0% to 62.1%. The 95% confidence interval for the difference is -0.2 to +2.4 percentage points. The new page costs about $80,000 to roll out.",
     "checks": [
       {
         "label": "Says the result is not statistically significant, or that the interval includes zero",
@@ -551,7 +551,7 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "label": "Proposes a specific next step with a date or time",
-        "re": "(demo|session|call).{0,80}(monday|tuesday|wednesday|thursday|friday|\\d{1,2}(:\\d{2})? ?(am|pm)|next week|on \\w+ \\d)"
+        "re": "(demo|session|call).{0,250}(monday|tuesday|wednesday|thursday|friday|\\d{1,2}(:\\d{2})? ?(am|pm)|next week|on \\w+ \\d)"
       },
       {
         "label": "Asks to confirm or correct your summary",
@@ -630,7 +630,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Is it plain enough for a store owner who is not technical?"
     ],
     "model": "Hi [Name],\n\nI understand this is awkward with your customers, and I am looking into it now.\n\nTo trace each refund, please send me:\n1. The order ID or Affirm transaction ID for each of the three customers.\n2. The refund amount for each, and whether it was a full or partial refund.\n3. How you issued it: the button in your store admin, a plugin, or your own API call, and any message the admin showed afterward.\n\nWith those I can check each transaction's status on our side and see whether the refund reached us. If it did not, the cause is usually in the connection between the store and Affirm, and I will tell you exactly what to fix.\n\nI will update you within 2 hours of receiving the IDs, and sooner if I find the cause.\n\nBest regards,\n[Name]",
-    "src": "https://docs.affirm.com/payments/docs/direct-api-overview",
+    "src": "https://docs.affirm.com/developers/docs/read-void-refund-and-update-transactions",
     "from": [
       "solutions-prep:w02"
     ]
@@ -679,7 +679,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Does it avoid blaming another team?",
       "Does it separate facts from your guesses?"
     ],
-    "model": "Subject: Escalation: ticket 88213, 140 developers unable to merge since 16:00 UTC yesterday\n\nHi [Lead],\n\n[Customer]'s CI jobs have been stuck in pending on their self-managed runners since yesterday 16:00 UTC. Their 140 developers cannot merge. Ticket 88213 is at priority 2.\n\nWhat I checked: the runners show online, and the job tags match the runner tags. So the obvious causes are ruled out.\n\nAsk: can a runner specialist join a call with the customer today, by 15:00 UTC? I will set it up and take notes.\n\nContext: the account renews in 6 weeks at $420,000 a year, and the sponsor has asked twice for an update.\n\nI will post updates in the ticket every 2 hours until it is resolved.\n\nThanks,\n[Name]",
+    "model": "Subject: Escalation: ticket 88213, 140 developers unable to merge since 16:00 UTC yesterday\n\nHi [Lead],\n\n[Customer]'s CI jobs have been stuck in pending on their self-managed runners since yesterday 16:00 UTC. Their 140 developers cannot merge. Ticket 88213 is at priority 2.\n\nWhat I checked: the runners show online, and the job tags match the runner tags. So the obvious causes are ruled out.\n\nAsk: can a runner specialist join a call with the customer today, by 15:00 UTC? I will set it up and take notes.\n\nContext: the account renews in 6 weeks at $420,000 a year.\n\nI will post updates in the ticket every 2 hours until it is resolved.\n\nThanks,\n[Name]",
     "src": "https://handbook.gitlab.com/handbook/customer-experience/csm/health-score-triage/",
     "from": [
       "solutions-prep:w03"

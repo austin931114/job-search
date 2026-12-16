@@ -229,7 +229,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "analyst"
     ],
-    "q": "An A/B test on 2 million users finds a statistically significant lift in click rate from 4.00% to 4.02%. What should you report?",
+    "q": "An A/B test on 20 million users finds a statistically significant lift in click rate from 4.00% to 4.02%. What should you report?",
     "o": [
       "The difference is real but tiny; judge whether 0.02 points is worth the cost of the change",
       "The new design is a clear success",
@@ -246,7 +246,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The test worked: it detected a small effect.",
       "A small p-value can come from a small effect measured on a large sample."
     ],
-    "s": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm",
+    "s": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/",
     "from": [
       "analyst-prep:st-08"
     ]
@@ -277,7 +277,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A slope in dollars is not a percent, and a regression on observed data does not prove cause.",
       "That describes R-squared, not the slope."
     ],
-    "s": "https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm",
+    "s": "https://people.duke.edu/~rnau/regintro.htm",
     "from": [
       "analyst-prep:st-09"
     ]
@@ -308,7 +308,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The issue is stopping early, not running long.",
       ""
     ],
-    "s": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm",
+    "s": "https://www.fda.gov/media/78495/download",
     "from": [
       "analyst-prep:st-10"
     ]

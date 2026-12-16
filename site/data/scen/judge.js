@@ -891,7 +891,7 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "best": 0,
     "worst": 1,
-    "src": "https://handbook.gitlab.com/handbook/sales/command-of-the-message/",
+    "src": "https://handbook.gitlab.com/handbook/sales/playbook/discovery/",
     "from": [
       "solutions-prep:j01"
     ]

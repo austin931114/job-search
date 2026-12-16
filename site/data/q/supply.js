@@ -118,7 +118,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "That is half the EOQ: the average inventory, not the order size.",
       "",
-      "That forgets the 2 in the formula or doubles the result.",
+      "That doubles the EOQ.",
       "That is wrong by a factor of 10."
     ],
     "s": "https://ecampusontario.pressbooks.pub/fundamentalsopsmgmt/chapter/8-5-inventory-models-for-certain-demand-economic-order-quantity-eoq-model/",

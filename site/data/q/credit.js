@@ -183,7 +183,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "This is LGD x EAD, the loss if the loan defaults for sure.",
       "This is ten times the right value."
     ],
-    "s": "https://www.bis.org/basel_framework/chapter/CRE/35.htm",
+    "s": "https://www.bis.org/committees/bcbs/basel-framework/standard/cre/35/inforce/2023-01-01/published/2020-03-27",
     "from": [
       "analyst-prep:cr-06"
     ]

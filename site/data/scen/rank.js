@@ -324,7 +324,7 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "e": "Agenda, situation, impact, outcome and decision process, then a summary and a next step. Showing the product comes after, once you know what to show.",
-    "src": "https://handbook.gitlab.com/handbook/sales/command-of-the-message/",
+    "src": "https://handbook.gitlab.com/handbook/sales/playbook/discovery/",
     "from": [
       "solutions-prep:r01"
     ]

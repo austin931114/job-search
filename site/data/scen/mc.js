@@ -579,7 +579,7 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "a": 1,
     "e": "Check that the experiment ran as designed, starting with the split, before you read any effect.",
-    "src": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm",
+    "src": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc24.htm",
     "from": [
       "analyst-prep:m02"
     ]
@@ -750,7 +750,7 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "a": 0,
     "e": "Before reading a change in a survey result, check whether the response rate or the way the survey was given changed.",
-    "src": "https://www.census.gov/programs-surveys/acs/methodology/sample-size-and-data-quality/response-rates.html",
+    "src": "https://www2.census.gov/about/policies/quality/quality-standards.pdf",
     "from": [
       "analyst-prep:m05"
     ]
@@ -1295,7 +1295,7 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "a": 1,
-    "src": "https://www.kernel.org/doc/html/latest/admin-guide/md.html",
+    "src": "https://archive.kernel.org/oldwiki/raid.wiki.kernel.org/index.php/Mdstat.html",
     "from": [
       "technician-prep:m03"
     ]

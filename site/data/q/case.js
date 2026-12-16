@@ -109,7 +109,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "$3,000,000",
       "$2,400,000",
       "$600,000",
-      "$2,940,000"
+      "$2,880,000"
     ],
     "a": [
       1
@@ -119,7 +119,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That is interest income before losses.",
       "",
       "That is the credit loss alone.",
-      "This takes 4% of the interest income, $60,000. Losses are a share of balances, not of interest."
+      "This takes 4% of the interest income, $120,000. Losses are a share of balances, not of interest."
     ],
     "s": "https://www.capitalonecareers.com/en/cracking-the-business-analyst-interview-students-101-cdev",
     "from": [

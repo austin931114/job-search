@@ -429,7 +429,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "This is only the promoter percentage; detractors must be subtracted.",
       "This subtracts raw counts (110 minus 40) instead of percentages of all 200 answers.",
-      "This counts passives as promoters (160 of 200), but passives are neither."
+      "This adds passives to promoters (160 of 200) and subtracts no detractors. Passives count in the total but are neither."
     ],
     "s": "https://help.surveymonkey.com/en/surveymonkey/create/net-promoter-score/",
     "from": [

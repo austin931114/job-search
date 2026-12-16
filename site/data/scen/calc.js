@@ -30,7 +30,7 @@ window.SCEN = (window.SCEN || []).concat([
         "answer": 10,
         "show": "10",
         "tol": 0,
-        "why": "8.2 ÷ 0.75 = 10.95, and you cannot install 0.95 of a server, so round down."
+        "why": "8.21 ÷ 0.75 = 10.95, and you cannot install 0.95 of a server, so round down."
       }
     ],
     "work": "Step 1. Continuous limit: 30 A × 0.8 = 24 A.\nStep 2. Three-phase kVA = V × A × 1.732 ÷ 1,000 = 208 × 24 × 1.732 ÷ 1,000 = 8.65 kVA.\nStep 3. kW = kVA × power factor = 8.65 × 0.95 = 8.21 kW.\nStep 4. Servers = 8.21 ÷ 0.75 = 10.9, so 10 servers.\n\nSay it in one line: \"One 30 A, 208 V three-phase circuit gives about 8.2 kW of continuous load, so 10 of these servers per circuit. For 12 servers, the cabinet needs a second circuit, which also gives the A and B feeds a 2N customer would want.\"",
