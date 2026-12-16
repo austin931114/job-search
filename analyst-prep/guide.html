@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study guide - Analyst interview practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wide">
+<div class="guide">
+  <aside class="toc-side" aria-label="Sections">
+    <span class="eyebrow">Sections</span>
+    <span class="toc-group"><span class="tier tier-more">Core</span></span>
+    <a href="#sql" data-topic="sql"><span class="num-dot">1</span>SQL</a>
+    <a href="#stats" data-topic="stats"><span class="num-dot">2</span>Statistics</a>
+    <a href="#excel" data-topic="excel"><span class="num-dot">3</span>Excel</a>
+    <a href="#bi" data-topic="bi"><span class="num-dot">4</span>Power BI and Tableau</a>
+    <span class="toc-group"><span class="tier tier-less">By employer</span></span>
+    <a href="#case" data-topic="case"><span class="num-dot">5</span>Business cases</a>
+    <a href="#pay" data-topic="payments"><span class="num-dot">6</span>Payment networks</a>
+    <a href="#credit" data-topic="credit"><span class="num-dot">7</span>Mortgage credit risk</a>
+    <a href="#sales" data-topic="salesops"><span class="num-dot">8</span>Sales operations</a>
+    <a href="#ba" data-topic="ba"><span class="num-dot">9</span>Requirements and ALM</a>
+    <a href="#gov" data-topic="govdata"><span class="num-dot">10</span>Public sector data</a>
+    <span class="toc-group"><span class="tier tier-skip">Interview</span></span>
+    <a href="#hiring"><span class="num-dot">11</span>Hiring stages</a>
+    <a href="#behav"><span class="num-dot">12</span>Behavioral answers</a>
+  </aside>
+
+  <div class="guide-body">
+    <h1>Study guide</h1>
+    <p class="lead">The facts behind the practice questions: four core skills every target role names, then one section per employer, then how each employer hires.</p>
+
+    <div class="callout tip">
+      <span class="label">How to use this page</span>
+      <ol>
+        <li>Do sections 1 to 4 first. Every posting in this track asks for SQL, Excel, or a BI tool, and most ask for statistics.</li>
+        <li>Then read only the sections for your next interview. The tag beside each section names the employer.</li>
+        <li>Tap any word with a dotted underline for a short refresher. The <a href="glossary.html">Terms</a> page has them all.</li>
+        <li>Read a section once, then press its quiz button. Testing yourself helps more than reading again.</li>
+      </ol>
+    </div>
+
+    <div class="card small">
+      <p style="margin-top:0"><span class="tag src-emp">Employer page</span> Facts about hiring steps, values, and postings come from each employer's own careers pages and postings, read on 2026-12-16.</p>
+      <p><span class="tag src-advice">Documented</span> Technical facts come from official documentation: PostgreSQL, Microsoft, Tableau, NIST, Freddie Mac, FHFA, FASB, the Federal Reserve, NCUA, the Scrum Guide, HHS, and the Census Bureau. Each linked page loaded on 2026-12-16.</p>
+      <p style="margin-bottom:0"><span class="tag src-rep">Not confirmed</span> Marks a claim from search snippets or a single read that could not be checked.</p>
+    </div>
+
+    <!-- 1 -->
+    <section class="topic" id="sql" data-topic="sql">
+      <div class="topic-head">
+        <span class="num">1</span>
+        <div><p class="tier-line"><span class="tier tier-more">Core</span> <span>About 45 minutes with the quiz and SQL scenarios</span></p><h2>SQL</h2><p class="sub">Named in the Freddie Mac, Fairfax County, and Navy Federal postings, and the most common live exercise for analyst roles.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>A query runs in this order: FROM and JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT. That is why WHERE cannot use an alias or an aggregate.</li>
+            <li>Before any join, say the grain of each table: what one row means.</li>
+            <li>NULL is not equal to anything, even NULL. Test it with IS NULL.</li>
+            <li>A window function adds a value to every row without collapsing them. Filter on it in an outer query or CTE.</li>
+          </ul>
+        </div>
+        <h3>Joins</h3>
+        <div class="tw"><table>
+          <tr><th>Join</th><th>Keeps</th><th>Typical use</th></tr>
+          <tr><td>INNER JOIN</td><td>Rows with a match on both sides</td><td>Orders with their customer details</td></tr>
+          <tr><td>LEFT JOIN</td><td>Every left row; NULLs where the right has no match</td><td>Customers who never ordered: add <code>WHERE right.key IS NULL</code></td></tr>
+          <tr><td>Self join</td><td>A table joined to itself</td><td>January status next to February status for the same loan</td></tr>
+        </table></div>
+        <h3>Window functions</h3>
+        <div class="tw"><table class="kv">
+          <tr><td><code>ROW_NUMBER()</code></td><td>1, 2, 3 with no ties. Latest row per loan: <code>ORDER BY as_of DESC</code>, keep 1</td></tr>
+          <tr><td><code>RANK()</code>, <code>DENSE_RANK()</code></td><td>Ties share a rank. RANK skips after a tie (1, 1, 3); DENSE_RANK does not (1, 1, 2)</td></tr>
+          <tr><td><code>LAG(x)</code>, <code>LEAD(x)</code></td><td>The value from the row before or after: month-over-month change</td></tr>
+          <tr><td><code>SUM(x) OVER (PARTITION BY ... ORDER BY ...)</code></td><td>Running total within each group</td></tr>
+        </table></div>
+        <h3>How to work a live SQL question</h3>
+        <ol>
+          <li>Restate the output: which columns, one row per what.</li>
+          <li>Ask about edge cases: ties, NULLs, rows that leave the data, time zones.</li>
+          <li>Build in steps, one CTE at a time, and check the row count at each step.</li>
+          <li>Trace the sample rows by hand and compare with what you expect.</li>
+        </ol>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p><code>NOT IN (subquery)</code> returns no rows at all if the subquery returns a NULL. Use <code>NOT EXISTS</code> or a LEFT JOIN with IS NULL. Integer division also bites: in PostgreSQL <code>5 / 2</code> is 2, so multiply by <code>100.0</code> before dividing.</p>
+        </div>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <p class="muted small">Answer out loud first, then open the answer.</p>
+        <details><summary>Why does <code>WHERE SUM(amount) &gt; 1000</code> fail?</summary><p class="ans">WHERE runs before grouping, so no group total exists yet. Use HAVING.</p></details>
+        <details><summary>A LEFT JOIN returns fewer rows than the left table has. What likely happened?</summary><p class="ans">A condition on the right table sits in WHERE, which removes the rows where it is NULL. Move it into the ON clause.</p></details>
+        <details><summary>Three reps tie for first. Which function keeps all three and gives the next rep rank 2?</summary><p class="ans">DENSE_RANK.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="quiz.html?topics=sql&amp;count=all&amp;start=1">Quiz me on SQL (15 questions) <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="scenarios.html?types=sql">SQL exercises (6)</a></div>
+      </div>
+      <div class="card learn" data-media="sql"></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="topic" id="stats" data-topic="stats">
+      <div class="topic-head">
+        <span class="num">2</span>
+        <div><p class="tier-line"><span class="tier tier-more">Core</span> <span>About 35 minutes with the quiz</span></p><h2>Statistics and experiments</h2><p class="sub">Named in the Freddie Mac quantitative and Fairfax County postings, and behind any A/B test or survey question.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>A p-value is the chance of data this extreme if there were no effect. It is not the chance the effect is real.</li>
+            <li>A 95% confidence interval that includes zero means the result is not significant at 5%.</li>
+            <li>Before reading an experiment, check that the groups have the planned sizes.</li>
+            <li>Association is not cause. Name what else could drive both variables.</li>
+          </ul>
+        </div>
+        <h3>Errors in a test</h3>
+        <div class="tw"><table>
+          <tr><th></th><th>No real effect</th><th>Real effect</th></tr>
+          <tr><td>Test says effect</td><td>Type I error (false positive), rate alpha</td><td>Correct; probability is power</td></tr>
+          <tr><td>Test says no effect</td><td>Correct</td><td>Type II error (false negative), rate beta</td></tr>
+        </table></div>
+        <h3>Reading a result</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>Effect size</td><td>Report the difference with its unit: "1.1 percentage points", not "1.8% better"</td></tr>
+          <tr><td>Interval</td><td>Give the range: "-0.2 to +2.4 points". Wide intervals mean you need more data</td></tr>
+          <tr><td>Segments</td><td>A total can reverse inside every segment when the mix differs (Simpson's paradox). Split by the main segments</td></tr>
+          <tr><td>Regression</td><td>A coefficient is the change in the outcome per unit of the input, holding the others fixed. It is not proof of cause</td></tr>
+        </table></div>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>"p = 0.04, so there is a 96% chance the new page works." The p-value is computed assuming no effect; it says nothing directly about the chance the effect is real.</p>
+        </div>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <details><summary>A 50/50 test has 50,210 and 44,950 users. What do you do first?</summary><p class="ans">Treat it as a sample ratio mismatch: find out why users were lost or misassigned before reading the lift.</p></details>
+        <details><summary>What raises power?</summary><p class="ans">A larger sample, a larger true effect, a higher alpha, or less noise in the metric.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="quiz.html?topics=stats&amp;count=all&amp;start=1">Quiz me on statistics (10 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="stats"></div>
+    </section>
+
+    <!-- 3 -->
+    <section class="topic" id="excel" data-topic="excel">
+      <div class="topic-head">
+        <span class="num">3</span>
+        <div><p class="tier-line"><span class="tier tier-more">Core</span> <span>About 20 minutes with the quiz</span></p><h2>Excel</h2><p class="sub">Named in the Freddie Mac credit risk and Fairfax County postings.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>VLOOKUP defaults to approximate match. For IDs, pass FALSE, or use XLOOKUP, which defaults to exact.</li>
+            <li>SUMIFS puts the sum range first, then pairs of range and condition.</li>
+            <li><code>$E$1</code> stays fixed when you fill a formula down.</li>
+            <li>A lookup that fails on keys that look equal usually has a stray space. TRIM both sides.</li>
+          </ul>
+        </div>
+        <div class="tw"><table class="kv">
+          <tr><td><code>=XLOOKUP(id, ids, names, "Not found")</code></td><td>Exact match, any direction, with a message when nothing matches</td></tr>
+          <tr><td><code>=INDEX(names, MATCH(id, ids, 0))</code></td><td>The same in any Excel version. The 0 means exact</td></tr>
+          <tr><td><code>=SUMIFS(amount, region, "East", month, "Mar")</code></td><td>Sum with several conditions</td></tr>
+          <tr><td><code>=UNIQUE(range)</code></td><td>Distinct values, spilled into cells below</td></tr>
+          <tr><td>PivotTable, Show Values As</td><td>% of Grand Total, running total, difference from, without changing the data</td></tr>
+        </table></div>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>A PivotTable does not change when the data changes until you refresh it.</p>
+        </div>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <details><summary>VLOOKUP returns prices for IDs that are not in the list. Why?</summary><p class="ans">The fourth argument is missing, so it runs approximate match and returns the nearest smaller ID.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="quiz.html?topics=excel&amp;count=all&amp;start=1">Quiz me on Excel (8 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="excel"></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="topic" id="bi" data-topic="bi">
+      <div class="topic-head">
+        <span class="num">4</span>
+        <div><p class="tier-line"><span class="tier tier-more">Core</span> <span>About 30 minutes with the quiz</span></p><h2>Power BI and Tableau</h2><p class="sub">Power BI is named in the Fairfax County posting; Tableau and MicroStrategy in the Freddie Mac credit risk posting.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>Model as a star: one fact table of events, joined to dimension tables that describe them.</li>
+            <li>A measure is computed when a visual asks for it, in that visual's filter context. A calculated column is computed per row at refresh.</li>
+            <li><code>CALCULATE</code> changes the filter context. Percent of total: <code>DIVIDE([Sales], CALCULATE([Sales], ALL(Region)))</code>.</li>
+            <li>Tableau's FIXED expression ignores the view's dimensions and is computed before dimension filters.</li>
+          </ul>
+        </div>
+        <div class="tw"><table>
+          <tr><th>Question</th><th>Power BI</th><th>Tableau</th></tr>
+          <tr><td>Value per customer regardless of the view</td><td>Measure with CALCULATE and ALLEXCEPT, or a calculated column</td><td><code>{FIXED [Customer ID] : ...}</code></td></tr>
+          <tr><td>Two dates to one date table</td><td>One active relationship; USERELATIONSHIP in a measure for the other</td><td>Relationships or a date scaffold</td></tr>
+          <tr><td>Each user sees only their rows</td><td>Row-level security roles</td><td>User filters or row-level policies</td></tr>
+          <tr><td>Keep history when attributes change</td><td colspan="2">Type 2 slowly changing dimension: a new row per version with dates</td></tr>
+        </table></div>
+        <h3>Dashboard design for a reader</h3>
+        <ul>
+          <li>Start from the decision the reader must make, then pick three to five measures.</li>
+          <li>Put the headline number first, its trend next, and detail on a second page.</li>
+          <li>Label units and the date the data was refreshed.</li>
+        </ul>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>A measure that shows the same value in every row usually means the visual's filter does not reach the measure's table: check the relationship and its direction.</p>
+        </div>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <details><summary>In a one-to-many relationship, which side is the dimension?</summary><p class="ans">The one side.</p></details>
+        <details><summary>A Tableau dimension filter does not change a FIXED calculation. How do you make it apply?</summary><p class="ans">Add the filter to context.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="quiz.html?topics=bi&amp;count=all&amp;start=1">Quiz me on BI (8 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="bi"></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="topic" id="case" data-topic="case">
+      <div class="topic-head">
+        <span class="num">5</span>
+        <div><p class="tier-line"><span class="tier tier-less">Capital One</span> <span>About 60 minutes with the case scenarios</span></p><h2>Business cases</h2><p class="sub">Capital One's business analyst process centers on case interviews.</p></div>
+        <span class="tag src-emp">Employer page</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>Capital One describes its cases as practical business problems, with "a good deal of math".</li>
+            <li>It says the process matters as much as the answer, and the answer should be a recommendation with the reasons.</li>
+            <li>Clarify, structure, compute out loud, recommend, then name risks and a next step.</li>
+          </ul>
+        </div>
+        <h3>Structures that fit most finance cases</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>Profit</td><td>Revenue - cost; revenue = customers x spend per customer x rate</td></tr>
+          <tr><td>Break-even</td><td>Fixed cost / margin per unit</td></tr>
+          <tr><td>Payback</td><td>Upfront cost / yearly net per unit</td></tr>
+          <tr><td>Card product</td><td>Interchange + interest + fees - rewards - credit losses - funding - acquisition cost</td></tr>
+        </table></div>
+        <h3>Mental math to practice</h3>
+        <ul>
+          <li>Percent of a large number: 1.5% of $12,000 = $180. 0.13% of $50 million = $65,000.</li>
+          <li>Ratios: $150 / $60 = 2.5. Divide both by the same number first.</li>
+          <li>Write units on every number you say.</li>
+        </ul>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Jumping into math before agreeing on the goal. Ask what the business owner wants to decide and by when.</p>
+        </div>
+        <p class="small muted">Capital One also says some positions include an online assessment before interviews, and that interviews are by video. It says not to discuss your resume during a case.</p>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <details><summary>Spend is $12,000 a year, interchange 2.0%, rewards 1.5%, acquisition $150. What is the payback?</summary><p class="ans">$240 - $180 = $60 a year, so 2.5 years.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="quiz.html?topics=case&amp;count=all&amp;start=1">Quiz me on cases (8 questions) <span class="arrow" aria-hidden="true">→</span></a><a class="btn" href="scenarios.html?types=case,rank">Case scenarios</a></div>
+      </div>
+      <div class="card learn" data-media="case"></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="topic" id="pay" data-topic="payments">
+      <div class="topic-head">
+        <span class="num">6</span>
+        <div><p class="tier-line"><span class="tier tier-less">Capital One</span> <span>About 25 minutes with the quiz</span></p><h2>Payment networks</h2><p class="sub">Background for the Global Payment Network team.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>Capital One completed its all-stock acquisition of Discover on May 18, 2025.</li>
+            <li>Its 2025 10-K says the Global Payment Network includes Discover Network, PULSE, Diners Club International, and Network Partners, and sits in the Consumer Banking segment.</li>
+            <li>In a four-party network the merchant's bank pays interchange to the issuer. In Discover's three-party model the network is also issuer and acquirer, and the 10-K calls the counterpart an issuer rate.</li>
+          </ul>
+        </div>
+        <div class="tw"><table>
+          <tr><th>Party</th><th>Role in a card purchase</th></tr>
+          <tr><td>Cardholder</td><td>Pays with the card</td></tr>
+          <tr><td>Issuer</td><td>The cardholder's bank; approves the purchase and earns interchange</td></tr>
+          <tr><td>Network</td><td>Routes the authorization and settlement; sets interchange; earns network fees</td></tr>
+          <tr><td>Acquirer</td><td>The merchant's bank; pays the merchant and charges a merchant discount</td></tr>
+          <tr><td>Merchant</td><td>Accepts the card and pays the merchant discount</td></tr>
+        </table></div>
+        <h3>Regulation II (debit)</h3>
+        <p>The rule text caps debit interchange for issuers with $10 billion or more in assets at 21 cents plus 5 basis points of the transaction, plus up to 1 cent for fraud prevention. On October 26, 2026 the Eighth Circuit affirmed a judgment vacating the 21-cent cap; a law firm summary says it does not take effect until the court's mandate issues. Say "the rule text sets", and check the status before your interview. Regulation II covers debit only.</p>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Treating network fees and interchange as the same money. Interchange goes to the issuer; network fees go to the network.</p>
+        </div>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <details><summary>A merchant asks to cut the network fee from 0.13% to 0.10%. How much must its volume grow to keep fee revenue flat?</summary><p class="ans">0.13 / 0.10 = 1.3, so 30%.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="quiz.html?topics=payments&amp;count=all&amp;start=1">Quiz me on payments (8 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="pay"></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="topic" id="credit" data-topic="credit">
+      <div class="topic-head">
+        <span class="num">7</span>
+        <div><p class="tier-line"><span class="tier tier-less">Freddie Mac</span> <span>About 50 minutes with the quiz</span></p><h2>Mortgage credit risk</h2><p class="sub">The credit risk posting asks for "credit risk, financial risk, and the mortgage life cycle"; the quantitative posting for EAD, PD, and LGD models.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>LTV is loan / value; DTI is monthly debt payments / gross monthly income; credit scores run 300 to 850.</li>
+            <li>Expected loss = PD x LGD x EAD.</li>
+            <li>Compare loan vintages at the same age, not the same calendar month.</li>
+            <li>Under CECL, lenders reserve for expected credit losses over the contractual term from day one.</li>
+          </ul>
+        </div>
+        <h3>Freddie Mac's single-family loan-level dataset</h3>
+        <ul>
+          <li>Public, free with registration, loans from 1999 onward; about 56 million loans through June 30, 2026, per the July 2026 user guide.</li>
+          <li>Origination file: credit score, LTV, CLTV, DTI, loan purpose, property type. DTI values above 65% are not reported.</li>
+          <li>Monthly performance file: unpaid balance, delinquency status in months, zero balance codes for payoff, short sale, REO.</li>
+        </ul>
+        <h3>Credit risk transfer</h3>
+        <p>Freddie Mac began CRT in 2013. STACR notes and ACIS insurance pass part of the credit risk on reference pools to private investors. The CRT handbook reports more than $115 billion of risk transferred on more than $3.5 trillion of loans as of July 2025.</p>
+        <h3>Regulation and limits</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>Conforming loan limit</td><td>2027 baseline for one-unit homes: $855,400, up from $832,750 (FHFA, 2026-11-24)</td></tr>
+          <tr><td>Capital</td><td>FHFA's Enterprise Regulatory Capital Framework, final rule December 17, 2020</td></tr>
+          <tr><td>Model risk</td><td>FHFA Advisory Bulletin 2013-07 sets model risk management expectations</td></tr>
+        </table></div>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Reporting a calendar delinquency rate that falls because many new loans entered the book. New loans have not had time to go late; compare by vintage.</p>
+        </div>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <details><summary>$300 million pool, PD 1.5%, severity 25%. Expected loss?</summary><p class="ans">$1.125 million.</p></details>
+        <details><summary>A loan was current in January and paid off in February. Is it in the January-to-February roll rate?</summary><p class="ans">It depends on your definition; say which. With an inner join on February rows it drops out of the base.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="quiz.html?topics=credit&amp;count=all&amp;start=1">Quiz me on credit (15 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="credit"></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="topic" id="sales" data-topic="salesops">
+      <div class="topic-head">
+        <span class="num">8</span>
+        <div><p class="tier-line"><span class="tier tier-less">Cisco</span> <span>About 25 minutes with the quiz</span></p><h2>Sales operations</h2><p class="sub">The Cisco posting stresses sales operations, process optimization, licensing, quoting, and order tracking.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>Forecast categories, such as Pipeline, Best Case, Commit, and Closed, group deals by confidence. In Salesforce each stage maps to one.</li>
+            <li>Pipeline coverage = open pipeline / remaining quota. Needed coverage is about 1 / win rate.</li>
+            <li>Bookings, revenue, ARR, and RPO measure different things; use the company's definitions.</li>
+          </ul>
+        </div>
+        <div class="tw"><table class="kv">
+          <tr><td>Bookings</td><td>Value of contracts signed in the period</td></tr>
+          <tr><td>Revenue</td><td>Amount recognized in the period under accounting rules</td></tr>
+          <tr><td>ARR</td><td>Yearly value of recurring contracts at a point in time</td></tr>
+          <tr><td>RPO</td><td>Contracted revenue not yet recognized; Cisco reported $31.5 billion at the end of fiscal 2022</td></tr>
+        </table></div>
+        <h3>Posting details</h3>
+        <p>Job 2023574 is on the Cisco Workspace for Government team in Reston. It asks for 5 years of related experience or a master's degree, experience in sales operations, process optimization, and program execution, and prefers an active Secret clearance, Cisco Smart Licensing, and Jira and Confluence. It names no SQL or BI tool, so expect process and tooling questions more than coding.</p>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Adding Commit and Best Case as if both will close. Weight categories by their historical close rates.</p>
+        </div>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <details><summary>Win rate 25%. How much pipeline covers a $2 million quota?</summary><p class="ans">About $8 million, 4x coverage.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="quiz.html?topics=salesops&amp;count=all&amp;start=1">Quiz me on sales ops (7 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="sales"></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="topic" id="ba" data-topic="ba">
+      <div class="topic-head">
+        <span class="num">9</span>
+        <div><p class="tier-line"><span class="tier tier-less">Navy Federal</span> <span>About 25 minutes with the quiz</span></p><h2>Requirements, delivery, and balance sheet risk</h2><p class="sub">Posting 32243 asks for user stories, acceptance criteria, core banking platforms, and agile delivery.</p></div>
+        <span class="tag src-advice">Documented</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>Scrum has three accountabilities: Product Owner, Scrum Master, and Developers. The Product Owner orders the Product Backlog.</li>
+            <li>A Sprint is one month or less. Work is done only when it meets the Definition of Done.</li>
+            <li>A good user story has acceptance criteria a tester can mark pass or fail.</li>
+            <li>For a credit union, NCUA measures interest rate risk with net economic value under rate shocks.</li>
+          </ul>
+        </div>
+        <h3>Requirements in practice</h3>
+        <div class="tw"><table class="kv">
+          <tr><td>User story</td><td>As a member, I want ..., so that ...</td></tr>
+          <tr><td>Acceptance criteria</td><td>Given ..., when ..., then ...</td></tr>
+          <tr><td>UAT</td><td>Business users confirm the change against the acceptance criteria</td></tr>
+          <tr><td>Traceability</td><td>Each requirement links to the test that proves it</td></tr>
+        </table></div>
+        <h3>NCUA interest rate risk</h3>
+        <p>The NEV Supervisory Test reads the +300 basis point shock. Low risk: post-shock NEV above 7% and sensitivity below 40%. Moderate: 4% to 7% or 40% to 65%. High: below 4% or above 65%. NCUA removed the extreme level in 2022, and a high rating does not automatically mean a downgrade.</p>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Accepting a late requirement quietly to keep a date. Write it as a backlog item and let the Product Owner decide.</p>
+        </div>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <details><summary>Who decides whether a late change goes into this release?</summary><p class="ans">The Product Owner, who is accountable for the backlog order.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="quiz.html?topics=ba&amp;count=all&amp;start=1">Quiz me on requirements and ALM (6 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="ba"></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="topic" id="gov" data-topic="govdata">
+      <div class="topic-head">
+        <span class="num">10</span>
+        <div><p class="tier-line"><span class="tier tier-less">Fairfax County</span> <span>About 20 minutes with the quiz</span></p><h2>Public sector data</h2><p class="sub">The role supports Domestic and Sexual Violence Services: Power BI dashboards, grant reporting, data quality, and governance.</p></div>
+        <span class="tag src-emp">Employer page</span>
+      </div>
+      <div class="card">
+        <div class="callout">
+          <span class="label">In one minute</span>
+          <ul>
+            <li>The posting names Excel, SPSS, Power BI, ArcGIS, and survey software. It prefers Power BI dashboard experience and public presenting of technical data.</li>
+            <li>Client data in human services is sensitive. Use the minimum data needed and suppress small counts.</li>
+            <li>Census ACS estimates carry a 90% margin of error. Divide by 1.645 to get the standard error.</li>
+          </ul>
+        </div>
+        <div class="tw"><table class="kv">
+          <tr><td>Small cells</td><td>Suppress or combine counts small enough to identify a person</td></tr>
+          <tr><td>De-identification</td><td>HIPAA allows Safe Harbor, which removes 18 listed identifiers, or Expert Determination</td></tr>
+          <tr><td>Survey change</td><td>Before reading a change, check the response rate and how the survey was given</td></tr>
+          <tr><td>Seasonality</td><td>Compare with the same month last year before calling a change a trend</td></tr>
+        </table></div>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Deciding two ACS estimates differ because their intervals do not overlap, or that they are the same because they do. Test the difference with its own margin of error.</p>
+        </div>
+      </div>
+      <div class="card recall">
+        <h3>Check yourself</h3>
+        <details><summary>ACS margin of error is 900. What is the standard error?</summary><p class="ans">900 / 1.645, about 547.</p></details>
+        <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="quiz.html?topics=govdata&amp;count=all&amp;start=1">Quiz me on public sector data (4 questions) <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="gov"></div>
+    </section>
+
+    <!-- 11 -->
+    <section class="topic" id="hiring">
+      <div class="topic-head">
+        <span class="num">11</span>
+        <div><p class="tier-line"><span class="tier tier-skip">Interview</span> <span>About 10 minutes</span></p><h2>Hiring stages by employer</h2><p class="sub">What each employer says about its own process. No employer here publishes a scoring rubric or pass mark.</p></div>
+      </div>
+      <div class="card">
+        <div class="tw"><table class="stage-table">
+          <tr><th>Employer</th><th>Stages it describes</th><th>Basis</th></tr>
+          <tr><td>Capital One</td><td>Possible online assessment; recruiter call; mini case (about 30 minutes); virtual Power Day with 2 to 3 more cases, a product strategy conversation, and 1 to 2 job fit or behavioral interviews. Some positions have an hour-long knowledge exam.</td><td><span class="tag src-emp">Employer page</span> Written mainly for students and early-career hiring; a senior role may differ.</td></tr>
+          <tr><td>Freddie Mac</td><td>Apply; Talent Advisor screen; interviews with the hiring leader and team, with technical and behavioral questions tied to values and competencies; selection, offer, and reference checks.</td><td><span class="tag src-emp">Employer page</span></td></tr>
+          <tr><td>Cisco</td><td>Learn; search and apply; connect; prepare; interview and assessment; what's next. About 2 to 3 weeks; some roles add a third-party assessment. Interviews by Webex, phone, or in person.</td><td><span class="tag src-emp">Employer page</span> The process varies by role.</td></tr>
+          <tr><td>Navy Federal</td><td>Required assessments before the application is complete; panel interviews, possibly several rounds, by phone, Teams, or in person.</td><td><span class="tag src-rep">Not confirmed</span> From search snippets of the FAQ page. The posting confirms "an assessment may be required".</td></tr>
+          <tr><td>Fairfax County</td><td>Application screened on minimum, then preferred qualifications; supplemental answers checked against the application; Referred List of 10 to 15; at least half plus one interviewed by a panel of three or more; may include an exercise; references, then background checks after the offer.</td><td><span class="tag src-emp">Employer page</span></td></tr>
+        </table></div>
+      </div>
+      <div class="card learn" data-media="hiring"></div>
+    </section>
+
+    <!-- 12 -->
+    <section class="topic" id="behav">
+      <div class="topic-head">
+        <span class="num">12</span>
+        <div><p class="tier-line"><span class="tier tier-skip">Interview</span> <span>About 60 minutes on the Behavioral page</span></p><h2>Behavioral answers</h2><p class="sub">How to turn a work story into a two-minute answer that shows one stated value.</p></div>
+      </div>
+      <div class="card">
+        <ol>
+          <li><b>Situation</b>, one sentence: where, when, and what was at stake.</li>
+          <li><b>Task</b>: what you were responsible for.</li>
+          <li><b>Action</b>: three or four steps you took. Say "I".</li>
+          <li><b>Result</b>: a number, and what you would do differently.</li>
+        </ol>
+        <p>Freddie Mac says STAR is not formally used there but can help structure an answer. The US Office of Personnel Management recommends STAR to candidates for structured interviews, where every candidate gets the same questions in the same order.</p>
+        <div class="callout trap">
+          <span class="label">Common trap</span>
+          <p>Spending most of the time on the situation. Keep it to one sentence; the action and result are what get rated.</p>
+        </div>
+        <div class="row"><a class="btn primary" href="behavioral.html">Open the behavioral drill <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+      <div class="card learn" data-media="behav"></div>
+    </section>
+
+    <footer class="note">Unofficial study notes. Not affiliated with any employer named here. Nothing on this page leaves your computer.</footer>
+  </div>
+</div>
+</main>
+<script src="common.js"></script>
+<script src="data/media.js"></script>
+<script src="data/glossary.js"></script>
+<script src="gloss.js"></script>
+<script>
+(function () {
+  var P = window.Prep;
+  P.nav('guide.html');
+  P.mount();
+  Array.prototype.forEach.call(document.querySelectorAll('section.topic'), window.Gloss.markSection);
+  Array.prototype.forEach.call(document.querySelectorAll('.learn'), function (c) { if (!c.children.length) c.classList.add('hidden'); });
+  var links = document.querySelectorAll('.toc-side a'), byId = {};
+  Array.prototype.forEach.call(links, function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.topic')), current = null, queued = false;
+  function spy() {
+    queued = false;
+    var line = Math.min(160, innerHeight * 0.3), cur = sections[0].id;
+    sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) cur = s.id; });
+    if (cur === current) return;
+    current = cur;
+    Array.prototype.forEach.call(links, function (a) { a.classList.remove('here'); a.removeAttribute('aria-current'); });
+    byId[cur].classList.add('here'); byId[cur].setAttribute('aria-current', 'true');
+  }
+  addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+  addEventListener('resize', spy);
+  spy();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Behavioral - Analyst interview practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Behavioral drill</h1>
+  <p class="lead">Pick an employer, read what it says it values, then build and time one story for each prompt. Your stories stay in this browser.</p>
+
+  <div class="callout tip">
+    <span class="label">How to use this page</span>
+    <ol>
+      <li>Choose the employer you interview with next. Read its values and interview format.</li>
+      <li>Pick a prompt. Write a short note in each of the four boxes: notes, not a script.</li>
+      <li>Start the timer and say the story out loud. Aim for 2 minutes; stop at 3.</li>
+      <li>Fill the story map at the bottom so each value has at least one story behind it.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">1. Employer</h2>
+    <div class="emp-pick" id="empPick" role="group" aria-label="Employer"></div>
+    <div id="empInfo"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">2. Prompt</h2>
+    <p class="muted small">These prompts are original practice prompts mapped to each employer's stated values. None is a known interview question.</p>
+    <ol class="value-list" id="prompts"></ol>
+  </div>
+
+  <div class="card" id="builder" hidden>
+    <h2 style="margin-top:0">3. Build the story</h2>
+    <p id="curPrompt"></p>
+    <div class="star-grid">
+      <label><span>Situation: where and when, in one sentence</span><textarea id="sS" rows="2"></textarea></label>
+      <label><span>Task: what you were responsible for</span><textarea id="sT" rows="2"></textarea></label>
+      <label><span>Action: what you did, in 3 or 4 steps, with "I"</span><textarea id="sA" rows="4"></textarea></label>
+      <label><span>Result: a number, and what you learned</span><textarea id="sR" rows="2"></textarea></label>
+    </div>
+    <p class="muted small" id="starNote"></p>
+    <div class="row">
+      <button class="btn primary" id="saveStory">Save story</button>
+      <button class="btn" id="timerBtn">Start 2-minute timer</button>
+      <span class="timer" id="timer" aria-live="polite">2:00</span>
+      <button class="btn" id="copyStory">Copy for Claude feedback</button>
+    </div>
+    <div id="checks"></div>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">4. Story map</h2>
+    <p class="muted small">Each row is a prompt. A filled cell means you saved a story for it. One strong story can answer several prompts.</p>
+    <div class="tw"><table class="story-map" id="map"></table></div>
+    <div class="row"><button class="btn" id="clearStories">Clear my stories</button></div>
+  </div>
+
+  <div class="card small">
+    <h2 style="margin-top:0">What the sources say about format</h2>
+    <ul>
+      <li><span class="tag src-emp">Employer page</span> Freddie Mac says STAR is not formally used there but can help structure an answer, and that its questions aim at the "how" behind your results.</li>
+      <li><span class="tag src-emp">Employer page</span> Capital One names problem solving, influence, and results focus as behavioral themes, and says its cases care about process as much as the answer.</li>
+      <li><span class="tag src-advice">Documented</span> The US Office of Personnel Management describes structured interviews: the same questions in the same order for every candidate, rated on a common scale, often by a panel. Public-sector panels such as Fairfax County's often work this way; the county does not publish its own scoring.</li>
+      <li><span class="tag src-rep">Not confirmed</span> Navy Federal's interview format comes from search snippets of its FAQ page, not a direct read.</li>
+    </ul>
+    <p class="muted">Sources: <a href="https://careers.freddiemac.com/us/en/blogarticle/ask-the-talent-team-what-is-competency-based-interviewing" target="_blank" rel="noopener">Freddie Mac: competency-based interviewing</a>, <a href="https://www.capitalonecareers.com/what-to-expect-during-your-capital-one-interview-students-101" target="_blank" rel="noopener">Capital One: what to expect</a>, <a href="https://www.opm.gov/policy-data-oversight/assessment-and-selection/structured-interviews/" target="_blank" rel="noopener">OPM: structured interviews</a>.</p>
+  </div>
+  <footer class="note">Unofficial study notes. Not affiliated with any employer named here. Nothing on this page leaves your computer.</footer>
+</main>
+<script src="common.js"></script>
+<script src="data/behavioral.js"></script>
+<script>
+(function () {
+  var P = window.Prep, B = window.BEHAVIORAL, E = B.employers;
+  P.nav('behavioral.html');
+  function $(id) { return document.getElementById(id); }
+  function st() { var s = P.load(); return s.beh || { emp: 'capitalone', stories: {} }; }
+  function store(fn) { P.update(function (s) { s.beh = s.beh || { emp: 'capitalone', stories: {} }; fn(s.beh); }); }
+  var cur = null, timerId = null, left = 120;
+
+  function renderEmp() {
+    var b = st();
+    $('empPick').innerHTML = Object.keys(E).map(function (k) {
+      return '<button data-k="' + k + '" class="' + (k === b.emp ? 'sel' : '') + '" aria-pressed="' + (k === b.emp) + '">' + P.esc(E[k].name) + '</button>';
+    }).join('');
+    var e = E[b.emp];
+    $('empInfo').innerHTML =
+      '<p><b>' + P.esc(e.role) + '</b></p>' +
+      '<h3>What it says it values</h3><ul class="value-list">' + e.values.map(function (v) {
+        return '<li><span class="vn">' + P.esc(v.name) + '</span> <span class="vq">' + P.esc(v.text) + '</span></li>';
+      }).join('') + '</ul>' +
+      '<h3>Interview format</h3><p>' + P.esc(e.format) + '</p>' +
+      '<p class="muted small"><b>How solid this is:</b> ' + P.esc(e.basis) + '</p>' +
+      '<p class="small">Sources: <a href="' + P.esc(e.src) + '" target="_blank" rel="noopener">' + P.esc(P.sourceLabel(e.src)) + '</a>, <a href="' + P.esc(e.src2) + '" target="_blank" rel="noopener">' + P.esc(P.sourceLabel(e.src2)) + '</a></p>';
+    renderPrompts();
+  }
+  function renderPrompts() {
+    var b = st();
+    $('prompts').innerHTML = B.prompts.filter(function (p) { return p.emp.indexOf(b.emp) >= 0; }).map(function (p) {
+      var has = b.stories[p.id];
+      return '<li><button class="btn small" data-p="' + p.id + '">' + (has ? 'Edit' : 'Build') + '</button> <span class="vn">' + P.esc(p.q) + '</span> <span class="vq muted small">Maps to: ' + P.esc(p.value) + (has ? '. Story saved.' : '') + '</span></li>';
+    }).join('');
+  }
+  function open(id) {
+    cur = B.prompts.filter(function (p) { return p.id === id; })[0];
+    var s = st().stories[id] || {};
+    $('builder').hidden = false;
+    $('curPrompt').innerHTML = '<b>' + P.esc(cur.q) + '</b><br><span class="muted small">Tip: ' + P.esc(cur.tip) + '</span>';
+    ['S', 'T', 'A', 'R'].forEach(function (k) { $('s' + k).value = s[k] || ''; });
+    $('checks').innerHTML = '';
+    $('builder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function story() { var o = {}; ['S', 'T', 'A', 'R'].forEach(function (k) { o[k] = $('s' + k).value.trim(); }); return o; }
+  function check(o) {
+    var all = [o.S, o.T, o.A, o.R].join(' ');
+    var words = all ? all.split(/\s+/).length : 0;
+    var c = [
+      ['Every part has notes', o.S && o.T && o.A && o.R],
+      ['The action says "I", not only "we"', /\bI\b/.test(o.A)],
+      ['The result has a number', /\d/.test(o.R)],
+      ['Notes are short enough to say in about 2 minutes (under 250 words)', words > 0 && words < 250]
+    ];
+    $('checks').innerHTML = '<ul class="checks">' + c.map(function (x) { return '<li><span class="' + (x[1] ? 'ok">Found' : 'no">Missing') + '</span> ' + P.esc(x[0]) + '</li>'; }).join('') + '</ul>';
+  }
+  function renderMap() {
+    var b = st(), keys = Object.keys(E);
+    var h = '<tr><th>Prompt</th>' + keys.map(function (k) { return '<th>' + P.esc(E[k].name) + '</th>'; }).join('') + '</tr>';
+    B.prompts.forEach(function (p) {
+      var has = !!b.stories[p.id];
+      h += '<tr><td>' + P.esc(p.q) + '</td>' + keys.map(function (k) {
+        if (p.emp.indexOf(k) < 0) return '<td></td>';
+        return '<td class="' + (has ? 'has">Story' : 'none">Needed') + '</td>';
+      }).join('') + '</tr>';
+    });
+    $('map').innerHTML = h;
+  }
+  function tick() {
+    left--;
+    $('timer').textContent = (left < 0 ? '-' : '') + Math.floor(Math.abs(left) / 60) + ':' + ('0' + Math.abs(left) % 60).slice(-2);
+    if (left === 0) $('timer').classList.add('over');
+    if (left <= -60) stop();
+  }
+  function stop() { clearInterval(timerId); timerId = null; $('timerBtn').textContent = 'Start 2-minute timer'; }
+
+  $('empPick').addEventListener('click', function (ev) {
+    var k = ev.target.getAttribute('data-k'); if (!k) return;
+    store(function (b) { b.emp = k; }); renderEmp();
+  });
+  $('prompts').addEventListener('click', function (ev) { var id = ev.target.getAttribute('data-p'); if (id) open(id); });
+  $('saveStory').addEventListener('click', function () {
+    var o = story(); check(o);
+    store(function (b) { b.stories[cur.id] = o; });
+    renderPrompts(); renderMap();
+  });
+  $('timerBtn').addEventListener('click', function () {
+    if (timerId) { stop(); return; }
+    left = 120; $('timer').textContent = '2:00'; $('timer').classList.remove('over');
+    timerId = setInterval(tick, 1000); this.textContent = 'Stop timer';
+  });
+  $('copyStory').addEventListener('click', function () {
+    var o = story(), e = E[st().emp];
+    P.copyText('Please review my behavioral interview answer for an analyst role at ' + e.name + '. Be direct. Say whether it shows the value named below, whether my own actions are clear, and whether the result is concrete. Rewrite the weakest sentence.\n\nPROMPT\n' + cur.q + '\n\nVALUE IT SHOULD SHOW\n' + cur.value +
+      '\n\nMY NOTES\nSituation: ' + o.S + '\nTask: ' + o.T + '\nAction: ' + o.A + '\nResult: ' + o.R, this);
+  });
+  $('clearStories').addEventListener('click', function () {
+    if (confirm('Delete every story saved on this page in this browser?')) { store(function (b) { b.stories = {}; }); renderPrompts(); renderMap(); }
+  });
+  renderEmp(); renderMap();
+})();
+</script>
+</body>
+</html>
