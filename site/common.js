@@ -208,6 +208,7 @@
     if (!R || !R.noBehavioral) pages.push(['behavioral.html', 'Behavioral']);
     var mods = R ? (R.modules || []) : ROLES.reduce(function (a, r) { return a.concat(r.modules || []); }, []);
     if (mods.indexOf('workstyles') >= 0) pages.push(['workstyles.html', 'Work styles']);
+    pages.push(['study.html', 'Study next']);
     var h = '<a class="brand" href="index.html">Interview practice</a>' +
       '<a class="role-chip" href="index.html?pick=1" title="Change the role">' + esc(R ? R.short || R.name : 'All roles') + '</a>' +
       '<nav aria-label="Pages">';
@@ -400,7 +401,8 @@
       x.dev = s.device;
       (s.log = s.log || []).push(x);
       if (s.log.length > LOG_MAX) s.log.splice(0, s.log.length - LOG_MAX);
-      (s.outbox = s.outbox || []).push(x);
+      // Opened as a file the page cannot reach a server, so only a served page queues answers to send.
+      if (served()) { (s.outbox = s.outbox || []).push(x); if (s.outbox.length > LOG_MAX) s.outbox.splice(0, s.outbox.length - LOG_MAX); }
     });
     flush();
     return x;

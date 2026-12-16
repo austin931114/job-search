@@ -29,6 +29,7 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 | `site/scenarios.html` | Judgment, read-and-decide, ordering, written replies with checks, SQL exercises, capacity calculations, business cases, design and debugging prompts |
 | `site/behavioral.html` | Employer values, prompts, a STAR builder with each role's checks and timers, and choice drills |
 | `site/workstyles.html` | The Amazon work styles drill with a consistency report (support role) |
+| `site/study.html` | Study next: one next step from your recorded answers, with missed, due and mastered questions by topic, percent right per topic, a trend by day, and the rules and their settings |
 
 The pages are plain HTML, CSS and JavaScript and need no server and no build step. Progress is saved in this browser (localStorage key `prepSite.v1`), with a log of every answer. Opened through `serve.js`, the pages also send each answer to that computer's answer log (see below). The first time a page opens, progress saved by the old one-role pages (keys such as `awsSupportPrep.v1`) is copied in and the old keys are left as they were. The only other network requests are video thumbnails from YouTube's image server, when a video card scrolls into view.
 
@@ -89,6 +90,19 @@ node tests/serve-test.js
 ```
 
 It starts `serve.js` on a free port with a temporary log file, so `private/` is not touched, and runs 41 checks.
+
+### Study next
+
+`site/study.html` reads the answer log (the server's when served, plus this browser's) and ends in one next step, such as "Networking: 6 due + 4 missed" with a button that opens the quiz with exactly those questions. It is worked out in the page by fixed rules, with no account, key or web request:
+
+- A miss comes back once at the end of the same quiz session. That repeat is logged but not counted, so the question stays missed until a later session.
+- A right answer with "I'm guessing" ticked counts as missed.
+- A question is mastered after right answers on 2 different days.
+- A question answered right is due again 1, 3 and 7 days after its 1st, 2nd and 3rd right day.
+- A topic's percent right is shown only after 10 answers; before that it says "too few answers".
+- The next step is the first topic in the role's study order with missed or due questions, then the first with new questions, then scenarios below full points.
+
+Every number is a labelled setting at the top of `site/study.html`. They are design choices, not research results.
 
 ## Research notes
 
