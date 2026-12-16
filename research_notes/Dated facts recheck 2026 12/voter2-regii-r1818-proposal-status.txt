@@ -1,0 +1,39 @@
+Voter 2 evidence log: Fed Regulation II proposal R-1818 status (checked 2026-12-16)
+
+Claim checked: the 2023 proposal (R-1818) would update all three parts of the
+debit interchange cap with the latest large-issuer data; the Fed proposal page
+shows no final rule and no 2025 or 2026 updates, so it looks unfinalized.
+
+Verdict: not refuted. Every primary source checked agrees.
+
+1. Fed proposal page, https://www.federalreserve.gov/apps/proposals/FR-0000-0095-01/details
+   Raw HTML read on 2026-12-16. "Proposal ID: R-1818", labeled "Rulemaking Proposal",
+   comments closed 05/12/2024. Only 4 linked documents: press release 2023-10-25,
+   Federal Register notice 2023-11-14, updated press release 2024-01-22,
+   updated Federal Register notice 2024-01-29. The word "final" does not appear.
+   It contains the quoted sentence word for word.
+
+2. Federal Register API (current to 2026-12-16): docket R-1818 and RIN 7100-AG67
+   each return only 2 documents (the 2023-11-14 proposal at 88 FR 78100 and the
+   2024-01-29 comment extension). Nothing for 12 CFR part 235 after 2024.
+   Nothing about Regulation II on public inspection for 2026-12-17.
+
+3. Unified Agenda, reginfo.gov, RIN 7100-AG67, "Publication ID: 2026" (the latest
+   edition listed): "Agenda Stage of Rulemaking: Long-Term Actions"; timetable
+   "Next Action Undetermined / To Be Determined". Spring 2025 also listed it as
+   Long-Term Actions; Fall 2024 listed it as Proposed Rule Stage.
+   https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=7100-AG67
+
+4. Fed press releases, JSON feed and RSS (latest item 2026-12-11): the only
+   Regulation II item in 2025-2026 is the 2025-12-19 biennial debit card report.
+   No final rule, withdrawal or new proposal.
+
+5. Fed Board Votes 2025 (36 votes) and 2026 (54 votes through 2026-12-10): no
+   vote on the interchange proposal. Only the 2025-12-19 debit report vote.
+
+6. Fed Regulation II overview page (paymentsystems/regii-about.htm): last
+   updated May 17, 2024. It says nothing about the court cases or 2025-2026.
+
+Small point: the Unified Agenda is stronger evidence than the proposal page,
+because a missing link on a page proves less than the agency's own
+"Next Action Undetermined" listing.

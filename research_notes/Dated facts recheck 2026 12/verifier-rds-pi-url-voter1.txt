@@ -1,0 +1,6 @@
+Verifier voter 1, claim: RDS page Viewing_Unifiedmetrics.PInavigationPane.html now titled for Database Insights, no Performance Insights mention, no EOL date.
+Checked 2026-12-16 by curl of live page:
+- Live <title>: "Monitoring Amazon RDS databases with CloudWatch Database Insights - Amazon Relational Database Service"
+- grep -i "performance insights" on live raw HTML (13,945 bytes): 0 matches. No end-of-life or date text.
+- Wayback 2024-06 snapshot of same URL: title "Choosing the new monitoring view from the Performance Insights page", 16 mentions of "Performance Insights". So the URL was formerly a PI page.
+Verdict: claim supported. It gives no EOL date, so the July 31, 2026 date must come from another source.
