@@ -157,11 +157,14 @@ Every number is a labelled setting at the top of `site/study.html`. They are des
 | `research/14-datacenter-capacity-procurement-hiring.md` | Data center capacity, procurement, and supply chain roles: what hiring tests |
 | `research/15-datacenter-technician-hiring.md` | What data center technician hiring tests |
 | `research/16-one-site-design.md` | How the 7 practice tracks became one site: overlap found, shared schema, role profiles, addresses, progress migration, and every merge |
+| `research/17-knowledge-verification-2026-12-16.md` | Every question, scenario, guide section, term card and employer checked against its source on 2026-12-16: counts by role, every change, flagged items, and what was not checked |
 
 ## How reliable the content is
 
+- **Checked against sources on 2026-12-16:** every quiz question (732), scenario (156), guide section (63), term card (1,246) and employer entry (30). An agent opened each cited source, recomputed every number with a script and ran every SQL exercise in SQLite; a second agent tried to refute each proposed fix before it was applied. 2,129 items were correct as written, 84 were fixed (51 facts, 33 sources only), 4 are flagged and 10 cite a page that blocks automated readers. No answer key was wrong. Details, every change and the flagged items: `research/17-knowledge-verification-2026-12-16.md`.
+- **Checked twice:** the support role's questions, scenarios and guide sections. On 2026-12-15 review agents checked each question then in the quiz; on 2026-12-16 a full pass and a second, adversarial pass checked all of them again.
 - **Verified:** the facts in `research/03-assessment-fact-bank.md` and `research/04-preparation-method.md`. Three independent checks read the live page or paper for each claim.
-- **Fact-checked:** the support role's technical questions. On 2026-12-15, review agents opened the cited source for each question then in the quiz, and a second review rewrote recall questions as troubleshooting scenarios with a reason for every wrong answer.
-- **Sourced, not independently reviewed:** the questions of the other roles. Each links to its source and their writers recomputed every number with a script, but no second review has read each question against its source yet.
 - **Reported:** interview stages, interview questions, and pay figures from candidate reports. Each is labelled where it appears.
+- **Not checked against sources:** diagram and media content, role page text in `site/roles/` (except where it repeats a corrected fact), and the support start page's module lengths, which come from the assessment invitation rather than a public page.
 - **Unknown:** no employer here publishes question content, a scoring method or a pass mark for its assessments.
+
