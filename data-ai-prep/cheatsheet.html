@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study guide - Data and AI engineer interview practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wide">
+<div class="guide">
+  <aside class="toc-side" aria-label="Sections">
+    <span class="eyebrow">Sections</span>
+<span class="toc-group"><span class="tier tier-more">Core</span></span>
+    <a href="#sql" data-topic="sql"><span class="num-dot">1</span>SQL</a>
+    <a href="#py" data-topic="python"><span class="num-dot">2</span>Python</a>
+    <a href="#mod" data-topic="modeling"><span class="num-dot">3</span>Data modeling</a>
+    <a href="#pipe" data-topic="pipelines"><span class="num-dot">4</span>Pipelines and quality</a>
+<span class="toc-group"><span class="tier tier-less">Role-specific</span></span>
+    <a href="#dbt" data-topic="dbt"><span class="num-dot">5</span>dbt</a>
+    <a href="#strm" data-topic="streaming"><span class="num-dot">6</span>Batch and streaming</a>
+    <a href="#cloud" data-topic="cloud"><span class="num-dot">7</span>Cloud platforms</a>
+    <a href="#llm" data-topic="llm"><span class="num-dot">8</span>LLM applications</a>
+    <a href="#ops" data-topic="ops"><span class="num-dot">9</span>Azure operations</a>
+  </aside>
+
+  <div class="guide-body">
+    <h1>Study guide</h1>
+    <p class="lead">The facts behind the practice questions, core topics first, each with the official pages to read.</p>
+
+    <div class="callout tip">
+      <span class="label">How to use this page</span>
+      <ol>
+        <li>Core sections (1 to 4) apply to every role in this track. Role-specific sections (5 to 9) matter for some roles: the start page says which.</li>
+        <li>Take a section's quiz first, as a pretest. Then read only the parts you missed. Testing yourself helps more than reading again.</li>
+        <li>Tap any word with a dotted underline for a short card: what it is, an example, what it is confused with, and what an interviewer checks. The <a href="glossary.html">Terms</a> page has them all.</li>
+      </ol>
+    </div>
+
+    <div class="card small">
+      <p style="margin:0"><span class="tag src-advice">Documented</span> Each section was written from official documentation (PostgreSQL, Python, Kimball Group, Apache Airflow, dbt, Apache Spark, Kafka, Flink, Snowflake, Databricks, Microsoft Learn, and the LLM providers), read on 2026-12-16. The facts were checked by the writer against the linked page, not by an independent second check. Open the link when a number matters.</p>
+      <nav class="toc-top" aria-label="Sections"><div class="toc-row"><span class="tier tier-more">Core</span><a href="#sql" data-topic="sql"><span class="num-dot">1</span>SQL</a><a href="#py" data-topic="python"><span class="num-dot">2</span>Python</a><a href="#mod" data-topic="modeling"><span class="num-dot">3</span>Data modeling</a><a href="#pipe" data-topic="pipelines"><span class="num-dot">4</span>Pipelines and quality</a></div><div class="toc-row"><span class="tier tier-less">Role-specific</span><a href="#dbt" data-topic="dbt"><span class="num-dot">5</span>dbt</a><a href="#strm" data-topic="streaming"><span class="num-dot">6</span>Batch and streaming</a><a href="#cloud" data-topic="cloud"><span class="num-dot">7</span>Cloud platforms</a><a href="#llm" data-topic="llm"><span class="num-dot">8</span>LLM applications</a><a href="#ops" data-topic="ops"><span class="num-dot">9</span>Azure operations</a></div></nav>
+    </div>
+
+    <!-- ============================================================ 1 -->
+<section class="topic" id="sql" data-topic="sql">
+  <div class="topic-head">
+    <span class="num">1</span>
+    <div><p class="tier-line"><span class="tier tier-more">Core</span> <span>About 45 minutes with the quiz</span></p><h2>SQL and window functions</h2><p class="sub">Predict query results and spot the bug in a SQL screen for analytics and data engineer roles.</p></div>
+    <span class="tag src-advice">Documented</span>
+  </div>
+  <div class="card">
+    <div class="callout">
+      <span class="label">In one minute</span>
+      <ul>
+        <li>Clauses run in logical order: FROM, WHERE, GROUP BY, HAVING, window functions, SELECT, DISTINCT, ORDER BY, LIMIT. A clause cannot use what runs after it.</li>
+        <li>With ORDER BY and no frame, a window aggregate uses RANGE from the partition start to the current row's last peer. That makes running totals, and it breaks LAST_VALUE.</li>
+        <li>ROW_NUMBER never repeats. RANK repeats on ties and leaves gaps. DENSE_RANK repeats without gaps.</li>
+        <li>A comparison with NULL is unknown, and WHERE keeps only true. So <code>NOT IN</code> with a NULL in the list returns no rows. Use NOT EXISTS.</li>
+        <li>A join returns one row per matching pair. Aggregate the many side before you join, or sums inflate.</li>
+      </ul>
+    </div>
+
+    <h3>Logical order of evaluation</h3>
+    <div class="tw"><table>
+      <tr><th>Step</th><th>What it means for you</th></tr>
+      <tr><td><b>FROM and joins</b></td><td>Builds the row set. ON conditions apply here, before an outer join adds NULL rows.</td></tr>
+      <tr><td><b>WHERE</b></td><td>Filters single rows. No aggregates, no window functions, and in PostgreSQL no SELECT aliases.</td></tr>
+      <tr><td><b>GROUP BY, HAVING</b></td><td>Forms groups and computes aggregates. HAVING filters groups.</td></tr>
+      <tr><td><b>Window functions</b></td><td>Run on the rows left after HAVING. If the query groups, they see group rows.</td></tr>
+      <tr><td><b>SELECT, DISTINCT</b></td><td>Computes output columns, then removes duplicates.</td></tr>
+      <tr><td><b>ORDER BY, LIMIT</b></td><td>Sorts and cuts. An output alias can be used in ORDER BY and GROUP BY.</td></tr>
+    </table></div>
+    <p>To filter on a window result, compute it in a subquery or CTE and filter in the outer query. Snowflake, Databricks SQL (Runtime 10.4 LTS and above) and BigQuery also offer <code>QUALIFY</code>, which filters window results the way HAVING filters aggregates. QUALIFY needs a window function in the SELECT list or in its own predicate. Snowflake lets QUALIFY use a SELECT alias.</p>
+    <pre>-- Snowflake, Databricks SQL, BigQuery: newest row per id
+SELECT id, v
+FROM raw
+QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY loaded DESC) = 1;</pre>
+
+    <h3>Window functions and frames</h3>
+    <p>A window function returns a value on every row. Rows are not collapsed. <code>PARTITION BY</code> splits rows into groups, <code>ORDER BY</code> orders them, and the frame picks which rows an aggregate, FIRST_VALUE, LAST_VALUE or NTH_VALUE reads.</p>
+    <div class="tw"><table>
+      <tr><th>OVER clause</th><th>Frame</th></tr>
+      <tr><td><b>No ORDER BY</b></td><td>The whole partition. Every row is a peer.</td></tr>
+      <tr><td><b>ORDER BY, no frame</b></td><td><code>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code>: partition start through the last peer of the current row.</td></tr>
+      <tr><td><b>ROWS BETWEEN n PRECEDING AND CURRENT ROW</b></td><td>Counts physical rows. Ties are not pulled in. Near the partition start the frame holds fewer rows.</td></tr>
+      <tr><td><b>GROUPS</b></td><td>Counts peer groups. Needs ORDER BY.</td></tr>
+    </table></div>
+    <pre>day | amt | SUM(amt) OVER (ORDER BY day)
+1   | 10  | 10
+2   | 20  | 35   -- both day-2 rows are peers
+2   | 5   | 35
+3   | 40  | 75</pre>
+    <div class="tw"><table class="kv">
+      <tr><td><code>ROW_NUMBER()</code></td><td>1, 2, 3 in order. Ties get different numbers in an unspecified order, so add a unique tiebreaker.</td></tr>
+      <tr><td><code>RANK()</code></td><td>Ties share a rank, then a gap: 90, 90, 85 gives 1, 1, 3.</td></tr>
+      <tr><td><code>DENSE_RANK()</code></td><td>Counts peer groups: 90, 90, 85 gives 1, 1, 2.</td></tr>
+      <tr><td><code>NTILE(n)</code></td><td>Buckets 1 to n as equal as possible. Larger buckets come first.</td></tr>
+      <tr><td><code>LAG(v)</code>, <code>LEAD(v)</code></td><td>Value from the previous or next row. Offset defaults to 1, default value to NULL.</td></tr>
+      <tr><td><code>FIRST_VALUE</code>, <code>LAST_VALUE</code></td><td>First or last row of the frame, not of the partition.</td></tr>
+    </table></div>
+
+    <div class="callout trap">
+      <span class="label">Common trap</span>
+      <p><code>LAST_VALUE(p) OVER (PARTITION BY sku ORDER BY d)</code> returns the current row's price, because the default frame ends at the current row. Add <code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code>.</p>
+    </div>
+
+    <h3>Joins</h3>
+    <div class="tw"><table>
+      <tr><th>Join</th><th>Returns</th></tr>
+      <tr><td><b>INNER</b></td><td>One row per pair that meets the condition.</td></tr>
+      <tr><td><b>LEFT</b></td><td>Matches, plus each unmatched left row with NULLs on the right.</td></tr>
+      <tr><td><b>FULL</b></td><td>Matches, plus unmatched rows from both sides.</td></tr>
+      <tr><td><b>CROSS</b></td><td>Every pair, the same as INNER JOIN ON TRUE.</td></tr>
+      <tr><td><b>Semi-join</b> (<code>EXISTS</code>)</td><td>Each left row at most once if any right row matches.</td></tr>
+      <tr><td><b>Anti-join</b> (<code>NOT EXISTS</code>)</td><td>Left rows with no match.</td></tr>
+    </table></div>
+    <p>A condition in ON is applied before the outer join. A condition in WHERE is applied after it. So <code>WHERE p.status = 'paid'</code> after a LEFT JOIN removes the NULL-extended rows and turns it into an inner join. Move the test into ON.</p>
+    <p>Fan-out: an order of 100 with three items appears three times after a join to items, so <code>SUM(total)</code> counts 300. Aggregate items per order first. <code>SUM(DISTINCT total)</code> is not a fix, because two orders can have the same total.</p>
+
+    <h3>NULL semantics</h3>
+    <ul>
+      <li><code>7 = NULL</code> and <code>7 &lt;&gt; NULL</code> are NULL. Use <code>IS NULL</code> or <code>IS DISTINCT FROM</code>.</li>
+      <li>TRUE OR NULL is TRUE. FALSE AND NULL is FALSE. TRUE AND NULL is NULL. WHERE keeps only TRUE.</li>
+      <li><code>COUNT(*)</code> counts rows. <code>COUNT(col)</code> counts non-null values. <code>COUNT(DISTINCT col)</code> counts distinct non-null values. Other aggregates ignore NULLs too, and except for COUNT they return NULL on no rows, so wrap SUM in <code>COALESCE(..., 0)</code> when you need 0.</li>
+      <li>GROUP BY, DISTINCT and set operations put NULLs together, unlike <code>=</code>.</li>
+      <li>Default NULL order differs. PostgreSQL treats NULL as larger than any value: NULLS LAST for ASC, NULLS FIRST for DESC. BigQuery is the reverse. Write <code>NULLS LAST</code> in top-N queries.</li>
+    </ul>
+
+    <h3>Aggregation patterns</h3>
+    <div class="tw"><table>
+      <tr><th>Task</th><th>Pattern</th></tr>
+      <tr><td><b>Conditional counts</b></td><td><code>SUM(CASE WHEN s = 'open' THEN 1 ELSE 0 END)</code> or <code>COUNT(*) FILTER (WHERE s = 'open')</code> (PostgreSQL, SQLite). Not <code>COUNT(CASE ... ELSE 0 END)</code>, which counts every row.</td></tr>
+      <tr><td><b>Deduplicate</b></td><td><code>ROW_NUMBER() OVER (PARTITION BY key ORDER BY loaded DESC)</code>, keep 1.</td></tr>
+      <tr><td><b>Top N per group</b></td><td>RANK or ROW_NUMBER per partition, filter in an outer query. RANK can return more than N on ties.</td></tr>
+      <tr><td><b>Gaps and islands</b></td><td><code>d - ROW_NUMBER() OVER (ORDER BY d)</code> is constant inside a run of consecutive days. Group by it.</td></tr>
+      <tr><td><b>Sessions</b></td><td>Flag rows where <code>LAG</code> gap is NULL or over the timeout, then a running SUM of flags.</td></tr>
+      <tr><td><b>Percent of total</b></td><td><code>amt / SUM(amt) OVER (PARTITION BY g)</code> with no ORDER BY. With ORDER BY it becomes a running sum.</td></tr>
+    </table></div>
+
+    <h3>Set operations and CTEs</h3>
+    <ul>
+      <li><code>UNION</code> removes duplicates from the whole result. <code>UNION ALL</code> keeps all rows. INTERSECT and EXCEPT also remove duplicates unless written with ALL. BigQuery requires <code>UNION ALL</code> or <code>UNION DISTINCT</code>.</li>
+      <li>A recursive CTE is a non-recursive term, then UNION or UNION ALL, then a recursive term. It repeats until a step returns no rows. On a graph with a cycle, UNION ALL never stops; UNION discards repeated rows and can end the loop.</li>
+    </ul>
+  </div>
+
+  <div class="card recall">
+    <h3>Check yourself</h3>
+    <p class="muted small">Answer out loud first, then open the answer.</p>
+    <details><summary>Why can you not filter on a RANK() alias in WHERE?</summary><p class="ans">Window functions run after WHERE, GROUP BY and HAVING. Compute the rank in a subquery or CTE and filter outside, or use QUALIFY in Snowflake, Databricks SQL or BigQuery.</p></details>
+    <details><summary>A running total shows the same value on two rows. Why?</summary><p class="ans">The rows tie on the ORDER BY value. The default RANGE frame includes all peers of the current row. Use ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW with a unique tiebreaker.</p></details>
+    <details><summary>Why does NOT IN return no rows when the subquery has a NULL?</summary><p class="ans">Each test becomes <code>x &lt;&gt; NULL</code>, which is NULL, so the condition is never true. NOT EXISTS is not affected.</p></details>
+    <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=sql&amp;count=all&amp;start=1">Quiz me on SQL and window functions (18 questions)</a></div>
+  </div>
+  <div class="card learn" data-media="sql"></div>
+</section>
+
+    <!-- ============================================================ 2 -->
+<section class="topic" id="py" data-topic="python">
+  <div class="topic-head">
+    <span class="num">2</span>
+    <div><p class="tier-line"><span class="tier tier-more">Core</span> <span>About 40 minutes with the quiz</span></p><h2>Practical Python</h2><p class="sub">Read, transform, and test records in plain Python and pandas, and predict what a short snippet prints.</p></div>
+    <span class="tag src-advice">Documented</span>
+  </div>
+  <div class="card">
+    <div class="callout">
+      <span class="label">In one minute</span>
+      <ul>
+        <li><code>x in set</code> and <code>x in dict</code> are O(1) on average; <code>x in list</code> is O(n). Say the complexity of every loop you write.</li>
+        <li>Defaults are created once, closures read variables at call time, and <code>copy()</code> is shallow. These three explain most "what does this print" questions.</li>
+        <li>A generator can be consumed once. <code>itertools.groupby</code> only groups consecutive equal keys.</li>
+        <li><code>csv</code> gives strings, JSON keys are strings, and naive and aware datetimes cannot be ordered against each other.</li>
+        <li>In pandas, check row counts after a merge, use <code>validate=</code>, and assign with one <code>.loc</code> call. pandas 3.0 always uses Copy-on-Write.</li>
+      </ul>
+    </div>
+
+    <h3>Data structures and their cost</h3>
+    <p>CPython figures. Dict and set times are averages; with many hash collisions they degrade to O(n).</p>
+    <div class="tw"><table>
+      <tr><th>Operation</th><th>Cost</th><th>Use it for</th></tr>
+      <tr><td><b><code>x in list</code></b></td><td>O(n)</td><td>Small lists only</td></tr>
+      <tr><td><b><code>x in set</code>, <code>key in dict</code>, <code>d[key]</code></b></td><td>O(1) average</td><td>Dedup, lookups, joins in memory</td></tr>
+      <tr><td><b><code>list.append(x)</code></b></td><td>O(1) amortized</td><td>Building results</td></tr>
+      <tr><td><b><code>list.pop(0)</code>, <code>list.insert(0, x)</code></b></td><td>O(n)</td><td>Avoid; use <code>collections.deque</code>, O(1) at both ends</td></tr>
+    </table></div>
+    <div class="tw"><table class="kv">
+      <tr><td><code>Counter</code></td><td>Counts hashable items. A missing item returns 0. <code>most_common(n)</code> keeps first-seen order for equal counts.</td></tr>
+      <tr><td><code>defaultdict(list)</code></td><td>Creates and inserts a value on <code>d[key]</code> for a missing key. <code>d.get(key)</code> does not.</td></tr>
+      <tr><td><code>deque(maxlen=n)</code></td><td>A full bounded deque drops items from the opposite end.</td></tr>
+      <tr><td><code>sorted(rows, key=...)</code></td><td>Stable: equal keys keep their order, so two passes give a multi-key sort. <code>list.sort()</code> returns <code>None</code>.</td></tr>
+      <tr><td><code>dict</code></td><td>Keeps insertion order, guaranteed since Python 3.7. Updating a key keeps its position.</td></tr>
+    </table></div>
+
+    <h3>Three small algorithms data screens ask for</h3>
+    <ol>
+      <li><b>Count by key.</b> <code>Counter(values)</code> or a <code>defaultdict(int)</code>. O(n).</li>
+      <li><b>Dedup and keep order.</b> Loop once, keep a <code>seen</code> set, append unseen items to a list. O(n) on average. With a list for <code>seen</code> it becomes O(n squared).</li>
+      <li><b>First non-repeated item.</b> Count with <code>Counter</code>, then walk the original list and return the first item with count 1. Two passes, O(n).</li>
+    </ol>
+
+    <h3>Traps that decide snippet questions</h3>
+    <div class="tw"><table>
+      <tr><th>Trap</th><th>What happens</th><th>Fix</th></tr>
+      <tr><td><b>Mutable default</b></td><td><code>def f(x, acc=[])</code> shares one list across calls</td><td><code>acc=None</code>, then create the list inside</td></tr>
+      <tr><td><b>Late binding</b></td><td>Lambdas made in a loop all see the last loop value</td><td><code>lambda n=x: ...</code></td></tr>
+      <tr><td><b>Shallow copy</b></td><td><code>rows.copy()</code> shares the inner dicts</td><td><code>copy.deepcopy(rows)</code></td></tr>
+      <tr><td><b><code>[[]] * 3</code></b></td><td>Three references to one inner list</td><td><code>[[] for _ in range(3)]</code></td></tr>
+      <tr><td><b><code>is</code> vs <code>==</code></b></td><td><code>is</code> tests identity; equal ints and strings are not guaranteed to be the same object</td><td><code>is</code> only for <code>None</code> and sentinels</td></tr>
+      <tr><td><b>Changing a collection while looping</b></td><td>A dict can raise <code>RuntimeError</code> or skip entries</td><td>Build a new one: <code>rows[:] = [r for r in rows if keep(r)]</code></td></tr>
+      <tr><td><b>Generator reused</b></td><td>The second pass sees nothing</td><td>Use a list, or compute everything in one pass</td></tr>
+      <tr><td><b><code>groupby</code> on unsorted data</b></td><td>A new group every time the key changes</td><td>Sort by the same key first</td></tr>
+      <tr><td><b><code>zip</code> on unequal lengths</b></td><td>Stops at the shortest input, silently</td><td><code>zip(a, b, strict=True)</code> raises <code>ValueError</code> (3.10 and later)</td></tr>
+    </table></div>
+
+    <h3>Files, formats, and dates</h3>
+    <ul>
+      <li><b>CSV.</b> Open with <code>newline=""</code> and an explicit <code>encoding</code>. <code>csv.DictReader</code> uses the first row as keys and returns every value as a string, so convert numbers yourself.</li>
+      <li><b>JSON.</b> <code>json.load(f)</code> reads a file object; <code>json.loads(s)</code> reads a string. Keys always come back as strings and tuples as lists. Bad input raises <code>json.JSONDecodeError</code>, a subclass of <code>ValueError</code>.</li>
+      <li><b>Paths.</b> <code>Path("in") / "orders.csv"</code> joins paths. <code>Path.glob</code> returns files in no particular order, so sort them.</li>
+      <li><b>Dates.</b> Use aware values: <code>datetime.now(timezone.utc)</code>. <code>datetime.utcnow()</code> returns a naive value and is deprecated since 3.12. Naive and aware values are never equal, and <code>&lt;</code> between them raises <code>TypeError</code>. Use <code>zoneinfo.ZoneInfo("America/New_York")</code> to convert for display.</li>
+    </ul>
+
+    <h3>Errors, logging, and tests</h3>
+<pre>try:
+    rec = json.loads(raw)
+except json.JSONDecodeError:
+    logger.warning("bad line %r", raw)
+else:
+    save(rec)          # runs only if nothing was raised
+finally:
+    close()            # runs on every path, even before return</pre>
+    <ul>
+      <li>Catch the specific exception you expect and let others propagate. <code>raise LoadError(...) from exc</code> keeps the cause in the traceback.</li>
+      <li>Use <code>logger = logging.getLogger(__name__)</code>, not <code>print</code>, for status and errors. The default level is <code>WARNING</code>, so <code>info</code> messages do not show until you lower it. <code>logger.exception()</code> adds the stack trace inside an <code>except</code> block.</li>
+      <li>pytest uses plain <code>assert</code> and shows the compared values on failure. A fixture is requested by naming it as a test argument; its default scope is <code>function</code>, and code after <code>yield</code> is teardown. Stacked <code>parametrize</code> decorators run every combination.</li>
+      <li>Keep transforms as pure functions: data in, data out, no I/O. They need no fixtures and suit <code>parametrize</code>.</li>
+    </ul>
+
+    <h3>pandas at screen level</h3>
+    <div class="tw"><table class="kv">
+      <tr><td><code>groupby(...).agg(name=("col", "sum"))</code></td><td>Named aggregation. Keys are sorted by default, and <code>NA</code> keys are dropped unless <code>dropna=False</code>.</td></tr>
+      <tr><td><code>merge(how=...)</code></td><td><code>left</code>, <code>right</code>, <code>outer</code>, <code>inner</code> (default), <code>cross</code>. A key repeated on both sides returns every pairing, so rows multiply.</td></tr>
+      <tr><td><code>validate="m:1"</code></td><td>Checks right-side keys are unique; a failed check raises <code>MergeError</code>. <code>indicator=True</code> adds a <code>_merge</code> column.</td></tr>
+      <tr><td><code>drop_duplicates(subset=..., keep=...)</code></td><td><code>keep="first"</code> by default; <code>keep=False</code> drops every duplicated row.</td></tr>
+      <tr><td><code>isna()</code></td><td>The only reliable missing-value test, since <code>NaN == NaN</code> is <code>False</code>.</td></tr>
+      <tr><td><code>dtype="Int64"</code></td><td>A NumPy <code>int64</code> column becomes <code>float64</code> when values go missing. Nullable <code>Int64</code> keeps integers and uses <code>pd.NA</code>.</td></tr>
+    </table></div>
+    <p>Speed order: vectorized built-ins first, then <code>apply</code> for logic with no vectorized form, then row loops last. <code>iterrows</code> does not preserve dtypes across a row.</p>
+    <p>pandas 3.0 makes Copy-on-Write the default and only mode. Chained assignment such as <code>df["a"][mask] = 0</code> never updates <code>df</code>; write <code>df.loc[mask, "a"] = 0</code>. pandas 3.0 also makes a new <code>str</code> dtype the default for strings, with <code>NaN</code> for missing values.</p>
+
+    <h3>Threads, processes, and the GIL</h3>
+    <p>On the standard CPython build, the GIL lets one thread run Python bytecode at a time, and it is always released during I/O. Use <code>ThreadPoolExecutor</code> for I/O-bound work such as API calls. Use <code>ProcessPoolExecutor</code> for CPU-bound work; it side-steps the GIL, but functions and data must be picklable. A free-threaded build with the GIL disabled has existed since 3.13 as an optional separate build, and the 3.14 release notes list it as officially supported (PEP 779), with a single-threaded slowdown of roughly 5 to 10 percent.</p>
+
+    <div class="callout trap">
+      <span class="label">Common trap</span>
+      <p>Checking only that a merge "worked". A left merge that returns more rows than the left table means a duplicated key on the right. Compare <code>len()</code> before and after, and add <code>validate="m:1"</code> so the job fails instead of double-counting revenue.</p>
+    </div>
+  </div>
+
+  <div class="card recall">
+    <h3>Check yourself</h3>
+    <p class="muted small">Answer out loud first, then open the answer.</p>
+    <details><summary>Why is <code>if x not in result</code> slow when <code>result</code> is a list, and what do you use instead?</summary><p class="ans">List membership scans the list, O(n), so the whole loop is O(n squared). Keep a set for membership, which is O(1) on average, and a list for order.</p></details>
+    <details><summary>A function with <code>tags=[]</code> returns a growing list. Why?</summary><p class="ans">Default values are created once, when <code>def</code> runs, so every call shares one list. Use <code>tags=None</code> and create the list inside.</p></details>
+    <details><summary>After a left merge, an integer id column shows <code>1.0</code>, <code>2.0</code>, and <code>NaN</code>. Why, and how do you keep integers?</summary><p class="ans">Unmatched rows get <code>NaN</code>, and NumPy <code>int64</code> cannot hold it, so pandas casts to <code>float64</code>. Use the nullable <code>Int64</code> dtype.</p></details>
+    <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=python&amp;count=all&amp;start=1">Quiz me on Practical Python (14 questions)</a></div>
+  </div>
+  <div class="card learn" data-media="py"></div>
+</section>
+
+    <!-- ============================================================ 3 -->
+<section class="topic" id="mod" data-topic="modeling">
+  <div class="topic-head">
+    <span class="num">3</span>
+    <div><p class="tier-line"><span class="tier tier-more">Core</span> <span>About 40 minutes with the quiz</span></p><h2>Data modeling</h2><p class="sub">Design a star schema, pick the right fact table and SCD type, and explain the trade-offs.</p></div>
+    <span class="tag src-advice">Documented</span>
+  </div>
+  <div class="card">
+    <div class="callout">
+      <span class="label">In one minute</span>
+      <ul>
+        <li>Four steps in order: business process, grain, dimensions, facts. Declare the grain before naming any column, and never mix grains in one fact table.</li>
+        <li>Additive facts sum across every dimension. Balances are semi-additive: they sum across accounts, not across time. Ratios and unit prices are non-additive: store the parts.</li>
+        <li>Dimensions get meaningless surrogate keys (except the date key), are denormalized, and are shared as conformed dimensions across fact tables.</li>
+        <li>Type 1 overwrites, type 2 adds a row with effective date, end date, and current flag. A fact gets the version in effect on its event date.</li>
+        <li>dbt snapshots build type 2 tables. Current rows have <code>dbt_valid_to</code> NULL unless <code>dbt_valid_to_current</code> is set.</li>
+      </ul>
+    </div>
+
+    <h3>Four steps, grain first</h3>
+    <p>Kimball's design steps are: select the business process, declare the grain, identify the dimensions, identify the facts. The grain says exactly what one fact row represents. Every dimension and fact must match it. Start from the atomic grain, the lowest level the process captures, because it answers questions nobody predicted.</p>
+    <p>A header value stored on line rows is mixed grain. In an order line table, freight of 15.00 on two lines sums to 30.00. Kimball's fix is to allocate header facts down to the lines with a business rule, so they roll up by every dimension. A separate header fact table is often unnecessary unless it helps performance. Carry all header dimension keys and the order number onto the line fact.</p>
+
+    <h3>Fact table types</h3>
+    <div class="tw"><table>
+      <tr><th>Type</th><th>One row per</th><th>Use when</th></tr>
+      <tr><td><b>Transaction</b></td><td>Measurement event at a point in time</td><td>Default atomic grain; rows only where an event happened</td></tr>
+      <tr><td><b>Periodic snapshot</b></td><td>Entity per standard period (day, month)</td><td>Levels over time, such as end-of-day stock; dense, a row even with no activity</td></tr>
+      <tr><td><b>Accumulating snapshot</b></td><td>Process instance, updated at each milestone</td><td>Processes with a start, standard steps, and an end; one date key per milestone plus lag measures</td></tr>
+      <tr><td><b>Factless</b></td><td>Event with no numeric measure</td><td>Attendance, sign-ins, coverage; count rows, or subtract events from a coverage table to find what did not happen</td></tr>
+    </table></div>
+
+    <h3>How measures aggregate</h3>
+    <div class="tw"><table>
+      <tr><th>Kind</th><th>Rule</th><th>Example</th></tr>
+      <tr><td><b>Additive</b></td><td>Sum across every dimension</td><td>Quantity, revenue in one currency</td></tr>
+      <tr><td><b>Semi-additive</b></td><td>Sum across some dimensions only</td><td>Account balance: across accounts, not across days. Revenue across currencies.</td></tr>
+      <tr><td><b>Non-additive</b></td><td>Sum across no dimension</td><td>Ratios, unit price, temperature. Store <code>discount_amount</code>, not <code>discount_pct</code>.</td></tr>
+    </table></div>
+    <p>Non-additive measures still work with count, min, max, and average. Compute ratios after summing the parts, often in the BI layer.</p>
+
+    <h3>Keys and special dimensions</h3>
+    <div class="tw"><table class="kv">
+      <tr><td><b>Surrogate key</b></td><td>Integer assigned in the warehouse. Combines sources without clashes, replaces multi-column keys, allows type 2 history. Give it no meaning.</td></tr>
+      <tr><td><b>Date dimension</b></td><td>One row per day. Key may be an integer like <code>20261216</code>. Time of day goes in a separate time dimension.</td></tr>
+      <tr><td><b>Degenerate</b></td><td>Order or invoice number kept in the fact table with no dimension table.</td></tr>
+      <tr><td><b>Junk</b></td><td>One dimension for many low-cardinality flags. Kimball: only combinations that occur. Microsoft: typically the Cartesian product.</td></tr>
+      <tr><td><b>Role-playing</b></td><td>One physical dimension used several times, such as order date and ship date. Kimball: one view per role with unique column names.</td></tr>
+      <tr><td><b>Conformed</b></td><td>Same column names and values across fact tables, so drill-across results line up. Planned with the bus matrix: processes as rows, dimensions as columns.</td></tr>
+      <tr><td><b>Bridge</b></td><td>Resolves many-to-many, such as accounts and customers. On type 2 dimensions it needs effective and expiration timestamps, and queries pick one point in time.</td></tr>
+      <tr><td><b>Special members</b></td><td>Rows such as 0 missing, -1 unknown, -2 not applicable, so fact keys can be <code>NOT NULL</code>.</td></tr>
+    </table></div>
+
+    <h3>Star, snowflake, and normalization</h3>
+    <p>Normalization stores data to reduce repetition: a sales table that holds only <code>ProductKey</code> is normalized. Operational systems normalize. A star denormalizes dimensions: product, subcategory, and category sit in one table. Dimensions are small compared with facts, so the redundant storage is almost always worth the faster queries and easier use.</p>
+    <p>A snowflake normalizes a hierarchy into several tables. It is accurate but harder to navigate and can slow queries. Microsoft lists when it can make sense: an extremely large dimension, keys for higher-grain facts such as subcategory targets, or history tracked at a higher level.</p>
+
+    <h3>Slowly changing dimensions</h3>
+    <div class="tw"><table>
+      <tr><th>Type</th><th>On change</th><th>History</th></tr>
+      <tr><td><b>0</b></td><td>Keep the original value</td><td>Original only</td></tr>
+      <tr><td><b>1</b></td><td>Overwrite</td><td>None; recompute affected aggregates</td></tr>
+      <tr><td><b>2</b></td><td>Expire the current row, insert a new row with a new surrogate key</td><td>Full</td></tr>
+      <tr><td><b>3</b></td><td>Move old value to a prior-value column</td><td>One prior value</td></tr>
+      <tr><td><b>4</b></td><td>Split fast-changing attributes into a mini-dimension</td><td>Through the fact table</td></tr>
+      <tr><td><b>6</b></td><td>Type 2 rows plus a current type 1 column overwritten on all versions</td><td>Historical and current views</td></tr>
+    </table></div>
+    <p>Late-arriving facts look up the keys in effect on the event date, not the current row. Late-arriving dimensions load facts against a placeholder row that is overwritten with type 1 when the details arrive.</p>
+    <pre>-- fact key for an event on :event_date
+SELECT customer_sk
+FROM dim_customer
+WHERE customer_id = :customer_id
+  AND valid_from &lt;= :event_date
+  AND :event_date &lt; valid_to;</pre>
+
+    <h3>dbt snapshots</h3>
+    <p>Since dbt v1.9, snapshots are configured in YAML with <code>relation</code>, <code>unique_key</code>, and <code>strategy</code>. dbt adds <code>dbt_valid_from</code>, <code>dbt_valid_to</code>, <code>dbt_scd_id</code>, and <code>dbt_updated_at</code>.</p>
+    <div class="tw"><table class="kv">
+      <tr><td><code>timestamp</code></td><td>Recommended. Uses <code>updated_at</code>; handles added or removed columns.</td></tr>
+      <tr><td><code>check</code></td><td>For tables without a reliable <code>updated_at</code>. Compares <code>check_cols</code>; list columns rather than <code>all</code>.</td></tr>
+      <tr><td><code>hard_deletes</code></td><td><code>ignore</code> (default), <code>invalidate</code>, or <code>new_record</code>, which adds <code>dbt_is_deleted</code>.</td></tr>
+      <tr><td><code>dbt_valid_to_current</code></td><td>Value such as <code>9999-12-31</code> for current rows instead of NULL.</td></tr>
+    </table></div>
+    <p>A snapshot only sees source state at run time. Several changes between runs become one version.</p>
+
+    <div class="callout trap">
+      <span class="label">Common trap</span>
+      <p>Loading every fact with <code>is_current = 'Y'</code>. It works for facts that arrive on time, but a late fact gets the wrong version. Match the event date to the effective and end dates instead.</p>
+    </div>
+  </div>
+
+  <div class="card recall">
+    <h3>Check yourself</h3>
+    <p class="muted small">Answer out loud first, then open the answer.</p>
+    <details><summary>Why does grain come before dimensions and facts?</summary><p class="ans">The grain says what one row represents. Dimensions and facts must be consistent with it, so a fact at another grain, such as order freight on line rows, is caught before it double counts.</p></details>
+    <details><summary>Can you sum an account balance?</summary><p class="ans">Across accounts on one date, yes. Across dates, no. Balance is semi-additive, so use a value such as the period end instead of a sum over time.</p></details>
+    <details><summary>When would you snowflake a dimension?</summary><p class="ans">Rarely: an extremely large dimension where storage wins, keys needed for higher-grain facts, or history tracked at a higher level. Otherwise flatten it for usability and fewer joins.</p></details>
+    <details><summary>How do you find current rows in a default dbt snapshot?</summary><p class="ans"><code>where dbt_valid_to is null</code>, unless <code>dbt_valid_to_current</code> is set.</p></details>
+    <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=modeling&amp;count=all&amp;start=1">Quiz me on data modeling (14 questions)</a></div>
+  </div>
+  <div class="card learn" data-media="mod"></div>
+</section>
+
+    <!-- ============================================================ 4 -->
+<section class="topic" id="pipe" data-topic="pipelines">
+  <div class="topic-head">
+    <span class="num">4</span>
+    <div><p class="tier-line"><span class="tier tier-more">Core</span> <span>About 40 minutes with the quiz</span></p><h2>Pipelines, orchestration, and data quality</h2><p class="sub">Explain how a scheduled pipeline runs, diagnose a bad run, and design writes and checks that are safe to rerun.</p></div>
+    <span class="tag src-advice">Documented</span>
+  </div>
+  <div class="card">
+    <div class="callout">
+      <span class="label">In one minute</span>
+      <ul>
+        <li>Every write must be idempotent: replace the run's partition or upsert on a key. Never plain INSERT on a rerun.</li>
+        <li>A task reads its run's <code>data_interval_start</code>, never <code>datetime.now()</code>.</li>
+        <li>Airflow 3 changed defaults: <code>catchup</code> is False, a cron string uses <code>CronTriggerTimetable</code>, SLAs are gone (Deadline Alerts in 3.1), datasets are now assets.</li>
+        <li>A join after a branch needs <code>none_failed_min_one_success</code>; the default <code>all_success</code> makes it skip.</li>
+        <li>Block bad data before readers see it: a failing dbt test skips downstream models, and a pipeline expectation with fail rolls back the update.</li>
+      </ul>
+    </div>
+
+    <h3>Scheduling: data interval, timetables, catchup</h3>
+    <p>Each DAG run has a data interval, the time range it is responsible for. The logical date is <code>data_interval_start</code>. Which interval a run gets depends on the timetable.</p>
+    <div class="tw"><table>
+      <tr><th>Timetable</th><th>Data interval</th><th>When the run starts</th></tr>
+      <tr><td><b><code>CronDataIntervalTimetable</code></b></td><td>The window between two schedule boundaries</td><td>After the window closes. The run for 2020-01-01 starts after 2020-01-02 00:00.</td></tr>
+      <tr><td><b><code>CronTriggerTimetable</code></b></td><td>Zero width: start and end equal the trigger time, unless you set <code>interval</code></td><td>At the cron tick</td></tr>
+    </table></div>
+    <div class="tw"><table>
+      <tr><th>Setting</th><th>Airflow 2</th><th>Airflow 3</th></tr>
+      <tr><td><b><code>catchup_by_default</code></b></td><td>True</td><td>False: missed runs since <code>start_date</code> are not created</td></tr>
+      <tr><td><b><code>create_cron_data_intervals</code></b></td><td>True</td><td>False: a bare cron string such as <code>@daily</code> uses <code>CronTriggerTimetable</code></td></tr>
+      <tr><td><b>SLA</b></td><td><code>sla</code> on tasks</td><td>Removed in 3.0. Deadline Alerts added in 3.1, marked experimental.</td></tr>
+      <tr><td><b>Data-aware scheduling</b></td><td>Datasets</td><td>Assets, <code>from airflow.sdk import Asset</code></td></tr>
+    </table></div>
+    <p>To load history on purpose, run <code>airflow backfill create --dag-id ID --from-date ... --to-date ...</code>. The backfill's <code>--max-active-runs</code> limits concurrent runs, independent of the DAG's own <code>max_active_runs</code>. <code>--reprocess-behavior</code> chooses <code>none</code>, <code>failed</code>, or <code>completed</code> runs.</p>
+
+    <h3>Tasks, sensors, and trigger rules</h3>
+    <div class="tw"><table class="kv">
+      <tr><td><code>poke</code> sensor</td><td>Default mode. Holds a worker slot for the whole wait.</td></tr>
+      <tr><td><code>reschedule</code> sensor</td><td>Holds a slot only while checking. Fits checks every minute or longer.</td></tr>
+      <tr><td>Deferrable</td><td>The wait runs as a trigger in the triggerer process. No worker slot until the trigger fires. Needs a running triggerer.</td></tr>
+      <tr><td><code>all_success</code></td><td>Default. Skips cascade through it.</td></tr>
+      <tr><td><code>all_done</code></td><td>Runs when all upstreams finished, whatever the result. Use for cleanup.</td></tr>
+      <tr><td><code>none_failed_min_one_success</code></td><td>No upstream failed and at least one succeeded. Use for a join after a branch.</td></tr>
+      <tr><td><code>depends_on_past</code></td><td>Runs only if the same task succeeded in the previous DAG run.</td></tr>
+    </table></div>
+    <p>Keep DAG files light. Top-level code runs at every parse, so move database calls, network calls, and heavy imports into the task callables. Pass only small values through XCom; the default backend stores them in the metadata database. For large data, write to object storage and pass the path. Use a pool (the default pool has 128 slots) to cap tasks that hit a shared source, and dynamic task mapping (<code>expand()</code>, <code>partial()</code>) to create one task per input at runtime.</p>
+
+    <h3>Idempotent and incremental loads</h3>
+    <ol>
+      <li><b>Replace by partition.</b> Delete and insert the run's day in one transaction, or overwrite it. Delta: <code>INSERT INTO TABLE events REPLACE WHERE ...</code> atomically replaces only the matching rows.</li>
+      <li><b>Upsert on a key.</b> <code>MERGE</code> with a matched update and a not-matched insert. Deduplicate the source first, or the merge can fail when several source rows match one target row.</li>
+      <li><b>Incremental with a high watermark.</b> dbt's <code>is_incremental()</code> filter on <code>max(event_time)</code> from <code>{{ this }}</code> loads only newer rows. Late rows are missed unless you reprocess a lookback window, and the lookback needs <code>unique_key</code> or it appends duplicates.</li>
+      <li><b>Full refresh.</b> <code>dbt run --full-refresh</code> drops and rebuilds the table. Use it after logic or schema changes.</li>
+    </ol>
+    <p>Schema changes: Delta rejects a new column or a type mismatch on write unless schema evolution (<code>mergeSchema</code>) is on. dbt incremental models default to <code>on_schema_change: ignore</code>: a new column does not appear, and a removed column makes the run fail. For CDC on Databricks, the AUTO CDC APIs (formerly APPLY CHANGES) apply inserts, updates, and deletes, with <code>SEQUENCE BY</code> for out-of-order events.</p>
+
+    <h3>Diagnosing a bad run</h3>
+    <div class="tw"><table>
+      <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+      <tr><td>Duplicates after a retry</td><td>Plain INSERT repeated</td><td>Replace the partition or upsert</td></tr>
+      <tr><td>Backfill loads today's data for every date</td><td><code>datetime.now()</code> in the task</td><td>Use <code>data_interval_start</code></td></tr>
+      <tr><td>No runs for past dates</td><td>Airflow 3 catchup default is False</td><td>Backfill the range</td></tr>
+      <tr><td>Zero rows after an Airflow 3 upgrade</td><td>Zero-width interval from <code>CronTriggerTimetable</code></td><td>Use <code>CronDataIntervalTimetable</code> or set <code>interval</code></td></tr>
+      <tr><td>Tasks queued, workers full</td><td>Long waits in poke mode</td><td>Reschedule or deferrable sensors</td></tr>
+      <tr><td>Join after a branch skipped</td><td>Default <code>all_success</code></td><td><code>none_failed_min_one_success</code></td></tr>
+      <tr><td>Backfill overloads the source</td><td>Too many concurrent runs</td><td>Low backfill <code>--max-active-runs</code>, a pool</td></tr>
+      <tr><td>Success with zero rows</td><td>Tests pass on an empty table</td><td>Add a volume check</td></tr>
+    </table></div>
+
+    <h3>Data quality checks and gates</h3>
+    <p>dbt ships four generic data tests: <code>unique</code>, <code>not_null</code>, <code>accepted_values</code>, and <code>relationships</code> (referential integrity). A data test is a select that returns failing rows and passes when it returns none. Add a singular test for volume.</p>
+    <div class="tw"><table class="kv">
+      <tr><td><code>severity</code></td><td><code>error</code> (default) or <code>warn</code>. With <code>warn</code>, <code>error_if</code> is ignored.</td></tr>
+      <tr><td><code>error_if</code>, <code>warn_if</code></td><td>Failure-count conditions, both default <code>!=0</code>. With <code>error</code>, dbt checks <code>error_if</code> first.</td></tr>
+      <tr><td><code>dbt build</code></td><td>A failing test skips downstream nodes. A warning does not.</td></tr>
+      <tr><td>Source freshness</td><td>Compares the age of <code>max(loaded_at_field)</code> with <code>warn_after</code> and <code>error_after</code>. Without <code>loaded_at_field</code>, dbt uses warehouse metadata where it can. The docs now recommend <code>dbt freshness</code> over the legacy <code>dbt source freshness</code>.</td></tr>
+    </table></div>
+    <div class="tw"><table>
+      <tr><th>Databricks pipeline expectation</th><th>Result for invalid rows</th></tr>
+      <tr><td><b><code>EXPECT</code></b> (warn, default)</td><td>Written to the target. Metrics recorded.</td></tr>
+      <tr><td><b><code>ON VIOLATION DROP ROW</code></b></td><td>Dropped before writing. Count logged.</td></tr>
+      <tr><td><b><code>ON VIOLATION FAIL UPDATE</code></b></td><td>Update stops and the transaction rolls back.</td></tr>
+    </table></div>
+    <p>Delta table constraints: <code>NOT NULL</code> and <code>CHECK</code>. A violating write raises <code>InvariantViolationException</code>. <code>ALTER TABLE ... ADD CONSTRAINT</code> verifies existing rows first, so it fails if old rows violate the rule.</p>
+    <pre>ALTER TABLE sales ADD CONSTRAINT amount_nonneg CHECK (amount &gt;= 0);</pre>
+
+    <h3>Alerting and lineage</h3>
+    <p>Task callbacks: <code>on_success_callback</code>, <code>on_failure_callback</code>, <code>on_retry_callback</code>, <code>on_execute_callback</code>, <code>on_skipped_callback</code>. Only success and failure callbacks exist at the DAG level. For a late run, use a Deadline Alert with a reference such as <code>DAGRUN_QUEUED_AT</code>, an interval, and a callback. OpenLineage records lineage as datasets, jobs, and runs, with run events such as START, COMPLETE, and FAIL. It integrates with Airflow, Spark, and dbt.</p>
+
+    <div class="callout trap">
+      <span class="label">Common trap</span>
+      <p>Answering "add retries" or "set retries to 0" to a duplicate-rows question. Retries are fine. The fix is an idempotent write, so a retry, a clear, or a backfill produces the same table.</p>
+    </div>
+  </div>
+
+  <div class="card recall">
+    <h3>Check yourself</h3>
+    <p class="muted small">Answer out loud first, then open the answer.</p>
+    <details><summary>Why can a task that ran fine in Airflow 2 load zero rows after an upgrade to Airflow 3?</summary><p class="ans">A bare cron string now uses <code>CronTriggerTimetable</code>, so <code>data_interval_start</code> equals <code>data_interval_end</code>. A half-open range on them is empty. Use <code>CronDataIntervalTimetable</code> or set <code>interval</code>.</p></details>
+    <details><summary>A sensor waits hours in poke mode. What are your two options?</summary><p class="ans">Reschedule mode, which holds a slot only while checking, or deferrable mode, which moves the wait to the triggerer and holds no worker slot.</p></details>
+    <details><summary>A dbt model built with zero rows and its unique test passed. Why?</summary><p class="ans">A data test passes when it returns no failing rows, and an empty table has none. Add a volume test.</p></details>
+    <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=pipelines&amp;count=all&amp;start=1">Quiz me on pipelines (15 questions)</a></div>
+  </div>
+  <div class="card learn" data-media="pipe"></div>
+</section>
+
+    <!-- ============================================================ 5 -->
+<section class="topic" id="dbt" data-topic="dbt">
+  <div class="topic-head">
+    <span class="num">5</span>
+    <div><p class="tier-line"><span class="tier tier-less">Role-specific</span> <span>About 35 minutes with the quiz</span></p><h2>dbt and analytics engineering</h2><p class="sub">Explain how dbt builds, tests, and deploys warehouse models, and diagnose the common failures.</p></div>
+    <span class="tag src-advice">Documented</span>
+  </div>
+  <div class="card">
+    <div class="callout">
+      <span class="label">In one minute</span>
+      <ul>
+        <li>dbt is the transform step. A model is a <code>select</code>; dbt wraps it in <code>create view as</code> or <code>create table as</code> inside the warehouse. It does not extract or load data.</li>
+        <li>The default materialization is view. Use tables or incremental models where queries must be fast.</li>
+        <li>An incremental model without a <code>unique_key</code> appends on most adapters, so reruns can duplicate rows.</li>
+        <li>In <code>dbt build</code>, a failed upstream test makes downstream nodes skip. Use <code>severity: warn</code> when a check should not block.</li>
+        <li>Slim CI: <code>--select state:modified+ --defer --state &lt;prod artifacts&gt;</code>.</li>
+      </ul>
+    </div>
+
+    <h3>Models, ref, source, and the DAG</h3>
+    <p>Each <code>.sql</code> file in <code>models/</code> holds one model. <code>ref()</code> compiles to the full object name in the target schema and records the dependency. <code>source()</code> does the same for raw tables declared in YAML. dbt turns these links into a directed acyclic graph and runs nodes in that order. Two models that reference each other form a cycle with no valid order; move the shared logic into a new upstream model.</p>
+    <p>Seeds are CSV files that <code>dbt seed</code> loads as tables, read with <code>ref()</code>. Good uses: country code mappings, test emails to exclude. Poor uses: raw exported data, or anything with PII or passwords.</p>
+
+    <h3>Staging, intermediate, marts</h3>
+    <div class="tw"><table>
+      <tr><th>Layer</th><th>Purpose</th><th>Guide rules</th></tr>
+      <tr><td><b>Staging</b></td><td>Atomic building blocks from source data</td><td>One model per source table, named <code>stg_[source]__[entity]s</code>, materialized as views. Rename, cast, basic math, categorize. No joins or aggregations. The only place <code>source()</code> is used.</td></tr>
+      <tr><td><b>Intermediate</b></td><td>Purpose-built logic that prepares staging models to join</td><td>Stacks on staging models.</td></tr>
+      <tr><td><b>Marts</b></td><td>Wide entities the business uses</td><td>Business-conformed, read by consumers.</td></tr>
+    </table></div>
+
+    <h3>Materializations</h3>
+    <div class="tw"><table>
+      <tr><th>Type</th><th>Strength</th><th>Cost or limit</th></tr>
+      <tr><td><b>view</b> (default)</td><td>No storage, always current</td><td>Slow when heavy or stacked on other views</td></tr>
+      <tr><td><b>table</b></td><td>Fast to query</td><td>Slow to rebuild; stale until rebuilt</td></tr>
+      <tr><td><b>incremental</b></td><td>Transforms only new rows</td><td>Extra configuration</td></tr>
+      <tr><td><b>ephemeral</b></td><td>Reusable logic, inlined as a CTE</td><td>Cannot be selected directly; no contracts; harder to debug</td></tr>
+      <tr><td><b>materialized view</b></td><td>Table speed with view freshness</td><td>Fewer options; not on every platform</td></tr>
+    </table></div>
+
+    <h3>Incremental models</h3>
+    <p><code>is_incremental()</code> is true only when the table already exists, the model is <code>materialized='incremental'</code>, and <code>--full-refresh</code> is not passed. <code>{{ this }}</code> is the existing target table. A new dev schema has no table, so the first run transforms all rows.</p>
+    <pre>{{ config(materialized='incremental', unique_key='event_id') }}
+select * from {{ ref('stg_events') }}
+{% if is_incremental() %}
+where event_time &gt;= (select max(event_time) from {{ this }})
+{% endif %}</pre>
+    <div class="tw"><table class="kv">
+      <tr><td><code>append</code></td><td>Inserts every row; never checks for duplicates</td></tr>
+      <tr><td><code>merge</code></td><td>Overwrites rows matched on <code>unique_key</code>; without a key, acts like append</td></tr>
+      <tr><td><code>delete+insert</code></td><td>Deletes rows for the keys, then inserts them</td></tr>
+      <tr><td><code>insert_overwrite</code></td><td>Replaces partitions</td></tr>
+      <tr><td><code>microbatch</code></td><td>Time batches on <code>event_time</code>; needs <code>begin</code> and <code>batch_size</code>; <code>lookback</code> defaults to 1; from v1.9</td></tr>
+      <tr><td><code>on_schema_change</code></td><td><code>ignore</code> (default), <code>fail</code>, <code>append_new_columns</code>, <code>sync_all_columns</code>; none backfill old rows</td></tr>
+    </table></div>
+    <p>Key columns must not contain nulls, or rows may fail to match and duplicate. <code>dbt run --full-refresh --select model+</code> drops the table and rebuilds it and its children.</p>
+
+    <h3>Tests and contracts</h3>
+    <ul>
+      <li><b>Data tests</b> select failing rows; zero rows passes. Built-in generic tests: <code>unique</code>, <code>not_null</code>, <code>accepted_values</code>, <code>relationships</code>. Singular tests are <code>.sql</code> files.</li>
+      <li><b>Severity:</b> <code>severity</code> defaults to <code>error</code>; <code>error_if</code> and <code>warn_if</code> default to <code>!=0</code>. Under <code>error</code>, dbt checks <code>error_if</code>, then <code>warn_if</code>.</li>
+      <li><b>store_failures</b> saves failing rows to a schema suffixed <code>dbt_test__audit</code> by default.</li>
+      <li><b>Unit tests</b> (dbt v1.8+) check logic with <code>given</code> and <code>expect</code> rows. Run them in development and CI, not production.</li>
+      <li><b>Contracts:</b> <code>contract: {enforced: true}</code> needs every column's <code>name</code> and <code>data_type</code>. A preflight check stops the build on a mismatch. Not for ephemeral or materialized view.</li>
+    </ul>
+
+    <h3>Snapshots</h3>
+    <p>Configure snapshots in YAML with <code>relation</code>, <code>unique_key</code>, and <code>strategy</code> (dbt v1.9+; older versions use legacy config). Use <code>timestamp</code> when a reliable <code>updated_at</code> exists, <code>check</code> with an explicit <code>check_cols</code> list when it does not. Meta columns: <code>dbt_valid_from</code>, <code>dbt_valid_to</code> (null for current rows unless <code>dbt_valid_to_current</code> is set), <code>dbt_scd_id</code>, <code>dbt_updated_at</code>. <code>hard_deletes</code> replaces <code>invalidate_hard_deletes</code>: <code>ignore</code> (default), <code>invalidate</code>, or <code>new_record</code>, which adds <code>dbt_is_deleted</code>.</p>
+
+    <h3>Commands, selection, and Slim CI</h3>
+    <div class="tw"><table class="kv">
+      <tr><td><code>dbt build</code></td><td>Models, tests, snapshots, seeds in DAG order</td></tr>
+      <tr><td><code>dbt compile</code></td><td>Writes SQL to <code>target/</code> without materializing</td></tr>
+      <tr><td><code>dbt docs generate</code></td><td>Generates project documentation</td></tr>
+      <tr><td><code>model+</code> / <code>+model</code></td><td>Add descendants / add ancestors</td></tr>
+      <tr><td><code>@model</code></td><td>Descendants plus all ancestors of those descendants</td></tr>
+      <tr><td><code>tag:nightly</code></td><td>Nodes with that tag</td></tr>
+      <tr><td><code>state:modified</code></td><td>New and changed nodes versus a manifest given with <code>--state</code></td></tr>
+      <tr><td><code>--defer</code></td><td>Resolve <code>ref</code> for unselected nodes missing from the current schema to the state manifest</td></tr>
+    </table></div>
+    <p>The dbt platform builds CI runs in a temporary schema named <code>dbt_cloud_pr_&lt;job_id&gt;_&lt;pr_id&gt;</code> and drops it when the pull request closes. <code>var()</code> reads project variables, with <code>--vars</code> highest priority. <code>env_var()</code> fails compilation when unset with no default, and <code>DBT_ENV_SECRET</code> variables work only in <code>profiles.yml</code> and <code>packages.yml</code>.</p>
+
+    <h3>dbt v1, dbt v2, and the dbt platform</h3>
+    <p>The live docs name two generations. dbt v2 is the current default install, written in Rust, with static analysis and stricter validation. dbt v1 is the original Python-based generation and is still supported. <code>dbt-oss</code> is the Apache 2.0 runtime. The dbt platform is the hosted service for scheduling, CI/CD, docs, and monitoring. v2 adds a <code>dbt freshness</code> command; <code>dbt source freshness</code> still works for sources.</p>
+
+    <div class="callout trap">
+      <span class="label">Common trap</span>
+      <p>Treating a doubled row count as a source problem. With no <code>unique_key</code>, an incremental rerun appends every row its filter returns, and a <code>&gt;=</code> filter returns the last timestamp again. Add a key and a merge-type strategy, then rebuild with <code>--full-refresh</code>.</p>
+    </div>
+  </div>
+
+  <div class="card recall">
+    <h3>Check yourself</h3>
+    <p class="muted small">Answer out loud first, then open the answer.</p>
+    <details><summary>When does <code>is_incremental()</code> return true?</summary><p class="ans">When the model already exists as a table, it is configured as incremental, and <code>--full-refresh</code> is not passed.</p></details>
+    <details><summary>A new column never shows up in an incremental table. Why?</summary><p class="ans"><code>on_schema_change</code> defaults to <code>ignore</code>. Set <code>append_new_columns</code> or run <code>--full-refresh</code>.</p></details>
+    <details><summary>Why did <code>fct_revenue</code> show SKIP in <code>dbt build</code>?</summary><p class="ans">An upstream test failed with error severity, so its downstream nodes were skipped.</p></details>
+    <details><summary>What does <code>--defer</code> need, and what does it do?</summary><p class="ans">A manifest passed with <code>--state</code>. It resolves <code>ref</code> for unselected nodes that do not exist in the current schema to that state, usually production.</p></details>
+    <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=dbt&amp;count=all&amp;start=1">Quiz me on dbt (14 questions)</a></div>
+  </div>
+  <div class="card learn" data-media="dbt"></div>
+</section>
+
+    <!-- ============================================================ 6 -->
+<section class="topic" id="strm" data-topic="streaming">
+  <div class="topic-head">
+    <span class="num">6</span>
+    <div><p class="tier-line"><span class="tier tier-less">Role-specific</span> <span>About 50 minutes with the quiz</span></p><h2>Batch and streaming: Spark, Kafka, and Flink</h2><p class="sub">Diagnose slow Spark stages, reason about Kafka ordering and delivery, and explain watermarks and state in a streaming job.</p></div>
+    <span class="tag src-advice">Documented</span>
+  </div>
+  <div class="card">
+    <div class="callout">
+      <span class="label">In one minute</span>
+      <ul>
+        <li>One slow task with a huge shuffle read is data skew. AQE (on by default since Spark 3.2.0) splits skewed sort-merge join partitions; a broadcast join removes the shuffle.</li>
+        <li>Kafka orders records only within a partition. Key by the entity whose order matters. A group uses at most one consumer per partition.</li>
+        <li>Commit after processing gives at-least-once (duplicates on restart). Commit before gives at-most-once (loss). Idempotent sinks remove the duplicates.</li>
+        <li>A watermark is max event time minus a delay. It lets the engine finalize windows and drop state. Without it, aggregation and join state grows without bound.</li>
+        <li>Choose batch, or a scheduled Available-now run, when the business needs results hourly or daily.</li>
+      </ul>
+    </div>
+
+    <h3>Batch or streaming</h3>
+    <p>Bounded data has an end; unbounded data keeps arriving. Flink runs bounded jobs in BATCH mode, which is more efficient and recovers by rerunning failed stages, and must use STREAMING mode for unbounded jobs. Spark Structured Streaming runs micro-batches by default, with latency as low as 100 ms and exactly-once guarantees.</p>
+    <div class="tw"><table>
+      <tr><th>Spark trigger</th><th>Behavior</th></tr>
+      <tr><td><b>Default (none)</b></td><td>Next micro-batch starts when the previous one finishes.</td></tr>
+      <tr><td><b>Fixed interval</b></td><td>Starts on the interval; if a batch overruns, the next starts right after it.</td></tr>
+      <tr><td><b>Available-now</b></td><td>Processes everything available at start, in one or more batches, then stops. Good for scheduled runs.</td></tr>
+      <tr><td><b>Continuous</b></td><td>Experimental, low latency, at-least-once.</td></tr>
+    </table></div>
+
+    <h3>How Spark runs a job</h3>
+    <ol>
+      <li>The <b>driver</b> runs your program; <b>executors</b> run tasks and hold cached data.</li>
+      <li>Transformations (<code>filter</code>, <code>join</code>) are <b>lazy</b>. An action (<code>count</code>, <code>write</code>) creates a job.</li>
+      <li>A job splits into <b>stages</b>, with shuffles between them. A stage runs one <b>task</b> per partition.</li>
+      <li>A <b>shuffle</b> regroups rows by key across the cluster. It costs disk I/O, serialization, and network I/O.</li>
+    </ol>
+    <p>Each action recomputes the plan from the source unless you <code>cache()</code> or <code>persist()</code>. <code>repartition</code> always shuffles all data; <code>coalesce</code> lowers the partition count and suits the step after a large filter, for example to avoid writing thousands of tiny files.</p>
+
+    <h3>Spark tuning defaults that explain symptoms</h3>
+    <div class="tw"><table class="kv">
+      <tr><td><code>spark.sql.shuffle.partitions</code></td><td>200. Partitions used when shuffling for joins or aggregations.</td></tr>
+      <tr><td><code>spark.sql.autoBroadcastJoinThreshold</code></td><td>10 MB. Tables under it are broadcast. A <code>BROADCAST</code> hint works above it; -1 turns it off.</td></tr>
+      <tr><td><code>spark.sql.adaptive.enabled</code></td><td>true since 3.2.0. Coalesces small shuffle partitions, switches sort-merge to broadcast join at runtime, splits skewed partitions.</td></tr>
+      <tr><td><code>skewedPartitionFactor</code> / <code>ThresholdInBytes</code></td><td>5.0 and 256 MB. A partition is skewed only if it is over both.</td></tr>
+      <tr><td><code>spark.sql.files.maxPartitionBytes</code></td><td>128 MB. Bytes packed into one read partition.</td></tr>
+      <tr><td><code>spark.sql.parquet.filterPushdown</code></td><td>true. Parquet reader skips data that cannot match the filter.</td></tr>
+    </table></div>
+    <p><b>Executor OOM in a shuffle stage:</b> grouping builds a hash table per task. The tuning guide's simplest fix is more partitions, so each task gets less input. <b>Python UDFs:</b> plain scalar UDFs pickle rows and run one row at a time. Pandas UDFs move data with Apache Arrow and run block by block.</p>
+
+    <h3>Structured Streaming: watermarks, state, recovery</h3>
+    <p>Spark treats a stream as a table that keeps getting new rows. Output modes: <b>append</b> (new final rows only), <b>update</b> (changed rows), <b>complete</b> (the whole result, so state is never dropped).</p>
+    <pre>clicks.withWatermark("event_time", "10 minutes") \
+    .groupBy(window("event_time", "5 minutes"), "campaign_id") \
+    .count()</pre>
+    <ul>
+      <li>Watermark = max event time seen minus 10 minutes. Data less late than that is never dropped; later data may or may not count.</li>
+      <li>The watermark cleans aggregation state only in append or update mode, on the same column, called before the aggregation.</li>
+      <li>Stream-stream joins keep all past input unless both sides have watermarks and the join has an event-time constraint. Outer joins require both.</li>
+      <li>End-to-end exactly-once needs a replayable source, checkpointed offsets on a fault-tolerant file system, and an idempotent sink. Changing stateful operations between restarts from the same checkpoint is not allowed.</li>
+    </ul>
+
+    <h3>Kafka: ordering, groups, and delivery</h3>
+    <div class="tw"><table>
+      <tr><th>Setting</th><th>Default (Kafka 4.x)</th><th>What it decides</th></tr>
+      <tr><td><b>acks</b></td><td>all</td><td>Leader waits for all current in-sync replicas.</td></tr>
+      <tr><td><b>min.insync.replicas</b></td><td>1</td><td>Smallest in-sync set for an <code>acks=all</code> write. Below it: <code>NotEnoughReplicas</code>.</td></tr>
+      <tr><td><b>enable.idempotence</b></td><td>true (if no conflicting settings)</td><td>Retries do not write duplicates.</td></tr>
+      <tr><td><b>isolation.level</b></td><td>read_uncommitted</td><td><code>read_committed</code> returns only committed transactional records.</td></tr>
+      <tr><td><b>enable.auto.commit</b></td><td>true, every 5 s</td><td>Offsets committed in the background.</td></tr>
+      <tr><td><b>cleanup.policy</b> / <b>retention.ms</b></td><td>delete / 7 days</td><td><code>compact</code> keeps the latest value per key.</td></tr>
+    </table></div>
+    <p>Same key, same partition, read in write order; with no key the producer uses a sticky partition. Durable pattern: replication factor 3, <code>min.insync.replicas=2</code>, <code>acks=all</code>. Each partition goes to one consumer per group, so consumers beyond the partition count sit idle. Missing <code>max.poll.interval.ms</code> (5 minutes) makes the group rebalance. Watch <code>records-lag-max</code>: rising lag with flat input means the consumer slowed down. Kafka 4.0 supports only KRaft mode; ZooKeeper mode was removed.</p>
+
+    <h3>Flink: time, windows, state</h3>
+    <ul>
+      <li><b>Processing time</b> is fastest but not deterministic. <b>Event time</b> gives consistent results and uses watermarks; an operator with several inputs takes the minimum watermark.</li>
+      <li><b>Tumbling</b>: fixed, no overlap. <b>Sliding</b>: overlapping, one event in several windows. <b>Session</b>: no fixed start or end.</li>
+      <li>Allowed lateness defaults to 0, so late elements are dropped. Use <code>allowedLateness</code> and <code>sideOutputLateData</code>.</li>
+      <li><b>Keyed state</b> exists only after <code>keyBy</code>. <b>Checkpoints</b> are Flink-owned, for failure recovery. <b>Savepoints</b> are user-owned, for upgrades and job graph changes.</li>
+    </ul>
+
+    <h3>Kinesis Data Streams</h3>
+    <p>A shard takes up to 1 MB/s or 1,000 records/s of writes and serves up to 2 MB/s and 5 reads per second. The partition key is MD5-hashed to a shard, so one heavy key makes a hot shard. Provisioned mode needs a shard count; on-demand starts at 4 MB/s write and scales, but does not isolate a hot key. Watch <code>GetRecords.IteratorAgeMilliseconds</code>: 0 means caught up, and past half the retention period records risk expiring unread.</p>
+
+    <div class="callout trap">
+      <span class="label">Common trap</span>
+      <p>Adding consumers or executors to fix one slow partition. A Kafka partition has one consumer per group and a Spark partition has one task, so more workers cannot split a hot key. Fix the key distribution or the per-record cost.</p>
+    </div>
+  </div>
+
+  <div class="card recall">
+    <h3>Check yourself</h3>
+    <p class="muted small">Answer out loud first, then open the answer.</p>
+    <details><summary>One task of 200 runs for 40 minutes with 31 GB of shuffle read. What is it and what do you try?</summary><p class="ans">Data skew on a join or group key. Confirm AQE skew join is on (default since 3.2.0) or broadcast the small side if it fits.</p></details>
+    <details><summary>A consumer commits after writing to the warehouse and you see duplicates after a restart. Why?</summary><p class="ans">The crash came after the write and before the commit, so the group replayed from the last committed offset. That is at-least-once. Make the write an upsert on a unique id.</p></details>
+    <details><summary>Why does a streaming aggregation's state keep growing?</summary><p class="ans">No watermark, a watermark on a different column, a watermark applied after the aggregation, or complete output mode. Each stops Spark from dropping old windows.</p></details>
+    <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=streaming&amp;count=all&amp;start=1">Quiz me on batch and streaming (18 questions)</a></div>
+  </div>
+  <div class="card learn" data-media="strm"></div>
+</section>
+
+    <!-- ============================================================ 7 -->
+<section class="topic" id="cloud" data-topic="cloud">
+  <div class="topic-head">
+    <span class="num">7</span>
+    <div><p class="tier-line"><span class="tier tier-less">Role-specific</span> <span>About 45 minutes with the quiz</span></p><h2>Cloud data platforms</h2><p class="sub">Diagnose cost and speed problems in Snowflake, Databricks, and the AWS, Azure, and Google Cloud data services.</p></div>
+    <span class="tag src-advice">Documented</span>
+  </div>
+  <div class="card">
+    <div class="callout">
+      <span class="label">In one minute</span>
+      <ul>
+        <li>Most scan cost comes from reading data you do not need. Fix it with a columnar format, a filter on a partition or clustering column, and fewer, larger files.</li>
+        <li>Snowflake: queued queries need a multi-cluster warehouse; one slow heavy query needs a larger size. Each size step doubles credits.</li>
+        <li>Snowflake Time Travel is 1 day by default (up to 90 days on Enterprise). Fail-safe follows for 7 days, and only Snowflake can recover from it.</li>
+        <li>Delta: VACUUM deletes unreferenced files older than 7 days by default, and time travel to older versions then fails. OPTIMIZE compacts small files.</li>
+        <li>Databricks recommends liquid clustering for new tables, not partitioning plus Z-order.</li>
+      </ul>
+    </div>
+
+    <h3>Snowflake compute and storage</h3>
+    <p>Snowflake has three layers: database storage, compute, and cloud services. Storage and compute are separate. Each virtual warehouse is an independent compute cluster, so one warehouse's load does not slow another.</p>
+    <div class="tw"><table>
+      <tr><th>Symptom</th><th>Fix</th><th>Why</th></tr>
+      <tr><td><b>Many small queries queue at peak</b></td><td>Multi-cluster warehouse</td><td>Snowflake recommends it for automated scaling for concurrency</td></tr>
+      <tr><td><b>One heavy query is slow</b></td><td>Larger warehouse size</td><td>Resizing is mainly meant to improve query performance</td></tr>
+      <tr><td><b>Bill doubled, same hours</b></td><td>Check for a resize</td><td>Credits double with each size step, from 1 per hour at X-Small</td></tr>
+    </table></div>
+    <p>Billing is per second, with a 60-second minimum each time a warehouse starts.</p>
+    <p>Data lives in micro-partitions of 50 MB to 500 MB of uncompressed data, stored by column. Snowflake prunes those that cannot match a filter; if the query profile shows partitions scanned equal to partitions total, nothing was pruned. A clustering key helps a multi-terabyte table whose queries filter on the same columns. Use at most 3 or 4 columns, ordered from lowest to highest cardinality. Reclustering costs credits and storage.</p>
+
+    <h3>Snowflake recovery, cloning, and change tracking</h3>
+    <div class="tw"><table class="kv">
+      <tr><td><code>Time Travel</code></td><td>1 day by default. Up to 1 day on Standard, up to 90 days on Enterprise and higher for permanent objects.</td></tr>
+      <tr><td><code>UNDROP TABLE t</code></td><td>Restores the dropped table. Fails if a table named <code>t</code> exists; rename that one first.</td></tr>
+      <tr><td><code>Fail-safe</code></td><td>7 days after Time Travel ends. Only Snowflake can recover the data.</td></tr>
+      <tr><td><code>CLONE</code></td><td>Zero-copy: shares micro-partitions at creation. Later changes write new micro-partitions owned by the changed table.</td></tr>
+      <tr><td><code>Result cache</code></td><td>Results kept 24 hours, reset on reuse up to 31 days. Needs identical query text and unchanged data.</td></tr>
+      <tr><td><code>Stream</code></td><td>Stores an offset for change data capture. Advances only when used in a DML transaction, not on SELECT.</td></tr>
+      <tr><td><code>Dynamic table</code></td><td>Materializes a query and keeps it within a target lag, such as 10 minutes.</td></tr>
+      <tr><td><code>Snowpipe</code></td><td>Continuous loading on Snowflake-provided compute. Bulk <code>COPY INTO</code> runs on your warehouse in one transaction per statement.</td></tr>
+      <tr><td><code>FLATTEN</code></td><td>Explodes VARIANT, OBJECT, or ARRAY into rows. <code>OUTER =&gt; FALSE</code> by default drops rows with empty arrays.</td></tr>
+    </table></div>
+
+    <h3>Delta Lake on Databricks</h3>
+    <p>Delta Lake adds a file-based transaction log (<code>_delta_log</code>) to Parquet files, which gives ACID transactions and time travel. It is the default table format on Databricks.</p>
+    <pre>SELECT * FROM sales VERSION AS OF 40;
+DESCRIBE HISTORY sales;
+RESTORE TABLE sales TO VERSION AS OF 38;
+VACUUM sales DRY RUN;
+OPTIMIZE sales;</pre>
+    <div class="tw"><table>
+      <tr><th>Setting</th><th>Default</th><th>Effect</th></tr>
+      <tr><td><b><code>delta.logRetentionDuration</code></b></td><td>30 days</td><td>How long history stays in the log</td></tr>
+      <tr><td><b><code>delta.deletedFileRetentionDuration</code></b></td><td>7 days</td><td>Files VACUUM may delete; time travel needs those files</td></tr>
+    </table></div>
+    <p>So <code>DESCRIBE HISTORY</code> can list a version whose files VACUUM already removed. In Databricks Runtime 18.0 and above, time travel past the deleted file retention is blocked.</p>
+    <ul>
+      <li><b>MERGE INTO</b> upserts. Only one source row may match a target row, so deduplicate the source first.</li>
+      <li><b>Schema enforcement</b> rejects columns that do not exist in the table. Allow new columns with the <code>mergeSchema</code> option or <code>WITH SCHEMA EVOLUTION</code>.</li>
+      <li><b>OPTIMIZE</b> compacts small files without interrupting readers. Predictive optimization runs it automatically on Unity Catalog managed tables.</li>
+      <li><b>Liquid clustering</b> (<code>CLUSTER BY</code>) is recommended for all new tables. It replaces partitioning and ZORDER and cannot be combined with them.</li>
+    </ul>
+
+    <h3>Lakehouse building blocks</h3>
+    <div class="tw"><table>
+      <tr><th>Name</th><th>What to know</th></tr>
+      <tr><td><b>Medallion architecture</b></td><td>Bronze keeps raw source data; silver is cleaned and deduplicated; gold is aggregated for dashboards. A best practice, not a requirement.</td></tr>
+      <tr><td><b>Unity Catalog</b></td><td>Governance with a three-level namespace <code>catalog.schema.object</code>, plus access control, lineage, and audit logs.</td></tr>
+      <tr><td><b>Auto Loader</b></td><td>The <code>cloudFiles</code> streaming source. Tracks files in the checkpoint for exactly-once processing.</td></tr>
+      <tr><td><b>Lakeflow pipelines</b></td><td>Formerly Delta Live Tables. Declarative pipelines with expectations: warn, drop row, or fail update.</td></tr>
+      <tr><td><b>Apache Iceberg</b></td><td>An open table format with schema evolution, hidden partitioning, and time travel.</td></tr>
+    </table></div>
+
+    <h3>File formats and lake layout</h3>
+    <p>Parquet is column-oriented: a file holds row groups, each with one column chunk per column. Engines read only the columns a query needs and use min and max statistics to skip blocks. Avro is row-based and is the dominant format in event streaming such as Kafka. Keep Avro for transport, and write Parquet-based tables for analytics.</p>
+    <p>Partition for the common query. If queries span days, partition by day and keep records sorted by timestamp. Too many partition keys create many small files, and many small files add listing and request overhead.</p>
+
+    <h3>AWS, Azure, and Google Cloud</h3>
+    <div class="tw"><table>
+      <tr><th>Service</th><th>What to know</th></tr>
+      <tr><td><b>Amazon Athena</b></td><td>You pay for bytes scanned before decompression. Partition filters, Parquet, and compression cut cost.</td></tr>
+      <tr><td><b>AWS Glue crawler</b></td><td>Infers schema and writes metadata to the Data Catalog. Similar folders become partitions of one table; use one Include path per table.</td></tr>
+      <tr><td><b>Amazon Redshift</b></td><td>Distribution styles AUTO (default), EVEN, KEY, ALL. KEY on the join column collocates joined rows.</td></tr>
+      <tr><td><b>ADLS Gen2</b></td><td>Hierarchical namespace makes a directory rename one update. Cannot be reverted to flat.</td></tr>
+      <tr><td><b>Data Factory, Synapse, Fabric</b></td><td>Data Factory is managed ETL and ELT. Synapse holds the same integration engine. Fabric is SaaS over OneLake, and Fabric Data Factory is the next generation of Data Factory.</td></tr>
+      <tr><td><b>BigQuery</b></td><td>On-demand bills bytes read. Partition by date (up to 10,000 partitions) and cluster on up to four columns.</td></tr>
+    </table></div>
+
+    <div class="callout trap">
+      <span class="label">Common trap</span>
+      <p>Adding <code>LIMIT 10</code> to <code>SELECT *</code> on a non-clustered BigQuery table does not reduce bytes billed. Use table preview, which has no charge, or select only the columns you need with a partition filter.</p>
+    </div>
+  </div>
+
+  <div class="card recall">
+    <h3>Check yourself</h3>
+    <p class="muted small">Answer out loud first, then open the answer.</p>
+    <details><summary>Snowflake queries queue every morning but each one is fast. Resize or multi-cluster?</summary><p class="ans">Multi-cluster. Queuing is a concurrency problem; a larger size mainly speeds up individual heavy queries and doubles credits per step.</p></details>
+    <details><summary>A Delta time travel query to a 12-day-old version fails after VACUUM, yet history still lists it. Why?</summary><p class="ans">VACUUM deleted data files older than the 7-day default retention. The log keeps history for 30 days, but time travel needs the data files too.</p></details>
+    <details><summary>A Delta table has 200,000 small files. What do you run, and what do you not run?</summary><p class="ans">Run OPTIMIZE to compact files. VACUUM does not merge files; it only deletes unreferenced old ones.</p></details>
+    <details><summary>How do you cut the Athena bill for a 7-day, 4-column query on gzip CSV?</summary><p class="ans">Partition by date and filter on it, and convert to Parquet. Athena bills bytes scanned before decompression.</p></details>
+    <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=cloud&amp;count=all&amp;start=1">Quiz me on cloud data platforms (16 questions)</a></div>
+  </div>
+  <div class="card learn" data-media="cloud"></div>
+</section>
+
+    <!-- ============================================================ 8 -->
+<section class="topic" id="llm" data-topic="llm">
+  <div class="topic-head">
+    <span class="num">8</span>
+    <div><p class="tier-line"><span class="tier tier-less">Role-specific</span> <span>About 55 minutes with the quiz</span></p><h2>LLM applications: RAG, agents, and evaluation</h2><p class="sub">Explain how a grounded chatbot or agent on Microsoft Foundry retrieves, calls tools, stays safe, and gets measured.</p></div>
+    <span class="tag src-advice">Documented</span>
+  </div>
+  <div class="card">
+    <div class="callout">
+      <span class="label">In one minute</span>
+      <ul>
+        <li>Facts that change go in a search index (RAG), not in fine-tuning. Foundry docs say training does not replace retrieval for current information.</li>
+        <li>Hybrid search runs BM25 and vector queries in parallel and fuses them with RRF. Semantic ranker then reranks only the top 50.</li>
+        <li>The model never runs a tool. Your app runs client tools, returns a <code>tool_result</code> for every call, and loops while <code>stop_reason</code> is <code>tool_use</code>.</li>
+        <li>Treat retrieved documents and tool results as untrusted. Layer defenses: least privilege, Prompt Shields document attack detection, human approval before side effects.</li>
+        <li>Diagnose before you fix: Retrieval scores the search step, Groundedness scores the answer against the context.</li>
+      </ul>
+    </div>
+
+    <h3>Names on the live docs</h3>
+    <p>Use current names and mention the rename. The job posting may still say Azure AI Foundry.</p>
+    <div class="tw"><table>
+      <tr><th>Older name</th><th>Current name in Microsoft Learn</th></tr>
+      <tr><td>Azure AI Studio, Azure AI Foundry</td><td><b>Microsoft Foundry</b></td></tr>
+      <tr><td>Azure AI Search</td><td>Page titles read <b>Foundry IQ (Azure AI Search)</b></td></tr>
+      <tr><td>Threads, messages, runs (Assistants API)</td><td>Conversations, items, responses (Agents v2). Classic agents retire March 31, 2027.</td></tr>
+      <tr><td>Azure AI User, Azure AI Project Manager</td><td>Foundry User, Foundry Project Manager (same role IDs)</td></tr>
+      <tr><td>Content filters</td><td>Guardrails made of controls</td></tr>
+    </table></div>
+
+    <h3>LLM basics interviewers probe</h3>
+    <div class="tw"><table class="kv">
+      <tr><td><b>Temperature</b></td><td>Controls randomness. Even at 0, output is not fully deterministic.</td></tr>
+      <tr><td><b>System prompt</b></td><td>Your rules, in the system role. Never put third-party content or secrets there.</td></tr>
+      <tr><td><b>Structured Outputs</b></td><td><code>strict: true</code> plus a JSON Schema guarantees schema adherence. JSON mode guarantees only valid JSON.</td></tr>
+      <tr><td><b>Prompt caching</b></td><td>Reuses an exact prefix (tools, system, messages). Any change before the breakpoint misses. Default lifetime 5 minutes.</td></tr>
+      <tr><td><b>Embeddings</b></td><td>Vectors where close means related. OpenAI recommends cosine similarity; on unit-length vectors it ranks like Euclidean distance.</td></tr>
+      <tr><td><b>Hallucination</b></td><td>Reduce it: allow "I don't know", quote first, cite every claim, answer only from provided documents.</td></tr>
+    </table></div>
+
+    <h3>RAG on Azure AI Search</h3>
+    <ol>
+      <li><b>Chunk.</b> Start at 512 tokens with 25 percent overlap (128 tokens). text-embedding-3-small accepts up to 8,191 tokens.</li>
+      <li><b>Embed and index.</b> Integrated vectorization or your own pipeline. Incremental indexing keeps content fresh; a stale index gives confidently old answers.</li>
+      <li><b>Retrieve.</b> One hybrid request with <code>search</code> and <code>vectorQueries</code>. Keyword wins on product codes, names, and dates; vector wins on meaning.</li>
+      <li><b>Fuse.</b> RRF adds <code>1/(rank + 60)</code> from each list. Rank 2 in both lists (0.032) beats rank 1 in one list (0.016).</li>
+      <li><b>Rerank.</b> Semantic ranker rescores the top 50 (<code>@search.rerankerScore</code> 0 to 4). Set vector <code>k</code> to 50 to feed it fully.</li>
+      <li><b>Trim.</b> Filter every query with <code>search.in</code> on a filterable, non-retrievable group field, using groups from the authenticated user.</li>
+      <li><b>Generate.</b> Answer only from the chunks and cite them.</li>
+    </ol>
+    <pre>"filter": "group_ids/any(g:search.in(g, 'grp-hr, grp-all'))"</pre>
+
+    <h3>Agents and tool use</h3>
+    <ul>
+      <li>A tool has a name, a detailed description (what, when, each parameter, limits), and a JSON Schema for inputs. The description is the biggest factor in good tool choice.</li>
+      <li>Client tools run in your app. Server tools (web search, code execution) run on the provider side.</li>
+      <li>Parallel calls: return one <code>tool_result</code> per <code>tool_use</code>, all in the next user message, before any text. A failed call gets <code>is_error: true</code>.</li>
+      <li>Cap retries and total steps in your loop. The model may call a failed tool again.</li>
+      <li>MCP: a host creates one client per server. Servers expose tools (act), resources (read context), and prompts (templates). Transports: stdio and Streamable HTTP.</li>
+      <li>Foundry Agent Service: prompt agents (configuration), hosted agents (your container), built-in tools such as file search, code interpreter, and web search, plus functions, OpenAPI, and MCP tools.</li>
+    </ul>
+
+    <h3>Safety in a regulated company</h3>
+    <div class="tw"><table>
+      <tr><th>Risk</th><th>Documented control</th></tr>
+      <tr><td>Instructions hidden in an uploaded file</td><td>Prompt Shields document attack control. Off by default; for agents it can scan tool responses (preview).</td></tr>
+      <tr><td>Agent tricked into a harmful action</td><td>Least privilege; human approval that pauses the run before side effects and resumes the same run.</td></tr>
+      <tr><td>Member data in outputs</td><td>PII guardrail control (preview) on output, annotate or block per category.</td></tr>
+      <tr><td>Member data in logs</td><td>Redact personal data before telemetry; no secrets in prompts or tool arguments; treat traces as production logs.</td></tr>
+      <tr><td>API keys leaking</td><td>Keyless auth: managed identity, Cognitive Services User role, scope <code>https://ai.azure.com/.default</code>, then disable keys.</td></tr>
+    </table></div>
+
+    <h3>Evaluation and monitoring</h3>
+    <div class="tw"><table>
+      <tr><th>Need</th><th>Foundry evaluator or practice</th></tr>
+      <tr><td>Is retrieved context relevant?</td><td><b>Retrieval</b> (query, context). <b>Document Retrieval</b> with labels: NDCG, XDCG, Fidelity, Holes.</td></tr>
+      <tr><td>Does the answer stay inside the context?</td><td><b>Groundedness</b> (precision). <b>Response Completeness</b> covers recall.</td></tr>
+      <tr><td>Does the answer address the question?</td><td><b>Relevance</b></td></tr>
+      <tr><td>Did the agent use tools well?</td><td>Tool Call Accuracy, Tool Selection, Tool Input Accuracy, Task Adherence, Task Completion, Intent Resolution</td></tr>
+      <tr><td>Exact facts</td><td>Code-based grading (string match) or F1, BLEU, ROUGE against ground truth</td></tr>
+      <tr><td>Quality after launch</td><td>Continuous evaluation on sampled traffic, scheduled evaluation, Azure Monitor alerts, tracing</td></tr>
+    </table></div>
+    <p>Build the test set before changing the prompt. AI-assisted evaluators score 1 to 5 with a default pass threshold of 3 and need a judge model deployment.</p>
+
+    <h3>Quota and 429 errors</h3>
+    <p>TPM quota is assigned per subscription, region, model, and deployment type, then split across deployments. RPM is checked over 1 or 10 second windows, so bursts get 429 even when per-minute totals look fine. Current docs say token limits count actual tokens, not the configured maximum output. Fix in order: smooth traffic, retry with backoff that honors <code>retry-after-ms</code>, rebalance quota, then consider provisioned throughput (PTU).</p>
+
+    <div class="callout trap">
+      <span class="label">Common trap</span>
+      <p>Saying "add semantic ranker" when the right chunk is not retrieved at all. Semantic ranker only reorders the top 50. First check recall with the Retrieval evaluator and fix chunking or use hybrid search.</p>
+    </div>
+  </div>
+
+  <div class="card recall">
+    <h3>Check yourself</h3>
+    <p class="muted small">Answer out loud first, then open the answer.</p>
+    <details><summary>Retrieval scores 5 and Groundedness scores 2 on the same query. What do you fix?</summary><p class="ans">Generation. The context was relevant, but the answer added claims not in it. Tighten the prompt to answer only from the context with citations, then re-run the evaluation.</p></details>
+    <details><summary>The model returned three tool calls and one failed. What do you send back?</summary><p class="ans">One user message with three <code>tool_result</code> blocks, matched by <code>tool_use_id</code>, placed before any text. The failed one has <code>is_error: true</code> and a clear message.</p></details>
+    <details><summary>Why can a deployment return 429 when Azure Monitor shows usage below quota?</summary><p class="ans">RPM is enforced over 1 or 10 second windows, so a burst exceeds the short-window rate. Rejected requests can also count toward limits without showing in billed token metrics. Smooth traffic and back off using <code>retry-after-ms</code>.</p></details>
+    <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=llm&amp;count=all&amp;start=1">Quiz me on LLM applications (20 questions)</a></div>
+  </div>
+  <div class="card learn" data-media="llm"></div>
+</section>
+
+    <!-- ============================================================ 9 -->
+<section class="topic" id="ops" data-topic="ops">
+  <div class="topic-head">
+    <span class="num">9</span>
+    <div><p class="tier-line"><span class="tier tier-less">Role-specific</span> <span>About 30 minutes with the quiz</span></p><h2>Azure cloud operations</h2><p class="sub">Diagnose access, network, monitoring, and cost problems in Azure the way an on-call engineer does.</p></div>
+    <span class="tag src-advice">Documented</span>
+  </div>
+  <div class="card">
+    <div class="callout">
+      <span class="label">In one minute</span>
+      <ul>
+        <li>Azure RBAC decides who can act. Azure Policy decides what resources may look like. An Owner still cannot create a resource that a Deny policy blocks.</li>
+        <li>Contributor manages every resource but cannot assign roles. RBAC is additive, so adding Reader never takes away a broader role.</li>
+        <li>NSG rules run lowest number first and stop at the first match. The default rules sit at 65000 to 65500.</li>
+        <li>Use the activity log for who changed what. It keeps 90 days and has no entry for requests rejected at authorization.</li>
+        <li>Budgets only alert. They never stop resources, and cost data arrives 8 to 24 hours late.</li>
+      </ul>
+    </div>
+
+    <h3>Resource hierarchy and access</h3>
+    <p>Azure has four scope levels: management group, subscription, resource group, and resource. Lower levels inherit role assignments and policy assignments from higher levels. Each resource sits in exactly one resource group. Deleting a resource group deletes everything in it. Resources do not inherit tags from their resource group. Azure Resource Manager authenticates and authorizes every request.</p>
+    <p>A role assignment has three parts: a security principal (user, group, service principal, or managed identity), a role definition, and a scope.</p>
+    <div class="tw"><table>
+      <tr><th>Role</th><th>Manage resources</th><th>Assign roles</th></tr>
+      <tr><td><b>Owner</b></td><td>Yes, all resources</td><td>Yes</td></tr>
+      <tr><td><b>Contributor</b></td><td>Yes, all resources</td><td>No</td></tr>
+      <tr><td><b>Reader</b></td><td>View only</td><td>No</td></tr>
+      <tr><td><b>User Access Administrator</b></td><td>No</td><td>Yes</td></tr>
+      <tr><td><b>Role Based Access Control Administrator</b></td><td>No</td><td>Yes, but cannot manage access in other ways, such as Azure Policy</td></tr>
+    </table></div>
+    <p>Azure Policy evaluates resource properties against rules. An assignment applies to its scope and all children, and you can exclude subscopes. Policy is an explicit deny system: a more permissive assignment lower down does not override a deny higher up. Existing resources are checked on a 24-hour compliance cycle.</p>
+
+    <h3>Identity and secrets</h3>
+    <ul>
+      <li><b>Service principal.</b> The identity of an app or managed identity in one Microsoft Entra tenant. Role assignments go to it.</li>
+      <li><b>System-assigned managed identity.</b> Created with one resource, cannot be shared, deleted with the resource.</li>
+      <li><b>User-assigned managed identity.</b> A standalone resource that many resources can share. It keeps its permissions when compute is replaced. Microsoft recommends this type for Microsoft services.</li>
+      <li><b>Azure Key Vault.</b> Stores secrets, keys, and certificates. Callers authenticate with Microsoft Entra ID and are authorized by Azure RBAC or access policies.</li>
+    </ul>
+    <p>With a managed identity, code gets a Microsoft Entra token through Azure.Identity or MSAL. There is no secret to leak or rotate.</p>
+
+    <h3>Networking for operations</h3>
+    <p>A network security group rule has a priority from 100 to 4096. NSGs are stateful, so allowed traffic gets its reply without an extra rule. Removing a rule affects only new connections.</p>
+    <div class="tw"><table>
+      <tr><th>Default inbound rule</th><th>Priority</th><th>Action</th></tr>
+      <tr><td><b>AllowVNetInBound</b></td><td>65000</td><td>Allow</td></tr>
+      <tr><td><b>AllowAzureLoadBalancerInBound</b></td><td>65001</td><td>Allow</td></tr>
+      <tr><td><b>DenyAllInbound</b></td><td>65500</td><td>Deny</td></tr>
+    </table></div>
+    <div class="tw"><table>
+      <tr><th></th><th>Service endpoint</th><th>Private endpoint</th></tr>
+      <tr><td><b>What it is</b></td><td>A subnet setting; traffic uses the subnet's private source address</td><td>A network interface with a private IP in your virtual network</td></tr>
+      <tr><td><b>DNS</b></td><td>Still resolves to the service's public IP</td><td>Must resolve to the private IP</td></tr>
+      <tr><td><b>From on-premises</b></td><td>Not supported</td><td>Supported over VPN or ExpressRoute</td></tr>
+      <tr><td><b>Microsoft guidance</b></td><td>Supported, but not the first choice</td><td>Recommended for secure, private access</td></tr>
+    </table></div>
+    <p>Storage firewall: once network rules exist, only allowed virtual network subnets, IP ranges, resource instances, and trusted services reach the public endpoint. A subnet with no rule receives a 403. A SAS token does not get past the network rules, and a valid RBAC role does not either.</p>
+
+    <h3>Monitoring and on-call</h3>
+    <div class="tw"><table>
+      <tr><th>Tool</th><th>Use it for</th></tr>
+      <tr><td><b>Metrics</b></td><td>Numbers sampled at intervals, in a time-series database. Fast alerting.</td></tr>
+      <tr><td><b>Logs</b></td><td>Timestamped records in a Log Analytics workspace, queried with KQL. Root cause analysis.</td></tr>
+      <tr><td><b>Activity log</b></td><td>Control plane changes: who created, changed, or deleted what. 90 days unless exported.</td></tr>
+      <tr><td><b>Service Health</b></td><td>Outages, planned maintenance, and advisories for your services and regions.</td></tr>
+      <tr><td><b>Resource Health</b></td><td>One resource: Available, Unavailable, Unknown, or Degraded.</td></tr>
+    </table></div>
+    <p>An alert rule combines the resources, the signal, and the conditions. When it fires, it triggers an action group (email, SMS, webhook, runbook, function, Logic App, and others). Activity log alerts are stateless. A stateful alert does not fire again until its condition resolves. Alert processing rules can suppress action groups, for example during maintenance.</p>
+    <p>Send the activity log to a Log Analytics workspace to keep it longer than 90 days and query it:</p>
+    <pre>AzureActivity
+| summarize count() by CategoryValue</pre>
+
+    <h3>Reliability and cost</h3>
+    <ul>
+      <li><b>Availability zones</b> are separate datacenter groups in a region with their own power, cooling, and networking. They do not protect against a full-region outage.</li>
+      <li><b>Recovery Services vault</b> holds backups of Azure VMs and SQL Server in Azure VMs. Soft delete keeps deleted backup data for 14 more days.</li>
+      <li><b>Autoscale</b> adds and removes instances (horizontal scaling only). It scales out if any rule is met and scales in only if all rules are met.</li>
+      <li><b>Azure Advisor</b> gives recommendations in five categories: reliability, security, performance, cost, and operational excellence.</li>
+      <li><b>Budgets</b> send actual and forecasted alerts. They can call an action group at subscription and resource group scope.</li>
+      <li><b>Infrastructure as code.</b> Bicep and ARM templates deploy through Resource Manager. Terraform uses the azurerm provider. Run what-if before a production deploy: <code>az deployment group create --confirm-with-what-if</code>.</li>
+    </ul>
+
+    <h3>Incident practice</h3>
+    <ol>
+      <li>Detect and triage. Set a severity (for example critical, high, medium, low) from user and business impact.</li>
+      <li>Contain and mitigate. If impact started around a deployment, roll back or fall back first. Time spent deciding counts toward mean time to recovery.</li>
+      <li>Resolve, then do root cause analysis.</li>
+      <li>Hold a blameless retrospective led by an impartial facilitator. Track the action items.</li>
+    </ol>
+
+    <div class="callout trap">
+      <span class="label">Common trap</span>
+      <p>Candidates say "I gave them Owner and it still failed, so it must be a bug." A Deny policy blocks the resource for every role. Read the error: if it names a policy assignment, change the deployment or the assignment, not the role.</p>
+    </div>
+  </div>
+
+  <div class="card recall">
+    <h3>Check yourself</h3>
+    <p class="muted small">Answer out loud first, then open the answer.</p>
+    <details><summary>A user has Contributor on the subscription and Reader on one resource group. What can they do in that group?</summary><p class="ans">Everything a Contributor can do. RBAC is additive, so effective permissions are the sum of the assignments, and the Reader assignment has no effect.</p></details>
+    <details><summary>A customer asks who deleted a firewall rule four months ago. Where do you look?</summary><p class="ans">The activity log records it, but keeps only 90 days. You need an earlier export to a Log Analytics workspace or storage. If no export exists, the record is gone.</p></details>
+    <details><summary>Why can a VM in one subnet read a storage account while a VM in another subnet gets 403?</summary><p class="ans">The storage firewall allows only listed sources. The first subnet has a virtual network rule and a service endpoint. The second has neither.</p></details>
+    <div class="row" style="margin-top:0.9rem"><a class="btn primary" href="technical.html?topics=ops&amp;count=all&amp;start=1">Quiz me on Azure cloud operations (10 questions)</a></div>
+  </div>
+  <div class="card learn" data-media="ops"></div>
+</section>
+  </div>
+</div>
+</main>
+<script src="common.js"></script>
+<script src="data/media.js"></script>
+<script src="data/g-sql.js"></script>
+<script src="data/g-python.js"></script>
+<script src="data/g-modeling.js"></script>
+<script src="data/g-pipelines.js"></script>
+<script src="data/g-dbt.js"></script>
+<script src="data/g-streaming.js"></script>
+<script src="data/g-cloud.js"></script>
+<script src="data/g-llm.js"></script>
+<script src="data/g-ops.js"></script>
+<script src="gloss.js"></script>
+<script>
+(function () {
+  var P = window.Prep; P.nav('cheatsheet.html');
+  P.mount();
+  Array.prototype.forEach.call(document.querySelectorAll('section.topic'), function (s) { Gloss.markSection ? Gloss.markSection(s) : Gloss.mark(s); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data and AI engineer interview practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Data and AI engineer interview practice</h1>
+  <p class="lead">Practice for data engineer, analytics engineer and applied AI engineer interviews at Coinbase, Comcast and FreeWheel, Navy Federal, and ePlus. All questions and scenarios are original and written from public documentation. None are an employer's.</p>
+
+  <section class="card prio" id="priority" aria-labelledby="prioTitle">
+    <div class="spread">
+      <h2 id="prioTitle">Study plan</h2>
+      <span class="small muted" id="prioCount"></span>
+    </div>
+    <p class="intro">Work down the list. For each topic: skim its terms (about 5 minutes), take its quiz and tap any underlined word you do not remember, then read the guide only for what you missed. Times assume about a minute per question plus reading for misses.</p>
+    <div class="bar" id="prioBar" role="progressbar" aria-label="Core steps done" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span style="width:0"></span></div>
+
+    <div class="tier-group" data-tier="more">
+      <h3><span class="tier tier-more">Core</span> About 5 hours 20 minutes, for every role</h3>
+      <ol class="prio-steps">
+        <li>
+          <input type="checkbox" id="p-sql" data-key="sql">
+          <label class="st" for="p-sql"><span>SQL</span><small>All five postings ask for SQL, and every candidate report that names a technical round names SQL. Window functions, NULLs, joins and grain.</small><small class="stat" data-topic-stat="sql"></small></label>
+          <span class="time">35 min</span>
+          <span class="links"><a href="glossary.html?topic=sql&amp;brief=1">Terms</a><a href="technical.html?topics=sql&amp;count=all&amp;start=1">Quiz, <span data-qcount="sql"></span> questions</a><a href="cheatsheet.html#sql">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-sqls" data-key="sqls">
+          <label class="st" for="p-sqls"><span>SQL exercises</span><small>Write each query yourself against the sample tables, then compare with the model query and its result. This is the closest practice to a live SQL screen.</small><small class="stat" data-scen-stat="sql"></small></label>
+          <span class="time">60 min</span>
+          <span class="links"><a href="scenarios.html?types=sql">Practice, <span data-scount="sql"></span> exercises</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-py" data-key="py">
+          <label class="st" for="p-py"><span>Practical Python</span><small>Coinbase says it grades production-quality code, not optimal algorithms. Data structures, files, dates, pandas joins and pytest.</small><small class="stat" data-topic-stat="python"></small></label>
+          <span class="time">30 min</span>
+          <span class="links"><a href="glossary.html?topic=python&amp;brief=1">Terms</a><a href="technical.html?topics=python&amp;count=all&amp;start=1">Quiz, <span data-qcount="python"></span> questions</a><a href="cheatsheet.html#py">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-mod" data-key="mod">
+          <label class="st" for="p-mod"><span>Data modeling</span><small>Coinbase asks for star and snowflake schemas. FreeWheel and Comcast ask for data warehousing and modeling. Grain, facts, dimensions and type 2 history.</small><small class="stat" data-topic-stat="modeling"></small></label>
+          <span class="time">30 min</span>
+          <span class="links"><a href="glossary.html?topic=modeling&amp;brief=1">Terms</a><a href="technical.html?topics=modeling&amp;count=all&amp;start=1">Quiz, <span data-qcount="modeling"></span> questions</a><a href="cheatsheet.html#mod">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-pipe" data-key="pipe">
+          <label class="st" for="p-pipe"><span>Pipelines and orchestration</span><small>Idempotent loads, backfills, Airflow, data quality checks and file formats. Every data posting here asks to build and maintain pipelines.</small><small class="stat" data-topic-stat="pipelines"></small></label>
+          <span class="time">30 min</span>
+          <span class="links"><a href="glossary.html?topic=pipelines&amp;brief=1">Terms</a><a href="technical.html?topics=pipelines&amp;count=all&amp;start=1">Quiz, <span data-qcount="pipelines"></span> questions</a><a href="cheatsheet.html#pipe">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-design" data-key="design">
+          <label class="st" for="p-design"><span>Design and debugging scenarios</span><small>Write a design for 20 to 30 minutes, then score it against the rubric. Do two designs now, the ones closest to your first interview, and all the debugging items. Coinbase ends most interview loops with a presentation to a panel, and candidates report design rounds at the others.</small><small class="stat" data-scen-stat="design,debug,rank"></small></label>
+          <span class="time">90 min</span>
+          <span class="links"><a href="scenarios.html?types=design">Designs, <span data-scount="design"></span></a><a href="scenarios.html?types=debug,rank">Debugging, <span data-scount="debug,rank"></span></a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-beh" data-key="beh">
+          <label class="st" for="p-beh"><span>Behavioral stories</span><small>Write 6 to 8 stories in the story bank first, then run the prompts for the employer you meet next. Each employer's values are quoted from its own page.</small><small class="stat" id="behStat"></small></label>
+          <span class="time">45 min</span>
+          <span class="links"><a href="behavioral.html">Practice, <span id="behCount"></span> prompts</a></span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="tier-group" data-tier="less">
+      <h3><span class="tier tier-less">Role-specific</span> Do the ones for the employers you are interviewing with</h3>
+      <ol class="prio-steps" style="--from: 7">
+        <li>
+          <input type="checkbox" id="p-dbt" data-key="dbt">
+          <label class="st" for="p-dbt"><span>dbt and analytics engineering</span><small><b>Coinbase.</b> The posting asks for dbt or Airflow, Snowflake or Databricks, tests, documentation and GitHub pull requests with CI.</small><small class="stat" data-topic-stat="dbt"></small></label>
+          <span class="time">30 min</span>
+          <span class="links"><a href="glossary.html?topic=dbt&amp;brief=1">Terms</a><a href="technical.html?topics=dbt&amp;count=all&amp;start=1">Quiz, <span data-qcount="dbt"></span> questions</a><a href="cheatsheet.html#dbt">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-strm" data-key="strm">
+          <label class="st" for="p-strm"><span>Spark and streaming</span><small><b>FreeWheel.</b> The posting asks for streaming pipelines with Kinesis or Kafka and Spark or Flink. Shuffles, skew, watermarks, delivery guarantees and consumer lag.</small><small class="stat" data-topic-stat="streaming"></small></label>
+          <span class="time">35 min</span>
+          <span class="links"><a href="glossary.html?topic=streaming&amp;brief=1">Terms</a><a href="technical.html?topics=streaming&amp;count=all&amp;start=1">Quiz, <span data-qcount="streaming"></span> questions</a><a href="cheatsheet.html#strm">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-llm" data-key="llm">
+          <label class="st" for="p-llm"><span>LLM applications</span><small><b>Navy Federal.</b> The posting asks for agents and chatbots on Azure AI Foundry (now Microsoft Foundry), RAG, evaluation datasets, monitoring and Responsible AI controls.</small><small class="stat" data-topic-stat="llm"></small></label>
+          <span class="time">40 min</span>
+          <span class="links"><a href="glossary.html?topic=llm&amp;brief=1">Terms</a><a href="technical.html?topics=llm&amp;count=all&amp;start=1">Quiz, <span data-qcount="llm"></span> questions</a><a href="cheatsheet.html#llm">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-cloud" data-key="cloud">
+          <label class="st" for="p-cloud"><span>Cloud data platforms</span><small><b>ePlus, Navy Federal and Coinbase.</b> Azure networking and identity, storage, warehouses and lakehouses, and cost.</small><small class="stat" data-topic-stat="cloud"></small></label>
+          <span class="time">30 min</span>
+          <span class="links"><a href="glossary.html?topic=cloud&amp;brief=1">Terms</a><a href="technical.html?topics=cloud&amp;count=all&amp;start=1">Quiz, <span data-qcount="cloud"></span> questions</a><a href="cheatsheet.html#cloud">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-ops" data-key="ops">
+          <label class="st" for="p-ops"><span>Operations, CI/CD and infrastructure as code</span><small><b>ePlus.</b> The posting asks for Bicep, ARM or Terraform, Azure DevOps pipelines, monitoring, on-call and disaster recovery.</small><small class="stat" data-topic-stat="ops"></small></label>
+          <span class="time">25 min</span>
+          <span class="links"><a href="glossary.html?topic=ops&amp;brief=1">Terms</a><a href="technical.html?topics=ops&amp;count=all&amp;start=1">Quiz, <span data-qcount="ops"></span> questions</a><a href="cheatsheet.html#ops">Guide</a></span>
+        </li>
+        <li>
+          <input type="checkbox" id="p-redo" data-key="redo">
+          <label class="st" for="p-redo"><span>The day before: redo your misses</span><small>A few hours after your other quizzes. Then go through the interview-day checklist.</small><small class="stat" id="missedStat"></small></label>
+          <span class="time">15 min</span>
+          <span class="links"><a href="technical.html?topics=sql,python,modeling,pipelines,dbt,streaming,cloud,llm,ops&amp;mode=missed&amp;count=all&amp;start=1">Missed questions</a><a href="#checklist">Checklist</a></span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="tier-group" data-tier="skip">
+      <h3><span class="tier tier-skip">Can skip</span></h3>
+      <ul class="skip-list">
+        <li><b>Reading the whole study guide.</b> Read a section only when its quiz shows a gap.</li>
+        <li><b>The other topics' role-specific steps</b> until you have an interview with that employer.</li>
+        <li><b>The background</b> at the bottom of this page: what each employer's process looks like and where the facts come from.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="grid">
+    <div class="card tool-card">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.3 4.5 4 4.5v13c4.3 0 6.5.5 8 2 1.5-1.5 3.7-2 8-2v-13c-4.3 0-6.5.5-8 2z"/><path d="M12 6.5v13"/></svg></span>
+      <span class="tag">Core first, then role-specific</span>
+      <h3>Study guide</h3>
+      <p class="muted small" id="pGuide"></p>
+      <p>The facts behind the questions, with check-yourself prompts and official reading for each topic.</p>
+      <a class="btn primary" href="cheatsheet.html">Open the study guide</a>
+    </div>
+    <div class="card tool-card">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5h9M5 10h14M5 14.5h9M5 19h14"/></svg></span>
+      <span class="tag">Tap any underlined word</span>
+      <h3>Terms</h3>
+      <p id="pTerms" class="muted small"></p>
+      <p>Every term in the guide and the quiz: what it is, an example, what it is often confused with, and what to say in an interview.</p>
+      <a class="btn primary" href="glossary.html">Open the terms</a>
+    </div>
+    <div class="card tool-card">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 12.3l2.4 2.4 4.8-5.2"/></svg></span>
+      <span class="tag">Knowledge check</span>
+      <h3>Quiz</h3>
+      <p id="pTech" class="muted small"></p>
+      <p>Multiple choice, many with a query or code snippet. Each answer explains why, gives a reason for every wrong option, and links the source.</p>
+      <a class="btn primary" href="technical.html">Open the quiz</a>
+    </div>
+    <div class="card tool-card">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/></svg></span>
+      <span class="tag">Write, then compare</span>
+      <h3>Scenarios</h3>
+      <p id="pScen" class="muted small"></p>
+      <p>SQL exercises with sample tables, design prompts with a model answer and rubric, failed-pipeline debugging, and ordering tasks.</p>
+      <a class="btn primary" href="scenarios.html">Open the scenarios</a>
+    </div>
+    <div class="card tool-card">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7.5L7 19.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span>
+      <span class="tag">Story bank and timed prompts</span>
+      <h3>Behavioral</h3>
+      <p id="pBeh" class="muted small"></p>
+      <p>Each employer's stated values, quoted with the source, and original prompts with what a strong answer shows.</p>
+      <a class="btn primary" href="behavioral.html">Open the drill</a>
+    </div>
+  </div>
+
+  <h2 id="checklist">Interview-day checklist</h2>
+  <div class="card">
+    <label class="check"><input type="checkbox"> <span>Reread the posting. Pick two lines from it that your stories answer.</span></label>
+    <label class="check"><input type="checkbox"> <span>Live SQL: restate the question, ask about the grain, duplicates and NULLs, then write the query in small steps and check it on a few rows.</span></label>
+    <label class="check"><input type="checkbox"> <span>Live coding: say your plan first, start with the plain solution, name the edge cases, and test it out loud. An incomplete but clean answer is better than silence.</span></label>
+    <label class="check"><input type="checkbox"> <span>Design: requirements and numbers first, then the data flow, the model, failure handling, monitoring and cost. Say what you would check before choosing.</span></label>
+    <label class="check"><input type="checkbox"> <span>Behavioral: one story per answer, with your own actions and a number in the result.</span></label>
+    <label class="check"><input type="checkbox"> <span>Any online assessment or live round: no other person and no AI tool. The work must be yours alone.</span></label>
+    <label class="check"><input type="checkbox"> <span>Have two questions ready for the interviewer about the team's data and how success is measured.</span></label>
+  </div>
+
+  <h2 id="background">Background <span class="tier tier-skip">Can skip</span></h2>
+  <p class="muted">What each employer says about its process, how much algorithm coding to expect, and where the facts come from. All pages were read on 2026-12-16. The full note with every source is research/13-data-ai-engineer-hiring.md in this repository.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">How much algorithm-style coding to expect</h3>
+    <div class="tw"><table>
+      <tr><th>Employer and role</th><th>What is known</th><th>Source</th></tr>
+      <tr><td>Coinbase, Data Analytics Engineer</td><td>Coinbase's own blog: a 30-minute vendor test of "cognitive ability and culture alignment", plus CodeSignal for Product, Engineering and Design roles. Its 2021 engineering post says pair programming looks for "production-grade code", not a "Leetcode-style optimal solution". This role sits in IT, so whether it gets CodeSignal is not stated. One 2026 analytics engineer report describes a screen of 4 SQL and 2 Python questions, the Python at LeetCode easy to medium. <b>Expect some timed Python, mostly SQL.</b></td><td><span class="tag src-amazon">Employer</span> <span class="tag src-advice">Candidate report</span></td></tr>
+      <tr><td>FreeWheel, Data Engineer 2</td><td>No official process page. Software engineer reports describe LeetCode-medium coding over about 4 rounds; no data engineer report was found. <b>The most likely of the five to include algorithm coding.</b></td><td><span class="tag src-advice">Candidate reports</span></td></tr>
+      <tr><td>Comcast Business, Engineer 2</td><td>Closed, and limited to internal employees affected by a reorganization. Comcast data engineer reports describe SQL, Python or PySpark, ETL and behavioral rounds, with one saying LeetCode is "less likely".</td><td><span class="tag src-advice">Candidate reports</span></td></tr>
+      <tr><td>Navy Federal, Associate AI Engineer</td><td>The posting says "An assessment may be required" and lists "software engineering fundamentals, including data structures, debugging, unit testing". Reports describe a recruiter screen, then a behavioral and technical panel. No report mentions LeetCode-style coding.</td><td><span class="tag src-amazon">Employer</span> <span class="tag src-advice">Candidate reports</span></td></tr>
+      <tr><td>ePlus, Cloud Operations Engineer</td><td>No official process page. Reports describe a recruiter screen, then a conversational technical interview with engineers. No coding platform reported.</td><td><span class="tag src-advice">Candidate reports</span></td></tr>
+    </table></div>
+    <p class="muted small">Candidate reports are unverified and few. They set topics and difficulty here, nothing more.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">The postings</h3>
+    <div class="tw"><table>
+      <tr><th>Role</th><th>Status on 2026-12-16</th><th>Main skills asked for</th><th>Pay stated</th></tr>
+      <tr><td><a href="https://www.coinbase.com/careers/positions/8447396" target="_blank" rel="noopener">Coinbase Data Analytics Engineer</a>, remote</td><td>Open, posted 2026-12-08</td><td>SQL, Python, dbt or Airflow, Snowflake or Databricks, star schemas, GitHub CI/CD, documentation</td><td>$117,385 to $138,100 base</td></tr>
+      <tr><td><a href="https://jobs.comcast.com/job/reston/data-engineer-2-reston-va-freewheel/45483/104610282464" target="_blank" rel="noopener">FreeWheel Data Engineer 2</a> (R450338), Reston</td><td>Open until 2027-01-15</td><td>Streaming with Kinesis or Kafka and Spark or Flink, Java, Scala or Python, SQL, warehousing, Databricks</td><td>$97,222 to $145,833 (Virginia)</td></tr>
+      <tr><td>Comcast Business Engineer 2, Data and Analytics (R450344)</td><td>Closed; internal only</td><td>Pipelines, data quality, Kubernetes, Teradata, Databricks, S3 and Redshift</td><td>$67,633 to $158,514 (national)</td></tr>
+      <tr><td><a href="https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/job/34618" target="_blank" rel="noopener">Navy Federal Associate AI Engineer</a> (34618), Vienna, hybrid</td><td>Open, posted 2026-12-07</td><td>Agents and chatbots on Azure AI Foundry, RAG, evaluation and monitoring, Python, SQL, APIs, Databricks</td><td>$99,500 to $136,850</td></tr>
+      <tr><td><a href="https://job-boards.greenhouse.io/eplusinc/jobs/4375334009" target="_blank" rel="noopener">ePlus Cloud Operations Engineer</a> (Req #1380), Herndon</td><td>Open, updated 2026-11-19</td><td>Azure operations and networking, Bicep, ARM or Terraform, Azure DevOps, Linux and Windows, SIEM, Kubernetes, on-call</td><td>$125,000 to $150,000 base</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Why this order</h3>
+    <ul>
+      <li><b>SQL first, with written exercises.</b> SQL is in every posting and every reported technical round. Writing queries is closer to a live screen than multiple choice.</li>
+      <li><b>Python next, as practical code.</b> Coinbase's own posts grade production-quality code over optimal algorithms. The two reports that mention Python difficulty put it at LeetCode easy to medium.</li>
+      <li><b>Modeling and pipelines before tools.</b> They are the design and judgment questions behind dbt, Airflow and Spark, and they carry to every role.</li>
+      <li><b>Role-specific topics last.</b> Each matches one posting. Study the one for your next interview first.</li>
+      <li><b>Test yourself; do not reread.</b> Practice testing beats rereading by about half a standard deviation (g = 0.51) in a meta-analysis of 118 articles. <a href="https://pubmed.ncbi.nlm.nih.gov/25150680/" target="_blank" rel="noopener">Rowland 2014</a>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">How to get feedback</h3>
+    <ul>
+      <li><b>In the page.</b> Every quiz answer explains why and gives a reason for each wrong option. Every SQL exercise has a model query and its exact result. Every design has a rubric and a model answer.</li>
+      <li><b>From Claude.</b> Each page has a "Copy for Claude" button. Paste the result into a Claude session and ask for feedback, a mock follow-up question, or more practice on a weak topic.</li>
+      <li><b>Progress</b> is saved in this browser only. Nothing is sent anywhere.</li>
+    </ul>
+  </div>
+
+  <footer class="note">Unofficial practice written on 2026-12-16. Not affiliated with Coinbase, Comcast, FreeWheel, Navy Federal or ePlus, and contains no employer's assessment or interview content. The technical facts come from public documentation, linked beside each answer.</footer>
+</main>
+
+<script src="common.js"></script>
+<script src="data/q-sql.js"></script>
+<script src="data/q-python.js"></script>
+<script src="data/q-modeling.js"></script>
+<script src="data/q-pipelines.js"></script>
+<script src="data/q-dbt.js"></script>
+<script src="data/q-streaming.js"></script>
+<script src="data/q-cloud.js"></script>
+<script src="data/q-llm.js"></script>
+<script src="data/q-ops.js"></script>
+<script src="data/g-sql.js"></script>
+<script src="data/g-python.js"></script>
+<script src="data/g-modeling.js"></script>
+<script src="data/g-pipelines.js"></script>
+<script src="data/g-dbt.js"></script>
+<script src="data/g-streaming.js"></script>
+<script src="data/g-cloud.js"></script>
+<script src="data/g-llm.js"></script>
+<script src="data/g-ops.js"></script>
+<script src="data/scenarios.js"></script>
+<script src="data/behavioral.js"></script>
+<script src="data/media.js"></script>
+<script>
+(function () {
+  var P = window.Prep; P.nav('index.html');
+  var s = P.load(), Q = window.QUESTIONS || [], stats = s.qstats || {}, S = window.SCEN || [];
+  var B = window.BEHAVIORAL || { prompts: [] }, sim = (s.sim && s.sim.items) || {}, beh = s.beh || {};
+  function setText(id, text) { var n = document.getElementById(id); if (n) n.textContent = text; }
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  function ofTypes(types) { var t = types.split(','); return S.filter(function (i) { return t.indexOf(i.type) >= 0; }); }
+
+  // Counts come from the data, so the page never states a stale number.
+  each('[data-qcount]', function (n) { var t = n.getAttribute('data-qcount'); n.textContent = Q.filter(function (q) { return q.t === t; }).length; });
+  each('[data-scount]', function (n) { n.textContent = ofTypes(n.getAttribute('data-scount')).length; });
+  setText('behCount', B.prompts.length);
+
+  var seen = Q.filter(function (q) { return stats[q.id]; }).length;
+  var hist = s.techHistory || [], last = hist[hist.length - 1];
+  setText('pTech', Q.length + ' questions, ' + seen + ' seen' + (last ? '. Last session: ' + last.right + ' of ' + last.total : ''));
+  setText('pTerms', (window.GLOSSARY || []).length + ' terms, grouped by topic');
+  var links = 0, M = window.MEDIA || {}; Object.keys(M).forEach(function (k) { links += (M[k].docs || []).length; });
+  setText('pGuide', '9 sections, ' + links + ' official reading links');
+  setText('pScen', S.length + ' items, ' + S.filter(function (i) { return sim[i.id]; }).length + ' done');
+  var bdone = Object.keys(beh.done || {}).length;
+  setText('pBeh', B.prompts.length + ' prompts for ' + (B.employers || []).length + ' employers, ' + bdone + ' done, ' + (beh.stories || []).length + ' stories saved');
+
+  each('[data-topic-stat]', function (n) {
+    var t = n.getAttribute('data-topic-stat'), qs = Q.filter(function (q) { return q.t === t; }), done = 0, r = 0, tries = 0;
+    qs.forEach(function (q) { var x = stats[q.id]; if (x) { done++; r += x.r; tries += x.n; } });
+    n.textContent = done ? done + ' of ' + qs.length + ' answered, ' + Math.round(100 * r / tries) + '% right' : '';
+  });
+  each('[data-scen-stat]', function (n) {
+    var all = ofTypes(n.getAttribute('data-scen-stat')), d = all.filter(function (i) { return sim[i.id]; }).length;
+    n.textContent = d ? d + ' of ' + all.length + ' done' : '';
+  });
+  setText('behStat', bdone || (beh.stories || []).length ? (beh.stories || []).length + ' stories, ' + bdone + ' prompts done' : '');
+  var missed = Object.keys(stats).filter(function (id) { return stats[id].last === 0 && Q.some(function (q) { return q.id === id; }); }).length;
+  setText('missedStat', Object.keys(stats).length ? (missed ? missed + ' to redo now' : 'No misses to redo') : '');
+
+  // ---------- Study plan ticks, saved in this browser ----------
+  var box = document.getElementById('priority');
+  function paint() {
+    var done = ((P.load().prio || {}).done) || {}, more = 0, moreAll = 0, all = 0;
+    each('#priority input[data-key]', function (cb) {
+      var on = !!done[cb.getAttribute('data-key')], isMore = !!cb.closest('[data-tier="more"]');
+      cb.checked = on; cb.closest('li').classList.toggle('done', on);
+      if (on) all++;
+      if (isMore) { moreAll++; if (on) more++; }
+    });
+    var bar = document.getElementById('prioBar');
+    bar.setAttribute('aria-valuemax', moreAll); bar.setAttribute('aria-valuenow', more);
+    bar.firstChild.style.width = Math.round(100 * more / moreAll) + '%';
+    setText('prioCount', more === moreAll ? 'All ' + moreAll + ' core steps done' + (all > more ? ', plus ' + (all - more) + ' more' : '') : more + ' of ' + moreAll + ' core steps done');
+  }
+  box.addEventListener('change', function (e) {
+    var key = e.target.getAttribute('data-key');
+    if (!key) return;
+    P.update(function (st) {
+      st.prio = st.prio || {}; st.prio.done = st.prio.done || {};
+      if (e.target.checked) st.prio.done[key] = true; else delete st.prio.done[key];
+    });
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
