@@ -1,0 +1,60 @@
+companies:
+  - name: Equinix
+  - name: Digital Realty
+  - name: CyrusOne
+  - name: QTS Data Centers
+  - name: Vantage Data Centers
+  - name: STACK Infrastructure
+  - name: Aligned Data Centers
+  - name: CloudHQ
+  - name: Iron Mountain
+  - name: NTT Global Data Centers
+  - name: Sabey Data Centers
+  - name: CoreSite
+  - name: DataBank
+  - name: Yondr
+  - name: EdgeCore Digital Infrastructure
+  - name: Corscale
+  - name: PowerHouse Data Centers
+  - name: Prime Data Centers
+  - name: Switch
+  - name: CoreWeave
+  - name: Lambda
+  - name: Nebius
+  - name: Schneider Electric
+  - name: Vertiv
+  - name: Eaton
+  - name: Dell Technologies
+  - name: Hewlett Packard Enterprise
+  - name: Cisco
+  - name: Supermicro
+  - name: Arista Networks
+  - name: Micron
+  - name: Trane Technologies
+  - name: Legrand
+  - name: nVent
+  - name: Corning
+  - name: CommScope
+  - name: NVIDIA
+  - name: Capital One
+  - name: Freddie Mac
+  - name: Fannie Mae
+  - name: Navy Federal Credit Union
+  - name: TransUnion
+  - name: Verizon
+  - name: Comcast
+  - name: Rackspace
+  - name: ServiceNow
+  - name: Iron Bow Technologies
+  - name: ePlus
+  - name: Carahsoft
+  - name: Inova
+  - name: GitLab
+  - name: Twilio
+  - name: Dataiku
+  - name: Sumo Logic
+  - name: Outreach
+  - name: Ramp
+  - name: Affirm
+  - name: Rescale
+  - name: Coinbase
