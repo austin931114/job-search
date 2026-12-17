@@ -12,6 +12,11 @@ Nothing was submitted today without your approval in chat. Salesforce and Navy F
   - **Legrand Logistics Analyst 012 (3.6)** and **Holder Construction Project Controls 016 (3.4)** were partly marked down for pay; both are still open choices with drafts.
   - Not worth it even with the new rule: City of Manassas Buyer (needs 3+ years of procurement, even at the entry level), CoreSite Development & Design Specialist (construction preconstruction), Remote.com Implementation Consultant (Latin America and North America role, $26,850 - $75,500), Think Academy (hourly, not technical), Vultr Test Automation Engineer (coding role outside your targets).
 
+## Submitted 2026-12-17 (with your approval in chat)
+
+- **CircleCI, Support Engineer (P000590)**, Greenhouse, in the built-in browser. Answers: eligible to work Yes; sponsorship No; location "Yes. I live in Aldie, Virginia, in the US Eastern time zone, and I'm willing to work remotely on Central or Mountain time hours."; salary "Yes. My expectations fit within the posted band, and I'd hope to be toward the upper end given my AI agent and Kubernetes experience."; San Francisco office "Not applicable"; CV 022 and the cover letter attached (`career-data/output/022-circleci-cover-letter-yong-nan-chang-2026-12-17.txt`); voluntary gender, veteran and race questions left blank. The page showed "Thank you for applying to CircleCI!".
+- Still waiting on you: Holder Construction (a few answers only you can give), Legrand (Oracle email code), Fairfax County (governmentjobs.com account, closes 12/18 11:59 PM Eastern).
+
 ## 1. What to apply to today
 
 **First, one question for you.** The tracker still shows these five from 2026-12-15 as Evaluated, not Applied. The 2026-12-15 report asked which forms you submitted, and that was never answered. All five were open when I checked today. If you have not applied, they are the best jobs on the list.

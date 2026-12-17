@@ -1,0 +1,13 @@
+Dear Hiring Team,
+
+I'm applying for the Support Engineer role at CircleCI. I'm an AI and data engineer with 4+ years of experience, including Volvo Cars and CrowdStrike, and your team's mix of building AI support agents and solving the hard cases they cannot is the work I want to do.
+
+At Volvo Cars, I engineered a multi-agent LangGraph chatbot that validates internal processes and answers support requests, and I cut customer support processing time by 90% with a GPT-based text classification system. On the same team I managed Kubernetes clusters and Helm-deployed microservices with high availability, autoscaling, logging, and metrics. As a freelance technical lead, I built a tool-calling LLM agent with human-in-the-loop approval, and troubleshooting lost rows in a PDF extraction pipeline raised rows read from a 300-unit rent roll from 40 to all 301. I also guided an 11,000+ star open-source AI project, where I reviewed community pull requests and set CI/CD best practices.
+
+Your posting asks for someone who can test what an agent gets wrong, fix it, and read the logs when a customer's build or cluster fails. That is how I work: find the cause, fix it at the source, and write it down so the next person, or the next agent, gets it right. I present to executives and stakeholders, and I speak English and Mandarin.
+
+I would welcome the chance to talk about how I can help your customers and your support team.
+
+Sincerely,
+Yong Nan Chang
+
