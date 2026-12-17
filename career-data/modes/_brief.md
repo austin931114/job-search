@@ -27,10 +27,10 @@ Ranked: 1 is the top choice. A direct hit scores 4-5; adjacent 3; mismatch 1-2.
 | Target | Requirement |
 |--------|-------------|
 | ~$100,000 base | Target |
-| $90,000-$130,000 base | Acceptable |
+| Up to $130,000 base, including below $90,000 | Acceptable (owner, 2026-12-17: lower pay is usually fine) |
 
-**Hard floor: $90,000 base. A posted range whose top is below $90,000 is a FAIL.**
-**Ceiling signal: base pay mostly above $150,000 means the role is over-leveled: FAIL.**
+**No pay floor (owner, 2026-12-17).** Low pay is not a fail and not a penalty; just note the posted range.
+**Ceiling signal: base pay mostly above $150,000 means the role is over-leveled: FAIL.** The owner does not apply to higher-paid roles because they do not expect to get them.
 
 ## Location Scoring
 - Fully remote, open to US residents -> **5.0**
@@ -47,7 +47,6 @@ Ranked: 1 is the top choice. A direct hit scores 4-5; adjacent 3; mismatch 1-2.
 - Hands-on technician, field service, electrical, mechanical, or cabling work
 - Software development engineer role with LeetCode-style interviews
 - Any Amazon or AWS posting (already applied)
-- Posted base range top below $90,000
 
 ## Quick Scoring Guide
 

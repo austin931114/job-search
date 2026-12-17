@@ -92,7 +92,7 @@ narrative:
 compensation:
   target_range: "$110,000-$130,000 base"     # Your target total comp
   currency: "USD"
-  minimum: "$90,000 base"               # Walk-away number
+  minimum: "none"                       # Owner, 2026-12-17: lower pay is usually fine; never reject or mark down a role for low pay, just note it. The ceiling (base mostly above $150,000) still applies.
   location_flexibility: "On-site or hybrid only within about 25 miles of Aldie, VA. Fully remote in the US is fine. Travel up to about 25%."
 
 location:
