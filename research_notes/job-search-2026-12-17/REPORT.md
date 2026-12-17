@@ -1,0 +1,60 @@
+# Job search, 2026-12-17
+
+Nothing was submitted today without your approval in chat. Salesforce and Navy Federal (from yesterday's list) were submitted with your yes; see `research_notes/job-search-2026-12-16/REPORT.md`, "Submitted 2026-12-17".
+
+## 1. What to apply to today
+
+**First, one question for you.** The tracker still shows these five from 2026-12-15 as Evaluated, not Applied. The 2026-12-15 report asked which forms you submitted, and that was never answered. All five were open when I checked today. If you have not applied, they are the best jobs on the list.
+
+| # | Score | Job | Where | Pay as posted | How to apply | Checked today |
+|---|---|---|---|---|---|---|
+| 001 | 4.2 | CoreSite, Data Center Capacity Analyst (18297412) | Reston, VA | $96,000 - $113,200 | "Apply Now" on jobs.coresite.com | open, Apply Now shown |
+| 002 | 4.2 | Micron, AI Product Engineer (JR112358) | Manassas, VA, on site | not posted | careers.micron.com | page up |
+| 003 | 4.2 | Vantage Data Centers, Data Infrastructure and Systems Specialist, NA (R25648) | VA11 (Ashburn) among 4 sites | $110,000 - $115,000 per the report (confirm the Virginia figure) | Workday, your account | "Posted 2 Days Ago" (reposted) |
+| 004 | 4.1 | Dataiku, Sales Engineer (East) (6275323004) | Remote US | $128,000 - $160,000 base | Greenhouse form (I can fill it) | open (API 200) |
+| 005 | 4.0 | Comcast (FreeWheel), Data Engineer 2 (R450338) | Reston, VA | Virginia $97,222.00 - $145,833.00 | Workday, your account | open, "End Date: January 15, 2027" |
+
+CVs for all five are in `career-data/output/00N-*-2026-12-15.pdf`. No application drafts exist for 001 to 005 yet; I can write them if you want these.
+
+**New today, lower scores:**
+
+| # | Score | Job | Notes |
+|---|---|---|---|
+| 020 | 3.4 Consider | Fairfax County Government, Statistical and Data Specialist II (26-01265) | **Closes 12/18/2026 11:59 PM Eastern.** $76,983.71 - $134,721.60; the county's HR FAQ says new hires normally start at the minimum, so an offer likely lands under your $90,000 floor. Fairfax (borderline commute), workplace type not stated. Power BI and grant reporting are gaps. Apply with a governmentjobs.com account you create. Draft has all 12 supplemental questions. |
+| 021 | 3.3 Consider | ClickHouse, Commercial Operations Analyst | Remote US, $115K - $130K. The core work is quotes, order forms and bookings in Salesforce CPQ, which is not in your CV. Short Ashby form: required "consent to the use of AI for evaluating my candidacy" yes/no is yours to answer. No cover letter field. |
+| 006 | 3.4 | Bechtel, Supply Chain Specialist (302202) | From 2026-12-16. The tracker note says it closes 2026-12-18 01:00 ET, which is 1 AM tonight. Needs your own account. |
+
+## 2. Today's scan and triage
+
+- `node scan.mjs`: 195 employers, 39,840 postings seen, **7 new**.
+- Triage (modes/_brief.md): **1 PASS (ClickHouse, about 3.6), 1 MARGINAL (Digital Realty, about 2.9), 5 FAIL.** No new posting reached 4.0, so the two full evaluations were the best options with a near deadline or good pay.
+
+| Employer | Title | Verdict | Reason and pay as posted | Link |
+|---|---|---|---|---|
+| ClickHouse | Commercial Operations Analyst | PASS, then 3.3 after full evaluation | remote US; $115K - $130K; 3+ years deal desk or revenue operations is the gap | https://jobs.ashbyhq.com/clickhouse/685848f9-336f-4331-bfab-31b6acaf2a9f |
+| Digital Realty | Solutions Engineer (9217) | MARGINAL about 2.9 | hybrid Ashburn; pay not posted; EE or ME degree, 3-5 years B2B sales engineering, data center power, cooling and UPS design, AutoCAD, CFD | https://hdep.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2003/job/9217 |
+| Capital One | AI Engineer 4 (R1004621) | FAIL | McLean $197,300 - $225,100, above the ceiling | https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/New-York-NY/AI-Engineer-4--MLX--Agentic-AI--Gen-AI-workflows--GraphRAG-_R1004621-1 |
+| Capital One | Data Engineer 4 - IFX (R1003010) | FAIL | McLean $197,300 - $225,100, Richmond $179,400 - $204,700 | https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Richmond-VA/Data-Engineer-4---Intelligent-Foundations-and-Experiences--IFX-_R1003010-1 |
+| Capital One | Full Stack Engineer 4, People Tech (R1006035) | FAIL | McLean $197,300 - $225,100 | https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Full-Stack-Engineer-4--People-Tech--GenAI---Agentic-Systems--LangChain--LangGraph-_R1006035 |
+| Dataiku | Sales Engineer - West (R-2612036) | FAIL | $140,800 - $176,000 base, mostly above $150K; West territory | https://job-boards.greenhouse.io/dataiku/jobs/6293377004 |
+| Fivetran | Developer Experience Program Manager (JR103612) | FAIL | 5+ years program or project management | https://www.fivetran.com/careers/job?gh_jid=8223785003 |
+| SingleStore | Forward Deployment Engineer (8329227) | FAIL | flagged yesterday; asks 10+ years | https://job-boards.greenhouse.io/singlestore/jobs/8329227 |
+
+Also moved out of the pending list: the three Capital One "Senior" postings (R1003130, R247753, R243495), because you skip Senior titles.
+
+## 3. Files
+
+- Reports: `career-data/reports/020-fairfax-county-2026-12-17.md`, `021-clickhouse-2026-12-17.md`
+- CVs: `career-data/output/020-fairfax-county-cv-yong-nan-chang-2026-12-17.pdf`, `021-clickhouse-cv-yong-nan-chang-2026-12-17.pdf`
+- Drafts: `career-data/application-drafts/020-fairfax-county-2026-12-17.md`, `021-clickhouse-2026-12-17.md`
+- JDs: `career-data/jds/020-2026-12-17_fairfax-county_statistical-and-data-specialist-ii.md`, `021-2026-12-17_clickhouse_commercial-operations-analyst.md`
+- Tracker: rows 20 and 21 added (Evaluated). Rows 13 (Navy Federal) and 17 (Salesforce) now Applied.
+- `node verify-pipeline.mjs`: 0 errors, 0 warnings. The pipeline has 30 pending entries.
+
+## 4. Failed commands and problems
+
+1. **scan.mjs, HTTP 429 (Cloudflare challenge):** nVent, Equinix, CyrusOne, QTS, Vantage, NVIDIA, Cisco, HPE, Freddie Mac, Comcast, TransUnion. NTT truncated (180 of 247 jobs). Network errors: Nortal, Delta Electronics Americas. These boards were not checked in a browser today.
+2. **18 employers need a web-search handoff** (OpenAI, LivePerson, Talkdesk and others). Not done today.
+3. **fetch-jd.mjs exit 1** for Digital Realty (Oracle) and Fairfax County (governmentjobs.com). I used Oracle's public API and the built-in browser instead.
+4. **A status check that included Workday API calls was blocked** by the permission check. I checked Vantage and Comcast on their public pages in the browser instead.
+5. **Workers:** `generate-pdf.mjs` refused the first Fairfax render (work history order; Volvo Cars now first) and then a reworded skill ("M.Eng. IEOR"); both fixed. `verify-cv-facts.mjs` passes on both CVs. On the full drafts it flags posting and profile figures (pay ranges, 25% travel, month counts), not CV claims; the prose sections pass.
