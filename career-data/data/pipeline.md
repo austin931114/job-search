@@ -15,7 +15,6 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [ ] https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/353560 | Oracle | Business Systems Analyst - Sales Compensation | United States (workplace not stated) | posted: 2026-12-14 | yrs: pref 6+ | note: $62,000-$132,400; triage MARGINAL 3.0 (remote status unclear; 6 to 10+ yrs band)
 - [ ] https://eaton.eightfold.ai/careers/job/687239741004 | Eaton | Area Projects Operation Lead (75675) | Remote (Manassas, VA among preferred locations) | posted: 2026-10-22 | yrs: 3 | note: $97,000-$143,000; travel up to 25%; triage PASS 3.7 (orchestrator; project admin on SAP/Procore, not data work)
 - [ ] https://careers.se.com/jobs/152813?lang=en-us | Schneider Electric | Quotation Specialist (152813) | Remote (United States) | posted: not shown | yrs: 2+ | note: $86,400-$129,600 including short-term incentives; triage MARGINAL 3.4 (orchestrator; range includes incentives; no quoting or estimating background)
-- [ ] https://job-boards.greenhouse.io/circleci/jobs/8950379002 | CircleCI | Support Engineer (P000590) | Remote, United States | posted: 2026-12-07 | yrs: 2+ | note: $68,000-$92,250; on-call rotation; triage PASS 3.8 (pay mostly below $90K floor); src: deep research 2026-12-15
 - [ ] https://jobs.ashbyhq.com/Vultr/d1b05cb1-b44e-4995-baa5-347a2f236ba5 | Vultr | Technical Program Manager, Data Center Architecture | Remote - United States | posted: 2026-11-11 | yrs: none stated | note: $120,000-$140,000; triage PASS 3.8 (asks for data center architecture and program management background); src: deep research 2026-12-15
 - [ ] https://ovhus.applytojob.com/apply/Zih7mXMdYl/Technical-Account-Manager | OVHcloud US | Technical Account Manager | Irving, TX (hybrid or fully remote by location) | posted: not checked | yrs: 5+ customer-facing | note: $115,000-$140,000; up to 10% travel; on-call; triage PASS 3.8 (remote from Virginia not confirmed; 5 years customer-facing); src: deep research 2026-12-15
 - [ ] https://ovhus.applytojob.com/apply/2BHnG3EJHT/Product-Enablement-Engineer | OVHcloud US | Product Enablement Engineer | Reston, VA (hybrid or fully remote by location) | posted: not checked | yrs: 4+ | note: $130,000-$150,000; triage PASS 3.7 (4+ years product, SE or enablement); src: deep research 2026-12-15
@@ -39,6 +38,7 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 
 ## Processed
 
+- [x] #022 | https://job-boards.greenhouse.io/circleci/jobs/8950379002 | CircleCI | Support Engineer | 4.2/5 | PDF ✅
 - [x] #020 | https://www.governmentjobs.com/careers/fairfaxcounty/jobs/5450585/statistical-and-data-specialist-ii | Fairfax County Government | Statistical and Data Specialist II | 3.4/5 | PDF ✅
 - [x] #021 | https://jobs.ashbyhq.com/clickhouse/685848f9-336f-4331-bfab-31b6acaf2a9f | ClickHouse | Commercial Operations Analyst | 3.3/5 | PDF ✅
 - [x] https://job-boards.greenhouse.io/dataiku/jobs/6293377004 | Dataiku | Sales Engineer - West | United States, Remote | posted: 2026-12-16 | yrs: none stated | triage FAIL 2026-12-17: $140,800-$176,000 base, mostly above $150K; West territory; pre-sales

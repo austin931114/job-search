@@ -2,6 +2,16 @@
 
 Nothing was submitted today without your approval in chat. Salesforce and Navy Federal (from yesterday's list) were submitted with your yes; see `research_notes/job-search-2026-12-16/REPORT.md`, "Submitted 2026-12-17".
 
+## 0. Update after your reply (pay rule change)
+
+- You confirmed you applied to CoreSite, Micron, Vantage, Dataiku East and Comcast. Tracker rows 1 to 5 are now Applied (date not stated, likely 2026-12-15).
+- **New pay rule (you, 2026-12-17):** lower pay is usually fine, so there is no pay floor any more. Higher pay is still out: base mostly above $150,000 is a FAIL. Changed in `career-data/modes/_brief.md`, `career-data/modes/_profile.md` and `career-data/config/profile.yml`.
+- I looked for postings that were dropped or marked down only for low pay:
+  - **CircleCI, Support Engineer (P000590): 4.2/5, Apply.** Remote US, rank 1 role, $68,000 - $92,250 base. Full evaluation 022: report, CV, cover letter and Greenhouse form draft are ready. Two required questions need you: the salary question (inside the band or not) and the location question (the header says "MOUNTAIN OR CENTRAL TIME UNITED STATES"; you are in Eastern).
+  - **Fairfax County 020:** the low starting pay no longer counts against it, so it is a stronger Consider than its 3.4. Closes 12/18/2026 11:59 PM Eastern.
+  - **Legrand Logistics Analyst 012 (3.6)** and **Holder Construction Project Controls 016 (3.4)** were partly marked down for pay; both are still open choices with drafts.
+  - Not worth it even with the new rule: City of Manassas Buyer (needs 3+ years of procurement, even at the entry level), CoreSite Development & Design Specialist (construction preconstruction), Remote.com Implementation Consultant (Latin America and North America role, $26,850 - $75,500), Think Academy (hourly, not technical), Vultr Test Automation Engineer (coding role outside your targets).
+
 ## 1. What to apply to today
 
 **First, one question for you.** The tracker still shows these five from 2026-12-15 as Evaluated, not Applied. The 2026-12-15 report asked which forms you submitted, and that was never answered. All five were open when I checked today. If you have not applied, they are the best jobs on the list.
