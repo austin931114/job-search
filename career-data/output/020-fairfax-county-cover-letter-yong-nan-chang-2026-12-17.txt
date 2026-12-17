@@ -1,0 +1,12 @@
+Dear Hiring Panel,
+
+I am applying for the Statistical and Data Specialist II position (Job Number 26-01265) with the Domestic and Sexual Violence Services Division.
+
+I hold a B.S. in Statistics (Data Science) from Brigham Young University and an M.Eng. in Industrial Engineering & Operations Research from UC Berkeley. In my work I have built interactive business intelligence dashboards for KPI tracking, built automated ETL pipelines for Microsoft SQL Server and improved data warehouse performance by 20%. I cut validation time 50% with parallel automation scripts and Great Expectations data quality checks, and when an extraction pipeline read only 40 rows of a 300-unit rent roll, I traced the loss and raised rows read to all 301.
+
+Your posting asks for clean, validated data, dependable dashboards and reports, and findings explained clearly to leadership, program staff and grant partners. Those are the parts of data work I care about most. I lead teams and present to executives and stakeholders, and I speak fluent Mandarin. Power BI and grant reporting would be new to me, and I would work to learn both quickly.
+
+I am available immediately and would welcome the chance to discuss how I can support DSVS.
+
+Sincerely,
+Yong Nan Chang
