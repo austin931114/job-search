@@ -15,7 +15,8 @@ Nothing was submitted today without your approval in chat. Salesforce and Navy F
 ## Submitted 2026-12-17 (with your approval in chat)
 
 - **CircleCI, Support Engineer (P000590)**, Greenhouse, in the built-in browser. Answers: eligible to work Yes; sponsorship No; location "Yes. I live in Aldie, Virginia, in the US Eastern time zone, and I'm willing to work remotely on Central or Mountain time hours."; salary "Yes. My expectations fit within the posted band, and I'd hope to be toward the upper end given my AI agent and Kubernetes experience."; San Francisco office "Not applicable"; CV 022 and the cover letter attached (`career-data/output/022-circleci-cover-letter-yong-nan-chang-2026-12-17.txt`); voluntary gender, veteran and race questions left blank. The page showed "Thank you for applying to CircleCI!".
-- Still waiting on you: Holder Construction (a few answers only you can give), Legrand (Oracle email code), Fairfax County (governmentjobs.com account, closes 12/18 11:59 PM Eastern).
+- **Holder Construction, Project Controls - Engineer (4320899009)**, Greenhouse, in the built-in browser. Answers you gave in chat: start immediately; 18 or older Yes; relocate No; preferred locations Not Applicable; desired salary "$100,000"; relatives at Holder "No"; sponsorship No; authorized Yes; gaps "N/A"; address as on Salesforce; never employed by Holder. CV 016 attached; education fields (optional) left blank. The page showed "Thank you for applying!".
+- Still waiting on you: Legrand (Oracle email code), Fairfax County (governmentjobs.com account, closes 12/18 11:59 PM Eastern).
 
 ## 1. What to apply to today
 
