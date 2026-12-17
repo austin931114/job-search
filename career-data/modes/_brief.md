@@ -27,9 +27,11 @@ Ranked: 1 is the top choice. A direct hit scores 4-5; adjacent 3; mismatch 1-2.
 | Target | Requirement |
 |--------|-------------|
 | ~$100,000 base | Target |
-| Up to $130,000 base, including below $90,000 | Acceptable (owner, 2026-12-17: lower pay is usually fine) |
+| $90,000 to $130,000 base | Acceptable |
+| $80,000 to $90,000 base | Acceptable only if the job has good long-term potential (owner, 2026-12-17) |
+| Below $80,000 base | Too low: FAIL |
 
-**No pay floor (owner, 2026-12-17).** Low pay is not a fail and not a penalty; just note the posted range.
+**Pay floor: $80,000 base (owner, 2026-12-17: "I can do as low as 80k if that is a job has good long term potential, not a bad job").** Posted top below $80,000, or an offer that would clearly land below $80,000: FAIL. If the likely offer is $80,000 to $90,000, say in the report whether the job has good long-term potential (a target role, a clear path up, skills that build toward the owner's goals, a stable employer). Good potential: no penalty. Weak potential (dead-end, off-target, or a bad job): treat as a FAIL-level concern and say so.
 **Ceiling signal: base pay mostly above $150,000 means the role is over-leveled: FAIL.** The owner does not apply to higher-paid roles because they do not expect to get them.
 
 ## Location Scoring

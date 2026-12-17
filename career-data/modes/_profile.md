@@ -106,7 +106,7 @@ planning and capacity modeling.
 ## Your Comp Targets
 
 - **Target base:** about $100,000.
-- **Acceptable base range:** anything up to about $130,000. Lower pay is usually fine (owner, 2026-12-17): never reject or mark down a role for low pay; note the posted range and move on. There is no pay floor.
+- **Acceptable base range:** $90,000 to about $130,000. $80,000 to $90,000 is acceptable only when the job has good long-term potential and is not a bad job (owner, 2026-12-17). Below $80,000 is too low.
 - **When a form asks for a range:** $110,000 to $130,000.
 - **Ceiling signal:** the candidate has never earned above about $150,000. A role whose base pay is mostly above $150,000 is over-leveled (Hard Limit 4).
 - Score comp against the base pay as posted. Never invent a pay figure when the JD has none; write "not posted".

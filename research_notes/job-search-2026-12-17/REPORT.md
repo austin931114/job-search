@@ -12,6 +12,10 @@ Nothing was submitted today without your approval in chat. Salesforce and Navy F
   - **Legrand Logistics Analyst 012 (3.6)** and **Holder Construction Project Controls 016 (3.4)** were partly marked down for pay; both are still open choices with drafts.
   - Not worth it even with the new rule: City of Manassas Buyer (needs 3+ years of procurement, even at the entry level), CoreSite Development & Design Specialist (construction preconstruction), Remote.com Implementation Consultant (Latin America and North America role, $26,850 - $75,500), Think Academy (hourly, not technical), Vultr Test Automation Engineer (coding role outside your targets).
 
+- **Pay rule refined later the same day (you):** "I can do as low as 80k if that is a job has good long term potential, not a bad job". The rule files now say: $90,000 and up is fine; $80,000 to $90,000 only for a job with good long-term potential; below $80,000 is too low. The ceiling is unchanged.
+  - Effect on today's applications: CircleCI's band starts at $68,000 and Fairfax County new hires normally start at $76,983.71, so an offer from either could come in under $80,000. Both are steady jobs with a path up, so nothing to undo; if an offer lands under $80,000, you can negotiate or decline.
+  - The jobs set aside below stay set aside: none of them is both $80,000 or more and a good long-term fit.
+
 ## Submitted 2026-12-17 (with your approval in chat)
 
 - **CircleCI, Support Engineer (P000590)**, Greenhouse, in the built-in browser. Answers: eligible to work Yes; sponsorship No; location "Yes. I live in Aldie, Virginia, in the US Eastern time zone, and I'm willing to work remotely on Central or Mountain time hours."; salary "Yes. My expectations fit within the posted band, and I'd hope to be toward the upper end given my AI agent and Kubernetes experience."; San Francisco office "Not applicable"; CV 022 and the cover letter attached (`career-data/output/022-circleci-cover-letter-yong-nan-chang-2026-12-17.txt`); voluntary gender, veteran and race questions left blank. The page showed "Thank you for applying to CircleCI!".
