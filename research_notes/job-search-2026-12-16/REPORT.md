@@ -2,6 +2,11 @@
 
 Draft only: nothing was submitted, no account was created, no password was typed, and no email or message was sent.
 
+## Submitted 2026-12-17 (with your approval in chat, in your Chrome)
+
+- Salesforce, Forward Deployed Engineer, req JR349466 (Workday, your own sign-in). Workday showed "Your application has successfully been submitted." Answers: mid level; preferred location "Virginia - Remote (or Virginia - Herndon)"; unrestricted right to work Yes; sponsorship No; government employment No; debarred No; export-control countries No; future openings contact Yes; gender Male, ethnicity Asian, not a veteran (you chose these). Education entered as "MS" because the list has no M.Eng. This uses one of the three Salesforce applications the posting asks for in 12 months.
+- Navy Federal, Associate AI Engineer, job 34618 (Oracle). Signed "Yong Nan Chang" and submitted; waiting on the 6-digit email code that you enter. Reasons for leaving answered "N/A"; hybrid 3 days a week in Vienna answered Yes; disability left blank.
+
 ## Submitted 2026-12-16 (with your approval in chat)
 
 You approved, and I submitted, four public Greenhouse forms, each with its tailored CV and cover letter. Each one showed a "Thank you for applying" confirmation page. The gender, race, veteran and disability questions were left blank. The tracker marks them Applied.
