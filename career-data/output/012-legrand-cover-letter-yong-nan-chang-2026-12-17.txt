@@ -1,0 +1,14 @@
+Dear Hiring Team,
+
+I am applying for the Logistics Analyst role in Legrand's Electrical Infrastructure division. The role asks for someone who turns transportation data into cost models, dashboards and clear recommendations, and that is the kind of work I do.
+
+As a data and AI engineer with 4+ years of experience, I have:
+- Built interactive business intelligence dashboards for KPI tracking.
+- Cut validation time 50% with parallel automation scripts in C#, Bash, and SQL plus Great Expectations data quality checks.
+- Fixed a data pipeline that was losing rows, which raised rows read from a 300-unit rent roll from 40 to all 301.
+
+I also hold an M.Eng. in Industrial Engineering & Operations Research from UC Berkeley (GPA 4.00) and a B.S. in Statistics. Your posting needs advanced Excel, network and lane analysis, and reporting that flags exceptions for action. My operations research training covers the modeling side, and my data work covers the reporting and data quality side. I have not worked in freight, and I would put my first weeks into your carriers, rate structures and TMS data.
+
+I can start immediately and can meet the travel the role requires. Thank you for your time.
+
+Yong Nan Chang
