@@ -50,6 +50,28 @@ CVs for all five are in `career-data/output/00N-*-2026-12-15.pdf`. No applicatio
 | 021 | 3.3 Consider | ClickHouse, Commercial Operations Analyst | Remote US, $115K - $130K. The core work is quotes, order forms and bookings in Salesforce CPQ, which is not in your CV. Short Ashby form: required "consent to the use of AI for evaluating my candidacy" yes/no is yours to answer. No cover letter field. |
 | 006 | 3.4 | Bechtel, Supply Chain Specialist (302202) | From 2026-12-16. The tracker note says it closes 2026-12-18 01:00 ET, which is 1 AM tonight. Needs your own account. |
 
+
+## 1b. Second search, afternoon of 2026-12-17
+
+You asked for another search. Pay rule used: $80,000 floor for jobs with good long-term potential, ceiling at base mostly above $150,000.
+
+- **Scanner (4:41 PM):** 0 new postings. It had already run at 1:20 PM. Nine boards have been blocked for 3+ runs (Cloudflare HTTP 429): Equinix, CyrusOne, QTS, Vantage, NVIDIA, Cisco, Freddie Mac, TransUnion, Safari AI.
+- **Blocked boards, checked in the built-in browser:**
+  - Equinix (Ashburn and "analyst" searches): Data Center Customer Operations III JR-165095 ($69,000-$103,000) is hands-on rack, stack and cabling work, which your limits exclude. Data Center Logistics III JR-165263 pays $41,000-$61,400. Everything else is Senior, Staff, Director, sales or outside Virginia.
+  - CyrusOne (Virginia): only technician and operator roles, plus a Senior Facility Manager and a Manager of Data Center Planning.
+  - QTS (Virginia): CRM Solution Architect R2026-2514 needs 8+ years and pays $149,000-$228,000. Enterprise IT Support Engineer R2026-2668 requires US citizenship.
+  - Vantage (Ashburn): nothing new besides the role you already applied to.
+  - Freddie Mac ("data"): Software Engineering Professional JR17779, McLean, $109,000-$163,000, 2-4 years, but strong Java and Spring Boot are required and your CV has neither. Added to the pipeline as MARGINAL.
+  - Cisco (Herndon): Solutions Engineer, Splunk - Remote 2033412 needs 6+ years with a Master's. The federal roles are senior or leader titles.
+  - Not checked: NVIDIA (almost all roles sit above the pay ceiling), TransUnion (browser-checked 2026-12-16).
+- **Six boards the scanner cannot read** (Zendesk, Talkdesk, Shopify, Aiven, Zep AI, Maxim AI), checked by a helper agent. Notes: side-session folder, `websearch-boards-2026-12-17.md`.
+  - **Talkdesk, Associate Solutions Engineer - Mixed Industries (West), 8249947.** Remote US, early-career pre-sales on an AI contact-center platform. OTE $124,000-$164,000 (base not posted). No rule seen that you must live in the West. Triage about 3.8. https://job-boards.greenhouse.io/talkdesk2/jobs/8249947
+  - **Shopify, Partner Solutions Architect.** Remote, Americas. Pay not posted, travel up to 20%. Gap: Shopify platform knowledge. Triage about 3.7. https://www.shopify.com/careers/partner-solutions-architect_f02c8627-ec22-4151-bc8c-6edb6b886539
+  - Over the ceiling: Talkdesk Applied AI Engineer 8400416, the best skills match of the day, but base $126,000-$189,000 (about 62% of the range above $150,000).
+  - Skipped: Aiven Partner Success Manager (Manager title, remote status unclear, pay not posted). Zendesk, Zep AI and Maxim AI had nothing that fits.
+- **No posting reached 4.0 at triage**, so no full evaluations were run this afternoon.
+- Scanner fix to consider: Talkdesk's real board is Greenhouse `talkdesk2`, Zendesk's is Workday `zendesk.wd1.myworkdayjobs.com` (site "zendesk"), and Maxim has a JSON feed at `getmaxim.ai/api/careers`.
+
 ## 2. Today's scan and triage
 
 - `node scan.mjs`: 195 employers, 39,840 postings seen, **7 new**.
