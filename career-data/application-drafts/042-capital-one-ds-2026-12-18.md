@@ -1,6 +1,6 @@
 # Application draft: Capital One, Associate, Data Scientist - US Card
 
-Draft only. Nothing here has been submitted. You sign in and apply yourself.
+Submitted 2026-12-18 in batch 2 (approved by the owner in chat), through Capital One Workday.
 
 **Decide first:** McLean is on your borderline commute list, and the posting does not say on-site or hybrid (the careers page tags it "Not Remote"; Capital One's careers site says hybrid associates are in the office three days a week). Decide whether you accept about three days a week in McLean before you apply. Also expect a Power Day with a coding exercise and a case (likely coding test flag).
 

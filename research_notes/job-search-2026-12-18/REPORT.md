@@ -135,3 +135,32 @@ Not submitted:
 - Batch 2 (needs the owner to sign in or pass a CAPTCHA): 040 Navy Federal (closes 2026-12-22), 042 Capital One, 041 Loudoun County, 046 Micron, 047 Optum, 027 and 028 OVHcloud.
 
 Cover letters used are in `career-data/application-drafts/cover-letters/`.
+
+## 7. Batch 2 results (2026-12-18, owner approved in chat)
+
+Submitted (5):
+- 040 Navy Federal Platform Engineer
+- 028 OVHcloud Product Enablement Engineer ($130,000 asked)
+- 046 Micron New College Grad - Industrial Engineer
+- 047 Optum Associate AI/ML Engineer ($80,000 to $110,000 base asked, the owner's choice)
+- 042 Capital One Associate, Data Scientist - US Card
+
+Skipped: 027 OVHcloud TAM. The job is in Irving, TX, outside the location limit.
+
+Still open: 041 Loudoun County Data Analyst. The owner has to answer the driver's license question in the form. After that the remaining tabs can be filled.
+
+New standing answers from this batch:
+- Not on any for-profit or not-for-profit board.
+- UC Berkeley Haas work was contract work, so answer No to government-employment questions.
+- No convictions. Consents to background checks.
+- No close family at Deloitte, Baker Tilly or KPMG.
+- Would stop freelancing if hired.
+
+Skill-years answers used on Optum:
+- Software engineering: 3 to 5 years.
+- Java and Spring Boot: none.
+- Python: 4 to 6 years.
+- Full stack: 1 to 3 years.
+- AI/ML: 2 to 4 years.
+- Azure data services: 1 to 3 years.
+- SQL and ETL: 3 to 5 years.
