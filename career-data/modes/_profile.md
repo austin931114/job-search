@@ -83,6 +83,8 @@ The candidate's resume says 4+ years of experience. About 3 of those years are
 full-time, non-internship roles (Stampin' Up!, Volvo Cars, Yatta Ops), alongside
 freelance work since August 2023. Pitch at entry-to-mid level.
 
+**On forms and in screens, say "4+ years" (owner, 2026-12-18). Do not add the full-time breakdown.**
+
 | Company stage | Title that fits you | Why (your evidence) |
 |---------------|---------------------|---------------------|
 | Startup / growth | Customer Success Engineer, Solutions Engineer, Forward Deployed Engineer, AI Engineer | Led a 4-engineer team on a pre-launch product; ships LLM features end to end |
@@ -124,14 +126,14 @@ planning and capacity modeling.
 
 - **Target base:** about $100,000.
 - **Acceptable base range:** $90,000 to about $130,000. $80,000 to $90,000 is acceptable only when the job has good long-term potential and is not a bad job (owner, 2026-12-17). Below $80,000 is under the owner's floor: since 2026-12-18 it is noted and listed as Consider, not skipped.
-- **When a form asks for a range:** $110,000 to $130,000.
+- **When a form asks for a range or a number (owner, 2026-12-18):** a figure inside the posted range. If no range is posted: $100,000 to $125,000. A lower posted range is fine.
 - **Ceiling signal:** the candidate has never earned above about $150,000. A role whose base pay is mostly above $150,000 is over-leveled (Hard Limit 3).
 - Score comp against the base pay as posted. Never invent a pay figure when the JD has none; write "not posted".
 
 ## Your Negotiation Scripts
 
 **Salary expectations (forms and recruiter screens):**
-> "I'm looking for a base salary in the range of $110,000 to $130,000, depending on the full package and the scope of the role."
+> "I'm looking for a base salary in the range of $100,000 to $125,000, depending on the full package and the scope of the role." (On a form with a posted range, give a figure inside that range instead.)
 
 **When offered below target:**
 > "Thank you. Based on the scope of the role and my experience, I was hoping for a base closer to $110,000. Is there flexibility there?"

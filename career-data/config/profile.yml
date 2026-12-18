@@ -125,7 +125,7 @@ narrative:
   #   password: "demo-2026"
 
 compensation:
-  target_range: "$110,000-$130,000 base"     # Your target total comp
+  target_range: "$100,000-$125,000 base"     # Owner, 2026-12-18: forms get a figure inside the posted range; this range when none is posted
   currency: "USD"
   minimum: "$80,000 base"               # 2026-12-18: below this is noted and listed as Consider, not skipped. Owner, 2026-12-17: as low as $80,000 only if the job has good long-term potential and is not a bad job; $90,000 and up is fine. The ceiling (base mostly above $150,000) still applies.
   location_flexibility: "On-site or hybrid only within about 25 miles of Aldie, VA. Fully remote in the US is fine. Travel up to about 30%."
