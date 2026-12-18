@@ -13,8 +13,9 @@
 **Location and commute:** PRCS, 742 Miller Drive SE, Leesburg, VA. Leesburg is in Northern Virginia (Hard Limit 1 passes). Roughly 15 miles from Aldie, about 25 to 30 minutes by car (my estimate). The duties (installing printers, card readers, laptops) mean on site.
 **Closing date:** none stated ("Continuous"; opened 12/16/2026). Open-until-filled postings can close without notice.
 **Application access:** your governmentjobs.com profile is already complete from the Data Analyst application (041), so only the three supplemental questions and the certification are new.
-**PDF:** not made yet (waiting on the owner's decision)
+**PDF:** output/052-loudoun-it-technician-cv-yong-nan-chang-2026-12-18.pdf
 **Batch ID:** 052
+**Status:** Applied 2026-12-18 at 2:16 PM Eastern (owner said "Yes, apply"). Supplemental answers: Master's degree; "1 year but less than 2 years" of internal IT support (owner choice); recreation database "None". Agency questions as in 041.
 
 **Consider, not Apply.** It is a stable county job close to home with a range that reaches $101,011.68, but it is help desk and desktop support work (password resets, printers, cash drawers, laptops) in the Parks department, a step down from your engineering work. You meet the minimum on paper through technical experience, yet you have no formal internal IT support years, RecTrac, ServiceNow or Microsoft certifications, so a start near the $59,418.63 bottom (under your $80,000 floor) is likely.
 
