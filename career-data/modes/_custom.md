@@ -45,7 +45,11 @@ From my setup prompt of 2026-12-15:
      - "prep <company>": pull the JD, generate STAR stories from
        article-digest.md, and draft 5 likely interview questions. -->
 
-(none yet -- add yours above)
+From the owner on 2026-12-18 ("We need to apply as many as possible, all the relevant and possible job. I'm open to anything that isn't a bad career."):
+- **Broad daily search:** run the scanner, then search the wider sources listed in research_notes (LinkedIn and Indeed last 24 to 72 hours, Built In DC, Wellfound, Greenhouse, Lever, Ashby and Workday site: queries, data center operators, equipment vendors, Taiwanese and Chinese hardware firms, data center builders, local employers, and staffing firms with commercial contract-to-hire roles). Confirm every posting on the employer's own page.
+- **Apply bar:** 3.5 and up is Apply; 3.0 to 3.4 is Consider and is listed for me.
+- **Volume:** aim for at least 10 good applications each weekday. Prepare tailored CVs and form drafts in batches.
+- **Batch approval:** show me each batch (job, score, and every form answer that is not already an approved standard answer) and submit only after I say yes to that batch. Consent, NDA and AI-evaluation checkboxes need my yes in that batch.
 
 ## Output Preferences
 
@@ -76,7 +80,7 @@ From my setup prompt of 2026-12-15:
      - Never edit a system file to customize my setup -- put it here. -->
 
 From my setup prompt of 2026-12-15:
-- Never submit an application, send an email, or send a message. Draft only.
+- Never submit an application, send an email, or send a message. Draft only. Exception: an application batch I approve in chat may be submitted (see Custom Workflows).
 - Never type a password or create an account. Ask me to do it.
 - Ask me before you write demographic answers (gender, race, veteran status, disability) or legal disclosures.
 - Keep my contact details out of web searches and out of any request to an outside service, except the application forms I approve.

@@ -29,9 +29,9 @@ Ranked: 1 is the top choice. A direct hit scores 4-5; adjacent 3; mismatch 1-2.
 | ~$100,000 base | Target |
 | $90,000 to $130,000 base | Acceptable |
 | $80,000 to $90,000 base | Acceptable only if the job has good long-term potential (owner, 2026-12-17) |
-| Below $80,000 base | Too low: FAIL |
+| Below $80,000 base | Under the owner's floor: noted, Consider at most (2026-12-18) |
 
-**Pay floor: $80,000 base (owner, 2026-12-17: "I can do as low as 80k if that is a job has good long term potential, not a bad job").** Posted top below $80,000, or an offer that would clearly land below $80,000: FAIL. If the likely offer is $80,000 to $90,000, say in the report whether the job has good long-term potential (a target role, a clear path up, skills that build toward the owner's goals, a stable employer). Good potential: no penalty. Weak potential (dead-end, off-target, or a bad job): treat as a FAIL-level concern and say so.
+**Pay floor: $80,000 base (owner, 2026-12-17: "I can do as low as 80k if that is a job has good long term potential, not a bad job").** Since 2026-12-18 low pay is noted, not a FAIL: a posted top below $80,000 is listed as Consider with a "below your $80,000 floor" flag, never Apply. If the likely offer is $80,000 to $90,000, say in the report whether the job has good long-term potential (a target role, a clear path up, skills that build toward the owner's goals, a stable employer). Good potential: no penalty. Weak potential (dead-end, off-target, or a bad job): say so and list it as Consider at most.
 **Ceiling signal: base pay mostly above $150,000 means the role is over-leveled: FAIL.** The owner does not apply to higher-paid roles because they do not expect to get them.
 
 ## Location Scoring
@@ -40,19 +40,26 @@ Ranked: 1 is the top choice. A direct hit scores 4-5; adjacent 3; mismatch 1-2.
 - Hybrid or on-site in Fairfax, Tysons, McLean, Vienna -> **4.0**, flag "borderline commute"
 - Hybrid or on-site anywhere else (including Arlington, Alexandria, Washington DC, Maryland) -> **FAIL**
 - Remote status unclear -> score as remote, flag "remote status unclear"
-- Travel above about 25% -> **FAIL**
+- Travel up to about 30% -> no penalty, flag it
+- Travel above about 30% -> **FAIL**
 
 ## Hard DQ Criteria -- instant FAIL (< 3.0)
-- US citizenship required, or clearance, clearance eligibility, or public trust required
-- Senior, staff, principal, or director level
-- Needs 3+ years of cloud architecture, formal program management, or critical facilities engineering
-- Hands-on technician, field service, electrical, mechanical, or cabling work
-- Software development engineer role with LeetCode-style interviews
-- Any Amazon or AWS posting (already applied)
+Narrowed 2026-12-18 (owner: "apply as many as possible ... if anything might be good, then it's worth to apply").
+- US citizenship required, or clearance, clearance eligibility, polygraph, or public trust required (including Microsoft CTJ-Poly)
+- Senior, staff, principal, or director level, or base mostly above $150,000
+- Any new Amazon or AWS posting while the Amazon assessment is open
+- Low-pay remote-hands, cabling-only, field service, or licensed electrical trade work
+
+## Flags -- note and still score (-0.3 each unless stated)
+- Needs 3+ years of something the candidate lacks (cloud architecture, formal program management, critical facilities, sales): flag the gap
+- Likely LeetCode-style coding test (data, analytics, AI and software engineer roles at non-big-tech are in scope): flag it; big-tech SDE loops -0.5
+- Travel up to about 30%: flag it
+- Data center technician or critical facilities at AWS or Google level pay, or with a clear path into operations, capacity or automation: flag "technician backup", -0.5
+- Below $80,000 base: flag "below your $80,000 floor"; Consider at most
 
 ## Quick Scoring Guide
 
-Bands are relative to `triage_threshold` (default **3.5**). A score at or above the
+Bands are relative to `triage_threshold` (default **3.5**). The full-evaluation apply bar is also 3.5 since 2026-12-18 (was 4.0); 3.0 to 3.4 is Consider and is listed for the owner. A score at or above the
 threshold is PASS. From 3.0 up to that line is MARGINAL.
 
 | Score | Verdict | What it means |

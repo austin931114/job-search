@@ -873,7 +873,67 @@ title_filter:
     - "AI Solutions"
     - "AI Implementation"
     - "Generative AI"
-    - "GenAI"
+    # -- Added 2026-12-18: broad search at the owner's request --
+    - "Application Support"
+    - "Production Support"
+    - "Customer Success Engineer"
+    - "Integration Engineer"
+    - "Integrations Engineer"
+    - "Implementation Specialist"
+    - "Implementation Analyst"
+    - "Solutions Consultant"
+    - "Solutions Analyst"
+    - "Site Reliability"
+    - "word:SRE"
+    - "Cloud Operations"
+    - "Cloud Engineer"
+    - "NOC"
+    - "Network Operations Center"
+    - "Incident Response Manager"
+    - "Business Analyst"
+    - "BI Analyst"
+    - "BI Developer"
+    - "Power BI"
+    - "Tableau"
+    - "Data Scientist"
+    - "Operations Research"
+    - "Capacity Manager"
+    - "Region Planner"
+    - "Regional Planner"
+    - "Deployment Analyst"
+    - "Deployment Engineer"
+    - "Deployment Specialist"
+    - "Technical Deployment"
+    - "DCIM"
+    - "Critical Environment"
+    - "Controls Engineer"
+    - "Data Center Operations"
+    - "Data Center Planning"
+    - "Infrastructure Planning"
+    - "Logistics Analyst"
+    - "Materials Analyst"
+    - "Inventory Analyst"
+    - "Buyer"
+    - "Planner"
+    - "Project Coordinator"
+    - "Program Coordinator"
+    - "Project Analyst"
+    - "Program Analyst"
+    - "PMO Analyst"
+    - "ML Engineer"
+    - "Machine Learning Engineer"
+    - "AI/ML"
+    - "word:MLOps"
+    - "Mandarin"
+    - "Chinese"
+    - "Bilingual"
+    - "Data Center Technician"
+    - "Data Center Operations Technician"
+    - "Software Engineer"
+    - "Python Engineer"
+    - "Python Developer"
+    - "Data Specialist"
+    - "Statistical"
   negative:
     # [CUSTOMIZE] Add keywords for roles you want to exclude
     # "Junior" removed: entry-level planning and analyst roles are wanted.
@@ -949,20 +1009,22 @@ title_filter:
     - "Vice President"
     - "VP"
     - "Distinguished"
-    - "Technician"
+    - "Technician unless Data Center | Critical | Operations"
     - "Field Service"
     - "Electrician"
     - "Electrical"
     - "Mechanical"
     - "Cabling"
-    - "Critical Facilities"
-    - "Facilities Engineer"
-    - "Software Development Engineer"
+    - "Facilities Engineer unless Data Center | Critical"
+    - "Remote Hands"
+    - "Fiber Splicer"
     - "Clearance"
     - "Cleared"
     - "TS/SCI"
     - "Top Secret"
     - "Polygraph"
+    - "word:Poly"
+    - "CTJ"
     - "Public Trust"
   seniority_boost:
     # Candidate targets entry and mid level, never senior.
@@ -1113,6 +1175,46 @@ title_filter:
 # The scanner extracts title, URL, and company from results.
 
 search_queries:
+  # -- Added 2026-12-18: broad search at the owner's request (more titles, NoVA and remote US). --
+  - name: "Data center capacity, deployment, DCIM - NoVA (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("Capacity Analyst" OR "Capacity Planner" OR "Region Planner" OR "Deployment Analyst" OR "Deployment Engineer" OR "DCIM" OR "Critical Environment" OR "Data Center Operations Analyst") ("Ashburn, VA" OR "Herndon, VA" OR "Reston, VA" OR "Sterling, VA" OR "Chantilly, VA" OR "Manassas, VA" OR "Leesburg, VA" OR "Dulles, VA" OR "Fairfax, VA" OR "Tysons, VA")'
+    enabled: true
+  - name: "Data center capacity, deployment, DCIM - Remote US (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("Capacity Analyst" OR "Capacity Planner" OR "Region Planner" OR "Deployment Analyst" OR "Deployment Engineer" OR "DCIM" OR "Critical Environment" OR "Data Center Operations Analyst") ("Remote" "United States" OR "Remote US" OR "US Remote" OR "Remote - US") -senior -staff -principal'
+    enabled: true
+  - name: "Support and operations engineering - NoVA (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("Technical Support Engineer" OR "Application Support" OR "Production Support" OR "Site Reliability" OR "Cloud Operations" OR "NOC Engineer" OR "Incident Manager") ("Ashburn, VA" OR "Herndon, VA" OR "Reston, VA" OR "Sterling, VA" OR "Chantilly, VA" OR "Manassas, VA" OR "Leesburg, VA" OR "Dulles, VA" OR "Fairfax, VA" OR "Tysons, VA")'
+    enabled: true
+  - name: "Support and operations engineering - Remote US (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("Technical Support Engineer" OR "Application Support" OR "Production Support" OR "Site Reliability" OR "Cloud Operations" OR "NOC Engineer" OR "Incident Manager") ("Remote" "United States" OR "Remote US" OR "US Remote" OR "Remote - US") -senior -staff -principal'
+    enabled: true
+  - name: "Implementation, integration, consulting - NoVA (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("Implementation Engineer" OR "Implementation Consultant" OR "Integration Engineer" OR "Technical Consultant" OR "Solutions Consultant" OR "Customer Success Engineer") ("Ashburn, VA" OR "Herndon, VA" OR "Reston, VA" OR "Sterling, VA" OR "Chantilly, VA" OR "Manassas, VA" OR "Leesburg, VA" OR "Dulles, VA" OR "Fairfax, VA" OR "Tysons, VA")'
+    enabled: true
+  - name: "Implementation, integration, consulting - Remote US (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("Implementation Engineer" OR "Implementation Consultant" OR "Integration Engineer" OR "Technical Consultant" OR "Solutions Consultant" OR "Customer Success Engineer") ("Remote" "United States" OR "Remote US" OR "US Remote" OR "Remote - US") -senior -staff -principal'
+    enabled: true
+  - name: "Analyst roles - NoVA (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("Business Analyst" OR "BI Analyst" OR "BI Developer" OR "Data Analyst" OR "Operations Research Analyst" OR "Infrastructure Analyst" OR "Operations Analyst") ("Ashburn, VA" OR "Herndon, VA" OR "Reston, VA" OR "Sterling, VA" OR "Chantilly, VA" OR "Manassas, VA" OR "Leesburg, VA" OR "Dulles, VA" OR "Fairfax, VA" OR "Tysons, VA")'
+    enabled: true
+  - name: "Analyst roles - Remote US (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("Business Analyst" OR "BI Analyst" OR "BI Developer" OR "Data Analyst" OR "Operations Research Analyst" OR "Infrastructure Analyst" OR "Operations Analyst") ("Remote" "United States" OR "Remote US" OR "US Remote" OR "Remote - US") -senior -staff -principal'
+    enabled: true
+  - name: "Supply chain, logistics, project controls - NoVA (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("Supply Chain Analyst" OR "Demand Planner" OR "Supply Planner" OR "Logistics Analyst" OR "Procurement Analyst" OR "Project Controls" OR "Project Coordinator" OR "Program Coordinator") ("Ashburn, VA" OR "Herndon, VA" OR "Reston, VA" OR "Sterling, VA" OR "Chantilly, VA" OR "Manassas, VA" OR "Leesburg, VA" OR "Dulles, VA" OR "Fairfax, VA" OR "Tysons, VA")'
+    enabled: true
+  - name: "Supply chain, logistics, project controls - Remote US (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("Supply Chain Analyst" OR "Demand Planner" OR "Supply Planner" OR "Logistics Analyst" OR "Procurement Analyst" OR "Project Controls" OR "Project Coordinator" OR "Program Coordinator") ("Remote" "United States" OR "Remote US" OR "US Remote" OR "Remote - US") -senior -staff -principal'
+    enabled: true
+  - name: "AI and ML engineering - NoVA (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("AI Engineer" OR "ML Engineer" OR "Machine Learning Engineer" OR "Applied AI" OR "AI Solutions Engineer" OR "Forward Deployed Engineer" OR "Data Engineer" OR "Analytics Engineer") ("Ashburn, VA" OR "Herndon, VA" OR "Reston, VA" OR "Sterling, VA" OR "Chantilly, VA" OR "Manassas, VA" OR "Leesburg, VA" OR "Dulles, VA" OR "Fairfax, VA" OR "Tysons, VA")'
+    enabled: true
+  - name: "AI and ML engineering - Remote US (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("AI Engineer" OR "ML Engineer" OR "Machine Learning Engineer" OR "Applied AI" OR "AI Solutions Engineer" OR "Forward Deployed Engineer" OR "Data Engineer" OR "Analytics Engineer") ("Remote" "United States" OR "Remote US" OR "US Remote" OR "Remote - US") -senior -staff -principal'
+    enabled: true
+  - name: "Mandarin bilingual technical or analyst - US (2026-12-18)"
+    query: '(site:myworkdayjobs.com OR site:boards.greenhouse.io OR site:job-boards.greenhouse.io OR site:jobs.lever.co OR site:jobs.ashbyhq.com OR site:icims.com OR site:jobs.smartrecruiters.com) ("Mandarin" OR "Chinese speaking" OR "bilingual Chinese") ("Engineer" OR "Analyst" OR "Planner" OR "Coordinator" OR "Account Manager") ("Virginia" OR "Remote")'
+    enabled: true
   # 2026-12-15: the 20 starter queries (Spain and Europe, developer relations, senior roles, aggregator sites) were switched off at the user's request. The 9 queries written for the user stay on.
   # Yong Nan Chang: four role types x Northern Virginia commute cities and remote US.
   - name: "Customer-facing technical - NoVA (Ashburn, Herndon, Reston, Sterling, Chantilly, Manassas)"

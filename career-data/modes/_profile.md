@@ -10,7 +10,7 @@
 
 ## Your Target Roles
 
-Ranked in the candidate's order of preference. Rank 1 is the top choice.
+Ranked in the candidate's order of preference. Rank 1 is the top choice. Since 2026-12-18 the search is broad: any title in config/profile.yml target_roles is in scope, including data center capacity and deployment, DCIM, project controls, coordinators, and Mandarin bilingual roles.
 Level for every archetype: entry or mid. Never senior, staff, principal, or director.
 
 | Rank | Archetype | Typical titles | What they buy |
@@ -24,6 +24,9 @@ Scoring note: when two roles fit equally, rank the lower-numbered archetype high
 
 ## Hard Limits (dealbreakers: do not apply)
 
+Owner, 2026-12-18: "We need to apply as many as possible, all the relevant and possible job. I'm open to anything that isn't a bad career. So if anything might be good, then it's worth to apply."
+So only real eligibility and level limits stay hard. The old rules on missing years, coding interviews, travel and technician work are now flags (next section), not skips.
+
 Each line below is a hard rule. A JD sentence that states the breaking fact means
 "do not apply": recommend Skip, and the tracker status is SKIP. An inferred fact
 is not a hit (see modes/oferta.md, Dealbreaker gate). The same list is in
@@ -34,13 +37,27 @@ config/profile.yml under `dealbreakers`.
    - Borderline (include, but flag "borderline commute"): Fairfax, Tysons, McLean, Vienna.
    - Excluded: Arlington, Alexandria, Washington DC, and anywhere in Maryland.
    - Fully remote US jobs are fine.
-2. **No US citizenship requirement, no security clearance, no clearance eligibility, no public trust position.** The candidate is a US green card holder (Taiwan citizen) and cannot hold a US clearance or public trust position.
-3. **No role that needs 3 or more years of something the candidate lacks:** cloud architecture as a job function, formal program management, or critical facilities engineering.
-4. **No senior, staff, principal, or director roles, and no role with base pay mostly above $150,000** (a sign the level is too high).
-5. **No hands-on technician, field service, electrical, mechanical, or cabling work.**
-6. **No software development engineer roles with LeetCode-style interviews.**
-7. **No travel above about 25%.**
-8. **No new Amazon or AWS postings** (already applied there; also in data/blacklist.md).
+2. **No US citizenship requirement, no security clearance, no clearance eligibility, no polygraph, no public trust position.** The candidate is a US green card holder (Taiwan citizen) and cannot hold a US clearance or public trust position. This includes Microsoft CTJ-Poly roles.
+3. **No senior, staff, principal, or director roles, and no role with base pay mostly above $150,000** (a sign the level is too high).
+4. **No new Amazon or AWS postings** while the Amazon Support Engineer II assessment is open, unless the owner says otherwise (also in data/blacklist.md).
+5. **No low-pay remote-hands, cabling-only, field service, or licensed electrical trade jobs.**
+
+## Flags (consider and still apply; say the flag in the report)
+
+These were hard limits until 2026-12-17. Now they lower the score a little and get a flag, but do not stop an application.
+
+- **Missing years:** the JD wants 3 or more years of something the candidate lacks (cloud architecture as a job function, formal program management, critical facilities engineering, sales). Apply if the posting is otherwise a fit; flag the gap.
+- **Coding test likely:** data engineer, analytics engineer, AI engineer and software engineer roles at non-big-tech firms are in scope. Flag "likely coding test" when the company or JD points to LeetCode-style rounds. Big-tech SDE loops are still a poor bet; flag them as a stretch.
+- **Travel:** up to about 30% is fine with a flag. Above about 30%: Skip.
+- **Data center technician or critical facilities:** in scope as a backup only when the pay is at AWS or Google level, or the job has a clear path into operations, capacity or automation work. Flag "technician backup". Low-pay remote-hands, cabling-only, field service and licensed electrical trade jobs stay out (Hard Limit 5).
+- **Low pay:** below $80,000 base is noted, not a skip. The owner said on 2026-12-17 that $80,000 is the lowest they would take, and only for a job with good long-term potential, so a posting that tops out below $80,000 is listed as Consider with a "below your $80,000 floor" flag, never as Apply.
+
+## Apply bar
+
+- **3.5 and up: Apply.** (Was 4.0.)
+- **3.0 to 3.4: Consider.** List these for the owner to choose from.
+- **Below 3.0: Skip.**
+- Volume goal: at least 10 good applications each weekday. Prepare tailored CVs and form drafts in batches. Show each batch (job, score, and every form answer that is not already an approved standard answer) and submit only after the owner says yes to that batch.
 
 ## Work Authorization
 
@@ -94,7 +111,7 @@ planning and capacity modeling.
 ## Interview Style
 
 - The candidate is weak at LeetCode-style coding interviews. Flag any JD or company known for algorithm-heavy coding rounds as a risk.
-- Software development engineer roles with LeetCode-style interviews are a hard no (Hard Limit 6).
+- Software engineer roles with likely LeetCode-style rounds are allowed but flagged (see Flags).
 - For applied AI roles, prefer non-big-tech companies with practical interviews (take-home, case study, system walk-through).
 
 ## Your Portfolio / Demo
@@ -106,9 +123,9 @@ planning and capacity modeling.
 ## Your Comp Targets
 
 - **Target base:** about $100,000.
-- **Acceptable base range:** $90,000 to about $130,000. $80,000 to $90,000 is acceptable only when the job has good long-term potential and is not a bad job (owner, 2026-12-17). Below $80,000 is too low.
+- **Acceptable base range:** $90,000 to about $130,000. $80,000 to $90,000 is acceptable only when the job has good long-term potential and is not a bad job (owner, 2026-12-17). Below $80,000 is under the owner's floor: since 2026-12-18 it is noted and listed as Consider, not skipped.
 - **When a form asks for a range:** $110,000 to $130,000.
-- **Ceiling signal:** the candidate has never earned above about $150,000. A role whose base pay is mostly above $150,000 is over-leveled (Hard Limit 4).
+- **Ceiling signal:** the candidate has never earned above about $150,000. A role whose base pay is mostly above $150,000 is over-leveled (Hard Limit 3).
 - Score comp against the base pay as posted. Never invent a pay figure when the JD has none; write "not posted".
 
 ## Your Negotiation Scripts
@@ -129,7 +146,7 @@ planning and capacity modeling.
 **In forms:**
 - Location: Aldie, VA.
 - Willing to work on-site or hybrid within about 25 miles of Aldie (see Hard Limit 1). Fully remote in the US is fine.
-- Travel: up to about 25%.
+- Travel: up to about 30%.
 
 **In evaluations (scoring):**
 - On-site or hybrid in an OK city (Hard Limit 1 list): no location penalty.

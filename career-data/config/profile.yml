@@ -39,25 +39,60 @@ candidate:
 target_roles:
   # Your North Star roles — what you're optimizing for
   primary:
+    # Broadened 2026-12-18 at the owner's request ("apply as many as possible").
     - "Technical Support Engineer"
+    - "Support Engineer"
     - "Cloud Support Engineer"
+    - "Application Support Engineer"
+    - "Production Support Engineer"
     - "Technical Account Manager"
     - "Customer Success Engineer"
     - "Solutions Engineer"
+    - "Sales Engineer"
+    - "AI Solutions Engineer"
     - "Forward Deployed Engineer"
+    - "Implementation Engineer"
+    - "Implementation Consultant"
+    - "Integration Engineer"
+    - "Technical Consultant"
+    - "Site Reliability Engineer (junior or mid)"
+    - "Cloud Operations Engineer (junior or mid)"
+    - "NOC Engineer"
     - "Incident Manager"
     - "Data Engineer"
     - "Analytics Engineer"
+    - "BI Analyst"
+    - "BI Developer"
     - "BI Engineer"
+    - "Business Analyst"
+    - "Data Analyst"
     - "Operations Analyst"
-    - "Capacity Analyst"
+    - "Infrastructure Analyst"
+    - "Operations Research Analyst"
+    - "Data Center Capacity Analyst"
+    - "Data Center Capacity Planner"
+    - "Capacity Planning Analyst"
+    - "Region Planner"
+    - "Deployment Analyst"
+    - "Technical Deployment Engineer"
+    - "DCIM Analyst"
+    - "DCIM Engineer"
+    - "Critical Environment Data Engineer"
+    - "Controls Data Engineer"
     - "Supply Chain Analyst"
-    - "Procurement Analyst"
     - "Demand Planner"
+    - "Supply Planner"
+    - "Procurement Analyst"
+    - "Logistics Analyst"
+    - "Project Controls Analyst"
+    - "Program Coordinator"
+    - "Project Coordinator"
     - "Program Manager"
     - "AI Engineer"
+    - "ML Engineer"
+    - "Applied AI Engineer"
     - "LLM Application Engineer"
-    - "AI Solutions Engineer"
+    - "Mandarin bilingual technical or analyst roles"
   # Archetypes help the evaluation system score fit
   archetypes:
     - { name: "Customer-Facing Technical (Support Engineer, Cloud Support, TAM, Customer Success Engineer, Solutions Engineer, Forward Deployed Engineer, Incident Management)", level: "Entry-Mid (not senior)", fit: primary }
@@ -92,8 +127,8 @@ narrative:
 compensation:
   target_range: "$110,000-$130,000 base"     # Your target total comp
   currency: "USD"
-  minimum: "$80,000 base"               # Owner, 2026-12-17: as low as $80,000 only if the job has good long-term potential and is not a bad job; $90,000 and up is fine. The ceiling (base mostly above $150,000) still applies.
-  location_flexibility: "On-site or hybrid only within about 25 miles of Aldie, VA. Fully remote in the US is fine. Travel up to about 25%."
+  minimum: "$80,000 base"               # 2026-12-18: below this is noted and listed as Consider, not skipped. Owner, 2026-12-17: as low as $80,000 only if the job has good long-term potential and is not a bad job; $90,000 and up is fine. The ceiling (base mostly above $150,000) still applies.
+  location_flexibility: "On-site or hybrid only within about 25 miles of Aldie, VA. Fully remote in the US is fine. Travel up to about 30%."
 
 location:
   country: "United States"
@@ -354,19 +389,21 @@ cover_letter:
 # Each line is a dealbreaker: a JD sentence that states the fact means
 # "do not apply" (tracker status SKIP). modes/_profile.md has the detail.
 dealbreakers:
+  # Narrowed 2026-12-18: only eligibility and level limits stay hard. Missing years,
+  # coding interviews, travel up to about 30%, and well-paid data center technician
+  # work are flags now (see modes/_profile.md, Flags).
   - "On-site or hybrid work location more than about 25 miles from Aldie, VA. Arlington, Alexandria, Washington DC, and anywhere in Maryland are a hard no. Fully remote in the US is fine."
-  - "US citizenship required, or a security clearance, clearance eligibility, or public trust position required. The candidate is a green card holder and cannot hold a clearance."
-  - "Requires 3 or more years of something the candidate lacks: cloud architecture as a job function, formal program management, or critical facilities engineering."
+  - "US citizenship required, or a security clearance, clearance eligibility, polygraph, or public trust position required (including Microsoft CTJ-Poly roles). The candidate is a green card holder and cannot hold a clearance."
   - "Senior, staff, principal, or director level, or base pay mostly above $150,000."
-  - "Hands-on technician, field service, electrical, mechanical, or cabling work."
-  - "Software development engineer role with LeetCode-style coding interviews."
-  - "Travel above about 25%."
-  - "Any new Amazon or AWS posting (already applied there)."
+  - "Any new Amazon or AWS posting while the Amazon Support Engineer II assessment is open, unless the owner says otherwise."
+  - "Low-pay remote-hands, cabling-only, field service, or licensed electrical trade work."
+  - "Travel above about 30%."
 
 # Interview style preference: weak at LeetCode-style coding interviews.
 culture_screen:
   require:
     - "Practical interview process (case study, technical conversation, take-home, or system walk-through) rather than LeetCode-style algorithm rounds"
+  # 2026-12-18: a likely coding test is a flag, not a reason to skip.
   deprioritize_if_absent: false
 
 # ── Contact Preferences ──────────────────────────────────────────────────────
