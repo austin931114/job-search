@@ -126,11 +126,12 @@ Batch 2 (owner signs in or does a CAPTCHA): 040 Navy Federal (closes 2026-12-22)
 
 Owner's standing answers from this batch: salary inside the posted range, or $100,000 to $125,000 when none is posted; "4+ years"; no government work, no foreign-official ties, no relatives at employers, no non-compete, not from a sanctioned country, no audit experience; consents accepted where required; optional demographics blank, required ones "I don't wish to answer".
 
-Submitted (9): 051 Coinbase Data Analytics Engineer, 036 Chainguard, 049 Evio, 035 Recidiviz ($97,000 accepted), 044 Twilio, 045 Freestar, 037 Fieldguide, 026 Vultr ($125,000 asked), 048 OpenX ($100,000 asked). Coinbase and Chainguard sent email codes, which the owner entered.
+Submitted (12): 051 Coinbase Data Analytics Engineer, 036 Chainguard, 049 Evio, 035 Recidiviz ($97,000 accepted), 044 Twilio, 045 Freestar, 037 Fieldguide, 026 Vultr ($125,000 asked), 048 OpenX ($100,000 asked), 050 RVO Health ($95,000 asked), 038 Appspace ($100,000 to $125,000 asked), 039 Verisign. Coinbase and Chainguard sent email codes, which the owner entered.
 
-Not submitted yet:
-- 038 Appspace and 039 Verisign: need the owner's street address.
-- 050 RVO Health: its question covers confidentiality agreements as well as non-competes; waiting for the owner.
+The owner confirmed later the same day that they have no non-compete, non-solicit or confidentiality agreement with any employer.
+
+Not submitted:
 - 043 Coinbase Software Engineer (VM Platform): held. It asks for 3+ years of security engineering, so the chance is low; this keeps a Coinbase slot free (3 per 6 months).
+- Batch 2 (needs the owner to sign in or pass a CAPTCHA): 040 Navy Federal (closes 2026-12-22), 042 Capital One, 041 Loudoun County, 046 Micron, 047 Optum, 027 and 028 OVHcloud.
 
 Cover letters used are in `career-data/application-drafts/cover-letters/`.
