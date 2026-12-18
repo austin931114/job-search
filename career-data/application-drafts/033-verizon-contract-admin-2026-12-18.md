@@ -56,7 +56,7 @@ The exact questions could not be seen: Verizon's Workday form sits behind a cand
 
 **What interests you about this position? (DRAFT, about 85 words, if asked separately)**
 
-> The mix of program control and automation. Contract administration, quality and compliance for a large fiber build depends on checking a lot of work orders, materials and vendor deliverables against plan. I like turning that kind of checking into clear rules, data quality checks and dashboards, so problems surface early and leaders see status in one place. I am new to outside plant work and would learn the Engineering Work Order and OSP tools quickly from the team.
+> The mix of program control and automation. Contract administration, quality and compliance for a large fiber build depends on checking a lot of work orders, materials and vendor deliverables against plan. I like turning that kind of checking into clear rules, data quality checks and dashboards, so problems surface early and leaders see status in one place. I am new to outside plant network work and would learn your work order and network tools quickly from the team.
 
 ## Cover letter
 
@@ -68,7 +68,7 @@ The exact questions could not be seen: Verizon's Workday form sits behind a cand
 >
 > I build automation and quality checks that make operations faster and more reliable. At Volvo Cars I cut customer support processing time by 90% with a GPT-based text classification system. At Stampin' Up! I cut validation time 50% with parallel automation scripts and Great Expectations data quality checks. At Proptimal I led a 4-engineer team as technical lead and product owner, turning requirements into specs, assigning work and reviewing code.
 >
-> Your posting asks for process and quality improvement, tracking milestones and deliverables, and automation tools that build scalable workflows. Those are the strengths I would bring from day one, along with an M.Eng. in Industrial Engineering & Operations Research from UC Berkeley for the supply planning side. I have not yet worked with Engineering Work Orders or OSP network applications, and I would learn them quickly from your team.
+> Your posting asks for process and quality improvement, tracking milestones and deliverables, and automation tools that build scalable workflows. Those are the strengths I would bring from day one, along with an M.Eng. in Industrial Engineering & Operations Research from UC Berkeley for the supply planning side. Outside plant network work is new to me, and I would learn your work order and network tools quickly from your team.
 >
 > I live in Aldie, near your Ashburn office, and I am available to start immediately. Thank you for considering my application.
 >
