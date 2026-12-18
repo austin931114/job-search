@@ -1,0 +1,2 @@
+num	date	company	role	status	score	pdf	report	notes	url
+051	2026-12-18	Coinbase	Data Analytics Engineer	Evaluated	4.0/5	✅	[051](reports/051-coinbase-dae-2026-12-18.md)	Apply: US remote, base $117,385 to $138,100, 1+ years asked; SQL, Python, Spark ETL, Great Expectations and BI match; gaps: dbt or Airflow, Snowflake, star schemas; Coinbase allows 3 applications per 6 months, this is the better slot than 043	https://www.coinbase.com/careers/positions/8447396?gh_jid=8447396
