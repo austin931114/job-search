@@ -1,0 +1,11 @@
+Dear Twilio hiring team,
+
+I am applying for the Software Engineer (L2) role on your AI/ML platform team. I live in Aldie, Virginia, and I want to build the shared platform your posting describes: the pipelines, evals and tooling that let product teams ship ML and LLM features safely.
+
+At Volvo Cars I managed Kubernetes clusters and Helm-deployed microservices with high availability, autoscaling, logging, and metrics, and designed the Azure cloud architecture for an enterprise-scale distributed Spark platform with Terraform infrastructure as code. I also created Crossplane APIs that give developer teams self-service infrastructure tooling. As a freelance technical lead, I built a tool-calling LLM agent in Python with human-in-the-loop approval and cut uncached prompt tokens 69% per agent turn with prompt caching. For UC Berkeley Haas I deployed local LLMs for secure inference, fine-tuned GPT and Llama models with QLoRA, and raised patent classification accuracy from 62% to 71%.
+
+Your posting asks for someone who can bridge experimentation and production while keeping LLM workloads reliable and cost-aware. That is the work I enjoy most: measuring a model, finding where it breaks, and building the platform piece so the next team does not hit the same problem.
+
+I explain technical decisions clearly to engineers and executives, in English or Mandarin, and I am available to start immediately. Thank you for considering my application.
+
+Yong Nan Chang

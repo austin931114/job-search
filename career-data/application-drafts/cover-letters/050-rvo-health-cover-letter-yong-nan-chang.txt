@@ -1,0 +1,12 @@
+Dear RVO Health Hiring Team,
+
+I am applying for the Data Analyst role on the Optum Perks team. Your posting asks for an analyst who builds trusted "single source of truth" tables and then turns them into recommendations for business leaders. I have built that kind of data foundation for several years and want to spend more of my time on the analysis that sits on top of it.
+
+At Yatta Ops, as a Business Intelligence Engineer, I improved data warehouse performance by 20% and built automated ETL pipelines for Microsoft SQL Server. At Stampin' Up! I built Spark ETL pipelines into Azure Synapse Analytics and cut validation time 50% with automation and Great Expectations data quality checks. At CrowdStrike I built a GCP BigQuery database of normalized vulnerability data, and for a client I built business intelligence dashboards for KPI tracking.
+
+Your posting also asks for project ownership and the use of AI coding assistants with careful validation. As technical lead and product owner for a 4-engineer team, I turned requirements into specs. I built an LLM agent in which the model proposes edits and a deterministic calculation engine computes every number. I hold a B.S. in Statistics and an M.Eng. in Industrial Engineering and Operations Research from UC Berkeley.
+
+I would welcome the chance to talk about how I can help the Optum Perks team.
+
+Sincerely,
+Yong Nan Chang

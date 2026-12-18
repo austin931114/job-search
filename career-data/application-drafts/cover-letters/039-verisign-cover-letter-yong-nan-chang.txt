@@ -1,0 +1,11 @@
+Dear Verisign Hiring Team,
+
+I am applying for the Site Reliability Engineer - AI Platform role (Req ID 7889) in Reston. Your new team is building an on-premises AI and LLM platform on Kubernetes, and that is the kind of work I have done.
+
+As AI & Platform Engineer at Volvo Cars, I managed Kubernetes clusters and Helm-deployed microservices with high availability, autoscaling, logging, and metrics, designed Azure cloud architecture with Terraform infrastructure as code, and self-hosted an internal AI image generation platform on Qwen models. As an ML engineering consultant for UC Berkeley's Haas School of Business, I deployed local LLMs for secure inference on long patent texts. When an extraction pipeline I built was losing rows, I troubleshot it and raised rows read from a 300-unit rent roll from 40 to all 301.
+
+Your posting asks for Kubernetes, infrastructure automation, CI/CD, clear documentation and close work with infrastructure, security and engineering teams. I set CI/CD best practices and reviewed community pull requests for an 11,000+ star open-source AI project, and I present to executives and stakeholders. I have used Terraform and Crossplane for infrastructure as code and would bring the same approach to Ansible.
+
+I live in Aldie, within easy reach of the Reston office, and I am available to start immediately. Thank you for your consideration.
+
+Yong Nan Chang

@@ -1,0 +1,11 @@
+Dear Chainguard hiring team,
+
+I am applying for the Technical Support Engineer, AMER - East role. I live in Aldie, Virginia, on Eastern time, and I want to do the kind of support your posting describes: reproducing real container and Kubernetes problems, fixing what I can, and writing it up so the next customer gets an answer faster.
+
+At Volvo Cars I managed Kubernetes clusters and Helm-deployed microservices with high availability, autoscaling, logging, and metrics, and designed Azure cloud architecture with Terraform infrastructure as code. I also cut customer support processing time by 90% with a GPT-based text classification system. As a solution engineer for Aden, I guided an 11,000+ star open-source AI project, reviewing community pull requests and setting CI/CD best practices. At CrowdStrike I built a GCP BigQuery database of normalized CVE vulnerability data.
+
+Your posting says Support has full access to the codebase and already fixes a quarter of the issues that need an engineering fix. That is what draws me. I like finding the cause: when our PDF extraction pipeline lost rows, troubleshooting led me to parallel 2-page PDF windows, which raised rows read from a 300-unit rent roll from 40 to all 301.
+
+I explain technical problems clearly to engineers and executives, in English or Mandarin, and I am available to start immediately. Thank you for considering my application.
+
+Yong Nan Chang

@@ -1,0 +1,16 @@
+Dear Recidiviz hiring team,
+
+I am applying for the Impact Analytics Data Analyst role. You want someone who can inspect source data closely, write efficient SQL, model impact in Python, and explain the results to funders and product teams. That is the work I have done, with a B.S. in Statistics and an M.Eng. in Industrial Engineering and Operations Research from UC Berkeley behind it.
+
+A few examples:
+
+- At Yatta Ops, as a Business Intelligence Engineer, I improved data warehouse performance by 20% and built automated ETL pipelines for Microsoft SQL Server.
+- At Stampin' Up!, I cut validation time 50% with parallel automation scripts in C#, Bash, and SQL plus Great Expectations data quality checks.
+- In a freelance extraction pipeline, troubleshooting lost rows raised rows read from a 300-unit rent roll from 40 to all 301.
+- At Volvo Cars, I cut customer support processing time by 90% with a GPT-based text classification system, and I present my work to executives and stakeholders.
+
+Your posting asks for automated workflows that keep tracking impact, careful reasoning about data models, and clear communication at many technical levels. My background is in building trustworthy, automated data systems and explaining them, and I also built a GCP BigQuery database at CrowdStrike, close to your stack. I would like to bring that to measuring how Recidiviz's tools change outcomes.
+
+Thank you for your time. I am available to start immediately.
+
+Yong Nan Chang

@@ -1,0 +1,16 @@
+Dear Fieldguide Implementation team,
+
+I am applying for the Implementation Analyst role. The posting asks for someone who moves customer data between systems cleanly, checks every detail, and uses AI agents to speed up setup work. I have done that work.
+
+- At Stampin' Up! I built Spark ETL pipelines that load JSON from OAuth REST APIs into Azure Synapse Analytics, and cut validation time 50% with automation scripts plus Great Expectations data quality checks.
+- Proptimal, a pre-launch AI financial modeling platform for commercial real estate:
+  Built a PDF and spreadsheet extraction pipeline; troubleshooting lost rows led to parallel 2-page PDF windows, which raised rows read from a 300-unit rent roll from 40 to all 301.
+  Led a 4-engineer team as technical lead and product owner.
+- I build with AI coding agents (Claude Code), and I built a tool-calling LLM agent with human-in-the-loop approval: the model proposes edits, and a deterministic calculation engine computes every number.
+
+Importing trial balances and control matrices, mapping fields and validating configurations before a customer goes live takes the same discipline: know the source, check the counts, and keep a human check on what reaches the customer. Fieldguide's work in cybersecurity assurance also connects to my time at CrowdStrike, where I built a BigQuery database of normalized CVE vulnerability data.
+
+I live in Aldie, Virginia, work remotely, and can start immediately. I would welcome the chance to grow into an Implementation Consultant at Fieldguide.
+
+Sincerely,
+Yong Nan Chang

@@ -1,0 +1,13 @@
+Dear Appspace hiring team,
+
+I am applying for the Junior Sales Engineer role (Req ID 420). Your posting says you care more about how someone learns, thinks and solves than about what they already know. That is how I have worked as an engineer, and I want to bring it to customers full time.
+
+- On a pre-launch financial modeling platform, I troubleshot lost rows in a PDF extraction pipeline and raised rows read from a 300-unit rent roll from 40 to all 301. I led a 4-engineer team as technical lead and product owner, turning requirements into specs.
+- At Volvo Cars, I engineered a multi-agent LangGraph chatbot that validates internal processes and answers support requests. I cut customer support processing time by 90% with a GPT-based text classification system.
+- I have been a solution engineer for Aden since October 2024, and I present to executives and stakeholders. I am fluent in English and Mandarin.
+
+Your posting asks someone to investigate when documentation has no answer, reproduce scenarios, translate customer requirements into practical solutions, and explain them clearly. That is the work I enjoy most. Demos and RFPs would be new to me, and I would learn them from your experienced CSEs quickly.
+
+Thank you for your consideration.
+
+Yong Nan Chang

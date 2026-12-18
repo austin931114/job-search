@@ -121,3 +121,16 @@ Batch 2 (owner signs in or does a CAPTCHA): 040 Navy Federal (closes 2026-12-22)
 
 - The daily 10 AM weekday search schedule: offered, not yet answered.
 - Indeed, Handshake, state government, LCPS and staffing-firm pages need a person in a browser.
+
+## 6. Batch 1 results (submitted 2026-12-18, owner approved in chat)
+
+Owner's standing answers from this batch: salary inside the posted range, or $100,000 to $125,000 when none is posted; "4+ years"; no government work, no foreign-official ties, no relatives at employers, no non-compete, not from a sanctioned country, no audit experience; consents accepted where required; optional demographics blank, required ones "I don't wish to answer".
+
+Submitted (9): 051 Coinbase Data Analytics Engineer, 036 Chainguard, 049 Evio, 035 Recidiviz ($97,000 accepted), 044 Twilio, 045 Freestar, 037 Fieldguide, 026 Vultr ($125,000 asked), 048 OpenX ($100,000 asked). Coinbase and Chainguard sent email codes, which the owner entered.
+
+Not submitted yet:
+- 038 Appspace and 039 Verisign: need the owner's street address.
+- 050 RVO Health: its question covers confidentiality agreements as well as non-competes; waiting for the owner.
+- 043 Coinbase Software Engineer (VM Platform): held. It asks for 3+ years of security engineering, so the chance is low; this keeps a Coinbase slot free (3 per 6 months).
+
+Cover letters used are in `career-data/application-drafts/cover-letters/`.
