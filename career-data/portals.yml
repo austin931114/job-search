@@ -316,6 +316,10 @@ location_filter:
     - "Vienna"
     - "Loudoun"
     - "Northern Virginia"
+    # 2026-12-18: Loudoun County's NEOGOV feed puts the pay line ("FT Salary W BN - $... Annually")
+    # in the location field, so its Leesburg jobs were dropped as off-location. Every Loudoun County
+    # Government job is inside the county, so let that pay text through.
+    - "FT Salary W BN"
   # On-site or hybrid roles must be within about 25 miles of Aldie, VA.
   # Fairfax, Tysons, McLean and Vienna are borderline: kept, but flag them.
   # Arlington, Alexandria, Washington DC and Maryland are excluded by omission.
