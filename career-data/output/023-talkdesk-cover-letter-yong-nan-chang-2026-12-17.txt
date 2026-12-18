@@ -1,0 +1,13 @@
+Dear Talkdesk Hiring Team,
+
+I'm applying for the Associate Solutions Engineer - Mixed Industries (West) role. I'm an AI and data engineer with 4+ years of experience, including Volvo Cars and CrowdStrike, and I want to spend my time helping customers see what AI can do for their customer experience.
+
+At Volvo Cars, I cut customer support processing time by 90% with a GPT-based text classification system, and I engineered a multi-agent LangGraph chatbot that validates internal processes and answers support requests. As a freelance engineer, I led a 4-engineer team as technical lead and product owner, turning requirements into specs, and built a tool-calling LLM agent with human-in-the-loop approval. As a solution engineer for Aden, I guided an 11,000+ star open-source AI project.
+
+Your posting asks for someone who can connect customer needs to potential solutions and explain technical ideas in a clear, business-oriented way. That is the part of my work I enjoy most: I present to executives and stakeholders, and I'm fluent in English and Mandarin. Sales is new to me, and the chance to learn it alongside experienced Solutions Engineers is a big reason I'm applying. I would bring hands-on experience building AI agents like the ones your customers are adopting.
+
+Thank you for your consideration. I'd welcome the chance to talk.
+
+Sincerely,
+Yong Nan Chang
+
