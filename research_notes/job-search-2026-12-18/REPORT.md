@@ -138,16 +138,17 @@ Cover letters used are in `career-data/application-drafts/cover-letters/`.
 
 ## 7. Batch 2 results (2026-12-18, owner approved in chat)
 
-Submitted (5):
+Submitted (6):
 - 040 Navy Federal Platform Engineer
 - 028 OVHcloud Product Enablement Engineer ($130,000 asked)
 - 046 Micron New College Grad - Industrial Engineer
 - 047 Optum Associate AI/ML Engineer ($80,000 to $110,000 base asked, the owner's choice)
 - 042 Capital One Associate, Data Scientist - US Card
+- 041 Loudoun County Data Analyst (the owner entered the driver's license details; supervisors given as "Available on request")
 
 Skipped: 027 OVHcloud TAM. The job is in Irving, TX, outside the location limit.
 
-Still open: 041 Loudoun County Data Analyst. The owner has to answer the driver's license question in the form. After that the remaining tabs can be filled.
+All of batch 2 is done.
 
 New standing answers from this batch:
 - Not on any for-profit or not-for-profit board.

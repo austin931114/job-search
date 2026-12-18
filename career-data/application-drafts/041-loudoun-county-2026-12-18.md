@@ -1,6 +1,6 @@
 # Application draft: Loudoun County Government, Data Analyst
 
-Draft only. Nothing here has been submitted. You create or sign into the account and apply yourself.
+Submitted 2026-12-18 in batch 2 (approved by the owner in chat), through NEOGOV (governmentjobs.com).
 
 **Decide first:**
 1. **Pay.** The posting gives a range of $74,222.61 to $129,889.56 a year and no hiring range. An offer could start under your $80,000 floor. The report judges the long-term potential as good (a target title, stable employer, short commute, a range that reaches $129,889.56), so it is worth applying; ask HR about the hiring range early and decline below $80,000.
