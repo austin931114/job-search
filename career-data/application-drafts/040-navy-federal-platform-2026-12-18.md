@@ -1,6 +1,6 @@
 # Application draft: Navy Federal Credit Union, Platform Engineer (33977)
 
-Draft only. Nothing has been submitted. The owner reviews, edits and submits.
+Submitted 2026-12-18 (batch 2, approved by the owner in chat).
 
 ## Header
 
