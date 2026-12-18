@@ -316,13 +316,40 @@ location_filter:
     - "Vienna"
     - "Loudoun"
     - "Northern Virginia"
+    - "Arlington"
+    - "Alexandria"
+    - "Falls Church"
+    - "Springfield"
+    - "Annandale"
+    - "Burke"
+    - "Lorton"
+    - "Fort Belvoir"
+    - "Merrifield"
+    - "Oakton"
+    - "Great Falls"
+    - "Woodbridge"
+    - "Dumfries"
+    - "Manassas Park"
+    - "Prince William"
+    - "Fairfax County"
+    - "Rosslyn"
+    - "Ballston"
+    - "Crystal City"
+    - "National Landing"
+    - "Pentagon City"
+    - "Purcellville"
+    - "Lansdowne"
+    - "Brambleton"
+    - "Northern VA"
+    - "NoVA"
     # 2026-12-18: Loudoun County's NEOGOV feed puts the pay line ("FT Salary W BN - $... Annually")
     # in the location field, so its Leesburg jobs were dropped as off-location. Every Loudoun County
     # Government job is inside the county, so let that pay text through.
     - "FT Salary W BN"
-  # On-site or hybrid roles must be within about 25 miles of Aldie, VA.
-  # Fairfax, Tysons, McLean and Vienna are borderline: kept, but flag them.
-  # Arlington, Alexandria, Washington DC and Maryland are excluded by omission.
+  # On-site or hybrid roles must be in Northern Virginia (owner, 2026-12-18): Loudoun,
+  # Fairfax, Prince William and Arlington counties and the cities inside them
+  # (Alexandria, Falls Church, Fairfax City, Manassas, Manassas Park).
+  # Washington DC and Maryland are excluded by omission.
   # Remote roles must be open to the United States.
   workplace_policy:
     onsite_locations:
@@ -346,6 +373,32 @@ location_filter:
       - "Vienna"
       - "Loudoun"
       - "Northern Virginia"
+      - "Arlington"
+      - "Alexandria"
+      - "Falls Church"
+      - "Springfield"
+      - "Annandale"
+      - "Burke"
+      - "Lorton"
+      - "Fort Belvoir"
+      - "Merrifield"
+      - "Oakton"
+      - "Great Falls"
+      - "Woodbridge"
+      - "Dumfries"
+      - "Manassas Park"
+      - "Prince William"
+      - "Fairfax County"
+      - "Rosslyn"
+      - "Ballston"
+      - "Crystal City"
+      - "National Landing"
+      - "Pentagon City"
+      - "Purcellville"
+      - "Lansdowne"
+      - "Brambleton"
+      - "Northern VA"
+      - "NoVA"
     onsite_countries: ["United States"]
     remote_countries: ["United States"]
     remote_regions: ["North America", "Americas"]
@@ -4607,7 +4660,6 @@ tracked_companies:
   - name: Fairfax County Government
     careers_url: https://www.governmentjobs.com/careers/fairfaxcounty
     enabled: true
-    notes: Borderline commute.
   - name: Lenovo
     careers_url: https://jobs.lenovo.com/en_US/careers/SearchJobs
     api: https://jobs.lenovo.com/en_US/careers/SearchJobs

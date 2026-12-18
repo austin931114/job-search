@@ -27,18 +27,16 @@ Ranked: 1 is the top choice. A direct hit scores 4-5; adjacent 3; mismatch 1-2.
 | Target | Requirement |
 |--------|-------------|
 | ~$100,000 base | Target |
-| $90,000 to $130,000 base | Acceptable |
-| $80,000 to $90,000 base | Acceptable only if the job has good long-term potential (owner, 2026-12-17) |
-| Below $80,000 base | Under the owner's floor: noted, Consider at most (2026-12-18) |
+| $80,000 to $130,000 base | Acceptable (owner, 2026-12-18); a posted range that includes $80,000 is fine |
+| Range tops out below $80,000 | Under the owner's floor: noted, Consider at most |
 
-**Pay floor: $80,000 base (owner, 2026-12-17: "I can do as low as 80k if that is a job has good long term potential, not a bad job").** Since 2026-12-18 low pay is noted, not a FAIL: a posted top below $80,000 is listed as Consider with a "below your $80,000 floor" flag, never Apply. If the likely offer is $80,000 to $90,000, say in the report whether the job has good long-term potential (a target role, a clear path up, skills that build toward the owner's goals, a stable employer). Good potential: no penalty. Weak potential (dead-end, off-target, or a bad job): say so and list it as Consider at most.
+**Pay floor: $80,000 base (owner, 2026-12-18: "I can do job anywhere above 80,000. If the 80,000 is in the range, then it's also fine").** A posted range that reaches $80,000 or more gets no pay penalty. Low pay is noted, not a FAIL: a posted top below $80,000 is listed as Consider with a "below your $80,000 floor" flag, never Apply.
 **Ceiling signal: base pay mostly above $150,000 means the role is over-leveled: FAIL.** The owner does not apply to higher-paid roles because they do not expect to get them.
 
 ## Location Scoring
 - Fully remote, open to US residents -> **5.0**
-- Hybrid or on-site in Aldie, Chantilly, Centreville, South Riding, Ashburn, Sterling, Dulles, Herndon, Reston, Leesburg, Manassas, Gainesville, Haymarket -> **5.0**
-- Hybrid or on-site in Fairfax, Tysons, McLean, Vienna -> **4.0**, flag "borderline commute"
-- Hybrid or on-site anywhere else (including Arlington, Alexandria, Washington DC, Maryland) -> **FAIL**
+- Hybrid or on-site anywhere in Northern Virginia -> **5.0** (owner, 2026-12-18). Northern Virginia means Loudoun, Fairfax, Prince William and Arlington counties and the cities inside them (Alexandria, Falls Church, Fairfax City, Manassas, Manassas Park). Note "longer commute" for Arlington, Alexandria, Falls Church, Woodbridge and Dumfries, with no penalty.
+- Hybrid or on-site anywhere else (including Washington DC, Maryland, and Virginia outside Northern Virginia) -> **FAIL**. Ask the owner about edge places such as Fauquier or Stafford County.
 - Remote status unclear -> score as remote, flag "remote status unclear"
 - Travel up to about 30% -> no penalty, flag it
 - Travel above about 30% -> **FAIL**

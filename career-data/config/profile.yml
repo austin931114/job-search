@@ -127,8 +127,8 @@ narrative:
 compensation:
   target_range: "$100,000-$125,000 base"     # Owner, 2026-12-18: forms get a figure inside the posted range; this range when none is posted
   currency: "USD"
-  minimum: "$80,000 base"               # 2026-12-18: below this is noted and listed as Consider, not skipped. Owner, 2026-12-17: as low as $80,000 only if the job has good long-term potential and is not a bad job; $90,000 and up is fine. The ceiling (base mostly above $150,000) still applies.
-  location_flexibility: "On-site or hybrid only within about 25 miles of Aldie, VA. Fully remote in the US is fine. Travel up to about 30%."
+  minimum: "$80,000 base"               # Owner, 2026-12-18: any job at $80,000 or more is fine, and a posted range that includes $80,000 is fine. A range topping out below $80,000 is noted and listed as Consider, not skipped. The ceiling (base mostly above $150,000) still applies.
+  location_flexibility: "On-site or hybrid anywhere in Northern Virginia (Loudoun, Fairfax, Prince William and Arlington counties and the cities inside them). Fully remote in the US is fine. Travel up to about 30%."
 
 location:
   country: "United States"
@@ -392,7 +392,7 @@ dealbreakers:
   # Narrowed 2026-12-18: only eligibility and level limits stay hard. Missing years,
   # coding interviews, travel up to about 30%, and well-paid data center technician
   # work are flags now (see modes/_profile.md, Flags).
-  - "On-site or hybrid work location more than about 25 miles from Aldie, VA. Arlington, Alexandria, Washington DC, and anywhere in Maryland are a hard no. Fully remote in the US is fine."
+  - "On-site or hybrid work location outside Northern Virginia (Loudoun, Fairfax, Prince William and Arlington counties and the cities inside them). Washington DC and anywhere in Maryland are a hard no. Fully remote in the US is fine."
   - "US citizenship required, or a security clearance, clearance eligibility, polygraph, or public trust position required (including Microsoft CTJ-Poly roles). The candidate is a green card holder and cannot hold a clearance."
   - "Senior, staff, principal, or director level, or base pay mostly above $150,000."
   - "Any new Amazon or AWS posting while the Amazon Support Engineer II assessment is open, unless the owner says otherwise."

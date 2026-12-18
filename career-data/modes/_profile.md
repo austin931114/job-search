@@ -32,10 +32,10 @@ Each line below is a hard rule. A JD sentence that states the breaking fact mean
 is not a hit (see modes/oferta.md, Dealbreaker gate). The same list is in
 config/profile.yml under `dealbreakers`.
 
-1. **Location (hard no):** on-site or hybrid jobs must be within about 25 miles of Aldie, VA.
-   - OK: Aldie, Chantilly, Centreville, South Riding, Ashburn, Sterling, Dulles, Herndon, Reston, Leesburg, Manassas, Gainesville, Haymarket.
-   - Borderline (include, but flag "borderline commute"): Fairfax, Tysons, McLean, Vienna.
-   - Excluded: Arlington, Alexandria, Washington DC, and anywhere in Maryland.
+1. **Location (hard no):** on-site or hybrid jobs must be in Northern Virginia (owner, 2026-12-18: "anywhere in the Northern Virginia should be acceptable").
+   - Northern Virginia means Loudoun, Fairfax, Prince William and Arlington counties and the cities inside them (Alexandria, Falls Church, Fairfax City, Manassas, Manassas Park).
+   - Examples: Aldie, Chantilly, Centreville, South Riding, Ashburn, Sterling, Dulles, Herndon, Reston, Leesburg, Manassas, Gainesville, Haymarket, Fairfax, Tysons, McLean, Vienna, Arlington, Alexandria, Falls Church, Springfield, Woodbridge.
+   - Excluded: Washington DC, anywhere in Maryland, and Virginia outside Northern Virginia. Ask the owner about edge places such as Fauquier or Stafford County.
    - Fully remote US jobs are fine.
 2. **No US citizenship requirement, no security clearance, no clearance eligibility, no polygraph, no public trust position.** The candidate is a US green card holder (Taiwan citizen) and cannot hold a US clearance or public trust position. This includes Microsoft CTJ-Poly roles.
 3. **No senior, staff, principal, or director roles, and no role with base pay mostly above $150,000** (a sign the level is too high).
@@ -50,7 +50,7 @@ These were hard limits until 2026-12-17. Now they lower the score a little and g
 - **Coding test likely:** data engineer, analytics engineer, AI engineer and software engineer roles at non-big-tech firms are in scope. Flag "likely coding test" when the company or JD points to LeetCode-style rounds. Big-tech SDE loops are still a poor bet; flag them as a stretch.
 - **Travel:** up to about 30% is fine with a flag. Above about 30%: Skip.
 - **Data center technician or critical facilities:** in scope as a backup only when the pay is at AWS or Google level, or the job has a clear path into operations, capacity or automation work. Flag "technician backup". Low-pay remote-hands, cabling-only, field service and licensed electrical trade jobs stay out (Hard Limit 5).
-- **Low pay:** below $80,000 base is noted, not a skip. The owner said on 2026-12-17 that $80,000 is the lowest they would take, and only for a job with good long-term potential, so a posting that tops out below $80,000 is listed as Consider with a "below your $80,000 floor" flag, never as Apply.
+- **Low pay:** the floor is $80,000 base (owner, 2026-12-18: "I can do job anywhere above 80,000. If the 80,000 is in the range, then it's also fine"). A posted range that reaches $80,000 or more is fine, with no penalty. Only a posting that tops out below $80,000 is flagged "below your $80,000 floor" and listed as Consider, never as Apply.
 
 ## Apply bar
 
@@ -125,7 +125,7 @@ planning and capacity modeling.
 ## Your Comp Targets
 
 - **Target base:** about $100,000.
-- **Acceptable base range:** $90,000 to about $130,000. $80,000 to $90,000 is acceptable only when the job has good long-term potential and is not a bad job (owner, 2026-12-17). Below $80,000 is under the owner's floor: since 2026-12-18 it is noted and listed as Consider, not skipped.
+- **Acceptable base:** $80,000 and up (owner, 2026-12-18). A posted range that includes $80,000 is fine. Below $80,000 is under the floor: noted and listed as Consider, not skipped. The ceiling below still applies.
 - **When a form asks for a range or a number (owner, 2026-12-18):** a figure inside the posted range. If no range is posted: $100,000 to $125,000. A lower posted range is fine.
 - **Ceiling signal:** the candidate has never earned above about $150,000. A role whose base pay is mostly above $150,000 is over-leveled (Hard Limit 3).
 - Score comp against the base pay as posted. Never invent a pay figure when the JD has none; write "not posted".
@@ -147,13 +147,12 @@ planning and capacity modeling.
 
 **In forms:**
 - Location: Aldie, VA.
-- Willing to work on-site or hybrid within about 25 miles of Aldie (see Hard Limit 1). Fully remote in the US is fine.
+- Willing to work on-site or hybrid anywhere in Northern Virginia (see Hard Limit 1). Fully remote in the US is fine.
 - Travel: up to about 30%.
 
 **In evaluations (scoring):**
-- On-site or hybrid in an OK city (Hard Limit 1 list): no location penalty.
-- Borderline city (Fairfax, Tysons, McLean, Vienna): small penalty, and flag "borderline commute".
-- Arlington, Alexandria, Washington DC, Maryland, or any other on-site or hybrid location: do not apply (Hard Limit 1).
+- On-site or hybrid anywhere in Northern Virginia: no location penalty. For Arlington, Alexandria, Falls Church and eastern or southern Prince William (Woodbridge, Dumfries), note "longer commute" in the report, with no score penalty.
+- Washington DC, Maryland, or any other on-site or hybrid location: do not apply (Hard Limit 1).
 - Fully remote, open to US residents: no location penalty.
 - Remote status unclear: flag "remote status unclear, check before applying".
 
