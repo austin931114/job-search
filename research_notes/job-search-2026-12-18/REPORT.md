@@ -165,3 +165,13 @@ Skill-years answers used on Optum:
 - AI/ML: 2 to 4 years.
 - Azure data services: 1 to 3 years.
 - SQL and ETL: 3 to 5 years.
+
+## 8. Single applications after batch 2 (2026-12-18, each approved by the owner in chat)
+
+Submitted (2):
+- 052 Loudoun County IT Technician (3.1, the owner sent the link)
+- 053 Leidos Growth Operations Analyst, Reston, VA (3.8, R-00199234, $89,700 to $162,150)
+
+Leidos was searched for the first time today. The site listed about 2,265 jobs, 521 of them marked as needing no clearance; 510 of those were checked by title and 30 were read. Two were kept: Growth Operations Analyst (submitted) and Buyer (R-00198648, a weak match, still in the pipeline). 20 of the 30 ask for citizenship, public trust or a clearance in the text even though the filter says "None". Leidos is not in the scanner: its Workday site refused scripted requests (HTTP 429).
+
+Total submitted on 2026-12-18: 20.
