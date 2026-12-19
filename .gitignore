@@ -3,6 +3,30 @@
 # Files in private/ stay on this computer.
 private/
 
+# Personal files that career-ops treats as private (its DATA_CONTRACT.md).
+# The owner publishes the CV, profile, tracker and reports on purpose, but not
+# these: intake documents such as diplomas and exports, received offers,
+# interview transcripts, other people's contact details, writing samples and
+# the privacy guard's files. Only the scaffold files (README.md, .gitkeep) are
+# tracked, so the folders still exist in a fresh clone.
+/career-data/documents/*
+!/career-data/documents/README.md
+!/career-data/documents/.gitkeep
+/career-data/data/offers/*
+!/career-data/data/offers/.gitkeep
+/career-data/interview-prep/sessions/*
+!/career-data/interview-prep/sessions/README.md
+!/career-data/interview-prep/sessions/.gitkeep
+/career-data/writing-samples/*
+!/career-data/writing-samples/README.md
+/career-data/data/contacts.tsv
+/career-data/data/Connections.csv
+/career-data/data/intake-snapshots/
+/career-data/config/privacy.yml
+.pii-token-map.json
+*passport*
+*diploma*
+
 # career-ops program code. Each computer downloads its own copy (see README.md).
 /career-ops/
 

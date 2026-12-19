@@ -8,12 +8,16 @@ The job search runs on [career-ops](https://github.com/career-ops-hq/career-ops)
 
 | Folder | Content |
 |---|---|
-| `career-data/` | career-ops' data folder: the CV (`cv.md`), profile and limits (`config/profile.yml`, `modes/_profile.md`), house rules (`modes/_custom.md`), the employer list the scanner reads (`portals.yml`), the application tracker (`data/applications.md`), postings waiting for review (`data/pipeline.md`), evaluation reports (`reports/`), tailored CVs (`output/`) and saved job descriptions (`jds/`) |
-| `research_notes/` | Search write-ups. Start with `research_notes/job-search-2026-12-15/REPORT.md`, whose section 6 lists the open questions, then `NEW-SOURCES.md` |
+| `career-data/` | career-ops' data folder: the CV (`cv.md`), profile and limits (`config/profile.yml`, `modes/_profile.md`), house rules (`modes/_custom.md`), the short profile used for triage (`modes/_brief.md`), the employer list the scanner reads (`portals.yml`), the application tracker (`data/applications.md`), postings waiting for review (`data/pipeline.md`), employers not to apply to (`data/blacklist.md`), evaluation reports (`reports/`), form answer drafts (`application-drafts/`), tailored CVs and cover letters (`output/`), saved job descriptions (`jds/`), the STAR story bank (`interview-prep/story-bank.md`) and writing voice rules (`voice-dna.md`) |
+| `research_notes/` | Search write-ups, one folder per day (`job-search-YYYY-MM-DD/REPORT.md`): start with the newest. The other folders hold the sources behind `reports/` and `research/` |
 | `reports/` | Write-ups on the AWS support role and its assessment |
 | `career-ops/` | The tool itself. It is not in this repository: each computer downloads its own copy (below) |
 
-**Daily routine:** scan the employer list, triage the new postings, then run full evaluations for up to 10 a day that score 4.0 or higher. The tool drafts; it never submits an application.
+`research/18-job-search-setup-2026-12-18.md` maps how all of this fits together, with the open questions and loose ends as of 2026-12-18.
+
+**Daily routine:** scan the employer list and the wider sources in `modes/_custom.md`, triage the new postings, and evaluate them. 3.5 and up is Apply; 3.0 to 3.4 is Consider. The aim is at least 10 good applications each weekday. The assistant drafts applications in batches and submits a batch only after the owner approves it in chat; the owner signs in, creates accounts and enters codes. career-ops itself never submits an application.
+
+**Private files stay off GitHub.** `.gitignore` keeps out the files career-ops treats as private: intake documents (`documents/`), received offers (`data/offers/`), interview transcripts (`interview-prep/sessions/`), writing samples, contact lists (`data/contacts.tsv`, `data/Connections.csv`) and anything named like a passport or diploma. Only their README and `.gitkeep` files are in git. The rest of `career-data/`, apart from caches and scratch files, is published.
 
 ### Set up on another computer
 
@@ -36,7 +40,9 @@ On the first laptop, this repository is the `job` folder in OneDrive's Desktop. 
 
 ### Automatic sync
 
-Claude Code runs `tools/git-sync.mjs` through `.claude/settings.json`. When a session starts, it commits anything left over, then pulls what the other computer pushed. After each reply, it commits every change and pushes it to `main`. It commits nothing, and says where to look, if it finds anything shaped like a password, API key or token, a secrets file such as `.env`, or a file over 50 MB. It never force-pushes: if both computers changed the same lines, it stops and asks for a merge. Use one computer at a time. To sync by hand, run `node tools/git-sync.mjs push`.
+Claude Code runs `tools/git-sync.mjs` through `.claude/settings.json`. When a session starts, it commits anything left over, then pulls what the other computer pushed. After each reply, it commits every change, puts it on top of anything new on GitHub, and pushes it to `main`. It commits nothing at all, and says where to look, if it finds anything shaped like a password, API key or token, a secrets file such as `.env`, or a file over 50 MB. It does not look for personal details: `.gitignore` decides what stays private. It never force-pushes: if both computers changed the same lines, it stops and asks for a merge. Use one computer at a time.
+
+The hooks run only when Claude Code is opened in the `job-search` folder itself. Opened from a parent folder, nothing syncs. To sync by hand, run `node tools/git-sync.mjs push`. Add `--dry-run` to list what would be committed without committing.
 
 ## The practice site
 
@@ -87,6 +93,8 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/data/diagrams.js`, `media.js` | Diagrams (SVG) and videos and reading per guide section |
 | `site/data/behavioral.js`, `workstyles.js` | Employers, values, prompts and drills; the work styles items |
 | `site/data/migrate.js` | How the old ids map to the shared ids, for progress and old links |
+| `site/data/sites.js` | Labels for source links, such as "AWS documentation" for `docs.aws.amazon.com` |
+| `site/chart.js` | The small bar and line charts in the data interpretation scenarios |
 
 Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item). To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id. `research/16-one-site-design.md` explains the design and lists every merge.
 
@@ -149,6 +157,7 @@ Every number is a labelled setting at the top of `site/study.html`. They are des
 | `research/03-assessment-fact-bank.md` | 25 claims about AWS Support practice, incident handling, and the Leadership Principles, each verified against a live AWS or Amazon page on 2026-12-15 |
 | `research/04-preparation-method.md` | Evidence review on how to prepare: what Amazon says about each module, AWS exam guides as topic maps, and research on self-testing, practice format, and spacing |
 | `research/05-test-focus-and-relearning.md` | What the online technical test asks, judged from 21 candidate reports and AWS's own material, and how to relearn in one day |
+| `research/06-repo-overview.md` | The repository as it was on 2026-12-16 (commit `baf805e`). Much of that layout has changed since: superseded by 18 |
 | `research/07-interview-depth-and-practice-tool.md` | AWS support interview format from Amazon's own guide, 6 new troubleshooting topics with AWS sources, and the evidence behind the Study next rules |
 | `research/10-program-manager-hiring.md` | What eight employers with program and project manager openings publish about their hiring stages, scoring and values |
 | `research/11-analyst-hiring.md` | What analyst interviews test at five employers |
@@ -158,6 +167,7 @@ Every number is a labelled setting at the top of `site/study.html`. They are des
 | `research/15-datacenter-technician-hiring.md` | What data center technician hiring tests |
 | `research/16-one-site-design.md` | How the 7 practice tracks became one site: overlap found, shared schema, role profiles, addresses, progress migration, and every merge |
 | `research/17-knowledge-verification-2026-12-16.md` | Every question, scenario, guide section, term card and employer checked against its source on 2026-12-16: counts by role, every change, flagged items, and what was not checked |
+| `research/18-job-search-setup-2026-12-18.md` | How the whole setup fits together on 2026-12-18: folders, the sync, career-ops and its data, where the search stands, how submissions happen, open questions and loose ends |
 
 ## How reliable the content is
 
