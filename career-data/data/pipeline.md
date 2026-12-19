@@ -38,7 +38,7 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 
 ## Processed
 
-- [x] https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824 | Leidos | Growth Operations Analyst | Reston, VA | posted: 2026-12-16 | yrs: 2-6 with a master's | note: R-00199234; $89,700 - $162,150; remote type 10%; no clearance or citizenship line in the posting; open at least until 2026-12-19; evaluated 3.8, report 053, applied 2026-12-18
+- [x] #053 | https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824 | Leidos | Growth Operations Analyst | 3.8/5 | PDF ✅
 - [x] #025 | https://eaton.eightfold.ai/careers/job/687239741004 | Eaton | Area Projects Operation Lead | 3.3/5 | PDF ✅
 - [x] #026 | https://jobs.ashbyhq.com/Vultr/d1b05cb1-b44e-4995-baa5-347a2f236ba5 | Vultr | Technical Program Manager, Data Center Architecture | 3.5/5 | PDF ✅
 - [x] #027 | https://ovhus.applytojob.com/apply/Zih7mXMdYl/Technical-Account-Manager | OVHcloud US | Technical Account Manager | 3.6/5 | PDF ✅
