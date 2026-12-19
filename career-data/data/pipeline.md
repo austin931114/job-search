@@ -34,11 +34,11 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [ ] https://job-boards.greenhouse.io/affirm/jobs/8222697003 | Affirm | Software Engineer I, Backend | Remote US | posted: 2026-12-04 | yrs: none stated | note: triage MARGINAL 3.4 (2026-12-18 broad rules)
 - [ ] https://jobs.ashbyhq.com/Vultr/04d58a97-bf6d-4214-8bfd-ccc984fc7e6d | Vultr | Infrastructure Operations Logistics and Deployment Engineer | Remote - United States | posted: 2026-11-09 | yrs: none stated | note: triage MARGINAL 3.0 (2026-12-18 broad rules)
 - [ ] https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Richmond-VA/Integration-Engineer-3_R1006057-1 | Capital One | Integration Engineer 3 - (DevOps, CI/CD, Kubernetes, Terraform) | Richmond, VA · McLean, VA · New York, NY · Plano, TX | posted: 2026-12-16 | yrs: 1/3+ | note: triage MARGINAL 3.3 (2026-12-18 broad rules)
-- [ ] https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824 | Leidos | Growth Operations Analyst | Reston, VA | posted: 2026-12-16 | yrs: 2-6 with a master's | note: R-00199234; $89,700 - $162,150; remote type 10%; no clearance or citizenship line in the posting; open at least until 2026-12-19; not evaluated yet
 - [ ] https://careers.leidos.com/job/reston/buyer/46819/104349241024 | Leidos | Buyer | Reston, VA | yrs: 2+ procurement with a master's | note: R-00198648; $53,550 - $96,350; on site; must meet U.S. Person rules; no procurement history in cv.md; not evaluated yet
 
 ## Processed
 
+- [x] https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824 | Leidos | Growth Operations Analyst | Reston, VA | posted: 2026-12-16 | yrs: 2-6 with a master's | note: R-00199234; $89,700 - $162,150; remote type 10%; no clearance or citizenship line in the posting; open at least until 2026-12-19; evaluated 3.8, report 053, applied 2026-12-18
 - [x] #025 | https://eaton.eightfold.ai/careers/job/687239741004 | Eaton | Area Projects Operation Lead | 3.3/5 | PDF ✅
 - [x] #026 | https://jobs.ashbyhq.com/Vultr/d1b05cb1-b44e-4995-baa5-347a2f236ba5 | Vultr | Technical Program Manager, Data Center Architecture | 3.5/5 | PDF ✅
 - [x] #027 | https://ovhus.applytojob.com/apply/Zih7mXMdYl/Technical-Account-Manager | OVHcloud US | Technical Account Manager | 3.6/5 | PDF ✅
