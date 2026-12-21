@@ -2071,7 +2071,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Files and processes have labels, and a policy says which may work together. Denials appear as `avc: denied` in the audit log.",
     "ex": "nginx cannot read a new folder, even with mode 777, because the folder has the wrong label.",
     "vs": "`chmod` and `chown` change the normal permissions only.",
-    "test": "`getenforce` shows the mode, `ls -Z` the labels, and `restorecon` puts them right. Do not turn SELinux off.",
+    "test": "`getenforce` shows the mode, `ls -Z` the labels, and `restorecon` sets the default label for the path. A folder in an unusual place needs a `semanage fcontext` rule first. Do not turn SELinux off.",
     "see": [],
     "topics": [
       "linux"

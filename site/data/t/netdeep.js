@@ -46,7 +46,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "If it does not cover a network, packets from that network are dropped, although the tunnel is up.",
     "ex": "A new office network cannot reach the VPC, while the old one can. The selector lists only the old range.",
     "vs": "A route sends packets to the tunnel. A selector decides whether the tunnel accepts them.",
-    "test": "Some networks work and one does not: compare the selectors and the routes for that range.",
+    "test": "Some networks work and one does not: compare the selectors and the routes for that range. AWS allows one pair of selectors per tunnel, so widen it instead of adding a second.",
     "see": [
       "ipsec-vpn",
       "longest-prefix-match"
@@ -496,7 +496,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "outbound endpoint"
     ],
     "short": "A way to pass DNS queries between a VPC and an office network.",
-    "more": "Inbound: the office asks AWS. Outbound, with a forwarding rule: the VPC asks the office.",
+    "more": "It belongs to Route 53 VPC Resolver, which was called Route 53 Resolver. Inbound: the office asks AWS. Outbound, with a forwarding rule: the VPC asks the office.",
     "ex": "Office servers resolve a private hosted zone through an inbound endpoint.",
     "vs": "A VPC endpoint carries traffic to a service. A Resolver endpoint carries DNS queries.",
     "test": "Name the direction as seen from the VPC.",

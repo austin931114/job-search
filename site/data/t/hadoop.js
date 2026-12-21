@@ -103,7 +103,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A read-only state in which the NameNode waits at startup until the DataNodes have reported their blocks.",
     "more": "It ends by itself after 99.9% of blocks have been reported, plus about 30 seconds.",
     "ex": "After a restart, writes fail with \"Name node is in safe mode\", because 3 of 10 DataNodes did not start.",
-    "vs": "A full disk or a permission problem gives a different error.",
+    "vs": "A permission problem gives a different error. A nearly full disk on the NameNode itself can also cause safe mode, and the message then says that resources are low.",
     "test": "Stuck in safe mode: count the live DataNodes with `hdfs dfsadmin -report`. Forcing it out does not bring blocks back.",
     "see": [
       "hdfs-namenode",
@@ -164,7 +164,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Usual causes: no free memory or vCPUs, a full queue, the limit for application masters, or unhealthy nodes.",
     "ex": "25 small jobs run and new ones wait, although 40% of the memory is free. The application masters have reached their limit.",
     "vs": "A rejected application fails when it is submitted. It does not wait.",
-    "test": "Do not read the application's code. It has not run yet. Look at the queue and the nodes.",
+    "test": "Look at the queue and the nodes first, not at the code. The application master has not registered with YARN yet. Look at the queue and the nodes.",
     "see": [
       "yarn",
       "yarn-applicationmaster"
@@ -193,7 +193,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "managed tables"
     ],
     "short": "Hive owns the files of a managed table and deletes them on a drop. For an external table, a drop removes only the definition.",
-    "more": "Managed is Hive's default. From Hive 4.0.0, an external table with `external.table.purge=true` also loses its files.",
+    "more": "A plain `CREATE TABLE` traditionally makes a managed table. Hive 4 can store it as an external table that is deleted on drop instead. From Hive 4.0.0, an external table with `external.table.purge=true` also loses its files.",
     "ex": "A team drops a table to create it again with a new column, and the data is gone. It was a managed table.",
     "vs": "Partitioned or bucketed describes how the files are laid out, not who owns them.",
     "test": "Data that other tools share should be in external tables.",

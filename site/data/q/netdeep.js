@@ -15,7 +15,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An IPsec VPN does not pass traffic. The firewall log shows that phase 1 (the IKE SA) is up, and then `NO_PROPOSAL_CHOSEN` for the Child SA in phase 2. What do you compare on the two sides?",
     "o": [
-      "The phase 2 settings, such as encryption, integrity and key exchange group",
+      "The phase 2 settings, such as encryption and integrity",
       "The pre-shared key",
       "The route tables behind each firewall",
       "The public IP addresses of the two firewalls"
@@ -23,7 +23,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Work through a VPN in layers. Phase 1 proves who the other side is and builds a protected control channel. Phase 2 agrees how to encrypt the data. Then check the tunnel interface, and then routes and filters. `NO_PROPOSAL_CHOSEN` means that the two sides have no set of security settings in common for that phase.",
+    "e": "Work through a VPN in layers. Phase 1 proves who the other side is and builds a protected control channel. Phase 2 agrees how to encrypt the data. Then check the tunnel interface, and then routes and filters. `NO_PROPOSAL_CHOSEN` means that the two sides have no set of security settings in common for that phase. With IKEv2, a wrong key exchange group in phase 2 (PFS) often shows only later, when the keys are renewed.",
     "w": [
       "",
       "A wrong key fails in phase 1. Phase 1 is up, so the key matches.",
@@ -91,7 +91,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "One network works, so the tunnel, the key and the encryption are good. What differs is the new range. It must be in the static routes or announced with BGP, in the VPC route table, and in the traffic selectors (the list of ranges that may use the tunnel). Then check that security groups and network ACLs allow it.",
+    "e": "One network works, so the tunnel, the key and the encryption are good. What differs is the new range. It must be in the static routes or announced with BGP, in the VPC route table, and in the traffic selectors (the list of ranges that may use the tunnel). AWS allows only one pair of selectors for each tunnel, so do not add the new range as a second pair. Use one range that covers both networks, such as `10.20.0.0/20`. Then check that security groups and network ACLs allow it.",
     "w": [
       "",
       "The first network works through the same tunnel, so the key is fine.",
@@ -132,7 +132,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Maintenance is part of the service. Two tunnels exist for this reason.",
       "The endpoint was being replaced. A longer timeout does not keep it up."
     ],
-    "s": "https://docs.aws.amazon.com/vpn/latest/s2svpn/endpoint-replacements.html",
+    "s": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html",
     "from": [
       "support-interview:nd-04"
     ]
@@ -472,7 +472,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The name is resolved once, at the start, and SSH to the same server works.",
       "Security groups filter by protocol, port and address, not by packet size."
     ],
-    "s": "https://www.rfc-editor.org/rfc/rfc2923.html#section-2.1",
+    "s": "https://www.rfc-editor.org/rfc/rfc2923.html#page-3",
     "from": [
       "support-interview:nd-14"
     ]
@@ -507,7 +507,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Larger packets make the problem worse.",
       "`ping` uses a different ICMP message. Allowing it does not report packets that are too big."
     ],
-    "s": "https://docs.aws.amazon.com/vpn/latest/s2svpn/cgw-best-practice.html",
+    "s": "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-limits.html#vpn-quotas-mtu",
     "from": [
       "support-interview:nd-15"
     ]
@@ -540,7 +540,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "The first line says `ACCEPT` for the request on port 443.",
       "A security group remembers the connection and allows its replies by itself.",
-      "A server's refusal is not logged as `REJECT`. Only security groups and network ACLs cause that."
+      "A refusal by the server is a normal reply packet, so it is not logged as `REJECT`. Here `REJECT` means that a security group or network ACL blocked the packet."
     ],
     "s": "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html",
     "from": [
@@ -610,7 +610,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The mask is not sent in packets. Other hosts cannot see it.",
       "This is already an IP address, so DNS is not used."
     ],
-    "s": "https://www.rfc-editor.org/rfc/rfc1122.html#section-3.3.1",
+    "s": "https://www.rfc-editor.org/rfc/rfc1122.html#page-47",
     "from": [
       "support-interview:nd-18"
     ]
@@ -644,7 +644,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The host cannot learn that MAC address, because ARP does not go beyond the local network.",
       "Both are wrong. This is the opposite of what happens."
     ],
-    "s": "https://www.rfc-editor.org/rfc/rfc1122.html#section-3.3.1",
+    "s": "https://www.rfc-editor.org/rfc/rfc1180.html#section-5.2",
     "from": [
       "support-interview:nd-19"
     ]
@@ -661,7 +661,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "more"
     },
-    "q": "`ss -tan` on an application server shows 9,000 connections in `CLOSE_WAIT`, and the number grows until the application reports \"Too many open files\". Where is the fault?",
+    "q": "`ss -tan` on an application server shows 9,000 connections in `CLOSE-WAIT` (`netstat` writes it `CLOSE_WAIT`), and the number grows until the application reports \"Too many open files\". Where is the fault?",
     "o": [
       "In the application, which does not close connections that the other side has closed",
       "In the kernel, which keeps closed connections for too long",
@@ -712,7 +712,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Replies are allowed by themselves, and the connection worked at the start.",
       "The default waits 2 hours before the first keepalive. That is far too late."
     ],
-    "s": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-troubleshooting.html",
+    "s": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-troubleshooting.html#nat-gateway-troubleshooting-timeout",
     "from": [
       "support-interview:nd-21"
     ]
@@ -746,7 +746,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A block would not raise this metric, which counts ports that the gateway could not assign.",
       "The metric belongs to the gateway, not to the instances."
     ],
-    "s": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html",
+    "s": "https://docs.aws.amazon.com/vpc/latest/userguide/metrics-dimensions-nat-gateway.html",
     "from": [
       "support-interview:nd-22"
     ]
@@ -875,7 +875,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Name the direction from the point of view of the VPC. Inbound: queries come into AWS from the office. Outbound: queries leave the VPC for the office's DNS servers, with a rule that says which domains to forward.",
+    "e": "Name the direction from the point of view of the VPC. Inbound: queries come into AWS from the office. Outbound: queries leave the VPC for the office's DNS servers, with a rule that says which domains to forward. AWS now calls this service Route 53 VPC Resolver.",
     "w": [
       "",
       "Outbound is for the other direction: the VPC asks the office.",
@@ -916,7 +916,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The root servers do not hold the addresses of `example.com`.",
       "A web server does not report addresses to DNS."
     ],
-    "s": "https://bind9.readthedocs.io/en/v9.20.0/manpages.html",
+    "s": "https://bind9.readthedocs.io/en/v9.20.0/manpages.html#cmdoption-dig-arg-trace",
     "from": [
       "support-interview:nd-27"
     ]
@@ -946,8 +946,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "When all registered targets are unhealthy, an Application Load Balancer sends requests to all of them. AWS calls this fail open. The risk is that the mistake stays hidden until one target really fails. Look at the healthy host count even when the site seems fine.",
     "w": [
       "",
-      "503 is for a target group with no registered targets. When all are unhealthy, the load balancer uses them all.",
-      "504 is about a target that is slow to answer a user's request.",
+      "503 means that no target can be used: none is registered, or all are stopped. When targets are only unhealthy, the load balancer uses them all.",
+      "504 means that a target did not accept the connection or did not answer in time. Here the application works.",
       "The DNS name stays."
     ],
     "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html",
@@ -1016,7 +1016,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "That gives \"certificate has expired\", with verify code 10.",
-      "The name matches here, and a name mismatch gives a different error.",
+      "The name matches here. `openssl s_client` also does not check the name unless you add `-verify_hostname`.",
       "Then the handshake would fail before any certificate is shown."
     ],
     "s": "https://docs.openssl.org/3.4/man3/X509_STORE_CTX_get_error/",
@@ -1038,7 +1038,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer will move a website to a new IP address on Saturday at 10:00. Its DNS record has a TTL of 24 hours. What should they do so that users move within minutes?",
     "o": [
-      "Lower the TTL to 60 seconds by Friday morning, and then change the address on Saturday",
+      "Lower the TTL to 60 seconds on Thursday, more than 24 hours ahead, and then change the address on Saturday",
       "Lower the TTL to 60 seconds and change the address together on Saturday",
       "Raise the TTL to 48 hours, so that resolvers check more carefully",
       "Delete the record on Friday, and create it again on Saturday"
@@ -1053,7 +1053,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A longer TTL makes resolvers keep the old address for longer.",
       "The site would be down, and resolvers would also cache that the name does not exist."
     ],
-    "s": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html",
+    "s": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/migrate-dns-domain-in-use.html#migrate-dns-wait-for-ttl",
     "from": [
       "support-interview:nd-31"
     ]
@@ -1121,7 +1121,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "HTTP/3 needs QUIC, and QUIC runs over UDP.",
       "HTTP/3 uses QUIC over UDP."
     ],
-    "s": "https://www.rfc-editor.org/rfc/rfc9114.html#section-3",
+    "s": "https://www.rfc-editor.org/rfc/rfc9114.html#section-3.1",
     "from": [
       "support-interview:nd-33"
     ]

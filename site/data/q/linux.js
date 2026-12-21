@@ -697,7 +697,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support": "more"
     },
     "q": "A customer says their server is almost out of memory and sends this output. What do you tell them?",
-    "x": "               total        used        free      shared  buff/cache   available\nMem:           15800        4100         310         120       11390       11100\nSwap:           2047           0        2047",
+    "x": "               total        used        free      shared  buff/cache   available\nMem:           15800        4700         310         120       11390       11100\nSwap:           2047           0        2047",
     "o": [
       "Memory is fine: about 11 GB is available, because cache can be given back",
       "Memory is almost gone: only 310 MB is free, so add more",
@@ -741,7 +741,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "`limits.conf` is applied by PAM when a user logs in. A systemd service does not go through a login. Set `LimitNOFILE=` with `systemctl edit <service>`, run `systemctl daemon-reload`, and restart. Check the result in `/proc/<pid>/limits`. Also ask why so many files are open: `ls /proc/<pid>/fd` or `lsof -p <pid>` may show a leak.",
+    "e": "`limits.conf` is applied by PAM when a user logs in. A systemd service does not go through a login. Set `LimitNOFILE=` with `systemctl edit <service>`, and restart the service. If you edit the file by hand, run `systemctl daemon-reload` first. Check the result in `/proc/<pid>/limits`. Also ask why so many files are open: `ls /proc/<pid>/fd` or `lsof -p <pid>` may show a leak.",
     "w": [
       "",
       "The limit counts open files and sockets in one process. It has nothing to do with disk space.",
@@ -843,7 +843,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Linux checks the normal permissions first and SELinux second, so opening up the mode cannot fix an SELinux denial. `getenforce` shows whether it is enforcing, `ls -Z` shows the label, and `restorecon -R <folder>` resets labels to the default. Fix the label. Do not turn SELinux off. For normal permissions, remember that every folder on the path needs execute permission too.",
+    "e": "Linux checks the normal permissions first and SELinux second, so opening up the mode cannot fix an SELinux denial. `getenforce` shows whether it is enforcing, `ls -Z` shows the label, and `restorecon -R <folder>` sets the default label for that path. If the policy does not know the folder, such as `/web`, first run `semanage fcontext -a -t httpd_sys_content_t \"/web(/.*)?\"`. Fix the label. Do not turn SELinux off. For normal permissions, remember that every folder on the path needs execute permission too.",
     "w": [
       "",
       "A disk fault gives input/output errors, not \"Permission denied\".",
@@ -981,7 +981,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "T instances earn CPU credits while they are quiet and spend them when they are busy. In standard mode, the default for T2, an instance with no credits slows down to its baseline. Turn on unlimited mode, which can cost extra, or choose a larger or non-burstable type. T3 starts in unlimited mode by default, so it does not slow down in this way.",
+    "e": "T instances earn CPU credits at a fixed rate. The balance grows while the CPU is below its baseline and shrinks while it is above. In standard mode, the default for T2, an instance with no credits slows down to its baseline. Turn on unlimited mode, which can cost extra, or choose a larger or non-burstable type. T3 starts in unlimited mode by default, so it normally does not slow down in this way.",
     "w": [
       "",
       "Memory has nothing to do with CPU credits.",
@@ -1007,7 +1007,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A colleague runs `nc -zvu 10.0.4.8 514`, sees \"succeeded\", and says that the UDP port is open. Why is this not proof?",
     "o": [
-      "A UDP check gets no handshake, so `nc` reports success either way",
+      "UDP has no handshake, so `nc` can report success even when nothing answers",
       "`nc` tests only port 80, whatever port you give it",
       "`nc` needs root rights to test UDP, or it reports success",
       "Port 514 is reserved, so `nc` always reports it as open"

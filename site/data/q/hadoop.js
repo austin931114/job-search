@@ -125,10 +125,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "At startup, the NameNode is read-only until DataNodes have reported 99.9% of the blocks (the default). Then it leaves safe mode by itself after about 30 seconds. If it stays there, blocks are missing, often because some DataNodes did not start. `hdfs dfsadmin -report` lists the live and dead ones. Forcing it out with `-safemode leave` does not bring missing blocks back.",
+    "e": "At startup, the NameNode is read-only until DataNodes have reported 99.9% of the blocks (the default). Then it leaves safe mode by itself after about 30 seconds. If it stays there, the usual cause is missing block reports, often because some DataNodes did not start. Low disk space on the NameNode is another cause, and the message then says that resources are low. `hdfs dfsadmin -report` lists the live and dead ones. Forcing it out with `-safemode leave` does not bring missing blocks back.",
     "w": [
       "",
-      "Safe mode is a normal startup state in which the NameNode waits for reports. It is not a sign of a bad disk.",
+      "After a restart, safe mode normally means that the NameNode is waiting for block reports. Bad sectors are not the usual cause.",
       "Safe mode does not come from locks that jobs hold.",
       "A permission problem gives \"Permission denied\", not safe mode."
     ],
@@ -230,7 +230,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Every application needs an application master first. By default, the Capacity Scheduler lets application masters use at most 10% of resources, so many small applications can reach that limit while memory is free. Raise `yarn.scheduler.capacity.maximum-am-resource-percent`, or run fewer applications at once. Other causes of a long `ACCEPTED` state: no free memory or vCPUs, a full queue, and unhealthy nodes.",
     "w": [
       "",
-      "Their code has not run yet. In `ACCEPTED`, the application is waiting for resources.",
+      "A code error normally makes an application fail. It does not leave many applications waiting in `ACCEPTED` while others run.",
       "YARN and HDFS are separate. The running applications would also show HDFS errors.",
       "A rejected application fails when it is submitted. It does not stay in `ACCEPTED`."
     ],
@@ -287,7 +287,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Several EMR core nodes turn `UNHEALTHY` in YARN while a large job runs. Executors on them are lost with exit status -100. What do you check on the nodes?",
     "o": [
-      "Disk use, because a node with a disk over 90% full gets no new containers",
+      "Disk use, because a node whose disks are over 90% full gets no new containers",
       "CPU use, because YARN marks a node unhealthy at 100% CPU",
       "The size of the S3 output, because it counts against the node's quota",
       "The Java version, because a mismatch shows only under load"
@@ -295,14 +295,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "YARN checks the disks of each node. When use goes above 90%, the node is marked unhealthy and its containers are released. Shuffle files, HDFS data and logs are the usual causes. Free up space, add EBS storage or nodes, and reduce the shuffle. If all core nodes become unhealthy, EMR can end the cluster.",
+    "e": "YARN checks the disks of each node. A disk that is more than 90% full is marked as bad. When too few good disks are left (by default, fewer than 25% of them), the node is marked unhealthy and its containers are released. Shuffle files, HDFS data and logs are the usual causes. Free up space, add EBS storage or nodes, and reduce the shuffle. If all core nodes become unhealthy, EMR can end the cluster.",
     "w": [
       "",
-      "High CPU is normal for a busy node and does not make it unhealthy.",
+      "YARN has no CPU limit for node health. Very high CPU for a long time can make a node stop responding, but YARN then lists it as `LOST`, not `UNHEALTHY`.",
       "Data in S3 does not use the node's disks.",
       "A mismatch would fail at the start, not in the middle of a job on several nodes."
     ],
-    "s": "https://repost.aws/knowledge-center/emr-exit-status-100-lost-node",
+    "s": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-cluster-NO_SLAVE_LEFT-FAILED_BY_MASTER.html",
     "from": [
       "support-interview:had-09"
     ]
@@ -363,7 +363,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Hive owns a managed table (the default), so dropping it deletes both the definition and the data. For an external table, Hive normally deletes only the definition. One exception: from Hive 4.0.0, an external table with `external.table.purge=true` also loses its data.",
+    "e": "Hive owns a managed table, which is what a plain `CREATE TABLE` traditionally makes, so dropping it deletes both the definition and the data. For an external table, Hive normally deletes only the definition. One exception: from Hive 4.0.0, an external table with `external.table.purge=true` also loses its data.",
     "w": [
       "",
       "Buckets only decide how rows are divided into files.",
@@ -397,7 +397,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The metastore keeps its own list of partitions, so changing folders by hand puts the two out of step. In Hive, use `MSCK REPAIR TABLE t DROP PARTITIONS` or `SYNC PARTITIONS`, or drop each one with `ALTER TABLE ... DROP PARTITION`. In Athena, `MSCK REPAIR TABLE` only adds, so use `ALTER TABLE ... DROP PARTITION`.",
+    "e": "The metastore keeps its own list of partitions, so changing folders by hand puts the two out of step. In Hive 3 and later, use `MSCK REPAIR TABLE t DROP PARTITIONS` or `SYNC PARTITIONS`. In any version, you can drop each one with `ALTER TABLE ... DROP PARTITION`. In Athena, `MSCK REPAIR TABLE` only adds, so use `ALTER TABLE ... DROP PARTITION`.",
     "w": [
       "",
       "It works on partitioned tables. Buckets have nothing to do with it.",
@@ -591,7 +591,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "less"
     },
-    "q": "On EMR 7.x, Spark jobs run in cluster mode, and task nodes are Spot Instances. Sometimes a whole application fails when a single task node is reclaimed. Most of the time, only a few tasks are repeated. What explains the difference?",
+    "q": "On EMR 7.x, Spark jobs run in cluster mode, and task nodes are Spot Instances. Sometimes a whole application fails, or starts again from the beginning, when a single task node is reclaimed. Most of the time, only a few tasks are repeated. What explains the difference?",
     "o": [
       "Sometimes the lost node was running the application master, and the driver inside it",
       "Sometimes the lost node held the only HDFS copy of the input",
