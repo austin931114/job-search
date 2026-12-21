@@ -4757,6 +4757,128 @@ tracked_companies:
   - name: Redis
     careers_url: https://jobs.ashbyhq.com/redis
     enabled: true
+  # Group D: added 2026-12-21 at the owner's request, from
+  # research_notes/job-search-2026-12-18/NEW-SOURCES.md (sections 4 and 11).
+  # Every board below answered on 2026-12-21; job counts in the notes are from that day.
+  - name: Alarm.com
+    careers_url: https://job-boards.greenhouse.io/alarmcom
+    api: https://boards-api.greenhouse.io/v1/boards/alarmcom/jobs
+    enabled: true
+    notes: "Tysons HQ. 96 jobs, about half in Tysons."
+  - name: Tanium
+    careers_url: https://job-boards.greenhouse.io/tanium
+    api: https://boards-api.greenhouse.io/v1/boards/tanium/jobs
+    enabled: true
+    notes: "Reston office; a few hybrid business roles. 66 jobs."
+  - name: Appian
+    careers_url: https://job-boards.greenhouse.io/appian
+    api: https://boards-api.greenhouse.io/v1/boards/appian/jobs
+    enabled: true
+    notes: "McLean HQ. 161 jobs. Some need a clearance, so read each posting."
+  - name: Verisign
+    careers_url: https://job-boards.greenhouse.io/verisign
+    api: https://boards-api.greenhouse.io/v1/boards/verisign/jobs
+    enabled: true
+    notes: "Reston HQ. 19 jobs."
+  - name: Fannie Mae
+    careers_url: https://fanniemae.wd1.myworkdayjobs.com/FannieMaeCareers
+    provider: workday
+    enabled: true
+    notes: "Reston. 55 jobs. Rate-limited: about 5 quick requests, then a 90-second wait."
+  - name: Clark Construction
+    careers_url: https://clark.wd503.myworkdayjobs.com/ClarkExternal
+    provider: workday
+    enabled: true
+    notes: "McLean HQ; general contractor with data center builds. 447 jobs nationwide; the location filter keeps Northern Virginia."
+  - name: Southland Industries
+    careers_url: https://southland.wd504.myworkdayjobs.com/External
+    provider: workday
+    enabled: true
+    notes: "Dulles office; mechanical and electrical contractor on data center projects. 469 jobs nationwide."
+  - name: HITT Contracting
+    careers_url: https://hitt.wd503.myworkdayjobs.com/HITT
+    provider: workday
+    enabled: true
+    notes: "Falls Church HQ; builder with data center work. 295 jobs."
+  - name: Johnson Controls
+    careers_url: https://jci.wd5.myworkdayjobs.com/JCI
+    provider: workday
+    max_pages: 160
+    enabled: true
+    notes: "Global board of about 2,900 jobs, so max_pages is raised to cover it; a few are in Ashburn. Skip its Federal Systems jobs."
+  - name: Metropolitan Washington Airports Authority
+    careers_url: https://mwaa.wd1.myworkdayjobs.com/MWAA
+    provider: workday
+    enabled: true
+    notes: "Dulles and Reagan airports. 26 jobs. Background check; no citizenship wording seen."
+  - name: Rosendin
+    careers_url: https://rosendin.wd1.myworkdayjobs.com/Careers
+    provider: workday
+    enabled: true
+    notes: "Sterling office; electrical contractor for data centers. 361 jobs nationwide. Rate-limits quick requests."
+  - name: Hilton
+    careers_url: https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs
+    provider: oraclecloud
+    enabled: true
+    notes: "McLean HQ. About 4,300 jobs, mostly at hotels; the location filter keeps Northern Virginia and remote US. Corporate roles are in McLean."
+  - name: Microsoft (Virginia)
+    careers_url: https://apply.careers.microsoft.com/careers?domain=microsoft.com
+    provider: eightfold
+    eightfold_host: apply.careers.microsoft.com
+    domain: microsoft.com
+    eightfold:
+      queries: ["engineer", "analyst", "program manager", "datacenter", "data center", "support", "operations"]
+      location: "Virginia, United States"
+    max_pages: 15
+    enabled: true
+    notes: "About 119 Virginia jobs. The title filter already drops CTJ and Poly (cleared federal) titles. Microsoft rate-limits hard: after a 429 the remaining queries are skipped for that scan."
+  - name: Nestle USA
+    careers_url: https://jobdetails.nestle.com
+    api: https://jobdetails.nestle.com
+    provider: successfactors
+    max_pages: 220
+    max_jobs: 2200
+    enabled: true
+    notes: "Arlington HQ. About 2,000 US jobs at 10 a page, so the caps are raised to cover them. 'Arlington' also matches Arlington, Texas: check the state."
+  - name: George Mason University
+    careers_url: https://listings.jobs.gmu.edu/
+    provider: sitemap
+    sitemap:
+      url: https://listings.jobs.gmu.edu/sitemap.xml
+      job_path: '^/jobs/(?<slug>[^/]+)/?$'
+      fetchDetails: true
+      detailLimit: 60
+    enabled: true
+    notes: "Fairfax, Arlington and Manassas campuses. Its PageUp listing now redirects to this site, so this reads the sitemap (125 jobs). Titles come from the link until the job page is read. Some research jobs require citizenship; read each posting."
+  - name: PenFed Credit Union
+    careers_url: https://careers.penfed.org/jobs
+    provider: sitemap
+    sitemap:
+      url: https://careers.penfed.org/sitemap.xml
+      job_path: '^/jobs/(?<slug>[^/]+?)-(?<req_id>\d{4}-\d+)-jobs/?$'
+      fetchDetails: true
+      detailLimit: 50
+    enabled: true
+    notes: "McLean (Tysons) HQ; some jobs are in San Antonio. Reads the careers site's sitemap (47 jobs) because its iCIMS host did not answer on 2026-12-18 or 2026-12-21."
+  - name: City of Alexandria
+    careers_url: https://www.governmentjobs.com/careers/alexandria
+    enabled: true
+    notes: "About 49 jobs, 1 to 3 fits at a time."
+  - name: Commonwealth of Virginia (state agencies)
+    careers_url: https://careers.pageuppeople.com/1125/cw/en-us/listing/
+    enabled: false
+    notes: "About 846 jobs statewide, 32 in Northern Virginia. Off because PageUp listings carry no location, so the location filter cannot drop the Richmond jobs. Turn it on only to read through them."
+  - name: TEKsystems (Virginia)
+    careers_url: https://careers.teksystems.com
+    provider: phenom
+    phenom:
+      lang: en_us
+      country: us
+      urlPrefix: us/en
+      selectedFields: { state: ["Virginia"] }
+    enabled: true
+    notes: "Staffing firm: nearly all contract roles, mostly in Herndon. 56 Virginia jobs. Confirm the client and terms on each posting."
+
 
 job_boards:
 
@@ -5074,3 +5196,38 @@ job_boards:
     careers_url: https://www.magneto365.com/co/trabajos/buscar/tecnologia
     enabled: false
     notes: "Colombia. 'tecnologia' search; swap the last path segment for another search."
+
+  # ── Remote-US boards, added 2026-12-21 at the owner's request ──
+  # From research_notes/job-search-2026-12-18/NEW-SOURCES.md (section 4.1 and 11).
+  # These read each board's newest jobs; location_filter keeps the ones open to
+  # the United States and title_filter does the rest.
+
+  - name: Himalayas
+    provider: himalayas
+    max_pages: 50
+    enabled: true
+    notes: "Largest remote board. Reads the newest 1,000 jobs worldwide (50 pages of 20, the reader's cap). Its terms ask for a credit and its own Apply links."
+
+  - name: We Work Remotely
+    provider: weworkremotely
+    enabled: true
+    notes: "Reads the main feed: the newest 100 jobs."
+
+  - name: Jobicy (US)
+    provider: jobicy
+    geo: usa
+    enabled: true
+    notes: "Remote jobs open to the US from the last 7 days. Low yield, cheap to read."
+
+  - name: Remotive
+    provider: remotive
+    enabled: true
+    notes: "Small free feed (13 jobs on 2026-12-21) that runs 24 hours late."
+
+  - name: Built In (remote)
+    provider: builtin
+    builtin:
+      categories: [data-analytics, operations, project-mgmt, customer-success]
+      scope: remote
+    enabled: true
+    notes: "National board. robots.txt blocks keyword search, city pages and the mid-level filter, so this reads remote category lists only (3 pages of 25 per category)."

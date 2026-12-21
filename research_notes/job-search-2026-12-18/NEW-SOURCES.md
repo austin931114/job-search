@@ -65,7 +65,23 @@ NOVA's Salesforce/Applications Support Engineer (103699) and ERP Business Proces
 
 ## 4. New sources for the daily scanner
 
-career-ops can already read most of these: the "Reader" column names its source type. Adding them is a change to `career-data/portals.yml`, so it waits for your yes.
+career-ops can already read most of these: the "Reader" column names its source type.
+
+**Update 2026-12-21: added to the scanner.** At the owner's request these went into `career-data/portals.yml`, after each board was checked again:
+- **Remote job boards** (`job_boards`): Himalayas, We Work Remotely, Jobicy, Remotive and Built In (remote category lists).
+- **Employers** (`tracked_companies`, "Group D"): Alarm.com, Tanium, Appian, Verisign, Fannie Mae, Clark, Southland, HITT, Johnson Controls, MWAA, Rosendin, Hilton, Microsoft (Virginia), Nestle USA, George Mason, PenFed, City of Alexandria and TEKsystems (Virginia).
+
+Changes from the tables below:
+- **George Mason:** its PageUp listing now redirects to listings.jobs.gmu.edu, so it is read from that site's sitemap.
+- **PenFed:** its iCIMS host did not resolve, so it is read from the careers.penfed.org sitemap.
+- **Commonwealth of Virginia:** added but switched off. PageUp listings carry no location, so the Richmond jobs would all get through.
+- **Not added:**
+  - Volkswagen Group of America: its board name was not found.
+  - Robert Half and Apex: no reader.
+  - Jobright and Remote Rocketship: no free feed.
+- **Checked by hand instead:** NOVEC, M.C. Dean, Arlington County, Northern Virginia Community College and Dice. They are listed in `career-data/modes/_custom.md`.
+
+None of this has had a test scan, because career-ops is not installed on this computer.
 
 ### 4.1 Remote-US boards
 
