@@ -7,7 +7,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "t": "streaming",
     "topics": [
       "streaming",
-      "bigdata"
+      "bigdata",
+      "spark"
     ],
     "roles": [
       "data-ai",
@@ -35,16 +36,21 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "data-ai-prep:strm-01",
       "aws-support-prep:bd-08"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "strm-02",
     "t": "streaming",
     "topics": [
-      "streaming"
+      "streaming",
+      "spark"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "q": "A Spark 4.x job runs a sort-merge join with default settings. After the shuffle, the median partition is 100 MB. Partition A is 2 GB and partition B is 450 MB. Which partitions does adaptive query execution (AQE) treat as skewed and split?",
     "o": [
@@ -66,16 +72,21 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#optimizing-skew-join",
     "from": [
       "data-ai-prep:strm-02"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "strm-03",
     "t": "streaming",
     "topics": [
-      "streaming"
+      "streaming",
+      "spark"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "q": "A 2 TB fact table joins a campaign table that statistics put at 40 MB. The physical plan shows a sort-merge join that shuffles both sides. What is the best first change?",
     "o": [
@@ -97,16 +108,21 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://spark.apache.org/docs/latest/sql-performance-tuning.html#join-strategy-hints",
     "from": [
       "data-ai-prep:strm-03"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "strm-04",
     "t": "streaming",
     "topics": [
-      "streaming"
+      "streaming",
+      "spark"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "q": "This PySpark job reads the source data twice. Why, and what is the fix?",
     "x": "events = spark.read.parquet(\"s3://bucket/events/\")\nclean = events.filter(col('country') == 'US').withColumn(...)\nclean.write.parquet(\"s3://bucket/out/us/\")\nprint(clean.count())",
@@ -129,16 +145,21 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://spark.apache.org/docs/latest/rdd-programming-guide.html#rdd-persistence",
     "from": [
       "data-ai-prep:strm-04"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "strm-06",
     "t": "streaming",
     "topics": [
-      "streaming"
+      "streaming",
+      "spark"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "q": "A plain Python UDF converts amounts to US dollars on 2 billion rows and dominates the run time. The logic is simple arithmetic on two columns. Which change targets the cost of the UDF?",
     "x": "@udf(\"double\")\ndef to_usd(amount, rate):\n    return amount * rate\n\ndf.select(to_usd(\"amount\", \"rate\"))",
@@ -161,16 +182,21 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://spark.apache.org/docs/latest/api/python/user_guide/udfandudtf.html",
     "from": [
       "data-ai-prep:strm-06"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "strm-07",
     "t": "streaming",
     "topics": [
-      "streaming"
+      "streaming",
+      "spark"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "q": "A `groupByKey` stage fails with `OutOfMemoryError` on executors. The input is not cached and each partition is large. What is the simplest fix the Spark tuning guide gives?",
     "o": [
@@ -192,16 +218,21 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://spark.apache.org/docs/latest/tuning.html#memory-usage-of-reduce-tasks",
     "from": [
       "data-ai-prep:strm-07"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "strm-08",
     "t": "streaming",
     "topics": [
-      "streaming"
+      "streaming",
+      "spark"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "q": "A Structured Streaming query counts clicks per 5-minute window in append mode. The largest event time seen so far is 12:40. A record with event time 12:20 now arrives. Which statement is correct?",
     "x": "clicks.withWatermark(\"event_time\", \"10 minutes\") \\\n    .groupBy(window(\"event_time\", \"5 minutes\"), \"campaign_id\") \\\n    .count() \\\n    .writeStream.outputMode(\"append\")",
@@ -224,7 +255,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html#handling-late-data-and-watermarking",
     "from": [
       "data-ai-prep:strm-08"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "strm-09",
@@ -293,10 +327,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "strm-11",
     "t": "streaming",
     "topics": [
-      "streaming"
+      "streaming",
+      "hadoop"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "q": "A producer sends order events to a 12-partition Kafka topic with no record key. Consumers sometimes see \"shipped\" before \"created\" for the same order. What fixes it?",
     "o": [
@@ -318,16 +354,21 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://kafka.apache.org/44/getting-started/introduction/#main-concepts-and-terminology",
     "from": [
       "data-ai-prep:strm-11"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "strm-12",
     "t": "streaming",
     "topics": [
-      "streaming"
+      "streaming",
+      "hadoop"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "q": "A consumer group of 8 consumers reads a topic with 8 partitions. After a deploy made enrichment slower, the input rate is flat but `records-lag-max` keeps rising. The team scales to 12 consumers and the lag does not change. Why?",
     "o": [
@@ -349,7 +390,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://kafka.apache.org/44/design/design/#the-consumer",
     "from": [
       "data-ai-prep:strm-12"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "strm-13",

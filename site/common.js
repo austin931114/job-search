@@ -173,6 +173,9 @@
   // Labels of the tiers for the current role.
   function tiers() { return (R && R.tiers) || { more: 'More important', less: 'Less important', skip: 'Can skip' }; }
   function tierTag(t) { var T = tiers(); return T[t] ? '<span class="tier tier-' + t + '">' + T[t] + '</span>' : ''; }
+  // How important one item is for the current role (its imp field): 'more', 'less', 'skip', or '' when untagged.
+  function impOf(it) { return (it && it.imp && it.imp[role]) || ''; }
+  function impRank(it) { return ['more', '', 'less', 'skip'].indexOf(impOf(it)); }
   // "test" for an online assessment, "interview" otherwise.
   function testWord() { return (R && R.testWord) || 'interview'; }
 
@@ -494,7 +497,7 @@
     today: today, mins: mins, fmtDur: fmtDur, table: table, exhibit: exhibit, params: params,
     get role() { return role; }, get R() { return R; }, get ROLES() { return ROLES; }, roleById: function (id) { return ROLE_BY[id] || null; },
     get TOPICS() { return TOPICS; }, roleTopics: roleTopics, topicInfo: topicInfo, topicRank: topicRank, itemRank: itemRank,
-    inRole: inRole, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, tiers: tiers, tierTag: tierTag, testWord: testWord,
+    inRole: inRole, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, tiers: tiers, tierTag: tierTag, impOf: impOf, impRank: impRank, testWord: testWord,
     href: href, roleLinks: roleLinks, nav: nav, scopeBar: scopeBar,
     sourceLabel: sourceLabel, videoCard: videoCard, docItem: docItem, media: media, videoFor: videoFor, mount: mount, guideFor: guideFor,
     ready: ready, migrate: migrate, record: record, flush: flush, answers: answers

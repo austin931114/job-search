@@ -683,5 +683,382 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "aws-support-prep:lin-32"
     ]
+  },
+  {
+    "id": "lin-34",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A customer says their server is almost out of memory and sends this output. What do you tell them?",
+    "x": "               total        used        free      shared  buff/cache   available\nMem:           15800        4100         310         120       11390       11100\nSwap:           2047           0        2047",
+    "o": [
+      "Memory is fine: about 11 GB is available, because cache can be given back",
+      "Memory is almost gone: only 310 MB is free, so add more",
+      "Memory is leaking: 11 GB of cache belongs to a broken program",
+      "Memory is fine: the 2 GB of swap can hold the rest"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Linux uses spare memory to cache files, so \"free\" is low on a healthy server. \"Available\" estimates how much new programs can get without swapping, and it counts cache that can be given back. Real signs of memory pressure are a low available value, steady swapping (`si` and `so` in `vmstat`) and messages from the OOM killer.",
+    "w": [
+      "",
+      "\"Free\" counts only memory that is not used for anything. Look at \"available\".",
+      "The cache holds file data that Linux keeps to speed up reads. It is not a leak.",
+      "Swap is not the reason. It is not used at all here."
+    ],
+    "s": "https://man7.org/linux/man-pages/man1/free.1.html",
+    "from": [
+      "support-interview:lin-34"
+    ]
+  },
+  {
+    "id": "lin-35",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A web service started by systemd fails with \"Too many open files\". An admin raises the limit in `/etc/security/limits.conf` and restarts the service. Nothing changes. Why?",
+    "o": [
+      "That file applies to login sessions. Set `LimitNOFILE=` in the service's unit file.",
+      "The new limit needs a larger disk, because each open file uses space",
+      "The limit is fixed when Linux is installed. Rebuild the server.",
+      "The service must run as root to open more files"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`limits.conf` is applied by PAM when a user logs in. A systemd service does not go through a login. Set `LimitNOFILE=` with `systemctl edit <service>`, run `systemctl daemon-reload`, and restart. Check the result in `/proc/<pid>/limits`. Also ask why so many files are open: `ls /proc/<pid>/fd` or `lsof -p <pid>` may show a leak.",
+    "w": [
+      "",
+      "The limit counts open files and sockets in one process. It has nothing to do with disk space.",
+      "Limits can be changed at any time for new processes.",
+      "The limit for the process decides. A normal user can have a high limit."
+    ],
+    "s": "https://man7.org/linux/man-pages/man5/limits.conf.5.html",
+    "from": [
+      "support-interview:lin-35"
+    ]
+  },
+  {
+    "id": "lin-36",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "`ps` shows 300 processes in state `Z` with the same parent. `kill -9` on them does nothing. What is the right step?",
+    "o": [
+      "Fix or restart the parent, which has not collected their exit status",
+      "Reboot into rescue mode, because zombies damage the file system",
+      "Add memory, because each zombie keeps all of its memory",
+      "Run `kill -15` on them, because zombies ignore only signal 9"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A zombie is a process that has ended, but its parent has not yet read its exit status. If the parent ends, the zombies pass to init (PID 1), which clears them. A few are harmless. A growing number shows a bug in the parent and can use up process ids.",
+    "w": [
+      "",
+      "A zombie has already ended and touches no files.",
+      "A zombie keeps only an entry in the process table.",
+      "They have already ended, so no signal has an effect."
+    ],
+    "s": "https://man7.org/linux/man-pages/man2/wait.2.html",
+    "from": [
+      "support-interview:lin-36"
+    ]
+  },
+  {
+    "id": "lin-37",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "The unit file of `app.service` contains `Requires=postgresql.service`. After a reboot, the app sometimes starts before the database and fails. What is missing?",
+    "o": [
+      "`After=postgresql.service`, because `Requires=` does not set the order",
+      "`Restart=no`, so that the app waits for the database",
+      "`Wants=postgresql.service`, because it is stricter than `Requires=`",
+      "`systemctl reload` in the boot script"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In systemd, whether a unit is needed and when it starts are two separate settings. Without `After=`, both start at the same time. After you change a unit file, run `systemctl daemon-reload`. The app should also retry its first database connection, because \"started\" does not always mean \"ready\".",
+    "w": [
+      "",
+      "`Restart=` decides what happens after a failure. `no` is the default.",
+      "`Wants=` is the weaker of the two, and it does not set the order either.",
+      "This makes a running service read its configuration again."
+    ],
+    "s": "https://man7.org/linux/man-pages/man5/systemd.unit.5.html",
+    "from": [
+      "support-interview:lin-37"
+    ]
+  },
+  {
+    "id": "lin-38",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "On a RHEL server, nginx gets \"Permission denied\" on a new folder. The owner and mode are right, and even `chmod 777` does not help. What do you check next?",
+    "o": [
+      "SELinux: look for `avc: denied` in the audit log and check the folder's label",
+      "The disk: look for bad sectors with `fsck`",
+      "The firewall: look for a blocked port with `iptables -L`",
+      "The memory: look for the OOM killer in `dmesg`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Linux checks the normal permissions first and SELinux second, so opening up the mode cannot fix an SELinux denial. `getenforce` shows whether it is enforcing, `ls -Z` shows the label, and `restorecon -R <folder>` resets labels to the default. Fix the label. Do not turn SELinux off. For normal permissions, remember that every folder on the path needs execute permission too.",
+    "w": [
+      "",
+      "A disk fault gives input/output errors, not \"Permission denied\".",
+      "Reading a local folder does not use the network.",
+      "The OOM killer ends processes. It does not deny access to files."
+    ],
+    "s": "https://github.com/SELinuxProject/selinux-notebook/blob/main/src/auditing.md",
+    "from": [
+      "support-interview:lin-38"
+    ]
+  },
+  {
+    "id": "lin-39",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "One of ten identical servers reports \"certificate is not yet valid\" for every HTTPS site. The other nine work. What do you check first?",
+    "o": [
+      "The system clock on that server, for example with `timedatectl`",
+      "The certificates of the sites, for example with an online checker",
+      "The DNS server, for example with `dig`",
+      "The security group, for example for outbound port 443"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A client compares a certificate's dates with its own clock. If the clock is far behind, every certificate looks as if it is not valid yet. If it is far ahead, they look expired. A wrong clock can also make AWS reject signed API requests. `chronyc tracking` shows how far the clock is off. The approach that finds this fast: compare the broken server with a working one.",
+    "w": [
+      "",
+      "The other nine servers accept the same certificates.",
+      "The server reaches the sites and reads their certificates, so DNS works.",
+      "The connection is made. It fails when the certificate's dates are checked."
+    ],
+    "s": "https://docs.openssl.org/3.4/man3/X509_STORE_CTX_get_error/",
+    "from": [
+      "support-interview:lin-39"
+    ]
+  },
+  {
+    "id": "lin-40",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A customer grew an EBS volume from 50 to 100 GiB, but `df -h /` still shows 50 GiB. `lsblk` shows this. What is the next step?",
+    "x": "NAME          SIZE TYPE MOUNTPOINTS\nnvme0n1       100G disk\n`-nvme0n1p1    50G part /",
+    "o": [
+      "Extend the partition with `growpart`, and then the file system",
+      "Extend the file system now, because the partition is already 100 GiB",
+      "Grow the EBS volume again, because the first change failed",
+      "Restart the instance, because volumes are resized only at boot"
+    ],
+    "a": [
+      0
+    ],
+    "e": "There are three layers: disk, partition and file system. Each can only use the space that the layer below it has. Compare the sizes in `lsblk` to see where it stopped. Here: take a snapshot, run `growpart /dev/nvme0n1 1`, then `resize2fs` for ext4 or `xfs_growfs` for XFS. `df -hT` shows the file system type.",
+    "w": [
+      "",
+      "The partition, `nvme0n1p1`, is still 50 GiB, and the file system cannot be larger than it.",
+      "The disk shows 100 GiB, so the change worked.",
+      "The disk already shows its new size. No restart is needed."
+    ],
+    "s": "https://docs.aws.amazon.com/ebs/latest/userguide/recognize-expanded-volume-linux.html",
+    "from": [
+      "support-interview:lin-40"
+    ]
+  },
+  {
+    "id": "lin-41",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An API call is slow. You measure it with `curl -w` and get these times, counted from the start of the request. Where is the time spent?",
+    "x": "time_namelookup:    0.012\ntime_connect:       0.034\ntime_appconnect:    0.095\ntime_starttransfer: 4.190\ntime_total:         4.198",
+    "o": [
+      "In the server, which takes about 4 seconds to begin its answer",
+      "In DNS, which takes about 4 seconds to resolve the name",
+      "In the TLS handshake, which takes about 4 seconds",
+      "In the download, which takes about 4 seconds"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The times add up from the start, so look at the differences. DNS took 12 ms, TCP about 22 ms and TLS about 61 ms. From there to the first byte took about 4.1 seconds, and that is the server working. Look at the application and its database, not at the network. The option is `-w` with names such as `%{time_starttransfer}`.",
+    "w": [
+      "",
+      "The name was resolved after 0.012 seconds.",
+      "TLS was finished after 0.095 seconds.",
+      "The download took only the last 0.008 seconds."
+    ],
+    "s": "https://man7.org/linux/man-pages/man1/curl.1.html",
+    "from": [
+      "support-interview:lin-41"
+    ]
+  },
+  {
+    "id": "lin-42",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A `t2.small` server is fast every morning and slow from the afternoon on. In CloudWatch, `CPUCreditBalance` falls to zero around noon. What is happening?",
+    "o": [
+      "It has used up its CPU credits and is held to its baseline speed",
+      "It has run out of memory, so it uses swap in the afternoon",
+      "Its EBS volume has run out of space by noon",
+      "Another customer on the same host takes its CPU in the afternoon"
+    ],
+    "a": [
+      0
+    ],
+    "e": "T instances earn CPU credits while they are quiet and spend them when they are busy. In standard mode, the default for T2, an instance with no credits slows down to its baseline. Turn on unlimited mode, which can cost extra, or choose a larger or non-burstable type. T3 starts in unlimited mode by default, so it does not slow down in this way.",
+    "w": [
+      "",
+      "Memory has nothing to do with CPU credits.",
+      "A full disk gives write errors, and the credit metric is about CPU.",
+      "The falling credit balance already explains the slowdown."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html",
+    "from": [
+      "support-interview:lin-42"
+    ]
+  },
+  {
+    "id": "lin-43",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A colleague runs `nc -zvu 10.0.4.8 514`, sees \"succeeded\", and says that the UDP port is open. Why is this not proof?",
+    "o": [
+      "A UDP check gets no handshake, so `nc` reports success either way",
+      "`nc` tests only port 80, whatever port you give it",
+      "`nc` needs root rights to test UDP, or it reports success",
+      "Port 514 is reserved, so `nc` always reports it as open"
+    ],
+    "a": [
+      0
+    ],
+    "e": "TCP answers a connection attempt, so `nc -zv` is a good test for TCP. UDP has no handshake, and no answer can mean either \"open\" or \"dropped\". To test UDP, send a real request and look for the reply, or run `tcpdump` on the server to see whether the packets arrive.",
+    "w": [
+      "",
+      "It uses the port you give it.",
+      "The result does not depend on root rights here.",
+      "The port number makes no difference."
+    ],
+    "s": "https://man.openbsd.org/nc.1",
+    "from": [
+      "support-interview:lin-43"
+    ]
+  },
+  {
+    "id": "lin-44",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A process in a container is killed. `dmesg` on the host shows \"Memory cgroup out of memory: Killed process 4711\". The host has 20 GB of memory available. Why was it killed?",
+    "o": [
+      "The container reached its own memory limit, not the limit of the host",
+      "The host was out of memory for a moment, and it recovered before you looked",
+      "The process used too much CPU, and the kernel stopped it",
+      "The disk was full, and the kernel reports this as a memory problem"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Containers get their limits from cgroups. When a group reaches its limit and cannot free any memory, the kernel kills a process inside it, even if the host has plenty left. The two messages differ: \"Out of memory\" alone is about the whole machine. Raise the container's limit, or find out why the process needs so much.",
+    "w": [
+      "",
+      "The message says that a memory cgroup, meaning one group of processes, was out of memory.",
+      "The CPU is slowed down when it reaches a limit. Processes are not killed for that.",
+      "A full disk gives \"No space left on device\"."
+    ],
+    "s": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+    "from": [
+      "support-interview:lin-44"
+    ]
   }
 ]);

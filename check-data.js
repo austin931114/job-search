@@ -2,7 +2,7 @@
 // It loads every file listed in site/data/files.js the way a page does, then checks:
 // duplicate ids, missing fields, answer keys, a reason for every wrong option, a source on every item
 // (or basis 'original' on a scenario written without one), links between items (term see lists, guide links,
-// diagrams, media, role plan links), role tags that point to no profile, topics that do not exist, data files
+// diagrams, media, role plan links), role tags that point to no profile, importance tags (imp), topics that do not exist, data files
 // on disk that no list names, that every item of the 7 old tracks is in the shared base (from fields), and the
 // writing rules (no em dash, no en dash, no emoji) in every site file. Exits 1 on any problem.
 'use strict';
@@ -46,6 +46,11 @@ function tags(x, where) {
   if (!Array.isArray(x.roles) || !x.roles.length) bad(where, 'no roles');
   else x.roles.forEach((r) => { if (!roleIds.has(r)) bad(where, 'role ' + r + ' has no profile in site/roles'); });
   if (x.topics) x.topics.forEach((t) => { if (!topicIds.has(t)) bad(where, 'topic ' + t + ' is not in data/topics.js'); });
+  // imp: how important the item is, per role, such as { support: 'more' }.
+  if (x.imp != null) Object.keys(x.imp).forEach((r) => {
+    if ((x.roles || []).indexOf(r) < 0) bad(where, 'imp names role ' + r + ', which is not in roles');
+    if (['more', 'less', 'skip'].indexOf(x.imp[r]) < 0) bad(where, 'imp for ' + r + ' must be more, less or skip');
+  });
 }
 
 // ---------------------------------------------------------------- roles and topics
@@ -76,6 +81,7 @@ function checkLink(href, where) {
   if (page === 'terms.html' && hash.indexOf('g-') === 0 && !gIds.has(hash.slice(2))) bad(where, 'link to missing term ' + href);
   ['topics', 'topic'].forEach((k) => (q.get(k) || '').split(',').filter((t) => t && t !== 'all').forEach((t) => { if (!topicIds.has(t)) bad(where, 'link to missing topic ' + t); }));
   (q.get('types') || '').split(',').filter(Boolean).forEach((t) => { if (!S.some((s) => s.type === t)) bad(where, 'link to missing scenario type ' + t); });
+  if (q.get('imp') && q.get('imp') !== 'more') bad(where, 'imp in a link can only be more: ' + href);
   if (q.get('role') && q.get('role') !== 'all' && !roleIds.has(q.get('role'))) bad(where, 'link to missing role ' + q.get('role'));
 }
 

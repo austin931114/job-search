@@ -65,7 +65,10 @@ window.DATA_FILES = {
     "data/q/safety.js",
     "data/q/storage.js",
     "data/q/rack.js",
-    "data/q/linuxnet.js"
+    "data/q/linuxnet.js",
+    "data/q/spark.js",
+    "data/q/hadoop.js",
+    "data/q/netdeep.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -132,7 +135,10 @@ window.DATA_FILES = {
     "data/t/storage.js",
     "data/t/rack.js",
     "data/t/linuxnet.js",
-    "data/t/support.js"
+    "data/t/support.js",
+    "data/t/spark.js",
+    "data/t/hadoop.js",
+    "data/t/netdeep.js"
   ],
   "guide": [
     "data/guide/support.js",

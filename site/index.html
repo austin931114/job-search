@@ -76,7 +76,8 @@ Prep.ready(function (R) {
     if (m) {
       var pr = new URLSearchParams(m[1]), ts = (pr.get('topics') || '').split(',').filter(Boolean);
       if (ts.length && pr.get('mode') !== 'missed') {
-        var n = mineQ.filter(function (q) { return q.topics.some(function (t) { return ts.indexOf(t) >= 0; }); }).length;
+        var top = pr.get('imp') === 'more'; // the quiz leaves out questions tagged less or skip
+        var n = mineQ.filter(function (q) { return !(top && P.impRank(q) > 1) && q.topics.some(function (t) { return ts.indexOf(t) >= 0; }); }).length;
         return label + ', ' + n + ' questions';
       }
     }

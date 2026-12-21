@@ -10,7 +10,7 @@
   .topic-group > h3 { margin: 0.9rem 0 0.1rem; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
   .topic-group:first-child > h3 { margin-top: 0; }
   #presets button { margin: 0 0.3rem 0.3rem 0; }
-  #qHead .from-role { margin-left: 0.35rem; }
+  #qHead .from-role, #qHead .tier { margin-left: 0.35rem; }
   .again { margin: 0 0 0.4rem; font-weight: 600; color: var(--warn); }
   #history td .from-role { margin-top: 0.2rem; }
 </style>
@@ -40,6 +40,7 @@
         </select></label>
         <label class="check" style="padding:0"><input type="checkbox" id="unseenFirst" checked> <span>Unseen questions first</span></label>
       </div>
+      <label class="check hidden" id="moreWrap" style="margin-top:8px"><input type="checkbox" id="moreOnly"> <span><b>More important only.</b> Leave out questions tagged Less important or Can skip. Without this, unseen questions still start with the More important ones when you take all of them.</span></label>
       <label class="check" style="margin-top:8px"><input type="checkbox" id="recallFirst" checked> <span><b>Recall first.</b> Hide the options until you have tried to answer from memory. An interviewer gives you no options, and studies disagree on whether recall or multiple-choice practice helps more, so this format gets the benefit of both. It does not apply in test mode.</span></label>
     </div>
 
@@ -128,7 +129,7 @@ Prep.ready(function (R) {
   Array.prototype.forEach.call(document.querySelectorAll('.tw-word'), function (n) { n.textContent = P.testWord() === 'test' ? 'a test' : 'an interview'; });
   // What the old quiz of each role said under the score.
   var PASS = {
-    support: 'Amazon publishes no pass mark. Aim for 80% or more in each topic before you take the real test.',
+    support: 'Amazon publishes no pass mark. 80% or more in each topic is a practice target, not a known cut-off.',
     pm: 'There is no pass mark for an interview. A topic under 80% is a topic to read in the study guide and retry.',
     analyst: 'No employer for this role publishes a pass mark. The 80% line in each topic is a practice target, not a known cut-off.',
     solutions: 'No employer for this role publishes a written test or a pass mark. Use the score to find weak topics, then redo what you missed.',
@@ -249,7 +250,10 @@ Prep.ready(function (R) {
     poolInfo();
   }
   function inSelected(q, ts) { ts = ts || selectedTopics(); return (q.topics || [q.t]).some(function (t) { return ts.indexOf(t) >= 0; }); }
-  function topicPool() { var ts = selectedTopics(); return POOL.filter(function (q) { return inSelected(q, ts); }); }
+  function topicPool() {
+    var ts = selectedTopics(), top = $('moreOnly').checked;
+    return POOL.filter(function (q) { return inSelected(q, ts) && !(top && P.impRank(q) > 1); });
+  }
   function poolInfo() {
     var ts = selectedTopics();
     $('poolInfo').textContent = topicPool().length + ' questions in the selected topics';
@@ -312,7 +316,7 @@ Prep.ready(function (R) {
     if (how !== 'list') pool = P.shuffle(pool);
     if (!forceIds && mode !== 'missed' && mode !== 'due' && $('unseenFirst').checked) {
       var stats = P.load().qstats || {};
-      pool.sort(function (a, b) { return ((stats[a.id] || {}).n || 0) - ((stats[b.id] || {}).n || 0); });
+      pool.sort(function (a, b) { return ((stats[a.id] || {}).n || 0) - ((stats[b.id] || {}).n || 0) || P.impRank(a) - P.impRank(b); });
     }
     var c = $('count').value;
     if (c !== 'all' && !forceIds && mode !== 'missed' && mode !== 'due') {
@@ -407,7 +411,7 @@ Prep.ready(function (R) {
     $('qTopic').textContent = topicName(t);
     $('qTopic').setAttribute('data-topic', t);
     $('qProgress').textContent = 'Question ' + (s.i + 1) + ' of ' + s.items.length;
-    $('qFrom').innerHTML = fromRole(q);
+    $('qFrom').innerHTML = P.tierTag(P.impOf(q)) + ' ' + fromRole(q);
     $('qBar').style.width = Math.round(100 * s.i / s.items.length) + '%';
     Gloss.close();
     $('qText').innerHTML = P.fmt(q.q);
@@ -617,7 +621,7 @@ Prep.ready(function (R) {
     if (!list.length) { box.innerHTML = '<div class="card muted">Nothing to show. All answers were right, with no guesses.</div>'; return; }
     list.forEach(function (it) {
       var q = it.q, c = P.el('div', { 'class': 'card' });
-      var h = '<span class="tag" data-topic="' + P.esc(home(it)) + '">' + P.esc(topicName(home(it))) + '</span>' + fromRole(q) +
+      var h = '<span class="tag" data-topic="' + P.esc(home(it)) + '">' + P.esc(topicName(home(it))) + '</span> ' + P.tierTag(P.impOf(q)) + fromRole(q) +
         '<div class="q-text">' + P.fmt(q.q) + '</div>' + (q.x ? P.exhibit(q.x) : '');
       q.o.forEach(function (o, idx) {
         var cls = q.a.indexOf(idx) >= 0 ? 'right' : (it.picked.indexOf(idx) >= 0 ? 'wrong' : '');
@@ -656,6 +660,8 @@ Prep.ready(function (R) {
     P.copyText(lines.join('\n'), $('copyRes'));
   };
   $('start').onclick = function () { start(); };
+  $('moreOnly').onchange = poolInfo;
+  $('moreWrap').classList.toggle('hidden', !ALL.some(function (q) { return P.impOf(q); }));
 
   // Keyboard: letters or numbers choose, Enter shows the options, checks, and moves on.
   document.addEventListener('keydown', function (e) {
@@ -703,6 +709,7 @@ Prep.ready(function (R) {
   P.scopeBar($('scopeBox'), function () { renderSetup(); }, R ? {
     role: qs, related: P.forRole(ALL, 'related').length, all: ALL.length
   } : null);
+  $('moreOnly').checked = params.get('imp') === 'more'; // imp=more leaves out questions tagged less or skip
   renderSetup();
   if (want || m || c || go) {
     if (want) setTopics(want === 'all' ? offered() : list);
@@ -715,7 +722,7 @@ Prep.ready(function (R) {
     poolInfo();
   }
   // Clean the address but keep the role and the scope, so a reload shows the same setup.
-  ['topics', 'mode', 'count', 'start', 'ids'].forEach(function (k) { params.delete(k); });
+  ['topics', 'mode', 'count', 'start', 'ids', 'imp'].forEach(function (k) { params.delete(k); });
   if (sc === 'role') params.delete('scope');
   params.set('role', P.role);
   history.replaceState(null, '', location.pathname + '?' + params.toString().replace(/%2C/g, ',') + location.hash);

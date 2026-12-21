@@ -56,14 +56,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "spark-stage"
     ],
     "topics": [
-      "streaming"
+      "streaming",
+      "spark"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:spark-lazy-evaluation"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "spark-shuffle",
@@ -94,7 +99,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "streaming",
-      "bigdata"
+      "bigdata",
+      "spark"
     ],
     "roles": [
       "data-ai",
@@ -114,7 +120,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "ex": "A `groupBy('customer_id')` over 1 TB sends rows across the network to the executor that owns each key. A slow stage right after it points to the shuffle or to skew.",
         "test": "Shuffles are where skew shows: after a shuffle, all rows for one key land in one partition. Fewer and smaller shuffles make faster jobs."
       }
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "spark-stage",
@@ -139,14 +148,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "driver-vs-executor"
     ],
     "topics": [
-      "streaming"
+      "streaming",
+      "spark"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:spark-stage"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "spark-shuffle-partitions",
@@ -168,14 +182,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "spark-data-skew"
     ],
     "topics": [
-      "streaming"
+      "streaming",
+      "spark"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:spark-shuffle-partitions"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "adaptive-query-execution",
@@ -201,7 +220,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "streaming",
-      "bigdata"
+      "bigdata",
+      "spark"
     ],
     "roles": [
       "data-ai",
@@ -220,7 +240,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "ex": "With AQE on, a join where one customer holds 30 percent of the rows runs as several tasks instead of one task that takes an hour.",
         "test": "Skewed joins in Spark SQL: check that AQE and its skew join setting are on before rewriting the job."
       }
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "spark-broadcast-join",
@@ -247,7 +270,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "streaming",
-      "bigdata"
+      "bigdata",
+      "spark"
     ],
     "roles": [
       "data-ai",
@@ -266,7 +290,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "ex": "Joining 2 TB of orders with a 5 MB country table: broadcasting the country table avoids shuffling the orders and the skew from a few very common countries.",
         "test": "Large table joined to a small one, with skew or a slow shuffle: broadcast the small side. Broadcasting a large table can run the driver or executors out of memory."
       }
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "spark-cache",
@@ -294,7 +321,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "streaming",
-      "bigdata"
+      "bigdata",
+      "spark"
     ],
     "roles": [
       "data-ai",
@@ -313,7 +341,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "ex": "A cleaned DataFrame feeds five reports. `df.cache()` computes it once; without it, each report rereads and recleans the source.",
         "test": "`cache()` saves recomputation. It does not change the number of partitions, and it uses executor memory, so cache only what is reused."
       }
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "dai-spark-coalesce",
@@ -370,14 +401,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "spark-lazy-evaluation"
     ],
     "topics": [
-      "streaming"
+      "streaming",
+      "spark"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:pandas-udf"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "structured-streaming",
@@ -499,14 +535,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "flink-window"
     ],
     "topics": [
-      "streaming"
+      "streaming",
+      "spark"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:stream-watermark"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "streaming-checkpoint",
@@ -531,14 +572,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "structured-streaming"
     ],
     "topics": [
-      "streaming"
+      "streaming",
+      "spark"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:streaming-checkpoint"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "exactly-once-semantics",
@@ -596,14 +642,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "kafka-log-compaction"
     ],
     "topics": [
-      "streaming"
+      "streaming",
+      "hadoop"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:kafka-partition"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "kafka-offset-commit",
@@ -661,14 +712,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "kafka-offset-commit"
     ],
     "topics": [
-      "streaming"
+      "streaming",
+      "hadoop"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:kafka-consumer-group"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "kafka-consumer-lag",
@@ -691,14 +747,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "kafka-offset-commit"
     ],
     "topics": [
-      "streaming"
+      "streaming",
+      "hadoop"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:kafka-consumer-lag"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "kafka-acks",

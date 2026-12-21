@@ -114,7 +114,7 @@ Prep.ready(function (R) {
   function entry(g, sc) {
     var rel = (g.see || []).filter(function (r) { return BYALL[r]; });
     return '<article class="gl" id="g-' + P.esc(g.id) + '">' +
-      '<h3>' + P.esc(g.term) + (sc !== 'role' ? rolesTag(g) : '') + (g.full ? ' <span class="gl-full">' + P.esc(g.full) + '</span>' : '') + '</h3>' + zhLine(g) +
+      '<h3>' + P.esc(g.term) + (P.impOf(g) ? ' ' + P.tierTag(P.impOf(g)) : '') + (sc !== 'role' ? rolesTag(g) : '') + (g.full ? ' <span class="gl-full">' + P.esc(g.full) + '</span>' : '') + '</h3>' + zhLine(g) +
       '<p class="gp-short">' + P.fmt(g.short) + '</p>' +
       (g.more ? '<p class="gl-detail">' + P.fmt(g.more) + '</p>' : '') +
       line('Example', g.ex) + line('Not the same as', g.vs) + line('For the ' + word, g.test, 'gp-test') +

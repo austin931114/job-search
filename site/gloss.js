@@ -101,6 +101,8 @@
     while ((m = rx.exec(text))) {
       var word = m[2], start = m.index + m[1].length, id = pick(word, topic);
       if (!id || (once && seen[id])) continue;
+      // "UDP 500" and "1,500" are not HTTP status codes.
+      if (/^\d{3}$/.test(word) && /(\d,|\b(UDP|TCP|ports?) )$/.test(text.slice(0, start))) continue;
       seen[id] = true;
       frag = frag || document.createDocumentFragment();
       frag.appendChild(document.createTextNode(text.slice(last, start)));

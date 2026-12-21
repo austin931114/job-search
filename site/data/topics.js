@@ -227,5 +227,17 @@ window.TOPIC_LIST = [
   {
     "id": "hiring",
     "name": "Hiring process"
+  },
+  {
+    "id": "spark",
+    "name": "Spark"
+  },
+  {
+    "id": "hadoop",
+    "name": "Hadoop, YARN, Hive and HBase"
+  },
+  {
+    "id": "netdeep",
+    "name": "Networking in depth"
   }
 ];

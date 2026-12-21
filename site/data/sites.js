@@ -208,6 +208,10 @@ window.SITES = {
   "manpages.ubuntu.com": "Ubuntu man page",
   "www.kernel.org": "Linux kernel documentation",
   "docs.kernel.org": "Linux kernel documentation",
+  "man.openbsd.org": "OpenBSD man page",
+  "docs.openssl.org": "OpenSSL documentation",
+  "bind9.readthedocs.io": "BIND 9 manual",
+  "hbase.apache.org": "Apache HBase docs",
   "www.smartmontools.org": "smartmontools",
   "docs.broadcom.com": "Broadcom documentation",
   "docs.redhat.com": "Red Hat documentation",
@@ -229,6 +233,10 @@ window.SITES = {
 };
 window.AWS_SERVICES = {
   "route53": "Route 53",
+  "vpn": "AWS VPN",
+  "directconnect": "Direct Connect",
+  "lake-formation": "Lake Formation",
+  "prescriptive-guidance": "AWS Prescriptive Guidance",
   "amazons3": "Amazon S3",
   "iam": "IAM",
   "vpc": "Amazon VPC",

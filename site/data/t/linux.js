@@ -2031,5 +2031,87 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "aws-support-prep:cpu-credits"
     ]
+  },
+  {
+    "id": "available-memory",
+    "term": "Available memory",
+    "topic": "linux",
+    "match": [
+      "available memory"
+    ],
+    "short": "An estimate of how much memory new programs can get without swapping.",
+    "more": "It counts file cache that Linux can give back, so it is much larger than \"free\" on a healthy server.",
+    "ex": "`free -m` shows 310 free and 11,100 available. The server has plenty of memory.",
+    "vs": "\"Free\" is memory that is not used for anything.",
+    "test": "Read \"available\", then swap activity, then the kernel log for the OOM killer.",
+    "see": [
+      "oom-killer"
+    ],
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-interview:available-memory"
+    ]
+  },
+  {
+    "id": "selinux",
+    "term": "SELinux",
+    "topic": "linux",
+    "match": [
+      "SELinux"
+    ],
+    "short": "A second set of access rules in Linux that is checked after the normal file permissions.",
+    "more": "Files and processes have labels, and a policy says which may work together. Denials appear as `avc: denied` in the audit log.",
+    "ex": "nginx cannot read a new folder, even with mode 777, because the folder has the wrong label.",
+    "vs": "`chmod` and `chown` change the normal permissions only.",
+    "test": "`getenforce` shows the mode, `ls -Z` the labels, and `restorecon` puts them right. Do not turn SELinux off.",
+    "see": [],
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-interview:selinux"
+    ]
+  },
+  {
+    "id": "zombie-process",
+    "term": "Zombie process",
+    "topic": "linux",
+    "match": [
+      "zombie",
+      "zombie process",
+      "zombies"
+    ],
+    "short": "A process that has ended but is still listed, because its parent has not read its exit status.",
+    "more": "It uses no memory or CPU, only an entry in the process table. `ps` shows state `Z`.",
+    "ex": "300 zombies share one parent, a script that starts programs and never waits for them.",
+    "vs": "A process in state `D` is alive and waiting, usually for a disk.",
+    "test": "You cannot kill it. Fix or restart the parent.",
+    "see": [],
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-interview:zombie-process"
+    ]
   }
 ]);

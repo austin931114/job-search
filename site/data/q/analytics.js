@@ -623,5 +623,278 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "aws-support-prep:an-22"
     ]
+  },
+  {
+    "id": "an-31",
+    "t": "analytics",
+    "topics": [
+      "analytics"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A customer turned on job bookmarks for a Glue ETL script, but every run still processes all files. Which two gaps in the script cause this? (Select 2)",
+    "o": [
+      "The script never calls `job.commit()`",
+      "The read step has no `transformation_ctx`",
+      "The script writes Parquet instead of CSV",
+      "The script reads from S3 instead of a JDBC source"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "A bookmark is saved by `job.commit()` at the end of the script. Glue uses the `transformation_ctx` name of each source to know which progress belongs to it. If either is missing, the job starts from the beginning. Also check that the maximum concurrency of the job is 1.",
+    "w": [
+      "",
+      "",
+      "The output format has no effect on bookmarks.",
+      "Bookmarks work with both S3 and JDBC sources."
+    ],
+    "s": "https://docs.aws.amazon.com/glue/latest/dg/glue-troubleshooting-errors.html#error-job-bookmarks-reprocess-data",
+    "from": [
+      "support-interview:an-31"
+    ]
+  },
+  {
+    "id": "an-32",
+    "t": "analytics",
+    "topics": [
+      "analytics"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A Kinesis stream has 20 shards and uses 15% of its total write capacity, but writers still get `ProvisionedThroughputExceededException`. Most records use the same partition key. What is happening?",
+    "o": [
+      "That key sends its records to one shard, and that shard is over its limit",
+      "The stream has too few shards for the total amount of data",
+      "The consumers read too slowly, so the shards have filled up",
+      "The retention period is too short, so writes are blocked"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A hash of the partition key picks the shard, so equal keys always go to the same one. A shard accepts 1 MB or 1,000 records per second. Use a key with many different values, or add a suffix to the busy key if order across those records does not matter. On-demand mode does not solve this either if a single key goes over the limit of one shard.",
+    "w": [
+      "",
+      "The stream uses only 15% of its total. Adding shards does not divide one key.",
+      "A slow consumer raises the iterator age. It does not cause write throttling.",
+      "Retention decides how long records are kept. It does not limit writes."
+    ],
+    "s": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html#partition-key",
+    "from": [
+      "support-interview:an-32"
+    ]
+  },
+  {
+    "id": "an-33",
+    "t": "analytics",
+    "topics": [
+      "analytics"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "An Athena table uses partition projection with a date range that ends on 2026-11-30. A query for 2026-12-05 returns no rows and no error, although the files are in S3. Why?",
+    "o": [
+      "The date is outside the projected range, so Athena does not look for that partition",
+      "The new partition is not in the Glue Data Catalog yet",
+      "The query was charged the 10 MB minimum, so it stopped early",
+      "The files are Parquet, which partition projection cannot read"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With partition projection, Athena works out the partitions from table properties. A value outside the range simply gives zero rows. Extend the range, or use `NOW` as its end. `MSCK REPAIR TABLE` does not help here, because the catalog's partitions are ignored.",
+    "w": [
+      "",
+      "With partition projection, Athena does not use the partitions in the catalog.",
+      "The minimum charge does not stop a query.",
+      "Projection works with any file format that Athena reads."
+    ],
+    "s": "https://docs.aws.amazon.com/athena/latest/ug/partition-projection.html",
+    "from": [
+      "support-interview:an-33"
+    ]
+  },
+  {
+    "id": "an-34",
+    "t": "analytics",
+    "topics": [
+      "analytics"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A user gets \"Access Denied\" in Athena on a table in a data lake that Lake Formation manages. Their IAM policy allows Athena, Glue and S3 reads. What else must be true?",
+    "o": [
+      "Lake Formation must also grant the user access to the table",
+      "The user must be the owner of the S3 objects",
+      "The table must be copied to a Redshift cluster first",
+      "The S3 bucket must be open to the public"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With Lake Formation, a request must pass two checks: IAM and Lake Formation. A correct IAM policy is not enough if the table permission is missing. The user also needs the IAM action `lakeformation:GetDataAccess`, so that the service can get temporary credentials for the data.",
+    "w": [
+      "",
+      "Owning the objects is not needed. Lake Formation gives temporary access to registered locations.",
+      "Athena reads the table straight from S3.",
+      "It should never be open to the public, and Lake Formation does not need that."
+    ],
+    "s": "https://docs.aws.amazon.com/lake-formation/latest/dg/lf-permissions-overview.html",
+    "from": [
+      "support-interview:an-34"
+    ]
+  },
+  {
+    "id": "an-35",
+    "t": "analytics",
+    "topics": [
+      "analytics"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "An Athena query fails with `HIVE_BAD_DATA: Error parsing field value 'N/A' for field 4`. What does it mean?",
+    "o": [
+      "A value in the file does not match the column type in the table",
+      "The file was deleted while the query was running",
+      "The user is not allowed to read column 4",
+      "The partition has a different schema than the table"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Athena applies the table's schema when it reads the file. Here a number column holds the text `N/A`. Declare the column as `string` and convert it in the query with `try_cast`, or clean the data in an ETL step.",
+    "w": [
+      "",
+      "That gives an error such as `HIVE_CANNOT_OPEN_SPLIT`.",
+      "A permission problem gives \"Access Denied\" or a missing column, not a parsing error.",
+      "That error is `HIVE_PARTITION_SCHEMA_MISMATCH`."
+    ],
+    "s": "https://docs.aws.amazon.com/athena/latest/ug/troubleshooting-athena.html",
+    "from": [
+      "support-interview:an-35"
+    ]
+  },
+  {
+    "id": "an-36",
+    "t": "analytics",
+    "topics": [
+      "analytics"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "An Athena `CREATE TABLE AS SELECT` that partitions its output by day fails with `HIVE_TOO_MANY_OPEN_PARTITIONS` for one year of data. What is the way around it?",
+    "o": [
+      "Create the table with up to 100 partitions, and then add the rest with `INSERT INTO`",
+      "Raise the memory of the Athena workgroup, and then run it again",
+      "Run `MSCK REPAIR TABLE` first, so that the partitions already exist",
+      "Write CSV instead of Parquet, because CSV has no partition limit"
+    ],
+    "a": [
+      0
+    ],
+    "e": "One `CREATE TABLE AS SELECT` or `INSERT INTO` statement can write at most 100 partitions. Split the year into several statements, or partition by month if daily partitions would be small.",
+    "w": [
+      "",
+      "Athena SQL has no such memory setting. The limit is the number of partitions.",
+      "The limit applies to writing, whether or not the partitions exist.",
+      "The limit is the same for every format."
+    ],
+    "s": "https://docs.aws.amazon.com/athena/latest/ug/ctas-insert-into.html",
+    "from": [
+      "support-interview:an-36"
+    ]
+  },
+  {
+    "id": "an-37",
+    "t": "analytics",
+    "topics": [
+      "analytics"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Three separate applications must each read all events of a stream, and one of them must be able to read yesterday's events again. Which service fits, and why?",
+    "o": [
+      "Kinesis Data Streams, because it stores records for several independent readers",
+      "Amazon Data Firehose, because it stores records for several independent readers",
+      "Amazon Data Firehose, because it can call three applications in turn",
+      "Kinesis Data Streams, because it loads the data into S3 without any code"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A data stream keeps records for 24 hours by default and for up to 365 days, and each consumer keeps its own position. Yesterday's events may already be older than 24 hours, so extend the retention. Firehose is the simple choice if you only need to load data into S3, Redshift or OpenSearch.",
+    "w": [
+      "",
+      "Firehose delivers records to a destination. Applications do not read from it or replay it.",
+      "It delivers to a configured destination, such as S3 or an HTTP endpoint. It has no replay.",
+      "That describes Firehose. A data stream needs consumers that read it."
+    ],
+    "s": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-extended-retention.html",
+    "from": [
+      "support-interview:an-37"
+    ]
+  },
+  {
+    "id": "an-38",
+    "t": "analytics",
+    "topics": [
+      "analytics"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Five consumer applications read the same Kinesis stream with `GetRecords`. All of them fall behind with read throttling, while writes are fine. Which change gives each application its own read capacity?",
+    "o": [
+      "Enhanced fan-out, with each application registered as a consumer",
+      "A longer retention period for the stream",
+      "A partition key with more different values",
+      "Record compression with GZIP in the consumers"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Ordinary consumers share 2 MB per second for each shard, so five applications divide it. With enhanced fan-out, each registered consumer gets its own 2 MB per second per shard.",
+    "w": [
+      "",
+      "This gives slow readers more time, but no more capacity.",
+      "This spreads writes. All five still share the read limit of each shard.",
+      "Consumers receive the records as they were written. This does not add capacity."
+    ],
+    "s": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+    "from": [
+      "support-interview:an-38"
+    ]
   }
 ]);
