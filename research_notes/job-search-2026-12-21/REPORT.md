@@ -48,13 +48,13 @@ All scores use the quick triage in `career-data/modes/_brief.md`, from reading e
 | Built In search (remote US and DC area, last few days) | 1,455 listings (673 DC area, 782 remote US), screened by title, level and place | 28 confirmed on the employer's own page: 21 Apply, 7 Consider |
 | Wellfound | 830 listings | Nothing that fits |
 | LinkedIn, Dice, Indeed | Not read | LinkedIn and Dice forbid automated reading; Indeed returns HTTP 403 |
-| Sweep of career-ops' employer directory (`scan-ats-full.mjs`, last 4 days, Workday left out) | Greenhouse 8,333 boards, Lever 4,368, Ashby 3,161, iCIMS 10,108, BambooHR 11,316 done; Paylocity, JOIN and Workable still running | 73 matches so far; being read. Results will be added to this report |
+| Sweep of career-ops' directory of public job boards (`scan-ats-full.mjs`, posted in the last 4 days, Workday left out) | Greenhouse 8,333 boards, Lever 4,368, Ashby 3,161, iCIMS 10,108 and BambooHR 11,316 done. Paylocity (10,252), JOIN and Workable still running | 73 matches: 4 already known, 15 dropped on the title, 54 read: 8 Apply, 5 Consider, 15 Skip, 26 unusable (24 Jobgether listings that hide the employer, 2 agency listings with an unnamed client). The rest will be added when the sweep ends |
 
 ## 3. The list
 
-Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), Built In (search, then confirmed on the employer's page), M.C. Dean site, Hand check (NOVA and NOVEC), Title review (jobs the scanner's title filter had dropped; see section 5).
+Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), Built In (search, then confirmed on the employer's page), M.C. Dean site, Hand check (NOVA and NOVEC), Title review (jobs the scanner's title filter had dropped; see section 5), Sweep (career-ops' directory of public job boards).
 
-### Apply (3.5 and up): 68
+### Apply (3.5 and up): 76
 
 | Score | Company | Role | Where | Pay posted | Note | Found by |
 |---|---|---|---|---|---|---|
@@ -63,8 +63,11 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 4.6 | Spreedly | [Support Engineer](https://ats.rippling.com/spreedly/jobs/8c5c8e73-8b1e-4777-ac0a-087540911861) | Remote US | not posted | Direct-hit support engineer; SDK and Ruby gaps | Scanner |
 | 4.5 | Bechtel | [AI Engineer](https://jobs.bechtel.com/us/en/job/302421/AI-Engineer) | Reston hybrid, 3 days in office | $84,600-$122,400 | Applied AI direct hit: Azure, Databricks, agents, human-in-the-loop | Scanner |
 | 4.5 | Clipboard | [Sales Operations Analyst](https://jobs.ashbyhq.com/clipboard/5981222f-7c67-410f-a898-f9eb525c2cc3) | Remote (North America) | $75K-$110K | Automation/SQL/AI-agent ops analyst; take-home test | Scanner |
+| 4.5 | Dune | [Solutions Engineer](https://jobs.ashbyhq.com/dune/bdbaa819-db6e-46d7-9aab-cb2c824dacb5) | Remote, US East Coast or Europe | not posted | Data-heavy solutions engineer: SQL, Python, APIs, Snowflake/BigQuery; blockchain data is the gap | Sweep |
 | 4.5 | YipitData | [Solutions Engineering Analyst](https://job-boards.greenhouse.io/yipitdata/jobs/8164264) | Remote US | $125K base | Junior sales engineer doing data validation for clients; direct hit | Scanner |
 | 4.4 | BaubleBar | [Analytics Engineer - Remote](https://boards.greenhouse.io/baublebar/jobs/8303479) | Remote US | $105,000-$115,000 | Direct analytics engineer hit; pay on target; posted 2026-10-20, still live | Scanner |
+| 4.4 | BJAK | [Applied AI Engineer](https://jobs.ashbyhq.com/bjakcareer/a88550fb-d5ce-4ecf-ba8a-9583629a02d7) | Remote, must be based in US | not posted | LLM agents, RAG, support and KYC automation match the CV; online assessment; same company as the AI Finance Agent role | Sweep |
+| 4.4 | BJAK | [Applied AI Engineer - AI Finance Agent](https://jobs.ashbyhq.com/bjakcareer/b4b2a2a0-fe31-4ee8-9a41-dc4f87c62784) | Remote, must be based in US | not posted | Applied-AI direct hit: LLM agents, support automation; online assessment first; Malaysia-based insurtech | Sweep |
 | 4.4 | ELLKAY | [ePMO - AI Business Analyst](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5154a6eb-14d1-4663-b31c-c91a4fc4a51a&ccId=19000101_000001&lang=en_US&jobId=9201884565329_123) | Remote, US | $125,000-$145,000 | AI and workflow automation analyst for healthcare data | Built In |
 | 4.4 | PenFed Credit Union | [Engineer I, AI](https://careers.penfed.org/jobs/engineer-i-ai-mc-lean---virginia---2026-11734-jobs) | Tysons/McLean VA, hybrid; limited travel | $69,000-$149,399 | Applied-AI direct hit: LLMs, agents, RAG, Python/SQL; PenFed's application system says it is down; possible coding test | Title review |
 | 4.4 | vCluster Labs | [People Engineer (AI Engineer for HR)](https://jobs.ashbyhq.com/vClusterLabs/3e372ebf-b7d7-4bec-bf9c-3e77f049bbb0) | Remote, US | $90K-$130K + equity + bonus | LLM automation of internal tools | Built In |
@@ -77,10 +80,12 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 4.2 | Machinify | [Migration Discovery Analyst](https://job-boards.greenhouse.io/machinifyinc/jobs/4559279009) | US (remote status unclear) | $110,000-$130,000 + bonus | implementation and discovery analysis; confirm remote | Built In |
 | 4.2 | Onebrief | [Business Intelligence Analyst](https://jobs.ashbyhq.com/onebrief/250263de-521e-440a-bc42-7722f75dd75f) | Remote US | $126,000-$154,000 + equity | BI direct hit; defense-software employer | Scanner |
 | 4.1 | Alarm.com | [Program Manager, Corporate IT](https://job-boards.greenhouse.io/alarmcom/jobs/8967031002) | Tysons, office 4 days | $90,000-$115,000 | Azure/SaaS IT program role; formal PM gap | Scanner |
+| 4.1 | Kin Insurance | [Revenue Operations Analyst, AI Agents](https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc) | Remote, 41 states including VA | $70K-$80K + equity | AI agent QA, dashboards, A/B tests; pay tops out at the $80K floor; closes 2027-01-11 | Sweep |
 | 4.1 | MeridianLink | [Implementation Analyst](https://jobs.ashbyhq.com/meridianlink/dc3d547f-dfb9-4822-ac48-1c90dfafca73) | US Remote | $69,840-$90,000 | software implementation | Built In |
 | 4.1 | Navy Federal Credit Union | [Project Manager](https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/35513) | Vienna VA (or Pensacola FL), hybrid, M-F 8:0… | $79,200-$124,500 | Mid-level PM in Vienna, pay in band; gap in formal PM experience; CLOSES TONIGHT; closes 2026-12-21 11:59 PM ET | Title review |
 | 4.1 | PenFed Credit Union | [Data Governance Analyst](https://careers.penfed.org/jobs/data-governance-analyst-mc-lean---virginia---2026-11706-jobs) | Tysons/McLean, VA, hybrid | $60,000-$124,233 | Data quality and governance fit; Ataccama and credit-union gaps; PenFed's application system says it is down; closes 2027-01-01 | Title review |
 | 4.1 | SAI360 | [Presales Consultant](https://sai360.bamboohr.com/careers/224) | Remote US, Central or Eastern time | $120,000-$135,000 base + bonus | no presales history | Built In |
+| 4.0 | Confiant | [Support Engineer](https://jobs.ashbyhq.com/confiant/7f99ae2e-4e1f-4fa8-b3fe-20a125f70b6b) | Remote US, occasional on-call | $85K-$160K (Support Engineer III) | Direct support-engineer hit; ad tech and JavaScript ad-markup debugging are gaps | Sweep |
 | 4.0 | Duetto | [Technical Support Specialist](https://job-boards.greenhouse.io/duettoresearch/jobs/8500219) | Remote (US) | $67,100-$89,800 | hospitality gap; shift rotation | Built In |
 | 4.0 | Elliott Davis | [Associate Data Engineer (R1237)](https://elliottdavis.wd5.myworkdayjobs.com/en-US/ED/job/Greenville-SC/Associate-Data-Engineer_R1237) | 8 locations including US Remote | pay not posted, associate level may be… |  | Built In |
 | 4.0 | M.C. Dean | [Procurement Agent 1 (29531)](https://mcdean.dejobs.org/tysons-va/procurement-agent-1-tysons-va/93DA7446E6DE458A9ED28DA0293F9439/job/) | Tysons, VA; vendor travel as needed | $65,280-$97,920 | entry procurement (RFPs, quote leveling); no citizenship wording; old posting, confirm open | M.C. Dean site |
@@ -88,7 +93,9 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 4.0 | M.C. Dean | [Scheduler - Ashburn (33546)](https://mcdean.dejobs.org/ashburn-va/scheduler-ashburn-va/F4D6D4B8FD0F4E33B312596E0C4677F5/job/) | Ashburn, VA | $75,520-$94,400 | same text as 33536 | M.C. Dean site |
 | 4.0 | M.C. Dean | [Scheduler - Manassas (33536)](https://mcdean.dejobs.org/manassas-va/scheduler-manassas-va/C3BDD54C11A04910BE95E3117EEDE5CD/job/) | Manassas, VA | $75,520-$94,400 | entry planning and scheduling; P6 preferred, not required | M.C. Dean site |
 | 4.0 | Oddball | [Integration Engineer](https://job-boards.greenhouse.io/oddball/jobs/8213812003) | Remote US | $100,000-$130,000 | Data integration/ETL; CMS federal contract, confirm citizenship first | Scanner |
+| 4.0 | Socure | [Data Scientist II, Client Analysis](https://jobs.ashbyhq.com/socure/095be3e2-8fbc-49c6-84cb-1d765d0a8576) | Remote or hybrid; the "Washington DC" hub is… | $130K-$155K base + commission + equity | Customer-facing data science; Python, PySpark, Databricks fit; identity-fraud experience preferred | Sweep |
 | 4.0 | TTM Technologies | [Procurement Buyer (R19761)](https://ttmtech.wd5.myworkdayjobs.com/en-US/jobs/job/Sterling-VA/Procurement-Buyer_R19761) | Sterling, VA | $54,785-$91,309 + bonus | ITAR: US citizens and permanent residents (green card OK) | Built In |
+| 3.9 | EverHealth (EverCommerce) | [EverHealth - Data Engineer (Remote, US)](https://evercommerce.wd1.myworkdayjobs.com/EverCommerce_Careers/job/Remote--US/EverHealth---Data-Engineer--Remote--US-_R-106798) | Remote, US; occasional travel to Denver | $130,000-$150,000 | Data engineering direct hit: Python/SQL ETL, data quality, agentic workflows; asks 5-7 years | Sweep |
 | 3.9 | Hambleton Handyman | [Business Operations Analyst](https://hambletonhandyman.bamboohr.com/careers/95) | Manassas, VA, office | $65,000-$80,000 | tops out at the floor | Built In |
 | 3.9 | Inovalon | [Cloud Operations Engineer](https://jobs.ashbyhq.com/Inovalon/8c54d596-17c6-4872-97bc-aab0340526bb) | Remote US | $94K-$131K | Azure, Terraform, Kubernetes match | Built In |
 | 3.9 | M.C. Dean | [Procurement Agent 2 (35665)](https://mcdean.dejobs.org/tysons-va/procurement-agent-2/7B5F0338F43D4F2BB05426C9F86EF0AA/job/) | Tysons, VA | $78,320-$97,900 | lacks 2 years of purchasing; no citizenship wording | M.C. Dean site |
@@ -124,10 +131,11 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 3.5 | Appian | [Software Engineer II - Customer Networking](https://job-boards.greenhouse.io/appian/jobs/8473884) | McLean, office | $100,000-$200,000 | Infra SWE on Kubernetes/Terraform VPN platform; likely coding interview; midpoint $150K | Scanner |
 | 3.5 | Expensify | [Customer Success Manager](https://jobs.ashbyhq.com/expensify/924c1b98-5f5f-4035-ba60-175e1ffbb097) | Remote US | $90K-$150K | Technical CSM (APIs, SSO, integrations); lacks renewals experience | Scanner |
 | 3.5 | Ping Identity | [Customer Success Manager](https://job-boards.greenhouse.io/pingidentity/jobs/8912619002) | Remote US | $76,000-$95,000 + variable | Technical CSM (incidents, support data, cloud identity); 4-yr CS gap | Scanner |
+| 3.5 | PostHog | [Data Scientist (Sales)](https://jobs.ashbyhq.com/PostHog/f154781c-0777-4374-8108-5140de5f3871) | Remote US or EU | not posted | Data science fit; forecasting gap; PostHog's public pay method may put base above $150K, check | Sweep |
 | 3.5 | RFA | [Automation Engineer](https://jobs.lever.co/rfa-2/865ae573-f2bb-457f-be9c-d2a62effd498) | Remote US; some client meetings | not posted | IT automation with AI agents; MSP/RMM/PowerShell gaps | Scanner |
 | 3.5 | TEKsystems (client unnamed) | [Network Deployment Planner Project](https://careers.teksystems.com/us/en/job/JP-006466278/Network-Deployment-Planner-Project) | Herndon, on-site; travel to Sterling, Manass… | $36-$50/hr contract | Data center deployment planning; networking gap; client may be AWS (check before applying) | Scanner |
 
-### Consider (3.0 to 3.4): 48
+### Consider (3.0 to 3.4): 53
 
 | Score | Company | Role | Where | Pay posted | Note | Found by |
 |---|---|---|---|---|---|---|
@@ -146,6 +154,7 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 3.4 | Valdera | [Chemical Data Scientist](https://jobs.lever.co/valdera/0e194789-14c4-4352-979c-9826b846bae1) | Remote US | not posted | Pipelines and LLM extraction fit; chemistry domain and 5+ yrs | Scanner |
 | 3.4 | Valdera | [Customer Success Manager (North America)](https://jobs.lever.co/valdera/c6107f3f-0544-4d75-bd11-e2acea9cbd72) | Remote | not posted | Enterprise CSM, procurement domain | Scanner |
 | 3.4 | Web Travel Group (WebBeds) | [Customer Success Manager](https://webtravelgroup.wd103.myworkdayjobs.com/WebBeds_Jobs/job/USA/Customer-Success-Manager_JR00000433) | Hybrid per Workday, no city | not posted | Remote status unclear | Scanner |
+| 3.4 | Worldly | [Account Manager, Supply Chain ESG](https://jobs.ashbyhq.com/worldly/42656c08-0355-4f69-9203-b7045357e06f) | Remote US | $110K-$125K + bonus + equity | Revenue-target account management; supply-chain angle; good pay | Sweep |
 | 3.3 | Alarm.com | [Management Development Program Associate](https://job-boards.greenhouse.io/alarmcom/jobs/8159050002) | Tysons, VA; office 4 days/week | $80,000-$90,000 | Rotational early-career program; pay at the floor; travel amount not stated | Title review |
 | 3.3 | AlphaSense | [Digital CSM, Corporate](https://job-boards.greenhouse.io/alphasense/jobs/8973850002) | Remote US | $75,000-$88,000 | Renewals CSM; pay near floor | Scanner |
 | 3.3 | City of Alexandria | [Project Manager](https://www.governmentjobs.com/careers/alexandria/jobs/5571136/project-manager) | Alexandria VA, work model not stated (longer… | $78,146.90-$137,521.28 | Capital construction project management; lacks 3 yrs construction PM; PMP/CCM a plus; closes 2026-12-28 11:59 PM ET | Title review |
@@ -164,14 +173,18 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 3.3 | Vetcove | [Account Manager-Customer Success](https://jobs.ashbyhq.com/Vetcove/24fed81a-5068-47fc-b448-4e366b01651d) | Remote US | $80,000-$110,000 + bonus | Non-technical account management | Scanner |
 | 3.2 | iSpeedToLead | [CSM - Agent Partners](https://jobs.ashbyhq.com/iSpeedToLead/662cdd19-68b1-49c5-b2de-f769f88dc292) | Remote global | not posted | Non-technical CSM, low pay likely | Scanner |
 | 3.2 | M.C. Dean | [Financial Analyst (CIM) (33580)](https://mcdean.dejobs.org/tysons-va/financial-analyst-cim-tysons-va/3DDE57DDAC0545C0B46F9E23CB8204AC/job/) | Tysons, VA; occasional travel | $78,320-$117,480 | project finance and forecasting; accounting gap | M.C. Dean site |
+| 3.2 | OSC Edge | [Business Analyst](https://oscglobal.bamboohr.com/careers/453) | Remote US | not posted | Federal BD analytics with Power BI; mandatory DoD contractor BD experience missing; check clearance wording | Sweep |
 | 3.2 | Vector Security | [Project Manager](https://recruiting.ultipro.com/VEC1000/JobBoard/efa47289-614a-853c-0fbf-b23f53b84946/OpportunityDetail?opportunityId=5cdec710-b034-451b-b18f-e444a93fea6a) | Remote/US | pay not posted | security installation projects | Built In |
 | 3.2 | VergeSense | [Project Coordinator](https://jobs.lever.co/vergesense/6e4f812c-7119-4c6b-bd0a-7632cef8ef3d) | Remote, US | $30-$34 an hour, below your $80,000 flo… |  | Built In |
 | 3.1 | Appian | [Associate Application Engineer (2027 Graduates)](https://job-boards.greenhouse.io/appian/jobs/8035372) | McLean VA, on-site 5 days/week | $90,000-$95,000 | AI-app fit, but new-grad program that requires a current degree; posted July 2026; likely coding test | Title review |
 | 3.1 | Data Trust | [Data Quality Coordinator](https://datatrust.bamboohr.com/careers/136) | Arlington, VA, in person Mon-Thu | $58,000-$60,000, below your $80,000 flo… |  | Built In |
+| 3.1 | Graphiant | [Sales Engineer / Solution Architect](https://graphiant.bamboohr.com/careers/108) | Remote US | not posted | SD-WAN pre-sales; lacks 5+ years SE and channel sales | Sweep |
 | 3.1 | M.C. Dean | [Financial Analyst (26919)](https://mcdean.dejobs.org/tysons-va/financial-analyst-tysons-va/2C164FD5E36342E099278BF9C81035BA/job/) | Tysons, VA | $78,320-$97,900 | accounting gap; very old posting, confirm open | M.C. Dean site |
 | 3.1 | M.C. Dean | [System Administrator 2 (34275)](https://mcdean.dejobs.org/tysons-va/system-administrator-2/0C35B456CB7344E3B42EEA803E49825B/job/) | one on-site customer site, not named | $90,640-$113,300 | physical security systems support; nights, weekends, on-call | M.C. Dean site |
 | 3.1 | PenFed Credit Union | [Observability Engineer II](https://careers.penfed.org/jobs/observability-engineer-ii-mc-lean---virginia---2026-12296-jobs) | Tysons/McLean, VA, hybrid; on-call | $79,400-$167,871 | Needs 6+ yrs observability plus Dynatrace and LogicMonitor; closes 2027-01-01 | Title review |
+| 3.1 | Socket | [Customer Success Engineer](https://jobs.ashbyhq.com/socket/41042cb5-8cea-4b30-ad45-0a0878e31276) | Remote US or Canada, travel as needed | not posted | Direct CSE hit, but 6+ years and AppSec/DevSecOps background | Sweep |
 | 3.0 | Alarm.com | [Software Rotation Program Associate](https://job-boards.greenhouse.io/alarmcom/jobs/8923631002) | Tysons, VA, office 4 days/week; first 3 mont… | $105,000-$110,000 + $5,000 bonus | New-grad program starting June 2027; likely coding test; 3 months in Minnesota | Title review |
+| 3.0 | BJAK | [Backend Software Engineer - AI Finance Agent](https://jobs.ashbyhq.com/bjakcareer/b40a76d9-d71e-47f1-a44e-1638d20990de) | Remote, must be based in US | not posted | Backend fintech SWE; Python and API overlap; payments gap; coding assessment | Sweep |
 | 3.0 | ElevenLabs | [Site Reliability Engineer](https://jobs.ashbyhq.com/ElevenLabs/2a99d0a0-adae-41b5-a7ef-f1d3faee60a7) | Remote global | not posted | SRE on-call and backend gap | Scanner |
 | 3.0 | George Mason University | [Project Manager, Partnerships](https://listings.jobs.gmu.edu/jobs/project-manager-partnerships-arlington-va-virginia-united-states-other) | Arlington VA, on-site, part-time hourly (lon… | not posted | Part-time hourly; defense R&D partnership PM needing CRADA/MOU experience; closes open until filled | Title review |
 | 3.0 | Hilton | [Revenue Specialist, RMCC Americas](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/233948) | McLean, VA or Dallas, TX, hybrid | $52,500-$75,000 | Below the $80,000 floor; hotel pricing analytics fits IEOR; closes 2027-01-08 | Title review |
@@ -227,6 +240,8 @@ Each keyword adds only a few jobs a day, so the extra triage is small. The same 
   - Indeed still returns HTTP 403.
 - **PenFed:** its application site says it is down (see section 1).
 - **18 entries in `portals.yml` have no reader:** OpenAI, LivePerson, Talkdesk, Genesys, Salesforce, Langfuse, Cognigy, Make.com, Vinted, Revolut, Bosch, Shopify, Aiven, Zendesk, MessageBird, Tiqets, Zep AI and Maxim AI. Most came with the career-ops starter list and hire in Europe. OpenAI is the only one worth a hand check.
+- **Jobgether (24 sweep matches):** Jobgether is a job aggregator whose postings usually do not name the employer. Under the aggregator rule those were skipped. One that named its employer (EverHealth) was confirmed on the employer's own site and kept.
+- **One slip to note:** while looking up the Milliman job, an agent made one request to a search page that Milliman's robots.txt disallows. The job failed triage anyway.
 - **28 employers the scanner misses.** The Built In jobs in section 3 come from employers that are not in `portals.yml`, though all of their boards are readable (BambooHR, ADP, Workday, Ashby, Greenhouse, Lever, SmartRecruiters, UltiPro). They could be added.
 
 ## 7. Setup on this computer
@@ -241,6 +256,6 @@ Each keyword adds only a few jobs a day, so the extra triage is small. The same 
   - Today's scanner jobs that failed triage moved to Processed as skipped, each with its reason.
   - The rest carry a triage note.
   - For aggregator jobs, the employer's link replaced the aggregator's.
-  - New Pending lines for the M.C. Dean, NOVA, NOVEC, Built In and title-review finds, the four dated leads from the 2026-12-18 sources research.
+  - New Pending lines for the M.C. Dean, NOVA, NOVEC, Built In and title-review finds, the four dated leads from the 2026-12-18 sources research, and the sweep's matches (Apply and Consider as Pending, the rest as Processed skips).
 - `career-data/data/scan-history.tsv`: rows written by the scanner.
 - This report.
