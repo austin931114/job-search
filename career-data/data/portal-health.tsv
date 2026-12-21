@@ -910,3 +910,242 @@ timestamp	company	status
 2026-12-18T15:37:54.042Z	Hex	reachable
 2026-12-18T15:37:54.042Z	Cribl	reachable
 2026-12-18T15:37:54.042Z	Redis	reachable
+2026-12-21T22:11:06.580Z	Anthropic	partial
+2026-12-21T22:11:06.580Z	ByteDance	reachable
+2026-12-21T22:11:06.580Z	DeepSeek	reachable
+2026-12-21T22:11:06.580Z	PolyAI	reachable
+2026-12-21T22:11:06.580Z	Parloa	reachable
+2026-12-21T22:11:06.580Z	Intercom	reachable
+2026-12-21T22:11:06.580Z	Hume AI	reachable
+2026-12-21T22:11:06.580Z	ElevenLabs	reachable
+2026-12-21T22:11:06.580Z	Deepgram	reachable
+2026-12-21T22:11:06.580Z	Vapi	reachable
+2026-12-21T22:11:06.580Z	Bland AI	reachable
+2026-12-21T22:11:06.580Z	Retool	reachable
+2026-12-21T22:11:06.580Z	Gem	reachable
+2026-12-21T22:11:06.580Z	Airtable	reachable
+2026-12-21T22:11:06.580Z	Vercel	reachable
+2026-12-21T22:11:06.580Z	Temporal	reachable
+2026-12-21T22:11:06.580Z	Arize AI	reachable
+2026-12-21T22:11:06.580Z	RunPod	reachable
+2026-12-21T22:11:06.580Z	Weights & Biases (CoreWeave)	reachable
+2026-12-21T22:11:06.580Z	Glean	reachable
+2026-12-21T22:11:06.580Z	Ada	empty
+2026-12-21T22:11:06.580Z	Sierra	reachable
+2026-12-21T22:11:06.580Z	Decagon	reachable
+2026-12-21T22:11:06.580Z	Twilio	reachable
+2026-12-21T22:11:06.580Z	Dialpad	reachable
+2026-12-21T22:11:06.580Z	Gong	reachable
+2026-12-21T22:11:06.580Z	Speechmatics	slug_gone
+2026-12-21T22:11:06.580Z	n8n	reachable
+2026-12-21T22:11:06.580Z	Zapier	reachable
+2026-12-21T22:11:06.580Z	Boomi	reachable
+2026-12-21T22:11:06.580Z	Cohere	reachable
+2026-12-21T22:11:06.580Z	LangChain	reachable
+2026-12-21T22:11:06.580Z	Pinecone	reachable
+2026-12-21T22:11:06.580Z	Mistral AI	reachable
+2026-12-21T22:11:06.580Z	Palantir	reachable
+2026-12-21T22:11:06.580Z	Later	reachable
+2026-12-21T22:11:06.580Z	Safari AI	slug_gone
+2026-12-21T22:11:06.580Z	Hootsuite	reachable
+2026-12-21T22:11:06.580Z	Klue	reachable
+2026-12-21T22:11:06.580Z	Glacis AI	reachable
+2026-12-21T22:11:06.580Z	Semios	reachable
+2026-12-21T22:11:06.580Z	Ratehub	reachable
+2026-12-21T22:11:06.580Z	Factorial	reachable
+2026-12-21T22:11:06.580Z	Productsup	reachable
+2026-12-21T22:11:06.580Z	Attio	reachable
+2026-12-21T22:11:06.580Z	Tinybird	reachable
+2026-12-21T22:11:06.580Z	Travelperk	reachable
+2026-12-21T22:11:06.580Z	Channable	reachable
+2026-12-21T22:11:06.580Z	Shiji Group	reachable
+2026-12-21T22:11:06.580Z	Remote	reachable
+2026-12-21T22:11:06.580Z	AMCS Group	reachable
+2026-12-21T22:11:06.580Z	Aleph Alpha	empty
+2026-12-21T22:11:06.580Z	DeepL	reachable
+2026-12-21T22:11:06.580Z	Black Forest Labs	reachable
+2026-12-21T22:11:06.580Z	Helsing	reachable
+2026-12-21T22:11:06.580Z	Celonis	reachable
+2026-12-21T22:11:06.580Z	Contentful	reachable
+2026-12-21T22:11:06.580Z	GetYourGuide	reachable
+2026-12-21T22:11:06.580Z	HelloFresh	reachable
+2026-12-21T22:11:06.580Z	Allianz	reachable
+2026-12-21T22:11:06.580Z	N26	reachable
+2026-12-21T22:11:06.580Z	Trade Republic	reachable
+2026-12-21T22:11:06.580Z	SumUp	reachable
+2026-12-21T22:11:06.580Z	Qonto	reachable
+2026-12-21T22:11:06.580Z	Forto	empty
+2026-12-21T22:11:06.580Z	Nortal	network
+2026-12-21T22:11:06.580Z	Lakera	empty
+2026-12-21T22:11:06.580Z	Scandit	reachable
+2026-12-21T22:11:06.580Z	Cradle	reachable
+2026-12-21T22:11:06.580Z	Hugging Face	reachable
+2026-12-21T22:11:06.580Z	Photoroom	reachable
+2026-12-21T22:11:06.580Z	Pigment	reachable
+2026-12-21T22:11:06.580Z	Diabolocom	reachable
+2026-12-21T22:11:06.580Z	Doctolib	reachable
+2026-12-21T22:11:06.580Z	Wayve	reachable
+2026-12-21T22:11:06.580Z	Isomorphic Labs	reachable
+2026-12-21T22:11:06.580Z	PhysicsX	reachable
+2026-12-21T22:11:06.580Z	Stability AI	reachable
+2026-12-21T22:11:06.580Z	Synthesia	reachable
+2026-12-21T22:11:06.580Z	Faculty	reachable
+2026-12-21T22:11:06.580Z	Causaly	reachable
+2026-12-21T22:11:06.580Z	Lovable	reachable
+2026-12-21T22:11:06.580Z	Legora	reachable
+2026-12-21T22:11:06.580Z	Spotify	empty
+2026-12-21T22:11:06.580Z	Klarna	reachable
+2026-12-21T22:11:06.580Z	Bolt	reachable
+2026-12-21T22:11:06.580Z	BMW Group	reachable
+2026-12-21T22:11:06.580Z	CARIAD (Volkswagen)	reachable
+2026-12-21T22:11:06.580Z	Mollie	reachable
+2026-12-21T22:11:06.580Z	Hotjar	reachable
+2026-12-21T22:11:06.580Z	Toggl	reachable
+2026-12-21T22:11:06.580Z	Doist	reachable
+2026-12-21T22:11:06.580Z	Corti	reachable
+2026-12-21T22:11:06.580Z	Pleo	reachable
+2026-12-21T22:11:06.580Z	Templafy	reachable
+2026-12-21T22:11:06.580Z	Amplemarket	reachable
+2026-12-21T22:11:06.580Z	Naturgy	reachable
+2026-12-21T22:11:06.580Z	Bit2Me	reachable
+2026-12-21T22:11:06.580Z	Perplexity	reachable
+2026-12-21T22:11:06.580Z	Clay Labs	reachable
+2026-12-21T22:11:06.580Z	Runway	reachable
+2026-12-21T22:11:06.580Z	WorkOS	reachable
+2026-12-21T22:11:06.580Z	CloudBees	empty
+2026-12-21T22:11:06.580Z	Supabase	reachable
+2026-12-21T22:11:06.580Z	Resend	reachable
+2026-12-21T22:11:06.580Z	Clerk	reachable
+2026-12-21T22:11:06.580Z	Inngest	reachable
+2026-12-21T22:11:06.580Z	PlanetScale	reachable
+2026-12-21T22:11:06.580Z	Freshworks	reachable
+2026-12-21T22:11:06.580Z	Yondr	reachable
+2026-12-21T22:11:06.580Z	Prime Data Centers	auth
+2026-12-21T22:11:06.580Z	Lambda	reachable
+2026-12-21T22:11:06.580Z	Nebius	reachable
+2026-12-21T22:11:06.580Z	GitLab	reachable
+2026-12-21T22:11:06.580Z	Dataiku	reachable
+2026-12-21T22:11:06.580Z	Outreach	reachable
+2026-12-21T22:11:06.580Z	Affirm	reachable
+2026-12-21T22:11:06.580Z	Rescale	reachable
+2026-12-21T22:11:06.580Z	Coinbase	reachable
+2026-12-21T22:11:06.580Z	Ramp	reachable
+2026-12-21T22:11:06.580Z	Sumo Logic	reachable
+2026-12-21T22:11:06.580Z	STACK Infrastructure	reachable
+2026-12-21T22:11:06.580Z	Aligned Data Centers	reachable
+2026-12-21T22:11:06.580Z	NTT Global Data Centers	partial
+2026-12-21T22:11:06.580Z	Trane Technologies	reachable
+2026-12-21T22:11:06.580Z	nVent	rate_limit
+2026-12-21T22:11:06.580Z	Switch	reachable
+2026-12-21T22:11:06.580Z	Arista Networks	reachable
+2026-12-21T22:11:06.580Z	Equinix	rate_limit
+2026-12-21T22:11:06.580Z	CyrusOne	rate_limit
+2026-12-21T22:11:06.580Z	QTS Data Centers	rate_limit
+2026-12-21T22:11:06.580Z	Vantage Data Centers	rate_limit
+2026-12-21T22:11:06.580Z	NVIDIA	rate_limit
+2026-12-21T22:11:06.580Z	Hewlett Packard Enterprise	rate_limit
+2026-12-21T22:11:06.580Z	Cisco	rate_limit
+2026-12-21T22:11:06.580Z	Capital One	partial
+2026-12-21T22:11:06.580Z	Freddie Mac	rate_limit
+2026-12-21T22:11:06.580Z	Comcast	partial
+2026-12-21T22:11:06.580Z	Verizon	reachable
+2026-12-21T22:11:06.580Z	TransUnion	rate_limit
+2026-12-21T22:11:06.580Z	ePlus	reachable
+2026-12-21T22:11:06.580Z	Oracle	reachable
+2026-12-21T22:11:06.580Z	Digital Realty	reachable
+2026-12-21T22:11:06.580Z	Vertiv	reachable
+2026-12-21T22:11:06.580Z	Legrand	reachable
+2026-12-21T22:11:06.580Z	Navy Federal Credit Union	reachable
+2026-12-21T22:11:06.580Z	Inova Health	reachable
+2026-12-21T22:11:06.580Z	Dell Technologies	reachable
+2026-12-21T22:11:06.580Z	Micron	partial
+2026-12-21T22:11:06.580Z	Eaton	partial
+2026-12-21T22:11:06.580Z	CloudHQ	reachable
+2026-12-21T22:11:06.580Z	Backblaze	reachable
+2026-12-21T22:11:06.580Z	Honeycomb	reachable
+2026-12-21T22:11:06.580Z	Yugabyte	reachable
+2026-12-21T22:11:06.580Z	Elastic	reachable
+2026-12-21T22:11:06.580Z	SingleStore	reachable
+2026-12-21T22:11:06.580Z	Tailscale	reachable
+2026-12-21T22:11:06.580Z	CircleCI	reachable
+2026-12-21T22:11:06.580Z	Holder Construction	reachable
+2026-12-21T22:11:06.580Z	Align Communications	reachable
+2026-12-21T22:11:06.580Z	Vultr	reachable
+2026-12-21T22:11:06.580Z	Bechtel	reachable
+2026-12-21T22:11:06.580Z	City of Manassas	reachable
+2026-12-21T22:11:06.580Z	OVHcloud US	reachable
+2026-12-21T22:11:06.580Z	Electrify America	reachable
+2026-12-21T22:11:06.580Z	Loudoun County Government	reachable
+2026-12-21T22:11:06.580Z	Prince William County Government	reachable
+2026-12-21T22:11:06.580Z	Town of Leesburg	reachable
+2026-12-21T22:11:06.580Z	Fairfax County Government	reachable
+2026-12-21T22:11:06.580Z	Lenovo	partial
+2026-12-21T22:11:06.580Z	Zenlayer	reachable
+2026-12-21T22:11:06.580Z	Delta Electronics Americas	network
+2026-12-21T22:11:06.580Z	CelerData	auth
+2026-12-21T22:11:06.580Z	Cologix	reachable
+2026-12-21T22:11:06.580Z	Starburst	reachable
+2026-12-21T22:11:06.580Z	Databricks	reachable
+2026-12-21T22:11:06.580Z	MongoDB	reachable
+2026-12-21T22:11:06.580Z	Datadog	reachable
+2026-12-21T22:11:06.580Z	PagerDuty	reachable
+2026-12-21T22:11:06.580Z	Fivetran	reachable
+2026-12-21T22:11:06.580Z	Cloudflare	reachable
+2026-12-21T22:11:06.580Z	Fastly	reachable
+2026-12-21T22:11:06.580Z	Rubrik	reachable
+2026-12-21T22:11:06.580Z	LogicMonitor	reachable
+2026-12-21T22:11:06.580Z	Snowflake	reachable
+2026-12-21T22:11:06.580Z	ClickHouse	reachable
+2026-12-21T22:11:06.580Z	Airbyte	reachable
+2026-12-21T22:11:06.580Z	Astronomer	reachable
+2026-12-21T22:11:06.580Z	Sentry	reachable
+2026-12-21T22:11:06.580Z	Crusoe	reachable
+2026-12-21T22:11:06.580Z	Baseten	reachable
+2026-12-21T22:11:06.580Z	Modal	reachable
+2026-12-21T22:11:06.580Z	Hex	reachable
+2026-12-21T22:11:06.580Z	Cribl	reachable
+2026-12-21T22:11:06.580Z	Redis	reachable
+2026-12-21T22:11:06.580Z	Alarm.com	reachable
+2026-12-21T22:11:06.580Z	Tanium	reachable
+2026-12-21T22:11:06.580Z	Appian	reachable
+2026-12-21T22:11:06.580Z	Verisign	reachable
+2026-12-21T22:11:06.580Z	Fannie Mae	rate_limit
+2026-12-21T22:11:06.580Z	Clark Construction	partial
+2026-12-21T22:11:06.580Z	Southland Industries	rate_limit
+2026-12-21T22:11:06.580Z	HITT Contracting	partial
+2026-12-21T22:11:06.580Z	Johnson Controls	rate_limit
+2026-12-21T22:11:06.580Z	Metropolitan Washington Airports Authority	rate_limit
+2026-12-21T22:11:06.580Z	Rosendin	rate_limit
+2026-12-21T22:11:06.580Z	Hilton	reachable
+2026-12-21T22:11:06.580Z	Microsoft (Virginia)	partial
+2026-12-21T22:11:06.580Z	Nestle USA	reachable
+2026-12-21T22:11:06.580Z	George Mason University	reachable
+2026-12-21T22:11:06.580Z	PenFed Credit Union	reachable
+2026-12-21T22:11:06.580Z	City of Alexandria	reachable
+2026-12-21T22:11:06.580Z	TEKsystems (Virginia)	reachable
+2026-12-21T22:11:06.580Z	Himalayas	partial
+2026-12-21T22:11:06.580Z	We Work Remotely	reachable
+2026-12-21T22:11:06.580Z	Jobicy (US)	reachable
+2026-12-21T22:11:06.580Z	Remotive	reachable
+2026-12-21T22:11:06.580Z	Built In (remote)	reachable
+2026-12-21T22:13:51.240Z	Metropolitan Washington Airports Authority	rate_limit
+2026-12-21T22:14:37.010Z	Fannie Mae	rate_limit
+2026-12-21T22:15:22.756Z	Rosendin	rate_limit
+2026-12-21T22:16:12.593Z	Southland Industries	partial
+2026-12-21T22:16:58.357Z	Johnson Controls	rate_limit
+2026-12-21T22:17:44.081Z	Clark Construction	rate_limit
+2026-12-21T22:18:29.879Z	HITT Contracting	rate_limit
+2026-12-21T22:19:15.631Z	NTT Global Data Centers	rate_limit
+2026-12-21T22:20:01.366Z	Equinix	rate_limit
+2026-12-21T22:20:47.128Z	CyrusOne	rate_limit
+2026-12-21T22:21:36.899Z	QTS Data Centers	partial
+2026-12-21T22:22:22.667Z	Vantage Data Centers	rate_limit
+2026-12-21T22:23:08.438Z	nVent	rate_limit
+2026-12-21T22:23:54.238Z	Freddie Mac	rate_limit
+2026-12-21T22:24:39.966Z	TransUnion	rate_limit
+2026-12-21T22:25:25.748Z	Hewlett Packard Enterprise	rate_limit
+2026-12-21T22:26:11.546Z	Cisco	rate_limit
+2026-12-21T22:26:57.289Z	NVIDIA	rate_limit
+2026-12-21T22:27:46.571Z	Comcast	partial
+2026-12-21T22:28:32.310Z	Prime Data Centers	auth
+2026-12-21T22:29:18.021Z	CelerData	auth
