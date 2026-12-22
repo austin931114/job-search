@@ -274,3 +274,30 @@ Each keyword adds only a few jobs a day, so the extra triage is small. The same 
   - New Pending lines for the M.C. Dean, NOVA, NOVEC, Built In and title-review finds, the four dated leads from the 2026-12-18 sources research, and the sweep's matches (Apply and Consider as Pending, the rest as Processed skips).
 - `career-data/data/scan-history.tsv`: rows written by the scanner, and the 101 rows the sweep wrote. `career-data/data/dead-boards.tsv` and `empty-boards.tsv` record boards the sweep found gone or empty, so later sweeps can skip them.
 - This report.
+
+## 9. Applications submitted (owner said "apply those in chrome", scope "Top 10 tonight")
+
+Submitted in Chrome after the owner approved each batch of new answers in chat. Each one is recorded in the tracker, its draft's first line and its report's Status line.
+
+| # | Company | Role | Score | Submitted | New answers the owner approved |
+|---|---|---|---|---|---|
+| 054 | Navy Federal Credit Union | Project Manager (job 35513, Vienna hybrid) | 4.1 | 2026-12-21, about 9 PM ET (closed that night) | E-signature with the no-AI-in-interviews clause |
+| 058 | Clipboard | Sales Operations Analyst | 4.0 | 2026-12-21 | none |
+| 055 | Carrot | Business Intelligence Analytics Engineer | 4.4 | 2026-12-22 | Drug test and background check Yes; knows nobody at Carrot |
+| 060 | YipitData | Solutions Engineering Analyst | 4.4 | 2026-12-22 | Minimum salary $100,000; NY tax and reference-call acknowledgments; why-text |
+| 059 | Dune | Solutions Engineer | 4.2 | 2026-12-22 | Why-text; blockchain-data answer (limited experience) |
+| 061 | BaubleBar | Analytics Engineer - Remote | 4.1 | 2026-12-22 | Salary $110,000; core hours 9 to 6 Eastern |
+| 064 | vCluster Labs | People Engineer (AI Engineer for HR) | 4.1 | 2026-12-22 | none |
+| 056 | Spreedly | Support Engineer | 4.0 | 2026-12-22 | Rippling terms; AI review left on |
+| 062 | BJAK | Applied AI Engineer | 3.8 | 2026-12-22 | Nationality Taiwanese; marketing consent; Node.js Yes and AI evaluation Yes (owner's own answers, not in cv.md) |
+| 063 | ELLKAY | ePMO - AI Business Analyst | 3.7 | 2026-12-22 | Salary $125,000; e-signature attestation (verification incl. credit and criminal record) |
+
+Not applied: 057 Bechtel AI Engineer (4.5). The job text says nothing about citizenship, but the form's own screening question requires US citizenship. Recorded as SKIP. Bechtel's Forward Deployed Engineer (302411) has no such question but asks for 5 to 8 years.
+
+Notes:
+- Rippling (Spreedly) failed with "Unable to apply" until the location was picked from the suggestion list.
+- The Rippling resume parser read the website as austin93114; it was corrected by hand.
+- ADP (ELLKAY) needed an email code (owner entered it) and offered a BrightJump account, declined.
+- Next after these: Clipboard sends a 2-hour take-home (48 hours); BJAK sends an online assessment; Carrot interviews include a 60-minute task.
+
+Running total: 20 applications on 2026-12-18 plus 10 here (054 to 064, without 057) = 30 in this session.
