@@ -346,6 +346,54 @@ window.BEHAVIORAL = {
      "role": "support",
      "src": "https://atoz.amazon/en-us/discover/leadership-principles",
      "from": "support:amzn-learn"
+    },
+    {
+     "id": "amzn-right",
+     "name": "Are Right, A Lot",
+     "text": "Have good judgment, ask people who see it differently, and look for proof that you are wrong.",
+     "role": "support",
+     "src": "https://atoz.amazon/en-us/discover/leadership-principles",
+     "from": "support-interview:amzn-right"
+    },
+    {
+     "id": "amzn-develop",
+     "name": "Hire and Develop the Best",
+     "text": "Raise the bar with every hire, spot talent, and take coaching other people seriously.",
+     "role": "support",
+     "src": "https://atoz.amazon/en-us/discover/leadership-principles",
+     "from": "support-interview:amzn-develop"
+    },
+    {
+     "id": "amzn-big",
+     "name": "Think Big",
+     "text": "Set a bold direction and look for new ways to serve customers. Small thinking gives small results.",
+     "role": "support",
+     "src": "https://atoz.amazon/en-us/discover/leadership-principles",
+     "from": "support-interview:amzn-big"
+    },
+    {
+     "id": "amzn-frugality",
+     "name": "Frugality",
+     "text": "Do more with less. A bigger team or budget earns no extra points.",
+     "role": "support",
+     "src": "https://atoz.amazon/en-us/discover/leadership-principles",
+     "from": "support-interview:amzn-frugality"
+    },
+    {
+     "id": "amzn-employer",
+     "name": "Strive to be Earth's Best Employer",
+     "text": "Make work safer, fairer and more productive, and care about the growth of the people around you.",
+     "role": "support",
+     "src": "https://atoz.amazon/en-us/discover/leadership-principles",
+     "from": "support-interview:amzn-employer"
+    },
+    {
+     "id": "amzn-scale",
+     "name": "Success and Scale Bring Broad Responsibility",
+     "text": "Think about the side effects of what you do, and leave things better than you found them.",
+     "role": "support",
+     "src": "https://atoz.amazon/en-us/discover/leadership-principles",
+     "from": "support-interview:amzn-scale"
     }
    ],
    "about": [
@@ -5877,6 +5925,208 @@ window.BEHAVIORAL = {
    "avoid": [
     "Saying \"we\" for every action.",
     "Describing meetings instead of decisions."
+   ]
+  },
+  {
+   "id": "sup-b10",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b10"
+   ],
+   "cluster": "decision",
+   "q": "Tell me about a decision you made before you had all the facts. What did you do to find out whether you were wrong?",
+   "theme": "Testing your own judgment",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-right",
+    "amzn-bias"
+   ],
+   "look": [
+    "What you knew, and what you were only guessing.",
+    "Who you asked because they saw it differently.",
+    "The test or number that could have proved you wrong.",
+    "What happened, and whether you changed your mind."
+   ],
+   "avoid": [
+    "A story in which you were simply right.",
+    "Asking only people who agreed with you."
+   ]
+  },
+  {
+   "id": "sup-b11",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b11"
+   ],
+   "cluster": "raise-bar",
+   "q": "Tell me about somebody who got better at their work because of you. What exactly did you do?",
+   "theme": "Helping someone grow",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-develop",
+    "amzn-employer"
+   ],
+   "look": [
+    "What the person could not do at the start.",
+    "What you did, step by step.",
+    "What they do today without you."
+   ],
+   "avoid": [
+    "Taking the credit for their work.",
+    "Doing the task for them and calling it coaching."
+   ]
+  },
+  {
+   "id": "sup-b12",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b12"
+   ],
+   "cluster": "simplify",
+   "q": "Tell me about a good result you reached with less money, time or computing power than planned. What did you leave out?",
+   "theme": "More with less",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-frugality",
+    "amzn-simplify"
+   ],
+   "look": [
+    "The limit, in numbers.",
+    "What you left out, and why nobody missed it.",
+    "How you checked that the quality was still good enough.",
+    "What was saved, with a number."
+   ],
+   "avoid": [
+    "A cheap solution that somebody had to repair later.",
+    "Saving money without saying what it cost you."
+   ]
+  },
+  {
+   "id": "sup-b13",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b13"
+   ],
+   "cluster": "safety",
+   "q": "Tell me about a choice in your work that could have hurt people you would never meet. What did you do about it?",
+   "theme": "The people behind the system",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-scale",
+    "amzn-ownership"
+   ],
+   "look": [
+    "Who could have been hurt, and how.",
+    "How you noticed it, although nobody had asked.",
+    "What you changed.",
+    "What it cost, and why it was worth it."
+   ],
+   "avoid": [
+    "Speaking only about rules, not about people.",
+    "A risk that you saw and did not report."
+   ]
+  },
+  {
+   "id": "sup-b14",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b14"
+   ],
+   "cluster": "simplify",
+   "q": "Tell me about something you changed so that your team's work became safer, fairer or less tiring.",
+   "theme": "Better work for the team",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-employer",
+    "amzn-simplify"
+   ],
+   "look": [
+    "What the work was like before.",
+    "How you found out what bothered people.",
+    "The change, and who had to agree to it.",
+    "What the team said or did afterwards."
+   ],
+   "avoid": [
+    "A change that helped only you.",
+    "Deciding for the team without asking them."
+   ]
+  },
+  {
+   "id": "sup-b15",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b15"
+   ],
+   "cluster": "persuade",
+   "q": "Tell me about a time someone asked for a small fix and you proposed something bigger. How did you win them over?",
+   "theme": "A bigger answer",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-big",
+    "amzn-customer"
+   ],
+   "look": [
+    "The small request, and the need behind it.",
+    "Why the small fix was not enough.",
+    "The first step you offered, so that the big idea felt safe.",
+    "What changed in the end."
+   ],
+   "avoid": [
+    "Making it bigger because it was more interesting for you.",
+    "Leaving the person without the small fix they needed today."
+   ]
+  },
+  {
+   "id": "sup-b16",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b16"
+   ],
+   "cluster": "persuade",
+   "q": "Tell me about advice you gave that was not taken. What did you do next?",
+   "theme": "Advice that was not taken",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-backbone",
+    "amzn-trust"
+   ],
+   "look": [
+    "Your advice in one sentence, and the reason for it.",
+    "The other person's reason, told fairly.",
+    "How you helped to make their choice work.",
+    "What you learned, whoever was right."
+   ],
+   "avoid": [
+    "\"I told you so.\"",
+    "Helping only halfway after you lost the argument."
    ]
   }
  ],

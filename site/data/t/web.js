@@ -1131,5 +1131,572 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "from": [
    "support-interview:rum-canary"
   ]
+ },
+ {
+  "id": "soap-web",
+  "term": "SOAP",
+  "topic": "web",
+  "match": [
+   "SOAP"
+  ],
+  "short": "An older and strict way to call a service. Each message is XML, and a contract lists every field.",
+  "ex": "A bank's system from 2008 often speaks SOAP. A new mobile app usually speaks REST.",
+  "test": "A 500 with XML in the body can be a SOAP fault. Read it before you call the server broken.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:soap-web"
+  ]
+ },
+ {
+  "id": "stack-trace",
+  "term": "Stack trace",
+  "topic": "web",
+  "match": [
+   "stack trace",
+   "stack traces",
+   "Traceback"
+  ],
+  "short": "The list of functions that were running when the code failed, with file names and line numbers.",
+  "ex": "In Python, read the last line first. It holds the error itself.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:stack-trace"
+  ]
+ },
+ {
+  "id": "memory-leak",
+  "term": "Memory leak",
+  "topic": "web",
+  "match": [
+   "memory leak",
+   "memory leaks"
+  ],
+  "short": "Memory that a program keeps although it doesn't need it any more. It grows until the program slows down or is killed.",
+  "test": "\"Fine after each restart, slow after two days\" points here.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:memory-leak"
+  ]
+ },
+ {
+  "id": "event-loop",
+  "term": "Event loop",
+  "topic": "web",
+  "match": [
+   "event loop"
+  ],
+  "short": "The way JavaScript works through its jobs, one after the other. A long job makes everything else wait.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:event-loop"
+  ]
+ },
+ {
+  "id": "hash-web",
+  "term": "Hash (of a password or file)",
+  "topic": "web",
+  "match": [
+   "hashed",
+   "hashing",
+   "stored hashes"
+  ],
+  "short": "A fixed-length fingerprint of some data. You can't turn it back into the data.",
+  "vs": "Encrypted data can be read again with the key. A hash can't.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:hash-web"
+  ]
+ },
+ {
+  "id": "digital-signature",
+  "term": "Digital signature",
+  "topic": "web",
+  "match": [
+   "digital signature",
+   "digital signatures"
+  ],
+  "short": "Proof that a message comes from the holder of a private key and wasn't changed. Anyone can check it with the public key.",
+  "ex": "Cognito signs its tokens. Your API checks them with Cognito's public key.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:digital-signature"
+  ]
+ },
+ {
+  "id": "data-key",
+  "term": "Data key",
+  "topic": "web",
+  "match": [
+   "data key",
+   "data keys"
+  ],
+  "short": "A key that encrypts one file. It's stored next to the file, and is itself encrypted with a KMS key.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:data-key"
+  ]
+ },
+ {
+  "id": "idp-web",
+  "term": "Identity provider (IdP)",
+  "topic": "web",
+  "match": [
+   "identity provider",
+   "identity providers"
+  ],
+  "short": "The system that checks who you are and tells other apps, such as a company's sign-in system or Google.",
+  "ex": "With single sign-on, the company's identity provider checks the password. Your app never sees it.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:idp-web"
+  ]
+ },
+ {
+  "id": "redrive-sfn",
+  "term": "Redrive",
+  "topic": "web",
+  "match": [
+   "redrive"
+  ],
+  "short": "To continue failed work after the cause is fixed. In Step Functions, a failed run goes on from the step that failed. In SQS, messages move from the dead-letter queue back to their queue.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:redrive-sfn"
+  ]
+ },
+ {
+  "id": "function-url",
+  "term": "Function URL",
+  "topic": "web",
+  "match": [
+   "function URL",
+   "function URLs"
+  ],
+  "short": "A web address that calls one Lambda function directly, without API Gateway.",
+  "vs": "API Gateway adds routes, limits per customer, request checks and more. A function URL is only the door.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:function-url"
+  ]
+ },
+ {
+  "id": "event-rule",
+  "term": "EventBridge rule",
+  "topic": "web",
+  "match": [
+   "EventBridge rule",
+   "EventBridge rules"
+  ],
+  "short": "A filter that watches events and sends the ones that match to a target, such as a function.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:event-rule"
+  ]
+ },
+ {
+  "id": "cache-aside",
+  "term": "Cache-aside",
+  "topic": "web",
+  "match": [
+   "cache-aside"
+  ],
+  "short": "The app looks in the cache first. If the value isn't there, it reads the database and puts a copy into the cache.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:cache-aside"
+  ]
+ },
+ {
+  "id": "cache-stampede",
+  "term": "Cache stampede",
+  "topic": "web",
+  "match": [
+   "cache stampede"
+  ],
+  "short": "Many requests miss the cache in the same moment, and all of them hit the database at once.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:cache-stampede"
+  ]
+ },
+ {
+  "id": "ses-sandbox",
+  "term": "SES sandbox",
+  "topic": "web",
+  "match": [
+   "SES sandbox",
+   "in the sandbox"
+  ],
+  "short": "The test mode of a new email account on AWS. It sends only to addresses you have verified.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:ses-sandbox"
+  ]
+ },
+ {
+  "id": "bounce-email",
+  "term": "Bounce and complaint",
+  "topic": "web",
+  "match": [
+   "bounces",
+   "bounce rate",
+   "complaints"
+  ],
+  "short": "A bounce is an email that couldn't be delivered. A complaint is a reader who marked it as spam. Too many of either, and sending is paused.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:bounce-email"
+  ]
+ },
+ {
+  "id": "app-link",
+  "term": "Universal link and app link",
+  "topic": "web",
+  "match": [
+   "universal link",
+   "universal links",
+   "app link",
+   "app links"
+  ],
+  "short": "A normal web address that opens the app when it's installed. Apple says universal link, Android says app link.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:app-link"
+  ]
+ },
+ {
+  "id": "cert-pinning",
+  "term": "Certificate pinning",
+  "topic": "web",
+  "match": [
+   "certificate pinning",
+   "pinned certificate"
+  ],
+  "short": "An app accepts only one exact certificate or key. When the server changes it, the app can't connect until people update.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:cert-pinning"
+  ]
+ },
+ {
+  "id": "mqtt",
+  "term": "MQTT",
+  "topic": "web",
+  "match": [
+   "MQTT"
+  ],
+  "short": "A light way for devices to send and receive messages over one open connection.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:mqtt"
+  ]
+ },
+ {
+  "id": "xss",
+  "term": "XSS (cross-site scripting)",
+  "topic": "web",
+  "match": [
+   "XSS",
+   "cross-site scripting"
+  ],
+  "short": "Text from one person runs as code in another person's page, because the site shows it as HTML and not as text.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:xss"
+  ]
+ },
+ {
+  "id": "csrf",
+  "term": "CSRF (cross-site request forgery)",
+  "topic": "web",
+  "match": [
+   "CSRF",
+   "cross-site request forgery"
+  ],
+  "short": "Another website makes your browser send a request to a site where you're signed in. Your cookie goes along, so the site thinks you meant it.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:csrf"
+  ]
+ },
+ {
+  "id": "sql-injection",
+  "term": "SQL injection",
+  "topic": "web",
+  "match": [
+   "SQL injection"
+  ],
+  "short": "Text from a form ends up inside a database command and changes what the command does. Parameters stop it.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:sql-injection"
+  ]
+ },
+ {
+  "id": "idor",
+  "term": "IDOR (insecure direct object reference)",
+  "topic": "web",
+  "match": [
+   "IDOR",
+   "insecure direct object reference"
+  ],
+  "short": "You change the ID in an address and see someone else's data, because the server checks who you are but not what's yours.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:idor"
+  ]
+ },
+ {
+  "id": "ddos",
+  "term": "DDoS",
+  "topic": "web",
+  "match": [
+   "DDoS"
+  ],
+  "short": "Many computers send traffic to one site at the same time, until real users can't get in.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:ddos"
+  ]
+ },
+ {
+  "id": "rate-based-rule",
+  "term": "Rate-based rule",
+  "topic": "web",
+  "match": [
+   "rate-based rule",
+   "rate-based rules",
+   "rate rule",
+   "rate rules"
+  ],
+  "short": "A rule in AWS WAF that blocks a sender with too many requests in a short time.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:rate-based-rule"
+  ]
+ },
+ {
+  "id": "aws-shield",
+  "term": "AWS Shield",
+  "topic": "web",
+  "match": [
+   "AWS Shield Standard",
+   "AWS Shield",
+   "Shield Advanced"
+  ],
+  "short": "Protection against floods of traffic. The Standard version is on for every customer, free of charge. The Advanced version costs extra and adds help from specialists.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:aws-shield"
+  ]
  }
 ]);

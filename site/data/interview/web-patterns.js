@@ -1,4 +1,4 @@
-// Web and mobile interview guide, part 6: three question patterns. Original questions with short answers.
+// Web and mobile interview guide, part 7: three question patterns. Original questions with short answers.
 (function () {
   var G = window.INTERVIEW.web;
   G.patterns = [

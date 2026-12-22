@@ -32,7 +32,13 @@
       ],
       q: "You ran an invalidation and one customer still sees the old page. What now?",
       a: "The invalidation only cleared CloudFront. That customer's browser can have its own copy, and I can't reach that from the server. First I'd check my own view, with curl, to see that CloudFront really serves the new page. Then I'd ask the customer to try a private window. If that shows the new page, it's their browser's cache, and a hard reload fixes it for them. Then I'd fix the reason, so it doesn't happen on each release. I'd look at the `Cache-Control` header on the HTML page. If it says to keep the page for a day, some users will see old pages for a day. HTML should be checked each time, and script files should have a version in their name.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "What decides whether two requests get the same copy?",
+          a: "The cache key: the path, plus the query strings, headers and cookies you chose. Leave out one that matters, and people see the wrong page. [[f_key]]" },
+        { q: "You cleared CloudFront, and one user still sees the old page. Why?",
+          a: "Their own browser has a copy, and you can't clear that. A new file name for each release solves it. [[f_update]]" }
+      ] },
     { id: "cf-oac", group: "hosting", imp: "more", title: "Origin Access Control for S3",
       what: "Origin Access Control (OAC) lets CloudFront read a private S3 bucket, so nobody can go around CloudFront. The bucket's policy must allow CloudFront, and name your distribution. [[f_oac]]",
       ex: { label: "What OAC needs: one statement, inside \"Statement\" in the bucket policy",
@@ -125,7 +131,13 @@
       ],
       q: "Small uploads work and large ones fail. How do you find the cause?",
       a: "The size is the difference, so I'd look for the first limit on the path. I'd also find the exact size where it starts to fail, because that number often names the limit. Around 1 MB is a common web server default. 6 MB is Lambda, 10 MB is API Gateway. If there's no fixed size and it fails after about the same time, it's a timeout on a slow connection. Then I'd read the status code. A 413 means too large. A 504 means too slow. The lasting fix is to stop sending files through the API. The app asks the API for a presigned URL and uploads straight to S3, in parts if the file is big. Then a dropped connection only costs one part.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "Why send large files straight to S3 and not through the API?",
+          a: "API Gateway takes 10 MB at most, and Lambda about 6. A presigned URL lets the phone talk to S3 directly. [[a_limits l_limits]]" },
+        { q: "A presigned URL says it's valid for a day, but it stops after an hour. Why?",
+          a: "It was signed with temporary credentials. When they expire, the URL dies too. [[s_presign]]" }
+      ] },
     { id: "amp-host", group: "hosting", imp: "more", title: "Amplify hosting and build settings",
       what: "AWS Amplify builds your web app from Git and hosts it, with HTTPS and a CDN. There are two hosting products: the newest Amplify (Gen 3), which AWS recommends for new apps, and Amplify Hosting, which works with the older generations. [[g_welcome h_welcome]]",
       ex: { label: "amplify.yml: the build file for Amplify Hosting",
@@ -233,7 +245,12 @@
       checks: ["Is the code calling GetItem and Query, or Scan?", "Does the app read `UnprocessedItems` and send them again? [[d_batch]]"],
       q: "A user saves their profile, the page reloads, and the old name shows. It's right a second later. Why?",
       a: "That fits a read that came too soon. By default, DynamoDB reads are eventually consistent. The write is safe, but a read just after it can still return the old value. First I'd rule out the simple things: a cached page, or the browser showing old data. Then I'd check how the code reads. If it reads from the table, it can ask for a strongly consistent read. If it reads from a global secondary index, it can't, so I'd read from the table or show the user the value they just saved. I'd say to the customer that nothing was lost. It's a timing effect, and there's a setting for it. In a SQL database, once a write is saved, the next read from the same database sees it. DynamoDB makes a different trade, so I'd check this early with anyone who comes from SQL.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "Query or Scan?", a: "Query reads one partition key, so it's fast. Scan reads the whole table and gets slower as it grows. [[ddb_nosql]]" },
+        { q: "You need to search by email, but the key is the user ID. What do you do?",
+          a: "Add a global secondary index with the email as its key. It's a copy that is a moment behind. [[d_read]]" }
+      ] },
     { id: "ddb-throttle", group: "data", imp: "more", title: "DynamoDB throttling and hot keys",
       what: "DynamoDB refuses requests above the table's capacity or above what one partition, a slice of the table, can take. Each partition handles up to 3,000 read units and 1,000 write units per second, so one very busy key can be throttled while the table looks quiet. [[d_key]]",
       breaks: [
@@ -248,7 +265,13 @@
       ],
       q: "DynamoDB throttles writes, but the table uses only 20% of its capacity. How is that possible?",
       a: "The table's total can look fine while one slice of it is overloaded. DynamoDB splits a table into partitions, and each one has its own limit. If most writes use the same partition key, they all land in one place. I'd read the throttling reason in the error. Then I'd turn on Contributor Insights, which lists the keys that are throttled most. If one key stands out, that's the answer. I'd also check the indexes, because a slow index can hold back writes to the main table. Raising the capacity doesn't help much with a hot key. The fix is to spread the writes, for example by adding a suffix to the key, or by collecting updates and writing less often.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "How do you spread one very popular key?",
+          a: "Add a suffix, such as `product#1` to `product#10`, write to one at random, and read all ten. [[d_shard]]" },
+        { q: "Would on-demand mode have saved them?",
+          a: "Partly. It grows with traffic, but one hot key still has its own limit. [[d_ondemand d_key]]" }
+      ] },
     { id: "rds-conn", group: "data", imp: "more", title: "RDS: when the app can't connect",
       what: "RDS runs databases like Postgres and MySQL for you. An app usually fails to connect for one of two reasons: the network blocks it, or the database has no free connections left. [[r_trouble r_limits]]",
       table: { head: ["What you see", "What it means"],
@@ -271,7 +294,13 @@
       ],
       q: "The app says \"too many connections\" at peak time. What do you do?",
       a: "First I'd look at who holds the connections. In Postgres I'd check `pg_stat_activity`, which shows each connection and what it's doing. Many idle ones means the app opens them and doesn't give them back. Many busy ones means slow queries. To get people working, I might restart the part of the app that leaks, or limit how many copies of the app run. I'd be careful with raising the maximum, because each connection uses memory on the database. The lasting fix is a connection pool, a small set of connections that the app shares. With Lambda, each copy has its own, so a pool inside the function doesn't help much. There I'd put RDS Proxy in between.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "What's a normal way for a connection to leak?",
+          a: "The code opens one, an error happens, and the line that gives it back is never reached. In Python, use `with`." },
+        { q: "RDS Proxy is on, and connections still pile up. Why?",
+          a: "Some sessions get pinned: they use settings that tie them to one connection, so the proxy can't share it. [[r_proxy]]" }
+      ] },
     { id: "sqs", group: "data", imp: "more", title: "SQS: queues between parts of an app",
       what: "SQS holds messages until a worker is ready, so a slow or broken worker doesn't stop the app. The worker must delete each message when it's done (Lambda does this for you), or the message comes back after the visibility timeout, 30 seconds by default. [[q_vis]]",
       breaks: [
@@ -286,7 +315,15 @@
       ],
       q: "Customers get the same confirmation email twice. The app uses a queue. Why?",
       a: "A message was handled twice. I'd check two causes. One, the worker is too slow. The queue hides a message for a set time while someone works on it. If the job takes longer, the message shows up again and a second worker sends the email again. I'd compare the job's time with that setting. Two, it's normal. A standard queue promises at least one delivery, so now and then it's more than one. So I'd fix the time setting, and also make the work safe to repeat. Before sending, the worker checks if this order's email was already sent, and it saves that fact. If it's one message coming back many times, I'd look at the dead-letter queue settings.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "How do you make a worker safe to run twice?",
+          a: "Give each message a business ID, such as the order number. Save the ID with the result, and skip it if it's already there." },
+        { q: "Standard or FIFO?",
+          a: "Standard is faster and may repeat or mix up messages. FIFO keeps the order within a group and removes copies sent within 5 minutes. [[q_std q_fifo]]" },
+        { q: "The backlog grows. How do you tell if it's too much work or a stuck worker?",
+          a: "Look at the age of the oldest message and at the deletes. Many deletes: too much work. None: the worker is stuck. [[q_metrics]]" }
+      ] },
     { id: "sns", group: "data", imp: "less", title: "SNS: one message, many receivers",
       what: "SNS sends each message to everyone subscribed to a topic: queues, functions, web addresses, email, text messages or phones. SQS keeps messages for one worker, while SNS pushes copies out at once. [[n_what]]",
       breaks: [
@@ -301,7 +338,13 @@
       ],
       q: "When would you use SNS, SQS or both?",
       a: "I'd use a queue when one worker should do each job once, at its own pace. I'd use SNS when several parts need to hear about the same event. Often it's both. An order comes in, SNS announces it, and three queues each get a copy: one for the email, one for stock, one for reports. If the report worker is down for an hour, its messages wait in its own queue, and the emails still go out. It also makes problems easier to find, because each queue shows its own backlog. I'd look at the queue that's growing.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "One order must reach three systems. How do you set it up?",
+          a: "One SNS topic, three SQS queues. The queue's policy must let the topic send. If one system is down, its messages wait in its own queue. [[sns_sqs]]" },
+        { q: "The worker gets JSON inside JSON. Why?",
+          a: "SNS wraps the message in its own envelope. Turn on raw message delivery, or unwrap it in the code. [[sns_raw]]" }
+      ] },
     { id: "push", group: "data", imp: "less", title: "Mobile push messages",
       what: "A push message goes from your server to SNS, then to Apple's service (APNs) or Google's (FCM), and then to the phone. The app gives you a device token, the phone's address for push, and SNS stores it as a platform endpoint. [[n_push n_endpoint]]",
       breaks: [
@@ -329,6 +372,46 @@
       q: "A bug happens only on one phone model. You don't own that phone. What do you do?",
       a: "I'd try to see it myself, on that same model. AWS Device Farm gives you real phones in the cloud that you control from a browser. I'd pick the same model and system version, install the same app version and repeat the user's steps. Then I'd read the logs. If it fails there too, I have something the developers can work on, with a video and logs. If it doesn't, the model isn't the cause. Then I'd compare the rest: network, language setting, account, free space. I'd bring in the app's developers for the fix. My part is to make the problem repeatable and to narrow it down, because a problem you can repeat is a problem you can hand to the right person.",
       basis: "know" },
+    { id: "cache-app", group: "data", imp: "less", title: "Caching in the app with ElastiCache",
+      what: "ElastiCache keeps copies of common answers in memory, so the app asks the database less often. The usual pattern is: look in the cache, and only if it isn't there, ask the database and save the answer. [[elasticache_what cache_strat]]",
+      breaks: [
+        "**Old data.** The database changed and the cache didn't. Give every entry an end time, called a TTL, and delete the entry when you write. [[cache_strat]]",
+        "**The cache restarts, and the database falls over.** It suddenly gets all the traffic that the cache used to answer. [[bl_cache]]",
+        "**Everyone asks for the same missing item at once.** Let one request fetch it while the others wait. [[bl_cache]]",
+        "**One user sees another user's data.** The key didn't include who was asking."
+      ],
+      checks: [
+        "Hit rate: `CacheHits` compared with `CacheMisses`. If it drops, the database load goes up at the same time.",
+        "Take one wrong value and compare the cache, the database and the time of the last write.",
+        "Can the app reach the cache at all? It sits inside your VPC, so check the security group first."
+      ],
+      q: "After a cache restart, the whole site goes down. Why, and what do you do?",
+      a: "The cache was hiding how much the database really has to do. When it's empty, every request goes to the database, and the database can't keep up. Then requests pile up, users press reload, and it gets worse. Right now, I'd cut the load. Let in part of the traffic, turn off the heaviest page, and let the cache fill again. Then let everyone back in, step by step. Later, I'd change three things. Let only one request at a time rebuild a missing item. Give entries slightly different end times, so they don't all expire together. And test once what happens with an empty cache, before it happens on a busy day. The question is the same for every cache, a CDN too: what happens to the server behind it when the copy is gone?",
+      basis: "know",
+      next: [
+        { q: "Cache first, or write to both?",
+          a: "Cache first is simple and keeps only what people ask for, but it can be stale. Writing to both keeps it fresh, but stores things nobody reads. [[cache_strat]]" }
+      ] },
+    { id: "email", group: "data", imp: "less", title: "Email from the app with SES",
+      what: "Amazon SES sends email for your app, such as receipts and password resets. A new account starts in a sandbox, where you can send only to addresses you've verified, 200 a day. [[ses_prod]]",
+      breaks: [
+        "**Works for the team, not for customers.** The account is still in the sandbox. The sandbox is separate for each Region. [[ses_prod]]",
+        "**Mail lands in spam.** The domain has no DKIM, SPF or DMARC records, which prove to the receiver that the mail is really from you. [[ses_auth ses_dmarc]]",
+        "**Sending stops.** Too many bounces or complaints, and AWS can pause the account. [[ses_rep]]",
+        "**One person never gets mail.** Their address is on the suppression list after an earlier bounce or complaint. [[ses_sup]]"
+      ],
+      checks: [
+        "Ask: is it everyone, one mail provider or one person?",
+        "`aws sesv2 get-account` shows whether the account is out of the sandbox and what its limits are.",
+        "Did SES accept the message? If yes, look for bounces and complaints, not at your code."
+      ],
+      q: "Password reset emails arrive for our own staff, but not for customers. What's going on?",
+      a: "Staff yes, customers no. That's a clean difference, so I'd ask what's special about the staff addresses. The likely answer is that they're verified, and the account is still in the SES sandbox. In the sandbox you can only write to verified addresses. I'd confirm it with one command that shows the account's status, in the Region the app uses, because the sandbox is separate for each Region. Then the customer asks AWS for production access. While they wait, they can help users reset by another way. If the account is already out of the sandbox, I'd check if SES accepted the messages. Accepted but not delivered means spam filters or bounces, so I'd look at the domain's DKIM and SPF records. To the user, a missing email is a sign-in problem, whatever the cause is. So I'd treat it with that urgency.",
+      basis: "know",
+      next: [
+        { q: "Cognito sends the codes. Does this apply?",
+          a: "Yes. Cognito's built-in sender has a small daily limit and is meant for testing. For real use, connect it to SES, and then the sandbox rules count. [[c_email]]" }
+      ] },
     { id: "sdk-creds", group: "access", imp: "more", title: "SDK credentials and Region",
       what: "An SDK is AWS's library for calling its services from code. It looks for credentials in a fixed list of places and stops at the first ones it finds, and it needs a Region, the part of the world where your resources are. [[k_creds k_region]]",
       breaks: [
@@ -359,7 +442,12 @@
       ],
       q: "A service slowed down for a minute, and then everything fell over. How do retries make that worse?",
       a: "When a service is slow, every client that gives up sends the request again. So at its weakest moment, the service gets two or three times the load. If several layers all retry, it multiplies: 5 layers with 3 tries each can turn one request into 243. The way out is to retry less and wait longer. Two or three tries, each after a longer wait, plus a random part so that clients don't come back at the same second. Retry in one layer only. And if the service keeps failing, stop calling it for a while. I'd also make sure that whatever we retry is safe to do twice.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "What's jitter?", a: "A random extra wait. Without it, all clients come back at the same second. [[b_retry]]" },
+        { q: "Who should retry when there are five layers?",
+          a: "One of them. If each layer tries three times, one click can become 243 calls at the bottom. [[b_retry]]" }
+      ] },
     { id: "iam", group: "access", imp: "more", title: "AccessDenied in an app (IAM)",
       what: "IAM decides who may do what in AWS, through policies, which are lists of allowed and denied actions. A request needs at least one \"allow\" and no \"deny\", and one explicit deny always wins. [[i_denied]] Source for the wording: [[i_denied]]",
       table: { head: ["The message says", "It means", "Fix"],
@@ -381,7 +469,13 @@
       ],
       q: "An app gets AccessDenied, but the role \"has S3 full access\". What else can block it?",
       a: "Full access on the role is only one of the policies in play. I'd read the end of the error, because AWS says which kind of policy refused it. If it says \"explicit deny\", a rule somewhere forbids it, and no extra allow will help. It could be the bucket's policy or a rule for the whole organization. If the bucket is in another account, that account must allow us as well. If the files are encrypted with a customer key, the role also needs the right to use that key. That one surprises people, because the error shows up on the file and the cause is the key. And I'd check that the app really runs as that role. I'd give the smallest right that fixes it, and test that nobody else gained access.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "The role allows it and there's no deny in the role. What else can say no?",
+          a: "The bucket's or key's own policy, a permissions boundary, a session policy, a VPC endpoint policy, or a rule for the whole organization. [[i_denied]]" },
+        { q: "How do you give access without giving too much?",
+          a: "Start from the exact action and resource in the error message. Allow that, test it, and stop there." }
+      ] },
     { id: "cw-logs", group: "watch", imp: "more", title: "CloudWatch Logs: finding the one line that matters",
       what: "CloudWatch Logs stores the text your services write, in log groups (one per function or API) and log streams (one per running copy). Logs Insights searches many of them at once with short queries. [[l_logs o_insights]]",
       ex: { label: "Logs Insights: the last 20 errors with their request IDs",
@@ -398,7 +492,11 @@
       ],
       q: "You have one failed request and millions of log lines. How do you find it?",
       a: "I don't search for the word \"error\" first. I narrow it down with facts. I'd ask the customer for the time with the time zone, the user and the address they called. If they have the reply headers, API Gateway's request ID is in there, and that takes me to the line in the API's access log. Without an ID, I'd open a window of a few minutes around that time and filter by path and status. The function has a request ID of its own. If the access log records it, I follow that one into the function's log. If not, I match by time and path. Then I read upward from the failure, because the first error is usually the cause and the last one is just what the user saw. If I could ask the customer for only two things, it would be the time and the exact address.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "The log has no line for the failed request. What does that tell you?",
+          a: "The request never got there, it went to another stage or Region, or the role may not write logs. Go one layer up. [[l_role]]" }
+      ] },
     { id: "cw-metrics", group: "watch", imp: "less", title: "CloudWatch metrics and alarms",
       what: "A metric is a number over time, such as errors per minute, and an alarm watches one and tells you when it crosses a line. How you sum up the number matters: an average can look calm while the slowest users suffer. [[o_stats]]",
       table: { head: ["Service", "Metrics"],
@@ -431,7 +529,11 @@
       ],
       q: "A request takes 6 seconds and touches five services. How do you find the slow one?",
       a: "I'd use a trace. X-Ray shows one request as a set of bars, one per step, so the longest bar is where I look first. If tracing isn't on, I'd turn it on, and use logs with timestamps in the meantime. I'd log the time before and after each outside call. Then I'd ask a second question: do these steps have to wait for each other? If five calls run one after another and none needs the result of the one before, they can run together.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "A trace is missing for the failed request. Why?",
+          a: "X-Ray records only a sample. For a rare error, use the logs, or raise the sampling for that path for a while. [[x_sampling]]" }
+      ] },
     { id: "rum", group: "watch", imp: "less", title: "CloudWatch RUM and canaries: what users feel",
       what: "RUM (real user monitoring) collects page load times, errors and crashes from real browsers and phones. A canary is a small script that acts like a user on a schedule, so you hear about a problem before customers do. [[o_rum o_canary]]",
       breaks: [

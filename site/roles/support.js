@@ -8,14 +8,14 @@ window.ROLES.push({
   "name": "Cloud support engineer (interviews and online assessment)",
   "short": "Cloud support",
   "title": "AWS support practice",
-  "lead": "Practice for the Support Engineer II role (AWS Support Engineering): the technical interviews first (Deployment, then Web and mobile, then Networking), then the online assessment. The questions and scenarios here are practice written from public documentation.",
+  "lead": "Practice for the Support Engineer II role (AWS Support Engineering): the technical interviews first (Deployment, then Web and mobile, then Incidents and Networking), then the online assessment. The questions and scenarios here are practice written from public documentation.",
   "tiers": {
     "more": "More important",
     "less": "Less important",
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours. Each step's quiz has a More important only button when time is short. Step 14 is for Web and mobile: about 1 hour. Step 15 is Networking, which comes up in both: about 1 hour 20 minutes. The rest were for the online assessment: about 3 hours 40 minutes",
+    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours. Each step's quiz has a More important only button when time is short. Step 14 is for Web and mobile: about 1 hour 15 minutes. Step 15 is about incidents and customer advice, and step 16 about networking. Both come up in every area: about 2 hours 20 minutes. The rest were for the online assessment: about 3 hours 40 minutes",
     "less": "About 3 hours 20 minutes, if you have time"
   },
   "quizTitle": "Technical quiz",
@@ -103,6 +103,19 @@ window.ROLES.push({
       ]
     },
     {
+      "id": "web",
+      "name": "Web and mobile apps on AWS",
+      "tier": "more",
+      "minutes": 40
+    },
+    {
+      "id": "support",
+      "name": "Incidents, reviews and customer advice",
+      "tier": "more",
+      "minutes": 25,
+      "guide": "sup-sup"
+    },
+    {
       "id": "spark",
       "name": "Spark",
       "tier": "more",
@@ -187,7 +200,7 @@ window.ROLES.push({
     "ops"
   ],
   "planTitle": "Priority list",
-  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. Step 14 prepares the Web and mobile one. Step 15 prepares the networking questions, which come up in both. The steps after it were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the Deployment topics and in Spark, Hadoop and networking in depth, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
+  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. Step 14 prepares the Web and mobile one. Steps 15 and 16 prepare what comes up in both: incidents with customer advice, and networking. The steps after it were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the Deployment topics and in Spark, Hadoop and networking in depth, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
   "plan": [
     {
       "key": "dep-quick",
@@ -494,19 +507,60 @@ window.ROLES.push({
     {
       "key": "web",
       "tier": "more",
-      "minutes": 60,
+      "minutes": 75,
       "name": "Web and mobile apps on AWS",
-      "why": "Amazon's posting for developer and mobile support asks for HTTP, troubleshooting API calls and serverless services. Parts 1, 5 and 6 of the guide take about 25 minutes with Only More important switched on. Then open the topics you are least sure of.",
+      "why": "Amazon's posting for developer and mobile support asks for HTTP, troubleshooting API calls and serverless services. Read part 1 of the guide, then the three patterns and the scenarios with Only More important switched on. Each topic ends with what they ask next. The quiz has outputs to read, such as logs and tokens.",
       "links": [
         [
           "Interview guide",
           "interview.html?guide=web"
         ],
         [
+          "Quiz, More important",
+          "quiz.html?topics=web&imp=more&count=all&start=1"
+        ],
+        [
+          "Quiz, all",
+          "quiz.html?topics=web&count=all&start=1"
+        ],
+        [
           "Terms",
           "terms.html?topic=web&brief=1"
         ]
-      ]
+      ],
+      "topics": [
+        "web"
+      ],
+      "missed": true
+    },
+    {
+      "key": "incident",
+      "tier": "more",
+      "minutes": 60,
+      "name": "Incidents and customer advice",
+      "why": "Amazon's posting asks for leading a team through an incident, reviews afterwards, talks with senior people about risk, and recovery exercises. This fits every area you may be interviewed for. Read part 1, answer the 8 role plays out loud, then take the quiz.",
+      "links": [
+        [
+          "Interview guide",
+          "interview.html?guide=incident"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=support&imp=more&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=support&brief=1"
+        ],
+        [
+          "Severity table",
+          "guide.html#sup-sup"
+        ]
+      ],
+      "topics": [
+        "support"
+      ],
+      "missed": true
     },
     {
       "key": "netdeep",

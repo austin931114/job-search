@@ -1,4 +1,4 @@
-// Web and mobile interview guide, part 7: troubleshooting scenarios. Original cases; the numbers in the messages to customers are examples.
+// Web and mobile interview guide, part 8: troubleshooting scenarios, and outputs to read. Original cases; the numbers in the messages to customers are examples.
 (function () {
   var G = window.INTERVIEW.web;
   G.scenarioGroups = [
@@ -7,7 +7,8 @@
     { id: "login", title: "Sign-in" },
     { id: "site", title: "Websites and releases" },
     { id: "data", title: "Data, files and access" },
-    { id: "users", title: "Some users only" }
+    { id: "users", title: "Some users only" },
+    { id: "read", title: "Read the output" }
   ];
   G.scenarios = [
     { id: "s-cors", group: "api", imp: "more", title: "CORS error on a new website",
@@ -76,6 +77,39 @@
       ],
       fix: "Raise their plan if the backend can take it. Ask them to add backoff with jitter. Spread the morning job over more minutes. [[k_retry]]",
       tell: "Your 9 am sync sends more calls per second than your plan allows. We've raised the limit, and spreading the sync over 5 minutes will keep you clear of it." },
+    { id: "s-200", group: "api", imp: "more", title: "The API says 200, but orders are missing",
+      says: "Your API says 200, but our orders never arrive.",
+      first: "Can you give me one missing order, with its time and its ID? One real example is worth more than a hundred complaints.",
+      steps: [
+        "Read the body of that 200, not only the status. Is there an error inside, or an \"accepted\" message? [[mdn_202]]",
+        "Follow the ID. Did the API save the order? Did a message reach the queue? Did the worker log it?",
+        "Look in the dead-letter queue. How many messages, and since when? [[q_dlq]]",
+        "Look at the function that calls the next step. Does it catch errors and carry on without a log line?",
+        "Count one hour: requests accepted against orders finished. Is it one order or 5 percent?"
+      ],
+      fix: "Repair the step that lost them, then resend the missing orders, each with its unique key so that none is done twice. Add an alarm on the dead-letter queue and on the gap between accepted and finished. [[b_idem]]",
+      tell: "Your orders reached us. 37 of them stopped in the next step, and the system didn't report it. We've processed them now, and you'll get an alert if it ever happens again." },
+    { id: "s-leak", group: "api", imp: "more", title: "Slower every day until a restart", says: "Our API gets slower every day, until we restart it.",
+      first: "Does a restart fix it at once, and for how long? That tells you that something builds up.",
+      steps: [
+        "Put four lines on one graph: memory, open connections, open files and traffic. Which one climbs while the traffic stays flat?",
+        "Memory climbs: compare two moments with a memory tool, such as `tracemalloc` in Python, and see which lines hold the new memory. [[py_tracemalloc]]",
+        "Connections climb: look for code that opens one and doesn't give it back after an error.",
+        "When did it start? Compare with the release list. A slow leak shows up days after the release that caused it.",
+        "In a container, check why it stopped the last time. \"Out of memory\" means that the platform killed it."
+      ],
+      fix: "Today: restart on a schedule, before it gets slow, and set an alarm on memory. Then fix the leak: give the cache a limit, or close what you open. Watch the same graph for a few days.",
+      tell: "Each request leaves a little memory behind, and after two days it's full. We restart it every night for now, so your users won't notice, and we're fixing the code that forgets to clean up." },
+    { id: "s-alb", group: "api", imp: "more", title: "A wave of 502s with each release", says: "We get a wave of 502 errors with each release.",
+      first: "Do they start when old servers leave, or when new ones join? The time of each step in the release tells you.",
+      steps: [
+        "Who makes the 502? Compare `HTTPCode_ELB_5XX_Count` with `HTTPCode_Target_5XX_Count`. [[elb_metrics]]",
+        "New servers: do they get traffic before the app is ready? Look at the health check path and how many good checks it needs. [[v_health]]",
+        "Old servers: are they stopped while they still answer requests? Compare the slowest request with the deregistration delay. [[elb_trouble]]",
+        "How many servers are left at the worst moment, and can they carry all the traffic?"
+      ],
+      fix: "Let the health check test that the app can really answer. Give old servers time to finish. Replace fewer servers at once, and add new ones before you remove old ones. [[v_health elb_trouble]]",
+      tell: "During a release, your old servers were switched off in the middle of a request. They now finish their work first, so your next release shouldn't cause errors. Let's watch it together." },
     { id: "s-vpc", group: "code", imp: "more", title: "Timeouts since the function joined a VPC",
       says: "Since we connected our function to the VPC, it times out.",
       first: "What does it call when it hangs: something on the internet, or something private?",
@@ -128,6 +162,30 @@
       ],
       fix: "Check the retention time first, because the clock started when the message was first sent. Fix the cause. Then move the messages back to the main queue, a few at a time. [[q_dlq]]",
       tell: "A new field in the orders broke the worker. It's fixed, and the 340 waiting orders are being processed now. None were lost." },
+    { id: "s-import", group: "code", imp: "more", title: "The new version fails on every call",
+      says: "The new version of our function fails on every call. It works on my laptop.",
+      first: "What does the first line of the log say? An import error means that your code never started. [[lam_tdeploy]]",
+      steps: [
+        "Is the last version still there? Move the alias back to it first, so that users are fine. [[l_alias]]",
+        "`Unable to import module`: is the library in the package? List the files with `unzip -l`. [[lam_tdeploy]]",
+        "\"Handler not found\": does the handler setting match the file and function name? [[lam_tdeploy]]",
+        "Compare `Architectures` and `Runtime` with the computer that built it. A library built on a Mac doesn't run on Linux. [[lam_pypkg]]",
+        "With a layer: are the files in the folder that this language looks in? [[lam_layers]]"
+      ],
+      fix: "Build the package in the pipeline, for Linux and the right chip, and test one call before the alias moves.",
+      tell: "Your code is fine. One of its libraries was built for your laptop's system, and Lambda runs a different one. We went back to the last version, and your new build is on its way." },
+    { id: "s-sfn", group: "code", imp: "more", title: "200 orders stuck in a workflow",
+      says: "200 orders are stuck in our workflow since last night.",
+      first: "Are they stuck or failed? A run that waits and a run that stopped need different fixes.",
+      steps: [
+        "Open one run in the console. Which step is marked, and what are its error and its cause? [[sfn_exec]]",
+        "Do all 200 stop at the same step with the same error?",
+        "\"Running\" for hours: the step waits for an answer that never came. Does it have a timeout? [[sfn_best]]",
+        "What did the finished steps do? Was a card charged? Was an email sent?",
+        "Is the service that failed healthy again?"
+      ],
+      fix: "Fix the cause, and try one order. For a Standard workflow, use redrive within 14 days: it goes on from the failed step and doesn't repeat the finished ones. Then add a retry, a plan B and a timeout to that step. [[sfn_redrive sfn_err sfn_best]]",
+      tell: "The stock service was down from 1:10 to 1:40, and 200 orders stopped there. No customer was charged twice. We've continued all of them from that step, and it will now wait and try again by itself." },
     { id: "s-redirect", group: "login", imp: "more", title: "redirect_mismatch after a new domain",
       says: "After we moved to a new domain, sign-in shows redirect_mismatch.",
       first: "Which callback URL does the app send? It's the value called `redirect_uri` in the call to the sign-in page.",
@@ -160,6 +218,18 @@
       ],
       fix: "Use your own sender through Amazon SES, AWS's email service, and move SES out of its own test mode first. [[c_email]] Move SMS out of the sandbox. Send the code again.",
       tell: "The built-in email sender has a daily limit, and you passed it. We've set up your own sender, so codes will arrive again." },
+    { id: "s-saml", group: "login", imp: "more", title: "A whole company can't sign in",
+      says: "Since this morning, nobody in our company can sign in with single sign-on.",
+      first: "Is it everyone in your company, and did your IT team change anything in the sign-in system since yesterday?",
+      steps: [
+        "Can users from other companies sign in? If yes, your app and the user pool work.",
+        "Get one failed sign-in: the time, the user and the message on the screen.",
+        "Browser: Network panel with Preserve log. Find `SAMLResponse` and decode it on your own computer. [[iam_samlview]]",
+        "Compare the signing certificate in it with the one in the metadata that Cognito has. [[cog_samlknow]]",
+        "Compare the audience with `urn:amazon:cognito:sp:POOL_ID`, and look at the NameID and the required attributes. [[cog_saml3p cog_samlknow]]"
+      ],
+      fix: "A new certificate: load the company's new metadata into the identity provider settings. If Cognito reads it from a web address, it can keep the old copy for up to 6 hours. [[cog_samlknow]]",
+      tell: "Your IT team renewed the certificate that signs your logins last night. Our side still had the old one. We've loaded the new one, and sign-in works. Next time, send us the new one before you switch, and nobody will notice." },
     { id: "s-oac", group: "site", imp: "more", title: "AccessDenied on an S3 site", says: "Our S3 website behind CloudFront shows AccessDenied.",
       first: "Every page, or only one?",
       steps: [
@@ -374,6 +444,125 @@
         "Is there an AWS event? Check AWS Health. [[o_health]]"
       ],
       fix: "Create what's missing, and read the Region from settings. For encrypted data in two Regions, KMS has keys that work in several. [[i_mrk]]",
-      tell: "The new Region didn't have the encryption key your files need. A normal key belongs to one Region. We've created one there and encrypted the files again with it." }
+      tell: "The new Region didn't have the encryption key your files need. A normal key belongs to one Region. We've created one there and encrypted the files again with it." },
+    { id: "s-email", group: "users", imp: "less", title: "Password emails reach staff only",
+      says: "Password emails reach our staff, but not our customers.",
+      first: "Does it fail for all customers, for one mail provider, or for one person?",
+      steps: [
+        "Is the SES account still in the sandbox, in the Region the app uses? Then only verified addresses get mail. [[ses_prod]]",
+        "Did SES accept the message? If not, read the error in the app's log.",
+        "Accepted, but it lands in spam: check the domain's DKIM, SPF and DMARC records. [[ses_auth ses_dmarc]]",
+        "One person only: is the address on the suppression list? [[ses_sup]]",
+        "Is sending paused because of too many bounces or complaints? [[ses_rep]]"
+      ],
+      fix: "Ask AWS for production access, verify the domain and add the records. Remove an address from the suppression list only if you know that it's valid again.",
+      tell: "Your email account was still in test mode, which allows only your own addresses. We've asked for full access. Until then, your support team can reset passwords by hand." },
+    { id: "s-iot", group: "users", imp: "less", title: "Half of the devices drop off", says: "Half of our devices go offline every few minutes.",
+      first: "What do these devices share: the version, the place, the settings or the day they were set up?",
+      steps: [
+        "Look at the disconnect reason in the IoT logs or events. [[iot_life]]",
+        "`DUPLICATE_CLIENTID`: two devices use the same name, and each new connection cuts the other. [[iot_life]]",
+        "`MQTT_KEEP_ALIVE_TIMEOUT`: the device was silent for too long, or its network is weak. [[iot_life]]",
+        "Authorization failure: is the certificate active, and does the policy allow this client ID and topic? [[iot_conn]]",
+        "Was a policy changed in the last few minutes? Changes take 6 to 8 minutes. [[iot_policies]]"
+      ],
+      fix: "Give each device its own client ID, for example its serial number. Let devices wait a random time before they connect again.",
+      tell: "Some devices were set up from the same copy, so they share one name, and only one can be online at a time. We're giving each one its own name in the next update." },
+    { id: "r01", group: "read", imp: "more", title: "A call that ends early", says: "What does this tell you?", sim: true,
+      ex: { label: "From a laptop",
+        code: "$ curl -v https://www.example.com/\n* Host www.example.com:443 was resolved.\n* Connected to www.example.com (203.0.113.20) port 443\n* SSL: no alternative certificate subject name matches target host name 'www.example.com'\ncurl: (60) SSL: no alternative certificate subject name matches target host name 'www.example.com'" },
+      steps: [
+        { do: "What it shows.", tells: "The certificate was made for other names, and `www.example.com` isn't one of them." },
+        { do: "What it rules out.", tells: "DNS, the firewall and a dead server. The name resolved, and the connection was made." },
+        { do: "The rule to keep.", tells: "A certificate error proves that DNS and the network are fine." }
+      ],
+      fix: "open the same address without `www`. If that works, the site needs a certificate that covers both names. [[f_cert g_ssl]]" },
+    { id: "r02", group: "read", imp: "more", title: "A function that goes quiet", says: "What does this tell you?", sim: true,
+      ex: { label: "From CloudWatch Logs",
+        code: "START RequestId: 8c1f2e90 Version: 42\nsettings loaded in 38 ms\nconnecting to 10.0.2.15:5432\n2026-12-22T10:15:33Z 8c1f2e90 Task timed out after 30.00 seconds\nREPORT RequestId: 8c1f2e90 Duration: 30000.00 ms Memory Size: 512 MB Max Memory Used: 74 MB" },
+      steps: [
+        { do: "What it shows.", tells: "The function waited for the database until its time was up. Port 5432 is Postgres." },
+        { do: "What it rules out.", tells: "Slow code and too little memory. It used 74 of 512 MB, and everything before the connection took 38 ms." },
+        { do: "The rule to keep.", tells: "Silence means that packets get lost on the way. \"Refused\" means that nobody listens." }
+      ],
+      fix: "no answer at all usually means that something drops the packets. Check that the database's security group allows the function's security group, then the subnets. A clear \"refused\" would mean something else: reachable, but nobody is listening. [[l_net r_trouble]]" },
+    { id: "r03", group: "read", imp: "more", title: "Two servers in one reply", says: "What does this tell you?", sim: true,
+      ex: { label: "Reply headers in the browser",
+        code: "HTTP/2 403\ncontent-type: application/xml\nserver: AmazonS3\nx-cache: Error from cloudfront\nvia: 1.1 d111111abcdef8.cloudfront.net (CloudFront)" },
+      steps: [
+        { do: "What it shows.",
+          tells: "The request reached S3, and S3 refused it. CloudFront only passed the answer on. `server: AmazonS3` and the XML give it away." },
+        { do: "What it rules out.", tells: "DNS, the certificate, and a block by CloudFront itself." },
+        { do: "The rule to keep.", tells: "Read `server` and `x-cache` together. One says who answered, the other says who passed it on." }
+      ],
+      fix: "does the file exist? S3 also says 403 for a missing file if the caller may not list the bucket. If it's there, check the bucket policy and the Origin Access Control. [[s_get f_oac f_403]]" },
+    { id: "r04", group: "read", imp: "more", title: "One red line in the console", says: "What does this tell you?", sim: true,
+      ex: { label: "From the browser's Console",
+        code: "Access to fetch at 'https://api.example.com/orders' from origin 'https://shop.example.com'\nhas been blocked by CORS policy: Response to preflight request doesn't pass access\ncontrol check: It does not have HTTP ok status." },
+      steps: [
+        { do: "What it shows.", tells: "The browser asked first with OPTIONS, and got an error status back. The real call was never sent." },
+        { do: "What it rules out.", tells: "A wrong value in the CORS header. It didn't get that far." },
+        { do: "The rule to keep.", tells: "When the preflight fails, the real call never leaves the browser." }
+      ],
+      fix: "send the OPTIONS call yourself with `curl -i -X OPTIONS`, and read the status. A 401 or 403 means that sign-in is demanded for OPTIONS too. A 404 or 405 means that there's no route for it. [[w_cors w_corserr a_httpcors]]" },
+    { id: "r05", group: "read", imp: "more", title: "Good and bad lines, mixed", says: "What does this tell you?", sim: true,
+      ex: { label: "From a load balancer's access log, shortened",
+        code: "time      path     status  target      target_status\n10:15:01  /orders  200     10.0.1.12   200\n10:15:01  /orders  200     10.0.2.31   200\n10:15:02  /orders  502     10.0.3.8    -\n10:15:04  /cart    200     10.0.1.12   200\n10:15:05  /cart    502     10.0.3.8    -\n10:15:07  /orders  200     10.0.2.31   200" },
+      steps: [
+        { do: "What it shows.",
+          tells: "Every 502 went to the same server, 10.0.3.8, and that server gave no answer. A dash means that no reply came back from it. [[elb_logs]]" },
+        { do: "What it rules out.", tells: "A bad path. Both paths work on the other servers." },
+        { do: "The rule to keep.", tells: "Sort the failures by server before you read a line of code." }
+      ],
+      fix: "take that server out, so that users are fine. Then ask why the health check still calls it healthy, and compare its version and its log with a good one. [[v_health]]" },
+    { id: "r06", group: "read", imp: "more", title: "What the database is busy with", says: "What does this tell you?", sim: true,
+      ex: { label: "In Postgres: select state, count(*) from pg_stat_activity group by state;",
+        code: "state               | count\nactive              |     3\nidle                |    12\nidle in transaction |    82" },
+      steps: [
+        { do: "What it shows.",
+          tells: "82 connections started a transaction and never finished it. They do nothing, and nobody else can use them. [[pg_mon]]" },
+        { do: "What it rules out.", tells: "A database that is overloaded with work. Only 3 queries are running." },
+        { do: "The rule to keep.", tells: "\"Idle in transaction\" is a leak in the app, not a busy database." }
+      ],
+      fix: "find the code path that opens a transaction and leaves it open, often after an error. Raising the connection limit only buys time." },
+    { id: "r07", group: "read", imp: "more", title: "A token that looks fine", says: "What does this tell you?", sim: true,
+      ex: { label: "The middle part of a token, decoded. The API's route requires the scope orders/read",
+        code: "{\n  \"sub\": \"a1b2c3\",\n  \"iss\": \"https://cognito-idp.us-east-1.amazonaws.com/us-east-1_AbCdEf\",\n  \"aud\": \"3n4example\",\n  \"token_use\": \"id\",\n  \"exp\": 1798000000\n}" },
+      steps: [
+        { do: "What it shows.", tells: "This is the ID token. `token_use` says so, and there's no `scope` in it." },
+        { do: "What it rules out.", tells: "A sign-in problem. The user did sign in." },
+        { do: "The rule to keep.", tells: "Decode the token first. `token_use`, `iss`, `aud` and `exp` answer most questions." }
+      ],
+      fix: "the app has to send the access token. When a route asks for a scope, API Gateway looks for it there. Then check the expiry time too. [[c_verify a_cognito]]" },
+    { id: "r08", group: "read", imp: "more", title: "The wrong permission?", says: "What does this tell you?", sim: true,
+      ex: { label: "From the app's log. The code calls GetObject on S3",
+        code: "User: arn:aws:sts::111122223333:assumed-role/web-app/i-0abc\nis not authorized to perform: kms:Decrypt\non resource: arn:aws:kms:us-east-1:111122223333:key/1234\nbecause no identity-based policy allows the kms:Decrypt action" },
+      steps: [
+        { do: "What it shows.",
+          tells: "The file is encrypted with a KMS key, and the role `web-app` may not use that key. The message names all three: who, what action, and which resource. [[i_denied s3_kms]]" },
+        { do: "What it rules out.", tells: "A missing S3 permission as the first problem. It would name `s3:GetObject`." },
+        { do: "The rule to keep.", tells: "Read the action in the message. Often it isn't the one you see in your code." }
+      ],
+      fix: "allow `kms:Decrypt` on this one key for this role. If it still fails, read the key's own policy." },
+    { id: "r09", group: "read", imp: "more", title: "Where the seconds go", says: "What does this tell you?", sim: true,
+      ex: { label: "Timing from curl, in seconds since the start",
+        code: "name lookup     0.004\nconnected       0.021\nTLS finished    0.058\nfirst byte      4.912\ntotal           4.930" },
+      steps: [
+        { do: "What it shows.",
+          tells: "The server thinks for almost five seconds before it sends the first byte. Then the reply arrives at once. [[curl_man]]" },
+        { do: "What it rules out.", tells: "DNS, the network, TLS and a big download." },
+        { do: "The rule to keep.", tells: "First byte minus TLS is the time the server spends thinking." }
+      ],
+      fix: "go to the server's side: a trace or the log of this one request, then the slowest query." },
+    { id: "r10", group: "read", imp: "more", title: "Same body, different answer", says: "What does this tell you?", sim: true,
+      ex: { label: "Two calls from the same web page",
+        code: "POST /orders        -> 201\ncontent-type: application/json\n{\"item\": 17, \"count\": 2}\n\nPUT /orders/42      -> 415\ncontent-type: text/plain;charset=UTF-8\n{\"item\": 17, \"count\": 3}" },
+      steps: [
+        { do: "What it shows.",
+          tells: "415 means \"I don't accept this kind of data\". The body is JSON, but the second call says it's plain text. [[mdn_415]]" },
+        { do: "What it rules out.", tells: "Sign-in, the route and the values. The server refused it because of the label." },
+        { do: "The rule to keep.", tells: "Compare the headers before you compare the code." }
+      ],
+      fix: "set `content-type: application/json` in the code of the second call. A browser sends `text/plain` when the code passes text and names no type." }
   ];
 })();

@@ -158,7 +158,13 @@
       ],
       q: "API Gateway returns 502, but the Lambda function's log shows no error. What's wrong?",
       a: "If the function ran cleanly and API Gateway still says 502, I'd look at the reply itself. A REST API needs a set shape: a status code and a body that's a string. A very common mistake is returning the body as an object, without turning it into text. I'd run the function by itself with the same event and read what it returns. Then I'd compare it with the shape in the docs. If it only happens sometimes, I'd look for a code path that returns nothing at all, like an early exit for an empty list. The lasting fix is to build every reply in one helper function, and to test it with an empty result too.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "What's the difference between a 502 and a 500 from the same API?",
+          a: "502: the function ran and answered badly, or crashed. 500: API Gateway couldn't start it, for example because of a missing permission. [[l_apigw]]" },
+        { q: "Why would a customer avoid proxy integration?",
+          a: "They want to change the request or the reply without touching the code. The price is mapping errors by hand." }
+      ] },
     { id: "apigw-timeout", group: "api", imp: "more", title: "The 29-second limit and the 504",
       what: "API Gateway waits a limited time for the backend: 29 seconds by default on a REST API, and at most 30 on an HTTP API. When a REST API reaches the limit, the caller gets a 504, even if the function is still working and succeeds later. [[a_limits a_httpq a_gwtypes]] **Fixes, in order.** Make the slow step faster. Or accept the job, return an ID at once and do the work in the background. [[a_async]] A Regional or private REST API can also ask for a longer limit, which may lower your account's request limit. REST APIs can stream a reply for up to 15 minutes. [[a_limits a_stream]]",
       breaks: [
@@ -173,7 +179,13 @@
       ],
       q: "Customers get a 504, but the Lambda log says every call succeeded. Explain that.",
       a: "Two clocks are running. API Gateway waits 29 seconds by default, and the function has its own timeout, which can be much longer. So the function finishes at 40 seconds and logs a success, but API Gateway stopped waiting 11 seconds earlier and sent a 504. I'd prove it by comparing the function's duration with 29 seconds. Then I'd ask what takes so long. There are two good fixes. Make the work faster, or stop making the user wait. For a long job, the API can accept the request, return an ID right away and do the work in the background.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "Why not just raise the limit?",
+          a: "The user still waits. And if a mobile connection drops at 60 seconds, the work is lost anyway. For slow work, answer first and finish later." },
+        { q: "The function finished after the 504. What's the risk?",
+          a: "The client thinks it failed and sends it again. Now it's done twice, unless the function is safe to repeat." }
+      ] },
     { id: "apigw-auth", group: "api", imp: "more", title: "Who may call: authorizers and API keys",
       what: "An authorizer is the check that decides if a caller may use a route. The choices are IAM (AWS keys sign the call), a Cognito or JWT authorizer (checks a token) and a Lambda authorizer (your own code decides). [[a_authflow a_jwt a_lambdaauth]] Sources for the table: [[a_gwtypes a_restjwt a_cognito a_lambdaauth a_keysource i_sig]]",
       table: { head: ["Check", "Typical failure"],
@@ -195,7 +207,13 @@
       ],
       q: "A user is signed in. One page works and the next gives 403. What could cause that?",
       a: "Being signed in only proves who they are. Each page can call a different route, and each route can have its own rule. I'd find the failing call in the Network panel and read the exact message. Then I'd compare it with a call that works: same token, same type of check, same permission needed? A few causes come to mind. The second route needs a scope or group that this user doesn't have. With a JWT authorizer that's a 403, and with a Cognito one it's a 401. Or there's a Lambda authorizer with a cached answer that covers only the first route. You can spot that one, because it goes away when the cache expires and comes back. I'd also try another user who has more rights. So I'd keep two questions apart: is the user signed in, and is this user allowed?",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "Why does an authorizer's cache cause strange 403s?",
+          a: "It keeps one policy per token. If that policy names only the first path, the next path is refused until the cache ends. [[a_authout]]" },
+        { q: "Is an API key a way to sign in?",
+          a: "No. It says which app is calling, for limits. Keys get copied, so don't use one to prove who somebody is. [[a_plans]]" }
+      ] },
     { id: "apigw-throttle", group: "api", imp: "more", title: "Throttling and usage plans",
       what: "Throttling means refusing calls above a set rate, with status 429. In most Regions, the default is 10,000 calls per second for your whole account, with a short burst of 5,000, shared by all your APIs. [[a_account a_throttle]]",
       breaks: [
@@ -211,7 +229,13 @@
       ],
       q: "One customer gets 429 and nobody else does. What do you check?",
       a: "If it's only one customer, I'd start with what's special about them, and that's usually their API key and usage plan. I'd check the plan's rate and its quota. The rate is how many calls per second. The quota is how many per day, week or month. Then I'd look at their traffic. Did it grow, or is their code retrying in a tight loop? Retries can multiply the load. The quick fix may be raising their limit, if the backend can take it. I'd check that before I promise anything. The better fix is on their side: wait before each retry, a bit longer each time, with some randomness, and no more than a few tries.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "What's the difference between rate and burst?",
+          a: "Rate is how many calls per second in the long run. Burst is how many may come at the same moment. [[a_throttle]]" },
+        { q: "The customer is under their limit and still gets a 429. Why?",
+          a: "The limit of the whole account or of that stage was reached, by somebody else. [[a_throttle]]" }
+      ] },
     { id: "apigw-cors", group: "api", imp: "more", title: "Setting up CORS in API Gateway",
       what: "For a REST API, you create an OPTIONS method for the preflight, and your own replies must carry the CORS headers too. For an HTTP API, you fill in one CORS setting and API Gateway answers the preflight itself. [[a_cors a_httpcors]]",
       breaks: [
@@ -410,7 +434,13 @@
       checks: ["The REPORT line shows `Init Duration` only for a cold start. [[l_logs]]", "The first line of a new log stream is the start of a new copy."],
       q: "What is a cold start, and when would you do something about it?",
       a: "A cold start is the setup time when Lambda has no copy of the function ready. It loads the code, starts the language and runs the setup part. It's from under a tenth of a second to more than a second. I'd act only if users feel it. AWS says cold starts are usually under 1% of calls. So first I'd measure it: the REPORT line shows the setup time. If it matters, I'd go in order. Load less at startup. Give the function more memory, since that also gives it more CPU. If answers must always be fast, use provisioned concurrency, which keeps copies ready and costs money while they wait. The trade-off is simple: you pay to keep something ready, or your users pay with a wait.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "What stays between two calls, and what doesn't?",
+          a: "Anything outside the handler stays as long as the environment lives: connections, variables, files in `/tmp`. You can use it, but never rely on it. [[l_env]]" },
+        { q: "Does more memory only help memory?",
+          a: "No. CPU grows with it. A slow start or heavy code often gets faster with more memory. [[l_memory]]" }
+      ] },
     { id: "lam-limits", group: "lambda", imp: "less", title: "Timeout and memory",
       what: "You set how long one call may run (3 seconds by default, 30 minutes at most) and how much memory it gets (128 MB by default). More memory also means more CPU. [[l_timeout l_memory]]",
       breaks: [
@@ -444,7 +474,13 @@
       checks: ["ConcurrentExecutions (Maximum) next to Throttles.", "`aws lambda get-function-concurrency --function-name <name>`"],
       q: "Traffic didn't change, but the function is suddenly throttled. How can that be?",
       a: "Concurrency depends on two things: how many calls come in, and how long each one takes. If the calls get slower, more of them overlap, and you hit the limit with the same traffic. Take 100 calls a second at 1 second each. That's 100 at once. If the database slows down and each call takes 10 seconds, it's 1,000 at once, and that's the default limit for the whole account. So I'd put Duration and ConcurrentExecutions on one graph. If Duration rose first, the real problem is downstream, and raising the limit would push even more load on a struggling database. I'd also check if another function is using up the shared limit, and if someone set a reserved number.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "Reserved or provisioned concurrency?",
+          a: "Reserved is a guaranteed share and also a ceiling, and it's free. Provisioned keeps environments warm and costs money. [[l_reserved l_prov]]" },
+        { q: "How fast can one function grow?", a: "By 1,000 more environments every 10 seconds, up to the account's limit. [[l_scale]]" },
+        { q: "Why might you lower the limit on purpose?", a: "To protect a database behind it. A queue in front keeps the rest until it's their turn." }
+      ] },
     { id: "lam-perm", group: "lambda", imp: "more", title: "Two sides of permission",
       what: "The execution role says what your function may do, such as read a table. The resource-based policy says who may call your function, such as API Gateway or S3. [[l_role l_policy]]",
       breaks: [
@@ -473,7 +509,13 @@
       ],
       q: "After you connect a function to a VPC, calls to a payment provider time out. Why?",
       a: "Connecting a function to a VPC changes its way out. Before, Lambda gave it internet access. Now it uses the VPC's network, and it has no public address. So I'd check its subnets. It needs private subnets, and their route table has to send internet traffic to a NAT gateway. A public subnet isn't enough, and that surprises people. Then I'd check that the security group lets traffic out. If only some calls fail, I'd compare the subnets one by one, because copies of the function can sit in different ones. If the function only needs S3 or DynamoDB, a gateway endpoint is simpler, with no NAT.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "Would a public subnet fix it?",
+          a: "No. The function doesn't get a public address there. It needs a NAT gateway for the internet, or an endpoint for AWS services. [[l_vpc]]" },
+        { q: "How do you prove that it's the network?",
+          a: "Call something inside the VPC and something outside from the same function, each with a short timeout. One works and one doesn't." }
+      ] },
     { id: "lam-async", group: "lambda", imp: "more", title: "Three ways to call it, and who retries",
       what: "A function can be called and waited for (synchronous), handed an event and left alone (asynchronous), or fed by Lambda itself from a queue or stream. The way it's called decides who retries when it fails. [[l_retries]] Sources: [[l_retries l_async l_sqs]]",
       table: { head: ["Way", "Examples", "When it fails"],
@@ -493,7 +535,101 @@
       ],
       q: "Files uploaded to S3 trigger a function. A few files were never processed, and nobody saw an error. What happened?",
       a: "S3 hands the event over and doesn't wait, so no one was watching when it failed. Lambda tried again twice. After that, with no failure destination, it dropped the event. I'd check the AsyncEventsDropped and Errors metrics for that time. Then I'd find the failed calls in the log and see what those files have in common. Size and file names with odd characters are the first things I'd look at. To recover, I'd list the files in the bucket, compare them with what was processed, and send the missing ones again. That's safe only if the function can handle the same file twice. To prevent it, add a destination for failures and an alarm on it. And I'd count what went in and what came out, because quiet doesn't mean complete.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "How many times does Lambda try an async event?",
+          a: "Three times in all: the first try and two more. Then the event is dropped, unless you set a dead-letter queue or a failure destination. [[l_async l_dlq]]" },
+        { q: "Why must the function be safe to run twice?",
+          a: "Because retries are normal, and even a good event can arrive more than once. [[l_async]]" }
+      ] },
+    { id: "lam-pack", group: "lambda", imp: "more", title: "Works on the laptop, fails in Lambda",
+      what: "Lambda runs your code on Amazon Linux, with only the files you packed, the built-in runtime and any layers. Code that leans on something from your laptop, such as a library, a folder or a chip type, fails there. [[lam_pypkg lam_tdeploy]]",
+      breaks: [
+        "**`Runtime.ImportModuleError`.** A library isn't in the package, or it sits in the wrong folder. [[lam_tdeploy]]",
+        "**\"Handler not found\".** The handler setting doesn't match the file and function name in your code. [[lam_tdeploy]]",
+        "**A library with compiled parts was built for another system.** A Mac build doesn't run on Linux, and an x86_64 build doesn't run on arm64. [[lam_pypkg]]",
+        "**The layer is there, but the code can't find it.** Lambda unpacks layers into `/opt`, and each language looks only in set folders. [[lam_layers]]",
+        "**It worked with your own access.** On your laptop the code used your permissions. In Lambda it uses the function's role. [[l_role]]",
+        "**It writes a file next to the code.** Only `/tmp` can be written to. [[l_env]]"
+      ],
+      checks: [
+        "Read the first log line of a failed call. An import error means that your code never started.",
+        "`unzip -l function.zip | head -20` shows if the handler file is at the top level and the library is inside.",
+        "`aws lambda get-function-configuration --function-name NAME --query \"[Runtime,Handler,Architectures,Layers]\"`",
+        "Build the package for Linux and for the same chip, or build and test inside AWS's Lambda container image. [[lam_pypkg]]"
+      ],
+      q: "The function works on the developer's laptop. In Lambda, every call fails with an import error. Why?",
+      a: "Every call fails, and with an import error. So the code never started. The library isn't there, or it's there and can't load. I'd check three things in order. Is the library in the package at all? Is it in the folder where Lambda looks, or in a layer with the right folder name? And was it built for Linux and for the same chip type as the function? The third one catches people with newer Macs, because their libraries are built for a different system. The lasting fix is to build in the same environment that runs the code, in the pipeline and not on a laptop. Lambda accepts container images too. I'd offer that to a team that already uses Docker, because then what they test and what they ship are the same image.",
+      basis: "know",
+      next: [
+        { q: "The import works, but the first call is very slow. Why?",
+          a: "A big package takes longer to load, and that's part of the cold start. Remove unused libraries, or load them only when they're needed. [[l_best]]" },
+        { q: "When would you use a layer?",
+          a: "When several functions share the same library. A function can use up to 5, and layers work only with .zip packages, not with container images. [[lam_layers]]" },
+        { q: "How do you undo a bad release of a function?",
+          a: "Publish versions and let callers use an alias. Then the undo is moving the alias back to the last good version. [[l_alias]]" }
+      ] },
+    { id: "lam-url", group: "lambda", imp: "less", title: "Function URLs and private backends",
+      what: "A function URL gives one Lambda function its own web address, without API Gateway. API Gateway adds what a real product often needs: limits per customer, request checks, many routes and more ways to sign in. [[lam_urls cf_lwa]]",
+      breaks: [
+        "**403 on a new function URL.** Since October 2025 a caller needs two permissions, `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction`. Even with sign-in set to `NONE`, a policy must allow public access. [[lam_urlauth]]",
+        "**429.** The function reached its reserved concurrency. [[lam_urls]]",
+        "**It can't be reached from a private network.** Function URLs are public only. They don't support PrivateLink. [[lam_urls]]",
+        "**API Gateway can't reach a private service.** It needs a VPC link, which connects the API to a load balancer inside your network. [[apigw_priv]]"
+      ],
+      checks: [
+        "`aws lambda get-function-url-config --function-name NAME` shows the address and the sign-in type.",
+        "`aws lambda get-policy --function-name NAME` shows who may call it.",
+        "For a VPC link: is the load balancer's target healthy, and does its security group let the link in?"
+      ],
+      q: "A customer asks: do I need API Gateway, or is a function URL enough?",
+      a: "I'd ask what stands between the internet and the code. If it's one function, called by one partner, with IAM sign-in or a public webhook, a function URL is simple and cheap. I'd pick API Gateway as soon as they need limits per customer, API keys, checks on the request, many routes, or a private API. Those are hard to add by hand, and people usually need them later. One warning I'd give: a function URL is public. If the sign-in type is NONE, anyone who finds it can call it, and the customer pays for every call. So I'd set a reserved concurrency as a ceiling. So the real question is who should do the work of sign-in, limits and checks: your own code, or API Gateway.",
+      basis: "know",
+      next: [
+        { q: "How does API Gateway talk to a service with no public address?",
+          a: "Through a VPC link to a load balancer in the VPC. If calls time out, check the target's health and the security groups on that path. [[apigw_priv]]" }
+      ] },
+    { id: "lab", group: "lambda", imp: "more", title: "Build one function and break it",
+      what: "A tiny function with its own web address lets you see most Lambda failures with your own eyes. You need an AWS account and a browser, and you delete everything at the end. Then open Configuration, Function URL, and create one with the auth type NONE. That makes the address public, so nobody needs to sign in. [[lam_urls]] After the 429 row, remove the limit. Before the CORS row, set the auth type back to NONE. Then turn on CORS in the settings of the address, and try `fetch` again.",
+      table: { head: ["Do this", "What you should see", "What it teaches"],
+        rows: [
+          ["Open the address twice", "The first REPORT line has an `Init Duration`. The second doesn't [[l_env]]", "A cold start"],
+          ["Add `?mode=slow`", "An error after 3 seconds, and `Task timed out` in the log [[l_timeout]]", "The default timeout is short"],
+          ["Add `?mode=crash`", "The caller gets an error without a reason. The log has the trace [[lam_url_mon]]", "The caller never sees why"],
+          ["Add `?mode=memory`", "The function is killed, and `Max Memory Used` reaches the memory size [[l_logs]]", "Memory is a wall"],
+          [
+            "Add `?mode=s3`",
+            "`AccessDenied` for `s3:ListAllMyBuckets`. If it times out, set the timeout to 10 seconds [[i_denied l_role]]",
+            "The role decides, not the code"
+          ],
+          ["Set reserved concurrency to 0", "A 429, and no new log line [[lam_urls]]", "A refused call never runs"],
+          ["Change the auth type to AWS_IAM", "A 403, and no new log line [[lam_urlauth]]", "Refused at the door"],
+          [
+            "Call it from another site's Console with `fetch(\"ADDRESS\")`",
+            "A CORS error in the browser, and a normal call in the log [[w_cors]]",
+            "The browser hid the reply"
+          ]
+        ] },
+      ex: { label: "Lambda console: Create function, Python. Paste this, choose Deploy",
+        code: "import json, time, boto3\n\ndef lambda_handler(event, context):\n    mode = (event.get(\"queryStringParameters\") or {}).get(\"mode\", \"ok\")\n    print(\"mode:\", mode)\n    if mode == \"slow\":\n        time.sleep(20)\n    if mode == \"crash\":\n        raise ValueError(\"the price arrived as text\")\n    if mode == \"memory\":\n        big = bytearray(300 * 1024 * 1024)\n    if mode == \"s3\":\n        boto3.client(\"s3\").list_buckets()\n    return {\"statusCode\": 200,\n            \"headers\": {\"Content-Type\": \"application/json\"},\n            \"body\": json.dumps({\"ok\": True, \"mode\": mode})}" },
+      breaks: [],
+      checks: [
+        "After each call, open Monitor, View CloudWatch logs, and read the last lines.",
+        "In the Monitor tab, watch Errors, Throttles and Duration. Which one moved, and which one didn't?",
+        "Say out loud what the caller saw and what the log said. They're often two different stories.",
+        "Clean up: delete the function, its log group and its role. Until then the address is open to everybody."
+      ],
+      q: "Tell me about your experience with Lambda.",
+      a: "My production experience is with other ways to run a service, and I'd rather say that first. So for this job I built a small function, gave it an address, and broke it on purpose, one failure at a time. When it ran too long, the log said \"Task timed out\". When I set its concurrency to zero, the caller got a 429, and there was no new log line at all, because the code never started. That was the best lesson: an empty log doesn't mean that nothing happened. It means that I have to look one layer up. What I bring is the way I debug. I start from one exact call, I compare a good one with a bad one, and I change one thing at a time. The service is new to me. The method isn't.",
+      basis: "sample",
+      next: [
+        { q: "What would you add before real users come?",
+          a: "Sign-in on the address, an alarm on Errors and Throttles, a ceiling on concurrency, and releases by version and alias." },
+        { q: "How would you find the slow start in the log?",
+          a: "Only a cold start has an `Init Duration` in its REPORT line. I'd count those lines and compare them with the slow calls. [[l_env]]" },
+        { q: "Why is there no log line for the 429?",
+          a: "Lambda refused the call before my code ran, so there was nothing to log. It shows in the Throttles metric. [[l_metrics]]" }
+      ] },
     { id: "cog-pools", group: "signin", imp: "more", title: "User pools and identity pools",
       what: "A user pool is a list of users with a sign-in service that gives out tokens. An identity pool takes a token and gives back temporary AWS credentials, so an app can call something like S3 directly. [[c_what]]",
       table: { head: ["The app needs to", "Use"],
@@ -525,7 +661,12 @@
       ],
       q: "API Gateway rejects a token that Cognito just issued. How is that possible?",
       a: "The token can be perfectly good and still be the wrong one for that API. First I'd decode it and read `token_use`. With a Cognito authorizer on a REST API, a method without scopes wants the ID token. If the method has scopes, it wants the access token. Sending the other one gives a 401. Next I'd compare `iss`, the issuer. If the API points to the test user pool and the token comes from production, they don't match. Then the expiry time, and the scope. I'd test with the authorizer's test button in the console, which takes an ID token. If that passes, the authorizer is fine, and I'd look at what the app really sends. A wrong header name or a doubled \"Bearer\" in front of the token is worth checking. The method is the same as for any token: decode it, then compare each claim with what the API expects.",
-      basis: "know" },
+      basis: "know",
+      next: [
+        { q: "The user was removed from a group, but still has access. Why?",
+          a: "The group is written inside the token. It stays there until the token expires, or until you make the user sign in again." },
+        { q: "Which claim shows the token's type?", a: "`token_use`: `id` or `access`. An API that expects one refuses the other. [[c_verify]]" }
+      ] },
     { id: "cog-login", group: "signin", imp: "more", title: "The login page and common sign-in errors",
       what: "Cognito can host the sign-in page for you, and it's now called managed login (the older one is the hosted UI). Your app sends users there, and they come back to your callback URL with a code or an error. [[c_login]] All of these are on Cognito's troubleshooting page. [[c_trouble]]",
       table: { head: ["What you see", "What it means"],
@@ -547,6 +688,36 @@
       ],
       q: "Nobody can sign in since this morning. How do you start?",
       a: "Nobody at all means something shared broke, so I'd ask what changed this morning. A release, a new web address, a certificate, a setting in Cognito? Then I'd try to sign in myself, with the Network panel open and Preserve log ticked, and find the step that fails. If the login page shows `redirect_mismatch`, the app's address changed and isn't on the allowed list. If the password is accepted and then it fails, I'd look at any Lambda trigger, because Cognito gives it only 5 seconds. If a change caused it, I'd undo that first. People need to get back in before I write up the reason. While I work, I'd tell the customer what I know, what I'm checking and when they'll hear from me next. One question sorts these fast: is it one person, one group or everyone?",
-      basis: "know" }
+      basis: "know" },
+    { id: "sso", group: "signin", imp: "more", title: "Single sign-on with SAML",
+      what: "With SAML, a company's own sign-in system checks its staff and then sends your app a signed note that says who they are. In Cognito, your user pool is the app side, called the service provider, and the company's system is the identity provider. [[cog_saml cog_samlinit]]",
+      table: { head: ["Name", "What it's for", "What it passes"],
+        rows: [
+          ["SAML", "Signing in with a company account", "A signed XML note, the assertion [[what_sso]]"],
+          ["OpenID Connect", "Signing in, common in newer web and mobile apps", "A signed JSON token, the ID token [[j_oidc]]"],
+          ["OAuth 2.0", "Letting an app call an API for a user. It isn't sign-in by itself", "An access token [[j_oauth]]"]
+        ] },
+      breaks: [
+        "The two sides were set up with different names. The identity provider needs the address `https://DOMAIN/saml2/idpresponse` and the ID `urn:amazon:cognito:sp:POOL_ID`. [[cog_saml3p]]",
+        "The company replaced its signing certificate. Cognito keeps a copy of the metadata for up to 6 hours, so publish the old and new certificates together during a change. [[cog_samlknow]]",
+        "The user's NameID changed, for example because it was an email address and the person got a new one. Cognito then treats them as a new user. [[cog_samlknow]]",
+        "The user pool requires an attribute, such as email, and the note doesn't carry it. [[cog_samlknow]]",
+        "One person can't get in: nobody gave them access to the app in the company's system."
+      ],
+      checks: [
+        "Is it everyone from that company, or a few people? Everyone points to the certificate or the addresses. A few people point to access or attributes.",
+        "Browser: Network panel with Preserve log on. Sign in, find the request with `SAMLResponse`, and decode it on your own computer with `base64 --decode`. Don't paste it into a website, because it holds sign-in data. [[iam_samlview]]",
+        "In the decoded note, compare the audience, the destination, the NameID and the times with what your app expects."
+      ],
+      q: "Since this morning, nobody from one company can sign in with single sign-on. Other customers are fine. What do you check?",
+      a: "Everyone from one company, all at once, and the others are fine. So our app works, and the link to that one company is broken. That usually means something they share, and the first thing I'd suspect is the signing certificate. I'd ask their admin one question: did you change anything in your sign-in system since yesterday? Then I'd get one failed sign-in and read the note their system sent. I'd compare the certificate, the address and the audience with what our side has on file. If the certificate is new, we load their new metadata, and people can sign in again. To stop it next time, I'd have them publish the old and the new certificate together for a while before the switch. The question I'd start with is always the same: is it one person, one group or everyone?",
+      basis: "know",
+      next: [
+        { q: "Why does the app trust that note?",
+          a: "It's signed with the company's private key, and the app checks it with the public certificate from the metadata. Change one letter and the check fails." },
+        { q: "Should people start at your app or at their company's portal?",
+          a: "At your app, if you can choose. AWS calls that the better security practice, because your side then knows that it asked for the sign-in. [[cog_samlinit]]" },
+        { q: "Someone copies the note and sends it again. What happens?", a: "Cognito refuses a note that it has already seen. [[cog_samlknow]]" }
+      ] }
   ]);
 })();

@@ -1,4 +1,4 @@
-// Web and mobile interview guide, part 8: practice questions, easy to hard. The page shows the answers in a separate section.
+// Web and mobile interview guide, part 9: practice questions, easy to hard. The page shows the answers in a separate section.
 (function () {
   var G = window.INTERVIEW.web;
   G.practice = [
@@ -34,6 +34,14 @@
       a: "A read just after a write may still show the old value. It catches up, usually very soon. [[d_read]]" },
     { level: "easy", imp: "less", q: "What's a stage in API Gateway?",
       a: "A named, deployed copy of the API, like `dev` or `prod`, with its own address and settings. [[a_deploy]]" },
+    { level: "easy", imp: "more", q: "Two users have the same password. Why are the two stored hashes different?",
+      a: "Because the system adds a random value, called a salt, to each password before it hashes it. So nobody can see that they match, and lists of known hashes are useless. [[owasp_pw]]" },
+    { level: "easy", imp: "more", q: "What is a Lambda alias good for?",
+      a: "It's a name, such as `live`, that points to one version. You move it to release, and you move it back to undo. It can also send a small share of calls to the new version. [[l_alias]]" },
+    { level: "easy", imp: "more", q: "Which requests does CloudFront answer from its cache?",
+      a: "Only reads: GET and HEAD, and OPTIONS if you turn that on. POST, PUT and DELETE always go on to the server. [[f_behavior]]" },
+    { level: "easy", imp: "more", q: "A user deleted a file in an S3 bucket. Can you bring it back?",
+      a: "If versioning was on, yes. The delete only put a marker on top, and removing the marker brings the file back. If it was off, only a backup helps. It's off by default. [[s3_ver s3_undel]]" },
     { level: "medium", imp: "more", q: "The reply has `Access-Control-Allow-Origin: *`, but a call with cookies still fails. Why?",
       a: "With cookies, the browser doesn't accept `*`. The server must name the exact site and send `Access-Control-Allow-Credentials: true`. [[w_cors]]" },
     { level: "medium", imp: "more", q: "A 502 comes with the header `X-Cache: Error from cloudfront`. Who made the error?",
@@ -73,6 +81,24 @@
       a: "Once CORS is configured there, API Gateway writes the headers and ignores the ones from the backend. Change them in one place. [[a_httpcors]]" },
     { level: "medium", imp: "more", q: "What should an app do when a call returns 429?",
       a: "Wait, then try again with growing, slightly random waits, and stop after a few tries. If there's a `Retry-After` header, follow it. [[k_retry w_retryafter]]" },
+    { level: "medium", imp: "more", q: "API Gateway accepts 10 MB, but a function behind it fails with an 8 MB file. Why?",
+      a: "Lambda has its own limit of 6 MB for a call and its reply. The smallest limit on the path wins. Send large files straight to S3 with a presigned URL. [[l_limits a_limits]]" },
+    { level: "medium", imp: "more", q: "A partner's server must call your API at night. No user signs in. Which OAuth flow fits?",
+      a: "Client credentials. The server has its own ID and secret, gets an access token for itself, and the token says what it may do. [[c_token]]" },
+    { level: "medium", imp: "less", q: "Standard or Express workflow: how do you choose?",
+      a: "Standard for long work that must not run twice, such as payments, for up to a year. Express for very many short runs of up to five minutes, when a step may safely run again. [[sfn_types]]" },
+    { level: "medium", imp: "less", q: "An EventBridge rule never fires. How do you test it without touching the live system?",
+      a: "Take a real event and try the rule's pattern on it in the EventBridge Sandbox. If it doesn't match, compare field names, capital letters and lists. If it does, look at the target's permission. [[eb_sandbox eb_trouble]]" },
+    { level: "medium", imp: "more", q: "A SOAP service answers 500. Is the server down?",
+      a: "Not always. SOAP sends its own errors, called faults, with a 500 too. Read the XML in the reply. It says if your message was wrong or if their side failed. [[w3_soap]]" },
+    { level: "medium", imp: "more", q: "The page freezes for two seconds, and no request is running. Why?",
+      a: "The page's own code is busy, for example with sorting a huge list. JavaScript does one thing at a time, so clicks have to wait. Do the work in small pieces, in a worker, or on the server. [[mdn_exec mdn_thread]]" },
+    { level: "medium", imp: "more", q: "You reverted the bad commit, but production still shows the error. Why?",
+      a: "A change in Git isn't a release yet. Check which version is really running. Then check what a revert doesn't undo: changed data, a changed setting, or an old copy in a cache." },
+    { level: "medium", imp: "less", q: "After an app update, links open the browser and no longer the app. What do you check?",
+      a: "The small file on your website that ties the site to the app. It must open over HTTPS with a valid certificate and without a redirect, and it must name the right app. [[apple_ul and_links]]" },
+    { level: "medium", imp: "more", q: "What's the difference between XSS and CSRF?",
+      a: "With XSS, a stranger's code runs inside your page. With CSRF, a stranger's page sends a request to your site with the user's cookie. You stop XSS by showing text as text. You stop CSRF with a secret value that only your own page knows. [[mdn_xss mdn_csrf]]" },
     { level: "hard", imp: "more", q: "An async function was throttled for 7 hours. What happened to its events?",
       a: "Lambda keeps trying throttled events for up to 6 hours, then drops them. The oldest are gone unless there's a failure destination or dead-letter queue. Find them at the source and send them again. [[l_async l_dlq]]" },
     { level: "hard", imp: "more", q: "The function's timeout is 30 seconds, and so is the queue's visibility timeout. What goes wrong?",
@@ -103,6 +129,17 @@
     { level: "hard", imp: "less", q: "\"Someone changed our bucket policy yesterday.\" How do you find out who?",
       a: "CloudTrail's event history, in the bucket's Region, filtered by the bucket's name or by the event `PutBucketPolicy`. It shows who, when and from which address, for the last 90 days. [[o_trail]]" },
     { level: "hard", imp: "more", q: "You've found the root cause. What still has to happen before you close the case?",
-      a: "Check that the customer's own test passes. Repair or resend what was lost. Explain the cause in plain words. Agree on what will stop it next time, such as an alarm, a test or a limit, and on who does it." }
+      a: "Check that the customer's own test passes. Repair or resend what was lost. Explain the cause in plain words. Agree on what will stop it next time, such as an alarm, a test or a limit, and on who does it." },
+    { level: "hard", imp: "more", q: "A password for the database is changed. Some function copies work, others fail for an hour. Why?",
+      a: "Each copy read the password when it started and kept it. New copies have the new one, old copies still use the old one. On a sign-in error, the code should fetch it again and try once more. [[l_env]]" },
+    { level: "hard", imp: "more",
+      q: "One bad record arrives. In one system it's dropped after three tries. In another it blocks everything behind it. Explain.",
+      a: "The first is an async call, for example from S3: three tries, then it's gone or goes to a dead-letter queue. The second reads a stream, such as DynamoDB Streams, in order. It retries the bad record and can't go on. Set a limit for retries, let it split the batch, and send failures aside. [[l_async l_ddberr]]" },
+    { level: "hard", imp: "more", q: "A workflow step sends an email and then fails. You continue the workflow from that step. What happens?",
+      a: "The step runs again from its beginning, so the customer gets a second email. Save what's already done, or put the email into a step of its own. [[sfn_redrive]]" },
+    { level: "hard", imp: "more", q: "Errors rise with each release, and 20 minutes later they're gone. Nobody fixes anything. What is it?",
+      a: "Something old and new live side by side for a while: old pages that ask for old files, app versions that send the old format, or caches that aren't full yet. Compare the failed calls by version. The new API must understand the old client until that one is gone." },
+    { level: "hard", imp: "more", q: "AWS WAF blocks a flood at CloudFront, but the servers are still busy with it. How?",
+      a: "The attacker knows the address of the load balancer and goes around CloudFront. Let the load balancer accept only CloudFront: with CloudFront's address list in the security group, and a secret header that the load balancer checks. [[cf_restrict cf_prefix]]" }
   ];
 })();

@@ -35,9 +35,14 @@ window.DATA_FILES = {
     "data/interview/web-topics-1.js",
     "data/interview/web-topics-2.js",
     "data/interview/web-topics-3.js",
+    "data/interview/web-topics-4.js",
     "data/interview/web-patterns.js",
     "data/interview/web-scenarios.js",
-    "data/interview/web-practice.js"
+    "data/interview/web-practice.js",
+    "data/interview/incident-sources.js",
+    "data/interview/incident-review.js",
+    "data/interview/incident-topics.js",
+    "data/interview/incident-cases.js"
   ],
   "questions": [
     "data/q/networking.js",
@@ -102,7 +107,9 @@ window.DATA_FILES = {
     "data/q/containers.js",
     "data/q/serverless.js",
     "data/q/deployops.js",
-    "data/q/deploytrouble.js"
+    "data/q/deploytrouble.js",
+    "data/q/webaws.js",
+    "data/q/support.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -180,7 +187,8 @@ window.DATA_FILES = {
     "data/t/serverless.js",
     "data/t/deployops.js",
     "data/t/deploytrouble.js",
-    "data/t/web.js"
+    "data/t/web.js",
+    "data/t/incident.js"
   ],
   "guide": [
     "data/guide/support.js",

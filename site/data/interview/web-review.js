@@ -94,7 +94,19 @@
       cmd: "select state, count(*) from pg_stat_activity group by state;" },
     { imp: "more", see: "Works on Wi-Fi, fails on cellular",
       check: "A VPN or allow list, a slow signal, or a fixed IPv4 address in the app. First: the same URL in the phone's browser on cellular.",
-      s: "g_ipv6", cmd: "Phone: open the API address in the browser, on cellular" }
+      s: "g_ipv6", cmd: "Phone: open the API address in the browser, on cellular" },
+    { imp: "more", see: "The API says 200, and nothing happened",
+      check: "The error is in the body, or a later step lost the work. First: the reply's body, then the dead-letter queue.", s: "mdn_202 q_dlq",
+      cmd: "aws sqs get-queue-attributes --queue-url URL --attribute-names ApproximateNumberOfMessages" },
+    { imp: "more", see: "`Unable to import module`",
+      check: "A library is missing, or was built for another system. First: the package's file list, then the chip type.", s: "lam_tdeploy",
+      cmd: "unzip -l package.zip" },
+    { imp: "more", see: "Memory climbs until a restart",
+      check: "The code keeps something it should let go. First: Memory and open connections on one graph.", s: "py_tracemalloc",
+      cmd: "CloudWatch: memory, connections and traffic on one graph" },
+    { imp: "more", see: "A user sees someone else's data",
+      check: "The server doesn't check the owner, or a cache mixes people up. First: the owner check in the code, then the cache key.", s: "mdn_idor",
+      cmd: "Test account: sign in as user A, ask for the record of user B. Expect 403 or 404" }
   ];
   G.patternLines = [
     { t: "It stops halfway.", d: "Make three lists: done, not done, can't tell. Check the real system before you run anything again." },
