@@ -15,7 +15,7 @@ window.ROLES.push({
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours 50 minutes. Each step's quiz has a More important only button when time is short. Steps 14 to 21 come up in every area: about 8 hours 40 minutes. Steps 22 to 25 are for Web and mobile: about 4 hours 50 minutes. The rest were for the online assessment: about 2 hours 55 minutes",
+    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours 50 minutes. Each step's quiz has a More important only button when time is short. Steps 14 to 22 come up in every area: about 9 hours 55 minutes. Steps 23 to 26 are for Web and mobile: about 4 hours 50 minutes. The rest were for the online assessment: about 2 hours 55 minutes",
     "less": "About 6 hours 40 minutes, if you have time. The first two are for the technical interviews, the others for the online assessment"
   },
   "quizTitle": "Technical quiz",
@@ -264,7 +264,7 @@ window.ROLES.push({
     "python"
   ],
   "planTitle": "Priority list",
-  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. Steps 14 to 21 prepare what comes up in every area: incidents, networking, Linux, logs, customers, operating systems and AI tools. Steps 22 to 25 prepare the Web and mobile interview. The steps after them were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the newer topics, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
+  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. Steps 14 to 22 prepare what comes up in every area: incidents, networking, Linux, logs, customers, questions about you, operating systems and AI tools. Steps 23 to 26 prepare the Web and mobile interview. The steps after them were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the newer topics, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
   "plan": [
     {
       "key": "dep-quick",
@@ -755,6 +755,10 @@ window.ROLES.push({
         [
           "Write a reply",
           "scenarios.html?types=write&topic=customers"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=customers&brief=1"
         ]
       ],
       "topics": [
@@ -766,6 +770,35 @@ window.ROLES.push({
         "write"
       ],
       "scenTopic": "customers"
+    },
+    {
+      "key": "about-you",
+      "tier": "more",
+      "minutes": 75,
+      "name": "You, your projects, and five live cases, out loud",
+      "why": "14 of 15 people who wrote about a support interview had a part about themselves, and 10 were asked about their own projects. Answer the ten questions out loud, in your own words. Then do the simulations: say your next step, and only then open it. One of them has no log at all.",
+      "links": [
+        [
+          "Ten questions about you",
+          "interview.html?guide=support#p-why"
+        ],
+        [
+          "Your resume, line by line",
+          "interview.html?guide=support#t-y-resume"
+        ],
+        [
+          "Five simulations",
+          "interview.html?guide=support#g-live-cases"
+        ],
+        [
+          "Explain it simply",
+          "interview.html?guide=support#p-plain"
+        ],
+        [
+          "How others prepared",
+          "interview.html?guide=support#t-g-how"
+        ]
+      ]
     },
     {
       "key": "osbasics",
