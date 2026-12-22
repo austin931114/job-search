@@ -182,6 +182,9 @@ Object.keys(DIAG).forEach((k) => (DIAG[k].qs || []).forEach((id) => { if (!qIds.
 // ---------------------------------------------------------------- interview guides (site/interview.html)
 // Every item has a tag, every source is an https page that the guide uses, every [[key]] names a source, a spoken
 // answer takes 30 to 90 seconds (75 to 225 words; an answer marked points may be shorter), and no table has more than 4 columns.
+// LEAST is the least number of items in each part. A guide may leave out the parts in OPTIONAL. A guide whose cases are
+// longer than troubleshooting cases may say how many it needs in min, such as { scenarios: 12 }.
+const LEAST = { ideas: 15, symptoms: 15, topics: 20, patterns: 3, scenarios: 25, practice: 40 }, OPTIONAL = ['symptoms', 'patterns', 'scenarios'];
 const IV = W.INTERVIEW || {};
 Object.keys(IV).forEach((k) => {
   const g = IV[k], w = 'interview ' + k, src = g.sources || {}, used = new Set();
@@ -209,8 +212,10 @@ Object.keys(IV).forEach((k) => {
     const len = String(x.a || '').split(/\s+/).filter(Boolean).length;
     if (!isStr(x.q)) bad(w + ' ' + x.id, 'no question');
     if ((len < 75 && x.basis !== 'points') || len > 225) bad(w + ' ' + x.id, 'the model answer has ' + len + ' words, it needs 75 to 225');
-    if (['work', 'bridge', 'know', 'frame', 'points'].indexOf(x.basis) < 0) bad(w + ' ' + x.id, 'basis must be work, bridge, know, frame or points');
+    if (['work', 'bridge', 'know', 'frame', 'points', 'sample'].indexOf(x.basis) < 0) bad(w + ' ' + x.id, 'basis must be work, bridge, know, frame, points or sample');
   });
+  (g.symptoms || []).forEach((x) => { if (!isStr(x.see) || !isStr(x.check) || !(isStr(x.cmd) || isStr(x.do))) bad(w + ' ' + x.see, 'needs see, check, and cmd (a command) or do (plain words)'); });
+  Object.keys(src).forEach((s) => { if (src[s].g && (g.sourceGroups || []).indexOf(src[s].g) < 0) bad(w, 'source ' + s + ' is in group ' + src[s].g + ', which is not in sourceGroups'); });
   // The page as interview.js draws it: every id once, and every link inside the page has its target.
   try {
     const html = require(path.join(SITE, 'interview.js')).layout(g), at = (html.match(/ id="[^"]*"/g) || []).map((m) => m.slice(5, -1)), ids = new Set(at);
@@ -222,13 +227,17 @@ Object.keys(IV).forEach((k) => {
     if (!isStr(t.what) || !((t.breaks || []).length || (t.checks && t.table)) || !(t.cmds || t.checks || []).length) bad(w + ' ' + t.id, 'needs what, breaks (or a table, with checks), and cmds or checks');
     if (!(g.topicGroups || []).some((x) => x.id === t.group)) bad(w + ' ' + t.id, 'unknown group ' + t.group);
     if (t.diagram && !DIAG[t.diagram]) bad(w + ' ' + t.id, 'missing diagram ' + t.diagram);
+    if (!(t.next || []).every((x) => isStr(x.q) && isStr(x.a)) || !(t.deep || []).every(isStr)) bad(w + ' ' + t.id, 'next needs q and a in every row, and deep needs text');
   });
   (g.scenarios || []).forEach((s) => {
     if (!isStr(s.says) || !isStr(s.fix) || (s.steps || []).length < 3 || !s.steps.every((x) => isStr(x) || (isStr(x.do) && isStr(x.tells)))) bad(w + ' ' + s.id, 'needs says, 3 or more steps (a sentence, or do and tells), and a fix');
     if (!(g.scenarioGroups || []).some((x) => x.id === s.group)) bad(w + ' ' + s.id, 'unknown group ' + s.group);
   });
   (g.practice || []).forEach((p, i) => { if (!isStr(p.q) || !isStr(p.a) || ['easy', 'medium', 'hard'].indexOf(p.level) < 0) bad(w + ' practice ' + (i + 1), 'needs q, a and a level'); });
-  [['ideas', 15], ['symptoms', 15], ['topics', 20], ['patterns', 3], ['scenarios', 25], ['practice', 40]].forEach(([f, min]) => { if ((g[f] || []).length < min) bad(w, 'has ' + (g[f] || []).length + ' ' + f + ', it needs ' + min); });
+  Object.keys(LEAST).forEach((f) => {
+    const have = (g[f] || []).length, least = (g.min || {})[f] || LEAST[f];
+    if (have < least && !(have === 0 && OPTIONAL.indexOf(f) >= 0)) bad(w, 'has ' + have + ' ' + f + ', it needs ' + least);
+  });
   (g.patterns || []).forEach((p) => { if (p.qs.length < 8) bad(w + ' ' + p.id, 'a pattern needs 8 questions or more'); });
   Object.keys(src).forEach((s) => { if (!used.has(s)) bad(w, 'source ' + s + ' is not used'); });
   notes.push('interview guide ' + k + ': ' + (g.topics || []).length + ' topics, ' + asked.length + ' model answers, ' + (g.scenarios || []).length + ' scenarios, ' + (g.practice || []).length + ' practice questions, ' + used.size + ' sources');

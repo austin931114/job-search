@@ -91,7 +91,7 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/data/scen/<type>.js` | Scenario items, by type |
 | `site/data/t/<topic>.js` | Term cards, by primary topic |
 | `site/data/guide/<role>.js` | Study guide sections, by the role they were written for |
-| `site/data/interview/` | Interview guides, one object per guide (`window.INTERVIEW.<id>`), split over several files. `<id>-sources.js` holds the title and the list of sources and is loaded first; `[[key]]` in a text points to a source in that list |
+| `site/data/interview/` | Interview guides, one object per guide (`window.INTERVIEW.<id>`), split over several files. `<id>-sources.js` holds the title and the list of sources and is loaded first; `[[key]]` in a text points to a source in that list. A guide may leave out symptoms, commands, patterns, scenarios and leadership. It may use its own headings (`labels`), and a topic may add what they ask next (`next`) and a deeper level (`deep`) |
 | `site/data/diagrams.js`, `media.js` | Diagrams (SVG) and videos and reading per guide section |
 | `site/data/behavioral.js`, `workstyles.js` | Employers, values, prompts and drills; the work styles items |
 | `site/data/migrate.js` | How the old ids map to the shared ids, for progress and old links |
