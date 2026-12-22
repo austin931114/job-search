@@ -1,11 +1,11 @@
 # 19. Deployment interview guide, 2026-12-22
 
-On 2026-12-22 the owner passed the recruiter call for Amazon's Support Engineer II, AWS Support Engineering (Unified Operations), in Herndon, Virginia. The interview area will be Deployment, or Web and Mobile Development. This note records how the Deployment guide was built and checked: what Amazon confirms about the interviews, what the fact checks changed, and what stays uncertain.
+This note records how the Deployment guide for Amazon's Support Engineer II technical interviews (AWS Support Engineering, Unified Operations, Herndon, Virginia) was built and checked: what Amazon confirms about the interviews, what the fact checks changed, and what stays uncertain. The interview area is Deployment, or Web and Mobile Development.
 
 ## Summary
 
 - **Built:** 19 study guide sections, 59 quiz questions in 7 new topics, 92 term cards and 13 new steps at the top of the support role's priority list. The steps take about 7 hours 45 minutes.
-- **Inside the sections:** a one-page quick review, the recruiter's three questions answered, 36 customer scenarios, 27 pattern questions, 50 practice questions and 88 spoken model answers.
+- **Inside the sections:** a one-page quick review, three core questions answered, 36 customer scenarios, 27 pattern questions, 50 practice questions and 88 spoken model answers.
 - **Tags:** every guide item, question and term card is tagged More important or Less important. None is tagged Can skip.
 - **Sources:** 272 distinct pages are cited, 205 of them on docs.aws.amazon.com. All were fetched on 2026-12-22. 271 loaded, and 1 MySQL manual page refuses automated readers.
 - **Checked:** a research run voted on the interview facts and the basics of Terraform. Then seven fact-check agents, one per area, opened every cited page and tried to refute each claim. They found about 150 problems. Each disputed or new fact was read again on the live page before it was fixed.
@@ -15,20 +15,20 @@ On 2026-12-22 the owner passed the recruiter call for Amazon's Support Engineer 
 
 - A complete Deployment guide that is easy to study in little time, built on the existing site.
 - It opens with a one-page quick review: 15 ideas, and a table "If you see X, check Y first".
-- The recruiter's three questions are answered in full, with Terraform partial failure compared to CloudFormation rollback. Then there are more questions in the same three patterns: partial failure, intermittent failure, and works here but fails there.
+- Three core questions are answered in full, one for each pattern: partial failure, intermittent failure, and works here but fails there. The first compares Terraform's partial failure with CloudFormation's rollback. Then there are more questions in the same patterns.
 - It covers Terraform in full, the AWS deployment services, comparisons people confuse, 25 or more scenarios with the order of checks, Leadership Principle stories and 40 or more practice questions.
 - The format rules:
   - Plain English with no em dashes.
   - Every term explained at first use, and every item tagged.
   - Spoken model answers that use only the owner's real experience, or say honestly that they are a bridge.
   - Official sources cited for each fact, and no table wider than 4 columns.
-- Leaked interview questions were not looked for or used. Every question except the recruiter's three is original and written from official documentation.
+- Leaked interview questions were not looked for or used. The questions are written from official documentation.
 
 ## 2. What was built
 
 | Where | What |
 |---|---|
-| Study guide (`guide.html?role=support`) | 19 sections, first in the support role's order: quick review, the recruiter's questions, Leadership Principle stories, basics, comparisons, Terraform, CloudFormation and CDK, CodePipeline and CodeBuild, CodeDeploy, Elastic Beanstalk, ECS and ECR, EKS, Lambda and API Gateway, IAM and CloudTrail, Systems Manager and Secrets Manager, Auto Scaling, scenarios, pattern practice, practice questions |
+| Study guide (`guide.html?role=support`) | 19 sections, first in the support role's order: quick review, three core questions, Leadership Principle stories, basics, comparisons, Terraform, CloudFormation and CDK, CodePipeline and CodeBuild, CodeDeploy, Elastic Beanstalk, ECS and ECR, EKS, Lambda and API Gateway, IAM and CloudTrail, Systems Manager and Secrets Manager, Auto Scaling, scenarios, pattern practice, practice questions |
 | Quiz | 59 questions in 7 topics: `deploy`, `iac`, `cicd`, `containers`, `serverless`, `deployops`, `deploytrouble`. 49 More important, 10 Less important |
 | Terms | 92 cards: 72 More important, 20 Less important |
 | Start page | 13 steps before the assessment steps. The last step redoes missed Deployment questions |
@@ -95,6 +95,7 @@ Old facts are the main risk. Several of these changed in 2024 to 2026, so older 
   - Terraform, Helm, Kubernetes and the container registry change at Volvo Cars.
   - The GPU instance on EC2, the per-group S3 storage and SageMaker.
 - Each answer names the experience it ties to, or says it is a bridge ("I haven't used X in production, but...").
+- Details the owner has not cleared for this public repository stay in `private/deployment-guide/`, which git ignores: the exact wording of questions from the owner's own interviews, and the full registry story with its numbers. The public answers point there.
 - The Leadership Principle section has 16 fill-ins in [brackets] for details the owner did not give, such as a number or a reaction. Fill them only with what happened. If a detail is not known, leave it out.
 
 ## 7. Limits
@@ -102,7 +103,6 @@ Old facts are the main risk. Several of these changed in 2024 to 2026, so older 
 - The research run's three-vote check covers only the interview facts and the basics of Terraform. The rest of the guide rests on one fact-check agent per area, plus a second reading of each disputed fact.
 - AWS changes fast: the Lambda timeout and log format changed in November 2026. Recheck a number on its page before quoting it as current.
 - Not confirmed: the length and format of the Support Engineer II phone screen, the number of loop interviews, and the mix of question types in each round. The recruiter is the only source for these.
-- The recruiter's three questions are in a public repository, labeled as the recruiter's. `README.md` notes this exception to "all questions are original".
 - The support role's older topics, written for the online assessment, keep their tags. They now come after the Deployment steps.
 
 ## 8. Files changed
@@ -111,3 +111,4 @@ Old facts are the main risk. Several of these changed in 2024 to 2026, so older 
 - `site/data/files.js`, `site/data/topics.js`, `site/roles/support.js`: the new files, topics and steps.
 - `site/guide.html`, `check-data.js`, `site/style.css`: the `guides` list and closed model answers.
 - `research_notes/deployment-guide-2026-12-22/`: the research run's report and the seven fact-check reports.
+- `private/deployment-guide/README.md` (git-ignored, on the owner's computer only): the parts not cleared for the public repository.

@@ -1,4 +1,4 @@
-// Quiz questions, primary topic Deployment basics and the recruiter's questions. Original practice questions written from the source in s.
+// Quiz questions, primary topic Deployment basics and the three core questions. Original practice questions written from the source in s.
 // Fields: as in the other question files, plus imp (how important the item is for a role: more, less or skip).
 window.QUESTIONS = (window.QUESTIONS || []).concat([
   {

@@ -242,7 +242,7 @@ window.TOPIC_LIST = [
   },
   {
     "id": "deploy",
-    "name": "Deployment basics and the recruiter's questions"
+    "name": "Deployment basics and the three core questions"
   },
   {
     "id": "iac",

@@ -8,7 +8,7 @@ window.ROLES.push({
   "name": "Cloud support engineer (interviews and online assessment)",
   "short": "Cloud support",
   "title": "AWS support practice",
-  "lead": "Practice for the Support Engineer II role (AWS Support Engineering): the Deployment technical interviews first, then the online assessment. All questions and scenarios here are original, except the three questions the recruiter asked, which the Deployment guide answers and labels as the recruiter's.",
+  "lead": "Practice for the Support Engineer II role (AWS Support Engineering): the Deployment technical interviews first, then the online assessment. The questions and scenarios here are practice written from public documentation.",
   "tiers": {
     "more": "More important",
     "less": "Less important",
@@ -29,12 +29,12 @@ window.ROLES.push({
   "topics": [
     {
       "id": "deploy",
-      "name": "Deployment basics and the recruiter's questions",
+      "name": "Deployment basics and the three core questions",
       "tier": "more",
       "minutes": 100,
       "guide": "sup-dep",
       "guides": [
-        "sup-dep-recruiter",
+        "sup-dep-core",
         "sup-dep-lp",
         "sup-dep-basics",
         "sup-dep-compare"
@@ -201,15 +201,15 @@ window.ROLES.push({
       ]
     },
     {
-      "key": "dep-recruiter",
+      "key": "dep-core",
       "tier": "more",
       "minutes": 25,
-      "name": "The recruiter's three questions",
+      "name": "The three core questions",
       "why": "The three patterns you will meet again: partial failure, intermittent failure, and works here but fails there. Say each answer out loud.",
       "links": [
         [
           "Guide",
-          "guide.html#sup-dep-recruiter"
+          "guide.html#sup-dep-core"
         ],
         [
           "Pattern practice",
@@ -270,7 +270,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 60,
       "name": "Terraform, CloudFormation and CDK",
-      "why": "The recruiter opened with Terraform. Know state, locks, import and drift, and how CloudFormation's rollback differs.",
+      "why": "Core question 1 is about Terraform. Know state, locks, import and drift, and how CloudFormation's rollback differs.",
       "links": [
         [
           "Terraform",
@@ -434,7 +434,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 40,
       "name": "Pattern practice",
-      "why": "27 questions in the three patterns from the recruiter call, with spoken answers.",
+      "why": "27 questions in the three patterns, with spoken answers.",
       "links": [
         [
           "Guide",

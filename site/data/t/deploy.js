@@ -1,4 +1,4 @@
-// Term cards, primary topic Deployment basics and the recruiter's questions. Their sources are in the study guide section of the topic.
+// Term cards, primary topic Deployment basics and the three core questions. Their sources are in the study guide section of the topic.
 // Fields: as in the other term files, plus imp (how important the item is for a role: more, less or skip).
 window.GLOSSARY = (window.GLOSSARY || []).concat([
   {

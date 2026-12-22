@@ -78,7 +78,7 @@ The pages are plain HTML, CSS and JavaScript and need no server and no build ste
 
 The old folders now hold only small pages with the old file names, which open the same page of the site with the role set, so old bookmarks keep working.
 
-**All questions and scenarios are original practice written from public sources. None are an employer's interview or assessment questions, and this project is not affiliated with any employer named.** Take every real assessment and interview yourself. One exception: the support role's Deployment guide answers three questions that the owner's recruiter asked on 2026-12-22, labeled as the recruiter's.
+**All questions and scenarios are original practice written from public sources. None are an employer's interview or assessment questions, and this project is not affiliated with any employer named.** Take every real assessment and interview yourself.
 
 ### Where the data lives
 
