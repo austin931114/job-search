@@ -173,6 +173,7 @@ Every number is a labelled setting at the top of `site/study.html`. They are des
 | `research/18-job-search-setup-2026-12-18.md` | How the whole setup fits together on 2026-12-18: folders, the sync, career-ops and its data, where the search stands, how submissions happen, open questions and loose ends |
 | `research/19-deployment-interview-guide-2026-12-22.md` | The support role's Deployment interview guide: what Amazon confirms about the interviews, how the facts were checked, the corrections that matter most, and what stays unconfirmed. The research run and the seven fact-check reports are in `research_notes/deployment-guide-2026-12-22/` |
 | `research/20-light-system-design-2026-12-22.md` | Light system design rounds for solutions, forward deployed and implementation engineers: what 858 postings, employer guides and candidate reports show, 12 topics at 3 depths, 10 original prompts with model answers and text diagrams, and the 20 things to learn first. The posting counts, fact checks and 12 more practice prompts are in `research_notes/light-system-design-2026-12-22/` |
+| `research/21-job-search-improvements-2026-12-22.md` | What to change in the job search: verified research on referrals, cold-application baselines, volume, AI-written applications, employer application limits and remote versus hybrid; the repository's own numbers (75 applications, no outcomes recorded); and the setup fixes |
 
 ## How reliable the content is
 
