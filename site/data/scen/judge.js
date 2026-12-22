@@ -1523,7 +1523,7 @@ window.SCEN = (window.SCEN || []).concat([
     "scenario": "You explain in an interview that an ALB sends a 504 when the target takes too long. The interviewer looks up and asks: \"Are you sure?\" You are fairly sure.",
     "options": [
       {
-        "t": "\"Yes. After 60 seconds without an answer, the ALB sends the 504 itself. Its access log would show that.\"",
+        "t": "\"Yes. After its idle timeout, 60 seconds by default, the ALB sends the 504 itself. Its access log would show that.\"",
         "why": "Best. You stay with your answer, give the reason, and say how you would prove it. The question often only tests this."
       },
       {
@@ -1608,8 +1608,8 @@ window.SCEN = (window.SCEN || []).concat([
         "why": "It could help by chance. If it doesn't, you know as little as before."
       },
       {
-        "t": "Add a job that restarts the app every hour, so that the crash can't surprise anyone during the day",
-        "why": "This hides the problem, and each restart breaks someone's request."
+        "t": "Add a job that restarts the app every night, so that the crash can't surprise anyone during the day",
+        "why": "This hides the problem and hopes for the right moment. It can buy time, but only next to the search for the cause."
       }
     ],
     "best": 0,
@@ -1644,8 +1644,8 @@ window.SCEN = (window.SCEN || []).concat([
         "why": "It may be true, but you don't know it yet. In public it reads like an insult."
       },
       {
-        "t": "Ask them to post their settings file and account number, so that you can check it for them right away",
-        "why": "Secrets and account data don't belong in a public forum."
+        "t": "Ask for the Region, the versions and the support plan before you say anything about the errors",
+        "why": "These details can help later. But the post already allows two useful checks, and other readers learn nothing from a list of questions."
       }
     ],
     "best": 0,

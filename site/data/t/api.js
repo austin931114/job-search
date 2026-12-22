@@ -922,7 +922,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "It proves that the answer belongs to a sign-in that this browser started. The app keeps it in the session or in a cookie. If the cookie is lost on the way, the check fails with a \"state mismatch\".",
     "ex": "Sign-in fails for users who start on `example.com` and come back to `www.example.com`.",
     "vs": "PKCE protects the code that comes back. `state` protects the user from a sign-in that someone else started.",
-    "test": "Look in the HAR file whether the cookie from the start is sent with the last request.",
+    "test": "Look in the Network tab whether the cookie from the start is sent with the last request. Chrome leaves cookies out of a normal HAR file.",
     "see": [
       "oauth-2",
       "pkce",

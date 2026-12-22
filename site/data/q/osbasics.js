@@ -30,7 +30,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "There is no process left for them to run in.",
    "The kernel doesn't do that."
   ],
-  "s": "https://man7.org/linux/man-pages/man7/pthreads.7.html",
+  "s": "https://man7.org/linux/man-pages/man7/signal.7.html",
   "from": [
    "support-reports:os-01"
   ]
@@ -57,7 +57,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "`D` is uninterruptible sleep, usually a wait for a disk or a network file system. The process can't act on a signal until the wait ends, so even `kill -9` has to wait. Look at the storage: `dmesg`, `iostat`, or a network drive (NFS) whose server is gone. When the storage answers again, the processes move on.",
+  "e": "`D` is uninterruptible sleep, usually a wait for a disk or a network file system. The process can't act on a signal until the wait ends, so `kill -9` often has to wait too. (On NFS, newer kernels let it end most of these waits.) Look at the storage: `dmesg`, `iostat`, or a network drive (NFS) whose server is gone. When the storage answers again, the processes move on.",
   "w": [
    "",
    "That is state `R`: running, or ready to run.",
@@ -230,7 +230,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "e": "Both requests read \"free\" before either one saves. It fails only when two requests overlap, so it looks random. With a unique constraint, the database does the check and the save as one step. \"It fails only under load\" should make you think of this.",
   "w": [
    "",
-   "In a deadlock, neither booking would get through. Here both do.",
+   "In a deadlock, the database cancels one of the two bookings and lets the other through. Here both get through.",
    "Even without a cache, both requests can read \"free\" at the same moment.",
    "More servers make it more likely that two requests overlap."
   ],
@@ -261,7 +261,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "`us` is the program's own code. `sy` is the kernel at work: opening files, sending packets, switching between threads. `strace -c -p PID` counts the calls that a program makes. It slows the program down, so use it for a few seconds only.",
+  "e": "`us` is the program's own code. `sy` is the kernel at work: opening files, sending packets, switching between threads. `strace -f -c -p PID` counts the calls that a program makes, with all its threads. It slows the program down, so use it for a few seconds only.",
   "w": [
    "",
    "That is `us`.",
@@ -329,7 +329,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Record the `RSS` every few minutes, and put the traffic next to it. A line that only goes up, whatever the traffic does, is a leak. Planned restarts buy time, but say clearly that they aren't the fix.",
+  "e": "Record the `RSS` every few minutes, and put the traffic next to it. A line that keeps going up for days, whatever the traffic does, is probably a leak. A cache levels off. Planned restarts buy time, but say clearly that they aren't the fix.",
   "w": [
    "",
    "That is normal use. The service may need more memory, but it gives it back.",
@@ -491,7 +491,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A nightly report uses all CPUs and makes the web app slow. The report may take longer. What is the smallest change?",
   "o": [
-   "Start the report with `nice -n 19`",
+   "Give the report a low CPU priority",
    "Start the web app with `kill -9`",
    "Turn off swap",
    "Buy a server with twice as many CPUs"
@@ -499,14 +499,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "`nice` makes the report a low priority. It still uses the CPUs when they are free, and it steps back when the web app needs them. For heavy disk use there is `ionice`. A better lasting fix is to run reports on another machine.",
+  "e": "The report still uses the CPUs when they are free, and steps back when the web app needs them. Inside one session, `nice -n 19` does this. Between two separate services, `nice` may change nothing. Then give the report's service a low `CPUWeight=` in systemd. A better lasting fix is to run reports on another machine.",
   "w": [
    "",
    "`kill -9` ends a process. It doesn't speed one up.",
    "The problem is CPU time, not memory.",
    "The report would use those too. It is also the most expensive answer."
   ],
-  "s": "https://man7.org/linux/man-pages/man1/nice.1.html",
+  "s": "https://man7.org/linux/man-pages/man7/sched.7.html",
   "from": [
    "support-reports:os-18"
   ]

@@ -267,7 +267,7 @@ A client shouldn't retry a non-idempotent request automatically unless it knows 
 | 500 Internal Server Error | Unhandled error | Application logs |
 | 502 Bad Gateway | A proxy got an invalid reply | The server behind it crashed or closed the connection |
 | 503 Service Unavailable | Overloaded or in maintenance | May carry Retry-After |
-| 504 Gateway Timeout | A proxy got no reply in time | Slow query or a timeout that is too short |
+| 504 Gateway Timeout | A proxy got no reply in time | A firewall that drops the packets, a slow query, or a timeout that is too short |
 
 **Rarer codes.** Can skip, but know they exist: 206 part of a file, 303 fetch the result elsewhere with GET, 406 no acceptable format, 407 a proxy wants a login, 408 the server gave up waiting for the request, 410 gone for good, 411 length missing, 412 a precondition failed, 414 URL too long, 501 method not supported at all ([RFC 9110][rfc9110]). 428 and 431 mean a required condition is missing and headers are too large ([RFC 6585][rfc6585]). 451 means blocked for legal reasons ([RFC 7725][rfc7725]). 402 is used for billing problems by some APIs ([Claude API][claude-errors], [OpenRouter][or-errors]).
 
@@ -378,7 +378,7 @@ Headers carry the instructions around the body. A cookie is a header value the b
 
 ### Level 3: deep dive
 
-- **Safari blocks all third-party cookies by default** ([WebKit][webkit]). Correct attributes don't guarantee delivery.
+- **Safari blocks third-party cookies by default** ([WebKit][webkit]). Since Safari 26.2 there is one exception: a cookie marked `Partitioned`, which is kept apart for each website ([WebKit][webkit-262]). Correct attributes don't guarantee delivery.
 - **The two-minute rule.** Some browsers treat a missing SameSite as Lax, but still send the cookie on a cross-site POST if it was set in the last two minutes ([MDN][mdn-setcookie]). That gives logins that work only for fast users. See [scenario 26](#scenarios-16-to-30-fails-only-sometimes).
 - **`__Host-` names.** A cookie whose name starts with `__Host-` must be Secure, have Path=/ and have no Domain ([MDN][mdn-setcookie]).
 - **Size limits.** nginx answers 400 when one header is over 8 KB by default ([nginx][nginx-core]). An AWS load balancer allows 16 KB per line and 64 KB in total ([AWS][alb-trouble]).
@@ -1585,7 +1585,7 @@ Practise each one the same way. Read the title, say your answer out loud, name t
 
 - *Say:* "The certificate they see in the office probably isn't ours. Some companies inspect TLS traffic and re-sign it with their own root. The browser trusts that root because IT installed it. Python uses its own list."
 - *Prove it:* run `openssl s_client` in the office and read the issuer. It names their company or a security product.
-- *Fix:* point Requests at the company's CA bundle with REQUESTS_CA_BUNDLE ([Requests][req-adv]). Don't turn checking off.
+- *Fix:* make one file with the normal list (certifi) and the company's root, and name it in REQUESTS_CA_BUNDLE ([Requests][req-adv]). A file with only the company's root replaces the list ([Requests' code][req-code]), so the script would then fail at home. Don't turn checking off.
 
 **S2. Webhooks verify in testing, and every one fails in production.** Less important, but More important at payment companies. Vendor docs.
 
@@ -1615,7 +1615,7 @@ Practise each one the same way. Read the title, say your answer out loud, name t
 
 - *Say:* "Inside another company's page our cookie is a third-party cookie, and Safari blocks those by default" ([WebKit][webkit]).
 - *Prove it:* open the app in its own tab in Safari and the login sticks. In the frame, the Cookie header is missing.
-- *Fix:* ask for access with the Storage Access API ([MDN][mdn-storage]), open login in its own window, or serve the app from the customer's own domain.
+- *Fix:* mark the cookie `Partitioned`, which works since Safari 26.2 ([WebKit][webkit-262]). The user then signs in once inside each website. Or ask for access with the Storage Access API ([MDN][mdn-storage]), open login in its own window, or serve the app from the customer's own domain.
 
 **S7. Small files upload. Big ones fail with 413.** Less important. Vendor docs.
 
@@ -1916,6 +1916,7 @@ The first ten rest mostly on the posting count and the two employer guides. The 
 [posthog]: https://posthog.com/handbook/people/hiring-process/support-hiring
 [r53-new]: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-new-dns-settings-not-in-effect.html
 [req-adv]: https://requests.readthedocs.io/en/latest/user/advanced/
+[req-code]: https://requests.readthedocs.io/en/latest/_modules/requests/adapters/
 [req-quick]: https://requests.readthedocs.io/en/latest/user/quickstart/
 [rfc10008]: https://www.rfc-editor.org/info/rfc10008
 [rfc1034]: https://www.rfc-editor.org/rfc/rfc1034.html
@@ -1950,4 +1951,5 @@ The first ten rest mostly on the posting count and the two employer guides. The 
 [tines-job]: https://job-boards.greenhouse.io/tines/jobs/6225649004
 [veeva-job]: https://jobs.lever.co/veeva/47e940df-8240-4825-836f-5ef1bcf55556
 [webkit]: https://webkit.org/tracking-prevention/
+[webkit-262]: https://webkit.org/blog/17640/webkit-features-for-safari-26-2/
 [zendesk]: https://developer.zendesk.com/documentation/api-basics/pagination/understanding-the-limitations-of-offset-pagination/

@@ -2406,7 +2406,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The number names the next byte that the client waits for. Later data has arrived, but the client can't confirm it past the gap. After three such repeats, the server sends the missing part again without waiting for its timer (fast retransmit). A few of these are normal. Many mean that the path loses packets.",
+    "e": "The number names the next byte that the client waits for. Later data has arrived, but the client can't confirm it past the gap. After three such repeats, the server sends the missing part again without waiting for its timer (fast retransmit). A few of these are normal. Many mean that the path loses packets or delivers them out of order.",
     "w": [
       "",
       "Then the number would rise with every new segment.",
@@ -2600,7 +2600,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "more"
     },
-    "q": "A user is 200 ms away from a server (there and back). How long does a new HTTPS connection with TLS 1.3 need, at the least, until the first byte of the page arrives?",
+    "q": "A user is 200 ms away from a server (there and back). The browser opens a new HTTPS connection over TCP, with TLS 1.3, for the first time. How long does it take, at the least, until the first byte of the page arrives?",
     "o": [
       "About 600 ms",
       "About 200 ms",
@@ -2614,7 +2614,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "That would be enough only if the connection were already open.",
-      "That leaves out the handshake of TCP or of TLS.",
+      "That leaves out the handshake of TCP or of TLS. Only HTTP/3 does both in one trip.",
       "That would be six trips. TLS 1.3 needs fewer."
     ],
     "s": "https://www.rfc-editor.org/rfc/rfc8446.html",
@@ -2647,7 +2647,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "The server marks an answer as cut short, and the client then asks again over TCP. Test it with `dig +tcp name`. Open port 53 for both. \"Works for most names, fails for some\" is a good reason to think of the size of the answer.",
     "w": [
       "",
-      "The size is a few kilobytes at most.",
+      "The size is usually a few kilobytes.",
       "It answers, but the answer is cut short.",
       "UDP carries any DNS question."
     ],
@@ -2780,7 +2780,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "With OSPF, every router in one organization knows the same map and works out the shortest paths from it. BGP runs between organizations. Each has a number (an AS number), and BGP says which networks can be reached through whom, so that each side can apply its own rules. AWS uses BGP for Direct Connect and for VPNs with dynamic routing.",
+    "e": "With OSPF, all routers in one area of the network know the same map and work out the shortest paths from it. BGP runs between organizations. Each has a number (an AS number), and BGP says which networks can be reached through whom, so that each side can apply its own rules. AWS uses BGP for Direct Connect and for VPNs with dynamic routing.",
     "w": [
       "",
       "Both exist for IPv4 and for IPv6.",

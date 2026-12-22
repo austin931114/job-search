@@ -37,10 +37,10 @@ window.SCEN = (window.SCEN || []).concat([
   ],
   "model": "awk '{print $9}' access.log | sort | uniq -c | sort -rn",
   "result": "   3 200\n   1 504\n   1 502\n   1 500\n   1 404\n   1 304",
-  "e": "`uniq` compares only lines next to each other, so the first `sort` is needed. Check the result: the counts must add up to the number of lines, which `wc -l` shows.",
+  "e": "`uniq` compares only lines next to each other, so the first `sort` is needed. Look at the values too: an empty one, or one that isn't a status, comes from a line with another format.",
   "rubric": [
    "Did you look at one line first, to see which field is the status?",
-   "Did you say how you would check the total?"
+   "Did you say what you do with lines that have another format?"
   ],
   "basis": "original",
   "from": [
@@ -256,7 +256,7 @@ window.SCEN = (window.SCEN || []).concat([
   ],
   "model": "grep 'Failed password' auth.log | sed -E 's/.* for (invalid user )?([^ ]+) from .*/\\2/' | sort | uniq -c | sort -rn",
   "result": "   3 root\n   1 test\n   1 ana\n   1 admin",
-  "e": "With `print $9`, two of the names would be \"invalid\". Take the word in front of `from`, or count the fields from the end of the line. Then ask the next question: did one of these addresses get in later?",
+  "e": "With `print $9`, two of the names would be \"invalid\". Take the word in front of `from`, or count the fields from the end of the line. On Ubuntu, one line can stand for several: `message repeated 4 times`. Then ask the next question: did one of these addresses get in later?",
   "rubric": [
    "Did you notice the two kinds of lines before you wrote the command?",
    "Did you think of the successful sign-ins too?"
@@ -295,7 +295,7 @@ window.SCEN = (window.SCEN || []).concat([
    },
    {
     "label": "Older than 14 days",
-    "re": "-mtime\\s+\\+14|-mmin\\s+\\+20160"
+    "re": "-mtime\\s+\\+1[34]|-mmin\\s+\\+20160"
    },
    {
     "label": "Shows first, then deletes",
@@ -308,7 +308,7 @@ window.SCEN = (window.SCEN || []).concat([
   ],
   "model": "find /var/log/shop -type f -name '*.log' -mtime +14 -print\nfind /var/log/shop -type f -name '*.log' -mtime +14 -delete",
   "result": "first command, in a test folder with six files:\n/var/log/shop/b.log\n/var/log/shop/old/c.log\n\nsecond command: prints nothing, and the two files are gone",
-  "e": "Both commands have the same tests, so the list shows exactly what will go. The order matters: `find /var/log/shop -delete -name '*.log'` deletes everything, because `find` works from left to right. If a program still has a deleted file open, the space comes back only when it closes the file.",
+  "e": "Both commands have the same tests, so the list shows exactly what will go. The order matters: `find /var/log/shop -delete -name '*.log'` deletes everything, because `find` works from left to right. `find` counts whole days, so `+14` takes files of 15 days or more. `+13` takes everything over 14 days. If a program still has a deleted file open, the space comes back only when it closes the file.",
   "rubric": [
    "Would you ask before you delete on a customer's system?",
    "Do you know why the space may not come back at once?"
@@ -354,7 +354,7 @@ window.SCEN = (window.SCEN || []).concat([
   ],
   "model": "jq -rR 'fromjson? | select(.status >= 500) | .path' app.jsonl | sort | uniq -c | sort -rn",
   "result": "   2 /checkout\n   1 /search",
-  "e": "Without `-R` and `fromjson?`, `jq` stops with an error at line 3, and the last two lines are never counted. Say how many lines you skipped: one is normal, a thousand is a finding.",
+  "e": "Without `-R` and `fromjson?`, `jq` stops at the broken line, and the last two lines are never counted. Its message names line 4, because it notices the cut only at the next quote. If the status is in quotes, use `(.status | tonumber? // 0) >= 500`. Say how many lines you skipped: one is normal, a thousand is a finding.",
   "rubric": [
    "Did you say what happens with the broken line, and how you would count such lines?"
   ],
@@ -406,7 +406,7 @@ window.SCEN = (window.SCEN || []).concat([
   ],
   "model": "#!/usr/bin/env bash\nurl=$1\n\nfor try in {1..10}; do\n  code=$(curl -s -o /dev/null -m 2 -w '%{http_code}' \"$url\")\n  if [ \"$code\" = 200 ]; then\n    echo \"up after $try tries\"\n    exit 0\n  fi\n  echo \"try $try: got $code\" >&2\n  sleep 3\ndone\n\necho \"still down after 10 tries: $url\" >&2\nexit 1",
   "result": "the app starts four seconds after the script:\ntry 1: got 000\ntry 2: got 000\nup after 3 tries",
-  "e": "Without a time limit, one hanging connection blocks the pipeline for minutes. Without `exit 1`, the script would end with the code of `echo`, which is 0, and the pipeline would go on with a broken app. `000` means that `curl` got no answer at all.",
+  "e": "Without a time limit, one hanging connection blocks the pipeline for minutes. Without `exit 1`, the script would end with the code of `echo`, which is 0, and the pipeline would go on with a broken app. `000` means that `curl` read no HTTP status. Its exit code says why: 6 unknown name, 7 refused, 28 timeout, 60 a certificate that it doesn't trust.",
   "rubric": [
    "What does your script do if the app answers with a redirect?",
    "Does it print something useful for the person who reads the pipeline's log?"
@@ -507,9 +507,9 @@ window.SCEN = (window.SCEN || []).concat([
     "re": "(sorted|sort|most_common)[\\s\\S]*3"
    }
   ],
-  "model": "import collections, json, sys\n\ntotal, count, skipped = collections.Counter(), collections.Counter(), 0\nwith open(sys.argv[1], encoding=\"utf-8\") as log:\n    for line in log:\n        try:\n            entry = json.loads(line)\n            path, ms = entry[\"path\"], entry[\"ms\"]\n        except (ValueError, KeyError, TypeError):\n            skipped += 1\n            continue\n        total[path] += ms\n        count[path] += 1\n\naverages = sorted(((total[p] / count[p], p) for p in count), reverse=True)\nfor average, path in averages[:3]:\n    print(f\"{average:8.1f} ms {count[path]:4} {path}\")\nprint(f\"{skipped} lines skipped\")",
+  "model": "import collections, json, sys\n\ntotal, count, skipped = collections.Counter(), collections.Counter(), 0\nwith open(sys.argv[1], encoding=\"utf-8\", errors=\"replace\") as log:\n    for line in log:\n        try:\n            entry = json.loads(line)\n            path, ms = entry[\"path\"], float(entry[\"ms\"])\n            total[path] += ms\n            count[path] += 1\n        except (ValueError, KeyError, TypeError):\n            skipped += 1\n\naverages = sorted(((total[p] / count[p], p) for p in count), reverse=True)\nfor average, path in averages[:3]:\n    print(f\"{average:8.1f} ms {count[path]:4} {path}\")\nprint(f\"{skipped} lines skipped\")",
   "result": " 15090.0 ms    2 /checkout\n   240.0 ms    2 /search\n    50.0 ms    2 /cart\n1 lines skipped",
-  "e": "One request of 30 seconds makes the average of `/checkout` look terrible, although there are only two requests. So print the number too. The next question will be about the 95th percentile: for that, you keep the values and not only the sum.",
+  "e": "`float()` is inside the `try`, so a time that is missing or isn't a number is skipped too. One request of 30 seconds makes the average of `/checkout` look terrible, although there are only two requests. So print the number too. The next question will be about the 95th percentile: for that, you keep the values and not only the sum.",
   "rubric": [
    "Does it work with an empty file?",
    "Can you say how much memory it needs for a file of 20 GB?"
@@ -640,12 +640,12 @@ window.SCEN = (window.SCEN || []).concat([
    },
    {
     "label": "Names each customer once",
-    "re": "not in|set\\(\\)|\\.fromkeys"
+    "re": "not in|set\\(\\)|\\.fromkeys|\\] ?= ?(True|1|now)|list\\(\\w+\\)"
    }
   ],
-  "model": "import collections\n\ndef offenders(calls, limit=3, seconds=10):\n    recent, found = collections.defaultdict(collections.deque), []\n    for now, customer in calls:\n        times = recent[customer]\n        times.append(now)\n        while now - times[0] >= seconds:\n            times.popleft()\n        if len(times) > limit and customer not in found:\n            found.append(customer)\n    return found",
+  "model": "import collections\n\ndef offenders(calls, limit=3, seconds=10):\n    recent, found = collections.defaultdict(collections.deque), {}\n    for now, customer in calls:\n        times = recent[customer]\n        times.append(now)\n        while now - times[0] >= seconds:\n            times.popleft()\n        if len(times) > limit:\n            found[customer] = True\n    return list(found)",
   "result": "calls = [(0, \"ana\"), (1, \"ben\"), (2, \"ana\"), (4, \"ana\"), (9, \"ana\"),\n         (11, \"ben\"), (12, \"ben\"), (13, \"ben\"), (14, \"ben\")]\noffenders(calls)  ->  [\"ana\", \"ben\"]",
-  "e": "This is a sliding window: each time goes in once and comes out once, so the work grows with the number of calls. A counter that starts at zero every ten seconds would miss Ben's four calls if a new period began at second 12 or 13.",
+  "e": "This is a sliding window: each time goes in once and comes out once, so the work grows with the number of calls. A dictionary keeps the order and names each customer once. With a list, `not in` would search from the start each time. A counter that starts at zero every ten seconds would miss Ben's four calls if a new period began at second 12 or 13.",
   "rubric": [
    "Did you test a customer who stays just below the limit?",
    "Can you explain the difference from a fixed window?"
@@ -707,6 +707,52 @@ window.SCEN = (window.SCEN || []).concat([
   "basis": "original",
   "from": [
    "support-reports:sup-s15"
+  ]
+ },
+ {
+  "id": "sup-s16",
+  "type": "script",
+  "roles": [
+   "support"
+  ],
+  "topics": [
+   "scripts",
+   "deployops"
+  ],
+  "area": "Python",
+  "level": "Medium",
+  "title": "Which release broke it?",
+  "scenario": "The shop works in release 1, and it's broken in release 200. One release in between broke it, and every release after that one is broken too. The function `works(n)` installs release `n` and tells you if the shop works. Each call takes ten minutes. Write a Python function `first_broken(good, bad, works)` that returns the number of the first broken release with as few calls as possible.",
+  "exhibit": "first_broken(1, 200, lambda n: n < 137)  ->  137\nfirst_broken(1, 2, lambda n: n < 2)      ->  2",
+  "hint": "Which single release tells you the most?",
+  "checks": [
+   {
+    "label": "Tests the release in the middle",
+    "re": "// ?2|/ ?2\\b|>> ?1|bisect"
+   },
+   {
+    "label": "Goes on until only one is left",
+    "re": "while|bisect|return first_broken\\("
+   },
+   {
+    "label": "Doesn't try one release after the other",
+    "not": "for \\w+ in range"
+   },
+   {
+    "label": "Returns a release",
+    "re": "return \\w+"
+   }
+  ],
+  "model": "def first_broken(good, bad, works):\n    while bad - good > 1:\n        middle = (good + bad) // 2\n        if works(middle):\n            good = middle\n        else:\n            bad = middle\n    return bad",
+  "result": "first_broken(1, 200, lambda n: n < 137)  ->  137\nfirst_broken(1, 2, lambda n: n < 2)      ->  2",
+  "e": "Each call halves the range, so 8 calls are enough. One after the other can take 198 calls: 33 hours in place of 80 minutes. `git bisect` does the same with commits. It only works if every later release is broken too. When the fault comes and goes, test each release several times, or you throw away the wrong half.",
+  "rubric": [
+   "Did you say which release is surely good, and which is surely broken?",
+   "How many calls do 1,000 releases need? (10)"
+  ],
+  "basis": "original",
+  "from": [
+   "support-reports:sup-s16"
   ]
  }
 ]);

@@ -127,7 +127,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "By default, a pipeline ends with the status of its last command. `gzip` compressed what it got, so the result was 0. Put `set -o pipefail` at the top of the script: then the pipeline fails if any command in it fails. Check the size of the file as well, because a status of 0 is no proof of a good backup.",
+  "e": "By default, a pipeline ends with the status of its last command. `gzip` compressed what it got, so the result was 0. Put `set -o pipefail` at the top of a `bash` script: then the pipeline fails if any command in it fails. Plain `sh` on Ubuntu doesn't know this setting. Check the size of the file as well, because a status of 0 is no proof of a good backup.",
   "w": [
    "",
    "It does report a failure in its exit status. The pipe hides that status.",
@@ -162,7 +162,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Every command overwrites `$?`. Save it at once: `/opt/backup.sh; rc=$?`. Then print `$rc` and end with `exit $rc`, so that cron or the monitoring tool sees the failure too.",
+  "e": "Every command overwrites `$?`. Save it at once: `/opt/backup.sh; rc=$?`. Then print `$rc` and end with `exit $rc`, so that the tool that started the script can see the failure. cron itself doesn't look at the code. It only mails what the script prints.",
   "w": [
    "",
    "It works anywhere in a script.",
@@ -196,7 +196,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "The shell splits the output of `ls` at every space, so one name becomes two words. A pattern such as `*.log` gives each name whole, and the quotes around `\"$f\"` keep it whole when you use it.",
+  "e": "The shell splits the output of `ls` at every space, so one name becomes two words. A pattern such as `*.log` gives each name whole, and the quotes around `\"$f\"` keep it whole when you use it. If no file matches, the loop runs once with the text `*.log`. A first line such as `[ -e \"$f\" ] || continue` catches that.",
   "w": [
    "",
    "In quotes, the whole list becomes one single word, so the loop runs only once.",
@@ -264,14 +264,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Old logs are often compressed to save space. `zgrep` unpacks them on the fly and leaves the files as they are. For other tools, `zcat app.log.2.gz | awk ...` does the same.",
+  "e": "Old logs are often compressed to save space. `zgrep` unpacks them on the fly and leaves the files as they are. For other tools, `gunzip -c app.log.2.gz | awk ...` does the same, on Linux and on a Mac.",
   "w": [
    "",
    "Plain `grep` sees only compressed bytes in the `.gz` files, so it misses what is inside.",
    "It shows the last lines of each file and then waits for new ones.",
    "They can, with `zgrep`. Unpacking also needs disk space that a troubled server may not have."
   ],
-  "s": "https://www.gnu.org/software/gzip/manual/gzip.html",
+  "s": "https://manpages.debian.org/trixie/gzip/zgrep.1.en.html",
   "from": [
    "support-reports:scr-08"
   ]
@@ -333,7 +333,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "`jq` reads fields by name. `select` keeps the lines that pass the test, and `-r` prints plain text without quotes. The order of the fields doesn't matter, which is the point of logs in JSON.",
+  "e": "`jq` reads fields by name. `select` keeps the lines that pass the test, and `-r` prints plain text without quotes. The order of the fields doesn't matter, which is the point of logs in JSON. If the log writes the status in quotes, use `(.status | tonumber? // 0) >= 500`, because `jq` sorts every text after every number.",
   "w": [
    "",
    "This prints `true` or `false` for each line. You learn how many errors there are, but not on which path.",
@@ -534,7 +534,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support": "more"
   },
   "q": "The disk is full. You run `du -h --max-depth=1 /var | sort -rn` and get this list. What do you change?",
-  "x": "900K  /var/tmp\n40M   /var/cache\n12G   /var/log\n3.4G  /var/lib",
+  "x": "900K  /var/tmp\n40M   /var/cache\n16G   /var\n12G   /var/log\n3.4G  /var/lib",
   "o": [
    "Use `sort -rh`, which understands K, M and G",
    "Use `sort -r`, which compares the text",
@@ -621,7 +621,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "`==` tests whether two texts are the same.",
    "The user has nothing to do with it. The file named `10` is the clue."
   ],
-  "s": "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html",
+  "s": "https://www.shellcheck.net/wiki/SC2073",
   "from": [
    "support-reports:scr-18"
   ]
@@ -648,7 +648,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "One ID follows one request through every layer. The last log that has it tells you how far the request got. If no log has it, the request never arrived, so look in front of your servers. `grep -rn 'r-83' /var/log/app/` searches a whole folder and prints the file and the line.",
+  "e": "One ID follows one request through every layer. The last log that has it tells you how far the request got. If no log has it, the request may never have arrived. First check the time, all servers and the old files, and whether the app logs the ID at all. `grep -rn 'r-83' /var/log/app/` searches a whole folder and prints the file and the line.",
   "w": [
    "",
    "A busy log has thousands of lines a minute. Start from the one thing that is unique.",
@@ -682,7 +682,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Five hours is the difference between UTC and US Eastern time in winter. A gap of whole hours points to a time zone. A gap of a few seconds or minutes points to a clock that has drifted. Always write the zone when you give someone a time.",
+  "e": "Five hours is the difference between UTC and US Eastern time in winter. A gap of whole hours points to a time zone. For a gap of seconds, first check whether one log writes the start of a request and the other its end. If the gap is the same for every request, a clock is wrong. Always write the zone when you give someone a time.",
   "w": [
    "",
    "The app wrote a stack trace, so it was writing.",
@@ -821,7 +821,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "`head -5` shows the format. Saying the plan out loud lets the interviewer correct you early. Then build one step at a time and check each step on a few lines. A small script that works beats a big one that doesn't.",
+  "e": "`head -5` shows the format. Saying the plan out loud lets the interviewer correct you early. GitLab, for one, invites questions when a task isn't clear. Then build one step at a time and check each step on a few lines. A small script that works beats a big one that doesn't.",
   "w": [
    "",
    "If it fails then, you have no time left and no idea which part is wrong.",

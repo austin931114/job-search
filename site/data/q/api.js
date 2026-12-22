@@ -554,7 +554,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "Then an error or a note about the limit would be likely, and a page size would have nothing to do with it.",
-      "A rate limit gives a 429, not a shorter page.",
+      "A rate limit gives an error such as 429, not a shorter page.",
       "The account shows 4,000."
     ],
     "s": "https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api",
@@ -652,7 +652,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "The key says \"this is the same payment as before\". If the code makes it inside the retry loop, each try looks like a new payment. Make the key once, save it with the order, and use it again for every try. Use a new one only for a new payment.",
+    "e": "The key says \"this is the same payment as before\". If the code makes it inside the retry loop, each try looks like a new payment. Make the key once, save it with the order, and use it again for every try. That helps only as long as the provider keeps the key, which can be just 24 hours at Stripe. Later than that, first look up whether the payment went through.",
     "w": [
       "",
       "A short key could clash with another one. It wouldn't let the same payment through twice.",
@@ -856,7 +856,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Many senders don't promise the order. On an event, ask the API for the current state of the subscription, or compare the time inside the event with the last one you saved. Don't use the time of arrival.",
+    "e": "Many senders don't promise the order. On an event, ask the API for the current state of the subscription. That works with every sender. Compare the times inside the events only if the sender recommends it: Stripe says not to, because its time counts whole seconds.",
     "w": [
       "",
       "The same events would only arrive again.",
@@ -890,7 +890,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "\"All fail\" points to the secret. \"Some fail\" points to something that changes the body, such as a proxy or a framework that reads the JSON and writes it again. The signature covers the exact bytes, so check it before you parse the body.",
+    "e": "If all fail, compare the secret first. If it's right, look for something that changes the body: a framework or a proxy that reads the JSON and writes it again usually breaks every signature. The signature covers the exact bytes, so check it before you parse the body.",
     "w": [
       "",
       "If it were bad, the event wouldn't arrive at all.",
@@ -958,14 +958,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "After the sign-in, the user is sent back only to addresses that were registered before. Otherwise an attacker could have the code sent to their own site. The match is exact: `http` or `https`, the port, the path, and even a slash at the end count.",
+    "e": "After the sign-in, the user is sent back only to addresses that were registered before. Otherwise an attacker could have the code sent to their own site. The two have to match: `http` or `https`, the port, and the path with its capital letters. Only for `localhost` does Microsoft ignore the port.",
     "w": [
       "",
       "The error is about an address, not about the user.",
       "The new site already loads.",
       "The browser is sent to another page. No script reads a reply here."
     ],
-    "s": "https://learn.microsoft.com/en-us/troubleshoot/entra/entra-id/app-integration/error-code-AADSTS50011-redirect-uri-mismatch",
+    "s": "https://learn.microsoft.com/en-us/entra/identity-platform/reply-url",
     "from": [
       "support-reports:api-28"
     ]
@@ -1026,7 +1026,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "With rotation, each refresh token works once. If an old one comes back, the provider can't know who has the right one, so it ends all of them. Let one place refresh the token and share the result, with a lock around it.",
+    "e": "With rotation, each refresh token works once. Some providers allow a short overlap, 30 seconds by default at Okta. If an old one comes back after that, the provider can't know who has the right one, so it ends all of them. Let one place refresh the token and share the result, with a lock around it.",
     "w": [
       "",
       "Its length doesn't matter.",
@@ -1298,7 +1298,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Then give a fast way for urgent cases: the admin can send this one person right away (\"provision on demand\") or end the sessions in your product. If nothing has changed after two runs, read the provisioning log. It shows each person and the reason for an error.",
+    "e": "Then give a fast way for urgent cases: the admin can send this one person right away (\"provision on demand\") or end the sessions in your product. The first way doesn't work for an account that was disabled or deleted in Entra. If nothing has changed after two runs, read the provisioning log. It shows each person and the reason for an error.",
     "w": [
       "",
       "Wait for the next run first. A change by hand can cause a mismatch.",
@@ -1324,7 +1324,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "SCIM can't create one user. Your product answers with `409` and `uniqueness`. All other users are created. What does this mean?",
     "o": [
-      "An account with this name already exists",
+      "An account with the same name or email already exists",
       "The product has no free licenses for new users",
       "The token for SCIM has expired",
       "The user has no manager"
@@ -1332,7 +1332,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Often the person signed up earlier by themselves. SCIM first searches for the user by one field, such as `userName`. If the old account has another value there, the search finds nothing, and creating a new one fails. Make the value the same in both places, then run it again.",
+    "e": "Often the person signed up earlier by themselves. SCIM first searches for the user by one field, for example `externalId`. The old account has nothing there, so the search finds nothing. Creating a new one then fails, because the name or the email is taken. Give the old account the value that SCIM searches for, then run it again.",
     "w": [
       "",
       "That is a different message, and other new users would fail too.",

@@ -302,7 +302,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "The facts are in there, but somebody has to find them first.",
    "A guess can send them the wrong way. Give the facts first, and mark the guess as a guess."
   ],
-  "s": "https://docs.aws.amazon.com/awssupport/latest/user/case-management.html",
+  "s": "https://sre.google/sre-book/effective-troubleshooting/",
   "from": [
    "support-reports:sp-09"
   ]
@@ -363,7 +363,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Two things at the same time are a clue, not proof. Look for a test that gives a different result if you are wrong. If the servers with the old version have the same errors, the release is innocent. If all customers are down, go back first and test later.",
+  "e": "Two things at the same time are a clue, not proof. Look for a test that gives a different result if you are wrong. If the servers with the old version have the same errors, the release is probably not the cause, unless it changed something that they share, such as the database. If all customers are down, go back first and test later.",
   "w": [
    "",
    "It's a good suspicion, but other things can start at 14:05 too, such as a scheduled job.",
@@ -669,7 +669,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Say in one sentence what can happen. Then offer something that also meets the deadline: open the port for one address only, or use a Session Manager tunnel, which needs no open port. If they still want it, it's their account and their decision. Write the risk and the decision into the case.",
+  "e": "Say in one sentence what can happen. Then offer something that also meets the deadline: open the port for one address only, or use a Session Manager tunnel through a server in the same network, so that nothing is open to the internet. If they still want it, it's their account and their decision. Write the risk and the decision into the case.",
   "w": [
    "",
    "It is their decision, but they should know the risk before they make it.",

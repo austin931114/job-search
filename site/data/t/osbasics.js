@@ -69,8 +69,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "time slice"
   ],
   "short": "The part of the kernel that decides which process may use the CPU next, and for how long.",
-  "more": "Each ready process gets short turns (round robin), so that all of them seem to run at once. Under first come, first served, one long job would make all others wait. `nice` gives a process a lower or a higher share.",
-  "ex": "A report with `nice -n 19` steps back whenever the web app needs the CPU.",
+  "more": "Each ready process gets short turns (round robin), so that all of them seem to run at once. Under first come, first served, one long job would make all others wait. `nice` gives a process a lower or a higher share within its session. Between separate services, `CPUWeight=` in systemd decides.",
+  "ex": "A report started with `nice -n 19` steps back for the other programs of its session.",
   "vs": "The Kubernetes scheduler picks a machine for a Pod. The process scheduler picks a process for a CPU.",
   "test": "In `vmstat`, column `r` shows how many processes want the CPU right now.",
   "see": [
@@ -103,7 +103,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "more": "A program that needs a file or the network asks the kernel with a system call. In `top`, `us` is time in user mode and `sy` is time in kernel mode. A high `sy` points to very many system calls or small network packets.",
   "ex": "A script that writes a file one byte at a time shows a high `sy`.",
   "vs": "Being root is about permissions. A program of root still runs in user mode.",
-  "test": "High `sy`? Use `strace -c -p PID` for a few seconds and see which calls lead the list.",
+  "test": "High `sy`? Use `strace -f -c -p PID` for a few seconds and see which calls lead the list.",
   "see": [
    "system-call",
    "kernel",
@@ -191,7 +191,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "match": [
    "Kerberos"
   ],
-  "short": "The protocol that signs users in to a Windows domain. A user gets a ticket and shows it to each server, so the password isn't sent around.",
+  "short": "The protocol that signs users in to a Windows domain. A user signs in once and gets a first ticket. With it, the computer fetches a separate ticket for each server, so the password isn't sent around.",
   "more": "Tickets carry the time. When the clocks of the computer and the domain controller differ by more than about 5 minutes, the sign-in is refused.",
   "ex": "One laptop can't open the file server. Its clock is 20 minutes slow.",
   "vs": "SAML does a similar job between companies, in the browser.",

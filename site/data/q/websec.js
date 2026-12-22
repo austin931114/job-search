@@ -57,10 +57,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Shield Standard covers the frequent attacks on layers 3 and 4, such as floods of SYN packets. Floods on layer 7 look like visitors. Against those, the customer needs caching, rate limits and WAF rules.",
+  "e": "Shield Standard covers the frequent attacks on layers 3 and 4, such as floods of SYN packets. Floods on layer 7 look like visitors. Against those, the customer needs caching, rate limits and AWS WAF. WAF has a managed group of rules against such floods, which costs extra.",
   "w": [
    "",
-   "Floods of normal-looking web requests pass, since AWS can't know who is a customer.",
+   "Floods of normal-looking web requests pass, as long as the customer sets up nothing against them.",
    "Shield Standard works for all customers at no extra charge.",
    "CloudFront helps, but the basic protection covers other resources too."
   ],
@@ -81,7 +81,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "imp": {
    "support": "less"
   },
-  "q": "A site sits behind CloudFront. During an attack, the servers behind it are still overloaded. The requests look like `/?x=8f3a`, `/?x=c71b`, `/?x=09de`. Why doesn't the cache help?",
+  "q": "A site sits behind CloudFront. During an attack, the servers behind it are still overloaded. The requests look like `/?x=8f3a`, `/?x=c71b`, `/?x=09de`, and the cache policy includes all query strings. Why doesn't the cache help?",
   "o": [
    "Each random query string looks like a new page to the cache",
    "CloudFront switches its cache off when there is too much traffic",
@@ -91,7 +91,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "This is called cache busting. Every new query string is a miss, so CloudFront asks the servers each time. Take query strings that the page doesn't need out of the cache key, and add a rate limit.",
+  "e": "This is called cache busting. With this policy, every new query string is a miss, so CloudFront asks the servers each time. By default, CloudFront leaves query strings out of the cache key. Include only the ones that the page needs, and add a rate limit.",
   "w": [
    "",
    "It doesn't. Serving many requests from the cache is its strength.",
@@ -125,7 +125,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "This is credential stuffing. Many people use the same password on several sites, so a few pairs will work. A limit per address hardly helps here. Ask for a second factor, limit attempts per account, and check the successful sign-ins of this hour.",
+  "e": "This is credential stuffing. Many people use the same password on several sites, so a few pairs will work. A limit per address or per account hardly helps here, because each one is used only a few times. Ask for a second factor, refuse passwords that are known to have leaked, and check the successful sign-ins of this hour.",
   "w": [
    "",
    "Then you would see one user name with many failures.",
@@ -166,7 +166,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "Speed is a separate problem.",
    "That is interesting, but it doesn't tell you if an account was opened."
   ],
-  "s": "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html",
+  "s": "https://learn.microsoft.com/en-us/security/zero-trust/security-operations-playbook-password-spray",
   "from": [
    "support-reports:sec-06"
   ]
@@ -268,7 +268,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "It uses one address, or a NAT gateway, for all of them.",
    "It sees single requests from one server. That is a small matter."
   ],
-  "s": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF",
+  "s": "https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service/",
   "from": [
    "support-reports:sec-10"
   ]
@@ -295,7 +295,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Take one from each group: too much traffic (cache, rate limit), sign-ins (second factor, limits per account), and the app itself (check rights on every call, parameters). Say honestly what is still missing and what you would do first.",
+  "e": "Take one from each group: too much traffic (cache, rate limit), sign-ins (second factor, no leaked passwords), and the app itself (check rights on every call, parameters). Say honestly what is still missing and what you would do first.",
   "w": [
    "",
    "AWS secures the cloud. The app, the rights and the settings belong to the customer.",

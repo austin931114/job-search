@@ -92,7 +92,7 @@ def answers(access, older, app, auth):
     print("2. Most 5xx errors:", ", ".join(f"{p}: {n}" for p, n in errors.most_common(3)))
     print(f"3. The 504 errors run from {minutes[0]} to {minutes[-1]} UTC")
     print("4. Most 429 answers:", *limited.most_common(1)[0])
-    print(f"5. First failed checkout: request {first['request_id']}, app time {first['time']}, reason: {first['error']}")
+    print(f"5. First checkout with a 504: request {first['request_id']}, app time {first['time']}, reason: {first['error']}")
     print(f"6. /checkout: p50 {percentile(normal, 50)} ms, p95 {percentile(normal, 95)} ms, average {sum(normal) / len(normal):.0f} ms")
     print(f"7. Lines that don't fit: access.log {len(rows) - len(good)}, app.jsonl {len(app) - len(parsed)}")
     print("8. Failed sign-ins:", ", ".join(f"{u}: {n}" for u, n in failed.most_common()), "| then a password was accepted for backup from the same address")

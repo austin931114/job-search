@@ -7,10 +7,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "match": [
    "pipefail"
   ],
-  "short": "A setting for shell scripts. With it, a chain such as `a | b` counts as failed when any program in it fails, not only the last one.",
+  "short": "A setting for `bash` scripts. With it, a chain such as `a | b` counts as failed when any program in it fails, not only the last one.",
   "more": "Without it, `mysqldump shop | gzip > shop.sql.gz` reports success although the dump failed. Many scripts begin with `set -euo pipefail`: stop at the first error, treat unset variables as errors, and see errors inside chains.",
   "ex": "A nightly backup reports success for weeks, and the files are empty.",
-  "vs": "`set -e` alone looks only at the result of the last program in the chain.",
+  "vs": "`set -e` alone looks only at the result of the last program in the chain. Plain `sh` on Ubuntu doesn't know `pipefail` and stops with an error, so begin the script with `#!/bin/bash`.",
   "test": "Break the first program on purpose, and look at `echo $?`.",
   "see": [
    "exit-status",
@@ -41,7 +41,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "more": "`uniq` compares only lines that stand next to each other. So `sort` has to come first. `sort -rn` puts the largest number on top, and `head` cuts the list.",
   "ex": "`awk '{print $9}' access.log | sort | uniq -c | sort -rn` counts the requests for each status code.",
   "vs": "`awk '{n[$9]++} END {for (s in n) print n[s], s}'` counts in one pass, without the first sort. That helps with very large files.",
-  "test": "Add up the counts and compare them with `wc -l`.",
+  "test": "Look for values that can't be right, such as an empty status. They come from lines with another format.",
   "see": [
    "awk",
    "grep"
@@ -131,7 +131,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "more": "`\\d+` is one or more digits, `[^\"]*` is everything up to the next quote, and brackets mark the part you want. `.*` takes as much as it can, so it often takes too much. In Python, `re.search` returns `None` when nothing matches.",
   "ex": "`re.search(r'status=(\\d{3})', line)`",
   "vs": "Splitting at spaces is simpler and enough when every line has the same fields.",
-  "test": "Test it on a line that fits, on one that doesn't, and on an empty one.",
+  "test": "Test it on a line that fits, on one that doesn't, and on an empty one. In `grep -E`, `sed` and `awk`, write `[0-9]+` and not `\\d+`.",
   "see": [
    "grep",
    "sed"
@@ -159,7 +159,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "Without quotes, the shell splits a value at spaces and replaces `*` with file names. With double quotes, the value stays in one piece.",
   "more": "Double quotes still fill in variables. Single quotes take everything as it is, which is what `awk` and `jq` programs need.",
   "ex": "`rm $file` with the name `app error.log` tries to delete two files. `rm \"$file\"` deletes the right one.",
-  "vs": "Backticks and `$(...)` run a command. They aren't quotes.",
+  "vs": "Backticks and `$(...)` run a command. They aren't quotes. zsh, the standard shell on a Mac, doesn't split variables, so try this in `bash`.",
   "test": "Put quotes around every variable. The tool ShellCheck finds the places you missed.",
   "see": [
    "path-variable",
@@ -424,7 +424,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "UTC"
   ],
   "short": "The common time without a time zone or summer time. Servers should write their logs in it.",
-  "more": "Two logs that differ by exactly five or eight hours usually describe the same moment in two time zones. Differences of a few seconds point to clocks that aren't set correctly.",
+  "more": "Two logs that differ by exactly five or eight hours usually describe the same moment in two time zones. For a difference of seconds, first check whether one log writes the start and the other the end of a request.",
   "ex": "The load balancer writes 14:02 UTC. The app writes 09:02, because it runs on New York time.",
   "test": "Write the time zone next to every time in a case note.",
   "see": [

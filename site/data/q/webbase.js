@@ -49,7 +49,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "The same proxy returns two kinds of errors. Some requests get a 502 after 3 ms. Others get a 504 after exactly 60 seconds. What does each one tell you?",
   "o": [
-   "502: the app refused or sent a broken reply. 504: it was too slow",
+   "502: the app refused or sent a broken reply. 504: no reply came in time",
    "502: the client's request was wrong. 504: the client was too slow",
    "502: DNS failed. 504: the certificate has expired",
    "Both mean the proxy is overloaded, so add a second proxy"
@@ -57,11 +57,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Both come from the proxy, and both are about the server behind it. A quick 502 suggests that the app isn't running or closes the connection. A 504 after a round number, such as 60 seconds, is a timeout setting. Then look for the slow part: the app, its database, or a call to another service.",
+  "e": "Both come from the proxy, and both are about the server behind it. A quick 502 suggests that the app isn't running or closes the connection. A 504 after a round number, such as 60 seconds, is a timeout setting. Two causes fit: a firewall or security group that drops the packets, or an app that is too slow. Check the connection first, then look for the slow part.",
   "w": [
    "",
    "Errors that are the client's fault start with a 4.",
-   "Without DNS or a valid certificate, the client would get no HTTP status at all from this proxy.",
+   "Between the proxy and the app, both of these usually give a 502, not a 504.",
    "The proxy answered within 3 ms. It only reports what it sees behind it."
   ],
   "s": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/504",
@@ -96,7 +96,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "",
    "That is a 401 from the API.",
    "That is usually a 403, or no answer at all.",
-   "A wrong clock breaks TLS. It doesn't create an HTTP status."
+   "A wrong clock can break TLS or the signature of an AWS request. It never gives a 407."
   ],
   "s": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/407",
   "from": [
@@ -159,7 +159,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "The frame makes the cookie a third-party cookie. With `SameSite=Lax`, which some browsers use when nothing is set, it stays home. `SameSite=None; Secure` allows it, but some browsers block third-party cookies whatever you set. So test in Safari as well as in Chrome.",
+  "e": "The frame makes the cookie a third-party cookie. With `SameSite=Lax`, which some browsers use when nothing is set, it stays home. `SameSite=None; Secure` allows it, but Safari still blocks it. In new browsers, adding `Partitioned` helps: the chat gets its own cookie inside each website, so the user signs in there once. Test in Safari as well as in Chrome.",
   "w": [
    "",
    "The version has no influence on cookies.",
@@ -228,7 +228,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Treat it as a security incident: stop the leak first, by purging the copy or turning off the cache for that path. Then check the headers. A shared cache may keep a page unless the reply says otherwise, and `private` or `no-store` says so. Also check that the path of the account page isn't set to be cached for everyone.",
+  "e": "Treat it as a security incident: stop the leak first, by purging the copy or turning off the cache for that path. Then check the headers. A shared cache may keep a page unless the reply says otherwise, and `private` or `no-store` says so. On CloudFront, that works only if the minimum TTL in the cache policy is 0. Also check that the path of the account page isn't set to be cached for everyone.",
   "w": [
    "",
    "A restore loses today's data, and nothing points to the database yet.",
@@ -467,14 +467,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "When the app fails, the proxy sends its own 502 or 504 page, without the CORS headers. The browser then reports CORS, which hides the real problem. In the Network tab, look at the status of the failed call, or repeat it with `curl -i`. Fix the server error first.",
+  "e": "When the app fails, the proxy sends its own 502 or 504 page, without the CORS headers. The browser prints the CORS message first, so the real problem is easy to miss. The status is in the next line of the console and in the Network tab. Fix the server error first.",
   "w": [
    "",
-   "Then all calls would fail in the same way, not one in ten.",
+   "Nobody changed them, and a wrong setting would usually hit every call, not one in ten.",
    "A browser doesn't change its mind between two calls.",
    "The page loads, and nine calls in ten work."
   ],
-  "s": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSMissingAllowOrigin",
+  "s": "https://repost.aws/knowledge-center/api-gateway-cors-errors",
   "from": [
    "support-reports:web-16"
   ]
@@ -501,14 +501,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "The web server reads the file when it starts or reloads. For nginx: `nginx -t`, then `nginx -s reload`. Check what is really sent: `openssl s_client -connect shop.example.com:443 -servername shop.example.com | openssl x509 -noout -dates`. Also ask whether a CDN or a load balancer in front holds its own copy.",
+  "e": "The web server reads the file when it starts or reloads. For nginx: `nginx -t`, then `nginx -s reload`. Check what is really sent: `openssl s_client -connect shop.example.com:443 -servername shop.example.com </dev/null | openssl x509 -noout -dates`. Also ask whether a CDN or a load balancer in front holds its own copy.",
   "w": [
    "",
    "They get it again with each new connection.",
    "A certificate isn't stored in DNS.",
    "It works from its start date on, usually at once."
   ],
-  "s": "https://nginx.org/en/docs/control.html",
+  "s": "https://nginx.org/en/docs/switches.html",
   "from": [
    "support-reports:web-17"
   ]
@@ -535,7 +535,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "One in three with three servers means that one is different. `curl -v --resolve shop.example.com:443:203.0.113.12 https://shop.example.com/` sends the request to one address but keeps the name. Do this for each address, and compare the dates. This works for every \"fails only sometimes\" behind several servers.",
+  "e": "One in three with three servers means that one is different. `curl -v --resolve shop.example.com:443:203.0.113.12 https://shop.example.com/` sends the request to one address but keeps the name. Do this for each address. The bad one shows the error in place of a date. If the addresses belong to a load balancer, call each server behind it by its own address.",
   "w": [
    "",
    "A new try may reach another server. That looks like a fix, but it's luck.",
@@ -603,7 +603,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Such a proxy opens the traffic and signs it again with the company's own certificate. Browsers on company computers know that certificate, but Python uses its own list. With `requests`, use `verify='/path/company-root.pem'` or the variable `REQUESTS_CA_BUNDLE`.",
+  "e": "Such a proxy opens the traffic and signs it again with the company's own certificate. Browsers on company computers know that certificate, but Python uses its own list. With `requests`, make one file with the normal list (`certifi`) and the company's root, and name it in `verify=` or `REQUESTS_CA_BUNDLE`. A file with only the company's root replaces the list, and then the script fails at home.",
   "w": [
    "",
    "Then the script accepts any certificate, also a fake one. Don't leave that in a customer's code.",
@@ -672,7 +672,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "\"Waiting for server response\" is the time to the first byte. It holds one trip over the network plus the server's own work. A connection takes about one trip, so the trip is short here, and nearly all of the 3.8 seconds is the server. Give the app team the time and the request ID.",
+  "e": "\"Waiting for server response\" is the time to the first byte. It holds one trip over the network plus the server's own work. A new HTTPS connection takes two or three trips, so one trip is shorter than 40 ms here, and nearly all of the 3.8 seconds is the server. Give the app team the time and the request ID.",
   "w": [
    "",
    "A slow network would show in the connection and in the download.",
@@ -741,10 +741,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Read the first character: `*` is what curl says about the connection, `>` is what you sent, `<` is what came back. The last line with a good result tells you which layers work. Here only the permission is left, so read the body of the 403 and check the key.",
+  "e": "Read the first character: `*` is what curl says about the connection, `>` is what you sent, `<` is what came back. The last line with a good result tells you which layers work. Here the network, TLS and the server work. The body of the 403 tells you whether the key, the path or a firewall is the reason.",
   "w": [
    "",
-   "Then you wouldn't see \"Connected\".",
+   "Then there would be no TLS line and no answer.",
    "The TLS line shows that it worked.",
    "The server at this address speaks TLS for that name and answers."
   ],
@@ -775,7 +775,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "This is a safety rule: a redirect must not carry your secret to a stranger's server. Call the new address directly. `--location-trusted` sends the credentials along, so use it only if you trust both hosts.",
+  "e": "This is a safety rule: a redirect must not carry your login to a stranger's server. It covers only `Authorization` and `Cookie`. A key in a header of its own, such as `X-Api-Key`, goes along. So call the new address directly. `--location-trusted` sends everything, so use it only if you trust both hosts.",
   "w": [
    "",
    "It works when you call the new address directly.",
@@ -850,7 +850,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "That is rare, and nothing requires it here.",
    "Many sites on one IP address is normal."
   ],
-  "s": "https://www.rfc-editor.org/rfc/rfc9110.html",
+  "s": "https://nginx.org/en/docs/http/configuring_https_servers.html",
   "from": [
    "support-reports:web-27"
   ]
@@ -877,11 +877,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "A private window starts without the old cookies and cached files, and usually without extensions. So clear the data of this one site, then turn the extensions off one by one. Each test should split the possible causes in two, and this one costs ten seconds.",
+  "e": "A private window starts without the old cookies and cached files, and usually without extensions. So clear the data of this one site, then turn the extensions off one by one. Ask the customer to sign in there with the same account. Otherwise you haven't tested the account. Each test should split the possible causes in two, and this one costs ten seconds.",
   "w": [
    "",
    "A private window uses the same network and server, so those worked.",
-   "It uses the same ones.",
+   "In Chrome it uses the same ones. Safari sends the DNS questions another way, but the test still tells you something.",
    "A bad certificate would fail in the private window too."
   ],
   "s": "https://support.google.com/chrome/answer/9845881",
@@ -945,14 +945,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Ask what is different for the people who fail. Here it's only the network they use. Compare from both places: which IP address the name gives, how far the connection gets, and which status and headers come back. A 403 with the name of a security product in the headers points to a block of the address.",
+  "e": "Ask what is different for the people who fail. Here it's only the network they use. Compare from both places: which IP address the name gives, how far the connection gets, and which status and page come back. A 403 page that names a security product points to a block by that product. The name in the headers alone proves nothing.",
   "w": [
    "",
    "Those would hit everybody.",
    "The same people have no problem on their phones.",
    "Other people in the country can open the site."
   ],
-  "s": "https://developers.cloudflare.com/support/troubleshooting/general-troubleshooting/gathering-information-for-troubleshooting-sites/",
+  "s": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/4xx-client-error/error-403/",
   "from": [
    "support-reports:web-30"
   ]

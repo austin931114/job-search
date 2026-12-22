@@ -1411,16 +1411,16 @@ window.SCEN = (window.SCEN || []).concat([
       "webbase"
     ],
     "title": "A CORS error that isn't one",
-    "scenario": "Since noon, the shop's page can't load orders. The front-end team says: \"It's CORS. Please change the CORS settings.\" You have the console and one `curl` call. What do you do first?",
-    "exhibit": "Browser console, https://shop.example.com\n  Access to fetch at 'https://api.example.com/orders' from origin 'https://shop.example.com'\n  has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the\n  requested resource.\n\n$ curl -si -H 'Origin: https://shop.example.com' https://api.example.com/orders\nHTTP/2 500\ncontent-type: text/html\nx-request-id: 7c1f09ab\n\n<h1>Internal Server Error</h1>\n\n$ curl -si -H 'Origin: https://shop.example.com' https://api.example.com/health\nHTTP/2 200\naccess-control-allow-origin: https://shop.example.com",
+    "scenario": "Since noon, the shop's page can't load orders. The front-end team says: \"It's CORS. Please change the CORS settings.\" They send you the first message from the console. You make two calls with `curl`. What do you do first?",
+    "exhibit": "Browser console, first message, https://shop.example.com\n  Access to fetch at 'https://api.example.com/orders' from origin 'https://shop.example.com'\n  has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the\n  requested resource.\n\n$ curl -si -H 'Origin: https://shop.example.com' https://api.example.com/orders\nHTTP/2 500\ncontent-type: text/html\nx-request-id: 7c1f09ab\n\n<h1>Internal Server Error</h1>\n\n$ curl -si -H 'Origin: https://shop.example.com' https://api.example.com/health\nHTTP/2 200\naccess-control-allow-origin: https://shop.example.com",
     "options": [
       {
         "t": "Look for request `7c1f09ab` in the API's log, and find the reason for the 500",
-        "why": "Correct. `/health` sends the CORS header, so the settings work. The error page is made before the header is added, and the browser then reports only the missing header."
+        "why": "Correct. `/health` sends the CORS header, so the settings work. The error page is made before the header is added, so the browser prints the CORS message first. The 500 is there too: in the next line in Chrome, at the end of the message in Firefox and Safari."
       },
       {
         "t": "Add `Access-Control-Allow-Origin: *` to the API, so that every page can read its answers",
-        "why": "The console would then show the 500. The orders still wouldn't load, and the API would be open to every website."
+        "why": "The CORS message would go away, but the 500 stays. The orders still wouldn't load, and every website could read the API's answers."
       },
       {
         "t": "Ask the users to empty the browser's cache, because old headers may still be stored there",
@@ -1432,7 +1432,7 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "a": 0,
-    "src": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSMissingAllowOrigin",
+    "src": "https://repost.aws/knowledge-center/api-gateway-cors-errors",
     "from": [
       "support-reports:sup-m10"
     ]
@@ -1448,11 +1448,11 @@ window.SCEN = (window.SCEN || []).concat([
     ],
     "title": "Slow every afternoon",
     "scenario": "A server with 4 CPUs is slow every afternoon. The customer wants to buy faster CPUs. What does this tell you?",
-    "exhibit": "$ vmstat 1 5\nprocs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 1  4 3981212  71204   1020  88312 5120 6844  9210  7012 2911 4120  9  6 31 54  0\n 0  5 3990400  69980    980  87004 6012 7120  8804  7330 3010 4302  8  7 28 57  0\n 1  5 3998816  70112    964  86220 5904 6990  9120  7218 2980 4288 10  6 27 57  0",
+    "exhibit": "$ vmstat 1 3\nprocs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 1  4 3981212  71204   1020  88312 5120 6844  9210  7012 2911 4120  9  6 31 54  0\n 0  5 3990400  69980    980  87004 6012 7120  8804  7330 3010 4302  8  7 28 57  0\n 1  5 3998816  70112    964  86220 5904 6990  9120  7218 2980 4288 10  6 27 57  0",
     "options": [
       {
         "t": "Memory is short. The server keeps moving pages to and from the disk",
-        "why": "Correct. `si` and `so` stay high in every line, hardly any memory is free, and the cache is small. The waiting for the disk comes from there."
+        "why": "Correct. `si` and `so` stay high in lines 2 and 3 (line 1 is the average since the start), hardly any memory is free, and the cache is small. The waiting for the disk comes from there."
       },
       {
         "t": "The CPUs are too slow: `wa` is above 50, so they can't keep up with the work",
@@ -1489,7 +1489,7 @@ window.SCEN = (window.SCEN || []).concat([
     "options": [
       {
         "t": "One thread is at its limit. Splitting the work helps, and more CPUs don't",
-        "why": "Correct. One of eight CPUs is 12.5% of the total. The import can't go faster until it does parts of the work at the same time, or does less work."
+        "why": "Correct. One of eight CPUs is 12.5% of the total. The import can't go faster until it does parts of the work at the same time, does less work, or runs on a server with faster cores."
       },
       {
         "t": "The customer is right. The time must be lost on the disk or in the network",
@@ -1599,7 +1599,7 @@ window.SCEN = (window.SCEN || []).concat([
     "options": [
       {
         "t": "A few requests take very long and pull the average up. They are fewer than 5%",
-        "why": "Correct. Fourteen requests of 30 seconds add about 280 ms to the average of 1,491 requests. Look at the 99th percentile and at those requests."
+        "why": "Correct. Fourteen requests of 30 seconds add about 280 ms to the average of 1,491 requests. They are less than 1%, so even the 99th percentile hides them. Look at the slowest requests."
       },
       {
         "t": "One of the numbers is wrong, because an average always lies below the 95th percentile",
@@ -1710,11 +1710,11 @@ window.SCEN = (window.SCEN || []).concat([
     "options": [
       {
         "t": "Line 5: if `BACKUP_DIR` is empty, it deletes in the wrong place",
-        "why": "Correct. If the settings file is missing, line 3 fails, the script goes on, and `/old/*` is deleted. With `rm -rf $BACKUP_DIR/*` it would be everything. `set -euo pipefail` at the top stops it there. `${BACKUP_DIR:?}` in line 5 is a second lock."
+        "why": "Correct. If the settings file is missing, line 3 fails, the script goes on, and `/old/*` is deleted. With `rm -rf $BACKUP_DIR/*` it would be everything. `set -euo pipefail` at the top helps when the file or the variable is missing, but not when the variable is empty. `rm -rf \"${BACKUP_DIR:?}\"/old/*` stops in both cases."
       },
       {
         "t": "Line 1: it should be `#!/bin/sh`, so that it runs on every system",
-        "why": "`bash` is fine here, and nothing gets safer with `sh`."
+        "why": "`bash` is fine here, and `sh` wouldn't protect line 5 either."
       },
       {
         "t": "Line 6: `gzip` makes the backup slow and may block the database",
@@ -1748,7 +1748,7 @@ window.SCEN = (window.SCEN || []).concat([
     "options": [
       {
         "t": "The change is correct. This provider keeps the old answer for up to 29 more minutes",
-        "why": "Correct. The zone's own server gives the new address. The provider's copy has 1,730 seconds left, and then it asks again. Leave the old server running until then."
+        "why": "Correct. The zone's own server gives the new address. The provider's copy has 1,730 seconds left, and then it asks again. Other providers may have asked just before 14:00. If the old record had the same TTL, they keep it until 15:00. So leave the old server running at least that long, and look into its log before you turn it off."
       },
       {
         "t": "The DNS change failed at this provider and has to be made again, this time with a new TTL",

@@ -1053,7 +1053,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Can someone who doesn't know ACM follow the steps?",
       "Is the old reply's lesson still in it, as a tip for next time?"
     ],
-    "model": "Hello,\n\nvisitors to your shop see a certificate warning since last night. The certificate on your load balancer has expired. AWS tried to renew it, but the DNS record that proves you own the name was missing.\n\nThis gets the shop back:\n1. Request a new certificate in ACM for the same name, and choose DNS validation.\n2. Add the CNAME record that ACM shows you to your DNS zone.\n3. When the status is \"Issued\", choose the new certificate on the load balancer's HTTPS listener.\n\nStep 2 decides how long it takes. Often it's a few minutes. If you send me the name of your DNS provider, I can tell you where the setting is.\n\nI'll check the status at 11:00 and write to you either way. Please leave the record in place afterwards. ACM then renews the certificate by itself next time.",
+    "model": "Hello,\n\nvisitors to your shop see a certificate warning since last night. The certificate on your load balancer has expired. AWS tried to renew it, but the DNS record that proves you own the name was missing.\n\nThis gets the shop back:\n1. Request a new certificate in ACM for the same name, and choose DNS validation.\n2. Add the CNAME record that ACM shows you to your DNS zone.\n3. When the status is \"Issued\", choose the new certificate on the load balancer's HTTPS listener.\n\nStep 2 decides how long it takes. Often it's a few minutes.\n\nI'll check the status at 11:00 and write to you either way. Please leave the record in place afterwards. ACM then renews the certificate by itself next time.",
     "basis": "original",
     "from": [
       "support-reports:sup-w05"
@@ -1104,7 +1104,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Did you answer the hidden worry: which price is valid for an order?",
       "Did you say how to avoid it next time?"
     ],
-    "model": "To keep your shop fast, copies of its pages are stored in many cities, a bit like printed catalogs in local branches. You changed the original, but some branches still hand out the old print. You see the new price because you are signed in as the owner and always get the original.\n\nI'm removing the old copies now. In about five minutes, everyone should see the new price. Orders are always calculated with the new one, so nobody pays a wrong amount.\n\nNext time, press \"Clear stored pages\" after a price change. If you like, I can set it up so that this happens by itself.",
+    "model": "To keep your shop fast, copies of its pages are stored in many cities, a bit like printed catalogs in local branches. You changed the original, but some branches still hand out the old print. You see the new price because you are signed in as the owner and always get the original.\n\nI'm removing the old copies now. In about five minutes, new visitors should see the new price. For others, reloading the page helps. I'm also checking which price today's orders used, and I'll tell you within the hour.\n\nNext time, press \"Clear stored pages\" after a price change. I can also make this automatic.",
     "basis": "original",
     "from": [
       "support-reports:sup-w06"
@@ -1159,7 +1159,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Is it friendly without giving in on a fact?",
       "Did you avoid guessing what their app does?"
     ],
-    "model": "Hi, and sorry that your users are affected.\n\nA 429 means that more than 100 calls arrived within one minute with the same key. We haven't changed this limit or anything around it this week, so the first question is what sends more calls than before.\n\nTwo checks usually find it:\n- Count your calls per minute since yesterday, for each part of your app. A new release, a second copy of a job, or a retry without a pause are common reasons.\n- Look at the header `Retry-After` in the answer. It says how many seconds to wait. An app that repeats at once stays at the limit.\n\nThe page about limits in our docs shows an example with waiting times. If the numbers don't explain it, please open a support case with the time of one failed call. Don't post your key here.",
+    "model": "Hi, and sorry that your users are affected.\n\nA 429 means that more than 100 calls arrived within one minute with the same key. We haven't changed this limit or anything around it this week, so the first question is what sends more calls than before.\n\nTwo checks usually find it:\n- Count your calls per minute since yesterday, for each part of your app. A new release, a second copy of a job, or a retry without a pause are common reasons.\n- If the answer has a `Retry-After` header, it says how long to wait. An app that repeats at once stays at the limit.\n\nThe page about limits in our docs shows an example with waiting times. If the numbers don't explain it, please open a support case with the time of one failed call. Don't post your key here.",
     "basis": "original",
     "from": [
       "support-reports:sup-w07"
@@ -1218,7 +1218,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Did you keep facts and guesses apart?",
       "Is the deadline near the top?"
     ],
-    "model": "Northwind (production): about 1% of checkouts fail. Deadline: 18:00 UTC, a sale begins.\n\nWhat happens: since 14:06 UTC, about 1 in 100 `POST /checkout` calls ends in a 504 after exactly 30 seconds. Example: request 0f5b745a, 14:06:07.\n\nWhat I know:\n- The app logs \"timeout after 30s calling payments.internal\" for each of them.\n- Test calls from the app server to payments.internal: 49 of 50 take about 40 ms, 1 of 50 hangs.\n- No release on our side for three days.\n\nMy guess, not proven: one of the servers behind payments.internal accepts connections and doesn't answer.\n\nPlease check: do the hanging calls all go to the same server? If so, can you take it out of service before 18:00?\n\nI'm keeping the customer informed every hour, next at 16:00 UTC, and I can repeat the test at any time.",
+    "model": "Northwind (production): about 1% of checkouts fail. Deadline: 18:00 UTC, a sale begins.\n\nWhat happens: since 14:06 UTC, about 1 in 100 `POST /checkout` calls ends in a 504 after exactly 30 seconds. Example: request 0f5b745a.\n\nWhat I know:\n- The app logs \"timeout after 30s calling payments.internal\" for each of them.\n- Test calls from the app server to payments.internal: 49 of 50 take about 40 ms, 1 of 50 hangs.\n- No release on our side for three days.\n\nMy guess, not proven: a small share of the connections to payments.internal is accepted and never answered, for example by one stuck worker.\n\nPlease check: do the hanging calls all end at the same server or worker? If so, can you take it out of service before 18:00?\n\nI'm keeping the customer informed every hour, next at 16:00 UTC, and I can repeat the test at any time.",
     "basis": "original",
     "from": [
       "support-reports:sup-w08"

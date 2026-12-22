@@ -1184,7 +1184,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "more": "In Python, read it from the bottom: the last line says what went wrong, and the lines above say where. In Java, the first line has the message, and \"Caused by\" lower down often has the real reason.",
   "vs": "A log line says what the program wanted to tell you. A stack trace shows where it was.",
-  "test": "Find the lowest line that belongs to your own code, and not to a library."
+  "test": "Find your own line that is nearest to the error: the lowest one in Python, the highest one in Java and JavaScript."
  },
  {
   "id": "memory-leak",
@@ -1745,8 +1745,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support-interview:aws-shield",
    "support-reports:aws-shield"
   ],
-  "more": "Standard stops the common attacks on the network and transport layers. Advanced costs extra and adds more detection and help from AWS's experts. Neither of them makes caching and rate limits unnecessary.",
-  "vs": "Shield is about too much traffic. AWS WAF looks at what a single web request contains.",
+  "more": "Standard stops the common attacks on the network and transport layers. Advanced costs extra and adds more detection. With Business or Enterprise Support, AWS's experts help too. Neither of them makes caching and rate limits unnecessary.",
+  "vs": "Shield is about floods on the network. AWS WAF looks at web requests: what is in them, and how many come.",
   "test": "Flood of SYN packets: Shield. Flood of searches: WAF, cache, rate limit."
  }
 ]);

@@ -862,31 +862,35 @@ window.SCEN = (window.SCEN || []).concat([
       "websec"
     ],
     "title": "An access key is on the internet",
-    "scenario": "A customer's AWS access key was in a public repository since yesterday. An app in production uses it. CloudTrail shows no strange calls so far. Put the steps in order.",
+    "scenario": "A customer's AWS access key with administrator rights was in a public repository since yesterday. An app in production uses it. Put the steps in order.",
     "items": [
       {
-        "t": "Create a new key and switch the app to it",
-        "why": "The app goes on working when the old key stops."
+        "t": "Deactivate the key, even if the app stops for a while",
+        "why": "This stops the damage, and it can be undone. Deleting can't."
       },
       {
-        "t": "Deactivate the old key",
-        "why": "From now on, nobody can use it. If something was forgotten, you can turn it on again for a moment."
+        "t": "End the sessions that were opened with the key",
+        "why": "Temporary keys that were already given out go on working until they expire."
       },
       {
-        "t": "Search CloudTrail for everything that the old key did since yesterday, in all regions",
-        "why": "Look for new users, new keys and new servers."
+        "t": "Search CloudTrail for everything that the key did since yesterday, in all Regions, and remove what isn't yours",
+        "why": "Look for new users, new keys and new servers. Downloads from S3 are only in there if data events were turned on before."
+      },
+      {
+        "t": "Give the app a role or a new key, and test it",
+        "why": "First clean, then new. With two people, one can do this while the other one searches."
       },
       {
         "t": "Delete the old key",
-        "why": "Only when nothing needs it any more."
+        "why": "Only when everything works without it, because this can't be undone."
       },
       {
-        "t": "Replace the key with a role, and scan the code for other secrets",
-        "why": "Then there is nothing left that could be published next time."
+        "t": "Scan the code and its history for other secrets",
+        "why": "Then nothing is left that could be published next time."
       }
     ],
-    "e": "If CloudTrail already shows strange calls, the order changes: deactivate the old key at once and accept that the app stops for a moment.",
-    "src": "https://repost.aws/knowledge-center/potential-account-compromise",
+    "e": "AWS accepts a short delay of the first step only if the key may do very little, customers would notice the outage, the new key is ready within hours, and CloudTrail shows nothing strange.",
+    "src": "https://repost.aws/articles/ARTdf-AQfbTy--wzQmf2JOOg/managing-exposed-aws-access-keys-part-3-recovery-responding-to-an-exposed-aws-access-key",
     "from": [
       "support-reports:sup-r06"
     ]

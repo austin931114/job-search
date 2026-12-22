@@ -30,7 +30,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "It can confirm its own mistake. The check has to come from another source.",
    "A note doesn't make a wrong command right. You answer for what you send."
   ],
-  "s": "https://genai.owasp.org/llmrisk/llm092025-misinformation/",
+  "s": "https://genai.owasp.org/llm2026/llm072026-misinformation/",
   "from": [
    "support-reports:ait-01"
   ]
@@ -98,7 +98,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "The first half can hold the token too.",
    "That helps against misuse of the token. The email addresses are still out."
   ],
-  "s": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+  "s": "https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure/",
   "from": [
    "support-reports:ait-03"
   ]
@@ -132,7 +132,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "The attacker picks other words, and honest customers use that word too.",
    "It may resist more often. Nobody can promise that it always does."
   ],
-  "s": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+  "s": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
   "from": [
    "support-reports:ait-04"
   ]
@@ -200,7 +200,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "A package can run code while it is being installed. That is the worst place to try.",
    "The name of your script changes nothing in the package."
   ],
-  "s": "https://genai.owasp.org/llmrisk/llm092025-misinformation/",
+  "s": "https://genai.owasp.org/llm2026/llm042026-supply-chain/",
   "from": [
    "support-reports:ait-06"
   ]
@@ -234,7 +234,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "That shows interest, not benefit.",
    "Longer isn't better. Many customers want the opposite."
   ],
-  "s": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops01-bp01.html",
+  "s": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat",
   "from": [
    "support-reports:ait-08"
   ]
@@ -302,7 +302,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "Anyone can type a name.",
    "It catches some mistakes, but it guesses too. The check belongs where the data is."
   ],
-  "s": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+  "s": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
   "from": [
    "support-reports:ait-10"
   ]

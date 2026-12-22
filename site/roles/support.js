@@ -712,8 +712,8 @@ window.ROLES.push({
       "key": "script-ex",
       "tier": "more",
       "minutes": 60,
-      "name": "Write the command: 15 exercises",
-      "why": "Every report that we found for the job title \"Support Engineer\" at Amazon or AWS names log files or shell scripts, although only one of them could be read in full. People who applied as Cloud Support Engineer had no coding. Do the nine exercises in the shell first. The six in Python are extra.",
+      "name": "Write the command: 16 exercises",
+      "why": "Reports for the job title \"Support Engineer\" name log files and shell scripts. Some of them come from teams that run Amazon's own systems, and three people who applied as Cloud Support Engineer had no coding. Do the nine exercises in the shell first. The seven in Python are extra.",
       "links": [
         [
           "Practice",

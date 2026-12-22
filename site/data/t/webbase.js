@@ -13,7 +13,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "more": "The browser then changes `http://` to `https://` by itself, and it no longer lets the user click past a certificate warning. The setting stays in the browser until its time is over, even if you remove the header.",
   "ex": "`Strict-Transport-Security: max-age=31536000; includeSubDomains`",
   "vs": "A redirect from HTTP to HTTPS is sent by the server every time. HSTS works before the request leaves the browser.",
-  "test": "Start with a short `max-age`. A mistake stays with every visitor for that long.",
+  "test": "Start with a short `max-age`. You can undo a mistake only with `max-age=0`, and only for visitors who come back over working HTTPS.",
   "see": [
    "https",
    "certificate"
@@ -130,9 +130,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "incognito"
   ],
   "short": "A browser window that starts without the old cookies and without the saved data of a site.",
-  "more": "If a page works there, the network and the server are fine. The cause is in the browser: a cookie, a stored file or an extension.",
+  "more": "If a page works there with the same account, the network and the server are fine. The cause is in the browser: a cookie, a stored file or an extension.",
   "ex": "One customer can't sign in. In a private window it works, so you ask them to clear the data of this one site.",
-  "vs": "It doesn't change the network, the DNS or the location.",
+  "vs": "It doesn't change the network or the location. Safari sends the DNS questions of a private window another way, Chrome doesn't.",
   "test": "It costs ten seconds and cuts the possible causes in half. Ask for it early.",
   "see": [
    "cookie",

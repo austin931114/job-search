@@ -557,7 +557,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "A documented procedure that achieves a specific, known outcome, such as restoring a backup or failing over a database, step by step.",
     "more": "AWS guidance: a runbook should be reversible, so its steps can be undone, and include a way to verify the result. Automate runbooks where possible.",
-    "ex": "A runbook for a leaked access key: create a new key, deploy it, confirm the app works, deactivate the old key, check CloudTrail for misuse, then delete the old key.",
+    "ex": "A runbook for a leaked access key: deactivate the key, end its open sessions, check CloudTrail for misuse, give the app a role or a new key, confirm the app works, then delete the old key.",
     "vs": "A playbook guides the investigation of an unknown failure. A runbook carries out a known fix.",
     "test": "Known outcome, reversible steps, a check at the end: runbook. Investigation with branching steps and escalation: playbook.",
     "see": [
