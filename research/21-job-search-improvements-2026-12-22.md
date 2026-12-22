@@ -18,9 +18,9 @@ Personal details are left out because the repository is public. The owner's limi
 Ranked by strength of evidence and by how much each could change:
 
 1. **Ask for referrals on the best jobs.** Verified, high confidence. Nothing else in the research shows a gap this large: 40% of referred candidates reached an interview, against 3% of cold applicants (Ashby). Today every application goes in cold, and no contacts are on record.
-2. **Record what happens after each application.** From the repository. 75 applications are marked Applied, and not one reply, rejection or interview is recorded. The one job known to have reached interviews, AWS Support Engineer II, is not in the tracker at all. Without outcomes, there is no way to tell whether any other change works.
+2. **Record what happens after each application.** From the repository. 75 applications are marked Applied. The only outcome on record is Clipboard's invitation to a take-home assessment (2026-12-22), and it sits in a note: the row's status still says Applied, so career-ops' tools count no outcomes at all. The one job known to have reached interviews, AWS Support Engineer II, has no tracker row. Without outcomes, there is no way to tell whether any other change works.
 3. **Judge the search against a baseline, and give it time.** Verified, high confidence. A cold application reaches a first interview about 3% of the time. US roles take 62 days to fill on average, and the oldest applications here are 6 days old, so it is too early to judge.
-4. **Let fit set the daily count, and cap applications per employer.** Verified, medium and high confidence. More applications still add interviews, but each one is worth less. Some applicant tracking systems let an employer block people who apply too often, and Navy Federal already has 4 applications from this search.
+4. **Keep applying widely, but cap applications per employer.** Verified, medium and high confidence. More applications still add interviews, but each one is worth less; this fits the owner's rule since 2026-12-22 of no daily cap. Some applicant tracking systems let an employer block people who apply too often, and Navy Federal already has 4 applications from this search.
 5. **Keep the writing specific, and do not add more automated keyword-matching.** Verified, medium confidence. Tailoring done with AI has lost much of its value as a signal. The current drafts are specific, which is the right direction.
 6. **When scores tie, prefer hybrid jobs near home over remote-only ones.** Verified, medium confidence, one vendor. Remote-only jobs had the lowest interview rate in Huntr's data.
 
@@ -37,7 +37,7 @@ Read at about 4:20 PM on 2026-12-22. Another session was submitting applications
 | Measure | Value | Where it comes from |
 |---|---|---|
 | Applications marked Applied | 75. The notes give the date for 70: 4 on 12-16, 8 on 12-17, 20 on 12-18, 2 on 12-21 and 36 on 12-22 | `career-data/data/applications.md` |
-| Replies, interviews or rejections recorded | 0 | `stats.mjs` |
+| Replies, interviews or rejections recorded | 0 in the status column. One in the notes: Clipboard invited the owner to a take-home assessment on 2026-12-22 (row 58, status still Applied) | `stats.mjs`, `applications.md` |
 | Follow-ups logged | none (there is no follow-ups file) | `stats.mjs`, `followup-cadence.mjs` |
 | Contacts on record | none | `career-data/data/` has no contacts file |
 | AWS Support Engineer II (Amazon job 10624392) | Reached technical interviews (`AGENTS.md`), but has no tracker row | `applications.md` has no Amazon row |
@@ -201,14 +201,14 @@ Each item says what to do, why, and what it needs. None of them sends anything: 
 
 - For each Apply job scoring 4.0 or more (or the day's top 5), look for a person who could refer the owner: a first-degree LinkedIn connection, a former colleague, or someone from the owner's schools.
 - Draft a short note for the owner to send. It says what the job is, why the owner fits and where the posting is. Apply at the same time; do not wait for a reply.
-- Where the names go: career-ops reads contacts from `career-data/data/contacts.tsv`, which it keeps out of git because it holds other people's details. `linkedin-import.mjs` can read the owner's own LinkedIn data export.
+- Where the names go: career-ops reads contacts from `career-data/data/contacts.tsv`. This repository's `.gitignore` keeps that file out of git, because it holds other people's details. `linkedin-import.mjs` can read the owner's own LinkedIn data export.
 - Inference: the referral advantage sits at the first screen, so a few referrals a week may be worth more than the last 20 cold applications. How much one referral helps one person is not known.
 - Needs the owner: who they know, and whether they want to ask.
 
 ### 4.2 Record outcomes every week (3.2, section 2)
 
 - Once a week, the owner names the employers that replied, rejected or invited, or pastes their emails. With the owner's OK (`AGENTS.md` asks first), record them with `set-status.mjs` or `outcome.mjs`. `reply-watch.mjs` can sort pasted replies.
-- Add the AWS application to the tracker.
+- Add the AWS application to the tracker, and set Clipboard's status to match its take-home invitation, so the tools count both.
 - Track recruiter screens and first interviews separately. Greenhouse's baselines per application are about 7.5% and 3.2%.
 - **When to change course** (inference from the research's arithmetic):
   - Wait until about 150 cold applications are at least 4 weeks old.
@@ -216,9 +216,9 @@ Each item says what to do, why, and what it needs. None of them sends anything: 
   - Technical roles convert below average (3.2), so treat 2 or 3 interviews at that point as roughly normal.
   - Before then, the counts are mostly noise.
 
-### 4.3 Volume follows fit, with a cap per employer (3.4, 3.7)
+### 4.3 Volume, with a cap per employer (3.4, 3.7)
 
-- **Daily count:** keep 10 a weekday as the aim, but do not fill it with weak fits. On days with fewer than 10 jobs at 3.5 or more, send fewer. This is the same decision as the open question about counting Consider jobs.
+- **Daily count:** since 2026-12-22 the owner's rule is no daily cap: apply wherever there is a chance (section 7.3 of the 2026-12-22 report). The research supports this, because total interviews kept rising with volume (3.4). Each extra application is worth less, so the per-employer cap below matters more.
 - **Per employer** (inference; the real thresholds are unknown):
   - At most 2 applications in 30 days, unless the jobs are clearly in different teams.
   - After a rejection, wait before applying to that employer again.
@@ -257,7 +257,7 @@ This is already the rule (confirm at the employer, then use the employer's link)
    - The research fetched the public job-board documentation (Greenhouse, Lever, Ashby, the iCIMS XML feed, Workday's site terms), but no claim about their limits or terms held up. There is no safe rate to aim for.
    - Option: a slower Greenhouse sweep that stops at the first refusal. This needs a change to career-ops.
 4. **Dates.** Record the posting date and the date the scan first saw the job in every tracker row; today only 25 of 75 have them. That would let the repository measure whether applying early helps, which the research could not settle.
-5. **Outcome tools.** career-ops already has `outcome.mjs`, `followup-cadence.mjs`, `funnel-velocity.mjs`, `analyze-patterns.mjs` and `reply-watch.mjs`. None of them has data to work with until outcomes are recorded (4.2).
+5. **Outcome tools.** career-ops already has `outcome.mjs`, `followup-cadence.mjs`, `funnel-velocity.mjs`, `analyze-patterns.mjs` and `reply-watch.mjs`. They read the status column, so they have nothing to work with until outcomes are recorded there, not only in notes (4.2).
 6. **Follow-ups.** `followup-cadence.mjs` marks the 12-16 applications as due for a follow-up on 12-23. But most applications have no named person to write to, and the research found no verified evidence on follow-up timing. Follow up only where there is a person, and only with the owner's yes.
 
 ## 6. Questions for the owner
