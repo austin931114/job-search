@@ -15,7 +15,7 @@ window.ROLES.push({
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours 40 minutes. Each step's quiz has a More important only button when time is short. Step 14 is for Web and mobile: about 1 hour 15 minutes. Step 15 is about incidents and customer advice, and step 16 about networking. Both come up in every area: about 2 hours 20 minutes. The rest were for the online assessment: about 3 hours 40 minutes",
+    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours 50 minutes. Each step's quiz has a More important only button when time is short. Step 14 is for Web and mobile: about 1 hour 15 minutes. Step 15 is about incidents and customer advice, and step 16 about networking. Both come up in every area: about 2 hours 20 minutes. The rest were for the online assessment: about 3 hours 40 minutes",
     "less": "About 3 hours 20 minutes, if you have time"
   },
   "quizTitle": "Technical quiz",
@@ -31,9 +31,10 @@ window.ROLES.push({
       "id": "deploy",
       "name": "Deployment basics and the three core questions",
       "tier": "more",
-      "minutes": 145,
+      "minutes": 155,
       "guide": "sup-dep",
       "guides": [
+        "sup-dep-map",
         "sup-dep-core",
         "sup-dep-lp",
         "sup-dep-incident",
@@ -206,13 +207,17 @@ window.ROLES.push({
     {
       "key": "dep-quick",
       "tier": "more",
-      "minutes": 15,
-      "name": "Deployment: the quick review",
-      "why": "Start here. The 15 ideas to know, what to check first for each symptom, and what Amazon confirms about the interviews.",
+      "minutes": 25,
+      "name": "Deployment: the quick review, and what the interviews cover",
+      "why": "Start here. The 15 ideas to know, what to check first for each symptom, and what Amazon confirms about the interviews. Then what the two job postings ask for, what candidates report, and where each part is on this site.",
       "links": [
         [
           "Guide",
           "guide.html#sup-dep"
+        ],
+        [
+          "What the interviews cover",
+          "guide.html#sup-dep-map"
         ]
       ],
       "topics": [
