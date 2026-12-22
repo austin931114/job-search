@@ -6,7 +6,7 @@ What candidates and interviewers report about support engineer interviews and si
 
 - **The round about you decides more than people expect.** 14 of 15 accounts had one, or a part of one. In 10 of 15 the candidate was asked "why support?" or had a developer background pointed out. 10 of 15 had questions about their own resume or projects.
 - **The technical part is about basics.** Networking came up in 11 of 15 accounts, Linux or operating systems in 8, a troubleshooting scenario in 8, databases or SQL in 6.
-- **Coding is light, if there is any.** 4 of 15 had a small coding task, and 3 say that there was none. Google was the hardest, with one full coding round.
+- **Coding is light, if there is any.** 4 of 15 had a small coding task, and 3 say that there was none. Google was the hardest, with one full coding round for a graduate. In the same year, a Google candidate with 4 years of experience only had code to read and debug.
 - **In 5 of 15 the interviewer played the customer.** Companies that publish their process do the same, or use written tickets.
 - **Interviewers score the search, not the answer:** a plan, one check at a time, a way to help the users early, the cause, and a clear message at the end.
 - **People who were hired practiced speaking.** Five of seven who wrote down their preparation practiced their answers, four of them out loud or with other people.
@@ -17,10 +17,11 @@ What candidates and interviewers report about support engineer interviews and si
 1. **A research run with checkers.** 102 agents searched from five directions, opened 20 pages and took 85 statements from them. Three agents tried to prove each of the 25 most important ones wrong. 24 held. One fell, because it described the last round at Meta as nothing but Linux, and other accounts show Linux as one round of about four. The run confirmed accounts that were already known here, and it added one thing: the follow-up question that takes a tool away.
 2. **My own count.** I read 15 accounts of support interviews at 7 companies in full and marked what each one mentions. One row per account: [accounts.tsv](../research_notes/support-interview-experiences-2026-12-22/accounts.tsv). The script [count.py](../research_notes/support-interview-experiences-2026-12-22/count.py) turns it into the numbers here, and the guide uses the same numbers.
 3. **Similar jobs.** 8 more accounts, not in the count: reliability and production engineers at Google, Meta and ThousandEyes, a DevOps and support engineer at Amazon, a technical account manager and a network engineer at AWS, a console round at a large cloud provider, and trial work at Automattic. Accounts of AWS support itself are used where they add something, and note 25 counts them.
-4. **The interviewers' side.** Published processes (GitLab, PostHog, Cockroach Labs, Elastic, Datadog, MongoDB), a support manager's notes over several years, an AWS interviewer after 250 interviews, a guide for hiring reliability engineers, four interviewers on Hacker News, and the founder of an engineering school there.
-5. **Tests.** The outputs in four of the five simulations come from machines that were broken on purpose for this. The other cases rest on the vendors' own documentation.
+4. **Blind, thread by thread.** 38 threads about support jobs, most of them at the vendors named below. Most hold a question and no answer. For Datadog, Snowflake, Databricks, MongoDB, Confluent, GitLab and Okta, people ask what to expect, and nobody describes it. Three candidates describe a part: [Google, 2020][gtx], [Stripe, 2022][st] and [Microsoft, 2022][msel]. They aren't in the count, because each covers only a round or two. Two [Google employees][gq] say which kind of coding to expect, and they disagree.
+5. **The interviewers' side.** Published processes (GitLab, PostHog, Cockroach Labs, Elastic, Datadog, MongoDB), a support manager's notes over several years, an AWS interviewer after 250 interviews, a guide for hiring reliability engineers, four interviewers on Hacker News, and the founder of an engineering school there.
+6. **Tests.** The outputs in four of the five simulations come from machines that were broken on purpose for this. The other cases rest on the vendors' own documentation.
 
-**How far to trust the numbers.** Nearly all accounts that can be read in full come from candidates in India between 2020 and 2024, many of them hired from college. They say what the rounds are made of. They don't say how hard the questions are for somebody with four years of experience in the United States. For Datadog, Snowflake, Databricks, Cloudflare, MongoDB, Elastic, Confluent, Okta, Stripe and Twilio, newer reports exist, but only as search summaries.
+**How far to trust the numbers.** Nearly all accounts that can be read in full come from candidates in India between 2020 and 2024, many of them hired from college. They say what the rounds are made of. They don't say how hard the questions are for somebody with four years of experience in the United States. The three short accounts from Blind come closest: two from people with 4 and 20 years of experience, and one from Stripe. For Datadog, Snowflake, Databricks, Cloudflare, MongoDB, Elastic, Confluent, Okta, Stripe and Twilio, newer reports exist, but only as search summaries.
 
 No leaked questions were looked for or used. Where a page lists real questions, the notes name the kind of question only, and the guide's questions are new.
 
@@ -84,6 +85,7 @@ These are the reasons that candidates and interviewers name themselves. Companie
 | [AWS, others in the same college group, 2021][csa] | Strong on networks, weak in the round with HR and the manager |
 | [Google reliability engineer, 2022][gsre] | Opened the application's log too late, and gaps in how Linux works inside |
 | [Hands-on Linux round, 2022][pair] | Couldn't see what was running on port 80, despite a strong resume |
+| [Microsoft, Azure Linux support, Europe, 2022][msel] | Both interviews went well. It ended over the salary they named |
 | [AWS phone interviews, 2020][nick] | Too thin over several answers, unclear answers, a resume that promises too much |
 
 ## How people who were hired prepared
@@ -126,19 +128,23 @@ The guide has 28 topics, 30 pattern questions, 30 cases and 48 quick questions. 
 ## What stays unknown
 
 - How interviews for Amazon Support Engineer II in the United States run. Neither this work nor note 25 found an account from somebody who had one.
-- What the rounds look like today for experienced hires in the United States at the vendors named above. Glassdoor has reviews from 2025 and 2026, but it refuses automated readers, and nothing here rests on them.
+- What the rounds look like today for experienced hires in the United States at the vendors named above. Glassdoor has reviews from 2025 and 2026, but it refuses automated readers, and nothing here rests on them. On Blind, the questions are there and the answers mostly aren't.
 - How the written exercises are scored. Only [one designer][labs] of such exercises says it: accuracy first, then clear and professional writing.
 - Whether practice sites help. Employers told [the founder of an engineering school][school] that graduates lacked troubleshooting practice, but nobody has measured the effect.
 
 ## What could not be read
 
-Glassdoor, Reddit, Medium, LeetCode, Quora, Zhihu, Dcard, PTT, Naukri and Taro refuse automated readers or need an account. They were not worked around. Two Chinese sites with interview reports show only the first lines of each report.
+Glassdoor, Reddit, Medium, LeetCode, Quora, Zhihu, Dcard, PTT, Naukri and Taro refuse automated readers or need an account. They were not worked around. On Blind, only the replies that are visible without an account were read. Two Chinese sites with interview reports show only the first lines of each report.
 
 [ms1]: https://www.geeksforgeeks.org/interview-experiences/microsoft-interview-experience-for-support-engineer/
 [ms2]: https://www.geeksforgeeks.org/interview-experiences/microsoft-interview-experience-for-support-engineer-2/
 [az]: https://www.teamblind.com/post/Prepararion-for-Support-Engineer-Support-Escalation-Engineer-role---Azure-Networking-Support-Engineer-in-MICROSOFT-fjE0N5dF
 [gtse]: https://www.teamblind.com/post/cloud-tse-troubleshooting-questions-vjvmnqsj
 [gt20]: https://amansharmablogblog.wordpress.com/2020/05/25/my-journey-to-google/
+[gtx]: https://www.teamblind.com/post/interview-tomorrow-for-technical-solutions-engineer-at-google-xep3jaqh
+[gq]: https://www.teamblind.com/post/google-tse-interview-technical-solution-engineer-n1zwt8eu
+[st]: https://www.teamblind.com/post/technical-solutions-engineer-at-stripe-5jnb64dx
+[msel]: https://www.teamblind.com/post/microsoft-no-offer-due-to-too-high-salary-expectations-ch1m4ffw
 [git]: https://www.geeksforgeeks.org/interview-experiences/google-interview-experience-for-it-support-engineer/
 [nx21]: https://www.geeksforgeeks.org/interview-experiences/nutanix-interview-experience-for-system-reliability-engineer/
 [nx23]: https://www.geeksforgeeks.org/interview-experiences/nutanix-interview-experience-for-tech-support-engineer/

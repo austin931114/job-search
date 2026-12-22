@@ -2,7 +2,7 @@
 // Each page here was opened and read on 2026-12-22, some only in the part that is used. Load this file before the other support-*.js files. In the texts, [[key]] points to one of these sources.
 // g is the group a source is listed under (sourceGroups). How the accounts were counted: research/29-support-interview-experiences-2026-12-22.md.
 window.INTERVIEW = window.INTERVIEW || {};
-window.INTERVIEW.support = { id: "support", roles: ["support"], topic: "support", name: "Rounds and customers",
+window.INTERVIEW.support = { id: "support", roles: ["support"], topic: "customers", name: "Rounds and customers",
   title: "Support engineer interviews: the rounds, you, and the customer",
   lead: "What really happens in support interviews, from people who went through them and people who run them. The rounds, the questions about you, the customer on the line, practice cases, and free places to train.",
   checked: "2026-12-22",
@@ -48,6 +48,10 @@ window.INTERVIEW.support = { id: "support", roles: ["support"], topic: "support"
     c_mstw: { g: "Candidate accounts, one person each", t: "Microsoft Taiwan technical support engineer: 11 short reports, only partly visible (interview.tw, 2021 to 2025, in Chinese)", u: "https://interview.tw/c/qykE/positions/Technical%20Support%20Engineer" },
     c_gtse: { g: "Candidate accounts, one person each", t: "Google Cloud technical solutions engineer (Blind, 2021)", u: "https://www.teamblind.com/post/cloud-tse-troubleshooting-questions-vjvmnqsj" },
     c_gt20: { g: "Candidate accounts, one person each", t: "Google Cloud technical solutions engineer, hired from college (2020)", u: "https://amansharmablogblog.wordpress.com/2020/05/25/my-journey-to-google/" },
+    c_gtx: { g: "Candidate accounts, one person each", t: "Google technical solutions engineer, 4 years of experience: the first round (Blind, 2020)", u: "https://www.teamblind.com/post/interview-tomorrow-for-technical-solutions-engineer-at-google-xep3jaqh" },
+    c_gq: { g: "Candidate accounts, one person each", t: "Two Google employees on what kind of coding to expect (Blind, 2021)", u: "https://www.teamblind.com/post/google-tse-interview-technical-solution-engineer-n1zwt8eu" },
+    c_st: { g: "Candidate accounts, one person each", t: "Stripe technical solutions engineer: the live coding round (Blind, 2022)", u: "https://www.teamblind.com/post/technical-solutions-engineer-at-stripe-5jnb64dx" },
+    c_msel: { g: "Candidate accounts, one person each", t: "Microsoft support escalation engineer, Azure Linux, not hired (Blind, 2022)", u: "https://www.teamblind.com/post/microsoft-no-offer-due-to-too-high-salary-expectations-ch1m4ffw" },
     c_git: { g: "Candidate accounts, one person each", t: "Google IT support engineer (2022)", u: "https://www.geeksforgeeks.org/interview-experiences/google-interview-experience-for-it-support-engineer/" },
     c_nx21: { g: "Candidate accounts, one person each", t: "Nutanix support role, not hired (2021)", u: "https://www.geeksforgeeks.org/interview-experiences/nutanix-interview-experience-for-system-reliability-engineer/" },
     c_nx23: { g: "Candidate accounts, one person each", t: "Nutanix tech support engineer (2023)", u: "https://www.geeksforgeeks.org/interview-experiences/nutanix-interview-experience-for-tech-support-engineer/" },

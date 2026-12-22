@@ -36,13 +36,15 @@
       a: "I'd like to prepare for the right things, so I have a few short questions. Which rounds are there, and how long is each one? Who will I talk to: a support engineer, a manager, or both? Is any round hands-on, and will I share my screen or work on one of your machines? Is there a writing exercise, and do I do it during the call or at home? What may I use: my notes, the documentation, an AI tool? Which products does this team support most? If I could prepare only one thing, what would you pick? And one for my planning: when do you expect to decide? Before I go: is there anything on my resume that you'd like me to explain to the team?",
       next: [
         { q: "Do you have other interviews running?", a: "\"Yes, and this is the one I'd like most, because [reason]. I expect to hear from the others by [date].\" It's fine to have a deadline. Say it early." },
-        { q: "What pay do you expect?", a: "\"What range do you have for this role?\" Then name yours in one sentence, and stop talking." },
+        { q: "What pay do you expect?", a: "\"What range do you have for this role?\" Then name yours in one sentence, and stop talking. Look up the posted range before the call. One Microsoft candidate named a figure far above what others in that country asked for, and the process ended there. [[c_msel]]" },
         { q: "Can you do the writing exercise this week?", a: "\"Yes. When does the clock start, and may I ask questions while I work on it?\"" }
       ],
       deep: [
         "PostHog, as published: a first talk, 45 minutes of support scenarios with the team lead, 30 minutes with an executive, then a paid day of work. [[e_ph]]",
         "One support manager's five steps: a first call, a broken Linux machine with a written reply, a critique of old tickets, a talk with the manager, and a small cloud project shown to the team. [[i_process]]",
         "Google, one account from 2020: a test, a coding round, a round on systems, a round of support scenarios, a talk about behavior, and four weeks later one more hour of debugging. [[c_gt20]]",
+        "Google, a candidate with 4 years of experience, 2020: the first round was mostly Unix and networking, with a few questions on databases. There was code to read and debug, and none to write. [[c_gtx]]",
+        "Microsoft, support for Azure Linux, Europe, 2022: one technical round and one about behavior. [[c_msel]]",
         "AWS's order is in the other guides on this site. It is a phone interview first, then a loop of usually four."
       ],
       basis: "frame" },
@@ -211,19 +213,22 @@
       basis: "frame" },
 
     { id: "r-code", group: "rounds", imp: "less", title: "A small script or a few SQL queries",
-      what: "Support interviews test code lightly, if at all. Of the 15 accounts, 4 had a coding task, 3 say that there was no coding, and 6 had questions about databases or SQL. [[c_sfj c_sfi c_cisco c_nx24]] Google was the hardest: one full round of easy to medium coding problems. [[c_gt20]] Hands-on tasks are often about text: read a log, count, filter. [[c_beops c_amz]] A senior role at ThousandEyes asked for a small command-line tool in 45 minutes. [[c_te]]",
+      what: "Support interviews test code lightly, if at all. Of the 15 accounts, 4 had a coding task, 3 say that there was no coding, and 6 had questions about databases or SQL. [[c_sfj c_sfi c_cisco c_nx24]] Google was the hardest: one full round of easy to medium coding problems for a graduate. [[c_gt20]] In the same year, a candidate with 4 years of experience only had code to read and debug there. [[c_gtx]] Hands-on tasks are often about text: read a log, count, filter. [[c_beops c_amz]] A senior role at ThousandEyes asked for a small command-line tool in 45 minutes. [[c_te]]",
       ex: { label: "Which hour had the most errors? Eight lines of Python",
         code: "from collections import Counter\n\nerrors = Counter()\nwith open(\"app.log\") as log:\n    for line in log:                      # one line at a time, so a huge file is fine\n        parts = line.split()              # date, time, level, message...\n        if len(parts) > 2 and parts[2] == \"ERROR\":\n            errors[parts[1][:2]] += 1     # \"14:03:11\" -> \"14\"\nfor hour, count in errors.most_common(3):\n    print(hour, count)",
         note: "For lines such as `2026-12-22 14:03:11 ERROR payment timed out`." },
       breaks: [
         "You practice algorithm puzzles for weeks, and then you can't count lines in a log.",
         "You start to type before you've said what it should print.",
-        "You forget the empty file, the short line and the last hour."
+        "You forget the empty file, the short line and the last hour.",
+        "You start before you've understood the text. A Stripe candidate found the code easy and the long task hard to read, because they were nervous. The given tests passed. Then the interviewer tried other inputs. [[c_st]]"
       ],
       checks: [
         "Be able to do three things without looking them up: read a file line by line, count by a key, print the top three.",
         "In SQL: `JOIN`, `GROUP BY`, `HAVING`, a missing value and a duplicate.",
-        "Say the plan. Write a small piece. Run it. Then the next piece.",
+        "Read the task twice and say it back. Then say the plan, write a small piece, run it, and go on.",
+        "Try an odd input yourself before they do: nothing, one line, a broken line.",
+        "If you only have to read code, go line by line and say what each line does. [[c_gtx]]",
         "At the end, say what you'd add if it ran every day: a test, a log line, an alert."
       ],
       q: "Here's a log file with a million lines. Which hour had the most errors? Talk me through it.",
@@ -235,6 +240,7 @@
       ],
       deep: [
         "When the posting names a language, expect questions about the language itself. One Salesforce account is mostly Java, down to threads and collections. A Microsoft web apps candidate lists about 50 questions over two rounds, many of them on .NET. [[c_sfj c_ms2]]",
+        "Ask the recruiter whether you'll write code or read it. At Google, two employees gave different answers within two weeks in 2021: easy to medium puzzles, and then only code to read. [[c_gq]]",
         "SQL worth practicing for support: the newest row for each customer, customers with no orders, finding duplicates, and a total that doubles after a `JOIN`.",
         "A shell loop counts as code too. The Amazon candidate wrote small scripts to list the largest folders. [[c_amz]]"
       ],

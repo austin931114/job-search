@@ -1,10 +1,10 @@
-// Term cards, primary topic Support practice: the words of support interviews and support teams (guide: interview.html?guide=support).
+// Term cards, primary topic Working with customers: the words of support interviews and support teams (guide: interview.html?guide=support).
 // Written for this site on 2026-12-22. Fields as in support.js.
 window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
     "id": "triage",
     "term": "Triage",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "triage"
     ],
@@ -19,7 +19,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "workaround"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -31,7 +31,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
     "id": "workaround",
     "term": "Workaround",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "workaround",
       "workarounds"
@@ -46,7 +46,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "time-to-resolution"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -59,7 +59,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "repro-steps",
     "term": "Reproduction steps",
     "full": "Often called a repro",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "reproduction steps",
       "steps to reproduce"
@@ -75,7 +75,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "request-id"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -87,7 +87,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
     "id": "known-issue",
     "term": "Known issue",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "known issue",
       "known issues"
@@ -103,7 +103,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "runbook"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -115,7 +115,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
     "id": "blast-radius",
     "term": "Blast radius",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "blast radius"
     ],
@@ -129,7 +129,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "case-severity"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -142,7 +142,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "first-meaningful-response",
     "term": "First meaningful response",
     "full": "Time to first meaningful response, TTFMR",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "first meaningful response"
     ],
@@ -156,7 +156,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "time-to-resolution"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -169,7 +169,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "time-to-resolution",
     "term": "Time to resolution",
     "full": "TTR, or MTTR for the average",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "time to resolution",
       "MTTR"
@@ -185,7 +185,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "workaround"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -198,7 +198,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "csat",
     "term": "CSAT",
     "full": "Customer satisfaction score",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "CSAT",
       "customer satisfaction score"
@@ -212,7 +212,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "time-to-resolution"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -224,7 +224,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
     "id": "swarming",
     "term": "Swarming",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "swarming"
     ],
@@ -238,7 +238,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "follow-the-sun"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -250,7 +250,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
     "id": "follow-the-sun",
     "term": "Follow the sun",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "follow the sun",
       "follow-the-sun"
@@ -265,7 +265,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "swarming"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -277,7 +277,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
     "id": "on-call",
     "term": "On call",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "on-call"
     ],
@@ -291,7 +291,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "runbook"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -304,7 +304,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "work-sample",
     "term": "Work sample",
     "full": "Also: take-home exercise, skills test",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "work sample",
       "take-home exercise"
@@ -319,7 +319,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "panel-interview"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -332,7 +332,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "role-play",
     "term": "Role play",
     "full": "Also: mock call",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "role play",
       "role-play",
@@ -348,7 +348,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "triage"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"
@@ -360,7 +360,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
     "id": "panel-interview",
     "term": "Panel interview",
-    "topic": "support",
+    "topic": "customers",
     "match": [
       "panel interview"
     ],
@@ -374,7 +374,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "work-sample"
     ],
     "topics": [
-      "support"
+      "customers"
     ],
     "roles": [
       "support"

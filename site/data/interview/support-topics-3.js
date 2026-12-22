@@ -368,6 +368,7 @@
           ["Good at networks and operating systems, turned down after the round with HR and the manager. [[c_csa21]]", "Practice your stories as much as your commands."],
           ["A strong resume, and no idea how to see what's running on port 80. [[i_pair]]", "Type the basics until you don't have to think: `ss -ltnp`."],
           ["Looked at the application's log only at the end. [[c_gsre]]", "Read the app's own log early."],
+          ["Azure Linux support at Microsoft in Europe. Both interviews went well, and it ended over the salary they named. [[c_msel]]", "Know the range for this job in this place before somebody asks."],
           ["AWS phone interviews: too thin in several answers, long or unclear answers, or a resume that promises more than the person can show. [[i_nick]]", "One weak answer isn't the end. Answer the question that was asked, and keep it short."]
         ] },
       breaks: [
