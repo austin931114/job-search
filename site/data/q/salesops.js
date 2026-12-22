@@ -696,5 +696,141 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "sales-ops-takehome:so-21"
     ]
+  },
+  {
+    "id": "so-22",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "A nightly job upserts facility Accounts on the External ID field Facility_Id__c. For one facility the call returns HTTP 300 with a list of records. What happened, and what should the job do?",
+    "o": [
+      "The record was updated; log it and continue",
+      "More than one Account has that Facility_Id__c value, so nothing was written; send it to review, merge the duplicates, and mark the field Unique",
+      "The value was new, so Salesforce created a record; nothing to do",
+      "Retry with allowSave=true so Salesforce picks one of the matches"
+    ],
+    "a": [
+      1
+    ],
+    "e": "An upsert by External ID creates a record when no record has the value, updates it when exactly one does, and returns HTTP 300 listing the matches when more than one does. In that case nothing is created or updated, and no Salesforce API picks one of the matches for you. Marking the field External ID and Unique stops two records from sharing a value.",
+    "w": [
+      "An update returns 200, not 300.",
+      "",
+      "A create returns 201.",
+      "allowSave belongs to the duplicate rule header and does not choose among External ID matches. Picking a match automatically is what the 300 is there to stop."
+    ],
+    "s": "https://developer.salesforce.com/docs/platform/api-rest/guide/resources-sobject-upsert-patch.html",
+    "from": [
+      "sales-ops-takehome:so-22"
+    ]
+  },
+  {
+    "id": "so-23",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "less"
+    },
+    "q": "Your script creates Accounts through the REST API. One create fails because it trips a duplicate rule set to alert, and the error lists the ID of an existing Account. A teammate suggests sending Sforce-Duplicate-Rule-Header with allowSave=true on every call. What do you do instead?",
+    "o": [
+      "Agree; the alert is only a warning",
+      "Look up the existing record by the returned ID, update or merge into it if it is the same facility, and log the case for review",
+      "Delete the existing Account and retry the create",
+      "Turn off the duplicate rule for the integration user"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The duplicate rule header has three options, allowSave, includeRecordDetails and runAsCurrentUser, and all default to false. So with no header, a save that trips an alert rule is refused and the error returns the matching record's ID. That ID is what you need to update or merge into the existing record instead of creating a duplicate. Sending allowSave=true on every call would push duplicates in on purpose.",
+    "w": [
+      "allowSave=true on every call saves the duplicate anyway, which defeats the rule.",
+      "",
+      "Deleting the existing record loses its history, owner and related records.",
+      "Switching off the rule hides the problem for every future load too."
+    ],
+    "s": "https://developer.salesforce.com/docs/platform/api-rest/guide/headers-duplicaterules.html",
+    "from": [
+      "sales-ops-takehome:so-23"
+    ]
+  },
+  {
+    "id": "so-24",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "You load a CSV of nursing home certification numbers (CCNs), such as 015009 and 09E020, with default settings in a spreadsheet tool or pandas, then join it to the CRM on CCN. Many rows fail to match. What is the most likely cause and fix?",
+    "o": [
+      "The CRM is out of date; refresh it",
+      "The CCNs were read as numbers, so 015009 became 15009 (and 09E020 can even be read as 9 times 10 to the 20th); read every ID column as text, for example with dtype=str",
+      "The join needs fuzzy matching on CCN",
+      "CCNs change when a facility is sold, so match on name instead"
+    ],
+    "a": [
+      1
+    ],
+    "e": "CMS defines the CCN as a 6-character text field. It can start with a zero and can contain a letter, and CMS warns that spreadsheet tools strip the leading zeros. Read every ID, ZIP code and phone as text so 015009 stays 015009.",
+    "w": [
+      "The CRM is not the problem: the IDs changed when the file was read.",
+      "",
+      "Fuzzy matching on an ID hides the real bug and invites false matches.",
+      "The CCN stays with the building when the owner changes, so it is a better key than the name."
+    ],
+    "s": "https://data.cms.gov/provider-data/sites/default/files/data_dictionaries/nursing_home/NH_Data_Dictionary.pdf",
+    "from": [
+      "sales-ops-takehome:so-24"
+    ]
+  },
+  {
+    "id": "so-25",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "You wrote keyword rules that pull the competitor's name out of sales notes, using 10 labeled notes as your guide. The rules get all 10 right. A manager asks how accurate the rules are. What do you report?",
+    "o": [
+      "100%, because the rules got every labeled note right",
+      "The score on labeled notes you did not look at while writing the rules, with the count, for example 19 of 20, and a note that small samples leave a wide range",
+      "The share of notes where the rules returned any answer",
+      "How confident the AI model said it was"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Rules or prompts tuned on a set of examples look good on those same examples. A fair estimate comes from examples held back while building, for the same reason a model is judged on data it never trained on. With small samples, give the count and say the range is wide: 19 of 20 fits anything from about 76% to 99%.",
+    "w": [
+      "Scoring on the notes you tuned on overstates accuracy.",
+      "",
+      "Coverage is not accuracy: a rule can return an answer and still be wrong.",
+      "A model's own confidence is not a measured accuracy."
+    ],
+    "s": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+    "from": [
+      "sales-ops-takehome:so-25"
+    ]
   }
 ]);
