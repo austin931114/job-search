@@ -39,7 +39,7 @@ What they have in common:
 - **Two halves.** About half of the time goes to technology, and half to you. Prepare both.
 - **From easy to hard.** Interviewers start with the basics and go on until you can't answer. That's the plan and not a bad sign.
 - **You choose what gets tested.** Your resume, the areas you name, and the areas you rate high.
-- **Basics before AWS.** A former AWS employee in Japan writes that most teams look for basic knowledge of networks and servers first, and that AWS can be learned later ([2021][jpprep]).
+- **Basics before AWS.** A former AWS employee in Japan writes that most teams look for basic knowledge of networks and servers first, and that AWS can be learned later ([2021][jpprep]). Amazon's own topic list for technical interviews points the same way: know "how browsers function at a high level, from DNS lookups and TCP/IP, to socket connections", and some memory management, processes, threads and paging ([Amazon][topics]). That list is written for software developers and not for support.
 
 ## Do they ask for scripts?
 
@@ -80,13 +80,13 @@ Counts from 47 employers are in [note 24](24-web-fundamentals-interviews-2026-12
 
 | Topic | Evidence | Importance | Where |
 |---|---|---|---|
-| Requests, status codes, certificates, DNS | AWS reports: DNS 12 of 20, status codes 8, certificates 7, the way from an address to a page 7 | More | `guide.html#sup-web`, `#sup-web-browser`, `#sup-web-path`, 30 cases in `#sup-web-cases` |
+| Requests, status codes, certificates, DNS | AWS reports: DNS 12 of 20, status codes 8, certificates 7, the way from an address to a page 7. Amazon's topic list for developers names DNS lookups, TCP/IP and sockets | More | `guide.html#sup-web`, `#sup-web-browser`, `#sup-web-path`, 30 cases in `#sup-web-cases` |
 | APIs and webhooks | 28 of 47 employers name APIs | More | `guide.html#sup-api` |
 | Sign-in: OAuth, OpenID Connect, SAML | 16 of 47 employers, and the posting under "preferred" | More | `guide.html#sup-auth` |
 | Reading logs | 27 of 47 employers, and two reports above | More | `guide.html#sup-scripts` |
 | Shell commands and scripts | See above | More | `scenarios.html?types=script`, exercises 1 to 9 |
 | Python and short coding tasks | See above | Less | Exercises 10 to 16, and the last card of `#sup-scripts` |
-| Operating systems | 8 of 13 detailed postings, and every account from a college program | More, theory Less | `guide.html#sup-osbasics`, and the Linux guide |
+| Operating systems | 8 of 13 detailed postings, every account from a college program, and Amazon's topic list for developers | More, theory Less | `guide.html#sup-osbasics`, and the Linux guide |
 | Customers, in words and in writing | 10 and 9 of 13 detailed postings. The interviewer played the customer in 5 of 15 accounts outside AWS | More | Topic "Working with customers", and `interview.html?guide=support` |
 | Incidents, risk, trade-offs | Basic qualification in the posting | More | `interview.html?guide=incident` |
 | AI tools at work | 48 of 48 postings | More | `guide.html#sup-aitools` |
@@ -167,3 +167,4 @@ Glassdoor, Indeed, Reddit, Quora, LeetCode, AmbitionBox and Naukri refuse automa
 [netpost]: https://atoz.amazon/en-us/jobs/job/10604682
 [pharmacy]: https://atoz.amazon/en-us/jobs/job/10632100
 [phone]: https://atoz.amazon/en-us/jobs/hiring-process/phone-screening
+[topics]: https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-topics
