@@ -174,7 +174,7 @@
       level: "medium",
       imp: "more",
       q: "Your friend's advice is: \"Learn 100 algorithm puzzles for a solutions engineer job.\" Is that a good plan?",
-      a: "Mostly not. Live coding is in 1 of 25 solutions architect reports and in 13 of 44 forward deployed ones, and much of that is practical code. [[tally]] Ask what the coding round is. If it is a puzzle test, practice for that. If not, clean messy data."
+      a: "No. Live coding is in 1 of 25 solutions architect reports. In the forward deployed ones it is 13 of 44, and 4 of those had a puzzle. [[tally]] Ask what the coding round is. If it is a puzzle, learn the few common patterns. If not, clean messy data."
     },
     {
       level: "medium",

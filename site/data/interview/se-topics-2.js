@@ -55,7 +55,7 @@
         code: "rows = [\n    {\"id\": \"7\", \"city\": \"Reston\", \"seen\": \"2026-11-03\"},\n    {\"id\": \"7 \", \"city\": \"Herndon\", \"seen\": \"2026-12-01\"},\n    {\"id\": \"\", \"city\": \"Vienna\", \"seen\": \"2026-12-02\"},\n]\n\ndef latest_by_customer(rows):\n    latest, bad = {}, []\n    for row in rows:\n        key = row[\"id\"].strip()\n        if not key:\n            bad.append(row)\n        elif key not in latest or row[\"seen\"] > latest[key][\"seen\"]:\n            latest[key] = row\n    return latest, bad\n\nlatest, bad = latest_by_customer(rows)\nprint(latest[\"7\"][\"city\"], len(bad))   # Herndon 1",
         note: "The space after the second 7 is the trap. The row without an id goes into a list of its own, so it does not vanish without a word. Dates written like this sort correctly as text."
       },
-      more: ["**Why this tag.** 13 of 44 forward deployed reports have live or timed coding, and only 1 of 25 for solutions architects. [[tally]] Databricks prints a coding step for both solutions engineers and solutions architects. [[dbx_post dbx_pdf]] One person with a forward deployed offer there called the coding round practical, and not an absurd puzzle. [[c_dbx]]"],
+      more: ["**Why this tag.** 13 of 44 forward deployed reports have live or timed coding, and only 1 of 25 for solutions architects. [[tally]] Databricks prints a coding step for both solutions engineers and solutions architects. [[dbx_post dbx_pdf]] One person with a forward deployed offer there called the coding round practical, and not an absurd puzzle. [[c_dbx]] Other loops do use puzzles. The next topic is about those."],
       breaks: [
         "Typing before asking. A Cresta candidate was finished in 30 minutes with working code, and was turned down because the task called for questions and a comparison of options first. [[cresta]]",
         "Code that works only for clean rows.",
@@ -78,8 +78,58 @@
       basis: "know",
       s: "cresta pal_code",
       deep: [
-        "Palantir's own page asks you to think about edge cases and about ways that your code could break, and to know what each library call does and costs. [[pal_code]]",
-        "A few forward deployed loops do use harder algorithm tests. Scale AI is one. [[c_scale]] If your company is on that list, add normal algorithm practice for that loop only."
+        "Palantir's own page asks you to think about edge cases and about ways that your code could break, and to know what each library call does and costs. [[pal_code]]"
+      ]
+    },
+    {
+      id: "algo",
+      group: "tech",
+      imp: "less",
+      title: "When the coding round is a puzzle",
+      what: "Some forward deployed loops have a classic problem: a list, a text or a small network, and 30 to 45 minutes. They want to hear how you get from a slow idea to a better one. A few patterns solve many of these problems.",
+      table: {
+        head: ["What the task says", "What to try first", "In Python"],
+        rows: [
+          ["\"Find two that fit together\", \"the first one that comes again\"", "Remember what you have seen", "`seen = {}` or `set()`"],
+          ["\"How often\", \"the most common\"", "Count, then sort", "`Counter(rows)`"],
+          ["\"The same thing, written in different ways\"", "One clean key for each group", "`groups[clean(x)].append(x)`"],
+          ["\"Overlap\", \"free time\", \"join the blocks\"", "Sort by the start, then one pass", "`sorted(rows)`, compare with `out[-1]`"],
+          ["\"The longest\", \"the busiest\", \"in a row\"", "A window with two borders that only move forward", "`while too_long: left += 1`"],
+          ["\"Sorted\", \"the first one that fails\"", "Halve it", "`low, high`, or `bisect`"],
+          ["\"Connected\", \"fewest steps\", \"what else is hit\"", "Walk from neighbor to neighbor, and remember where you were", "a `deque` and a `seen` set"],
+          ["\"Open and close\", \"undo\", \"nested\"", "A pile: the last one in comes out first", "`append()` and `pop()`"]
+        ]
+      },
+      more: [
+        "**Why this tag.** 13 forward deployed reports have code, and 4 of them describe a puzzle. It was easy at OpenAI, medium at Cresta and hard at Scale AI. At Palantir it was the first technical screen. [[tally c_openai c_cresta c_scale c_palinf]] The person at Cresta did not get through, and says that more practice was needed. A list of sources by fdeprep has a medium one at Google in July 2026. [[fdeprep]] For solutions engineers and architects we found almost none.",
+        "**How much is enough.** Two or three problems for each row of this table, and each one again a few days later from an empty page. That is about 20 problems, not 300."
+      ],
+      breaks: [
+        "Typing in the first minute. Say the problem back, and do one small example by hand first.",
+        "Waiting in silence for a clever idea. A slow idea, said out loud, is a start. Palantir's advice is the same: just try something. [[pal_solve]]",
+        "Learning solutions by heart. One changed word in the task, and they do not fit any more.",
+        "Forgetting the empty list, a single item, and two equal ones."
+      ],
+      checks: [
+        "Ask the recruiter: \"Is it an algorithm problem or a practical task?\" Do this topic for the first one, or if they do not know.",
+        "On the Scenarios page, \"Write a small program\" has eleven tasks for these patterns, from easy to harder.",
+        "Give each task 25 minutes. After ten minutes without an idea, open the hint and go on.",
+        "After each task, write one line: which words in the text should have told me the pattern?"
+      ],
+      next: [
+        { q: "\"Can you make it faster?\"", a: "Say what your code does again and again: \"For each order I search the whole list.\" Then say what would remember it." },
+        { q: "\"What does it cost?\"", a: "Give time and memory in words: \"One pass over the orders, and one entry for each customer in memory.\"" },
+        { q: "\"What if there are a hundred million rows?\"", a: "Ask if they fit into memory. If not, read them in order and keep only a little, or let a database sort them first." }
+      ],
+      q: "You get a problem that you have never seen. Talk me through your first minutes.",
+      a: "First I say it back in my own words, and I make a tiny example, maybe four rows. I solve it by hand and write down the result that I expect. That shows me very early if I've misunderstood something. Then I ask one or two questions. Can the list be empty? Can two entries be equal, and what should happen then? After that I say the slow solution out loud, even if it's ugly. \"I could compare each booking with every other one. For ten thousand bookings, that's fifty million comparisons.\" Then I look for what it does again and again. Often one of a few old friends helps: remember things in a dictionary, sort first, or keep a window that only moves forward. I say which one I try, and why. Then I write it, and I go through my tiny example line by line before I say that it's done. If I find nothing better in about ten minutes, I write the slow version. A slow answer that works is worth more than a fast one that's half there, and I can still say where I'd go on.",
+      basis: "know",
+      s: "pal_solve",
+      deep: [
+        "**Count the steps, not the seconds.** For 100,000 rows, one pass is 100,000 steps, sorting is about 1.7 million, and every pair is 5 billion. Only the last one is a problem.",
+        "Palantir asks you to know what your code costs, in memory as well as in time. It also asks what a faster version would change in real life. [[pal_eff]]",
+        "Its page on problems says that a new problem is rarely unique: take away the details, and it is often one that you have solved before. So the story in the task is there to be taken off. [[pal_solve]]",
+        "One person with a Palantir loop behind them gives this advice: a working solution first, not a clever one that is unfinished. [[aced_fde]]"
       ]
     },
     {
@@ -752,7 +802,7 @@
         head: ["Leave out", "Because"],
         rows: [
           ["Saying MEDDPICC letter by letter", "Only 2 of 32 employers of solutions engineers name it, MongoDB and Cognition [[tally]]. Backblaze lists it as a plus [[backblaze]]. For the others, know what it is for"],
-          ["Hard algorithm puzzles", "Some forward deployed loops start with one, such as Scale AI and Palantir [[c_scale c_palinf]]. For the others, ask before you practice"],
+          ["Hard algorithm puzzles", "Solutions engineers can leave them out. For forward deployed jobs, learn the eight patterns in \"When the coding round is a puzzle\", and stop there. Scale AI is harder [[c_scale]]"],
           ["Brain teasers", "AWS says that it avoids them [[aws_hire]]"],
           ["Learning 200 cloud services", "A former AWS hiring manager calls it wasted effort [[exaws]]"],
           ["A plan for your first 90 days", "It is in none of the 76 reports [[tally]]"],

@@ -278,7 +278,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 60,
       "name": "Practical code with someone watching",
-      "why": "For forward deployed jobs: 13 of 44 reports have live code or debugging, mostly practical and not puzzles. For a solutions engineer job, ask the recruiter first if there is a coding round. Do the five tasks in the guide without help, and talk while you type.",
+      "why": "For forward deployed jobs: 13 of 44 reports have live code or debugging. Most of it is practical, such as messy files, a service to call, or a fault in somebody else's code. For a solutions engineer job, ask the recruiter first if there is a coding round. Do the five tasks in the guide without help, and talk while you type.",
       "links": [
         [
           "Guide",
@@ -297,6 +297,10 @@ window.ROLES.push({
           "scenarios.html?types=debug&topic=livecoding"
         ],
         [
+          "Small programs",
+          "scenarios.html?types=script&topic=livecoding"
+        ],
+        [
           "Terms",
           "terms.html?topic=livecoding&brief=1"
         ]
@@ -305,7 +309,8 @@ window.ROLES.push({
         "livecoding"
       ],
       "types": [
-        "debug"
+        "debug",
+        "script"
       ],
       "scenTopic": "livecoding"
     },
@@ -407,6 +412,23 @@ window.ROLES.push({
       ],
       "types": [
         "write"
+      ]
+    },
+    {
+      "key": "puzzle",
+      "tier": "less",
+      "minutes": 240,
+      "name": "If the coding round is a puzzle",
+      "why": "4 of the 13 forward deployed reports with code describe a classic algorithm problem: OpenAI (easy), Cresta (medium), Palantir and Scale AI (hard). Do this step when the recruiter says \"algorithms\", or can't tell you. First the table of eight patterns, then the harder small programs, 25 minutes for each.",
+      "links": [
+        [
+          "Eight patterns",
+          "interview.html?guide=se#t-algo"
+        ],
+        [
+          "Small programs",
+          "scenarios.html?types=script&topic=livecoding"
+        ]
       ]
     },
     {
@@ -605,7 +627,8 @@ window.ROLES.push({
     "debug": "Find the fault",
     "mc": "Plan, scope, and read the data",
     "rank": "Put in order",
-    "write": "Written reply"
+    "write": "Written reply",
+    "script": "Write a small program"
   },
   "scenarioTiers": {
     "judge": "more",
@@ -613,7 +636,8 @@ window.ROLES.push({
     "debug": "more",
     "mc": "more",
     "rank": "more",
-    "write": "more"
+    "write": "more",
+    "script": "more"
   },
   "scenarioHowTitle": "How the feedback works",
   "scenarioRules": [

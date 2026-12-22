@@ -202,5 +202,123 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "se-fde:trace-by-hand"
     ]
+  },
+  {
+    "id": "sliding-window",
+    "term": "Sliding window",
+    "full": "",
+    "topic": "livecoding",
+    "local": true,
+    "match": [
+      "sliding window",
+      "sliding windows"
+    ],
+    "short": "A stretch of a sorted list that moves forward: new items come in on the right, old ones fall out on the left.",
+    "more": "Use it for \"the busiest hour\", \"the longest run\" or \"more than 3 calls in any 10 seconds\". Each item goes in once and out once, so the work grows with the list, not with its square.",
+    "ex": "The busiest 60 minutes of a day: for each sale, drop the sales on the left that are 60 minutes old or older, and count what is left.",
+    "vs": "Whole clock hours are fixed boxes. A rush from 9:40 to 10:20 is cut into two boxes, and neither looks busy.",
+    "test": "Say which border moves, and when. Both only move forward.",
+    "see": [
+      "live-coding",
+      "big-o"
+    ],
+    "topics": [
+      "livecoding"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "se-fde:sliding-window"
+    ]
+  },
+  {
+    "id": "binary-search",
+    "term": "Binary search",
+    "full": "",
+    "topic": "livecoding",
+    "local": true,
+    "match": [
+      "binary search"
+    ],
+    "short": "Finding a place in a sorted list by looking at the middle and dropping one half, again and again.",
+    "more": "It needs very few looks: 10 for 1,000 items, 20 for a million. It also finds the first day, version or row where something is wrong, if everything after it is wrong too.",
+    "ex": "A report has been wrong since some day this year. Check the middle day, keep the half with the change, and you know the day after 9 checks.",
+    "vs": "Going through one by one works in any order. Halving works only if the list is sorted, or if good and bad are not mixed.",
+    "test": "Say the condition before you use it: \"This works, because the list is sorted.\"",
+    "see": [
+      "big-o",
+      "set-lookup"
+    ],
+    "topics": [
+      "livecoding"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "se-fde:binary-search"
+    ]
+  },
+  {
+    "id": "breadth-first-search",
+    "term": "Breadth-first search",
+    "full": "BFS",
+    "topic": "livecoding",
+    "local": true,
+    "match": [
+      "breadth-first search",
+      "breadth first search",
+      "BFS"
+    ],
+    "short": "Walking through a network level by level: first all direct neighbors, then their neighbors, and so on.",
+    "more": "It needs a queue of places to visit and a set of places already seen. The first time you reach a place, you have used the fewest steps.",
+    "ex": "Which systems stop when the database stops? First the ones that use it directly, then the ones that use those.",
+    "vs": "Depth-first search follows one path to its end before it tries the next. It finds everything too, but not the nearest first.",
+    "test": "Always keep the set of seen places. Without it, two systems that need each other make an endless loop.",
+    "see": [
+      "stack-and-queue",
+      "big-o"
+    ],
+    "topics": [
+      "livecoding"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "se-fde:breadth-first-search"
+    ]
+  },
+  {
+    "id": "stack-and-queue",
+    "term": "Stack and queue",
+    "full": "",
+    "topic": "livecoding",
+    "local": true,
+    "match": [
+      "last in, first out",
+      "first in, first out",
+      "LIFO",
+      "FIFO queue"
+    ],
+    "short": "Two ways to line things up. In a stack, the last one in comes out first. In a queue, the first one in comes out first.",
+    "more": "A stack is a pile of plates: undo, brackets that open and close, steps inside steps. A queue is a line at a counter: jobs in order, neighbors to visit next.",
+    "ex": "Python: a list with `append()` and `pop()` is a stack. A `deque` with `append()` and `popleft()` is a queue.",
+    "vs": "`pop(0)` on a long list gives the same result as a queue, but it is slow, because everything behind it has to move up.",
+    "test": "Ask which one you need: the newest or the oldest first?",
+    "see": [
+      "breadth-first-search",
+      "live-coding"
+    ],
+    "topics": [
+      "livecoding"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "from": [
+      "se-fde:stack-and-queue"
+    ]
   }
 ]);

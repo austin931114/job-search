@@ -485,5 +485,177 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "se-fde:lc-14"
     ]
+  },
+  {
+    "id": "lc-15",
+    "t": "livecoding",
+    "topics": [
+      "livecoding"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A maker of coffee machines has a list of 80,000 serial numbers, in the order of sale. You need the first number that comes up a second time. What fits best?",
+    "o": [
+      "Compare each number with all the later ones, and stop at the first match",
+      "Sort the list, and then compare each number with the one next to it",
+      "Go through once, and ask for each number if it's already in a set",
+      "Count every number, and take the one with the highest count"
+    ],
+    "a": [
+      2
+    ],
+    "e": "\"Have I seen this before?\" is a question for a set. One pass is enough: ask first, then add the number. That is 80,000 steps at most. The words to listen for are \"first\", \"again\" and \"a second time\".",
+    "w": [
+      "That can take 3.2 billion comparisons. It also finds the wrong one: the number whose first sale came earliest, not the one that was repeated first.",
+      "Sorting loses the order of sale, so you can't tell which repeat came first.",
+      "",
+      "The highest count says nothing about which repeat came first."
+    ],
+    "s": "https://docs.python.org/3/tutorial/datastructures.html",
+    "from": [
+      "se-fde:lc-15"
+    ]
+  },
+  {
+    "id": "lc-16",
+    "t": "livecoding",
+    "topics": [
+      "livecoding"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "q": "You want to join overlapping bookings into blocks, with one pass over the list. How do you sort them first?",
+    "x": "bookings = [(10, 11), (12, 13), (9, 17)]   # start, end\n# wanted: [(9, 17)]",
+    "o": [
+      "By the start",
+      "By the end",
+      "By the length, the longest first",
+      "Not at all, one pass works in any order"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Sorted by the start, each booking can only touch the last block, so one comparison is enough. Sorted by the end, (9, 17) comes last here, and it would have to reach back over two blocks that you have already closed.",
+    "w": [
+      "",
+      "It looks just as good, but a long booking can come last and cover blocks that are already finished.",
+      "The next one in the list can then be anywhere in the day, so you'd have to compare it with all blocks.",
+      "With (10, 11) first and (9, 17) last, the first block would have to change again at the end."
+    ],
+    "s": "https://docs.python.org/3/howto/sorting.html",
+    "from": [
+      "se-fde:lc-16"
+    ]
+  },
+  {
+    "id": "lc-17",
+    "t": "livecoding",
+    "topics": [
+      "livecoding"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "q": "You have 200,000 rows. Assume that your program does 20 million simple steps in a second. Which plan is finished in about a second?",
+    "o": [
+      "Compare each row with every other row, but only once for each pair",
+      "For each row, look through a list of 10,000 customers",
+      "For each row, sort all the rows again and take the first one",
+      "Sort the rows once, and then go through them one time"
+    ],
+    "a": [
+      3
+    ],
+    "e": "Sorting takes about n times log n steps: 200,000 x 18 is 3.6 million, and the pass adds 200,000. Every pair would be 20 billion steps, and that is about 17 minutes. You don't need exact numbers in an interview. \"Every row with every row\" is the sentence that should worry you.",
+    "w": [
+      "Half of the pairs is still 20 billion steps.",
+      "That is 2 billion steps, about 100 seconds. A dictionary makes it 200,000.",
+      "Sorting 200,000 times is the slowest of the four.",
+      ""
+    ],
+    "s": "https://docs.python.org/3/builtins/time-complexity.html",
+    "from": [
+      "se-fde:lc-17"
+    ]
+  },
+  {
+    "id": "lc-18",
+    "t": "livecoding",
+    "topics": [
+      "livecoding"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "q": "An import worked in version 1 of a program and fails in version 1,000. Some version in between broke it, and it has failed ever since. One test takes 3 minutes. How long do you need at most, if you plan it well?",
+    "o": [
+      "About 5 hours, with a test of every tenth version",
+      "About 30 minutes, by testing the one in the middle each time",
+      "About 25 hours, because on average you test half of them",
+      "About 3 hours, with 60 versions picked by chance"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Each test in the middle throws away half of what is left: 1,000, 500, 250 and so on. After 10 tests one version is left, and 10 x 3 is 30 minutes. `git bisect` does this for you. It only works if everything before the break is good and everything after it is bad.",
+    "w": [
+      "This works, and it takes ten times longer than it has to.",
+      "",
+      "That is testing one after the other, from the start.",
+      "Chance may bring you close, but it doesn't show which version was the first."
+    ],
+    "s": "https://git-scm.com/docs/git-bisect",
+    "from": [
+      "se-fde:lc-18"
+    ]
+  },
+  {
+    "id": "lc-19",
+    "t": "livecoding",
+    "topics": [
+      "livecoding"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "q": "This function lists everything that is inside a machine. It works in your test. With the customer's real data it stops with `RecursionError`. What is the most likely reason?",
+    "x": "def all_parts(contains, item):\n    found = []\n    for part in contains.get(item, []):\n        found.append(part)\n        found += all_parts(contains, part)\n    return found",
+    "o": [
+      "One of the parts has no entry of its own in the dictionary",
+      "Some parts contain each other, so the walk goes in a circle",
+      "The list of parts is too long for the memory of the computer",
+      "Two machines share a part, so this part is found two times"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Real lists of parts have mistakes: the pump contains the seal kit, and somebody entered that the seal kit contains the pump. Then the function calls itself until Python stops it. Remember the parts that you are inside of, and report the circle to the customer. It is a mistake in their data, and they'll want to know about it.",
+    "w": [
+      "`contains.get(item, [])` gives an empty list in this case, so nothing breaks.",
+      "",
+      "Then you'd see a `MemoryError`, or a very slow computer.",
+      "Then the part is in the result twice. That may be wrong, but it ends."
+    ],
+    "s": "https://docs.python.org/3/library/exceptions.html#RecursionError",
+    "from": [
+      "se-fde:lc-19"
+    ]
   }
 ]);

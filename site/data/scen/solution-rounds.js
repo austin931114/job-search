@@ -1,4 +1,4 @@
-// Scenario items for the solutions role: vague problems, faults to find, live rounds, and going live. Original practice items,
+// Scenario items for the solutions role: vague problems, faults to find, live rounds, going live, and small programs. Original practice items,
 // written 2026-12-22. src is the page that the method or the fact comes from. The evidence is in research/31.
 window.SCEN = (window.SCEN || []).concat([
   {
@@ -805,6 +805,578 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/prepare-go-live-checklist",
     "from": [
       "se-fde:sef-r03"
+    ]
+  },
+  {
+    "id": "sef-s01",
+    "type": "script",
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "topics": [
+      "livecoding"
+    ],
+    "area": "Python",
+    "level": "Easy",
+    "title": "Which two invoices does this payment cover?",
+    "scenario": "A customer paid two open invoices with one transfer and didn't say which ones. Write a Python function `match_payment(invoices, paid)`. `invoices` is a list of `(number, cents)`. It returns the two invoice numbers that add up to `paid`, in the order of the list, or `None`. There can be 50,000 open invoices.",
+    "exhibit": "bills = [(\"A17\", 25000), (\"A18\", 40000), (\"A21\", 43000), (\"A25\", 15000)]\nmatch_payment(bills, 83000)  ->  (\"A18\", \"A21\")\nmatch_payment(bills, 80000)  ->  None\nmatch_payment(bills, 58000)  ->  (\"A21\", \"A25\")",
+    "hint": "Go through the list once. For each invoice, which amount would have to be there already?",
+    "checks": [
+      {
+        "label": "Goes through the list once, without a loop inside a loop",
+        "not": "(^|\\n)([ \\t]*)for [^\\n]+:[ \\t]*\\n(?:\\2[ \\t]+[^\\n]*\\n)*?\\2[ \\t]+for "
+      },
+      {
+        "label": "Works out the missing part",
+        "re": "paid ?- ?\\w+"
+      },
+      {
+        "label": "Remembers the amounts it has seen",
+        "re": "\\{\\}|dict\\(|set\\("
+      },
+      {
+        "label": "Says so when there is no pair",
+        "re": "return None|return\\s*$|None"
+      }
+    ],
+    "model": "def match_payment(invoices, paid):\n    seen = {}\n    for number, cents in invoices:\n        if paid - cents in seen:\n            return seen[paid - cents], number\n        seen[cents] = number\n    return None",
+    "result": "bills = [(\"A17\", 25000), (\"A18\", 40000), (\"A21\", 43000), (\"A25\", 15000)]\nmatch_payment(bills, 83000)  ->  (\"A18\", \"A21\")\nmatch_payment(bills, 80000)  ->  None\nmatch_payment(bills, 58000)  ->  (\"A21\", \"A25\")",
+    "e": "The pattern is \"remember what you've seen\". Two loops would compare 1.25 billion pairs for 50,000 invoices. With the dictionary it is one step for each invoice. Look first and store after it, or 40,000 would match itself when 80,000 was paid. Money is in cents, because adding decimals can be off by a tiny bit.",
+    "rubric": [
+      "Did you try the case where one invoice is exactly half of the payment?",
+      "Did you say what happens if two pairs fit? This version takes the first one it finds. A person should confirm it."
+    ],
+    "basis": "original",
+    "from": [
+      "se-fde:sef-s01"
+    ]
+  },
+  {
+    "id": "sef-s02",
+    "type": "script",
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "topics": [
+      "livecoding"
+    ],
+    "area": "Python",
+    "level": "Easy",
+    "title": "The parts that are ordered most",
+    "scenario": "A machine maker wants to keep its most wanted spare parts on the shelf. Write a Python function `top_parts(orders, n)`. `orders` is a list of `(part, pieces)`. It returns the `n` parts with the most pieces as `(part, pieces)`, the largest first. If two parts have the same number, the name decides, A to Z.",
+    "exhibit": "orders = [(\"belt\", 2), (\"valve\", 5), (\"Belt \", 4), (\"seal\", 6), (\"fan\", 1)]\ntop_parts(orders, 2)   ->  [(\"belt\", 6), (\"seal\", 6)]\ntop_parts(orders, 10)  ->  [(\"belt\", 6), (\"seal\", 6), (\"valve\", 5), (\"fan\", 1)]\ntop_parts([], 3)       ->  []",
+    "hint": "Add up in a dictionary first. Then sort with two rules: the number downward, the name upward.",
+    "checks": [
+      {
+        "label": "Cleans the name first",
+        "re": "strip\\(\\)"
+      },
+      {
+        "label": "Ignores capital letters",
+        "re": "lower\\(\\)|casefold\\(\\)|title\\(\\)|upper\\(\\)"
+      },
+      {
+        "label": "Adds the pieces, and doesn't only count the rows",
+        "re": "\\+= ?\\w*(pieces|n|qty|count|amount|p)\\b|\\+ ?\\w*pieces|sum\\("
+      },
+      {
+        "label": "Sorts by the number downward and the name upward",
+        "re": "- ?\\w+\\[1\\]|-\\w+\\[\\w+\\]|- ?pieces|-kv\\[1\\]|reverse=True"
+      },
+      {
+        "label": "Takes the first n",
+        "re": "\\[: ?n\\]|nsmallest|nlargest|most_common\\(n\\)"
+      }
+    ],
+    "model": "from collections import Counter\n\ndef top_parts(orders, n):\n    total = Counter()\n    for part, pieces in orders:\n        total[part.strip().lower()] += pieces\n    return sorted(total.items(), key=lambda kv: (-kv[1], kv[0]))[:n]",
+    "result": "orders = [(\"belt\", 2), (\"valve\", 5), (\"Belt \", 4), (\"seal\", 6), (\"fan\", 1)]\ntop_parts(orders, 2)   ->  [(\"belt\", 6), (\"seal\", 6)]\ntop_parts(orders, 10)  ->  [(\"belt\", 6), (\"seal\", 6), (\"valve\", 5), (\"fan\", 1)]\ntop_parts([], 3)       ->  []",
+    "e": "Belt and seal both have 6 pieces, so the name decides. `Counter.most_common(n)` looks shorter, but it keeps equal ones in the order in which they came, and that isn't the rule here. The minus sign turns the first rule around without touching the second.",
+    "rubric": [
+      "Did you ask if \"belt\" and \"Belt \" are the same part?",
+      "Did you test an empty list, and an n that is larger than the number of parts?"
+    ],
+    "basis": "original",
+    "from": [
+      "se-fde:sef-s02"
+    ]
+  },
+  {
+    "id": "sef-s03",
+    "type": "script",
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "topics": [
+      "livecoding"
+    ],
+    "area": "Python",
+    "level": "Easy",
+    "title": "One person, written in three ways",
+    "scenario": "A clinic has the same patients several times in its list, because phone numbers were typed in different ways. Write a Python function `repeats(people)`. `people` is a list of `(id, phone)`. It returns the groups of ids that share a phone number, only groups of two or more. Ignore everything that isn't a digit, and a leading 1 for the country.",
+    "exhibit": "people = [(1, \"(703) 555-0142\"), (2, \"571-555-0110\"), (3, \"+1 703 555 0142\"), (4, \"\"), (5, \"7035550142\"), (6, \"n/a\")]\nrepeats(people)              ->  [[1, 3, 5]]\nrepeats([(1, \"\"), (2, \"\")])  ->  []",
+    "hint": "Turn every number into one clean form. That clean form is the key of a dictionary.",
+    "checks": [
+      {
+        "label": "Keeps only the digits",
+        "re": "isdigit|\\\\D|\\[\\^0-9\\]|\\[0-9\\]|\\\\d"
+      },
+      {
+        "label": "Handles the leading 1",
+        "re": "\\[-10:\\]|\\[1:\\]|startswith|removeprefix|\\^1"
+      },
+      {
+        "label": "Groups by the clean form",
+        "re": "defaultdict|setdefault|\\{\\}"
+      },
+      {
+        "label": "Leaves out rows without a number",
+        "re": "if (not )?\\w+|if len|continue|== ?10"
+      },
+      {
+        "label": "Returns only groups of two or more",
+        "re": "> ?1|>= ?2"
+      }
+    ],
+    "model": "from collections import defaultdict\n\ndef repeats(people):\n    groups = defaultdict(list)\n    for id, phone in people:\n        digits = \"\".join(c for c in phone if c.isdigit())[-10:]\n        if len(digits) == 10:\n            groups[digits].append(id)\n    return [ids for ids in groups.values() if len(ids) > 1]",
+    "result": "people = [(1, \"(703) 555-0142\"), (2, \"571-555-0110\"), (3, \"+1 703 555 0142\"), (4, \"\"), (5, \"7035550142\"), (6, \"n/a\")]\nrepeats(people)              ->  [[1, 3, 5]]\nrepeats([(1, \"\"), (2, \"\")])  ->  []",
+    "e": "The pattern is \"a clean key\": things that belong together get the same key. The trap is the empty number. Without the check for ten digits, every patient without a phone would end up in one large group, as if they were one person. In a family, two real people can share a number, so the result is a list to look at, not to merge blindly.",
+    "rubric": [
+      "Did you say aloud what you do with rows that have no number?",
+      "Did you ask who decides if two rows really are one person?"
+    ],
+    "basis": "original",
+    "from": [
+      "se-fde:sef-s03"
+    ]
+  },
+  {
+    "id": "sef-s04",
+    "type": "script",
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "topics": [
+      "livecoding"
+    ],
+    "area": "Python",
+    "level": "Easy",
+    "title": "Two exports that don't fit together",
+    "scenario": "Before you load a customer's data, you check if the two files fit. Write a Python function `check(orders, customers)`. `orders` is a list of `(order, customer_id, dollars)`, `customers` a list of `(customer_id, name)`. It returns three things: the orders without a customer, the customer ids that appear twice, and the total of the orders that can be loaded.",
+    "exhibit": "orders = [(\"o1\", \"7\", 120), (\"o2\", \"8\", 80), (\"o3\", \"9\", 50), (\"o4\", \" 7\", 30)]\ncustomers = [(\"7\", \"Baker\"), (\"8\", \"Diaz\"), (\"8\", \"Diaz Inc\")]\ncheck(orders, customers)  ->  ([\"o3\"], [\"8\"], 230)",
+    "hint": "Clean the ids on both sides first. Count the customer ids. Then go through the orders once.",
+    "checks": [
+      {
+        "label": "Cleans the ids",
+        "re": "strip\\(\\)"
+      },
+      {
+        "label": "Finds ids that appear twice",
+        "re": "> ?1|Counter|in seen|duplicat"
+      },
+      {
+        "label": "Finds orders without a customer",
+        "re": "not in"
+      },
+      {
+        "label": "Adds up what can be loaded",
+        "re": "\\+=|sum\\("
+      },
+      {
+        "label": "Returns three results",
+        "re": "return [^\\n]*,[^\\n]*,"
+      }
+    ],
+    "model": "from collections import Counter\n\ndef check(orders, customers):\n    count = Counter(id.strip() for id, name in customers)\n    twice = [id for id, n in count.items() if n > 1]\n    lost, total = [], 0\n    for order, customer_id, dollars in orders:\n        if customer_id.strip() not in count:\n            lost.append(order)\n        else:\n            total += dollars\n    return lost, twice, total",
+    "result": "orders = [(\"o1\", \"7\", 120), (\"o2\", \"8\", 80), (\"o3\", \"9\", 50), (\"o4\", \" 7\", 30)]\ncustomers = [(\"7\", \"Baker\"), (\"8\", \"Diaz\"), (\"8\", \"Diaz Inc\")]\ncheck(orders, customers)  ->  ([\"o3\"], [\"8\"], 230)",
+    "e": "This is the most useful ten minutes of many customer projects. All orders are worth 280 dollars, 230 can be loaded, and you can name the missing 50. Customer 8 is there twice, so a join would count order o2 two times. The function reports it and changes nothing, because the customer has to say which row is right.",
+    "rubric": [
+      "Did you compare the totals: all orders = loaded + lost?",
+      "Did you say what a join would do with customer 8?"
+    ],
+    "basis": "original",
+    "from": [
+      "se-fde:sef-s04"
+    ]
+  },
+  {
+    "id": "sef-s05",
+    "type": "script",
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "topics": [
+      "livecoding"
+    ],
+    "area": "Python",
+    "level": "Medium",
+    "title": "When is the studio busy?",
+    "scenario": "A photo studio is rented by the hour, and bookings overlap because it has several rooms. The owner wants to know when somebody is in the building. Write a Python function `busy(bookings)`. `bookings` is a list of `(start, end)` in hours. It returns the busy blocks in order, without overlaps. A booking that starts when another one ends belongs to the same block.",
+    "exhibit": "busy([(13, 15), (9, 11), (10, 12), (12, 13), (18, 20)])  ->  [(9, 15), (18, 20)]\nbusy([(9, 17), (10, 11)])                                ->  [(9, 17)]\nbusy([])                                                 ->  []",
+    "hint": "Sort by the start. Then compare each booking only with the last block that you have.",
+    "checks": [
+      {
+        "label": "Sorts the bookings",
+        "re": "sorted\\(|\\.sort\\("
+      },
+      {
+        "label": "Compares with the last block",
+        "re": "\\[-1\\]|last|end"
+      },
+      {
+        "label": "Counts \"starts when another one ends\" as the same block",
+        "re": "<=|>="
+      },
+      {
+        "label": "Keeps the later end",
+        "re": "max\\("
+      },
+      {
+        "label": "Leaves the input list as it was",
+        "not": "bookings\\.sort"
+      }
+    ],
+    "model": "def busy(bookings):\n    blocks = []\n    for start, end in sorted(bookings):\n        if blocks and start <= blocks[-1][1]:\n            blocks[-1] = (blocks[-1][0], max(blocks[-1][1], end))\n        else:\n            blocks.append((start, end))\n    return blocks",
+    "result": "busy([(13, 15), (9, 11), (10, 12), (12, 13), (18, 20)])  ->  [(9, 15), (18, 20)]\nbusy([(9, 17), (10, 11)])                                ->  [(9, 17)]\nbusy([])                                                 ->  []",
+    "e": "The pattern is \"sort, then one pass\". After sorting, a booking can only touch the last block. The trap is the second example: a short booking inside a long one. Without `max`, the block would end at 11. The slow part is the sort, so 100,000 bookings are no problem.",
+    "rubric": [
+      "Did you test a booking that lies completely inside another one?",
+      "Did you ask what counts as an overlap?"
+    ],
+    "basis": "original",
+    "from": [
+      "se-fde:sef-s05"
+    ]
+  },
+  {
+    "id": "sef-s06",
+    "type": "script",
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "topics": [
+      "livecoding"
+    ],
+    "area": "Python",
+    "level": "Medium",
+    "title": "Seats on hold",
+    "scenario": "On a ticket page, a seat that somebody clicks is kept for them for 600 seconds. Write a small Python class `Holds` with two methods. `hold(seat, person, now)` returns `True` if the person gets the seat, and `False` if somebody else is still holding it. `holder(seat, now)` returns the person, or `None`. `now` is a number of seconds. A person who holds a seat and clicks again gets 600 new seconds.",
+    "exhibit": "h = Holds()\nh.hold(\"B4\", \"Ana\", 0)    ->  True\nh.hold(\"B4\", \"Ben\", 599)  ->  False\nh.hold(\"B4\", \"Ben\", 600)  ->  True\nh.holder(\"B4\", 700)       ->  \"Ben\"\nh.holder(\"B4\", 1200)      ->  None",
+    "hint": "Store two things for each seat: the person, and when it ends. An old entry counts as no entry.",
+    "checks": [
+      {
+        "label": "Is a class with its own data",
+        "re": "class \\w+[\\s\\S]*self\\.\\w+ ?= ?(\\{\\}|dict\\()"
+      },
+      {
+        "label": "Stores when the hold ends",
+        "re": "now ?\\+ ?|600|self\\.seconds"
+      },
+      {
+        "label": "Checks the time when somebody asks",
+        "re": "now ?(<|>=|>|<=)|(<|>=|>|<=) ?now"
+      },
+      {
+        "label": "Lets the same person hold again",
+        "re": "== ?person|person ?==|in \\(None, ?person\\)|!= ?person"
+      },
+      {
+        "label": "Doesn't read the clock inside",
+        "not": "time\\.time\\(|datetime\\.now"
+      }
+    ],
+    "model": "class Holds:\n    def __init__(self, seconds=600):\n        self.seconds = seconds\n        self.taken = {}\n\n    def holder(self, seat, now):\n        person, until = self.taken.get(seat, (None, 0))\n        return person if now < until else None\n\n    def hold(self, seat, person, now):\n        if self.holder(seat, now) not in (None, person):\n            return False\n        self.taken[seat] = (person, now + self.seconds)\n        return True",
+    "result": "h = Holds()\nh.hold(\"B4\", \"Ana\", 0)    ->  True\nh.hold(\"B4\", \"Ben\", 599)  ->  False\nh.hold(\"B4\", \"Ben\", 600)  ->  True\nh.holder(\"B4\", 700)       ->  \"Ben\"\nh.holder(\"B4\", 1200)      ->  None",
+    "e": "No timer is needed: an old hold simply doesn't count when somebody asks. The time comes in as a value, so a test can jump ten minutes ahead without waiting. `hold` uses `holder`, so the rule for \"still valid\" is written only once. A likely next question: two people click in the same moment on two servers. Then one shared place has to decide, such as a database that allows only one row for each seat.",
+    "rubric": [
+      "Did you test the exact second 600?",
+      "Did you say what happens with old entries that nobody asks about? They stay in memory until you clean up."
+    ],
+    "basis": "original",
+    "from": [
+      "se-fde:sef-s06"
+    ]
+  },
+  {
+    "id": "sef-s07",
+    "type": "script",
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "topics": [
+      "livecoding"
+    ],
+    "area": "Python",
+    "level": "Medium",
+    "title": "The busiest hour at the ferry",
+    "scenario": "A ferry company wants to know when it needs a second person at the ticket desk. Write a Python function `busiest(times, length)`. `times` holds the minute of each sale, sorted. It returns `(start, count)` for the stretch of `length` minutes with the most sales. The stretch starts with a sale. A sale exactly `length` minutes later is outside. If two are equal, the earlier one wins.",
+    "exhibit": "busiest([5, 50, 55, 61, 70, 100, 130, 200], 60)  ->  (50, 5)\nbusiest([0, 60, 120], 60)                        ->  (0, 1)\nbusiest([], 60)                                  ->  None",
+    "hint": "Use two positions in the list, a left and a right one. Both only move forward.",
+    "checks": [
+      {
+        "label": "Moves a left border along",
+        "re": "left|start|popleft|\\bi\\b|\\blo\\b"
+      },
+      {
+        "label": "Moves it on while the stretch is too long",
+        "re": "while"
+      },
+      {
+        "label": "Uses the length",
+        "re": "length"
+      },
+      {
+        "label": "Keeps the best one so far",
+        "re": "best|max"
+      },
+      {
+        "label": "Counts with the positions, without a new loop",
+        "re": "right ?- ?left ?\\+ ?1|len\\(|\\w+ ?- ?\\w+ ?\\+ ?1"
+      },
+      {
+        "label": "Handles an empty list",
+        "re": "None|if not|\\[\\]"
+      }
+    ],
+    "model": "def busiest(times, length):\n    best, left = None, 0\n    for right, now in enumerate(times):\n        while now - times[left] >= length:\n            left += 1\n        count = right - left + 1\n        if best is None or count > best[1]:\n            best = (times[left], count)\n    return best",
+    "result": "busiest([5, 50, 55, 61, 70, 100, 130, 200], 60)  ->  (50, 5)\nbusiest([0, 60, 120], 60)                        ->  (0, 1)\nbusiest([], 60)                                  ->  None",
+    "e": "The pattern is a sliding window. Each sale goes in once and out once, so the work grows with the number of sales. Counting for whole clock hours would be shorter, and wrong: minutes 50 to 109 have five sales here, but no clock hour has more than three. The list has to be sorted. If you can't be sure, sort it and say so.",
+    "rubric": [
+      "Did you test two sales that are exactly 60 minutes apart?",
+      "Did you say why whole clock hours give another answer?"
+    ],
+    "basis": "original",
+    "from": [
+      "se-fde:sef-s07"
+    ]
+  },
+  {
+    "id": "sef-s08",
+    "type": "script",
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "topics": [
+      "livecoding"
+    ],
+    "area": "Python",
+    "level": "Medium",
+    "title": "Old system, new system",
+    "scenario": "After a move to a new system, you get two files with customer ids, both sorted, each larger than the memory of your computer. Write a Python function `compare(old, new)` that reads both only once and gives back `(\"missing\", id)` for ids that are only in the old one, and `(\"extra\", id)` for ids that are only in the new one, in order.",
+    "exhibit": "compare([1, 2, 4, 7], [2, 3, 4])  ->  [(\"missing\", 1), (\"extra\", 3), (\"missing\", 7)]\ncompare([], [5])                  ->  [(\"extra\", 5)]\ncompare([1, 2], [1, 2])           ->  []",
+    "hint": "Look at the first id of each file. The smaller one can't come up in the other file any more.",
+    "checks": [
+      {
+        "label": "Reads step by step",
+        "re": "iter\\(|next\\(|heapq\\.merge|yield"
+      },
+      {
+        "label": "Compares the two current ids",
+        "re": "a ?(<|>) ?b|(<|>)"
+      },
+      {
+        "label": "Moves on in both when they are equal",
+        "re": "== ?|else"
+      },
+      {
+        "label": "Doesn't load everything into a set or list",
+        "not": "set\\(|list\\(|sorted\\("
+      },
+      {
+        "label": "Goes on when one file has ended",
+        "re": "None|END|or |StopIteration|sentinel"
+      }
+    ],
+    "model": "def compare(old, new):\n    old, new = iter(old), iter(new)\n    a, b = next(old, None), next(new, None)\n    while a is not None or b is not None:\n        if b is None or (a is not None and a < b):\n            yield \"missing\", a\n            a = next(old, None)\n        elif a is None or b < a:\n            yield \"extra\", b\n            b = next(new, None)\n        else:\n            a, b = next(old, None), next(new, None)",
+    "result": "compare([1, 2, 4, 7], [2, 3, 4])  ->  [(\"missing\", 1), (\"extra\", 3), (\"missing\", 7)]\ncompare([], [5])                  ->  [(\"extra\", 5)]\ncompare([1, 2], [1, 2])           ->  []",
+    "e": "The pattern is \"two positions in two sorted lists\". It needs memory for two ids only. If the files fit into memory, two sets and a minus sign do the same in one line, and you should say that first. Numbers sorted as text are a trap: as text, \"10\" comes before \"9\". Both files have to be sorted in the same way.",
+    "rubric": [
+      "Did you say that a set is the simpler answer for small files?",
+      "Did you test the case where one file ends first?"
+    ],
+    "basis": "original",
+    "from": [
+      "se-fde:sef-s08"
+    ]
+  },
+  {
+    "id": "sef-s09",
+    "type": "script",
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "topics": [
+      "livecoding"
+    ],
+    "area": "Python",
+    "level": "Medium",
+    "title": "The first day with a wrong total",
+    "scenario": "Since some day this year, a report is wrong every day. Checking one day takes you ten minutes. Write a Python function `first_wrong(days, is_right)`. `days` is a sorted list, and `is_right(day)` does the slow check. It returns the first wrong day, with as few checks as possible, or `None` if all are right.",
+    "exhibit": "first_wrong(list(range(1, 366)), lambda d: d < 200)  ->  200\nfirst_wrong([1, 2, 3], lambda d: False)              ->  1\nfirst_wrong([1, 2, 3], lambda d: True)               ->  None",
+    "hint": "Check the day in the middle. Which half can you forget now?",
+    "checks": [
+      {
+        "label": "Looks at the middle",
+        "re": "// ?2|bisect"
+      },
+      {
+        "label": "Keeps two borders",
+        "re": "lo\\w*|left|low|bisect"
+      },
+      {
+        "label": "Goes on until the borders meet",
+        "re": "while|bisect"
+      },
+      {
+        "label": "Handles the case that no day is wrong",
+        "re": "None"
+      },
+      {
+        "label": "Doesn't check every day",
+        "not": "for \\w+ in days"
+      }
+    ],
+    "model": "def first_wrong(days, is_right):\n    low, high = 0, len(days)\n    while low < high:\n        middle = (low + high) // 2\n        if is_right(days[middle]):\n            low = middle + 1\n        else:\n            high = middle\n    return days[low] if low < len(days) else None",
+    "result": "first_wrong(list(range(1, 366)), lambda d: d < 200)  ->  200\nfirst_wrong([1, 2, 3], lambda d: False)              ->  1\nfirst_wrong([1, 2, 3], lambda d: True)               ->  None",
+    "e": "The pattern is \"halve it\". For 365 days that is at most 9 checks, so 90 minutes and not 60 hours. It only works when all days before are right and all days after are wrong. If the report was sometimes right in between, halving can miss it. `git bisect` finds the change that broke a program in the same way.",
+    "rubric": [
+      "Did you count the checks for 365 days?",
+      "Did you say the condition that has to be true before you may halve?"
+    ],
+    "basis": "original",
+    "from": [
+      "se-fde:sef-s09"
+    ]
+  },
+  {
+    "id": "sef-s10",
+    "type": "script",
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "topics": [
+      "livecoding"
+    ],
+    "area": "Python",
+    "level": "Harder",
+    "title": "What stops when this system stops?",
+    "scenario": "A customer wants to switch off an old server and asks what depends on it. Write a Python function `affected(uses, stopped)`. `uses` tells for each system which others it needs. It returns everything that is hit, directly or through others, the nearest first, and A to Z when the distance is the same.",
+    "exhibit": "uses = {\"shop\": [\"prices\", \"login\"], \"app\": [\"shop\"], \"prices\": [\"db\"], \"login\": [\"db\"], \"report\": [\"db\", \"shop\"], \"wiki\": []}\naffected(uses, \"db\")                     ->  [\"login\", \"prices\", \"report\", \"shop\", \"app\"]\naffected(uses, \"wiki\")                   ->  []\naffected({\"a\": [\"b\"], \"b\": [\"a\"]}, \"a\")  ->  [\"b\"]",
+    "hint": "Turn the arrows around first: who uses this one? Then walk outward, and never visit a system twice.",
+    "checks": [
+      {
+        "label": "Turns the arrows around, or searches who uses it",
+        "re": "\\.items\\(\\)"
+      },
+      {
+        "label": "Uses a queue or goes level by level",
+        "re": "deque|popleft|pop\\(0\\)|level|next_"
+      },
+      {
+        "label": "Remembers what it has visited",
+        "re": "seen|visited|not in"
+      },
+      {
+        "label": "Has a loop that ends",
+        "re": "while|for "
+      },
+      {
+        "label": "Leaves out the system that was stopped",
+        "re": "\\{ ?stopped ?\\}|\\[ ?stopped ?\\]|(!=|==) ?stopped|discard\\(|remove\\("
+      }
+    ],
+    "model": "from collections import deque\n\ndef affected(uses, stopped):\n    used_by = {}\n    for system, needs in uses.items():\n        for need in needs:\n            used_by.setdefault(need, []).append(system)\n    hit, seen, queue = [], {stopped}, deque([stopped])\n    while queue:\n        for system in sorted(used_by.get(queue.popleft(), [])):\n            if system not in seen:\n                seen.add(system)\n                hit.append(system)\n                queue.append(system)\n    return hit",
+    "result": "uses = {\"shop\": [\"prices\", \"login\"], \"app\": [\"shop\"], \"prices\": [\"db\"], \"login\": [\"db\"], \"report\": [\"db\", \"shop\"], \"wiki\": []}\naffected(uses, \"db\")                     ->  [\"login\", \"prices\", \"report\", \"shop\", \"app\"]\naffected(uses, \"wiki\")                   ->  []\naffected({\"a\": [\"b\"], \"b\": [\"a\"]}, \"a\")  ->  [\"b\"]",
+    "e": "The pattern is a walk through a graph, level by level (breadth-first search). The queue gives the nearest ones first. The set of visited systems is what makes it end: in the last example, two systems need each other. A small honest limit: the list is only as good as the customer's own notes, so compare it with the network traffic before anybody pulls a plug.",
+    "rubric": [
+      "Did you test two systems that need each other?",
+      "Did you say how you'd find out that the list is complete?"
+    ],
+    "basis": "original",
+    "from": [
+      "se-fde:sef-s10"
+    ]
+  },
+  {
+    "id": "sef-s11",
+    "type": "script",
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "topics": [
+      "livecoding"
+    ],
+    "area": "Python",
+    "level": "Harder",
+    "title": "In which order can the tables be loaded?",
+    "scenario": "Some tables need others to be there first, because their rows point to them. Write a Python function `load_order(needs)`. `needs` tells for each table which tables must be loaded before it. It returns the tables in an order that works, A to Z where there is a choice. If no order works, it raises a `ValueError` that names the tables that are left.",
+    "exhibit": "load_order({\"orders\": [\"customers\", \"shops\"], \"lines\": [\"orders\", \"items\"], \"customers\": [], \"shops\": [], \"items\": []})  ->  [\"customers\", \"items\", \"shops\", \"orders\", \"lines\"]\nload_order({})                                                                                                           ->  []",
+    "hint": "Load what needs nothing. Cross it off for the others. Repeat, until nothing is left or nothing moves.",
+    "checks": [
+      {
+        "label": "Finds the tables that are ready",
+        "re": "ready|all\\(|issubset|<=|not \\w+|len\\(|== ?0"
+      },
+      {
+        "label": "Repeats until all are done",
+        "re": "while|for "
+      },
+      {
+        "label": "Notices when nothing moves any more",
+        "re": "raise"
+      },
+      {
+        "label": "Names the tables that are left",
+        "re": "ValueError\\([^)\\n]*(\\{|\\+|,|%)"
+      },
+      {
+        "label": "Keeps a fixed order where there is a choice",
+        "re": "sorted\\(|min\\(|heapq"
+      }
+    ],
+    "model": "def load_order(needs):\n    left = {table: set(before) for table, before in needs.items()}\n    order = []\n    while left:\n        ready = sorted(t for t, before in left.items() if not before)\n        if not ready:\n            raise ValueError(f\"these tables need each other: {sorted(left)}\")\n        for table in ready:\n            order.append(table)\n            del left[table]\n        for before in left.values():\n            before.difference_update(ready)\n    return order",
+    "result": "load_order({\"orders\": [\"customers\", \"shops\"], \"lines\": [\"orders\", \"items\"], \"customers\": [], \"shops\": [], \"items\": []})  ->  [\"customers\", \"items\", \"shops\", \"orders\", \"lines\"]\nload_order({})                                                                                                           ->  []",
+    "e": "This is called a topological sort. Python has it built in: `graphlib.TopologicalSorter`. Saying so earns more than writing it by heart. The error matters most: two tables that point to each other are common in old systems. Then you load one of them without that column, and fill it in later. A table that is named as a need but isn't in the list ends up in the same error.",
+    "rubric": [
+      "Did you test two tables that need each other?",
+      "Did you mention the built-in tool?"
+    ],
+    "basis": "original",
+    "from": [
+      "se-fde:sef-s11"
     ]
   }
 ]);
