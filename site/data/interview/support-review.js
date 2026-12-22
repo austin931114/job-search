@@ -3,11 +3,11 @@
   var G = window.INTERVIEW.support;
 
   G.ideas = [
-    { imp: "more", t: "They watch how you search", d: "The way to the answer counts more than the answer. Say what you expect, check it, and say what it ruled out. [[e_gl i_sre]]" },
+    { imp: "more", t: "They watch how you search", d: "The way to the answer counts as much as the answer. Say what you expect, check it, and say what it ruled out. [[e_gl i_sre]]" },
     { imp: "more", t: "Ask three things before you touch anything", d: "Since when? Who else has it? What changed just before?" },
     { imp: "more", t: "Reaching your limit is part of the plan", d: "The questions get harder until you stop. An AWS interviewer counts a wrong answer four times worse than \"I don't know\". [[i_nick]] Say what's sure, where it ends, and how you'd find out." },
-    { imp: "more", t: "Have a true answer to \"why support?\"", d: "10 of 15 candidates were asked, or had their developer background pointed out. One real person whom you helped is worth more than any reason." },
-    { imp: "more", t: "Every line of your resume is a question", d: "10 of 15 were asked about their own projects. Take out what you couldn't talk about for three minutes." },
+    { imp: "more", t: "Have a true answer to \"why support?\"", d: "It came up in 10 of 15 accounts, or somebody pointed at a developer background. One real person whom you helped is worth more than any reason." },
+    { imp: "more", t: "Every line of your resume is a question", d: "10 of 15 accounts had questions about the person's own resume or projects. Take out what you couldn't talk about for three minutes." },
     { imp: "more", t: "Talk while you work", d: "They can only judge what they hear. If you're reading, say what you're reading." },
     { imp: "more", t: "First stop the damage, then find the cause", d: "Go back to the last version, switch over, or work around it. One published scoring guide counts this step by itself. [[i_sre]]" },
     { imp: "more", t: "A first reply has to move the problem forward", d: "Say what you understood, give them one thing to do, and say when you'll write again. [[j_initial]]" },

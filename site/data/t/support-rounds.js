@@ -9,7 +9,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "triage"
     ],
     "short": "Sorting new cases quickly: how bad, for how many people, who should take it, and what comes first.",
-    "more": "The word comes from hospitals. Nobody is treated during triage. You only decide the order.",
+    "more": "The word means sorting. Nothing is repaired during triage. You only decide the order.",
     "ex": "Ten new tickets in the morning. One shop can't take payments, two are the same bug, four are questions, and three belong to the billing team.",
     "vs": "Troubleshooting looks for the cause of one problem. Triage decides which problem you look at first.",
     "test": "In a queue exercise, read everything before you answer anything, and say what you sort by.",
@@ -92,7 +92,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "known issue",
       "known issues"
     ],
-    "short": "A bug that is already understood and written down, with a workaround if there is one.",
+    "short": "A problem that is already written down, with a workaround if there is one. The cause may still be open.",
     "more": "Look for it before you start to search. Connect your case to it, so that the product team sees how many customers it hits.",
     "ex": "Three customers report the same error after version 8.2. It's on the list: repaired in 8.2.1, workaround below. Each answer takes five minutes.",
     "vs": "A new bug has to be reproduced and reported first.",
@@ -122,7 +122,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "How much is hit when something goes wrong: one user, one customer, one region, or everyone.",
     "more": "People use it in two ways. During a fault: how far does it reach? Before a change: how much can it break? Small steps keep it small.",
     "ex": "A new rule is switched on for 5 customers first. It has a mistake, and 5 customers notice, not 5,000.",
-    "vs": "Severity says how bad it is for those who are hit. The blast radius says how many they are.",
+    "vs": "Severity is the whole damage, and the number of people usually counts in it. The blast radius is only how far the fault reaches.",
     "test": "\"Who else has it?\" is the question about the blast radius. Ask it in the first minute.",
     "see": [
       "triage",
@@ -148,8 +148,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The first reply that moves a case forward: a step to try, a question that is really needed, or an offer to look at it together.",
     "more": "An automatic \"we got your request\" doesn't count. A team that only measures the first reply can look fast and help nobody.",
-    "ex": "A customer writes at 9:00. At 9:01 an automatic message arrives. At 9:40 an engineer asks for the time and the ID of one failed request. The first meaningful response took 40 minutes.",
-    "vs": "First response time counts any reply. Time to resolution runs until the problem is solved.",
+    "ex": "A customer writes at 9:00. At 9:05 an engineer answers: \"I'm looking into it.\" At 9:40 the same engineer asks for the time and the ID of one failed request. The first response took 5 minutes, and the first meaningful one took 40.",
+    "vs": "First response time counts the first reply from a person, even if it says nothing useful. Time to resolution runs until the problem is solved.",
     "test": "In a writing exercise, ask yourself: what can the customer do after reading this that they couldn't do before?",
     "see": [
       "first-response-target",

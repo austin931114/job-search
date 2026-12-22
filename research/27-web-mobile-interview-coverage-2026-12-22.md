@@ -44,7 +44,7 @@ Advice from the other side of the table: an [AWS support engineer who writes abo
 | Microsoft, Azure support | DNS, network layers, identity, operating systems, and talks with impatient customers | Glassdoor, search text |
 | AssemblyAI and Stainless, API companies | Debug calls to an API at home, or fix code in several languages and write a help page | Glassdoor, search text, one or two reports each |
 
-[Note 29](29-support-interview-experiences-2026-12-22.md) counts 15 full reports from support jobs at seven other companies: 14 had a round about the person, 11 asked about networks, 10 about the candidate's own projects, and in 5 the interviewer played the customer. Only 4 had a small coding task.
+[Note 29](29-support-interview-experiences-2026-12-22.md) counts 15 full reports from support jobs at seven other companies: 14 had a round about the person, 11 asked about networks, 10 about the candidate's own resume or projects, and in 4 the interviewer played the customer. Only 4 had a small coding task.
 
 They all test a case out loud. Three exercise types appear here that AWS candidates rarely mention: a broken system, a small broken script, and a written reply. The guides now train the last two, and the Linux guide covers the first. Notes [24](24-web-fundamentals-interviews-2026-12-22.md) and [22](22-database-troubleshooting-2026-12-22.md) have more on support interviews at software companies.
 

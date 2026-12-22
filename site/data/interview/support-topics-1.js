@@ -11,12 +11,12 @@
   ];
   G.topics = (G.topics || []).concat([
     { id: "r-path", group: "rounds", imp: "more", title: "The usual path, round by round",
-      what: "Most support interviews are built from the same six parts. The order and the names differ, so ask which ones you'll get. The numbers here come from 15 accounts by support candidates at 7 companies, written between 2020 and 2024. Many of them were hired from college, and each is one person's memory.",
-      table: { head: ["Part", "What it tests", "What people met"],
+      what: "Support interviews are put together from these six parts, in different orders and under different names, so ask which ones you'll get. The numbers here come from 15 accounts about support jobs at 7 companies, written between 2020 and 2024. None of them has all six parts: the writing exercise and the broken machine come from companies that publish their process. One account is advice from a Microsoft engineer who runs interviews, and 9 people applied from college. Each is one person's memory.",
+      table: { head: ["Part", "What it tests", "Examples"],
         rows: [
-          ["Recruiter call", "Do you talk clearly, and do the hours fit?", "Time zones came up in the first call. [[c_crest]]"],
+          ["Recruiter call", "Do you talk clearly, and do the hours fit?", "At Crest Data, the first talk was about communication and time zones. [[c_crest]]"],
           ["Multiple-choice test", "Networking, operating systems, Linux, sometimes SQL", "9 of 15, nearly all college hiring. [[c_nx21 c_nx24 c_gt20]]"],
-          ["Technical talk", "How deep your basics go, and what you do when they end", "30 to 40 minutes at Cisco, 45 at Microsoft, 2 hours at NetApp. [[c_cisco c_az c_netapp]]"],
+          ["Technical talk", "How deep your basics go, and what you do when they end", "30 to 40 minutes at Cisco, 45 planned at Microsoft, about 2 hours at NetApp. [[c_cisco c_az c_netapp]]"],
           ["Scenario or hands-on round", "How you search for a fault while someone watches", "90 minutes at GitLab. 45 at PostHog, with no live coding. [[e_gl e_ph]]"],
           ["Writing exercise", "Can a customer act on what you write?", "GitLab gives you 6 calendar days. [[e_gl]]"],
           ["Manager, HR or team talk", "Why support, your past work, how you treat people", "14 of 15. [[c_ms2 c_sfj c_nx25]]"]
@@ -43,23 +43,23 @@
         "PostHog, as published: a first talk, 45 minutes of support scenarios with the team lead, 30 minutes with an executive, then a paid day of work. [[e_ph]]",
         "One support manager's five steps: a first call, a broken Linux machine with a written reply, a critique of old tickets, a talk with the manager, and a small cloud project shown to the team. [[i_process]]",
         "Google, one account from 2020: a test, a coding round, a round on systems, a round of support scenarios, a talk about behavior, and four weeks later one more hour of debugging. [[c_gt20]]",
-        "Google, a candidate with 4 years of experience, 2020: the first round was mostly Unix and networking, with a few questions on databases. There was code to read and debug, and none to write. [[c_gtx]]",
+        "Google, a candidate with 4 years of experience, 2020: the first round was mostly Unix and networking, with a couple of questions on databases. There was code to read and debug, and none to write. What came in the later rounds isn't known. [[c_gtx]]",
         "Microsoft, support for Azure Linux, Europe, 2022: one technical round and one about behavior. [[c_msel]]",
         "AWS's order is in the other guides on this site. It is a phone interview first, then a loop of usually four."
       ],
       basis: "frame" },
 
     { id: "r-ladder", group: "rounds", imp: "more", title: "Questions that get harder until you stop",
-      what: "The interviewer starts with something easy and goes one step deeper each time, until you can't answer. Then they change the topic. Reaching the end is part of the plan. It isn't a failure. 4 of the 15 accounts describe it. [[c_gtse c_nx21 c_nx25 c_netapp]] Someone who passed at AWS saw the same: the deeper they answered, the deeper the next question went. [[c_tamloop]] In AWS's Deployment area, one person met it with network questions. [[c_dep21]] An AWS interviewer says it from the other side: they push every candidate until they hear \"I don't know\". [[i_nick]]",
+      what: "The interviewer starts with something easy and goes one step deeper each time, until you can't answer. They may then start again with another topic. Reaching the end is part of the plan. It isn't a failure. 3 of the 15 accounts describe it. [[c_gtse c_nx25 c_netapp]] Someone who passed at AWS saw the same: the deeper they answered, the deeper the next question went. [[c_tamloop]] At Amazon, one person met it with network questions. [[c_dep21]] An AWS interviewer says it from the other side: they push every candidate until they hear \"I don't know\". [[i_nick]]",
       breaks: [
-        "You guess when you reach the end, and you say it as a fact. A Microsoft interviewer describes two camps: people who say \"I don't know\", and people who make something up. The first is the right one. [[i_msblog]] For the AWS interviewer, a wrong answer counts four times worse than \"I don't know\", and a secret search during the call is worse still. [[i_nick]]",
+        "You guess when you reach the end, and you say it as a fact. In 2012, a Microsoft support engineer who interviewed students described two camps: people who say \"I don't know\", and people who make up a reason. For them, the first was the right answer. [[i_msblog]] For the AWS interviewer, a wrong answer counts four times worse than \"I don't know\", and a secret search during the call is worse still. [[i_nick]]",
         "You use a big word you can't explain. Every word you say can be the next question.",
         "You give one short sentence and stop. They can't see how much more you know."
       ],
       checks: [
         "Take one topic. Write five questions about it, each deeper than the last. Answer them out loud until you stop. Learn one step past that.",
         "Have one topic where you can go very deep. For one person who was hired it was Linux. [[c_nx25]]",
-        "At the end of what you know, say three things: what you're sure of, where it stops, and how you'd find out. [[c_tamphone]] Someone hired at AWS believes that being honest at this point helped. [[c_dep21]]"
+        "At the end of what you know, say three things: what you're sure of, where it stops, and how you'd find out. [[c_tamphone]] Someone who passed a virtual loop believes that being honest at this point helped them get the job. [[c_dep21]]"
       ],
       q: "You've answered four questions about DNS. The fifth is more than you know. What do you say?",
       a: "That's where my knowledge ends, so let me show you exactly where. I know that my computer asks a resolver, and that the resolver works its way down from the root servers to the ones in charge of the name. I know that each answer may be kept for a set time, the TTL, and that this is why a change can look different from two places. What I don't know from memory is [the exact thing they asked]. My guess would be [one sentence], and please take it as a guess. To find out, I'd run `dig +trace` on a real name and compare it with the documentation. That takes a few minutes. If a customer had asked me, I'd tell them the part I'm sure of, and give them a time for the rest.",
@@ -71,25 +71,26 @@
       deep: [
         "Build one ladder on paper. For a web error: What does 502 mean? Who sends it? How does a load balancer decide that a server is healthy? What happens to a request that's running while the server is taken out? How would you prove that from the logs?",
         "When they jump to another topic, that's normal. They've found your limit there and want to find the next one. One hired candidate then had a second round that went deeper into what the first one had left open. [[c_nx25]]",
-        "There's a second kind of follow-up. It doesn't go deeper, it takes something away. You say that you'd read the log, and now there is no log. One Microsoft candidate met that. [[c_ms2]] For each check you like, have a second way to find out the same thing.",
+        "There's a second kind of follow-up. It doesn't go deeper, it takes something away: you name a check, and they say that it isn't possible here. [[c_ms2]] For each check you like, have a second way to find out the same thing. The guide Web and mobile on this site has a table for that, under \"They take your tool away\".",
+        "Some companies ask you to rate yourself in several areas first. Expect the first questions where you rated yourself highest. Someone at Amazon and another commenter wrote that in 2022. [[c_tam22]] So give a high number only to what you can go deep in.",
         "The networking guide on this site practices the same thing with network questions. It also has the very wide question: tell me everything you know about load balancers. Ask what they're after before you start. The AWS interviewer is surprised how few people do. [[i_nick]]"
       ],
       basis: "know" },
 
     { id: "r-broken", group: "rounds", imp: "more", title: "The broken system round",
-      what: "You get a machine or a web page that's broken on purpose, often in more than one place. You type, or you tell the interviewer what to type. They score how you search. GitLab's technical interview is built on this, and candidates report it at Google, at a large cloud provider and at ThousandEyes. [[e_gl c_gtse c_beops c_te]] In one support team, the engineer who runs the round is asked a single question afterwards: would you want to work on a problem with this person again? [[i_pair]]",
+      what: "You get a machine or a web page that's broken on purpose, often in more than one place. You type, or you tell the interviewer what to type. They score how you search. GitLab's technical interview is built on this. [[e_gl]] Candidates report it at a large cloud provider and, for a reliability engineer, at ThousandEyes. [[c_beops c_te]] At Google, one person got only the spoken version. [[c_gtse]] In one support team, the engineer who runs the round is asked a single question afterwards: would you want to work on a problem with this person again? [[i_pair]]",
       table: { head: ["Version", "What happens"],
         rows: [
           ["You type", "One team shares a Linux machine with faults both easy and hidden. About an hour, then you write the reply a customer would get. [[i_process]]"],
           ["They type", "One interviewer runs any command you name on a web server that's broken at several layers. You get hints. [[i_hn]]"],
           ["You lead a junior", "The interviewer plays a new colleague who only does exactly what you say. [[i_sre]]"],
-          ["Small tasks in a row", "Count requests in a web log, say what kind of machine this is, find out why it's slow. [[c_beops]]"]
+          ["Several short tasks", "Short jobs on one Linux machine, one after the other: its logs, the system itself, its speed. [[c_beops]]"]
         ] },
       breaks: [
         "You skip the first step. A third of one interviewer's candidates get stuck on the very first fault: the name doesn't exist in DNS. [[i_hn]]",
         "You suspect your own laptop for too long. One lookup against a public resolver rules it out. [[i_hn]]",
         "You run commands that aren't needed, or one that does harm. Both are on a published scoring list. [[i_exercises]]",
-        "You can't say why you chose this check and not another. An AWS support engineer keeps meeting people who want to test a website's port 80 with `ping`. That can't work: `ping` doesn't use ports. [[i_eason]]",
+        "You can't say why you chose this check and not another. An AWS support engineer who sees many candidates gives an example: somebody wanted to test a website's port 80 with `ping`. That can't work, because `ping` doesn't use ports. [[i_eason]]",
         "You look at the application's log last. A candidate who wasn't hired names that as one of their mistakes. [[c_gsre]]",
         "You fix what hurts and stop. They also want the cause, and how to keep it from coming back. [[i_sre]]",
         "You type in silence."
@@ -103,11 +104,11 @@
         "Finish with the two sentences you'd send the customer."
       ],
       q: "Here's a web page that doesn't load. I'll type whatever you tell me. Where do you start?",
-      a: "I'd start with what you see. Please open the page and read me the exact error. Then I'll go from the outside in, and I'll say what each step rules out. First the name: please run `dig` on it, once as it is and once with `@8.8.8.8`. If both come back empty, the name is missing, and the server doesn't matter yet. If I get an address, I want to know about the connection, so please run `curl -v`. Refused means that we reached the machine and nothing is listening. A long wait means that something drops our traffic. If it connects, I read the status code and go to the server's log. I expect more than one fault, so after each fix we load the page again. If I'm stuck for a few minutes, I'll tell you what I've ruled out and ask for a hint.",
+      a: "I'd start with what you see. Please open the page and read me the exact error. Then I'll go from the outside in, and I'll say what each step rules out. First the name: please run `dig` on it, once as it is and once with `@8.8.8.8`. If both come back empty, the name is missing, and the server doesn't matter yet. If I get an address, I want to know about the connection, so please run `curl -v`. Refused means that something answered, and usually that nothing listens on that port. A long wait means that something drops our traffic. If it connects, I read the status code and go to the server's log. I expect more than one fault, so after each fix we load the page again. If I'm stuck for a few minutes, I'll tell you what I've ruled out and ask for a hint.",
       next: [
         { q: "What do you expect to see?", a: "Say it before you press Enter. A wrong guess is fine. No guess isn't." },
         { q: "You've gone quiet. What are you thinking?", a: "Read out what's on the screen, and what it rules out." },
-        { q: "There is no log. What now?", a: "\"Then I ask the machine. Is the app busy or waiting, and what is it connected to? `ps` and `ss -tnp` show both. After that, I look at the other side: the database, or the service it calls.\" The fourth simulation on this page is made for this." },
+        { q: "That check isn't possible here. What else could show you the same thing?", a: "\"What I wanted to know is whether the app is busy or waiting, and for what. `ps` and `ss -tnp` show both. After that, I look at the other side: the database, or the service it calls.\" First say what you wanted to learn, then find another way to it. The fourth simulation on this page trains that." },
         { q: "It works now. Are we done?", a: "\"Not yet. I want to know why it broke, and that it survives a restart.\"" },
         { q: "Would you do that on a customer's server?", a: "\"Not without asking. I'd copy the file first, and tell them what I'm about to change.\"" }
       ],
@@ -123,7 +124,7 @@
       basis: "know" },
 
     { id: "r-role", group: "rounds", imp: "more", title: "The customer role play",
-      what: "The interviewer becomes the customer. Sometimes you get the story before the call. Sometimes they just start. 5 of the 15 accounts had one. [[c_ms2 c_sfj c_git c_nx24 c_nx25]] A Microsoft candidate in Taiwan got the situation in advance and played it in English. [[c_mstw]] Elastic says that its panel may include one. [[e_elhire]]",
+      what: "The interviewer becomes the customer. Sometimes you get the story before the call. Sometimes they just start. 4 of the 15 accounts had one. [[c_ms2 c_sfj c_git c_nx25]] In a fifth, the task was to explain something to a client. [[c_nx24]] A Microsoft candidate in Taiwan got the situation in advance and played it in English. [[c_mstw]] Elastic says that its panel may include one. [[e_elhire]]",
       breaks: [
         "You solve it in your head and forget the person.",
         "You describe what you'd say. Say it.",
@@ -137,8 +138,8 @@
         "Expect a small push, such as \"are you sure?\". It's a calm version of a hard customer, to see if you stay steady. [[i_calm]]",
         "Practice with a friend, and tell them to interrupt you."
       ],
-      q: "I'm your customer. The weekly report stopped arriving, and my boss wants it now. Go.",
-      a: "Thanks for calling. Let me make sure that I've got it: the report that comes by email hasn't arrived, and your boss is waiting for it. Is that right? (They say yes.) Two quick questions. Does anyone else get theirs? (Nobody does.) So it's not your mailbox. It's something on the sending side. Did anything change since last week, such as a new email address or a new domain? (They moved to a new domain on Monday.) That could be it, and I can check it. First, your boss: I'll download this week's report and send it to you by hand in the next ten minutes. Then I'll find out why the emails are refused. I'll call you at three o'clock with what I know, even if I'm not finished. Is this the best number for you?",
+      q: "I'm your customer. Since this morning nobody in our office can open the dashboard, and my boss has a meeting at ten. Go.",
+      a: "Thanks for calling. Let me make sure that I've got it: nobody in your office can open the dashboard, and your boss needs it at ten. Is that right? (They say yes.) Two quick questions. What do you see when you try? (\"Access denied.\") And does it work for anyone outside the office? (A colleague at home can open it.) Then the dashboard is running, and your accounts look fine. It's something about the office. Did anything change there since yesterday, such as a new internet line? (They got one last night.) That could be it. Your account has a list of addresses that may come in, and your office may have a new one now. First, your boss: could the colleague at home send the numbers before ten? Meanwhile I'll check that list. I'll call you at a quarter to ten with what I know, even if I'm not finished. Is this the best number for you?",
       next: [
         { q: "\"That's what the last person told me too.\"", a: "\"Then you've been through this once already, and I'm sorry. What happened when you tried it?\"" },
         { q: "\"Can't you just fix it?\"", a: "\"I can do this part now. For the other part we need your administrator. I'll send you the exact sentence for them.\"" },
@@ -187,7 +188,7 @@
       basis: "know" },
 
     { id: "r-learn", group: "rounds", imp: "less", title: "Learn something new, then explain it",
-      what: "They give you a topic you don't know and a little time. Then you explain it, or answer a ticket with it. That's close to the real job. A Microsoft group round gave ten minutes to look a topic up and three to present it, a later candidate in Taiwan got a technical article to work from, and Cockroach Labs publishes this exercise. [[c_ms1 c_mstw e_crdb]] MongoDB says that it checks how quickly you take in new information. [[e_mdbce]]",
+      what: "They give you a topic you don't know and a little time. Then you explain it, or answer a ticket with it. That's close to the real job. A Microsoft group round gave ten minutes to look a topic up and three to present it, and a later candidate in Taiwan got a technical article to work from. [[c_ms1 c_mstw]] Cockroach Labs has published an exercise like this, last changed in 2019. [[e_crdb]] MongoDB said in 2021 that it checks how quickly its consulting engineers take in new information. [[e_mdbce]]",
       breaks: [
         "You try to read everything, and then you have no time to think.",
         "You repeat the document's own words. They hear that at once.",
@@ -213,7 +214,7 @@
       basis: "frame" },
 
     { id: "r-code", group: "rounds", imp: "less", title: "A small script or a few SQL queries",
-      what: "Support interviews test code lightly, if at all. Of the 15 accounts, 4 had a coding task, 3 say that there was no coding, and 6 had questions about databases or SQL. [[c_sfj c_sfi c_cisco c_nx24]] Google was the hardest: one full round of easy to medium coding problems for a graduate. [[c_gt20]] In the same year, a candidate with 4 years of experience only had code to read and debug there. [[c_gtx]] Hands-on tasks are often about text: read a log, count, filter. [[c_beops c_amz]] A senior role at ThousandEyes asked for a small command-line tool in 45 minutes. [[c_te]]",
+      what: "Support interviews test code lightly, if at all. Of the 15 accounts, 4 had a coding task. The other 11 mention none, and 2 of those say outright that there was none. 6 had questions about databases or SQL. [[c_sfj c_sfi c_cisco c_nx24]] Google was the hardest: one full round of easy to medium coding problems for a graduate. [[c_gt20]] In the same year, a candidate with 4 years of experience had only code to read and debug in the first round there. What came later isn't known. [[c_gtx]] Hands-on tasks are often about text: read a log, count, filter. [[c_beops c_amz]] A senior role at ThousandEyes asked for a small command-line tool in 45 minutes. [[c_te]]",
       ex: { label: "Which hour had the most errors? Eight lines of Python",
         code: "from collections import Counter\n\nerrors = Counter()\nwith open(\"app.log\") as log:\n    for line in log:                      # one line at a time, so a huge file is fine\n        parts = line.split()              # date, time, level, message...\n        if len(parts) > 2 and parts[2] == \"ERROR\":\n            errors[parts[1][:2]] += 1     # \"14:03:11\" -> \"14\"\nfor hour, count in errors.most_common(3):\n    print(hour, count)",
         note: "For lines such as `2026-12-22 14:03:11 ERROR payment timed out`." },
@@ -242,7 +243,7 @@
         "When the posting names a language, expect questions about the language itself. One Salesforce account is mostly Java, down to threads and collections. A Microsoft web apps candidate lists about 50 questions over two rounds, many of them on .NET. [[c_sfj c_ms2]]",
         "Ask the recruiter whether you'll write code or read it. At Google, two employees gave different answers within two weeks in 2021: easy to medium puzzles, and then only code to read. [[c_gq]]",
         "SQL worth practicing for support: the newest row for each customer, customers with no orders, finding duplicates, and a total that doubles after a `JOIN`.",
-        "A shell loop counts as code too. The Amazon candidate wrote small scripts to list the largest folders. [[c_amz]]"
+        "A shell loop counts as code too. An Amazon candidate wrote small shell scripts for everyday work on a server. [[c_amz]]"
       ],
       basis: "know" },
 
@@ -266,7 +267,7 @@
       ],
       deep: [
         "PostHog's advice for its day: ask early, share progress and blockers, stop after 8 to 10 hours, write down your assumptions, and open at least one pull request. [[e_ph]]",
-        "At AWS in Japan, a beginner's process in 2024 had a design to draw up at home and a five-minute talk about it. The questions after that: why this way, what would give in first with more users, and what would you do against an attack? [[c_jp]]",
+        "At AWS in Japan, a beginner's process in 2024 had a design to draw up at home and a five-minute talk about it. The questions after that were about reasons, limits and security. [[c_jp]]",
         "Unpaid exercises should be short. One support manager calls more than an hour or two too long, and says that real work should be paid. [[i_exercises]] You may ask how much time they expect."
       ],
       basis: "know" }

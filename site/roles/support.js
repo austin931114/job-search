@@ -734,7 +734,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 90,
       "name": "The rounds, and working with customers",
-      "why": "In 5 of 15 accounts from other employers, the interviewer played the customer, and Amazon's posting asks for customer-facing work. Read how the rounds run, take the quiz, and then write two of the replies with a timer.",
+      "why": "In 4 of 15 accounts from other employers, the interviewer played the customer, and Amazon's posting asks for customer-facing work. Read how the rounds run, take the quiz, and then write two of the replies with a timer.",
       "links": [
         [
           "Interview guide",
@@ -776,7 +776,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 75,
       "name": "You, your projects, and five live cases, out loud",
-      "why": "14 of 15 people who wrote about a support interview had a part about themselves, and 10 were asked about their own projects. Answer the ten questions out loud, in your own words. Then do the simulations: say your next step, and only then open it. One of them has no log at all.",
+      "why": "14 of 15 accounts of support interviews have a part about the person, and 10 have questions about the person's own resume or projects. Answer the ten questions out loud, in your own words. Then do the simulations: say your next step, and only then open it. In one of them the log says nothing.",
       "links": [
         [
           "Ten questions about you",
@@ -805,7 +805,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 45,
       "name": "Operating system basics",
-      "why": "Processes, memory, waiting and deadlocks: the ideas behind the Linux commands. Operating systems or Linux came up in 8 of 15 accounts from other employers, and in older accounts of AWS support as a whole round.",
+      "why": "Processes, memory, waiting and deadlocks: the ideas behind the Linux commands. Operating systems or Linux came up in 10 of 15 accounts from other employers, and in older accounts of AWS support as a whole round.",
       "links": [
         [
           "Guide",

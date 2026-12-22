@@ -194,7 +194,7 @@ What stands out:
 - **No readable account from 2021 on names the questions of a Deployment loop.** The deployment-specific evidence is two Glassdoor search results (gd21: rollback in blue/green and canary compared with rolling; gdD: networking, DevOps, CI/CD and Linux) and a former AWS engineer's tips (ec23).
 - **No account describes a live terminal or a shared screen.** One entry-level account (gfg22) had one basic coding problem.
 - **How to phrase checks.** The [AWS Support FAQ](https://aws.amazon.com/premiumsupport/faqs/) says support does not include "system administration tasks, or remote access to customer systems and accounts", and that its screen sharing is view-only. So an answer in a customer case says what the engineer would ask the customer to run, and why. The Linux session found this, and I read the page again.
-- **Similar jobs:** GitLab's own hiring handbook describes 90 minutes on a broken system over SSH, with web search allowed. Note 29 found that the interviewer played the customer in 5 of 15 accounts at other companies.
+- **Similar jobs:** GitLab's own hiring handbook describes 90 minutes on a broken system over SSH, with web search allowed. Note 29 found that the interviewer played the customer in 4 of 15 accounts at other companies.
 
 ### What changed on the site
 

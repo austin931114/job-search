@@ -4,7 +4,7 @@
   var G = window.INTERVIEW.support;
   G.topics = (G.topics || []).concat([
     { id: "y-why", group: "you", imp: "more", title: "Why support, and not development?",
-      what: "10 of the 15 accounts were asked why they want this kind of work, or had a developer-style resume pointed out. In 6 of them it was clearly about the development background. [[c_ms2 c_nx21 c_nx23 c_nx25 c_netapp]] The worry behind it: will you be bored, and will you leave? One support manager wants every hiring process to find out whether you even want to deal with customers. [[i_process]]",
+      what: "10 of the 15 accounts were asked why they want this kind of work, or had a developer-style resume pointed out. In 5 of them it was clearly about the development background. [[c_ms2 c_nx21 c_nx23 c_nx25 c_netapp]] The worry behind it: will you be bored, and will you leave? One support manager wants every hiring process to find out whether you even want to deal with customers. [[i_process]]",
       breaks: [
         "\"I couldn't find a developer job.\" Even when it's true, it says that you'll leave.",
         "\"It's a way into the company.\" The same problem.",
@@ -29,7 +29,7 @@
         "What former developers say they like. At Sonar: learning something new with the next ticket, where the old job meant building one more similar service. At GitLab: following a problem through its twists, and becoming the expert for one part of the product. [[j_sonar j_gldev]]",
         "A test from someone who went from eight years of software engineering to support at CircleCI: do you enjoy talking with people as much as digging into code, and finding a cause as much as building a feature? [[j_circle]]",
         "The old skills still count. The GitLab engineer built a browser extension that sorted the files from customers' tickets for the whole team. [[j_gldev]]",
-        "Read the other side as well. An engineer left AWS support after a year and a half. They'd expected interesting technical problems, and it felt closer to a service job. [[j_leo]] Know which part you'd find hard, and say it before they do."
+        "Read the other side as well. An engineer left AWS support after about 15 months. They'd expected interesting technical problems, and it felt closer to a service job. [[j_leo]] Know which part you'd find hard, and say it before they do."
       ],
       basis: "frame",
       own: "Put in one real person and one real problem. This answer stands or falls with the example." },
@@ -63,7 +63,7 @@
       own: "Write it down once with every blank filled. Then tell it from memory, not from the page." },
 
     { id: "y-stories", group: "you", imp: "more", title: "Stories about people",
-      what: "14 of the 15 accounts had a round, or part of one, about the person: with a manager, HR or a director. The themes repeat: an upset customer, feedback, a conflict, a colleague who's wrong, working with other teams. [[c_ms2 c_sfj c_az c_git]] At Amazon, such questions come in nearly every round. [[c_amz]] One person who passed there prepared 22 stories and used 13. [[c_tamloop]] Another wrote 26 and used 16, none of them twice. [[c_nde]]",
+      what: "14 of the 15 accounts had a round, or part of one, about the person: with a manager, HR or a director. Themes that came up: an upset customer (twice), feedback, a colleague who's wrong, and working with other teams. [[c_ms2 c_git c_sfj c_az]] At Amazon, such questions come in nearly every round, and one of them was about a conflict. [[c_amz]] One person who passed there prepared 22 stories and used 13. [[c_tamloop]] Another wrote 26 and used 16, none of them twice. [[c_nde]]",
       breaks: [
         "One story for every question.",
         "A story with no ending. What happened, and what did you do differently after that?",
@@ -97,7 +97,7 @@
       own: "Choose news that was partly your fault. It shows more than news from somebody else." },
 
     { id: "y-product", group: "you", imp: "less", title: "Homework on the product",
-      what: "4 of the 15 accounts were asked what they knew about the company or its products. [[c_ms1 c_nx21 c_cisco c_netapp]] Elastic's support director calls it the number one frustration when someone doesn't know what the software does, and suggests that you download it and dig in before the interview. [[i_sager]] It's asked only sometimes, but it's the cheapest preparation there is.",
+      what: "4 of the 15 accounts were asked what they knew about the company or its products. [[c_sfj c_nx21 c_cisco c_netapp]] Elastic's support director calls it the number one frustration when someone doesn't know what the software does, and suggests that you download it and dig in before the interview. [[i_sager]] It's asked only sometimes, but it's the cheapest preparation there is.",
       breaks: [
         "You've read the home page, and you can't say who uses the product or what for.",
         "You only praise it. What confused you is more interesting to them."
@@ -115,13 +115,13 @@
         { q: "What would you change about it?", a: "The thing that stopped you, and what you'd expected instead." }
       ],
       deep: [
-        "Homework doesn't replace method. MongoDB says that its consulting interviews dig into how you attack problems and use what's at hand. [[e_mdbce]]",
+        "Homework doesn't replace method. MongoDB said in 2021 that its consulting interviews dig into how you attack problems and use what's at hand. [[e_mdbce]]",
         "Read how their support works before you ask about it. Look for the plans, the response times and the hours."
       ],
       basis: "frame" },
 
     { id: "y-ai", group: "you", imp: "less", title: "AI: what you may use, and what to say about it",
-      what: "Several companies now publish a rule, and the rules differ. Datadog allows no AI in live or technical interviews unless it tells you in advance. A take-home must be your own work, and you must be able to explain it. [[e_ddai]] Elastic is fine with AI while you prepare, and wants the conversations to be between people. [[e_elai]] PostHog allows AI on its trial day and looks at how well you use it. [[e_ph]] A Microsoft report from Taiwan describes an online test that says no ChatGPT. [[c_mstw]] How you'd use it in the job itself is in the guide Incidents on this site.",
+      what: "Several companies now publish a rule, and the rules differ. Datadog allows no AI in live or technical interviews unless it tells you in advance. A take-home must be your own work, and you must be able to explain it. [[e_ddai]] Elastic is fine with AI while you prepare, and wants the conversations to be between people. [[e_elai]] PostHog allows AI on its trial day and looks at how well you use it. [[e_ph]] A report from Microsoft in Taiwan, 2023, says that using ChatGPT was not allowed. [[c_mstw2]] How you'd use it in the job itself is in the guide Incidents on this site.",
       breaks: [
         "You assume. The rule can change from round to round.",
         "You hand in something you can't explain.",

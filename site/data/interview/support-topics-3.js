@@ -69,13 +69,13 @@
         "You escalate because the customer is loud, not because the case needs it."
       ],
       checks: [
-        "Read the ticket's whole history first, and check for a known issue. [[j_checklist]]",
+        "Read the ticket's whole history first. [[j_checklist]] Then look for a known issue.",
         "Set a limit before you start: \"If I know nothing new in 30 minutes, I ask.\" For an outage, ask at once.",
         "Tell the customer who's on it now, what they know already, and who writes next.",
         "Set yourself a reminder. While a bug waits for an engineer, the customer still hears from you, at least once a week. [[j_updates]]"
       ],
       q: "The product team has had your case for five days. The customer writes: \"Any news?\" What do you do?",
-      a: "First I find out what's true, before I write anything. I ask the product team one clear question: is somebody working on it, and when will you look at it next? If nobody answers within the hour, I call, or I ask their lead. Then I answer the customer the same day, even if the news is thin: \"There's no fix yet. Our engineers could repeat the error on Tuesday, so we know that it's real and that it's on our side. It's planned for this week, and I'll write again on Thursday by noon. Until then, the export by hand still works. Is that still good enough for you?\" That last question matters, because the damage may have grown since we talked. If it has, I take the new numbers to the product team, and that can change the order. What I don't write is \"we're still looking into it\" for the third time.",
+      a: "First I find out what's true, before I write anything. I ask the product team one clear question: is somebody working on it, and when will you look at it next? If nobody answers within the hour, I call, or I ask their lead. Then I answer the customer the same day, even if the news is thin: \"There's no fix yet. Our engineers reproduced the error on Tuesday, so we know that it's real and that it's on our side. I don't have a date yet that I can promise. I'll write again on Thursday by noon. Until then, the export by hand still works. Is that still good enough for you?\" That last question matters, because the damage may have grown since we talked. If it has, I take the new numbers to the product team, and that can change the order. What I don't write is \"we're still looking into it\" for the third time.",
       next: [
         { q: "The other team doesn't answer. What now?", a: "\"I ask again with a time. Then I ask their lead. And I tell the customer the truth: who I'm waiting for, and when I'll write next.\"" },
         { q: "Why didn't you solve it yourself?", a: "\"I got as far as this. The next step needs access that I don't have.\"" }
@@ -96,10 +96,10 @@
       checks: [
         "Split it: what's certain, what's likely, what's open.",
         "Give a time for the next message, not for the solution.",
-        "Write at that time, even with no news. One support manager's rule: at most two days between updates, and daily in an outage. [[j_updates]] PostHog does the same when there's nothing to report. [[j_ph]]"
+        "Write at that time, even with no news. One support manager's rule: at most two days between updates, and in an outage at least once a day. [[j_updates]] For people who can't work right now, Atlassian says never more than an hour. [[j_atlcomm]] PostHog also writes when there's nothing to report. [[j_ph]]"
       ],
       q: "The customer asks why it happened, and you don't know yet. What do you write?",
-      a: "Hi [name], your exports are running again since 10:40. I don't know yet why they stopped, and I don't want to guess. Here's what's certain: they stopped at 08:15, for your account only, and none of your data is missing. I've compared the number of rows before and after. What's likely: it's connected to the change you made to the schedule at 08:10, because that's the only thing that changed. What's open: why that change would stop all exports and not just one. I've asked the team that owns this part, with the exact times. You'll hear from me by 16:00 your time today, with the cause or with where we are. You don't need to do anything until then. If an export fails again before that, please send me its name and the time.",
+      a: "Hi [name], your exports have been running again since 10:40. I don't know yet why they stopped, and I don't want to guess. Here's what's certain: they stopped at 08:15, for your account only. The number of rows is the same as before, so I see no sign of missing data. What's likely: it's connected to the change you made to the schedule at 08:10, because that's the only thing that changed. What's open: why that change would stop all exports and not just one. I've asked the team that owns this part, with the exact times. You'll hear from me by 16:00 your time today, with the cause or with where we are. You don't need to do anything until then. If an export fails again before that, please send me its name and the time.",
       next: [
         { q: "\"So you don't know?\"", a: "\"Not yet. I know A and B for certain. By four o'clock I'll know whether it's C.\"" },
         { q: "\"Can you at least give me a guess?\"", a: "\"My best guess is C, and I'd call it a guess. Please don't change anything because of it yet.\"" }
@@ -124,7 +124,7 @@
         "Then fix what misled you: the note, the page, the template."
       ],
       q: "Yesterday you told a customer to change a setting. It made things worse. What now?",
-      a: "I tell them right away, before they find out by themselves. But first I spend a few minutes making sure that the second answer is right, and I ask a colleague to look at it. Then I call, or write if that's faster for them: \"The setting I gave you yesterday was wrong for your version. Please set it back to 30. That undoes it, and nothing is lost. Here's the step that does what you wanted, and I've tested it on your version.\" One sorry is enough. Then I ask what happened since yesterday because of it, and I help to clean that up. I stay with them until it works. Afterwards I look at why I got it wrong. If an old note misled me, I correct the note, because the next colleague would make the same mistake tomorrow.",
+      a: "I tell them right away, before they find out by themselves. But first I spend a few minutes making sure that the second answer is right, and I ask a colleague to look at it. Then I call, or write if that's faster for them: \"The setting I gave you yesterday was wrong for your version. Please set it back to 30. That undoes it. Here's the step that does what you wanted, and I've tested it on your version.\" One sorry is enough. Then I ask what happened since yesterday because of it, and I help to clean that up. I stay with them until it works. Afterwards I look at why I got it wrong. If an old note misled me, I correct the note, because the next colleague would make the same mistake tomorrow.",
       next: [
         { q: "\"So I lost a day because of you.\"", a: "\"Part of one, yes, and I'm sorry. Let me do the cleanup with you now, so it doesn't cost you another hour.\"" }
       ],
@@ -151,7 +151,7 @@
       a: "I'd take it as an idea to test. \"You may be right, so let's check that first. What made you think of the database?\" Perhaps they saw something I haven't. Then I name the test that would settle it: \"If the database is slow, these queries should take longer than yesterday. Give me ten minutes.\" Then I show what I found, with the numbers: \"Here are yesterday's times and today's. They're the same, about 20 milliseconds. But the calls to your address service went from 100 to 900. That's where the time goes.\" I don't say \"it's not us\", because that ends the conversation. I say where the evidence points, and what we can do next. And if the test proves them right, I say that just as clearly, and I thank them. They've saved us an hour.",
       next: [
         { q: "\"A friend of mine had exactly this, and it was the database.\"", a: "\"That's worth ten minutes. If it's the same, we'd see slow queries at 14:02. Let's look at that minute.\"" },
-        { q: "\"Just restart it.\"", a: "\"I can. First I'll save the logs, because a restart deletes what tells us why.\"" }
+        { q: "\"Just restart it.\"", a: "\"It may help, but it cuts off everybody who's connected. Give me two minutes to save what's running now. Then we decide.\"" }
       ],
       deep: [
         "Strong engineers sometimes give in too fast, because they know how much they don't know. [[j_assume]] Judge the idea, not how sure it sounds.",
@@ -182,7 +182,8 @@
       deep: [
         "Before the call, look for other tickets from the same customer and for the same error from others, and find out which expert you could reach. [[j_live]]",
         "If the real problem turns out to be a different one, say so, and make a new plan together before you touch anything. [[j_live]]",
-        "Ask for the smallest view that shows the problem. A whole shared desktop can show things that you shouldn't see."
+        "Ask for the smallest view that shows the problem. A whole shared desktop can show things that you shouldn't see.",
+        "Learn which way in is allowed at that company, because it differs. AWS Support doesn't log in to customers' systems, and its screen sharing is view-only. [[j_awsfaq]] At Okta, a customer can give support read-only admin access for 24 hours. [[d_ok_sup]] At Databricks, an admin can open the workspace for up to 48 hours, and every login is logged. [[d_dbx_acc]]"
       ],
       basis: "know" },
 
@@ -207,13 +208,13 @@
       ],
       deep: [
         "PostHog's targets, first and next replies alike: 8, 24, 48 or 72 hours, by plan, on weekdays. [[j_ph]]",
-        "Customers often pick the most urgent level because of their own deadline, not because something is down. An engineer in AWS support describes this as a daily thing. [[j_eason]] Ask for the effect, then agree on the level.",
+        "An engineer in AWS support writes that many of their customers pick the shortest response time because of their own deadline, not because something is down. [[j_eason]] Ask for the effect, then agree on the level.",
         "Note for each open ticket what it waits for: me, the customer, or another team. The first group is your work list. [[j_updates]]"
       ],
       basis: "know" },
 
     { id: "t-count", group: "tools", imp: "less", title: "Counting things in a log",
-      what: "The hands-on task that shows up most in these accounts. One candidate had met it three times in six months. [[c_beops]] Another got log files in two rounds of one Amazon interview. [[c_amz]] You need four small tools: `grep` finds lines, `awk` picks a column, `sort` puts equal lines together, and `uniq -c` counts them.",
+      what: "Two accounts outside the 15 describe tasks like this. One person had met it three times in six months. [[c_beops]] At Amazon, another worked on a log file in one round and on other text files in a second. [[c_amz]] You need four small tools: `grep` finds lines, `awk` picks a column, `sort` puts equal lines together, and `uniq -c` counts them.",
       ex: { label: "A web server log, and three questions to it",
         code: "203.0.113.7 - - [22/Dec/2026:14:03:11 +0000] \"GET /cart HTTP/1.1\" 502 157\n\n# How many of each status code?\nawk '{print $9}' access.log | sort | uniq -c | sort -rn\n\n# Which addresses got the most 502s?\nawk '$9 == 502 {print $1}' access.log | sort | uniq -c | sort -rn | head -5\n\n# Since when? The number of 502s per minute\nawk '$9 == 502 {print substr($4, 2, 17)}' access.log | uniq -c",
         note: "In this format, column 9 is the status code. Count the columns in one line before you trust that." },
@@ -266,8 +267,8 @@
         "Send the engineer one line that repeats the problem. It's worth more than ten pages."
       ],
       cmds: [
-        { c: "curl -sv https://api.example.com/orders 2>&1 | grep -E '^[<>*]'", m: "The conversation with the server, without the page: the connection, what was sent and what came back." },
-        { c: "jq -r '.log.entries[] | select(.response.status >= 400) | [.startedDateTime, .response.status, .request.url] | @tsv' page.har", m: "Every failed request in a HAR file, with its time." },
+        { c: "curl -sv -o /dev/null https://api.example.com/orders", m: "The conversation with the server, without the page: the connection, what was sent and what came back." },
+        { c: "jq -r '.log.entries[] | select(.response.status >= 400 or .response.status == 0) | [.startedDateTime, .response.status, .request.url] | @tsv' page.har", m: "Every failed request in a HAR file, with its time. Status 0 means that no answer came." },
         { c: "jq -r '.log.entries | sort_by(-.time)[:5][] | [(.time | floor), .request.url] | @tsv' page.har", m: "The five slowest requests in a HAR file, in milliseconds." }
       ],
       q: "What do you ask a customer to send you, and why?",
@@ -289,12 +290,12 @@
         rows: [
           ["SadServers", "Repairing a broken Linux server", "Real machines in the browser. The free plan has a daily limit. Clues are there if you're stuck. [[p_sad]]"],
           ["Command Challenge", "Small command-line tasks", "Runs in the browser, nothing to install. [[p_cmd]]"],
-          ["Linux Upskill Challenge", "A month of server tasks", "Free, 1 to 2 hours a day, starts again on the first Monday of each month. [[p_upskill]]"],
+          ["Linux Upskill Challenge", "A month of server tasks", "Free, 1 to 2 hours a day, starts again on the first Monday of each month. You need your own small server. [[p_upskill]]"],
           ["Bandit", "Linux basics, as a game", "For complete beginners. [[p_bandit]]"],
           ["SQL Murder Mystery", "`JOIN` and reading data for clues", "For practice, not for learning SQL from zero. [[p_sql]]"],
           ["Mess with DNS", "DNS records", "You make real records and watch the lookups arrive. [[p_dns]]"],
-          ["badssl.com", "Certificate faults", "One page for each fault: expired, wrong name, missing chain. [[p_badssl]]"],
-          ["httpbin.org", "HTTP requests with `curl`", "Ask for any status code or delay, and see what comes back. [[p_httpbin]]"]
+          ["badssl.com", "Certificate faults", "One page for each fault: expired, wrong name, missing chain. On a Mac, the built-in `curl` accepts the missing chain and Python refuses it. [[p_badssl]]"],
+          ["httpbin.org", "HTTP requests with `curl`", "Ask for any status code, or a delay of up to 10 seconds, and see what comes back. [[p_httpbin]]"]
         ] },
       breaks: [
         "You read about commands and never type them.",
@@ -322,14 +323,14 @@
       basis: "frame" },
 
     { id: "g-how", group: "ready", imp: "less", title: "How people who were hired prepared",
-      what: "Seven people who got the job wrote down what they did. Five of them practiced their answers, four of those out loud or with other people. One kept the list of topics short on purpose and repeated it.",
+      what: "Seven people who got the job wrote down what they did. Four of them practiced their answers, and three of those did it with other people. A fifth tells you to practice out loud, in front of a mirror.",
       table: { head: ["Who", "What they did"],
         rows: [
           ["AWS technical account manager, 2025", "Wrote 22 stories and used 13. Recorded themselves more than 75 times. Practiced with family, friends and a group. [[c_tamloop]]"],
           ["Meta production engineer, 2025", "Four weeks alone brought little. Then ten paid practice interviews for about $3,000, free ones with friends, and an AI voice chat for theory. [[c_meta]]"],
-          ["AWS network engineer, 2022", "Wrote 26 stories and used 16. Paid a coach for practice interviews. Went to interviews at other companies to warm up. [[c_nde]]"],
+          ["AWS network engineer, 2022", "Wrote 26 stories and used 16. Paid a coach for practice interviews. Went to interviews at other companies for practice. [[c_nde]]"],
           ["AWS Cloud Support Engineer, 2022", "Practiced stories in the order situation, task, action, result. The technical part went poorly, and the offer came anyway. [[c_l4]]"],
-          ["AWS support, from college, 2021", "Kept the list of topics short and repeated it. Out loud, in front of a mirror, asking and answering. [[c_csa21]]"],
+          ["AWS support, from college, 2021", "Added no new topics after the online test, and went through the list again and again. Their tips: read out loud, use a mirror, and ask yourself the questions. [[c_csa21]]"],
           ["Google support engineering, from college, 2020", "Years of Linux as a hobby, and more than 600 coding problems for all their applications together. [[c_gt20]]"],
           ["Automattic support, 2015", "Had read the public support forum and knew what people struggle with. [[c_ais]]"]
         ] },
@@ -363,9 +364,9 @@
       table: { head: ["What happened", "What to take from it"],
         rows: [
           ["Last round, not hired: a few Linux commands and one protocol were missing, and the director pointed at the developer profile. [[c_nx21]]", "Simple questions can come late. Have your answer to \"why support?\" ready."],
-          ["Three failed tries for AWS's Deployment area. The network questions went on until the person could only guess. [[c_dep21]]", "Networking comes up in every area, whatever it's called."],
+          ["Three failed interviews at Amazon, roles not named, before one for AWS's Deployment area. The network questions went on until no answer was left. [[c_dep21]]", "Learn networking one step deeper than it seems to need."],
           ["Two people at AWS: one lacked load balancers, the other server administration. [[c_l4]]", "Read the posting for basics that you've never touched at work."],
-          ["Good at networks and operating systems, turned down after the round with HR and the manager. [[c_csa21]]", "Practice your stories as much as your commands."],
+          ["Seen by a student who was hired: others knew networks and operating systems well, and were turned down after the round with HR and the manager. [[c_csa21]]", "Practice your stories as much as your commands."],
           ["A strong resume, and no idea how to see what's running on port 80. [[i_pair]]", "Type the basics until you don't have to think: `ss -ltnp`."],
           ["Looked at the application's log only at the end. [[c_gsre]]", "Read the app's own log early."],
           ["Azure Linux support at Microsoft in Europe. Both interviews went well, and it ended over the salary they named. [[c_msel]]", "Know the range for this job in this place before somebody asks."],
@@ -377,7 +378,7 @@
       ],
       checks: [
         "Within ten minutes after each interview, write down every question you remember, where you stopped, and what you'd say now.",
-        "Study first what drew the most follow-up questions. That's the advice of someone who got the job at AWS. [[c_dep21]]",
+        "Study first what drew the most follow-up questions. That's the advice of someone who passed a virtual loop and got the job. [[c_dep21]]",
         "Ask the recruiter for one thing to work on. You may not get an answer. Ask anyway.",
         "Ask if another team could be a better fit. Someone in Taipei was turned down for one AWS support area and hired for another. [[j_leo]]"
       ],
@@ -430,13 +431,14 @@
         "To an engineer: \"What was the last ticket that you enjoyed?\"",
         "To the manager: \"How do you see that someone is doing well after three months?\"",
         "About the work: \"What happens when the same bug brings the tenth ticket?\"",
+        "About access: \"May support look into a customer's system here, or do we work with what they send?\"",
         "About the hours: \"Who's on call, how often, and what happens the day after a bad night?\"",
         "About the future: \"Where are the people now who did this job two years ago?\""
       ],
       q: "Do you have any questions for us?",
       a: "Yes, three. The first is about the work: when the same bug brings in the tenth ticket, what happens? I'd like to know how support gets heard by the people who build the product. The second is about learning: what do new people here find hardest in the first two months, and who do they ask? And the third is for you personally: what was the last case you enjoyed, and why? If there's time for one more, I'd like to know how you measure good work. Some teams count closed tickets, others look at whether the customer had to write again, and I think that changes how people behave. And before we finish: is there a part of my answers that you'd like to hear more about?",
       deep: [
-        "Don't ask how you did. An AWS interviewer says that it's the one question they can't answer. [[i_nick]]",
+        "Should you ask how you did? One AWS interviewer avoids that question, because giving candidates feedback can bring legal trouble. [[i_nick]] Two people who were hired for AWS support asked for feedback anyway, in 2017 and 2019. The one in Japan heard later that it had counted in their favor. [[c_jp17 c_csa19]] The last question in the answer above is a safe way to do it.",
         "Write down the answers right after the call. You'll need them for the next round, and for your decision.",
         "Someone who passed at AWS warns against basic questions about what the role is. By the last round you should know that. [[c_tamloop]]"
       ],

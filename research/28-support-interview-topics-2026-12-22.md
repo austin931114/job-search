@@ -53,7 +53,7 @@ The job title can mislead. Amazon uses "Support Engineer" for AWS Support, and a
 | AWS Support Engineer I, 2025 or 2026, search text | A log file and shell scripts |
 | Three cloud support engineers, 2022 and 2023 ([note 25](25-support-interviews-networking-2026-12-22.md)) | No coding |
 | Four accounts from college programs in India, 2019 to 2022 | One to three short coding tasks |
-| Outside AWS ([note 29](29-support-interview-experiences-2026-12-22.md)) | 4 of 15 had a small coding task, 3 say that there was none |
+| Outside AWS ([note 29](29-support-interview-experiences-2026-12-22.md)) | 4 of 15 had a small coding task, and 2 say that there was none |
 
 **So:** reading a log and nine shell exercises are More important. Python and short coding tasks are Less important. The recruiter says in advance if a team uses a special exercise ([Amazon][phone]).
 
@@ -87,7 +87,7 @@ Counts from 47 employers are in [note 24](24-web-fundamentals-interviews-2026-12
 | Shell commands and scripts | See above | More | `scenarios.html?types=script`, exercises 1 to 9 |
 | Python and short coding tasks | See above | Less | Exercises 10 to 16, and the last card of `#sup-scripts` |
 | Operating systems | 8 of 13 detailed postings, every account from a college program, and Amazon's topic list for developers | More, theory Less | `guide.html#sup-osbasics`, and the Linux guide |
-| Customers, in words and in writing | 10 and 9 of 13 detailed postings. The interviewer played the customer in 5 of 15 accounts outside AWS | More | Topic "Working with customers", and `interview.html?guide=support` |
+| Customers, in words and in writing | 10 and 9 of 13 detailed postings. The interviewer played the customer in 4 of 15 accounts outside AWS | More | Topic "Working with customers", and `interview.html?guide=support` |
 | Incidents, risk, trade-offs | Basic qualification in the posting | More | `interview.html?guide=incident` |
 | AI tools at work | 48 of 48 postings | More | `guide.html#sup-aitools` |
 | Attacks and protection | One account from Japan, and [a networking posting][netpost] in Mexico City under "preferred" | Less | `guide.html#sup-websec` |
