@@ -115,14 +115,14 @@
         { q: "How do you make a slow job faster?",
           a: "Find out if it waits or computes. If it waits, do many at once with threads or async. If it computes, use more processes, or a better method." }
       ] },
-    { id: "code-js", group: "code", imp: "more", title: "JavaScript basics: one thread, promises and fetch",
+    { id: "code-js", group: "code", imp: "less", title: "JavaScript basics: one thread, promises and fetch",
       what: "A web page runs its JavaScript on one main thread, so one slow task freezes clicks and scrolling. Work that waits, such as a network call, happens outside it, and your code continues when the answer is ready. [[mdn_exec mdn_thread]]",
       ex: { label: "The two mistakes behind many \"random\" errors",
         code: "const res = await fetch(\"/api/orders\");\nif (!res.ok) throw new Error(\"HTTP \" + res.status);  // without this line, a 500 looks fine\nconst orders = await res.json();                     // without await, you get a promise, not the data" },
       breaks: [
         "**A missing `await`.** The next line runs too early, and gets a promise, not the data. If it only needs the step before to be finished, it may work on a fast network and fail on a slow one. [[mdn_prom]]",
         "**`fetch` didn't throw.** It fails only when no answer reaches your code, because the network is down or CORS blocks it. A 404 or a 500 counts as an answer. [[mdn_fetch]]",
-        "**An unhandled rejection.** A promise failed and no code caught it. That piece of work just stops, and the user sees nothing. There's only one line in the console. [[mdn_unhandled]]",
+        "**An unhandled rejection.** A promise failed and no code caught it. That piece of work just stops, and the user sees nothing. There's only one line in the console. On a server, Node.js ends the whole process. [[mdn_unhandled node_unh]]",
         "**`Cannot read properties of null`.** The reply came back empty or in another shape, and the code didn't expect it.",
         "**Two answers arrive in the wrong order.** The user types fast, and the older search result overwrites the newer one."
       ],
@@ -232,7 +232,7 @@
         { q: "You don't remember the exact command. What do you do?",
           a: "Say what the step should do, write a plain word in its place, and go on. A clear plan with a gap is better than silence." }
       ] },
-    { id: "sfn", group: "flow", imp: "more", title: "Step Functions: one process, many steps",
+    { id: "sfn", group: "flow", imp: "less", title: "Step Functions: one process, many steps",
       what: "Step Functions runs a process as a list of steps, called a state machine, and remembers where each run is. It handles the waiting, the retries and the errors between the steps, so your functions don't have to. [[sfn_what sfn_err]] Sources for the table: [[sfn_types sfn_limits sfn_redrive]]",
       table: { head: ["Question", "Standard", "Express"],
         rows: [

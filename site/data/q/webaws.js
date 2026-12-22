@@ -1459,7 +1459,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    2
   ],
-  "e": "A new limit often has to be switched on. Here it's the topic's `MaximumMessageSize`. So ask what the customer has set, not only what the service allows.",
+  "e": "A new limit often has to be switched on. Here it's the topic's `MaximumMessageSize`. It can't go up while the topic has subscribers by email, SMS, push or web address. So ask what the customer has set, not only what the service allows.",
   "w": [
    "That was true until September 2026. Now a topic can go up to 1 MiB.",
    "AWS says that it's available in every Region where SNS is.",

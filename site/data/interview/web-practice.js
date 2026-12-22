@@ -88,7 +88,7 @@
     { level: "medium", imp: "less", q: "Standard or Express workflow: how do you choose?",
       a: "Standard for long work that must not run twice, such as payments, for up to a year. Express for very many short runs of up to five minutes, when a step may safely run again. [[sfn_types]]" },
     { level: "medium", imp: "less", q: "An EventBridge rule never fires. How do you test it without touching the live system?",
-      a: "Take a real event and try the rule's pattern on it in the EventBridge Sandbox. If it doesn't match, compare field names, capital letters and lists. If it does, look at the rule's metrics. Failed invocations point to the target's permission. If the rule never matched, it's switched off, or it sits on another event bus. [[eb_sandbox eb_trouble]]" },
+      a: "Take a real event and try the rule's pattern on it in the EventBridge Sandbox. If it doesn't match, compare field names, capital letters and lists. If it does, look at the rule's metrics. Failed invocations point to the target's permission. If the rule never matched, it's switched off, it sits on another event bus or in another Region, or the event isn't sent there at all. S3, for example, sends nothing until you turn EventBridge on for the bucket. [[eb_sandbox eb_trouble s_ebon]]" },
     { level: "medium", imp: "more", q: "A SOAP service answers 500. Is the server down?",
       a: "Not always. SOAP sends its own errors, called faults, with a 500 too. Read the XML in the reply. It says if your message was wrong or if their side failed. In the newer version 1.2, a wrong message gets a 400. [[w3_soap]]" },
     { level: "medium", imp: "more", q: "The page freezes for two seconds, and no request is running. Why?",

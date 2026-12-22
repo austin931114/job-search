@@ -155,6 +155,12 @@ mark.blank { background: var(--warn-soft); color: inherit; border-radius: 4px; p
   #quick .symptoms td:nth-child(1) { width: 36%; }
   #quick .symptoms td:nth-child(2) { width: 31%; }
   #quick .symptoms td:nth-child(3) { width: 33%; }
+  /* A long table goes without its commands, or the review needs a second sheet. */
+  #quick .symptoms:has(tbody tr:nth-child(18)) :is(td, th):nth-child(3) { display: none; }
+  #quick .symptoms:has(tbody tr:nth-child(18)) .tier-more { display: none; }
+  #quick .symptoms:has(tbody tr:nth-child(18)) td:nth-child(1) { width: 27%; }
+  #quick .symptoms:has(tbody tr:nth-child(18)) td:nth-child(2) { width: 73%; }
+  #quick .symptoms:has(tbody tr:nth-child(18)) td { line-height: 1.16; }
   #quick .ideas { columns: 2; column-gap: 1.2rem; margin: 0; }
   #quick .ideas li { margin: 0 0 0.2rem; }
   #quick .tier { font-size: 5.4pt; padding: 0.08rem 0.25rem; margin: 0; }

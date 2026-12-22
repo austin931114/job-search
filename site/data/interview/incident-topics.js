@@ -186,10 +186,10 @@
         { q: "The customer keeps coming back to one old mistake. How do you move on?",
           a: "Say it once, clearly: \"You're right, we lost two hours yesterday.\" Then ask for the next step: \"Here's what we do now.\"" }
       ] },
-    { id: "adv-write", group: "people", imp: "more", title: "A written reply that needs no second one",
+    { id: "adv-write", group: "people", imp: "less", title: "A written reply that needs no second one",
       what: "A written reply is often the only part of your work that a customer sees, and they may read it at night and forward it to their boss. So the answer comes first, then the evidence, then the exact steps and a way to test them. The facts in it: a browser's check call never carries a sign-in, and a changed method works only after a new deployment. [[w_cors a_deploy]]",
       ex: { label: "The same case, answered twice",
-        code: "WEAK\nHi, thanks for contacting us. This looks like a CORS issue. Please check\nyour CORS configuration and let us know if the problem persists.\n\nBETTER\nYour page and your function are fine. API Gateway refuses the browser's\ncheck call, so the real call is never sent.\n\nWe saw:  OPTIONS /orders got a 403 at 10:42 UTC (request ID 8c1f2e90).\nWhy:     this method asks for a sign-in. Browsers never send one with it.\nTo do:   set the authorization of OPTIONS /orders to NONE, then deploy.\nTest:    curl -i -X OPTIONS https://api.example.com/orders should say 200.\n\nIf it still fails, send us the new request ID and the time." },
+        code: "WEAK\nHi, thanks for contacting us. This looks like a CORS issue. Please check\nyour CORS configuration and let us know if the problem persists.\n\nBETTER\nYour page is fine. API Gateway refuses the browser's check call, so your\nfunction is never called.\n\nWe saw:  OPTIONS /orders got a 401 at 10:42 UTC (request ID 8c1f2e90).\nWhy:     this method asks for a sign-in. Browsers never send one with it.\nTo do:   set the authorization of OPTIONS /orders to NONE, then deploy.\nTest:    curl -i -X OPTIONS https://api.example.com/orders\n         should say 200 and show access-control-allow-origin.\n\nIf it still fails, send us the new request ID and the time." },
       breaks: [
         "\"Please check your configuration.\" Which one? Name the setting, its place and its value.",
         "The answer comes last, after a greeting, a summary and six links.",
@@ -450,7 +450,7 @@
         { q: "The test went wrong and users noticed. What now?",
           a: "Stop it, treat it as a real incident, and be glad it happened at ten in the morning with everybody ready." }
       ] },
-    { id: "pre-launch", group: "ready", imp: "more", title: "Ready for launch day",
+    { id: "pre-launch", group: "ready", imp: "less", title: "Ready for launch day",
       what: "Before a launch, check that the system can take the traffic, and that people know what to do if it can't. AWS calls this an operational readiness review, and its checklist is built from best practices and past incidents. [[wa_orr]]",
       table: { head: ["Question", "How you know"],
         rows: [

@@ -82,14 +82,14 @@
       says: "Our payment partner can't reach us any more, and orders stay unpaid.",
       first: "What does the partner's list of failed tries say? A partner sends a webhook, a call to your API each time something happens, and usually shows which status it got back.",
       steps: [
-        "Is the try in your access log? If not, it never arrived: a wrong address, or something in front of the API blocked it. A 401 or 403 there means that the API asks for a sign-in that the partner can't do. [[a_restvars]]",
+        "Is the try in your access log? If not, it never arrived: a wrong address, a bad certificate, a redirect, or something in front of the API blocked it. A 401 there means that the API asks for a sign-in that the partner can't do. A 403 can also be a block by AWS WAF, or on a REST API a path or method that doesn't exist. [[a_restvars a_gwtypes st_hook]]",
         "A 400 from your own code: the signature check fails. The signature is made from the exact text of the body, so any change breaks it. Code that reads the JSON and writes it again is enough. [[st_hook]]",
         "Is it the right secret? With Stripe, each address has its own, and so do test and live. [[st_hook]]",
-        "A 502 or a 504: the code does all the work before it answers. The partner gives up and tries again later. [[st_hook]]",
+        "A 504, or \"timed out\" in the partner's list: the code does all the work before it answers. A 502: the code crashed, ran out of its own time, or its reply has the wrong shape. The partner tries again later. [[st_hook l_apigw]]",
         "The same event twice is normal. Does the code keep the IDs that it has already handled? [[st_hook]]"
       ],
-      fix: "Check the signature on the raw body, before any other code reads it. Then put the event in a queue, answer 200 at once, and do the work afterwards. Skip an ID you've seen before. At the end, ask the partner to send the failed ones again. [[st_hook]]",
-      tell: "Your partner signs each message, and the check needs the text exactly as it was sent. Since your last release, your framework tidies up the text first, so the check says no. Your team has moved the check to the front, and the partner is sending the missed payments again." },
+      fix: "Check the signature on the raw body, before any other code reads it. Then put the event in a queue, answer 200 at once, and do the work afterwards. Skip an ID you've seen before. At the end, have the failed ones sent again. Stripe tries by itself for up to three days, and older ones you resend in its dashboard. [[st_hook]]",
+      tell: "Your partner signs each message, and the check needs the text exactly as it was sent. Since your last release, your framework tidies up the text first, so the check says no. Your team has moved the check to the front, and the partner is sending the missed messages again. The payments themselves went through once." },
     { id: "s-200", group: "api", imp: "more", title: "The API says 200, but orders are missing",
       says: "Your API says 200, but our orders never arrive.",
       first: "Can you give me one missing order, with its time and its ID? One real example is worth more than a hundred complaints.",
@@ -242,7 +242,7 @@
         "Compare the audience with `urn:amazon:cognito:sp:POOL_ID`, and look at the NameID and the required attributes. [[cog_saml3p cog_samlknow]]"
       ],
       fix: "A new certificate: load the company's new metadata into the identity provider settings. If Cognito reads it from a web address, it can keep the old copy for up to 6 hours. [[cog_samlknow]]",
-      tell: "Your IT team renewed the certificate that signs your logins last night. The app still trusted only the old one. It knows the new one now, and sign-in works. Next time, load the new one into the app before you switch, and nobody will notice." },
+      tell: "Your IT team renewed the certificate that signs your logins last night. The app still trusted only the old one. It knows the new one now, and sign-in works. Next time, give the app both certificates before you switch, and nobody will notice." },
     { id: "s-oac", group: "site", imp: "more", title: "AccessDenied on an S3 site", says: "Our S3 website behind CloudFront shows AccessDenied.",
       first: "Every page, or only one?",
       steps: [
@@ -600,12 +600,13 @@
       fix: "Write `await table.save(order)`. Then a failed save also shows up as an error." },
     { id: "b03", group: "bug", imp: "more", title: "It passes the test in the console", says: "Where is the bug, and what do users see?", sim: true,
       ex: { label: "Python, a Lambda function behind API Gateway, and its log",
-        code: "def handler(event, context):\n    item = event[\"body\"][\"item\"]\n    return save(item)\n\nTypeError: string indices must be integers, not 'str'" },
+        code: "def handler(event, context):\n    item = event[\"body\"][\"item\"]\n    save(item)\n    return {\"statusCode\": 200, \"body\": \"saved\"}\n\nTypeError: string indices must be integers, not 'str'" },
       steps: [
         { do: "The bug.", tells: "API Gateway hands the body over as text, and the code treats it as an object. [[a_proxyint a_payload]]" },
         { do: "What users see.",
           tells: "An error on every real call. The test in the console works, because someone typed that test event by hand, with an object in it." },
-        { do: "The rule to keep.", tells: "A test event that you typed yourself isn't the real event. Copy one from the log." }
+        { do: "The rule to keep.",
+          tells: "A test event that you typed yourself isn't the real event. Use the console's template for API Gateway and put your own body in it, as text, or print one real event to the log while you test, without personal data." }
       ],
       fix: "Read the text first, with `json.loads(event[\"body\"])[\"item\"]`." },
     { id: "b04", group: "bug", imp: "more", title: "A CORS error, but only on some calls", says: "Where is the bug, and what do users see?",
@@ -619,7 +620,7 @@
           tells: "Good orders work. An order without an email shows a CORS error in the console, and \"email is missing\" never reaches the page." },
         { do: "The rule to keep.", tells: "A CORS error on some calls only? A real error is hiding behind it." }
       ],
-      fix: "Put `headers: cors` on both replies." },
+      fix: "Put `headers: cors` on both replies. Catch a failed `save` and a body that isn't JSON too, because the 502 that API Gateway then sends has no CORS header either. [[l_apigw]]" },
     { id: "b05", group: "bug", imp: "more", title: "Big customers miss some orders", says: "Where is the bug, and what do users see?", sim: true,
       ex: { label: "Python, a query to DynamoDB",
         code: "def orders_of(customer):\n    reply = table.query(\n        KeyConditionExpression=Key(\"customer\").eq(customer)\n    )\n    return reply[\"Items\"]" },
@@ -646,7 +647,8 @@
       steps: [
         { do: "The bug.",
           tells: "`cart` is made once per copy of the function, not once per call. It lives on, and the next user gets what is already in it. [[l_env]]" },
-        { do: "What users see.", tells: "Now and then, items they never picked. On a laptop it doesn't happen, because each run starts fresh." },
+        { do: "What users see.",
+          tells: "The items of everyone who used this copy before them, and the list grows with each call. On a laptop it doesn't happen, because each run starts fresh." },
         { do: "The rule to keep.", tells: "Code outside the handler runs once per copy. Code inside runs once per call." }
       ],
       fix: "Make the list inside the handler, and keep the carts in a database. Outside the handler, put only what all users may share, such as clients and connections. [[l_best]]" },

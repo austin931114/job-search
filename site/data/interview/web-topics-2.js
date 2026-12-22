@@ -597,7 +597,11 @@
         rows: [
           ["What is your code?", "A handler that gets one event", "A web app that answers requests"],
           ["How many calls share one copy?", "One, if it runs on demand", "64 at most, or 128 if you raise it [[wf_core]]"],
-          ["How long may a call take?", "30 minutes [[l_timeout]]", "30 seconds, or 15 minutes if you raise it [[wf_core]]"],
+          [
+            "How long may a call take?",
+            "3 seconds, or 30 minutes if you raise it [[l_timeout]]",
+            "30 seconds, or 15 minutes if you raise it [[wf_core]]"
+          ],
           ["What is it for?", "Queue messages, uploads, schedules", "Web pages and APIs [[l_webfn]]"],
           ["Which languages?", "All that Lambda supports", "Node.js. Python is still a preview, so not for production [[wf_run wf_py]]"]
         ] },
@@ -609,12 +613,12 @@
         "**A CORS error.** Lambda adds no CORS headers here. The app has to send them. [[wf_net]]"
       ],
       checks: [
-        "`curl -i https://ADDRESS/path`, then read the header `lambda-web-error-type`. `Platform.` points to Lambda and its limits, `Runtime.` and `Application.` to the app. [[wf_trouble]]",
+        "`curl -i https://ADDRESS/path`, then read the header `lambda-web-error-type`. `Platform.` points to Lambda and its limits, `Runtime.` and `Application.` to the app. A 403 without that header means that the address wants a signed request. [[wf_trouble]]",
         "The header `lambda-web-logstream` names the log to open. [[wf_trouble]]",
-        "A 429 has several causes: the rate, the number of copies, or the account. The same header tells you which one. [[wf_trouble]]"
+        "A 429 has several causes: the rate, the number of copies, or the account. The header `lambda-web-error-type` tells you which one. [[wf_trouble]]"
       ],
       q: "A customer runs a FastAPI app in a container, and it's idle at night. Could it run on Lambda?",
-      a: "Yes, and there are two ways. The new one is a Lambda Web Function. It runs a normal web app and goes down to zero when nobody uses it. FastAPI works there, but in December 2026 Python is still a preview, and AWS says that a preview isn't for production. For a Node.js app I'd suggest it today. So for this customer I'd take the older way: the same container on an ordinary function, with a small adapter from AWS in front of the app. Before any move I'd ask three things. Does the app keep something in memory between requests? Copies come and go, so that has to move to a database. Does any request run for many minutes? And can the database handle many copies that all open connections? If you haven't used Web Functions or the adapter, say so, and offer the next step: a small test that measures the first call after a quiet hour.",
+      a: "Yes, and there are two ways. The new one is a Lambda Web Function. It runs a normal web app and goes down to zero when nobody uses it. FastAPI works there, but the code goes up as a .zip file, not as a container. And in December 2026 Python is still a preview, which AWS says isn't for production. For a Node.js app I'd suggest it today. So for this customer I'd take the older way: the same container on an ordinary function, with a small adapter from AWS in front of the app. Before any move I'd ask three things. Does the app keep something in memory between requests? Copies come and go, so that has to move to a database. Does any request run for many minutes? And can the database handle many copies that all open connections? If you haven't used Web Functions or the adapter, say so, and offer the next step: a small test that measures the first call after a quiet hour.",
       basis: "know",
       next: [
         { q: "How is this different from a function URL?",
@@ -730,7 +734,7 @@
       q: "Nobody can sign in since this morning. How do you start?",
       a: "Nobody at all means something shared broke, so I'd ask what changed this morning. A release, a new web address, a certificate, a setting in Cognito? Then I'd try to sign in myself, with the Network panel open and Preserve log ticked, and find the step that fails. If the login page shows `redirect_mismatch`, the app's address changed and isn't on the allowed list. If the password is accepted and then it fails, I'd look at any Lambda trigger, because Cognito gives it only 5 seconds. If a change caused it, I'd undo that first. People need to get back in before I write up the reason. While I work, I'd tell the customer what I know, what I'm checking and when they'll hear from me next. One question sorts these fast: is it one person, one group or everyone?",
       basis: "know" },
-    { id: "sso", group: "signin", imp: "more", title: "Single sign-on with SAML",
+    { id: "sso", group: "signin", imp: "less", title: "Single sign-on with SAML",
       what: "With SAML, a company's own sign-in system checks its staff and then sends your app a signed note that says who they are. In Cognito, your user pool is the app side, called the service provider, and the company's system is the identity provider. [[cog_saml cog_samlinit]]",
       table: { head: ["Name", "What it's for", "What it passes"],
         rows: [

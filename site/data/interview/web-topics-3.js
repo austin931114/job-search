@@ -547,21 +547,21 @@
       q: "All your server graphs are green and customers still complain. What are you missing?",
       a: "I'm missing the part between the server and the user. My graphs start when a request arrives. They don't show a slow phone, a script that crashes in one browser, or a request that never got to us. So first I'd believe the customer, and get one real example: address, time, browser, network. Then I'd check whether that request is in our logs at all. If it isn't, the problem is before us, like DNS, a firewall or the browser. For the long run, I'd add real user monitoring, which reports load times and errors from people's browsers. And I'd add a canary, a script that signs in every few minutes like a user would. Setup, sign-in and VPN problems are exactly the kind that a server graph can miss, because the user never gets that far.",
       basis: "know" },
-    { id: "news", group: "watch", imp: "more", title: "What changed lately, and what older material still says",
+    { id: "news", group: "watch", imp: "less", title: "What changed lately, and what older material still says",
       what: "Most prep material on the web is older than a year, and some of its limits are wrong now. An interviewer may still have the old number in mind, so name both, and the month in which it changed. Learn the first six rows and skim the rest. A month without a year means 2026.",
       table: { head: ["Older material says", "In December 2026", "Changed in"],
         rows: [
-          ["A Lambda function runs for 15 minutes at most", "30 minutes [[l_30 l_timeout]]", "November"],
+          ["A Lambda function runs for 15 minutes at most", "30 minutes on demand, if you set it that high [[l_30 l_timeout]]", "November"],
           ["Lambda runs a handler, not a web server", "It can run a whole web app too, as a Web Function [[l_rel]]", "October"],
           ["A REST API needs Cognito or your own code to check a token", "It has a JWT authorizer too [[a_restjwt]]", "November"],
           [
             "A message in SQS or SNS holds 256 KB at most",
-            "SQS takes 1 MiB. SNS does too, once you raise the topic's own limit [[nw_sqs nw_sns]]",
+            "SQS takes 1 MiB. SNS does too, once you raise the topic's own limit. Such a topic sends only to SQS, Lambda and Firehose [[nw_sqs nw_sns sns_large]]",
             "SQS: August 2025. SNS: September"
           ],
           [
             "\"Access Denied\" from S3 doesn't say which policy did it",
-            "For an explicit deny inside your account or organization, it names the policy [[nw_s3err]]",
+            "For an explicit deny inside your account or organization, it names the policy. For a bucket policy, it names only the type [[nw_s3err]]",
             "August"
           ],
           [
@@ -600,7 +600,7 @@
         "Changes to networks, such as load balancers and private endpoints, are in the networking guide, in its topic \"Older notes that are out of date\"."
       ],
       q: "How do you keep up with changes in AWS?",
-      a: "I don't try to remember every change. I do two things. I look at AWS's list of new features, and I read only the lines about the services I work with. [Open the list once before the interview, so that this is true.] And before I give someone a limit, I open the documentation. That habit matters, because the numbers move. Most material still says that a Lambda function can run for 15 minutes. Since November it's 30. When something new looks useful, I'd test it before I trust it: one small test, on a real case, and then a recommendation. I'd do the same with a new AWS feature: one small test, on a real case, and then a recommendation.",
+      a: "I don't try to remember every change. I do two things. I look at AWS's list of new features, and I read only the lines about the services I work with. [Open the list once before the interview, so that this is true.] And before I give someone a limit, I open the documentation. That habit matters, because the numbers move. Most material still says that a Lambda function can run for 15 minutes. Since November it's 30. When something new looks useful, I test it before I trust it. I run it next to the old way on the same cases, and compare speed, cost and answers. I'd do the same with a new AWS feature: one small test, on a real case, and then a recommendation.",
       basis: "know",
       next: [
         { q: "What was announced lately that matters for web apps?",
@@ -608,7 +608,7 @@
         { q: "A customer still validates certificates by email. What do you tell them?",
           a: "Switch to DNS soon. ACM stops issuing certificates that way on March 31, 2027, and stops renewing them on September 30, 2027. [[nw_acm]]" },
         { q: "The interviewer says 15 minutes, and you know it's 30. What do you do?",
-          a: "I'd stay friendly and give the date: \"It was 15 until last month. The documentation says 30 now.\" Then I'd go on with the question." }
+          a: "I'd stay friendly and give the date: \"It was 15 until November 2026. The documentation says 30 now.\" Then I'd go on with the question." }
       ] },
     { id: "trail", group: "watch", imp: "less", title: "What changed? CloudTrail, AWS Health and quotas",
       what: "CloudTrail lists who changed what in the account, and AWS Health tells you if AWS itself has a problem that affects you. Service Quotas shows the limits on your account. [[o_trail o_health o_quotas]]",

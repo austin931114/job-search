@@ -260,7 +260,7 @@
         { q: "What would you cache for a year, and what never?",
           a: "Files with a hash in their name can stay for a year. The HTML that names them must be checked each time. [[w_cache]]" },
         { q: "A page with private data got cached in the CDN. What now?",
-          a: "Clear it at once, then send `Cache-Control: private, no-store` on such pages, and find out who saw it. In CloudFront, the minimum TTL must be 0 too, or it keeps them anyway. [[f_behavior]]" }
+          a: "Clear it at once, send `Cache-Control: private, no-store` on such pages, and clear it once more. Then find out who saw it. In CloudFront, the minimum TTL must be 0 too, or it keeps them anyway. [[f_behavior]]" }
       ] },
     { id: "web-rest", group: "web", imp: "more", title: "REST, and how SOAP differs",
       what: "REST is a style: each thing has its own address, such as `/orders/42`, and you use HTTP methods such as GET and POST on it. SOAP is a strict protocol: every call is an XML message in an envelope, and a contract file, called a WSDL, lists what you may send. [[cmp_soap w_rest]] Sources for the table: [[cmp_soap]]",
@@ -369,8 +369,8 @@
           ],
           [
             "You may not open the logs",
-            "A test call with `aws lambda invoke --log-type Tail`, which sends the log back with the answer [[l_logs]]",
-            "The first error"
+            "A test call with `aws lambda invoke --log-type Tail`, which sends up to 4 KB of its log back, in base64 [[l_logs]]",
+            "The error of this one test call"
           ],
           [
             "Nobody can make it happen again",
@@ -384,10 +384,14 @@
           ],
           [
             "There's no curl on that machine",
-            "`python3 -c \"import urllib.request as u; print(u.urlopen('https://HOST/').status)\"`, or a CloudShell in the same subnet [[py_urllib cs_vpc]]",
+            "`python3 -c \"import urllib.request as u; print(u.urlopen('https://HOST/', timeout=5).status)\"`, or a CloudShell in the same private subnet, with the same security group [[py_urllib cs_vpc cs_vpcuse]]",
             "If that place can reach the service"
           ],
-          ["You can't roll back", "Switch off the new part, or send the traffic to the old version [[l_alias]]", "If the release is the cause"],
+          [
+            "You can't roll back",
+            "Switch off only the new part, or send one test call to the old version [[l_alias]]",
+            "If the release is the cause"
+          ],
           [
             "You can't touch production",
             "The same request against a test copy, then a comparison of the settings",
@@ -397,7 +401,7 @@
       breaks: [
         "**You insist.** \"But there must be logs.\" The case stops there.",
         "**You guess,** because the proof is gone.",
-        "**You miss the clue.** A missing log means something by itself: the function never ran, its role can't write logs, or you're looking in the wrong Region. [[l_exec]]",
+        "**You miss the clue.** A missing log means something by itself: the function never ran, its role can't write logs, or you're looking in the wrong Region or log group. [[l_exec]]",
         "**You don't say what you lose.** A metric shows that something failed, but not why."
       ],
       checks: [
@@ -406,7 +410,7 @@
         "Know one way in for each layer: browser, network, API, function and database."
       ],
       q: "One of our functions fails, and it leaves no logs at all. What now?",
-      a: "I'd start with the missing logs, because they're a clue. Either the function never ran, or its role may not write logs, or I'm looking in the wrong Region. The metrics work without logs. So I'd look at invocations, errors, throttles and duration for that minute. No invocations means that the problem sits in front of the function, for example a missing permission. Throttles mean that there was no free capacity. A duration that ends exactly at the time limit means that it waited for something. Then I'd ask their team to send one test event, and I'd compare it with a call that works. I'd get the logging fixed on the way, so that the next failure isn't silent. In a support case you often can't see the customer's screen at all. So I'd ask for one small test at a time, and compare the answers.",
+      a: "I'd start with the missing logs, because they're a clue. Either the function never ran, or its role may not write logs, or I'm looking in the wrong place: another Region, another log group, or a few minutes too early. The metrics work without logs. So I'd look at invocations, errors, throttles and duration for that minute. No invocations and no throttles means that the problem sits in front of the function, for example a missing permission. Throttles mean that there was no free capacity. A duration that ends exactly at the time limit usually means that it waited for something, or had too much to do. Then I'd ask their team to send one test event, and I'd compare it with a call that works. I'd get the logging fixed on the way, so that the next failure isn't silent. In a support case you often can't see the customer's screen at all. So I'd ask for one small test at a time, and compare the answers.",
       basis: "know",
       next: [
         { q: "And if the metrics are gone too?",
@@ -621,7 +625,7 @@
         { q: "When do you pick a network load balancer?",
           a: "For traffic that isn't HTTP, for a fixed address, or for very high speed. It passes connections along and doesn't read the request. [[elb_types]]" }
       ] },
-    { id: "crypto", group: "web", imp: "more", title: "Encryption, hashing and signing",
+    { id: "crypto", group: "web", imp: "less", title: "Encryption, hashing and signing",
       what: "Encryption hides data so that only someone with the key can read it. Hashing makes a fixed-length fingerprint that you can't turn back, and a signature proves who sent something and that nobody changed it. [[mdn_hash mdn_sym mdn_sig]]",
       table: { head: ["Job", "Tool", "Where you meet it"],
         rows: [
