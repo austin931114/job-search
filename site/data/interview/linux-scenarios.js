@@ -85,7 +85,7 @@
     { id: "sc-restarted", group: "boot", imp: "more", title: "The server restarted at night, and nobody did it",
       says: "Our server restarted at 3:12 last night. Nobody touched it. We need the reason.",
       first: "Is it still the same instance ID? In an Auto Scaling group it may be a new server. Did you plan updates or a backup for this time?",
-      ex: { label: "What `last -x reboot shutdown` showed on a practice server. The newest line is at the top.", code: "after a clean stop            after a hard stop\nreboot    system boot         reboot    system boot\nshutdown  system down         reboot    system boot\nreboot    system boot         (no shutdown between them)" },
+      ex: { label: "What `last -x reboot shutdown` showed on a practice server. The newest line is at the top.", code: "after a clean stop:\nreboot    system boot\nshutdown  system down\nreboot    system boot\n\nafter a hard stop (no shutdown line):\nreboot    system boot\nreboot    system boot" },
       steps: [
         { do: "When exactly did it restart?", cmd: "journalctl --list-boots", tells: "One line for each boot, with the time of its first and last message. Only one boot? Then this is a new server, or the old journal is gone. [[m-journalctl m-journaldconf]]" },
         { do: "Clean stop or not? Read the last lines before the restart.", cmd: "journalctl -b -1 -n 50", tells: "Clean stop: you see how the services are stopped, one after another. Not clean: the log just ends in the middle of normal work. It can be a crash, a broken host, or a forced stop. The last 5 minutes can be missing. [[m-journalctl m-journaldconf]]" },
