@@ -26,6 +26,8 @@ All scores use the quick triage in `career-data/modes/_brief.md`, from reading e
 - Oddball Integration Engineer (4.0): the work is for a federal health agency (CMS). Confirm it does not ask for citizenship or public trust.
 - SOSi Data Analyst (3.6): it says "Clearance Requirement: None" but asks for "ability to obtain a federal background investigation". Ask whether that is a public trust check.
 - Xentity Junior Business Analyst (3.8): a Department of Transportation contract. Check for background-check wording.
+- Northramp Data Engineer, BigQuery (3.5): remote work for a federal civilian agency. It asks for the "ability to meet federal security, suitability and information protection requirements". Ask whether that means public trust.
+- Evolv Customer Success Manager (3.7) and CX Deployment Specialist (3.2): both say 25 to 30% travel, right at your limit.
 - TEKsystems Network Deployment Planner (3.5) and Planner II (3.3): the client is not named and may be AWS. Ask the recruiter before applying, because of the Amazon rule.
 - Agilent Project Coordinator (4.2): the location reads "US-CA-Remote". Confirm Virginia is allowed.
 - Machinify (4.2), Tillster (3.4) and Rain (3.3): it is unclear whether they are fully remote.
@@ -48,13 +50,13 @@ All scores use the quick triage in `career-data/modes/_brief.md`, from reading e
 | Built In search (remote US and DC area, last few days) | 1,455 listings (673 DC area, 782 remote US), screened by title, level and place | 28 confirmed on the employer's own page: 21 Apply, 7 Consider |
 | Wellfound | 830 listings | Nothing that fits |
 | LinkedIn, Dice, Indeed | Not read | LinkedIn and Dice forbid automated reading; Indeed returns HTTP 403 |
-| Sweep of career-ops' directory of public job boards (`scan-ats-full.mjs`, posted in the last 4 days, Workday left out) | Greenhouse 8,333 boards, Lever 4,368, Ashby 3,161, iCIMS 10,108 and BambooHR 11,316 done. Paylocity (10,252), JOIN and Workable still running | 73 matches: 4 already known, 15 dropped on the title, 54 read: 8 Apply, 5 Consider, 15 Skip, 26 unusable (24 Jobgether listings that hide the employer, 2 agency listings with an unnamed client). The rest will be added when the sweep ends |
+| Sweep of career-ops' directory of public job boards (`scan-ats-full.mjs`, posted in the last 4 days, Workday left out) | 58,408 boards listed on Greenhouse, Lever, Ashby, iCIMS, BambooHR, Paylocity, JOIN and Workable; 30,101 could not be read, mostly because Greenhouse throttled the sweep and iCIMS was unreachable (section 6) | 101 matches: 4 already known, 21 dropped on the title, 76 read: 11 Apply, 9 Consider, 26 failed triage, 30 unusable (24 Jobgether and 3 Weekday AI listings that hide the employer, 2 agency listings with an unnamed client, 1 duplicate) |
 
 ## 3. The list
 
 Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), Built In (search, then confirmed on the employer's page), M.C. Dean site, Hand check (NOVA and NOVEC), Title review (jobs the scanner's title filter had dropped; see section 5), Sweep (career-ops' directory of public job boards).
 
-### Apply (3.5 and up): 76
+### Apply (3.5 and up): 79
 
 | Score | Company | Role | Where | Pay posted | Note | Found by |
 |---|---|---|---|---|---|---|
@@ -113,6 +115,7 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 3.8 | Xentity | [Junior Business Analyst - Aviation Data and Reporting](https://xentity.bamboohr.com/careers/85) | Remote | $75K-$85K | USDOT contract, check for background-check wording before applying | Built In |
 | 3.7 | ArmorCode | [Forward Deployed Engineer (US)](https://job-boards.greenhouse.io/armorcode/jobs/5312352007) | Remote US, travel up to 25% | not posted | FDE direct hit (Python, APIs, LLM agents); 7+ years and AppSec domain are stretches | Scanner |
 | 3.7 | Coinbase | [Specialist, Custody Product Operations](https://www.coinbase.com/careers/positions/8477722?gh_jid=8477722) | Remote US (quarterly in-person sessions) | $95,030-$111,800 | Remote launch-readiness ops; pay on target; lacks crypto custody knowledge; uses one of Coinbase's 3 applications per 6 months | Title review |
+| 3.7 | Evolv Technology | [Customer Success Manager, Sports & Entertainment](https://apply.workable.com/j/761ECA3985) | Remote, Central or Eastern US (ideally Chica… | $79,000-$129,000 base + bonus, equity | Adjacent non-technical CSM role. Eastern US remote accepted, pay fits; 25-30% travel flagged | Sweep |
 | 3.7 | Lendistry | [AI Agentic Engineer (JR100208)](https://lendistry.wd108.myworkdayjobs.com/en-US/Careers_Join_Us/job/Hybrid---Dallas-TX/AI-Agentic-Engineer_JR100208-1) | Hybrid Dallas, TX or Remote | $126,300-$144,100 | likely coding test; apply as remote | Built In |
 | 3.7 | SentiLink | [Fraud Intelligence Analyst, Insurance](https://jobs.ashbyhq.com/sentilink/8e9e2ec4-419f-4519-8b6d-314c825d3cb0) | Remote US | $110,000-$120,000 + equity | Remote analytics; SQL/Python preferred; no fraud domain experience | Title review |
 | 3.7 | Solen Software Group (Trackit) | [Customer Success Representative](https://solen-software-group.breezy.hr/p/3e0823d67f0b) | Remote US/Canada | not posted | Support, implementation, training; pay may be under $80K | Scanner |
@@ -121,6 +124,7 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 3.6 | Affirm | [Client Success Support Specialist II](https://job-boards.greenhouse.io/affirm/jobs/8219403003) | Remote US | $89,000-$109,000 (VA) | Non-technical client success (adjacent); remote, pay in band; account-management gap | Title review |
 | 3.6 | Alarm.com | [Quality Engineer I](https://job-boards.greenhouse.io/alarmcom/jobs/8973390002) | Tysons VA, on-site 4 days/week | $85,000 | Early-career systems QA: log analysis, troubleshooting, scripting, AI tools; QA is adjacent | Title review |
 | 3.6 | Appian | [Solution Engineering Analyst (Dec 2026 Grads)](https://job-boards.greenhouse.io/appian/jobs/8458492) | McLean, VA (work model not stated) | $50,000-$125,000 | New-grad program; customer onboarding, cloud site configuration and automation; quarter-end late shift | Title review |
+| 3.6 | Chooch | [Forward Deployed Engineer - Inventory Control Tower](https://apply.workable.com/j/9EB8AE3D06) | Remote, United States; travel to hospital cu… | $120,000 to $150,000 base | FDE direct hit, remote; gap 4+ yrs Django and React web apps; site travel frequency unstated | Sweep |
 | 3.6 | GE HealthCare | [Machine Learning Engineer (R4050887)](https://gehc.wd5.myworkdayjobs.com/en-US/GEHC_ExternalSite/job/Remote/Machine-Learning-Engineer_R4050887-1) | Remote | pay not posted | likely coding round | Built In |
 | 3.6 | M.C. Dean | [Early Planning Engineer (31584)](https://mcdean.dejobs.org/tysons-va/early-planning-engineer/4F31F895799246A7B57B37D1642B2926/job/) | Tysons, VA | pay posted oddly as $104,240 to $94,400 | accepts a data analytics degree; Power BI, cost and risk modeling; 5+ years flag | M.C. Dean site |
 | 3.6 | M.C. Dean | [Subcontracts Administrator 2 (30595)](https://mcdean.dejobs.org/tysons-va/subcontracts-administrator-2-tysons-va/7BDFF46D572147B282449C22EB7F9C77/job/) | Tysons, VA | pay not posted | procurement match, no procurement history | M.C. Dean site |
@@ -130,12 +134,13 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 3.6 | UserGems | [Customer Success Manager](https://job-boards.greenhouse.io/usergems/jobs/5353624004) | Remote (Americas) | $100,000-$125,000 | Adjacent CSM, pay on target | Scanner |
 | 3.5 | Appian | [Software Engineer II - Customer Networking](https://job-boards.greenhouse.io/appian/jobs/8473884) | McLean, office | $100,000-$200,000 | Infra SWE on Kubernetes/Terraform VPN platform; likely coding interview; midpoint $150K | Scanner |
 | 3.5 | Expensify | [Customer Success Manager](https://jobs.ashbyhq.com/expensify/924c1b98-5f5f-4035-ba60-175e1ffbb097) | Remote US | $90K-$150K | Technical CSM (APIs, SSO, integrations); lacks renewals experience | Scanner |
+| 3.5 | Northramp LLC | [Data Engineer (Google BigQuery)](https://apply.workable.com/j/5BF843A625) | Remote (Washington DC tag), federal civilian… | not posted | Direct data engineer hit. Flags: 5+ yrs, 2 yrs BigQuery production, federal suitability may mean public trust | Sweep |
 | 3.5 | Ping Identity | [Customer Success Manager](https://job-boards.greenhouse.io/pingidentity/jobs/8912619002) | Remote US | $76,000-$95,000 + variable | Technical CSM (incidents, support data, cloud identity); 4-yr CS gap | Scanner |
 | 3.5 | PostHog | [Data Scientist (Sales)](https://jobs.ashbyhq.com/PostHog/f154781c-0777-4374-8108-5140de5f3871) | Remote US or EU | not posted | Data science fit; forecasting gap; PostHog's public pay method may put base above $150K, check | Sweep |
 | 3.5 | RFA | [Automation Engineer](https://jobs.lever.co/rfa-2/865ae573-f2bb-457f-be9c-d2a62effd498) | Remote US; some client meetings | not posted | IT automation with AI agents; MSP/RMM/PowerShell gaps | Scanner |
 | 3.5 | TEKsystems (client unnamed) | [Network Deployment Planner Project](https://careers.teksystems.com/us/en/job/JP-006466278/Network-Deployment-Planner-Project) | Herndon, on-site; travel to Sterling, Manass… | $36-$50/hr contract | Data center deployment planning; networking gap; client may be AWS (check before applying) | Scanner |
 
-### Consider (3.0 to 3.4): 53
+### Consider (3.0 to 3.4): 57
 
 | Score | Company | Role | Where | Pay posted | Note | Found by |
 |---|---|---|---|---|---|---|
@@ -149,6 +154,7 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 3.4 | M.C. Dean | [Project Engineer, Associate (35562)](https://mcdean.dejobs.org/manassas-va/project-engineer-associate/869D79810B4B43D8B9A89E21B0B4708D/job/) | Manassas, VA | $75,520-$94,400 | construction project admin (submittals, RFIs, change orders); also posted in Aldie (31679) and Ashburn (30232) | M.C. Dean site |
 | 3.4 | M.C. Dean | [Quality Engineer Associate (33416)](https://mcdean.dejobs.org/sterling-va/quality-engineer-associate/6856D7DD94C24A469FA3588952F0D15F/job/) | Sterling, VA | $75,520-$94,400 | quality data, root cause, Lean Six Sigma | M.C. Dean site |
 | 3.4 | Microsoft | [Customer Success Account Manager](https://apply.careers.microsoft.com/careers/job/1970393557004791) | US multiple locations, hybrid | IC3 $86,100-$169,800 | Hybrid at unnamed office (confirm Reston); job 200057317 | Scanner |
+| 3.4 | New Flyer | [Supply Chain Business Analyst](https://apply.workable.com/j/E3D7A72E65) | Remote, tagged Crookston, MN; restriction no… | $83,000 | Supply chain Power BI analyst fits archetype 3; asks 5+ yrs analyst and manufacturing; remote status unclear (Crookston MN) | Sweep |
 | 3.4 | NielsenIQ | [Pre-Sales Consultant - GDSN Specialist](https://jobs.smartrecruiters.com/NielsenIQ/744000168041639-pre-sales-consultant-gdsn-specialist) | US Remote | $69,800-$90,000 | FMCG and GDSN gap | Built In |
 | 3.4 | Tillster | [Data Analyst](https://jobs.ashbyhq.com/Tillster/98d79319-e358-47e2-8a55-3ba102adbf13) | Ashby says Remote, JD says HYBRID Atlanta | EUR70K-85K as posted | Confirm remote before applying; if hybrid Atlanta it fails | Scanner |
 | 3.4 | Valdera | [Chemical Data Scientist](https://jobs.lever.co/valdera/0e194789-14c4-4352-979c-9826b846bae1) | Remote US | not posted | Pipelines and LLM extraction fit; chemistry domain and 5+ yrs | Scanner |
@@ -166,12 +172,15 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 | 3.3 | M.C. Dean | [Program Support Specialist 2 (33449)](https://mcdean.dejobs.org/tysons-va/program-support-specialist-2/C7E8CD725EF0450CB84161C2A05A77FA/job/) | Tysons, VA | $78,320-$97,900 | contract, proposal and document admin; twin posting 33450 | M.C. Dean site |
 | 3.3 | M.C. Dean | [Program Support Specialist 2 (33450)](https://mcdean.dejobs.org/tysons-va/program-support-specialist-2/738512983E0E4123AAD07BED39E3674C/job/) | Tysons, VA | $78,320-$97,900 | twin of 33449 | M.C. Dean site |
 | 3.3 | Mitratech | [Technical Customer Success Manager](https://job-boards.greenhouse.io/mitratech/jobs/8447899) | Remote, filed under UK office | not posted | Confirm it is US | Scanner |
+| 3.3 | Nixtla | [Research Scientist, Decision Science and Supply Chain Optimization](https://apply.workable.com/j/048590144F) | Remote, text says anywhere in the world (sta… | not posted | Supply chain optimization fits IEOR degree, but expects PhD or first-author papers; long shot | Sweep |
 | 3.3 | Northern Virginia Community College | [IT Technology Support Analyst (103740)](https://jobs.vccs.edu/postings/103740) | Woodbridge campus (Dumfries), VA, on-site, n… | $75,000-$85,000 | level-2 desktop support (Intune, JAMF); longer commute | Hand check |
 | 3.3 | Rain | [Program Coordinator](https://jobs.ashbyhq.com/rain/8398b8ba-9e94-4904-bf16-fb02941558a7) | DC listed; remote per Jobicy | $85,000-$120,000 | Bank-charter coordination; confirm remote (DC hybrid fails) | Scanner |
 | 3.3 | Solace | [Compliance Program Manager](https://jobs.ashbyhq.com/Solace/41194a36-542e-4b3c-9f55-1d239c0b1f08) | Remote US | $90K-$135K + equity | Program role; healthcare compliance domain gap | Scanner |
 | 3.3 | TEKsystems | [Network Deploy Planner II](https://careers.teksystems.com/us/en/job/JP-006469369/Network-Deploy-Planner-II) | Herndon, on-site contract | $36-$50/hr | Data center network capacity planner; network deployment gap; closes 2026-12-22 | Scanner |
 | 3.3 | Vetcove | [Account Manager-Customer Success](https://jobs.ashbyhq.com/Vetcove/24fed81a-5068-47fc-b448-4e366b01651d) | Remote US | $80,000-$110,000 + bonus | Non-technical account management | Scanner |
+| 3.2 | Evolv Technology | [CX Deployment Specialist](https://apply.workable.com/j/0442D316E2) | Remote US (ideally Chicago, others considere… | $79,000-$129,000 base + bonus, equity | Implementation program role, good pay; gaps: 3+ yrs program management, hospital deployment experience; 25-30% travel flagged | Sweep |
 | 3.2 | iSpeedToLead | [CSM - Agent Partners](https://jobs.ashbyhq.com/iSpeedToLead/662cdd19-68b1-49c5-b2de-f769f88dc292) | Remote global | not posted | Non-technical CSM, low pay likely | Scanner |
+| 3.2 | Legal Intake Pros | [Lead Docket Implementation Specialist](https://apply.workable.com/j/62D969DEF7) | Remote US | $65,000-$80,000 | Remote implementation role. Pay tops out at exactly the $80,000 floor. Lacks legal CRM and law firm experience | Sweep |
 | 3.2 | M.C. Dean | [Financial Analyst (CIM) (33580)](https://mcdean.dejobs.org/tysons-va/financial-analyst-cim-tysons-va/3DDE57DDAC0545C0B46F9E23CB8204AC/job/) | Tysons, VA; occasional travel | $78,320-$117,480 | project finance and forecasting; accounting gap | M.C. Dean site |
 | 3.2 | OSC Edge | [Business Analyst](https://oscglobal.bamboohr.com/careers/453) | Remote US | not posted | Federal BD analytics with Power BI; mandatory DoD contractor BD experience missing; check clearance wording | Sweep |
 | 3.2 | Vector Security | [Project Manager](https://recruiting.ultipro.com/VEC1000/JobBoard/efa47289-614a-853c-0fbf-b23f53b84946/OpportunityDetail?opportunityId=5cdec710-b034-451b-b18f-e444a93fea6a) | Remote/US | pay not posted | security installation projects | Built In |
@@ -200,6 +209,7 @@ Sorted by score. "Found by" says where it came from: Scanner (`node scan.mjs`), 
 3. **Apply bar:** keep 3.5, or count the 3.0 to 3.4 Consider jobs toward the 10 a day? (Asked on 2026-12-21, not yet answered.)
 4. **Amazon and AWS rule:** keep it now that the assessment is done?
 5. **Title filter:** add the keywords in section 5?
+6. **Greenhouse sweep:** Greenhouse refused about 7,370 boards tonight with "too many requests" (section 6). Should a slower Greenhouse-only sweep be set up? It needs a small change to career-ops and several hours of running.
 
 ## 5. Gap found: the scanner's title filter
 
@@ -240,7 +250,12 @@ Each keyword adds only a few jobs a day, so the extra triage is small. The same 
   - Indeed still returns HTTP 403.
 - **PenFed:** its application site says it is down (see section 1).
 - **18 entries in `portals.yml` have no reader:** OpenAI, LivePerson, Talkdesk, Genesys, Salesforce, Langfuse, Cognigy, Make.com, Vinted, Revolut, Bosch, Shopify, Aiven, Zendesk, MessageBird, Tiqets, Zep AI and Maxim AI. Most came with the career-ops starter list and hire in Europe. OpenAI is the only one worth a hand check.
-- **Jobgether (24 sweep matches):** Jobgether is a job aggregator whose postings usually do not name the employer. Under the aggregator rule those were skipped. One that named its employer (EverHealth) was confirmed on the employer's own site and kept.
+- **Aggregators in the sweep:** Jobgether (24 matches) and Weekday AI (4 matches) post jobs for other companies and usually do not name them. Under the aggregator rule those were skipped; one Weekday AI job failed on its title first. One Jobgether job that named its employer (EverHealth) was confirmed on the employer's own site and kept. An OpenDataJobs job named its recruiter (Peregrine Advisors) and failed because it requires citizenship.
+- **The sweep could not read 30,101 of the 58,408 boards in its directory:**
+  - **Greenhouse (7,763 of 8,333):** 393 of those boards no longer exist. Greenhouse answered almost all the rest with HTTP 429, "too many requests". A Greenhouse-only rerun at about 7:50 PM was refused the same way, so it was stopped. In a check of 20 of the missed boards, 11 were live, so perhaps 3,500 live Greenhouse boards were not read. The Greenhouse employers in `portals.yml` were not affected: the scanner read them normally this morning. Reading the rest would need a slower sweep (a change to career-ops) running for several hours.
+  - **iCIMS (all 10,108):** the address that all iCIMS job sites point to (`dist-sdl-prd.cloud.icims.tools`) had no IP address tonight, both from this computer and from a public DNS server. That looks like a problem on iCIMS's side. Try the sweep again another day.
+  - **JOIN (all 5,746):** not read. JOIN mostly lists European employers.
+  - **Lever, BambooHR, Ashby and Paylocity:** almost every board that could not be read (6,483 of 6,484) answered "not found": the employer no longer uses it. Their gaps are not a problem.
 - **One slip to note:** while looking up the Milliman job, an agent made one request to a search page that Milliman's robots.txt disallows. The job failed triage anyway.
 - **28 employers the scanner misses.** The Built In jobs in section 3 come from employers that are not in `portals.yml`, though all of their boards are readable (BambooHR, ADP, Workday, Ashby, Greenhouse, Lever, SmartRecruiters, UltiPro). They could be added.
 
@@ -257,5 +272,5 @@ Each keyword adds only a few jobs a day, so the extra triage is small. The same 
   - The rest carry a triage note.
   - For aggregator jobs, the employer's link replaced the aggregator's.
   - New Pending lines for the M.C. Dean, NOVA, NOVEC, Built In and title-review finds, the four dated leads from the 2026-12-18 sources research, and the sweep's matches (Apply and Consider as Pending, the rest as Processed skips).
-- `career-data/data/scan-history.tsv`: rows written by the scanner.
+- `career-data/data/scan-history.tsv`: rows written by the scanner, and the 101 rows the sweep wrote. `career-data/data/dead-boards.tsv` and `empty-boards.tsv` record boards the sweep found gone or empty, so later sweeps can skip them.
 - This report.
