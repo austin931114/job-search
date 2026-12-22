@@ -25,7 +25,8 @@
         "Everyone looks at the same graph, and nobody talks to the customer.",
         "Two people change two things at once, so nobody knows which one helped.",
         "The team hunts for the cause while a rollback would have ended it.",
-        "The lead starts to debug, and then nobody is leading."
+        "The lead starts to debug, and then nobody is leading.",
+        "You say \"I'll roll it back\" about the customer's system. AWS Support has no access to it. You say what to do and why, and their team does it. In a call you may see their screen, but you can't type on it. So ask for one command at a time, and for its output. [[sup_faq]]"
       ],
       checks: [
         "Is it on AWS's side? The public status page shows only public events. The customer's own AWS Health Dashboard also shows events for their account. [[health_dash]]",
@@ -47,7 +48,11 @@
       what: "Severity says how much the customer's business is hurt, not how hard the problem is. It decides how fast people respond, so get it right in the first minutes. These are times for a first answer, not for a fix. [[sup_case]]",
       table: { head: ["Severity", "What it means", "First answer within"],
         rows: [
-          ["Business-critical system down", "The business is at risk", "5 minutes on Unified Operations, 15 on Enterprise Support"],
+          [
+            "Business-critical system down",
+            "The business is at risk",
+            "5 minutes on Unified Operations, 15 on Enterprise Support, 30 on Business Support+"
+          ],
           ["Production system down", "Important functions are gone", "1 hour"],
           ["Production system impaired", "Important functions are slow or limited", "4 hours"],
           ["System impaired", "Something less important is wrong", "12 hours"],
@@ -64,12 +69,12 @@
       basis: "know",
       next: [
         { q: "The customer insists on the highest severity, and you don't agree. What do you do?",
-          a: "Ask what stops working for their users. If there's real harm, raise it. If not, explain what the level is for, and give them a firm time for the next step. Don't argue about the label while something burns." }
+          a: "On an AWS case, the customer picks the level. So ask what stops working for their users. If there's real harm, the level is right. If not, explain what it's for, and give them a firm time for the next step. Don't argue about the label while something burns. [[sup_case]]" }
       ] },
     { id: "inc-update", group: "lead", imp: "more", title: "Updates that keep people calm",
-      what: "A good update says what we know, what we're doing and when you'll hear from us again. During an incident, a short update on time is worth more than a perfect one that's late. In a big incident this is somebody's whole job. On AWS's team, an Incident Management Engineer handles the messages to everyone involved. [[uo_team]]",
+      what: "A good update says what we know, what we're doing and when you'll hear from us again. During an incident, a short update on time is worth more than a perfect one that's late. In a big incident this is somebody's whole job. In Unified Operations, an Incident Management Engineer handles the messages to everyone involved. [[uo_team]]",
       ex: { label: "An update you can copy",
-        code: "10:40  Checkout fails for about 3 in 10 customers since 10:05.\n       We rolled back the 10:00 release, and errors are going down.\n       We don't know the cause yet.\n       Next update at 11:00, or sooner if something changes." },
+        code: "10:40  Checkout fails for about 3 in 10 customers since 10:05.\n       Your team rolled back the 10:00 release, and errors are going down.\n       We don't know the cause yet.\n       Next update at 11:00, or sooner if something changes." },
       breaks: [
         "A guess is written as a fact. An hour later you have to take it back.",
         "It's full of technical words, and the reader is a business director.",
@@ -82,7 +87,7 @@
         "Is each sentence something you've seen, or something you hope?"
       ],
       q: "The customer's director asks: \"When will it be fixed?\" You don't know. What do you say?",
-      a: "I'd say that I don't know yet, and then I'd give them something they can use. For example: \"I don't have a time for the fix, and I won't guess. Here's what I know. About a third of your checkouts have failed since 10:05. We've just rolled back the last release, and we'll know in ten minutes whether that helped. I'll write to you at eleven either way.\" Directors need to make decisions. So I'd also tell them what they can do now, for example put a note on the website or turn on a phone line for orders. What I'd avoid is a friendly guess. If I say ten minutes and it takes two hours, they won't believe the next thing I say. The need is the same at any size. People want to know three things: is my data safe, when can I work again, and will it come back?",
+      a: "I'd say that I don't know yet, and then I'd give them something they can use. For example: \"I don't have a time for the fix, and I won't guess. Here's what I know. About a third of your checkouts have failed since 10:05. Your team has just rolled back the last release, and we'll know in ten minutes whether that helped. I'll write to you at eleven either way.\" Directors need to make decisions. So I'd also tell them what they can do now, for example put a note on the website or turn on a phone line for orders. What I'd avoid is a friendly guess. If I say ten minutes and it takes two hours, they won't believe the next thing I say. The need is the same at any size. People want to know three things: is my data safe, when can I work again, and will it come back?",
       basis: "know",
       next: [
         { q: "How often do you send updates?",
@@ -144,7 +149,7 @@
     { id: "adv-leaders", group: "people", imp: "more", title: "Talk to leaders about risk and cost",
       what: "Leaders decide about money, risk and time, so tell them the effect on the business first and the technology last. Give them two or three choices, and say which one you'd take. [[wa_trade]]",
       ex: { label: "A decision on half a page",
-        code: "Today:      one database in one zone. If that zone fails, orders stop.\nRisk:       maybe once in some years, for hours. About 3,000 orders per hour.\nOption A:   add a second copy in another zone. Costs more each month, 1 week of work.\nOption B:   keep it, and practice the restore. Free, but orders stop for about 2 hours.\nI'd take:   A, because two hours without orders cost more than a year of the second copy.\nI need:     a decision by Friday." },
+        code: "Today:      one database in one zone. If that zone fails, orders stop.\nRisk:       maybe once in some years, for hours. About 3,000 orders per hour.\nOption A:   add a second copy in another zone. Costs more each month, 1 week of work.\nOption B:   keep it, and practice the restore. Costs little, but orders stop\n            for about 2 hours, and the last minutes of orders are lost.\nI'd take:   A, because two hours without orders cost more than a year of the second copy.\nI need:     a decision by Friday." },
       breaks: [
         "You start with the technology. They stop listening before you reach the risk.",
         "You hide the bad news in the middle, or you make it sound smaller than it is.",
@@ -181,6 +186,33 @@
         { q: "The customer keeps coming back to one old mistake. How do you move on?",
           a: "Say it once, clearly: \"You're right, we lost two hours yesterday.\" Then ask for the next step: \"Here's what we do now.\"" }
       ] },
+    { id: "adv-write", group: "people", imp: "more", title: "A written reply that needs no second one",
+      what: "A written reply is often the only part of your work that a customer sees, and they may read it at night and forward it to their boss. So the answer comes first, then the evidence, then the exact steps and a way to test them. The facts in it: a browser's check call never carries a sign-in, and a changed method works only after a new deployment. [[w_cors a_deploy]]",
+      ex: { label: "The same case, answered twice",
+        code: "WEAK\nHi, thanks for contacting us. This looks like a CORS issue. Please check\nyour CORS configuration and let us know if the problem persists.\n\nBETTER\nYour page and your function are fine. API Gateway refuses the browser's\ncheck call, so the real call is never sent.\n\nWe saw:  OPTIONS /orders got a 403 at 10:42 UTC (request ID 8c1f2e90).\nWhy:     this method asks for a sign-in. Browsers never send one with it.\nTo do:   set the authorization of OPTIONS /orders to NONE, then deploy.\nTest:    curl -i -X OPTIONS https://api.example.com/orders should say 200.\n\nIf it still fails, send us the new request ID and the time." },
+      breaks: [
+        "\"Please check your configuration.\" Which one? Name the setting, its place and its value.",
+        "The answer comes last, after a greeting, a summary and six links.",
+        "It answers one question of three, and says nothing about the other two.",
+        "\"It should work now.\" And nobody has tested it."
+      ],
+      checks: [
+        "Read only the first two lines. Is the question answered?",
+        "Can they do it without writing back?",
+        "Is it clear what you saw, and what you only suspect?",
+        "Are there passwords, tokens or signed links in the text or the screenshot? Take them out."
+      ],
+      q: "A customer sends a long, angry message with three problems in it. How do you answer in writing?",
+      a: "I'd sort it before I write. Which of the three stops their business? That one comes first, and I'd say so: \"I'm starting with the failed payments. The other two come right after, and here's where each of them stands.\" Then each problem gets the same four parts: what I saw, why it happens, what to do, and how to test it. I'd name the exact setting and the exact value, so that they don't have to write back. If I don't know the cause yet, I'd write what I've ruled out, and when they'll hear from me again. I'd answer the anger with one honest sentence, for example: \"This cost you a whole day, and I'm sorry.\" After that, the best apology is a reply that works. Before I send it, I'd read it once as the customer. Do I know what to do now, and how I can tell that it worked?",
+      basis: "know",
+      next: [
+        { q: "You don't know the cause yet. What do you write?",
+          a: "What you checked, what you ruled out, what you'll try next, and when you'll write again. A guess is marked as a guess." },
+        { q: "The customer made the mistake. How do you say it?",
+          a: "Describe the setting, not the person: \"The policy allows only reading, so the upload is refused.\"" },
+        { q: "You review a colleague's reply. What do you look for?",
+          a: "The first two lines, then the four parts. And I'd try the steps myself before it goes out." }
+      ] },
     { id: "adv-who", group: "people", imp: "less", title: "Who does what in Unified Operations",
       what: "Unified Operations is AWS's top support plan, for customers with critical systems. A fixed team knows the customer, and specialists join when something breaks or something big is planned. [[uo_team uo_benefits]] Sources for the table: [[uo_team]]",
       table: { head: ["Role", "What they do"],
@@ -191,8 +223,8 @@
           ["Specialist Support Engineer", "Solves the technical problem, already knowing the customer's setup"]
         ] },
       breaks: [
-        "Customers hear \"5 minutes\" and think of a fix. It's the time to the first answer, for the highest severity only. [[sup_case]]",
-        "If the system's alarms aren't connected to AWS, the team starts with only what the customer tells them. [[uo_team]]"
+        "Customers hear \"5 minutes\" and think of a fix. It's the time to the first answer, for a critical case or a critical alarm that's connected to AWS. [[sup_case uo_team]]",
+        "If the system's alarms aren't connected to AWS, the team starts with only AWS's own health data and what the customer tells them. [[uo_team]]"
       ],
       checks: [
         "A critical case needs the name of the system, the affected resources, the effect on the business and, if there is one, the customer's call. [[uo_inc]]"
@@ -239,7 +271,7 @@
       what: "A trade-off means that one good thing gets better while another gets worse. No system is the fastest, the safest and the cheapest at once, so first find out which one this business needs most. [[wa_perft wa_trade]]",
       table: { head: ["Choice", "You gain", "You pay"],
         rows: [
-          ["A second zone", "You survive the loss of a data center", "More machines, and some of them sit idle [[wa_trade]]"],
+          ["A second zone", "You survive the loss of a whole zone", "More machines, and some of them sit idle [[wa_trade]]"],
           ["A copy that confirms each write", "No saved order is lost", "Every write is a little slower [[wa_trade]]"],
           ["A cache", "Fast pages, and less load on the database", "Old data now and then, and one more part [[wa_perft]]"],
           ["A firewall that reads all traffic", "An attacker can't move on so easily", "More delay, more cost, more to run [[wa_sect]]"],
@@ -263,7 +295,7 @@
         { q: "How do you say it to someone from the business?",
           a: "With their money. AWS has a good example: if an hour of sales is worth 10,000 dollars, then 1,000 dollars a month against a four-hour outage is easy to justify. [[wa_costt]]" },
         { q: "The customer wants all of it: fast, safe and cheap. What do you say?",
-          a: "\"Let's rank them.\" I ask which one they'd give up last on a bad day. The other two then follow from that." },
+          a: "\"Let's rank them.\" I ask which one they'd give up last on a bad day. Security isn't on that list, because AWS normally doesn't trade it away. There I look for the cheapest way that's still safe. [[wa_def]]" },
         { q: "Can one choice help two pillars at once?",
           a: "Yes. Turning off what nobody uses saves money and energy. Those two usually go together. [[wa_costt]]" }
       ] },
@@ -272,25 +304,25 @@
       table: { head: ["Design", "Survives", "What it costs you"],
         rows: [
           ["One zone", "A broken server, if a new one starts by itself", "The least. The zone is a single point of failure"],
-          ["Two or three zones", "The loss of a data center", "A bit more. This is the normal choice for production [[wa_multi]]"],
-          ["Two Regions", "The loss of a whole Region", "Much more money and work. Copied data runs a little behind"]
+          ["Two or three zones", "The loss of a whole zone", "A bit more. This is the normal choice for production [[wa_multi]]"],
+          ["Two Regions", "The loss of a whole Region", "Much more money and work. Copied data usually runs a little behind"]
         ] },
       breaks: [
         "\"Multi-AZ\" is ticked for the database, but all the app servers run in one zone.",
         "Each zone is 90 percent full. When one is lost, the others can't carry its traffic.",
         "The second Region depends on the first one, for sign-in or for one database. [[wa_multi]]",
-        "The standby copy of a standard Multi-AZ database can't answer reads. It only takes over. [[rds_multiaz]]"
+        "The one standby of a Multi-AZ database instance can't answer reads. It only takes over. A Multi-AZ cluster has two standbys, and they can. [[rds_multiaz]]"
       ],
       checks: [
         "Take one zone away on paper. What stops?",
         "After losing a zone, is there enough room without starting new servers? AWS calls that static stability. [[wa_static]]"
       ],
       q: "\"Should we run everything in two Regions?\" What do you tell the customer?",
-      a: "I'd ask what problem they want to solve. If they're afraid of a broken data center, several zones in one Region already cover that, and it's much simpler and cheaper. Two Regions make sense in three cases. The business can't be down even if a whole Region has a problem. A law asks for it. Or users are far away and need speed. Then I'd be honest about the price. The bill can double, but the money isn't the hardest part. The data is. Copies run a little behind, so in a switch you may lose the last seconds. If both Regions accept writes, two people can change the same record. And the switch itself has to be practiced, or it won't work on the bad day. So I'd often suggest a middle way: several zones for the daily risk, and backups copied to a second Region for the rare one. I'd choose by numbers, not by what sounds impressive: what an hour down costs, against what the second Region costs.",
+      a: "I'd ask what problem they want to solve. If they're afraid of a broken data center, several zones in one Region already cover that, and it's much simpler and cheaper. Two Regions make sense in three cases. The business can't be down even if a whole Region has a problem. A law asks for it. Or users are far away and need speed. Then I'd be honest about the price. The bill can double, but the money isn't the hardest part. The data is. Most copies run a little behind, so in a switch you may lose the last seconds. If both Regions accept writes, two people can change the same record. And the switch itself has to be practiced, or it won't work on the bad day. So I'd often suggest a middle way: several zones for the daily risk, and backups copied to a second Region for the rare one, if the law lets the data go there. I'd choose by numbers, not by what sounds impressive: what an hour down costs, against what the second Region costs.",
       basis: "know",
       next: [
         { q: "A zone fails. What do you do first?",
-          a: "Send the traffic away from it. Don't try to repair things inside it. Then watch if the other zones can carry the load." },
+          a: "Check that the other zones have room, then send the traffic away from the bad one. A load balancer can do that with a zonal shift, if somebody turned that on before. Don't try to repair things inside the zone. [[elb_zonal]]" },
         { q: "Why keep spare capacity, when you can start servers on demand?",
           a: "Because on the bad day, everyone else is starting servers too, and the part of AWS that creates things may be slow. Capacity that's already running doesn't depend on that. [[wa_static wa_data]]" }
       ] },
@@ -305,13 +337,13 @@
         ] },
       breaks: [
         "**Nobody has ever restored the backup.** Then you don't have a backup. You have a hope.",
-        "**The mistake was copied too.** A deleted table is deleted in the copy a second later. You also need backups from earlier points in time. [[wa_dr]]",
+        "**The mistake was copied too.** Rows deleted by mistake are gone in the copy a second later. You also need backups from earlier points in time. [[wa_dr]]",
         "**The limits in the second Region are too low.** The servers can't start. [[wa_quotagap]]",
         "**There's no plan for the way back.** Moving home again needs a plan too. [[wa_dr]]"
       ],
       checks: [
         "\"When did you last practice it, and how long did it take?\" Compare that with the RTO. [[wa_drtest]]",
-        "`aws dynamodb describe-continuous-backups --table-name NAME` shows whether a DynamoDB table can go back to an earlier moment.",
+        "`aws dynamodb describe-continuous-backups --table-name NAME` shows whether a DynamoDB table can go back to an earlier moment. Read `PointInTimeRecoveryStatus`. The other line, `ContinuousBackupsStatus`, always says ENABLED. [[ddb_pitr]]",
         "A restore creates a new table or a new database, so the app must be pointed to it. Include that time. [[ddb_pitr rds_pitr]]"
       ],
       q: "A customer wants no data loss and no downtime, on a small budget. What do you say?",
@@ -321,7 +353,7 @@
         { q: "Pilot light or warm standby, what's the difference?",
           a: "A pilot light can't answer users until you start its servers. A warm standby can answer at once, only with less traffic. [[wa_dr]]" },
         { q: "Someone deletes a production table by mistake. Does the second Region help?",
-          a: "No, the delete is copied. You need point-in-time recovery, which brings back a moment before the mistake, in a new table. [[ddb_pitr]]" },
+          a: "Don't count on it. Deleted rows are copied, and so is a table dropped in a relational database. Only a DynamoDB table that's deleted in one Region stays in the other. The safe way is point-in-time recovery: it brings back a moment before the mistake, in a new table or database. [[ddb_pitr ddb_gtfaq]]" },
         { q: "How do you test it without hurting users?",
           a: "Start with a restore into an empty place and check the data. Then switch over a test system. Then practice the real switch at a quiet hour." }
       ] },
@@ -352,7 +384,7 @@
         { q: "Why add a random time to a retry?",
           a: "Because otherwise all clients that failed together also come back together. Random waits spread them out. [[wa_retry]]" },
         { q: "When is a retry wrong?",
-          a: "When the error won't change, such as bad input. And when the action isn't safe to repeat, such as a payment without a unique key. [[wa_retry]]" },
+          a: "When the error won't change, such as bad input. When the service is overloaded, because each retry adds to the load. And when the action isn't safe to repeat, such as a payment without a unique key. [[wa_retry]]" },
         { q: "What's better for a full system: slow for everyone, or an error for some?",
           a: "An error for some, and fast. Then most users still get served. If everyone waits, everyone leaves and tries again, and it gets worse. [[bl_shed]]" }
       ] },
@@ -368,11 +400,11 @@
         ] },
       breaks: [
         "A service that needs two others, each at 99.99%, can't promise 99.99% itself. Multiply them: 99.98% at best, before its own failures. [[wa_avail]]",
-        "Planned maintenance isn't counted, but users notice it all the same. [[wa_avail]]"
+        "Some teams leave planned maintenance out of the number. AWS advises against that, because users notice it all the same. [[wa_avail]]"
       ],
       checks: ["Ask what the users feel: \"Which action must work?\" Measure that, not whether a server is on."],
       q: "A customer wants to promise 99.99 percent. How do you find out if they can?",
-      a: "99.99 percent means about 52 minutes down in a whole year. So my first question is: how long does it take you today to notice a problem and undo it? If one bad release takes 40 minutes to fix, one release uses up almost the whole year. Then I'd list what the system needs to work: the sign-in, the database, a payment partner. Each one that must work brings the number down, because you multiply them. If the payment partner promises 99.9, you can't promise more than that, unless you have a plan for when they're down. So the way up isn't one better server. It's fewer things that must work, faster detection and a rollback that takes two minutes. I'd do this math before a sales team writes the number into a contract.",
+      a: "99.99 percent means about 52 minutes down in a whole year. So my first question is: how long does it take you today to notice a problem and undo it? If one bad release takes 40 minutes to fix, one release uses up three quarters of the year. Then I'd list what the system needs to work: the sign-in, the database, a payment partner. Each one that must work brings the number down, because you multiply them. If the payment partner promises 99.9, you can't promise more than that, unless you have a plan for when they're down. So the way up isn't one better server. It's fewer things that must work, faster detection and a rollback that takes two minutes. I'd do this math before a sales team writes the number into a contract.",
       basis: "know",
       next: [
         { q: "Where do the minutes really go?",
@@ -381,7 +413,7 @@
     { id: "res-quota", group: "survive", imp: "less", title: "Quotas: the limit nobody looked at",
       what: "AWS sets a limit, called a quota, on how many resources you can have and how fast you can call each service. Some can be raised if you ask, others are fixed, and a request takes time. [[wa_quota]]",
       breaks: [
-        "A launch goes well until the 1,000th copy of a function. Then new calls are refused.",
+        "A launch goes well until all Lambda functions together run 1,000 copies in that Region. Then new calls are refused. [[l_conc]]",
         "One team's test uses up the limit that another team's product needs, because they share an account.",
         "In a switch to a second Region, the new servers can't start. The quota there was never raised. [[wa_quotagap]]"
       ],
@@ -419,7 +451,7 @@
           a: "Stop it, treat it as a real incident, and be glad it happened at ten in the morning with everybody ready." }
       ] },
     { id: "pre-launch", group: "ready", imp: "more", title: "Ready for launch day",
-      what: "Before a launch, check that the system can take the traffic, and that people know what to do if it can't. AWS calls this an operational readiness review, and its checklist is built from past incidents. [[wa_orr]]",
+      what: "Before a launch, check that the system can take the traffic, and that people know what to do if it can't. AWS calls this an operational readiness review, and its checklist is built from best practices and past incidents. [[wa_orr]]",
       table: { head: ["Question", "How you know"],
         rows: [
           ["Can it take the traffic?", "A load test, run until something breaks [[wa_load]]"],
@@ -436,10 +468,10 @@
       ],
       checks: [
         "Load test in steps: today's peak, the expected peak, then double. Write down what fails first, and at which number.",
-        "Do they need more capacity from AWS, a higher quota or prepared functions? Ask days before, not hours."
+        "Do they need more capacity from AWS, a higher quota or prepared functions? Ask weeks before, not days. [[countdown]]"
       ],
       q: "\"We're on TV tonight, and we expect 20 times our normal traffic. Are we ready?\" What do you ask?",
-      a: "Tonight means there's no time for a new design. So I'd ask what we can still make safe in a few hours. First, what must work? If it's the start page and the sign-up, we protect those two, and everything else may be slower. The start page goes into the CDN, so most of the visitors never reach the server. Second, which limit do we hit first? I'd follow one sign-up through the system: the API's rate limit, the function's concurrency, the database connections. The database is often the weak point, so I'd put a queue or a limit in front of it. Third, how do we stay in control? No changes after this afternoon. One call with the people who can decide. A switch to turn off the heavy parts. And a friendly \"please wait\" page, just in case. My last question for tonight would be: how do we go back, and has anybody tried it?",
+      a: "Tonight means there's no time for a new design. So I'd ask what we can still make safe in a few hours. First, what must work? If it's the start page and the sign-up, we protect those two, and everything else may be slower. The start page goes into the CDN, so most of the visitors never reach the server. Second, which limit do we hit first? I'd follow one sign-up through the system: the API's rate limit, the function's concurrency, the database connections. The database is often the weak point, so I'd put a queue or a limit in front of it. And I'd add servers before the show starts, because automatic scaling needs minutes to react. Third, how do we stay in control? No changes after this afternoon. One call with the people who can decide. A switch to turn off the heavy parts. And a friendly \"please wait\" page, just in case. My last question for tonight would be: how do we go back, and has anybody tried it?",
       basis: "know",
       next: [
         { q: "The load test looks good. What can still go wrong?",
@@ -485,7 +517,7 @@
         { q: "When may an agent act alone?",
           a: "When the step is small, can be undone and is written down, such as collecting logs. Deleting, paying and changing access need a person." },
         { q: "AWS has its own agent for operations. What does it do?",
-          a: "AWS Ops Agent, which used to be called DevOps Agent, looks into incidents by itself and suggests a cause, a fix and improvements. The customer's team still decides. [[opsagent]]" },
+          a: "AWS Ops Agent, which used to be called DevOps Agent, looks into incidents by itself and suggests a cause, a fix and improvements. It can also carry out the fix, step by step, but only after the customer's team has approved it. [[opsagent opsfaq]]" },
         { q: "How do you stop a trick text in a document from steering the agent?",
           a: "Treat everything it reads as data, not as orders. Limit what the agent can do, and let a person approve anything that matters." }
       ] }

@@ -3,7 +3,7 @@
   var G = window.INTERVIEW.incident;
   G.ideas = [
     { imp: "more", t: "Stop the harm first, find the cause second.",
-      d: "Roll back, switch over or turn off the broken part. The cause can wait an hour, and the customer's users can't. [[wa_alert]]" },
+      d: "Roll back, switch over or turn off the broken part. The cause can wait an hour, and the customer's users can't. [[coe_why]]" },
     { imp: "more", t: "One person leads.",
       d: "The lead decides, hands out tasks and keeps everyone informed. When the lead starts to debug, nobody is leading." },
     { imp: "more", t: "Severity is about the business, not about the noise.",
@@ -23,13 +23,13 @@
     { imp: "more", t: "Tell leaders the effect first, and bring choices.",
       d: "The effect on the business, two or three options with their price, and the one you'd take. The technology comes last." },
     { imp: "more", t: "Refuse the request, not the need.",
-      d: "\"I can't turn off the check, but I can open exactly this one path tonight.\" Start from what they must get done." },
+      d: "\"Let's leave the check on, and open exactly this one path tonight.\" Start from what they must get done." },
     { imp: "more", t: "To review a design, follow one request.",
       d: "Draw its path, and ask at each stop: what happens when this part dies? Then ask how a release is undone." },
     { imp: "more", t: "RTO is time, RPO is data.",
       d: "How long may you be down, and how much recent data may you lose? The two answers choose the recovery plan. [[wa_rto]]" },
     { imp: "more", t: "A copy isn't a backup.",
-      d: "A second zone or Region copies the mistake too. A deleted table comes back only from an earlier point in time. [[wa_data ddb_pitr]]" },
+      d: "A second zone or Region copies the mistake too. Deleted data comes back only from an earlier point in time. [[wa_dr ddb_pitr]]" },
     { imp: "more", t: "What you haven't practiced doesn't work yet.",
       d: "Restore a backup, switch over, go back. Do it on a quiet morning, with everybody watching. [[wa_drtest wa_game]]" }
   ];

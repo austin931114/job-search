@@ -8,12 +8,12 @@
       steps: [
         "Say who leads, and ask for one contact on their side who can decide.",
         "Check how big it is: all checkouts or some? One country, one payment type, one app version?",
-        "If a release or a setting changed: roll it back now, and save the logs first.",
+        "If a release or a setting changed: ask them to roll it back now, and save the logs first.",
         "If nothing changed: follow one failed checkout from the browser to the database, and find the last part that answered.",
         "Look at the parts that others own: the payment partner, and the AWS Health Dashboard for your account. [[health_dash]]"
       ],
       fix: "Get checkout working by the shortest safe way: roll back, switch over, or turn off the broken part. Find the cause after that, with the evidence you saved.",
-      tell: "Checkout has failed for about a third of your customers since 10:05. We rolled back the 10:00 release, and the errors are falling. I'll write again at 10:30, whatever we know by then." },
+      tell: "Checkout has failed for about a third of your customers since 10:05. Your team rolled back the 10:00 release, and the errors are falling. I'll write again at 10:30, whatever we know by then." },
     { id: "p-blame", group: "calls", imp: "more", title: "\"It's an AWS problem\"", says: "This is an AWS problem. We didn't change anything.",
       first: "\"That's possible, so let's check both sides at the same time. When was the last good moment?\"",
       steps: [
@@ -23,7 +23,7 @@
         "Compare a call that works with one that fails. Where do they first differ?"
       ],
       fix: "Show what you found, with times, and without the word \"fault\". If it is on AWS's side, say so at once, and give them a way around it.",
-      tell: "You're right that nobody made a release. The certificate on your server ran out at midnight, and that looks the same from outside. We've renewed it. Let's set an alarm for 30 days before the next date." },
+      tell: "You're right that nobody made a release. The certificate on your server ran out at midnight, and that looks the same from outside. Your team has just renewed it. Let's set an alarm for 30 days before the next date." },
     { id: "p-why", group: "calls", imp: "more", title: "The director wants the cause today",
       says: "It works again. But my director wants the root cause today.",
       first: "What does the director need today: a full report, or enough to be sure that it won't happen tonight?",
@@ -34,7 +34,7 @@
         "Give a date for the full review, and keep it."
       ],
       fix: "Send a short first note today. Do the full review in the next days, with several causes, owners and dates. [[wa_pia]]",
-      tell: "What we know: the new release sent twice as many calls to the database. What we don't know yet: why our test didn't catch it. Tonight you're safe, because the old release is running. You'll have the full report on Thursday." },
+      tell: "What we know: the new release sent twice as many calls to the database. What we don't know yet: why the test didn't catch it. Tonight you're safe, because the old release is running. You'll have the full report on Thursday." },
     { id: "p-repeat", group: "calls", imp: "more", title: "The third time this quarter", says: "This is the third time this quarter!",
       first: "\"Then fixing it a third time isn't enough. Can we look at all three side by side?\"",
       steps: [
@@ -50,12 +50,12 @@
       steps: [
         "Stop the harm: pause the jobs and the app parts that write to it, or that would fill a new, empty table.",
         "Find what exists: point-in-time recovery, a backup, a copy, an export. [[ddb_pitr rds_pitr]]",
-        "Choose a moment just before the delete. A restore makes a new table or a new database. It doesn't bring back the old one in place. [[ddb_pitr rds_pitr]]",
-        "Check the restored data: the number of rows, the newest record, one known customer.",
-        "Point the app to the new one, then find out what was lost between that moment and now."
+        "Choose a moment just before the delete. A deleted DynamoDB table has only one: the copy that AWS makes at the delete, if point-in-time recovery was on, and keeps for 35 days. A restore makes a new table or a new database, not the old one in place. [[ddb_pitr rds_pitr]]",
+        "Check the restored data: the number of rows, the newest record, one known customer. Then set up what a DynamoDB restore leaves out, such as alarms, scaling and point-in-time recovery itself. [[ddb_pitrtut]]",
+        "DynamoDB: point the app to the new table. Relational database: copy only the lost table back, because the rest of the restored database is old too. Then find out what was lost between that moment and now."
       ],
-      fix: "Restore, check, switch. Afterwards: turn on deletion protection, take the delete right away from normal work accounts, and practice a restore.",
-      tell: "We can bring the table back to 14:02, one minute before the delete. It takes about an hour, because it's restored as a new table and we check it first. Please don't enter orders until I write to you." },
+      fix: "Restore, check, switch. Afterwards: turn on deletion protection (for a DynamoDB table, or for a whole RDS database), take the delete right away from normal work accounts, and practice a restore.",
+      tell: "The table can come back as it was at 14:02, just before the delete. I can't promise a time yet, because it's restored as a new table and has to be checked first. My next update is at 14:30. Please don't enter orders until I write that it's ready." },
     { id: "p-partner", group: "calls", imp: "more", title: "A partner is down", says: "Our payment partner is down. Can you fix it?",
       first: "What happens in your shop right now when a payment fails: does the page wait, or does the customer get a clear message?",
       steps: [
@@ -64,7 +64,7 @@
         "Can orders be saved now and paid later? Is there a second way to pay?",
         "When the partner comes back, will all the waiting payments hit them at the same second?"
       ],
-      fix: "You can't fix the partner. You can shorten the timeout, show a clear message, save the orders in a queue, and let them go slowly when the partner is back. [[wa_timeout wa_degrade wa_retry]]",
+      fix: "You can't fix the partner. You can shorten the timeout, show a clear message, save the orders in a queue, and let them go slowly when the partner is back. Each payment needs a unique key, so that nobody pays twice. [[wa_timeout wa_degrade wa_retry]]",
       tell: "The problem is at your payment partner, and we can't repair that. What we can do: your shop now saves the orders and tells customers that they'll be charged later. Nothing is lost, and the rest of the site is fast again." },
     { id: "p-again", group: "calls", imp: "more", title: "The third person to ask", says: "I've explained this to three people already!",
       first: "\"I'm sorry, that shouldn't happen. Here's what I've read. Please stop me if something's wrong.\"",
@@ -86,7 +86,7 @@
         "Can the other zones carry all the traffic?"
       ],
       fix: "Take the slow zone out of the rotation first, if the others have room. Then study it without hurry. That's what several zones are for. [[wa_static]]",
-      tell: "About one in three requests is slow, and all of those go through one zone. We've moved your traffic to the other two, and it's fast again. Now we'll find out what's wrong with the third." }
+      tell: "About one in three requests is slow, and all of those go through one zone. Your team has moved the traffic to the other two, and it's fast again. Now we'll find out what's wrong with the third." }
   ];
   G.practice = [
     { level: "easy", imp: "more", q: "What's the difference between stopping the harm and fixing the cause?",
@@ -110,7 +110,7 @@
     { level: "medium", imp: "more", q: "How do you test a recovery plan without a big risk?",
       a: "In steps. First restore a backup into an empty place and check the data. Then switch over a test system. Then do the real switch at a quiet hour, with a way back. [[wa_drtest]]" },
     { level: "medium", imp: "more", q: "Name a case where two pillars pull in different directions.",
-      a: "A spare zone makes the system more reliable, and it costs money every day. Checking all traffic makes it safer, and it adds delay. Say which one this customer needs more, and why. [[wa_trade wa_sect]]" },
+      a: "A spare zone makes the system more reliable, and it costs money every day. Checking all traffic makes it safer, and it adds delay. Say which one this customer needs more, and why. But don't give security away: look for the lightest check that still does the job. [[wa_trade wa_sect]]" },
     { level: "medium", imp: "less", q: "A customer promises 99.9 percent. How long may they be down in a month?",
       a: "About 43 minutes. A month has roughly 43,000 minutes, and 0.1 percent of that is 43." },
     { level: "medium", imp: "more", q: "The broken server was replaced, and its logs are gone. What do you learn from that?",
@@ -124,7 +124,7 @@
     { level: "hard", imp: "more", q: "The customer's own fix works, but you think it's dangerous. What do you do?",
       a: "Say it clearly: when it breaks, and what that would cost. Offer a safer way. It's their system, so they decide, and you write down what was decided." },
     { level: "hard", imp: "more", q: "A quota blocks tonight's launch, and raising it may take days. What can you still do?",
-      a: "Use less of it. Put a queue in front, switch off extras, cache more, or let users in step by step. Ask for the increase anyway, with the business reason in the request. [[wa_quota]]" },
+      a: "Use less of it. Put a queue in front, switch off extras, cache more, or let users in step by step. Ask for the increase anyway, with the business reason in it, and contact AWS Support too, because the request alone gets no priority. [[wa_quota quota_req]]" },
     { level: "hard", imp: "less", q: "Why might a second Region make a system less reliable?",
       a: "There's more that can go wrong: two setups that drift apart, data that lags behind, and a switch that nobody has practiced. It only helps if it's tested. [[wa_multi]]" },
     { level: "hard", imp: "more", q: "An AI tool gives you a likely root cause during an outage. What do you do with it?",

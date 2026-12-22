@@ -26,7 +26,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "e": "The test button tests the new version, but callers use the last one that was deployed. Until you deploy it, `POST /refunds` doesn't exist for them, and an unknown path or method gives this odd message.",
   "w": [
    "",
-   "An expired token gives a different message. This one appears when API Gateway doesn't know the path or method.",
+   "An expired token gives a different message. This one appears when API Gateway doesn't know the path or method, or when a call that needs an AWS signature has none.",
    "The request never reached a function. A throttled call gives a 429 or a 500.",
    "A browser problem shows up as a CORS error in the console, not as a 403 with this text."
   ],
@@ -61,10 +61,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": [
    "Nothing in the case says so, and a role change would not swap the two paths.",
    "",
-   "Throttling gives 429, and it doesn't follow a path.",
+   "Throttling gives 429, not 403.",
    "An expired token would fail on every path, not on one."
   ],
-  "s": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-lambda-authorizer-output.html",
+  "s": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-use-lambda-authorizer.html",
   "from": [
    "support-interview:webaws-02"
   ]
@@ -82,7 +82,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support": "more"
   },
   "q": "The route requires the scope `orders/read`. The user is signed in, but the API refuses the call. This is the middle part of the token that the app sends. What is wrong?",
-  "x": "{\n  \"sub\": \"a1b2c3\",\n  \"iss\": \"https://cognito-idp.us-east-1.amazonaws.com/us-east-1_AbCdEf\",\n  \"aud\": \"3n4example\",\n  \"token_use\": \"id\",\n  \"exp\": 1798000000\n}",
+  "x": "{\n  \"sub\": \"a1b2c3\",\n  \"iss\": \"https://cognito-idp.us-east-1.amazonaws.com/us-east-1_AbCdEf\",\n  \"aud\": \"3n4example\",\n  \"token_use\": \"id\",\n  \"exp\": 1893456000\n}",
   "o": [
    "The token comes from the wrong service",
    "The signature is broken",
@@ -116,7 +116,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "imp": {
    "support": "more"
   },
-  "q": "One customer of your API gets 429 near the end of each month. All other customers are fine, and the servers are quiet. What do you check first?",
+  "q": "One customer of your REST API gets 429 near the end of each month. All other customers are fine, and the servers are quiet. What do you check first?",
   "o": [
    "The CPU of the servers",
    "The certificate of the API",
@@ -130,7 +130,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": [
    "They are quiet, and a busy server gives slow answers or 5xx errors, not a 429 for one customer.",
    "A bad certificate would stop everybody, and there would be no status code at all.",
-   "CORS problems don't depend on the day of the month or on one customer.",
+   "CORS problems don't start near the end of a month, and they don't give a 429.",
    ""
   ],
   "s": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html",
@@ -185,7 +185,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support": "more"
   },
   "q": "A function in a VPC fails on every call. What does this log tell you?",
-  "x": "START RequestId: 8c1f2e90 Version: 42\nsettings loaded in 38 ms\nconnecting to 10.0.2.15:5432\n8c1f2e90 Task timed out after 30.00 seconds\nREPORT Duration: 30000.00 ms  Memory Size: 512 MB  Max Memory Used: 74 MB",
+  "x": "START RequestId: 8c1f2e90 Version: 42\nsettings loaded in 38 ms\nconnecting to 10.0.2.15:5432\n8c1f2e90 Task timed out after 30.00 seconds\nREPORT RequestId: 8c1f2e90 Duration: 30000.00 ms  Billed Duration: 30000 ms  Memory Size: 512 MB  Max Memory Used: 74 MB",
   "o": [
    "It needs more memory",
    "It waits for a database that never answers. Check the security groups between the two",
@@ -195,7 +195,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "Silence until the time is up usually means that packets get lost on the way, for example because the database's security group doesn't allow the function's. \"Refused\" or \"wrong password\" would come back at once.",
+  "e": "Silence until the time is up usually means that packets get lost on the way, for example because the database's security group doesn't allow the function's. \"Refused\" or \"wrong password\" would come back at once. In the newer log style, the line with \"Task timed out\" is gone, and the REPORT line ends with `Status: timeout`.",
   "w": [
    "It used 74 of 512 MB.",
    "",
@@ -267,7 +267,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": [
    "Then messages come back even sooner, and more of them are handled twice.",
    "It only collects messages that failed too often. It doesn't cause copies.",
-   "It may make the function faster, but slow calls can still pass the 30 seconds.",
+   "It may make the function faster, but a slow call can still be running when the queue's 30 seconds are over.",
    ""
   ],
   "s": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html",
@@ -297,7 +297,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "By default the batch succeeds or fails as a whole. Turn on partial batch responses and return the IDs of the failed messages. Then only those come back.",
+  "e": "By default the batch succeeds or fails as a whole. Turn on partial batch responses and return the IDs of the failed messages. Then only those come back. With a FIFO queue, stop at the first failure and return the later ones too.",
   "w": [
    "",
    "That needs partial batch responses. It isn't the default.",
@@ -321,7 +321,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "imp": {
    "support": "more"
   },
-  "q": "You remove a user from the Cognito group `admins`. An hour later they can still open the admin page. Why?",
+  "q": "You remove a user from the Cognito group `admins`. Half an hour later they can still open the admin page. Why?",
   "o": [
    "Cognito needs a day to update groups",
    "Their token was made before the change, and the group is written inside it",
@@ -331,7 +331,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "A token isn't updated after it's made. The old group stays valid until the token expires. For quick changes, use short lifetimes, and make the user sign in again when it matters.",
+  "e": "A token isn't updated after it's made. The old group stays valid until the token expires. For quick changes, use short lifetimes. Signing the user out isn't enough, because an API that checks only the signature and the time still accepts the old token.",
   "w": [
    "The group changes at once. The old token is what stays.",
    "",
@@ -356,7 +356,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support": "more"
   },
   "q": "A page on CloudFront fails. These are the headers of the reply. Who refused the request?",
-  "x": "HTTP/2 403\ncontent-type: application/xml\nserver: AmazonS3\nx-cache: Error from cloudfront\nvia: 1.1 d111111abcdef8.cloudfront.net (CloudFront)",
+  "x": "HTTP/2 403\ncontent-type: application/xml\nserver: AmazonS3\nx-cache: Error from cloudfront\nvia: 1.1 1026589cc7887e7a0dc7827b4example.cloudfront.net (CloudFront)",
   "o": [
    "CloudFront, because of `x-cache: Error from cloudfront`",
    "The browser",
@@ -369,7 +369,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "e": "`server: AmazonS3` and the XML body point to S3. Check that the file exists, then the bucket policy and the Origin Access Control.",
   "w": [
    "That line only says that the reply was an error. `server: AmazonS3` says who made it.",
-   "A browser doesn't send a status code or headers.",
+   "A browser asks. It doesn't answer, so a status code never comes from it.",
    "",
    "DNS turns a name into an address. It doesn't answer with HTTP."
   ],
@@ -400,7 +400,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "CloudFront gives the same copy to every request with the same cache key. If `?q=shoes` isn't in the key, \"shoes\" and \"hats\" look the same to it. Add the search word to the key, or don't cache this path.",
+  "e": "CloudFront gives the same copy to every request with the same cache key. If `?q=shoes` isn't in the key, \"shoes\" and \"hats\" look the same to it. Add the search word to the key, or turn caching off for this path and pass the query string on to the server.",
   "w": [
    "It answers correctly when you call it directly.",
    "It happens to everyone, and only through CloudFront.",
@@ -434,7 +434,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "The page `/dashboard` exists only inside the JavaScript. On a refresh, the browser asks the server for it, and S3 has no such file. The rewrite sends the app itself, which then shows the right page.",
+  "e": "The page `/dashboard` exists only inside the JavaScript. On a refresh, the browser asks the server for it, and S3 has no such file. The rewrite sends the app itself, which then shows the right page. It counts for the whole distribution, so errors of an API behind it change too.",
   "w": [
    "",
    "The file `/dashboard` still doesn't exist, and now everybody can read the bucket.",
@@ -505,7 +505,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "e": "A presigned URL can't live longer than the credentials that signed it. A role gives credentials for a limited time, often one hour. Make the link when the user asks for it.",
   "w": [
    "A link can live for up to seven days when it's signed with long-term keys.",
-   "Then the error would say that the file doesn't exist.",
+   "Then the error would be \"not found\" or \"access denied\", not \"expired\".",
    "",
    "S3 uses its own clock for this check."
   ],
@@ -536,7 +536,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "Lambda accepts at most 6 MB in a normal call, so the smallest limit on the path wins. Large files belong in S3, and the function gets only the name of the file.",
+  "e": "Lambda accepts at most 6 MB in a normal call, and a binary file grows by a third on its way there. The smallest limit on the path wins. Large files belong in S3, and the function gets only the name of the file.",
   "w": [
    "The size limit of a call doesn't grow with memory.",
    "The call is refused because of its size, before time matters.",
@@ -570,7 +570,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "By default DynamoDB reads are eventually consistent. For this one screen, ask for a strongly consistent read, or show the name that the user just typed. An index can't do strongly consistent reads.",
+  "e": "By default DynamoDB reads are eventually consistent. For this one screen, ask for a strongly consistent read, or show the name that the user just typed. A global secondary index can't do strongly consistent reads.",
   "w": [
    "",
    "Then the new name wouldn't appear a second later.",
@@ -678,7 +678,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": [
    "It works on the other two servers, and `/cart` fails too.",
    "The other two answer every request with 200.",
-   "Then the target would have answered, with a 400 for example.",
+   "Then the reply would be a 400, not a 502.",
    ""
   ],
   "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html",
@@ -714,7 +714,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "",
    "Only 3 queries are running.",
    "Then writes would fail with a message about space.",
-   "82 of 97 connections do nothing. A higher limit only gives the leak more room."
+   "82 of 97 connections sit in an open transaction. A higher limit only gives the leak more room."
   ],
   "s": "https://www.postgresql.org/docs/current/monitoring-stats.html",
   "from": [
@@ -768,7 +768,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "imp": {
    "support": "more"
   },
-  "q": "A Standard workflow has five steps. Step 3 charges the card, and step 4 failed for 200 orders. You fixed step 4. How do you continue without charging anyone twice?",
+  "q": "A Standard workflow has five steps. Step 3 charges the card, and step 4 failed for 200 orders. You fixed the function behind step 4. How do you continue without charging anyone twice?",
   "o": [
    "Start all 200 workflows again",
    "Delete the failed runs",
@@ -778,7 +778,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    2
   ],
-  "e": "Redrive works for Standard workflows within 14 days. Finished steps aren't repeated. The failed step runs again from its beginning, so that one must be safe to repeat.",
+  "e": "Redrive works for Standard workflows within 14 days. It uses the workflow as it was, so a change to the workflow itself needs a new run. Finished steps aren't repeated. The failed step runs again from its beginning, so that one must be safe to repeat.",
   "w": [
    "That runs step 3 again and charges the card a second time.",
    "Then the orders are paid but never finished.",
@@ -812,7 +812,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "The event was matched, so the problem is between the rule and its target. EventBridge needs permission to call the function. A dead-letter queue on the target keeps such events for you.",
+  "e": "The event was matched, so the problem is between the rule and its target. EventBridge needs permission to call the function, from the function's own policy or from a role on the target. A dead-letter queue on the target keeps such events for you.",
   "w": [
    "The rule matched, so the event is fine.",
    "The rule saw the event, so it's on the right bus.",
@@ -846,7 +846,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "A new SES account starts in the sandbox. It sends only to addresses or domains that you've verified, and only a few emails a day. Ask for production access in the Region you use.",
+  "e": "A new SES account starts in the sandbox. It sends only to addresses or domains that you've verified, and at most 200 emails in 24 hours. Ask for production access in the Region you use.",
   "w": [
    "",
    "That may happen to one person, not to all customers at once.",
@@ -904,7 +904,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "imp": {
    "support": "less"
   },
-  "q": "Two sensors go offline and come back every few seconds, always in turn. All others are fine. The log says `DUPLICATE_CLIENTID`. What happened?",
+  "q": "Two sensors go offline and come back every few seconds, always in turn. All others are fine. The disconnect events say `DUPLICATE_CLIENTID`. What happened?",
   "o": [
    "Their batteries are empty",
    "The network is too slow",
@@ -917,7 +917,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "e": "AWS IoT Core allows one connection for each client ID. When a second device connects with the same ID, the first is cut off, connects again and cuts off the second. Give each device its own ID.",
   "w": [
    "Then they would stay offline.",
-   "That gives a keep-alive timeout, not a duplicate ID.",
+   "That gives `CONNECTION_LOST` or a keep-alive timeout, not a duplicate ID.",
    "",
    "Then they couldn't connect at all."
   ],
@@ -982,7 +982,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "GraphQL can answer with part of the data. The failed field is `null`, and `errors` says why, for example that this user may not read it. So watch the body, not only the status.",
+  "e": "GraphQL can answer with part of the data. The failed field is `null`, and `errors` says why, for example that this user may not read it. If there's no such list, the resolver may be missing. So watch the body, not only the status.",
   "w": [
    "",
    "The status is 200 even when one field failed.",
@@ -1153,7 +1153,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "A stream is read in order, so by default the bad record is tried again until it's a day old, and everything behind it waits. Limit the retries, let Lambda split the batch, and send failures to a queue.",
+  "e": "A stream is read in order, so by default the bad record is tried again until it's a day old, and everything behind it in the same part of the stream (a shard) waits. Limit the retries, let Lambda split the batch, and send a note about each failure to a queue. The note names the place in the stream, not the data.",
   "w": [
    "The record is bad. More time doesn't make it good.",
    "",
@@ -1357,7 +1357,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "First make the key useless. Then give the app a role in place of a key, and read in CloudTrail what the key did. Once the key is dead, the old commit can't hurt anyone.",
+  "e": "First make the key useless. Then give the app a role in place of a key, and read in CloudTrail what the key did. Then the old commit can't hurt anyone, but sessions that were started with the key can live on for hours. End them too.",
   "w": [
    "Copies may exist already, and the key would still work.",
    "That's the next step. While you read, the key still works.",
@@ -1425,7 +1425,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "Count mode lets everything through and only writes down what the rule matched. When the matches are all bad traffic, switch the rule to block.",
+  "e": "In count mode, the rule blocks nothing and only writes down what it matched. The other rules still work. When the matches are all bad traffic, switch the rule to block.",
   "w": [
    "The customers who can't pay may not complain. They leave.",
    "",
@@ -1435,6 +1435,109 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "s": "https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-testing.html",
   "from": [
    "support-interview:webaws-42"
+  ]
+ },
+ {
+  "id": "webaws-43",
+  "t": "web",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "q": "A customer read that SNS now takes messages of up to 1 MiB. Their 600 KB message is still refused. What is the most likely reason?",
+  "o": [
+   "SNS never takes more than 256 KB",
+   "The new size works only in a few Regions",
+   "The topic still has its old limit. The larger size is switched on for each topic",
+   "The message must be split into parts of 256 KB"
+  ],
+  "a": [
+   2
+  ],
+  "e": "A new limit often has to be switched on. Here it's the topic's `MaximumMessageSize`. So ask what the customer has set, not only what the service allows.",
+  "w": [
+   "That was true until September 2026. Now a topic can go up to 1 MiB.",
+   "AWS says that it's available in every Region where SNS is.",
+   "",
+   "That was the workaround before the change. Raising the topic's limit is simpler."
+  ],
+  "s": "https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-sns-1mib-support/",
+  "from": [
+   "support-interview:webaws-43"
+  ]
+ },
+ {
+  "id": "webaws-44",
+  "t": "web",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "q": "A job in an on-demand Lambda function needs 22 minutes and is cut off after 15. A colleague says: \"That's the maximum, you must split it.\" What is right in December 2026?",
+  "o": [
+   "The colleague is right, 15 minutes is fixed",
+   "More memory raises the maximum time",
+   "AWS Support can raise the maximum if you ask",
+   "The maximum is 30 minutes since November. Raise the function's own timeout, then ask if splitting is still worth it"
+  ],
+  "a": [
+   3
+  ],
+  "e": "Check the documentation before you quote a limit. Splitting can still be a good idea: if minute 21 fails, a job in parts doesn't start again from zero.",
+  "w": [
+   "It was fixed for years. Since November 2026 it's 30 minutes.",
+   "More memory brings more CPU and may shorten the job. The time limit is a separate setting.",
+   "The maximum time can't be changed on request. The function's own setting can go up to it.",
+   ""
+  ],
+  "s": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-timeout.html",
+  "from": [
+   "support-interview:webaws-44"
+  ]
+ },
+ {
+  "id": "webaws-45",
+  "t": "web",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "q": "A team runs its web app as a Lambda Web Function behind CloudFront. The function's own address works. Through CloudFront, every page gives this reply. What do you change?",
+  "x": "HTTP/2 404\nx-cache: Error from cloudfront\nlambda-web-error-type: Platform.InvalidEndpoint",
+  "o": [
+   "CloudFront must not pass on the visitor's `Host` header",
+   "The app needs a route for this page",
+   "The function needs more memory",
+   "CloudFront's cache must be cleared"
+  ],
+  "a": [
+   0
+  ],
+  "e": "Lambda finds the app by the `Host` header. If CloudFront sends `www.example.com` there, Lambda knows no app with that name. AWS has a ready-made policy that sends everything else: `AllViewerExceptHostHeader`. API Gateway and function URLs have the same trap.",
+  "w": [
+   "",
+   "Then the function's own address would give a 404 too.",
+   "The error type says that Lambda didn't find the app. The app never ran.",
+   "The error comes from Lambda. A cleared cache would only ask Lambda again."
+  ],
+  "s": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-origin-request-policies.html",
+  "from": [
+   "support-interview:webaws-45"
   ]
  }
 ]);

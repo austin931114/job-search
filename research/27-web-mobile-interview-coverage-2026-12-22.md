@@ -27,18 +27,33 @@ Reports were used for the format, the topics and the advice only. No leaked ques
 | [Cloud support, Taiwan, June 2024](https://www.goodjob.life/experiences/6956558e8814aca60b5d6dac) | Phone: network basics until you can't go on. Two rounds after it. The recruiter sends a reading list | Hired |
 | [Same area, Taiwan, applied October 2021](https://leozzmc.github.io/posts/c0ef3a5f.html) (written July 2024) | Three areas tried through a campus program. Security: failed, most questions were about troubleshooting. Deployment: failed in the last technical round. Developer and mobile services: passed, although it was new to them | Hired |
 | [Technical account manager, February 2025](https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience) | Phone: about 15 broad technical questions in 40 to 45 minutes. Loop: one wide round, one deep round, the manager, the bar raiser. 22 stories ready, 13 used | Hired |
-| AWS Support Engineer I, Seattle, January 2026 (Glassdoor, search text) | Half an hour of behavior, about 12 short technical questions, later log files, shell scripts and an own automation project | Offer |
+| AWS Support Engineer I, 2025 or 2026 (Glassdoor, search text. Two searches gave two places and dates, so both are unsure) | Half an hour of behavior, about 12 short technical questions, later log files, shell scripts and an own automation project | Offer |
 | Serverless area, Cape Town, September 2024 (Glassdoor, search text) | The round on operating systems and networks was harder than the phone interview | Rejected, offered a lower level |
 | Germany, October 2025 (Glassdoor, search text) | Test, phone, then four one-hour interviews that mix networks, Linux, SQL and stories | Not known |
 
 Advice from the other side of the table: an [AWS support engineer who writes about interviews](https://easoncao.com/aws-cloud-support-engineer-interview-tips-and-required-skills/) (2023) and an [AWS interviewer after about 250 interviews](https://www.linkedin.com/pulse/interviewing-aws-advice-tips-from-250-interviews-nick-matthews) (2020).
+
+## Similar jobs at other companies
+
+| Employer | What the interview tests | Evidence |
+|---|---|---|
+| GitLab, support engineer | A take-home test with six days. Then a live session: fix broken systems in a terminal, and handle customer cases | [Its handbook](https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/) |
+| PostHog, technical support engineer | 45 minutes of realistic cases, talked through. "There is no live coding." Then a paid day of real work | [Its handbook](https://posthog.com/handbook/people/hiring-process/support-hiring) |
+| A support manager's own process, March 2023 | A server broken in several ways, about an hour, with a written reply to the customer. A review of old tickets. A small web page set up in the cloud, then presented | [Their newsletter](https://buttondown.com/supportnotes/archive/hiring-support-engineers-the-interview-process) |
+| Google Cloud, technical solutions engineer | Linux, networks, HTTP and troubleshooting, at times a short script to write or to fix | Glassdoor, search text, several years |
+| Microsoft, Azure support | DNS, network layers, identity, operating systems, and talks with impatient customers | Glassdoor, search text |
+| AssemblyAI and Stainless, API companies | Debug calls to an API at home, or fix code in several languages and write a help page | Glassdoor, search text, one or two reports each |
+
+[Note 29](29-support-interview-experiences-2026-12-22.md) counts 15 full reports from support jobs at seven other companies: 14 had a round about the person, 11 asked about networks, 10 about the candidate's own projects, and in 5 the interviewer played the customer. Only 4 had a small coding task.
+
+They all test a case out loud. Three exercise types appear here that AWS candidates rarely mention: a broken system, a small broken script, and a written reply. The guides now train the last two, and the Linux guide covers the first. Notes [24](24-web-fundamentals-interviews-2026-12-22.md) and [22](22-database-troubleshooting-2026-12-22.md) have more on support interviews at software companies.
 
 ## What the official pages say
 
 | Fact | Source |
 |---|---|
 | Troubleshooting in three or more of nine areas: compute, storage, networking, CDN, databases, DevOps, big data and analytics, security, application development | [Posting](https://atoz.amazon/en-us/jobs/job/10619181), the same text in all 24 open US postings with this title |
-| Also required: discussing incidents, trade-offs and risk with senior people, leading technical work across teams, and building with AI and AI agents | Same posting |
+| Also required: discussing incidents, trade-offs and risk with senior people, leading technical work across teams, and building with AI and AI agents. A count on the same day found the line on AI in all 48 open US postings for Support Engineer II and III | Same posting, and note 28 |
 | The closest description of this area: HTTP verbs, the parts of an HTTP request, troubleshooting API calls, a programming language. Preferred: Lambda, API Gateway, IoT, mobile and messaging, and protecting applications against attacks | [Developer and Mobile Services, Mexico City](https://atoz.amazon/en-us/jobs/job/10604685) |
 | Amazon may record a remote interview and turn it into text with AI. You choose yes or no, and it doesn't change the result | [FAQ](https://atoz.amazon/en-us/faq/interview-process) |
 | One or two phone interviews, then two to seven people at 45 to 60 minutes each. Four to six in the general guide | [FAQ](https://atoz.amazon/en-us/faq/interview-process), [loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop), [guide](https://www.aboutamazon.com/news/workplace/amazon-interview-guide) |
@@ -57,14 +72,25 @@ Amazon has no preparation page for support engineers.
 
 | Gap | Where it is now |
 |---|---|
-| Incidents, severity, updates, reviews, talks about risk, architecture reviews, recovery, game days, AI in daily work | New guide: `site/interview.html?guide=incident` (19 topics, 8 role plays, 20 questions) and quiz topic `support` (22 questions) |
-| Attacks on web apps, REST next to SOAP, slow APIs, an API that says 200 but does nothing, sign-in with SAML, encryption, Step Functions, EventBridge, load balancer errors, IoT, email, caching in the app | Web guide, now 88 topics |
+| Incidents, severity, updates, reviews, talks about risk, architecture reviews, recovery, game days, AI in daily work | New guide: `site/interview.html?guide=incident` (20 topics, 8 role plays, 20 questions) and quiz topic `support` (22 questions) |
+| Attacks on web apps, REST next to SOAP, slow APIs, an API that says 200 but does nothing, sign-in with SAML, encryption, Step Functions, EventBridge, load balancer errors, IoT, email, caching in the app | Web guide, now 91 topics |
 | Reading an error, searching a log, undoing a change in Git, Python, JavaScript, SQL or NoSQL, short functions | Web guide, part "Code, logs and Git" |
-| Reading real output | 10 cases "read the output" in the web guide, and outputs in the quiz topic `web` (42 questions) |
+| A small broken script | 8 cases "find the bug" in the web guide |
+| An interviewer who takes a tool away, for example "there are no logs" | Topic "They take your tool away" in the web guide, with a table of what to use instead |
+| Old numbers: most prep material is older than the changes of 2025 and 2026, such as 30 minutes for a Lambda function | Topic "What changed lately" in the web guide, 16 rows. All 2,397 AWS announcements from March to December 2026 were compared with the guides. For networks, the networking guide has its own list |
+| A whole web app on Lambda (Web Functions, new in October 2026) | Its own topic in the web guide |
+| A partner's webhook that fails | Scenario in the web guide |
+| The round about you, and a customer played by the interviewer | `site/interview.html?guide=support`, see note 29 |
+| A written reply to a customer | Topic "A written reply that needs no second one" in the incident guide |
+| Reading real output | 10 cases "read the output" in the web guide, and outputs in the quiz topic `web` (45 questions) |
 | Hands-on experience with Lambda | An exercise: build one function and break it seven ways |
 | Principles without a story | The six missing Leadership Principles and seven prompts in `site/data/behavioral.js` |
 | Chef, Puppet and Ansible | Deployment guide |
-| A broken Linux server | Linux guide |
+| A broken Linux server | Five simulations in the Linux guide |
+
+## How the guides were checked
+
+Five agents, each with its own part, compared the texts with the pages they cite. They answered the quiz questions on their own before they looked at the key, and they ran the code. They found 203 places to correct. Most were loose or incomplete wording, and 7 were plain mistakes, for example about how many health checks a new server needs. All are corrected. One rule came out of it: AWS Support [has no remote access](https://aws.amazon.com/premiumsupport/faqs/) to a customer's systems. So in every customer case the customer's own team makes the change, and the engineer says what to do and why.
 
 ## What stays unknown
 

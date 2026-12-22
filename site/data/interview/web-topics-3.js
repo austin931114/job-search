@@ -268,7 +268,7 @@
       basis: "know",
       next: [
         { q: "How do you spread one very popular key?",
-          a: "Add a suffix, such as `product#1` to `product#10`, write to one at random, and read all ten. [[d_shard]]" },
+          a: "If it's written a lot, add a suffix, such as `product#1` to `product#10`, write to one at random, and read all ten. If it's read a lot, put a cache such as DAX in front. [[d_shard d_dax]]" },
         { q: "Would on-demand mode have saved them?",
           a: "Partly. It grows with traffic, but one hot key still has its own limit. [[d_ondemand d_key]]" }
       ] },
@@ -290,14 +290,14 @@
       checks: [
         "From the app's own network: `nc -zv <endpoint> 5432`. It tells you if the port can be reached. [[r_trouble]]",
         "CloudWatch: DatabaseConnections, next to the app's own scale.",
-        "In Postgres: `select state, count(*) from pg_stat_activity group by state;`"
+        "In Postgres: `select state, count(*) from pg_stat_activity where state is not null group by state;`"
       ],
       q: "The app says \"too many connections\" at peak time. What do you do?",
       a: "First I'd look at who holds the connections. In Postgres I'd check `pg_stat_activity`, which shows each connection and what it's doing. Many idle ones means the app opens them and doesn't give them back. Many busy ones means slow queries. To get people working, I might restart the part of the app that leaks, or limit how many copies of the app run. I'd be careful with raising the maximum, because each connection uses memory on the database. The lasting fix is a connection pool, a small set of connections that the app shares. With Lambda, each copy has its own, so a pool inside the function doesn't help much. There I'd put RDS Proxy in between.",
       basis: "know",
       next: [
         { q: "What's a normal way for a connection to leak?",
-          a: "The code opens one, an error happens, and the line that gives it back is never reached. In Python, use `with`." },
+          a: "The code opens one, an error happens, and the line that gives it back is never reached. In Python, close it in `finally`, or take it from a pool with `with`. [[pg_with]]" },
         { q: "RDS Proxy is on, and connections still pile up. Why?",
           a: "Some sessions get pinned: they use settings that tie them to one connection, so the proxy can't share it. [[r_proxy]]" }
       ] },
@@ -381,9 +381,9 @@
         "**One user sees another user's data.** The key didn't include who was asking."
       ],
       checks: [
-        "Hit rate: `CacheHits` compared with `CacheMisses`. If it drops, the database load goes up at the same time.",
+        "Hit rate: `CacheHits` compared with `CacheMisses`. On your own Memcached nodes they're called `GetHits` and `GetMisses`. [[ec_memc]] If it drops, the database load goes up at the same time.",
         "Take one wrong value and compare the cache, the database and the time of the last write.",
-        "Can the app reach the cache at all? It sits inside your VPC, so check the security group first."
+        "Can the app reach the cache at all? It usually sits inside your VPC, so check the security group first. A serverless cache can also be public. Then check IAM sign-in and TLS. [[elasticache_what]]"
       ],
       q: "After a cache restart, the whole site goes down. Why, and what do you do?",
       a: "The cache was hiding how much the database really has to do. When it's empty, every request goes to the database, and the database can't keep up. Then requests pile up, users press reload, and it gets worse. Right now, I'd cut the load. Let in part of the traffic, turn off the heaviest page, and let the cache fill again. Then let everyone back in, step by step. Later, I'd change three things. Let only one request at a time rebuild a missing item. Give entries slightly different end times, so they don't all expire together. And test once what happens with an empty cache, before it happens on a busy day. The question is the same for every cache, a CDN too: what happens to the server behind it when the copy is gone?",
@@ -393,12 +393,12 @@
           a: "Cache first is simple and keeps only what people ask for, but it can be stale. Writing to both keeps it fresh, but stores things nobody reads. [[cache_strat]]" }
       ] },
     { id: "email", group: "data", imp: "less", title: "Email from the app with SES",
-      what: "Amazon SES sends email for your app, such as receipts and password resets. A new account starts in a sandbox, where you can send only to addresses you've verified, 200 a day. [[ses_prod]]",
+      what: "Amazon SES sends email for your app, such as receipts and password resets. A new account starts in a sandbox, where you can send only to addresses or domains you've verified, 200 emails a day. [[ses_prod]]",
       breaks: [
         "**Works for the team, not for customers.** The account is still in the sandbox. The sandbox is separate for each Region. [[ses_prod]]",
-        "**Mail lands in spam.** The domain has no DKIM, SPF or DMARC records, which prove to the receiver that the mail is really from you. [[ses_auth ses_dmarc]]",
-        "**Sending stops.** Too many bounces or complaints, and AWS can pause the account. [[ses_rep]]",
-        "**One person never gets mail.** Their address is on the suppression list after an earlier bounce or complaint. [[ses_sup]]"
+        "**Mail lands in spam.** The mail isn't signed with DKIM for your own domain, or there's no DMARC record. The receiver uses both to check that the mail is really from you. SES takes care of SPF, a third check, by itself. [[ses_auth ses_dmarc ses_spf]]",
+        "**Sending stops.** Too many hard bounces or complaints, and AWS can pause the account. [[ses_rep]]",
+        "**One person never gets mail.** Their address is on the suppression list after an earlier complaint or a hard bounce, which means that the address didn't exist. [[ses_sup]]"
       ],
       checks: [
         "Ask: is it everyone, one mail provider or one person?",
@@ -406,7 +406,7 @@
         "Did SES accept the message? If yes, look for bounces and complaints, not at your code."
       ],
       q: "Password reset emails arrive for our own staff, but not for customers. What's going on?",
-      a: "Staff yes, customers no. That's a clean difference, so I'd ask what's special about the staff addresses. The likely answer is that they're verified, and the account is still in the SES sandbox. In the sandbox you can only write to verified addresses. I'd confirm it with one command that shows the account's status, in the Region the app uses, because the sandbox is separate for each Region. Then the customer asks AWS for production access. While they wait, they can help users reset by another way. If the account is already out of the sandbox, I'd check if SES accepted the messages. Accepted but not delivered means spam filters or bounces, so I'd look at the domain's DKIM and SPF records. To the user, a missing email is a sign-in problem, whatever the cause is. So I'd treat it with that urgency.",
+      a: "Staff yes, customers no. That's a clean difference, so I'd ask what's special about the staff addresses. The likely answer is that the company's domain is verified, and the account is still in the SES sandbox. In the sandbox you can only write to verified addresses and domains. I'd confirm it with one command that shows the account's status, in the Region the app uses, because the sandbox is separate for each Region. Then the customer asks AWS for production access. While they wait, they can help users reset by another way. If the account is already out of the sandbox, I'd check if SES accepted the messages. Accepted but not delivered means spam filters or bounces, so I'd look at the bounces, and at the domain's DKIM and DMARC records. To the user, a missing email is a sign-in problem, whatever the cause is. So I'd treat it with that urgency.",
       basis: "know",
       next: [
         { q: "Cognito sends the codes. Does this apply?",
@@ -532,7 +532,7 @@
       basis: "know",
       next: [
         { q: "A trace is missing for the failed request. Why?",
-          a: "X-Ray records only a sample. For a rare error, use the logs, or raise the sampling for that path for a while. [[x_sampling]]" }
+          a: "X-Ray records only a sample. For a rare error, use the logs, or raise the sampling for a while at the first service, such as API Gateway. Lambda's own rate can't be changed. [[x_sampling l_xray]]" }
       ] },
     { id: "rum", group: "watch", imp: "less", title: "CloudWatch RUM and canaries: what users feel",
       what: "RUM (real user monitoring) collects page load times, errors and crashes from real browsers and phones. A canary is a small script that acts like a user on a schedule, so you hear about a problem before customers do. [[o_rum o_canary]]",
@@ -547,6 +547,69 @@
       q: "All your server graphs are green and customers still complain. What are you missing?",
       a: "I'm missing the part between the server and the user. My graphs start when a request arrives. They don't show a slow phone, a script that crashes in one browser, or a request that never got to us. So first I'd believe the customer, and get one real example: address, time, browser, network. Then I'd check whether that request is in our logs at all. If it isn't, the problem is before us, like DNS, a firewall or the browser. For the long run, I'd add real user monitoring, which reports load times and errors from people's browsers. And I'd add a canary, a script that signs in every few minutes like a user would. Setup, sign-in and VPN problems are exactly the kind that a server graph can miss, because the user never gets that far.",
       basis: "know" },
+    { id: "news", group: "watch", imp: "more", title: "What changed lately, and what older material still says",
+      what: "Most prep material on the web is older than a year, and some of its limits are wrong now. An interviewer may still have the old number in mind, so name both, and the month in which it changed. Learn the first six rows and skim the rest. A month without a year means 2026.",
+      table: { head: ["Older material says", "In December 2026", "Changed in"],
+        rows: [
+          ["A Lambda function runs for 15 minutes at most", "30 minutes [[l_30 l_timeout]]", "November"],
+          ["Lambda runs a handler, not a web server", "It can run a whole web app too, as a Web Function [[l_rel]]", "October"],
+          ["A REST API needs Cognito or your own code to check a token", "It has a JWT authorizer too [[a_restjwt]]", "November"],
+          [
+            "A message in SQS or SNS holds 256 KB at most",
+            "SQS takes 1 MiB. SNS does too, once you raise the topic's own limit [[nw_sqs nw_sns]]",
+            "SQS: August 2025. SNS: September"
+          ],
+          [
+            "\"Access Denied\" from S3 doesn't say which policy did it",
+            "For an explicit deny inside your account or organization, it names the policy [[nw_s3err]]",
+            "August"
+          ],
+          [
+            "A public AWS certificate lasts 13 months",
+            "198 days. It still renews by itself if it's in use and the DNS record stays [[nw_acm198 acm_renew]]",
+            "February"
+          ],
+          ["Execution logs of a REST API are cut at 1 KB", "Up to 1 MB, once you set up log delivery [[nw_exec]]", "September"],
+          ["A CloudFront Function can't call another service", "It can, with `cf.fetch()` [[nw_cff]]", "November"],
+          ["A Cognito user pool lives in one Region only", "It can have a copy in a second Region, as a paid add-on [[nw_cogmr]]", "June"],
+          ["Users you import into Cognito must set a new password", "Not if you import their password hashes [[nw_coghash]]", "July"],
+          ["The setup of a cold start costs nothing", "It's billed like the rest [[nw_init]]", "August 2025"],
+          ["Logs of an Application Load Balancer go to S3 only", "CloudWatch Logs works too [[nw_alblog]]", "July"],
+          ["An Application Load Balancer can't change the path", "It can rewrite the path and the host name [[elb_transform]]", "October 2025"],
+          [
+            "To encrypt an existing RDS database, you copy a snapshot with a key",
+            "You choose the key while you restore or create a replica [[nw_rdsenc]]",
+            "December"
+          ],
+          ["Route 53 health checks reach only public addresses", "Private ones too [[nw_r53]]", "November"],
+          [
+            "App Runner is the easy way to run a container",
+            "It's closed to new customers. AWS suggests ECS Express Mode [[nw_apprun nw_apprel]]",
+            "April"
+          ]
+        ] },
+      breaks: [
+        "**You quote an old limit from memory.** The customer builds a workaround that nobody needs any more.",
+        "**The limit was raised, but it still fails.** Many new limits must be switched on first, such as the topic's size or the log delivery.",
+        "**A template or an old library still has the old value.** The service could do more, but the setting says no."
+      ],
+      checks: [
+        "Open the quota page of the service before you tell a customer a number.",
+        "AWS lists every change by date. Filter it by service. [[nw_feed]]",
+        "Ask what the customer set, not only what the service allows.",
+        "Changes to networks, such as load balancers and private endpoints, are in the networking guide, in its topic \"Older notes that are out of date\"."
+      ],
+      q: "How do you keep up with changes in AWS?",
+      a: "I don't try to remember every change. I do two things. I look at AWS's list of new features, and I read only the lines about the services I work with. [Open the list once before the interview, so that this is true.] And before I give someone a limit, I open the documentation. That habit matters, because the numbers move. Most material still says that a Lambda function can run for 15 minutes. Since November it's 30. When something new looks useful, I'd test it before I trust it: one small test, on a real case, and then a recommendation. I'd do the same with a new AWS feature: one small test, on a real case, and then a recommendation.",
+      basis: "know",
+      next: [
+        { q: "What was announced lately that matters for web apps?",
+          a: "The new Amplify, at the end of November: hosting, a Postgres database and sign-in in one service. Existing Amplify apps go on as before. [[nw_amp]]" },
+        { q: "A customer still validates certificates by email. What do you tell them?",
+          a: "Switch to DNS soon. ACM stops issuing certificates that way on March 31, 2027, and stops renewing them on September 30, 2027. [[nw_acm]]" },
+        { q: "The interviewer says 15 minutes, and you know it's 30. What do you do?",
+          a: "I'd stay friendly and give the date: \"It was 15 until last month. The documentation says 30 now.\" Then I'd go on with the question." }
+      ] },
     { id: "trail", group: "watch", imp: "less", title: "What changed? CloudTrail, AWS Health and quotas",
       what: "CloudTrail lists who changed what in the account, and AWS Health tells you if AWS itself has a problem that affects you. Service Quotas shows the limits on your account. [[o_trail o_health o_quotas]]",
       breaks: [

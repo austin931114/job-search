@@ -91,7 +91,7 @@
       s: "h_redir f_errpage", cmd: "curl -I https://SITE/dashboard" },
     { imp: "more", see: "Database says \"too many connections\"",
       check: "Each copy of the app opens its own connection. First: connection count, then RDS Proxy.", s: "l_rds",
-      cmd: "select state, count(*) from pg_stat_activity group by state;" },
+      cmd: "select state, count(*) from pg_stat_activity where state is not null group by state;" },
     { imp: "more", see: "Works on Wi-Fi, fails on cellular",
       check: "A VPN or allow list, a slow signal, or a fixed IPv4 address in the app. First: the same URL in the phone's browser on cellular.",
       s: "g_ipv6", cmd: "Phone: open the API address in the browser, on cellular" },
@@ -99,11 +99,11 @@
       check: "The error is in the body, or a later step lost the work. First: the reply's body, then the dead-letter queue.", s: "mdn_202 q_dlq",
       cmd: "aws sqs get-queue-attributes --queue-url URL --attribute-names ApproximateNumberOfMessages" },
     { imp: "more", see: "`Unable to import module`",
-      check: "A library is missing, or was built for another system. First: the package's file list, then the chip type.", s: "lam_tdeploy",
-      cmd: "unzip -l package.zip" },
+      check: "A library is missing or was built for another system, or the handler setting names the wrong file. First: the package's file list, then the chip type.",
+      s: "lam_tdeploy", cmd: "unzip -Z1 package.zip | cut -d/ -f1 | sort -u" },
     { imp: "more", see: "Memory climbs until a restart",
-      check: "The code keeps something it should let go. First: Memory and open connections on one graph.", s: "py_tracemalloc",
-      cmd: "CloudWatch: memory, connections and traffic on one graph" },
+      check: "The code keeps something it should let go. First: Memory and open connections on one graph. On EC2, memory needs the CloudWatch agent.",
+      s: "py_tracemalloc cw_agent", cmd: "CloudWatch: memory, connections and traffic on one graph" },
     { imp: "more", see: "A user sees someone else's data",
       check: "The server doesn't check the owner, or a cache mixes people up. First: the owner check in the code, then the cache key.", s: "mdn_idor",
       cmd: "Test account: sign in as user A, ask for the record of user B. Expect 403 or 404" }
@@ -145,7 +145,7 @@
       "\"Before I change this, here is what I expect to happen.\"",
       "\"I haven't run that service in production. Here is how I'd find out.\""
     ],
-    tip: "Close every case with four short lines: what failed, why, what to do now, and how you stop it next time." };
+    tip: "Close every case with four short lines: what failed, why, what to do now, and how to stop it next time. And in a customer case, say \"I would ask their team to roll back\". AWS Support can't sign in to a customer's system and change it. [^sup_faq]" };
   G.commands = [
     { q: "What does the server really answer?",
       rows: [
@@ -200,7 +200,7 @@
       rows: [
         { c: "nc -zv HOST 5432", imp: "more",
           m: "Whether the port can be reached from where the app runs. A timeout points to a security group or a route. [[r_trouble]]" },
-        { c: "select state, count(*) from pg_stat_activity group by state;", imp: "more",
+        { c: "select state, count(*) from pg_stat_activity where state is not null group by state;", imp: "more",
           m: "In Postgres: who holds the connections. Many idle ones mean that the app doesn't give them back." }
       ] }
   ];

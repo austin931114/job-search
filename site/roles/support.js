@@ -602,8 +602,7 @@ window.ROLES.push({
       ],
       "topics": [
         "support"
-      ],
-      "missed": true
+      ]
     },
     {
       "key": "netdeep",
@@ -861,7 +860,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 75,
       "name": "Web and mobile apps on AWS",
-      "why": "Amazon's posting for developer and mobile support asks for HTTP, troubleshooting API calls and serverless services. Read part 1 of the guide, then the three patterns and the scenarios with Only More important switched on. Each topic ends with what they ask next. The quiz has outputs to read, such as logs and tokens.",
+      "why": "Amazon's posting for developer and mobile support asks for HTTP, troubleshooting API calls and serverless services. Read part 1 of the guide, then the three patterns and the scenarios with Only More important switched on. Each topic ends with what they ask next. Eight small programs each have one bug to find, and one topic lists what changed at AWS lately, because older material still has the old numbers. The quiz has outputs to read, such as logs and tokens.",
       "links": [
         [
           "Interview guide",
@@ -882,8 +881,7 @@ window.ROLES.push({
       ],
       "topics": [
         "web"
-      ],
-      "missed": true
+      ]
     },
     {
       "key": "webbase",

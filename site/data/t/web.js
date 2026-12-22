@@ -1367,7 +1367,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "function URLs"
   ],
   "short": "A web address that calls one Lambda function directly, without API Gateway.",
-  "vs": "API Gateway adds routes, limits per customer, request checks and more. A function URL is only the door.",
+  "vs": "API Gateway adds routes, more ways to sign in and, with a REST API, limits per customer. A function URL is only the door.",
   "local": true,
   "topics": [
    "web"

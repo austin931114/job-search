@@ -161,7 +161,7 @@
       basis: "know",
       next: [
         { q: "What's the difference between a 502 and a 500 from the same API?",
-          a: "502: the function ran and answered badly, or crashed. 500: API Gateway couldn't start it, for example because of a missing permission. [[l_apigw]]" },
+          a: "In a REST API, 502 means that the function ran and answered badly, or crashed. 500 means that API Gateway couldn't start it, for example because of a missing permission. An HTTP API says \"Internal Server Error\" in both cases, so read its log. [[l_apigw a_httplambda]]" },
         { q: "Why would a customer avoid proxy integration?",
           a: "They want to change the request or the reply without touching the code. The price is mapping errors by hand." }
       ] },
@@ -182,7 +182,7 @@
       basis: "know",
       next: [
         { q: "Why not just raise the limit?",
-          a: "The user still waits. And if a mobile connection drops at 60 seconds, the work is lost anyway. For slow work, answer first and finish later." },
+          a: "The user still waits. And if a mobile connection drops at 60 seconds, the answer is lost anyway, even if the work gets done. For slow work, answer first and finish later." },
         { q: "The function finished after the 504. What's the risk?",
           a: "The client thinks it failed and sends it again. Now it's done twice, unless the function is safe to repeat." }
       ] },
@@ -423,7 +423,7 @@
       a: "Errors counts only calls that ran and failed. So I'd look at what that number leaves out. First, Throttles. A refused call never runs, so it isn't counted in Errors or in Invocations. Second, the caller's side. If API Gateway stops waiting after 29 seconds, the customer gets a 504, while the function finishes and counts as a success. Third, events that nobody waits for. If Lambda gives up on one after its retries, that shows in AsyncEventsDropped. I'd also check the time on the graph, because Errors carries the start time of a call. For a long function I'd look further back. If all of that is clean, the call may never have reached the function. Then I'd go one layer up and read the access log of the API.",
       basis: "know" },
     { id: "lam-how", group: "lambda", imp: "less", title: "How Lambda runs your code",
-      what: "When a call comes in, Lambda uses a waiting copy of your function or starts a new one, which is the cold start. In a standard function, each copy handles one call at a time, stays around for a while and is then removed. [[l_env l_conc]]",
+      what: "When a call comes in, Lambda uses a waiting copy of your function or starts a new one, which is the cold start. In a normal function, now called an Event Function, each copy handles one call at a time, stays around for a while and is then removed. [[l_env l_conc]]",
       breaks: [
         "Slow first calls after a quiet spell. See cold starts.",
         "Old data shows up in a new call. See leftover state.",
@@ -490,7 +490,7 @@
       ],
       checks: [
         "Ask: did the function start? If yes, look at the role. If no, look at the policy.",
-        "`aws lambda get-policy --function-name <name>` shows who may call it."
+        "`aws lambda get-policy --function-name <name>` shows the function's own policy: which services and accounts may call it. In the same account, a caller's own IAM policy can allow it too."
       ],
       q: "A Lambda function works when you test it in the console, but not when API Gateway calls it. Why?",
       a: "When I test it in the console, I'm the caller, with my own rights. When API Gateway calls it, API Gateway needs permission, and that's in the function's resource-based policy. So first I'd check if the function started at all. If there's no log line for the call, it never ran, and I'd look at that policy. It can be missing, or it can name a different API or route. If there is a log line, permission was fine and something else differs. Then I'd compare the event. The console's test event is often much simpler than the real one from API Gateway.",
@@ -538,28 +538,28 @@
       basis: "know",
       next: [
         { q: "How many times does Lambda try an async event?",
-          a: "Three times in all: the first try and two more. Then the event is dropped, unless you set a dead-letter queue or a failure destination. [[l_async l_dlq]]" },
+          a: "If the code fails, three times in all: the first try and two more. If there's no free capacity, it keeps trying for up to 6 hours. Then the event is dropped, unless you set a dead-letter queue or a failure destination. [[l_async l_dlq]]" },
         { q: "Why must the function be safe to run twice?",
           a: "Because retries are normal, and even a good event can arrive more than once. [[l_async]]" }
       ] },
     { id: "lam-pack", group: "lambda", imp: "more", title: "Works on the laptop, fails in Lambda",
       what: "Lambda runs your code on Amazon Linux, with only the files you packed, the built-in runtime and any layers. Code that leans on something from your laptop, such as a library, a folder or a chip type, fails there. [[lam_pypkg lam_tdeploy]]",
       breaks: [
-        "**`Runtime.ImportModuleError`.** A library isn't in the package, or it sits in the wrong folder. [[lam_tdeploy]]",
-        "**\"Handler not found\".** The handler setting doesn't match the file and function name in your code. [[lam_tdeploy]]",
+        "**`Runtime.ImportModuleError`.** A library isn't in the package or sits in the wrong folder, or the handler setting names a file that isn't there. [[lam_tdeploy]]",
+        "**\"Handler 'x' missing on module 'y'\".** The file loads, but the function that the handler setting names isn't in it. [[lam_tdeploy]]",
         "**A library with compiled parts was built for another system.** A Mac build doesn't run on Linux, and an x86_64 build doesn't run on arm64. [[lam_pypkg]]",
         "**The layer is there, but the code can't find it.** Lambda unpacks layers into `/opt`, and each language looks only in set folders. [[lam_layers]]",
         "**It worked with your own access.** On your laptop the code used your permissions. In Lambda it uses the function's role. [[l_role]]",
-        "**It writes a file next to the code.** Only `/tmp` can be written to. [[l_env]]"
+        "**It writes a file next to the code.** Only `/tmp` can be written to, unless you connect a file system such as EFS. [[l_env l_fs]]"
       ],
       checks: [
-        "Read the first log line of a failed call. An import error means that your code never started.",
-        "`unzip -l function.zip | head -20` shows if the handler file is at the top level and the library is inside.",
+        "Read the first log line of a failed call. An import error means that the handler never ran.",
+        "`unzip -Z1 function.zip | cut -d/ -f1 | sort -u` lists the top level only. The handler file and the library's folder must both be there.",
         "`aws lambda get-function-configuration --function-name NAME --query \"[Runtime,Handler,Architectures,Layers]\"`",
         "Build the package for Linux and for the same chip, or build and test inside AWS's Lambda container image. [[lam_pypkg]]"
       ],
       q: "The function works on the developer's laptop. In Lambda, every call fails with an import error. Why?",
-      a: "Every call fails, and with an import error. So the code never started. The library isn't there, or it's there and can't load. I'd check three things in order. Is the library in the package at all? Is it in the folder where Lambda looks, or in a layer with the right folder name? And was it built for Linux and for the same chip type as the function? The third one catches people with newer Macs, because their libraries are built for a different system. The lasting fix is to build in the same environment that runs the code, in the pipeline and not on a laptop. Lambda accepts container images too. I'd offer that to a team that already uses Docker, because then what they test and what they ship are the same image.",
+      a: "Every call fails, and with an import error. So the handler never ran. Lambda was still loading the file. The library isn't there, or it's there and can't load. I'd check three things in order. Is the library in the package at all? Is it in the folder where Lambda looks, or in a layer with the right folder name? And was it built for Linux and for the same chip type as the function? The third one catches people with newer Macs, because their libraries are built for a different system. The lasting fix is to build in the same environment that runs the code, in the pipeline and not on a laptop. Lambda accepts container images too. I'd offer that to a team that already uses Docker, because then what they test and what they ship are the same image.",
       basis: "know",
       next: [
         { q: "The import works, but the first call is very slow. Why?",
@@ -570,31 +570,72 @@
           a: "Publish versions and let callers use an alias. Then the undo is moving the alias back to the last good version. [[l_alias]]" }
       ] },
     { id: "lam-url", group: "lambda", imp: "less", title: "Function URLs and private backends",
-      what: "A function URL gives one Lambda function its own web address, without API Gateway. API Gateway adds what a real product often needs: limits per customer, request checks, many routes and more ways to sign in. [[lam_urls cf_lwa]]",
+      what: "A function URL gives one Lambda function its own web address, without API Gateway. API Gateway adds what a real product often needs: many routes, more ways to sign in and, with a REST API, limits per customer and request checks. [[lam_urls cf_lwa a_types]]",
       breaks: [
         "**403 on a new function URL.** Since October 2025 a caller needs two permissions, `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction`. Even with sign-in set to `NONE`, a policy must allow public access. [[lam_urlauth]]",
-        "**429.** The function reached its reserved concurrency. [[lam_urls]]",
+        "**429.** The function reached its reserved concurrency, or the account reached its limit: 1,000 calls at once by default. [[lam_urls cf_lwa]]",
         "**It can't be reached from a private network.** Function URLs are public only. They don't support PrivateLink. [[lam_urls]]",
         "**API Gateway can't reach a private service.** It needs a VPC link, which connects the API to a load balancer inside your network. [[apigw_priv]]"
       ],
       checks: [
         "`aws lambda get-function-url-config --function-name NAME` shows the address and the sign-in type.",
-        "`aws lambda get-policy --function-name NAME` shows who may call it.",
+        "`aws lambda get-policy --function-name NAME` shows the function's own policy. A caller in the same account can also be allowed by their own IAM policy. [[lam_urlauth]]",
         "For a VPC link: is the load balancer's target healthy, and does its security group let the link in?"
       ],
       q: "A customer asks: do I need API Gateway, or is a function URL enough?",
-      a: "I'd ask what stands between the internet and the code. If it's one function, called by one partner, with IAM sign-in or a public webhook, a function URL is simple and cheap. I'd pick API Gateway as soon as they need limits per customer, API keys, checks on the request, many routes, or a private API. Those are hard to add by hand, and people usually need them later. One warning I'd give: a function URL is public. If the sign-in type is NONE, anyone who finds it can call it, and the customer pays for every call. So I'd set a reserved concurrency as a ceiling. So the real question is who should do the work of sign-in, limits and checks: your own code, or API Gateway.",
+      a: "I'd ask what stands between the internet and the code. If it's one function, called by one partner, with IAM sign-in or a public webhook, a function URL is simple and cheap. I'd pick API Gateway as soon as they need limits per customer, API keys, checks on the request, many routes, or a private API. For all of that it has to be a REST API, because the cheaper HTTP API has only the routes. Those things are hard to add by hand, and people usually need them later. One warning I'd give: a function URL is public. If the sign-in type is NONE, anyone who finds it can call it, and the customer pays for every call. So I'd set a reserved concurrency as a ceiling. So the real question is who should do the work of sign-in, limits and checks: your own code, or API Gateway.",
       basis: "know",
       next: [
         { q: "How does API Gateway talk to a service with no public address?",
-          a: "Through a VPC link to a load balancer in the VPC. If calls time out, check the target's health and the security groups on that path. [[apigw_priv]]" }
+          a: "Through a VPC link to a load balancer in the VPC. If calls time out, check the target's health and the security groups on that path. [[apigw_priv]]" },
+        { q: "Is there a third way?",
+          a: "Yes, since October 2026: a Web Function runs a whole web app, with its own address and a rate limit. [[l_webfn]]" }
+      ] },
+    { id: "lam-web", group: "lambda", imp: "less", title: "Lambda Web Functions: a whole web app on Lambda",
+      what: "Since October 2026, Lambda can run a normal web server, such as an Express app, behind its own HTTPS address. The documentation now calls the older kind, where your code gets one event at a time, an Event Function. [[l_webfn l_rel]]",
+      table: { head: ["Question", "Event Function", "Web Function"],
+        rows: [
+          ["What is your code?", "A handler that gets one event", "A web app that answers requests"],
+          ["How many calls share one copy?", "One, if it runs on demand", "64 at most, or 128 if you raise it [[wf_core]]"],
+          ["How long may a call take?", "30 minutes [[l_timeout]]", "30 seconds, or 15 minutes if you raise it [[wf_core]]"],
+          ["What is it for?", "Queue messages, uploads, schedules", "Web pages and APIs [[l_webfn]]"],
+          ["Which languages?", "All that Lambda supports", "Node.js. Python is still a preview, so not for production [[wf_run wf_py]]"]
+        ] },
+      breaks: [
+        "**502 on the first request.** The app listens on `localhost` or on the wrong port. It must use the address that Lambda puts in `AWS_LAMBDA_HTTP_ENDPOINT`. [[wf_trouble]]",
+        "**Everything says Active, but no page loads.** Lambda doesn't check that the app starts. Send a test request after each release. [[wf_core]]",
+        "**404 through CloudFront, fine without it.** CloudFront passed on the visitor's `Host` header, and Lambda finds the app by that header. [[wf_trouble]]",
+        "**One user sees another user's data.** Many requests share one copy, so they share its global variables too. [[wf_best]]",
+        "**A CORS error.** Lambda adds no CORS headers here. The app has to send them. [[wf_net]]"
+      ],
+      checks: [
+        "`curl -i https://ADDRESS/path`, then read the header `lambda-web-error-type`. `Platform.` points to Lambda and its limits, `Runtime.` and `Application.` to the app. [[wf_trouble]]",
+        "The header `lambda-web-logstream` names the log to open. [[wf_trouble]]",
+        "A 429 has several causes: the rate, the number of copies, or the account. The same header tells you which one. [[wf_trouble]]"
+      ],
+      q: "A customer runs a FastAPI app in a container, and it's idle at night. Could it run on Lambda?",
+      a: "Yes, and there are two ways. The new one is a Lambda Web Function. It runs a normal web app and goes down to zero when nobody uses it. FastAPI works there, but in December 2026 Python is still a preview, and AWS says that a preview isn't for production. For a Node.js app I'd suggest it today. So for this customer I'd take the older way: the same container on an ordinary function, with a small adapter from AWS in front of the app. Before any move I'd ask three things. Does the app keep something in memory between requests? Copies come and go, so that has to move to a database. Does any request run for many minutes? And can the database handle many copies that all open connections? If you haven't used Web Functions or the adapter, say so, and offer the next step: a small test that measures the first call after a quiet hour.",
+      basis: "know",
+      next: [
+        { q: "How is this different from a function URL?",
+          a: "A function URL gives an Event Function an address, and your code still gets one event per call. A Web Function runs the whole web app." },
+        { q: "How do you add the customer's own domain and a firewall?",
+          a: "With CloudFront in front, because the address itself supports neither. Then make sure that only CloudFront may call it. [[wf_net]]" },
+        { q: "How do you undo a bad release?",
+          a: "Each release is a fixed copy, called a revision. Send the traffic back to the one before. [[wf_core]]" },
+        { q: "Where did you read about the adapter?",
+          a: "On AWS's page for it. For new Node.js apps it now recommends Web Functions, and the adapter for other languages and for containers. [[lwa wf_run]]" }
       ] },
     { id: "lab", group: "lambda", imp: "more", title: "Build one function and break it",
-      what: "A tiny function with its own web address lets you see most Lambda failures with your own eyes. You need an AWS account and a browser, and you delete everything at the end. Then open Configuration, Function URL, and create one with the auth type NONE. That makes the address public, so nobody needs to sign in. [[lam_urls]] After the 429 row, remove the limit. Before the CORS row, set the auth type back to NONE. Then turn on CORS in the settings of the address, and try `fetch` again.",
+      what: "A tiny function with its own web address lets you see most Lambda failures with your own eyes. You need an AWS account and a browser, and you delete everything at the end. [[l_start]] Then open Configuration, Function URL, and create one with the auth type NONE. That makes the address public, so nobody needs to sign in. [[lam_urls]] After the 429 row, remove the limit. Before the CORS row, set the auth type back to NONE. Then turn on CORS in the settings of the address, and try `fetch` again.",
       table: { head: ["Do this", "What you should see", "What it teaches"],
         rows: [
           ["Open the address twice", "The first REPORT line has an `Init Duration`. The second doesn't [[l_env]]", "A cold start"],
-          ["Add `?mode=slow`", "An error after 3 seconds, and `Task timed out` in the log [[l_timeout]]", "The default timeout is short"],
+          [
+            "Add `?mode=slow`",
+            "An error after 3 seconds, and `Task timed out` or `Status: timeout` in the log [[l_timeout l_env]]",
+            "The default timeout is short"
+          ],
           ["Add `?mode=crash`", "The caller gets an error without a reason. The log has the trace [[lam_url_mon]]", "The caller never sees why"],
           ["Add `?mode=memory`", "The function is killed, and `Max Memory Used` reaches the memory size [[l_logs]]", "Memory is a wall"],
           [
@@ -605,12 +646,12 @@
           ["Set reserved concurrency to 0", "A 429, and no new log line [[lam_urls]]", "A refused call never runs"],
           ["Change the auth type to AWS_IAM", "A 403, and no new log line [[lam_urlauth]]", "Refused at the door"],
           [
-            "Call it from another site's Console with `fetch(\"ADDRESS\")`",
+            "Open `https://example.com` and run `fetch(\"ADDRESS\")` in its Console",
             "A CORS error in the browser, and a normal call in the log [[w_cors]]",
             "The browser hid the reply"
           ]
         ] },
-      ex: { label: "Lambda console: Create function, Python. Paste this, choose Deploy",
+      ex: { label: "Lambda console: Event Functions, Create Event Function, Python. Paste this, choose Deploy",
         code: "import json, time, boto3\n\ndef lambda_handler(event, context):\n    mode = (event.get(\"queryStringParameters\") or {}).get(\"mode\", \"ok\")\n    print(\"mode:\", mode)\n    if mode == \"slow\":\n        time.sleep(20)\n    if mode == \"crash\":\n        raise ValueError(\"the price arrived as text\")\n    if mode == \"memory\":\n        big = bytearray(300 * 1024 * 1024)\n    if mode == \"s3\":\n        boto3.client(\"s3\").list_buckets()\n    return {\"statusCode\": 200,\n            \"headers\": {\"Content-Type\": \"application/json\"},\n            \"body\": json.dumps({\"ok\": True, \"mode\": mode})}" },
       breaks: [],
       checks: [
@@ -664,7 +705,7 @@
       basis: "know",
       next: [
         { q: "The user was removed from a group, but still has access. Why?",
-          a: "The group is written inside the token. It stays there until the token expires, or until you make the user sign in again." },
+          a: "The group is written inside the token. The old token keeps working until it expires, even after a new sign-in, because the API only checks the signature and the time. So keep its lifetime short. [[c_revoke]]" },
         { q: "Which claim shows the token's type?", a: "`token_use`: `id` or `access`. An API that expects one refuses the other. [[c_verify]]" }
       ] },
     { id: "cog-login", group: "signin", imp: "more", title: "The login page and common sign-in errors",
@@ -699,7 +740,7 @@
         ] },
       breaks: [
         "The two sides were set up with different names. The identity provider needs the address `https://DOMAIN/saml2/idpresponse` and the ID `urn:amazon:cognito:sp:POOL_ID`. [[cog_saml3p]]",
-        "The company replaced its signing certificate. Cognito keeps a copy of the metadata for up to 6 hours, so publish the old and new certificates together during a change. [[cog_samlknow]]",
+        "The company replaced its signing certificate. If Cognito reads the metadata from a web address, it keeps a copy for up to 6 hours, so publish the old and new certificates together during a change. If you uploaded a file, you must load the new one yourself. [[cog_samlknow]]",
         "The user's NameID changed, for example because it was an email address and the person got a new one. Cognito then treats them as a new user. [[cog_samlknow]]",
         "The user pool requires an attribute, such as email, and the note doesn't carry it. [[cog_samlknow]]",
         "One person can't get in: nobody gave them access to the app in the company's system."

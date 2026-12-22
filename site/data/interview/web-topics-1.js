@@ -41,7 +41,7 @@
       basis: "know",
       next: [
         { q: "Which part of the address does DNS need?",
-          a: "Only the host name. The path, such as `/orders`, never leaves the browser until the connection is encrypted." },
+          a: "Only the host name. With HTTPS, the path, such as `/orders`, leaves the browser only after the connection is encrypted." },
         { q: "The name resolves, but to the wrong address. How can that be?",
           a: "A cache still holds the old answer until its time is up, or the user's network has its own DNS. Ask a public DNS server too, and compare." },
         { q: "It opens on your laptop, not on the customer's. What's the first comparison?",
@@ -64,7 +64,7 @@
       basis: "know",
       next: [
         { q: "What makes a POST safe to repeat?",
-          a: "A unique key that the client makes and sends each time. The server saves it, and answers a repeat with the first result. [[b_idem]]" },
+          a: "A unique key that the client makes once and sends again with every retry. The server saves it, and answers a repeat with the first result. [[b_idem]]" },
         { q: "GET is safe to repeat. Can it still cause trouble?", a: "Yes, if it's slow. A thousand impatient reloads can bring down a database." }
       ] },
     { id: "web-headers", group: "web", imp: "less", title: "Headers worth knowing",
@@ -120,9 +120,10 @@
       next: [
         { q: "You get a 502 from three possible places. How do you tell who made it?",
           a: "Read the reply's headers: `server`, `via`, `x-cache`, `x-amzn-requestid`. Then call each layer directly, starting next to the app." },
-        { q: "Is a 404 always the customer's mistake?", a: "No. The route may not be deployed, or a cache may keep an old 404." },
+        { q: "Is a 404 always the customer's mistake?",
+          a: "No. The route may not be deployed, or a cache may keep an old 404. Careful: for a route it doesn't know, a REST API in API Gateway answers 403, not 404. [[a_gwtypes]]" },
         { q: "Which codes may a client retry?",
-          a: "429, 502, 503 and 504, with growing waits. Not 400, 401, 403 or 404, because the answer won't change." }
+          a: "429, 500, 502, 503 and 504, with growing waits, and a POST only with a unique key. Not 400, 401, 403 or 404, because the answer won't change. One exception: DynamoDB reports throttling as a 400, and that one you retry. [[k_retry d_err]]" }
       ] },
     { id: "web-cookies", group: "web", imp: "more", title: "Cookies and sessions",
       what: "A cookie is a small piece of text the server asks the browser to keep and send back with each request. A session is the server's memory of who you are, and the cookie usually carries only the session's ID. [[w_cookies]]",
@@ -142,7 +143,7 @@
       basis: "know",
       next: [
         { q: "What does `SameSite` do?",
-          a: "It controls whether the browser sends the cookie when the request comes from another site. `None` sends it always and needs `Secure`. [[w_setcookie]]" },
+          a: "It controls whether the browser sends the cookie when the request comes from another site. `None` lets it go along from other sites too, and needs `Secure`. Safari and Firefox may still hold it back. [[w_setcookie w_third]]" },
         { q: "Where should a web app keep its login: in a cookie or in `localStorage`?",
           a: "A cookie with `HttpOnly` can't be read by a bad script. `localStorage` can. The cookie then needs protection against requests from other sites." },
         { q: "What's a sticky session, and what's the catch?",
@@ -222,7 +223,7 @@
       basis: "know",
       next: [
         { q: "Does CORS protect the API?",
-          a: "No. It protects the user's browser. Anyone can call the API with curl, so the API still needs its own sign-in check. [[w_cors]]" },
+          a: "No. The browser's own rule, same origin only, protects the user, and CORS loosens it for the sites you name. Anyone can call the API with curl, so the API still needs its own sign-in check. [[w_cors]]" },
         { q: "Why does a simple GET work and a POST with JSON fail?",
           a: "The POST needs a preflight first, and that OPTIONS call isn't answered well. [[w_cors]]" },
         { q: "Why can't you use `*` together with cookies?",
@@ -259,7 +260,7 @@
         { q: "What would you cache for a year, and what never?",
           a: "Files with a hash in their name can stay for a year. The HTML that names them must be checked each time. [[w_cache]]" },
         { q: "A page with private data got cached in the CDN. What now?",
-          a: "Clear it at once, then send `Cache-Control: private, no-store` on such pages, and find out who saw it." }
+          a: "Clear it at once, then send `Cache-Control: private, no-store` on such pages, and find out who saw it. In CloudFront, the minimum TTL must be 0 too, or it keeps them anyway. [[f_behavior]]" }
       ] },
     { id: "web-rest", group: "web", imp: "more", title: "REST, and how SOAP differs",
       what: "REST is a style: each thing has its own address, such as `/orders/42`, and you use HTTP methods such as GET and POST on it. SOAP is a strict protocol: every call is an XML message in an envelope, and a contract file, called a WSDL, lists what you may send. [[cmp_soap w_rest]] Sources for the table: [[cmp_soap]]",
@@ -273,7 +274,7 @@
       breaks: [
         "**REST: everything returns 200.** The error hides in the body, so monitoring sees nothing.",
         "**REST: a GET changes data.** A browser or a cache may repeat a GET at any time, and the change happens twice.",
-        "**SOAP: 415 or 500 at once.** The `Content-Type` is wrong. The server expects XML, for example `application/soap+xml`, and the client sent JSON. [[w3_soap mdn_415]]",
+        "**SOAP: 415 or 500 at once.** The `Content-Type` is wrong. The server expects XML: `text/xml` in version 1.1, `application/soap+xml` in version 1.2. The client sent JSON, or the type of the other version. [[w3_soap11 w3_soap mdn_415]]",
         "**SOAP: it worked for years, and now it fails.** The partner changed the contract, and your client was built from the old one."
       ],
       checks: [
@@ -327,7 +328,7 @@
         { q: "Is a blank page always a JavaScript problem?",
           a: "Most often. Look for a red line in the Console, or a script that returned 404 or HTML." },
         { q: "What's hydration?",
-          a: "The server sends ready HTML, and JavaScript then takes it over in the browser. If the two don't match, buttons may do nothing." }
+          a: "The server sends ready HTML, and JavaScript then takes it over in the browser. Until that's done, buttons do nothing. If the two don't match, a click can even reach the wrong button. [[react_hyd]]" }
       ] },
     { id: "web-devtools", group: "web", imp: "more", title: "Browser developer tools",
       what: "These tools are built into every desktop browser and show each request, its headers, its timing and any script error. For a web problem, they're the fastest way to see which side failed. [[w_devtools g_net]]",
@@ -356,6 +357,64 @@
           a: "A recording of everything the Network panel saw. It can hold cookies and tokens, so ask the customer to remove them before they send it." },
         { q: "A request shows as \"(failed)\" without a status. What does that mean?",
           a: "No answer arrived. It was blocked by the browser or an extension, or the connection broke." }
+      ] },
+    { id: "no-tool", group: "web", imp: "more", title: "They take your tool away: what you use instead",
+      what: "You name a check, and the interviewer says that it isn't possible, for example because there are no logs. One candidate for a support job at Microsoft describes it, and it's good practice for every case in this guide. [[h_ms22]]",
+      table: { head: ["They say", "Then use", "What it still tells you"],
+        rows: [
+          [
+            "There are no logs from the function",
+            "Its metrics: Invocations, Errors, Throttles and Duration [[l_metrics]]",
+            "If it ran, failed, was refused or was slow"
+          ],
+          [
+            "You may not open the logs",
+            "A test call with `aws lambda invoke --log-type Tail`, which sends the log back with the answer [[l_logs]]",
+            "The first error"
+          ],
+          [
+            "Nobody can make it happen again",
+            "The time and the request ID of one past failure, and the access log of that minute [[a_restvars]]",
+            "Which layer answered, and what it said"
+          ],
+          [
+            "It happens on a phone, without browser tools",
+            "The same address in the phone's browser, then the API's access log",
+            "If the call arrived at all"
+          ],
+          [
+            "There's no curl on that machine",
+            "`python3 -c \"import urllib.request as u; print(u.urlopen('https://HOST/').status)\"`, or a CloudShell in the same subnet [[py_urllib cs_vpc]]",
+            "If that place can reach the service"
+          ],
+          ["You can't roll back", "Switch off the new part, or send the traffic to the old version [[l_alias]]", "If the release is the cause"],
+          [
+            "You can't touch production",
+            "The same request against a test copy, then a comparison of the settings",
+            "What's different between the two"
+          ]
+        ] },
+      breaks: [
+        "**You insist.** \"But there must be logs.\" The case stops there.",
+        "**You guess,** because the proof is gone.",
+        "**You miss the clue.** A missing log means something by itself: the function never ran, its role can't write logs, or you're looking in the wrong Region. [[l_exec]]",
+        "**You don't say what you lose.** A metric shows that something failed, but not why."
+      ],
+      checks: [
+        "Practice it: take any scenario here, cross out the first check, and solve it without that one.",
+        "Answer in three steps: \"Fine, then I'd use this. It tells me that. What I lose is the exact error.\"",
+        "Know one way in for each layer: browser, network, API, function and database."
+      ],
+      q: "One of our functions fails, and it leaves no logs at all. What now?",
+      a: "I'd start with the missing logs, because they're a clue. Either the function never ran, or its role may not write logs, or I'm looking in the wrong Region. The metrics work without logs. So I'd look at invocations, errors, throttles and duration for that minute. No invocations means that the problem sits in front of the function, for example a missing permission. Throttles mean that there was no free capacity. A duration that ends exactly at the time limit means that it waited for something. Then I'd ask their team to send one test event, and I'd compare it with a call that works. I'd get the logging fixed on the way, so that the next failure isn't silent. In a support case you often can't see the customer's screen at all. So I'd ask for one small test at a time, and compare the answers.",
+      basis: "know",
+      next: [
+        { q: "And if the metrics are gone too?",
+          a: "Then I'd use what the caller has: the time, the status code and the request ID in the reply. And I'd run one test call next to a call that works." },
+        { q: "All your checks were fine. What next?",
+          a: "I'd say so, and go back to the last thing I've proved. Then I'd test what I took for granted: the right account, the right Region, the right address, the right version." },
+        { q: "How sure are you?",
+          a: "I'd say how sure, and why: \"It's likely the network, because the same call works from another subnet. One test will prove it.\"" }
       ] },
     { id: "web-mobile", group: "web", imp: "more", title: "How a mobile app is different",
       what: "A mobile app calls the same APIs as the website, but on networks, devices and app versions that you don't control. A broken release can't be pulled back at once, because people update when they like.",
@@ -413,7 +472,7 @@
           [
             "Cross-site scripting (XSS)",
             "Text from one user runs as code in another user's page",
-            "Show it as text, not as HTML. React does this by default [[mdn_xss react_jsx]]"
+            "Show it as text, not as HTML. React does this, unless the code uses `dangerouslySetInnerHTML` [[mdn_xss react_jsx]]"
           ],
           [
             "Cross-site request forgery (CSRF)",
@@ -428,7 +487,7 @@
           [
             "Flood of traffic (DDoS)",
             "Many computers send requests at once",
-            "CloudFront and AWS Shield in front, and a rate limit in AWS WAF [[sh_std w_ratehl]]"
+            "CloudFront and AWS Shield in front, and a rate limit in AWS WAF [[sh_std w_ratehl waf_ddos]]"
           ],
           [
             "Leaked access key",
@@ -444,32 +503,32 @@
       ],
       checks: [
         "The access log of CloudFront or the load balancer: which paths, which addresses, which answers?",
-        "For a leaked key, search CloudTrail for the key's ID. It shows what the key did. [[o_trail]]",
+        "For a leaked key, search CloudTrail's event history for the key's ID, one Region at a time. It goes back 90 days, but it doesn't show who read single files in S3. [[o_trail]]",
         "The owner check: in a test account, sign in as user A and ask for user B's record. You should get 403 or 404.",
         "A new firewall rule: count first, read the log, then block. [[w_testing]]"
       ],
       q: "A customer calls: \"We're under attack. Traffic is ten times normal, and the shop is slow.\" What do you do?",
-      a: "First I'd check that it is an attack. A sale can look the same. So I'd open the access log. Which paths, which addresses, and do these visitors act like people? Thousands of calls to one search page, and none for a picture, isn't a person. Then I'd protect the real users. I'd let CloudFront cache what it can, and add a rate rule in AWS WAF, so an address that sends too much gets blocked. Normally I'd run a new rule in count mode first. In an emergency I'd start with a high limit on that one path, and watch if real customers get caught. I'd check the back door too. If the load balancer answers the whole internet, an attacker can walk around CloudFront. So only CloudFront should reach it. AWS Shield Standard already stops the common floods at the network level, for every customer. A flood of normal-looking requests is different. There, the rules are up to us. When it's over, I'd ask two questions with the customer. Which alarm should have told us before the users did? And could the rate rule have been there from the start?",
+      a: "First I'd check that it is an attack. A sale can look the same. So I'd open the access log. Which paths, which addresses, and do these visitors act like people? Thousands of calls to one search page, and none for a picture, isn't a person. Then I'd protect the real users. I'd let CloudFront cache what it can, and add a rate rule in AWS WAF, so an address that sends too much gets blocked. Normally I'd run a new rule in count mode first. In an emergency I'd start with a high limit on that one path, and watch if real customers get caught. I'd check the back door too. If the load balancer answers the whole internet, an attacker can walk around CloudFront. So only CloudFront should reach it. AWS Shield Standard already stops the common floods at the network level, for every customer. A flood of normal-looking requests is different. There, we have to turn on the protection ourselves: a rate rule, or AWS's own rule group against floods. When it's over, I'd ask two questions with the customer. Which alarm should have told us before the users did? And could the rate rule have been there from the start?",
       basis: "know",
       next: [
         { q: "Why isn't a firewall enough against SQL injection?",
           a: "It looks for known patterns, and a new spelling can get past it. The real fix is in the code. The firewall buys time." },
         { q: "A developer pushed an access key to a public repository. What's the first step?",
-          a: "Switch the key off. Then give the app a role, and read in CloudTrail what the key did. Deleting the commit is not the fix. Once the key is dead, the history can stay. [[iam_keyupd gh_secret]]" },
+          a: "Switch the key off. Short-lived credentials that were made with it still work until they run out, so block those too. Then give the app a role, and read in CloudTrail what the key did. Deleting the commit is not the fix. Once the key is dead, the history can stay. [[bl_leak iam_keyupd gh_secret]]" },
         { q: "Would random IDs stop people from seeing other orders?",
           a: "They make guessing harder, but they don't replace the check on the server. Someone may still get the link. [[mdn_idor]]" },
         { q: "How does a rate rule count?",
           a: "It looks back over a window: five minutes by default, one minute at the shortest. It isn't exact, so leave some room. [[w_ratehl]]" }
       ] },
     { id: "web-200", group: "web", imp: "more", title: "The API says success, but nothing happened",
-      what: "A 200 or 202 means that one server accepted the request, and nothing more. The real work may still be waiting, may have failed later, or may have failed inside a reply that says 200. [[mdn_202]]",
+      what: "A 202 means only that the request was accepted, and a 200 means only that one server says it worked. The real work may still be waiting, may have failed later, or may have failed inside a reply that says 200. [[mdn_202]]",
       table: { head: ["What you called", "What you see", "Where the truth is"],
         rows: [
           ["A job in the background", "202, then silence", "The queue, its dead-letter queue and the worker's log [[q_dlq]]"],
           ["Lambda, without waiting", "Accepted at once", "`AsyncEventsDropped`, and the failure destination [[l_async l_dlq]]"],
           ["A REST API without proxy integration", "200 with an error in the body", "The function's log [[a_proxyerr]]"],
           ["A batch write to DynamoDB", "200 with `UnprocessedItems`", "The items listed in the reply [[d_batch]]"],
-          ["A push message", "SNS accepted it", "Delivery status logs [[n_status]]"]
+          ["A push message", "SNS accepted it", "Delivery status logs. They end at Apple or Google, not at the phone [[n_status]]"]
         ] },
       breaks: [
         "The code catches an error, writes no log line and still returns 200.",
@@ -479,12 +538,12 @@
       ],
       checks: [
         "Take one lost item and follow its ID: request, queue message, worker, record. The first place without it is your lead.",
-        "Look in the dead-letter queue early. Failed work ends up there.",
+        "Look in the dead-letter queue early, if there is one. Without one, failed work is thrown away in the end. [[l_async]]",
         "Read the body of the reply, not only the status.",
         "Count. How many were accepted in that hour, and how many finished?"
       ],
       q: "An API returns 200, but some orders never show up. How do you investigate?",
-      a: "I'd first ask what that 200 really promises. Often it only means \"I got your request\". The work happens later, somewhere else. So I'd take one missing order and follow its ID. Did the API save it? Did a message reach a queue? Did a worker pick it up? I'd look in the dead-letter queue early, because that's where failed work ends up. I'd also read the body of the reply, because some APIs put an error inside a 200. Then I'd count. How many orders were accepted in that hour, and how many finished? That tells me if we lost one or a thousand. A status check can't show this kind of failure. You have to count what goes in and what comes out. For the customer, I'd suggest an alarm on the gap between accepted and finished.",
+      a: "I'd first ask what that 200 really promises. Often it only means \"I got your request\". The work happens later, somewhere else. So I'd take one missing order and follow its ID. Did the API save it? Did a message reach a queue? Did a worker pick it up? If they have a dead-letter queue, I'd look there early, because that's where failed work ends up. I'd also read the body of the reply, because some APIs put an error inside a 200. Then I'd count. How many orders were accepted in that hour, and how many finished? That tells me if we lost one or a thousand. A status check can't show this kind of failure. You have to count what goes in and what comes out. For the customer, I'd suggest an alarm on the gap between accepted and finished.",
       basis: "know",
       next: [
         { q: "How would you stop it from being lost again?",
@@ -502,18 +561,22 @@
           ["API Gateway itself", "`Latency` minus `IntegrationLatency` [[a_metrics]]", "Look at the authorizer"],
           ["Cold start", "`Init Duration` in the log [[l_logs]]", "Less code at start, or provisioned concurrency"],
           ["Waiting for a connection", "Connections near the database's limit", "A pool, or RDS Proxy [[r_proxy]]"],
-          ["A slow query", "`EXPLAIN ANALYZE` in Postgres [[pg_index]]", "An index, or fewer rows"],
+          [
+            "A slow query",
+            "`EXPLAIN ANALYZE` in Postgres. It really runs the query, so take care with a write [[pg_index]]",
+            "An index, or fewer rows"
+          ],
           ["One query for every row", "A trace with many tiny calls", "One query for all of them"],
           ["A big reply", "The size column in the Network panel", "Pages of 50, compression"]
         ] },
       breaks: [
-        "The average looks fine while 1 user in 100 waits 8 seconds. Look at p95 and p99. [[o_stats]]",
+        "The average looks fine while 2 users in 100 wait 8 seconds. Look at p99, because p95 misses them too. [[o_stats]]",
         "Slow only at peak time means waiting in line. Slow all day means that the work itself is slow.",
         "Slow for one customer often means more data. The query that is fine for 100 rows is slow for a million.",
         "It gets slower for days, until a restart helps. That points to a memory leak or to connections that are never given back."
       ],
       checks: [
-        "One call, timed in parts: `curl -s -o /dev/null -w \"dns %{time_namelookup} tls %{time_appconnect} first byte %{time_starttransfer} total %{time_total}\" URL`",
+        "One call, with a time stamp for each step. Each number counts from the start, so subtract to get one part: `curl -s -o /dev/null -w \"dns %{time_namelookup} tls %{time_appconnect} first byte %{time_starttransfer} total %{time_total}\" URL` [[curl_man]]",
         "Ask when it started, and what changed that day: a release, more data, more users.",
         "One X-Ray trace of a slow call next to one of a fast call. Which bar grew? [[x_concepts]]"
       ],
@@ -524,7 +587,7 @@
         { q: "The query is fast by itself, but slow inside the app. Why?",
           a: "It may wait for a free connection, or run hundreds of times. A trace shows both." },
         { q: "You add an index. What can go wrong?",
-          a: "Reads get faster, but every write now updates the index too. It also takes space, and building it can lock a busy table." },
+          a: "Reads get faster, but every write now updates the index too. It also takes space, and in Postgres, building it blocks writes to the table, unless you use `CREATE INDEX CONCURRENTLY`. [[pg_cic]]" },
         { q: "What is a safe quick fix while you look for the cause?",
           a: "Give users a smaller page of results, cache the common answer for a short time, or roll back the release that started it." }
       ] },
@@ -539,7 +602,7 @@
       breaks: [
         "**A few 502s all day, no pattern.** The app closes idle connections sooner than the load balancer does. Make the app's keep-alive time longer than the load balancer's idle timeout. [[elb_trouble]]",
         "**502s during each release.** Servers are taken away while they still work on requests. Raise the deregistration delay. [[elb_trouble]]",
-        "**All targets unhealthy, but the site works by hand.** The health check asks for another path, or gets a redirect. It wants a 200 unless you change that. [[v_health]]",
+        "**All targets unhealthy, but the site works by hand.** The health check asks for another path, or gets a redirect. It wants a 200 unless you change that. When no target is healthy, the load balancer sends requests to all of them anyway. [[v_health]]",
         "**Two targets, half of the requests fail.** One server is bad, and it takes every second request."
       ],
       checks: [
@@ -563,14 +626,26 @@
       table: { head: ["Job", "Tool", "Where you meet it"],
         rows: [
           ["Hide data on its way", "Encryption with TLS", "Every HTTPS address"],
-          ["Hide data at rest", "One shared key for both directions, usually from KMS [[mdn_sym kms_dg]]", "Files in S3, a database disk"],
+          [
+            "Hide data at rest",
+            "One shared key for both directions, kept by S3 itself or by KMS [[mdn_sym kms_dg s3_kms]]",
+            "Files in S3, a database disk"
+          ],
           ["Check a password", "A slow hash with a random salt", "Argon2id, scrypt or bcrypt [[owasp_pw]]"],
-          ["Prove who sent it", "A private key signs, a public key checks [[mdn_pub]]", "JWTs, SAML, certificates"],
-          ["Prove an AWS call is yours", "A signature made with your secret key [[sigv4]]", "Every SDK and CLI call"]
+          [
+            "Prove who sent it",
+            "A private key signs, a public key checks [[mdn_pub]]",
+            "SAML, certificates and most JWTs. A JWT with `HS256` uses a shared secret instead [[rfc_jwt]]"
+          ],
+          [
+            "Prove an AWS call is yours",
+            "A signature made with a key that comes from your secret key [[sigv4]]",
+            "Almost every SDK and CLI call. An app's sign-in call to Cognito isn't signed [[cog_public]]"
+          ]
         ] },
       breaks: [
         "**403 `SignatureDoesNotMatch`.** The request changed after it was signed, or it was signed with the wrong secret key. [[i_sig]]",
-        "**\"Signature expired\".** The clock on that machine is wrong. [[i_sig]]",
+        "**\"Signature expired\".** The clock on that machine is slow, or the request arrived more than 5 minutes after it was signed. [[i_sig sigv4]]",
         "**The file is allowed, but the key isn't.** A role that may read the S3 file still gets AccessDenied if it may not use the KMS key. [[s_403]]",
         "**Base64 is not encryption.** Anyone can read the inside of a JWT, so never put a secret in it. [[j_jwt]]"
       ],
@@ -580,7 +655,7 @@
         "`aws s3api head-object --bucket NAME --key FILE` shows whether the file uses a KMS key, and which one."
       ],
       q: "What's the difference between encrypting, hashing and signing? Where does a web app use each one?",
-      a: "Encrypting hides data, and you can get it back with the key. Hashing makes a fingerprint, and you can't go back. Signing proves who wrote something and that nobody changed it. A web app uses all three when one person signs in. The connection is encrypted with TLS. The password is checked against a slow, salted hash, so a stolen database doesn't give away the passwords. And the token that comes back is signed, so the API can trust it without asking again. For files in S3, most of this is one setting. The part that goes wrong is usually the permission to use the key. When I debug this, I keep one thing in mind: two separate permissions can be involved. A role can be allowed to read the file and still be refused, because it isn't allowed to use the key. And if a signed call fails, I check the clock before anything clever.",
+      a: "Encrypting hides data, and you can get it back with the key. Hashing makes a fingerprint, and you can't go back. Signing proves who wrote something and that nobody changed it. A web app uses all three when one person signs in. The connection is encrypted with TLS. The password is checked against a slow, salted hash, so a stolen database doesn't give away the passwords. And the token that comes back is signed, so the API can trust it without asking again. S3 encrypts every new file by itself, and one setting decides whose key it uses. With a KMS key, the part that goes wrong is usually the permission to use it. When I debug this, I keep one thing in mind: two separate permissions can be involved. A role can be allowed to read the file and still be refused, because it isn't allowed to use the key. And if a signed call fails, I check the clock before anything clever.",
       basis: "know",
       next: [
         { q: "Why a slow hash for passwords, and not a fast one?",
@@ -595,9 +670,9 @@
     { id: "mobile-links", group: "web", imp: "less", title: "Mobile apps: links, sign-in and certificates",
       what: "A phone can open a web link in the app and not in the browser, if the website and the app both say that they belong together. Sign-in should happen in the phone's real browser and then come back to the app by such a link. [[and_links rfc8252]]",
       breaks: [
-        "**The link opens the browser, not the app.** The file on the website that names the app is missing, blocked, or has the wrong app signature. On iOS it's `apple-app-site-association`. On Android it's `assetlinks.json`. [[apple_ul and_links]]",
+        "**The link opens the browser, not the app.** The file on the website that names the app is missing, blocked, or names the wrong app: by its app ID on iOS, by its signing fingerprint on Android. On iOS it's `apple-app-site-association`. On Android it's `assetlinks.json`. [[apple_ul and_links]]",
         "**Google sign-in fails inside the app.** The app shows the login page in an embedded web view. The standard says to use the browser. [[rfc8252]]",
-        "**After sign-in, nothing happens.** The redirect address isn't on the allowed list, or the app isn't registered for it.",
+        "**After sign-in, nothing happens.** The app isn't registered for the redirect address, so the phone has nothing to open. If the address isn't on the allowed list, you see an error at the start, such as `redirect_mismatch`. [[c_trouble]]",
         "**All old app versions stop at once, the browser is fine.** The app accepts only one fixed certificate, called pinning, and the server's certificate was renewed. [[g_android]]"
       ],
       checks: [

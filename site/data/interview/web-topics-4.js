@@ -31,7 +31,7 @@
     { id: "code-logs", group: "code", imp: "more", title: "Search a log from the command line",
       what: "A log is a text file with one event per line, so a few small commands can find the pattern in a million lines. First you filter the lines, then you cut out one field, then you count. [[man_grep man_awk]] In order: the last 20 lines with a 502, a count of every status code, the paths that fail most, and each crash with the lines around it.",
       ex: { label: "An access log line, and the four searches you need most",
-        code: "203.0.113.9 - - [22/Dec/2026:10:15:32 +0000] \"POST /orders HTTP/1.1\" 502 157 0.041\n\ngrep ' 502 ' access.log | tail -20\nawk '{print $9}' access.log | sort | uniq -c | sort -rn\nawk '$9 == 502 {print $7}' access.log | sort | uniq -c | sort -rn | head\ngrep -B2 -A5 'Traceback' app.log | less" },
+        code: "203.0.113.9 - - [22/Dec/2026:10:15:32 +0000] \"POST /orders HTTP/1.1\" 502 157 0.041\n\nawk '$9 == 502' access.log | tail -20\nawk '{print $9}' access.log | sort | uniq -c | sort -rn\nawk '$9 == 502 {print $7}' access.log | sort | uniq -c | sort -rn | head\ngrep -B2 -A30 'Traceback' app.log | less" },
       breaks: [
         "**You search for \"error\" and get thousands of lines.** Count by type first, then open the biggest group.",
         "**The time zones differ.** The customer says 10:15, and the log is in UTC.",
@@ -50,14 +50,14 @@
         { q: "How do you match two or more spellings?",
           a: "With a pattern, called a regular expression. `grep -Ei 'time(d)? ?out' app.log` finds timeout, time out and timed out. [[man_grep]]" },
         { q: "How would you find errors that happen every hour?",
-          a: "Cut the time down to the hour and count: `grep ERROR app.log | cut -c1-13 | uniq -c`. A flat number with one spike each hour points to a scheduled job." }
+          a: "Cut the time down to the minute and count: `grep ERROR app.log | cut -c1-16 | uniq -c`. A spike at the same minute of every hour points to a scheduled job." }
       ] },
     { id: "code-git", group: "code", imp: "more", title: "Undo a change in Git without hurting anyone",
-      what: "Git keeps the history of your code as a chain of saved changes, called commits. To undo a commit that others already have, add a new commit that reverses it, and don't erase the old one. [[git_revert git_undo]]",
+      what: "Git keeps the history of your code as a chain of saved versions, called commits. To undo a commit that others already have, add a new commit that reverses it, and don't erase the old one. [[git_revert git_undo]]",
       table: { head: ["Your situation", "Command", "What it does"],
         rows: [
           ["The bad change is already shared", "`git revert COMMIT`", "Adds a new commit that reverses it. History stays [[git_revert]]"],
-          ["A change you haven't committed", "`git restore FILE`", "Puts the saved version back. Your edit is gone [[git_restore]]"],
+          ["An edit you haven't added yet with `git add`", "`git restore FILE`", "Puts the saved version back. Your edit is gone [[git_restore]]"],
           ["A local commit nobody has seen", "`git reset --soft HEAD~1`", "Removes the commit, keeps your files [[git_reset]]"],
           ["You lost a commit", "`git reflog`", "Lists where your branch was, so you can go back [[git_reflog]]"],
           ["You don't know which commit broke it", "`git bisect`", "Halves the list until one commit is left [[git_bisect]]"]
@@ -91,7 +91,7 @@
           ["Why not `def add(x, items=[])`?", "The list is made once and shared by all calls, so old items come back [[py_faq]]"],
           [
             "Threads for heavy maths?",
-            "They don't help in standard Python, because one thread runs at a time. Use several processes. Threads do help with waiting [[py_gil]]"
+            "They don't help plain Python code, because only one thread runs it at a time. Use several processes, or a library such as NumPy. Threads do help with waiting [[py_gil]]"
           ],
           ["What does `with open(...)` do?", "It closes the file, even if an error happens [[py_err]]"]
         ] },
@@ -120,9 +120,9 @@
       ex: { label: "The two mistakes behind many \"random\" errors",
         code: "const res = await fetch(\"/api/orders\");\nif (!res.ok) throw new Error(\"HTTP \" + res.status);  // without this line, a 500 looks fine\nconst orders = await res.json();                     // without await, you get a promise, not the data" },
       breaks: [
-        "**A missing `await`.** The next line runs too early, and the value is an empty promise. It may work on a fast network and fail on a slow one. [[mdn_prom]]",
-        "**`fetch` didn't throw.** It fails only when no answer comes. A 404 or a 500 counts as an answer. [[mdn_fetch]]",
-        "**An unhandled rejection.** A promise failed and no code caught it. The page just stops, with one line in the console. [[mdn_unhandled]]",
+        "**A missing `await`.** The next line runs too early, and gets a promise, not the data. If it only needs the step before to be finished, it may work on a fast network and fail on a slow one. [[mdn_prom]]",
+        "**`fetch` didn't throw.** It fails only when no answer reaches your code, because the network is down or CORS blocks it. A 404 or a 500 counts as an answer. [[mdn_fetch]]",
+        "**An unhandled rejection.** A promise failed and no code caught it. That piece of work just stops, and the user sees nothing. There's only one line in the console. [[mdn_unhandled]]",
         "**`Cannot read properties of null`.** The reply came back empty or in another shape, and the code didn't expect it.",
         "**Two answers arrive in the wrong order.** The user types fast, and the older search result overwrites the newer one."
       ],
@@ -159,7 +159,7 @@
       ],
       checks: [
         "Ask for the three most common questions the app asks. Do they match the keys and indexes?",
-        "Postgres: `EXPLAIN ANALYZE` shows if a query reads the whole table. [[pg_index]]",
+        "Postgres: `EXPLAIN ANALYZE` shows if a query reads the whole table. It really runs the query, so take care with a write. [[pg_index]]",
         "For a lost change, compare the times of the two writes."
       ],
       q: "A customer asks whether to use Postgres or DynamoDB for a new mobile app. How do you help them decide?",
@@ -182,14 +182,18 @@
           ["List", "Items in a row. To find one, you may look at all of them", "A page that gets slower as data grows"],
           ["Hash table (dictionary)", "Jumps straight to a key [[py_design]]", "A cache, or a DynamoDB partition key"],
           ["Tree", "Splits the search at each step", "A database index"],
-          ["Queue and stack", "First in, first out. Last in, first out", "SQS. The call stack in an error [[mdn_callstack]]"],
+          ["Queue and stack", "First in, first out. Last in, first out", "An SQS FIFO queue. The call stack in an error [[mdn_callstack]]"],
           ["O(n) and O(n²)", "Twice the data takes twice as long, or four times as long", "A loop inside a loop: fine in a test, dead in production"],
           [
             "Process and thread",
             "A process has its own memory. Threads share it [[man_proc]]",
             "Two threads change one value, and one change is lost"
           ],
-          ["Deadlock", "Two workers each wait for the other", "A database that stops with no error"]
+          [
+            "Deadlock",
+            "Two workers each wait for the other",
+            "A program that hangs with no error. A database notices it, and ends one of the two with an error [[pg_locks]]"
+          ]
         ] },
       breaks: [
         "Works with 100 rows and times out with 100,000. Look for a loop inside a loop, or one query for each row.",
@@ -201,17 +205,17 @@
       basis: "know",
       next: [
         { q: "What is a race condition?",
-          a: "Two things run at the same time, and the result depends on who is first. It fails rarely and never in a test. The fix is a lock, a transaction, or a \"save only if unchanged\" rule." }
+          a: "Two things run at the same time, and the result depends on who is first. It fails rarely and never in a test. The fix is a lock, a transaction with strict isolation, or a \"save only if unchanged\" rule." }
       ] },
     { id: "code-write", group: "code", imp: "less", title: "Write a small function out loud",
-      what: "Amazon's page for technical roles tells you to practice code without an editor, because interviewers look at how you use what you know. [[amz_topics]] These five are small jobs from support work, so learn the shape and not every line.",
+      what: "Amazon's interview page for software developers tells you to practice code outside an IDE, the editor that checks and completes your code, because interviewers look at how you use what you know. [[amz_topics]] These five are small jobs from support work, so learn the shape and not every line.",
       ex: { label: "Five small functions in Python",
-        code: "# 1. Count the status codes in a log\ncounts = {}\nfor line in open(\"access.log\"):\n    parts = line.split()\n    if len(parts) > 2:              # skip broken lines\n        counts[parts[2]] = counts.get(parts[2], 0) + 1\n\n# 2. Try a call again, but only when that can help\ndef call_with_retry(call, tries=4):\n    for attempt in range(tries):\n        try:\n            return call()\n        except HttpError as err:\n            last = attempt == tries - 1\n            if last or err.status not in (429, 502, 503, 504):\n                raise\n            time.sleep(random.uniform(0, 2 ** attempt))\n\n# 3. Which orders came twice?\nseen, twice = set(), set()\nfor order in orders:\n    if order[\"id\"] in seen:\n        twice.add(order[\"id\"])\n    seen.add(order[\"id\"])\n\n# 4. Which orders never reached the second system?\narrived = {row[\"id\"] for row in target}\nmissing = [r[\"id\"] for r in source if r[\"id\"] not in arrived]\n\n# 5. Read every page of a list, not only the first\nrows, token = [], None\nwhile True:\n    page = get_page(token)\n    rows += page[\"items\"]\n    token = page.get(\"next\")\n    if not token:\n        break" },
+        code: "# 1. Count the status codes in a log\ncounts = {}\nfor line in open(\"access.log\"):\n    parts = line.split()\n    if len(parts) > 2:              # skip broken lines\n        counts[parts[2]] = counts.get(parts[2], 0) + 1\n\n# 2. Try a call again, but only when that can help\ndef call_with_retry(call, tries=4):\n    for attempt in range(tries):\n        try:\n            return call()\n        except HttpError as err:\n            last = attempt == tries - 1\n            if last or err.status not in (429, 500, 502, 503, 504):\n                raise\n            time.sleep(random.uniform(0, 2 ** attempt))\n\n# 3. Which orders came twice?\nseen, twice = set(), set()\nfor order in orders:\n    if order[\"id\"] in seen:\n        twice.add(order[\"id\"])\n    seen.add(order[\"id\"])\n\n# 4. Which orders never reached the second system?\narrived = {row[\"id\"] for row in target}\nmissing = [r[\"id\"] for r in source if r[\"id\"] not in arrived]\n\n# 5. Read every page of a list, not only the first\nrows, token = [], None\nwhile True:\n    page = get_page(token)\n    rows += page[\"items\"]\n    token = page.get(\"next\")\n    if not token:\n        break" },
       breaks: [
         "**You start to type at once.** Say the task back first, and ask for one example of the input.",
         "**You forget the odd cases.** An empty file, a broken line, a missing field.",
         "**You put a loop inside a loop.** With 100 rows it's fine. With 100,000 it takes forever. A set or a dictionary finds a row at once. [[py_design]]",
-        "**You retry everything.** A 400 stays a 400, and a payment may be charged twice if it isn't safe to repeat."
+        "**You retry everything.** Most 400s fail the same way again. One exception: DynamoDB reports throttling as a 400. And a payment may be charged twice if it isn't safe to repeat. [[d_err]]"
       ],
       checks: [
         "Walk through the code with three lines of input, and say each value out loud.",
@@ -233,7 +237,11 @@
       table: { head: ["Question", "Standard", "Express"],
         rows: [
           ["How long can one run take?", "Up to 1 year", "Up to 5 minutes"],
-          ["How often does a step run?", "Once, unless you add a retry", "At least once, so it may run twice"],
+          [
+            "How often does a step run?",
+            "Once, unless you add a retry",
+            "If nobody waits for the result: at least once, so it may run twice. If the caller waits: at most once"
+          ],
           ["Good for", "Orders, payments, approvals", "Many short events"],
           ["Restart from the failed step?", "Yes, for 14 days", "No"]
         ] },
@@ -241,16 +249,16 @@
         "One failed step ends the whole run. That's the default. You add `Retry` for short problems and `Catch` for a plan B. [[sfn_err]]",
         "A step waits for an answer that never comes, and the run hangs. Give such steps a `TimeoutSeconds`. [[sfn_best]]",
         "The data passed between steps is over 256 KiB. Put it in S3 and pass its address. [[sfn_limits sfn_best]]",
-        "A loop runs so long that the run reaches 25,000 history events and fails. [[sfn_limits]]",
+        "A loop runs so long that a Standard run reaches 25,000 history events and fails. [[sfn_limits]]",
         "The state machine's own role may not call the function or the queue."
       ],
       checks: [
-        "Console: open the run. The failed step is marked, with its error, its cause and its input. [[sfn_exec]]",
+        "Console: open the run. The failed step is marked, with its error, its cause and its input. An Express run shows this only if logging is on. [[sfn_exec]]",
         "Before you run it again, ask what each finished step did. Did it charge a card? Did it send an email?",
-        "After the fix, use redrive on a Standard run. It continues from the failed step and doesn't repeat the finished ones. [[sfn_redrive]]"
+        "After the fix, use redrive on a Standard run. It continues from the failed step and doesn't repeat the finished ones. It uses the same input and the same version of the workflow. If you changed the workflow itself, start a new run. [[sfn_redrive]]"
       ],
       q: "A workflow has five steps. Step four failed for 200 orders overnight. What do you do?",
-      a: "I'd start with the state of those orders. Steps one to three are done, step four failed, and step five never ran. So first I'd ask what steps one to three did. If one of them charged a card, I must not run it twice. Next, the cause. I'd open one failed run and read the error and the input. Then I'd check whether all 200 failed the same way. If a service was down for ten minutes, the fix is a retry. If the input is bad, a retry won't help. Once it's fixed, I'd continue from step four. A Standard workflow can do that for 14 days with a redrive, and it doesn't repeat the finished steps. I'd try one order, check it end to end, and then do the rest. The order is the same as in any failure: stop the harm, see what state the data is in, repair it, and then close the gap.",
+      a: "I'd start with the state of those orders. Steps one to three are done, step four failed, and step five never ran. So first I'd ask what steps one to three did. If one of them charged a card, I must not run it twice. Next, the cause. I'd open one failed run and read the error and the input. Then I'd check whether all 200 failed the same way. If a service was down for ten minutes, the fix is a retry. If the input is bad, a retry won't help, and the function has to learn to handle it. Once the function or the service is fixed, I'd continue from step four. A Standard workflow can do that for 14 days with a redrive, and it doesn't repeat the finished steps. I'd try one order, check it end to end, and then do the rest. The order is the same as in any failure: stop the harm, see what state the data is in, repair it, and then close the gap.",
       basis: "know",
       next: [
         { q: "How do you undo steps one to three if step four can never work?",
@@ -258,42 +266,46 @@
         { q: "Which errors should you retry?",
           a: "Short ones, such as a timeout or throttling. Not bad input, because it fails the same way each time." },
         { q: "Why not write this as one Lambda function that calls the others?",
-          a: "You'd pay for the waiting, a timeout would lose your place, and you'd write the retries yourself." }
+          a: "In a plain function you'd pay for the waiting, a timeout would lose your place, and you'd write the retries yourself." },
+        { q: "Can Lambda remember the place by itself?",
+          a: "Yes, with durable functions. The code saves a checkpoint after each step, skips finished steps after a failure, and can go on for up to a year. AWS suggests them for logic inside Lambda, and Step Functions for work across many services. [[l_durable l_dursfn]]" }
       ] },
     { id: "events", group: "flow", imp: "less", title: "EventBridge, and choosing between SNS, SQS and Step Functions",
       what: "EventBridge receives events, compares each one with your rules, and sends the matches to targets such as a Lambda function. If a rule doesn't match or a target can't be called, nothing crashes, so the only sign may be silence. [[eb_what]]",
       table: { head: ["Service", "Use it to", "Easy way to remember"],
         rows: [
-          ["SQS", "Keep work until someone finishes it", "A to-do list"],
+          ["SQS", "Keep work until someone finishes it, for up to 14 days", "A to-do list"],
           ["SNS", "Send one message to many places at once", "A loudspeaker"],
           ["EventBridge", "Send each event to the right place by its content", "A sorting desk"],
           ["Step Functions", "Run steps in order and remember the place", "A checklist"]
         ] },
       breaks: [
         "The pattern doesn't match. One wrong capital letter or field is enough.",
-        "EventBridge may not call the target. That isn't retried. The event goes to the dead-letter queue, or it's lost. [[eb_dlq]]",
-        "The target is down for a long time. EventBridge retries for 24 hours and up to 185 times, then drops the event unless there's a dead-letter queue. [[eb_retry]]",
+        "EventBridge isn't allowed to call the rule's target. That isn't retried. The event goes to the dead-letter queue, or it's lost. [[eb_dlq]]",
+        "The target is down for a long time. By default, EventBridge tries a rule's target again for 24 hours and up to 185 times. Then it drops the event, unless there's a dead-letter queue. [[eb_retry]]",
         "The same event arrives twice. A rule can run more than once, so make the target safe to repeat. [[eb_trouble]]",
-        "SNS sends to SQS, but nothing arrives: the queue's policy must let the topic send. [[sns_sqs]]"
+        "SNS sends to SQS, but nothing arrives: the queue's policy must let the topic send. If your own KMS key encrypts the queue, the key's policy must let SNS use it too. [[sns_sqs n_kms]]"
       ],
       checks: [
-        "Metrics tell you where it stopped. `TriggeredRules` is zero: the pattern. `FailedInvocations` goes up: the target or its permission. [[eb_metrics]]",
+        "Metrics tell you where it stopped. No data for `TriggeredRules`: the event never came, or the pattern doesn't match. `FailedInvocations` goes up: the target or its permission. It counts only the final failures, so look at `RetryInvocationAttempts` too. [[eb_metrics]]",
         "Dead-letter queue: each message carries the rule, the target and an `ERROR_CODE`, such as `NO_PERMISSIONS`. [[eb_dlq]]"
       ],
       q: "A rule should start a function for every new order. Some days nothing runs. Where do you look?",
-      a: "I'd find out which half is broken: does the rule match, or does the call fail? The metrics tell me. If the rule never triggers on those days, the event didn't arrive or it doesn't match the pattern. I'd take one real event and compare it with the pattern, field by field. If the rule triggers and the call fails, I'd look at the target's permission and its throttling. Next I'd ask what happened to the lost orders. Without a dead-letter queue, EventBridge drops an event after its retries. So I'd add that queue first, because it saves the next one, and it tells me the reason. Silence is the hard part here. So I'd suggest one simple check: orders created, compared with orders handled.",
+      a: "I'd find out which half is broken: does the rule match, or does the call fail? The metrics tell me. If the rule never triggers on those days, the event didn't arrive or it doesn't match the pattern. I'd take one real event and compare it with the pattern, field by field. If the rule triggers and the call fails, I'd look at the target's permission. If EventBridge shows no failure, I'd look at the function's own metrics, because EventBridge only hands the event over. Next I'd ask what happened to the lost orders. Without a dead-letter queue, EventBridge drops an event after its retries. So I'd add that queue first, because it saves the next one, and it tells me the reason. Silence is the hard part here. So I'd suggest one simple check: orders created, compared with orders handled.",
       basis: "know",
       next: [
         { q: "EventBridge or SNS?",
-          a: "SNS for one message to many subscribers at high speed. EventBridge when the content decides where an event goes, or when it comes from an AWS service or a partner." },
+          a: "SNS for one message to many subscribers at high speed. EventBridge when the content decides where an event goes, or when it comes from an AWS service or a partner. SNS can filter too, with a simple policy for each subscriber. [[n_filter]]" },
         { q: "How do two services react to one order without knowing each other?",
-          a: "Send the event to SNS or EventBridge, and give each service its own SQS queue. If one is down, its queue keeps the work." }
+          a: "Send the event to SNS or EventBridge, and give each service its own SQS queue. If one is down, its queue keeps the work." },
+        { q: "Is a dropped event gone for good?",
+          a: "On a classic bus it is, unless you set up an archive or a dead-letter queue. A newer kind of custom bus, out since September 2026, keeps events for 24 hours or longer. It has subscribers in place of rules, and by default it gives up after 5 retries or 5 minutes. So ask which kind it is. [[eb_arch nw_eb eb_newretry]]" }
       ] },
     { id: "iot", group: "flow", imp: "less", title: "AWS IoT Core: devices that can't connect",
-      what: "AWS IoT Core lets devices, such as sensors, send and receive small messages, usually over a protocol called MQTT. Each device proves who it is with a certificate, and a policy says what it may do. [[iot_what iot_mqtt iot_policies]]",
+      what: "AWS IoT Core lets devices, such as sensors, send and receive small messages, usually over a protocol called MQTT. A device usually proves who it is with a certificate, a mobile app does it with Cognito, and a policy says what they may do. [[iot_what iot_mqtt iot_policies]]",
       breaks: [
         "**It never connects.** The certificate isn't active, no policy is attached, or the device uses the wrong address. [[iot_conn]]",
-        "**It connects, but its messages go nowhere.** The policy doesn't allow that topic. Everything is refused until a policy allows it. [[iot_conn]]",
+        "**It connects, but its messages go nowhere.** The policy doesn't allow that topic. Everything is refused until a policy allows it. The connection may also be cut, with the reason `AUTH_ERROR`. [[iot_conn iot_life]]",
         "**Two devices throw each other off, again and again.** They use the same client ID. The newer connection wins, and the older one is cut. [[iot_life]]",
         "**It drops after quiet periods.** The device sent nothing for one and a half times its keep-alive time. [[iot_life]]",
         "**You fixed the policy, and it still fails.** Policy changes take 6 to 8 minutes. [[iot_policies]]",
@@ -309,9 +321,9 @@
       basis: "know",
       next: [
         { q: "How sure can you be that a message arrived?",
-          a: "With QoS 0 it's sent once and may be lost. With QoS 1 it's sent until it's confirmed, so it can arrive twice. IoT Core has no QoS 2. [[iot_mqtt]]" },
+          a: "With QoS 0 nobody confirms it, so it may be lost, and in IoT Core it may even arrive twice. With QoS 1 it's sent until it's confirmed, so it can arrive twice. IoT Core has no QoS 2. [[iot_mqtt]]" },
         { q: "Which three things does every device need?",
-          a: "A certificate that is registered and active, a policy that allows connect, publish and subscribe, and the right address. [[iot_conn]]" }
+          a: "A certificate that is registered and active, a policy that allows connect, publish, subscribe and receive, and the right address. [[iot_conn]]" }
       ] }
   ]);
 })();

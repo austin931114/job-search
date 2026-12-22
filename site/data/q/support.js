@@ -81,7 +81,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "imp": {
    "support": "more"
   },
-  "q": "Somebody deletes a production table. The data is also copied to a second Region at all times. What gets it back?",
+  "q": "A faulty script deletes all orders in a production table. The data is also copied to a second Region at all times. What gets the orders back?",
   "o": [
    "A switch to the second Region",
    "A second Availability Zone",
@@ -94,7 +94,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "e": "A live copy follows every change, also the wrong ones. Only a backup from an earlier moment helps. The restore makes a new table, so the app must be pointed to it.",
   "w": [
    "The delete was copied there within a moment.",
-   "It holds the same current state, and there the table is gone too.",
+   "It holds the same current state, and there the orders are gone too.",
    "",
    "A restart doesn't undo a delete."
   ],
@@ -183,7 +183,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "imp": {
    "support": "more"
   },
-  "q": "A customer has backups but has never tested a recovery. What is a good first test?",
+  "q": "A customer has backups but has never tested a recovery. What is a good first test of those backups?",
   "o": [
    "Switch the live system over at noon",
    "Restore a backup into an empty place, check the data and write down how long it took",
@@ -197,7 +197,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": [
    "That's the last step, not the first, and not at the busiest hour.",
    "",
-   "Reading doesn't show whether the restore works or how long it takes.",
+   "It's worth doing too, but reading doesn't show whether the restore works or how long it takes.",
    "Never risk real data in a first test."
   ],
   "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp03.html",
@@ -435,8 +435,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": [
    "",
    "That's only the last layer. The layers above repeat the whole chain.",
-   "That would be two layers.",
-   "The tries multiply. They don't add up."
+   "That's three plus three plus three. The tries multiply.",
+   "That's three plus three. One layer is missing, and the tries multiply."
   ],
   "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp03.html",
   "from": [
@@ -669,7 +669,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "Quotas belong to one account and one Region. A raise in the first Region doesn't count in the second. Check them in advance, and practice the switch.",
+  "e": "Most quotas belong to one account and one Region. A raise in the first Region doesn't count in the second. Check them in advance, and practice the switch.",
   "w": [
    "Servers there start just as fast.",
    "Distance adds delay. It doesn't stop a server from starting.",
@@ -737,7 +737,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "Stop the damage, fix the moment in time, then restore to just before it. The restore creates a new table. Check it before the app uses it.",
+  "e": "Stop the damage, note the time, then restore. A deleted DynamoDB table comes back from the copy that AWS makes at the delete, if point-in-time recovery was on. The restore creates a new table. Check it before the app uses it.",
   "w": [
    "The app may fill it with half of the data, and that makes the repair harder.",
    "",
