@@ -13,7 +13,7 @@
 **Closing date:** not stated. Published 2026-12-17.
 **PDF:** output/064-vcluster-people-engineer-cv-yong-nan-chang-2026-12-21.pdf
 **Batch ID:** 064
-**Status:** Evaluated 2026-12-21; not submitted yet.
+**Status:** Applied 2026-12-22 (owner said "apply those in chrome", Top 10 batch). Answers: name, email, LinkedIn, location Aldie, VA, CV. Optional Additional Information left blank.
 
 **Apply.** A new role building LLM agents, automations, MCP connections and dashboards for the People team at the Kubernetes company behind vCluster. Your agent, MCP, pipeline and dashboard work fits; HR systems and TypeScript are the gaps.
 

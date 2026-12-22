@@ -1,4 +1,4 @@
-Not submitted yet (prepared 2026-12-21 for the owner's Top 10 batch).
+Submitted 2026-12-22 (owner said "apply those in chrome", Top 10 batch). Ashby showed "Your application was successfully submitted."
 
 # Application draft: vCluster Labs, People Engineer (AI Engineer for HR)
 
