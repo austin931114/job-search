@@ -27,6 +27,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:ssh"
     ]
@@ -55,6 +58,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:ssh-key"
     ]
@@ -85,6 +91,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:process"
     ]
@@ -114,6 +123,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:pid"
     ]
@@ -144,6 +156,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:signal"
     ]
@@ -174,6 +189,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:systemd"
     ]
@@ -202,6 +220,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:journalctl"
     ]
@@ -231,6 +252,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:cron"
     ]
@@ -257,6 +281,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:path-variable"
     ]
@@ -286,6 +313,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:file-permissions"
     ]
@@ -314,6 +344,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:chmod"
     ]
@@ -341,6 +374,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:inode"
     ]
@@ -370,6 +406,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:swap"
     ]
@@ -401,6 +440,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:oom-killer"
     ]
@@ -430,6 +472,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:load-average"
     ]
@@ -458,6 +503,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:kernel"
     ]
@@ -487,6 +535,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:kernel-panic"
     ]
@@ -517,6 +568,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:stdout-stderr"
     ]
@@ -554,6 +608,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "support",
       "solutions"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:exit-status",
       "solutions-prep:exit-status"
@@ -595,6 +652,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:file-system"
     ]
@@ -623,6 +683,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:bios-uefi"
     ]
@@ -653,6 +716,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:grub"
     ]
@@ -681,6 +747,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:initramfs"
     ]
@@ -709,6 +778,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:systemctl"
     ]
@@ -739,6 +811,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:top"
     ]
@@ -766,6 +841,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:uptime"
     ]
@@ -781,7 +859,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The share of time the CPUs sat idle while tasks waited for disk or other I/O to finish. Shown as `wa` in `top` and `vmstat`.",
     "more": "High `wa` does not mean the CPU is busy: storage is too slow for the work. The waiting tasks also count in the load average, so load rises while the CPUs do little.",
-    "ex": "`top` shows `90 wa` and load far above the CPU count. `iostat -x 1` shows high `await` on the data volume: its requests queue.",
+    "ex": "`top` shows `90 wa` and load far above the CPU count. `iostat -x 1` shows a high `w_await` on the data volume: writes take long, and requests queue.",
     "vs": "`st` (steal) is CPU time the hypervisor gave to other virtual machines; `wa` is waiting on storage.",
     "test": "High `wa` = storage bottleneck, not CPU, so more CPUs will not help. Next: `iostat -x 1` for the busy device, then the EBS volume's limits and its CloudWatch metrics.",
     "see": [
@@ -796,6 +874,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:iowait"
     ]
@@ -826,6 +907,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:steal-time"
     ]
@@ -859,6 +943,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:free"
     ]
@@ -888,6 +975,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:vmstat"
     ]
@@ -921,6 +1011,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "support",
       "dc-tech"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:dmesg",
       "technician-prep:dmesg"
@@ -967,6 +1060,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:df"
     ]
@@ -996,6 +1092,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:du"
     ]
@@ -1025,6 +1124,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:lsof"
     ]
@@ -1038,10 +1140,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iostat"
     ],
     "short": "The command that shows reads, writes and wait times for each disk.",
-    "more": "It answers: is a disk slow or saturated, and which one? `iostat -x 1` prints a line per device every second, including operations per second and `await`, the average milliseconds per request. It comes in the `sysstat` package.",
-    "ex": "`nvme1n1` shows operations flat at the volume's provisioned IOPS and `await` climbing: the EBS volume is at its limit.",
+    "more": "It answers: is a disk slow or saturated, and which one? `iostat -x 1` prints a line per device every second, including operations per second, `r_await` and `w_await` (how many milliseconds a read and a write take) and `aqu-sz` (how many requests wait). It comes in the `sysstat` package.",
+    "ex": "`nvme1n1` shows operations flat at the volume's provisioned IOPS and `w_await` climbing: the EBS volume is at its limit.",
     "vs": "`df` and `du` measure how full a disk is; `iostat` measures how busy and slow it is.",
-    "test": "High `wa` in `top` leads to `iostat -x`. High `await` with operations flat at a ceiling means the volume hit its IOPS or throughput limit: compare with the EBS volume type and its CloudWatch metrics.",
+    "test": "High `wa` in `top` leads to `iostat -x`. A high `r_await` or `w_await` with operations flat at a ceiling means the volume hit its IOPS or throughput limit: compare with the EBS volume type and its CloudWatch metrics.",
     "see": [
       "iowait",
       "iops",
@@ -1054,6 +1156,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:iostat"
     ]
@@ -1084,6 +1189,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:ss"
     ]
@@ -1112,6 +1220,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:socket"
     ]
@@ -1141,6 +1252,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:strace"
     ]
@@ -1170,6 +1284,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:system-call"
     ]
@@ -1199,6 +1316,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:ps"
     ]
@@ -1228,6 +1348,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:no-space-left"
     ]
@@ -1258,6 +1381,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:rm"
     ]
@@ -1287,6 +1413,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:ssh-permission-denied"
     ]
@@ -1320,6 +1449,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:host-key"
     ]
@@ -1350,6 +1482,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:authorized-keys"
     ]
@@ -1378,6 +1513,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:unprotected-private-key"
     ]
@@ -1408,6 +1546,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:sigterm"
     ]
@@ -1438,6 +1579,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:sigkill"
     ]
@@ -1467,6 +1611,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:kill"
     ]
@@ -1496,6 +1643,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:special-parameters"
     ]
@@ -1524,6 +1674,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:redirection"
     ]
@@ -1552,6 +1705,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:file-descriptor"
     ]
@@ -1581,6 +1737,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:grep"
     ]
@@ -1610,6 +1769,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:find"
     ]
@@ -1638,6 +1800,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:awk"
     ]
@@ -1666,6 +1831,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:sed"
     ]
@@ -1696,6 +1864,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:resolv-conf"
     ]
@@ -1712,7 +1883,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "A plain file of fixed name-to-IP-address pairs that a host checks before, or instead of, DNS, one line per address: `10.0.1.25 db.internal`.",
     "more": "The `hosts:` line in `/etc/nsswitch.conf` sets the lookup order, usually `files dns`: `/etc/hosts` first, then the resolvers in `/etc/resolv.conf`. A stale entry here silently wins over DNS.",
     "ex": "After a database failover, one server still connects to the old address. `/etc/hosts` holds an old line for the database name. `getent hosts dbname` shows what applications really get; `dig` skips the file.",
-    "vs": "`dig` and `nslookup` ask DNS servers directly and ignore `/etc/hosts`. Applications go through `nsswitch.conf`, so test with `getent hosts name`.",
+    "vs": "`dig` and `nslookup` ask a DNS server, not `/etc/hosts`. On Ubuntu they ask a local resolver that also reads the file, so name the real server: `dig @SERVER NAME`. Applications go through `nsswitch.conf`, so test with `getent hosts name`.",
     "test": "One host resolves a name differently from the rest while `dig` looks right: check `/etc/hosts` for a stale entry. Use `getent hosts`, not `dig`, to see what the application sees.",
     "see": [
       "resolv-conf",
@@ -1726,6 +1897,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:etc-hosts"
     ]
@@ -1753,6 +1927,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:etc-passwd"
     ]
@@ -1784,6 +1961,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:fstab"
     ]
@@ -1812,6 +1992,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:proc"
     ]
@@ -1841,6 +2024,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:uuid"
     ]
@@ -1870,6 +2056,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:mount"
     ]
@@ -1903,6 +2092,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "support",
       "dc-tech"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:lsblk",
       "technician-prep:lsblk"
@@ -1944,6 +2136,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:rescue-instance"
     ]
@@ -1972,6 +2167,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:ec2-serial-console"
     ]
@@ -2001,6 +2199,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "aws-support-prep:ec2-system-log"
     ]
@@ -2028,6 +2229,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "aws-support-prep:cpu-credits"
     ]
@@ -2112,6 +2316,1103 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     },
     "from": [
       "support-interview:zombie-process"
+    ]
+  },
+  {
+    "id": "fork-exec",
+    "term": "fork and exec",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "fork and exec",
+      "fork"
+    ],
+    "local": true,
+    "short": "The two steps with which Linux starts a program: `fork` makes a copy of the running process, then `exec` replaces the copy with the new program.",
+    "more": "The copy has its own PID, and its parent is the process that made it. It is cheap, because both share their memory until one of them writes. When the program ends, the parent collects its exit code.",
+    "ex": "You type `ls`: the shell forks, the copy becomes `ls`, the shell waits and then shows the prompt again.",
+    "vs": "A thread is not a new process. It works inside the same process and shares its memory.",
+    "test": "`fork: Resource temporarily unavailable`: a limit on processes is reached. `Exec format error`: the program was built for another CPU type, or a script has no `#!` line.",
+    "see": [
+      "process",
+      "pid",
+      "zombie-process",
+      "thread",
+      "system-call"
+    ],
+    "from": [
+      "linux-interview:fork-exec"
+    ]
+  },
+  {
+    "id": "thread",
+    "term": "Thread",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "thread"
+    ],
+    "local": true,
+    "short": "A line of work inside a process. All threads of a process share its memory and its open files.",
+    "more": "Each thread has its own stack, which is private memory for the function that it is running. Threads of one process can run on different CPUs at the same time.",
+    "ex": "`top -H -p PID` shows the threads of one process. `ps -o pid,nlwp,cmd -p PID` shows how many there are, in the column `NLWP`.",
+    "vs": "A process has its own memory, so it can't damage another process so easily.",
+    "test": "One CPU at 100 percent and the others idle: probably one thread does all the work. More CPUs will not help.",
+    "see": [
+      "process",
+      "fork-exec",
+      "context-switch"
+    ],
+    "from": [
+      "linux-interview:thread"
+    ]
+  },
+  {
+    "id": "virtual-memory",
+    "term": "Virtual memory",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "virtual memory"
+    ],
+    "short": "Each process sees its own private range of memory addresses. The kernel connects an address to real memory only when the process uses it.",
+    "more": "Memory is handled in pages, usually 4 KiB each. Processes can't see each other's memory, and together they can reserve more than the server has.",
+    "ex": "`ps aux` shows both sides: `VSZ` is what a process has reserved, `RSS` is what is really in memory.",
+    "vs": "Swap is only one part of it: disk space for pages that have no room in memory.",
+    "test": "A huge `VSZ` is not a problem. Look at `RSS`, and at `available` in `free -h`.",
+    "see": [
+      "rss",
+      "page-fault",
+      "swap",
+      "available-memory"
+    ],
+    "from": [
+      "linux-interview:virtual-memory"
+    ]
+  },
+  {
+    "id": "rss",
+    "term": "RSS",
+    "full": "Resident set size",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "RSS",
+      "VSZ",
+      "resident set size"
+    ],
+    "short": "The part of a process that is really in memory now, without swap. The column `RSS` in `ps aux`, in KiB.",
+    "more": "`VSZ` (virtual size) is everything that the process has reserved, and it can be much bigger. Shared libraries count in the RSS of every process that uses them, so the sum of all processes is higher than the real use.",
+    "ex": "`ps aux --sort=-rss | head` shows the biggest processes first.",
+    "test": "RSS that grows day after day and never falls: probably a memory leak in this program.",
+    "see": [
+      "virtual-memory",
+      "oom-killer",
+      "available-memory",
+      "ps"
+    ],
+    "from": [
+      "linux-interview:rss"
+    ]
+  },
+  {
+    "id": "page-fault",
+    "term": "Page fault",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "page fault"
+    ],
+    "short": "A process uses a page of memory that is not ready for it yet, so the kernel has to prepare it.",
+    "more": "A minor fault needs no disk and is normal. A major fault has to read the page from the disk, which is slow.",
+    "ex": "`sar -B 1` shows the major faults per second in the column `majflt/s`.",
+    "test": "Many major faults together with busy swap: the server is short of memory.",
+    "see": [
+      "virtual-memory",
+      "swap",
+      "vmstat"
+    ],
+    "from": [
+      "linux-interview:page-fault"
+    ]
+  },
+  {
+    "id": "context-switch",
+    "term": "Context switch",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "context switch"
+    ],
+    "short": "The CPU stops one task, saves its state, and goes on with another one.",
+    "more": "This is normal and happens thousands of times per second. Each switch costs a little time, so a program with far too many threads can waste CPU on it.",
+    "ex": "The column `cs` in `vmstat 1`.",
+    "test": "The number alone says little. Compare it with a normal day.",
+    "see": [
+      "thread",
+      "vmstat",
+      "load-average"
+    ],
+    "from": [
+      "linux-interview:context-switch"
+    ]
+  },
+  {
+    "id": "symbolic-link",
+    "term": "Symbolic link",
+    "full": "Soft link, symlink",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "symbolic link",
+      "symlink",
+      "soft link"
+    ],
+    "short": "A small file that holds only the path of another file or folder.",
+    "more": "It can point to a folder and to another file system. If the target is moved or deleted, the link stays and leads nowhere.",
+    "ex": "`ls -l` shows it with an arrow: `current -> /srv/app/v42`. `readlink -f current` shows the real path.",
+    "vs": "A hard link is a second name for the same file, not a pointer to a name.",
+    "test": "`No such file or directory`, but `ls` shows the name: probably a broken link.",
+    "see": [
+      "hard-link",
+      "inode"
+    ],
+    "from": [
+      "linux-interview:symbolic-link"
+    ]
+  },
+  {
+    "id": "hard-link",
+    "term": "Hard link",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "hard link"
+    ],
+    "short": "A second name for the same file. Both names lead to the same inode, so they have the same content and the same rights.",
+    "more": "The data is deleted only when the last name is gone and no process has the file open. A hard link can't point to a folder and can't go to another file system.",
+    "ex": "`ls -li` shows the inode number first. Equal numbers in one file system: the same file.",
+    "vs": "A symbolic link breaks when its target is deleted. A hard link does not.",
+    "test": "You delete a big file, but no space comes back: another hard link or an open file may still hold it.",
+    "see": [
+      "symbolic-link",
+      "inode",
+      "rm",
+      "lsof"
+    ],
+    "from": [
+      "linux-interview:hard-link"
+    ]
+  },
+  {
+    "id": "suid",
+    "term": "SUID and SGID",
+    "full": "Set user ID, set group ID",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "SUID",
+      "SGID",
+      "setuid"
+    ],
+    "short": "Flags on a program file. With SUID the program runs with the rights of the file's owner, with SGID with the rights of its group.",
+    "more": "On a folder, SGID means something else: new files in it get the group of the folder. That is useful for a shared folder.",
+    "ex": "`-rwsr-xr-x root /usr/bin/passwd`: a normal user can change their own password, although only root can write the password file.",
+    "test": "The `s` in place of the `x` in `ls -l`. A program with SUID root that nobody knows is a security risk.",
+    "see": [
+      "file-permissions",
+      "sticky-bit",
+      "chmod"
+    ],
+    "from": [
+      "linux-interview:suid"
+    ]
+  },
+  {
+    "id": "sticky-bit",
+    "term": "Sticky bit",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "sticky bit"
+    ],
+    "short": "A flag on a shared folder: everybody may create files there, but only the owner of a file, the owner of the folder and root may delete it.",
+    "ex": "`drwxrwxrwt /tmp`: the `t` at the end is the sticky bit.",
+    "test": "`/tmp` must have the rights 1777. If somebody changed them, many programs fail with `Permission denied`.",
+    "see": [
+      "file-permissions",
+      "suid",
+      "chmod"
+    ],
+    "from": [
+      "linux-interview:sticky-bit"
+    ]
+  },
+  {
+    "id": "umask",
+    "term": "umask",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "umask"
+    ],
+    "short": "A number that takes rights away from every new file or folder.",
+    "more": "Programs usually ask for 666 for a file and 777 for a folder. With the umask 022, the result is 644 and 755.",
+    "ex": "`umask` shows the value of your shell. For a service, `UMask=` in the unit file sets it.",
+    "test": "New files always have the wrong rights, but old files are fine: look at the umask of the program that makes them.",
+    "see": [
+      "file-permissions",
+      "chmod"
+    ],
+    "from": [
+      "linux-interview:umask"
+    ]
+  },
+  {
+    "id": "sudo",
+    "term": "sudo",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "sudo"
+    ],
+    "short": "Runs one command with the rights of another user, normally root, the user who may do everything.",
+    "more": "The rules are in `/etc/sudoers` and `/etc/sudoers.d/`. Edit them only with `visudo`, which checks for mistakes before it saves.",
+    "ex": "`sudo -l` shows what you may run. `sudo -u app cat FILE` tests if the user `app` can read a file.",
+    "vs": "`su` opens a shell as another user and asks for that user's password. `sudo` normally asks for your own.",
+    "test": "`sudo echo text > /etc/file` still fails: the `>` is done by your own shell, without the rights of root.",
+    "see": [
+      "file-permissions",
+      "etc-passwd"
+    ],
+    "from": [
+      "linux-interview:sudo"
+    ]
+  },
+  {
+    "id": "daemon",
+    "term": "Daemon",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "daemon"
+    ],
+    "local": true,
+    "short": "A program that runs in the background and waits for work, such as a web server or `sshd`. Another word for a service.",
+    "more": "The names often end in d: `sshd`, `crond`, `dockerd`. On a modern Linux system, systemd starts and watches them.",
+    "ex": "`systemctl status sshd` (on Ubuntu 24.04 the name is `ssh`).",
+    "test": "`systemctl daemon-reload` does not restart any daemon. systemd only reads its unit files again.",
+    "see": [
+      "systemd",
+      "systemctl",
+      "process"
+    ],
+    "from": [
+      "linux-interview:daemon"
+    ]
+  },
+  {
+    "id": "systemd-target",
+    "term": "Target (systemd)",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "multi-user.target",
+      "emergency mode",
+      "rescue mode",
+      "systemd target"
+    ],
+    "short": "A group of units that together make a state of the system. A server boots to `multi-user.target` (the services run, no desktop) or to `graphical.target`, which includes it.",
+    "more": "`rescue.target` mounts the disks and starts only the most basic services. `emergency.target` gives only a shell on the console.",
+    "ex": "`systemctl get-default` shows the target that is used at boot.",
+    "vs": "In the past these states were called runlevels. Runlevel 3 is now `multi-user.target`.",
+    "test": "`You are in emergency mode` in the system log: often a wrong line in `/etc/fstab`.",
+    "see": [
+      "systemd",
+      "fstab",
+      "ec2-serial-console"
+    ],
+    "from": [
+      "linux-interview:systemd-target"
+    ]
+  },
+  {
+    "id": "systemd-timer",
+    "term": "Timer (systemd)",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "systemd timer"
+    ],
+    "short": "A unit that starts another unit at certain times. The modern way to do what cron does.",
+    "more": "The output of the job is in the journal. With `Persistent=true`, a run that was missed while the server was off is done later.",
+    "ex": "`systemctl list-timers` shows the last and the next run of every active timer.",
+    "vs": "Cron is older and simpler, but it does not catch up on missed runs. Amazon Linux 2023 does not install it by default.",
+    "test": "A job runs, but `crontab -l` is empty: look at the timers too.",
+    "see": [
+      "cron",
+      "systemd",
+      "journalctl"
+    ],
+    "from": [
+      "linux-interview:systemd-timer"
+    ]
+  },
+  {
+    "id": "logrotate",
+    "term": "logrotate",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "logrotate",
+      "log rotation"
+    ],
+    "short": "The tool that renames old logs, packs them, and deletes the oldest ones, so that logs do not fill the disk.",
+    "more": "After the rename, the program must open a new file. That is why a rotation often sends a signal to the service, or uses `copytruncate`.",
+    "ex": "On Ubuntu, `app.log` becomes `app.log.1`. On Amazon Linux 2023 it becomes `app.log-20261222`, with the date. With `compress`, old files end in `.gz`. `sudo logrotate -d /etc/logrotate.conf` only shows what it would do.",
+    "test": "A service has a short problem every night at the same time: look at the rotation, and at what it runs afterwards.",
+    "see": [
+      "journalctl",
+      "cron",
+      "systemd-timer"
+    ],
+    "from": [
+      "linux-interview:logrotate"
+    ]
+  },
+  {
+    "id": "journald",
+    "term": "journald",
+    "full": "systemd-journald",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "journald",
+      "systemd journal"
+    ],
+    "short": "The part of systemd that collects the log messages of the kernel and of all services in one place, the journal.",
+    "more": "It limits its own size. On Amazon Linux 2023 and Ubuntu 24.04, the journal is only in memory if the folder `/var/log/journal` is missing, and then a reboot deletes it. Normally the folder exists. A service that writes too fast loses messages.",
+    "ex": "You read it with `journalctl`.",
+    "test": "Nothing in `/var/log/messages` on Amazon Linux 2023 is normal: use `journalctl`.",
+    "see": [
+      "journalctl",
+      "systemd",
+      "logrotate"
+    ],
+    "from": [
+      "linux-interview:journald"
+    ]
+  },
+  {
+    "id": "cloud-init",
+    "term": "cloud-init",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "cloud-init"
+    ],
+    "short": "The program that sets up a cloud server at its first start: SSH keys, network, and your user data script.",
+    "more": "By default the user data script runs only at the first boot of an instance, not after every restart.",
+    "ex": "`cloud-init status --long` shows if it finished. The output of the script is in `/var/log/cloud-init-output.log`.",
+    "test": "The script did not work: read this log first. `status: done` does not prove that every command in your script worked.",
+    "see": [
+      "user-data",
+      "imds"
+    ],
+    "from": [
+      "linux-interview:cloud-init"
+    ]
+  },
+  {
+    "id": "linux-namespace",
+    "term": "Namespace (Linux)",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "namespace",
+      "PID namespace",
+      "network namespace"
+    ],
+    "local": true,
+    "short": "A wall around a process: it sees only its own list of processes, its own network and its own files.",
+    "more": "There is one kind for each area, such as PID, network, mount, user and host name. A container is a process with its own namespaces.",
+    "ex": "Inside a container, `ps aux` shows only its own processes. On the host you see all of them.",
+    "vs": "A Kubernetes namespace is something else: a name for a group of objects in a cluster.",
+    "test": "Namespaces decide what a process sees. Cgroups decide how much it may use.",
+    "see": [
+      "cgroup",
+      "process"
+    ],
+    "from": [
+      "linux-interview:linux-namespace"
+    ]
+  },
+  {
+    "id": "cgroup",
+    "term": "cgroup",
+    "full": "Control group",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "cgroup",
+      "control group"
+    ],
+    "short": "A group of processes with a budget: how much memory, CPU and disk traffic they may use together.",
+    "more": "The memory limit of a container is a cgroup limit. When the container needs more, the kernel ends a process inside it, even if the host has plenty of free memory.",
+    "ex": "`docker run -m 512m` sets a memory limit. systemd puts every service into its own cgroup.",
+    "vs": "Namespaces decide what a process sees. Cgroups decide how much it may use.",
+    "test": "`Memory cgroup out of memory` in the kernel log: the group reached its own limit. The server may still have free memory.",
+    "see": [
+      "linux-namespace",
+      "oom-killer",
+      "systemd"
+    ],
+    "from": [
+      "linux-interview:cgroup"
+    ]
+  },
+  {
+    "id": "lvm",
+    "term": "LVM",
+    "full": "Logical Volume Manager",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "LVM",
+      "logical volume",
+      "volume group"
+    ],
+    "short": "A layer between the disks and the file systems. It puts disks into a pool (volume group) and cuts logical volumes out of it.",
+    "more": "You can add a disk to the pool later and make a file system bigger while it is in use.",
+    "ex": "`sudo pvs`, `sudo vgs` and `sudo lvs` show the disks, the pools and the volumes. `sudo lvextend -r` grows a volume together with its file system.",
+    "test": "The EBS volume is bigger, but the file system is not, and `lsblk` shows the type `lvm`. If LVM is on a partition, use `growpart` first. Then `pvresize`, then `lvextend -r`.",
+    "see": [
+      "lsblk",
+      "mount",
+      "xfs-ext4"
+    ],
+    "from": [
+      "linux-interview:lvm"
+    ]
+  },
+  {
+    "id": "xfs-ext4",
+    "term": "XFS and ext4",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "XFS",
+      "ext4"
+    ],
+    "short": "The two most common Linux file systems. Amazon Linux 2023 uses XFS for its root disk, Ubuntu uses ext4.",
+    "more": "Both can grow while they are in use. XFS grows with `xfs_growfs` and the folder, ext4 with `resize2fs` and the device. ext4 gets more inodes only when you make it bigger, XFS adds them as needed.",
+    "ex": "`df -hT` shows the type of each file system.",
+    "test": "`resize2fs` fails with `Bad magic number`: it is probably XFS, so use `xfs_growfs`.",
+    "see": [
+      "file-system",
+      "inode",
+      "growpart"
+    ],
+    "from": [
+      "linux-interview:xfs-ext4"
+    ]
+  },
+  {
+    "id": "mkfs",
+    "term": "mkfs",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "mkfs"
+    ],
+    "short": "Creates a file system on an empty disk. Whatever was on the disk is lost.",
+    "more": "For XFS it stops if it finds an old file system, and only `-f` overrides that. Never add `-f` before you have checked the disk.",
+    "ex": "`sudo mkfs -t xfs /dev/nvme1n1`, after `lsblk -f` shows no `FSTYPE` and no partitions for this disk.",
+    "test": "A volume from a snapshot already has a file system. Only mount it.",
+    "see": [
+      "mount",
+      "fstab",
+      "lsblk",
+      "xfs-ext4"
+    ],
+    "from": [
+      "linux-interview:mkfs"
+    ]
+  },
+  {
+    "id": "growpart",
+    "term": "growpart",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "growpart",
+      "xfs_growfs",
+      "resize2fs"
+    ],
+    "short": "Makes a partition bigger, so that it uses the new space of a disk that has grown.",
+    "more": "It is the middle one of three steps: grow the EBS volume, grow the partition, grow the file system (`xfs_growfs` or `resize2fs`).",
+    "ex": "`sudo growpart /dev/nvme0n1 1`: the disk, a space, and the number of the partition.",
+    "test": "`df -h` still shows the old size after the volume has grown: look at `lsblk` to see which step is missing. A disk without a partition does not need this step.",
+    "see": [
+      "lsblk",
+      "xfs-ext4",
+      "df"
+    ],
+    "from": [
+      "linux-interview:growpart"
+    ]
+  },
+  {
+    "id": "open-files-limit",
+    "term": "Limit on open files",
+    "full": "ulimit, nofile",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "ulimit",
+      "Too many open files",
+      "LimitNOFILE"
+    ],
+    "short": "The most files and network connections that one process may have open at the same time.",
+    "more": "For a service under systemd, only `LimitNOFILE=` in the unit counts. `/etc/security/limits.conf` is for logins, cron and sudo, not for services.",
+    "ex": "`cat /proc/PID/limits` shows the limit of a running process. `sudo ls /proc/PID/fd | wc -l` shows how many it uses.",
+    "test": "`Too many open files` only at busy times. Raise the limit, but also ask if the program forgets to close its connections.",
+    "see": [
+      "file-descriptor",
+      "lsof",
+      "systemd"
+    ],
+    "from": [
+      "linux-interview:open-files-limit"
+    ]
+  },
+  {
+    "id": "sar",
+    "term": "sar",
+    "full": "System activity report, from the package sysstat",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "sar",
+      "sysstat"
+    ],
+    "short": "Shows saved numbers about CPU, memory, disk and network, also for yesterday.",
+    "more": "By default, the server collects them every 10 minutes. The files are in `/var/log/sa` on Amazon Linux and in `/var/log/sysstat` on Ubuntu.",
+    "ex": "`sar -q` shows the load of today, `sar -r` the memory, `sar -u` the CPU, `sar -n DEV` the network. For yesterday, add `-1`.",
+    "vs": "`top` and `vmstat` show only this moment.",
+    "test": "The server was slow last night: use `sar` with `-s` and `-e` for the time. It works only if the collection was on.",
+    "see": [
+      "top",
+      "vmstat",
+      "iostat"
+    ],
+    "from": [
+      "linux-interview:sar"
+    ]
+  },
+  {
+    "id": "sysctl",
+    "term": "sysctl",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "sysctl"
+    ],
+    "short": "Reads and changes settings of the running kernel, such as limits for the network and the memory.",
+    "more": "`sysctl -w` works only until the next reboot. To keep a value, write it into a file in `/etc/sysctl.d/`.",
+    "ex": "`sysctl vm.swappiness` shows one value.",
+    "test": "A kernel setting is back to the old value after a reboot: probably it is not in a `.conf` file in `/etc/sysctl.d/`.",
+    "see": [
+      "kernel",
+      "proc"
+    ],
+    "from": [
+      "linux-interview:sysctl"
+    ]
+  },
+  {
+    "id": "core-dump",
+    "term": "Core dump",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "skip"
+    },
+    "match": [
+      "core dump",
+      "coredump"
+    ],
+    "short": "A copy of the memory of a program at the moment when it crashed, for a developer to read.",
+    "more": "Signals such as SIGSEGV (a wrong memory access) and SIGABRT make one, if the limits allow it. It can be very big, and it can hold secrets.",
+    "ex": "On a system with systemd-coredump, `coredumpctl list` shows them.",
+    "test": "`signal=SEGV` in `systemctl status`, or exit code 139 (128 + 11): a mistake in the program, not in the server.",
+    "see": [
+      "signal",
+      "exit-status"
+    ],
+    "from": [
+      "linux-interview:core-dump"
+    ]
+  },
+  {
+    "id": "shebang",
+    "term": "Shebang",
+    "full": "The first line of a script, #!",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "shebang"
+    ],
+    "short": "The first line of a script, such as `#!/bin/bash`. It tells the kernel which program reads the script.",
+    "more": "On Ubuntu, `/bin/sh` is dash, a smaller shell that does not know all features of bash. On Amazon Linux it is bash.",
+    "ex": "`#!/usr/bin/env python3` takes the first Python 3 in the `PATH`.",
+    "test": "`required file not found`, `bad interpreter` or `No such file or directory`, but the script is there: the program in the first line is missing, or the file has Windows line ends.",
+    "see": [
+      "path-variable",
+      "exit-status"
+    ],
+    "from": [
+      "linux-interview:shebang"
+    ]
+  },
+  {
+    "id": "environment-variable",
+    "term": "Environment variable",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "environment variable"
+    ],
+    "short": "A name with a value that a program gets when it starts, for example `DB_HOST` or `PATH`.",
+    "more": "A program gets a copy from the process that starts it. So a change in your shell does not reach a service that is already running, and cron and systemd do not read your login settings.",
+    "ex": "`sudo cat /proc/PID/environ | tr '\\0' '\\n'` shows what a running process got at its start.",
+    "test": "It works in your shell, but not as a service, in cron or in a container: compare the environment variables first.",
+    "see": [
+      "path-variable",
+      "cron",
+      "systemd"
+    ],
+    "from": [
+      "linux-interview:environment-variable"
+    ]
+  },
+  {
+    "id": "package-manager",
+    "term": "dnf and apt",
+    "full": "Package managers",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "dnf",
+      "apt",
+      "package manager"
+    ],
+    "short": "The tools that install and update software: `dnf` on Amazon Linux 2023 and Red Hat, `apt` on Ubuntu and Debian.",
+    "more": "They download packages from a repository (a server with packages) and also install what a package needs.",
+    "ex": "`sudo dnf history` and `/var/log/apt/history.log` show what was installed, and when.",
+    "test": "Amazon Linux 2023 stays on one release of the repository. So `dnf` can say `Nothing to do` although newer packages exist: use `dnf check-release-update`.",
+    "see": [
+      "kernel"
+    ],
+    "from": [
+      "linux-interview:package-manager"
+    ]
+  },
+  {
+    "id": "apparmor",
+    "term": "AppArmor",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "AppArmor"
+    ],
+    "short": "An extra security layer on Ubuntu. A profile says which files and rights one program may use.",
+    "ex": "`sudo aa-status` shows the profiles. `sudo dmesg | grep DENIED` shows what was blocked.",
+    "vs": "SELinux does the same job on Amazon Linux and Red Hat, but it works with labels on files.",
+    "test": "The file rights are fine, but the program still gets `Permission denied`: look here on Ubuntu, and at SELinux on Red Hat. On Amazon Linux 2023, SELinux only logs by default.",
+    "see": [
+      "selinux",
+      "file-permissions"
+    ],
+    "from": [
+      "linux-interview:apparmor"
+    ]
+  },
+  {
+    "id": "ec2-instance-connect",
+    "term": "EC2 Instance Connect",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "EC2 Instance Connect"
+    ],
+    "short": "Logs you in to an instance from the AWS console without your own key file. AWS puts a temporary public key on the instance for 60 seconds.",
+    "more": "It still uses SSH, so port 22 must be open, for the address range of the service or for your own address. IAM decides who may use it.",
+    "vs": "Session Manager needs no open port and no SSH. The serial console works even if the network is broken.",
+    "test": "It is no help if `sshd` does not run or the network is broken.",
+    "see": [
+      "ssh",
+      "session-manager",
+      "ec2-serial-console",
+      "authorized-keys"
+    ],
+    "from": [
+      "linux-interview:ec2-instance-connect"
+    ]
+  },
+  {
+    "id": "ntp",
+    "term": "NTP and chrony",
+    "full": "Network Time Protocol",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "NTP",
+      "chrony",
+      "chronyc"
+    ],
+    "short": "NTP keeps the clock of a server right. `chrony` is the program that does it on Amazon Linux and on new Ubuntu versions.",
+    "more": "On EC2, the Amazon Time Sync Service answers at `169.254.169.123`, without internet access.",
+    "ex": "`chronyc sources -v` shows the time servers. `timedatectl` shows if the clock is in sync.",
+    "test": "`Signature expired` from an AWS API, or a certificate that is `not yet valid`, on one server only: check its clock.",
+    "see": [
+      "systemd"
+    ],
+    "from": [
+      "linux-interview:ntp"
+    ]
+  },
+  {
+    "id": "immutable-file",
+    "term": "Locked file (immutable)",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "match": [
+      "chattr",
+      "lsattr",
+      "immutable"
+    ],
+    "local": true,
+    "short": "A file with the attribute `i`. Nobody can change, rename or delete it, not even root.",
+    "more": "`lsattr FILE` shows the attributes. `chattr -i FILE` takes the lock away, and `chattr +i FILE` sets it. Admins use it to protect important settings.",
+    "ex": "`rm: cannot remove 'app.conf': Operation not permitted`, although you are root.",
+    "vs": "Normal rights such as 644: root does not need them. `Read-only file system`: then the whole disk is protected, not one file.",
+    "test": "Root gets `Operation not permitted` on one file only: check it with `lsattr`.",
+    "see": [
+      "file-permissions",
+      "inode",
+      "chmod"
+    ],
+    "from": [
+      "linux-interview:immutable-file"
+    ]
+  },
+  {
+    "id": "background-job",
+    "term": "Background job",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "match": [
+      "nohup",
+      "background job"
+    ],
+    "short": "A command that works while you go on typing. You start it with `&` at the end of the line.",
+    "more": "Ctrl+Z stops the running command for now, `bg` lets it go on in the background, and `fg` brings it back. When your SSH connection breaks, the shell sends SIGHUP to its jobs, and most of them end. `nohup` or `tmux` protects them.",
+    "ex": "`nohup ./copy.sh > copy.log 2>&1 &`",
+    "vs": "A service of systemd needs no login, and it can start again by itself.",
+    "test": "A long job ends when the SSH connection breaks: it was tied to the terminal.",
+    "see": [
+      "signal",
+      "stdout-stderr",
+      "systemd"
+    ],
+    "from": [
+      "linux-interview:background-job"
     ]
   }
 ]);

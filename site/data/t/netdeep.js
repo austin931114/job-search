@@ -687,7 +687,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "link-local-address"
     ],
     "topics": [
-      "netdeep"
+      "netdeep",
+      "linux"
     ],
     "roles": [
       "support"
@@ -696,7 +697,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "support": "more"
     },
     "from": [
-      "support-interview:imds"
+      "support-interview:imds",
+      "linux-interview:imds"
     ]
   },
   {

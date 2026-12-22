@@ -92,7 +92,7 @@
     section('answer', 'How to answer', say('answerSub', COUNT[G.method.steps.length] + ' steps that work for every troubleshooting question.'),
       '<div class="card"><p>' + txt(G.method.intro) + '</p><ol class="plain">' + G.method.steps.map(function (x) {
         return '<li data-imp="' + x.imp + '"><div class="ih"><b>' + fmt(x.t) + '</b>' + tag(x.imp) + '</div>' + txt(x.d) + '</li>';
-      }).join('') + '</ol>' + (G.method.table ? '<h3>' + fmt(G.method.table.title) + '</h3>' + table(G.method.table.head, G.method.table.rows.map(function (r) { return r.map(txt); })) : '') + '<h3>Sentences you can use</h3>' + list(G.method.phrases) + '<div class="callout tip"><span class="label">Tip</span><p>' + txt(G.method.tip) + '</p></div></div>');
+      }).join('') + '</ol>' + (G.method.table ? '<h3>' + fmt(G.method.table.title) + '</h3>' + table(G.method.table.head, G.method.table.rows.map(function (r) { return r.map(txt); })) + (G.method.table.note ? '<p class="muted small">' + txt(G.method.table.note) + '</p>' : '') : '') + '<h3>Sentences you can use</h3>' + list(G.method.phrases) + '<div class="callout tip"><span class="label">Tip</span><p>' + txt(G.method.tip) + '</p></div></div>');
 
     // 3. Topics
     function topic(t) {

@@ -16,6 +16,12 @@
         { c: "ip route get 10.20.0.5", m: "The interface and gateway for this one address. [[m-iproute]]" },
         { c: "ip -s link", m: "Counters for errors and dropped packets. [[m-ip]]" }
       ],
+      next: [
+        { q: "Two routes match the same address. Which one wins?", a: "The more specific one. For 10.0.1.5, the route `10.0.1.0/24` wins over `10.0.0.0/16`, and both win over the default route `0.0.0.0/0`. This is true for Linux and for a VPC route table. [[n-fibtrie n-vpcprio]]" }
+      ],
+      deep: [
+        "**What does the `/24` mean?** The first 24 of 32 bits are the network. The other 8 bits are for the servers, so there are 256 addresses. In a VPC subnet AWS keeps 5 of them. [[n-subnetsize]]"
+      ],
       q: "A server can reach the internet, but not one private address, for example an office system behind a VPN. How do you check it?",
       a: "I ask the server which way it would send the packet. The command is ip route get, with the address. It shows the interface and the gateway. If the packet goes to a Docker network, I have found a typical mistake: Docker chooses private ranges for its own networks, and one of them can be the same as the office range. If the packet goes to the normal gateway, the server is fine, and on AWS I look at the route table of the subnet. If the route is right, I test the port with nc or curl. A timeout points to a security group, a network ACL or a firewall on the office side. And I always think about the way back, because the other side needs a route to my server too. I helped users with VPN and network problems at Volvo Cars. A good first question there is: what can you reach, and what can't you reach?",
       basis: "work", s: "m-iproute d-network t-routes" },
@@ -33,6 +39,12 @@
         { c: "dig NAME", m: "`NOERROR` with an answer is good. `NXDOMAIN`: the name does not exist. `SERVFAIL`: the DNS server had a problem. A timeout: no DNS server answered. [[u-dig2]]" },
         { c: "dig @169.254.169.253 NAME", m: "Asks the VPC DNS server directly. If this works and plain `dig` fails, the server asks another DNS server that is wrong or down. That address comes from the settings on the server, or from the DHCP options of the VPC (the network settings that each instance gets at the start). [[vpc-dns kc-dns]]" },
         { c: "resolvectl status", m: "Which DNS servers are used, for each interface. [[m-resolvectl]]" }
+      ],
+      next: [
+        { q: "`dig` gives the right address, but the app uses a wrong one. How is that possible?", a: "`dig` asks a DNS server. Most programs ask the system, which normally reads `/etc/hosts` first and then DNS. The order is in `/etc/nsswitch.conf`. `getent hosts NAME` shows what the programs see. On Ubuntu, `dig` asks a local resolver that also reads `/etc/hosts`. There, name the real DNS server: `dig @SERVER NAME`. [[u-dig2 m-nsswitch x-getent m-resolved]]" }
+      ],
+      deep: [
+        "**You changed a DNS record, but some users still reach the old server. Why?** Answers are kept for the time of the TTL (time to live). Until it ends, a resolver may give the old address. Lower the TTL some time before a planned change. [[n-route53ttl]]"
       ],
       q: "From a server you can ping an IP address, but not a name. What do you check?",
       a: "The network works, because the IP address answers. So the problem is the step before: turning the name into an address. First I ask: does one name fail, or do all names fail? One name points to its DNS record, or to an old line in the hosts file. All names point to the DNS settings of the server. Then I use dig. If dig times out, the server can't reach its DNS server. I look at resolvectl status to see which server it uses, and then I ask the VPC DNS server directly, at 169.254.169.253. If that works, my server asks a DNS server that is wrong or down. That address comes from the settings on the server, or from the DHCP options of the VPC, the network settings that every instance gets at the start. I would not edit resolv.conf by hand, because systemd-resolved writes it again. At Volvo Cars I helped users with VPN and network problems. A name that works only inside the VPN is a good example: the name is right, but the computer asks the wrong DNS server.",
@@ -52,9 +64,47 @@
         { c: "nc -zv SERVER 8080", m: "Tests the port from another machine. The standard Amazon Linux 2023 image has no `nc`. There, `curl -v http://SERVER:8080/` shows the same: connected, refused or a timeout. [[u-nc2 w-alimage]]" },
         { c: "sudo lsof -i :8080", m: "Which process holds the port. [[m-lsof]]" }
       ],
+      next: [
+        { q: "What happens when a TCP connection opens?", a: "Three packets: the client sends SYN, the server answers SYN and ACK, the client sends ACK. No answer to the SYN is a timeout. An answer with RST is \"refused\". [[n-rfc9293 m-connect]]" },
+        { q: "`ss` shows thousands of CLOSE-WAIT. What does that mean?", a: "The other side has closed the connection, but our program has not. That is mostly a mistake in the program, and one day it runs out of open files. TIME-WAIT is different: it is normal after a connection closes. [[m-netstat n-rfc9293]]" },
+        { q: "A new connection sometimes needs a bit more than 1 second, or 2, or 3. What does this number tell you?", a: "The first packet got no answer. TCP sends it again after 1 second, and new kernels then try once every second. Kernels before 6.5 wait 1, then 2, then 4 seconds. So I look for lost packets, for a limit, or for a program that accepts new connections too slowly. [[k-ipsysctl x-tcp7 x-listen]]" }
+      ],
+      deep: [
+        "**A hundred users are connected to port 443. How does the server tell them apart?** By four values: the address and the port of the client, and the address and the port of the server. Every client has another address or another port. [[n-rfc9293]]"
+      ],
       q: "curl to localhost works on the server, but other machines get \"Connection refused\". What is the reason?",
       a: "The app runs, because it answers on the server itself. The other machines reach the server, because \"refused\" is an answer. A closed security group would give a timeout. So the most likely reason is the address on which the app listens. I check it with ss minus t l n p. If it shows 127.0.0.1 and the port, the app takes only local connections. The fix is in the app settings: listen on 0.0.0.0, or on the private address of the server. If it already shows 0.0.0.0, I look at the local firewall, because a firewall rule can refuse a connection too. I use Docker every day, and there it is the same: if an app in a container listens only on localhost, the published port does not help. One safety point: before I open the app to the network, I check who should reach it, and I set the security group for that.",
       basis: "work", s: "m-ip7 m-ss m-connect kc-sshconn" },
+
+    { id: "tcpdump", group: "net", imp: "less", title: "tcpdump: see the packets",
+      what: "`tcpdump` shows the network packets that really arrive at the server and leave it. It answers the question if the problem is in the network or in the app. [[n-tcpdump]]",
+      table: { head: ["What you see", "What it means", "Where to look next"], rows: [
+        ["nothing at all", "The packet does not reach this server.", "security group, network ACL, route, wrong address"],
+        ["only `[S]`, again and again", "The request is there, but the server does not answer.", "the firewall on the server"],
+        ["`[S]` and `[S.]`, again and again", "The server answers, but its answer gets lost.", "the way back: network ACL, route"],
+        ["`[S]`, then `[R.]`", "The server refuses. Nothing listens on this port.", "the service"],
+        ["`[S]`, `[S.]`, `[.]`", "The connection is open. [[n-tcpdump]]", "the app, or the certificate"]
+      ] },
+      ex: { label: "Watch the first 20 packets on the database port", code: "sudo tcpdump -nn -i any -c 20 port 5432",
+        note: "`-nn` shows numbers and not names, `-i any` listens on all interfaces, `-c 20` stops after 20 packets. [[n-tcpdump]]" },
+      breaks: [
+        "No filter: thousands of lines run over the screen. Always give a host or a port. [[n-pcapfilter]]",
+        "The packets can hold customer data. Ask before you record them, and delete the file afterwards.",
+        "HTTPS is encrypted. You see that data flows, but not what is in it."
+      ],
+      cmds: [
+        { c: "sudo tcpdump -nn -i any host 10.0.1.5 and port 443", m: "Only the packets from and to one address, on one port. [[n-tcpdump n-pcapfilter]]" },
+        { c: "sudo tcpdump -i any -c 1000 -w /tmp/case.pcap port 443", m: "Writes 1,000 packets to a file, to open it later in Wireshark (a program that shows packets). [[n-tcpdump]]" }
+      ],
+      next: [
+        { q: "A security group blocks the port. Do you see the packet in `tcpdump`?", a: "No. The security group stops it before it reaches the instance. If VPC Flow Logs are switched on, they show it as `REJECT`. [[vpc-sg n-vpcflow]]" }
+      ],
+      deep: [
+        "**What do `S`, `S.`, `R` and `F` mean?** They are the flags of TCP. `S` (SYN) opens a connection, `S.` is the answer to it, `R` (RST) breaks it off, and `F` (FIN) closes it normally. The dot means ACK: received. [[n-tcpdump]]"
+      ],
+      q: "The app team says that the request never reaches the server. The network team says that it does. How do you find out who is right?",
+      a: "I would not take sides. I look at the packets on the server itself, with tcpdump. I filter for the port first, because behind a load balancer I do not see the address of the client. Then I ask somebody to send one request. There are five cases. If I see nothing, the packet never reached the server. Then the reason is in front of it: a security group, a network ACL, a route or a wrong address. If I see only the first packet, the SYN, again and again, I check the firewall on the server. If I also see the server's answer again and again, the answer gets lost, and I check the way back. If I see a SYN and then a reset, the server refuses, because no program listens on that port. And if the connection opens normally, the network is fine, and I look at the app. After that, both teams look at the same facts. At Volvo Cars I helped users with VPN and network problems, but I have not used tcpdump in production. So I would test the filter first. And I would ask for permission, because the packets can hold customer data.",
+      basis: "work", s: "n-tcpdump vpc-sg f-xff" },
 
     { id: "firewall", group: "net", imp: "less", title: "The local firewall",
       what: "A local firewall filters traffic on the server itself, in addition to the security group. `nftables` and `iptables` write the rules into the kernel, and `firewalld` (Red Hat type systems) and `ufw` (Ubuntu) are easier tools on top. [[x-fwbackend x-nftman m-iptables u-ufw]]",
@@ -90,9 +140,50 @@
         { c: "tail -F /path/app.log", m: "Follows a log file live. [[m-tail]]" },
         { c: "grep -i -n -C 3 \"error\" FILE", m: "Every error, with the lines around it. [[m-grep]]" }
       ],
+      table: { head: ["The log says", "What it means", "Look at next"], rows: [
+        ["`invoked oom-killer`, `Out of memory: Killed process`", "The memory was full, and the kernel ended a process. [[n-rloom k-oom]]", "`free -h`, and which program grows"],
+        ["`task ... blocked for more than 120 seconds`", "A process waits very long for the disk. [[n-hung]]", "`iostat -xz 1`, and the limits of the volume"],
+        ["`soft lockup`", "A CPU was too busy to answer in time. [[n-soft]]", "the CPU load. If it comes again without load, look for a bug"],
+        ["`table full, dropping packet`", "The connection table of the firewall is full. New connections fail, open ones go on. [[n-rlconn]]", "the number of connections, and `nf_conntrack_max`"],
+        ["`Dependency failed for Local File Systems`", "A disk from `/etc/fstab` did not come. The boot stops. [[kc-emergency]]", "`/etc/fstab`"],
+        ["`Kernel panic`, `Unable to mount root fs`", "The kernel can't read the root disk. [[kc-panic]]", "the last kernel update, the initramfs"],
+        ["`segfault at`", "A program touched memory that is not its own, and it was ended. This is a bug in the program. [[m-signal]]", "the version of the program, what changed"],
+        ["`Start request repeated too quickly`", "The service crashed at every start, and systemd gave up. [[y-sysconf]]", "the lines before it: the first error"]
+      ] },
+      next: [
+        { q: "After a reboot, the old journal is gone. Why?", a: "The journal was only in memory. With `Storage=auto`, journald writes to the disk only if the folder `/var/log/journal` exists. [[m-journaldconf]]" }
+      ],
+      deep: [
+        "**The journal says that messages were suppressed. What is that?** A limit. If one service writes too much in a short time, journald drops the rest. The default is 10,000 messages in 30 seconds, and several times more when the disk has much free space. So the line you need may be missing. [[m-journaldconf]]"
+      ],
       q: "How do you use logs to find the cause of a crash?",
       a: "I start with the time. When exactly did it fail? Then I read the logs around that time, in order, and I look for the first error, not the last one. The last errors are often only a result. On a Linux server I use journalctl with the service name and a time range. I also read the kernel log, because it shows things that the app can't see, such as the OOM killer. Then I compare with what changed: a deployment, an update, more traffic. At Proptimal, where I was the freelance tech lead, we had a crash in production, and I debugged it from the logs. The app ran in containers on Render, not on a Linux server that I managed, but the method is the same. Before I change anything, I want to have one log line that explains the failure. If there is no such line, I add better logging first, because then the next crash will explain itself.",
       basis: "work", own: "What the first useful log line said, what the cause was, and what you changed so it does not come back.", s: "m-journalctl k-oom" },
+
+    { id: "textlogs", group: "logs", imp: "more", title: "Find the pattern in a big log",
+      what: "A big log is too long to read. You filter lines with `grep`, take out one column with `awk`, and count equal values with `sort` and `uniq -c`. [[m-grep n-gawk n-uniq]]",
+      ex: { label: "Two lines worth remembering, for the log of a web server", code: "# the 10 addresses with the most requests\nawk '{print $1}' access.log | sort | uniq -c | sort -rn | head\n\n# errors with 5xx per minute (column 9 is the status code)\nawk '$9 ~ /^5/ {print substr($4, 2, 17)}' access.log | sort | uniq -c",
+        note: "The column numbers fit the default log format of nginx. `sort` must come before `uniq`, because `uniq` compares only neighbours. [[n-ngxlog n-uniq]]" },
+      breaks: [
+        "`uniq -c` without `sort` counts wrong. [[n-uniq]]",
+        "The time you look for is in an older file, such as `access.log.1` on Ubuntu or `access.log-20261222` on Amazon Linux. Compressed files end in `.gz`: use `zgrep`. [[m-logrotate n-zgrep]]",
+        "The log is in UTC, but the customer tells you the local time. Ask for the time zone."
+      ],
+      cmds: [
+        { c: "grep -c \" 502 \" access.log", m: "How many lines contain it. [[m-grep]]" },
+        { c: "grep -C 3 \"ERROR\" app.log", m: "Each hit with 3 lines before and after. [[m-grep]]" },
+        { c: "journalctl -u NAME --since \"10:00\" --until \"10:05\"", m: "The log of one service, for five minutes. [[m-journalctl]]" },
+        { c: "tail -F app.log | grep ERROR", m: "The errors in the last 10 lines, and then each new one. [[m-tail m-grep]]" }
+      ],
+      next: [
+        { q: "How do you search the logs of 50 servers?", a: "Not one by one. An agent sends them to one place, for example CloudWatch Logs, and I search there. The logs also survive when a server is deleted. [[n-awslogs cwagent]]" }
+      ],
+      deep: [
+        "**Why `sort` before `uniq`?** `uniq` only compares a line with the line before it. Equal lines must stand next to each other, and `sort` does that. [[n-uniq]]"
+      ],
+      q: "You get a log with two million lines. The website has been slow since this morning. How do you use the log?",
+      a: "I do not read it from the top. First I ask since when it is slow, and for which page. I check that the log covers this time, because the older part can be in a rotated file. Then I filter. With grep I take only the lines of one hour. With awk I take out one column, for example the status code or the address. With sort and uniq minus c I count how often each value comes. This shows me quickly if the errors went up, when it started, and if one address or one page stands out. Then I compare with a good hour from yesterday. If the log has the response time, I look at the slowest requests. Now I have a small group of lines, and I read those in full, together with the log of the app at the same second. On a busy server I copy the log to another machine first, so that my search does not make it even slower. At Proptimal I debugged a production crash from the logs, so working from log lines is not new to me.",
+      basis: "work", s: "m-grep n-gawk v-sort n-uniq n-ngxlog" },
 
     { id: "rotate", group: "logs", imp: "less", title: "Log rotation",
       what: "Log rotation renames an old log, starts a new one, and deletes the oldest ones, so that logs do not fill the disk. The program `logrotate` normally does this once a day, started by cron or by a systemd timer. [[m-logrotate]]",
@@ -127,9 +218,38 @@
         { c: "systemctl list-timers", m: "The systemd timers: last run and next run. [[m-systemctl]]" },
         { c: "env -i HOME=\"$HOME\" LOGNAME=\"$USER\" PATH=/usr/bin:/bin /bin/sh -c '/opt/jobs/backup.sh'", m: "Runs the script with almost no settings, close to what cron does. Do this as the user of the job. [[t-env m-crontab5]]" }
       ],
+      next: [
+        { q: "The job runs every five minutes, but sometimes it needs ten. What happens?", a: "Cron starts a second copy, and both work on the same data. `flock -n /tmp/job.lock COMMAND` lets only one run at a time. [[m-cron m-flock]]" }
+      ],
+      deep: [
+        "**The server was off when the job should run. Does it run later?** With a line in a crontab, no. A systemd timer with `Persistent=true` runs the missed job as soon as the timer is active again. The tool `anacron` also catches up, but only for daily, weekly or monthly jobs. [[m-systemdtimer n-anacron]]"
+      ],
       q: "A script works when you run it yourself, but not from cron. Why?",
       a: "When I run it myself, my login shell has loaded my settings: the PATH, the variables, maybe a Python environment. Cron loads none of that. It starts the script with /bin/sh and its own PATH. So I check five things. One: did cron start it at all? The journal of crond tells me. Two: which user owns the job? Three: are all commands and files written with their full path? Four: where does the output go? I send it to a log file, with the errors too. Five: special characters, because a percent sign means a new line in a crontab. Then I repeat the problem by hand with an empty environment: env minus i, and then the command. I work with Python every day, so I would also look at the virtual environment. In cron I call the Python inside that environment with its full path.",
       basis: "work", s: "m-crontab5 m-cron t-env m-journalctl" },
+
+    { id: "script", group: "logs", imp: "less", title: "A small shell script that fails safely",
+      what: "A shell script is a text file with commands that run from top to bottom. The first line, for example `#!/bin/bash`, says which program reads it. [[m-execve m-bash]]",
+      ex: { label: "Warn when a file system is more than 80 percent full", code: "#!/bin/bash\nset -euo pipefail\nlimit=80\nstatus=0\nlist=$(df -P -x tmpfs -x devtmpfs -x squashfs | tail -n +2)\nwhile read -r fs blocks used avail pct mount; do\n  if [ \"${pct%\\%}\" -gt \"$limit\" ]; then\n    echo \"WARNING: $mount is $pct full\"\n    status=1\n  fi\ndone <<< \"$list\"\nexit \"$status\"",
+        note: "`set -euo pipefail` stops at an error, at a name that is not set, and at an error inside a pipe. `${pct%\\%}` cuts off the percent sign. [[m-bash]]" },
+      breaks: [
+        "No quotes: `$file` with a space in the name becomes two words. Write `\"$file\"`. [[n-shellcheck]]",
+        "The script goes on after an error and does damage. `set -e` stops it. [[m-bash]]",
+        "The first line says `#!/bin/sh`, but the script uses features of bash. On Ubuntu, `sh` is the smaller shell dash, and it fails. [[z-ubsh]]"
+      ],
+      cmds: [
+        { c: "bash -n script.sh", m: "Reads the script and finds syntax errors, but does not run it. [[m-bash]]" },
+        { c: "bash -x script.sh", m: "Shows every command before it runs. [[m-bash]]" }
+      ],
+      next: [
+        { q: "When do you take Python and not a shell script?", a: "As soon as there is more than one page, or when I need lists, JSON or good error handling. A shell script is best for a few commands in a row." }
+      ],
+      deep: [
+        "**What does `2>&1` mean?** Send the errors (channel 2) to the same place as the normal output (channel 1). In a cron line it must come after `>> FILE`. [[m-bash]]"
+      ],
+      q: "How would you write a small script that warns when a disk is nearly full?",
+      a: "I start with df. The option capital P gives one line for each file system, which is easy to read for a script. I go through the lines, take the percentage and the folder, and compare the number with a limit, for example 80. If it is higher, the script prints a clear message with the folder and the number. Then I think about how it can fail. I let it stop at the first error, and I put quotes around every variable, because a name can have a space. The exit code says if there was a problem, so that another program can react to it. Then I test it. With a limit of one percent it must warn, and with 100 it must be silent. At the end, cron or a systemd timer runs it every ten minutes. For a customer on AWS I would also mention the CloudWatch agent with an alarm, because then nobody has to look after a script. I use the command line and Python every day, so small scripts like this are close to my daily work.",
+      basis: "work", s: "m-bash m-df cwagent" },
 
     // ------------------------------------------------------------ Linux on EC2
     { id: "checks", group: "ec2", imp: "more", title: "EC2 status checks: system or instance",
@@ -146,6 +266,12 @@
         { c: "aws ec2 describe-instance-status --instance-ids ID", m: "The same on the command line. `impaired` is bad. [[t-descstatus]]" },
         { c: "EC2 console: Get system log", m: "Under Actions, Monitor and troubleshoot. For a failed instance check, read the last lines. [[ec2-trouble-inst]]" }
       ],
+      next: [
+        { q: "All checks are green, but the app is down. How can that be?", a: "The standard checks look at the host, the operating system and the disks, not at your app. Use the health check of the load balancer, or an application status check, which you must create yourself. [[ec2-status]]" }
+      ],
+      deep: [
+        "**Can AWS repair a failed system check without you?** Often yes. Simplified automatic recovery is on by default for supported types. It moves the instance to healthy hardware and keeps its ID and its addresses. It does nothing for a failed instance check. There, a CloudWatch alarm can reboot the instance. [[ec2-recover n-cwactions]]"
+      ],
       q: "What is the difference between the system status check and the instance status check?",
       a: "The system check is about the AWS side: the physical host, its power, its network and its software. If it fails, I can't repair it from inside the server. I wait, or I stop and start the instance, and it usually comes up on a healthy host. Before that, I check for instance store disks, because their data is lost, and I check if the public IP will change. The instance check is about my side. AWS sends a small network request to the instance and waits for an answer. If this check fails and the system check is fine, something in the operating system is wrong: a bad line in fstab, a full disk, no memory, or a broken network setting. Then I read the system log. So the two checks answer the most useful first question in support: who has to act, AWS or the customer?",
       basis: "know", s: "ec2-status ec2-trouble-inst ec2-lifecycle" },
@@ -161,12 +287,19 @@
       breaks: [
         "Session Manager shows `TargetNotConnected`: the agent does not run, has no role, or can't reach the Systems Manager service on port 443. [[ssm-trouble ssm-prereq]]",
         "A full disk or no free memory can stop the agent too. [[ssm-trouble]]",
-        "The serial console is off by default. An admin can switch it on for the account at any time. But to log in you need a Linux user with a password, and that password must be set before the emergency. [[ec2-serial-access]]"
+        "The serial console is off by default. An admin can switch it on for the account at any time. But to log in you need a Linux user with a password, and that password must be set before the emergency. In emergency mode, Amazon Linux wants the password of root, and Ubuntu lets you in when you press Enter. [[ec2-serial-access n-sulogin f-utilch]]"
       ],
       cmds: [
         { c: "aws ssm start-session --target INSTANCE_ID", m: "Opens a shell without SSH. Your computer needs the AWS CLI and the Session Manager plugin. Or use Connect in the EC2 console. [[t-startsess]]" },
         { c: "sudo systemctl status amazon-ssm-agent", m: "Is the agent running? On Ubuntu the agent is normally a snap package, and its service is called `snap.amazon-ssm-agent.amazon-ssm-agent.service`. [[ssm-trouble y-ssmagentpre]]" },
         { c: "ssh -v -i key.pem ec2-user@HOST", m: "Shows every step of the SSH login, and where it stops. [[ec2-connecting m-ssh]]" }
+      ],
+      next: [
+        { q: "How does Session Manager work without an open port?", a: "The agent on the instance opens a connection from the inside to Systems Manager, on port 443. Your session uses this connection. So no incoming rule is needed, but the way out must be open. [[ssm-sm ssm-prereq]]" }
+      ],
+      deep: [
+        "**Why do many companies prefer it to SSH?** There are no keys to lose and no open port. IAM decides who may connect, and the sessions can be logged. [[ssm-sm]]",
+        "**The serial console wants a password, but no user has one. What can you do?** The runbook `AWSSupport-ResetLinuxUserPassword` sets one. It stops the instance, attaches its root volume to a temporary instance, sets the password, and puts the volume back. [[n-ssmpw]]"
       ],
       q: "You can't use SSH to reach an instance. What other ways in do you have, and what does each one need?",
       a: "I have three other ways, and I choose by what is broken. If only port 22 is closed or the key is lost, Session Manager is my first choice. It needs the Systems Manager agent on the instance, an IAM role, and a way out on port 443, but no open port and no key. If I have no key file but port 22 is open, EC2 Instance Connect works: AWS puts a temporary public key on the instance for 60 seconds. If the network or the boot itself is broken, both are useless. Then I use the EC2 serial console, which works like a screen and keyboard on the machine. One thing must be prepared before: a Linux user with a password. The console is also off by default, but an admin can switch it on for the account at any time. If nothing works, I attach the root volume to a helper instance. I have set up an EC2 instance myself, but I have not needed the serial console in an emergency yet. So for a customer I would check these points before there is a problem.",
@@ -186,6 +319,13 @@
         { c: "ls -ld ~ ~/.ssh ~/.ssh/authorized_keys", m: "On the server: owner and rights of the three places. [[t-ls]]" },
         { c: "sudo journalctl -u sshd -n 20", m: "On the server: the reason for the refusal. On Ubuntu the service is called `ssh`. [[m-journalctl v-sshunit]]" }
       ],
+      next: [
+        { q: "How does a login with a key work?", a: "The server has your public key, in `~/.ssh/authorized_keys`. Your computer signs data with the private key, and the server checks the signature with the public key. The private key never leaves your computer. [[m-ssh m-sshd]]" }
+      ],
+      deep: [
+        "**SSH warns: `REMOTE HOST IDENTIFICATION HAS CHANGED`. What do you do?** The server shows another host key than last time. Often it is simply a new instance with the same address. But it can be an attack, so first ask if the server was replaced. Then remove the old entry with `ssh-keygen -R HOST`. [[m-ssh t-keygen]]",
+        "**The key and the rights are right, but the server still says no. What do you check?** First the log: `journalctl -u sshd` names the reason. Then `sudo sshd -T | grep -i authorizedkeysfile`: it shows in which file the server really looks for keys. If the setting stands twice, the first line counts. [[m-sshd f-sshdconf]]"
+      ],
       q: "A customer has lost the private key of a running instance. How do you get them back in?",
       a: "First I look for a way without a stop. If the instance has the Systems Manager agent and a role, Session Manager opens a shell without any key. Then the customer adds a new public key to authorized_keys, and it is done. EC2 Instance Connect is the second way, if it is installed and port 22 is open. If neither works, there is an AWS runbook, a ready-made script, called AWSSupport-ResetAccess. It makes a new key, but it stops the instance. The manual way is to attach the root volume to a helper instance in the same Availability Zone, add the new public key, and attach the volume again with the same device name. Before any stop I warn the customer: data on instance store disks is lost, and the public IP can change. I have not done this recovery at work. But I helped users with sign-in and access at Volvo Cars, and I would treat this customer the same way: the safest option first, and a clear warning before any downtime.",
       basis: "work", s: "kc-key ssm-runbook-reset ec2-connecting" },
@@ -204,6 +344,12 @@
         { c: "sudo tail -n 100 /var/log/cloud-init-output.log", m: "The output of your script. Find the first error. [[ec2-userdata s-cloudinit]]" },
         { c: "sudo less /var/log/cloud-init.log", m: "What cloud-init did itself, step by step. [[s-cloudinit]]" }
       ],
+      next: [
+        { q: "Can the script run at every start, and not only the first time?", a: "Yes, but you must set it up. AWS shows a file with two parts, where cloud-init gets the setting `[scripts-user, always]`. For something that must always run, a systemd service is clearer. [[kc-userdata]]" }
+      ],
+      deep: [
+        "**Can you put a password into user data?** No. It is not protected: every program on the instance can read it. Give the instance a role, and let the script read the secret from Secrets Manager. [[n-ec2meta]]"
+      ],
       q: "You launch an instance with a user data script, but the app is not installed. What do you check?",
       a: "I log in and check cloud-init, because it runs the script. Cloud-init status with the long option tells me if it finished or if there was an error. But even if it says done, a command in the middle of my script can have failed. So I also read cloud-init-output.log, which has the output of my script, and I look for the first error. The usual reasons are: the first line with the shell is missing, a command waited for a yes, a package could not be downloaded because the subnet has no way to the internet, or an AWS command had no role. If I stopped the instance, changed the script and started it again, that is the reason, because user data runs only at the first boot. After the fix I launch a new instance instead of repairing the old one. Then I know that the script works from start to end. I set up an EC2 GPU instance with drivers and several containers, so I know that such a setup has many steps. So I would let the script stop at the first error.",
       basis: "work", s: "ec2-userdata s-cloudinit kc-userdata" },
@@ -220,6 +366,9 @@
       cmds: [
         { c: "aws ec2 modify-instance-metadata-options --instance-id ID --http-put-response-hop-limit 2", m: "Lets containers on this instance reach the service. [[v-modmeta ec2-imds-options]]" },
         { c: "aws sts get-caller-identity", m: "Which user or role the AWS commands on this server use. [[t-sts]]" }
+      ],
+      next: [
+        { q: "Why is version 2 safer?", a: "In version 1, one simple GET request was enough. Version 2 needs a token first, from a PUT request. An attacker who can only trick your app into opening a URL can't normally do this. [[ec2-imds n-ssrf]]" }
       ],
       q: "An app on EC2 gets its AWS keys without a problem, but in a container on the same instance it fails. Why?",
       a: "Both ask the instance metadata service for the temporary keys of the IAM role. With version 2, the program first asks for a token with a PUT request. The answer to this request may cross only a limited number of network hops. From the host it is one hop. From a container on a Docker network there is one more hop, so with a limit of 1 the answer never arrives, and the request just times out. The fix is to set the hop limit of the instance to 2, or to give the container its own role, for example with ECS tasks. On Amazon Linux 2023 the image already uses 2, so this often comes up on other images. To be sure, I run the same token request on the host and in the container and compare. I set up an EC2 GPU instance with several containers for an internal image service, and in such a setup this is one of the first things to check when a container gets no AWS access.",
@@ -265,6 +414,14 @@
         { c: "docker inspect NAME", m: "All settings: limits, network, folders from the host, last state. [[d-inspect]]" },
         { c: "ps aux", m: "On the host you see the processes of the containers too, because they are normal processes. [[m-ps d-container]]" }
       ],
+      next: [
+        { q: "Is a container as well separated as a virtual machine?", a: "No. All containers share the kernel of the host. So don't run the app as root, don't use `--privileged`, and keep the host updated. [[n-dockersec d-container]]" },
+        { q: "Why is it special to be PID 1 in a container?", a: "When PID 1 ends, the kernel ends every other process in the container. It also gets only the signals that it has a handler for. So an app that has no handler for SIGTERM is killed after the waiting time: 10 seconds by default on Linux. [[x-pidns d-stop]]" }
+      ],
+      deep: [
+        "**Which namespaces are there?** The important ones: PID (its own process list), network (its own addresses and ports), mount (its own files), user, and UTS (its own host name). [[m-namespaces]]",
+        "**How do you see if you are in a container, in a virtual machine or on real hardware?** `systemd-detect-virt` prints `docker` in a Docker container, `amazon` on a Nitro instance, and `none` on real hardware. `hostnamectl` shows the same in the line Virtualization. [[n-detectvirt n-hostnamectl]]"
+      ],
       q: "Explain what a container is to a customer who knows only virtual machines.",
       a: "A virtual machine is like a whole computer in software. It has its own operating system with its own kernel. A container is much lighter. It is a normal process on the host, with two kinds of limits. Namespaces are like walls: the process sees only its own files, its own network and its own process list. Cgroups are like a budget: how much memory and CPU it may use. All containers on one host share the same kernel. That is why they start fast, and also why an image for one CPU type does not run on another. For a customer, two practical points are important. The container lives only as long as its main process. And files written inside it are lost when it is removed, unless they are on a volume. I use Docker every day. At Proptimal, the back end and the front end ran in containers, and at Volvo Cars I worked on a data platform with Spark on Kubernetes.",
       basis: "work", s: "m-namespaces m-cgroups d-container d-storage" },
@@ -305,6 +462,12 @@
         { c: "docker inspect -f \"{{.State.ExitCode}} {{.State.OOMKilled}} {{.RestartCount}}\" NAME", m: "Exit code, killed for memory or not, number of restarts. If the container runs again, the first two start again at 0 and `false`. Then `docker events` still shows the old code. [[y-dockerevents w-swagger d-inspect d-restart]]" },
         { c: "docker exec -it NAME sh", m: "A shell inside a running container. [[d-exec]]" },
         { c: "docker run --rm -it --entrypoint sh IMAGE", m: "Starts the image with a shell, to look around when the app stops at once. [[d-runcli]]" }
+      ],
+      next: [
+        { q: "The exit code is 137, but `OOMKilled` is `false`. What was it?", a: "137 is 128 plus 9, so something sent SIGKILL. For example `docker stop` after its waiting time, `docker kill`, or a platform that found the container unhealthy. If the whole host ran out of memory, look in the kernel log of the host. [[d-stop w-swagger m-journalctl]]" }
+      ],
+      deep: [
+        "**The container has no shell. How do you look inside?** Many small images have none. Use `docker logs` and `docker inspect`, copy files out with `docker cp`, or start a second container with tools in the same network: `docker run -it --network container:NAME IMAGE`. [[d-logs d-inspect d-network d-runcli]]"
       ],
       q: "A container exits right after it starts. What do you do?",
       a: "I do three things in order. First, docker ps minus a, to see the exit code. Second, docker logs, to read the last lines. Third, docker inspect, to see the settings and if it was killed for memory. The code tells me the direction. Zero means that the command finished, so maybe the container has no long-running process. One is an error in the app, very often a missing variable or a database that it can't reach. 127 means that the start command was not found, for example a wrong path in the Dockerfile. 137 means that it was killed, often because of the memory limit. If the logs are empty, I start the same image with a shell instead of the app, and I run the start command by hand. Then I see the error directly. I use Docker every day, and at Proptimal the back end and the front end ran as containers on Render, so this order is close to my daily work.",

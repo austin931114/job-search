@@ -71,7 +71,7 @@
 
   // ---------------------------------------------------------------- how to answer
   G.method = {
-    intro: "Interviewers do not need the perfect command. They want to hear a clear order. Use the same six steps for every troubleshooting question.",
+    intro: "Interviewers do not need the perfect command. They want to hear a clear order. Use the same six steps for every troubleshooting question. And remember the job: AWS Support has no access to the customer's server. You ask the customer to run a command and to send you the output. In a shared screen you can look, but not type. [[g-supfaq]]",
     steps: [
       { imp: "more", t: "Ask.", d: "What exactly fails? Since when? For whom? What changed just before?" },
       { imp: "more", t: "Protect.", d: "If users are down, bring the service back first: send traffic to a healthy server, or go back to the last version. Save the logs or take a snapshot (a copy of the disk) before you change anything." },
@@ -80,15 +80,31 @@
       { imp: "more", t: "Fix the smallest thing. Then test like the customer.", d: "Change one thing at a time, and repeat exactly what the customer did." },
       { imp: "less", t: "Prevent.", d: "An alarm, a test, a limit, or a note in the runbook (the team's how-to page)." }
     ],
+    table: { title: "What candidates report", note: "The base: 16 reports of interviews for AWS support jobs, 2017 to 2026. Most are from junior jobs. Only one is from the area Web and Mobile, and none is from Deployment. So use the numbers for the order of your study, not as a forecast. Reports from similar jobs (Red Hat, GitLab, MongoDB, Google, Meta and others) name processes, memory, a service that is down and a slow server most often.", head: ["Theme", "Reports that name it, of 16", "Practice it here"], rows: [
+      ["Boot: the steps, and a server that does not start", "10", "Topic Boot, simulation 5"],
+      ["Everyday commands, and what their output means", "8", "The fast round in part 4"],
+      ["Memory: virtual memory, swap, the OOM killer", "7", "Topics Memory and The OOM killer"],
+      ["SSH that does not answer", "5", "The first cases in part 6, topic Four ways into an instance"],
+      ["A slow server", "5", "Topic Load average, simulation 2"],
+      ["A full disk, or a file that can't be created", "5", "Topic Disk full, simulation 1"],
+      ["Processes: states, fork, threads", "4", "Topics Processes, and What happens when you type a command"],
+      ["Users and file permissions", "4", "Topic File permissions, simulation 3"],
+      ["A new disk, file systems, RAID", "4", "Topic A new disk"],
+      ["University theory: scheduling, deadlocks", "4, all for graduates", "Can skip. The study guide has a short part on it: Operating system basics"],
+      ["Ports, cron, logs, a service that is down", "2 or 3 each", "The cases in part 6"],
+      ["Repair tasks on a real server", "2, and 5 of 17 in similar jobs", "All five simulations, with a terminal"],
+      ["A small script that reads a log", "1, for an experienced support engineer", "Topics Find the pattern in a big log, and A small shell script"]
+    ] },
     phrases: [
       "First I want to know what changed and who is affected.",
       "The cheapest check that splits this problem in two is ...",
       "If that is fine, the next layer is ...",
       "I am not sure yet. To prove it, I would look for ...",
       "I have not done this at work. The closest thing I have done is ... Here is how I would approach it.",
+      "Please run this command and send me the output. It only reads, it changes nothing. I expect to see ...",
       "Shall I go deeper into one of these steps?"
     ],
-    tip: "Speak for 30 to 90 seconds, then stop and ask if they want more detail. If you do not know something, say so and say how you would find out. An honest \"I have not done this yet\" is better than a story that breaks at the first follow-up question."
+    tip: "Speak for 30 to 90 seconds, then stop and ask if they want more detail. Some interviewers ask many short questions instead: candidates report up to 40 in 45 minutes. Then one or two sentences are enough. Train this with the fast round in part 4. If you do not know something, say so and say how you would find out. An honest \"I have not done this yet\" is better than a story that breaks at the first follow-up question."
   };
 
   // ---------------------------------------------------------------- commands by question
@@ -149,6 +165,120 @@
       { imp: "less", c: "find /var/log -name \"*.log\" -mtime +7", m: "Log files last changed at least 8 days ago (`+7` means more than 7 full days). [[m-find]]" },
       { imp: "less", c: "tar -czf backup.tar.gz DIR", m: "Pack a folder into one file. `tar -tzf` lists what is inside, `tar -xzf` unpacks it. [[m-tar]]" },
       { imp: "less", c: "crontab -l", m: "Show your cron jobs. `crontab -e` edits them. Amazon Linux 2023 does not include cron by default. [[m-crontab1 al-crontimers]]" }
+    ] },
+    { q: "What is slow? The first minute", rows: [
+      { imp: "more", c: "uptime", m: "The load. Is it going up or down? [[n-60s m-uptime]]" },
+      { imp: "more", c: "sudo dmesg -T | tail", m: "The last messages of the kernel: OOM killer, disk errors, dropped connections. [[n-60s m-dmesg]]" },
+      { imp: "more", c: "vmstat 1 5", m: "`r`: runs or waits for a CPU. More than the number of CPUs means waiting. `b`: waits for the disk. `si` and `so`: memory is short. [[n-60s m-vmstat]]" },
+      { imp: "more", c: "iostat -xz 1 3", m: "`r_await` and `w_await`: how long a read and a write take, in milliseconds. `aqu-sz`: how many requests wait. [[n-60s m-iostat]]" },
+      { imp: "more", c: "free -m", m: "The column `available`: is there memory left? [[n-60s m-free]]" },
+      { imp: "less", c: "mpstat -P ALL 1 3", m: "Every CPU alone. One busy CPU means one busy thread. [[n-60s n-mpstat]]" },
+      { imp: "less", c: "pidstat 1 3", m: "Which process uses the CPU, second by second. [[n-60s n-pidstat]]" },
+      { imp: "less", c: "sar -n DEV 1 3", m: "How much each network interface receives and sends. [[n-60s n-sar]]" },
+      { imp: "less", c: "sar -n TCP,ETCP 1 3", m: "New connections, and `retrans/s`: packets that had to be sent again. [[n-60s n-sar]]" },
+      { imp: "more", c: "top", m: "The overview at the end. Now you know what to look for. [[n-60s m-top]]" }
+    ] }
+  ];
+
+  // ---------------------------------------------------------------- fast round: short questions, and from the task to the command
+  G.drill = [
+    { title: "How Linux starts and runs", rows: [
+      { imp: "more", q: "Say the steps of the boot in order.", m: "Firmware, GRUB (the boot loader), the kernel with its initramfs, then systemd, which starts the services.", s: "m-bootup" },
+      { imp: "more", q: "What is systemd?", m: "The first process, with the number 1. It starts the services, watches them, and starts them again if you want that.", s: "m-bootup m-systemdservice" },
+      { imp: "less", q: "What is a target? And what was a run level?", m: "A target is a state of the system with all the units that belong to it. Run level is the old name. Run level 3 is now `multi-user.target`, a normal server. 5 is `graphical.target`, for a desktop, but many servers use it without one. 1 is `rescue.target`.", s: "m-systemdspecial n-runlevel" },
+      { imp: "more", q: "What is the difference between a process and a thread?", m: "A process is a running program with its own memory. Threads are lines of work inside one process, and they share its memory.", s: "n-pthreads" },
+      { imp: "more", q: "What is a zombie?", m: "A process that has ended, but its parent did not ask for the exit code yet. It uses no CPU and no memory, only a place in the process list.", s: "m-wait" },
+      { imp: "more", q: "What is the difference between SIGTERM and SIGKILL?", m: "SIGTERM asks the program to end, so it can clean up. SIGKILL ends it at once, and the program can't catch it.", s: "m-signal" },
+      { imp: "less", q: "What is a system call?", m: "The way in which a program asks the kernel for something, for example to open a file or to send data.", s: "n-syscalls" }
+    ] },
+    { title: "Files, rights and disks", rows: [
+      { imp: "more", q: "What do the columns of `ls -l` mean?", m: "Type and rights, number of hard links, owner, group, size in bytes, time of the last change, and the name.", s: "f-lsposix" },
+      { imp: "more", q: "What do the numbers in `chmod 754` mean?", m: "4 is read, 2 is write, 1 is execute, and you add them up. So the owner may do everything (7), the group may read and execute (5), and all others may only read (4).", s: "m-chmod" },
+      { imp: "more", q: "What does `x` mean on a folder?", m: "You may go into it and reach the files in it. Without it, good rights on the file itself do not help.", s: "m-pathres" },
+      { imp: "more", q: "What is an inode?", m: "The record of a file: owner, rights, size, times and where its data is. The name is not in it. The name is in the folder.", s: "m-inode n-symlink" },
+      { imp: "more", q: "What is the difference between a hard link and a symbolic link?", m: "A hard link is one more name for the same file, on the same file system. A symbolic link is a small file with a path in it. It breaks when the target is gone.", s: "n-ln n-symlink" },
+      { imp: "more", q: "What is in `/etc`, `/var`, `/tmp`, `/proc` and `/boot`?", m: "`/etc`: settings. `/var`: data that grows, such as logs. `/tmp`: temporary files. `/proc`: a view into the kernel and the processes. `/boot`: the kernel and GRUB.", s: "m-hier" },
+      { imp: "more", q: "What does it mean to mount a disk?", m: "To connect its file system to a folder. `/etc/fstab` lists what Linux mounts at boot.", s: "m-mount" },
+      { imp: "less", q: "What does the umask do?", m: "It takes rights away from every new file. With 022, a new file gets 644 and a new folder 755.", s: "m-umask" }
+    ] },
+    { title: "Memory and CPU", rows: [
+      { imp: "more", q: "What does the load average tell you?", m: "How many processes use a CPU or wait for one, as an average over 1, 5 and 15 minutes. On Linux, processes that wait for the disk count, too. Compare it with the number of CPUs.", s: "m-procloadavg m-uptime" },
+      { imp: "more", q: "What is swap?", m: "Space on a disk for memory that does not fit into the RAM. It helps for a short time, but it is much slower.", s: "n-mmconcepts n-ec2swap" },
+      { imp: "more", q: "Why is `free` memory almost zero on a healthy server?", m: "Linux uses free memory as a cache for files. It gives it back when a program needs it. So look at `available`.", s: "m-free" },
+      { imp: "more", q: "What does the OOM killer do?", m: "When no memory is left, the kernel ends one process, mostly the one that uses the most, so that the system goes on.", s: "k-oom n-oomscore" },
+      { imp: "less", q: "Can a program use more memory than the server has?", m: "Yes. Every program sees virtual memory. The kernel gives it real memory only when it is used, and it can move parts to swap. If it really uses more than RAM and swap together, the OOM killer comes.", s: "n-mmconcepts n-overcommit" }
+    ] },
+    { title: "Network, logs and AWS", rows: [
+      { imp: "more", q: "What is the difference between refused and timeout?", m: "Refused: the answer is no. Mostly nothing listens on this port. Sometimes a firewall on the server refuses. Timeout: no answer came, often because of a security group, a firewall, a route, or a server that is down.", s: "m-connect kc-sshconn" },
+      { imp: "more", q: "What does a server need to reach the internet?", m: "An IP address, a default route, and a DNS server for the names. On AWS, in a public subnet: an internet gateway and a public IP address. In a private subnet: a NAT gateway. The security group and the network ACL must allow it, too.", s: "m-iproute m-resolvconf f-igw vpc-nat" },
+      { imp: "more", q: "Where do you look for logs?", m: "In the journal with `journalctl`, in the files under `/var/log`, and where the app itself writes.", s: "m-journalctl al-fsvar" },
+      { imp: "less", q: "The kernel crashed. Where is the memory dump?", m: "Often in `/var/crash`, but only if somebody set up kdump before. Without it there is no dump. Then the system log of EC2 is the best trace.", s: "f-ubkdump n-ec2diag" },
+      { imp: "more", q: "What do the EC2 status checks test?", m: "System check: the host of AWS, its power and its network. Instance check: does your operating system answer on the network? Attached EBS check: can the server reach its EBS volumes, and read and write?", s: "ec2-status" },
+      { imp: "more", q: "What is the difference between a reboot and a stop and start?", m: "A reboot keeps the host, the addresses and the instance store. A stop and start usually moves the instance to another host. The public IP changes, unless it is an Elastic IP, and the data on the instance store is lost.", s: "ec2-lifecycle ec2-reboot" },
+      { imp: "more", q: "What is user data?", m: "A script that runs at the first start of the instance, by cloud-init. Its output is in `/var/log/cloud-init-output.log`.", s: "ec2-userdata" },
+      { imp: "more", q: "What is the difference between a container and a virtual machine?", m: "A virtual machine has its own kernel. A container is a normal process on the kernel of the host. Namespaces hide the rest from it, and cgroups limit it.", s: "d-overview m-namespaces m-cgroups" }
+    ] },
+    { title: "Files and folders", rows: [
+      { imp: "more", q: "Find all files bigger than 500 MB on the root disk.", c: "sudo find / -xdev -type f -size +500M", m: "`-xdev` stays on this file system.", s: "m-find" },
+      { imp: "more", q: "Delete the logs in `/var/log/app` that are older than 30 days.", c: ["sudo find /var/log/app -type f -name \"*.log*\" -mtime +30", "sudo find /var/log/app -type f -name \"*.log*\" -mtime +30 -delete"], m: "First only list them. The second `*` also finds `app.log.1` and `app.log.2.gz`. `-delete` must stand at the end. At the beginning, it deletes everything in the folder.", s: "m-find" },
+      { imp: "more", q: "Find a file when you know only a part of its name.", c: "sudo find / -xdev -iname \"*nginx*\"", m: "`-iname` does not care about upper and lower case.", s: "m-find" },
+      { imp: "more", q: "Which files under `/etc` contain a certain word?", c: "sudo grep -rl \"old-db.example.com\" /etc", m: "`-r` goes into the folders, `-l` shows only the file names.", s: "m-grep" },
+      { imp: "more", q: "Which files under `/etc` were changed in the last hour?", c: "sudo find /etc -type f -mmin -60", s: "m-find" },
+      { imp: "less", q: "Delete a folder with everything in it.", c: "rm -r FOLDER", m: "There is no way back. Run `pwd` and `ls FOLDER` first.", s: "n-rm1" },
+      { imp: "less", q: "Copy a folder to another server.", c: "rsync -av FOLDER/ USER@HOST:/srv/FOLDER/", m: "`-a` keeps rights and times. It copies only what is new or different.", s: "x-rsync" },
+      { imp: "less", q: "Make a symbolic link `current` that points to `v2`.", c: "ln -s v2 current", m: "First the target, then the new name. If `current` exists already, use `ln -sfn v2 current`.", s: "n-ln" },
+      { imp: "less", q: "Pack a folder into one file, and unpack it again.", c: ["tar -czf backup.tar.gz FOLDER", "tar -xzf backup.tar.gz"], m: "`c` create, `x` extract, `z` gzip, `f` file.", s: "m-tar" },
+      { imp: "less", q: "What is different between two versions of a settings file?", c: "diff -u old.conf new.conf", s: "t-diff" }
+    ] },
+    { title: "Text and logs", rows: [
+      { imp: "more", q: "Show the last 100 lines of a log, and then every new line.", c: "tail -n 100 -F app.log", s: "m-tail" },
+      { imp: "more", q: "How many lines contain ERROR?", c: "grep -c ERROR app.log", s: "m-grep" },
+      { imp: "more", q: "Show each ERROR with 3 lines before and after.", c: "grep -C 3 ERROR app.log", s: "m-grep" },
+      { imp: "more", q: "Which 10 addresses sent the most requests to the web server?", c: "awk '{print $1}' access.log | sort | uniq -c | sort -rn | head", s: "n-gawk n-uniq" },
+      { imp: "more", q: "Show the log of one service between 2:55 and 3:10 today.", c: "journalctl -u NAME --since \"02:55\" --until \"03:10\"", s: "m-journalctl" },
+      { imp: "more", q: "Show the errors from before the last reboot.", c: "journalctl -b -1 -p err", s: "m-journalctl" },
+      { imp: "more", q: "Show the messages of the kernel.", c: "sudo journalctl -k", m: "Or `sudo dmesg -T`.", s: "m-journalctl m-dmesg" },
+      { imp: "less", q: "Search in an old log that is compressed.", c: "zgrep ERROR app.log.2.gz", s: "n-zgrep" },
+      { imp: "less", q: "Replace a word in a file, and keep a copy of the old file.", c: "sed -i.bak 's/\\bold\\b/new/g' app.conf", m: "The old file is then `app.conf.bak`. Run it only once, because a second run overwrites this copy. `\\b` is the edge of a word: without it, `gold` becomes `gnew`.", s: "n-sed" },
+      { imp: "less", q: "Show only the lines 100 to 120 of a file.", c: "sed -n '100,120p' FILE", s: "n-sed" }
+    ] },
+    { title: "Processes and services", rows: [
+      { imp: "more", q: "Which processes use the most memory?", c: "ps aux --sort=-%mem | head", s: "m-ps" },
+      { imp: "more", q: "Find the process number of nginx.", c: "pgrep -a nginx", s: "x-pgrep" },
+      { imp: "more", q: "End a process politely. And if it does not react?", c: ["kill PID", "kill -9 PID"], m: "The first one sends SIGTERM, so the program can clean up. SIGKILL is the last step.", s: "m-signal" },
+      { imp: "more", q: "Does a service run, and does it start at boot?", c: ["systemctl status NAME", "systemctl is-enabled NAME"], s: "m-systemctl" },
+      { imp: "more", q: "Start a service now, and also at every boot.", c: "sudo systemctl enable --now NAME", s: "m-systemctl" },
+      { imp: "more", q: "Which services have failed?", c: "systemctl --failed", s: "m-systemctl" },
+      { imp: "less", q: "Run a script every day at 2:30.", c: ["crontab -e", "30 2 * * * /opt/backup.sh"], m: "Minute, hour, day of the month, month, day of the week. On Amazon Linux 2023, first `sudo dnf install cronie` and `sudo systemctl enable --now crond`.", s: "m-crontab5 al-crontimers" },
+      { imp: "less", q: "Which jobs start by a timer of systemd?", c: "systemctl list-timers", s: "m-systemctl" }
+    ] },
+    { title: "Disk and memory", rows: [
+      { imp: "more", q: "How full are the file systems? And how many inodes are left?", c: ["df -h", "df -i"], s: "m-df" },
+      { imp: "more", q: "Which folder under `/var` is the biggest?", c: "sudo du -xh -d 1 /var | sort -h", s: "m-du" },
+      { imp: "more", q: "Which deleted files still use space?", c: "sudo lsof +L1", s: "m-lsof" },
+      { imp: "more", q: "Which disks are there, and where are they mounted?", c: "lsblk -f", s: "m-lsblk" },
+      { imp: "more", q: "How much memory is left?", c: "free -h", m: "Look at the column `available`.", s: "m-free" },
+      { imp: "less", q: "You made the root volume bigger. Now grow the partition and the file system.", c: ["sudo growpart /dev/nvme0n1 1", "sudo xfs_growfs -d /", "sudo resize2fs /dev/nvme0n1p1"], m: "Line 2 is for XFS (Amazon Linux), line 3 for ext4 (Ubuntu).", s: "ebs-extend" }
+    ] },
+    { title: "Network", rows: [
+      { imp: "more", q: "Which program listens on port 8080?", c: "sudo ss -tlnp | grep :8080", s: "m-ss" },
+      { imp: "more", q: "Can this server reach port 5432 of another server?", c: "nc -zv HOST 5432", m: "On Amazon Linux, first `sudo dnf install nmap-ncat`.", s: "u-nc2" },
+      { imp: "more", q: "Which address does a name have? And which one do the programs here see?", c: ["dig +short NAME", "getent ahosts NAME"], m: "The second one asks like most programs do. It also looks into `/etc/hosts`.", s: "u-dig2 x-getent" },
+      { imp: "more", q: "Show the addresses and the routes of this server.", c: ["ip addr", "ip route"], s: "m-ipaddress m-iproute" },
+      { imp: "more", q: "Which status code does a page send?", c: "curl -sS -o /dev/null -w '%{http_code}\\n' https://HOST/", m: "It shows only the code. `000` means that no answer came.", s: "m-curl" },
+      { imp: "less", q: "Where on the way to port 443 does it stop?", c: "sudo traceroute -T -p 443 HOST", m: "On Ubuntu, first `sudo apt install traceroute`.", s: "m-traceroute" },
+      { imp: "less", q: "Watch the packets on port 443.", c: "sudo tcpdump -nn -i any port 443", s: "n-tcpdump" }
+    ] },
+    { title: "Users, rights and system", rows: [
+      { imp: "more", q: "Which user am I, and in which groups?", c: "id", s: "m-id" },
+      { imp: "more", q: "Make a script executable.", c: "chmod +x script.sh", s: "m-chmod" },
+      { imp: "more", q: "Give a folder and everything in it to the user `app`.", c: "sudo chown -R app:app /srv/app", s: "m-chown" },
+      { imp: "more", q: "May the user `app` read this file? Test it.", c: "sudo -u app head -n 1 FILE", s: "s-sudo" },
+      { imp: "more", q: "Which Linux is this, and which kernel?", c: ["cat /etc/os-release", "uname -r"], s: "n-osrelease m-uname" },
+      { imp: "less", q: "Add the user `anna` to the group `docker`.", c: "sudo usermod -aG docker anna", m: "Never forget `-a`: without it, the user leaves all other groups. It counts from the next login. Careful: this group is as strong as root.", s: "x-usermod d-postinstall" },
+      { imp: "less", q: "Who is logged in now?", c: "w", s: "n-w" },
+      { imp: "less", q: "Which package does a file belong to?", c: ["rpm -qf /usr/sbin/nginx", "dpkg -S /usr/sbin/nginx"], m: "Line 1 on Amazon Linux, line 2 on Ubuntu.", s: "m-rpm u-dpkg" },
+      { imp: "less", q: "What was installed or updated lately?", c: ["sudo dnf history", "less /var/log/apt/history.log"], m: "Line 1 on Amazon Linux, line 2 on Ubuntu.", s: "s-dnf t-apt" }
     ] }
   ];
 })();

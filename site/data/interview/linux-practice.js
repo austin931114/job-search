@@ -31,6 +31,8 @@
       a: "It is a problem on the AWS side. You can wait, or stop and start an EBS-backed instance to move it. [[ec2-status]]" },
     { level: "easy", imp: "less", q: "How do you list what is inside `backup.tar.gz` without unpacking it?",
       a: "`tar -tzf backup.tar.gz`. [[m-tar]]" },
+    { level: "easy", imp: "less", q: "Ctrl+C or Ctrl+Z: which one ends a program, and what does the other one do?",
+      a: "Ctrl+C ends it. Ctrl+Z only stops it for now: `bg` lets it go on in the background, `fg` brings it back. [[m-signal m-bash]]" },
 
     // ------------------------------------------------------------ medium
     { level: "medium", imp: "more", q: "A file has the rights 644, but a user still can't read it. What is the most likely reason?",
@@ -52,7 +54,7 @@
     { level: "medium", imp: "less", q: "In `vmstat 1`, `si` and `so` are high all the time. What does that mean, and what do you do first?",
       a: "Memory is short, and Linux moves it to the disk and back. Find the process that uses the most: `ps aux --sort=-%mem | head`. [[m-vmstat m-ps]]" },
     { level: "medium", imp: "less", q: "What must you prepare before you can use the EC2 serial console in an emergency?",
-      a: "Allow it for the account, give the IAM permission, and set a password for a Linux user. It works on Nitro types. [[ec2-serial-access ec2-serial-pre]]" },
+      a: "Allow it for the account, give the IAM permission, and set a password for a Linux user. On Amazon Linux, emergency mode needs a password for root. It works on Nitro types. [[ec2-serial-access ec2-serial-pre n-sulogin]]" },
     { level: "medium", imp: "more", q: "A database disk uses instance store. After a stop and start it is empty. Why?",
       a: "Instance store is inside the host, and its data is lost at a stop. Keep important data on EBS, with snapshots. [[ec2-lifecycle ec2-instancestore]]" },
     { level: "medium", imp: "less", q: "`sudo echo \"text\" > /etc/myfile` fails with `Permission denied`. Why, if you used sudo?",
@@ -67,6 +69,16 @@
       a: "The path in front of the server: security group, network ACL, route and public IP. Then the local firewall. [[ec2-connecting m-iptables]]" },
     { level: "medium", imp: "less", q: "What does `Wants=` do, and what does `After=` do, in a unit file?",
       a: "`Wants=` starts the other unit too. `After=` sets the order. You often need both. [[m-systemdunit]]" },
+    { level: "medium", imp: "more", q: "The customer writes: please log in to my server and repair it. What do you answer?",
+      a: "AWS Support can't log in to a customer's server and does not do the administration. So I say what I can do: I send the exact commands, I say what each one does, and I read the output. I start with commands that only read. For something urgent we use a call and a shared screen. I can see it, but the customer types. [[g-supfaq]]" },
+    { level: "medium", imp: "more", q: "The kernel log says `table full, dropping packet`. What do the users see?",
+      a: "New connections fail now and then, but open ones go on. So some users have a problem and others do not. The connection table of the firewall is full. [[n-rlconn]]" },
+    { level: "medium", imp: "less", q: "Can a program reserve more memory than the server has?",
+      a: "Often yes. The kernel first gives out only addresses. Real memory is used when the program writes. If all programs really use what they reserved, the server swaps, and at the end the OOM killer comes. [[n-overcommit k-oom]]" },
+    { level: "medium", imp: "less", q: "How do you find out if a server is a container, a virtual machine or real hardware?",
+      a: "`systemd-detect-virt` names it: `docker`, `amazon` for a Nitro instance, or `none` for real hardware. [[n-detectvirt]]" },
+    { level: "medium", imp: "skip", q: "What does `nice` do?",
+      a: "It starts a program with a lower priority for the CPU. The value goes from -20 (first) to 19 (last). It helps only when the CPU is busy. [[n-nice]]" },
 
     // ------------------------------------------------------------ hard
     { level: "hard", imp: "more", q: "After a reboot, a database starts without an error, but all data is gone. The EBS volume is attached. What happened?",
@@ -95,9 +107,17 @@
       a: "Which file system it really writes to: `findmnt -T PATH`. It is often `/tmp` in memory, which has its own small limit. [[al-tmpfs m-findmnt]]" },
     { level: "hard", imp: "less", q: "`ethtool -S` shows that `conntrack_allowance_exceeded` goes up. What happens to the traffic?",
       a: "The instance reached its limit of tracked connections, so new ones are dropped. Use fewer connections or a bigger type. [[ec2-ena ec2-sgconntrack]]" },
+    { level: "hard", imp: "more", q: "You are root, the disk is not full and not read-only. Still, `rm` says `Operation not permitted`. What do you check?",
+      a: "`lsattr FILE`, and `lsattr -d` for its folder. The letter `i` means locked. The letter `a` means that you can only add something. `sudo chattr -i FILE` unlocks it. First find out who locked it, and why. [[n-chattr n-lsattr]]" },
+    { level: "hard", imp: "more", q: "The server is in emergency mode, and the console says that the root account is locked. What is your next step?",
+      a: "Nobody can log in there without the password of root. So stop the instance and repair the root volume on a rescue instance, or run `AWSSupport-ExecuteEC2Rescue`. [[n-sulogin kc-emergency x-ec2rescue]]" },
+    { level: "hard", imp: "less", q: "Why is RAID 1 on two EBS volumes not a good idea?",
+      a: "Every write goes to both volumes, so it needs twice the bandwidth and is not faster. EBS already keeps copies inside the zone. For safety, take snapshots. [[n-ebsraid n-ebswhat]]" },
     { level: "hard", imp: "skip", q: "What is the meaning of the last two numbers in a line of `/etc/fstab`?",
       a: "The first is for an old backup tool, `dump` (leave it 0). The second is the order of the disk check at boot: 0 never, 1 root, 2 others. [[m-fstab]]" },
     { level: "hard", imp: "skip", q: "Which signals can a program not catch?",
-      a: "SIGKILL (9) and SIGSTOP. All others can be handled by the program. [[m-signal]]" }
+      a: "SIGKILL (9) and SIGSTOP. All others can be handled by the program. [[m-signal]]" },
+    { level: "hard", imp: "skip", q: "How can two programs on one server exchange data?",
+      a: "With a pipe, a socket, shared memory or a file. Signals only say that something happened. [[n-ipcs n-unix7 n-svipc m-signal]]" }
   ];
 })();

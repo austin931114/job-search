@@ -27,6 +27,15 @@
         { c: "journalctl -b -1 -p err", m: "The errors of the boot before this one, if the log is kept on disk. [[m-journalctl]]" },
         { c: "uname -r", m: "The kernel that runs now. Compare it with the one you expect. [[m-uname]]" }
       ],
+      next: [
+        { q: "Walk me through the boot, step by step.", a: "First the firmware checks the hardware and finds the disk. It starts GRUB, the boot loader. GRUB loads the kernel and the initramfs into memory. The kernel sets up the hardware, and with the help of the initramfs it finds the real root disk and mounts it. Then it starts process number 1, systemd. systemd mounts the disks in `/etc/fstab`, brings up the network and starts the services, many at the same time, until the default target is reached. Then you can log in. [[m-bootup m-systemdspecial]]" },
+        { q: "The console says: `Cannot open access to console, the root account is locked`. What now?", a: "The boot stopped in emergency mode, and the repair shell wants the password of root. On Amazon Linux, root has none, so this shell stays closed. A normal user with a password does not help. Stop the instance, attach its root volume to a rescue instance, and correct the file there. On Ubuntu you do not see this message: press Enter on the serial console, and you are root. The runbook `AWSSupport-ExecuteEC2Rescue` can help, too, but not with an encrypted root volume. [[n-sulogin f-utilch kc-emergency x-ec2rescue]]" }
+      ],
+      deep: [
+        "**What is the initramfs good for?** The root disk may need a driver, or it lies on LVM or on an encrypted disk. The kernel can't read it yet. The initramfs is a small system in memory with exactly these drivers and tools. It mounts the real root disk and then hands over. [[m-bootup n-dracut]]",
+        "**What is the difference between rescue mode and emergency mode?** Rescue mode mounts the file systems and starts the most basic services. Emergency mode gives you only a shell on the console. Linux goes there by itself when a required file system can't be checked or mounted. [[m-systemdspecial kc-emergency]]",
+        "**The server boots, but it takes five minutes. How do you find out why?** `systemd-analyze blame` lists the services by the time they needed. `systemd-analyze critical-chain` shows which ones the others had to wait for. [[m-analyze]]"
+      ],
       q: "An EC2 instance does not come back after a reboot. How do you find out where the boot stopped?",
       a: "I can't log in, so I start from the outside. First I look at the status checks. If the system check failed, the problem is on the AWS side, and a stop and start usually moves the instance to a new host. Before any stop I check for instance store disks, because a stop erases them, and the public IP can change. If the system check is fine, I open the system log in the EC2 console and read the last lines, even if the instance check is green. They tell me how far the boot came. A kernel panic about the root file system points to the kernel or its initramfs. A failed dependency for local file systems points to fstab. Then I repair it. If the serial console and a root password were prepared before, I use them. If not, I stop the instance and attach its root volume to a helper instance in the same Availability Zone. I have not had to rescue a dead instance at work yet. The closest thing I have done is to set up an EC2 GPU instance with its drivers. So I would take a snapshot first and then follow the AWS guide step by step.",
       basis: "bridge", s: "ec2-status ec2-stopstart ec2-trouble-inst ec2-serial-access kc-emergency kc-panic" },
@@ -46,6 +55,13 @@
         { c: "systemctl is-enabled NAME", m: "`enabled` means that it starts at boot. [[m-systemctl]]" },
         { c: "systemctl cat NAME", m: "The unit file with all its overrides (small extra files that change single settings). [[m-systemctl]]" }
       ],
+      next: [
+        { q: "What is the difference between `reload` and `restart`?", a: "`reload` asks the running service to read its own config again, for example nginx. Running requests are finished first. `restart` stops the service and starts it again. Not every service can reload. [[m-systemctl t-ngxctl]]" },
+        { q: "A service crashes again and again. Does systemd try forever?", a: "Without the line `Restart=`, it does not start it again at all. With it, systemd gives up after 5 starts in 10 seconds (the default), and the unit is `failed`. With a long pause such as `RestartSec=5`, this limit is never reached, and it tries forever. Find the reason in `journalctl -u NAME`, repair it, then start it. [[m-systemdservice y-sysconf m-systemctl]]" }
+      ],
+      deep: [
+        "**You changed a unit file. What now?** First `sudo systemctl daemon-reload`, so that systemd reads the file again. Then restart the service. [[m-systemctl]]"
+      ],
       q: "What is the difference between a running service and an enabled service?",
       a: "Running means the service is active now. Enabled means systemd will start it at the next boot. The two are independent. So a service can run today and be gone after a reboot, because somebody started it by hand and never enabled it. That is a common reason for \"it worked until the server restarted\". I check it with systemctl status and systemctl is-enabled, and I fix it with systemctl enable, with the option now, which does both. In my own work, most services ran in containers, on Kubernetes at Volvo Cars and on Render at Proptimal, so the platform kept them running. On a plain Linux server, systemd has that job. So after a reboot I would first run systemctl with the option failed, and then check that the important services are enabled, not only running.",
       basis: "work", s: "m-systemctl m-systemdunit" },
@@ -63,9 +79,50 @@
         { c: "kill PID", m: "Sends SIGTERM. Always try this first. [[m-kill]]" },
         { c: "kill -9 PID", m: "Sends SIGKILL. The last choice, because the program can't clean up. [[m-kill m-signal]]" }
       ],
+      next: [
+        { q: "What do the letters R, S, D, Z and T mean in `ps`?", a: "R: it runs or is ready to run. S: it sleeps and waits for something. D: it waits, mostly for a disk, and can't be interrupted. Z: it is dead, but the parent has not collected its exit code. T: it is stopped. [[m-ps]]" },
+        { q: "What is the difference between a process and a thread?", a: "A process has its own memory. Threads are lines of work inside one process. They share its memory and its open files, but each one has its own stack (its private notes). So a thread that breaks the memory can crash the whole process. [[n-pthreads]]" },
+        { q: "You start a long job over SSH, and the connection breaks. Does the job go on?", a: "Normally not. When the terminal is gone, the shell sends the signal SIGHUP to its jobs, and they end. Start the job in `tmux`, a session that stays open on the server, or with `nohup COMMAND &`, which ignores this signal. [[m-bash n-nohup w-tmux]]" }
+      ],
+      deep: [
+        "**The disk is slow and a process is in state D. Why does `kill -9` not help?** The process is waiting inside the kernel, and the signal has to wait too. When the disk answers, the process ends. So repair the storage, or restart the server as the last step. [[m-ps m-signal]]",
+        "**What is the difference between Ctrl+C and Ctrl+Z?** Ctrl+C sends SIGINT, and the program normally ends. Ctrl+Z only stops it for now. `bg` lets it go on in the background, and `fg` brings it back to the front. [[m-signal m-bash]]"
+      ],
       q: "What is the difference between kill and kill -9? Which one do you use first?",
       a: "Plain kill sends SIGTERM, signal 15. It asks the process to stop, so the program can finish its work and close its files. Kill minus 9 sends SIGKILL. The kernel ends the process at once, and the program can't catch it or clean up. So I always start with plain kill, wait some seconds, and check if the process is gone. I use minus 9 only when it does not react, and then I check for leftovers, such as half-written files. I know the same idea from Docker, which I use every day. Docker stop sends SIGTERM first, waits 10 seconds by default, and then sends SIGKILL. So if a container always needs exactly 10 seconds to stop, the app inside probably does not handle SIGTERM. And if even minus 9 does nothing, I look at the state in ps. The state D means that the process waits for a disk or network storage. Then the storage is the problem, not the process.",
       basis: "work", s: "m-signal m-kill d-stop m-ps" },
+
+    { id: "typels", group: "run", imp: "more", title: "What happens when you type a command",
+      what: "The shell (the program that reads your commands) finds the program and makes a copy of itself, which is called fork. The copy turns into the new program, which is called exec. [[m-bash n-fork m-execve]]",
+      table: { head: ["Step", "What happens", "The error at this step"], rows: [
+        ["1. Read", "The shell splits the line into words and fills in aliases, `$NAME` and `*`. [[m-bash]]", "a missing quote"],
+        ["2. Find", "It looks for a function, then a built-in command, then in each folder of `PATH`. [[m-bash]]", "`command not found`, exit code 127 [[m-bash]]"],
+        ["3. Fork", "The shell makes a copy of itself, with a new process number. [[n-fork]]", "`Resource temporarily unavailable`: too many processes [[n-fork n-errno]]"],
+        ["4. Exec", "The copy is replaced by the program. [[m-execve]]", "`Permission denied` (126), or `Exec format error` [[m-bash m-execve]]"],
+        ["5. Run", "The program asks the kernel for everything it needs, for example to open a folder. [[n-intro2]]", "`Permission denied` on the folder"],
+        ["6. End", "The shell collects the exit code and shows the prompt again. [[m-wait]]", "a parent that does not do this leaves a zombie [[m-wait]]"]
+      ] },
+      breaks: [
+        "The wrong program runs, because another folder comes first in `PATH`, or because of an alias. [[m-bash]]",
+        "The user has reached the limit of processes and threads. Then not even `ls` starts. [[n-fork]]",
+        "You moved a program, but the shell remembers the old place. `hash -r` clears this memory. [[m-bash]]"
+      ],
+      cmds: [
+        { c: "type -a ls", m: "What the shell will run: alias, function, built-in command or file, and where it is. [[m-bash]]" },
+        { c: "echo $?", m: "The exit code of the last command. 0 means success. [[m-bash]]" },
+        { c: "strace -c ls", m: "Counts the system calls (requests to the kernel) of a program. [[m-strace]]" }
+      ],
+      next: [
+        { q: "Is `cd` also a program?", a: "The shell uses its own built-in `cd`. A separate program would change only its own folder, and then end. The folder of the shell would stay the same. [[m-bash]]" },
+        { q: "What is a system call?", a: "A request from a program to the kernel, for example to open a file or to send data. Programs can't touch the disk or the network themselves. `strace` shows these requests. [[n-intro2 m-strace]]" }
+      ],
+      deep: [
+        "**What happens with `ls | wc -l`?** The shell starts both programs and connects them with a pipe: the output of `ls` is the input of `wc`. The exit code is the one of the last program, unless `pipefail` is set. [[m-bash]]",
+        "**And what happens on the server when somebody opens a website?** The kernel completes the TCP connection. The web server takes it with the system call `accept` and gets a new file descriptor, a number for this connection. Over it, it reads the request, asks the app or reads a file, and writes the answer. So every open connection counts as an open file, and `Too many open files` can stop a website. [[n-accept m-open]]"
+      ],
+      q: "What happens when you type `ls` and press Enter?",
+      a: "The shell reads the line and splits it into words. Then it has to find out what ls is. It can be an alias, a function or a command that is built into the shell. Normally ls is a program, so the shell looks through the folders in the PATH until it finds it. Then the shell makes a copy of itself. This is called fork. In the copy, the kernel loads the program ls. This is called exec. Now ls runs as a new process. It asks the kernel to open the folder, reads the names and writes them to my screen. When it is done, it ends with an exit code. The shell was waiting for this. It takes the code and shows the prompt again. The steps are useful in support, because each one has its own error. Command not found means that the shell did not find the program. Permission denied means that it found it, but may not run it, or ls may not read the folder. Exec format error often means that the program was built for another processor, or that the file is damaged. So the error already tells me where to look.",
+      basis: "know", s: "m-bash n-fork m-execve m-wait" },
 
     { id: "zombie", group: "run", imp: "less", title: "Zombie processes",
       what: "A zombie is a process that has ended, but its parent (the process that started it) has not collected its exit status yet. It runs no code and holds only one entry in the process table. [[m-wait]]",
@@ -96,6 +153,13 @@
         { c: "sudo -l", m: "What you may run with sudo. [[s-sudo]]" },
         { c: "sudo -u app COMMAND", m: "Runs a test as the user `app`, the user of the service. [[s-sudo]]" }
       ],
+      next: [
+        { q: "What is the difference between `sudo` and `su`?", a: "`sudo` runs one command as another user, normally root. It checks the rules in `/etc/sudoers` and asks for your own password. `su` opens a shell as another user and asks for the password of that user. With `sudo` you can see later who did what. [[s-sudo s-sudoers m-su]]" }
+      ],
+      deep: [
+        "**What is in `/etc/passwd`, and what is in `/etc/shadow`?** `/etc/passwd` has the user name, the number (UID), the home folder and the shell. Everybody can read it. The password hashes (scrambled passwords) are in `/etc/shadow`, which normal users can't read. [[x-passwd5 n-shadow]]",
+        "**Why do you edit the sudo rules with `visudo`?** It checks the file before it saves it. A mistake in the wrong line can take away your own sudo rights. In sudo before version 1.9.3, one mistake stopped it for everybody. [[x-visudo s-sudoers]]"
+      ],
       q: "You added a user to a group, but they still can't open the shared folder. Why?",
       a: "The most likely reason is that the user has not logged in again. The groups are read at login, so an open session keeps the old list. I compare two commands. id with the user name shows the groups in the system, and id alone, in the user's session, shows what the session really has. If they are different, a new login fixes it. If both show the group, I check the folder. Does the group own it, and does it have r and x there? And can this user enter every folder above it? That needs x, for the user, for one of their groups or for all others. I did this kind of support at Volvo Cars. We had a data platform with more than 1,000 users, and I helped people with sign-in and group access. Many of them were not comfortable with the terminal, so I know how important clear steps in plain words are.",
       basis: "work", own: "One real group access case: what the user saw, what was missing, and how you fixed it.", s: "d-postinstall m-id m-pathres" },
@@ -113,6 +177,14 @@
         { c: "namei -l /full/path/file", m: "The rights of every folder on the way. Look for the first missing `x`. [[m-namei]]" },
         { c: "stat -c \"%a %U:%G %n\" FILE", m: "The rights as a number, the owner and the group. [[m-stat]]" },
         { c: "sudo -u app cat /path/file", m: "A real test as the user of the app. [[s-sudo]]" }
+      ],
+      next: [
+        { q: "What does `x` mean on a folder?", a: "You may enter it and reach the files inside. With `r` alone you see only the names. That is why a missing `x` on one folder in the path blocks everything below it. [[m-inode m-pathres]]" },
+        { q: "The rights are correct, but the access is still denied. What else?", a: "Four things: a folder above without `x`, an ACL (extra rights, see them with `getfacl`), SELinux or AppArmor (on Amazon Linux 2023, SELinux only logs by default), and a disk that is mounted read-only or with `noexec`. [[m-pathres x-getfacl al-selinux u-apparmor m-mount]]" },
+        { q: "You are root and still get `Operation not permitted` when you change a file. Why?", a: "The file or its folder may be locked. `lsattr FILE` then shows the letter `i` (immutable): nobody can change, rename or delete it. `sudo chattr -i FILE` unlocks it. First ask who locked it, because this is mostly done on purpose. [[n-chattr n-lsattr]]" }
+      ],
+      deep: [
+        "**What is SUID?** A flag on a program file, shown as `s` in `-rwsr-xr-x`. The program runs with the rights of its owner, not of the user who starts it. An example is `passwd`: it is owned by root, so it can change `/etc/shadow` for you. [[m-execve m-inode n-passwd1]]"
       ],
       q: "What do 644 and 755 mean, and when do you use each one?",
       a: "The three digits are for the owner, the group and everybody else. Each digit is a sum: 4 for read, 2 for write and 1 for execute. So 644 means that the owner can read and write, and the others can only read. That is right for normal files, such as a config file or a web page. 755 adds execute. A program needs it to run, and a folder needs it so that people can enter it. That is why folders are often 755. If a file holds a secret, such as a private key, I use 600 or 400, so that only the owner can read it. SSH even refuses a private key that others can read. One warning: I don't use 777 to make an error go away. It hides the real reason, which is mostly the wrong owner or a missing x on a folder above the file.",
@@ -153,6 +225,28 @@
       a: "I start with the service, not with the folders. Systemctl status shows me the service and its process. Systemctl cat shows the unit file, and there I find the program, its user and often the path of its settings. Then I look at the standard places. Settings are in /etc. Logs are in the journal or in /var/log. Data is usually below /var/lib. With df and lsblk I see which disks exist and what is mounted where. At the end I look at the recent changes: the last reboot and the last package updates. I like this order because it works on a server without any documentation. I use the command line every day, so finding my way on a new machine is not the hard part. The important thing is that I only read at first, and I change nothing before I understand it.",
       basis: "work", s: "m-hier m-systemctl" },
 
+    { id: "links", group: "disk", imp: "more", title: "Hard links and symbolic links",
+      what: "A symbolic link (also called soft link) is a small file that holds the path of another file. A hard link is a second name for the same file: both names lead to the same inode, the record with the owner, the rights, the size and the place of the data. [[n-symlink m-inode]]",
+      breaks: [
+        "The target was moved or deleted. The symbolic link is still there, but it leads nowhere. You get `No such file or directory` for a name that `ls` shows. [[n-symlink]]",
+        "Somebody moved a symbolic link with a relative path (a path without `/` at the start). The path is no longer right. [[n-symlink]]",
+        "A hard link can't point to a folder and can't go to another file system: `Invalid cross-device link`. [[n-symlink n-link2 n-errno]]",
+        "You delete a big file, but the space does not come back, because a hard link still leads to the same data. [[m-unlink]]"
+      ],
+      cmds: [
+        { c: "ls -li", m: "First the inode number. Two names with the same number in the same file system are hard links. The arrow `->` shows where a symbolic link points. [[t-ls m-inode f-lsposix]]" },
+        { c: "readlink -f NAME", m: "Follows all links and shows the real path. [[n-readlink]]" },
+        { c: "find /srv -xtype l", m: "Finds broken symbolic links. [[m-find]]" },
+        { c: "sudo find /data -xdev -samefile FILE", m: "Finds all names of the same file. Start at the folder where its file system is mounted: `df FILE` shows it. [[m-find m-df]]" }
+      ],
+      next: [
+        { q: "How do you see how many names a file has?", a: "`ls -l` shows the number right after the rights. `stat FILE` calls it Links. A folder has at least 2 on most file systems, because of its own entry `.`. [[f-lsposix m-find]]" },
+        { q: "How do you switch the link `current` without a moment in which it is missing?", a: "Make the new link under another name, then rename it with `mv -T new current`. A rename is one step for the kernel, so every reader sees the old link or the new one. [[m-rename c-mv]]" }
+      ],
+      q: "What is the difference between a hard link and a symbolic link?",
+      a: "A symbolic link is a pointer to a path. Inside there is only the name of the target. A hard link is a second name for the same file, with the same inode and the same data. The difference shows when I delete the original. The symbolic link stays, but it points to nothing. With the hard link, the data is still there, because Linux deletes a file only when the last name is gone and no program has it open. A hard link has two limits. It can't point to a folder, and it can't go to another file system. In deployments you mostly see symbolic links. A typical example is a link called current that points to the folder with the newest version. To go back, you change the link and restart the app. In support I think of links in two cases. Linux says that a file does not exist, but I can see its name. Then the link is probably broken. Or I delete a big file and the disk stays full. Then another name may still hold the data, or a program still has the file open.",
+      basis: "know", s: "n-symlink n-link2 m-unlink" },
+
     { id: "fstab", group: "disk", imp: "more", title: "Mounts and /etc/fstab",
       what: "Mounting connects the file system of a disk to a folder. `/etc/fstab` is the list of mounts that Linux does at every boot. [[m-mount m-fstab]]",
       ex: { label: "A safe line for an extra disk", code: "UUID=YOUR-UUID  /data  xfs  defaults,nofail  0  2",
@@ -165,12 +259,18 @@
       ],
       cmds: [
         { c: "lsblk -f", m: "Disks, types, UUIDs and where they are mounted. [[m-lsblk]]" },
-        { c: "sudo findmnt --verify", m: "Checks `/etc/fstab` for mistakes, for example a UUID that does not exist. Do this first. [[m-findmnt m-mount]]" },
+        { c: "sudo findmnt --verify", m: "Checks `/etc/fstab` for mistakes, for example a UUID that does not exist. It can miss a wrong option, so the next two commands are needed, too. [[m-findmnt m-mount]]" },
         { c: "sudo mount -a", m: "Mounts everything in the file that is not mounted yet. No message is not a proof: with `nofail`, a missing disk gives no message. So check with the next command. [[ebs-using m-mount]]" },
         { c: "findmnt /data", m: "What is really mounted on this folder. No output: nothing. [[m-findmnt]]" }
       ],
+      next: [
+        { q: "`mount -a` prints nothing. Is the line in fstab right?", a: "Not proven. It skips disks that are already mounted, so a mistake in such a line stays hidden until the next reboot. Unmount the disk first, run it, and check with `findmnt /data` that the disk is back, because `nofail` hides a missing disk. `findmnt --verify` finds a wrong UUID, a wrong type or a missing folder, but not a wrong option. [[m-mount m-findmnt]]" }
+      ],
+      deep: [
+        "**Why use the UUID and not the device name?** On Nitro instances the names can change at a reboot, for example `nvme1n1` and `nvme2n1`. The UUID belongs to the file system and stays the same. [[ebs-using ebs-nvme]]"
+      ],
       q: "Why can one wrong line in /etc/fstab stop an EC2 instance from booting?",
-      a: "At boot, systemd reads fstab and mounts every disk in it. Without the option nofail, a disk counts as required. If the disk is missing, or the line has a mistake, the boot does not go on. The system goes to emergency mode, and network services such as SSH never start. From the outside, SSH does not work, and the instance status check often fails. The proof is in the system log: \"Dependency failed for Local File Systems\". To repair it, I would use the EC2 serial console, if it and a password are set up. If not, I would stop the instance, attach the root volume to a helper instance, correct the line and attach the volume again. To prevent it, three things help. Use the UUID and not the device name. Add nofail for every disk that is not the root disk. And test the file before a reboot: findmnt with the option verify, then mount minus a, then findmnt with the folder, to see that the disk is really there. The last check matters, because with nofail a missing disk gives no error. I have not had this failure at work, but I know the checks that prevent it, and they take only a minute.",
+      a: "At boot, systemd reads fstab and mounts every disk in it. Without the option nofail, a disk counts as required. If the disk is missing, or the line has a mistake, the boot does not go on. The system goes to emergency mode, and network services such as SSH never start. From the outside, SSH does not work, and the instance status check often fails. The proof is in the system log: \"Dependency failed for Local File Systems\". To repair it, I would use the EC2 serial console, if it is switched on. On Amazon Linux it also needs a password for root. If not, I would stop the instance, attach the root volume to a helper instance, correct the line and attach the volume again. To prevent it, three things help. Use the UUID and not the device name. Add nofail for every disk that is not the root disk. And test the file before a reboot: findmnt with the option verify, then mount minus a, then findmnt with the folder, to see that the disk is really there. The last check matters, because with nofail a missing disk gives no error. I have not had this failure at work, but I know the checks that prevent it, and they take only a minute.",
       basis: "bridge", s: "kc-emergency kc-status ebs-using m-systemdmount m-mount" },
 
     { id: "full", group: "disk", imp: "more", title: "Disk full and inodes full",
@@ -187,9 +287,40 @@
         { c: "sudo du -xh -d 1 / | sort -h | tail", m: "The biggest folders on this file system. Repeat one level deeper. [[m-du]]" },
         { c: "sudo lsof +L1", m: "Deleted files that are still open, with their size and program. [[m-lsof]]" }
       ],
+      next: [
+        { q: "What is an inode?", a: "A record with everything about a file except its name: owner, rights, size, times, and where the data is. The name is in the folder. Each file needs one inode, so millions of tiny files can use them all while there is still space. [[m-inode]]" },
+        { q: "The disk is full, and you can't stop the service. How do you make space?", a: "Look for old rotated logs and package caches first. Then empty the big log, don't delete it: `sudo truncate -s 0 FILE`. The service keeps the same open file, so the space comes back at once. Save a copy first if somebody needs the log. [[t-truncate m-unlink]]" }
+      ],
       q: "df says the disk is full, but du finds only half of that. How can both be right?",
       a: "Both are right, because they measure different things. df asks the file system how much space is used. du walks through the folders and adds up the files that it can see. The difference is usually a file that was deleted while a program still has it open. The name is gone, so du does not see it. But the space is free only when the last program closes the file. I find it with lsof plus L1, which lists open files without a name. Often it is a log file that somebody removed by hand. Then I restart that service, or make it open a new log, and the space comes back. There are two smaller reasons. Without sudo, du can't read every folder, so it counts too little. And files can be hidden under a mount. To prevent it, I would set up log rotation, which packs and later deletes old logs, and empty a large log instead of deleting it.",
       basis: "know", s: "m-unlink m-lsof m-df m-du m-mount" },
+
+    { id: "newdisk", group: "disk", imp: "more", title: "A new disk: from empty to reboot safe",
+      what: "A new EBS volume is an empty disk. You put a file system on it with `mkfs`, mount it (connect it to a folder), and add a line to `/etc/fstab`, so that it comes back after a reboot. [[ebs-using]]",
+      ex: { label: "The steps for an empty disk", code: "lsblk -f                        # the new disk has no FSTYPE\nsudo file -s /dev/nvme1n1       # \"data\" means: no file system\nsudo mkfs -t xfs /dev/nvme1n1   # ERASES the disk\nsudo mkdir /data\nsudo mount /dev/nvme1n1 /data\nsudo blkid /dev/nvme1n1         # shows the UUID\n\n# the new line in /etc/fstab\nUUID=THE-UUID  /data  xfs  defaults,nofail  0  2",
+        note: "Then test the line without a reboot: `sudo umount /data`, `sudo mount -a`, `findmnt /data`. [[ebs-using m-mount m-findmnt]]" },
+      breaks: [
+        "Somebody ran `mkfs` on a disk that already had data, for example one made from a snapshot. The data is deleted. For XFS, `mkfs` stops when it finds a file system, so never add `-f` without a check. [[ebs-using n-mkfsxfs]]",
+        "There is no line in `/etc/fstab`. After a reboot the disk is attached, but the folder is empty. [[ebs-using]]",
+        "The line uses the device name. These names can change, so use the UUID (a fixed ID of the file system). [[ebs-using ebs-nvme]]",
+        "The app can't write, because the new folder belongs to root. Give it to the user of the app with `chown`. [[ebs-using m-chown]]",
+        "The volume is in another Availability Zone than the instance, so it can't be attached. [[n-ec2mount]]"
+      ],
+      cmds: [
+        { c: "lsblk -f", m: "All disks with file system, UUID and folder. No `FSTYPE`: there is no file system yet. [[ebs-using m-lsblk]]" },
+        { c: "sudo findmnt --verify", m: "Finds a wrong UUID, a wrong type or a missing folder in `/etc/fstab`, but not a wrong option. [[m-findmnt]]" },
+        { c: "df -hT /data", m: "Is the folder really on the new disk? Look at the size and the type. [[m-df]]" }
+      ],
+      next: [
+        { q: "Do you need a partition first?", a: "No. On an extra data disk, the file system can use the whole disk. Then there is also no partition to grow later. [[ebs-using ebs-extend]]" },
+        { q: "Why is the option `nofail` so important?", a: "Without it, a missing disk stops the boot, and the server ends in emergency mode without a network. With it, the server starts, and you can repair the rest with SSH. [[ebs-using kc-emergency]]" }
+      ],
+      deep: [
+        "**The volume is attached, but you don't see its name in Linux. Why?** On Nitro types, disks have names such as `nvme1n1`, not the name that you chose in the console. `lsblk -o NAME,SIZE,SERIAL` shows the volume ID in the column `SERIAL`. [[ebs-nvme kc-panic]]"
+      ],
+      q: "A database needs its own disk. How do you add a new EBS volume to a running Linux server, so that it is still there after a reboot?",
+      a: "I create the volume in the same Availability Zone as the instance, because it can't be attached across zones. After I attach it, I log in and run lsblk minus f. The new disk has no file system. This check matters, because the next command, mkfs, erases the disk. If the volume was made from a snapshot, it already has data, and I skip mkfs. Then I create a folder, mount the disk there, and give the folder to the user of the database. Now it works, but only until the next reboot. So I add a line to the file fstab. I use the UUID, because device names can change, and the option nofail, so that a missing disk does not stop the boot. Then I test the line without a reboot. I unmount the disk, run mount minus a, and check with findmnt that it is back. I set up an EC2 instance at Volvo Cars, but I have not moved a production database to a new disk. So in a real case I would take a snapshot first, and agree each step with the customer.",
+      basis: "bridge", s: "ebs-using n-ec2mount ebs-nvme m-findmnt" },
 
     { id: "ebs", group: "disk", imp: "more", title: "EBS volumes: make a disk bigger",
       what: "An EBS volume is a network disk for an EC2 instance. After you make it bigger, the layers inside must grow too: first the partition (a section of the disk), if there is one, and then the file system. [[ebs-extend]]",
@@ -205,6 +336,15 @@
         { c: "lsblk", m: "Is the disk bigger than the partition? Then the partition must grow. [[ebs-extend]]" },
         { c: "df -hT", m: "The type and the size that Linux can really use. [[m-df]]" },
         { c: "aws ec2 describe-volumes-modifications --volume-ids ID", m: "The state of the size change. At `optimizing` you can already use the new size. [[ebs-modmon]]" }
+      ],
+      next: [
+        { q: "Can you make a volume smaller?", a: "No. You make a new, smaller volume, copy the data, for example with `rsync`, and change over in a planned pause. [[ebs-modify x-rsync]]" }
+      ],
+      deep: [
+        "**The new size was a mistake. Can the customer change the volume again right away?** Only after the first change is completed, and only to a bigger size. AWS allows up to four changes per volume in 24 hours. [[ebs-modify]]",
+        "**Is the server slow while the volume grows?** The volume stays in use. During the change, the speed is between the old and the new setting. [[ebs-modify ebs-modmon]]",
+        "**The volume has 3 TiB now, but the partition stops at 2 TiB. Why?** The disk has the old kind of partition table, MBR. It ends at 2 TiB. The new kind, GPT, can use more. `sudo fdisk -l` shows the kind: `dos` means MBR. The change needs a plan and a snapshot first. A new data disk with GPT, or without partitions, is often easier. [[f-volcon n-fdisk]]",
+        "**Would you use RAID on EBS volumes?** Only RAID 0, and only when one volume is not fast enough. It spreads the data over several volumes and adds up their speed. But if one volume is lost, all data is lost. AWS does not recommend RAID 1, 5 or 6 on EBS, because they need extra speed for the second copy or for the check data. EBS already keeps copies on several servers in the zone. [[n-ebsraid n-ebswhat]]"
       ],
       q: "A customer grew an EBS volume from 50 to 100 GiB, but the server still shows 50. What is missing?",
       a: "The customer has done only the first step. The console changes only the volume. Inside the server, the partition and the file system must grow too. So I ask for the output of lsblk and df minus h T. If lsblk shows the disk with 100 and a partition with 50, the next step is growpart. If the disk has no partition, as on many extra data disks, I skip that step. Then the file system must grow. For XFS that is xfs_growfs with the folder, and for ext4 it is resize2fs with the partition, or with the disk itself if there is no partition. All this works while the server is running, but I would tell the customer to take a snapshot first. One more point: a volume can't shrink again. I used Terraform at Volvo Cars, so I would also ask if the volume is managed by code. If it is, the new size must go into the code too, or the code and the real volume no longer match.",
@@ -241,9 +381,39 @@
         { c: "top", m: "`us` programs, `sy` kernel, `wa` waiting for the disk, `st` steal. Press `P` to sort by CPU, `M` to sort by memory. [[m-top]]" },
         { c: "vmstat 1", m: "`r` above the number of CPUs: a queue for the CPU. `b`: tasks blocked on the disk. [[m-vmstat]]" }
       ],
+      next: [
+        { q: "What does iowait mean?", a: "The CPU has nothing to do, while a request to the disk is still open. So iowait is not CPU work. It is a hint to look at the disk. [[n-mpstat]]" },
+        { q: "One CPU is at 100 percent, and the other seven are idle. What does that tell you?", a: "Probably one thread does all the work. More CPUs will not help. The program must split its work, or it needs a faster CPU. `mpstat -P ALL 1` shows each CPU. [[n-60s n-mpstat]]" }
+      ],
+      deep: [
+        "**What is steal time?** The time in which your virtual server wanted to run, but the host did not give it a CPU. On T instances in standard mode, it goes up when the CPU credits are used up. T3 and newer start in unlimited mode: they stay fast, but can cost extra. [[m-top kc-cpu w-unlim]]"
+      ],
       q: "The load average is 8. Is that a problem?",
       a: "It depends on two things: the number of CPUs and the reason for the load. I run nproc. With 16 CPUs, a load of 8 is usually fine. With 2 CPUs, about six tasks are waiting all the time. Then I look at the three numbers, for 1, 5 and 15 minutes. They tell me if it is getting better or worse. Next I want to know why. If the CPU is busy in top, I find the process at the top of the list. If the CPU is mostly idle but the load is high, the tasks are waiting for the disk, because Linux counts those too. Then I use iostat to find the slow disk. On a virtual server I also look at the steal time. And on a T type instance I check the CPU credits in CloudWatch. So I never give an answer from the load number alone.",
       basis: "know", s: "m-uptime m-top ec2-burst m-iostat" },
+
+    { id: "history", group: "cpu", imp: "less", title: "Yesterday's numbers: sar",
+      what: "`sar`, from the package sysstat, saves numbers about CPU, memory, disk and network, by default every 10 minutes. So you can look at a problem that is already over. [[n-sar n-kcatop]]",
+      breaks: [
+        "The collection was never started, so there is nothing to look at. Check it before you need it. [[n-kcatop]]",
+        "The problem lasted one minute. CPU, disk and network are averages of 10 minutes, and memory and load are the value of one moment. So you may not see it. AWS shows how to collect every minute. [[n-kcatop n-sar]]",
+        "You look for memory in the standard CloudWatch metrics. They don't have it. The CloudWatch agent adds it. [[ec2-metrics cwagent]]"
+      ],
+      cmds: [
+        { c: "systemctl status sysstat-collect.timer", m: "Does the server collect the numbers? [[n-kcatop]]" },
+        { c: "sar -q", m: "The load of today, one line for each 10 minutes. [[n-sar]]" },
+        { c: "sar -r -s 02:30:00 -e 03:30:00", m: "Memory between 2:30 and 3:30 today. `-u` shows the CPU, `-d` the disks, `-n DEV` the network. [[n-sar]]" },
+        { c: "sar -q -f /var/log/sa/sa21", m: "The load on day 21 of this month. On Ubuntu the folder is `/var/log/sysstat`. [[n-kcatop f-ubsar]]" }
+      ],
+      next: [
+        { q: "Do you have a method for a slow server?", a: "Yes. For each resource (CPU, memory, disk, network) I check three things: how busy it is, if work is waiting, and if there are errors. This is called the USE method: utilization, saturation, errors. [[n-usemethod]]" }
+      ],
+      deep: [
+        "**Which metrics does EC2 not give you by default?** Memory, disk space and single processes, because AWS can't look inside your server. The CloudWatch agent runs inside and sends them. [[ec2-metrics cwagent z-al-cw]]"
+      ],
+      q: "A server was very slow at three in the morning. Now everything is fine. How do you look for the reason?",
+      a: "Nobody was watching at three, so I need numbers that were saved. First I ask how long it was slow, and what the users saw. Then I look in CloudWatch: the CPU, the disk and the network of the instance, and the requests on the load balancer. For memory, CloudWatch needs its agent. On the server I use sar, from the package sysstat. If the collection was on, it has numbers for every ten minutes. I look at the load, the memory and the disk between half past two and half past three, and compare them with the hour before. Then I ask what ran at that time: cron jobs, timers, backups, updates. The journal shows me the messages of these minutes. Often the picture is clear then, for example a backup that keeps the disk busy. If nothing was saved, I say so openly. I switch the collection on, so that we have numbers the next time. I know sar from the manual and from AWS's own guide, not from production work.",
+      basis: "know", s: "n-sar n-kcatop ec2-metrics cwagent m-journalctl" },
 
     { id: "memory", group: "cpu", imp: "more", title: "Memory, cache and swap",
       what: "Linux uses spare memory to keep copies of files (the cache), because memory is much faster than a disk, and it gives this memory back when programs need it. Swap is disk space that is used when memory is short, and it is slow. [[m-free k-oom]]",
@@ -258,6 +428,14 @@
         { c: "vmstat 1", m: "`si` and `so` above zero all the time: real memory pressure. Without swap they are always zero, so zero proves nothing. [[m-vmstat]]" },
         { c: "ps aux --sort=-%mem | head", m: "The biggest processes. `RSS` is the real memory. [[m-ps]]" },
         { c: "swapon --show", m: "Is there swap, and how much is used? No output: no swap. [[m-swapon]]" }
+      ],
+      next: [
+        { q: "What is virtual memory?", a: "Each process gets its own address space, a private numbering of memory. The kernel maps it to real memory, page by page, only when it is used. So processes can't see each other, and together they can reserve more than there is. [[k-oom n-overcommit]]" },
+        { q: "What is the difference between VSZ and RSS?", a: "VSZ is what the process has reserved. RSS is what is really in memory now. For \"who uses my memory\", look at RSS. Shared libraries are counted in every process, so the sum can be higher than the real use. [[m-ps n-smaps]]" },
+        { q: "Is swap good or bad?", a: "It is a safety net. Without swap, the OOM killer ends a process when the memory is full. With swap, the server has a reserve, but it becomes slow, because a disk is much slower than memory. When swap is full, too, the OOM killer still comes. If swap is busy all the time, the server needs more memory. [[d-resource m-vmstat]]" }
+      ],
+      deep: [
+        "**What is a page fault?** The process touches a page that is not in its memory yet. A minor fault only needs a new entry in the map. A major fault must read from the disk, and that is slow. Many major faults can mean that memory is short. But the start of a program or a big file causes them, too. [[n-sar]]"
       ],
       q: "A customer says: my server has only 200 MB of free memory. Will it crash?",
       a: "I would calm the customer first, because this is often normal. Linux uses spare memory to keep copies of files, the cache, because memory is much faster than a disk. When a program needs the memory, Linux gives it back. So the free column is low on a healthy server. The important number is the column available. If there are 5 GB available, there is no problem. Then I check for real signs of pressure. If the server has swap, do the swap numbers in vmstat move all the time? Are there OOM killer messages in the kernel log? Does one process grow day after day? If all this is quiet, I explain it in plain words and suggest an alarm on memory, with the CloudWatch agent. At Volvo Cars I supported users who were not comfortable with the terminal, so I would keep it short: this is normal, this is the number to watch, and at this value please call us.",
@@ -275,6 +453,13 @@
         { c: "sudo dmesg -T | grep -i oom", m: "The same from the live kernel log, with readable times. [[m-dmesg]]" },
         { c: "systemctl status NAME", m: "`Result: oom-kill` means that this service was the victim. [[m-systemdexec m-systemdservice]]" },
         { c: "docker inspect -f \"{{.State.OOMKilled}}\" NAME", m: "`true`: the container ran out of memory. When it starts again, the value goes back to `false`. Then look at the kernel log. [[w-swagger d-inspect]]" }
+      ],
+      next: [
+        { q: "How does the kernel choose which process dies?", a: "Each process has a score, mostly from the memory it uses. The highest score dies. You can see it in `/proc/PID/oom_score`. So the victim is often the database, even if another program has the leak. [[n-oomscore w-oomscore]]" }
+      ],
+      deep: [
+        "**Can you protect a process?** Yes. In the systemd unit, `OOMScoreAdjust=` moves the score, and -1000 means never. But then another process dies. So it is no replacement for more memory, or for a limit on the program that grows. [[m-systemdexec w-oomscore]]",
+        "**Can it happen in a container while the host still has free memory?** Yes. If the container reaches its own memory limit, the kernel ends a process inside it. The host is fine. `docker inspect` shows `OOMKilled: true`. [[k-cgroup2 d-resource w-swagger]]"
       ],
       q: "A process disappeared during the night, and its own log shows no error. How do you find out why?",
       a: "When a log just stops without an error, I think of something outside the program. My first suspect is the OOM killer. It ends a process with signal 9, so the program can't write a last line. The proof is in the kernel log. I run journalctl minus k for that night and search for \"killed process\". Minus k shows only the current boot, so if the server restarted since then, I add minus b minus 1. The entry shows the time, the name and the memory. If I find nothing there, I look for other reasons: a reboot, a package update, a scheduled job, or a person who stopped it. Then I ask why the memory ran out, because the process that was killed is not always the one that leaked. At Proptimal I debugged a production crash from the logs, so the first step is familiar to me: find the exact time, and then read every log around that time, not only the log of the app.",

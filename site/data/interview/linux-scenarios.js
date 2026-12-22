@@ -1,4 +1,5 @@
 // Linux interview guide, part 5: troubleshooting scenarios with the order of checks. Original scenarios.
+// sim: true makes a simulation. Its outputs (code) were recorded on practice servers with Amazon Linux 2023 and Ubuntu 24.04 and only shortened.
 (function () {
   var G = window.INTERVIEW.linux;
   G.scenarioGroups = [
@@ -7,7 +8,8 @@
     { id: "speed", title: "Slow or crashing servers" },
     { id: "service", title: "Services and jobs" },
     { id: "net", title: "Network, names and certificates" },
-    { id: "box", title: "Containers and deployments" }
+    { id: "box", title: "Containers and deployments" },
+    { id: "sim", title: "Simulations: practice like in the interview" }
   ];
   G.scenarios = [
     // ------------------------------------------------------------ getting in
@@ -76,9 +78,24 @@
         { do: "Read the system log, the last lines.", cmd: "aws ec2 get-console-output --instance-id ID --latest --output text", tells: "It shows where the boot stopped. On older types such as T2, leave out `--latest`. [[ec2-trouble-inst v-cliconsole ec2-consoleout]]" },
         { do: "Match the message.", tells: "\"Dependency failed for Local File Systems\": a bad line in fstab. \"Unable to mount root fs\": the kernel or initramfs. \"Out of memory\": not enough memory. [[kc-status kc-emergency kc-panic ec2-trouble-inst]]" },
         { do: "Take a snapshot of the root volume before you repair.", tells: "Then you can always come back to this point. [[kc-status]]" },
-        { do: "Repair through the serial console, without a stop. Or stop the instance and use a helper instance in the same Availability Zone.", cmd: "sudo mount -o nouuid /dev/nvme1n1p1 /mnt", tells: "`nouuid` is only for XFS disks. Then correct the file under `/mnt/etc`. [[kc-emergency kc-panic]]" }
+        { do: "Repair through the serial console, if it is switched on. On Amazon Linux, root also needs a password. Or stop the instance and use a helper instance in the same Availability Zone.", cmd: "sudo mount -o nouuid /dev/nvme1n1p1 /mnt", tells: "`nouuid` is only for XFS disks. Then correct the file under `/mnt/etc`. [[kc-emergency kc-panic]]" }
       ],
       fix: "Correct the cause, attach the volume again with the same device name, and start. The runbook `AWSSupport-ExecuteEC2Rescue` does many of these steps for you, but not with an encrypted root volume. [[ec2-connecting x-ec2rescue]]" },
+
+    { id: "sc-restarted", group: "boot", imp: "more", title: "The server restarted at night, and nobody did it",
+      says: "Our server restarted at 3:12 last night. Nobody touched it. We need the reason.",
+      first: "Is it still the same instance ID? In an Auto Scaling group it may be a new server. Did you plan updates or a backup for this time?",
+      ex: { label: "What `last -x reboot shutdown` showed on a practice server. The newest line is at the top.", code: "after a clean stop            after a hard stop\nreboot    system boot         reboot    system boot\nshutdown  system down         reboot    system boot\nreboot    system boot         (no shutdown between them)" },
+      steps: [
+        { do: "When exactly did it restart?", cmd: "journalctl --list-boots", tells: "One line for each boot, with the time of its first and last message. Only one boot? Then this is a new server, or the old journal is gone. [[m-journalctl m-journaldconf]]" },
+        { do: "Clean stop or not? Read the last lines before the restart.", cmd: "journalctl -b -1 -n 50", tells: "Clean stop: you see how the services are stopped, one after another. Not clean: the log just ends in the middle of normal work. It can be a crash, a broken host, or a forced stop. The last 5 minutes can be missing. [[m-journalctl m-journaldconf]]" },
+        { do: "Check it in a second place.", cmd: "last -x reboot shutdown | head", tells: "The newest line is at the top. Under each `reboot` there should be a `shutdown`. If it is missing, the server did not stop cleanly. [[f-rhreboot]]" },
+        { do: "In both cases, look at AWS first.", tells: "The AWS Health Dashboard shows planned maintenance and problems with the host. The metric `StatusCheckFailed_System` shows if the host failed at this time. AWS can move an instance from a broken host to a healthy one. For the server this looks like a sudden restart. [[f-kcreboot ec2-recover]]" },
+        { do: "A clean stop: who gave the order?", tells: "Inside: a person, a script, or automatic updates. From outside: Systems Manager after a patch, or a call in CloudTrail. A forced stop is a call there, too. Search for `RebootInstances`, `StopInstances` and `CreateImage`, because making an image restarts the instance by default. [[f-kcreboot u-unattended f-patchreboot y-cloudtrail]]" },
+        { do: "Not clean, and AWS was fine: was it the kernel?", tells: "Look for `Kernel panic` in the system log, and at memory and CPU in the minutes before. If kdump was set up, there is also a memory dump, often in `/var/crash`. [[ec2-trouble-inst n-ec2diag f-ubkdump]]" }
+      ],
+      fix: "Keep the journal on the disk or send it to CloudWatch Logs, so that the next restart leaves a trace. Check that every service is `enabled`, so that it comes back by itself. If one restart must not stop the business, use two servers. [[m-journaldconf m-systemctl]]",
+      tell: "The log ends in the middle of normal work. At that minute, AWS reports a problem with the host and moved your server to a healthy one. CloudTrail shows no order to stop or restart it. Your EBS volumes are still attached. What was only in memory is lost, so please check your application. I recommend an alarm for this case, and a second server." },
 
     { id: "sc-full", group: "boot", imp: "more", title: "The disk is full",
       says: "The app writes errors: No space left on device.",
@@ -157,6 +174,19 @@
       ],
       fix: "Move heavy jobs to another time, fix the memory, or give the volume more speed." },
 
+    { id: "sc-unknown", group: "speed", imp: "more", title: "An unknown program writes to the disk",
+      says: "The disk is busy all day. We don't know which program does it, and nobody wants to touch it.",
+      steps: [
+        { do: "Which process writes?", cmd: "sudo pidstat -d 1 5", tells: "`kB_wr/s` shows how much each process writes per second. The tool is in the package sysstat. [[n-pidstat]]" },
+        { do: "Which service does it belong to?", cmd: "systemctl status PID", tells: "It shows the service of this process, and the last log lines. [[m-systemctl]]" },
+        { do: "Which program is it, and where does it work?", cmd: "sudo ls -l /proc/PID/exe /proc/PID/cwd", tells: "`exe` is the program file. `cwd` is the folder in which it works. [[n-procexe n-proccwd]]" },
+        { do: "Which files does it have open?", cmd: "sudo lsof -p PID", tells: "In the column `FD`, `w` means open for writing, and `u` for reading and writing. [[m-lsof]]" },
+        { do: "Who started it, and when?", cmd: "ps -o pid,ppid,user,lstart,cmd -p PID", tells: "`PPID` is the parent process. A timer or cron often stands behind it. [[m-ps]]" },
+        { do: "Does it talk to the network?", cmd: "sudo ss -tunp | grep pid=PID", tells: "It shows with which addresses it is connected. [[m-ss]]" },
+        { do: "Does nobody know this program?", tells: "Then it can be an attack. Do not just delete it. Tell the customer and the security team first. If they agree, take a snapshot, and isolate the instance with its own security group. Connections that are already open can go on, so tell them that, too. [[n-guardduty f-forensic]]" }
+      ],
+      fix: "A known program: move its work to a quiet hour, lower its log level, or give it its own disk. Agree this with the owner of the program." },
+
     { id: "sc-vanish", group: "speed", imp: "more", title: "A service stops at night without an error",
       says: "In the morning the app is down. Its log just ends at 03:12.",
       steps: [
@@ -210,6 +240,20 @@
         { do: "It is a program that can't start?", cmd: "findmnt -T /path/to/file", tells: "The option `noexec` forbids programs on this disk. [[m-execve m-findmnt]]" }
       ],
       fix: "Give the right owner or group, or the one missing `x`. Never 777. [[m-chmod m-chown]]" },
+
+    { id: "sc-nocreate", group: "service", imp: "more", title: "A program can't create a file",
+      says: "My app can't write its export file. The folder is there, and it worked last week.",
+      steps: [
+        { do: "Read the exact error text.", cmd: "journalctl -u NAME -n 50", tells: "Each reason has its own text. The next checks follow the text." },
+        { do: "`Permission denied`", cmd: "namei -l /srv/app/export", tells: "The user of the service needs `w` and `x` on this folder, and `x` on every folder above it. [[m-open m-pathres]]" },
+        { do: "`No space left on device`", cmd: "df -h /srv/app; df -i /srv/app", tells: "The space or the inodes are used up. [[m-open m-df]]" },
+        { do: "`Read-only file system`", cmd: "findmnt -T /srv/app; systemctl cat NAME", tells: "`ro` in the options: somebody mounted it like this, or the kernel did it after a disk error. If it shows `rw`, the unit file can forbid it: look for `ReadOnlyPaths=` or `ProtectSystem=`. [[m-open m-mount m-systemdexec]]" },
+        { do: "`No such file or directory`", cmd: "namei -l /srv/app/export", tells: "It shows which part of the path is missing, or which symbolic link leads nowhere. [[m-open m-pathres]]" },
+        { do: "`Operation not permitted`, even as root", cmd: "lsattr -d /srv/app/export", tells: "The letter `i` means that the folder is locked. `sudo chattr -i` unlocks it. [[n-chattr n-lsattr]]" },
+        { do: "`Too many open files`", cmd: "cat /proc/PID/limits", tells: "The process has reached its own limit. The disk is fine. [[m-open]]" },
+        { do: "`Disk quota exceeded`", tells: "This user has a limit for space or for the number of files. On EFS (the shared file system of AWS), it is a limit of the service, for example for open files. [[m-open f-efserr]]" }
+      ],
+      fix: "Repair the one thing that the text names. Then test as the user of the service: `sudo -u app touch /srv/app/export/test`. [[s-sudo]]" },
 
     { id: "sc-port", group: "service", imp: "less", title: "\"Address already in use\"",
       says: "My app does not start, because the port is taken.",
@@ -277,6 +321,21 @@
         { do: "Is DNS switched on for the VPC?", tells: "The setting is called `enableDnsSupport`. [[vpc-dns]]" }
       ],
       fix: "Put the DNS server into the settings of systemd-resolved, not into `/etc/resolv.conf`. [[kc-dns]]" },
+
+    { id: "sc-netslow", group: "net", imp: "more", title: "The network suddenly became slow",
+      says: "Since ten o'clock, every call to our partner takes seconds. Nobody changed anything.",
+      ex: { label: "Two measurements from a test server, in seconds", code: "lookup 5.01  connect 5.03  first byte 5.12   the first DNS server is dead\nlookup 0.00  connect 1.10  first byte 1.18   the first packet got lost" },
+      steps: [
+        { do: "Which step takes the time?", cmd: "curl -s -o /dev/null -w \"%{time_namelookup} %{time_connect} %{time_starttransfer}\\n\" URL", tells: "The numbers count from the start. Look for the place where they jump. [[m-curl]]" },
+        { do: "The lookup is slow, often by 5 seconds.", cmd: "cat /etc/resolv.conf; dig @SERVER NAME", tells: "Perhaps the first DNS server does not answer. By default, the system waits 5 seconds and then asks the next one. If you see only `127.0.0.53` (Ubuntu), `resolvectl status` shows the real servers. [[m-resolvconf u-netcfg m-resolvectl]]" },
+        { do: "The connection needs a bit more than 1, 2 or 3 seconds.", cmd: "ping -c 20 HOST", tells: "The first packet got no answer. TCP sends it again after 1 second, and then several more times. Packets get lost on the way, or the other program accepts connections too slowly. Many servers do not answer to ping, so a missing answer proves nothing. [[k-ipsysctl x-tcp7 x-listen]]" },
+        { do: "Only the first byte is slow.", tells: "With https, this time includes the TLS handshake. `%{time_appconnect}` shows when it is finished. If that is fast, too, the other side needs the time to work. [[m-curl]]" },
+        { do: "Do open connections lose packets?", cmd: "ss -ti dst ADDRESS", tells: "`rtt` is the time there and back in milliseconds. In `retrans:0/3`, the second number counts all packets that were sent again. [[m-ss f-sssrc]]" },
+        { do: "Is it one target, or all of them?", cmd: "sudo mtr -rwc 50 HOST", tells: "It shows loss and time for each router on the way. Loss at one router alone means little, loss from there to the end is real. Compare with another target and another server. On Amazon Linux, install it first: `sudo dnf install mtr`. [[n-mtr]]" },
+        { do: "Has the instance reached a network limit?", cmd: "ip -br link; ethtool -S ens5 | grep exceeded", tells: "The first command shows the name of the interface. If a number grows, the instance has reached a limit. A bigger type helps for bandwidth and packets, but not for `linklocal_allowance_exceeded`. This limit for DNS and metadata is the same for every type. [[ec2-ena vpc-dns]]" }
+      ],
+      fix: "Repair the step that takes the time: the DNS server, the way, the limit, or the app on the other side. The networking guide has the AWS side: limits, routes and the monitors in CloudWatch.",
+      tell: "Your measurement shows each step of the call. The connection is fast, but five seconds go into the lookup of the name. So the next thing to check is the DNS servers." },
 
     { id: "sc-502", group: "net", imp: "more", title: "The website shows \"502 Bad Gateway\"",
       says: "The page worked this morning. Now users see 502.",
@@ -348,6 +407,156 @@
         { do: "For which CPU type is the image?", cmd: "docker image inspect -f \"{{.Architecture}}\" IMAGE", tells: "`amd64` fits `x86_64`, and `arm64` fits `aarch64`. [[w-swagger d-multiplat]]" },
         { do: "The types are the same? Look at the start script.", cmd: "head -n 1 start.sh", tells: "A missing first line such as `#!/bin/sh` gives the same error. [[m-execve]]" }
       ],
-      fix: "Build for the right type: `docker buildx build --platform linux/amd64 -t NAME .` for a normal server, and `linux/arm64` for Graviton. [[d-multiplat]]" }
+      fix: "Build for the right type: `docker buildx build --platform linux/amd64 -t NAME .` for a normal server, and `linux/arm64` for Graviton. [[d-multiplat]]" },
+
+    { id: "sim-502", group: "sim", imp: "more", sim: true, title: "Simulation 1: the shop shows 502 Bad Gateway",
+      says: "Our shop shows 502 Bad Gateway since this morning. Nobody deployed anything.",
+      first: "Is every page affected? Since when exactly? Is there a second server that can take the traffic?",
+      steps: [
+        { do: "Repeat the error on the server itself.", cmd: "curl -sI -H \"Host: shop.example.com\" http://127.0.0.1/",
+          code: "HTTP/1.1 502 Bad Gateway\nServer: nginx/1.30.8",
+          tells: "The error also comes without the network in between. nginx runs, but the program behind it gives no good answer. `Host:` says which site you want, if the server has more than one. [[m-curl]]" },
+        { do: "Ask nginx for the reason.", cmd: "sudo tail -n 1 /var/log/nginx/error.log",
+          code: "connect() failed (111: Connection refused) while connecting\nto upstream, upstream: \"http://127.0.0.1:8000/\"",
+          tells: "Refused: nothing listens on port 8000. The app is down. [[m-connect]]" },
+        { do: "Look at the service of the app.", cmd: "systemctl status shop",
+          code: "Active: failed (Result: exit-code)\nshop.service: Scheduled restart job, restart counter is at 5.\nshop.service: Start request repeated too quickly.",
+          tells: "The app crashed at every start. After 5 starts in 10 seconds, systemd gave up. This is a result, not the reason. [[y-sysconf]]" },
+        { do: "Read the log of the app.", cmd: "journalctl -u shop -n 40 -o cat",
+          code: "OSError: [Errno 28] No space left on device",
+          tells: "The app can't write its file. So the next stop is the disk. [[m-open]]" },
+        { do: "Is it the space, or the inodes?", cmd: "df -h /srv/shop; df -i /srv/shop",
+          code: "Filesystem            Size  Used Avail Use%\n/dev/mapper/shopdata  7.8G  7.8G     0 100%\n\nFilesystem            Inodes IUsed  IFree IUse%\n/dev/mapper/shopdata  524288    28 524260    1%",
+          tells: "The space is used up. The inodes are fine. [[m-df]]" },
+        { do: "Which folder is big?", cmd: "sudo du -xh -d 1 /srv/shop | sort -h",
+          code: "411M  /srv/shop/uploads\n1.2G  /srv/shop/data\n1.6G  /srv/shop",
+          tells: "All files together have 1.6 GB, but 7.8 GB are in use. About 6 GB are missing. Often these are deleted files that are still open. [[m-du m-unlink]]" },
+        { do: "Find deleted files that are still open.", cmd: "sudo lsof +L1",
+          code: "COMMAND   PID USER  FD    SIZE/OFF NAME\npython3 13528  app  3w  6645252096 /srv/shop/log/debug.log (deleted)",
+          tells: "Somebody deleted the log, but process 13528 still has it open. Linux gives the space back only when the last program closes the file. [[m-lsof m-unlink]]" },
+        { do: "What is this process, and why does it write so much?", cmd: "systemctl status 13528; systemctl cat shop-worker; cat /etc/shop/worker.env",
+          code: "shop-worker.service - Shop background worker\nEnvironmentFile=/etc/shop/worker.env\nDEBUG=1",
+          tells: "The first command gives the name of the service, the second one its settings, and there is the reason. Somebody switched the debug log on and forgot it. [[m-systemctl]]" },
+        { do: "Repair the cause: switch debug off, and restart the worker.", cmd: "sudo systemctl restart shop-worker; df -h /srv/shop",
+          code: "/dev/mapper/shopdata  7.8G  1.6G  6.2G  21%",
+          tells: "The process has closed the file, and the space is back. [[m-unlink]]" },
+        { do: "Start the shop, and test it like the customer.", cmd: "sudo systemctl reset-failed shop; sudo systemctl start shop; curl -sI -H \"Host: shop.example.com\" http://127.0.0.1/",
+          code: "HTTP/1.1 200 OK",
+          tells: "systemd had given up after 5 starts, so it needs `reset-failed` first. The shop is back. [[m-systemctl]]" }
+      ],
+      fix: "Prevent it: an alarm on the disk space, log rotation, and no debug log in production without an end date. [[cwagent m-logrotate]]",
+      tell: "The disk of the server was full, so the shop could not start. A forgotten debug log had filled it. It is switched off now, and the shop works again. I suggest an alarm at 80 percent, so that you see it earlier next time." },
+
+    { id: "sim-slow", group: "sim", imp: "more", sim: true, title: "Simulation 2: the shop is slow, but the CPU is idle",
+      says: "Our shop became slow a few minutes ago. The CPU does almost nothing, so it can't be the server.",
+      first: "How slow is it, and for which pages? Was it like this before, perhaps at the same time of the day?",
+      steps: [
+        { do: "Measure on the server itself.", cmd: "curl -s -o /dev/null -w \"%{http_code} after %{time_total} s\\n\" http://127.0.0.1:8000/",
+          code: "200 after 1.586251 s",
+          tells: "Normally it needs 0.005 seconds. It is slow even without the network. So the reason is on this server, or in something that the app waits for, such as a database." },
+        { do: "Is work waiting?", cmd: "uptime; nproc",
+          code: "load average: 45.87, 16.36, 6.45\n18",
+          tells: "The three numbers are the averages of 1, 5 and 15 minutes. The load is much higher than the number of CPUs, and it is rising. [[m-uptime]]" },
+        { do: "What does the work wait for?", cmd: "vmstat 1 3",
+          code: " r  b  swpd  si  so  bi    bo  us sy id wa st\n 0 64     0   0   0   0  2447   0  0  4 96  0\n 0 64     0   0   0   0  2454   0  0 10 89  0",
+          tells: "Ignore the first report: it is the average since the boot. `b`: 64 processes wait for the disk. `r`: none waits for a CPU. `si` and `so` are 0, so nothing goes to swap. Without swap they are always 0, so also check `available` in `free -h`. `wa` is time in which a CPU has nothing to do but wait for the disk. [[m-vmstat m-free]]" },
+        { do: "Look at the disk.", cmd: "iostat -xz 1 2",
+          code: "Device     w/s  w_await  aqu-sz   %util\ndm-0    103.96   646.23   67.18  100.10",
+          tells: "Ignore the first report here, too. Only about 100 writes per second, but each one takes more than half a second (`w_await`, in milliseconds), and 67 requests wait (`aqu-sz`). So the disk is at its limit. `%util` alone does not prove this on fast disks. [[m-iostat]]" },
+        { do: "Who writes?", cmd: "sudo pidstat -d 1 1",
+          code: " UID    PID  kB_rd/s  kB_wr/s  Command\n1001  14101     0.00    32.00  python3\n1001  14096     0.00    32.00  python3\n1001  14130     0.00    16.00  python3",
+          tells: "Many Python processes of the user with the number 1001. [[n-pidstat]]" },
+        { do: "Which service is that?", cmd: "systemctl status 14130",
+          code: "report.service - Nightly sales report\nActive: active (running) since Tue 2026-12-22 22:40:26 UTC",
+          tells: "The report and the shop share one disk. And the name says nightly, but the server uses UTC: 22:40 UTC is 5:40 in the afternoon in Virginia. [[m-systemctl]]" },
+        { do: "Ask the owner, then stop the report and measure again.", cmd: "sudo systemctl stop report",
+          code: "200 after 0.003052 s\nload average: 43.53, 16.86, 6.72",
+          tells: "The shop is fast at once. This is the proof. The load falls slowly, because it is an average." }
+      ],
+      fix: "Move the report to a quiet hour, give it its own volume, or limit its writes with `IOWriteIOPSMax=` in its unit. If the shop itself needs more, raise the IOPS of the volume. [[n-resourcectl ebs-modify]]",
+      tell: "You are right, the CPU is fine. But the disk is at its limit. The sales report writes so much that the shop has to wait. If we move the report, the shop stays fast." },
+
+    { id: "sim-nginx", group: "sim", imp: "more", sim: true, title: "Simulation 3: nginx does not start after a change",
+      says: "I changed one line in the nginx settings. Now nginx does not start, and the website is down.",
+      first: "Which file did you change? Do you have the old version? If yes, put it back first, and look for the mistake afterwards.",
+      steps: [
+        { do: "Let nginx check its own settings.", cmd: "sudo nginx -t",
+          code: "nginx: [emerg] invalid number of arguments in \"root\" directive\nin /etc/nginx/sites/docs.conf:5",
+          tells: "nginx names the file and the line. `systemctl status nginx` shows the same text. [[w-nginx]]" },
+        { do: "Read this place in the file.", cmd: "cat -n /etc/nginx/sites/docs.conf",
+          code: "4      root /srv/docs\n5      index index.html;",
+          tells: "Line 4 has no semicolon at the end. nginx reads on and finds the mistake only in line 5. Always look one line above, too. [[t-ngxbeg]]" },
+        { do: "Try to save the repaired file.", cmd: "sudo touch /etc/nginx/sites/docs.conf",
+          code: "touch: setting times of '/etc/nginx/sites/docs.conf':\nOperation not permitted",
+          tells: "You are root, and root does not need the `w` right. So something else protects the file. [[m-pathres]]" },
+        { do: "Look for a lock.", cmd: "lsattr /etc/nginx/sites/docs.conf",
+          code: "----i---------e------- /etc/nginx/sites/docs.conf",
+          tells: "The letter `i` means immutable: nobody can change, rename or delete the file, not even root. [[n-chattr n-lsattr]]" },
+        { do: "Ask who locked it, and why. Then unlock it, repair line 4, and test.", cmd: "sudo chattr -i /etc/nginx/sites/docs.conf; sudo vi /etc/nginx/sites/docs.conf; sudo nginx -t",
+          code: "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful",
+          tells: "Now start nginx. [[n-chattr w-nginx]]" },
+        { do: "Test the page, not only the service.", cmd: "curl -sI http://127.0.0.1/",
+          code: "HTTP/1.1 403 Forbidden",
+          tells: "nginx runs, but the page is not back. The first problem has hidden a second one." },
+        { do: "Read the error log.", cmd: "sudo tail -n 1 /var/log/nginx/error.log",
+          code: "\"/srv/docs/index.html\" is forbidden (13: Permission denied)",
+          tells: "nginx may not read the file." },
+        { do: "Check the rights of the whole path.", cmd: "namei -l /srv/docs/index.html",
+          code: "drwxr-xr-x root root /\ndrwxr-xr-x root root srv\ndrwx------ root root docs\n-rw-r--r-- root root index.html",
+          tells: "Everybody may read the file, but only root may enter the folder `docs`. The worker processes of nginx run as the user `nginx`. [[m-pathres]]" },
+        { do: "Open the folder, and test again.", cmd: "sudo chmod 755 /srv/docs; curl -sI http://127.0.0.1/",
+          code: "HTTP/1.1 200 OK",
+          tells: "The page is back. [[m-chmod]]" }
+      ],
+      fix: "If the lock was there on purpose, set it again with `sudo chattr +i`. Keep the settings in Git, and run `nginx -t` before every reload. [[n-chattr w-nginx]]",
+      tell: "The website is back. There were three things: a missing semicolon, a lock on the file, and a folder that nginx could not enter. I suggest a test before every change goes live." },
+
+    { id: "sim-dns", group: "sim", imp: "more", sim: true, title: "Simulation 4: every call takes five seconds longer",
+      says: "Since the network change last night, every call from our server to a partner takes more than five seconds. But ping is fast.",
+      first: "Every call, or only some? Only this partner, or all names? What exactly was changed last night?",
+      steps: [
+        { do: "Find the step that takes the time.", cmd: "curl -s -o /dev/null -w \"lookup %{time_namelookup}  connect %{time_connect}  first byte %{time_starttransfer}\\n\" https://example.com/",
+          code: "lookup 5.009710  connect 5.028780  first byte 5.119400",
+          tells: "The numbers count from the start. 5.0 of 5.1 seconds go into the lookup of the name. The connection itself needs 0.02 seconds. [[m-curl]]" },
+        { do: "Is it curl, or the whole system?", cmd: "time getent hosts example.com",
+          code: "real    0m5.011s",
+          tells: "The system needs 5 seconds, too. So the app is not the reason. [[x-getent]]" },
+        { do: "Which DNS servers does the system ask?", cmd: "cat /etc/resolv.conf",
+          code: "nameserver 192.0.2.53\nnameserver 192.168.65.7",
+          tells: "It asks the first one. Only after a timeout it asks the second one. The default timeout is 5 seconds, and this fits the number. On Ubuntu you often see only `127.0.0.53` here: then use `resolvectl status`. [[m-resolvconf u-netcfg m-resolvectl]]" },
+        { do: "Ask the first server directly.", cmd: "dig +time=2 +tries=1 @192.0.2.53 example.com",
+          code: ";; communications error to 192.0.2.53#53: timed out\n;; no servers could be reached",
+          tells: "It is down, or something blocks the way to it. [[u-dig2]]" },
+        { do: "Ask the second server directly.", cmd: "dig @192.168.65.7 example.com",
+          code: "status: NOERROR\nQuery time: 1 msec",
+          tells: "This one works. So every lookup first waits 5 seconds for a server that does not answer. [[u-dig2]]" },
+        { do: "Take the dead server out, where the setting comes from. Then measure again.",
+          code: "lookup 0.001646  connect 0.033134  first byte 0.088106",
+          tells: "On EC2, the addresses usually come from the DHCP options of the VPC. A change there reaches every instance in the VPC, so plan it with the customer. If you change only the file, the old value can come back. [[kc-dns vpc-dns f-dhcp]]" }
+      ],
+      fix: "Explain the ping: the times that it prints are only for the packets, not for the lookup before them. After a network change, test every DNS server, not only the first answer.",
+      tell: "Your network is fast. The server first asks a DNS server that does not answer any more, and it waits five seconds each time. Please take this server out of the settings. Then the calls are fast again." },
+
+    { id: "sim-boot", group: "sim", imp: "more", sim: true, title: "Simulation 5: no login after a reboot",
+      says: "We rebooted the server after the updates. The instance is running, but SSH does not answer.",
+      first: "Does a second server take the traffic? May I stop the instance? A stop deletes the data on an instance store, and it changes the public address, if it is not an Elastic IP. Is the server in an Auto Scaling group? The group replaces a server that is stopped. [[ec2-stopstart f-ipaddr f-asgec2]]",
+      steps: [
+        { do: "Which status check failed?", tells: "The system check passed, and the instance check failed. So the hardware of AWS is fine, and the reason is inside the server. On Amazon Linux 2023, both checks can even pass in such a case. So read the log anyway. [[ec2-status al-net]]" },
+        { do: "Read the system log. You need no login for it.", cmd: "aws ec2 get-console-output --instance-id ID --latest --output text",
+          code: "Timed out waiting for device /dev/disk/by-uuid/6a1f0c52-...\nDependency failed for data.mount - /data.\nDependency failed for local-fs.target - Local File Systems.\nYou are in emergency mode.",
+          tells: "Linux waited 90 seconds for a disk that stands in `/etc/fstab`. The disk did not come, so the boot stopped, and SSH never started. [[y-sysconf kc-emergency v-cliconsole]]" },
+        { do: "Is the data disk attached to the instance?", cmd: "aws ec2 describe-instances --instance-ids ID --query \"Reservations[].Instances[].BlockDeviceMappings\"", tells: "If it is missing, attach it and reboot. Then you need no repair at all. If it is there, compare the UUID in the file with the disk: a disk that was made new has another UUID. [[ebs-using v-clidescribe]]" },
+        { do: "Can you repair it on the serial console?",
+          code: "Cannot open access to console, the root account is locked.",
+          tells: "Not on this Amazon Linux server. The repair shell asks for the password of root, and root has none. A normal user with a password does not help here. On Ubuntu, press Enter, and you are root. [[n-sulogin ec2-serial-access f-utilch]]" },
+        { do: "Stop the instance and take a snapshot of its root volume. Then attach the volume to a rescue instance in the same Availability Zone.", cmd: "sudo mount -o nouuid /dev/nvme1n1p1 /mnt; cat /mnt/etc/fstab",
+          code: "UUID=6a1f0c52-8a39-4c1e-9d6a-2f5c1f0e7b11  /data  xfs  defaults  0 2",
+          tells: "The line asks for a data disk, and it has no `nofail`. If `lsblk -f` shows ext4 and not XFS, leave out `-o nouuid`. [[kc-emergency]]" },
+        { do: "Correct the line and run `sudo umount /mnt`. Attach the root volume again with the same device name, and the right data disk, too. Then start the instance.",
+          code: "UUID=6a1f0c52-8a39-4c1e-9d6a-2f5c1f0e7b11  /data  xfs  defaults,nofail  0 2",
+          tells: "With `nofail`, the server boots even when this disk is missing. [[kc-emergency m-systemdmount]]" }
+      ],
+      fix: "Check with `findmnt /data` that the disk is there, because `nofail` hides a missing disk. After every change in `/etc/fstab`, test it without a reboot: `sudo umount /data`, `sudo findmnt --verify`, `sudo mount -a`, `findmnt /data`. The runbook `AWSSupport-ExecuteEC2Rescue` can do much of the repair. It stops the instance, too, and it does not work with an encrypted root volume. [[m-mount m-findmnt x-ec2rescue]]",
+      tell: "The server waits for a data disk that is not there, so it stops in the middle of the start. Your root disk is fine. Please take a snapshot first. Then correct one line in the settings, and it starts again. I send you the exact steps." }
   ];
 })();

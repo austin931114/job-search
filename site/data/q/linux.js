@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "What is the usual order of the Linux boot process?",
     "o": [
       "Kernel, firmware (BIOS or UEFI), bootloader, init",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A 4-CPU server shows a load average of `8.00 7.50 7.90`. What does this tell you?",
     "o": [
       "CPU use is 8%",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An application fails with \"No space left on device\". `df -h` shows 40% used on that file system. Which command should you run next?",
     "o": [
       "`free -m`",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "`df -h` shows that the file system holding `/var` is full. Which command shows which directories under `/var` use the most space?",
     "o": [
       "`du -sh /var/*`",
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A nightly job on a Linux server stopped partway through. Its own log shows no error, and the wrapper script recorded exit code `137`. What do you check first?",
     "o": [
       "The kernel log, with `dmesg` or `journalctl -k`, for an \"Out of memory: Killed process\" line",
@@ -166,6 +181,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An instance has become very slow. `free -m` shows most of its swap in use, and in `vmstat 1` the `si` and `so` columns stay well above zero every second. What is the bottleneck?",
     "o": [
       "Memory: RAM is too small, so pages keep moving between RAM and swap",
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "SSH fails with \"Permission denied (publickey)\". Which cause is most likely?",
     "o": [
       "Port 22 is blocked by a firewall",
@@ -228,6 +249,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "`ssh -i .ssh/my_private_key.pem ec2-user@203.0.113.25` fails with \"WARNING: UNPROTECTED PRIVATE KEY FILE!\" and \"Permissions 0777 for '.ssh/my_private_key.pem' are too open.\" What fixes it?",
     "o": [
       "Run `chmod 400` on the key file, so that only you can read it",
@@ -259,6 +283,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "After a deployment, clients get \"Connection refused\" on port 8080 of a Linux server that you can still log in to. Which command on the server shows whether any process listens on port 8080, and which one?",
     "o": [
       "`ss -tlnp`",
@@ -290,6 +317,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "Two worker processes stopped overnight. The wrapper script logged exit code `143` for one and `137` for the other. What do the codes tell you?",
     "o": [
       "`143`: it received SIGTERM, a stop request it could handle. `137`: SIGKILL ended it at once, often sent by the OOM killer",
@@ -321,6 +351,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A systemd service named `nginx` fails to start. Which command shows the error messages it logged?",
     "o": [
       "`journalctl -u nginx`",
@@ -352,6 +385,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A nightly cron job runs `/opt/backup.sh > /var/log/backup.log`. Last night the backup failed, but the log holds only the normal progress lines and no error message. Why?",
     "o": [
       "The script writes errors to standard error, and the line redirects only standard output",
@@ -383,6 +419,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A database server has two EBS volumes, and its queries became slow. `top` shows a high `wa`. Which command shows which of the two volumes is the busy one?",
     "o": [
       "`iostat -x 1`",
@@ -393,7 +432,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "`iostat -x` reports each block device separately: reads and writes per second, how long requests wait (`await`) and the queue length. Compare the busy volume with its provisioned IOPS and throughput in CloudWatch; a volume held at its limit needs a higher limit or a faster volume type.",
+    "e": "`iostat -x` reports each block device separately: reads and writes per second, how long reads and writes take (`r_await`, `w_await`) and how many requests wait (`aqu-sz`). Compare the busy volume with its provisioned IOPS and throughput in CloudWatch; a volume held at its limit needs a higher limit or a faster volume type.",
     "w": [
       "",
       "`vmstat 1` shows I/O wait for the whole system, with no breakdown by device, so it cannot name the volume.",
@@ -414,6 +453,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A script works when you run it from your shell. When cron runs it, the job's log shows \"/opt/report.sh: line 4: aws: command not found\". What is the most likely cause?",
     "o": [
       "cron runs jobs with a minimal environment whose `PATH` lacks the directory that holds `aws`",
@@ -445,6 +487,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "In `top`, a server shows `%Cpu(s): 5.0 us, 3.0 sy, 2.0 id, 90.0 wa, 0.0 st`. What is the server waiting on?",
     "o": [
       "The CPUs: there is more work than processors",
@@ -476,6 +521,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A log file was deleted with `rm`, but `df` still shows the disk as full. Why?",
     "o": [
       "The file system needs a reboot to update",
@@ -507,6 +555,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "SSH prints \"WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED\" and \"Host key verification failed\". What does this mean?",
     "o": [
       "Your private key is wrong",
@@ -538,6 +589,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A process has stopped responding: it uses no CPU and writes nothing to its log. Which command traces the system calls it makes, to see where it is blocked?",
     "o": [
       "`strace -p <pid>`",
@@ -569,6 +623,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "You launch a new Linux instance in a public subnet. `ssh -i key.pem ec2-user@203.0.113.25` waits, then fails with \"Connection timed out\". What do you check first?",
     "o": [
       "The security group: it must allow inbound TCP port 22 from your IP address",
@@ -600,6 +657,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Every program on a Linux instance that uses an internet host name fails, for example with \"Could not resolve host\". Yet `dig @169.254.169.253 example.com` returns an address. What do you check next?",
     "o": [
       "The `nameserver` lines in `/etc/resolv.conf`",
@@ -631,6 +691,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An EC2 Linux instance fails to boot after someone edited `/etc/fstab`. What is the usual cause?",
     "o": [
       "The security group blocks port 22",
@@ -662,6 +725,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "After a kernel update and a reboot, a Linux instance fails its instance status check. The system log ends with \"Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)\". Where did the boot stop?",
     "o": [
       "In the firmware, before the bootloader could start the kernel",
@@ -1059,6 +1125,793 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
     "from": [
       "support-interview:lin-44"
+    ]
+  },
+  {
+    "id": "lin-45",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "You type `df` in a shell and press Enter. How does the shell start the program?",
+    "o": [
+      "It copies itself (fork), and the copy becomes `df` (exec). The shell waits.",
+      "It loads `df` into its own memory, goes on as `df`, and becomes a shell again at the end",
+      "It asks systemd to start `df` as a service, and shows what the service prints",
+      "It sends a signal to a `df` process that was started at boot"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Every new process starts as a copy of another one. The copy gets its own PID and then runs the new program. The shell is the parent. It waits, collects the exit code and shows the prompt again. The steps have different errors. If the shell does not find the name, you see `command not found`. If exec fails, you see `Permission denied` or `Exec format error`.",
+    "w": [
+      "",
+      "A program that was replaced does not come back. This happens only if you type `exec df`, and then the shell is gone.",
+      "systemd starts services, not the commands that you type.",
+      "A signal is a short message to a process that already runs. It does not start one."
+    ],
+    "s": "https://man7.org/linux/man-pages/man2/fork.2.html",
+    "from": [
+      "linux-interview:lin-45"
+    ]
+  },
+  {
+    "id": "lin-46",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "You create an EBS volume from a snapshot of a database disk and attach it to a new server. `lsblk -f` shows the volume with `xfs` in the column `FSTYPE`. What do you do next?",
+    "o": [
+      "Create a folder and mount the volume there",
+      "Run `mkfs -t xfs` on it, then mount it",
+      "Run `mkfs -t xfs -f` on it, because the normal command refuses",
+      "Restart the server, so that Linux mounts it by itself"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The volume already has a file system with the data from the snapshot. You only mount it. `mkfs` makes a new, empty file system. For XFS it refuses when it finds an old one, and `-f` overrides this protection.",
+    "w": [
+      "",
+      "It would delete the data that you wanted from the snapshot. XFS stops here only because it finds the old file system.",
+      "This is the dangerous one: `-f` overwrites the file system, and the data is gone.",
+      "Linux mounts at boot only what is in `/etc/fstab`."
+    ],
+    "s": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-using-volumes.html",
+    "from": [
+      "linux-interview:lin-46"
+    ]
+  },
+  {
+    "id": "lin-47",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "`/data` is mounted. You change its options in `/etc/fstab` and run `sudo mount -a`. It prints no error. What does that prove?",
+    "o": [
+      "Nothing about the new options: `mount -a` skips a disk that is already mounted",
+      "That the line is right, so the next boot is safe and the disk will be there",
+      "That the new options are active now, because `mount -a` reads the whole file again",
+      "That the UUID is right, but not the folder"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`mount -a` mounts only what is not mounted yet. A mistake in this line shows up at the next boot, and then the server may stop in emergency mode. To test it, unmount `/data`, run `sudo mount -a`, and check with `findmnt /data`.",
+    "w": [
+      "",
+      "The new options were not tried. A mistake in them shows up only at the next boot.",
+      "New options need an unmount and a mount, or `mount -o remount`.",
+      "It only compares both with what is mounted now. They match, so it skips the line."
+    ],
+    "s": "https://man7.org/linux/man-pages/man8/mount.8.html",
+    "from": [
+      "linux-interview:lin-47"
+    ]
+  },
+  {
+    "id": "lin-48",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "The first column of `access.log` is the address of the client. Which command shows the ten addresses with the most requests?",
+    "o": [
+      "`awk '{print $1}' access.log | sort | uniq -c | sort -rn | head`",
+      "`awk '{print $1}' access.log | uniq -c | sort -rn | head`",
+      "`grep -c '$1' access.log | sort -rn | head`",
+      "`sort access.log | uniq -c | awk '{print $1}' | sort -rn | head -n 10`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`awk` takes the first column. `uniq -c` counts equal lines, but only if they stand next to each other. So `sort` must come first. Then `sort -rn` puts the highest numbers on top.",
+    "w": [
+      "",
+      "Without the first `sort`, the same address is counted many times in small groups.",
+      "`grep -c` counts lines that contain a text. It does not know columns.",
+      "This counts whole lines that are equal, and then it prints only the numbers."
+    ],
+    "s": "https://man7.org/linux/man-pages/man1/uniq.1.html",
+    "from": [
+      "linux-interview:lin-48"
+    ]
+  },
+  {
+    "id": "lin-49",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A website had a problem between 3:00 and 3:20 last night. Now all is fine. The server is Amazon Linux 2023 and collects system statistics. Which tool shows the load and the memory of that time?",
+    "o": [
+      "`sar` with `-s` and `-e`, and the file of that day",
+      "`top`, sorted by memory, because it also shows old processes",
+      "`vmstat 1`, because its first line shows the average of last night",
+      "`uptime`, because it shows the load of the last days"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`sar` reads the numbers that the package sysstat saves, by default every 10 minutes. `-q` shows the load and `-r` the memory. For disk, CPU and network of an EC2 instance, CloudWatch has a history too. It has no memory numbers without the CloudWatch agent.",
+    "w": [
+      "",
+      "`top` shows only this moment.",
+      "The first line is an average since the last boot, not one night.",
+      "It shows the last 1, 5 and 15 minutes."
+    ],
+    "s": "https://man7.org/linux/man-pages/man1/sar.1.html",
+    "from": [
+      "linux-interview:lin-49"
+    ]
+  },
+  {
+    "id": "lin-50",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A job has become slow. The server has 8 CPUs. `mpstat -P ALL 1` shows one CPU at 100 percent and seven almost idle. What is the best explanation?",
+    "o": [
+      "One thread does all the work",
+      "Seven CPUs are broken, so you need a new instance",
+      "The server needs more memory",
+      "The disk is too slow for eight CPUs"
+    ],
+    "a": [
+      0
+    ],
+    "e": "One thread can use only one CPU at a time. An instance with more CPUs of the same speed will not make this job faster. Either the program splits its work, or it needs a faster CPU.",
+    "w": [
+      "",
+      "Idle is the normal state of a CPU without work.",
+      "A lack of memory shows in swap activity or in OOM messages, not in one busy CPU.",
+      "Then the process would wait, and the CPU time would show as `%iowait`, not as busy."
+    ],
+    "s": "https://www.brendangregg.com/Articles/Netflix_Linux_Perf_Analysis_60s.pdf",
+    "from": [
+      "linux-interview:lin-50"
+    ]
+  },
+  {
+    "id": "lin-51",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "The memory of a server is almost full. `ps aux` shows this. Which process do you look at first?",
+    "x": "USER   PID  %CPU %MEM      VSZ      RSS COMMAND\nmonit  811   0.1  1.0 12582912   163840 agent\napp   1204   3.0 45.0  8388608  7340032 api\nroot     1   0.0  0.1   172032    13312 systemd",
+    "o": [
+      "`api`, because its RSS is about 7 GB",
+      "`agent`, because its VSZ is 12 GB",
+      "`systemd`, because it started everything",
+      "None, because the sum of all VSZ is higher than the memory"
+    ],
+    "a": [
+      0
+    ],
+    "e": "RSS is the memory that a process really uses now. VSZ is only reserved, and much of it may never be used. So `agent` uses about 160 MB, and `api` uses about 7 GB. Watch if the RSS of `api` keeps growing, which points to a memory leak.",
+    "w": [
+      "",
+      "VSZ is a promise, not real use.",
+      "It uses 13 MB.",
+      "This is normal, because Linux lets processes reserve more than there is."
+    ],
+    "s": "https://man7.org/linux/man-pages/man1/ps.1.html",
+    "from": [
+      "linux-interview:lin-51"
+    ]
+  },
+  {
+    "id": "lin-52",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "The OOM killer has ended a database at night. The customer wants to know why the database used too much memory. What do you tell them?",
+    "o": [
+      "Perhaps another program has grown, and the database was only the biggest one",
+      "The kernel ends only the program that has the memory leak, so it was the database",
+      "The database has crashed because of a mistake in its own code, not because of memory",
+      "The disk was full, so the kernel had to end a process to get space back"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The kernel gives every process a score, mostly from the memory that it uses. The highest score is ended. A database is often the biggest process, even if a script or an update has used up the rest. The kernel log lists all processes and their memory at that moment, so compare them.",
+    "w": [
+      "",
+      "The kernel does not know who leaks. It looks at the size.",
+      "It was ended from outside with SIGKILL.",
+      "The OOM killer is about memory, not about disk space."
+    ],
+    "s": "https://man7.org/linux/man-pages/man5/proc_pid_oom_score_adj.5.html",
+    "from": [
+      "linux-interview:lin-52"
+    ]
+  },
+  {
+    "id": "lin-53",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "After a deployment, the app reports `No such file or directory` for `/srv/app/current/config.yml`. `ls -l /srv/app` shows `current -> releases/42`, but the folder `releases` has only `41` and `43`. What happened?",
+    "o": [
+      "The symbolic link points to a folder that is gone",
+      "The file rights are wrong, so nobody can follow the link",
+      "The hard link `current` was deleted by mistake",
+      "The disk is full, so the link could not be made"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A symbolic link holds only a path. When the target is deleted, the link stays, and every access through it fails. Point the link to the right release: make a new link, then rename it over the old one, so that there is no moment without a link.",
+    "w": [
+      "",
+      "Then the error would be `Permission denied`.",
+      "The link is still there. And a hard link can't point to a folder.",
+      "Then a write would fail with `No space left on device`."
+    ],
+    "s": "https://man7.org/linux/man-pages/man7/symlink.7.html",
+    "from": [
+      "linux-interview:lin-53"
+    ]
+  },
+  {
+    "id": "lin-54",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An app connects to an old address of the database. `dig db.example.com` on the same server (Amazon Linux 2023) shows the new address. What do you check first?",
+    "o": [
+      "`getent hosts db.example.com`, and the file `/etc/hosts`",
+      "The TTL of the record in Route 53, because the old address is still in a cache",
+      "The security group of the database, because it blocks the new address",
+      "The firewall of the server, because it can change the address"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`dig` asks a DNS server. Most programs ask the system, which normally looks into `/etc/hosts` first. `getent hosts` shows the answer that programs get. If this is right too, the app itself keeps an old address, and a restart helps. On Ubuntu, `dig` asks a local resolver that reads `/etc/hosts`, too. There, use `dig @SERVER NAME`.",
+    "w": [
+      "",
+      "The DNS server already gives the new address, so the TTL is not the reason here.",
+      "It decides who may connect, not which address a name has.",
+      "It allows or drops packets. It does not change what a name means."
+    ],
+    "s": "https://man7.org/linux/man-pages/man5/nsswitch.conf.5.html",
+    "from": [
+      "linux-interview:lin-54"
+    ]
+  },
+  {
+    "id": "lin-55",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A server with Amazon Linux 2023 was restarted an hour ago after a crash. `journalctl -b -1` says that there is no data for the boot before. Why is the old journal missing?",
+    "o": [
+      "The folder `/var/log/journal` was missing, so the journal was only in memory",
+      "The journal is always deleted at a reboot, and only the files in `/var/log` stay",
+      "`journalctl` can only read the log of one service, and only since its last start",
+      "The crash has damaged the disk, so Linux has made a new and empty one"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With the setting `Storage=auto`, which is the default here, journald writes to `/var/log/journal` only if this folder exists. Normally it does. If not, it writes to `/run/log/journal`, which is in memory. Create the folder or set `Storage=persistent`, and the next crash leaves its logs.",
+    "w": [
+      "",
+      "It survives a reboot when it is on the disk.",
+      "Without `-u` it shows all services and the kernel.",
+      "Linux does not replace a disk by itself. Without its disk, the server would not have started again."
+    ],
+    "s": "https://man7.org/linux/man-pages/man5/journald.conf.5.html",
+    "from": [
+      "linux-interview:lin-55"
+    ]
+  },
+  {
+    "id": "lin-56",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A cron job runs every 5 minutes. On busy days it needs 12 minutes, and then its report has double lines. What is the simplest safe fix?",
+    "o": [
+      "Start it with `flock -n`, so that only one copy runs at a time",
+      "Run it every minute, so that each run has less to do and ends sooner",
+      "Restart cron before each run, so that the old copy ends",
+      "Give the job more rights with sudo, so that it works faster"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Cron does not check if the last run is finished. So two or three copies work on the same data. `flock -n LOCKFILE COMMAND` starts the command only if nobody holds the lock. Then also ask why the job became slow.",
+    "w": [
+      "",
+      "Then even more copies run at the same time.",
+      "This does not stop the copy that is still running.",
+      "Rights are not the problem. Two copies are."
+    ],
+    "s": "https://man7.org/linux/man-pages/man1/flock.1.html",
+    "from": [
+      "linux-interview:lin-56"
+    ]
+  },
+  {
+    "id": "lin-57",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "The file `/srv/app/report.csv` has the rights 644. The user `anna` still gets `Permission denied`. `ls -ld /srv/app` shows this. What is the reason?",
+    "x": "drwxr-x--- 5 app app 4096 Dec 20 09:14 /srv/app",
+    "o": [
+      "`anna` is not in the group `app` and can't enter the folder",
+      "The file needs the rights 755, because a program of `anna` wants to read it",
+      "The file belongs to root, so only root can read it",
+      "The disk is mounted read-only"
+    ],
+    "a": [
+      0
+    ],
+    "e": "To open a file you need `x` on every folder in its path. Here only the owner and the group `app` have it. Everybody else has no rights on the folder, so the rights of the file do not matter. Add `anna` to the group. It works after a new login.",
+    "w": [
+      "",
+      "`x` on a file is for programs that you start, not for reading.",
+      "644 lets everybody read, no matter who owns the file.",
+      "Then reading would still work, and only writing would fail."
+    ],
+    "s": "https://man7.org/linux/man-pages/man7/path_resolution.7.html",
+    "from": [
+      "linux-interview:lin-57"
+    ]
+  },
+  {
+    "id": "lin-58",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A container has stopped with exit code 137. `docker inspect` shows `OOMKilled: false`. What is a likely reason?",
+    "o": [
+      "`docker stop` was used, and the app did not react to SIGTERM in time",
+      "The app ended normally, because it had no more work",
+      "The start command in the image was not found, so Docker could not start the app",
+      "The image was built for another CPU type, so it stopped at once"
+    ],
+    "a": [
+      0
+    ],
+    "e": "137 is 128 plus 9: SIGKILL ended the process. Memory is only one possible reason. `docker stop` sends SIGTERM first, and SIGKILL after a waiting time, which is 10 seconds by default on Linux. A platform that finds the container unhealthy can do the same.",
+    "w": [
+      "",
+      "Then the code would be 0.",
+      "That is code 127.",
+      "That fails at the start with `exec format error`."
+    ],
+    "s": "https://docs.docker.com/reference/cli/docker/container/stop/",
+    "from": [
+      "linux-interview:lin-58"
+    ]
+  },
+  {
+    "id": "lin-59",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "`tcpdump` on the server shows a packet with the flag `[S]` from the client, and right after it a packet `[R.]` from the server. What does this tell you?",
+    "o": [
+      "The network works, but no program listens on this port",
+      "The security group blocks the port and sends an error back to the client",
+      "The connection was opened and works",
+      "The client has the wrong DNS name, so it asks another server"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`[S]` is the start of a TCP connection. `[R.]` is a reset: the server refuses. The client sees `Connection refused`. So check with `sudo ss -tlnp` if the service runs, and on which port and address it listens. A firewall rule that rejects can look the same.",
+    "w": [
+      "",
+      "A security group drops packets without an answer. The packet would not reach the server, and you would see nothing.",
+      "Then the server would answer with `[S.]`.",
+      "The packet has reached a server, so the name was turned into an address. If it is the wrong server, check that address."
+    ],
+    "s": "https://www.tcpdump.org/manpages/tcpdump.1.html",
+    "from": [
+      "linux-interview:lin-59"
+    ]
+  },
+  {
+    "id": "lin-60",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "You are root and want to delete an old settings file. What do you do next?",
+    "x": "# rm /srv/app/settings.conf\nrm: cannot remove '/srv/app/settings.conf': Operation not permitted\n# lsattr /srv/app/settings.conf\n----i---------e------- /srv/app/settings.conf",
+    "o": [
+      "Ask why the file is locked, then run `chattr -i` on it",
+      "Run `chmod 777` on the file and try again",
+      "Use `rm -f` instead of `rm`, because `-f` ignores all errors",
+      "Mount the disk again with the option `rw`, because it is read-only"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The letter `i` stands for immutable. Nobody can change, rename or delete such a file, not even root. `chattr -i` removes the lock. Somebody mostly sets it on purpose, so ask first.",
+    "w": [
+      "",
+      "The rights are not the problem: root does not need them. And a locked file can't get new rights.",
+      "`-f` only leaves out the questions. The kernel still refuses.",
+      "A disk that is mounted read-only gives another text: `Read-only file system`."
+    ],
+    "s": "https://man7.org/linux/man-pages/man1/chattr.1.html",
+    "from": [
+      "linux-interview:lin-60"
+    ]
+  },
+  {
+    "id": "lin-61",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "Since a network change, every call from one server to a partner is slow. `curl` shows these times, in seconds from the start of the call. What do you check first?",
+    "x": "lookup 5.01   connect 5.03   first byte 5.12",
+    "o": [
+      "The DNS servers in `/etc/resolv.conf`: does the first one still answer?",
+      "The server of the partner: it needs more than five seconds for its answer",
+      "The size of the instance: its CPU is too slow",
+      "The certificate of the partner: it may be too old"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The numbers count from the start. The lookup of the name needs 5.01 seconds, and the rest only 0.11 seconds. By default, the system waits 5 seconds for a DNS server and then asks the next one. So the first server probably does not answer any more.",
+    "w": [
+      "",
+      "From the connection to the first byte it takes only 0.09 seconds. The partner is fast.",
+      "A slow CPU would not wait almost exactly 5 seconds in the lookup.",
+      "A bad certificate gives an error, not a wait of 5 seconds."
+    ],
+    "s": "https://man7.org/linux/man-pages/man5/resolv.conf.5.html",
+    "from": [
+      "linux-interview:lin-61"
+    ]
+  },
+  {
+    "id": "lin-62",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "New connections to a server normally need 0.02 seconds. Now some of them need 1.02 seconds, and a few need 2.02. What is the most likely reason?",
+    "o": [
+      "The first packet got lost, and TCP sent it again",
+      "The certificate of the server is too old, so the client checks it again",
+      "The disk of the server is full, so it answers in steps",
+      "The user has no right to connect, so the server waits"
+    ],
+    "a": [
+      0
+    ],
+    "e": "TCP waits 1 second for the answer to its first packet, then it sends the packet again. New kernels repeat it every second. Older ones, such as 6.1, wait 2 more seconds, so there you see 1 and 3 seconds. Look for lost packets on the way, or for a limit that drops them. A program that accepts new connections too slowly can cause this, too.",
+    "w": [
+      "",
+      "It is checked only after the connection is open. And an old one gives an error, not a wait.",
+      "A full disk does not change the time of a new connection in steps of 1 second.",
+      "Then the connection would fail, not wait."
+    ],
+    "s": "https://docs.kernel.org/networking/ip-sysctl.html",
+    "from": [
+      "linux-interview:lin-62"
+    ]
+  },
+  {
+    "id": "lin-63",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A customer wants to join two EBS volumes with RAID, so that the data is safer. What do you say?",
+    "o": [
+      "Don't use RAID for this. EBS already keeps copies. Take snapshots.",
+      "Take RAID 0, because then the data is on two volumes and nothing gets lost",
+      "Take RAID 5 with three volumes, because AWS recommends it for EBS",
+      "EBS volumes can't be used with RAID"
+    ],
+    "a": [
+      0
+    ],
+    "e": "EBS keeps the data on several servers in the Availability Zone. AWS does not recommend RAID 1 on EBS: it writes everything twice, so it needs more bandwidth and does not write faster. RAID 0 makes the storage faster, but not safer. Snapshots protect against deleted data and against the loss of a zone.",
+    "w": [
+      "",
+      "RAID 0 spreads the data over both volumes. If one is lost, all data is lost.",
+      "AWS does not recommend RAID 5 and 6 on EBS, because they use up a part of the speed.",
+      "They can. RAID 0 is used when one volume is not fast enough."
+    ],
+    "s": "https://docs.aws.amazon.com/ebs/latest/userguide/raid-config.html",
+    "from": [
+      "linux-interview:lin-63"
+    ]
+  },
+  {
+    "id": "lin-64",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "The kernel log shows `task postgres:2214 blocked for more than 120 seconds`. What does it tell you?",
+    "o": [
+      "A process waits very long, mostly for the disk. Look at `iostat`.",
+      "The CPU was at 100 percent for 120 seconds, so the database had to wait",
+      "The kernel ended the database, because the memory was full",
+      "Nobody used the database for two minutes, so it went to sleep"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The kernel writes this line when a process can't go on for a long time, mostly because a request to the disk does not come back. The volume may be too slow for the work (compare `iostat` with its limits), or the storage has a problem. The process still exists.",
+    "w": [
+      "",
+      "A busy CPU alone gives no message in the kernel log.",
+      "Then the line says `Out of memory: Killed process`.",
+      "A program that waits for work sleeps normally. The kernel does not write a warning about it."
+    ],
+    "s": "https://github.com/awslabs/aws-ec2rescue-linux/blob/master/docs/modules/hungtasks.md",
+    "from": [
+      "linux-interview:lin-64"
+    ]
+  },
+  {
+    "id": "lin-65",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "After a reboot, SSH does not answer. The EC2 serial console shows this text. What helps?",
+    "x": "You are in emergency mode.\nCannot open access to console, the root account is locked.",
+    "o": [
+      "Stop the instance, and repair its root volume on a rescue instance",
+      "Log in on the serial console as `ec2-user`, and then use `sudo` to repair it",
+      "Wait: the boot goes on after 90 seconds",
+      "Reboot the instance once more"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In emergency mode there is only a repair shell, and it asks for the password of root. Here root has none, so nobody gets in. A rescue instance can mount the volume, and you correct the file there, often `/etc/fstab`. The runbook `AWSSupport-ExecuteEC2Rescue` can help, but not with an encrypted root volume.",
+    "w": [
+      "",
+      "The repair shell accepts only root. The normal login has not started.",
+      "The 90 seconds of waiting for the disk are already over. The boot stays where it is.",
+      "The cause is still there, so the next boot stops at the same place."
+    ],
+    "s": "https://repost.aws/knowledge-center/ec2-linux-emergency-mode",
+    "from": [
+      "linux-interview:lin-65"
+    ]
+  },
+  {
+    "id": "lin-66",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "You started a long copy in an SSH session. After an hour, your connection broke. What happened to the copy?",
+    "o": [
+      "It probably ended, because the shell sends SIGHUP to its jobs",
+      "It goes on, because the server and its disks are still running",
+      "It waits, and it goes on as soon as you log in again",
+      "It goes on, but only if you are root"
+    ],
+    "a": [
+      0
+    ],
+    "e": "When the terminal is gone, the shell gets the signal SIGHUP (hang up) and sends it to its jobs. Most programs end then. For long work, use `tmux`, or start it with `nohup` and `&`.",
+    "w": [
+      "",
+      "The server runs, but the copy belongs to your session.",
+      "Nothing waits. In `tmux`, the copy would go on without you.",
+      "The signal ends the programs of root, too."
+    ],
+    "s": "https://man7.org/linux/man-pages/man1/bash.1.html",
+    "from": [
+      "linux-interview:lin-66"
+    ]
+  },
+  {
+    "id": "lin-67",
+    "t": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "`top` shows a process `python3` with the number 2214. It uses a whole CPU. How do you find out most quickly which service it belongs to?",
+    "o": [
+      "`systemctl status 2214`",
+      "`which python3`",
+      "`journalctl -k`",
+      "`kill 2214`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`systemctl status` also takes the number of a process. It shows the service of this process, since when it runs, and its last log lines. `ls -l /proc/2214/cwd` also shows the folder in which it works.",
+    "w": [
+      "",
+      "This shows only where the program `python3` is. Many services can use it.",
+      "This is the log of the kernel. It does not know your services.",
+      "Then the process is gone, and you still do not know what it was."
+    ],
+    "s": "https://man7.org/linux/man-pages/man1/systemctl.1.html",
+    "from": [
+      "linux-interview:lin-67"
     ]
   }
 ]);
