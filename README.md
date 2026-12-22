@@ -96,7 +96,7 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/data/sites.js` | Labels for source links, such as "AWS documentation" for `docs.aws.amazon.com` |
 | `site/chart.js` | The small bar and line charts in the data interpretation scenarios |
 
-Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item; items added on 2026-12-21 use `support-interview:id`). A question or term can also have `imp`, how important it is for a role, such as `{ "support": "more" }` (`more`, `less` or `skip`). The pages show it as a tag, the quiz puts unseen More important questions first, and `quiz.html?topics=spark&imp=more&count=all&start=1` leaves out the rest. To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id. `research/16-one-site-design.md` explains the design and lists every merge.
+Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item; items added on 2026-12-21 use `support-interview:id`, and the general sales operations items added on 2026-12-22 use `sales-ops-takehome:id`). A question or term can also have `imp`, how important it is for a role, such as `{ "support": "more" }` (`more`, `less` or `skip`). The pages show it as a tag, the quiz puts unseen More important questions first, and `quiz.html?topics=spark&imp=more&count=all&start=1` leaves out the rest. To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id. `research/16-one-site-design.md` explains the design and lists every merge.
 
 ### Check the data
 

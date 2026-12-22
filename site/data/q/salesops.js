@@ -219,5 +219,482 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "analyst-prep:so-07"
     ]
+  },
+  {
+    "id": "so-08",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "You are deduplicating facility accounts. Twelve locations of one operator all list the website evermore.example. What should the website domain do in your matching?",
+    "o": [
+      "Treat a shared domain as proof of a duplicate",
+      "Use the domain to link locations to their parent, not to merge them; match locations on phone, address or a location-level URL",
+      "Delete the website field because it is unreliable",
+      "Merge all twelve into the oldest record"
+    ],
+    "a": [
+      1
+    ],
+    "e": "In a chain, every location shares the parent company domain. Domain is a strong signal for parent mapping (which company) and a weak one for location matching (which building). Match locations on fields unique to a site, such as phone, street address or a location page URL.",
+    "w": [
+      "A shared domain would merge every location of the chain into one record.",
+      "",
+      "The domain is still useful for mapping locations to a parent.",
+      "That destroys eleven real facilities."
+    ],
+    "s": "https://support.fullcast.com/docs/best-match-account-functionality-with-fuzzy-logic",
+    "from": [
+      "sales-ops-takehome:so-08"
+    ]
+  },
+  {
+    "id": "so-09",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "Two accounts in the same city: \"Redwood Nursing and Rehabilitation Center\" and \"Rosewood Nursing and Rehabilitation Center\". Name similarity is 0.96, above your 0.92 threshold. Phones and street addresses differ. What do you do?",
+    "o": [
+      "Merge them: the score is above the threshold",
+      "Do not merge: a fuzzy name match should not override strong fields that disagree",
+      "Lower the threshold to 0.90 to be safe",
+      "Merge them and fix it later if someone complains"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Long shared suffixes make different names look similar. Add a veto: a fuzzy name match counts only when phone and address do not conflict. Then review every pair that matched only on the fuzzy rule before merging.",
+    "w": [
+      "A threshold is a starting point, not proof. Merges are hard to undo.",
+      "",
+      "A lower threshold makes false merges more likely, not less.",
+      "Unmerging loses history and annoys two account owners."
+    ],
+    "s": "https://trailhead.salesforce.com/content/learn/modules/sales_admin_duplicate_management/sales_admin_duplicate_management_unit_2",
+    "from": [
+      "sales-ops-takehome:so-09"
+    ]
+  },
+  {
+    "id": "so-10",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "A duplicate pair: record A is a Customer with opportunities and billing history, created in 2023. Record B is a Prospect created in 2026 and has a phone number that A lacks. Which record should survive the merge?",
+    "o": [
+      "B, because it is newer",
+      "A, with the phone number copied over from B",
+      "B, with the opportunities copied over from A",
+      "Keep both and add a note"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Pick the survivor (master record) by a written rule, such as best status first, then an active owner, then oldest. Then fill blank fields on the survivor from the record being merged. In a Salesforce merge, related records move to the master and the master keeps its field values unless you choose otherwise.",
+    "w": [
+      "Newer is not better; the customer history lives on A.",
+      "",
+      "This works but moves more data and risks breaking links to A.",
+      "Leaving duplicates is what causes double counting."
+    ],
+    "s": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/langCon_apex_dml_examples_merge.htm",
+    "from": [
+      "sales-ops-takehome:so-10"
+    ]
+  },
+  {
+    "id": "so-11",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "less"
+    },
+    "q": "How many records can one Salesforce merge operation combine?",
+    "o": [
+      "2",
+      "Up to 3",
+      "Up to 10",
+      "Any number"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A Salesforce merge takes one master record and up to two more, so up to 3 records. Larger clusters take more than one merge, which is why you group duplicates into clusters first.",
+    "w": [
+      "Two is the common case, but three is allowed.",
+      "",
+      "Ten is not allowed in one merge.",
+      "There is a limit."
+    ],
+    "s": "https://developer.salesforce.com/docs/atlas.en-us.apexcode.meta/apexcode/langCon_apex_dml_examples_merge.htm",
+    "from": [
+      "sales-ops-takehome:so-11"
+    ]
+  },
+  {
+    "id": "so-12",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "less"
+    },
+    "q": "In Salesforce, what does converting a qualified Lead create?",
+    "o": [
+      "Only a Contact",
+      "An Account and a Contact, and optionally an Opportunity",
+      "An Opportunity only",
+      "A Campaign member"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Lead conversion turns a Lead into an Account (the company) and a Contact (the person), and can create an Opportunity (the deal). It can also attach to an existing Account instead of creating a duplicate one.",
+    "w": [
+      "The company becomes an Account too.",
+      "",
+      "The Account and Contact are always created or matched.",
+      "Campaign membership is separate."
+    ],
+    "s": "https://trailhead.salesforce.com/content/learn/modules/leads_opportunities_lightning_experience/create-and-convert-leads-lightning",
+    "from": [
+      "sales-ops-takehome:so-12"
+    ]
+  },
+  {
+    "id": "so-13",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "A new location of an operator comes in. Rep A already owns the operator's other 5 locations. Round robin says it is Rep B's turn. What should the routing do?",
+    "o": [
+      "Give it to Rep B: round robin keeps things fair",
+      "Give it to Rep A: account and parent matching runs before round robin",
+      "Leave it unassigned until a manager decides",
+      "Split it between both reps"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A common routing order: existing owner, then parent or account match, then named accounts, then territory, then round robin among eligible reps, then a fallback queue. Round robin is only for what the earlier rules do not decide. One owner per customer company avoids two reps calling the same buyer.",
+    "w": [
+      "Fairness is handled by balancing new, unrelated accounts, not by splitting a customer.",
+      "",
+      "The rules already decide this case; escalation is for real gaps.",
+      "Records have one owner."
+    ],
+    "s": "https://www.leandata.com/blog/lead-routing-software-guide/",
+    "from": [
+      "sales-ops-takehome:so-13"
+    ]
+  },
+  {
+    "id": "so-14",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "A new rep is ramping and should get about half the new accounts a full rep gets. Which routing method fits?",
+    "o": [
+      "Plain round robin",
+      "Weighted round robin, or caps based on capacity",
+      "Alphabetical by account name",
+      "First come, first served"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Weighted routing gives each rep a share in line with capacity, such as 0.5 for a ramping rep. A hard cap on accounts per rep does the same job. When nobody has room, send the overflow to a queue for a manager instead of overloading someone.",
+    "w": [
+      "Plain round robin gives everyone the same share.",
+      "",
+      "Alphabetical order ignores capacity and fairness.",
+      "That rewards whoever is online, not capacity."
+    ],
+    "s": "https://www.revenuehero.io/blog/weighted-lead-routing-explained",
+    "from": [
+      "sales-ops-takehome:so-14"
+    ]
+  },
+  {
+    "id": "so-15",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "You are about to change the owner on 5,000 accounts with a script. What should happen first?",
+    "o": [
+      "Run it in production on a Friday evening when nobody is working",
+      "Produce a change file with old and new values, check counts and a sample, run it in a sandbox, and keep the old values for rollback",
+      "Ask an AI tool to confirm the script is correct",
+      "Email all reps that ownership may change"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Treat a bulk update like a release: a reviewable change file, row counts that reconcile, a hand-checked sample, a test in a sandbox (a copy of the org for testing), and a saved copy of the old values so you can roll back. Checks that fail loudly stop a bad run.",
+    "w": [
+      "Nobody would notice a problem until Monday.",
+      "",
+      "AI can help write checks, but you still run and verify them.",
+      "Communication matters, but it does not make the data change safe."
+    ],
+    "s": "https://developer.salesforce.com/docs/platform/salesforce-large-data-volumes-bp/guide/ldv-deployments-best-practices-api-loading-data.html",
+    "from": [
+      "sales-ops-takehome:so-15"
+    ]
+  },
+  {
+    "id": "so-16",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "less"
+    },
+    "q": "What does an upsert on an External ID field do when loading records into Salesforce?",
+    "o": [
+      "Always inserts new records",
+      "Updates the record whose External ID matches, and inserts a new one when none matches",
+      "Deletes records that are not in the file",
+      "Merges duplicate records"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Upsert = update or insert. An External ID is a field holding the key from another system. Matching on it lets a rerun of the same file update records instead of creating duplicates.",
+    "w": [
+      "That is insert.",
+      "",
+      "Upsert never deletes.",
+      "Merging is a separate operation."
+    ],
+    "s": "https://developer.salesforce.com/docs/atlas.en-us.api_asynch.meta/api_asynch/walkthrough_upsert.htm",
+    "from": [
+      "sales-ops-takehome:so-16"
+    ]
+  },
+  {
+    "id": "so-17",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "A segment has 12 won, 11 lost and 6 open opportunities. What is its win rate?",
+    "o": [
+      "41.4% (12 of 29)",
+      "52.2% (12 of 23)",
+      "12",
+      "109% (12 of 11)"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Win rate = won / (won + lost). Open deals have no outcome yet, so leave them out: 12 / 23 = 52.2%. Always show the count beside the rate, because 5 of 6 and 50 of 60 are not equally reliable.",
+    "w": [
+      "That counts open deals as losses.",
+      "",
+      "That is a count, not a rate.",
+      "That divides won by lost."
+    ],
+    "s": "https://www.armanino.com/articles/sales-funnel-metrics-for-software-companies/",
+    "from": [
+      "sales-ops-takehome:so-17"
+    ]
+  },
+  {
+    "id": "so-18",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "A staffing marketplace bills for each shift worked. Fill rate = shifts filled / shifts posted. Where should next quarter's new-logo effort go?",
+    "x": "Segment | Win rate | Fill rate | Won customers who churned\nA | 52% (12 of 23) | 88% | 0 of 12\nB | 83% (5 of 6) | 44% | 3 of 5",
+    "o": [
+      "B: it has the best win rate",
+      "A, and flag B to whoever owns worker supply before selling more there",
+      "Split effort evenly",
+      "Neither: the data is too small to use"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Winning a customer you cannot serve leads to churn. B wins easily but fills fewer than half its shifts, and 3 of 5 customers left. A wins often, fills well and keeps customers. B's sample is small, so say so, but the pattern is consistent across three measures.",
+    "w": [
+      "A high win rate with low fill and high churn wastes the sale.",
+      "",
+      "That ignores clear differences.",
+      "Small samples call for a caveat, not for doing nothing."
+    ],
+    "s": "https://stripe.com/resources/more/essential-saas-metrics",
+    "from": [
+      "sales-ops-takehome:so-18"
+    ]
+  },
+  {
+    "id": "so-19",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "more"
+    },
+    "q": "Some activity rows were logged against duplicate account ids. You count distinct accounts with activity and get 59. After merging duplicates, how should the count be computed?",
+    "o": [
+      "Keep 59: each id is a row in the CRM",
+      "Map each id to its surviving record, then count distinct survivors",
+      "Drop the rows that point to duplicates",
+      "Divide 59 by 2"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Join each row to a survivor map (merged id to survivor id) and count distinct survivors. Dropping rows loses real activity, and keeping raw ids double counts facilities. In the practice data the true count was 50.",
+    "w": [
+      "Duplicates inflate the count.",
+      "",
+      "Those shifts really happened; dropping them understates volume.",
+      "There is no fixed ratio."
+    ],
+    "s": "https://www.cognism.com/blog/customer-data-deduplication",
+    "from": [
+      "sales-ops-takehome:so-19"
+    ]
+  },
+  {
+    "id": "so-20",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "less"
+    },
+    "q": "A sales leader asks for \"Salesforce accounts with no owner\". What should you look for?",
+    "o": [
+      "Accounts where OwnerId is blank",
+      "Accounts owned by an inactive user or a placeholder or integration user, since every account has an owner",
+      "Accounts with no contacts",
+      "Accounts with no opportunities"
+    ],
+    "a": [
+      1
+    ],
+    "e": "In Salesforce every account record has an owner (OwnerId). \"Unowned\" usually means owned by someone who left, or by a placeholder or integration user. Ask which one the leader means, then filter on the owner's IsActive flag or the placeholder user.",
+    "w": [
+      "OwnerId is required, so it is never blank.",
+      "",
+      "Contacts are unrelated to ownership.",
+      "Opportunities are unrelated to account ownership."
+    ],
+    "s": "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_account.htm",
+    "from": [
+      "sales-ops-takehome:so-20"
+    ]
+  },
+  {
+    "id": "so-21",
+    "t": "salesops",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "less"
+    },
+    "q": "Which SOQL query counts accounts per owner?",
+    "o": [
+      "SELECT OwnerId, COUNT(Id) FROM Account GROUP BY OwnerId",
+      "SELECT * FROM Account GROUP BY OwnerId",
+      "SELECT OwnerId, COUNT(*) FROM Account JOIN User ON OwnerId",
+      "COUNT Account BY OwnerId"
+    ],
+    "a": [
+      0
+    ],
+    "e": "SOQL (Salesforce Object Query Language) looks like SQL but has no SELECT * and no JOIN keyword. You name fields, and aggregate with GROUP BY. Related fields are reached with dot notation, such as Owner.Name.",
+    "w": [
+      "",
+      "SOQL has no SELECT *.",
+      "SOQL has no JOIN; use relationship fields such as Owner.Name.",
+      "That is not SOQL syntax."
+    ],
+    "s": "https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql_select_groupby.htm",
+    "from": [
+      "sales-ops-takehome:so-21"
+    ]
   }
 ]);

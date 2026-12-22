@@ -105,5 +105,167 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "analyst-prep:rpo"
     ]
+  },
+  {
+    "id": "survivorship-rule",
+    "term": "survivorship rule",
+    "topic": "salesops",
+    "match": [
+      "survivorship rule",
+      "survivor record",
+      "master record"
+    ],
+    "short": "The written rule that decides which record survives a merge and which field values it keeps.",
+    "ex": "Keep the Customer record over a Prospect; copy a phone number from the merged record if the survivor has none.",
+    "vs": "Matching finds duplicates; survivorship decides what the merged record looks like.",
+    "test": "Write it down before merging, so reruns give the same result.",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "sales-ops-takehome:survivorship-rule"
+    ]
+  },
+  {
+    "id": "matching-rule",
+    "term": "matching rule",
+    "topic": "salesops",
+    "match": [
+      "matching rule",
+      "duplicate rule",
+      "matching rules",
+      "duplicate rules"
+    ],
+    "short": "In Salesforce, a matching rule says how two records are compared; a duplicate rule says what happens when they match (block or alert).",
+    "ex": "Match accounts on name (fuzzy) plus city, then alert the user instead of blocking the save.",
+    "vs": "Matching rule = how to compare; duplicate rule = what to do.",
+    "test": "They stop new duplicates at entry; they do not clean old ones.",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "sales-ops-takehome:matching-rule"
+    ]
+  },
+  {
+    "id": "round-robin",
+    "term": "round robin",
+    "topic": "salesops",
+    "match": [
+      "round robin",
+      "round-robin",
+      "weighted round robin",
+      "weighted routing"
+    ],
+    "short": "Assigning new records to eligible reps in turn. Weighted round robin gives some reps a larger or smaller share.",
+    "ex": "A ramping rep at weight 0.5 gets every other turn.",
+    "vs": "Territory routing decides who is eligible; round robin picks among them.",
+    "test": "It runs only after owner, parent and territory rules.",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "sales-ops-takehome:round-robin"
+    ]
+  },
+  {
+    "id": "account-hierarchy",
+    "term": "account hierarchy",
+    "topic": "salesops",
+    "match": [
+      "account hierarchy",
+      "parent account",
+      "ultimate parent",
+      "operator"
+    ],
+    "short": "Links between accounts showing which company owns which location, through a Parent Account field.",
+    "ex": "Twelve facility accounts point to one parent account for the operator that runs them.",
+    "vs": "A domain shows the company, not the building.",
+    "test": "Map parents before routing so one company gets one owner.",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "sales-ops-takehome:account-hierarchy"
+    ]
+  },
+  {
+    "id": "upsert",
+    "term": "upsert",
+    "topic": "salesops",
+    "match": [
+      "upsert",
+      "external ID",
+      "external id"
+    ],
+    "short": "Update a record if its key matches, insert it if not. The key is often an External ID field holding another system's id.",
+    "ex": "A nightly sync upserts on Billing_System_Id__c so reruns never create duplicates.",
+    "vs": "Insert always creates; update needs the Salesforce id.",
+    "test": "Upsert makes a load safe to rerun.",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "sales-ops-takehome:upsert"
+    ]
+  },
+  {
+    "id": "fill-rate",
+    "term": "fill rate",
+    "topic": "salesops",
+    "match": [
+      "fill rate",
+      "fill rates"
+    ],
+    "short": "In a staffing marketplace, shifts filled divided by shifts posted.",
+    "ex": "1,200 posted and 1,020 filled is an 85% fill rate.",
+    "vs": "Win rate measures sales; fill rate measures whether the product delivers.",
+    "test": "Low fill after a win often leads to churn.",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "sales-ops-takehome:fill-rate"
+    ]
+  },
+  {
+    "id": "sandbox",
+    "term": "sandbox",
+    "topic": "salesops",
+    "match": [
+      "sandbox",
+      "Salesforce sandbox"
+    ],
+    "short": "A copy of a Salesforce org for building and testing without touching live data.",
+    "ex": "Run the owner-change script in a sandbox, check the results, then run it in production.",
+    "vs": "Production is the live org that reps use.",
+    "test": "Test bulk changes there first and keep a rollback file.",
+    "topics": [
+      "salesops"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "sales-ops-takehome:sandbox"
+    ]
   }
 ]);
