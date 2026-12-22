@@ -1,10 +1,12 @@
 # Job search, 2026-12-22
 
-On 2026-12-22 the owner asked: "do another job search for today". This note covers what is new since the 2026-12-21 search. Nothing was submitted, and no application was drafted.
+On 2026-12-22 the owner asked: "do another job search for today". This note covers what is new since the 2026-12-21 search. The search itself submitted nothing and drafted no applications. Another session sent applications today; see the next paragraphs and section 7.
 
 All scores use the quick triage in `career-data/modes/_brief.md`, from reading each posting, not a full evaluation. 3.5 and up is Apply; 3.0 to 3.4 is Consider. Every job below is also a Pending line in `career-data/data/pipeline.md` with the same note.
 
-Yesterday's list (79 Apply, 57 Consider) is in `research_notes/job-search-2026-12-21/REPORT.md`. Another session has been working through it today. By about 3 PM on 2026-12-22 the tracker (`applications.md`) showed 15 of those jobs applied to (rows 054 to 073), one skipped (Bechtel AI Engineer, whose form asks for US citizenship), and more evaluations in progress (reports 068 to 079). The rest are still Pending. None of today's new jobs below overlaps with that work.
+Yesterday's list (79 Apply, 57 Consider) is in `research_notes/job-search-2026-12-21/REPORT.md`. Another session has been working through it today. By about 3 PM on 2026-12-22 the tracker (`applications.md`) showed 15 of those jobs applied to (rows 054 to 073), one skipped (Bechtel AI Engineer, whose form asks for US citizenship), and more evaluations in progress (reports 068 to 079). The rest are still Pending. Section 7, written by that session, covers its later batch from yesterday's list.
+
+That session then worked through today's list too. At about 4:30 PM the tracker showed 16 of the morning's 22 Apply jobs applied to (rows 080 to 100, "2026-12-22 no-cap batch 2"). Four more had a report but had not been sent: American Forests, Fieldwire, Lumen and Microsoft (reports 088, 094, 096 and 099). GuideWell and the M.C. Dean job had no report yet, and neither did the two Apply jobs the sweep added in the afternoon (Canvas Medical and Beam).
 
 ## 1. Act on these first
 
@@ -24,7 +26,7 @@ Closed since yesterday: Navy Federal Project Manager (applied to before it close
 
 **PenFed's apply link still fails, and now the cause is clear.** The job pages on careers.penfed.org load, but "Apply" goes to `careers-penfed.icims.com`. That name, like every iCIMS job site, points to `dist-sdl-prd.cloud.icims.tools`, which has had no IP address since at least 2026-12-21. The lookup fails from this computer and through Google's and Cloudflare's public DNS. It looks like an iCIMS outage. Try the link in your own browser. If it fails there too, wait. This affects PenFed's Forward Deployed Engineer (4.8), Engineer I, AI (4.4) and Data Governance Analyst (4.1).
 
-**Best new finds today:** Exiger Technical Account Manager (4.5, McLean hybrid), Productsup Delivery Consultant (4.5, remote), Sovos AI Growth Engineer (4.4, remote), Torc Robotics Application Integration Engineer 1 (4.4, remote), Bold Orange Snowflake Data Engineer (4.3, remote), Nash Technical Support Specialist (4.3, remote) and Navy Federal Technology Product Analyst (4.2, Vienna).
+**Best new finds today:** Exiger Technical Account Manager (4.5, McLean hybrid), Productsup Delivery Consultant (4.5, remote), Sovos AI Growth Engineer (4.4, remote), Torc Robotics Application Integration Engineer 1 (4.4, remote), Bold Orange Snowflake Data Engineer (4.3, remote), Nash Technical Support Specialist (4.3, remote) and Navy Federal Technology Product Analyst (4.2, Vienna). The afternoon sweep added Canvas Medical Technical Support Specialist (4.2, remote, $80,000 to $100,000).
 
 **Check these before applying:**
 - Lumen (CenturyLink) AI-Native Software Engineer II (3.9): the link is on `internaljobs.centurylink.com`. It loads publicly, but look for the same job (req 344886) on Lumen's external job site before applying.
@@ -49,14 +51,14 @@ Closed since yesterday: Navy Federal Project Manager (applied to before it close
 | NOVEC (through the electric co-op job board) | Nothing | The co-op board now shows a "confirm you are not a robot" check. NOVEC's own site was not touched |
 | PenFed | Apply page | Still fails (section 1) |
 | Sweep of career-ops' directory of public job boards (`scan-ats-full.mjs`), Greenhouse part (posted in the last 5 days, to cover yesterday's gap) | 8,333 Greenhouse boards | Greenhouse refused 7,751 of them (6,750 "too many requests", then 1,001 "forbidden"); 242 boards no longer exist; about 340 were read, with no matches |
-| Sweep, other systems (Lever, Ashby, BambooHR, Paylocity, Workable; posted in the last 2 days) | Still running when this was written | Lever and Ashby are done, with 12 matches so far. Results will be added to this report |
+| Sweep, other systems (Lever, Ashby, BambooHR, Paylocity, Workable; posted in the last 2 days) | 34,214 boards. 6,516 could not be read, almost all because the board no longer exists, and 2,222 Paylocity boards were skipped as empty last time, so about 25,500 were read. None refused the sweep | 21 matches. 5 ruled out without scoring (remote only in regions or states that leave out Virginia, or work outside your target roles). Of the 16 read: 2 Apply (Canvas Medical 4.2, Beam 3.7), 2 Consider, 7 failed (4 on pay above $150,000, 2 Athenix jobs needing TS/SCI with polygraph, 1 on 30 to 40% travel), 5 skipped (3 aggregators that do not name the employer; Jobgether listed one job 3 times) |
 | LinkedIn, Dice, Indeed, Wellfound | Not searched | LinkedIn and Dice forbid automated reading; Indeed returned HTTP 403 yesterday; Wellfound had nothing that fit yesterday |
 
 ## 3. Today's new jobs
 
 Sorted by score. "Found by": Scanner (`node scan.mjs`), Title review (jobs the scanner's title filter dropped), Built In (search, then confirmed on the employer's page), M.C. Dean site, Hand check (Arlington County), Sweep (career-ops' directory of public job boards).
 
-### Apply (3.5 and up): 22
+### Apply (3.5 and up): 24
 
 | Score | Company | Role | Where | Pay posted | Note | Found by |
 |---|---|---|---|---|---|---|
@@ -66,6 +68,7 @@ Sorted by score. "Found by": Scanner (`node scan.mjs`), Title review (jobs the s
 | 4.4 | Torc Robotics | [Application Integration Engineer 1](https://job-boards.greenhouse.io/torcrobotics/jobs/8924000002) | Remote - US | $89,600 - $107,500 USD | Entry systems integration and automation work (APIs, ETL, data flows). Pay near the $100K target | Scanner |
 | 4.3 | Bold Orange | [Snowflake Data Engineer](https://jobs.lever.co/bold-orange/187d856b-a86c-4cb9-9763-cefe867dc87c) | Remote US (Minneapolis HQ; travel when reque… | $95,000-$130,000 | Data engineering with RAG and GenAI, client-facing. Lacks Snowflake and dbt. SnowPro Core required within 90 days. | Built In |
 | 4.3 | Nash | [Technical Support Specialist, US East Coast](https://jobs.ashbyhq.com/Nash/48e32fea-837b-4c7c-8246-c347543d1861) | Remote, US Eastern time zone required | $75K - $95K + equity | Direct support hit: API and webhook debugging, Datadog, incidents. Shift is Fri-Tue 8-5 ET | Scanner |
+| 4.2 | Canvas Medical | [Technical Support Specialist](https://jobs.ashbyhq.com/canvas-medical/4e43e06d-0c63-41da-8a17-9d4a14df78ce) | Fully remote, United States (San Francisco a… | $80,000-$100,000 (estimated salary) | Direct-hit EMR support role using SQL, REST APIs, Python and logs; healthcare, FHIR and Sentry/Elastic are gaps. | Sweep |
 | 4.2 | Ethicrithm Inc. | [Foundry Deployment Strategist - USA](https://ethicrithm.bamboohr.com/careers/44) | Remote US, about 5% travel in the US and Can… | not posted | Forward-deployed strategist at a Palantir partner. Pay not posted; an aggregator showed $150K-$185K earlier, so confirm level. | Built In |
 | 4.2 | GuideWell (Florida Blue) | [Data Scientist](https://fa-etum-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/42365) | Hybrid per ATS, location "United States", no… | $92,100-$149,600 (typical hiring $92,10… | ML and predictive analytics with SQL and Python, good pay. Tagged Hybrid; confirm remote from Virginia. | Built In |
 | 4.2 | Navy Federal Credit Union | [Technology Product Analyst](https://fa-etbx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/33203) | Vienna VA (Fairfax), hybrid, M-F 8:00-4:30 | $97,100 - $143,150 annually | Data quality and governance coding in Python, SQL and Azure. Pay in band. 5-8 years typical. Lacks Ataccama and Collibra.; closes 2027-01-06 | Title review |
@@ -75,6 +78,7 @@ Sorted by score. "Found by": Scanner (`node scan.mjs`), Title review (jobs the s
 | 3.9 | Affirm | [Analyst](https://job-boards.greenhouse.io/affirm/jobs/7808667003) | Remote US | not posted | Fraud and risk analytics in SQL and Python. Lacks payments risk background. Likely SQL or Python technical screen. | Title review |
 | 3.9 | American Forests | [Data Systems Administrator](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=f4cdd59b-bdcf-4e58-9e68-112518aa9a0a&ccId=19000101_000003&lang=en_US&jobId=9205323087549_45) | Remote US, up to 5% travel | $85,000-$95,000 | Data systems, automation and AI tools. Gap in Airtable admin. Nonprofit, fully remote. | Built In |
 | 3.9 | CenturyLink (Lumen Technologies) | [SOFTWARE ENGINEER II - AI-Native Development & Rapid Prototyping (Rem…](https://internaljobs.centurylink.com/job/Remote-SOFTWARE-ENGINEER-II-AI-Native-Development-&-Rapid-Prototyping/1460335000/) | Work from home, US | VA: $73,013 - $97,350 (national $66,375… | Entry applied AI prototyping (LLMs, RAG, agents). VA pay reaches $80K. Probable coding test (req 344886) | Scanner |
+| 3.7 | Beam | [Customer Success Manager (US)](https://jobs.ashbyhq.com/beam-up/66ffad68-9106-4a5b-a6a6-278d51a1cae1) | Remote US; on-site customer visits "a couple… | $90K-$120K base + $18K-$24K bonus + equ… | Adjacent non-technical CSM at an AI company; pay on target; regular US travel flagged | Sweep |
 | 3.7 | Hilton | [Associate, Global Capital Projects](https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/235031) | McLean, VA HQ (ATS says Hybrid; text says on… | $57,500-$80,000 | Entry-level project, procurement and budget coordination in McLean. Pay tops out at exactly $80,000.; closes 2027-01-22 | Built In |
 | 3.6 | Adaption | [GTM Engineer](https://jobs.ashbyhq.com/adaption/86d5de09-a990-4bbf-90df-ae8243d650a3) | Remote US allowed (Ashby: Hybrid, isRemote t… | not posted | Founding GTM engineer: data stack plus AI agents for sales. Gap in Clay and GTM tools; judged on sales metrics. | Built In |
 | 3.6 | M.C. Dean | [Data Center Security Installation Design/Project Engineer (Engineer 2…](https://mcdean.dejobs.org/tysons-va/data-center-security-installation-designproject-engineer-engineer-2/2C6F97DC7B4745CD8607F9023333BFD4/job/) | Tysons, VA (workplace not stated) | $90,640-$124,640 a year | Data center security systems engineering, Tysons; lacks physical security experience; 10% travel; posted Jul 2026 | M.C. Dean site |
@@ -83,7 +87,7 @@ Sorted by score. "Found by": Scanner (`node scan.mjs`), Title review (jobs the s
 | 3.6 | Vultr | [Forward Deployed Engineer](https://jobs.ashbyhq.com/Vultr/69e91180-0af9-42ad-91a1-cbb401a30180) | Remote US, fixed 24/7 shifts including weeke… | $135,000-$160,000 | Direct-hit FDE role; midpoint $147,500 is under the ceiling. Gaps: GPU servers, BMC/IPMI, InfiniBand. Night and weekend shifts. | Scanner |
 | 3.5 | Fieldwire (Hilti) | [Deployment Specialist](https://www.fieldwire.com/job/8993367002?gh_jid=8993367002) | Remote US | $90,000-$123,000 plus bonus up to 30% | Remote customer onboarding at good pay. Wants 3+ years of construction experience, which you lack. | Built In |
 
-### Consider (3.0 to 3.4): 11
+### Consider (3.0 to 3.4): 13
 
 | Score | Company | Role | Where | Pay posted | Note | Found by |
 |---|---|---|---|---|---|---|
@@ -94,9 +98,11 @@ Sorted by score. "Found by": Scanner (`node scan.mjs`), Title review (jobs the s
 | 3.2 | Legrand | [Project Manager, High Power Busway](https://iadugs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2304) | Remote US (primary Canonsburg PA), travel up… | $110,000 - $135,000 annually | Customer-order PM for data center busway. Needs 5 years manufacturing PM, which you lack. | Title review |
 | 3.2 | Ooma | [Implementation Specialist](https://job-boards.greenhouse.io/ooma/jobs/5330207007) | Remote, US | $66,500-$76,500 | Direct-hit onboarding role, but below your $80,000 floor. VoIP and networking gap. | Built In |
 | 3.2 | Phaidra | [Technical Program Manager](https://job-boards.greenhouse.io/phaidra/jobs/4703165005) | Remote - US/Canada | US mid-level $96,050-$155,375, senior $… | Customer-facing deployment program lead, mid or senior. Needs 5+ yrs PM and data center or HVAC expertise | Scanner |
+| 3.2 | Scope Group | [Supply Chain Specialist (USA)](https://scopegroup.bamboohr.com/careers/337) | Remote US; East Coast or Chicago area prefer… | $82,000 base | Supply chain archetype fits IEOR degree, pay above floor; needs 5+ years hands-on supply chain, S&OP, ERP | Sweep |
 | 3.1 | Arlington County | [Benefits Customer Service Specialist (1970)](https://fa-exkk-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/1970) | Arlington, VA, workplace not stated (longer… | $75,400-$116,854.40 a year | Non-technical HR benefits support; Excel and HRIS reporting a plus; benefits domain gap; closes 2026-12-24 | Hand check |
 | 3.1 | Domino Data Lab | [Technical Program Manager](https://job-boards.greenhouse.io/dominodatalab/jobs/8325816) | Remote US (East Coast) | $135,000 - $160,000 USD | Program archetype, but needs 5-8 yrs TPM. No formal PM experience. Pay above the $80-130K band | Scanner |
 | 3.1 | Legrand (Starline) | [Project Manager, Customer Success](https://iadugs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/2303) | Remote US (Canonsburg PA base), travel up to… | $115,000-$160,000 | Quote-to-invoice project management. Needs 5+ years of manufacturing project management; PMP preferred. Pay fits. | Scanner |
+| 3.1 | Serval | [Solutions Engineer, SLED](https://jobs.ashbyhq.com/Serval/89674c69-da44-4847-8f9a-b43bad312fee) | Remote, United States; travel to customer si… | not posted | Public-sector pre-sales SE; lacks 5+ yrs SE and SLED sales. Federal sibling posts $300K OTE, so pay likely over ceiling. | Sweep |
 | 3.0 | Advarra | [Product Support Specialist I](https://recruiting.ultipro.com/ADV1023AVR/JobBoard/6051d363-03fe-4650-945e-f836306a8388/OpportunityDetail?opportunityId=14ca14d9-21ca-41dc-bd1e-d8fba9b893e5) | Remote, US | $50,000-$79,745 | Remote SaaS support role, but below your $80,000 floor. Mostly ticket support. | Built In |
 
 ### Consider, M.C. Dean postings missed on 12-21: 26
@@ -159,6 +165,7 @@ None of these is new: all were open before 2026-12-21, and the 12-21 check did n
 - **iCIMS:** still no address (section 1). The sweep skipped iCIMS's 10,108 boards, and PenFed's apply link fails for the same reason.
 - **Greenhouse refused the sweep again.** Today's Greenhouse-only sweep ran after the morning scan. Greenhouse answered 6,750 boards with HTTP 429 ("too many requests"), then switched to HTTP 403 ("forbidden") for the last 1,001. Only about 340 of 8,333 boards were read. It was not run again. The Greenhouse employers in `portals.yml` are read by the scanner and were not affected this morning; check tomorrow's scan to see whether the 403 carries over to them.
 - **JOIN (5,746 boards):** not read; it mostly lists European employers.
+- **Nothing refused the rest of the sweep.** No board on Lever, Ashby, BambooHR, Paylocity or Workable answered with a rate limit or a block. Of the 6,516 boards it could not read, 6,462 no longer exist; the other 54 were suspended accounts, timeouts or failed connections. The sweep keeps only jobs with a posting date in the last 2 days, so it dropped 41,948 jobs that show no date. `--include-undated` would keep them, but then the sweep could not tell new jobs from old ones.
 - **Arlington County's HR page** (arlingtonva.us) returned HTTP 403 to scripts. Its Oracle job site loaded normally and was read.
 
 ## 6. Files changed
@@ -166,6 +173,7 @@ None of these is new: all were open before 2026-12-21, and the 12-21 check did n
 - `career-data/data/pipeline.md`:
   - The scanner's 40 new jobs: 10 kept as Pending with a triage note, with the employer's link in place of the aggregator's where they differ. The other 30 moved to Processed as skipped, each with its reason.
   - New Pending lines for the title-review, Built In, M.C. Dean and Arlington finds.
+  - The sweep's 21 matches: its 2 Apply and 2 Consider jobs kept as Pending with a triage note; the other 17 moved to Processed as skipped, each with its reason.
 - `career-data/data/scan-history.tsv`: rows written by the scanner and the sweep. `dead-boards.tsv` and `empty-boards.tsv` record boards the sweep found gone or empty.
 - This report.
 
