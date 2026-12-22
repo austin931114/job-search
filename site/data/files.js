@@ -50,7 +50,14 @@ window.DATA_FILES = {
     "data/interview/support-topics-3.js",
     "data/interview/support-patterns.js",
     "data/interview/support-scenarios.js",
-    "data/interview/support-practice.js"
+    "data/interview/support-practice.js",
+    "data/interview/se-sources.js",
+    "data/interview/se-review.js",
+    "data/interview/se-topics-1.js",
+    "data/interview/se-topics-2.js",
+    "data/interview/se-patterns.js",
+    "data/interview/se-scenarios.js",
+    "data/interview/se-practice.js"
   ],
   "questions": [
     "data/q/networking.js",
@@ -123,7 +130,11 @@ window.DATA_FILES = {
     "data/q/osbasics.js",
     "data/q/customers.js",
     "data/q/aitools.js",
-    "data/q/websec.js"
+    "data/q/websec.js",
+    "data/q/seloop.js",
+    "data/q/decomp.js",
+    "data/q/livecoding.js",
+    "data/q/evals.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -135,7 +146,8 @@ window.DATA_FILES = {
     "data/scen/rank.js",
     "data/scen/script.js",
     "data/scen/sql.js",
-    "data/scen/write.js"
+    "data/scen/write.js",
+    "data/scen/solution-rounds.js"
   ],
   "terms": [
     "data/t/networking.js",
@@ -209,7 +221,11 @@ window.DATA_FILES = {
     "data/t/osbasics.js",
     "data/t/aitools.js",
     "data/t/websec.js",
-    "data/t/support-rounds.js"
+    "data/t/support-rounds.js",
+    "data/t/seloop.js",
+    "data/t/decomp.js",
+    "data/t/livecoding.js",
+    "data/t/evals.js"
   ],
   "guide": [
     "data/guide/support.js",
@@ -220,7 +236,8 @@ window.DATA_FILES = {
     "data/guide/dc-capacity.js",
     "data/guide/dc-tech.js",
     "data/guide/support-deploy.js",
-    "data/guide/support-interviews.js"
+    "data/guide/support-interviews.js",
+    "data/guide/solutions-rounds.js"
   ],
   "diagrams": [
     "data/diagrams.js"

@@ -1,0 +1,810 @@
+// Scenario items for the solutions role: vague problems, faults to find, live rounds, and going live. Original practice items,
+// written 2026-12-22. src is the page that the method or the fact comes from. The evidence is in research/31.
+window.SCEN = (window.SCEN || []).concat([
+  {
+    "id": "sef-d01",
+    "type": "design",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "decomp"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "The pharmacy chain that throws medicine away",
+    "area": "Vague problem",
+    "scenario": "A chain of 60 pharmacies says: \"We throw away medicine that has expired. It costs us a fortune. Help us.\"\n\nTake 45 minutes. Talk out loud, and write down a problem sentence, one person, one number, today's steps, a first version for two weeks, the biggest risk, and how you close.\n\nYou can't ask a real customer here. Write down your first six questions. Then choose an answer yourself for each one, and go on with it.",
+    "minutes": 45,
+    "checks": [
+      "Says the problem back in one sentence, and asks what \"a fortune\" means in numbers.",
+      "Chooses one person who feels it every week, for example the person who orders for one pharmacy.",
+      "Chooses a number that can move within weeks, such as the value of medicine thrown away per month in ten pharmacies. Asks for its value today.",
+      "Draws today's steps from the order to the bin, and marks where the loss begins.",
+      "Asks which medicine it is. A few expensive products may be most of the loss.",
+      "The first version is small and uses data that exists, such as a weekly list of what expires in 60 days and who could still sell it.",
+      "Names the rules: who may move medicine from one pharmacy to another, and how it is kept cold.",
+      "Says what is left out, what could go wrong, and how to test that first.",
+      "Closes with person, first version, biggest risk and next step."
+    ],
+    "model": "SAY IT BACK\n\"You buy medicine that nobody needs in time, and you pay twice: for the medicine, and for getting rid of it. How much is it in a month?\" (I take: 90,000 dollars, all pharmacies together.)\n\nMY SIX QUESTIONS\n1. Which products make up most of it? (I take: 40 expensive ones that need a fridge.)\n2. Who decides what each pharmacy orders? (One person in each pharmacy, by experience.)\n3. When does somebody notice that a box is about to expire? (At the count, once every three months.)\n4. Does the computer know the date on each box? (Yes, for the expensive ones.)\n5. May a pharmacy give a box to another one? (Yes, within the chain, with a form.)\n6. What happened the last time you tried to fix this? (A new order system. The staff did not trust its numbers.)\n\nPERSON AND NUMBER\nThe person who orders in one pharmacy. The number: dollars thrown away per month, for the 40 products, in ten pharmacies.\n\nTODAY\nOrder, shelf, sale, count, bin. The loss begins at the order. But the quickest win is between the shelf and the bin: for weeks, nobody knows that a box is in danger.\n\nFIRST VERSION, TWO WEEKS\nEvery Monday, each of ten pharmacies gets a list: the boxes from the 40 products that expire within 60 days, and which other pharmacy sold this product last month. One phone call and one form, and the box moves. No new system.\n\nLEFT OUT\nBetter order amounts. That is the larger win, but it needs the staff to trust our numbers. The list builds that trust.\n\nBIGGEST RISK\nThe dates in the computer are wrong. So on the first day we check 50 boxes by hand in two pharmacies.\n\nHOW I WOULD KNOW\nTen pharmacies get the list, and ten similar ones don't. After two months we compare the dollars in the bin.\n\nCLOSE\n\"For the people who order, we make boxes visible that are about to expire, starting with 40 products and ten pharmacies. The risk is wrong dates, so we check 50 boxes first. If that works, we go on to the orders themselves.\"",
+    "src": "https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/",
+    "from": [
+      "se-fde:sef-d01"
+    ]
+  },
+  {
+    "id": "sef-d02",
+    "type": "design",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "decomp"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "The solar company with wasted trips",
+    "area": "Vague problem",
+    "scenario": "A company that puts solar panels on roofs says: \"Half of our first visits are for nothing. We need software for this.\"\n\nTake 45 minutes. After 25 minutes, open this new fact and change your plan: the people who make the visits are not employees. They are paid for each visit.\n\nWrite down a problem sentence, one person, one number, today's steps, a first version for two weeks, the biggest risk, and how you close.",
+    "minutes": 45,
+    "checks": [
+      "Turns \"we need software\" into a problem: who loses what when a visit is for nothing?",
+      "Asks for the reasons of the wasted visits, and wants to see 20 or 30 real ones.",
+      "Chooses a number such as wasted visits per 100, and asks what one visit costs.",
+      "Finds the step before the visit where the reason could have been seen.",
+      "The first version is a few questions or a photo before a visit is booked, not a big system.",
+      "Deals with the new fact: people who are paid for each visit have no reason to cancel one.",
+      "Says what stays and what changes after the new fact.",
+      "Names a side effect to watch, such as good customers who give up because of the questions.",
+      "Closes with person, first version, biggest risk and next step."
+    ],
+    "model": "SAY IT BACK\n\"Somebody drives to a house, and it was clear from the start that nothing can come of it. What does one visit cost you?\" (I take: 180 dollars, and 300 visits a month.)\n\nFIRST QUESTIONS\nWhat are the reasons? I ask for the last 30 wasted visits, and we sort them together. I take: 12 roofs are too old or in the shade, 9 people only rent the house, 6 were not at home, 3 other reasons.\n\nPERSON AND NUMBER\nThe person in the office who books the visits. The number: wasted visits per 100. Today it is 50.\n\nTODAY\nA form on the website, a call to find a time, the visit, the offer. The form asks for a name and a phone number, and nothing else. So the weak step is the booking: nobody asks the two questions that would sort out two thirds of the wasted trips.\n\nFIRST VERSION, TWO WEEKS\nThe office asks three things on the phone: Do you own the house? How old is the roof? Can you send a photo of it today? If two answers are bad, there is no visit but a friendly message. We do this by hand, with a sheet, for one region.\n\nTHE NEW FACT\nThe visitors are paid for each visit. What stays: the person, the number, the three questions. What changes: I can't count on the visitors to tell us about bad visits, because they would earn less. So the check has to sit in the office, before the booking. And I'd raise it with the owner: \"As long as a wasted visit pays the same as a good one, nobody out there will help us to avoid it.\" That is their decision, not mine.\n\nBIGGEST RISK\nThe questions also scare away good customers. So I count both: wasted visits, and how many people stop during the call.\n\nCLOSE\n\"For the office, we ask three questions before each booking, in one region, for two weeks. The risk is losing good customers, so we count them too. If wasted visits fall from 50 to 30 in 100, we put the questions on the website.\"",
+    "src": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+    "from": [
+      "se-fde:sef-d02"
+    ]
+  },
+  {
+    "id": "sef-d03",
+    "type": "design",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "decomp"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "title": "Swimming classes: a long waiting list and an empty pool",
+    "area": "Vague problem",
+    "scenario": "A company runs 12 public swimming pools. It says: \"Parents wait four months for a swimming class. And when I walk through the building, the pool is half empty.\"\n\nTake 45 minutes. Write down a problem sentence, one person, one number, today's steps, a first version for two weeks, the biggest risk, and how you close.",
+    "minutes": 45,
+    "checks": [
+      "Sees that both sentences can be true at once, and asks how a class becomes half empty.",
+      "Asks what the waiting list really contains: children who already learned it elsewhere, or who are on it twice.",
+      "Chooses one person, such as a parent on the list or the person who fills the classes.",
+      "Chooses one number, such as free places per class or weeks until a child gets a place.",
+      "Counts something by hand before building: one week of classes, places booked and children in the water.",
+      "The first version fills places that already exist, before anybody plans new classes.",
+      "Thinks about fairness, and about parents who don't read messages.",
+      "Closes with person, first version, biggest risk and next step."
+    ],
+    "model": "SAY IT BACK\n\"You have places that nobody uses, and parents who wait for them. So the two don't meet. Is that the problem?\"\n\nFIRST QUESTIONS\nHow many places does a class have, and how many children are in the water? Nobody knows. So I count first: one week, two pools, every class. I take: 10 places, 9 booked, 6 children there.\nWhat happens when a child doesn't come? Nothing.\nHow old is the list? Some names are two years old.\n\nPERSON AND NUMBER\nThe person who fills the classes. The number: empty places per class. Today it is 4 of 10.\n\nTODAY\nA parent signs up, waits, gets a letter with a place, and the course runs for ten weeks. After week two, some children stop coming. Their places stay empty for eight weeks. That is the weak step. The list is the second one: letters go to families who no longer need a place.\n\nFIRST VERSION, TWO WEEKS\nTwo things, both by hand. One: a message to everyone on the list of two pools, \"Do you still want a place? Answer yes or no.\" Two: when a child is missing twice, somebody calls. If the family has stopped, the place goes to the next child on the list, also in the middle of the course.\n\nLEFT OUT\nA booking system, new teachers, new pools.\n\nBIGGEST RISK\nTeachers may not want new children in week four. I'd ask two of them on the first day, and start with the classes where it matters least.\n\nFAIRNESS\nSome parents don't read text messages. So nobody leaves the list because of silence. After two messages, somebody calls.\n\nCLOSE\n\"For the person who fills the classes, we clean the list and give away places that are empty for two weeks, in two pools. The risk is the teachers, so I talk to two of them first. In a month we count the empty places again.\"",
+    "src": "https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/",
+    "from": [
+      "se-fde:sef-d03"
+    ]
+  },
+  {
+    "id": "sef-d04",
+    "type": "design",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "decomp",
+      "evals"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "A service phone, spare parts and an agent",
+    "area": "Vague problem with AI",
+    "scenario": "A furniture maker says: \"Our service phone never stops ringing. People need a screw or a hinge. We want an AI agent that sends them the right part.\"\n\nTake 50 minutes. Treat it as a customer problem first, and as an AI problem second. Write down the problem, one person, one number, a first version, what the model does and what plain code does, when a person takes over, how you test it, and how you close.",
+    "minutes": 50,
+    "checks": [
+      "Asks how many calls there are, what share is about parts, and what a wrong part costs.",
+      "Looks at real calls or messages before choosing a solution.",
+      "Finds the hard step: knowing which part it is, not sending it.",
+      "The first version leaves the decision to a person, and saves that person time.",
+      "Separates the work: a model reads the message or photo, and plain code checks the stock, the price and the limits.",
+      "Says when a person takes over, for example with safety problems, several parts, or doubt.",
+      "Names a test set from real cases, with odd ones, and a bar that the customer agrees to.",
+      "Thinks of misuse, such as someone who orders 50 free hinges.",
+      "Closes with person, first version, biggest risk and next step."
+    ],
+    "model": "SAY IT BACK\n\"People call because something small is missing or broken. You'd like them to get it without a call. How many calls is that?\" (I take: 260 a day, and 170 of them are about parts. One call takes seven minutes.)\n\nLOOK FIRST\nI listen to 30 calls. I take: finding out which part it is takes five of the seven minutes. \"The small round one on the left.\" Sending it takes one minute. So the hard step is naming the part.\n\nPERSON AND NUMBER\nThe person at the service phone. The number: minutes per parts call. A second number that must not get worse: wrong parts sent, today 6 in 100.\n\nFIRST VERSION, TWO WEEKS\nA page where people enter the product number and send a photo. The model suggests up to three parts, each with a picture from the assembly plan. A person at the service desk confirms one of them with a click. We start with the ten products that cause the most calls.\n\nWHO DOES WHAT\nThe model: reads the message and the photo, and suggests parts from the list of this product only.\nPlain code: checks that the part belongs to the product, that it is in stock, and the limit of parts per order.\nA person: confirms, and takes everything else.\n\nWHEN A PERSON TAKES OVER\nAnything about safety, such as a broken bed or a child's chair. More than three parts. No good suggestion. An angry customer.\n\nTEST\n100 real cases from last month, with the part that was sent in the end. 20 of them are odd: a dark photo, the wrong product number, two parts at once. The bar, agreed with the customer: the right part is among the three suggestions in 90 of 100 cases, and every safety case goes to a person. I show them every miss.\n\nLATER\nIf the first suggestion is confirmed in 98 of 100 cases for some products, those can go out without a click, up to 5 dollars.\n\nBIGGEST RISK\nThe parts lists are old. So I check 20 products against the warehouse on the first day.\n\nCLOSE\n\"For the people at the phone, we cut the five minutes that it takes to name the part, for ten products first. A person still confirms. The risk is old parts lists, so we check those first. After two weeks we compare the minutes per call and the wrong parts.\"",
+    "src": "https://www.anthropic.com/research/building-effective-agents",
+    "from": [
+      "se-fde:sef-d04"
+    ]
+  },
+  {
+    "id": "sef-b01",
+    "type": "debug",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "livecoding",
+      "api"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "Every new customer is created twice",
+    "area": "Connecting two systems",
+    "scenario": "A customer's shop sends your service a message for each new customer. Since the new address check went live, some customers appear twice. Your colleague suspects the shop. You have the log of both sides.",
+    "exhibit": "shop:     10:00:00  sent    ev_501  Lopez Tools\nshop:     10:00:10  no answer after 10 s, will send again\nshop:     10:01:10  sent    ev_501  Lopez Tools\n\nyour app: 10:00:00  received ev_501\nyour app: 10:00:01  address check started\nyour app: 10:00:12  customer created, answered 200\nyour app: 10:01:10  received ev_501\nyour app: 10:01:22  customer created, answered 200",
+    "options": [
+      {
+        "t": "The shop has a fault, because it sends the same message twice. Ask them to send each message only once, and to wait for your answer before the next one.",
+        "why": "Wrong. The shop got no answer within 10 seconds, so it tried again. Most services that send such messages do this, and your side has to expect it."
+      },
+      {
+        "t": "The two address checks run at the same time and write over each other. Put a lock around the check, so that the second one waits for the first.",
+        "why": "Wrong. The log shows them one after the other, more than a minute apart. Nothing ran at the same time."
+      },
+      {
+        "t": "Your app answers too late, and it doesn't notice repeats. Answer at once, check later, and skip an ID that was handled before.",
+        "why": "Right. The answer came after 12 seconds, and the shop waits 10. Both changes are needed: a fast answer makes repeats rare, and remembering `ev_501` makes them harmless."
+      },
+      {
+        "t": "The address check is too slow. Take it out, or move it to a faster server, and the double customers will be gone.",
+        "why": "It would hide the problem for now. The next slow day or a short network fault brings the double customers back."
+      }
+    ],
+    "a": 2,
+    "src": "https://docs.stripe.com/webhooks",
+    "from": [
+      "se-fde:sef-b01"
+    ]
+  },
+  {
+    "id": "sef-b02",
+    "type": "debug",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "livecoding"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "The import stops at one customer",
+    "area": "Reading a file",
+    "scenario": "A customer's list with 6,000 rows is loaded with this script. It ran for months. Today it stops at the same row each time. The customer says: \"We only added a few people.\"",
+    "exhibit": "for line in open(\"customers.csv\"):\n    cid, name, city = line.strip().split(\",\")\n    save(cid, name, city)\n\nValueError: too many values to unpack (expected 3)\n\nrow 4409:  4409,Li Wong,Vienna\nrow 4410:  4410,\"Baker, Tom\",Reston",
+    "options": [
+      {
+        "t": "Row 4410 is broken. Ask the customer to take the comma out of the name, and to look for commas in the other rows as well.",
+        "why": "Wrong. The row is fine. In a CSV file, a comma inside quotation marks belongs to the value. The next file will have another one."
+      },
+      {
+        "t": "The script also cuts inside the quotation marks. Read the file with Python's `csv` module.",
+        "why": "Right. `split(\",\")` finds four pieces in row 4410. The `csv` module knows the rules for quotation marks and gives `['4410', 'Baker, Tom', 'Reston']`."
+      },
+      {
+        "t": "Put a `try` around the line and go on with the next row when there is an error, so that one bad row doesn't stop the import.",
+        "why": "This makes the error message go away, and Tom Baker with it. Nobody would notice that a customer is missing."
+      },
+      {
+        "t": "The file has grown too large for one run. Load it in parts of 1,000 rows.",
+        "why": "Wrong. The message is about one line with too many values. It says nothing about the size of the file."
+      }
+    ],
+    "a": 1,
+    "src": "https://docs.python.org/3/library/csv.html",
+    "from": [
+      "se-fde:sef-b02"
+    ]
+  },
+  {
+    "id": "sef-b03",
+    "type": "debug",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "livecoding"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "The job is green, and 307 orders are missing",
+    "area": "A job that hides its errors",
+    "scenario": "Every night your job copies orders from the customer's shop into their finance system. The page shows a green check mark each morning. Today finance says that 307 orders of the last run are missing.",
+    "exhibit": "def run(orders):\n    n = 0\n    for o in orders:\n        n += 1\n        try:\n            save(o)\n        except Exception:\n            pass\n    print(\"done:\", n, \"orders\")\n\nlog:  done: 4000 orders\nfinance system: 3693 new orders",
+    "options": [
+      {
+        "t": "The finance system loses orders after they arrive. Open a ticket with its supplier, and send them the log that shows 4,000 finished orders.",
+        "why": "Wrong. Nothing shows that these orders ever arrived there. Look at your own side first."
+      },
+      {
+        "t": "The network was slow last night. Run the job again now, and the missing orders will come through.",
+        "why": "Wrong. The same 307 orders would fail again, and nobody would hear about it again."
+      },
+      {
+        "t": "4,000 is not the real number of orders. The counter starts in the wrong place, so nothing is missing at all.",
+        "why": "The counter counts orders that were read, and that number is right. It says nothing about how many were saved."
+      },
+      {
+        "t": "The code hides every error. Record each failed order with its reason, and turn the job red when read and saved differ.",
+        "why": "Right. `except Exception: pass` hides the reason. First print the errors for the 307 and look at five of them. Then make sure that a gap can't be green again. Tell the customer today what is missing, and when it will be there."
+      }
+    ],
+    "a": 3,
+    "src": "https://docs.python.org/3/tutorial/errors.html",
+    "from": [
+      "se-fde:sef-b03"
+    ]
+  },
+  {
+    "id": "sef-b04",
+    "type": "debug",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "evals"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "title": "The assistant quotes last year's price",
+    "area": "An assistant with old documents",
+    "scenario": "A customer's staff ask an assistant about prices. It searches the company's documents, and then a model writes the answer. Since January, about one price in five is wrong. A manager wants to switch to a larger model.",
+    "exhibit": "question:  What does the 2 m ladder cost?\n\nfound documents            similarity\n  prices-2025.pdf  p. 14      0.84\n  prices-2026.pdf  p. 14      0.83\n  safety-ladders.pdf  p. 2    0.61\n\nanswer:    The 2 m ladder costs $64. (source: prices-2025.pdf)\ncorrect:   $71 (prices-2026.pdf)",
+    "options": [
+      {
+        "t": "Both price lists are offered, and nothing says which one is valid. Leave out the old one before the search, by its date.",
+        "why": "Right. The two pages are nearly the same, so their similarity can't tell the years apart. The model answered correctly from the wrong page. Afterwards add 20 price questions to the test set."
+      },
+      {
+        "t": "The model is too small to tell the two years apart. A larger one, with more room for documents, would have known that the 2026 price is the valid one.",
+        "why": "Wrong. The model repeated exactly what was in the document that it received. A larger one would do the same."
+      },
+      {
+        "t": "Tell the model in its instructions to always give the correct price, and to check it twice before it answers.",
+        "why": "It can't know which one is correct if nobody tells it. \"Use the newest list\" could help a little, but it is weaker than leaving out the old one."
+      },
+      {
+        "t": "Raise the limit for the similarity to 0.84, so that only the best document is used.",
+        "why": "Then only the 2025 list would be left here. The number measures how alike the texts are, and not if they are still valid."
+      }
+    ],
+    "a": 0,
+    "src": "https://learn.microsoft.com/en-us/azure/search/vector-search-filters",
+    "from": [
+      "se-fde:sef-b04"
+    ]
+  },
+  {
+    "id": "sef-r01",
+    "type": "rank",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "decomp"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "The first half of a vague problem",
+    "scenario": "A customer says: \"Our deliveries get lost.\" You have 45 minutes. Put these steps of the first half in order.",
+    "items": [
+      {
+        "t": "Say it back in one sentence, and ask if you got it right.",
+        "why": "It costs ten seconds, and it shows at once if \"lost\" means stolen, late or not recorded."
+      },
+      {
+        "t": "Ask who has this problem every day, and choose one person.",
+        "why": "With one person in mind, all later questions become concrete."
+      },
+      {
+        "t": "Agree on one number, and ask what it is today.",
+        "why": "The number belongs to the person. You need it before you look at the steps, because it tells you which step matters."
+      },
+      {
+        "t": "Go through today's steps, from the order to the front door.",
+        "why": "Now you know whose steps they are, and what you are looking for."
+      },
+      {
+        "t": "Mark the step where most deliveries go wrong.",
+        "why": "You can't see it before all the steps are on the board."
+      },
+      {
+        "t": "Describe a first version for this one step.",
+        "why": "It comes at about half time. It rests on everything before it."
+      }
+    ],
+    "e": "Say it back, person, number, steps, weak step, first version. If you name the first version earlier, you solve your own idea of the problem. If you name it much later, no time is left to test it.",
+    "src": "https://fdeprep.dev/decomposition-interview",
+    "from": [
+      "se-fde:sef-r01"
+    ]
+  },
+  {
+    "id": "sef-r02",
+    "type": "rank",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "livecoding"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "A live coding round, step by step",
+    "scenario": "The task: \"Tell us which customers of list A are missing in list B.\" You have 45 minutes and a shared editor. Put the steps in order.",
+    "items": [
+      {
+        "t": "Ask what makes two customers the same: the number, the email, or the name?",
+        "why": "The answer decides what you compare. Everything else depends on it."
+      },
+      {
+        "t": "Write one tiny example with three customers, and the result that you expect.",
+        "why": "It shows that you both mean the same thing, and it is your first test."
+      },
+      {
+        "t": "Say your plan in two sentences.",
+        "why": "The interviewer can stop you now, before you have typed the wrong thing."
+      },
+      {
+        "t": "Write the simple version, and talk while you do it.",
+        "why": "A version that runs gives you something to improve."
+      },
+      {
+        "t": "Run it on your tiny example.",
+        "why": "You find the small mistakes while there is still time."
+      },
+      {
+        "t": "Try an odd case: an empty list, or the same customer twice.",
+        "why": "It comes after the normal case works, or you won't know what broke."
+      },
+      {
+        "t": "Say what would get slow or go wrong with a million rows.",
+        "why": "The last step. It is about a program that already works."
+      }
+    ],
+    "e": "Ask, example, plan, simple version, run, odd case, limits. The order matters because each step makes the next one cheaper to correct.",
+    "src": "https://www.palantir.com/careers/getting-hired/writing-good-code/",
+    "from": [
+      "se-fde:sef-r02"
+    ]
+  },
+  {
+    "id": "sef-w01",
+    "type": "write",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "seloop"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "The note that goes with your take-home",
+    "scenario": "You finished a take-home for a forward deployed job. Write the note at the top of your project, for a reviewer who has five minutes. Aim for 120 to 220 words.\n\nThe facts: the task was to connect a hotel's booking list with its cleaning plan. Your script reads both files and writes a list of rooms for each cleaner. You run it with `python plan.py`. It works for the sample data: 212 of 214 bookings are matched. Two have no room number, and the script puts them in a separate list. You used plain rules to divide the rooms, and not a solver, because the hotel has only 9 cleaners. You did not build a user page. If a guest leaves later than planned, the script does not notice. You spent five hours, and the task said four. You used an AI assistant for the file reading and for the tests, and you checked both.",
+    "checks": [
+      {
+        "label": "Says what it does in one sentence, for the hotel",
+        "re": "(rooms?|cleaner|cleaning)"
+      },
+      {
+        "label": "Says how to run it",
+        "re": "python plan\\.py"
+      },
+      {
+        "label": "Gives the result with its number",
+        "re": "212( of |/| out of )214"
+      },
+      {
+        "label": "Says what happens to the two bookings without a room",
+        "re": "(two|2) .{0,60}(no|without|missing).{0,20}(room|number)"
+      },
+      {
+        "label": "Gives the reason for simple rules",
+        "re": "(9|nine) cleaners"
+      },
+      {
+        "label": "Names a limit: guests who leave later",
+        "re": "(leave|leaves|leaving|check ?out|stay).{0,40}(late|later|longer)|late.{0,20}check ?out"
+      },
+      {
+        "label": "Is open about the time",
+        "re": "(five|5) hours"
+      },
+      {
+        "label": "Says how you used AI, and that you checked it",
+        "re": "(AI|assistant).{0,200}(check|review|test|read)"
+      },
+      {
+        "label": "Length between 100 and 240 words",
+        "len": [
+          100,
+          240
+        ]
+      }
+    ],
+    "rubric": [
+      "Could the reviewer run it after reading three lines?",
+      "Is the limit easy to find, or is it hidden at the end of a long sentence?",
+      "Does every choice have a reason in the same sentence?",
+      "Would the hotel's manager understand the first two sentences?"
+    ],
+    "model": "What it does: it reads the hotel's booking list and the cleaning plan, and writes one list of rooms for each cleaner.\n\nRun it: `python plan.py`. It needs only Python, and it uses the sample files in this folder.\n\nResult: 212 of 214 bookings are matched to a room. Two bookings have no room number. The script does not guess. It puts them in `open_questions.csv`, so that a person can look at them.\n\nWhat I chose: plain rules to divide the rooms, and not a solver. The hotel has nine cleaners, and the head of cleaning should be able to read the rules and change them.\n\nWhat I left out: a user page. A list on paper is enough for the first week.\n\nWhat it can't do: if a guest leaves later than planned, the script doesn't notice. This is what I'd do next, together with the front desk.\n\nTime: five hours. The task said four. The last hour went into the tests.\n\nAI: I used an assistant for the file reading and for a first draft of the tests. I read both line by line, and I changed two tests that would have passed with a wrong result.",
+    "src": "https://github.com/Matic-Tribe-AB/matic-take-home-assignment",
+    "from": [
+      "se-fde:sef-w01"
+    ]
+  },
+  {
+    "id": "sef-w02",
+    "type": "write",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "decomp",
+      "demo"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "title": "After a first meeting where the plan changed",
+    "scenario": "Write the email after a first project meeting. Aim for 120 to 200 words.\n\nWhat happened: you met Priya, who runs the warehouse of a paint company, and Omar from IT. The plan was a live screen that shows which orders are late. In the meeting, Omar said that the order system can only send a file once a night. Priya then said that she does not need a live screen. She needs a list at 6 in the morning, before the trucks are loaded. You agreed: a list by email, every working day at 6:00, for one warehouse. Omar sends you a sample file by Thursday. You show the first list next Tuesday at 10. Not included for now: the live screen and the other two warehouses. Open question: who fixes wrong addresses?",
+    "checks": [
+      {
+        "label": "Says what changed, and why",
+        "re": "(once a night|nightly|every night|one file (a|per) night|night)"
+      },
+      {
+        "label": "Says what they get, with the time",
+        "re": "(6:00|6 ?am|6 a\\.m\\.|six)"
+      },
+      {
+        "label": "Limits it to one warehouse",
+        "re": "(one|first|main|your)( [a-z]+)? warehouse"
+      },
+      {
+        "label": "Names what is left out",
+        "re": "(live screen|other two|two other)"
+      },
+      {
+        "label": "Omar's task, with its day",
+        "re": "Omar.{0,120}Thursday|Thursday.{0,120}Omar"
+      },
+      {
+        "label": "The next meeting, with its day",
+        "re": "Tuesday"
+      },
+      {
+        "label": "The open question about addresses",
+        "re": "address"
+      },
+      {
+        "label": "Asks them to correct you",
+        "re": "(correct|wrong|miss(ed|ing)?|let me know)"
+      },
+      {
+        "label": "Length between 100 and 220 words",
+        "len": [
+          100,
+          220
+        ]
+      }
+    ],
+    "rubric": [
+      "Could someone who missed the meeting act on this email?",
+      "Is the change described without blame?",
+      "Does each task have one name and one day?",
+      "Is the open question a real question, and not a hint?"
+    ],
+    "model": "Subject: What we agreed today, and what changed\n\nHi Priya, hi Omar,\n\nThank you for the meeting. Here is what I took from it. Please correct me if something is wrong.\n\nWhat changed: the order system can send one file a night, so a live screen isn't possible today. Priya told us that she doesn't need one. She needs to know which orders are late before the trucks are loaded.\n\nWhat you'll get: a list of late orders by email, every working day at 6:00, for your main warehouse.\n\nNot included for now: the live screen, and the other two warehouses. We'll talk about them once the list has been useful for two weeks.\n\nWho does what:\n- Omar sends me a sample file by Thursday.\n- I show you both the first list next Tuesday at 10:00.\n\nOne open question: when an address is wrong, who can fix it, and where? Priya, could you name a person before Tuesday?\n\nBest regards,",
+    "src": "https://github.com/alexscottan/kong-ps-exercise",
+    "from": [
+      "se-fde:sef-w02"
+    ]
+  },
+  {
+    "id": "sef-j01",
+    "type": "judge",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "seloop"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "Silence on the video call",
+    "scenario": "You are six minutes into your demo on a video call. Three interviewers play the customer. Two cameras are off, and nobody has said a word. What do you do?",
+    "options": [
+      {
+        "t": "Ask one person about their own work: \"Ms. Reed, who looks at this list in your team today?\"",
+        "why": "Best. A concrete question to one person is easy to answer, and it gives you something to use in the next part."
+      },
+      {
+        "t": "Go on, a little faster, so that all the parts fit into the time and nobody has to wait for the end.",
+        "why": "Least effective. You lose the whole room, and speed makes it worse. In a real sale, this is the moment when the customer stops caring."
+      },
+      {
+        "t": "Stop, and ask everybody: \"Any questions so far?\"",
+        "why": "Better than nothing. But mostly nobody answers a question that is for everybody, and the silence gets longer."
+      },
+      {
+        "t": "Ask them to switch on their cameras, because you can't see if they are following you.",
+        "why": "It puts them in a bad mood, and it does not make the demo more interesting for them."
+      }
+    ],
+    "best": 0,
+    "worst": 1,
+    "src": "https://www.kore1.com/sales-engineer-interview-questions/",
+    "from": [
+      "se-fde:sef-j01"
+    ]
+  },
+  {
+    "id": "sef-j02",
+    "type": "judge",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "decomp"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "Twenty minutes in the wrong direction",
+    "scenario": "You have worked for 20 minutes on faster repairs for a tool rental company. Now the interviewer mentions that 80% of the tools are only missing because customers bring them back late. You have 25 minutes left.",
+    "options": [
+      {
+        "t": "Explain that faster repairs are useful as well, finish your plan, and name late returns as the next step at the end.",
+        "why": "Least effective. You are now solving the smaller part of the problem, and you know it."
+      },
+      {
+        "t": "Say: \"Then repairs are the small part. I'll move to late returns.\" Keep the person and the number.",
+        "why": "Best. You use the new fact, you keep what still holds, and you show that you can let go of an idea."
+      },
+      {
+        "t": "Apologize for the lost time, and ask if you should start again.",
+        "why": "No apology is needed, and the choice is yours. Asking for permission costs time."
+      },
+      {
+        "t": "Plan both problems side by side, with half of the remaining time for each of them.",
+        "why": "You avoid the choice, and in the end neither plan is thought through."
+      }
+    ],
+    "best": 1,
+    "worst": 0,
+    "src": "https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/",
+    "from": [
+      "se-fde:sef-j02"
+    ]
+  },
+  {
+    "id": "sef-j03",
+    "type": "judge",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "livecoding"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "It works, and you do not know why",
+    "scenario": "You may use an AI assistant in this round. It has written a function that passes your tests. In the middle there is one line that you don't understand. The interviewer has not noticed it. Fifteen minutes are left.",
+    "options": [
+      {
+        "t": "Say nothing, and go on to the next part of the task. The tests pass, and that is what counts in the end.",
+        "why": "Least effective. They will probably ask about exactly this line. Then it looks as if you had hidden it."
+      },
+      {
+        "t": "Say that the assistant wrote this line, so you can't explain it.",
+        "why": "It is honest, but it leaves the work to somebody else. You hand in the code, so it is yours."
+      },
+      {
+        "t": "Say that you don't understand it yet. Try it with a tiny input, then explain it or make it simpler.",
+        "why": "Best. You show how you check the tool, and in the end you can explain all of your code."
+      },
+      {
+        "t": "Delete the whole function, and write it again by hand, so that every line is your own.",
+        "why": "It shows that you can, but it costs most of the time. One line is the problem, not the function."
+      }
+    ],
+    "best": 2,
+    "worst": 0,
+    "src": "https://sierra.ai/blog/the-ai-native-interview",
+    "from": [
+      "se-fde:sef-j03"
+    ]
+  },
+  {
+    "id": "sef-m01",
+    "type": "mc",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "evals"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "title": "Which sentence can you defend?",
+    "scenario": "You tested an assistant with 40 real questions from the customer. All 40 answers were right. The customer's boss asks what you can promise. Which sentence is true?",
+    "options": [
+      {
+        "t": "\"It is always right. It made no mistake in 40 questions, and those came from your own customers.\"",
+        "why": "40 questions can't show that. The next 40 may contain one mistake or two."
+      },
+      {
+        "t": "\"It is right in at least 99 of 100 cases.\"",
+        "why": "With a true rate of 95%, you would still see 40 right answers in a row about one time in eight. So 40 questions don't prove 99%."
+      },
+      {
+        "t": "\"It's probably right more than 90% of the time. Before I promise 98%, I'd test 160 more.\"",
+        "why": "Correct. All 40 were right, so the lower end of the usual 95% range is about 91%. If 160 more are right as well, that lower end is about 98%."
+      },
+      {
+        "t": "\"40 questions are too few to say anything at all.\"",
+        "why": "Too careful. They already rule out an assistant that is wrong in one of five cases."
+      }
+    ],
+    "a": 2,
+    "src": "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+    "from": [
+      "se-fde:sef-m01"
+    ]
+  },
+  {
+    "id": "sef-j04",
+    "type": "judge",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "cs"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "Go or no-go",
+    "scenario": "You lead the setup of a scheduling system for a company that repairs elevators. It should go live on Monday. On Thursday you know this: the data is loaded and both totals match. Seven of the nine agreed tests have passed. The two open ones are about night shifts, and nights are 10% of the jobs. The operations manager says: \"We told everybody Monday. We go live.\" What do you do?",
+    "options": [
+      {
+        "t": "Agree. Seven of nine is good, the data is in, and the night shifts can be fixed next week while people already use it.",
+        "why": "Least effective. Nobody has said what happens to the night jobs on Monday evening. A repair crew that doesn't get its job is a safety problem here."
+      },
+      {
+        "t": "Say no. All nine tests must pass, so you move the start by two weeks.",
+        "why": "It follows the rule, but it throws away a good option. Day shifts are ready, and the decision isn't yours alone."
+      },
+      {
+        "t": "Ask the people who decide today: start the days on Monday, and keep nights on the old way until both tests pass.",
+        "why": "Best. The date stands for 90% of the work, the risk is named, and the people who answer for it decide. Give the two tests a name and a date, and get the yes in writing."
+      },
+      {
+        "t": "Ask your engineers to work through the weekend on the two open tests, and decide on Sunday evening if you start.",
+        "why": "Sometimes needed, but it hides the open question until nobody can change anything."
+      }
+    ],
+    "best": 2,
+    "worst": 0,
+    "src": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/prepare-go-live-checklist",
+    "from": [
+      "se-fde:sef-j04"
+    ]
+  },
+  {
+    "id": "sef-m02",
+    "type": "mc",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "cs"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "title": "The trial load does not add up",
+    "scenario": "You move a customer's list from their old system to yours. This is the result of the trial load. The customer asks: \"Can we load the real data tonight?\"\n\nCustomers in the old system: 12,480\nCustomers in the new system: 12,266\nRejected: 214 (180 have no postal code, 34 have an ID that is used twice)\nOpen balances, old system: $1,904,300\nOpen balances, new system: $1,871,050",
+    "options": [
+      {
+        "t": "Yes. 98% have arrived, and the rest can be typed in by hand next week.",
+        "why": "The missing 214 customers owe $33,250. For some of them, the first letter from the new system would be wrong."
+      },
+      {
+        "t": "Not tonight. Ask the customer what to do with the two groups, then repeat the trial until both totals match.",
+        "why": "Correct. You know the reason for every missing row. What to do with them is the customer's decision, for example which of two customers keeps the ID."
+      },
+      {
+        "t": "Yes, but switch off the checks for the postal code and the ID, so that all 12,480 customers get in tonight.",
+        "why": "Then two different customers share one ID. Their orders and debts get mixed, and that is hard to undo."
+      },
+      {
+        "t": "No. The customer has to clean up the whole list first, and that will take some weeks.",
+        "why": "Only 214 of 12,480 rows are a problem, and both groups are known. Send exactly those rows."
+      }
+    ],
+    "a": 1,
+    "src": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/prepare-go-live-checklist",
+    "from": [
+      "se-fde:sef-m02"
+    ]
+  },
+  {
+    "id": "sef-r03",
+    "type": "rank",
+    "roles": [
+      "solutions"
+    ],
+    "topics": [
+      "cs"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "title": "The last weeks before a system goes live",
+    "scenario": "You set up a new order system for a customer. Put the last steps in order, first to last.",
+    "items": [
+      {
+        "t": "Agree in writing what is part of the first version, and what comes later.",
+        "why": "The tests, the training and the final decision all depend on it."
+      },
+      {
+        "t": "Load a copy of the real data, and compare the totals with the old system.",
+        "why": "People should test with their own data. Mistakes in the data show up now."
+      },
+      {
+        "t": "Let the people who will use it do their real tasks, against a list that everybody agreed to.",
+        "why": "It needs the right version and real data. What they find can still be fixed."
+      },
+      {
+        "t": "Train everybody who starts on the first day.",
+        "why": "Train on the version that has passed the tests, and close to the start, or people forget it."
+      },
+      {
+        "t": "Meet with the people who decide: go, or not yet.",
+        "why": "Now you have what they need: test results, matching totals, and trained people."
+      },
+      {
+        "t": "Switch over, step by step, from a written plan with a way back.",
+        "why": "Only after a clear yes."
+      },
+      {
+        "t": "Stay close for the first days, with one place for all questions.",
+        "why": "The first days decide if people trust the new system."
+      }
+    ],
+    "e": "Scope, data, tests, training, decision, switch, first days. The order protects the decision: by the time people meet, nothing important is still a guess. Microsoft's checklist asks for the same things before a start: an agreed scope, finished tests with a sign-off, a tested switch-over, and training.",
+    "src": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/prepare-go-live-checklist",
+    "from": [
+      "se-fde:sef-r03"
+    ]
+  }
+]);

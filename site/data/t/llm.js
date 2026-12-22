@@ -505,11 +505,13 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "llm",
-      "aitools"
+      "aitools",
+      "evals"
     ],
     "roles": [
       "data-ai",
-      "support"
+      "support",
+      "solutions"
     ],
     "from": [
       "data-ai-prep:indirect-prompt-injection"
@@ -603,11 +605,13 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "llm",
-      "aitools"
+      "aitools",
+      "evals"
     ],
     "roles": [
       "data-ai",
-      "support"
+      "support",
+      "solutions"
     ],
     "from": [
       "data-ai-prep:human-approval"
@@ -710,10 +714,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "continuous-evaluation"
     ],
     "topics": [
-      "llm"
+      "llm",
+      "evals"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
     "from": [
       "data-ai-prep:llm-as-judge"

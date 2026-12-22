@@ -1168,10 +1168,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "ex": "In Python, read the last line first. It holds the error itself.",
   "topics": [
    "web",
-   "scripts"
+   "scripts",
+   "livecoding"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
    "support": "more"

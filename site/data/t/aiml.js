@@ -1520,11 +1520,13 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "aiml",
-      "llm"
+      "llm",
+      "evals"
     ],
     "roles": [
       "support",
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
     "from": [
       "aws-support-prep:hallucination",

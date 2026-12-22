@@ -4,24 +4,32 @@ window.ROLES = window.ROLES || [];
 window.ROLES.push({
   "id": "solutions",
   "order": 4,
-  "blurb": "Customer-facing technical roles: GitLab, Sumo Logic, Outreach, Affirm, Dataiku, Ramp, Rescale, Schneider Electric.",
+  "blurb": "Customer-facing technical roles: solutions engineer, solutions architect, forward deployed engineer, customer success and implementation. Includes an interview guide with every round.",
   "name": "Solutions, customer success and forward deployed engineer",
   "short": "Solutions engineer",
   "testWord": "interview",
   "title": "Solutions and success engineering prep",
-  "lead": "Practice for pre-sales solutions engineer, sales engineer, customer success engineer, forward deployed engineer, and client success interviews. All questions and scenarios here are original. None is an employer's interview question.",
+  "lead": "Practice for solutions engineer, sales engineer, solutions architect, forward deployed engineer, customer success engineer, technical account manager and implementation interviews. All questions and scenarios here are original. None is an employer's interview question.",
   "tiers": {
-    "more": "Every role",
-    "less": "By employer",
-    "skip": "Optional"
+    "more": "More important",
+    "less": "Less important",
+    "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "About 4 hours 30 minutes",
-    "less": "Only for the interview you have next"
+    "more": "About 8 hours 30 minutes",
+    "less": "Only the step for the interview that comes next"
   },
   "quizTitle": "Quiz",
   "quizLead": "Knowledge questions for solutions engineer, customer success engineer, and forward deployed engineer interviews. Every question is original and written from the page linked beside its answer: an employer handbook, vendor documentation, or a standard. None is an employer's interview question.",
   "topics": [
+    {
+      "id": "seloop",
+      "name": "The interview, round by round",
+      "tier": "more",
+      "minutes": 45,
+      "guide": "sol-loop",
+      "interview": "se"
+    },
     {
       "id": "discovery",
       "name": "Discovery and qualification",
@@ -37,6 +45,22 @@ window.ROLES.push({
       "guide": "sol-demo"
     },
     {
+      "id": "decomp",
+      "name": "Vague problems, broken down",
+      "tier": "more",
+      "minutes": 60,
+      "guide": "sol-decomp",
+      "interview": "se"
+    },
+    {
+      "id": "livecoding",
+      "name": "Practical code with someone watching",
+      "tier": "more",
+      "minutes": 60,
+      "guide": "sol-code",
+      "interview": "se"
+    },
+    {
       "id": "cs",
       "name": "Customer success and onboarding",
       "tier": "more",
@@ -49,6 +73,14 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 35,
       "guide": "sol-api"
+    },
+    {
+      "id": "evals",
+      "name": "Testing AI assistants",
+      "tier": "less",
+      "minutes": 45,
+      "guide": "sol-evals",
+      "interview": "se"
     },
     {
       "id": "sql",
@@ -93,11 +125,70 @@ window.ROLES.push({
     "aws-core",
     "python",
     "llm",
-    "cloud"
+    "cloud",
+    "customers",
+    "scripts"
   ],
   "planTitle": "Study plan",
-  "planIntro": "Do the \"Every role\" steps first, in order. Then do only the step for the employer whose interview comes next. For each topic: skim its terms (about 5 minutes), take its quiz and tap any underlined word you do not remember, then read the guide only for what you missed. Times assume about a minute per question.",
+  "planIntro": "Work down the list. The order is by importance, not by day. The More important steps come up in most of these interviews. The Less important ones are for one kind of job or one employer. For each topic: skim its terms (about 5 minutes), take its quiz and tap any underlined word you do not remember, then read the guide only for what you missed. In the newer topics, each question has its own tag. Times assume about a minute per question.",
   "plan": [
+    {
+      "key": "loop",
+      "tier": "more",
+      "minutes": 45,
+      "name": "The interview, round by round",
+      "why": "Start here. The interview guide shows each round, what it looks for, how people fail it and how to prepare. It rests on 76 candidate reports, 826 job postings and what 20 employers say on their own pages. Read the quick review and the first ten topics, then take the quiz.",
+      "links": [
+        [
+          "Interview guide",
+          "interview.html?guide=se"
+        ],
+        [
+          "Rounds in short",
+          "guide.html#sol-loop"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=seloop&imp=more&count=all&start=1"
+        ],
+        [
+          "Quiz, all",
+          "quiz.html?topics=seloop&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=seloop&brief=1"
+        ]
+      ],
+      "topics": [
+        "seloop"
+      ]
+    },
+    {
+      "key": "aloud",
+      "tier": "more",
+      "minutes": 75,
+      "name": "Stories, objections and role-plays, out loud",
+      "why": "These rounds are spoken, so reading is not enough. Fill the blanks in the eight stories with your own work first. Then answer the objections with a timer. In the six role-plays, say your next line before you open it.",
+      "links": [
+        [
+          "Eight stories",
+          "interview.html?guide=se#p-story"
+        ],
+        [
+          "Objections",
+          "interview.html?guide=se#p-push"
+        ],
+        [
+          "Role-plays",
+          "interview.html?guide=se#g-disc"
+        ],
+        [
+          "Practice questions",
+          "interview.html?guide=se#practice"
+        ]
+      ]
+    },
     {
       "key": "disc",
       "tier": "more",
@@ -145,6 +236,78 @@ window.ROLES.push({
       "topics": [
         "demo"
       ]
+    },
+    {
+      "key": "decomp",
+      "tier": "more",
+      "minutes": 60,
+      "name": "A vague problem, from one sentence to a first version",
+      "why": "This round is typical for forward deployed jobs: in 10 of 44 reports, against 1 of 25 for solutions architects. A person with a Databricks offer called it the most important one. Read the method, then do the ten short problems out loud and one full case.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sol-decomp"
+        ],
+        [
+          "Ten problems",
+          "interview.html?guide=se#p-vague"
+        ],
+        [
+          "Full cases",
+          "scenarios.html?types=design&topic=decomp"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=decomp&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=decomp&brief=1"
+        ]
+      ],
+      "topics": [
+        "decomp"
+      ],
+      "types": [
+        "design"
+      ],
+      "scenTopic": "decomp"
+    },
+    {
+      "key": "code",
+      "tier": "more",
+      "minutes": 60,
+      "name": "Practical code with someone watching",
+      "why": "For forward deployed jobs: 13 of 44 reports have live code or debugging, mostly practical and not puzzles. For a solutions engineer job, ask the recruiter first if there is a coding round. Do the five tasks in the guide without help, and talk while you type.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sol-code"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=livecoding&imp=more&count=all&start=1"
+        ],
+        [
+          "Quiz, all",
+          "quiz.html?topics=livecoding&count=all&start=1"
+        ],
+        [
+          "Find the fault",
+          "scenarios.html?types=debug&topic=livecoding"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=livecoding&brief=1"
+        ]
+      ],
+      "topics": [
+        "livecoding"
+      ],
+      "types": [
+        "debug"
+      ],
+      "scenTopic": "livecoding"
     },
     {
       "key": "cs",
@@ -199,7 +362,7 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 40,
       "name": "Scenarios: judgment, planning, and ordering",
-      "why": "Mock calls, demo plans, escalations, and priorities. These are the live exercises the research found, in a form you can practice alone.",
+      "why": "Mock calls, demo plans, escalations, going live, and priorities. These are the live exercises the research found, in a form you can practice alone.",
       "links": [
         [
           "Practice",
@@ -244,6 +407,30 @@ window.ROLES.push({
       ],
       "types": [
         "write"
+      ]
+    },
+    {
+      "key": "evals",
+      "tier": "less",
+      "minutes": 45,
+      "name": "AI companies: show that an assistant works",
+      "why": "Companies that sell AI ask how you know that it works. Evals are named in 23% of forward deployed postings and in 11% of solutions engineer ones. For a job at such a company, do this step with the important ones.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sol-evals"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=evals&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=evals&brief=1"
+        ]
+      ],
+      "topics": [
+        "evals"
       ]
     },
     {
@@ -375,7 +562,7 @@ window.ROLES.push({
       "links": [
         [
           "Missed questions",
-          "quiz.html?topics=discovery,demo,cs,api,sql,obs,devsecops,dsml,products&mode=missed&count=all&start=1"
+          "quiz.html?topics=seloop,discovery,demo,decomp,livecoding,cs,api,evals,sql,obs,devsecops,dsml,products&mode=missed&count=all&start=1"
         ],
         [
           "Checklist",
@@ -383,10 +570,14 @@ window.ROLES.push({
         ]
       ],
       "topics": [
+        "seloop",
         "discovery",
         "demo",
+        "decomp",
+        "livecoding",
         "cs",
         "api",
+        "evals",
         "sql",
         "obs",
         "devsecops",
@@ -397,24 +588,29 @@ window.ROLES.push({
     }
   ],
   "skip": [
+    "<b>What you can leave out.</b> The interview guide has <a href=\"interview.html?guide=se#t-leaveout\">a short list with the reasons</a>, such as hard algorithm puzzles and sales methods letter by letter.",
     "<b>Read more</b> links in the study guide. Open one only when a quiz answer surprises you.",
     "<b>Product trials.</b> A free trial of the product you will demo helps for a demo round, but only once you know what the round asks for.",
     "<b>The background</b> at the bottom of this page: what each employer's process looks like and where the facts come from."
   ],
   "checklistTitle": "Interview-day checklist",
-  "checklist": "<div class=\"card\">\n    <label class=\"check\"><input type=\"checkbox\"> <span>Reread the posting and write down the three things it asks for most. Have one story ready for each.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>For a demo round: confirm the length, the audience, and what the recruiter's brief asks you to show. Rehearse once out loud with a timer.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>Prepare a fallback for every live step: screenshots or a short recording.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>For a mock discovery call: open with an agenda, ask before you show, quantify the impact, end with a dated next step.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>Camera on, a quiet room, and a stable connection. GitLab expects interviews after the recruiter screen on camera.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>Do any written assessment or take-home yourself, without AI tools unless the employer says they are allowed.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>Bring two questions about how the team measures success in the role.</span></label>\n  </div>",
-  "background": "<p class=\"muted\">What each employer's hiring looks like, and where the facts come from. The full research is in <code>research/12-solutions-engineer-hiring.md</code>.</p>\n\n  <div class=\"card\" id=\"process\">\n    <h3 style=\"margin-top:0\">What each employer publishes about its process</h3>\n    <div class=\"tw\"><table>\n      <tr><th>Employer and role</th><th>What is known</th><th>Source</th></tr>\n      <tr><td><b>GitLab</b>, Customer Success Engineer</td><td>Recruiter screen (30 min), written questionnaire, hiring manager (30 min), peer (30 min), panel with a live demonstration (60 min), executive (30 min), references. Scorecards rate Strong Yes, Yes, No, Strong No. STAR answers expected</td><td><span class=\"tag src-amazon\">Employer page</span></td></tr>\n      <tr><td><b>Sumo Logic</b>, PreSales Solutions Engineer</td><td>Posting: demos, proof of value evaluations, MSSP team, SIEM and log management required, base $114,000 to $133,000. No stages published</td><td><span class=\"tag src-amazon\">Posting</span></td></tr>\n      <tr><td><b>Outreach</b>, Forward Deployed Engineer, Onboarding Services</td><td>Posting: post-sale onboarding of AI agents, measured on go-live, budget, utilization, sign-off, adoption. Base $90,000 to $110,000. No stages published</td><td><span class=\"tag src-amazon\">Posting</span></td></tr>\n      <tr><td><b>Affirm</b>, Client Success Support Specialist II</td><td>Five values on the careers page. Humans make all hiring decisions. No stages published</td><td><span class=\"tag src-amazon\">Employer page</span></td></tr>\n      <tr><td><b>Rescale</b>, Customer Success Engineer</td><td>Human resume review, recruiter call, 45-minute hiring manager interview, team interviews that may include an assessment, offer. Base $110,000 to $150,000</td><td><span class=\"tag src-amazon\">Employer page</span></td></tr>\n      <tr><td><b>Schneider Electric</b>, EOEM Strategic Account Specialist</td><td>Interviews with recruiters, hiring managers, and team members, with extra assessments for some roles. Prepare 4 or 5 project examples. A 2025 Schneider blog describes two manager rounds for a US services role</td><td><span class=\"tag src-amazon\">Employer page</span></td></tr>\n      <tr><td><b>Dataiku</b>, Sales Engineer (East)</td><td>Posting: base $128,000 to $160,000 plus commission. No stages published. Reports describe recruiter, hiring manager, a role-play demo to a two-person panel, then a leadership round</td><td><span class=\"tag src-advice\">Candidate reports</span></td></tr>\n      <tr><td><b>Ramp</b>, Technical Consultant, NetSuite</td><td>No stages published. Reports for other Ramp customer roles describe a prepared case presentation to a mock client, such as a kickoff deck</td><td><span class=\"tag src-advice\">Candidate reports</span></td></tr>\n      <tr><td><b>Outreach</b> (reports)</td><td>Reports describe an HR call, a 30-minute hiring manager call, then a panel demo or mock presentation, sometimes of a product you choose</td><td><span class=\"tag src-advice\">Candidate reports</span></td></tr>\n    </table></div>\n    <p class=\"small muted\">Candidate reports are used only for the shape of a process, never for its questions, and are labeled as reports in the research note.</p>\n  </div>\n\n  <div class=\"card\">\n    <h3 style=\"margin-top:0\">Why this order</h3>\n    <ul>\n      <li><b>Discovery, demo, and customer success first.</b> They are in every role here, and they are the skills furthest from your data engineering work.</li>\n      <li><b>APIs next.</b> Every product connects to something. Your background makes it a quick win.</li>\n      <li><b>Values and stories before employer products.</b> Every loop has a behavioral part, and good stories take longer to prepare than product facts.</li>\n      <li><b>Test yourself, do not reread.</b> The quiz and scenarios use the method in <code>research/04-preparation-method.md</code>: practice testing, explained feedback, and a second try after a gap.</li>\n    </ul>\n  </div>\n\n  <div class=\"card\">\n    <h3 style=\"margin-top:0\">How to get feedback</h3>\n    <ul>\n      <li><b>In the page.</b> Every quiz answer shows why, and why each other option is wrong. Every scenario choice shows a reason. The story builder checks structure.</li>\n      <li><b>From Claude.</b> Each page has a \"Copy for Claude\" button for practice feedback. Do every real interview and assessment yourself.</li>\n      <li><b>Progress</b> is saved in this browser only. Nothing is sent anywhere.</li>\n    </ul>\n  </div>",
+  "checklist": "<div class=\"card\">\n    <label class=\"check\"><input type=\"checkbox\"> <span>Reread the posting and write down the three things it asks for most. Have one story ready for each.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>For a demo round: confirm the length, the audience, and what the recruiter's brief asks you to show. Rehearse once out loud with a timer.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>Prepare a fallback for every live step: screenshots or a short recording.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>For a mock discovery call: open with an agenda, ask before you show, quantify the impact, end with a dated next step.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>For a vague problem: say it back, choose one person and one number, draw today's steps, and have a first version on the board by half time.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>For a coding round: ask two questions, write one tiny example, say the plan in two sentences, and only then type.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>Know the rule on AI tools for this round. It can differ from the last one.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>Camera on, a quiet room, and a stable connection. GitLab expects interviews after the recruiter screen on camera.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>Do any written assessment or take-home yourself, without AI tools unless the employer says they are allowed.</span></label>\n    <label class=\"check\"><input type=\"checkbox\"> <span>Bring two questions about how the team measures success in the role.</span></label>\n  </div>",
+  "background": "<p>Newer research (December 2026), with 76 candidate reports and the pages of 20 employers, is in the <a href=\"interview.html?guide=se\">interview guide</a>. How it was counted is in <code>research/31-solutions-and-forward-deployed-interviews-2026-12-22.md</code>.</p>\n\n  <p class=\"muted\">What each employer's hiring looks like, and where the facts come from. The full research is in <code>research/12-solutions-engineer-hiring.md</code>.</p>\n\n  <div class=\"card\" id=\"process\">\n    <h3 style=\"margin-top:0\">What each employer publishes about its process</h3>\n    <div class=\"tw\"><table>\n      <tr><th>Employer and role</th><th>What is known</th><th>Source</th></tr>\n      <tr><td><b>GitLab</b>, Customer Success Engineer</td><td>Recruiter screen (30 min), written questionnaire, hiring manager (30 min), peer (30 min), panel with a live demonstration (60 min), executive (30 min), references. Scorecards rate Strong Yes, Yes, No, Strong No. STAR answers expected</td><td><span class=\"tag src-amazon\">Employer page</span></td></tr>\n      <tr><td><b>Sumo Logic</b>, PreSales Solutions Engineer</td><td>Posting: demos, proof of value evaluations, MSSP team, SIEM and log management required, base $114,000 to $133,000. No stages published</td><td><span class=\"tag src-amazon\">Posting</span></td></tr>\n      <tr><td><b>Outreach</b>, Forward Deployed Engineer, Onboarding Services</td><td>Posting: post-sale onboarding of AI agents, measured on go-live, budget, utilization, sign-off, adoption. Base $90,000 to $110,000. No stages published</td><td><span class=\"tag src-amazon\">Posting</span></td></tr>\n      <tr><td><b>Affirm</b>, Client Success Support Specialist II</td><td>Five values on the careers page. Humans make all hiring decisions. No stages published</td><td><span class=\"tag src-amazon\">Employer page</span></td></tr>\n      <tr><td><b>Rescale</b>, Customer Success Engineer</td><td>Human resume review, recruiter call, 45-minute hiring manager interview, team interviews that may include an assessment, offer. Base $110,000 to $150,000</td><td><span class=\"tag src-amazon\">Employer page</span></td></tr>\n      <tr><td><b>Schneider Electric</b>, EOEM Strategic Account Specialist</td><td>Interviews with recruiters, hiring managers, and team members, with extra assessments for some roles. Prepare 4 or 5 project examples. A 2025 Schneider blog describes two manager rounds for a US services role</td><td><span class=\"tag src-amazon\">Employer page</span></td></tr>\n      <tr><td><b>Dataiku</b>, Sales Engineer (East)</td><td>Posting: base $128,000 to $160,000 plus commission. No stages published. Reports describe recruiter, hiring manager, a role-play demo to a two-person panel, then a leadership round</td><td><span class=\"tag src-advice\">Candidate reports</span></td></tr>\n      <tr><td><b>Ramp</b>, Technical Consultant, NetSuite</td><td>No stages published. Reports for other Ramp customer roles describe a prepared case presentation to a mock client, such as a kickoff deck</td><td><span class=\"tag src-advice\">Candidate reports</span></td></tr>\n      <tr><td><b>Outreach</b> (reports)</td><td>Reports describe an HR call, a 30-minute hiring manager call, then a panel demo or mock presentation, sometimes of a product you choose</td><td><span class=\"tag src-advice\">Candidate reports</span></td></tr>\n    </table></div>\n    <p class=\"small muted\">Candidate reports are used only for the shape of a process, never for its questions, and are labeled as reports in the research note.</p>\n  </div>\n\n  <div class=\"card\">\n    <h3 style=\"margin-top:0\">Why this order</h3>\n    <ul>\n      <li><b>Discovery, demo, and customer success first.</b> They are in every role here, and they are the skills furthest from your data engineering work.</li>\n      <li><b>APIs next.</b> Every product connects to something. Your background makes it a quick win.</li>\n      <li><b>Values and stories before employer products.</b> Every loop has a behavioral part, and good stories take longer to prepare than product facts.</li>\n      <li><b>Test yourself, do not reread.</b> The quiz and scenarios use the method in <code>research/04-preparation-method.md</code>: practice testing, explained feedback, and a second try after a gap.</li>\n    </ul>\n  </div>\n\n  <div class=\"card\">\n    <h3 style=\"margin-top:0\">How to get feedback</h3>\n    <ul>\n      <li><b>In the page.</b> Every quiz answer shows why, and why each other option is wrong. Every scenario choice shows a reason. The story builder checks structure.</li>\n      <li><b>From Claude.</b> Each page has a \"Copy for Claude\" button for practice feedback. Do every real interview and assessment yourself.</li>\n      <li><b>Progress</b> is saved in this browser only. Nothing is sent anywhere.</li>\n    </ul>\n  </div>",
   "footer": "Unofficial practice. Not affiliated with any employer or vendor named here, and it contains no employer's interview content. Facts come from public documentation, linked beside each answer.",
   "scenarioTitle": "Scenarios",
-  "scenarioLead": "Original scenarios for the live exercises these roles use: a mock discovery call, a demo or presentation, a proof of value plan, a written customer reply, and escalation or prioritization judgment. None is an employer's interview exercise.",
+  "scenarioLead": "Original scenarios for the live exercises these roles use: a mock discovery call, a demo or presentation, a proof of value plan, a vague problem to break down, a fault to find, a written customer reply, and escalation or prioritization judgment. None is an employer's interview exercise.",
   "scenarioTypes": {
     "judge": "Most and least effective response",
+    "design": "Break down a vague problem",
+    "debug": "Find the fault",
     "mc": "Plan, scope, and read the data",
     "rank": "Put in order",
     "write": "Written reply"
   },
   "scenarioTiers": {
     "judge": "more",
+    "design": "more",
+    "debug": "more",
     "mc": "more",
     "rank": "more",
     "write": "more"
@@ -458,5 +654,10 @@ window.ROLES.push({
     "dir": "solutions-prep",
     "key": "solutionsPrep.v1",
     "prefix": "sol"
-  }
+  },
+  "modules": [
+    "interview"
+  ],
+  "interviewNote": "Solutions and forward deployed",
+  "interviewLead": "The rounds one by one, eight stories to fill in, ten vague problems, objections, role-plays and practice questions."
 });

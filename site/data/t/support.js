@@ -368,10 +368,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "domain-specialist-engineer"
     ],
     "topics": [
-      "support"
+      "support",
+      "seloop"
     ],
     "roles": [
-      "support"
+      "support",
+      "solutions"
     ],
     "from": [
       "aws-support-prep:tam"

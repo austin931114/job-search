@@ -811,13 +811,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "dai-sql-09",
     "t": "sql",
     "topics": [
-      "sql"
+      "sql",
+      "livecoding"
     ],
     "roles": [
       "data-ai",
       "analyst",
       "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "q": "Revenue per customer should be ana 140 and ben 70. The query shows ana 340. What is wrong?",
     "x": "ord                            items\norder_id | customer | total     order_id | sku\n1        | ana      | 100       1        | x\n2        | ana      | 40        1        | y\n3        | ben      | 70        1        | z\n                                2        | x\n                                3        | y\n\nSELECT o.customer, SUM(o.total) AS revenue,\n       COUNT(i.sku) AS n_items\nFROM ord o JOIN items i ON i.order_id = o.order_id\nGROUP BY o.customer;",
     "o": [

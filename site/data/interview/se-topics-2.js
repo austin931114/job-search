@@ -1,0 +1,773 @@
+// Solutions and forward deployed interview guide, part 3b: technical rounds, forward deployed rounds, similar jobs, and the end.
+// Every story and customer here is made up. The code sample was run before it was put here.
+(function () {
+  var G = window.INTERVIEW.se;
+  G.topics = G.topics.concat([
+    {
+      id: "screen",
+      group: "tech",
+      imp: "more",
+      title: "The technical talk without code",
+      what: "For about an hour, a future colleague asks how systems work. You explain, compare and find faults out loud. Nobody writes code, and clear explaining counts as much as knowing.",
+      table: {
+        head: ["Area", "In SE postings", "Be able to say"],
+        rows: [
+          ["AI models and agents", "78%", "When a model helps, how it gets the customer's data, how you check its answers"],
+          ["Python", "66%", "What a short script does, line by line"],
+          ["A big cloud", "51%", "Network, storage, access, and what costs money"],
+          ["SQL", "41%", "Joins and grouping, and why a total can be wrong"],
+          ["Kubernetes", "23%", "What it does, and when a customer does not need it"],
+          ["Finding faults", "22%", "The order in which you check things"]
+        ]
+      },
+      more: [
+        "**Where the numbers come from.** They are shares of the solutions engineer postings in our count of 826. [[tally]]",
+        "**Why this tag.** 46 of the 76 reports have a technical interview. [[tally]] GitLab's covers its field, AI and explaining at different levels. [[gl_peer]] Databricks lists data storage, pipelines, growth, cloud and working with customers. [[dbx_pdf]]"
+      ],
+      breaks: [
+        "Naming tools without saying what they are for.",
+        "Claiming an area, and then failing the second question about it.",
+        "A guess that sounds like a fact."
+      ],
+      checks: [
+        "Pick two areas to know deeply. In each, answer five \"why\" questions in a row.",
+        "For every other area, have two sentences: what it is, and when you would use it.",
+        "Read the company's own page on how the product is built. Explain it in one minute.",
+        "Practice the reply to something you do not know: \"I haven't used that. I'd expect it to work like this, and I'd check it here.\""
+      ],
+      next: [
+        { q: "\"What if there were a hundred times more data?\"", a: "Say what breaks first. Often it is the memory of one machine, or one query that reads a whole table." },
+        { q: "\"Which one would you choose?\"", a: "Choose. Then say what would change your mind." }
+      ],
+      q: "A customer clicks Buy. How does that order get into a dashboard, and what do you check if it is missing?",
+      a: "The browser sends a request to the shop's API. The API checks who the user is and what they sent, and then writes the order into a database. That's the moment when the order is real. The dashboard usually doesn't read that database, because big reports would slow the shop down. So the order gets copied. Either a job copies new rows every few minutes or hours, or the app sends an event to a queue, and another program loads it within seconds. In the warehouse the data is cleaned and joined, and the dashboard reads the result. If the order is missing, I walk the same path. Is it in the shop's database? Did the copy run? Was the row rejected on the way? Is the dashboard showing an old saved result? And I'd ask the customer one more thing: how fresh does it have to be? Five minutes is cheap. Five seconds is a different system, and somebody has to pay for it.",
+      basis: "know",
+      s: "gl_peer dbx_pdf tally"
+    },
+    {
+      id: "coding",
+      group: "tech",
+      imp: "more",
+      title: "Coding on messy data",
+      what: "You get 30 to 60 minutes for something practical: read a file, call an API, clean and join records, count something. It is common for forward deployed engineers. For solutions engineers it depends on the company, so ask.",
+      ex: {
+        label: "A typical small task: the latest city for each customer",
+        code: "rows = [\n    {\"id\": \"7\", \"city\": \"Reston\", \"seen\": \"2026-11-03\"},\n    {\"id\": \"7 \", \"city\": \"Herndon\", \"seen\": \"2026-12-01\"},\n    {\"id\": \"\", \"city\": \"Vienna\", \"seen\": \"2026-12-02\"},\n]\n\ndef latest_by_customer(rows):\n    latest, bad = {}, []\n    for row in rows:\n        key = row[\"id\"].strip()\n        if not key:\n            bad.append(row)\n        elif key not in latest or row[\"seen\"] > latest[key][\"seen\"]:\n            latest[key] = row\n    return latest, bad\n\nlatest, bad = latest_by_customer(rows)\nprint(latest[\"7\"][\"city\"], len(bad))   # Herndon 1",
+        note: "The space after the second 7 is the trap. The row without an id goes into a list of its own, so it does not vanish without a word. Dates written like this sort correctly as text."
+      },
+      more: ["**Why this tag.** 13 of 44 forward deployed reports have live or timed coding, and only 1 of 25 for solutions architects. [[tally]] Databricks prints a coding step for both solutions engineers and solutions architects. [[dbx_post dbx_pdf]] One person with a forward deployed offer there called the coding round practical, and not an absurd puzzle. [[c_dbx]]"],
+      breaks: [
+        "Typing before asking. A Cresta candidate was finished in 30 minutes with working code, and was turned down because the task called for questions and a comparison of options first. [[cresta]]",
+        "Code that works only for clean rows.",
+        "Silence. Nobody can score what you do not say.",
+        "A clever half-finished solution. Get a simple one running first."
+      ],
+      checks: [
+        "Do these without help until they are easy: read CSV and JSON, group and count, join two lists by a key, drop repeats, page through an API, try again after an error, compare dates.",
+        "Say each step before you type it, and why.",
+        "Test three rows by hand every time: a normal one, an empty one, a repeated one.",
+        "Use one language only, and know its dictionaries, lists and strings without looking them up."
+      ],
+      next: [
+        { q: "\"What if the file is larger than the memory?\"", a: "Read it line by line and keep only the dictionary. If that is too large as well, let a database do it." },
+        { q: "\"How slow is this?\"", a: "One pass over the rows. It needs memory for each customer, not for each row." },
+        { q: "\"What would you do with the bad rows?\"", a: "Count them, show them to the customer, and agree on a limit where the job stops." }
+      ],
+      q: "What do you ask before you write any code?",
+      a: "I ask only what would change the code. First, the goal: \"Who uses the result, and what do they do with it?\" It sounds slow, but it often tells me which mistakes matter. Then the data. \"Can an id be missing or repeated? Which record wins, the newest or the first? Are the dates all in one format?\" Then the size. \"Is this a thousand rows or a hundred million?\" Then the rules of the round: may I look things up, and are AI tools allowed? That takes two minutes. After that I say my plan and one alternative. \"I could sort first and take the last row for each customer. I'd rather go through once with a dictionary, because it's simpler and it needs one pass. Is that fine for you?\" Then I write the smallest version, run it on three rows, and only then make it better. If I run out of time, there's still something that works, and I can say what's missing.",
+      basis: "know",
+      s: "cresta pal_code",
+      deep: [
+        "Palantir's own page asks you to think about edge cases and about ways that your code could break, and to know what each library call does and costs. [[pal_code]]",
+        "A few forward deployed loops do use harder algorithm tests. Scale AI is one. [[c_scale]] If your company is on that list, add normal algorithm practice for that loop only."
+      ]
+    },
+    {
+      id: "aicoding",
+      group: "tech",
+      imp: "less",
+      title: "Coding with an AI assistant",
+      what: "Some employers now let you use an AI coding tool in the interview, or even expect it. Then they watch how you split the work, check the result and explain it.",
+      table: {
+        head: ["Employer", "The printed rule"],
+        rows: [
+          ["Google", "Not allowed in interviews [[google]]"],
+          ["Anthropic", "Not in live interviews, unless they say so [[anth_ai]]"],
+          ["Datadog", "Not live, except in AI coding interviews that they announce [[dd_ai]]"],
+          ["OpenAI", "Depends on the interview. Their preparation notes say which [[openai]]"],
+          ["Sierra", "Tools of your choice in its build interview [[sierra]]"],
+          ["WorkOS, Algolia", "Welcome, if you can explain every choice [[workos algolia]]"]
+        ]
+      },
+      more: ["**Why this tag.** In 3 of the 76 reports the use of AI tools was judged directly. [[tally]] Published exercises go further. Several allow AI or expect it, and some ask for a record of how you used it. [[cassi matic coframe polar]]"],
+      breaks: [
+        "Keeping code that you cannot explain.",
+        "One huge request for the whole program.",
+        "Not running it before saying that it works.",
+        "Using a tool where it is not allowed. At Datadog, hidden use can end the application. [[dd_ai]]"
+      ],
+      checks: [
+        "Practice one hour with the tool and one hour without it, on the same kind of task.",
+        "Say your plan first. Then ask the tool for one piece at a time.",
+        "Read every change out loud: what it does, what you do not trust, and how you will test it.",
+        "Keep a list of what the tool got wrong. Matic asks for exactly that in its published exercise. [[matic]]"
+      ],
+      next: [
+        { q: "\"How much of this did the tool write?\"", a: "Say it honestly. Then explain any line that they point at." },
+        { q: "\"What would you not use it for?\"", a: "Name one thing, such as secrets, customer data without permission, or a decision that a person has to answer for." }
+      ],
+      q: "How do you work with AI tools when you code?",
+      a: "I treat the tool like a fast new colleague who never says \"I'm not sure\". So I do the thinking first. I write down what the code has to do, and three cases that it must pass. Then I ask for one piece at a time, not for the whole program. When it comes back, I read it before I run it. I look for the usual problems: a field that doesn't exist, an error that is swallowed, a query that reads too much. Then I run my three cases. If something fails twice, I stop asking and find the cause myself, because the third answer is usually a longer version of the second. I also decide what stays out of it. I don't paste customer data unless the customer and my company allow it. What I like about working this way is the time it leaves for the other half of the job. I can talk to the user in the morning and show them something in the afternoon.",
+      basis: "sample",
+      own: "Name one real mistake that a tool made for you, and how you noticed it. That one example says more than the rest.",
+      s: "c_stripe ac_stripe",
+      deep: [
+        "A Stripe candidate wrote that the round was less about a finished answer and more about breaking the work down, steering the model and reviewing it. [[c_stripe]]",
+        "Cassi's published exercise asks for written decisions, including what you checked in each fix that an AI tool suggested. [[cassi]]"
+      ]
+    },
+    {
+      id: "takehome",
+      group: "tech",
+      imp: "more",
+      title: "The take-home project",
+      what: "You build something small in your own time, from two hours to about a week, and then defend it in a call. The call is where most of the judging happens.",
+      table: {
+        head: ["Share of your time", "What to do"],
+        rows: [
+          ["10%", "Choose what to build, and write down what you leave out"],
+          ["50%", "The smallest version that runs from start to end, then one improvement at a time"],
+          ["15%", "Test it on real cases with known answers, and note the number"],
+          ["25%", "The write-up, and a short recording if they want one"]
+        ]
+      },
+      more: [
+        "**This split comes from an open guide** for forward deployed interviews. [[dg_fde]]",
+        "**Why this tag.** 19 of the 76 reports have a take-home: 12 forward deployed, 4 customer success and 3 solutions architect. [[tally]] Published exercises run from 90 minutes to about four to six hours. [[cassi ethyca kong]] OpenAI's can take about a week. [[ac_openai c_openai]]"
+      ],
+      breaks: [
+        "Too much building, too little explaining.",
+        "It runs only on your own computer.",
+        "The limits are hidden. The reviewer finds them, and then wonders what else is missing.",
+        "Spending three times the hours they asked for, and not saying so."
+      ],
+      checks: [
+        "Ask how long they expect it to take. Stop there, and write down what you would do next.",
+        "Start the readme with four lines: what it does, how to run it, what you chose, what you left out.",
+        "Ask a friend to run it with nothing but the readme.",
+        "Read some exercises that employers have published, to see the form and what they grade: Diagrid, Cassi, Matic, Polar, Ethyca. [[diagrid cassi matic polar ethyca]] If a page asks you not to do the task before your interview, respect that. WorkOS's does. [[workos]]"
+      ],
+      next: [
+        { q: "\"Why did you build it this way?\"", a: "The user, the option you turned down, and the reason. In that order." },
+        { q: "\"What breaks first with real customers?\"", a: "Have an honest answer ready: the slowest part, the part without tests, the part you copied." },
+        { q: "\"Please change it now.\"", a: "Expect this. Keep the project open, know how to run it, and say your plan before you type." }
+      ],
+      q: "Present your take-home in three minutes.",
+      a: "\"The question was how to help a travel company answer booking questions faster. I chose one kind of question, changes to a booking, because it was the largest group in the sample. Here's the result: on 40 test questions it gave the right answer to 34, and it passed 4 on to a person. Two were wrong, and I'll show you both. It works in three steps. It finds the booking, it checks the change rules in plain code, and only then does a model write the reply. I kept the rules out of the model on purpose, because a wrong fee costs money. I also tried one big prompt that did everything. It was quicker to build, but it got nine wrong. What I left out: refunds, other languages and a login. With two more weeks I'd do refunds first, because they're the second largest group. It took me about five hours. Would you like to see it run, or the two wrong answers?\"",
+      basis: "sample",
+      own: "Copy the order, not the story: the question, what you chose and why, the number, how it works, the option you turned down, what is missing, the time it took.",
+      s: "dg_fde diagrid",
+      deep: [
+        "Diagrid prints what it grades: use of its framework, business value, clarity, code, and thinking about real use. It gives extra credit for showing failure and recovery, and for trade-offs. [[diagrid]]",
+        "Polar gives messy data about who a person is, expects heavy use of AI, and says that the work is worth something only if the business can trust it and use it. [[polar]]",
+        "Coframe gives two hours, and wants the code and a recorded video. [[coframe]]",
+        "In one OpenAI report, much of the grading seemed to be about explaining decisions and tying them to what the customer needs. [[c_openai]]"
+      ]
+    },
+    {
+      id: "unfamiliar",
+      group: "tech",
+      imp: "less",
+      title: "Working in code you did not write",
+      what: "You get someone else's code with something wrong in it, and about an hour. They watch your method: how you read, how you guess, and how you prove that the fix is right.",
+      table: {
+        head: ["Step", "Say it like this"],
+        rows: [
+          ["1. See it fail", "\"Let me run it and write down the wrong result.\""],
+          ["2. Guess one cause", "\"If the end date is left out, I'd expect exactly this.\""],
+          ["3. Make it small", "\"Here are two rows that still show it.\""],
+          ["4. Fix the cause", "\"I'm changing one line, and this is why.\""],
+          ["5. Check the rest", "\"The case works now. Do the old ones still work?\""]
+        ]
+      },
+      more: ["**Why this tag.** It is in 7 of 44 forward deployed reports and in none of the 25 for solutions architects. [[tally]] Palantir is the best known example. It says that its people spend far more time on existing code than on new code. [[pal_exist]] The five steps follow an open guide. [[dg_fde]]"],
+      breaks: [
+        "Reading everything from the first line to the last.",
+        "Changing three things at once.",
+        "\"This should all be rewritten.\" Palantir tells people to reject that urge. [[pal_exist]]",
+        "Stopping when the test is green, without a word about the customer."
+      ],
+      checks: [
+        "Take a small open project. Ask a friend to break one thing in it, and find it with a timer.",
+        "Practice reading from the place where a request comes in, along one path to the end.",
+        "Say your guess before you test it. A wrong guess that you test well still counts."
+      ],
+      next: [
+        { q: "\"Who was hit by this?\"", a: "Say how you would count them: which customers, since when, and which numbers they saw." },
+        { q: "\"How do you clean up?\"", a: "Fix the code first. Then repair the stored results, and compare the totals before and after." }
+      ],
+      q: "You have 45 minutes and code that you have never seen. A customer says that the last day of every month is missing from their report. Where do you start?",
+      a: "I start by seeing it myself. I run the report for one month and compare the days with the source table. Say the 31st is in the source and not in the report. Now I know that the data arrives and gets lost on the way. My first guess is the date range. Many bugs like this come from an end date without a time. \"Up to the 31st\" then means midnight at the start of the 31st, and the whole day falls out. I search the code for the place where the range is built. I don't read the rest yet. To prove it, I make a tiny case with two orders, one at 00:00 and one at 15:00 on the last day. If only the first one shows up, that's my cause. The fix is to ask for everything before the first day of the next month. Then I run February, a normal month and December, because the ends are where this breaks. Last, I tell the customer which months were wrong and by how much, since they may have used those numbers.",
+      basis: "know",
+      s: "dg_fde pal_exist",
+      deep: [
+        "One guide lists the usual faults: counting twice, a missing first or last item, an empty value, something kept from an earlier call, and a wrong unit or time zone. [[dg_fde]]",
+        "Cassi's exercise wants more than the fix. It asks for a test that would have caught the fault, and for a written decision about a request from the customer. [[cassi]]"
+      ]
+    },
+    {
+      id: "design",
+      group: "tech",
+      imp: "more",
+      title: "The design round",
+      what: "You design a system for a made-up customer and draw it while you talk. It is a conversation, not a test with one answer. The questions you ask at the start count as much as the picture.",
+      table: {
+        head: ["Minutes", "What you do"],
+        rows: [
+          ["0 to 8", "Ask about users, size, deadline, budget, what they have, and what must never break"],
+          ["8 to 12", "Say the goal and the numbers back"],
+          ["12 to 25", "Draw the simplest version that works, from the user to the data"],
+          ["25 to 38", "Go deep in one or two parts: cost, failure, access, growth"],
+          ["38 to 45", "Say what you left out, the risk that worries you, and the first two weeks"]
+        ]
+      },
+      more: ["**This plan is ours, for 45 minutes.**", "**Why this tag.** 12 of the 76 reports have a design round, split evenly between solutions architects and forward deployed engineers. [[tally]] Databricks prints a design and architecture interview for solutions engineers. [[dbx_post]]"],
+      breaks: [
+        "A list of services. A former AWS hiring manager turned such answers down even when they were correct, because they showed no decision. [[exaws]]",
+        "No numbers at all: users, records per day, seconds, dollars.",
+        "Defending the first drawing after the facts have changed.",
+        "Silence while you draw."
+      ],
+      checks: [
+        "Practice with three decisions for each design: what you chose, what you turned down, and why.",
+        "Know a few parts very well: one database, one queue, one way to run code.",
+        "Do one design out loud per week, with a friend who changes a requirement in the middle.",
+        "Practice without a drawing too. In one AWS report the interviewer wanted no diagram and kept raising the requirements. [[aced_sa]]"
+      ],
+      next: [
+        { q: "\"Now it has to work in Europe as well.\"", a: "Ask why: the law, or speed? The first moves the data, the second may need only copies." },
+        { q: "\"What does it cost?\"", a: "Name the biggest part and what drives it. Give a rough range, and say how you would check it." }
+      ],
+      q: "A company wants an assistant that answers staff questions from 10,000 internal documents. What do you draw first?",
+      a: "Before I draw, I ask four things. Who asks, and what do they do with the answer? Are all staff allowed to see all documents? How often do the documents change? And what happens today when somebody gets a wrong answer? The second one matters most, because access rules shape everything. Then I draw one line from left to right: a person, a small app, a search step, a model, an answer with its source. Below it I draw how documents get in. We split them into passages, store them for search, and keep the owner and the access group with each passage. The search looks only at passages which that person may read. The rule is applied before the model sees anything. My three decisions are these. Answers always show their source. If the search finds nothing good, the assistant says so. And we start with one department and its 500 documents, not with all 10,000. The risk I'd name is old documents. The first two weeks would be 50 real questions with known answers, so that we can measure it.",
+      basis: "know",
+      s: "exaws agents evals",
+      deep: [
+        "Two people who used to hire at AWS disagree on breadth. One says that you need solid knowledge in every main area for the phone round. [[raj]] The other says that depth in what you have really used beats a wide list. [[exaws]] Two sentences on each area and two areas in depth cover both.",
+        "One guide describes Amazon's design round as a live conversation, often without a diagram, with requirements that keep rising. [[ac_aws]]"
+      ]
+    },
+    {
+      id: "assessment",
+      group: "tech",
+      imp: "less",
+      title: "Online tests",
+      what: "This is a test that you take alone, before or after the first call. It can be work situations, multiple choice about the cloud, or timed code. Most of the ones we found are at a few employers.",
+      table: {
+        head: ["Kind", "What it checks", "Where we saw it"],
+        rows: [
+          ["Work style", "Which of two statements fits you. 10 to 20 minutes", "AWS [[aws_hire]]"],
+          ["Work situations", "Decisions with a chart, a customer or a queue of tasks. 20 to 60 minutes", "AWS [[aws_hire]]"],
+          ["Timed code", "Algorithm tasks, sometimes with SQL or an API call", "Scale AI, Palantir [[c_scale ac_pal]]"]
+        ]
+      },
+      more: ["**Why this tag.** 19 of the 76 reports have one. Eight of those are at Amazon or AWS. [[tally]] If you apply there, treat it as More important."],
+      breaks: [
+        "Starting it in the evening, tired, because it looked short.",
+        "Answering as you think they want. The questions repeat in other words, and the answers then do not fit together.",
+        "Reading the chart before the question."
+      ],
+      checks: [
+        "Read the invitation for the length, the kind and the deadline. Then choose a quiet hour.",
+        "For Amazon, read the Leadership Principles first, and practice with the work situations on this site.",
+        "For timed code, do two practice tests with a clock in the same week, not a month of puzzles."
+      ],
+      next: [
+        { q: "\"May I use notes or AI?\"", a: "Read the rules of that test. If they say nothing, ask the recruiter in writing." }
+      ],
+      q: "In a work situation, two of the answers look good. How do you choose?",
+      a: "I ask who is hurt if I choose wrong. If a customer is affected right now, the answer that helps them first usually wins, even if it isn't perfect. Then I look for the answer where I do something myself. \"Tell my manager\" is rarely the best one, unless there is a danger, or a rule that says so. Then I check what each answer leaves out. One often fixes the problem but tells nobody. The other tells people but fixes nothing. The better one does both, even in a small way. I also watch for answers that wait for more data when a decision is easy to undo. In that case I act, and I look again later. If it's hard to undo, I take the slower one. And I try to stay the same person through the whole test. The questions come back in other words, and I can only be consistent if I answer honestly.",
+      basis: "know",
+      s: "aws_hire raj"
+    },
+    {
+      id: "evals",
+      group: "tech",
+      imp: "less",
+      title: "Testing an AI feature",
+      what: "This is how you know that an AI feature works before a customer relies on it. You need real cases, a way to score the answers, and a number that must not fall. People call these tests **evals**. At AI companies, treat this topic as More important.",
+      table: {
+        head: ["Step", "Example: an assistant for refund questions"],
+        rows: [
+          ["Collect cases", "30 real questions with the right answer for each. Anthropic calls 20 to 50 simple tasks a great start [[evals]]"],
+          ["Score them", "A fixed rule where you can (was the amount right?). A person, or a second model, for tone"],
+          ["Set the bar", "At least 28 of 30, and no wrong amount"],
+          ["Run it on every change", "A new prompt, a new model, new documents"],
+          ["Watch real use", "Read 20 conversations a week. Add the bad ones to the cases"]
+        ]
+      },
+      more: ["**Why this tag.** Evals are named in 23% of forward deployed postings, by 12 employers, and in 11% of solutions engineer ones. [[tally]] Nine of the 76 reports have questions on running AI for real, such as agents, evals or the choice of a model. [[tally]]"],
+      breaks: [
+        "\"We tried it, and it looked good.\"",
+        "Only easy cases, and none where the right answer is \"I don't know\".",
+        "One average that hides the one mistake which costs money.",
+        "Changing the prompt and the cases on the same day."
+      ],
+      checks: [
+        "Build one small test for something of your own: 20 cases, one rule, one number.",
+        "Practice explaining it without the word eval: \"thirty questions where we know the right answer\".",
+        "Prepare an answer for the case where the score goes up and the customer is still unhappy."
+      ],
+      next: [
+        { q: "\"It passes, but not every time.\"", a: "Run each case several times. If it passes three times out of four, then three passes in a row happen in only about 42 of 100 tries. [[evals]]" },
+        { q: "\"Can a model grade a model?\"", a: "Yes, for things like tone. First compare it with a person on 20 cases. Use fixed rules for amounts, dates and names." }
+      ],
+      q: "The customer says: \"The assistant is good, but sometimes it's wrong.\" How do you make that useful?",
+      a: "I turn \"sometimes\" into a list. I ask for the last five wrong answers, or I sit next to someone and collect them. Then I sort them. Usually there are only a few kinds. It found the wrong document. It found the right one and read it badly. Or it should have said, \"I don't know.\" Each kind has a different fix, so sorting saves days. Next I build a small set with them, about thirty real questions with the answer we want, and I include some that it already gets right. Then we agree on the bar together. \"For opening hours, one mistake in twenty may be fine. For prices, none.\" That talk matters more than the tooling, because it's the customer who decides what is good enough. Now I change one thing at a time and run the set again. And I add every new mistake to it. After a month the customer no longer says \"sometimes\". They say, \"28 of 30, and we know the two.\"",
+      basis: "know",
+      s: "evals",
+      deep: [
+        "Two questions hide behind \"does it work\". Can it do this at all, in one of several tries? And does it do it every time? For a customer who sees one answer, the second is the one that counts. [[evals]]",
+        "Glean says in its postings that every candidate does a short exercise or talk about how they use AI. [[glean]] So have one example of your own ready, with a number."
+      ]
+    },
+    {
+      id: "decomp",
+      group: "fde",
+      imp: "more",
+      title: "Breaking down a vague problem",
+      what: "You get one open sentence from a made-up customer, and up to an hour. There is no single right answer. They watch how you find the person, the goal, the data and the first step. It is the round that forward deployed interviews are known for.",
+      table: {
+        head: ["Minutes", "What you do", "What you say"],
+        rows: [
+          ["0 to 5", "Say it back. Ask who it is for", "\"Who has this problem every morning?\""],
+          ["5 to 15", "Choose one person, one number, the limits", "\"I'll take the shelter manager, and days until adoption.\""],
+          ["15 to 25", "List today's steps. Find the weak one", "\"Most of the wait is before the first photo.\""],
+          ["25 to 40", "Plan a first version for that step, and its data", "\"Version one is a list, sorted every morning.\""],
+          ["40 to 50", "What fails, and what comes next", "\"If nobody updates the records, this is useless. So...\""],
+          ["50 to 55", "Close", "\"In two weeks we would know this one thing.\""]
+        ]
+      },
+      more: [
+        "**The same round has other names:** case, open-ended problem, scoping. Practice sites call it decomposition.",
+        "**Why this tag.** 10 of 44 forward deployed reports have it, and 1 of 25 for solutions architects. [[tally]] Palantir publishes a page about open-ended questions. [[pal_open]] People who had it at Databricks and Palantir call it the most important or the most distinctive round. [[c_dbx c_palds]] For a pure solutions engineer job you can leave it for later."
+      ],
+      breaks: [
+        "Starting with technology.",
+        "Treating it like a consulting case. A strategist with a Palantir offer calls that exactly the wrong mindset. [[c_palds]]",
+        "Trying to solve everything.",
+        "Treating the interviewer as an examiner. They are the customer, and they know things that you need."
+      ],
+      checks: [
+        "Do one a day for a week, out loud, with a timer. There are ten in the patterns part of this page.",
+        "Ask the same five things each time: who, which number, what happens today, which data, which limits.",
+        "Practice making it smaller: \"I'll start with one shelter and one kind of animal, because...\""
+      ],
+      next: [
+        { q: "\"That data does not exist.\"", a: "\"Then the first step is to collect it by hand for two weeks. Who could write down three things a day?\"" },
+        { q: "\"Why not use a model to predict it?\"", a: "\"Maybe later. First I want to know if a simple sorted list changes what people do.\"" },
+        { q: "\"How do you know that it worked?\"", a: "Name the number from the start, compare it with before, and say what else could have moved it." }
+      ],
+      q: "\"Our county's animal shelter is always full. Help us.\" How do you start?",
+      a: "\"Let me say it back. More animals come in than leave, and you'd like fewer full days. Is that right?\" Then I ask who feels it most. Say it's the shelter manager, who turns people away on weekends. I choose a number with them. \"Full\" has two sides: how many come in, and how long each one stays. We can't change the first quickly, so I'd take the average days until adoption. Then I ask what happens to one dog, step by step, from the door to a new home. Check by a vet, photo, listing, visits, papers. How long does each step take? Suppose we learn that a dog waits nine days for the first photo, because one volunteer does all of them. Then I don't need a clever system. The first version is a list on a tablet. It shows each animal without a photo or a vet check, oldest first, and staff take the top five every morning. The data is the intake record, if somebody fills it in, so I'd check that first. In two weeks we'd see if nine days becomes three. I leave out predicting who will adopt. It's interesting, but it doesn't free a single place this month.",
+      basis: "sample",
+      s: "pal_open dg_fde fde_decomp",
+      deep: [
+        "Palantir's page asks you to lay out the alternatives and their trade-offs, but to stay pragmatic enough to arrive at a concrete approach. It says to deliver a working idea first and to expand it afterwards. [[pal_open]]",
+        "An open guide says that such rounds grade five things: a clear breakdown, care for a named user, thinking about data, a first version that can be built in weeks, and changing the plan when a limit changes. [[dg_fde]]",
+        "Some prep sites print a pass rate for this round. One site that checks its claims found no source for it. [[fde_decomp]] Do not let the number scare you."
+      ]
+    },
+    {
+      id: "fit",
+      group: "fde",
+      imp: "less",
+      title: "What fits into two weeks",
+      what: "You get a list of wishes that is too long, and a short, fixed time. They watch what you cut, how you explain it, and how you say it to the customer.",
+      table: {
+        head: ["Ask about each wish", "Then"],
+        rows: [
+          ["Who stops working if it is missing on day one?", "Nobody: it moves to later"],
+          ["Does it need something that we do not have yet?", "Ask for it today. It is the real deadline"],
+          ["Can a person do it by hand for a month?", "Then it does not have to be built now"],
+          ["Do we know how it works?", "No: try it for one day first, before promising it"]
+        ]
+      },
+      more: ["**Why this tag.** Stripe has a round where you choose what a team can deliver in two weeks. [[ac_stripe]] Setting the scope or priorities is named in 63% of forward deployed postings and 42% of solutions engineer ones. [[tally]] As its own round it is rare. As a question it is common."],
+      breaks: [
+        "Saying yes to everything, a bit of each.",
+        "Cutting the tests and the access rules first.",
+        "Planning ten full days of work into ten days.",
+        "Not asking who is on the team."
+      ],
+      checks: [
+        "Take any list of features and sort it into three groups: now, by hand for now, later. Give one reason for each.",
+        "Leave a fifth of the time empty, and say so.",
+        "End with what the customer will be able to do on the last day, in one sentence."
+      ],
+      next: [
+        { q: "\"The customer insists on item seven.\"", a: "\"Then what may I move out?\" Show the trade, and let them choose." },
+        { q: "\"You get one more engineer.\"", a: "It helps only with work that can be split. The first week often goes to getting them started." }
+      ],
+      q: "A customer gives you twelve wishes and two weeks. How do you choose?",
+      a: "First I ask what must be true on the last day. \"If only one thing works, which one lets your team start?\" That gives me a goal, and most of the twelve then sort themselves. Next I ask who builds it. Two people for two weeks is about sixteen useful days, not twenty, because of meetings and surprises. Then I go through the list. Some things are needed on day one, such as the login and the data feed. Some can be done by hand for a month, like the monthly report. Some are nice, like the color themes. I also look for anything that waits for somebody else, like a firewall rule. I ask for that on the first morning. I end up with perhaps four wishes in, three by hand, and five later. Then I show the customer the whole list, not only my four. \"This is what you'll have on the 14th. This we do by hand until March. What did I get wrong?\" I'd rather hear the argument on day one than on day ten.",
+      basis: "know",
+      s: "ac_stripe"
+    },
+    {
+      id: "change",
+      group: "fde",
+      imp: "less",
+      title: "When they change the problem halfway",
+      what: "In the middle of your answer, the interviewer adds a fact. The data is wrong, the budget is half, or the user is somebody else. This is planned. They want to see you change the plan without starting again.",
+      table: {
+        head: ["Say these four things", "Example"],
+        rows: [
+          ["What I heard", "\"So the data comes once a week, not every hour.\""],
+          ["What still holds", "\"The user and the goal stay the same.\""],
+          ["What changes, and what it costs", "\"We lose the morning alert. We keep the weekly plan.\""],
+          ["What I check next", "\"Is there any other sign during the week?\""]
+        ]
+      },
+      more: ["**Why this tag.** Follow-ups or a change in the middle are in 6 of the 76 reports. [[tally]] Kong's published exercise warns that the requirements may shift partway through, as in real projects. [[kong]]"],
+      breaks: [
+        "Defending the old plan.",
+        "Starting again from zero.",
+        "Being annoyed. The customer in the job will do this every week."
+      ],
+      checks: [
+        "Give a friend five cards with changes, such as half the time, no access or a new user. Let them play one in the middle of your answer.",
+        "Learn the four sentences in the table."
+      ],
+      next: [
+        { q: "\"And now the old fact is true again.\"", a: "Smile, and say which parts you would keep anyway." }
+      ],
+      q: "You have planned for half an hour around hourly data. Now you hear that it arrives only once a week. What do you do?",
+      a: "\"All right. So hourly data is gone, and we get one file a week. Let me see what survives.\" The person and the goal haven't changed. The store manager still wants fewer empty shelves. What dies is the alert during the day, because we can't see the day. So I ask, \"Is there anything we do see daily? Deliveries, or a photo of the shelf?\" If there is, a small daily signal may be worth more than the big weekly file. If there isn't, I change the decision that we support. Instead of \"What is empty now?\" we answer, \"What should we order more of for next week?\" A weekly file is good enough for that. I say what we lose. \"We'll no longer catch a surprise on a Tuesday.\" And I'd note one step for later: find out why it comes once a week. Sometimes it's only a setting that nobody has touched in years. Then we could have the first plan after all.",
+      basis: "sample",
+      s: "kong dg_fde"
+    },
+    {
+      id: "learning",
+      group: "fde",
+      imp: "less",
+      title: "Learning something new in front of them",
+      what: "You get a tool, a document or a small language that you have never seen, and then tasks that use it. The point is how fast and how carefully you learn. Often the tool is invented, so nobody can prepare for it.",
+      table: {
+        head: ["Minutes", "What you do"],
+        rows: [
+          ["0 to 3", "Read the task, then the headings. Pick the two sections that matter"],
+          ["3 to 6", "Follow one example from start to end"],
+          ["6 to 8", "Look at the shape of the data"],
+          ["8 to 10", "Say your plan, and ask one precise question"]
+        ]
+      },
+      more: ["**Why this tag.** It is known mostly from Palantir. One infrastructure candidate had it next to a vague problem and a debugging round. [[c_palinf]] For its strategists, a prep site describes an invented query language. [[pf_pal]] The first ten minutes above follow an open guide. [[dg_fde]]"],
+      breaks: [
+        "Typing after one minute of reading.",
+        "Pretending to know it.",
+        "Vague questions. \"How does this work?\" shows nothing. \"What comes back when the record is missing?\" shows that you have read it. [[dg_fde]]"
+      ],
+      checks: [
+        "Once a week, take a library that you have never used. Build one small thing in 45 minutes with only its documentation.",
+        "Afterwards, write down every question you had, and make each one more precise.",
+        "Say what you still do not know. \"I haven't read the part on errors, so I won't touch it.\""
+      ],
+      next: [
+        { q: "\"Do you want a hint?\"", a: "\"Yes, please.\" Taking a hint well is part of the round." }
+      ],
+      q: "You get the documentation of a tool that you have never seen, and an hour. How do you spend the first ten minutes?",
+      a: "I read, even if it feels slow. First the task, twice, because it tells me which part of the document matters. Then the headings, and I choose two sections. I skip the history and the options. Then I take the smallest example in the document and run it, or follow it by hand. I want to see one thing go in and one thing come out. After that I say it back to you. \"So a rule has a filter and an action, and rules run from top to bottom. Is that right?\" If I'm wrong, I want to know it now. Then I ask one precise question, the one that the document doesn't answer. And I say my first step: \"I'll make it work for one record, then for the whole file.\" For the rest of the hour I work in small steps and run each one. If I'm stuck for more than three minutes, I say where, and what I've ruled out. That's also how I'd work in the first week with a customer's system.",
+      basis: "know",
+      s: "dg_fde"
+    },
+    {
+      id: "sa",
+      group: "similar",
+      imp: "more",
+      title: "Solutions architect",
+      what: "This is the closest relative. At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At the big clouds it means more design and more breadth, and fewer product demos.",
+      table: {
+        head: ["In 25 reports", "How often"],
+        rows: [
+          ["An online test", "11, and 7 of these at Amazon or AWS"],
+          ["A design round", "6"],
+          ["Behavioral as a real part", "6"],
+          ["Live coding", "1"],
+          ["A prepared talk or demo", "1"]
+        ]
+      },
+      more: [
+        "**Read the numbers with care.** Ten of the 25 reports are from Amazon or AWS, so they describe those two best. [[tally aced_sa]]",
+        "**Why this tag.** Many postings with this title are solutions engineer jobs. GitLab's solutions architect panel is a discovery and a demo. [[gl_panel]] Databricks' own guide for the job lists recruiter, hiring manager, technical screen, coding assignment, panel, presentation and references. [[dbx_pdf]]"
+      ],
+      breaks: [
+        "Studying two hundred services and none in depth. [[exaws]]",
+        "Forgetting the behavioral part. At AWS it can be more than half of the final day. [[raj]]",
+        "Showing a design to executives as if they were engineers."
+      ],
+      checks: [
+        "Read the posting for the words demo, quota and customer. They tell you if it is a solutions engineer job.",
+        "For AWS, expect a test, a phone round that goes wide, and four to six interviews at the end. Some teams add a presentation. [[ac_aws raj]]",
+        "For Google, practice drawing on camera while you talk. One person with an offer wished they had. Another found the topics of the Professional Cloud Architect exam useful. [[aced_sa]]"
+      ],
+      next: [
+        { q: "\"Which AWS service would you use?\"", a: "Name one, the reason, and the one that you would not use here." },
+        { q: "\"Do you have the certificate?\"", a: "Yes or no. If no, say what you have built instead. A certificate is no proof of either." }
+      ],
+      q: "They ask about a cloud service that you have never used. What do you say?",
+      a: "\"I haven't used that one in a project. Let me tell you what I'd expect, and then how I'd check.\" Then I reason from something I know. \"From the name and from what you've said, it's a managed queue. So I'd expect that messages are kept until a worker confirms them, and that a message can arrive twice. If that's right, my worker has to handle repeats, and I'd keep a list of ids that are already done.\" Then I say where I'm unsure. \"What I don't know is how long it keeps a message, and what it costs at your size. I'd look up both before I put it in front of a customer.\" That takes less than a minute. It's honest, and it still shows how I think. What I try not to do is hide it. The next question goes one level deeper, and then the interviewer stops believing the things that I do know.",
+      basis: "know",
+      s: "exaws ac_aws",
+      deep: [
+        "Solutions architects at Amazon can also meet a written work sample or a project presentation in the final round. It differs by team, so ask. [[ac_aws]]",
+        "One person with an Amazon offer suggests asking to split the final round over two days. Otherwise you interview for four to five hours in a row. [[aced_sa]]"
+      ]
+    },
+    {
+      id: "tam",
+      group: "similar",
+      imp: "less",
+      title: "Technical account manager and customer success",
+      what: "Here the customer has already bought. You keep them running, using the product and renewing. Interviews ask less about winning and more about priorities, bad news and use.",
+      table: {
+        head: ["Employer", "What is printed or reported"],
+        rows: [
+          ["AWS", "An assessment, a one-hour technical screen and four to five final interviews, without coding [[pf_aws]]"],
+          ["MongoDB (2021)", "A role-play with a future colleague after a preparation call, then a list of made-up accounts to put in order [[mongo_cs]]"],
+          ["PostHog", "A short pitch and scenario questions, then a paid full day of real tasks [[posthog]]"]
+        ]
+      },
+      more: ["**Why this tag.** Only 7 of the 76 reports are for customer success jobs. [[tally]] But the questions overlap with the rest of this page, and a career in support or data work fits well here."],
+      breaks: [
+        "Talking only about friendly calls. PostHog says that the question is whether the customer set it up and uses it. [[posthog_csm]]",
+        "\"I'd raise a ticket.\" [[posthog_csm]]",
+        "Treating all customers as equally urgent."
+      ],
+      checks: [
+        "Take ten made-up accounts with size, use and renewal date. Put them in order, and say why in two minutes.",
+        "Prepare one story where you noticed a problem before the customer did.",
+        "For AWS, go wide over the main areas first, and choose two or three that you can defend in depth. [[pf_aws]]"
+      ],
+      next: [
+        { q: "\"Two customers need you at the same time.\"", a: "Say who is losing what, right now. Help that one first, and give the other a time." },
+        { q: "\"How do you measure success?\"", a: "By use and results, then by renewal. A happy call is not a measure." }
+      ],
+      q: "A customer pays for your product but hardly uses it. The contract ends in four months. What do you do?",
+      a: "I find out why before I offer anything. I look at who used it, when it dropped, and what they tried last. Then I call the person who uses it, not only the one who signed. \"Show me how you did this task last week.\" Often it's something small. A person who knew it well has left, or the first setup was never finished. Then I pick one job that matters to them, and I get it working with them in two weeks. Not ten features, one job. I agree on a number with their manager, such as hours saved a week. After a month I show it. If it's good, the talk about the contract is easy, and I bring in the account manager early. If it isn't, I say so. Sometimes the honest answer is a smaller contract. PostHog tells of a customer whose bill they helped to cut by about a fifth, and who later signed again for about double. Four months is enough for this, if I start this week.",
+      basis: "know",
+      s: "posthog_csm mongo_cs",
+      deep: [
+        "PostHog shared its numbers for one of these jobs: about 6,000 people applied or were contacted, 479 had a first call, 187 a technical interview, 41 a paid day, and 12 got an offer. [[posthog_csm]] Silence after an application says little about you.",
+        "One person who passed the AWS loop describes four one-hour rounds over two days. One was a fast quiz over six areas. Another went deeper after each right answer. [[amir]] Being pushed until you do not know is normal there."
+      ]
+    },
+    {
+      id: "impl",
+      group: "similar",
+      imp: "less",
+      title: "Implementation and onboarding",
+      what: "You take a customer from the signed contract to daily use: plan, data, connections, training, going live. The titles are implementation analyst, consultant, specialist or engineer. The work is close to forward deployed work, with more planning and less new code.",
+      table: {
+        head: ["Stage", "What they ask about it"],
+        rows: [
+          ["Start", "Who has to be there, and what do you need from them?"],
+          ["Data", "How do you move it, and how do you know that nothing is missing?"],
+          ["Connections", "What if the other system has no good way in?"],
+          ["Test", "Who says that it is ready, and with which proof?"],
+          ["Going live", "What do you do if it fails on the first morning?"]
+        ]
+      },
+      more: ["**Why this tag.** We found few reports for these jobs, so the evidence is thin. Kong's published exercise is the best picture: a kickoff call with a played customer, a written recap within a day, a build with a surprise in it, and a call to show the result. [[kong]] MeridianLink says that its video interview may include an exercise for the job. [[meridian]]"],
+      breaks: [
+        "Starting with the software and not with the customer's day.",
+        "No plan for wrong or missing data.",
+        "Saying \"ready\" without somebody on the customer's side who agrees.",
+        "Hiding a delay until the last week."
+      ],
+      checks: [
+        "Write a one-page plan for a made-up customer: five stages, who does what, and one test for each stage.",
+        "Practice the recap. Half a page after a call: what we agreed, what does not fit together, what happens next.",
+        "Prepare the check for moved data: count the rows, add up one amount, and open ten records by hand."
+      ],
+      next: [
+        { q: "\"The customer does not send the data.\"", a: "Find out what is hard about it. Offer to do the first export together on a call. Then show what the delay does to the date." },
+        { q: "\"Do you go live on Friday?\"", a: "Not if nobody is there on Saturday." }
+      ],
+      q: "You start a new implementation on Monday. What do you do in the first week?",
+      a: "On Monday I read what we sold them, and I ask our salesperson what was promised out loud. Those two are not always the same. On Tuesday I meet the customer. I want three people there: the one who pays, the one who will use it every day, and the one who has the data. I ask what must work on the first day, and what date can't move, such as the end of the quarter. On Wednesday I ask for a sample of the real data, the ugly part too. Old records, special characters, empty fields. On Thursday I load that sample, and I count. If a thousand rows went in, are there a thousand, and is the total the same? That's where I find the surprises, while there's still time. On Friday I send half a page. What we agreed, who owes what by when, the two risks I see, and the test that decides whether we go live. Then I ask them to correct it. If that page is right, the next six weeks are much easier.",
+      basis: "know",
+      s: "kong meridian ethyca"
+    },
+    {
+      id: "strategist",
+      group: "similar",
+      imp: "less",
+      title: "Deployment strategist and deployment manager",
+      what: "You find out where a customer should use the product, prove that it pays, and get people to use it. There is less code than in a forward deployed job, and more presenting to leaders.",
+      table: {
+        head: ["Employer", "What people report"],
+        rows: [
+          ["Palantir", "A talk about motivation, a vague problem, a new query language or a data case [[pf_pal]]"],
+          ["Sierra", "Values, a take-home that you present, a talk about designing an agent, the hiring manager [[ac_sierra]]"],
+          ["Cursor", "Teach a large group with a live demo, then defend the result of a pilot to executives. No coding [[ac_cursor]]"],
+          ["OpenAI", "Fast questions on product and project decisions, then a presentation [[c_oaids]]"]
+        ]
+      },
+      more: ["**Why this tag.** The job is newer and rarer, and what we know rests on candidate reports and prep sites. The rounds are the ones you already know from this page: a vague problem, a talk and a customer."],
+      breaks: [
+        "Talking about the technology to people who asked about money.",
+        "A result with no \"before\". Nobody can tell what changed.",
+        "Being vague about why you want this job. A Palantir strategist says that they can tell at once if you did not prepare. [[c_palds]]"
+      ],
+      checks: [
+        "Prepare one example of a pilot result with before, after, cost, and what else could explain it.",
+        "Teach something to a group of three or more people, and ask them what was unclear.",
+        "Write one page for an executive: the result, the decision that you want, the risk."
+      ],
+      next: [
+        { q: "\"How do you get people to use it?\"", a: "Start with one team that wants it. Let them show it to the others." },
+        { q: "\"What if it does not pay?\"", a: "Say so, and say where it might. That is worth something to them, too." }
+      ],
+      q: "How would you show a customer that a pilot was worth the money?",
+      a: "I agree on the measure before the pilot starts, because afterwards everybody chooses the number they like. Say 40 people write reports, and each one takes about two hours. I'd time ten real reports first, so we have a \"before\" that nobody can argue with. After four weeks I time ten more. Say it's now one hour and a quarter. That saves 45 minutes a report. With 40 people and three reports a week each, it's 90 hours a week. Then I'm careful with the claim. Saved hours are not saved money, unless something else gets done in them. So I ask the manager what happened with the time, and I use their answer. I also say what doesn't fit. \"Two people became slower, and here's why.\" At the end I show one page: before, after, what it cost, what we don't know, and what I'd do next. If the honest number is small, I say that too. A leader who was once shown a wrong number won't sign a second time.",
+      basis: "know",
+      s: "ac_cursor ac_sierra"
+    },
+    {
+      id: "ask",
+      group: "end",
+      imp: "more",
+      title: "The questions you ask them",
+      what: "Every round ends with \"What questions do you have?\" It is still part of the interview. Good questions show that you already think about the work, and the answers tell you if the job is a good one.",
+      table: {
+        head: ["Ask", "A good sign", "A warning"],
+        rows: [
+          ["How many account executives does each solutions engineer support?", "A clear number, about four or fewer", "\"It depends\", and nobody knows"],
+          ["Who looks after the demo system?", "A named person or team", "\"Everybody has their own\""],
+          ["How many pilots did you run last quarter, and how many became customers?", "They know both numbers", "They count only the pilots"],
+          ["Who owns the code when a project ends?", "A named team", "You, for every customer, for ever"],
+          ["Tell me about the last deal or project that went badly.", "A real one, and what changed", "\"We can't think of one\""]
+        ]
+      },
+      more: ["**Why this tag.** It is in every round. A Cresta recruiter sees it come up in the feedback again and again when someone asked nothing. [[cresta]] The first three questions come from a staffing firm's list. [[kore1]] The middle value of four comes from a worldwide benchmark. [[psc_metric]]"],
+      breaks: [
+        "\"No, you've answered everything.\"",
+        "Asking the final panel what the job is. A solutions architect candidate at VMware did that in 2023. In the feedback call it was named as one of two reasons for the no. [[hn_vmware]] Ask the recruiter and the manager, early.",
+        "Questions that the website answers.",
+        "Only questions about pay and holidays.",
+        "The same question to all five people."
+      ],
+      checks: [
+        "Prepare two questions for each kind of person: recruiter, manager, colleague, executive.",
+        "Write down one thing that they say in the round, and ask about that. It is always the best question.",
+        "Keep pay and holidays for the recruiter."
+      ],
+      next: [
+        { q: "There is time for only one question.", a: "\"What would the person in this job have to do in the first six months for you to say that it was a good choice?\"" }
+      ],
+      q: "What questions do you have for us?",
+      a: "\"Three, if we have time. First, you said earlier that security reviews slow down most of your deals. Who works on those today, and would that be part of this job? Second, tell me about the last pilot that didn't turn into a customer. What did the team learn from it? I ask because I'd like to know how you talk about things that went wrong. And third, think of the best person you've had in this role. What did they do that others didn't?\" Then I listen, and I ask one more thing about whatever sounded most honest. If only a minute is left, I take the third one. For the manager I'd add how success is measured, and by whom. For a future colleague I'd ask what they spent yesterday on. That gives a better picture of the job than any posting. At the end I ask about the next step and the date, and I thank them.",
+      basis: "sample",
+      s: "cresta kore1"
+    },
+    {
+      id: "pay",
+      group: "end",
+      imp: "less",
+      title: "Pay",
+      what: "Many solutions engineer jobs pay a base and a variable part. The two together are called **on-target earnings** (OTE). You get the full amount only if the target is met, so ask how often that happens. Forward deployed jobs are often paid like engineering jobs, with a base and shares.",
+      table: {
+        head: ["Example", "What was printed"],
+        rows: [
+          ["Usual split for solutions engineers", "70/30, 75/25 or 80/20 [[psc_pay]]"],
+          ["Fivetran, customer solutions architect", "80% base and 20% variable [[fivetran]]"],
+          ["Backblaze, solutions engineer", "$99,000 to $108,000 base, plus variable pay and shares [[backblaze]]"],
+          ["Sales engineers in the US, June 2026", "Middle values: $145,000 base, $203,000 in total. About 60% reach the target [[quota]]"],
+          ["Cresta, forward deployed", "$185,000 to $235,000 base [[cresta]]"]
+        ]
+      },
+      more: ["**Why this tag.** Pay comes up in the first call and at the end. It is rarely a test, but a number that you say too early can cost you."],
+      breaks: [
+        "Comparing one job's base with another job's total.",
+        "Naming a number before you know the split.",
+        "Accepting on the phone, on the same day."
+      ],
+      checks: [
+        "Write down your lowest base, and keep it apart from the total.",
+        "Ask four things: the split, what the variable part is tied to, how many people reached the target last year, and what happens in the first months.",
+        "Ask if the target is your own or shared by the team. [[kore1]]"
+      ],
+      next: [
+        { q: "\"Would you take less for a great team?\"", a: "\"The range we talked about works for me. Let's first see if it's the right job for both of us.\"" }
+      ],
+      q: "What are your pay expectations?",
+      a: "\"I'd like to understand the job a bit better before I name a number. What range have you set for it, and how is it split between base and variable?\" Most recruiters answer that, and often it's in the posting already. If it fits, I say so. \"That range works for me. Where I'd land in it depends on the split, and on what the variable part is tied to.\" If they need a number first, I give a base, not a total. \"For the base, I'm looking at this range.\" I choose a range where I'd be happy at the lower end, because that's often where the offer starts. Then I ask one more question. \"How many people on the team reached their target last year?\" If it was most of them, the total is real. If it was a few, I count only the base. I stay friendly about it. It's a normal question in this kind of job, and people in sales respect it.",
+      basis: "sample",
+      s: "psc_pay kore1 quota"
+    },
+    {
+      id: "close",
+      group: "end",
+      imp: "less",
+      title: "References, timing and the offer",
+      what: "After the last round they check your story, compare people and decide. Some employers ask for references earlier than you may expect. Many also ask people you did not name.",
+      table: {
+        head: ["Employer", "What it says about timing or references"],
+        rows: [
+          ["AWS", "Tries to answer within two business days after the phone interview [[aws_hire]]"],
+          ["OpenAI", "An answer within a week after the final interviews. May ask for references then [[openai]]"],
+          ["PostHog", "Aims to answer within 48 hours after its paid day [[posthog]]"],
+          ["Databricks", "Aims to give feedback within 48 hours after the last interview, and says that the whole process typically takes two to three months [[dbx_prep]]. References come after the presentation, before the offer [[dbx_pdf]]"],
+          ["Anthropic", "References may be asked for early, says a prep guide [[ac_anth]]"]
+        ]
+      },
+      more: ["**Why this tag.** 67% of managers in the survey asked people they knew about a candidate, and 60% took formal references. [[survey]] You cannot practice this part, but you can prepare it in an hour."],
+      breaks: [
+        "Asking a former manager for a reference on the day it is needed.",
+        "Using another offer as a threat.",
+        "Going silent after a rejection. Teams do come back."
+      ],
+      checks: [
+        "Ask three people now: a manager, a close colleague, and somebody from the customer's side. A salesperson who worked with you is a good choice as well. [[psc_inside]]",
+        "Send each of them the posting and two things that they saw you do.",
+        "Write a thank-you note of three lines within a day. Name one thing from the talk."
+      ],
+      next: [
+        { q: "\"Can you decide by tomorrow?\"", a: "\"I'm very interested. I'd like to read it properly and answer by Friday. Is that possible?\"" },
+        { q: "You are turned down.", a: "Thank them, and ask one question: \"What one thing should I work on?\" Some will answer." }
+      ],
+      q: "Another company has made you an offer. How do you tell the one you like more?",
+      a: "I tell the recruiter the same day, and I keep it simple and true. \"I want to be open with you. I have an offer from another company, and they need an answer by the 14th. Your job is the one I'd like most, because of the work with customers that we talked about. Is there a way to finish the last step before then?\" I name the date, because that's what they can work with. I name the other company only if they ask and I don't mind. I don't name the pay unless it helps, and I never invent an offer. If they can't be faster, I ask the other company for a few more days. That's a normal request. If they do speed up, I still prepare the last round as if there were no offer. And if it doesn't work out, I've lost nothing by saying it early. Recruiters move between companies, and they remember who was straight with them.",
+      basis: "know",
+      s: "openai aws_hire"
+    },
+    {
+      id: "leaveout",
+      group: "end",
+      imp: "skip",
+      title: "What you can leave out",
+      what: "These things appear in many guides, but we found little sign of them in postings, employers' pages or reports. Leave them until everything else on this page is easy.",
+      table: {
+        head: ["Leave out", "Because"],
+        rows: [
+          ["Saying MEDDPICC letter by letter", "Only 2 of 32 employers of solutions engineers name it, MongoDB and Cognition [[tally]]. Backblaze lists it as a plus [[backblaze]]. For the others, know what it is for"],
+          ["Hard algorithm puzzles", "Some forward deployed loops start with one, such as Scale AI and Palantir [[c_scale c_palinf]]. For the others, ask before you practice"],
+          ["Brain teasers", "AWS says that it avoids them [[aws_hire]]"],
+          ["Learning 200 cloud services", "A former AWS hiring manager calls it wasted effort [[exaws]]"],
+          ["A plan for your first 90 days", "It is in none of the 76 reports [[tally]]"],
+          ["Personality and thinking tests", "Each was used by just under 20% of managers [[survey]], and you cannot study for them"]
+        ]
+      },
+      breaks: ["Spending the last evening on these, because they feel like studying. Speaking out loud feels worse, and helps more."],
+      checks: [
+        "Look at your list of things to learn. Cross out what no round on your own list will ask for.",
+        "Use the time for one more practice run, out loud, with another person."
+      ],
+      q: "You have one week before the interviews. What do you leave out?",
+      a: "I start from the rounds, not from the subject. I write down what each round will ask me to do, and I leave out everything that none of them needs. For most of these jobs, that means no hard algorithm puzzles, no long lists of cloud services, and no sales method by heart. What stays is short. On two days I practice the demo or the talk out loud, once with a friend who interrupts. On one day I do vague problems, or a design, with a timer. On one day I write small programs on messy data, if there's a coding round. On one day I tell my six stories, and I cut each one to two minutes. One evening goes to the company: use the product, read a customer story, write three questions. The last evening is free. If I'm not sure whether something belongs on the list, I ask the recruiter. That costs one email, and it can save me two days.",
+      basis: "know",
+      s: "tally exaws"
+    }
+  ]);
+})();

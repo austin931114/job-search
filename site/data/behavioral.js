@@ -6128,6 +6128,294 @@ window.BEHAVIORAL = {
     "\"I told you so.\"",
     "Helping only halfway after you lost the argument."
    ]
+  },
+  {
+   "id": "sef-p01",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "se-fde:sef-p01"
+   ],
+   "cluster": "influence",
+   "q": "Tell me about your work with a salesperson, or with a colleague whose goal was different from yours.",
+   "theme": "Two goals, one customer",
+   "emp": [
+    "sumo",
+    "outreach",
+    "ramp"
+   ],
+   "values": [
+    "sumo-win",
+    "outreach-team",
+    "ramp-team"
+   ],
+   "look": [
+    "What each of you wanted, told fairly",
+    "Where the two goals clashed, in one concrete case",
+    "What you agreed on, and who said what to the customer",
+    "What the other person would say about it today"
+   ],
+   "avoid": [
+    "Jokes about salespeople.",
+    "A story in which only you were right."
+   ]
+  },
+  {
+   "id": "sef-p02",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "se-fde:sef-p02"
+   ],
+   "cluster": "decision",
+   "q": "Tell me about a test or a pilot that you ran with users. How did you know if it had worked?",
+   "theme": "A test with an end",
+   "emp": [
+    "gitlab",
+    "rescale",
+    "outreach"
+   ],
+   "values": [
+    "gitlab-customer",
+    "rescale-iter",
+    "outreach-own"
+   ],
+   "look": [
+    "The one decision that the test was for",
+    "What you wrote down before the start: a number, a date, a person",
+    "What came out, also the part that surprised you",
+    "What happened after it"
+   ],
+   "avoid": [
+    "\"They liked it\", without a number.",
+    "Choosing the measure after you had seen the result."
+   ]
+  },
+  {
+   "id": "sef-p03",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "se-fde:sef-p03"
+   ],
+   "cluster": "bad-news",
+   "q": "Tell me about a time when you told a customer something that hurt your own side.",
+   "theme": "Honest at a price",
+   "emp": [
+    "affirm",
+    "outreach",
+    "dataiku"
+   ],
+   "values": [
+    "affirm-fine",
+    "outreach-advisor",
+    "dataiku-long"
+   ],
+   "look": [
+    "What it was going to cost you or your team",
+    "How soon you said it, and in which words",
+    "What you offered instead",
+    "What the customer did with it later"
+   ],
+   "avoid": [
+    "A story in which being honest cost nothing.",
+    "Blaming the colleague who had promised it."
+   ]
+  },
+  {
+   "id": "sef-p04",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "se-fde:sef-p04"
+   ],
+   "cluster": "ambiguity",
+   "q": "Tell me about a project where the goal changed when you were halfway through.",
+   "theme": "A change in the middle",
+   "emp": [
+    "rescale",
+    "affirm",
+    "ramp"
+   ],
+   "values": [
+    "rescale-iter",
+    "affirm-push",
+    "ramp-amp"
+   ],
+   "look": [
+    "How you noticed, and how quickly",
+    "What stayed, what you threw away, and what you built new",
+    "How you told the people who were waiting for the old version",
+    "What you do differently at the start since then"
+   ],
+   "avoid": [
+    "Complaining that people don't know what they want.",
+    "Hiding the work that was lost."
+   ]
+  },
+  {
+   "id": "sef-p05",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "se-fde:sef-p05"
+   ],
+   "cluster": "mistake",
+   "q": "Tell me about something of yours that failed after it had gone live.",
+   "theme": "A failure that people noticed",
+   "emp": [
+    "gitlab",
+    "sumo",
+    "affirm"
+   ],
+   "values": [
+    "gitlab-ownership",
+    "sumo-own",
+    "affirm-onus"
+   ],
+   "look": [
+    "Who noticed it first, you or the users",
+    "What they heard from you in the first hour",
+    "The real reason, in one sentence that anybody understands",
+    "What makes it less likely now: a test, an alert, a limit"
+   ],
+   "avoid": [
+    "A failure that was somebody else's.",
+    "Ten minutes about the technology, and nothing about the people."
+   ]
+  },
+  {
+   "id": "sef-p06",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "se-fde:sef-p06"
+   ],
+   "cluster": "proudest",
+   "q": "Tell me about something that you took from a first talk to daily use.",
+   "theme": "From the first talk to daily use",
+   "emp": [
+    "outreach",
+    "rescale",
+    "ramp"
+   ],
+   "values": [
+    "outreach-own",
+    "rescale-run",
+    "ramp-own"
+   ],
+   "look": [
+    "The person who had the problem, and what they said at the start",
+    "What you left out of the first version, and why",
+    "The moment when people really began to use it",
+    "How many use it today, or why they stopped"
+   ],
+   "avoid": [
+    "Ending the story on the day it went live.",
+    "Saying \"we\" for every step."
+   ]
+  },
+  {
+   "id": "sef-p07",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "se-fde:sef-p07"
+   ],
+   "cluster": "feedback",
+   "q": "Tell me about advice that you didn't like at first, and used anyway.",
+   "theme": "Taking advice",
+   "emp": [
+    "ramp",
+    "rescale",
+    "dataiku"
+   ],
+   "values": [
+    "ramp-grow",
+    "rescale-growth",
+    "dataiku-open"
+   ],
+   "look": [
+    "The advice in the words of the person who gave it",
+    "Why it hurt, or why you thought it was wrong",
+    "What you tried, and what changed",
+    "Another time when you asked for advice yourself"
+   ],
+   "avoid": [
+    "Advice that is praise in disguise, such as \"I work too much\".",
+    "Explaining why they were wrong."
+   ]
+  },
+  {
+   "id": "sef-p08",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "se-fde:sef-p08"
+   ],
+   "cluster": "idea",
+   "q": "Tell me about something that users told you, and that changed what your team built.",
+   "theme": "From the user to the product",
+   "emp": [
+    "gitlab",
+    "sumo",
+    "schneider"
+   ],
+   "values": [
+    "gitlab-customer",
+    "sumo-cust",
+    "schneider-cur"
+   ],
+   "look": [
+    "What exactly they said or did, and how many of them",
+    "How you showed it to the people who decide: a number, a recording, a case",
+    "What was built, or why it wasn't",
+    "What you told the users afterwards"
+   ],
+   "avoid": [
+    "\"I passed it on\", and nothing after that.",
+    "One loud customer, told as if it had been all of them."
+   ]
+  },
+  {
+   "id": "sef-p09",
+   "roles": [
+    "solutions"
+   ],
+   "from": [
+    "se-fde:sef-p09"
+   ],
+   "cluster": "detail",
+   "q": "Tell me about a time when an AI tool gave you something wrong. How did you notice?",
+   "theme": "Checking the machine",
+   "emp": [
+    "gitlab",
+    "schneider",
+    "affirm"
+   ],
+   "values": [
+    "gitlab-speed",
+    "schneider-mastery",
+    "affirm-onus"
+   ],
+   "look": [
+    "What you had asked for, and what came back",
+    "How you noticed: a test, a number that looked odd, a second source",
+    "What would have happened if you hadn't",
+    "What you check since then, every time"
+   ],
+   "avoid": [
+    "\"I always check everything.\" Name one case.",
+    "Making fun of the tool, or of people who use it."
+   ]
   }
  ],
  "choices": [

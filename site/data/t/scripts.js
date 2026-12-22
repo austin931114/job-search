@@ -282,10 +282,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "big-o"
   ],
   "topics": [
-   "scripts"
+   "scripts",
+   "livecoding"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
    "support": "less"
@@ -311,10 +313,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "set-lookup"
   ],
   "topics": [
-   "scripts"
+   "scripts",
+   "livecoding"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
    "support": "less"
@@ -339,10 +343,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "dry-run"
   ],
   "topics": [
-   "scripts"
+   "scripts",
+   "livecoding"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
    "support": "less"

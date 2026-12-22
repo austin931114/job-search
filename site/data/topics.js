@@ -295,5 +295,21 @@ window.TOPIC_LIST = [
   {
     "id": "websec",
     "name": "Attacks and protection"
+  },
+  {
+    "id": "seloop",
+    "name": "Solutions and forward deployed interviews: the rounds"
+  },
+  {
+    "id": "decomp",
+    "name": "Vague customer problems, broken down"
+  },
+  {
+    "id": "livecoding",
+    "name": "Practical code with someone watching"
+  },
+  {
+    "id": "evals",
+    "name": "Testing AI assistants"
   }
 ];

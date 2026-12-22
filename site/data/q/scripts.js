@@ -453,13 +453,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "id": "scr-14",
   "t": "scripts",
   "topics": [
-   "scripts"
+   "scripts",
+   "livecoding"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "solutions": "more"
   },
   "q": "Your script reads the status with `line.split()[8]`. It works on a test file. On the real log it stops with `IndexError: list index out of range`. What is the best change?",
   "o": [
@@ -729,13 +732,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "id": "scr-22",
   "t": "scripts",
   "topics": [
-   "scripts"
+   "scripts",
+   "livecoding"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "solutions": "more"
   },
   "q": "Your repair script has fixed 2,113 of 5,000 records when the network drops. How should it have been written, so that you can simply run it again?",
   "o": [
@@ -901,13 +907,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "id": "scr-27",
   "t": "scripts",
   "topics": [
-   "scripts"
+   "scripts",
+   "livecoding"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "solutions": "less"
   },
   "q": "A script compares each line of a file with every other line. For 1,000 lines it needs 1 second. About how long does it need for 100,000 lines?",
   "o": [
@@ -935,13 +944,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "id": "scr-28",
   "t": "scripts",
   "topics": [
-   "scripts"
+   "scripts",
+   "livecoding"
   ],
   "roles": [
-   "support"
+   "support",
+   "solutions"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "solutions": "more"
   },
   "q": "A script reports the average response time for every hour. On Sunday at 3:00 there were no requests, and it stopped with `ZeroDivisionError`. What is the best change?",
   "o": [

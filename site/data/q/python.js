@@ -6,11 +6,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "py-01",
     "t": "python",
     "topics": [
-      "python"
+      "python",
+      "livecoding"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "q": "A screen asks you to remove duplicate customer ids and keep the first-seen order. What does this code print, and what is its time complexity for n ids?",
     "x": "ids = [3, 1, 3, 2, 1]\nseen = set()\nout = []\nfor i in ids:\n    if i not in seen:\n        seen.add(i)\n        out.append(i)\nprint(out)",
     "o": [
@@ -38,11 +43,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "py-02",
     "t": "python",
     "topics": [
-      "python"
+      "python",
+      "livecoding"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "q": "You need the first event type that occurs exactly once in a log. What does this print?",
     "x": "from collections import Counter\nevents = [\"b\", \"a\", \"c\", \"a\", \"b\", \"d\"]\ncounts = Counter(events)\nprint(next((e for e in events if counts[e] == 1), None))",
     "o": [
@@ -166,11 +176,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "py-06",
     "t": "python",
     "topics": [
-      "python"
+      "python",
+      "livecoding"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "q": "A candidate uses `itertools.groupby` to count rows per region, the way SQL `GROUP BY` would. What does this print?",
     "x": "from itertools import groupby\nregions = [\"east\", \"west\", \"east\", \"east\"]\nprint([(k, len(list(g))) for k, g in groupby(regions)])",
     "o": [
@@ -198,11 +213,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "py-07",
     "t": "python",
     "topics": [
-      "python"
+      "python",
+      "livecoding"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "q": "A report computes a total and a row count from the same parsed values. What does it print?",
     "x": "amounts = (float(x) for x in [\"10\", \"20\", \"30\"])\ntotal = sum(amounts)\nn = len(list(amounts))\nprint(total, n)",
     "o": [
@@ -230,11 +250,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "py-08",
     "t": "python",
     "topics": [
-      "python"
+      "python",
+      "livecoding"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "q": "A script reads orders with `csv.DictReader` and picks the largest order. What does it print?",
     "x": "import csv, io\ndata = \"order_id,amount\\nA1,9\\nA2,10\\nA3,7\\n\"\nrows = list(csv.DictReader(io.StringIO(data)))\ntop = max(rows, key=lambda r: r[\"amount\"])\nprint(top[\"order_id\"], type(rows[0][\"amount\"]).__name__)",
     "o": [
@@ -262,11 +287,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "py-09",
     "t": "python",
     "topics": [
-      "python"
+      "python",
+      "livecoding"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "less"
+    },
     "q": "A job caches a dict to JSON and reloads it on the next run. What happens on the last line?",
     "x": "import json\ncache = {101: \"paid\", 102: \"open\"}\nrestored = json.loads(json.dumps(cache))\nprint(restored[101])",
     "o": [
@@ -326,11 +356,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "py-11",
     "t": "python",
     "topics": [
-      "python"
+      "python",
+      "livecoding"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "q": "A parser handles bad JSON lines. What do the two calls print, in order?",
     "x": "import json\ndef parse(raw):\n    try:\n        rec = json.loads(raw)\n    except json.JSONDecodeError:\n        print(\"bad\")\n        return None\n    else:\n        print(\"ok\")\n        return rec\n    finally:\n        print(\"done\")\n\nparse('{\"id\": 1}')\nparse('{id: 1}')",
     "o": [
@@ -390,11 +425,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "py-13",
     "t": "python",
     "topics": [
-      "python"
+      "python",
+      "livecoding"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "solutions"
     ],
+    "imp": {
+      "solutions": "more"
+    },
     "q": "`orders` has 1,000 rows. After `orders.merge(customers, on=\"customer_id\", how=\"left\")` the result has 1,040 rows. `customers` should hold one row per customer. Which change makes the job fail instead of silently adding rows?",
     "o": [
       "Use `how=\"inner\"` instead of `how=\"left\"`.",

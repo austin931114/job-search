@@ -1,0 +1,483 @@
+// Solutions and forward deployed interview guide, part 5: customer situations. All customers, products and numbers are made up.
+// The discovery ones are role-plays (sim: true): every step stays closed, so you say your line first and then read a good line and the reply.
+(function () {
+  var G = window.INTERVIEW.se;
+  G.scenarioGroups = [
+    { id: "disc", title: "Discovery role-plays" },
+    { id: "demo", title: "Demo day" },
+    { id: "pilot", title: "The pilot" },
+    { id: "after", title: "After the sale" },
+    { id: "build", title: "Building with a customer" },
+    { id: "inside", title: "Inside your own company" }
+  ];
+  G.scenarios = [
+    {
+      id: "ss-1",
+      group: "disc",
+      imp: "more",
+      sim: true,
+      title: "Fourteen bakeries that throw bread away",
+      says: "We saw your ad. Can you show us how it works?",
+      ex: { label: "Your brief", code: "You sell software that tells a shop how much to bake and to order.\nThe buyer owns 14 bakeries. First call, 20 minutes.\nThey hold back four facts. Two is a normal score. Three is good." },
+      steps: [
+        { do: "\"Gladly. So that I show you the right part: what made you look for this now?\"", tells: "\"We throw away a lot of bread. And our best planner leaves in March.\" The first hidden fact: there is a date." },
+        { do: "\"What does the planner do that nobody else can do?\"", tells: "\"She looks at the weather, the school holidays and last week, and she writes the numbers on paper. For all 14 shops.\" So the product has to replace a person, not a program." },
+        { do: "\"How much bread is left over on a normal day?\"", tells: "\"About one loaf in eight. More on Mondays.\"" },
+        { do: "\"What does that cost you in a month?\"", tells: "\"Maybe 9,000 dollars. Nobody has ever added it up.\" The second fact: they have not measured it. So the first step of a test is to measure." },
+        { do: "\"Where are your sales numbers today? How would a tool get them?\"", tells: "\"In the registers. They're 12 years old. I think they send a file at night.\" The third fact, and the biggest technical risk." },
+        { do: "\"Who else would have to agree?\"", tells: "\"My brother. He looks after the money. We once paid for a program that nobody used, and he still talks about it.\" The fourth fact: the objection you will hear later." },
+        { do: "Say it all back, and ask what you got wrong.", tells: "\"That's right. And it has to work before Easter. That's our biggest week.\" The best fact often comes when you sum up." }
+      ],
+      fix: "No feature was shown, and that is fine. You leave with the cost, the date, the technical risk, the second decision maker and the old wound. The next step is small and uses their own data.",
+      tell: "So your planner leaves in March, one loaf in eight is thrown away, and it has to work before Easter. Could you send me one night file from two shops by Thursday? Then I'll show you and your brother your own numbers, not a demo.",
+      s: "kore1 dg_sa"
+    },
+    {
+      id: "ss-2",
+      group: "disc",
+      imp: "more",
+      sim: true,
+      title: "Nine clinics that miss calls, and want a price",
+      says: "We miss too many phone calls. What does your assistant cost?",
+      ex: { label: "Your brief", code: "You sell an AI assistant that answers the phone and books appointments.\nThe buyer runs operations for nine clinics. First call, 20 minutes.\nThe price is not yours to give." },
+      steps: [
+        { do: "\"It depends on the number of calls, and my colleague will send you a price tomorrow. To make it a real one: how many calls do you get, and how many do you miss?\"", tells: "\"About 1,100 a day. We miss maybe 200.\" You answered the question, and you got a number back." },
+        { do: "\"When do you miss them?\"", tells: "\"Mostly on Mondays, between eight and nine.\" So this is one bad hour, not a bad day." },
+        { do: "\"What do people want when they call in that hour?\"", tells: "\"Half want an appointment. A lot of them want test results.\" A machine must not read out test results. Now you know what it can take over, and what it can't." },
+        { do: "\"What happens to the ones you miss?\"", tells: "\"They call again, or they go to the clinic across the street.\" That is the cost. Ask how many patients are new." },
+        { do: "\"Which system holds the appointments? Can another program write into it?\"", tells: "\"We've had trouble with that. The supplier only lets us read.\" The biggest risk of the project came out with one plain question." },
+        { do: "\"Is there anyone who'd rather not have this?\"", tells: "\"Our medical director. She thinks patients will hate it.\" Ask to meet her early, and ask what she would need to hear." },
+        { do: "\"Why look at this now?\"", tells: "\"The contract with our call center ends on 30 June.\" There is your date." }
+      ],
+      fix: "You did not refuse the price question, and you did not guess either. The plan gets smaller: only appointment calls, only Monday mornings at first, and one open question about writing into the system.",
+      tell: "What I heard is that Mondays from eight to nine are the problem, and that about half of those calls are appointments. Test results stay with your team. Before I promise anything, I want to know if we can write into your appointment system. Could we have your supplier and your medical director on a call next week?",
+      s: "kore1 quotain"
+    },
+    {
+      id: "ss-3",
+      group: "disc",
+      imp: "more",
+      sim: true,
+      title: "The engineer who has read everything",
+      says: "I've read your documentation. I doubt that it works at our size.",
+      ex: { label: "Your brief", code: "You sell a tool that watches data pipelines and warns when data is late or wrong.\nThe buyer leads the data team of an insurance company.\nTheir manager asked for this call. They did not." },
+      steps: [
+        { do: "\"You may be right. What size are we talking about, and which part made you doubt it?\"", tells: "\"Six thousand tables. Your page on limits says nothing above two thousand.\" A real, precise worry. Take it seriously." },
+        { do: "\"I don't know the answer for 6,000. I'll find out who has run that many, and write to you by tomorrow. May I ask what you use today?\"", tells: "\"Something that I built myself.\" Careful now. You are talking about their own work." },
+        { do: "\"What does it do well?\"", tells: "\"It checks every table each night. It's fast.\" Praise from you would sound false. A question does more." },
+        { do: "\"And when did it last let you down?\"", tells: "\"In October. A supplier changed a column, and we paid wrong bonuses for two weeks.\" There is the pain, and it has a price." },
+        { do: "\"Who found out, and how?\"", tells: "\"A sales agent. He called my manager.\" So that is why the manager asked for this call." },
+        { do: "\"Who looks after your tool when you're on holiday?\"", tells: "\"Nobody.\" Say nothing for a moment. They heard it too." },
+        { do: "\"What would you need to see to change your mind?\"", tells: "\"That it finds the October error. On our data.\" They have just written the test for you." }
+      ],
+      fix: "You did not defend the product once. You owe one answer by tomorrow, and you have a test that they invented themselves. That is worth more than any slide.",
+      tell: "So the test is simple. We take the October data, change nothing, and see if it catches the column. If it doesn't, you were right. I'll send you the answer about 6,000 tables by tomorrow noon, even if it's no.",
+      s: "dg_sa kore1"
+    },
+    {
+      id: "ss-4",
+      group: "disc",
+      imp: "more",
+      sim: true,
+      title: "The buyer who gives one-word answers",
+      says: "So. What do you have for us?",
+      ex: { label: "Your brief", code: "You sell a search tool for support teams.\nThe buyer is the head of support at a company that rents out tools.\nThey have had two sales calls today already." },
+      steps: [
+        { do: "\"Before I talk, one question. If this call is a waste of time for you, what will have been missing?\"", tells: "\"Something new.\" A short answer, but an answer." },
+        { do: "\"Fair. Can you tell me about yesterday? What was the first bad ticket?\"", tells: "\"A customer with a broken saw. He waited three hours.\" Yesterday is easier to talk about than \"your process\"." },
+        { do: "\"Three hours. What was happening in that time?\"", tells: "\"My colleague was looking for the manual.\" Now they are talking about the work, and not about you." },
+        { do: "\"How often does somebody look for a manual like that?\"", tells: "\"All day.\" Stay on it. Ask for a number they can count: \"For the last ten tickets, how many?\"" },
+        { do: "\"Of the last ten tickets, how many needed the manual?\"", tells: "\"Six? Seven?\" That is a fact to test, not to believe. Offer to count it with them." },
+        { do: "\"What did you try before?\"", tells: "\"A shared folder. It's a mess now.\" So the problem will be who keeps the documents in order. Say that openly." }
+      ],
+      fix: "Short questions about something real opened the talk. \"Tell me about your challenges\" would have got one more word. If somebody stays closed, offer to stop early. That often opens them up as well.",
+      tell: "Let me suggest something small. We count your next fifty tickets together, and see how many need a manual. If it's fewer than ten, I'll tell you not to buy this.",
+      s: "dg_sa"
+    },
+    {
+      id: "ss-5",
+      group: "disc",
+      imp: "more",
+      sim: true,
+      title: "A window maker whose offers take three weeks",
+      says: "Everything takes too long here. We need AI.",
+      ex: { label: "Your brief", code: "You are a forward deployed engineer. Your company sells a platform for data and AI.\nThe customer makes windows to order, for builders.\nThe contract is signed. You have four weeks to show something." },
+      steps: [
+        { do: "\"Which kind of order takes too long, and who complains about it?\"", tells: "\"Small ones. A builder who needs four windows waits three weeks for a price. Our sales chief loses them to the shop next door.\" One kind, one number, and one person who cares." },
+        { do: "\"Can we follow one of them, from the first email to the price?\"", tells: "\"It comes in by email. We type it into our system. Then a technician checks the sizes.\" Draw it while they talk." },
+        { do: "\"Of the three weeks, how much is work, and how much is waiting?\"", tells: "\"Work? Maybe an hour and a half.\" So it is waiting. A faster check by AI would save minutes, not weeks." },
+        { do: "\"Where does it wait the longest?\"", tells: "\"Something is always missing. We write back, and the builder answers a week later, from the next building site.\" That is the weak step." },
+        { do: "\"What is missing most often?\"", tells: "\"How thick the wall is. Or which side it opens to.\" Two things. They could be asked for while the builder is still writing." },
+        { do: "\"Do you have the old requests as files? Could I see twenty of them?\"", tells: "\"They're emails. Some are photos of a drawing on a piece of wood.\" Now you know the real work. Ask who may see them." }
+      ],
+      fix: "The customer asked for AI. The first version is a short form that says at once what is missing. Reading the photos can come second. It also shows how often each thing was missing.",
+      tell: "In four weeks I'd like to have one thing working: a builder who asks for four windows hears within a minute what's missing, not after a week. We'll compare fifty new requests with fifty old ones. May I sit next to your team on Tuesday morning?",
+      s: "pal_open dg_fde"
+    },
+    {
+      id: "ss-6",
+      group: "disc",
+      imp: "less",
+      sim: true,
+      title: "The fan who cannot buy",
+      says: "I love it! Can we start on Monday?",
+      ex: { label: "Your brief", code: "You sell a tool that writes and checks reports.\nThe buyer is an analyst at a large bank who found you at a conference.\nEverything in this call will feel good. That is the danger." },
+      steps: [
+        { do: "\"I'm glad! What would you do with it on Monday?\"", tells: "\"The weekly risk report. It takes me all of Friday.\" A real use. Good." },
+        { do: "\"Who else gets that report, and what would change for them?\"", tells: "\"My director. She doesn't know about this yet.\" Here is the first gap." },
+        { do: "\"What does your director care about most this year?\"", tells: "\"Mistakes. We had a finding from the auditors in spring.\" So saving a Friday will not sell it. Fewer mistakes might." },
+        { do: "\"How does your bank bring in a new tool?\"", tells: "\"There's a security form. My colleague said it took him five months.\" Not Monday, then." },
+        { do: "\"Is there money for it this year?\"", tells: "\"I'd have to ask.\" An honest answer. Do not make them feel small." },
+        { do: "\"Would you like to show it to your director together with me?\"", tells: "\"Could you help me with what to say?\" Yes. This is how a fan becomes a champion." }
+      ],
+      fix: "Enthusiasm is not a decision. You found the use, the person who matters, what that person cares about, and five months of security. Plan for that, and tell your account executive the truth about the date.",
+      tell: "I'd like this to work, so let's not start on Monday. Let's take twenty minutes to prepare one page for your director. It should be about mistakes, not about your Fridays. And let's ask for the security form now, because it's the slowest part.",
+      s: "dg_sa psc_sec"
+    },
+    {
+      id: "ss-7",
+      group: "demo",
+      imp: "more",
+      title: "The evening before, the demo account is empty",
+      says: "Your panel is at ten tomorrow. You log in to check, and somebody has deleted your data.",
+      steps: [
+        "Decide in ten minutes: rebuild it, or change the plan? Count the screens that you really need. It is often three.",
+        "Rebuild only those three, with a handful of records that have believable names and numbers.",
+        "Take screenshots of each one as soon as it works. That is your backup, and maybe your demo.",
+        "Run through it once, out loud, with a clock.",
+        "Write to nobody at eleven at night. If something will be missing, say it in the first minute tomorrow."
+      ],
+      fix: "Three screens that tell the customer's story are better than twelve that you clicked through in a hurry. Next time, keep a script that loads your demo data, and run it two days before.",
+      tell: "One note before we start. The history view uses sample numbers today. Everything else is live.",
+      s: "quotain kore1"
+    },
+    {
+      id: "ss-8",
+      group: "demo",
+      imp: "more",
+      title: "A vice president joins, and nobody told you",
+      says: "Hi everyone, I'm the VP of operations. I have fifteen minutes. Go ahead.",
+      steps: [
+        "Welcome them, and ask one question: \"What would make these fifteen minutes useful for you?\"",
+        "Say the problem in one sentence, with the number that your contact gave you. Look at your contact, so that they can agree.",
+        "Show the end result first. Leave out how it works.",
+        "Stop after eight minutes and ask, \"Is this the right problem?\"",
+        "When they leave, go back to the plan for the others. They still need the details."
+      ],
+      fix: "You had two audiences, and you served them one after the other. The vice president heard a problem, a result and a question. The team got its details afterwards.",
+      tell: "Your branches lose about half an hour every morning, because yesterday's returns are missing. In the next eight minutes I'll show you what a branch manager would see instead. Then I'd like to hear if that's worth solving this quarter.",
+      s: "quota c_oaids"
+    },
+    {
+      id: "ss-9",
+      group: "demo",
+      imp: "more",
+      title: "They ask three times for something you do not have",
+      says: "And it works offline, right? Our drivers have no signal.",
+      steps: [
+        "Answer in the first word: \"No.\" Then be quiet for a second.",
+        "Ask what happens today when there is no signal, and how long it lasts.",
+        "Find out if it is a must. \"If everything else fits and this is missing, would you still go on?\"",
+        "If there is another way, show it and call it that: \"It saves the form and sends it later. It does not show new orders until then.\"",
+        "Write it down where they can see it. Say what you will do with it, and by when they will hear from you."
+      ],
+      fix: "When somebody asks three times, it is a requirement and not a question. Better to lose half a day on it now than the customer in month two.",
+      tell: "No, it doesn't work offline today. It keeps what your driver types and sends it later, but new orders don't arrive without a signal. How long are your drivers usually without one? If it's ten minutes, we may be fine. If it's half a day, we're not the right tool yet.",
+      s: "gl_obj backblaze"
+    },
+    {
+      id: "ss-10",
+      group: "demo",
+      imp: "less",
+      title: "Thirty minutes of material, twelve minutes left",
+      says: "This has been a great discussion. Sorry, we have to stop at eleven sharp.",
+      steps: [
+        "Say that you noticed, and give the choice to them: \"We have twelve minutes. I can show the morning report or the checks. Which one helps you more?\"",
+        "Show that one, with the result first.",
+        "Keep the last three minutes free, whatever happens.",
+        "Use them for the next step: what, who and when.",
+        "Send the rest as a short recording. Tell them which minute answers which of their questions."
+      ],
+      fix: "A good talk that ate the demo is not a loss. You know more now. Losing the last three minutes is the real loss, because then there is no next step.",
+      tell: "I'd rather keep three minutes for the plan than show you one more screen. Let me show you the checks now, and I'll send the rest as a five-minute video today.",
+      s: "gl_panel quotain"
+    },
+    {
+      id: "ss-11",
+      group: "pilot",
+      imp: "more",
+      title: "In the second week, nobody logs in",
+      says: "We've been really busy. We'll get to it next week.",
+      steps: [
+        "Look at what happened: who logged in, when, and what they did last. Bring facts and no blame.",
+        "Call the person who was supposed to use it, not only your contact. Ask what got in the way.",
+        "Make the next step tiny: one task, twenty minutes, on a call with you.",
+        "If they have no time at all, stop the clock openly. \"Let's pause, and start again on the 3rd.\"",
+        "Tell your account executive today. An unused pilot is a sign about the whole deal."
+      ],
+      fix: "Silence is data. Either the problem does not hurt enough, or the wrong person got the job. Both are better found in week two than in week four.",
+      tell: "I can see that nobody had time last week, and I understand it. I don't want you to judge this on an empty test. Could you and I do yesterday's report together on Thursday, for twenty minutes? If that doesn't work either, let's pause and pick a better month.",
+      s: "gl_pov posthog_csm"
+    },
+    {
+      id: "ss-12",
+      group: "pilot",
+      imp: "more",
+      title: "They want to add a second use in the middle",
+      says: "This is great. Could we also try it for our finance team?",
+      steps: [
+        "Be glad, out loud. It is a good sign.",
+        "Go back to the page that you wrote together: one decision, three tests, one end date.",
+        "Ask if finance would change the decision. If not, it comes after the pilot.",
+        "If it would, make it a separate test with its own date, or move the end date for both. Say what that costs.",
+        "Write the new wish on the list for later, with the name of the person who asked."
+      ],
+      fix: "The first test keeps its end. The new wish becomes a reason to finish on time, and maybe a second project.",
+      tell: "I love that finance is asking. Let's finish this one first, because it ends on the 14th and we're close. Who in finance should I talk to on the 15th?",
+      s: "gl_pov kore1"
+    },
+    {
+      id: "ss-13",
+      group: "pilot",
+      imp: "more",
+      title: "Your test data was clean, and theirs is not",
+      says: "It worked in your demo. With our file, half of the names are wrong.",
+      steps: [
+        "Ask for ten of the wrong ones. Look at them together before you explain anything.",
+        "Sort them: is it the file, the way it was loaded, or your product?",
+        "Say what you find in plain words. \"Your system writes the family name first in one branch, and last in the others.\"",
+        "Fix what belongs to you today. For the rest, agree on a rule with the person who knows the data.",
+        "Load it again and count. Show the number before and after."
+      ],
+      fix: "Real data is always like this, and they know it. How you deal with the ten names is the pilot. From now on, ask for the ugliest file on the first day.",
+      tell: "You're right, half of them are wrong. I looked at ten, and nine come from one branch that writes the family name first. That's easy to handle once we know it. The tenth one is our mistake, and it's fixed. Can we go through the new list together at three?",
+      s: "polar cassi"
+    },
+    {
+      id: "ss-14",
+      group: "pilot",
+      imp: "less",
+      title: "All tests passed, and then nothing happens",
+      says: "Yes, it was very good. We're discussing it internally.",
+      steps: [
+        "Do not send another feature. Nothing about the product is open.",
+        "Ask your contact what \"discussing\" means: who, about what, and on which day.",
+        "Offer to help with that talk: one page with the problem, the result, the cost and the risk of waiting.",
+        "Go back to the date that they gave you on the first call. What happens if they miss it?",
+        "Together with the account executive, ask the plain question: \"Is there a reason not to go ahead?\""
+      ],
+      fix: "The technical yes is done, and the decision is not. Often one person was never asked. Find that person, and answer their question, not your own.",
+      tell: "I'm glad that it passed. Who will be in the room when you decide, and what will they ask first? I can write that page with you today. It should be your page, not ours.",
+      s: "gl_pov quota"
+    },
+    {
+      id: "ss-15",
+      group: "after",
+      imp: "more",
+      title: "A promise that nobody told you about",
+      says: "The contract says that we get a connection to our old warehouse system. When does it start?",
+      steps: [
+        "Do not show surprise, and do not blame your colleagues. \"Let me look at the exact words, and I'll come back to you today.\"",
+        "Read the contract. Then ask the account executive what was said, and why.",
+        "Find out what the customer needs from that system. Often it is one table, once a day.",
+        "Work out what it takes. If it is possible, plan it. If not, prepare two honest choices.",
+        "Tell the customer yourself, on the same day, with a date for each choice."
+      ],
+      fix: "The customer hears one voice. Inside your company you make sure that it doesn't happen again: someone technical reads the promises before the contract is signed.",
+      tell: "You're right, it's in the contract, and we'll keep to it. A full connection takes about eight weeks. What you asked me for last week is the stock list, and that could come as a file every night from the 10th. Would that help you until then?",
+      s: "backblaze kong"
+    },
+    {
+      id: "ss-16",
+      group: "after",
+      imp: "more",
+      title: "Their number and your number do not match",
+      says: "Your dashboard says 1,204 orders. Our system says 1,187. Which one is wrong?",
+      steps: [
+        "Do not defend yours. \"Let's find the 17.\"",
+        "Check the simplest reasons first: the same day, the same time zone, the same kinds of order. Does one of them count cancelled ones?",
+        "Compare the two lists by order number. Which 17 are only on your side?",
+        "Look at five of them by hand. There is nearly always a pattern.",
+        "Explain it in one sentence, and agree with them on which rule should count.",
+        "Write the rule next to the number on the dashboard."
+      ],
+      fix: "It is seldom that one number is simply wrong. Two definitions met. The customer will trust the dashboard again when they can see its rule.",
+      tell: "The 17 are orders that were cancelled within the first hour. Your system drops them, and ours counts them. Which way does your finance team want it? I'll set it up like that, and write it under the number.",
+      s: "cassi polar"
+    },
+    {
+      id: "ss-17",
+      group: "after",
+      imp: "more",
+      title: "The first morning after going live",
+      says: "Nobody can log in! We have forty people standing here.",
+      steps: [
+        "Answer within a minute, even if you know nothing yet: \"I see it, and I'm on it. The next message comes in ten minutes.\"",
+        "Get them working again before you look for the cause. Is there an older way in, or a paper list for the first hour?",
+        "Ask three questions: all people or some, since when, and what changed last night?",
+        "Bring in the right colleague early. Don't try for an hour alone.",
+        "Send the update every ten minutes, also when there is nothing new.",
+        "Afterwards write down what happened, what fixed it, and what you will check before the next group starts."
+      ],
+      fix: "They will remember two things: how fast you answered, and whether you did what you said. The guide on incidents on this site goes deeper into leading an outage and into writing updates.",
+      tell: "I see it, and it's affecting everyone. Please let the first group start with the printed list from yesterday. I'll write to you again at 8:20, whatever I know by then.",
+      s: "ethyca"
+    },
+    {
+      id: "ss-18",
+      group: "after",
+      imp: "less",
+      title: "Your best contact leaves the company",
+      says: "Friday is my last day. My colleague will take over.",
+      steps: [
+        "Thank them, and ask for thirty minutes before Friday with both of them.",
+        "Ask them to say to the new person, in their own words, why they bought this and what it changed.",
+        "Ask what the new person will be measured on. It may be something else.",
+        "Start again at the beginning with the new person. Ask, and don't present.",
+        "Find a second friend in the company this month. One contact is a risk."
+      ],
+      fix: "The use of a product often hangs on one person. If you know two or three people, a goodbye is only a goodbye.",
+      tell: "Congratulations on the new job! Could the three of us talk for half an hour before Friday? I'd love you to tell your colleague why you started this. You do that better than I do.",
+      s: "posthog_csm"
+    },
+    {
+      id: "ss-19",
+      group: "build",
+      imp: "more",
+      title: "The other system has no way in",
+      says: "Our stock system is from 1998. There is no API. Just make it work.",
+      steps: [
+        "Ask what you need from it. All of it, or one list a day?",
+        "Look for a door that exists already: a nightly file, a printed report, a database copy, an email.",
+        "Talk to the person who looks after it. They know three ways that nobody has written down.",
+        "Choose the simplest one that is safe. Read only at first. Ask who has to allow it.",
+        "Add a check: did the file come, and is it about as large as yesterday's?",
+        "Say what this way cannot do, such as live numbers."
+      ],
+      fix: "A nightly file with a check is not exciting, but it runs next week. Clicking through the old screens with a program comes last, because it breaks when a screen changes.",
+      tell: "We don't need all of it. We need the stock list once a night. Ms. Ortiz told me that a report is printed at two o'clock. If we save that as a file instead, we can start on Monday. You won't see live numbers with it, only last night's. Is that all right for the first month?",
+      s: "pal_exist kong"
+    },
+    {
+      id: "ss-20",
+      group: "build",
+      imp: "more",
+      title: "Access takes three weeks and not three days",
+      says: "Your account is still with our IT department. It should come soon.",
+      steps: [
+        "Write down on day one everything that you need from others, with a name and a date for each.",
+        "Ask IT directly what is missing. Usually it is one signature.",
+        "Work on what needs no access: sample files, the plan, the screens, talks with the users.",
+        "Show the effect on the date in one line. \"Every day without access moves the end by a day.\"",
+        "Go to the person who wants the result most, and ask for help. Be friendly, and be early."
+      ],
+      fix: "Waiting is normal in large companies. The mistake is to wait quietly. Next time you ask for access before the first meeting.",
+      tell: "I've built the screens with your sample file, so we haven't lost the week. But from Monday on, each day without the account moves our end date by a day. IT says that only your manager's approval is missing. Could you ask for it today?",
+      s: "ac_stripe firstround"
+    },
+    {
+      id: "ss-21",
+      group: "build",
+      imp: "more",
+      title: "The agent passes your tests and fails with real people",
+      says: "It was fine in your presentation. Our staff say it's useless.",
+      steps: [
+        "Read twenty real conversations before you change anything.",
+        "Sort them: a wrong answer, a right answer to another question, or a question that you never expected.",
+        "Compare them with your test cases. Real people write three words, with typing mistakes. Your cases were whole sentences.",
+        "Add the twenty to the test set, with the answer that the staff wanted.",
+        "Fix the largest group first, and run the whole set again.",
+        "Go back to two of the people who complained, and let them try it."
+      ],
+      fix: "The test set did not look like the work. From now on it grows every week from real use, and the staff can see its number.",
+      tell: "They're right, and I know why now. I tested it with full sentences, and your team types two words. I've taken twenty of their real questions, and it gets eleven right. By Friday I want eighteen, and I'd like Sam and Lee to try it before anyone else does.",
+      s: "evals agents"
+    },
+    {
+      id: "ss-22",
+      group: "build",
+      imp: "less",
+      title: "Every customer wants a version of their own",
+      says: "We need the report in our format. The other customers can keep theirs.",
+      steps: [
+        "Build it, if it is small and it helps. But write down why they want it.",
+        "Look for the pattern across customers. Three different formats may be one setting.",
+        "Keep the special part apart from the common part, so that an update doesn't break it.",
+        "Bring it to the product team with the evidence: who, how often, and what they do without it.",
+        "Say who looks after the special part when you leave. If the answer is \"nobody\", don't build it."
+      ],
+      fix: "A good forward deployed engineer solves it for one customer, and then helps to turn it into something for all. That second half is what people ask about in the interview.",
+      tell: "We can do that by Thursday. I'll build it as a setting and not as a special version, so that you'll still get every update. May I show it to two other customers who asked for something similar?",
+      s: "ramp cassi"
+    },
+    {
+      id: "ss-23",
+      group: "build",
+      imp: "less",
+      title: "The person who knows everything does not want to help",
+      says: "I've done this for twenty years. No program can do it.",
+      steps: [
+        "Agree with what is true. A good part of it can't be done by a program.",
+        "Ask to watch, not to explain. \"May I sit with you for an hour?\"",
+        "Find the part of the job that they hate. Start there.",
+        "Name them as the judge. Their eye decides if the result is good.",
+        "Never say what happens to jobs if you don't know. Ask the manager to answer that, and soon."
+      ],
+      fix: "They are not a problem to go around. They know why the odd cases are odd. A project against that person fails quietly, months later.",
+      tell: "I believe you. I don't want to copy your judgment. I'd like to take away the two hours of typing before you even get to it. Would you show me tomorrow how you do it, and tell me where I'm wrong?",
+      s: "firstround"
+    },
+    {
+      id: "ss-24",
+      group: "inside",
+      imp: "more",
+      title: "Four account executives want you at the same time",
+      says: "I need you on this call at two. It's my biggest deal of the quarter.",
+      steps: [
+        "Ask the same three questions for each: what must happen in this call, what do we know already, and what if I'm not there?",
+        "Put them in order by what is at stake and by what only you can do. Not by who is loudest.",
+        "Offer something to the others: a recording, a colleague, ten minutes of preparation.",
+        "Tell all of them the order and the reason, in one message.",
+        "If it happens every week, take the numbers to your manager and suggest a rule."
+      ],
+      fix: "Everyone gets an answer within the hour, and nobody hears about it from somebody else. Four account executives for one solutions engineer is a normal ratio, so expect this question.",
+      tell: "I have four calls at two, and I'm taking the bank, because their security team is there only today. For yours, I can prepare you for ten minutes at one, and join the last quarter of an hour. Would that work?",
+      s: "psc_metric survey"
+    },
+    {
+      id: "ss-25",
+      group: "inside",
+      imp: "more",
+      title: "You find a mistake in a result that you already sent",
+      says: "Thanks for the results! We've put them into our board slides.",
+      steps: [
+        "Check it once more, quickly, so that you know the size. Is it 2% or 40%?",
+        "Tell your account executive that you are about to call. You are not asking if you may.",
+        "Call. Don't write. \"I made a mistake in the numbers. The slide on page three is wrong.\"",
+        "Give the right number, how sure you are of it now, and why it happened, in one sentence each.",
+        "Send the corrected page within the hour, ready to paste.",
+        "Say what you changed, so that somebody else checks the numbers next time."
+      ],
+      fix: "It is an awful five minutes, and people remember it for years in your favor. A board that finds it by itself remembers it too.",
+      tell: "I have to correct something, and I wanted to tell you before your meeting. The saving is 11 hours a week, not 19. I counted one team twice. The new page is in your inbox. I'm sorry about the extra work. Do you have a minute to go through it with me?",
+      s: "backblaze scorecard"
+    },
+    {
+      id: "ss-26",
+      group: "inside",
+      imp: "less",
+      title: "Your colleague's customer is about to become yours",
+      says: "You're taking over the hospital on Monday. It's all in the notes.",
+      steps: [
+        "Read the notes, and write down five things that they don't tell you.",
+        "Ask your colleague for thirty minutes. \"What are they unhappy about? What did we promise? Who really decides?\"",
+        "Ask to be introduced on a call, not by email.",
+        "In that call, say back what you know, and ask what you have wrong.",
+        "Do one small thing for them in the first week, and do it on time."
+      ],
+      fix: "Customers hate to tell their story twice. If you say it back to them correctly, you have already gained something.",
+      tell: "I've read everything, and I talked to Kim for an hour. What I understand is that the night report is late, and that you were promised a fix by the end of the month. Is that right, and what did I miss?",
+      s: "backblaze cresta"
+    }
+  ];
+})();
