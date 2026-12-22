@@ -23,7 +23,9 @@ Nobody publishes how often each question comes up, so every tag is my judgment. 
 
 Each topic has three levels. Level 1 is the idea and an answer you can say in 60 seconds. Level 2 is what you need for follow-up questions. Level 3 is internals and exact numbers, so read it last.
 
-A sentence with no link is my own reasoning or arithmetic. "Blog account", "candidate report" and "vendor guide" mark claims that rest only on self-reported or commercial pages. All practice questions and companies here are invented.
+A sentence with no link is my own reasoning or arithmetic. "Blog account", "candidate report" and "vendor guide" mark claims that rest only on self-reported or commercial pages. All practice questions and the companies in them are invented.
+
+**How it was checked.** For 25 of the main claims, separate AI reviewers tried to disprove each one from its source. Two failed as worded and are corrected here ([list](../research_notes/light-system-design-2026-12-22/fact-checks.md)). I checked the rest against the cited pages once.
 
 **Contents**
 
@@ -731,7 +733,7 @@ Common follow-ups:
 - *Say:* "The filter goes in the search itself. Each passage carries the groups that may read it, and every search passes the signed-in user's groups. The model never sees a passage the user cannot open. Then I test it with real accounts from two departments."
 - *Then the detail:* Say how often permissions refresh, and what happens to saved chats and cached answers after someone loses access.
 
-**Q2. "How do you know it works?"** More important. Rests on a blog account that calls evaluation the hardest-pushed topic ([OpenAI][cand-openai]).
+**Q2. "How do you know it works?"** More important. Rests on a blog account that says the interviewer pushed hard on evaluation ([OpenAI][cand-openai]).
 
 - *Say:* "I collect about 100 real questions with the right answer and the right document, including some with no answer. I check whether the right passage was found, then whether the answer is supported and correct. After launch I watch how often people get no answer, thumbs down, and what they search for next."
 - *Then the detail:* A person labels the first set. A model can grade more later, once you have checked its grades against the person's.
@@ -1188,7 +1190,7 @@ Common follow-ups:
 ### Level 3: deep dive
 
 - **Retries multiply.** Amazon's example: five layers that each try three times can put 243 times the load on the last one (3 to the power of 5). So retry at a single point ([Builders' Library][bl-retries]).
-- **Retry budget.** Google caps retries at 3 attempts per request and at 10% of a client's requests. In the worst case that cuts the extra load from 3 times to 1.1 times ([Google SRE][sre-overload]).
+- **Retry budget.** Google caps retries at 3 attempts per request and at 10% of a client's requests. During an overload, three tries alone can nearly triple the load. The 10% cap holds it to about 1.1 times ([Google SRE][sre-overload]).
 - **Choosing a timeout.** Amazon picks an acceptable rate of false timeouts, such as 0.1%, and sets the timeout at the matching point, the 99.9th percentile of response time ([Builders' Library][bl-retries]).
 - **Short retries do not survive an outage.** With waits of 1, 2, 4, 8, 16, 32 and 60 seconds, you give up after about 2 minutes. An hour's outage needs a queue that holds the work, not a loop in memory.
 - **Built-in retries you may forget.** Lambda retries a failed asynchronous call twice, after 1 minute and then 2 ([Lambda][lambda-async]). Anthropic's SDK also retries on its own ([Claude][claude-rl]). Count these before adding your own.
