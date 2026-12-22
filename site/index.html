@@ -163,6 +163,7 @@ Prep.ready(function (R) {
   ];
   var bp = PROMPTS.filter(function (p) { return inR(p, R.id); });
   cards.push(['behavioral.html', 'Behavioral', bp.length + ' prompts', 'Employer values, prompts, a STAR story builder with checks, and choice drills.']);
+  if ((R.modules || []).indexOf('interview') >= 0) cards.unshift(['interview.html', 'Interview guide', 'Linux', 'One page for the technical interview: a quick review, model answers, troubleshooting scenarios and practice questions.']);
   if ((R.modules || []).indexOf('workstyles') >= 0) cards.push(['workstyles.html', 'Work styles', (s.ws && (s.ws.pairs || s.ws.rate) ? 'Done before' : 'Not run yet'), 'Forced-choice and rating items mapped to the Leadership Principles, with a consistency report.']);
   h += '<h2>Practice pages</h2><div class="grid">' + cards.map(function (x) {
     return '<div class="card tool-card"><h3>' + esc(x[1]) + '</h3><p class="muted small">' + esc(x[2]) + '</p><p>' + esc(x[3]) + '</p>' +

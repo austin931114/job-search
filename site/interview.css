@@ -1,0 +1,155 @@
+/* The interview guide page (interview.html). It builds on style.css. The one-file copy uses both sheets too. */
+
+/* A short command stays on one line. A long one wraps between its words, so nothing scrolls sideways on an iPad. */
+.iv code { white-space: nowrap; }
+.iv code.long { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.iv code.long span { white-space: nowrap; }
+.iv pre code { white-space: pre-wrap; }
+/* The guide explains its terms, so the underline of the pop-up explanations is quiet here. */
+.iv button.term { text-decoration-color: var(--line); text-decoration-thickness: 1px; }
+.iv .card > h3:first-child, .iv .ih h3, .iv .ih h4 { margin-top: 0; }
+/* The script leaves room for the bars, so a jump needs no extra margin. */
+.iv .topic { scroll-margin-top: 0; }
+.iv h3.group { margin: 2.6rem 0 0.4rem; font-size: 1.3rem; }
+.iv .what { font-size: 1.0625rem; }
+
+/* Title and tag on one line. The tag moves below when there is no room. */
+.ih { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.35rem 1rem; }
+.ih > :first-child { flex: 1 1 18rem; margin: 0; }
+.ih > .tier { margin-top: 0.2rem; }
+.iv h4 { margin: 1.2rem 0 0.3rem; }
+.iv td > .tier { margin-left: 0.25rem; }
+.symptoms .see { display: block; margin-bottom: 0.3rem; }
+.iv .symptoms td > .tier { margin-left: 0; }
+/* A tag in a table is lighter than one in a heading, so a full column of tags stays easy to read past. */
+.iv td > .tier-more { background: none; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
+/* Source numbers: small and quiet, with room for a finger. */
+.cite { font-size: 0.7rem; line-height: 0; margin-left: 0.2em; white-space: nowrap; }
+.cite a { color: var(--muted); text-decoration: none; padding: 0.7em 0.22em; font-variant-numeric: tabular-nums; }
+@media (hover: hover) { .cite a:hover { color: var(--accent); text-decoration: underline; } }
+.srcs { font-size: 0.875rem; color: var(--muted); }
+.srcs .cite { font-size: 1em; line-height: inherit; vertical-align: baseline; white-space: normal; }
+.srcs .cite a { padding: 0.3em 0.25em; text-decoration: underline; text-decoration-color: var(--hair-strong); }
+
+/* Quick review */
+.ideas { padding-left: 1.6rem; }
+.ideas li, .plain li { margin: 0.7rem 0; max-width: none; }
+.symptoms td:nth-child(1) { width: 34%; }
+.symptoms td:nth-child(3) { width: 30%; }
+.commands td:nth-child(1) { width: 46%; }
+.see { font-weight: 600; }
+
+/* Commands inside a topic: the command, and below it what the result means. */
+.cmds { margin: 0.4rem 0; }
+.cmds > div { padding: 0.55rem 0; border-top: 1px solid var(--hair); }
+.cmds > div:first-child { border-top: 0; padding-top: 0.2rem; }
+.cmds dt, .cmds dd { margin: 0; max-width: 46rem; }
+.cmds dd { color: var(--text); font-size: 0.9875rem; }
+@media (min-width: 48rem) {
+  .cmds > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem; }
+}
+
+/* Questions, answers and scenario steps */
+.ask { font-weight: 600; line-height: 1.45; }
+.ask .n, .qa .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.how { font-weight: 400; color: var(--muted); font-size: 0.875rem; margin-left: 0.3rem; }
+/* The other guides of this role. */
+.iv-guides { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.9rem; }
+.iv-guides a { padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--hair-strong); background: var(--card); color: var(--text); text-decoration: none; font-size: 0.9375rem; font-weight: 500; }
+.iv-guides a.here { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+/* A model answer or a scenario's checks: closed until tapped. */
+.iv details.model { border: 1px solid var(--hair); border-radius: 12px; padding: 0.75rem 0.95rem; margin: 0.6rem 0; background: var(--raised); }
+.iv details.model[open] { background: var(--card); }
+.iv details.model > summary { line-height: 1.45; min-height: 1.75rem; }
+.iv details.model[open] > summary { margin-bottom: 0.45rem; }
+.iv details.model > p, .iv details.model > ul, .iv details.model > ol { margin-left: 0.95rem; }
+.iv details.model > :last-child { margin-bottom: 0; }
+.written { margin: 0.9rem 0 0.6rem 0.95rem; font-size: 0.9375rem; }
+.written ul { list-style: none; padding: 0; margin: 0.35rem 0 0; }
+.written li { margin: 0.3rem 0; max-width: none; }
+.own { padding: 0.6rem 0.85rem; border-radius: 10px; background: var(--warn-soft); }
+mark.blank { background: var(--warn-soft); color: inherit; border-radius: 4px; padding: 0.05em 0.2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.rows { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+.rows > li { max-width: none; margin: 0; padding: 1rem 0; border-top: 1px solid var(--hair); }
+.rows > li:last-child { padding-bottom: 0; }
+.rows .ask { margin: 0; }
+.says { margin: 0.3rem 0 0.5rem; color: var(--muted); }
+.steps li { margin: 0.7rem 0; }
+.steps .cmd { display: block; margin: 0.15rem 0; }
+.steps .tells { display: block; }
+.steps .cmd + .tells { margin-top: 0.1rem; }
+.fix { padding-top: 0.6rem; border-top: 1px solid var(--hair); }
+.jump { display: inline-block; padding: 0.4rem 0; font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+.qa .ans { margin: 0.25rem 0 0.1rem; }
+.qa .small { margin: 0; }
+
+/* Lists of links to the topics and scenarios. The dot shows the tag: full, ring, or empty ring. */
+.index-card h4:first-child { margin-top: 0; }
+.index { list-style: none; padding: 0; margin: 0.3rem 0 0.9rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 1.25rem; }
+.index li { margin: 0; }
+.index a { display: flex; align-items: baseline; gap: 0.55rem; padding: 0.42rem 0; text-decoration: none; line-height: 1.35; font-size: 0.9875rem; }
+.dot { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--accent); }
+.dot-more { background: var(--accent); }
+.dot-skip { box-shadow: inset 0 0 0 2px var(--hair-strong); }
+
+/* Only More important: everything with another tag is hidden. */
+.only-more [data-imp="less"], .only-more [data-imp="skip"] { display: none !important; }
+
+/* Sources */
+.src li { margin: 0.25rem 0; font-size: 0.9375rem; }
+.src ol { padding-left: 2.6rem; }
+
+/* The bar with the sections, on an iPad and on a phone. It stays on screen; the site's own bar scrolls away. */
+@media (max-width: 71.99rem) { header.top { position: static; } }
+.iv-bar { position: sticky; z-index: 15; top: 0; display: flex; align-items: center; gap: 0.75rem; padding: 0.4rem max(1.25rem, env(safe-area-inset-right)) 0.4rem max(1.25rem, env(safe-area-inset-left)); background: var(--bg); border-bottom: 1px solid var(--hair); }
+.iv-links { position: relative; display: flex; gap: 0.15rem; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.iv-links::-webkit-scrollbar { display: none; }
+.iv-links a { flex: none; display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 0.65rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
+.iv-links a.here { color: var(--text); background: var(--card); box-shadow: var(--shadow); font-weight: 600; }
+.iv-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.iv [data-tool] { flex: none; min-height: 2.5rem; white-space: nowrap; }
+.iv [data-tool][aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.toc-side .iv-tools { flex-direction: column; margin: 0 0 0.9rem 0.6rem; }
+.toc-side .iv-tools button { justify-content: center; }
+.sub-links { margin: 0 0 0.35rem 1.95rem; }
+.toc-side .sub-links a { padding: 0.22rem 0.6rem; font-size: 0.8125rem; }
+@media (min-width: 72rem) { .iv-bar, .guide-body > .iv-tools { display: none; } }
+@media (max-width: 47.99rem) { .iv-bar [data-tool] { display: none; } }
+
+/* On a phone, each table row becomes a small block with its column names. */
+@media (max-width: 40rem) {
+  .iv .stack thead { display: none; }
+  .iv .stack tr { display: block; padding: 0.7rem 0; border-bottom: 1px solid var(--hair); }
+  .iv .stack tr:last-child { border-bottom: 0; }
+  .iv .stack td { display: block; width: auto; border: 0; padding: 0.1rem 0; }
+  .iv .stack td + td::before { content: attr(data-l) ": "; color: var(--muted); font-size: 0.8125rem; }
+}
+
+/* On paper: every answer open, and the quick review small enough for its own page. */
+@media print {
+  @page { margin: 9mm 10mm; }
+  .iv-bar, .iv-tools, .iv-guides, .jump, .index-card, .iv .guide-body > .callout { display: none !important; }
+  .iv .card { break-inside: auto; }
+  .iv .item, .iv tr, .iv li { break-inside: avoid; }
+  .iv .guide-body > h1, .iv .guide-body > .lead { display: none; }
+  #answer { break-before: page; }
+  #quick .topic-head { margin: 0 0 0.3rem; }
+  #quick .topic-head .num, #quick .topic-head .sub, #quick .cite, #quick .muted { display: none; }
+  #quick .card { padding: 0; border: 0; margin: 0.3rem 0; }
+  #quick h3 { font-size: 9.5pt; margin: 0 0 0.15rem; }
+  #quick .card, #quick li, #quick table { font-size: 7.1pt; line-height: 1.22; }
+  #quick .tw, #quick table { margin: 0; }
+  #quick th { font-size: 6.6pt; }
+  #quick .symptoms td:nth-child(1) { width: 36%; }
+  #quick .symptoms td:nth-child(2) { width: 31%; }
+  #quick .symptoms td:nth-child(3) { width: 33%; }
+  #quick .ideas { columns: 2; column-gap: 1.2rem; margin: 0; }
+  #quick .ideas li { margin: 0 0 0.2rem; }
+  #quick .tier { font-size: 5.4pt; padding: 0.08rem 0.25rem; margin: 0; }
+  #quick .ih { flex-wrap: nowrap; gap: 0.3rem; }
+  #quick .ih > :first-child { flex: 1 1 auto; }
+  #quick .see { display: inline; }
+  #quick td, #quick th { padding: 0.05rem 0.4rem 0.05rem 0; }
+  #quick code { padding: 0 0.15rem; font-size: 0.92em; }
+}

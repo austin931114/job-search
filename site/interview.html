@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Interview guide</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="interview.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div class="iv" id="guide"><main class="wide"><p class="muted" id="wait">Loading the guide.</p></main></div>
+<script src="data/files.js"></script>
+<script src="common.js"></script>
+<script src="interview.js"></script>
+<script>
+// One interview guide on one page: ?guide=linux. Without it, the first guide for the role. The texts are in
+// data/interview/, the drawing is in interview.js, and the terms with a dotted underline come from gloss.js.
+Prep.ready(function (R) {
+  var P = window.Prep, ALL = window.INTERVIEW || {}, ids = Object.keys(ALL), root = document.getElementById('guide');
+  P.nav('interview.html');
+  var G = ALL[P.params.get('guide')] || ALL[ids.filter(function (k) { return P.inRole(ALL[k]); })[0]] || ALL[ids[0]];
+  if (!G) { document.getElementById('wait').textContent = 'There is no interview guide yet.'; return; }
+  root.innerHTML = InterviewGuide.layout(G);
+  // More than one guide for this role: a row of links above the title.
+  var mine = ids.filter(function (k) { return P.inRole(ALL[k]); }), body = root.querySelector('.guide-body');
+  if (mine.length > 1 && body) {
+    var row = document.createElement('nav');
+    row.className = 'iv-guides';
+    row.setAttribute('aria-label', 'Interview guides');
+    mine.forEach(function (k) {
+      var a = document.createElement('a');
+      a.href = P.href('interview.html', 'guide=' + k);
+      a.textContent = ALL[k].name || ALL[k].title;
+      if (ALL[k] === G) { a.className = 'here'; a.setAttribute('aria-current', 'page'); }
+      row.appendChild(a);
+    });
+    body.insertBefore(row, body.firstChild);
+  }
+  P.mount(root);
+  Array.prototype.forEach.call(root.querySelectorAll('code'), function (c) { c.setAttribute('data-nogloss', ''); });
+  if (window.Gloss) Array.prototype.forEach.call(root.querySelectorAll('section.topic'), window.Gloss.markSection);
+  InterviewGuide.wire(root, {
+    get: function (k) { return (P.load().interview || {})[k]; },
+    set: function (k, v) { P.update(function (s) { s.interview = s.interview || {}; s.interview[k] = v; }); }
+  });
+}, { need: ['interview', 'diagrams'], gloss: true });
+</script>
+</body>
+</html>

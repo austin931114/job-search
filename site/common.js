@@ -180,7 +180,7 @@
   function testWord() { return (R && R.testWord) || 'interview'; }
 
   // ------------------------------------------------------------ links
-  var PAGES = ['index.html', 'guide.html', 'terms.html', 'quiz.html', 'scenarios.html', 'behavioral.html', 'workstyles.html'];
+  var PAGES = ['index.html', 'guide.html', 'interview.html', 'terms.html', 'quiz.html', 'scenarios.html', 'behavioral.html', 'workstyles.html'];
   // href('quiz.html', 'topics=sql&start=1') or href('guide.html#ana-sql'): the link keeps the current role.
   function href(page, extra, r) {
     r = r || role;
@@ -211,6 +211,7 @@
     if (!R || !R.noBehavioral) pages.push(['behavioral.html', 'Behavioral']);
     var mods = R ? (R.modules || []) : ROLES.reduce(function (a, r) { return a.concat(r.modules || []); }, []);
     if (mods.indexOf('workstyles') >= 0) pages.push(['workstyles.html', 'Work styles']);
+    if (mods.indexOf('interview') >= 0) pages.splice(1, 0, ['interview.html', 'Interview guide']);
     pages.push(['study.html', 'Study next']);
     var h = '<a class="brand" href="index.html">Interview practice</a>' +
       '<a class="role-chip" href="index.html?pick=1" title="Change the role">' + esc(R ? R.short || R.name : 'All roles') + '</a>' +

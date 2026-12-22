@@ -23,7 +23,8 @@ window.ROLES.push({
   "quizName": "Technical quiz",
   "scenarioName": "Work simulation",
   "modules": [
-    "workstyles"
+    "workstyles",
+    "interview"
   ],
   "topics": [
     {
@@ -236,6 +237,10 @@ window.ROLES.push({
         [
           "Guide",
           "guide.html#sup-linux"
+        ],
+        [
+          "Interview guide",
+          "interview.html?guide=linux"
         ]
       ],
       "topics": [

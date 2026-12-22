@@ -2,7 +2,8 @@
 // It loads every file listed in site/data/files.js the way a page does, then checks:
 // duplicate ids, missing fields, answer keys, a reason for every wrong option, a source on every item
 // (or basis 'original' on a scenario written without one), links between items (term see lists, guide links,
-// diagrams, media, role plan links), role tags that point to no profile, importance tags (imp), topics that do not exist, data files
+// diagrams, media, role plan links), role tags that point to no profile, importance tags (imp), topics that do not exist, the
+// interview guides (tags, sources, answer length, table width, how many items), data files
 // on disk that no list names, that every item of the 7 old tracks is in the shared base (from fields), and the
 // writing rules (no em dash, no en dash, no emoji) in every site file. Exits 1 on any problem.
 'use strict';
@@ -62,6 +63,9 @@ ROLES.forEach((r) => {
     if (!topicIds.has(t.id)) bad(w, 'topic ' + t.id + ' is not in data/topics.js');
     if (['more', 'less', 'skip'].indexOf(t.tier) < 0) bad(w, 'topic ' + t.id + ' has no tier');
     if (t.guide && !gdIds.has(t.guide)) bad(w, 'topic ' + t.id + ' points to missing guide section ' + t.guide);
+    // guides: more sections the topic places after its main one, in order.
+    if (t.guides != null && !Array.isArray(t.guides)) bad(w, 'topic ' + t.id + ' guides must be a list');
+    (t.guides || []).forEach((id) => { if (!gdIds.has(id)) bad(w, 'topic ' + t.id + ' points to missing guide section ' + id); });
     if (!Q.some((q) => q.roles.indexOf(r.id) >= 0 && q.topics.indexOf(t.id) >= 0)) bad(w, 'topic ' + t.id + ' has no question for this role');
   });
   (r.related || []).forEach((t) => { if (!topicIds.has(t)) bad(w, 'related topic ' + t + ' is not in data/topics.js'); });
@@ -78,6 +82,7 @@ function checkLink(href, where) {
   const page = m[1], q = new URLSearchParams((m[2] || '').slice(1)), hash = (m[3] || '').slice(1);
   if (!PAGES.has(page)) return bad(where, 'link to missing page ' + href);
   if (page === 'guide.html' && hash && !gdIds.has(hash)) bad(where, 'link to missing guide section ' + href);
+  if (q.get('guide') && !(W.INTERVIEW || {})[q.get('guide')]) bad(where, 'link to missing interview guide ' + href);
   if (page === 'terms.html' && hash.indexOf('g-') === 0 && !gIds.has(hash.slice(2))) bad(where, 'link to missing term ' + href);
   ['topics', 'topic'].forEach((k) => (q.get(k) || '').split(',').filter((t) => t && t !== 'all').forEach((t) => { if (!topicIds.has(t)) bad(where, 'link to missing topic ' + t); }));
   (q.get('types') || '').split(',').filter(Boolean).forEach((t) => { if (!S.some((s) => s.type === t)) bad(where, 'link to missing scenario type ' + t); });
@@ -173,6 +178,60 @@ Object.keys(MEDIA).forEach((k) => {
   (MEDIA[k].docs || []).forEach((d) => { if (!isUrl(d.url)) bad('media ' + k, 'reading without an https link'); });
 });
 Object.keys(DIAG).forEach((k) => (DIAG[k].qs || []).forEach((id) => { if (!qIds.has(id)) bad('diagram ' + k, 'lists missing question ' + id); }));
+
+// ---------------------------------------------------------------- interview guides (site/interview.html)
+// Every item has a tag, every source is an https page that the guide uses, every [[key]] names a source, a spoken
+// answer takes 30 to 90 seconds (75 to 225 words), and no table has more than 4 columns.
+const IV = W.INTERVIEW || {};
+Object.keys(IV).forEach((k) => {
+  const g = IV[k], w = 'interview ' + k, src = g.sources || {}, used = new Set();
+  tags({ roles: g.roles, topics: g.topic ? [g.topic] : [] }, w);
+  ['name', 'title', 'lead', 'checked'].forEach((f) => { if (!isStr(g[f])) bad(w, 'no ' + f); });
+  Object.keys(src).forEach((s) => { if (!src[s] || !isStr(src[s].t) || !isUrl(src[s].u)) bad(w, 'source ' + s + ' needs a title and an https link'); });
+  const cite = (keys, at) => keys.split(/\s+/).filter(Boolean).forEach((s) => { used.add(s); if (!src[s]) bad(at, 'unknown source ' + s); });
+  (function look(x, at, key) {
+    if (typeof x === 'string') {
+      if (key === 's') return cite(x, at);
+      (x.match(/\[\[[^\]]*\]\]/g) || []).forEach((m) => cite(m.slice(2, -2), at));
+      const plain = x.replace(/\[\[[^\]]*\]\]/g, '');
+      if ((plain.match(/`/g) || []).length % 2 || (plain.replace(/`[^`]*`/g, '').match(/\*\*/g) || []).length % 2) bad(at, 'unclosed ` or **: ' + x.slice(0, 60));
+    } else if (x && typeof x === 'object') {
+      const here = !Array.isArray(x) && isStr(x.id) ? w + ' ' + x.id : at;
+      if (Array.isArray(x.head) && (x.head.length > 4 || !(x.rows || []).every((r) => r.length === x.head.length))) bad(here, 'a table needs 4 columns or fewer, and every row the same number');
+      Object.keys(x).forEach((f) => { if (f !== 'sources') look(x[f], here, f); });
+    }
+  })(g, w, '');
+  const asked = (g.topics || []).concat((g.patterns || []).flatMap((p) => p.qs), ((g.leadership || {}).items || []).flatMap((p) => p.qs));
+  const tagged = asked.concat(g.ideas || [], g.symptoms || [], (g.method || {}).steps || [], (g.commands || []).flatMap((c) => c.rows), (g.leadership || {}).items || [], g.scenarios || [], g.practice || []);
+  tagged.forEach((x, i) => { if (['more', 'less', 'skip'].indexOf(x.imp) < 0) bad(w + ' ' + (x.id || x.t || x.see || x.c || x.q || i), 'imp must be more, less or skip'); });
+  asked.forEach((x) => {
+    const len = String(x.a || '').split(/\s+/).filter(Boolean).length;
+    if (!isStr(x.q)) bad(w + ' ' + x.id, 'no question');
+    if (len < 75 || len > 225) bad(w + ' ' + x.id, 'the model answer has ' + len + ' words, it needs 75 to 225');
+    if (['work', 'bridge', 'know', 'frame'].indexOf(x.basis) < 0) bad(w + ' ' + x.id, 'basis must be work, bridge, know or frame');
+  });
+  // The page as interview.js draws it: every id once, and every link inside the page has its target.
+  try {
+    const html = require(path.join(SITE, 'interview.js')).layout(g), at = (html.match(/ id="[^"]*"/g) || []).map((m) => m.slice(5, -1)), ids = new Set(at);
+    at.forEach((id, i) => { if (!id || /undefined/.test(id) || at.indexOf(id) !== i) bad(w, 'missing or repeated id on the page: ' + id); });
+    (html.match(/href="#[^"]*"/g) || []).forEach((m) => { if (!ids.has(m.slice(7, -1))) bad(w, 'link without a target on the page: ' + m); });
+    if (/undefined|\[\[|\]\]|NaN/.test(html.replace(/<code>[^<]*<\/code>/g, ''))) bad(w, 'the page shows undefined, NaN or a raw [[source]]');
+  } catch (e) { bad(w, 'interview.js can not draw it: ' + e.message); }
+  (g.topics || []).forEach((t) => {
+    if (!isStr(t.what) || !(t.breaks || []).length || !(t.cmds || []).length) bad(w + ' ' + t.id, 'needs what, breaks and cmds');
+    if (!(g.topicGroups || []).some((x) => x.id === t.group)) bad(w + ' ' + t.id, 'unknown group ' + t.group);
+    if (t.diagram && !DIAG[t.diagram]) bad(w + ' ' + t.id, 'missing diagram ' + t.diagram);
+  });
+  (g.scenarios || []).forEach((s) => {
+    if (!isStr(s.says) || !isStr(s.fix) || (s.steps || []).length < 3 || !s.steps.every((x) => isStr(x.do) && isStr(x.tells))) bad(w + ' ' + s.id, 'needs says, 3 or more steps with do and tells, and a fix');
+    if (!(g.scenarioGroups || []).some((x) => x.id === s.group)) bad(w + ' ' + s.id, 'unknown group ' + s.group);
+  });
+  (g.practice || []).forEach((p, i) => { if (!isStr(p.q) || !isStr(p.a) || ['easy', 'medium', 'hard'].indexOf(p.level) < 0) bad(w + ' practice ' + (i + 1), 'needs q, a and a level'); });
+  [['ideas', 15], ['symptoms', 15], ['topics', 20], ['patterns', 3], ['scenarios', 25], ['practice', 40]].forEach(([f, min]) => { if ((g[f] || []).length < min) bad(w, 'has ' + (g[f] || []).length + ' ' + f + ', it needs ' + min); });
+  (g.patterns || []).forEach((p) => { if (p.qs.length < 8) bad(w + ' ' + p.id, 'a pattern needs 8 questions or more'); });
+  Object.keys(src).forEach((s) => { if (!used.has(s)) bad(w, 'source ' + s + ' is not used'); });
+  notes.push('interview guide ' + k + ': ' + (g.topics || []).length + ' topics, ' + asked.length + ' model answers, ' + (g.scenarios || []).length + ' scenarios, ' + (g.practice || []).length + ' practice questions, ' + used.size + ' sources');
+});
 
 // ---------------------------------------------------------------- behavioral
 const prompts = B.prompts || [];

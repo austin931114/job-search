@@ -66,6 +66,7 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 |---|---|
 | `site/index.html` | Without a role: the role picker. With `?role=`: that role's study plan in order of importance with times, ticks and live progress, the practice pages, related items from other roles, hiring stages, the checklist and the background |
 | `site/guide.html` | Study guide sections, the role's own first in its study order, each with a "same topic in other roles" list, diagrams, videos and reading |
+| `site/interview.html` | Interview guide: one topic in depth on one page (`?guide=linux&role=support`). A quick review that prints on one sheet, how to answer, topics with model answers, commands by question, the three question patterns, troubleshooting scenarios, Leadership Principles, practice questions with a separate answer section, and numbered sources. A button shows only the More important items |
 | `site/terms.html` | Term cards: definition, example, what it is confused with, what to remember. Merged cards keep the other roles' wording. Mandarin for the technician terms |
 | `site/quiz.html` | Multiple-choice questions with a reason for every option, practice, test, missed and second-pass modes, an importance filter, exhibits, diagrams, videos and sources |
 | `site/scenarios.html` | Judgment, read-and-decide, ordering, written replies with checks, SQL exercises, capacity calculations, business cases, design and debugging prompts |
@@ -90,11 +91,13 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/data/scen/<type>.js` | Scenario items, by type |
 | `site/data/t/<topic>.js` | Term cards, by primary topic |
 | `site/data/guide/<role>.js` | Study guide sections, by the role they were written for |
+| `site/data/interview/` | Interview guides, one object per guide (`window.INTERVIEW.<id>`), split over several files. `<id>-sources.js` holds the title and the list of sources and is loaded first; `[[key]]` in a text points to a source in that list |
 | `site/data/diagrams.js`, `media.js` | Diagrams (SVG) and videos and reading per guide section |
 | `site/data/behavioral.js`, `workstyles.js` | Employers, values, prompts and drills; the work styles items |
 | `site/data/migrate.js` | How the old ids map to the shared ids, for progress and old links |
 | `site/data/sites.js` | Labels for source links, such as "AWS documentation" for `docs.aws.amazon.com` |
 | `site/chart.js` | The small bar and line charts in the data interpretation scenarios |
+| `site/interview.js`, `interview.css` | Draws an interview guide from its data. `check-data.js` uses the same drawing code to check the finished page |
 
 Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item; items added on 2026-12-21 use `support-interview:id`, and the general sales operations items added on 2026-12-22 use `sales-ops-takehome:id`). A question or term can also have `imp`, how important it is for a role, such as `{ "support": "more" }` (`more`, `less` or `skip`). The pages show it as a tag, the quiz puts unseen More important questions first, and `quiz.html?topics=spark&imp=more&count=all&start=1` leaves out the rest. To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id. `research/16-one-site-design.md` explains the design and lists every merge.
 
@@ -104,7 +107,7 @@ Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `
 node check-data.js
 ```
 
-It loads the data the way a page does and checks duplicate ids, missing fields, answer keys, a reason for every wrong option, a source on every item (scenarios written without one carry `basis: 'original'`), links between items, role, topic and importance tags, unlisted data files, that every item of the 7 old tracks is in the shared base, and the writing rules (no em dash, en dash or emoji). It exits with an error on any problem.
+It loads the data the way a page does and checks duplicate ids, missing fields, answer keys, a reason for every wrong option, a source on every item (scenarios written without one carry `basis: 'original'`), links between items, role, topic and importance tags, unlisted data files, that every item of the 7 old tracks is in the shared base, the interview guides (importance tags, https sources, the spoken length of the model answers, tables of at most 4 columns, and that every link in the finished page has a target), and the writing rules (no em dash, en dash or emoji). It exits with an error on any problem.
 
 ### Study on an iPad or phone
 

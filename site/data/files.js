@@ -12,6 +12,16 @@ window.DATA_FILES = {
     "roles/dc-capacity.js",
     "roles/dc-tech.js"
   ],
+  "interview": [
+    "data/interview/linux-sources.js",
+    "data/interview/linux-review.js",
+    "data/interview/linux-topics-1.js",
+    "data/interview/linux-topics-2.js",
+    "data/interview/linux-patterns.js",
+    "data/interview/linux-scenarios.js",
+    "data/interview/linux-leadership.js",
+    "data/interview/linux-practice.js"
+  ],
   "questions": [
     "data/q/networking.js",
     "data/q/linux.js",
