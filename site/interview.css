@@ -80,6 +80,12 @@ mark.blank { background: var(--warn-soft); color: inherit; border-radius: 4px; p
 .rows > li:last-child { padding-bottom: 0; }
 .rows .ask { margin: 0; }
 .says { margin: 0.3rem 0 0.5rem; color: var(--muted); }
+/* Say the command: one line for each task, without a box, so that many fit on the screen. */
+.iv .say { margin-top: 0.3rem; }
+.iv .say > li { padding: 0.3rem 0; }
+.iv .say details.model { border: 0; padding: 0; margin: 0; background: none; }
+.say .cmd { display: block; margin: 0.2rem 0; }
+.say .tier { text-indent: 0; margin-left: 0.35rem; }
 .steps li { margin: 0.7rem 0; }
 .steps .cmd { display: block; margin: 0.15rem 0; }
 .steps .tells { display: block; }

@@ -206,7 +206,10 @@ Object.keys(IV).forEach((k) => {
     }
   })(g, w, '');
   const asked = (g.topics || []).concat((g.patterns || []).flatMap((p) => p.qs), ((g.leadership || {}).items || []).flatMap((p) => p.qs));
-  const tagged = asked.concat(g.ideas || [], g.symptoms || [], (g.method || {}).steps || [], (g.commands || []).flatMap((c) => c.rows), (g.leadership || {}).items || [], g.scenarios || [], g.practice || []);
+  const drill = (g.drill || []).flatMap((c) => c.rows);
+  drill.forEach((x) => { if (!isStr(x.q) || ![].concat(x.c).every(isStr)) bad(w + ' drill ' + x.q, 'needs q (the task) and c (a command, or a list of them)'); });
+  if (drill.length && !(g.commands || []).length) bad(w, 'a drill is drawn in the commands part, which this guide leaves out');
+  const tagged = asked.concat(g.ideas || [], g.symptoms || [], (g.method || {}).steps || [], (g.commands || []).flatMap((c) => c.rows), drill, (g.leadership || {}).items || [], g.scenarios || [], g.practice || []);
   tagged.forEach((x, i) => { if (['more', 'less', 'skip'].indexOf(x.imp) < 0) bad(w + ' ' + (x.id || x.t || x.see || x.c || x.q || i), 'imp must be more, less or skip'); });
   asked.forEach((x) => {
     const len = String(x.a || '').split(/\s+/).filter(Boolean).length;

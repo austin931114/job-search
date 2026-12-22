@@ -116,11 +116,19 @@
         return '<h3 class="group" id="g-' + g.id + '">' + esc(g.title) + '</h3>' + inGroup(G.topics, g.id).map(topic).join('');
       }).join(''), G.topicGroups.map(function (g) { return { id: 'g-' + g.id, t: g.title }; }));
 
-    // 4. Commands
+    // 4. Commands. A guide may add a drill: groups { title, rows: [{ q: the task, c: one command or a list, m: a note }] }.
+    // The task stands open and the command stays closed, so the reader says it first.
+    function drill(groups) {
+      return '<div class="card" id="drill"><h3>' + fmt(say('drill', 'Say the command')) + '</h3><p class="what">' + txt(say('drillSub', 'Read the task, say the command, then open it.')) + '</p>' + groups.map(function (g) {
+        return '<h4>' + esc(g.title) + '</h4><ul class="rows say">' + g.rows.map(function (r) {
+          return '<li class="item" data-imp="' + r.imp + '"><details class="model"><summary>' + fmt(r.q) + ' ' + tag(r.imp) + '</summary><p>' + [].concat(r.c).map(function (c) { return '<span class="cmd">' + command(c) + '</span>'; }).join('') + (r.m ? txt(r.m) : '') + (r.s ? ' ' + cite(r.s) : '') + '</p></details></li>';
+        }).join('') + '</ul>';
+      }).join('') + '</div>';
+    }
     if (has(G.commands)) section('commands', 'Commands by question', 'What you want to know, and the command that tells you.',
       G.commands.map(function (g, i) {
         return '<div class="card" id="c-' + (i + 1) + '"><h3>' + fmt(g.q) + '</h3>' + table(['Command', 'What it tells you'], g.rows.map(function (r) { return [command(r.c) + ' ' + tag(r.imp), txt(r.m)]; }), g.rows.map(function (r) { return r.imp; }), 'commands') + '</div>';
-      }).join(''), G.commands.map(function (g, i) { return { id: 'c-' + (i + 1), t: g.q }; }), 'Commands');
+      }).join('') + (has(G.drill) ? drill(G.drill) : ''), G.commands.map(function (g, i) { return { id: 'c-' + (i + 1), t: g.q }; }).concat(has(G.drill) ? { id: 'drill', t: say('drill', 'Say the command') } : []), 'Commands');
 
     // 5. Patterns
     function question(q, i) {
