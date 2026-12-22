@@ -134,7 +134,7 @@ The guide has 84 topics, 48 pattern questions, 50 scenarios and 84 practice ques
 
 - **Fact checks:** eleven agents, each with its own part, tried to refute the text against the saved official pages. They found 185 problems, 18 of them wrong statements. I read each one again on the source page and corrected it. The record, with the corrections that matter most, is in [fact-checks.md](../research_notes/networking-guide-2026-12-22/fact-checks.md).
 
-- **Changes at AWS:** the titles of about 5,000 AWS announcements from January 2025 to December 2026 were searched for network subjects. Each change that touches the guide was read on the AWS page. Twelve passages were corrected or got a line more, and `#t-news` lists the ten changes that matter most in an interview. The older quiz questions and term cards were searched for the same facts, and none was out of date.
+- **Changes at AWS:** the titles of about 5,000 AWS announcements from January 2025 to December 2026 were searched for network subjects. Each change that touches the guide was read on the AWS page. Twelve passages were corrected or got a line more, and `#t-news` lists the eleven changes that matter most in an interview. The older quiz questions and term cards were searched for the same facts, and none was out of date.
 
 The Linux commands of the drill were also run once in a Linux container. `node check-data.js` finds no problems. The pages were opened in a headless browser in tablet and phone sizes.
 

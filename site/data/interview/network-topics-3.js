@@ -315,18 +315,23 @@
           ["ACM can prove a domain by email", "That ends in 2027: no new ones after March 31, no renewals after September 30"],
           ["An ALB cannot change the path of a request", "It can rewrite the path and the host name before the target gets them"],
           ["The logs of an ALB go only to S3", "They can go to CloudWatch Logs too"],
-          ["Client VPN needs a VPC", "It can also be linked to a transit gateway"]
+          ["Client VPN needs a VPC", "It can also be linked to a transit gateway"],
+          ["A Lambda function runs for 15 minutes at most", "30 minutes"]
         ]
       },
       breaks: [
         "You tell a customer \"AWS cannot do this\", and since last month it can.",
         "You recommend something new that does not exist in the customer's Region yet."
       ],
-      checks: ["The page \"Document history\" of an AWS guide shows what changed, and when.", "`aws.amazon.com/new` lists every announcement."],
+      checks: [
+        "The page \"Document history\" of an AWS guide shows what changed, and when.",
+        "`aws.amazon.com/new` lists every announcement.",
+        "The web and mobile guide on the study site has the changes for other services, in its topic \"What changed lately, and what older material still says\"."
+      ],
       q: "A customer says: \"Route 53 cannot check a private address, so we cannot have failover inside our VPC.\" You remember it the same way. What do you do?",
       a: "I do not answer from memory, even if I agree with the customer. Limits like this one change. So I open the current AWS page first, and I look at its date or at the history of the document. Here we would both be wrong. For a long time, the health checkers could reach only public addresses. Since November 2026 there is a private kind. It runs from inside the VPC, so the server stays closed to the internet. So I tell the customer: that was true, and it has changed. I send the link. And I say what they need: a source for the checks in their VPC, and security groups that let it reach the server. If they cannot use it, I still know the older way: a CloudWatch alarm that the health check follows. If I am not sure, I say so and come back at a time that I promise. A wrong \"that is not possible\" can send a customer into weeks of extra work.",
       basis: "know",
-      s: "r53-health-checks-private-endpoints r53-dns-failover-determining-health-of-endpoints r53-hosted-zone-tiers tgw-tgw-nat vpc-nat-gateways-regional dx-prefix-controls man-acm198 man-acmemail alb-rule-transforms alb-load-balancer-cloudwatch-logs cvpn-cvpn-tgw vpc-whatsnew"
+      s: "r53-health-checks-private-endpoints r53-dns-failover-determining-health-of-endpoints r53-hosted-zone-tiers tgw-tgw-nat vpc-nat-gateways-regional dx-prefix-controls man-acm198 man-acmemail alb-rule-transforms alb-load-balancer-cloudwatch-logs cvpn-cvpn-tgw lam-configuration-timeout vpc-whatsnew"
     },
     {
       id: "curl",
