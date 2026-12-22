@@ -301,7 +301,7 @@
         { q: "Is a dropped event gone for good?",
           a: "On a classic bus it is, unless you set up an archive or a dead-letter queue. A newer kind of custom bus, out since September 2026, keeps events for 24 hours or longer. It has subscribers in place of rules, and by default it gives up after 5 retries or 5 minutes. So ask which kind it is. [[eb_arch nw_eb eb_newretry]]" }
       ] },
-    { id: "iot", group: "flow", imp: "less", title: "AWS IoT Core: devices that can't connect",
+    { id: "iot", group: "flow", imp: "more", title: "AWS IoT Core: devices that can't connect",
       what: "AWS IoT Core lets devices, such as sensors, send and receive small messages, usually over a protocol called MQTT. A device usually proves who it is with a certificate, a mobile app does it with Cognito, and a policy says what they may do. [[iot_what iot_mqtt iot_policies]]",
       breaks: [
         "**It never connects.** The certificate isn't active, no policy is attached, or the device uses the wrong address. [[iot_conn]]",

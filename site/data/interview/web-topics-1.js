@@ -67,7 +67,7 @@
           a: "A unique key that the client makes once and sends again with every retry. The server saves it, and answers a repeat with the first result. [[b_idem]]" },
         { q: "GET is safe to repeat. Can it still cause trouble?", a: "Yes, if it's slow. A thousand impatient reloads can bring down a database." }
       ] },
-    { id: "web-headers", group: "web", imp: "less", title: "Headers worth knowing",
+    { id: "web-headers", group: "web", imp: "more", title: "Headers worth knowing",
       what: "Headers are labels on a request or reply that say who's asking, what format the body is in and how long a copy may be kept. When two calls look the same but act differently, the difference is often a header.",
       table: { head: ["Header", "What it does", "How it bites"],
         rows: [
@@ -625,7 +625,7 @@
         { q: "When do you pick a network load balancer?",
           a: "For traffic that isn't HTTP, for a fixed address, or for very high speed. It passes connections along and doesn't read the request. [[elb_types]]" }
       ] },
-    { id: "crypto", group: "web", imp: "less", title: "Encryption, hashing and signing",
+    { id: "crypto", group: "web", imp: "more", title: "Encryption, hashing and signing",
       what: "Encryption hides data so that only someone with the key can read it. Hashing makes a fixed-length fingerprint that you can't turn back, and a signature proves who sent something and that nobody changed it. [[mdn_hash mdn_sym mdn_sig]]",
       table: { head: ["Job", "Tool", "Where you meet it"],
         rows: [

@@ -55,6 +55,8 @@ They all test a case out loud. Three exercise types appear here that AWS candida
 | Troubleshooting in three or more of nine areas: compute, storage, networking, CDN, databases, DevOps, big data and analytics, security, application development | [Posting](https://atoz.amazon/en-us/jobs/job/10619181), the same text in all 24 open US postings with this title |
 | Also required: discussing incidents, trade-offs and risk with senior people, leading technical work across teams, and building with AI and AI agents. A count on the same day found the line on AI in all 48 open US postings for Support Engineer II and III | Same posting, and note 28 |
 | The closest description of this area: HTTP verbs, the parts of an HTTP request, troubleshooting API calls, a programming language. Preferred: Lambda, API Gateway, IoT, mobile and messaging, and protecting applications against attacks | [Developer and Mobile Services, Mexico City](https://atoz.amazon/en-us/jobs/job/10604685) |
+| Amazon's list of topics for technical interviews, written for software developers: knowing how a browser works, "from DNS lookups and TCP/IP, to socket connections", "is a requirement". It also names databases, caching, load balancing, memory, processes and threads, and it says to ask your recruiting contact which subjects will come up | [Topics](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-topics) |
+| Each interviewer typically asks two or three questions about your stories | [Page for technical graduate jobs](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/additional-tech), which points to the list above |
 | Amazon may record a remote interview and turn it into text with AI. You choose yes or no, and it doesn't change the result | [FAQ](https://atoz.amazon/en-us/faq/interview-process) |
 | One or two phone interviews, then two to seven people at 45 to 60 minutes each. Four to six in the general guide | [FAQ](https://atoz.amazon/en-us/faq/interview-process), [loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop), [guide](https://www.aboutamazon.com/news/workplace/amazon-interview-guide) |
 | If there is an exercise, you hear about it before. "Why Amazon?" is a common question, and you get a few minutes for your own | [Loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop) |
@@ -88,7 +90,7 @@ Amazon has no preparation page for support engineers.
 | Chef, Puppet and Ansible | Deployment guide |
 | A broken Linux server | Five simulations in the Linux guide |
 
-The tags follow this evidence. Topics that no report and no posting names are "Less important", even when they are good to know: sign-in with SAML, encryption, Step Functions, JavaScript details, launch checklists, the written reply and the list of recent changes.
+The tags follow this evidence. What a report or one of the two postings names is "More important": HTTP and API calls, sign-in, single sign-on and cryptography, the services in the posting's own list (S3, DynamoDB, RDS, Lambda, CloudFront, IoT), messaging and push, incidents, risk and recovery, AI at work, and written replies (10 of 13 detailed postings ask for writing, see [note 28](28-support-interview-topics-2026-12-22.md)). Step Functions, launch checklists and the list of recent changes are named nowhere, and JavaScript is only one language in a long list. So these four are "Less important".
 
 ## How the guides were checked
 

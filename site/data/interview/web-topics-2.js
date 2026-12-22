@@ -734,7 +734,7 @@
       q: "Nobody can sign in since this morning. How do you start?",
       a: "Nobody at all means something shared broke, so I'd ask what changed this morning. A release, a new web address, a certificate, a setting in Cognito? Then I'd try to sign in myself, with the Network panel open and Preserve log ticked, and find the step that fails. If the login page shows `redirect_mismatch`, the app's address changed and isn't on the allowed list. If the password is accepted and then it fails, I'd look at any Lambda trigger, because Cognito gives it only 5 seconds. If a change caused it, I'd undo that first. People need to get back in before I write up the reason. While I work, I'd tell the customer what I know, what I'm checking and when they'll hear from me next. One question sorts these fast: is it one person, one group or everyone?",
       basis: "know" },
-    { id: "sso", group: "signin", imp: "less", title: "Single sign-on with SAML",
+    { id: "sso", group: "signin", imp: "more", title: "Single sign-on with SAML",
       what: "With SAML, a company's own sign-in system checks its staff and then sends your app a signed note that says who they are. In Cognito, your user pool is the app side, called the service provider, and the company's system is the identity provider. [[cog_saml cog_samlinit]]",
       table: { head: ["Name", "What it's for", "What it passes"],
         rows: [

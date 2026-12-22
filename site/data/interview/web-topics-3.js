@@ -345,7 +345,7 @@
         { q: "The worker gets JSON inside JSON. Why?",
           a: "SNS wraps the message in its own envelope. Turn on raw message delivery, or unwrap it in the code. [[sns_raw]]" }
       ] },
-    { id: "push", group: "data", imp: "less", title: "Mobile push messages",
+    { id: "push", group: "data", imp: "more", title: "Mobile push messages",
       what: "A push message goes from your server to SNS, then to Apple's service (APNs) or Google's (FCM), and then to the phone. The app gives you a device token, the phone's address for push, and SNS stores it as a platform endpoint. [[n_push n_endpoint]]",
       breaks: [
         "**It stops for one user.** Apps get a new token at times, for example after a reinstall. The old endpoint is switched off. Save the new token each time the app starts. [[n_endpoint n_pushbest]]",
