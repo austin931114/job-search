@@ -116,12 +116,13 @@
         return '<h3 class="group" id="g-' + g.id + '">' + esc(g.title) + '</h3>' + inGroup(G.topics, g.id).map(topic).join('');
       }).join(''), G.topicGroups.map(function (g) { return { id: 'g-' + g.id, t: g.title }; }));
 
-    // 4. Commands. A guide may add a drill: groups { title, rows: [{ q: the task, c: one command or a list, m: a note }] }.
-    // The task stands open and the command stays closed, so the reader says it first.
+    // 4. Commands. A guide may add a drill: groups { title, rows: [{ q: the task or question,
+    // c: one command or a list, m: a note, or the whole answer if there is no command }] }.
+    // The question stands open and the answer stays closed, so the reader says it first.
     function drill(groups) {
       return '<div class="card" id="drill"><h3>' + fmt(say('drill', 'Say the command')) + '</h3><p class="what">' + txt(say('drillSub', 'Read the task, say the command, then open it.')) + '</p>' + groups.map(function (g) {
         return '<h4>' + esc(g.title) + '</h4><ul class="rows say">' + g.rows.map(function (r) {
-          return '<li class="item" data-imp="' + r.imp + '"><details class="model"><summary>' + fmt(r.q) + ' ' + tag(r.imp) + '</summary><p>' + [].concat(r.c).map(function (c) { return '<span class="cmd">' + command(c) + '</span>'; }).join('') + (r.m ? txt(r.m) : '') + (r.s ? ' ' + cite(r.s) : '') + '</p></details></li>';
+          return '<li class="item" data-imp="' + r.imp + '"><details class="model"><summary>' + fmt(r.q) + ' ' + tag(r.imp) + '</summary><p>' + [].concat(r.c || []).map(function (c) { return '<span class="cmd">' + command(c) + '</span>'; }).join('') + (r.m ? txt(r.m) : '') + (r.s ? ' ' + cite(r.s) : '') + '</p></details></li>';
         }).join('') + '</ul>';
       }).join('') + '</div>';
     }
