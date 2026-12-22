@@ -479,7 +479,7 @@
           ["What I check next", "\"Is there any other sign during the week?\""]
         ]
       },
-      more: ["**Why this tag.** Follow-ups or a change in the middle are in 6 of the 76 reports. [[tally]] Kong's published exercise warns that the requirements may shift partway through, as in real projects. [[kong]]"],
+      more: ["**Why this tag.** Follow-ups or a change in the middle are in 6 of the 76 reports. [[tally]] An exercise for Kong, public in a personal GitHub account, warns that the requirements may shift partway through, as in real projects. [[kong]]"],
       breaks: [
         "Defending the old plan.",
         "Starting again from zero.",
@@ -628,7 +628,7 @@
           ["Going live", "What do you do if it fails on the first morning?"]
         ]
       },
-      more: ["**Why this tag.** We found few reports for these jobs, so the evidence is thin. Kong's published exercise is the best picture: a kickoff call with a played customer, a written recap within a day, a build with a surprise in it, and a call to show the result. [[kong]] MeridianLink says that its video interview may include an exercise for the job. [[meridian]]"],
+      more: ["**Why this tag.** We found few reports for these jobs, so the evidence is thin. An exercise for Kong, public in a personal GitHub account, is the best picture: a kickoff call with a played customer, a written recap within a day, a build with a surprise in it, and a call to show the result. [[kong]] MeridianLink says that its video interview may include an exercise for the job. [[meridian]]"],
       breaks: [
         "Starting with the software and not with the customer's day.",
         "No plan for wrong or missing data.",

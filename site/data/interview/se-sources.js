@@ -75,7 +75,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       coframe: { g: TASK, t: "Coframe: forward deployed exercise", u: "https://github.com/Coframe/fde-take-home" },
       polar: { g: TASK, t: "Polar Analytics: solutions engineer case", u: "https://github.com/polar-analytics/solutions-engineer-case" },
       matic: { g: TASK, t: "Matic: solution architect work sample, with its grading list", u: "https://github.com/Matic-Tribe-AB/matic-take-home-assignment" },
-      kong: { g: TASK, t: "Kong: forward deployed exercise, in a public repository", u: "https://github.com/alexscottan/kong-ps-exercise" },
+      kong: { g: TASK, t: "Forward deployed exercise for Kong, public in a personal GitHub account", u: "https://github.com/alexscottan/kong-ps-exercise" },
       // Hiring managers and recruiters
       survey: { g: HIRE, t: "Bright Dynamics: survey of 103 pre-sales managers (PDF, mostly late 2022)", u: "https://www.brightdynamics.co.uk/wp-content/uploads/2023/05/Bright-Dynamics-global-PreSales-hiring-survey.pdf" },
       scorecard: { g: HIRE, t: "Leading PreSales: a hiring scorecard (June 2026)", u: "https://leadingpresales.com/blog/presales-hiring-scorecard" },
