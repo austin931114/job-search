@@ -1,6 +1,8 @@
 # Fact checks behind `research/22-database-troubleshooting-2026-12-22.md`
 
-Checked on 2026-12-22, in four ways:
+The guide was checked twice on 2026-12-22. The [second round](#the-second-round-interview-reports-and-the-practice-site) came with the interview reports and the practice site, and its notes are at the end.
+
+**The first round**, in four ways:
 
 1. **Votes.** A research run picked 25 claims from the pages it read. Three separate AI agents each tried to disprove every claim from its source. A claim fails if two of them succeed. **All 25 held:** 24 by three votes and one by two.
 2. **Full read.** Five other AI agents each took a part of the finished guide and tried to prove it wrong, using the cited pages and their own PostgreSQL servers. They reported **84 problems**: 18 in the introduction and topics 1 to 3, 12 in topics 4 to 7, 20 in topics 8 to 10, 18 in topics 11 to 14, and 16 in topics 15 and 16 and the extra scenarios. Each one was checked again against its page or in a test before the guide was corrected.
@@ -81,7 +83,7 @@ The claim with two votes: one agent pointed out that the application form on the
 | Primary crashes while changes are received but not replayed | The promoted replica had all 30 rows |
 | Server restart with 5 pooled connections | SQLAlchemy failed 1 of 12 requests, and none with `pool_pre_ping=True` |
 | Old server goes silent without closing | The `pool_pre_ping` check itself was still waiting after 20 seconds |
-| Dump cut off halfway, piped into `psql` | 938 of 1,500 rows, no primary key, and exit code 0 |
+| Dump cut off halfway, piped into `psql` | 938 of 1,500 rows, no primary key, and exit code 0. The second round found that this depends on where the file is cut |
 | New `(account_id, created_at DESC)` index on 2 million rows | Used when each account held 1% of the rows or less, ignored at 2% and 5% |
 | 20 requests with a slow call, pool of 15 | 5 failed while holding the connection. All 20 worked when they released it first |
 
@@ -94,3 +96,54 @@ The claim with two votes: one agent pointed out that the application form on the
 ## Posting counts
 
 `posting-counts.csv` in this folder lists the 25 support roles, with an example link and a 1 or 0 for each topic. The counts come from public job boards on 2026-12-22.
+
+## The second round: interview reports and the practice site
+
+Later the same day, the guide got a table of 116 interview reports, 15 more topics and a [practice version](../../site/interview.html) (`?guide=db`) with 36 topics, 33 cases, 51 practice questions, a drill of 33 short tasks, 30 quiz questions, 25 term cards and 13 exercises.
+
+1. **Votes.** A second research run (104 AI agents) read 22 pages about interviews, picked 25 claims, and had three agents try to disprove each one. **24 held, all by three votes. One fell, by three votes:** GitLab's older job page for database reliability engineers lists interview stages that GitLab's newer page "Interviewing at GitLab - Infrastructure" doesn't confirm. The guide leaves the stages out. The list of reports has the ones from the newer page.
+2. **Full read.** Five AI agents each took a part of the practice version and tried to prove it wrong, using the cited pages and their own servers. They reported **125 problems**, 25 each. A sixth agent read the newest parts of the site and of the guide, and sent **19 findings**. Each one was checked again before the text was corrected.
+3. **Tests.** All 122 PostgreSQL commands of the practice version were run on version 16.15, and the replication commands on a primary with a real replica. 45 commands for other systems were compared with their documentation only.
+4. **Answer checks.** The written exercises look for certain words in a reply. They were tested with good and bad replies in several wordings, with straight and curly apostrophes, in the page itself.
+5. **Links.** All 219 links of the practice version answered. Of the 254 links in the long guide, 247 did. The other 7 lead to Glassdoor and Blind, which refuse automated readers.
+
+### Corrections that matter most, second round
+
+| Where | What the draft said | What it says now |
+|---|---|---|
+| Restores | "Stop at the first error" and one transaction catch a dump file that was cut off. | Often they don't. I cut dumps at 180 random places. 99 of them loaded part of the rows and reported success. In 83 of the 99, the last row had a cut-off value. |
+| Filling a new column | After a stop, continue after the highest ID that has a value. | That skips the empty rows below it. In the test, the lowest empty row was 52,001 and the highest filled one 80,200. Look for empty rows instead. |
+| Removing duplicates | Number the rows per email and delete everything above 1. | This also deletes people without an email, because NULLs form one group. Leave them out. |
+| Replication lag | The check compared three positions, all of them on the way to the replica. | It also compares what the primary wrote with what it sent. A slow network shows up there. |
+| Connections | `Connection refused`: "the server said no". | It reached a machine, but nothing listens on that port. A security group gives a timeout. |
+| SQL Server | The default isolation level was described only the way PostgreSQL does it. | In SQL Server, a reader waits for a writer by default. |
+| MongoDB | "Three members vote for a new primary." | A new primary needs votes from a majority, such as two of three. |
+| PostgreSQL 18 | An index on (customer, date) can't help a search by date alone. | From version 18 on, it sometimes can, if there are few customers. |
+| SQL Server, `tempdb` | The query listed the space used per session. It leaves out statements that are still running. | It reads the view for running tasks, and names the other one for work that has ended. |
+| `TRUNCATE` | "You can take it back before the commit." | Only if you typed `begin` first. In the test without `begin`, the rows were gone. |
+| Coding | The guide listed coding puzzles under "Can skip", because no report asks for them. | Wrong: 18 of 116 reports mention a short coding task. It's Less important, not Can skip. |
+| Replication lag | If lag grows by a minute every minute, replay has stopped or is blocked. | Or the changes don't arrive, or one huge transaction is still being applied. |
+| Moving a database | Switch, then check the ID counters. | Set them before the app moves. If they're behind, the first insert fails. |
+| MySQL locks | `sys.innodb_lock_waits` shows who blocks a session. | It shows InnoDB locks only. A stuck `ALTER TABLE` is in `sys.schema_table_lock_waits`. |
+| Interview counts | One report's topics came from another user's advice, one had a topic too many, and six lacked one. | Corrected in the list, and all counts were computed again. |
+| AWS DMS | In a case, the new database read the whole table for each update because its other indexes were missing. | That happens if the table has no primary or unique key, so the case now says so. |
+
+### What the tests showed, second round
+
+| Test | Result |
+|---|---|
+| Dumps cut at 180 random places, loaded with `-1` and `ON_ERROR_STOP=1` | 99 loaded part of the rows with exit code 0, and in 83 of those the last row had a cut-off value. 81 stopped with an error and loaded nothing |
+| Two transactions read a balance of 100 and write their own result | It ends at 50, and one purchase is lost |
+| Column type changed on 200,000 rows, and on 4 million | 60 ms, and 1.27 seconds, with the table locked |
+| New column with a fixed default | 1 ms |
+| Rollback after a statement that touched 2 million rows, PostgreSQL | 0.14 ms |
+| Waiting `ALTER TABLE` cancelled, long reader left alone | The queries behind it continued at once |
+| `GRANT ... ON ALL TABLES`, then a new table | The new table isn't included |
+| Three failed inserts | The ID counter still moved by three |
+
+### What was not checked, second round
+
+- 77 of the 116 candidate reports were seen only as search summaries, because the sites refuse automated readers. The other 39 were opened and read. [interview-reports.csv](interview-reports.csv) marks each one as `page` or `summary`.
+- The reports aren't a random sample. The searches were for support and database jobs.
+- A few reports may describe the same person. Where two looked alike, only one was counted.
+- 14 of the 116 reports, and one from the hiring side, are the accounts of [research 29](../../research/29-support-interview-experiences-2026-12-22.md). They were opened and read again for this list.

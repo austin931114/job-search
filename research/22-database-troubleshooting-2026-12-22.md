@@ -2,15 +2,18 @@
 
 Written 2026-12-22. This guide covers the database problems that support engineers diagnose, how interviews test them, and 26 original practice scenarios.
 
+**Updated the same day** with a second round of research: 116 candidate reports, 20 sources from the hiring side, how people who got such jobs prepared, and [15 more topics](#more-topics-interviews-ask-about) that the first version missed. To practice, open the Databases guide on the practice site: `site/interview.html?guide=db`.
+
 I checked the facts that day against the current documentation for PostgreSQL 19, MySQL 8.4, MongoDB 9.0, Snowflake, DynamoDB and Amazon RDS.
 
 ## The short version
 
-- **Interviews test how you work a vague problem.** I found two employers that publish their support interviews, and both use realistic cases. PostHog shares "a few realistic support scenarios", asks you to talk them through, and says there is no live coding ([PostHog: support hiring](https://posthog.com/handbook/people/hiring-process/support-hiring)). GitLab has you fix broken systems live on a server, and adds customer scenarios ([GitLab: support interviews](https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/)). Elastic's general hiring page also mentions role-playing scenarios ([Elastic: how we hire](https://www.elastic.co/careers/how-we-hire)).
+- **Interviews test how you work a vague problem.** I found five published descriptions of support interviews: PostHog, GitLab, PropelAuth, Cockroach Labs, and one manager's own process. All five use realistic cases. PostHog shares "a few realistic support scenarios", asks you to talk them through, and says there is no live coding ([PostHog: support hiring](https://posthog.com/handbook/people/hiring-process/support-hiring)). GitLab has you fix broken systems live on a server ([GitLab: support interviews](https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/)).
+- **What candidates report depends on the employer.** For AWS, networking (30 of 42 reports), Linux or operating systems (24) and behavioral questions (24) come up most. 24 name databases in some way, but only 7 name SQL. Elsewhere, troubleshooting cases (30 of 74), Linux or operating systems (29) and SQL (29) lead. 18 of the 116 had a short coding task. The [table](#what-candidates-report) has the rest.
 - **Job postings name slow queries most.** I read 25 current support roles at 13 database and data companies. Of these, 13 name slow queries or tuning, 9 name replication or high availability, 9 name backups or recovery, and 8 name connections. None names locks, and none asks for coding algorithms. Nearly all name a public cloud, and 18 name Kubernetes, which this guide doesn't teach.
-- **Learn these first:** the six-step case method, query plans, indexes, blocking, connection pools, replication lag and restores. The full [ranked list](#the-20-things-to-learn-first) is the last section.
+- **Learn these first:** the six-step case method, Linux basics, a login that times out, writing SQL, query plans, indexes, replication and restores. The full [ranked list](#the-20-things-to-learn-first) is the last section.
 - **Start with PostgreSQL.** Of the 25 roles, 10 name it, 8 name MySQL, 7 name MongoDB and 4 name Snowflake. None names DynamoDB, but 56 of 78 AWS support postings do, so learn that one mainly for AWS jobs.
-- **The weak spot is interview reports.** I found almost no first-hand accounts from 2025 or 2026 that describe the database questions. Treat each importance tag as a judgment based on the evidence beside it.
+- **The weak spot is still the interview reports.** Only 44 of the 116 are from 2023 or later. I opened and read 39, and saw the others as search summaries. Only one from after 2021 is about AWS's database role, and it lists topics but no details. Treat each importance tag as a judgment based on the evidence beside it.
 
 ## Contents
 
@@ -33,6 +36,7 @@ I checked the facts that day against the current documentation for PostgreSQL 19
 - [15. Storage full](#15-storage-full)
 - [16. The same problems in five databases](#16-the-same-problems-in-five-databases)
 - [Ten more practice scenarios](#ten-more-practice-scenarios)
+- [More topics interviews ask about](#more-topics-interviews-ask-about)
 - [What you can skip](#what-you-can-skip)
 - [What this guide rests on](#what-this-guide-rests-on)
 - [Sources](#sources)
@@ -42,9 +46,11 @@ I checked the facts that day against the current documentation for PostgreSQL 19
 
 **Importance tags**
 
-- **More important**: named by 8 or more of the 25 roles, or needed for the scenario interviews that employers publish.
-- **Less important**: named by a few postings, by an employer's own support guide, or by a single candidate report.
+- **More important**: named by 8 or more of the 25 roles or by 10 or more of the 116 candidate reports, or needed for the scenario interviews that employers publish, or something an employer tells its own candidates to practice.
+- **Less important**: named by a few postings or reports, or by an employer's own support guide.
 - **Can skip**: I found no posting, employer guide or candidate report that asks for it.
+
+Coding is the one exception. 18 reports name it, but 10 of them are about campus hires, associates or interns, and none of the 25 roles asks for algorithms. So it's Less important here.
 
 No source measures how often a topic comes up, so I can't prove that anything is "asked in most interviews". A question rests on the same evidence as its topic unless it says otherwise.
 
@@ -64,16 +70,119 @@ No source measures how often a topic comes up, so I can't prove that anything is
 
 | Format | Evidence | What to practice |
 |---|---|---|
-| Talk through a support case | PostHog: 45 minutes, no live coding ([PostHog: support hiring](https://posthog.com/handbook/people/hiring-process/support-hiring)) | The six steps in topic 1, out loud |
-| Fix a broken system live | GitLab: 90 minutes in a terminal. It tells you to review Linux, SSH, PostgreSQL and Git, and lets you use Google ([GitLab: support interviews](https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/)) | The queries in topics 1, 6, 10 and 15 |
-| Written technical answers | GitLab's take-home, with six days to finish ([GitLab: support interviews](https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/)). Percona's application form for its MongoDB support role, with six required written answers: tuning, finding bottlenecks with Linux tools, connection strings, backups, troubleshooting tools and replica set design ([Percona: MongoDB role](https://jobs.ashbyhq.com/percona/412f18cf-9329-4b74-89fa-7fae7aee022f)). Its MySQL and PostgreSQL forms ask for only two longer answers ([Percona: MySQL role](https://jobs.ashbyhq.com/percona/e2c7b0ce-e95e-45fe-8462-03a4e67460f7), [Percona: PostgreSQL role](https://jobs.ashbyhq.com/percona/d49c11d8-3762-4c2b-8bc5-a7a84c74e6d6)) | Short answers: cause, check, fix, risk |
-| SQL test | Weak evidence: Snowflake support candidates report an online SQL test ([Glassdoor: Snowflake](https://www.glassdoor.com/Interview/Snowflake-Cloud-Support-Engineer-Interview-Questions-EI_IE928471.0,9_KO10,32.htm)) | Joins, grouping and window functions |
-| Engine concepts | Weak evidence: one AWS database-support candidate reports isolation levels, vacuuming and a migration problem ([Glassdoor: AWS](https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP2.htm)). One MongoDB candidate reports a slow-database scenario ([Glassdoor: MongoDB](https://www.glassdoor.com/Interview/MongoDB-Technical-Services-Engineer-Interview-Questions-EI_IE433703.0,7_KO8,35.htm)) | Level 2 of each topic |
-| Past behavior | AWS asks about your experience and suggests the STAR format ([AWS: how we hire](https://aws.amazon.com/careers/how-we-hire/)). GitLab holds a 60-minute behavioral panel ([GitLab: support interviews](https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/)) | Your own stories |
+| Talk through a support case | PostHog: 45 minutes, no live coding, then a paid work day with more tasks than anyone can finish ([PostHog: support hiring](https://posthog.com/handbook/people/hiring-process/support-hiring)). PropelAuth: 45 minutes with a made-up product, its documentation and a queue of customer emails ([Interviewer: PropelAuth, 2024](https://www.propelauth.com/post/interview-dungeon-master)). Elastic's general hiring page mentions role-playing scenarios ([Elastic: how we hire](https://www.elastic.co/careers/how-we-hire)). 46 of 116 reports mention troubleshooting cases. In 6 reports, the interviewer played the customer | The six steps in topic 1, out loud |
+| Fix a broken system live | GitLab: 90 minutes in a terminal. It tells you to review Linux, SSH, PostgreSQL and Git, and lets you use Google ([GitLab: support interviews](https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/)). One manager gives you about an hour with a broken Linux machine, then a written reply to the customer ([Interviewer: Magnusson, 2023](https://buttondown.com/supportnotes/archive/hiring-support-engineers-the-interview-process)) | The queries in topics 1, 6, 10 and 15, and the Linux guide on the practice site |
+| Hands-on task | 15 of 116 reports mention a take-home or hands-on task. In six of them (Redis three times, DataStax, Percona, TubeMogul) the task was about replication | Build a replica once, break it, repair it |
+| Written technical answers | GitLab's take-home, with six days to finish ([GitLab: support interviews](https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/)). Percona's application form for its MongoDB support role has six required written answers: tuning, finding bottlenecks with Linux tools, connection strings, backups, troubleshooting tools and replica set design ([Percona: MongoDB role](https://jobs.ashbyhq.com/percona/412f18cf-9329-4b74-89fa-7fae7aee022f)). Its MySQL and PostgreSQL forms ask for only two longer answers ([Percona: MySQL role](https://jobs.ashbyhq.com/percona/e2c7b0ce-e95e-45fe-8462-03a4e67460f7), [Percona: PostgreSQL role](https://jobs.ashbyhq.com/percona/d49c11d8-3762-4c2b-8bc5-a7a84c74e6d6)). Cockroach Labs' exercises from 2019 have you answer support tickets from three channels ([Interviewer: Cockroach Labs, 2019](https://github.com/cockroachlabs/open-sourced-interview-process)) | Short answers: cause, check, fix, risk |
+| Critique an old ticket | One support manager shows you old tickets and asks how the reply could have been better ([Interviewer: Magnusson, 2023](https://buttondown.com/supportnotes/archive/hiring-support-engineers-the-interview-process)) | Read a reply and name what's missing: next step, time, plain words |
+| Learn something, then use it | Cockroach Labs' exercises from 2019: an engineer teaches you a concept, and you use it to answer a ticket ([Interviewer: Cockroach Labs, 2019](https://github.com/cockroachlabs/open-sourced-interview-process)) | Say it back in your own words. Ask when it goes wrong, and what the customer notices |
+| Online or written test | 35 of 116 reports mention one. For AWS, databases are one part of it, next to operating systems and networking ([Report: AWS, 2019](https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-march-2019-off-campus-cloud-associate-1/), [Report: AWS, 2023](https://www.geeksforgeeks.org/interview-experiences/aws-interview-experience-for-cloud-support-associate-on-campus/)). One candidate had 77 questions in 90 minutes ([Report: AWS test, 2019](https://www.geeksforgeeks.org/interview-experiences/how-to-prepare-for-amazon-aws-cloud-support-associate-on-campus-test/)) | The quiz on the site, with a clock |
+| A short program | 18 of 116 reports mention one, 7 of them about AWS, all 7 in India. Mostly one or two easy tasks with a string or a list of numbers ([Report: AWS test, 2019](https://www.geeksforgeeks.org/interview-experiences/how-to-prepare-for-amazon-aws-cloud-support-associate-on-campus-test/), [Report: AWS, 2024](https://www.geeksforgeeks.org/interview-experiences/amazon-web-services-interview-experience/), [Report: Amazon, 2022](https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-support-engineer-6-month-internship/)). A Google campus hire had a full round, easy to medium ([Report: Google, 2020](https://amansharmablogblog.wordpress.com/2020/05/25/my-journey-to-google/)) | One easy task in 20 minutes, out loud. Ask the recruiter if there's a coding part. For small scripts, see "Rounds and customers" on the site: `site/interview.html?guide=support` |
+| SQL and database terms | An Infosys support interview opened with database basics ([Report: Infosys, 2024](https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-technology-support-specialist/)). A production support candidate at Rappit.io was told that weak SQL and Java decided it ([Report: Rappit.io, 2024](https://www.geeksforgeeks.org/interview-experiences/rappit-io-formerly-known-as-vanenburg-interview-experience-production-support-engineer-full-time/)). Two Salesforce support candidates describe both in a technical interview, one of them with queries to write ([Report: Salesforce, 2021](https://www.geeksforgeeks.org/interview-experiences/salesforce-interview-experience-for-java-support-engineer/), [Report: Salesforce, 2023](https://www.geeksforgeeks.org/interview-experiences/salesforce-interview-experience-for-technical-support-engineer-intern-on-campus/)). Weak evidence: Snowflake support candidates report an online SQL test ([Glassdoor: Snowflake](https://www.glassdoor.com/Interview/Snowflake-Cloud-Support-Engineer-Interview-Questions-EI_IE928471.0,9_KO10,32.htm)) | Joins, grouping, unique values, and safe changes in production |
+| Engine concepts | A Google candidate had databases in depth in a troubleshooting round, next to Linux and networks ([Report: Google, 2020](https://amansharmablogblog.wordpress.com/2020/05/25/my-journey-to-google/)). At Microsoft, connection pools came up in an interview about web apps ([Report: Microsoft, 2022](https://www.geeksforgeeks.org/interview-experiences/microsoft-interview-experience-for-support-engineer-2/)). Weak evidence: one AWS database-support candidate reports isolation levels, vacuuming and a migration problem ([Glassdoor: AWS](https://www.glassdoor.com/Interview/Amazon-Cloud-Support-Engineer-Interview-Questions-EI_IE6036.0,6_KO7,29_IP2.htm)). One MongoDB candidate reports a slow-database scenario ([Glassdoor: MongoDB](https://www.glassdoor.com/Interview/MongoDB-Technical-Services-Engineer-Interview-Questions-EI_IE433703.0,7_KO8,35.htm)) | Level 2 of each topic |
+| Past behavior | AWS asks about your experience and suggests the STAR format ([AWS: how we hire](https://aws.amazon.com/careers/how-we-hire/)). GitLab holds a 60-minute behavioral panel ([GitLab: support interviews](https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/)). 24 of 42 AWS reports mention it | Your own stories, with the exact command or setting you used |
 
-Glassdoor blocks automated reading, so I saw only search summaries of those reports. They are anonymous, and I couldn't confirm their dates.
+**How long it takes.** Percona's page says typically no more than four stages, sometimes with a take-home ([Percona: careers](https://www.percona.com/careers/)). Cockroach Labs lists a 30-minute recruiter call, a take-home of 1 to 2 hours or a phone interview, and 4 to 5 exercises with the team. Its technical phone interviews cover coding, algorithms and data structures, and the page doesn't say if that includes support jobs, so ask ([Cockroach Labs: interview process](https://www.cockroachlabs.com/careers/open-interview/)). How AWS's phone interview and final interviews run is in [research 25](25-support-interviews-networking-2026-12-22.md#how-the-interviews-run).
+
+Glassdoor blocks automated reading, so I saw only search summaries of those reports. They are anonymous.
 
 Coding puzzles look like a small part of this role family, but check each employer. Snowflake's general hiring page describes live coding for engineering roles ([Snowflake: hiring process](https://careers.snowflake.com/us/en/gethired)).
+
+### What candidates report
+
+I collected 116 accounts by people who interviewed for support and database jobs, at more than 30 named employers. 88 are dated, from 2015 to 2026. The numbers say how many accounts name a topic.
+
+| What comes up | All 116 | AWS (42) | Others (74) | From 2023 on (44) |
+|---|---|---|---|---|
+| Linux or operating systems | 53 | 24 | 29 | 23 |
+| Networking | 51 | 30 | 21 | 20 |
+| Troubleshooting cases | 46 | 16 | 30 | 19 |
+| Behavioral questions | 40 | 24 | 16 | 16 |
+| SQL | 36 | 7 | 29 | 11 |
+| Online or written test | 35 | 18 | 17 | 14 |
+| Database basics, such as keys and transactions | 27 | 17 | 10 | 11 |
+| A short coding task | 18 | 7 | 11 | 3 |
+| Take-home or hands-on task | 15 | 4 | 11 | 4 |
+| Replication | 14 | 1 | 13 | 6 |
+| Slow queries | 12 | 1 | 11 | 4 |
+| How one engine is built | 8 | 0 | 8 | 3 |
+| Written answers | 6 | 0 | 6 | 2 |
+| Role-play with a customer | 6 | 0 | 6 | 1 |
+| Backups and restores | 7 | 0 | 7 | 2 |
+| Indexes, by name | 5 | 1 | 4 | 1 |
+| Moving a database | 3 | 2 | 1 | 2 |
+| Vacuum | 3 | 1 | 2 | 2 |
+| Isolation levels | 2 | 1 | 1 | 1 |
+| Locks, by name | 1 | 0 | 1 | 0 |
+
+- **Read it as a direction.** Most accounts are anonymous and short, and a topic that isn't named may still have come up. 33 people got an offer, two of them for a lower level. 17 didn't, and 66 don't say.
+- **It isn't a random sample.** I searched for support and database jobs, so databases come up more often here than in all support interviews. The 15 accounts from [research 29](29-support-interview-experiences-2026-12-22.md) are about support in general, outside AWS: 6 of them name databases or SQL. One of the 15 is by an interviewer, so 14 are in the table. For AWS I kept every support account I found, also the ones that don't mention databases: 24 of 42 name databases in some way, and 9 of the 16 from 2023 or later. 17 of the 24 name the basics, such as keys and transactions. Only 7 name SQL.
+- **Every account is listed** in [interview-reports.csv](../research_notes/database-troubleshooting-2026-12-22/interview-reports.csv): employer, role, year, stages, topics, result, link, and whether I opened the page or saw a search summary.
+- **What this changed:** Linux, networking and SQL moved up in the [ranked list](#the-20-things-to-learn-first). Locks stay More important, because a slow session is either working or waiting, and a lock is one of the main things it waits for. That's my judgment. The reports hardly name them.
+
+**What single candidates describe.** This names kinds of questions, not the questions themselves. I opened and read these six:
+
+- **AWS, support role, 2024:** a case about an app that can't reach its database, between questions on operating systems and networking. Each answer decided the next question ([Report: AWS, 2024](https://www.geeksforgeeks.org/interview-experiences/amazon-web-services-interview-experience/)).
+- **AWS, Taiwan, applied in October 2021:** no for Security, no for Deployment, then hired for a third area. Says that most questions were about troubleshooting ([Report: AWS Taiwan, 2021](https://leozzmc.github.io/en/posts/c0ef3a5f.html)).
+- **Infosys, technology support, 2024:** a 30-minute interview that opened with databases: keys, removing rows, and care with changes in production ([Report: Infosys, 2024](https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-technology-support-specialist/)).
+- **Rappit.io, production support, 2024:** a no, with the reason that SQL and Java were weak ([Report: Rappit.io, 2024](https://www.geeksforgeeks.org/interview-experiences/rappit-io-formerly-known-as-vanenburg-interview-experience-production-support-engineer-full-time/)).
+- **Amazon, application engineer, 2020:** counting and grouping in SQL, and how to make a table quicker to search ([Report: Amazon, 2020](https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-application-engineer-2/)).
+- **Employer not named, Bangalore, 2017:** the candidate told how an installer used 90% of the CPU ([Report: Bangalore, 2017](http://udayarumilli.com/sql-dba-interview-experience-with-a-top-mnc-in-bangalore/)).
+
+I saw these only as search summaries, so treat them as examples:
+
+- **AWS, Seattle, January 2026, with an offer:** a 30-minute phone screen with behavioral questions and about 12 short ones, on networking, cloud services, and SQL joins and grouping. Later rounds were about logs, scripts and a project of their own.
+- **AWS, database role, Herndon, January 2025:** problems during a move, isolation levels and vacuum.
+- **AWS, Texas City, July 2022:** a move from MySQL to SQL Server, and a full `tempdb`, where SQL Server keeps temporary data.
+- **Elastic, Bengaluru, 2025:** the output of `iostat` from two machines (a Linux command that shows how busy the disks are), and a port test that works while a transfer fails.
+- **Redis and Percona, several years:** build replicas, as a hands-on task.
+- **Microsoft, support for SQL Server, India, undated:** the log, how much of it is kept (recovery models), and how data is laid out on disk (pages and extents).
+
+### What interviewers say they look for
+
+- **They build the next question from your answer.** Candidates at Google and NetApp describe it: each answer leads to a deeper question, until you run out ([Report: Google, 2021](https://www.teamblind.com/post/cloud-tse-troubleshooting-questions-vjvmnqsj), [Report: NetApp, 2020](https://www.geeksforgeeks.org/interview-experiences/netapp-interview-experience/)). So name only tools you can explain, and say where your knowledge ends.
+- **Asking what changed.** In a role-play at Nutanix, the interviewer played the customer, and questions about what had happened before led to the cause ([Report: Nutanix, 2024](https://www.geeksforgeeks.org/interview-experiences/nutanix-interview-experience-systems-reliability-engineer-2025/)).
+- **How you think, more than the right guess.** PropelAuth doesn't expect the exact cause in its 45-minute role-play. It wants your questions to lead the customer there ([Interviewer: PropelAuth, 2024](https://www.propelauth.com/post/interview-dungeon-master)). A database lead who used a spoken outage for junior jobs watched "persistence, curiosity and demeanor under pressure far more than whether they guess what the problem actually is" ([Interviewer: Botros, 2018](https://blog.dbsmasher.com/2018/06/09/hiring.html)).
+- **What you do when an idea is wrong.** In one Microsoft interview, the interviewer ruled out each cause and asked what else it could be, several times in a row ([Report: Microsoft, 2015](http://udayarumilli.com/an-interview-experience-with-microsoft/)). Go outward one layer at a time: the query, locks, connections, the server, the network, the last change.
+- **Speed, and a clear reply.** One support manager judged the broken-server test on "speed, completeness, and fluency", and read the ticket-style reply as well ([Interviewer: Magnusson, 2023](https://buttondown.com/supportnotes/archive/hiring-support-engineers-the-interview-process)).
+- **Looking things up.** A Percona interviewer says that more than half of the people they interviewed didn't even think of searching for an answer during an outage ([Interviewer: Percona, 2021](https://www.percona.com/blog/the-most-important-skills-for-an-sre-dbre-or-dba/)). Say it out loud: "I'd search for this exact error text."
+- **Plain explanations with pros and cons.** The same page quotes a manager who asks about complicated things and listens for an answer that a layperson can follow ([Interviewer: Percona, 2021](https://www.percona.com/blog/the-most-important-skills-for-an-sre-dbre-or-dba/)).
+- **Questions before numbers.** Asked how long a restore takes, one interviewer calls a quick estimate a red flag. Another is describing a recovery drill before you say how long you may be down (RTO) and how much recent data you may lose (RPO) ([Interviewer: george24601, 2019](https://george24601.github.io/2019/09/21/dba-interview.html)).
+- **An honest "I don't know", and then how you'd find out** ([Interviewer: Little, 2020](https://www.red-gate.com/blog/database-devops/overcome-the-top-3-mistakes-in-preparing-for-a-dba-interview/)). One reader of a SQL Server blog was once asked about a term that didn't exist, to see if they would admit not knowing it ([Interviewer: Ozar and readers, 2020](https://www.brentozar.com/archive/2020/04/whats-your-favorite-sql-server-interview-question-heres-mine/)).
+- **Your own questions.** They "are more impressed by candidates who ask questions" ([Interviewer: Little, 2020](https://www.red-gate.com/blog/database-devops/overcome-the-top-3-mistakes-in-preparing-for-a-dba-interview/)).
+
+### Your own database cases
+
+Interviewers ask for real cases. One wants two each of deadlocks, slow queries and replication lag, with how you solved them ([Interviewer: george24601, 2019](https://george24601.github.io/2019/09/21/dba-interview.html)). A support manager spends the manager's interview mostly on "tell me about" questions ([Interviewer: Magnusson, 2023](https://buttondown.com/supportnotes/archive/hiring-support-engineers-the-interview-process)). Prepare one case for each row, and know the exact command, because they can ask for it.
+
+| Case | Write down before the interview |
+|---|---|
+| A slow query | Who noticed, the time before and after, what the plan showed, what you changed |
+| A lock, or a job that got stuck | What waited for what, how you found it, what you ended, how you prevent it |
+| Wrong or missing data | How many rows went in and came out, how you noticed, how you proved that the fix worked |
+| A restore, or a replica that was behind | How long it took, how you checked the data, what you'd do differently |
+
+If you have no real case for a row, break a test database, fix it, and say in the interview that it was a test. Keep the finished stories out of this public repository. The `private/` folder is made for them.
+
+### How people who got these jobs prepared
+
+| Who | What they did | Result |
+|---|---|---|
+| Cloud Support Engineer I at AWS, March 2022 ([Report: AWS, 2022](https://www.teamblind.com/post/Amazon-Cloud-Support-Engineer-rkJKnVDL)) | Worked through most of the study list that Amazon sent. Practiced Leadership Principle stories in the STAR form, and thinks that this decided it, because the technical interviews went poorly | Offer |
+| New graduate, AWS support in Japan, no year given ([Report: AWS Japan, new graduate](https://interviewcat.dev/p/insidestory-interviewcat/aws-support-engineer-newgrads4)) | Mock interviews with four people who had worked at big technology companies, two of them at AWS, and more than ten practice sessions in all. Says afterwards that well-ordered stories mattered more than practice in talking | Offer |
+| AWS in Japan, role not named, written in 2026 ([Report: AWS Japan, 2026](https://note.com/loyal_auk7647/n/n56b8f0a6f56d)) | Two weeks: two hours after work and most of the weekends, and it was hardly enough. Five stories for each Leadership Principle, reviewed three times by the person who referred them | Hired |
+| Support Engineer at Amazon, campus hire, November 2022 ([Report: Amazon, 2022](https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-support-engineer-6-month-internship/)) | Databases and operating systems with videos, Linux and networking with GeeksforGeeks and InterviewBit. Some questions about Linux commands were hard | Offer |
+| First job as a database administrator, written in 2020 ([Report: first DBA job, 2020](https://www.red-gate.com/simple-talk/career/so-you-want-to-be-a-dba/)) | A mentor, self-study, blogs and books. Failed the first technical interview. Advice: get hired first, certificates later | Hired |
+| Junior support engineer at Postgres Professional, written in 2025 ([Report: Postgres Professional, 2025](https://habr.com/en/companies/postgrespro/articles/969498/)) | Recommends the book *Systems Performance* by Brendan Gregg, and conference talks about PostgreSQL | Hired |
+
+The practice site has the rounds themselves, the questions about you, and difficult moments with a customer: `site/interview.html?guide=support`. How others prepared, outside AWS and databases, is in [research 29](29-support-interview-experiences-2026-12-22.md).
+
+- **What candidates advise:** name the exact command, not only the idea ([Report: AWS, 2023](https://www.geeksforgeeks.org/interview-experiences/aws-interview-experience-for-cloud-support-associate-on-campus/)). Say that you don't know, and then what you do know about it ([Report: AWS, 2024](https://www.geeksforgeeks.org/interview-experiences/amazon-web-services-interview-experience/)).
+- **What the first three accounts share:** stories prepared in the STAR form. Two of the three had other people review them.
+- **What's missing:** nobody describes how they prepared for a database support job at AWS.
+- **Ask the recruiter** which topics come up and if there is a study list. Candidates in 2020 and 2022 got one.
+
+**Practice on a broken server.** SadServers gives you a real machine and a time limit ([SadServers: scenarios](https://sadservers.com/scenarios)). These cases are about databases: "Bucharest" (an app can't connect to PostgreSQL, easy, 15 minutes), "Manhattan" (PostgreSQL can't write, medium, 20 minutes), "Luxor" (slow PostgreSQL queries, 20 minutes) and "Suzhou" (MongoDB replicas, 40 minutes, paid).
 
 ### What the postings name
 
@@ -100,7 +209,7 @@ Coding puzzles look like a small part of this role family, but check each employ
 
 **AWS.** Amazon's own job search showed 78 live support postings that day. 68 mention databases in the requirements, usually as one item in a list. Three name tuning: two database roles in Seoul ([AWS: Seoul database role](https://www.amazon.jobs/en/jobs/10629585/cloud-support-engineer-databases)) and one analytics role in Australia. Only the analytics posting names deadlocks ([AWS: Australia analytics role](https://www.amazon.jobs/en/jobs/10632666/cloud-support-engineer-analytics)). One Seattle posting names failed failovers, backups, point-in-time recovery and replication ([AWS: Seattle support role](https://www.amazon.jobs/en/jobs/10624935/support-engineer-iii-ext)). Two postings ask for data structures and algorithms. Both are for developer and mobile services, in Mexico City ([AWS: Mexico City developer role](https://www.amazon.jobs/en/jobs/10604685/cloud-support-engineer-developer-and-mobile-services-aws-support-engineering)) and Seoul ([AWS: Seoul developer role](https://www.amazon.jobs/en/jobs/10629571/cloud-support-engineer-development-mobile-services)).
 
-**Northern Virginia and remote US.** Every Northern Virginia support role I found requires an active TS/SCI clearance: two at Databricks in McLean ([Databricks: McLean support role](https://databricks.com/company/careers/open-positions/job?gh_jid=8798215002), [Databricks: McLean solutions role](https://databricks.com/company/careers/open-positions/job?gh_jid=8589172002)) and one at AWS in Arlington ([AWS: Arlington role](https://www.amazon.jobs/en/jobs/10603038/adc-engineer-i-amazon-dedicated-cloud-engineering-support-engineering)). Remote or US-wide roles whose postings don't mention a clearance include PlanetScale ([PlanetScale: support role](https://job-boards.greenhouse.io/planetscale/jobs/4417171009)), LanceDB, which asks for 8 or more years ([LanceDB: support role](https://jobs.ashbyhq.com/lancedb/2fa13bf0-6f20-4ef0-a2d9-120018b7ee02)), and two at Supabase. Its database role asks for 7 or more years ([Supabase: database role](https://jobs.ashbyhq.com/supabase/f18b1173-51c3-4ff6-bcda-89f8111931f4)), and its general support role asks for 3 ([Supabase: support role](https://jobs.ashbyhq.com/supabase/e4e3ccb7-7b7d-42a2-be0f-26cbb5ae4abd)).
+**Clearance and location.** Every Northern Virginia support role I found requires an active TS/SCI clearance: two at Databricks in McLean ([Databricks: McLean support role](https://databricks.com/company/careers/open-positions/job?gh_jid=8798215002), [Databricks: McLean solutions role](https://databricks.com/company/careers/open-positions/job?gh_jid=8589172002)) and one at AWS in Arlington ([AWS: Arlington role](https://www.amazon.jobs/en/jobs/10603038/adc-engineer-i-amazon-dedicated-cloud-engineering-support-engineering)). Remote or US-wide roles whose postings don't mention a clearance include PlanetScale ([PlanetScale: support role](https://job-boards.greenhouse.io/planetscale/jobs/4417171009)), LanceDB, which asks for 8 or more years ([LanceDB: support role](https://jobs.ashbyhq.com/lancedb/2fa13bf0-6f20-4ef0-a2d9-120018b7ee02)), and two at Supabase. Its database role asks for 7 or more years ([Supabase: database role](https://jobs.ashbyhq.com/supabase/f18b1173-51c3-4ff6-bcda-89f8111931f4)), and its general support role asks for 3 ([Supabase: support role](https://jobs.ashbyhq.com/supabase/e4e3ccb7-7b7d-42a2-be0f-26cbb5ae4abd)).
 
 ## 1. Working a slow-database case
 
@@ -400,7 +509,7 @@ CREATE INDEX CONCURRENTLY orders_customer_created_idx
 
 | Cause | Example | Fix |
 |---|---|---|
-| A function on the column | `WHERE lower(email) = 'a@b.com'` | Index the expression: `(lower(email))` ([PG: expression indexes](https://www.postgresql.org/docs/current/indexes-expressional.html)) |
+| A function on the column | `WHERE lower(email) = 'a@example.com'` | Index the expression: `(lower(email))` ([PG: expression indexes](https://www.postgresql.org/docs/current/indexes-expressional.html)) |
 | A type mismatch in MySQL | A text column compared with a number | Quote the value ([MySQL: type conversion](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/type-conversion.html)) |
 | The leading column is missing | Index on `(a, b)`, filter on `b` only | A different column order, or a second index ([MySQL: multicolumn indexes](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/multiple-column-indexes.html)) |
 | A wildcard at the start | `LIKE '%smith'` | In PostgreSQL, a trigram index ([PG: pg_trgm](https://www.postgresql.org/docs/current/pgtrgm.html)) |
@@ -1012,7 +1121,7 @@ LIMIT 10;
 
 **What plain vacuum does and doesn't do.** It marks the space as reusable. It usually doesn't give it back to the operating system. `VACUUM FULL` does, but it rewrites the table, blocks all use of it, and needs room for the new copy ([PG: routine vacuuming](https://www.postgresql.org/docs/current/routine-vacuuming.html)).
 
-**When autovacuum starts.** By default, when dead rows pass 50 plus 20% of the table ([PG: autovacuum settings](https://www.postgresql.org/docs/current/runtime-config-vacuum.html)). On a table with 100 million rows, that's 20 million dead rows. For a big, busy table, lower it:
+**When autovacuum starts.** By default, when dead rows pass 50 plus 20% of the table ([PG: autovacuum settings](https://www.postgresql.org/docs/current/runtime-config-vacuum.html)). On a table with 100 million rows, that's 20 million dead rows. From version 18 on, 100 million dead rows are always enough to start it, however big the table is. Many new rows start it too, even if none are dead: by default 1,000 plus up to 20% of the table ([PG: routine vacuuming](https://www.postgresql.org/docs/current/routine-vacuuming.html), [PG: autovacuum settings](https://www.postgresql.org/docs/current/runtime-config-vacuum.html)). For a big, busy table, lower the share:
 
 ```sql
 ALTER TABLE events SET (autovacuum_vacuum_scale_factor = 0.02);
@@ -1507,6 +1616,7 @@ Don't blame the primary just because the changes are "not sent". When I limited 
 
 ### Level 3: deep dive
 
+- **After a repair, compare the data.** Up to date isn't the same as correct. Compare the number of rows and a sum per table, for rows that don't change any more. For MySQL, Percona's `pt-table-checksum` compares every table in small pieces ([Percona: pt-table-checksum](https://docs.percona.com/percona-toolkit/pt-table-checksum.html)). One interviewer expects this step after a replication repair ([Interviewer: george24601, 2019](https://george24601.github.io/2019/09/21/dba-interview.html)).
 - **`replay_lag` can be about 10 seconds old.** A replica reports back when changes arrive, and otherwise every 10 seconds by default ([PG: replication settings](https://www.postgresql.org/docs/current/runtime-config-replication.html)). In my test the primary had gone quiet, so 12 seconds into a stuck replay the column still showed 3.2 seconds. The byte counts were right the whole time.
 - **Long queries against replay.** By default, a PostgreSQL replica waits up to 30 seconds and then cancels the query that's in the way ([PG: replication settings](https://www.postgresql.org/docs/current/runtime-config-replication.html)). The user sees "canceling statement due to conflict with recovery". Turning on `hot_standby_feedback` avoids most of these, but it can cause bloat on the primary ([PG: hot standby](https://www.postgresql.org/docs/current/hot-standby.html)).
 - **MySQL tables without a primary key.** With row-based replication, the replica looks for a primary key, then for another usable index. With none, it has to scan the table to find the changed rows ([MySQL: row searches](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/replication-features-row-searches.html)).
@@ -1524,9 +1634,9 @@ Don't blame the primary just because the changes are "not sent". When I limited 
 
 **Q2. Lag is ten minutes and growing. What do you check, in order? (More important)**
 
-*Spoken:* "Is replication running at all? Then which step is behind. If it's replay, I look for a long query on the replica, then at its CPU and disk. If it's the primary, I look for a big update or a bulk load."
+*Spoken:* "Is replication running at all? Then which step is behind. If it's replay, I look for a long query on the replica, then at its CPU and disk. If it's the primary, I look for a big update or a bulk load. If the changes don't arrive, I check the connection and the network."
 
-*Detail:* Look at how fast it grows. If lag grows by a minute every minute, replay has stopped or is blocked, and more hardware won't help. Find out why before you restart anything. If it grows more slowly, the replica gets work faster than it can do it. Then reduce the writes, for example by splitting a huge update into batches, or give the replica more power.
+*Detail:* Look at how fast it grows. If lag grows by a minute every minute while people are writing, nothing new is being applied. Either the changes no longer arrive, or something blocks the replay, or it's still busy with one huge transaction. Find out which before you restart anything or add hardware. If nobody writes, the number can grow although nothing is missing. If it grows more slowly, the replica gets work faster than it can do it. Then reduce the writes, for example by splitting a huge update into batches, or give the replica more power.
 
 **Q3. The lag metric says zero, but the replica's data is old. How can that be? (Less important: this comes from the MySQL manual, and no posting names it)**
 
@@ -1709,6 +1819,16 @@ UNDROP TABLE payments;
 CREATE TABLE payments_before CLONE payments AT (OFFSET => -3600);  -- one hour ago
 ```
 
+**Plan a recovery drill**
+
+An untested backup is only a hope. AWS's own guidance is to test restores and the recovery plan regularly ([AWS: test your restores](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html), [AWS: test your recovery plan](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_dr_tested.html)). An interviewer who asks for a drill expects the targets first, and at least three cases ([Interviewer: george24601, 2019](https://george24601.github.io/2019/09/21/dba-interview.html)).
+
+1. **Ask for the targets:** how much recent data may be lost (RPO), and how long the system may be down (RTO). [Topic 13](#13-failover) defines both.
+2. **Pick three cases:** a deleted table, a dead server, and a Region that is gone.
+3. **Restore into a new database** and stop the clock when the app works, not when the restore is done.
+4. **Check the data:** the newest rows, the row counts, and one figure that the business knows.
+5. **Write down** the times, the gaps, and every step that was only in someone's head. Then repeat it on a schedule.
+
 **Follow-up questions**
 
 - *"Is a replica a backup?"* No. The mistake is copied to it, usually within a second.
@@ -1770,7 +1890,7 @@ CREATE TABLE payments_before CLONE payments AT (OFFSET => -3600);  -- one hour a
      psql -1 -v ON_ERROR_STOP=1 -f payments.sql "$LIVE_DB"
    ```
 
-   `-1` loads everything in one transaction. When I piped a cut-off dump straight into `psql`, it loaded 938 of 1,500 rows and still reported success. If the script used `DROP ... CASCADE`, recreate the views and the foreign keys on other tables too. In my test, this command didn't bring them back.
+   `-1` loads everything in one transaction. It doesn't always notice a file that was cut off. I cut dumps at 180 random places. In 99 cases, `psql` loaded part of the rows and still reported success, because a file that ends early isn't an error for it. In 83 of those, the last row even had a cut-off value, such as `pa` instead of `paid`. In the other 81, the cut-off row didn't fit the table, so `psql` stopped and loaded nothing. That's why `&&` waits for `pg_dump` to finish without an error. If you got the file from someone else, look for the line `PostgreSQL database dump complete` near its end. If it's missing, don't use the file, even if the row count looks right. If the script used `DROP ... CASCADE`, recreate the views and the foreign keys on other tables too. In my test, this command didn't bring them back.
 
 6. **Prove and prevent.** Compare the row count and the newest payment with the payment provider's records. Payments taken after 10:07:40 must come from the provider. Then run the script as a role that doesn't own the tables, because an owner's right to drop a table can't be revoked ([PG: privileges](https://www.postgresql.org/docs/current/ddl-priv.html)). Put a restore test in the calendar.
 
@@ -2152,11 +2272,41 @@ Pull three slow queries from Query History before you answer.
 
 **What to say:** "I wouldn't go to 5,000. Each connection costs memory, and most of yours are idle. If the functions share connections, the limit you have now is enough."
 
+## More topics interviews ask about
+
+The second round compared the reports and postings with this guide and found 15 gaps. Each one is now a topic on the practice site, with a spoken answer, follow-up questions, checks and commands. This table says why it's there and gives the one idea to remember. Open `site/interview.html?guide=db` and look for the name in the last column.
+
+| Topic | Importance | Evidence | The idea to remember | On the site |
+|---|---|---|---|---|
+| What happens when a query runs | More important | 27 reports ask for database basics, and 8 ask how one engine is built | Connect, parse, plan, run. A change is safe as soon as the change log on disk has it. The table's file can follow later | What happens when you run a query |
+| Which kind of database fits | More important | 2 reports. AWS tells early-career candidates to practice exactly this out loud ([Interviewer: AWS, 2021](https://aws.amazon.com/blogs/training-and-certification/landing-your-early-cloud-career-role-blog-2-solidifying-your-technical-toolkit-for-your-interview/)) | Start from the questions the app asks, not from the product name | Which kind of database, and why |
+| Joins, and rows that go missing | More important | 36 reports name SQL, and 12 of 25 roles do | After a `LEFT JOIN`, a filter such as `where o.status = 'paid'` drops the rows without a match. Put it into `ON` to keep them. `where o.id is null` is the exception: it finds them | Joins, and rows that go missing |
+| Grouping and duplicates | More important | Same as above. One candidate describes a technical round fully on SQL, with duplicate rows to remove | Group by what should be unique, and keep groups with more than one row | Grouping, and finding duplicates |
+| The app can't connect | More important | 8 roles name connections. 51 reports name networking | Timed out: no answer came back, so check the address, the firewall rules and the network. Refused: the machine answered, but the database isn't running or doesn't listen there. Password error: the network works | The app can't connect |
+| High CPU and no slow query | More important | One report describes a slow server with no long query in sight. In another, the candidate told how an installer used 90% of the CPU | Count calls: a 3 ms query that runs 9 million times an hour is the problem | High CPU, with or without a slow query |
+| Building a replica | More important | The hands-on task in 6 reports | Copy the data, and note the place in the change log where the copy was made. The replica follows the log from there. Then change a row on the primary and check that it arrives | How replication works, and building a replica |
+| Moving a database | More important for AWS, Less important elsewhere | Named in AWS's posting for its database role ([AWS: Seoul database role](https://www.amazon.jobs/en/jobs/10629585/cloud-support-engineer-databases)) and in 3 reports | Copy everything and keep the copy up to date. Check row counts, indexes, users and very long texts before you switch. Then stop the writes, set the ID counters, and move the app | Moving a database |
+| Login, permission and encryption errors | Less important | 5 reports name connection problems | The server's log knows more than the message the app gets | Login, permission and encryption errors |
+| Reading `iostat` and `vmstat`, and memory | Less important | 2 reports hand the candidate raw output, and 3 name memory | Say what's normal, what isn't, and what you'd look at next | Reading iostat and vmstat; Memory and swap |
+| Upgrades | Less important | 1 report, and part of the daily work | First test that the add-ons (extensions) work with the new version. Refresh the statistics afterwards | Upgrading the database |
+| Changing a table that is in use | Less important | GitLab's database reliability engineers review such changes ([Interviewer: GitLab job page](https://handbook.gitlab.com/job-description-library/engineering/infrastructure/database-reliability-engineer/)) | The quick change waits behind one long query, and everyone else waits behind the change. Set a lock timeout | Changing a table that is in use |
+| Damaged data | Less important | One interviewer of senior administrators names it ([Interviewer: D'Antoni, 2021](https://joeydantoni.com/2021/05/19/senior-sql-server-dba-job-interview-questions-2021/)) | Stop the database and copy its files before you repair anything | Damaged data |
+| ACID, keys and normalization | Less important | 3 reports ask about ACID or the kinds of keys, and one commenter who says they hired for AWS names normalization ([Interviewer: AWS commenter, 2019](https://www.teamblind.com/post/Amazon-On-site-Interview-Cloud-Support-Associate-Database-role-z7WF3oUq)) | Say what each one protects you from, with an example | Transactions and ACID; Keys, rules and normalization |
+| SQL Server and Oracle words | Less important | 6 reports are from Microsoft and 6 from Oracle. Two AWS candidates name SQL Server's `tempdb`, where it keeps temporary data | The ideas are the same. Learn what each calls its log, its plans and its waits | The same thing in four relational databases |
+
+Two more things come up mostly at one employer, so a sentence each is enough:
+
+- **Alerts.** Alert on what users feel, such as slow or failed requests, and not on every busy server. GitLab's job page asks for alerts on symptoms ([Interviewer: GitLab job page](https://handbook.gitlab.com/job-description-library/engineering/infrastructure/database-reliability-engineer/)).
+- **After an incident.** Write what happened, why, and what will prevent it, without blaming a person. The same page calls these blameless reviews. The site has a whole guide on incidents, with role plays: `site/interview.html?guide=incident`.
+
+**Linux and networking** have their own guides on the site: `site/interview.html?guide=linux` and `site/interview.html?guide=network`. Study both for a database job as well. Linux or operating systems are named in 53 of the 116 reports, and networking in 51.
+
+**A drill for the phone screen.** The site's Databases guide ends its commands part with 33 short tasks: 12 small queries to write, 13 questions to answer in one line, and 8 times "where do you look?". Open `site/interview.html?guide=db#drill`, say your answer, then check it. I ran all the queries on small tables.
+
 ## What you can skip
 
 None of the 25 postings, the employer guides or the candidate reports I found asks for these. Look them up if you ever need them.
 
-- LeetCode-style puzzles, for this role family. Check each employer, because general engineering interviews differ, and two AWS developer-services postings do ask for algorithms.
 - PostgreSQL internals: wraparound arithmetic, predicate locks, the planner's cost formulas, the full table of lock modes, and WAL position arithmetic.
 - MySQL internals: the lock codes in InnoDB's deadlock report, and the layout of undo tablespaces.
 - Snowflake hybrid tables, and DynamoDB's strongly consistent mode for global tables.
@@ -2164,15 +2314,19 @@ None of the 25 postings, the employer guides or the candidate reports I found as
 
 Cluster tools are a special case. Only Percona names them: Galera, ProxySQL and Orchestrator for MySQL, and Patroni and Repmgr for PostgreSQL. Learn them if you apply there.
 
+**Coding is not on this list.** No posting among the 25 roles asks for algorithms, but two AWS postings for developer services do, and 18 of 116 candidates had a short coding task. 10 of those 18 are about campus hires, associates or interns. Hard puzzles are rare. So it's Less important: be able to write one short program out loud, and ask the recruiter if there's a coding part.
+
 ## What this guide rests on
 
 - **Tested by me:** every PostgreSQL query, every Python snippet and every block marked "Real output", on PostgreSQL 16.15 with made-up data. A laptop with everything in memory is much faster than a busy server, so trust the comparisons more than the times.
-- **Checked by others:** five separate AI agents each took a part of this guide and tried to prove it wrong, using the cited pages and their own PostgreSQL servers. They reported 84 problems. I checked each one and corrected the guide. Separately, a research run put 25 claims about hiring pages, slow queries and N+1 to three votes each, and all 25 held ([list](../research_notes/database-troubleshooting-2026-12-22/fact-checks.md)).
+- **Checked by others, first round:** five separate AI agents each took a part of this guide and tried to prove it wrong, using the cited pages and their own PostgreSQL servers. They reported 84 problems. I checked each one and corrected the guide. Separately, a research run put 25 claims about hiring pages, slow queries and N+1 to three votes each, and all 25 held.
+- **Checked by others, second round:** another research run read 22 pages about interviews and put 25 claims to three votes each. 24 held. The one that fell gave the interview stages for GitLab's database reliability engineers. Then five agents checked the new practice material on the site and reported 125 problems. A sixth read the newest parts of the site and of this guide, and sent 19 findings. I checked all of them too, and corrected both. The [fact checks](../research_notes/database-troubleshooting-2026-12-22/fact-checks.md) list both rounds.
 - **From documentation only:** the MySQL, MongoDB, Snowflake, DynamoDB and RDS material. I didn't run any of it.
 - **Version differences:** the PostgreSQL documentation I cite is for version 19. I say so in the text where 18 or 19 changed something.
-- **Weak:** anything marked "weak evidence". That's three Glassdoor pages, and one project wiki on pool sizes.
+- **Weak:** anything marked "weak evidence", and most of the 116 candidate reports. I saw 77 of them only as search summaries, and nearly all are anonymous. One project wiki on pool sizes is weak too.
 - **My judgment:** the importance tags, the ranking, and rules of thumb such as "ten times apart". Where a rule is mine, the text says so.
-- **Not found:** a first-hand account from 2026 that describes the database questions in a support interview. If you meet one, trust it over my tags.
+- **Not found:** a detailed first-hand account of an interview for AWS's database role since 2022, and anyone who says how they prepared for it. The 24 claims that held come from nine pages dated 2018 to 2024, eight of them by people who hire. If you meet a newer account, trust it over my tags.
+- **Not readable:** Glassdoor, Reddit, Medium and several other sites refuse automated readers. I didn't work around that. If you open Glassdoor yourself, start with [AWS Cloud Support Engineer](https://www.glassdoor.com/Interview/Amazon-Web-Services-Cloud-Support-Engineer-Interview-Questions-EI_IE7470741.0,19_KO20,42.htm) and sort by date.
 - **No leaked questions.** I describe the types of question and wrote every practice question and scenario myself.
 
 ## Sources
@@ -2186,6 +2340,8 @@ Cluster tools are a special case. Only Percona names them: Galera, ProxySQL and 
 - [GitLab: support interviews](https://handbook.gitlab.com/handbook/hiring/interviewing/customer-support-interviewing/)
 - [GitLab: database workflow](https://handbook.gitlab.com/handbook/support/workflows/investigate_db_perf_issues/)
 - [GitLab: PostgreSQL support page](https://docs.gitlab.com/administration/troubleshooting/postgresql/)
+- [Percona: careers](https://www.percona.com/careers/)
+- [Cockroach Labs: interview process](https://www.cockroachlabs.com/careers/open-interview/)
 - [AWS: how we hire](https://aws.amazon.com/careers/how-we-hire/)
 - [Elastic: how we hire](https://www.elastic.co/careers/how-we-hire)
 - [Snowflake: hiring process](https://careers.snowflake.com/us/en/gethired)
@@ -2205,6 +2361,51 @@ Cluster tools are a special case. Only Percona names them: Galera, ProxySQL and 
 - [AWS: Seoul database role](https://www.amazon.jobs/en/jobs/10629585/cloud-support-engineer-databases)
 - [AWS: Seattle support role](https://www.amazon.jobs/en/jobs/10624935/support-engineer-iii-ext)
 - [AWS: Australia analytics role](https://www.amazon.jobs/en/jobs/10632666/cloud-support-engineer-analytics)
+
+**What people who interview write (blogs and forum posts, one person's view each)**
+
+- [Interviewer: PropelAuth, 2024](https://www.propelauth.com/post/interview-dungeon-master)
+- [Interviewer: Magnusson, 2023](https://buttondown.com/supportnotes/archive/hiring-support-engineers-the-interview-process)
+- [Interviewer: Cockroach Labs, 2019](https://github.com/cockroachlabs/open-sourced-interview-process)
+- [Interviewer: Botros, 2018](https://blog.dbsmasher.com/2018/06/09/hiring.html)
+- [Interviewer: Percona, 2021](https://www.percona.com/blog/the-most-important-skills-for-an-sre-dbre-or-dba/)
+- [Interviewer: george24601, 2019](https://george24601.github.io/2019/09/21/dba-interview.html)
+- [Interviewer: Little, 2020](https://www.red-gate.com/blog/database-devops/overcome-the-top-3-mistakes-in-preparing-for-a-dba-interview/)
+- [Interviewer: Ozar and readers, 2020](https://www.brentozar.com/archive/2020/04/whats-your-favorite-sql-server-interview-question-heres-mine/)
+- [Interviewer: D'Antoni, 2021](https://joeydantoni.com/2021/05/19/senior-sql-server-dba-job-interview-questions-2021/)
+- [Interviewer: GitLab job page](https://handbook.gitlab.com/job-description-library/engineering/infrastructure/database-reliability-engineer/)
+- [Interviewer: AWS, 2021](https://aws.amazon.com/blogs/training-and-certification/landing-your-early-cloud-career-role-blog-2-solidifying-your-technical-toolkit-for-your-interview/)
+- [Interviewer: AWS commenter, 2019](https://www.teamblind.com/post/Amazon-On-site-Interview-Cloud-Support-Associate-Database-role-z7WF3oUq)
+
+**First-hand reports by candidates, opened and read**
+
+- [Report: AWS, 2022](https://www.teamblind.com/post/Amazon-Cloud-Support-Engineer-rkJKnVDL)
+- [Report: AWS Japan, new graduate](https://interviewcat.dev/p/insidestory-interviewcat/aws-support-engineer-newgrads4)
+- [Report: AWS Japan, 2026](https://note.com/loyal_auk7647/n/n56b8f0a6f56d)
+- [Report: first DBA job, 2020](https://www.red-gate.com/simple-talk/career/so-you-want-to-be-a-dba/)
+- [Report: Postgres Professional, 2025](https://habr.com/en/companies/postgrespro/articles/969498/)
+- [Report: Microsoft, 2015](http://udayarumilli.com/an-interview-experience-with-microsoft/)
+- [Report: Bangalore, 2017](http://udayarumilli.com/sql-dba-interview-experience-with-a-top-mnc-in-bangalore/)
+- [Report: AWS, 2019](https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-march-2019-off-campus-cloud-associate-1/)
+- [Report: AWS test, 2019](https://www.geeksforgeeks.org/interview-experiences/how-to-prepare-for-amazon-aws-cloud-support-associate-on-campus-test/)
+- [Report: AWS, 2023](https://www.geeksforgeeks.org/interview-experiences/aws-interview-experience-for-cloud-support-associate-on-campus/)
+- [Report: AWS, 2024](https://www.geeksforgeeks.org/interview-experiences/amazon-web-services-interview-experience/)
+- [Report: AWS Taiwan, 2021](https://leozzmc.github.io/en/posts/c0ef3a5f.html)
+- [Report: Amazon, 2020](https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-application-engineer-2/)
+- [Report: Amazon, 2022](https://www.geeksforgeeks.org/interview-experiences/amazon-interview-experience-support-engineer-6-month-internship/)
+- [Report: Infosys, 2024](https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-technology-support-specialist/)
+- [Report: Rappit.io, 2024](https://www.geeksforgeeks.org/interview-experiences/rappit-io-formerly-known-as-vanenburg-interview-experience-production-support-engineer-full-time/)
+- [Report: Microsoft, 2022](https://www.geeksforgeeks.org/interview-experiences/microsoft-interview-experience-for-support-engineer-2/)
+- [Report: Salesforce, 2021](https://www.geeksforgeeks.org/interview-experiences/salesforce-interview-experience-for-java-support-engineer/)
+- [Report: Salesforce, 2023](https://www.geeksforgeeks.org/interview-experiences/salesforce-interview-experience-for-technical-support-engineer-intern-on-campus/)
+- [Report: Google, 2020](https://amansharmablogblog.wordpress.com/2020/05/25/my-journey-to-google/)
+- [Report: Google, 2021](https://www.teamblind.com/post/cloud-tse-troubleshooting-questions-vjvmnqsj)
+- [Report: Nutanix, 2024](https://www.geeksforgeeks.org/interview-experiences/nutanix-interview-experience-systems-reliability-engineer-2025/)
+- [Report: NetApp, 2020](https://www.geeksforgeeks.org/interview-experiences/netapp-interview-experience/)
+
+**Practice**
+
+- [SadServers: scenarios](https://sadservers.com/scenarios)
 
 **Weak evidence: anonymous reports, seen only as search summaries**
 
@@ -2304,6 +2505,7 @@ Cluster tools are a special case. Only Percona names them: Galera, ProxySQL and 
 - [MySQL: replica options](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/replication-options-replica.html)
 - [MySQL: binary log options](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/replication-options-binary-log.html)
 - [MySQL: full disk](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/full-disk.html)
+- [Percona: pt-table-checksum](https://docs.percona.com/percona-toolkit/pt-table-checksum.html)
 - [MySQL: table lock waits](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/sys-schema-table-lock-waits.html)
 
 **MongoDB documentation**
@@ -2402,6 +2604,8 @@ Cluster tools are a special case. Only Percona names them: Galera, ProxySQL and 
 - [AWS: storage autoscaling](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.Autoscaling.html)
 - [AWS: slot limit](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rpg-delayed-replication.html)
 - [AWS: storage changes](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.ModifyingExisting.html)
+- [AWS: test your restores](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_periodic_recovery_testing_data.html)
+- [AWS: test your recovery plan](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_dr_tested.html)
 - [AWS: recovery objectives](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html)
 
 **Application libraries and servers**
@@ -2426,27 +2630,27 @@ Cluster tools are a special case. Only Percona names them: Galera, ProxySQL and 
 
 ## The 20 things to learn first
 
-Ranked by how many postings name the skill, and by how much else depends on it. The counts are out of the 25 roles in the survey near the top.
+Ranked by how often job postings and candidate reports name the skill, and by how much else depends on it. "Roles" are out of the 25 in the posting survey, and "reports" are out of the 116 candidate accounts, both near the top. Everything marked "site" is on the practice site, mostly in the Databases guide: `site/interview.html?guide=db`.
 
 | # | Be able to do this | Importance | Why it ranks here | Where |
 |---|---|---|---|---|
-| 1 | Work a vague complaint in six steps, out loud | More | It's the published interview format at PostHog and GitLab | Topic 1 |
-| 2 | Use `pg_stat_activity` to tell working from waiting | More | It decides every step after it | Topic 1 |
-| 3 | Read a plan: full scans, loops, estimated and actual rows | More | 13 roles name slow queries or tuning | Topic 2 |
-| 4 | Pick a composite index, and explain why an index is ignored | More | Same 13 roles | Topic 3 |
-| 5 | Use Linux and network basics: disk, memory, logs, SSH, DNS, ports | More | 20 roles name Linux and 14 name networking. This guide doesn't teach it | Practice site: `site/interview.html?guide=linux` |
-| 6 | Say which step of replication is behind | More | 9 roles | Topic 12 |
-| 7 | Walk through a point-in-time restore | More | 9 roles, and a mistake here loses data | Topic 14 |
-| 8 | Tell the app's pool limit from the server's, and say what the connections are doing | More | 8 roles | Topic 10 |
-| 9 | Find the session at the head of a lock chain, and end it safely | More | Half of "working or waiting" | Topic 6 |
-| 10 | Write SQL with joins, grouping and window functions | More | 12 roles. This guide doesn't teach it | Practice site: `site/quiz.html?topics=sql&start=1` |
-| 11 | Write a three-sentence update to a customer | More | 20 roles name communication skills | Topic 1, question 3 |
-| 12 | Refresh statistics after a big load, and show the plan change | Less | Quick to learn, and common in pipelines | Topic 4 |
-| 13 | Recognize N+1 and fix it in SQLAlchemy | Less | Easy to demonstrate if you write Python | Topic 5 |
-| 14 | Say which timer fired, and what that points to | Less | Every slow system ends in a timeout | Topic 11 |
-| 15 | Explain why an app stays down after a failover | Less | Part of the 9 replication roles | Topic 13 |
-| 16 | Free a full disk without touching the WAL | Less | The outage is total, and the wrong move is permanent | Topic 15 |
-| 17 | Explain how one open transaction causes bloat | Less | Named by Supabase, and part of AWS's triage | Topic 8 |
-| 18 | Explain a deadlock, and write the retry | Less | First topic on GitLab Support's PostgreSQL page | Topic 7 |
-| 19 | Explain a lost update, and fix it with one `UPDATE` | Less | One candidate report, and real "wrong numbers" cases | Topic 9 |
-| 20 | Learn how one more engine differs, chosen from the postings you apply to | Less | 7 roles name two or more of the five engines | Topic 16 |
+| 1 | Work a vague complaint in six steps, out loud | More | All five published support interviews use realistic cases. 46 reports | Topic 1, and the cases on the site |
+| 2 | Tell working from waiting with `pg_stat_activity` | More | It decides every step after it | Topic 1 |
+| 3 | Use Linux basics: disk, memory, logs, processes, SSH | More | 53 reports, more than any other topic, and 20 roles | Site: `site/interview.html?guide=linux` |
+| 4 | Explain a login that times out, from the app to the database | More | 51 reports and 14 roles name networking. 8 roles name connections | Site: "The app can't connect", and `site/interview.html?guide=network` |
+| 5 | Write SQL: joins, missing rows, grouping, duplicates | More | 36 reports and 12 roles | Site: the drill at `site/interview.html?guide=db#drill`, then `site/quiz.html?topics=sql&start=1` |
+| 6 | Read a plan: full scans, loops, estimated and actual rows | More | 13 roles name slow queries or tuning, and 12 reports do | Topic 2 |
+| 7 | Pick a composite index, and explain why an index is ignored | More | Same 13 roles | Topic 3 |
+| 8 | Tell your own stories, with the exact command or setting | More | 40 reports, 24 of them about AWS | Site: `site/behavioral.html` |
+| 9 | Say which step of replication is behind, and build a replica once | More | 9 roles and 14 reports. It was the hands-on task in 6 of them | Topic 12, and the site's case "Build a replica and prove that it works" |
+| 10 | Walk through a point-in-time restore, ask about RPO and RTO first, and plan a recovery drill | More | 9 roles, 7 reports and 6 interviewers. A mistake here loses data | Topic 14 |
+| 11 | Tell the app's pool limit from the server's, and say what the connections are doing | More | 8 roles | Topic 10 |
+| 12 | Find the session at the head of a lock chain, and end it safely | More | Half of "working or waiting". Few reports name it, so this one is my judgment | Topic 6 |
+| 13 | Explain what happens when a query runs, and which kind of database fits a job | More | 27 reports ask for database basics | Site: "What happens when you run a query". How five engines differ: topic 16 |
+| 14 | Write a short update to a customer | More | 20 roles name communication skills, and 6 reports describe written answers | Topic 1, question 3, and the writing exercises on the site |
+| 15 | Move a database, and prove that nothing is missing | More for AWS | AWS's database posting names it, and 3 reports do | Site: "Moving a database" |
+| 16 | Refresh statistics after a big load or an upgrade, and show the plan change | Less | Quick to learn, and common in pipelines | Topic 4 |
+| 17 | Recognize N+1 and fix it in SQLAlchemy | Less | Easy to demonstrate if you write Python | Topic 5 |
+| 18 | Say which timer fired, and why an app stays down after a failover | Less | Every slow system ends in a timeout. Failover belongs to the 9 replication roles | Topics 11 and 13 |
+| 19 | Free a full disk without deleting the change log (WAL), and explain how one open transaction causes bloat | Less | The outage is total, and the wrong move is permanent | Topics 15 and 8 |
+| 20 | Explain a deadlock and its retry, and fix a lost update with one `UPDATE` | Less | First topic on GitLab Support's PostgreSQL page. 2 reports name isolation levels | Topics 7 and 9 |
