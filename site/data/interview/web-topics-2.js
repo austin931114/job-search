@@ -154,7 +154,7 @@
       ],
       checks: [
         "Open the function's log group in CloudWatch at that minute. An error there means the code failed. A clean run means the reply had the wrong shape.",
-        "REST API: the execution log says \"Malformed Lambda proxy response\" when the shape is wrong."
+        "REST API: the execution log says \"Malformed Lambda proxy response\" when the shape is wrong. [[z_dbblog]]"
       ],
       q: "API Gateway returns 502, but the Lambda function's log shows no error. What's wrong?",
       a: "If the function ran cleanly and API Gateway still says 502, I'd look at the reply itself. A REST API needs a set shape: a status code and a body that's a string. A very common mistake is returning the body as an object, without turning it into text. I'd run the function by itself with the same event and read what it returns. Then I'd compare it with the shape in the docs. If it only happens sometimes, I'd look for a code path that returns nothing at all, like an early exit for an empty list. The lasting fix is to build every reply in one helper function, and to test it with an empty result too.",

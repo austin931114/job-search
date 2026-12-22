@@ -200,6 +200,8 @@ window.INTERVIEW.web = { id: "web", roles: ["support"], topic: "web", name: "Web
     m_dns: { t: "ACM: DNS validation problems", u: "https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-DNS-validation.html" },
     z_rollback: { t: "CloudFormation: continue a failed rollback",
       u: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html" },
+    z_dbblog: { t: "AWS Database Blog: query a database from a serverless app",
+      u: "https://aws.amazon.com/blogs/database/query-your-aws-database-from-your-serverless-application/" },
     b_retry: { t: "Amazon Builders' Library: timeouts, retries and backoff",
       u: "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/" },
     b_idem: { t: "Amazon Builders' Library: idempotent APIs", u: "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" },
