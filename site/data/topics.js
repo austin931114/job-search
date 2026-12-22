@@ -239,5 +239,33 @@ window.TOPIC_LIST = [
   {
     "id": "netdeep",
     "name": "Networking in depth"
+  },
+  {
+    "id": "deploy",
+    "name": "Deployment basics and the recruiter's questions"
+  },
+  {
+    "id": "iac",
+    "name": "Terraform, CloudFormation and CDK"
+  },
+  {
+    "id": "cicd",
+    "name": "CodePipeline, CodeBuild, CodeDeploy and Beanstalk"
+  },
+  {
+    "id": "containers",
+    "name": "ECS, ECR and EKS"
+  },
+  {
+    "id": "serverless",
+    "name": "Lambda and API Gateway"
+  },
+  {
+    "id": "deployops",
+    "name": "IAM, CloudTrail, Systems Manager and Auto Scaling"
+  },
+  {
+    "id": "deploytrouble",
+    "name": "Deployment troubleshooting practice"
   }
 ];

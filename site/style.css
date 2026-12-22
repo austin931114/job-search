@@ -551,6 +551,13 @@ figure.diagram figcaption b { color: var(--text); }
 .recall summary { font-weight: 600; line-height: 1.45; }
 .recall details[open] > summary { margin-bottom: 0.45rem; }
 .recall .ans { margin: 0 0 0 0.95rem; }
+/* A model answer or a scenario's checks, closed until tapped, like a recall card. */
+details.model { border: 1px solid var(--hair); border-radius: 12px; padding: 0.75rem 0.95rem; margin: 0.6rem 0; background: var(--raised); }
+details.model[open] { background: var(--card); }
+details.model > summary { line-height: 1.45; }
+details.model[open] > summary { margin-bottom: 0.45rem; }
+details.model > p, details.model > ul, details.model > ol { margin-left: 0.95rem; }
+details.model > :last-child { margin-bottom: 0; }
 
 /* Start page. */
 /* ---------- priority tags: how much a part matters with one day to study ---------- */

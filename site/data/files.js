@@ -78,7 +78,14 @@ window.DATA_FILES = {
     "data/q/linuxnet.js",
     "data/q/spark.js",
     "data/q/hadoop.js",
-    "data/q/netdeep.js"
+    "data/q/netdeep.js",
+    "data/q/deploy.js",
+    "data/q/iac.js",
+    "data/q/cicd.js",
+    "data/q/containers.js",
+    "data/q/serverless.js",
+    "data/q/deployops.js",
+    "data/q/deploytrouble.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -148,7 +155,14 @@ window.DATA_FILES = {
     "data/t/support.js",
     "data/t/spark.js",
     "data/t/hadoop.js",
-    "data/t/netdeep.js"
+    "data/t/netdeep.js",
+    "data/t/deploy.js",
+    "data/t/iac.js",
+    "data/t/cicd.js",
+    "data/t/containers.js",
+    "data/t/serverless.js",
+    "data/t/deployops.js",
+    "data/t/deploytrouble.js"
   ],
   "guide": [
     "data/guide/support.js",
@@ -157,7 +171,8 @@ window.DATA_FILES = {
     "data/guide/solutions.js",
     "data/guide/data-ai.js",
     "data/guide/dc-capacity.js",
-    "data/guide/dc-tech.js"
+    "data/guide/dc-tech.js",
+    "data/guide/support-deploy.js"
   ],
   "diagrams": [
     "data/diagrams.js"

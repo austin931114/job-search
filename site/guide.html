@@ -70,11 +70,13 @@ Prep.ready(function (R) {
 
   // ------------------------------------------------------------ which sections, in which order
   function owner(g) { return P.roleById((g.roles || [])[0]); }
-  // The topic that places a section: the owner's topic whose guide is this section, else its first topic the owner studies.
+  // The sections a role topic places, in order: its main guide section, then the rest of its guides list.
+  function guidesOf(t) { return [t.guide].concat(t.guides || []).filter(Boolean); }
+  // The topic that places a section: the owner's topic that lists this section, else its first topic the owner studies.
   function topicOf(g, r) {
     r = r || owner(g);
     var ts = (r && r.topics) || [];
-    var t = ts.filter(function (x) { return x.guide === g.id; })[0];
+    var t = ts.filter(function (x) { return guidesOf(x).indexOf(g.id) >= 0; })[0];
     if (t) return t.id;
     var ids = ts.map(function (x) { return x.id; });
     return (g.topics || []).filter(function (x) { return ids.indexOf(x) >= 0; })[0] || (g.topics || [])[0] || '';
@@ -87,8 +89,10 @@ Prep.ready(function (R) {
       return G.slice().sort(function (a, b) { return roleOrder(a) - roleOrder(b) || (a.order || 0) - (b.order || 0) || a._i - b._i; });
     }
     (R.topics || []).forEach(function (t) {
-      var g = BY[t.guide];
-      if (g && P.inRole(g) && out.indexOf(g) < 0) out.push(g);
+      guidesOf(t).forEach(function (id) {
+        var g = BY[id];
+        if (g && P.inRole(g) && out.indexOf(g) < 0) out.push(g);
+      });
     });
     G.filter(function (g) { return P.inRole(g) && out.indexOf(g) < 0; })
       .sort(function (a, b) { return (a.order || 0) - (b.order || 0) || a._i - b._i; })

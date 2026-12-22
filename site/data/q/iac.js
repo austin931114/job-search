@@ -1,0 +1,344 @@
+// Quiz questions, primary topic Terraform, CloudFormation and CDK. Original practice questions written from the source in s.
+// Fields: as in the other question files, plus imp (how important the item is for a role: more, less or skip).
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+  {
+    "id": "iac-01",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "`terraform apply` creates 3 of 5 new resources and then fails on the 4th. What does Terraform do?",
+    "o": [
+      "Keeps the 3 created resources, records them in state, and reports the error. It does not roll back",
+      "Deletes the 3 created resources, like a CloudFormation rollback",
+      "Leaves the 3 resources but forgets them, so they are no longer in state",
+      "Retries the 4th resource until it succeeds"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Terraform has no automatic rollback. It records what it created, so state matches what exists. Fix the cause and run plan and apply again: Terraform then creates only what is still missing.",
+    "w": [
+      "",
+      "That is CloudFormation's default behavior. Terraform does not undo what it created.",
+      "Terraform saves the objects it created, so they stay in state.",
+      "Terraform stops and reports the error. You fix the cause and apply again."
+    ],
+    "s": "https://developer.hashicorp.com/terraform/tutorials/cli/apply",
+    "from": [
+      "support-deploy:iac-01"
+    ]
+  },
+  {
+    "id": "iac-02",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "Every `terraform plan` fails with \"Error acquiring the state lock\". The CI job that held the lock crashed an hour ago. What is the safe fix?",
+    "o": [
+      "Confirm no run is still active, run `terraform force-unlock` with the lock ID, then run plan",
+      "Delete the state file and run apply",
+      "Run every command with `-lock=false` from now on",
+      "Import every resource again"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The lock stops two runs from writing state at once, and a crashed run can leave it behind. Remove it only after you confirm nothing holds it. Then plan shows what the dead run may have changed.",
+    "w": [
+      "",
+      "Without state, Terraform forgets every resource and tries to create them all again.",
+      "Turning off locking lets two runs corrupt the state.",
+      "Nothing is missing from state. The lock is the only problem."
+    ],
+    "s": "https://developer.hashicorp.com/terraform/cli/commands/force-unlock",
+    "from": [
+      "support-deploy:iac-02"
+    ]
+  },
+  {
+    "id": "iac-03",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "After an apply error, the plan says a resource \"is tainted, so must be replaced\". What does tainted mean?",
+    "o": [
+      "Terraform thinks the object may be damaged or incomplete, so the next apply destroys and creates it again",
+      "Someone changed the object outside Terraform",
+      "The object was deleted outside Terraform",
+      "Another run has locked the object"
+    ],
+    "a": [
+      0
+    ],
+    "e": "An object is tainted when its creation did not finish cleanly, for example when a creation-time provisioner failed. If you check it and it is fine, `terraform untaint` keeps it. To force a replacement on purpose, use `terraform apply -replace=ADDRESS`.",
+    "w": [
+      "",
+      "That is drift. Plan shows it as an update back to the code, not as tainted.",
+      "A deleted object shows as one to create, not as tainted.",
+      "Locks apply to the whole state, not to single objects."
+    ],
+    "s": "https://developer.hashicorp.com/terraform/cli/commands/taint",
+    "from": [
+      "support-deploy:iac-03"
+    ]
+  },
+  {
+    "id": "iac-04",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A run created an S3 bucket but crashed before saving state. Now apply fails because the bucket already exists. What fixes it?",
+    "o": [
+      "Import the bucket into state, with `terraform import` or an import block, then run plan",
+      "Run `terraform refresh`",
+      "Delete the state file",
+      "Rename the bucket in the code"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The bucket exists, but Terraform has no record of it. Importing links the real object to its resource address. Plan should then show no change, or only real differences.",
+    "w": [
+      "",
+      "Refresh only updates objects already in state. It cannot find an object Terraform never recorded.",
+      "That makes Terraform forget every other resource too.",
+      "Renaming creates a second bucket and leaves the first one unmanaged."
+    ],
+    "s": "https://developer.hashicorp.com/terraform/language/import",
+    "from": [
+      "support-deploy:iac-04"
+    ]
+  },
+  {
+    "id": "iac-05",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "Someone changed a security group in the console. How do you see the drift without changing anything in AWS?",
+    "o": [
+      "`terraform plan -refresh-only`",
+      "`terraform apply -auto-approve`",
+      "`terraform state rm`",
+      "`terraform init -upgrade`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A refresh-only plan compares state with the real objects and shows what changed outside Terraform. It proposes no change to real objects. Then decide: put the change into the code, or let a normal apply set it back.",
+    "w": [
+      "",
+      "That changes real objects to match the code, without a review.",
+      "That makes Terraform forget a resource. Nothing changes in AWS, but Terraform loses track of the object.",
+      "init sets up providers and the backend. It compares nothing."
+    ],
+    "s": "https://developer.hashicorp.com/terraform/cli/commands/plan",
+    "from": [
+      "support-deploy:iac-05"
+    ]
+  },
+  {
+    "id": "iac-06",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A stack update failed, and the rollback also failed, because someone deleted one of its resources by hand. The stack is in `UPDATE_ROLLBACK_FAILED`. What do you do?",
+    "o": [
+      "Fix the cause if you can, then continue the update rollback, skipping the resource only if it cannot be fixed",
+      "Delete the stack straight away",
+      "Run update-stack again with a fixed template",
+      "Wait, because CloudFormation retries by itself"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In this state the stack cannot be updated. `continue-update-rollback` tries the rollback again. A resource that cannot return to its old state can be listed in `--resources-to-skip`: CloudFormation then sets it to UPDATE_COMPLETE without changing it, so make the resource and the template match before the next update.",
+    "w": [
+      "",
+      "Deleting a production stack can destroy everything in it. It is rarely the right first step.",
+      "Updates are not allowed in UPDATE_ROLLBACK_FAILED.",
+      "CloudFormation does not retry by itself. The stack stays in this state until you act."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html",
+    "from": [
+      "support-deploy:iac-06"
+    ]
+  },
+  {
+    "id": "iac-07",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A new stack failed on its first create and is now in `ROLLBACK_COMPLETE`. What can you do with it?",
+    "o": [
+      "Only delete it, then create it again after fixing the cause",
+      "Update it with a fixed template",
+      "Run continue-update-rollback on it",
+      "Import the failed resource into it"
+    ],
+    "a": [
+      0
+    ],
+    "e": "After a failed first create, CloudFormation deletes what it made and leaves the stack in ROLLBACK_COMPLETE, where only a delete is allowed. Find the first CREATE_FAILED event, fix that cause, delete the stack and create it again.",
+    "w": [
+      "",
+      "A stack in ROLLBACK_COMPLETE cannot be updated.",
+      "That is for stacks in UPDATE_ROLLBACK_FAILED.",
+      "An import is a kind of update, which this state does not allow."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/view-stack-events.html",
+    "from": [
+      "support-deploy:iac-07"
+    ]
+  },
+  {
+    "id": "iac-08",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A change set shows Replacement: True for a database. What does it mean?",
+    "o": [
+      "CloudFormation will create a new database and then delete the old one, so its data is lost unless you protect it",
+      "The settings will change in place with no interruption",
+      "The database will only restart once",
+      "The change set cannot be executed"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Some property changes need a new physical resource. CloudFormation creates the replacement, points the stack at it, and deletes the old one during cleanup. For a database, avoid the change, or set DeletionPolicy and UpdateReplacePolicy to Snapshot or Retain first.",
+    "w": [
+      "",
+      "That is Replacement: False with no interruption.",
+      "A restart without replacement shows as Replacement: False.",
+      "A change set with replacements can run. The flag is a warning, not an error."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html",
+    "from": [
+      "support-deploy:iac-08"
+    ]
+  },
+  {
+    "id": "iac-09",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "`cdk deploy` fails in a new account and asks whether the environment is bootstrapped. What is missing?",
+    "o": [
+      "The bootstrap resources, created by `cdk bootstrap` in that account and Region",
+      "The AWS CLI on the laptop",
+      "A Terraform backend",
+      "A CodePipeline pipeline"
+    ],
+    "a": [
+      0
+    ],
+    "e": "CDK needs resources in each account and Region it deploys to, such as storage for assets and IAM roles for deploying. `cdk bootstrap` creates them in a stack named CDKToolkit.",
+    "w": [
+      "",
+      "The CDK CLI calls AWS itself. What is missing is in the account, not on the laptop.",
+      "CDK deploys through CloudFormation, not Terraform.",
+      "CDK can deploy without any pipeline."
+    ],
+    "s": "https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html",
+    "from": [
+      "support-deploy:iac-09"
+    ]
+  },
+  {
+    "id": "iac-10",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "In Terraform's S3 backend, what does `use_lockfile = true` do?",
+    "o": [
+      "Writes a lock file next to the state in S3, so two runs cannot change the state at once",
+      "Encrypts the state file",
+      "Keeps older versions of the state",
+      "Stops Terraform from reading the state"
+    ],
+    "a": [
+      0
+    ],
+    "e": "S3 native locking stores a lock object beside the state file. Locking through a DynamoDB table is deprecated. Turn on bucket versioning too, so you can recover an earlier state.",
+    "w": [
+      "",
+      "Encryption comes from the encrypt setting and the bucket's own encryption.",
+      "Bucket versioning keeps older versions. The lock file does not.",
+      "The lock protects writes. It does not block reads of the state."
+    ],
+    "s": "https://developer.hashicorp.com/terraform/language/backend/s3",
+    "from": [
+      "support-deploy:iac-10"
+    ]
+  }
+]);

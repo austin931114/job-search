@@ -8,14 +8,14 @@ window.ROLES.push({
   "name": "Cloud support engineer (interviews and online assessment)",
   "short": "Cloud support",
   "title": "AWS support practice",
-  "lead": "Practice for the Support Engineer II role (AWS Support Engineering): the technical interviews and the online assessment. All questions and scenarios here are original. None are Amazon's.",
+  "lead": "Practice for the Support Engineer II role (AWS Support Engineering): the Deployment technical interviews first, then the online assessment. All questions and scenarios here are original, except the three questions the recruiter asked, which the Deployment guide answers and labels as the recruiter's.",
   "tiers": {
     "more": "More important",
     "less": "Less important",
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "About 4 hours 35 minutes in all. Take one topic at a time",
+    "more": "Steps 1 to 13 are for the Deployment interview: about 7 hours 45 minutes. The rest were for the online assessment: about 4 hours 35 minutes",
     "less": "About 3 hours 20 minutes, if you have time"
   },
   "quizTitle": "Technical quiz",
@@ -27,6 +27,79 @@ window.ROLES.push({
     "interview"
   ],
   "topics": [
+    {
+      "id": "deploy",
+      "name": "Deployment basics and the recruiter's questions",
+      "tier": "more",
+      "minutes": 100,
+      "guide": "sup-dep",
+      "guides": [
+        "sup-dep-recruiter",
+        "sup-dep-lp",
+        "sup-dep-basics",
+        "sup-dep-compare"
+      ]
+    },
+    {
+      "id": "iac",
+      "name": "Terraform, CloudFormation and CDK",
+      "tier": "more",
+      "minutes": 60,
+      "guide": "sup-dep-terraform",
+      "guides": [
+        "sup-dep-cfn"
+      ]
+    },
+    {
+      "id": "cicd",
+      "name": "CodePipeline, CodeBuild, CodeDeploy and Beanstalk",
+      "tier": "more",
+      "minutes": 45,
+      "guide": "sup-dep-pipeline",
+      "guides": [
+        "sup-dep-codedeploy",
+        "sup-dep-beanstalk"
+      ]
+    },
+    {
+      "id": "containers",
+      "name": "ECS, ECR and EKS",
+      "tier": "more",
+      "minutes": 35,
+      "guide": "sup-dep-ecs",
+      "guides": [
+        "sup-dep-eks"
+      ]
+    },
+    {
+      "id": "serverless",
+      "name": "Lambda and API Gateway",
+      "tier": "more",
+      "minutes": 20,
+      "guide": "sup-dep-lambda"
+    },
+    {
+      "id": "deployops",
+      "name": "IAM, CloudTrail, Systems Manager and Auto Scaling",
+      "tier": "more",
+      "minutes": 45,
+      "guide": "sup-dep-iam",
+      "guides": [
+        "sup-dep-ssm",
+        "sup-dep-asg"
+      ]
+    },
+    {
+      "id": "deploytrouble",
+      "name": "Deployment troubleshooting practice",
+      "tier": "more",
+      "minutes": 140,
+      "guide": "sup-dep-scenarios",
+      "guides": [
+        "sup-dep-patterns",
+        "sup-dep-practice"
+      ]
+    },
     {
       "id": "spark",
       "name": "Spark",
@@ -109,8 +182,302 @@ window.ROLES.push({
     "ops"
   ],
   "planTitle": "Priority list",
-  "planIntro": "Work down the list. The order is by importance, not by day. For each topic: read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the three newest topics, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
+  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. The steps after them were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the Deployment topics and in Spark, Hadoop and networking in depth, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
   "plan": [
+    {
+      "key": "dep-quick",
+      "tier": "more",
+      "minutes": 15,
+      "name": "Deployment: the quick review",
+      "why": "Start here. The 15 ideas to know, what to check first for each symptom, and what Amazon confirms about the interviews.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-dep"
+        ]
+      ],
+      "topics": [
+        "deploy"
+      ]
+    },
+    {
+      "key": "dep-recruiter",
+      "tier": "more",
+      "minutes": 25,
+      "name": "The recruiter's three questions",
+      "why": "The three patterns you will meet again: partial failure, intermittent failure, and works here but fails there. Say each answer out loud.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-dep-recruiter"
+        ],
+        [
+          "Pattern practice",
+          "guide.html#sup-dep-patterns"
+        ]
+      ],
+      "topics": [
+        "deploy"
+      ]
+    },
+    {
+      "key": "dep-lp",
+      "tier": "more",
+      "minutes": 30,
+      "name": "Leadership Principle stories, Have Backbone first",
+      "why": "Any round can include principle questions, and Have Backbone; Disagree and Commit was your weakest. Fill in the bracketed details from memory, then tell each story out loud in about two minutes.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-dep-lp"
+        ],
+        [
+          "Practice",
+          "behavioral.html"
+        ]
+      ]
+    },
+    {
+      "key": "dep-basics",
+      "tier": "more",
+      "minutes": 35,
+      "name": "Deployment basics and comparisons",
+      "why": "CI/CD, deployment strategies, rollback safety, infrastructure as code, and the pairs people confuse. Then the quiz.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-dep-basics"
+        ],
+        [
+          "Comparisons",
+          "guide.html#sup-dep-compare"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=deploy&imp=more&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=deploy&brief=1"
+        ]
+      ],
+      "topics": [
+        "deploy"
+      ]
+    },
+    {
+      "key": "dep-iac",
+      "tier": "more",
+      "minutes": 60,
+      "name": "Terraform, CloudFormation and CDK",
+      "why": "The recruiter opened with Terraform. Know state, locks, import and drift, and how CloudFormation's rollback differs.",
+      "links": [
+        [
+          "Terraform",
+          "guide.html#sup-dep-terraform"
+        ],
+        [
+          "CloudFormation",
+          "guide.html#sup-dep-cfn"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=iac&imp=more&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=iac&brief=1"
+        ]
+      ],
+      "topics": [
+        "iac"
+      ]
+    },
+    {
+      "key": "dep-cicd",
+      "tier": "more",
+      "minutes": 45,
+      "name": "CodePipeline, CodeBuild, CodeDeploy and Beanstalk",
+      "why": "How AWS's own pipeline tools fail, and where each one records the error.",
+      "links": [
+        [
+          "Pipelines",
+          "guide.html#sup-dep-pipeline"
+        ],
+        [
+          "CodeDeploy",
+          "guide.html#sup-dep-codedeploy"
+        ],
+        [
+          "Beanstalk",
+          "guide.html#sup-dep-beanstalk"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=cicd&imp=more&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=cicd&brief=1"
+        ]
+      ],
+      "topics": [
+        "cicd"
+      ]
+    },
+    {
+      "key": "dep-containers",
+      "tier": "more",
+      "minutes": 35,
+      "name": "ECS, ECR and EKS",
+      "why": "Tasks that stop at start, image pulls, rollouts and pod roles. Your Kubernetes and registry work fits here.",
+      "links": [
+        [
+          "ECS and ECR",
+          "guide.html#sup-dep-ecs"
+        ],
+        [
+          "EKS",
+          "guide.html#sup-dep-eks"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=containers&imp=more&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=containers&brief=1"
+        ]
+      ],
+      "topics": [
+        "containers"
+      ]
+    },
+    {
+      "key": "dep-serverless",
+      "tier": "more",
+      "minutes": 20,
+      "name": "Lambda and API Gateway",
+      "why": "Versions and aliases, intermittent failures, and the meaning of 403, 429, 502 and 504.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-dep-lambda"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=serverless&imp=more&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=serverless&brief=1"
+        ]
+      ],
+      "topics": [
+        "serverless"
+      ]
+    },
+    {
+      "key": "dep-ops",
+      "tier": "more",
+      "minutes": 45,
+      "name": "IAM, CloudTrail, Systems Manager and Auto Scaling",
+      "why": "Permission failures in deployments, who changed what, secrets, and groups that keep replacing instances.",
+      "links": [
+        [
+          "IAM and CloudTrail",
+          "guide.html#sup-dep-iam"
+        ],
+        [
+          "Systems Manager",
+          "guide.html#sup-dep-ssm"
+        ],
+        [
+          "Auto Scaling",
+          "guide.html#sup-dep-asg"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=deployops&imp=more&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=deployops&brief=1"
+        ]
+      ],
+      "topics": [
+        "deployops"
+      ]
+    },
+    {
+      "key": "dep-scen",
+      "tier": "more",
+      "minutes": 60,
+      "name": "Customer scenarios, out loud",
+      "why": "For each one, say your checks in order before you open it. This is the core of a support interview.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-dep-scenarios"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=deploytrouble&imp=more&count=all&start=1"
+        ]
+      ],
+      "topics": [
+        "deploytrouble"
+      ]
+    },
+    {
+      "key": "dep-patterns",
+      "tier": "more",
+      "minutes": 40,
+      "name": "Pattern practice",
+      "why": "27 questions in the three patterns from the recruiter call, with spoken answers.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-dep-patterns"
+        ]
+      ]
+    },
+    {
+      "key": "dep-practice",
+      "tier": "more",
+      "minutes": 40,
+      "name": "50 practice questions",
+      "why": "Easy to hard. Answer out loud, then open the answer.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-dep-practice"
+        ]
+      ]
+    },
+    {
+      "key": "dep-redo",
+      "tier": "more",
+      "minutes": 15,
+      "name": "Redo your Deployment misses",
+      "why": "Do this last, a few hours after your other quizzes. Answer from memory first.",
+      "links": [
+        [
+          "Missed questions",
+          "quiz.html?topics=deploy,iac,cicd,containers,serverless,deployops,deploytrouble&mode=missed&count=all&start=1"
+        ]
+      ],
+      "topics": [
+        "deploy",
+        "iac",
+        "cicd",
+        "containers",
+        "serverless",
+        "deployops",
+        "deploytrouble"
+      ],
+      "missed": true
+    },
     {
       "key": "spark",
       "tier": "more",
@@ -466,7 +833,7 @@ window.ROLES.push({
   "skip": [
     "<b>Videos and reading</b> in the study guide. Open one only when a quiz answer surprises you.",
     "<b>Official AWS practice sets.</b> Certification questions that need a sign-up. No source links them to this test.",
-    "<b>Questions and terms tagged Can skip</b> in Spark, Hadoop and networking in depth. They are there so that you know what you can leave out.",
+    "<b>Items tagged Can skip</b> in Spark, Hadoop and networking in depth. They are there so that you know what you can leave out. The Deployment topics have none: if time runs short there, leave the items tagged Less important.",
     "<b>The background</b> at the bottom of this page: why the list is in this order, and where the facts come from."
   ],
   "checklistTitle": "Online assessment checklist",

@@ -78,7 +78,7 @@ The pages are plain HTML, CSS and JavaScript and need no server and no build ste
 
 The old folders now hold only small pages with the old file names, which open the same page of the site with the role set, so old bookmarks keep working.
 
-**All questions and scenarios are original practice written from public sources. None are an employer's interview or assessment questions, and this project is not affiliated with any employer named.** Take every real assessment and interview yourself.
+**All questions and scenarios are original practice written from public sources. None are an employer's interview or assessment questions, and this project is not affiliated with any employer named.** Take every real assessment and interview yourself. One exception: the support role's Deployment guide answers three questions that the owner's recruiter asked on 2026-12-22, labeled as the recruiter's.
 
 ### Where the data lives
 
@@ -86,7 +86,7 @@ The old folders now hold only small pages with the old file names, which open th
 |---|---|
 | `site/data/files.js` | The data files of each kind, in load order. A new data file must be listed here |
 | `site/data/topics.js` | Every topic id with its name |
-| `site/roles/<role>.js` | One profile per role: topics in study order with tier and minutes, the study plan, page text, scenario types and rules, checklist and background |
+| `site/roles/<role>.js` | One profile per role: topics in study order with tier, minutes and the guide sections each one places (`guide`, then the `guides` list), the study plan, page text, scenario types and rules, checklist and background |
 | `site/data/q/<topic>.js` | Quiz questions, by primary topic |
 | `site/data/scen/<type>.js` | Scenario items, by type |
 | `site/data/t/<topic>.js` | Term cards, by primary topic |
@@ -99,7 +99,7 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/chart.js` | The small bar and line charts in the data interpretation scenarios |
 | `site/interview.js`, `interview.css` | Draws an interview guide from its data. `check-data.js` uses the same drawing code to check the finished page |
 
-Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item; items added on 2026-12-21 use `support-interview:id`, and the general sales operations items added on 2026-12-22 use `sales-ops-takehome:id`). A question or term can also have `imp`, how important it is for a role, such as `{ "support": "more" }` (`more`, `less` or `skip`). The pages show it as a tag, the quiz puts unseen More important questions first, and `quiz.html?topics=spark&imp=more&count=all&start=1` leaves out the rest. To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id. `research/16-one-site-design.md` explains the design and lists every merge.
+Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item; items added on 2026-12-21 use `support-interview:id`, the general sales operations items added on 2026-12-22 use `sales-ops-takehome:id`, and the support role's Deployment items added on 2026-12-22 use `support-deploy:id`). A question or term can also have `imp`, how important it is for a role, such as `{ "support": "more" }` (`more`, `less` or `skip`). The pages show it as a tag, the quiz puts unseen More important questions first, and `quiz.html?topics=spark&imp=more&count=all&start=1` leaves out the rest. To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id. `research/16-one-site-design.md` explains the design and lists every merge.
 
 ### Check the data
 
@@ -171,12 +171,14 @@ Every number is a labelled setting at the top of `site/study.html`. They are des
 | `research/16-one-site-design.md` | How the 7 practice tracks became one site: overlap found, shared schema, role profiles, addresses, progress migration, and every merge |
 | `research/17-knowledge-verification-2026-12-16.md` | Every question, scenario, guide section, term card and employer checked against its source on 2026-12-16: counts by role, every change, flagged items, and what was not checked |
 | `research/18-job-search-setup-2026-12-18.md` | How the whole setup fits together on 2026-12-18: folders, the sync, career-ops and its data, where the search stands, how submissions happen, open questions and loose ends |
+| `research/19-deployment-interview-guide-2026-12-22.md` | The support role's Deployment interview guide: what Amazon confirms about the interviews, how the facts were checked, the corrections that matter most, and what stays unconfirmed. The research run and the seven fact-check reports are in `research_notes/deployment-guide-2026-12-22/` |
 
 ## How reliable the content is
 
 - **Checked against sources on 2026-12-16:** every quiz question (732), scenario (156), guide section (63), term card (1,246) and employer entry (30). An agent opened each cited source, recomputed every number with a script and ran every SQL exercise in SQLite; a second agent tried to refute each proposed fix before it was applied. 2,129 items were correct as written, 84 were fixed (51 facts, 33 sources only), 4 are flagged and 10 cite a page that blocks automated readers. No answer key was wrong. Details, every change and the flagged items: `research/17-knowledge-verification-2026-12-16.md`.
 - **Checked twice:** the support role's questions, scenarios and guide sections. On 2026-12-15 review agents checked each question then in the quiz; on 2026-12-16 a full pass and a second, adversarial pass checked all of them again.
 - **Added and checked on 2026-12-21:** 105 questions, 45 term cards and 3 guide sections of the support role on Spark, Hadoop, AWS analytics, networking and Linux. They are original and written from official documentation. A separate agent opened each cited source and tried to refute each answer. No answer key was wrong; about 50 explanations, options and sources were corrected.
+- **Added and checked on 2026-12-22:** the support role's Deployment guide: 19 guide sections, 59 questions and 92 term cards, original and written from official documentation. A research run took three votes on each interview fact. Then seven agents, one per area, opened all 272 cited pages and tried to refute each claim. They found about 150 problems, mostly outdated facts, and each fix was read again on the live page. Details: `research/19-deployment-interview-guide-2026-12-22.md`.
 - **Verified:** the facts in `research/03-assessment-fact-bank.md` and `research/04-preparation-method.md`. Three independent checks read the live page or paper for each claim.
 - **Reported:** interview stages, interview questions, and pay figures from candidate reports. Each is labelled where it appears.
 - **Not checked against sources:** diagram and media content, role page text in `site/roles/` (except where it repeats a corrected fact), and the support start page's module lengths, which come from the assessment invitation rather than a public page.

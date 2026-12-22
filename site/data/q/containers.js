@@ -1,0 +1,310 @@
+// Quiz questions, primary topic ECS, ECR and EKS. Original practice questions written from the source in s.
+// Fields: as in the other question files, plus imp (how important the item is for a role: more, less or skip).
+window.QUESTIONS = (window.QUESTIONS || []).concat([
+  {
+    "id": "ctr-01",
+    "t": "containers",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A Fargate task cannot start because it cannot pull its image from a private ECR repository with an access denied error. Which role needs the ECR permissions?",
+    "o": [
+      "The task execution role",
+      "The task role",
+      "The task's security group",
+      "The Auto Scaling service-linked role"
+    ],
+    "a": [
+      0
+    ],
+    "e": "On Fargate, ECS uses the task execution role to start the task: pull the image, send logs to CloudWatch Logs and fetch secrets. The task role is for calls the app itself makes, such as reading from S3.",
+    "w": [
+      "",
+      "The task role is for the app's own calls to AWS, after it starts.",
+      "Security groups control network traffic, not IAM permissions.",
+      "That role is for scaling, not for starting tasks."
+    ],
+    "s": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_execution_IAM_role.html",
+    "from": [
+      "support-deploy:ctr-01"
+    ]
+  },
+  {
+    "id": "ctr-02",
+    "t": "containers",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "Fargate tasks in private subnets with no NAT gateway fail with CannotPullContainerError and a timeout. What fixes it without giving them internet access?",
+    "o": [
+      "VPC endpoints for `ecr.api` and `ecr.dkr`, plus an S3 gateway endpoint",
+      "A larger task size",
+      "A public IP on each task",
+      "A longer health check grace period"
+    ],
+    "a": [
+      0
+    ],
+    "e": "To pull from ECR without the internet, the tasks need both ECR interface endpoints and the S3 gateway endpoint, because image layers are stored in S3. If they also send logs or read secrets, add endpoints for CloudWatch Logs and Secrets Manager.",
+    "w": [
+      "",
+      "Size does not create a network path.",
+      "A public IP only helps in a public subnet with a route to an internet gateway.",
+      "The task never starts, so health checks never run."
+    ],
+    "s": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/vpc-endpoints.html",
+    "from": [
+      "support-deploy:ctr-02"
+    ]
+  },
+  {
+    "id": "ctr-03",
+    "t": "containers",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "New ECS tasks stop seconds after starting, with \"Essential container in task exited\". Where do you look next?",
+    "o": [
+      "The container's own logs and its exit code",
+      "The ECR lifecycle policy",
+      "The task's security group",
+      "The load balancer's access logs"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The app inside the container exited, so ECS stopped the task. Its logs, usually in CloudWatch Logs, and the exit code say why: a crash at start, missing configuration, or exit code 137 when it was killed, often for memory.",
+    "w": [
+      "",
+      "The image was pulled, or the container could not have started.",
+      "A security group problem usually shows as failed connections or health checks, not an exit at start.",
+      "The task never served traffic."
+    ],
+    "s": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-errors.html",
+    "from": [
+      "support-deploy:ctr-03"
+    ]
+  },
+  {
+    "id": "ctr-04",
+    "t": "containers",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An ECS rolling deployment keeps launching new tasks that fail, and never finishes. Which setting makes ECS stop and go back by itself?",
+    "o": [
+      "The deployment circuit breaker, with rollback turned on",
+      "minimumHealthyPercent set to 0",
+      "A larger desired count",
+      "Tag immutability in ECR"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With the circuit breaker on, ECS marks a deployment failed when its new tasks keep failing to reach a running, healthy state. With rollback on, ECS returns the service to the last completed deployment.",
+    "w": [
+      "",
+      "That allows ECS to stop all old tasks during a deployment. It does not detect failure.",
+      "More tasks would fail the same way.",
+      "Tag immutability protects image tags. It does not watch deployments."
+    ],
+    "s": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html",
+    "from": [
+      "support-deploy:ctr-04"
+    ]
+  },
+  {
+    "id": "ctr-05",
+    "t": "containers",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A Kubernetes Deployment's rollout passes its progress deadline. What does Kubernetes do?",
+    "o": [
+      "Reports ProgressDeadlineExceeded in the Deployment's status, and does not roll back by itself",
+      "Rolls back to the previous ReplicaSet automatically",
+      "Deletes all pods of the Deployment",
+      "Pauses the other Deployments in the namespace"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Kubernetes sets the Progressing condition to False with reason ProgressDeadlineExceeded. It takes no other action. You, or a tool watching for it, run `kubectl rollout undo` or fix forward.",
+    "w": [
+      "",
+      "Kubernetes only reports a stalled rollout.",
+      "Old pods keep running. Nothing is deleted.",
+      "Each Deployment is independent."
+    ],
+    "s": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "from": [
+      "support-deploy:ctr-05"
+    ]
+  },
+  {
+    "id": "ctr-06",
+    "t": "containers",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A pod is in CrashLoopBackOff. Which command shows why the last container died?",
+    "o": [
+      "`kubectl logs POD --previous`",
+      "`kubectl get nodes`",
+      "`kubectl rollout status`",
+      "`kubectl top pod`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The container has restarted, so its current log may show nothing useful. `--previous` shows the log of the container that crashed. `kubectl describe pod` adds the exit code, OOMKilled and probe failures.",
+    "w": [
+      "",
+      "Node status does not explain one container's crash.",
+      "That shows the rollout's progress, not the crash.",
+      "That shows resource use now, not why it crashed."
+    ],
+    "s": "https://repost.aws/knowledge-center/eks-pod-status-troubleshooting",
+    "from": [
+      "support-deploy:ctr-06"
+    ]
+  },
+  {
+    "id": "ctr-07",
+    "t": "containers",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "Pods should use their own IAM role through IAM roles for service accounts, but CloudTrail shows their calls made with the node's role. What is the likely cause?",
+    "o": [
+      "The service account annotation or the role's trust policy is wrong, or the pods started before the change, so the SDK fell back to the node role",
+      "Pods always use the node role for S3",
+      "IAM roles for service accounts only work on Fargate",
+      "The node group is too small"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With IRSA, a pod gets its role through its service account. If the annotation is missing, the trust policy names another namespace or service account, or the pods were not restarted after the change, the SDK finds the node's credentials instead.",
+    "w": [
+      "",
+      "Pods can use their own roles for any AWS service.",
+      "IRSA works on EC2 nodes and on Fargate.",
+      "Size has nothing to do with which role a pod uses."
+    ],
+    "s": "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html",
+    "from": [
+      "support-deploy:ctr-07"
+    ]
+  },
+  {
+    "id": "ctr-08",
+    "t": "containers",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A script logs Docker in to ECR once and runs all day. After some hours, pulls fail with an authentication error. Why?",
+    "o": [
+      "The ECR authorization token is valid for 12 hours",
+      "ECR blocks a client after 100 pulls",
+      "The repository was replicated to another Region",
+      "Docker deletes credentials every hour"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The token from `aws ecr get-login-password` lasts 12 hours. Long jobs must log in again, or use the Amazon ECR credential helper.",
+    "w": [
+      "",
+      "There is no such pull count limit.",
+      "Replication copies images. It does not change logins.",
+      "Docker keeps credentials. The token expired on the ECR side."
+    ],
+    "s": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html",
+    "from": [
+      "support-deploy:ctr-08"
+    ]
+  },
+  {
+    "id": "ctr-09",
+    "t": "containers",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "Pods of one Deployment behave differently: some run the new code and some the old. The pod spec uses the image tag `latest`. What is the likely cause?",
+    "o": [
+      "The tag moved to a new image, and pods that pulled at different times got different images",
+      "The Deployment's maxSurge is too high",
+      "The Service caches responses",
+      "The pods use different service accounts"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A tag such as latest can point to a new image at any time, so pods that start after a push can get different code from older pods. Kubernetes advises against latest in production. Use a tag that never moves, such as the commit ID, or the image digest.",
+    "w": [
+      "",
+      "maxSurge only sets how many extra pods a rollout may create.",
+      "Caching would not make some pods run different code.",
+      "Service accounts change permissions, not the code that runs."
+    ],
+    "s": "https://kubernetes.io/docs/concepts/containers/images/",
+    "from": [
+      "support-deploy:ctr-09"
+    ]
+  }
+]);
