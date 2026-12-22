@@ -8,10 +8,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A Fargate task cannot start because it cannot pull its image from a private ECR repository with an access denied error. Which role needs the ECR permissions?",
     "o": [
@@ -42,10 +44,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "Fargate tasks in private subnets with no NAT gateway fail with CannotPullContainerError and a timeout. What fixes it without giving them internet access?",
     "o": [
@@ -76,10 +80,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "New ECS tasks stop seconds after starting, with \"Essential container in task exited\". Where do you look next?",
     "o": [
@@ -110,10 +116,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "An ECS rolling deployment keeps launching new tasks that fail, and never finishes. Which setting makes ECS stop and go back by itself?",
     "o": [
@@ -144,10 +152,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A Kubernetes Deployment's rollout passes its progress deadline. What does Kubernetes do?",
     "o": [
@@ -178,10 +188,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A pod is in CrashLoopBackOff. Which command shows why the last container died?",
     "o": [
@@ -212,10 +224,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "Pods should use their own IAM role through IAM roles for service accounts, but CloudTrail shows their calls made with the node's role. What is the likely cause?",
     "o": [
@@ -246,10 +260,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A script logs Docker in to ECR once and runs all day. After some hours, pulls fail with an authentication error. Why?",
     "o": [
@@ -280,10 +296,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "Pods of one Deployment behave differently: some run the new code and some the old. The pod spec uses the image tag `latest`. What is the likely cause?",
     "o": [
@@ -314,10 +332,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "An EKS managed node group update fails with PodEvictionFailure. What is the most likely cause?",
     "o": [
@@ -348,10 +368,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "Three days ago a customer upgraded their EKS cluster by one minor version, and a critical workload broke. What can they do with the cluster itself?",
     "o": [
@@ -382,10 +404,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A customer wants an ECS service to roll back by itself when its error-rate alarm fires during a deployment. What do you set up?",
     "o": [

@@ -6,11 +6,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "obs-01",
     "t": "obs",
     "topics": [
-      "obs"
+      "obs",
+      "sre"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "q": "A prospect says checkout is slow, and one checkout request passes through 5 services. They ask which kind of telemetry shows where that single request spent its time. What do you tell them?",
     "o": [
       "Traces, because a trace records the path of one request through the services",

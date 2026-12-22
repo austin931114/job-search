@@ -13,10 +13,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "from": [
    "support-interview:incident-lead"
@@ -59,10 +61,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "from": [
    "support-interview:circuit-breaker"
@@ -81,10 +85,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-interview:load-shedding"
@@ -102,10 +108,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "from": [
    "support-interview:graceful-degradation"
@@ -146,10 +154,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "less"
   },
   "from": [
    "support-interview:static-stability"
@@ -168,10 +178,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "from": [
    "support-interview:single-point-of-failure"
@@ -190,10 +202,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-interview:chaos-engineering"
@@ -212,10 +226,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-interview:operational-readiness-review"
@@ -234,10 +250,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-interview:failback"

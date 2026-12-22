@@ -1,0 +1,20 @@
+id	employer	role	when	read	outcome	link	flags
+te-2025	Cisco ThousandEyes	senior production engineer (SRE)	2025-05	part	not said	https://reliabilitywhisperer.substack.com/p/05-2025cisco-thousandeyes-production	exp code script trouble live k8s linux mon change design resume people
+et-2025	Etsy	SRE, level 2	2025-04	full	not said	https://reliabilitywhisperer.substack.com/p/2025etsy-sre-2-interview-experience	exp code script design db mon change resume people
+bb-2025	Bloomberg	senior SRE and software engineer	2025	full	not offered	https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview	exp code algo linux net trouble mon k8s resume people
+me-2025	Meta	production engineer	2025-03	full	not said	https://reliabilitywhisperer.substack.com/p/2025meta-e4-production-engineer-interview	exp code algo script trouble linux net design people
+me-2024	Meta	production engineer	2024-10 to 2025-01	full	offer	https://reliabilitywhisperer.substack.com/p/2025-meta-from-prep-to-offer-my-meta	exp code algo trouble change linux
+me-2024b	Meta	production engineer	2024-10 to 2024-12	full	not offered	https://bala-krishnan.com/posts/18-meta/	exp code algo trouble linux design people
+ap-2024	Apple	SRE	2024-06	part	offer	https://reliabilitywhisperer.substack.com/p/06-2024apple-sre-interview-experience	exp code algo linux people
+ap-2025	Apple	SRE, iCloud	2025-05	part	not offered	https://reliabilitywhisperer.substack.com/p/05-2025apple-icloud-sre-interview	exp code algo mon resume people
+go-2025	Google	SRE	2025	part	not said	https://www.aced.io/experiences/google-site-reliability-engineer-interview-3f10d4	exp code scriptword trouble linux net people
+go-2022	Google	SRE, systems	2022	full	not offered	https://bala-krishnan.com/posts/google-sre-onsite/	exp code script design trouble linux people
+bk-2023	about 25 companies	SRE, DevOps and platform engineer	2023-09 to 2024-01	full	offer	https://bala-krishnan.com/posts/sre-interviews/	exp take code algo scriptword design k8s iac cloud net trivia resume people
+ap-2023	Apple	DevOps engineer	page dated 2023-07-26	full	offer	https://www.geeksforgeeks.org/apple-interview-experience-for-devops-engineer/	exp code scriptword change iac cloud k8s design mon people
+in-2024	Inorg Global	associate DevOps engineer, first job	page dated 2024-12-02	full	not said	https://www.geeksforgeeks.org/interview-experiences/inorg-global-interview-experience-associate-devops-engineer-fresher/	quiz code algo file db net k8s iac cloud trivia
+rt-2025	rtCamp	DevOps engineer	page updated 2025-07-23	full	not said	https://www.geeksforgeeks.org/interview-experiences/rtcamp-interview-experience-for-devops-engineer/	take trouble linux k8s web trivia change
+ha-2022	HashedIn by Deloitte	DevOps engineer, campus hire	2022-12	full	offer	https://www.geeksforgeeks.org/hashedin-by-deloitte-interview-experience-for-devops-engineer-1/	code algo resume cloud k8s change db net trivia people
+cv-2025	Cvent	SRE, campus hire	2025-03	full	offer	https://www.geeksforgeeks.org/interview-experiences/cvent-interview-experience-for-sre-role-on-campus/	quiz code algo resume cloud net linux db people
+zo-2025	Zoho	DevOps engineer, trainee	page dated 2025-08-29	full	offer	https://www.geeksforgeeks.org/interview-experiences/zoho-interview-experience-for-devops-engineer/	quiz code algo resume net linux db cloud people
+sg-2025	Societe Generale	application support, trainee	2025-06	full	not said	https://reliabilitywhisperer.substack.com/p/06-2025-societe-generale-fx-market	net trouble code algo resume people
+ms-2025	Microsoft	software engineer (DevOps)	2025-06	full	not offered	https://www.geeksforgeeks.org/interview-experiences/microsoft-interview-experience-for-swe-devops/	code algo change

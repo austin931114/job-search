@@ -8,10 +8,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "more"
     },
     "q": "\"Write a function that merges two customer lists.\" You have 40 minutes and a shared editor. What comes first?",
     "o": [
@@ -42,10 +44,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "less"
     },
     "q": "The service has 250 records, and sends up to 100 per page. What does `fetch_all` return?",
     "x": "def fetch_all(get):\n    rows, page = [], 1\n    while True:\n        data = get(page)\n        if len(data) < 100:\n            break\n        rows.extend(data)\n        page += 1\n    return rows",
@@ -77,10 +81,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "more"
     },
     "q": "You get this function in a file that you have never seen. What does the last line print?",
     "x": "def pick(rows, key=\"id\"):\n    best = {}\n    for r in rows:\n        k = r[key]\n        if k not in best or r[\"at\"] > best[k][\"at\"]:\n            best[k] = r\n    return list(best.values())\n\nrows = [\n    {\"id\": 7, \"at\": \"2026-12-01\", \"city\": \"Reston\"},\n    {\"id\": 9, \"at\": \"2026-12-02\", \"city\": \"Vienna\"},\n    {\"id\": 7, \"at\": \"2026-12-03\", \"city\": \"Herndon\"},\n    {\"id\": 9, \"at\": \"2026-12-02\", \"city\": \"Fairfax\"},\n]\nprint([r[\"city\"] for r in pick(rows)])",
@@ -112,10 +118,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "devops": "less"
     },
     "q": "The goal is to drop the zeros. What does this code print?",
     "x": "sizes = [5, 0, 0, 7]\nfor s in sizes:\n    if s == 0:\n        sizes.remove(s)\nprint(sizes)",
@@ -252,10 +260,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "more"
     },
     "q": "You get a project with 2,000 lines that you have never seen. One of its 60 tests fails, and you have 45 minutes. What do you do first?",
     "o": [
@@ -286,10 +296,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "less"
     },
     "q": "A customer's import stops with this message. What happened?",
     "x": "Traceback (most recent call last):\n  File \"load.py\", line 19, in <module>\n    main()\n  File \"load.py\", line 15, in main\n    total += to_cents(row)\n             ^^^^^^^^^^^^^\n  File \"load.py\", line 9, in to_cents\n    return round(float(row[\"amount\"]) * 100)\n                 ^^^^^^^^^^^^^^^^^^^^\nValueError: could not convert string to float: '1,200.50'",
@@ -321,10 +333,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "more"
     },
     "q": "This function returns the hour with the most orders. Which two inputs are the most useful tests? Choose two.",
     "x": "from collections import Counter\n\ndef busiest(hours):\n    return Counter(hours).most_common(1)[0][0]",
@@ -357,10 +371,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "less"
     },
     "q": "In this round you may use an AI assistant. It writes 60 lines, and your one example passes. What next?",
     "o": [
@@ -391,10 +407,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "more"
     },
     "q": "Ten minutes are left. Your code is right, but slow for large files, and there is no test yet. What is the best use of the time?",
     "o": [
@@ -425,10 +443,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "devops": "more"
     },
     "q": "You must find the customer for each of 200,000 orders. There are 10,000 customers. Your first version has a loop inside a loop. What is the usual fix?",
     "o": [
@@ -459,10 +479,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "devops": "more"
     },
     "q": "Your function adds up the sales per customer, and it works. The interviewer says: \"Now the file is larger than the memory of the computer.\" What do you say first?",
     "o": [
@@ -493,10 +515,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "more"
     },
     "q": "A maker of coffee machines has a list of 80,000 serial numbers, in the order of sale. You need the first number that comes up a second time. What fits best?",
     "o": [
@@ -527,10 +551,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "devops": "less"
     },
     "q": "You want to join overlapping bookings into blocks, with one pass over the list. How do you sort them first?",
     "x": "bookings = [(10, 11), (12, 13), (9, 17)]   # start, end\n# wanted: [(9, 17)]",
@@ -562,10 +588,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "devops": "more"
     },
     "q": "You have 200,000 rows. Assume that your program does 20 million simple steps in a second. Which plan is finished in about a second?",
     "o": [
@@ -596,10 +624,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "devops": "less"
     },
     "q": "An import worked in version 1 of a program and fails in version 1,000. Some version in between broke it, and it has failed ever since. One test takes 3 minutes. How long do you need at most, if you plan it well?",
     "o": [
@@ -630,10 +660,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "devops": "less"
     },
     "q": "This function lists everything that is inside a machine. It works in your test. With the customer's real data it stops with `RecursionError`. What is the most likely reason?",
     "x": "def all_parts(contains, item):\n    found = []\n    for part in contains.get(item, []):\n        found.append(part)\n        found += all_parts(contains, part)\n    return found",

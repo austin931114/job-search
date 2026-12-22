@@ -8,10 +8,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "`terraform apply` creates 3 of 5 new resources and then fails on the 4th. What does Terraform do?",
     "o": [
@@ -42,10 +44,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "Every `terraform plan` fails with \"Error acquiring the state lock\". The CI job that held the lock crashed an hour ago. What is the safe fix?",
     "o": [
@@ -76,10 +80,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "After an apply error, the plan says a resource \"is tainted, so must be replaced\". What does tainted mean?",
     "o": [
@@ -110,10 +116,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A run created an S3 bucket but crashed before saving state. Now apply fails because the bucket already exists. What fixes it?",
     "o": [
@@ -144,10 +152,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "Someone changed a security group in the console. How do you see the drift without changing anything in AWS?",
     "o": [
@@ -178,10 +188,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A stack update failed, and the rollback also failed, because someone deleted one of its resources by hand. The stack is in `UPDATE_ROLLBACK_FAILED`. What do you do?",
     "o": [
@@ -212,10 +224,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A new stack failed on its first create and is now in `ROLLBACK_COMPLETE`. What can you do with it?",
     "o": [
@@ -246,10 +260,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A change set shows Replacement: True for a database. What does it mean?",
     "o": [
@@ -280,10 +296,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "`cdk deploy` fails in a new account and asks whether the environment is bootstrapped. What is missing?",
     "o": [
@@ -314,10 +332,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "In Terraform's S3 backend, what does `use_lockfile = true` do?",
     "o": [
@@ -348,10 +368,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A template with a CreationPolicy works in us-east-1. In eu-west-1 the same stack times out waiting for the instance's signal, and the logs show that cfn-signal ran. What is the most likely cause?",
     "o": [
@@ -382,10 +404,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A stack update uses AutoScalingRollingUpdate with WaitOnResourceSignals. Too few new instances signal success before PauseTime. What happens?",
     "o": [

@@ -20,10 +20,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "from": [
    "support-reports:pipefail"
@@ -50,10 +52,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "from": [
    "support-reports:sort-uniq"
@@ -79,10 +83,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "from": [
    "support-reports:jq"
@@ -109,10 +115,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:json-lines"
@@ -140,10 +148,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "from": [
    "support-reports:regular-expression"
@@ -169,10 +179,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:shell-quoting"
@@ -199,10 +211,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:tail-follow"
@@ -227,10 +241,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:zgrep"
@@ -257,10 +273,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:dry-run"
@@ -287,10 +305,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "roles": [
    "support",
-   "solutions"
+   "solutions",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:set-lookup"
@@ -318,10 +338,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "roles": [
    "support",
-   "solutions"
+   "solutions",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:big-o"
@@ -348,10 +370,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "roles": [
    "support",
-   "solutions"
+   "solutions",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:edge-case"
@@ -377,10 +401,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:log-level"
@@ -406,10 +432,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:unix-time"
@@ -434,10 +462,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "from": [
    "support-reports:utc"

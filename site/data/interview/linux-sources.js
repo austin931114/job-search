@@ -3,7 +3,7 @@
 window.INTERVIEW = window.INTERVIEW || {};
 window.INTERVIEW.linux = {
   id: "linux",
-  roles: ["support"],
+  roles: ["support", "devops"],
   topic: "linux",
   name: "Linux",
   title: "Linux for the technical interview",

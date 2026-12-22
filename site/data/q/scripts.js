@@ -8,10 +8,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "Someone asks for the number of requests per status code in this access log. The status is field 9. Which command prints that count, largest first?",
   "x": "203.0.113.7 - - [22/Dec/2026:10:00:01 +0000] \"GET /orders HTTP/1.1\" 200 1542\n198.51.100.4 - - [22/Dec/2026:10:00:04 +0000] \"POST /checkout HTTP/1.1\" 502 157",
@@ -43,10 +45,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "A colleague counts errors with `grep -c 500 access.log` and reports 3. You count the lines where the status field is 500 and get 1. Who is right?",
   "x": "203.0.113.7 - - [22/Dec/2026:10:00:02 +0000] \"GET /orders/17 HTTP/1.1\" 200 500\n203.0.113.9 - - [22/Dec/2026:10:00:09 +0000] \"GET /orders/500 HTTP/1.1\" 404 98\n203.0.113.7 - - [22/Dec/2026:10:01:15 +0000] \"GET /search HTTP/1.1\" 500 212",
@@ -78,10 +82,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "Users report errors. In this log format the path is field 7 and the status is field 9. Which command lists the paths with the most 5xx replies?",
   "o": [
@@ -112,10 +118,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "A nightly script runs `mysqldump shop | gzip > shop.sql.gz` and checks `$?` right after it. Last night the dump failed halfway, but the script reported success. Why?",
   "o": [
@@ -146,10 +154,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "more"
   },
   "q": "This script prints \"exit code 0\" every night, even when the backup fails. What is wrong?",
   "x": "/opt/backup.sh\necho \"backup finished\"\necho \"exit code $?\"",
@@ -181,10 +191,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "A script loops with `for f in $(ls *.log)`. It breaks on a file named `app error.log`. What is the best fix?",
   "o": [
@@ -215,10 +227,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "You watch a log with `tail -f app.log`. At midnight `app.log` is renamed and a new `app.log` is created. After that your screen stays silent, although the app writes to the new file. What do you use?",
   "o": [
@@ -249,10 +263,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "The error happened three days ago. The folder holds `app.log`, `app.log.1`, `app.log.2.gz` and `app.log.3.gz`. What is the quickest way to search all of them for one request ID?",
   "o": [
@@ -283,10 +299,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "Engineering wants the lines between 10:00 and 10:15 UTC. Each line of the log starts with a time such as `2026-12-22T10:00:03Z`. Which command works?",
   "o": [
@@ -317,10 +335,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "An app writes one JSON object per line. Which command counts the replies with status 500 and up by path?",
   "x": "{\"ts\":\"2026-12-22T14:02:07Z\",\"status\":500,\"path\":\"/checkout\",\"ms\":812}\n{\"ts\":\"2026-12-22T14:02:09Z\",\"status\":200,\"path\":\"/orders\",\"ms\":35}",
@@ -352,10 +372,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "A `jq` command on a log prints two results and stops. What happened, and how do you get past it?",
   "x": "$ jq -r '.path' app.log\n/checkout\n/orders\njq: parse error: Invalid numeric literal at line 3, column 9",
@@ -387,10 +409,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "more"
   },
   "q": "Your Python script must count error codes in a 20 GB log on a server with 4 GB of memory. `log` is the open file. Which loop works?",
   "o": [
@@ -421,10 +445,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "What does this print?",
   "x": "from collections import Counter\n\ncodes = [\"200\", \"502\", \"200\", \"500\", \"502\", \"502\"]\nprint(Counter(codes).most_common(2))",
@@ -458,11 +484,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "roles": [
    "support",
-   "solutions"
+   "solutions",
+   "devops"
   ],
   "imp": {
    "support": "less",
-   "solutions": "more"
+   "solutions": "more",
+   "devops": "less"
   },
   "q": "Your script reads the status with `line.split()[8]`. It works on a test file. On the real log it stops with `IndexError: list index out of range`. What is the best change?",
   "o": [
@@ -493,10 +521,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "You want the text between the first pair of quotes, which is the request. This prints far too much. Why?",
   "x": "line = '203.0.113.7 \"GET /a HTTP/1.1\" 200 \"https://ref.example/\" \"curl/8.14\"'\nprint(re.search(r'\"(.*)\"', line).group(1))",
@@ -528,10 +558,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "The disk is full. You run `du -h --max-depth=1 /var | sort -rn` and get this list. What do you change?",
   "x": "900K  /var/tmp\n40M   /var/cache\n16G   /var\n12G   /var/log\n3.4G  /var/lib",
@@ -563,10 +595,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "A health check contains this line. The site returns HTTP 500, but the check prints OK. Why?",
   "x": "curl -s https://shop.example.com/health > /dev/null && echo OK",
@@ -598,10 +632,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "A check should warn when more than 10 jobs are waiting. It warns at 3 jobs, and a file named `10` appears in the folder. What is wrong?",
   "x": "if [ $count > 10 ]; then echo \"too many jobs\"; fi",
@@ -633,10 +669,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "A customer gives you the request ID from an error page. You have the access log, the app log and the database log. What is the most useful first step?",
   "o": [
@@ -667,10 +705,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "The load balancer logged a 500 at 14:02. The app server's log has nothing at 14:02, but it shows a stack trace at 09:02. What do you check?",
   "o": [
@@ -701,10 +741,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "You want to delete old logs with `find /var/log/app -name '*.log' -mtime +30 -delete`. What do you do first?",
   "o": [
@@ -737,11 +779,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "roles": [
    "support",
-   "solutions"
+   "solutions",
+   "devops"
   ],
   "imp": {
    "support": "more",
-   "solutions": "more"
+   "solutions": "more",
+   "devops": "more"
   },
   "q": "Your repair script has fixed 2,113 of 5,000 records when the network drops. How should it have been written, so that you can simply run it again?",
   "o": [
@@ -772,10 +816,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "The average response time is 200 ms, and customers still complain about slow pages. Which number do you look at next?",
   "o": [
@@ -806,10 +852,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "In a live exercise you have 15 minutes to write a script that reports failed logins per user. What do you do first?",
   "o": [
@@ -840,10 +888,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "more"
   },
   "q": "This loop checks 2 million order numbers against 100,000 blocked ones. It takes about ten minutes. Which change helps most?",
   "x": "blocked = [line.strip() for line in open(\"blocked.txt\")]\nfor order in orders:\n    if order in blocked:\n        print(order)",
@@ -875,10 +925,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "What does this print?",
   "x": "seen, twice = set(), set()\nfor n in [7, 3, 7, 9, 3, 7]:\n    if n in seen:\n        twice.add(n)\n    seen.add(n)\nprint(sorted(twice))",
@@ -912,11 +964,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "roles": [
    "support",
-   "solutions"
+   "solutions",
+   "devops"
   ],
   "imp": {
    "support": "less",
-   "solutions": "less"
+   "solutions": "less",
+   "devops": "less"
   },
   "q": "A script compares each line of a file with every other line. For 1,000 lines it needs 1 second. About how long does it need for 100,000 lines?",
   "o": [
@@ -949,11 +1003,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "roles": [
    "support",
-   "solutions"
+   "solutions",
+   "devops"
   ],
   "imp": {
    "support": "less",
-   "solutions": "more"
+   "solutions": "more",
+   "devops": "less"
   },
   "q": "A script reports the average response time for every hour. On Sunday at 3:00 there were no requests, and it stopped with `ZeroDivisionError`. What is the best change?",
   "o": [
@@ -984,10 +1040,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "scripts"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "How does this script end?",
   "x": "import re\nline = \"10:02:11 cache cleared\"\nm = re.search(r\"status=(\\d+)\", line)\nprint(m.group(1))",

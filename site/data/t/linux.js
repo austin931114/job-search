@@ -25,10 +25,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:ssh"
@@ -56,10 +58,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:ssh-key"
@@ -89,10 +93,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:process"
@@ -121,10 +127,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:pid"
@@ -154,10 +162,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:signal"
@@ -187,10 +197,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:systemd"
@@ -218,10 +230,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:journalctl"
@@ -250,10 +264,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:cron"
@@ -279,10 +295,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:path-variable"
@@ -311,10 +329,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:file-permissions"
@@ -342,10 +362,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:chmod"
@@ -372,10 +394,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:inode"
@@ -404,10 +428,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:swap"
@@ -438,10 +464,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:oom-killer"
@@ -470,10 +498,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:load-average"
@@ -501,10 +531,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:kernel"
@@ -533,10 +565,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:kernel-panic"
@@ -566,10 +600,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:stdout-stderr"
@@ -606,10 +642,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "support",
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:exit-status",
@@ -650,10 +688,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:file-system"
@@ -681,10 +721,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:bios-uefi"
@@ -714,10 +756,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:grub"
@@ -745,10 +789,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:initramfs"
@@ -776,10 +822,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:systemctl"
@@ -809,10 +857,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:top"
@@ -839,10 +889,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:uptime"
@@ -872,10 +924,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:iowait"
@@ -905,10 +959,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:steal-time"
@@ -941,10 +997,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:free"
@@ -973,10 +1031,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:vmstat"
@@ -1009,10 +1069,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "support",
-      "dc-tech"
+      "dc-tech",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:dmesg",
@@ -1058,10 +1120,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:df"
@@ -1090,10 +1154,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:du"
@@ -1122,10 +1188,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:lsof"
@@ -1154,10 +1222,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:iostat"
@@ -1187,10 +1257,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:ss"
@@ -1218,10 +1290,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:socket"
@@ -1250,10 +1324,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:strace"
@@ -1282,10 +1358,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:system-call"
@@ -1314,10 +1392,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:ps"
@@ -1346,10 +1426,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:no-space-left"
@@ -1379,10 +1461,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:rm"
@@ -1411,10 +1495,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:ssh-permission-denied"
@@ -1447,10 +1533,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:host-key"
@@ -1480,10 +1568,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:authorized-keys"
@@ -1511,10 +1601,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:unprotected-private-key"
@@ -1544,10 +1636,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:sigterm"
@@ -1577,10 +1671,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:sigkill"
@@ -1609,10 +1705,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:kill"
@@ -1641,10 +1739,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:special-parameters"
@@ -1672,10 +1772,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:redirection"
@@ -1703,10 +1805,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:file-descriptor"
@@ -1735,10 +1839,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:grep"
@@ -1767,10 +1873,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:find"
@@ -1798,10 +1906,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:awk"
@@ -1829,10 +1939,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:sed"
@@ -1862,10 +1974,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:resolv-conf"
@@ -1895,10 +2009,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:etc-hosts"
@@ -1925,10 +2041,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:etc-passwd"
@@ -1959,10 +2077,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:fstab"
@@ -1990,10 +2110,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:proc"
@@ -2022,10 +2144,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:uuid"
@@ -2054,10 +2178,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:mount"
@@ -2090,10 +2216,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "support",
-      "dc-tech"
+      "dc-tech",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:lsblk",
@@ -2134,10 +2262,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:rescue-instance"
@@ -2165,10 +2295,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:ec2-serial-console"
@@ -2197,10 +2329,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "aws-support-prep:ec2-system-log"
@@ -2227,10 +2361,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "aws-support-prep:cpu-credits"
@@ -2255,10 +2391,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-interview:available-memory"
@@ -2281,10 +2419,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-interview:selinux"
@@ -2309,10 +2449,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-interview:zombie-process"
@@ -2326,10 +2468,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "fork and exec",
@@ -2360,10 +2504,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "thread"
@@ -2391,10 +2537,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "virtual memory"
@@ -2423,10 +2571,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "RSS",
@@ -2455,10 +2605,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "page fault"
@@ -2484,10 +2636,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "context switch"
@@ -2514,10 +2668,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "symbolic link",
@@ -2545,10 +2701,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "hard link"
@@ -2577,10 +2735,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "SUID",
@@ -2608,10 +2768,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "sticky bit"
@@ -2636,10 +2798,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "umask"
@@ -2664,10 +2828,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "sudo"
@@ -2693,10 +2859,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "daemon"
@@ -2723,10 +2891,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "multi-user.target",
@@ -2756,10 +2926,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "systemd timer"
@@ -2786,10 +2958,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "logrotate",
@@ -2817,10 +2991,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "journald",
@@ -2847,10 +3023,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "cloud-init"
@@ -2875,10 +3053,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "namespace",
@@ -2908,10 +3088,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "cgroup",
@@ -2940,10 +3122,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "LVM",
@@ -2971,10 +3155,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "XFS",
@@ -3001,10 +3187,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "mkfs"
@@ -3031,10 +3219,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "growpart",
@@ -3063,10 +3253,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "ulimit",
@@ -3095,10 +3287,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "sar",
@@ -3126,10 +3320,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "sysctl"
@@ -3154,10 +3350,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "skip"
+      "support": "skip",
+      "devops": "skip"
     },
     "match": [
       "core dump",
@@ -3184,10 +3382,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "shebang"
@@ -3212,10 +3412,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "environment variable"
@@ -3242,10 +3444,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "dnf",
@@ -3271,10 +3475,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "AppArmor"
@@ -3299,10 +3505,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "EC2 Instance Connect"
@@ -3330,10 +3538,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "NTP",
@@ -3359,10 +3569,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "match": [
       "chattr",
@@ -3392,10 +3604,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "match": [
       "nohup",

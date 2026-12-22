@@ -811,10 +811,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-s01",
     "type": "script",
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "more"
     },
     "topics": [
       "livecoding"
@@ -859,10 +861,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-s02",
     "type": "script",
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "more"
     },
     "topics": [
       "livecoding"
@@ -911,10 +915,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-s03",
     "type": "script",
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "less"
     },
     "topics": [
       "livecoding"
@@ -963,10 +969,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-s04",
     "type": "script",
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "less"
     },
     "topics": [
       "livecoding"
@@ -1015,10 +1023,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-s05",
     "type": "script",
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "more"
     },
     "topics": [
       "livecoding"
@@ -1067,10 +1077,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-s06",
     "type": "script",
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "devops": "less"
     },
     "topics": [
       "livecoding"
@@ -1119,10 +1131,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-s07",
     "type": "script",
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "devops": "more"
     },
     "topics": [
       "livecoding"
@@ -1175,10 +1189,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-s08",
     "type": "script",
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "devops": "less"
     },
     "topics": [
       "livecoding"
@@ -1227,10 +1243,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-s09",
     "type": "script",
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "devops": "less"
     },
     "topics": [
       "livecoding"
@@ -1279,10 +1297,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-s10",
     "type": "script",
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "devops": "more"
     },
     "topics": [
       "livecoding"
@@ -1331,10 +1351,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sef-s11",
     "type": "script",
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "devops": "less"
     },
     "topics": [
       "livecoding"

@@ -23,10 +23,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:task-definition"
@@ -53,10 +55,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:task-execution-role"
@@ -81,10 +85,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:task-role"
@@ -111,10 +117,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:fargate"
@@ -141,10 +149,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:ecs-circuit-breaker"
@@ -171,10 +181,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:cannot-pull"
@@ -202,10 +214,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:ecr"
@@ -237,10 +251,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:container-image"
@@ -268,10 +284,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:eks"
@@ -302,10 +320,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploytrouble"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:pod"
@@ -335,10 +355,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:k8s-deployment"
@@ -364,10 +386,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:crashloopbackoff"
@@ -395,10 +419,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:imagepullbackoff"
@@ -427,10 +453,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "more"
     },
     "from": [
       "support-deploy:readiness-probe"
@@ -457,10 +485,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:irsa"
@@ -486,10 +516,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:pod-identity"
@@ -516,10 +548,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:access-entry"
@@ -546,10 +580,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:helm"
@@ -575,10 +611,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:pod-disruption-budget"
@@ -600,10 +638,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:pod-eviction-failure"
@@ -623,10 +663,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:eks-upgrade-insights"
@@ -648,10 +690,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:eks-version-rollback"
@@ -670,10 +714,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "containers"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:eks-extended-support"

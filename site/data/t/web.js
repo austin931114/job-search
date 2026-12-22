@@ -1076,13 +1076,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "The time that 95 or 99 of 100 calls beat. It shows the slow few that an average hides.",
   "local": true,
   "topics": [
-   "web"
+   "web",
+   "sre"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "from": [
    "support-interview:p99"

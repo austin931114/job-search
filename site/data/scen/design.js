@@ -146,7 +146,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sup-d01",
     "type": "design",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "customers"
@@ -177,7 +178,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sup-d02",
     "type": "design",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "api"

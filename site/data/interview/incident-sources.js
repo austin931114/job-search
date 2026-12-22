@@ -1,7 +1,7 @@
 // Incidents and customer advice interview guide, part 1: the title, and every source it cites. Each page here was opened and checked on 2026-12-22.
 // Load this file before the other incident-*.js files. In the texts, [[key]] points to one of these sources.
 window.INTERVIEW = window.INTERVIEW || {};
-window.INTERVIEW.incident = { id: "incident", roles: ["support"], topic: "support", name: "Incidents", title: "Incidents and customer advice for the technical interview",
+window.INTERVIEW.incident = { id: "incident", roles: ["support", "devops"], topic: "support", name: "Incidents", title: "Incidents and customer advice for the technical interview",
   lead: "Lead an outage, write the update, review it afterwards, and advise a customer on risk, recovery and trade-offs. It fits every support area, from Deployment to Web and mobile.",
   checked: "2026-12-22", min: { symptoms: 12, topics: 20, scenarios: 8, practice: 20 },
   labels: { answerSub: "Seven steps for every \"What would you do?\" question.", symptoms: "If they say X, do Y first",

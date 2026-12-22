@@ -25,10 +25,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:ci-cd"
@@ -56,10 +58,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:build-artifact"
@@ -89,10 +93,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "web"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:blue-green"
@@ -121,10 +127,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:canary-deployment"
@@ -154,10 +162,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:rolling-deployment"
@@ -186,10 +196,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:immutable-deployment"
@@ -221,10 +233,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:rollback"
@@ -251,10 +265,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:roll-forward"
@@ -281,10 +297,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:two-phase-deployment"
@@ -311,10 +329,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:expand-contract"
@@ -344,10 +364,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:db-migration"
@@ -373,10 +395,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:feature-flag"
@@ -404,10 +428,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:iac"
@@ -440,10 +466,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploytrouble"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:config-drift"
@@ -465,10 +493,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:git-revert"
@@ -490,10 +520,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:git-reset"
@@ -513,10 +545,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:exec-form"
@@ -535,10 +569,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:multi-stage-build"
@@ -559,10 +595,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:one-box"
@@ -584,10 +622,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:bake-time"
@@ -611,10 +651,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:configuration-management"
@@ -637,10 +679,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:check-mode"
@@ -665,10 +709,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:automatic-rollback"
@@ -691,10 +737,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:fault-injection-service"

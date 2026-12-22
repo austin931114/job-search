@@ -3,7 +3,7 @@
 window.INTERVIEW = window.INTERVIEW || {};
 window.INTERVIEW.network = {
   id: "network",
-  roles: ["support"],
+  roles: ["support", "devops"],
   topic: "netdeep",
   name: "Networking",
   title: "Networking for the technical interview",

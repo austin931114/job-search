@@ -19,6 +19,8 @@
 Prep.ready(function (R) {
   var P = window.Prep, ALL = window.INTERVIEW || {}, ids = Object.keys(ALL), root = document.getElementById('guide');
   P.nav('interview.html');
+  // A guide's first role is the one it was written for. For that role it comes first.
+  if (R) ids.sort(function (a, b) { return (ALL[b].roles[0] === R.id) - (ALL[a].roles[0] === R.id); });
   var G = ALL[P.params.get('guide')] || ALL[ids.filter(function (k) { return P.inRole(ALL[k]); })[0]] || ALL[ids[0]];
   if (!G) { document.getElementById('wait').textContent = 'There is no interview guide yet.'; return; }
   root.innerHTML = InterviewGuide.layout(G);

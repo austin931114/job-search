@@ -25,10 +25,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:terraform-state"
@@ -57,10 +59,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:terraform-backend"
@@ -88,10 +92,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:state-lock"
@@ -118,10 +124,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:tainted"
@@ -148,10 +156,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:terraform-plan"
@@ -177,10 +187,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:refresh-only"
@@ -208,10 +220,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "from": [
       "support-deploy:terraform-import"
@@ -238,10 +252,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:terraform-module"
@@ -268,10 +284,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:terraform-workspace"
@@ -304,10 +322,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "deploytrouble"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:cfn-stack"
@@ -334,10 +354,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:change-set"
@@ -365,10 +387,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:update-rollback-failed"
@@ -393,10 +417,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:rollback-complete"
@@ -423,10 +449,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:deletion-policy"
@@ -452,10 +480,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:stack-policy"
@@ -481,10 +511,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:nested-stack"
@@ -512,10 +544,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:cdk"
@@ -543,10 +577,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:cdk-bootstrap"
@@ -568,10 +604,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:creation-policy"
@@ -594,10 +632,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-deploy:cfn-signal"
@@ -622,10 +662,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:stackset"
@@ -647,10 +689,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "iac"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-deploy:failure-tolerance"

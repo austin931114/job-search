@@ -8,10 +8,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "less"
   },
   "q": "A web server runs as one process with 20 threads. One thread reads a bad memory address, and the process crashes. What happens to the other 19 threads?",
   "o": [
@@ -42,10 +44,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "less"
   },
   "q": "Several processes hang. `ps` shows them in state `D`, and `kill -9` changes nothing. What are they waiting for?",
   "o": [
@@ -76,10 +80,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "A program is slow, and it shows a very high number of major page faults. What does that mean?",
   "o": [
@@ -110,10 +116,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "less"
   },
   "q": "The load average is 40 on a server with 8 CPUs, but the CPUs are 85% idle. In `vmstat`, column `b` shows 35. What is the bottleneck?",
   "o": [
@@ -144,10 +152,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "less"
   },
   "q": "Job A updates row 1 and then row 2. Job B updates row 2 and then row 1. Now and then one of them fails with `deadlock detected`. What is the lasting fix?",
   "o": [
@@ -212,10 +222,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "less"
   },
   "q": "A booking app checks whether a seat is free and then saves the booking. All tests pass. On busy days, two people sometimes get the same seat. What is this, and what fixes it?",
   "o": [
@@ -246,10 +258,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "`top` shows 15% `us` and 70% `sy`. What does that tell you?",
   "o": [
@@ -280,10 +294,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "A team raises the number of threads in an app from 50 to 5,000. The app gets slower, and the `cs` column in `vmstat` is a hundred times higher. Why?",
   "o": [
@@ -314,10 +330,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "less"
   },
   "q": "The out-of-memory killer ends a service about every six days. A restart helps each time. What would show a memory leak?",
   "o": [
@@ -348,10 +366,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "An app starts fine as root. Started as the user `app`, it fails with `bind: Permission denied` on port 80. Why?",
   "o": [
@@ -382,10 +402,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "less"
   },
   "q": "The new version of a service doesn't start. Its log says `bind: Address already in use`. What do you check?",
   "o": [
@@ -416,10 +438,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "At every release, a few customers lose the request they were sending, because the old version stops at once. What is missing?",
   "o": [
@@ -484,10 +508,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "A nightly report uses all CPUs and makes the web app slow. The report may take longer. What is the smallest change?",
   "o": [
@@ -688,10 +714,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "`mysqldump shop | gzip > shop.sql.gz` is running. `gzip` is much slower than `mysqldump`. What happens?",
   "o": [

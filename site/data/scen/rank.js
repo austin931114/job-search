@@ -37,7 +37,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sup-r02",
     "type": "rank",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [],
     "title": "Order the steps of an outage call",
@@ -70,7 +71,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sup-r03",
     "type": "rank",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [],
     "title": "Order the checks for an unreachable web server",
@@ -770,7 +772,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sup-r04",
     "type": "rank",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "scripts"
@@ -813,7 +816,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sup-r05",
     "type": "rank",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "osbasics"
@@ -856,7 +860,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sup-r06",
     "type": "rank",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "websec"
@@ -899,7 +904,8 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "sup-r07",
     "type": "rank",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "customers"

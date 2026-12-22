@@ -24,11 +24,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "otlp"
     ],
     "topics": [
-      "obs"
+      "obs",
+      "sre"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "solutions-prep:trace"
     ]
@@ -58,18 +63,21 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "obs",
-      "scripts"
+      "scripts",
+      "sre"
     ],
     "roles": [
       "solutions",
-      "support"
-    ],
-    "from": [
-      "solutions-prep:structured-log"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
-    }
+      "support": "less",
+      "devops": "less"
+    },
+    "from": [
+      "solutions-prep:structured-log"
+    ]
   },
   {
     "id": "opentelemetry",
@@ -91,11 +99,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "trace"
     ],
     "topics": [
-      "obs"
+      "obs",
+      "sre"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "solutions-prep:opentelemetry"
     ]
@@ -122,11 +135,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "installed-collector"
     ],
     "topics": [
-      "obs"
+      "obs",
+      "sre"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "solutions-prep:otel-collector"
     ]

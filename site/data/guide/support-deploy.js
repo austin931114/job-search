@@ -93,7 +93,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "sup-dep-basics",
     "title": "Deployment basics: CI/CD, strategies and rollback",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "deploy"
@@ -110,7 +111,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "sup-dep-tools",
     "title": "Git, Docker and configuration management",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "deploy"
@@ -127,7 +129,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "sup-dep-compare",
     "title": "Comparisons people confuse",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "deploy"
@@ -144,7 +147,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "sup-dep-terraform",
     "title": "Terraform: state, plan, apply and recovery",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "iac"
@@ -161,7 +165,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "sup-dep-cfn",
     "title": "CloudFormation and CDK: stacks, rollbacks and stuck states",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "iac"
@@ -178,7 +183,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "sup-dep-pipeline",
     "title": "CodePipeline and CodeBuild",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "cicd"
@@ -229,7 +235,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "sup-dep-ecs",
     "title": "ECS and ECR: tasks, services and image pulls",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "containers"
@@ -246,7 +253,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "sup-dep-eks",
     "title": "EKS: pods, rollouts and IAM",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "containers"

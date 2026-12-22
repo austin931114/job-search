@@ -68,11 +68,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "dso-03",
     "t": "devsecops",
     "topics": [
-      "devsecops"
+      "devsecops",
+      "pipetools"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "A `build` job writes compiled files to `dist/` and lists `dist/` under `cache:paths`. A `test` job in the next stage sometimes finds `dist/` and sometimes does not. What should the customer change?",
     "o": [
       "Raise the cache size limit on the runner",
@@ -99,11 +104,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "dso-04",
     "t": "devsecops",
     "topics": [
-      "devsecops"
+      "devsecops",
+      "pipetools"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "A team lead says: \"Our merge request pipelines pass, but `main` breaks after merge because someone else merged first.\" They are on Premium. Which pipeline type tests what `main` will look like after the merge?",
     "o": [
       "A branch pipeline on the source branch",

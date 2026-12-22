@@ -5,7 +5,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s01",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -51,7 +52,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s02",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -100,7 +102,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s03",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -142,7 +145,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s04",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -183,7 +187,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s05",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -228,7 +233,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s06",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -270,7 +276,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s07",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -322,7 +329,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s08",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -367,7 +375,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s09",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -420,7 +429,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s10",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -465,7 +475,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s11",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -523,7 +534,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s12",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -572,7 +584,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s13",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -613,7 +626,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s14",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts",
@@ -659,7 +673,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s15",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts",
@@ -713,7 +728,8 @@ window.SCEN = (window.SCEN || []).concat([
   "id": "sup-s16",
   "type": "script",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts",

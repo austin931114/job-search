@@ -640,11 +640,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "vulnerability-report"
     ],
     "topics": [
-      "devsecops"
+      "devsecops",
+      "pipetools"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "solutions-prep:sbom"
     ]
@@ -670,11 +675,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "devsecops"
     ],
     "topics": [
-      "devsecops"
+      "devsecops",
+      "pipetools"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "solutions-prep:dora-metrics"
     ]

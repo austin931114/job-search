@@ -9,10 +9,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "What is the main purpose of an RDS Multi-AZ DB instance deployment?",
     "o": [
@@ -43,10 +45,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "How does an RDS read replica receive changes from its source?",
     "o": [
@@ -77,10 +81,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "An application on EC2 cannot connect to a new RDS for PostgreSQL instance in the same VPC. The client reports `Connection timed out` on port 5432. What should you check first?",
     "o": [
@@ -111,10 +117,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A MySQL application on RDS logs error 1040, `Too many connections`. Which actions address it? (Select 2)",
     "o": [
@@ -146,10 +154,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "An app on RDS for MySQL fails with `Too many connections` a few hours after every restart. `DatabaseConnections` climbs steadily, even while traffic falls, and drops only when the app servers restart. What is the likely cause?",
     "o": [
@@ -180,10 +190,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A customer must be able to undo mistakes from the last two weeks on an RDS for MySQL database, and auditors require a monthly backup kept for seven years. What should they set up?",
     "o": [
@@ -214,10 +226,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A customer ran a bad `DELETE` at 14:05 and wants the data as it was at 14:00. What does RDS point-in-time recovery do?",
     "o": [
@@ -248,10 +262,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "An RDS instance is in the `storage-full` state. What should the customer do, and how can they prevent it?",
     "o": [
@@ -282,10 +298,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A customer changed a static parameter in a DB parameter group. The new value is not in effect. Why?",
     "o": [
@@ -316,10 +334,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "Replica lag keeps growing on an RDS MySQL read replica. Which cause is common?",
     "o": [
@@ -350,10 +370,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "An Aurora MySQL cluster has a single DB instance, the writer. When its host failed, no data was lost, but the database stayed unavailable until the instance recovered. What shortens such outages?",
     "o": [
@@ -384,10 +406,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "Which Aurora endpoint should an application use for writes, so it keeps working after a failover?",
     "o": [
@@ -652,10 +676,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A query that filters on `customer_id` is slow. `EXPLAIN` shows a sequential scan of 50 million rows. What is the usual first fix?",
     "o": [
@@ -686,10 +712,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "An order service on RDS for MySQL sometimes fails with error 1213, `Deadlock found when trying to get lock; try restarting transaction`. What happened, and what should the application do?",
     "o": [
@@ -720,10 +748,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "What does RDS Proxy do?",
     "o": [
@@ -788,10 +818,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "CPU on an RDS PostgreSQL instance is at 100%. Which tool shows the SQL statements that cause the load?",
     "o": [
@@ -822,10 +854,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "The app hangs for everyone, and CPU is at 3%. Which session started it?",
     "x": " pid  | state               | waiting_for | open_for | query\n 4412 | idle in transaction | {}          | 00:24:10 | UPDATE customers SET ...\n 4530 | active              | {4412}      | 00:19:02 | ALTER TABLE customers ...\n 4541 | active              | {4530}      | 00:18:55 | SELECT * FROM customers ...\n 4542 | active              | {4530}      | 00:18:51 | SELECT * FROM customers ...",
@@ -1066,10 +1100,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A shop needs a new index on its largest PostgreSQL table, on a weekday. Orders must keep coming in. What do you suggest?",
     "o": [
@@ -1100,10 +1136,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "An app runs in 10 containers with 4 worker processes each. Each process has its own pool: size 5, overflow 10. PostgreSQL allows 500 connections. What can happen at a peak?",
     "o": [
@@ -1134,10 +1172,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "Users see errors. The app's log says this, and the database is almost idle. What do you check first?",
     "x": "TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00",
@@ -1169,10 +1209,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A dashboard reads from a replica and is 40 minutes behind. What does this row from the primary tell you?",
     "x": " application_name | state     | current_lsn | sent_lsn    | flush_lsn   | replay_lsn\n replica1         | streaming | 9F/C4000000 | 9F/C4000000 | 9F/C4000000 | 9F/02000000",
@@ -1239,10 +1281,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A company takes one full backup every night at 1:00 and nothing else. The server is lost at 17:00. How much data can they lose?",
     "o": [
@@ -1411,10 +1455,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A PostgreSQL server has 200 GB of data, but its 1 TB disk is full. What does this output tell you?",
     "x": " slot_name | active | kept_log\n cdc_trial | f      | 760 GB\n replica1  | t      | 16 MB",
@@ -1481,10 +1527,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A PostgreSQL table with 200 million old log rows fills the disk. Nobody needs any of them, so the customer runs `DELETE FROM logs;`. It takes hours, and afterwards the disk is just as full. What fits better?",
     "o": [
@@ -1550,10 +1598,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "An app gets this error. What do you know for sure?",
     "x": "FATAL:  no pg_hba.conf entry for host \"10.0.4.17\", user \"app\", database \"shop\", no encryption",
@@ -1619,10 +1669,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A migration has three `ALTER TABLE` steps in one transaction. Step 3 fails. What is left of steps 1 and 2?",
     "o": [

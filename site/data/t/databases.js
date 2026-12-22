@@ -337,8 +337,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:db-index"
     ]
@@ -367,8 +371,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:sequential-scan"
     ]
@@ -432,8 +440,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "support",
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:transaction",
       "solutions-prep:transaction"
@@ -473,8 +485,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:db-lock"
     ]
@@ -499,8 +515,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:deadlock"
     ]
@@ -559,8 +579,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:replication"
     ]
@@ -644,8 +668,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:standby"
     ]
@@ -674,8 +702,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:failover"
     ]
@@ -703,8 +735,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:multi-az"
     ]
@@ -758,8 +794,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:read-replica"
     ]
@@ -786,8 +826,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:replica-lag"
     ]
@@ -815,8 +859,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:rds"
     ]
@@ -873,8 +921,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:parameter-group"
     ]
@@ -901,8 +953,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:static-parameter"
     ]
@@ -989,8 +1045,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:automated-backups"
     ]
@@ -1019,8 +1079,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:db-snapshot"
     ]
@@ -1075,8 +1139,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:pitr"
     ]
@@ -1129,8 +1197,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:storage-full"
     ]
@@ -1212,8 +1284,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:max-connections"
     ]
@@ -1241,8 +1317,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:connection-pooling"
     ]
@@ -1269,8 +1349,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:databaseconnections"
     ]
@@ -1296,8 +1380,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:connection-leak"
     ]
@@ -1324,8 +1412,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:rds-proxy"
     ]
@@ -1523,8 +1615,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "aws-support-prep:aurora"
     ]
@@ -2802,10 +2898,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-db:idle-in-transaction"
@@ -2862,10 +2960,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-db:ddl"
@@ -3007,10 +3107,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-db:replication-slot"
@@ -3036,10 +3138,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "from": [
       "support-db:cutover"
@@ -3063,10 +3167,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-db:backfill"
@@ -3093,10 +3199,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "databases"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "from": [
       "support-db:statement-timeout"

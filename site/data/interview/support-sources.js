@@ -2,7 +2,7 @@
 // Each page here was opened and read on 2026-12-22, some only in the part that is used. Load this file before the other support-*.js files. In the texts, [[key]] points to one of these sources.
 // g is the group a source is listed under (sourceGroups). How the accounts were counted: research/29-support-interview-experiences-2026-12-22.md.
 window.INTERVIEW = window.INTERVIEW || {};
-window.INTERVIEW.support = { id: "support", roles: ["support"], topic: "customers", name: "Rounds and customers",
+window.INTERVIEW.support = { id: "support", roles: ["support", "devops"], topic: "customers", name: "Rounds and customers",
   title: "Support engineer interviews: the rounds, you, and the customer",
   lead: "What really happens in support interviews, from people who went through them and people who run them. The rounds, the questions about you, the customer on the line, practice cases, and free places to train.",
   checked: "2026-12-22",

@@ -25,7 +25,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:dns"
@@ -54,7 +55,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:tcp"
@@ -83,7 +85,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:udp"
@@ -114,7 +117,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:tls"
@@ -143,7 +147,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:https"
@@ -172,7 +177,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:http"
@@ -206,7 +212,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:handshake"
@@ -238,7 +245,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:tcp-reset"
@@ -268,7 +276,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:ttl"
@@ -296,7 +305,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:port"
@@ -324,7 +334,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:ephemeral-port"
@@ -354,7 +365,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:packet"
@@ -388,7 +400,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:osi-model"
@@ -417,7 +430,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:icmp"
@@ -448,7 +462,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:recursive-resolver"
@@ -478,7 +493,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:root-server"
@@ -509,7 +525,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:tld"
@@ -538,7 +555,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:authoritative-name-server"
@@ -567,7 +585,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:name-server"
@@ -598,7 +617,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:dns-record"
@@ -628,7 +648,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:a-record"
@@ -658,7 +679,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:cname"
@@ -687,7 +709,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:zone-apex"
@@ -716,7 +739,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:alias-record"
@@ -745,7 +769,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:route-53"
@@ -776,7 +801,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:hosted-zone"
@@ -866,7 +892,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:txt-record"
@@ -896,7 +923,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:ns-record"
@@ -958,7 +986,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:ptr-record"
@@ -987,7 +1016,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:dns-delegation"
@@ -1019,7 +1049,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:name-resolution-error"
@@ -1047,7 +1078,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:connection-timed-out"
@@ -1076,7 +1108,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:connection-refused"
@@ -1115,7 +1148,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "support",
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "from": [
       "aws-support-prep:certificate",
@@ -1157,7 +1191,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:certificate-authority"
@@ -1188,7 +1223,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:certificate-chain"
@@ -1217,7 +1253,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:subject-alternative-name"
@@ -1246,7 +1283,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:cipher-suite"
@@ -1275,7 +1313,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:session-key"
@@ -1315,7 +1354,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "roles": [
       "support",
-      "solutions"
+      "solutions",
+      "devops"
     ],
     "from": [
       "aws-support-prep:http-status-code",
@@ -1357,7 +1397,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:http-400"
@@ -1386,7 +1427,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:http-401"
@@ -1416,7 +1458,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:http-403"
@@ -1444,7 +1487,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:http-404"
@@ -1475,7 +1519,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:http-429"
@@ -1505,7 +1550,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:http-500"
@@ -1535,7 +1581,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:http-502"
@@ -1565,7 +1612,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:http-503"
@@ -1595,7 +1643,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:http-504"
@@ -1625,7 +1674,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:upstream"
@@ -1655,7 +1705,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:api-gateway"
@@ -1683,7 +1734,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:load-balancer"
@@ -1713,7 +1765,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:network-load-balancer"
@@ -1742,7 +1795,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:proxy"
@@ -1771,7 +1825,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:x-forwarded-for"
@@ -1803,7 +1858,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:ip-address"
@@ -1833,7 +1889,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:ipv6"
@@ -1862,7 +1919,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:mac-address"
@@ -1893,7 +1951,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:cidr"
@@ -1921,7 +1980,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:subnet"
@@ -1954,7 +2014,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:private-ip-range"
@@ -2012,7 +2073,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:dhcp"
@@ -2043,7 +2105,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:nat"
@@ -2073,7 +2136,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:router"
@@ -2101,7 +2165,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:default-gateway"
@@ -2132,7 +2197,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:firewall"
@@ -2163,7 +2229,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:stateful-firewall"
@@ -2192,7 +2259,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:security-group"
@@ -2223,7 +2291,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:network-acl"
@@ -2252,7 +2321,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:route-table"
@@ -2312,7 +2382,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:ping"
@@ -2342,7 +2413,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:traceroute"
@@ -2371,7 +2443,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:mtr"
@@ -2401,7 +2474,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:dig"
@@ -2458,7 +2532,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:curl"
@@ -2488,7 +2563,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:nc"
@@ -2517,7 +2593,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:telnet"
@@ -2546,7 +2623,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:tcpdump"
@@ -2602,7 +2680,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "from": [
       "aws-support-prep:openssl-s-client"

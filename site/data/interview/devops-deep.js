@@ -1,0 +1,190 @@
+// Containers and pipelines interview guide, part 7: what they ask next, and a deeper level, for the main topics.
+(function () {
+  var G = window.INTERVIEW.devops;
+  function add(id, next, deep) {
+    var t = G.topics.filter(function (x) { return x.id === id; })[0];
+    if (!t) throw new Error('no topic ' + id);
+    if (next) t.next = next;
+    if (deep) t.deep = deep;
+  }
+
+  // ---------------------------------------------------------------- Docker
+  add('image', [
+    { q: "Tag or digest in production?", a: "A digest, or a tag that's never used twice, such as the commit. A normal tag can be moved to another image. [[d-best]]" },
+    { q: "How do you give a build step a token?", a: "With a secret mount: `RUN --mount=type=secret,id=token ...`. A build argument can stay in the image. [[d-secrets]]" },
+    { q: "What makes it a container?", a: "Two things Linux can do. Namespaces give the process its own view of process IDs, network and files. Cgroups limit its CPU and memory. The kernel is the host's. [[man-ns man-cg]]" }
+  ], [
+    "**The cache.** `COPY` is checked by the content and the permissions of the files, so a new date alone changes nothing. `RUN` is checked by the text of the command. [[d-inval]]",
+    "**Copy-on-write.** The first time a container changes a file from the image, the whole file is copied into its own layer. So files with many writes belong on a volume. [[d-overlay]]",
+    "**ENTRYPOINT and CMD.** In the exec form, CMD holds the default arguments, and what you type after the image name replaces them. The shell form of ENTRYPOINT ignores both. [[d-ref d-runref]]",
+    "**One tag, several CPU types:** `docker buildx build --platform linux/amd64,linux/arm64`. [[d-plat]]"
+  ]);
+  add('dexit', [
+    { q: "It dies too fast to look inside.", a: "Start the same image with a shell in place of the app: `docker run -it --entrypoint sh IMAGE`. [[d-runref]]" },
+    { q: "Should the restart policy be `always`?", a: "A policy is for reboots and rare failures. It doesn't fix a crash. It repeats it. [[d-restart]]" }
+  ], [
+    "**Process 1 is special.** Linux ignores a signal for process 1 unless the program handles it. Use the exec form, `CMD [\"app\"]`, or start the app with `exec` in the script. [[d-ref d-runref]]",
+    "**`--init`** adds a small process that passes signals to its direct child. It helps if your app is process 1 and doesn't handle them. It doesn't fix a shell in between. [[d-runref tini]]",
+    "**Logs can fill the disk.** The default log driver doesn't rotate them. Set `max-size` and `max-file`. [[d-log d-json]]",
+    "**There's no memory limit** unless you set one. [[d-mem]]"
+  ]);
+  add('dnet', null, [
+    "On a network that you created, Docker runs a small DNS server at `127.0.0.11`. [[d-net]]",
+    "With `--network host`, the container uses the host's network directly, and `-p` is ignored with a warning. [[d-host]]"
+  ]);
+
+  // ---------------------------------------------------------------- Kubernetes
+  add('pods', [
+    { q: "What's a sidecar?", a: "A helper container in the same Pod, such as one that ships the logs. It shares the Pod's address and can share files. [[k-sidecar k-pods]]" },
+    { q: "Two containers in one Pod, or two Pods?", a: "One Pod only if they have to run together on the same machine. Otherwise two, so each can grow by itself. [[k-pods]]" }
+  ], [
+    "**etcd** holds everything the cluster knows. If you run the cluster yourself, back it up. [[k-arch]]",
+    "**A Job** tries again up to 6 times by default. `backoffLimit` changes that. [[k-job]]",
+    "**A dead node and a StatefulSet.** Its Pod stays `Terminating` and isn't replaced until the node comes back, or somebody removes the node, marks it as out of service, or force-deletes the Pod. [[k-nodeshut k-forcedel]]"
+  ]);
+  add('rollout', [
+    { q: "What starts a rollout?", a: "Only a change in the Pod template, such as the image or a variable. Changing the number of copies doesn't. [[k-deploy]]" },
+    { q: "How do you know that a canary is bad?", a: "I compare it with the old version during the same minutes, on errors and response times. We set the limits before we start. [[w-canary]]" }
+  ], [
+    "**The rounding.** `maxUnavailable` rounds down and `maxSurge` rounds up, both from 25%. With 10 copies, at least 8 stay and at most 13 run. Pods that are still shutting down come on top. [[k-deploy]]",
+    "**Shutdown.** Kubernetes sends SIGTERM and takes the Pod out of the Service at the same time. After 30 seconds, by default, it kills the container. [[k-term]]",
+    "**History.** The last 10 versions are kept by default, and those are the ones you can go back to. [[k-deploy]]"
+  ]);
+  add('svc', [
+    { q: "ClusterIP, NodePort or LoadBalancer?", a: "Inside the cluster only, a port on every node, or a cloud load balancer in front. [[k-svc]]" },
+    { q: "A NetworkPolicy exists but changes nothing. Why?", a: "The cluster's network plug-in has to support it. Without that, the rule has no effect. [[k-netpol]]" }
+  ], [
+    "**`ndots:5`.** A name with fewer than five dots is first tried with the cluster's own endings. So `api.example.com` causes some failed lookups before the real one. [[k-dns]]",
+    "**A headless Service** (`clusterIP: None`) gives you the Pods' own addresses. StatefulSets use it to give each Pod a fixed name. [[k-svc k-sts]]",
+    "**Two commands, two lists.** `kubectl describe svc` shows only ready Pods. `kubectl get endpointslices` shows all matching Pods, ready or not. [[k-src-desc k-src-print]]"
+  ]);
+  add('config', [
+    { q: "How do you keep secrets out of Git?", a: "The value lives in a vault, and Git holds only a reference to it. [[k-secgood]]" },
+    { q: "Someone committed a Secret file. What's first?", a: "Replace the password. Old copies of the repository still have it, whatever we delete now. [[g-remove k-secret]]" }
+  ], [
+    "One ConfigMap or Secret holds up to 1 MiB. [[k-cm k-secret]]",
+    "A mounted file updates within about a minute, plus a delay for the cache. [[k-cm k-kubelet]]",
+    "`immutable: true` stops changes made by mistake. To change it, you make a new one. [[k-cm]]"
+  ]);
+  add('probes', [
+    { q: "The app calls an outside AI model. What goes in liveness?", a: "Only a check that the app itself answers. If the provider is down, a restart doesn't help. [[k-probes]]" },
+    { q: "How do you choose the startup numbers?", a: "Take the slowest normal start and add some room. 30 tries, 10 seconds apart, give it 5 minutes. [[k-probes]]" }
+  ], [
+    "An HTTP probe passes on any status from 200 to 399. It follows a redirect on the same host, so a login page that answers 200 counts as healthy. [[k-probes]]",
+    "The check runs from the node itself. A pass says nothing about the Service or the DNS in front of the Pod. [[k-probes]]",
+    "A probe that runs a command starts a new process each time. With many Pods on a node, that adds up. [[k-probes]]"
+  ]);
+  add('res', [
+    { q: "Where does `kubectl top` get its numbers?", a: "From metrics-server. The autoscaler needs it too. [[k-metrics]]" },
+    { q: "One team's Pods push out everybody else.", a: "A quota for each namespace, and default values for containers that set nothing. [[k-quota k-limitrange]]" }
+  ], [
+    "**When a node runs low,** Pods that use more than they asked for go first, then those with a lower priority. [[k-evict]]",
+    "**Three classes.** Guaranteed: requests equal limits for CPU and memory, in every container or once for the whole Pod. BestEffort: nothing is set. Burstable: the rest. [[k-qos]]",
+    "**To see the slowing down,** compare `container_cpu_cfs_throttled_periods_total` with `container_cpu_cfs_periods_total`. [[cadvisor]]"
+  ]);
+  add('pull', null, [
+    "With `:latest` or no tag, Kubernetes asks the registry at every start. With any other tag, it uses the copy that's on the node. Since version 1.35, it also checks for a private image that this Pod's login may pull it, and pulls again if the login has changed. [[k-images]]",
+    "Once you've fixed the cause, delete the Pod if you don't want to wait for the next try. [[k-images]]"
+  ]);
+  add('crash', [
+    { q: "The image has no shell. How do you look inside?", a: "`kubectl debug -it POD --image=busybox:1.28 --target=CONTAINER` puts a helper container next to it. [[k-dbgrun]]" },
+    { q: "It says `Init:CrashLoopBackOff`.", a: "A container that has to finish before the app starts is failing. `kubectl logs POD -c NAME` shows why. [[k-dbginit]]" }
+  ], [
+    "The waiting time starts small again once the container has run for 10 minutes without a problem. [[k-life]]",
+    "Exit 139 is 128 + 11. The program touched memory that isn't its own (a segmentation fault). [[bash-exit]]"
+  ]);
+  add('oomk', null, [
+    "On current clusters (cgroup v2), all processes in the container are killed together. [[k-kubelet k-cgroups]]",
+    "The kernel acts when memory gets tight, so a container can be over its limit for a moment before it's killed. [[k-res]]"
+  ]);
+
+  // ---------------------------------------------------------------- Helm and pipelines
+  add('helm', [
+    { q: "How do you review what an upgrade will change?", a: "I compare `helm template` for the new version with `helm get manifest` for the running one. [[h-tmpl h-getman]]" },
+    { q: "An upgrade failed. What state is it in?", a: "Without the rollback flag, some parts are new, some are old, and the release says `failed`. With it, Helm goes back. [[h-up h-status]]" }
+  ], [
+    "Every revision is stored as a Secret in the release's namespace. [[h-adv]]",
+    "Helm 3 gets security fixes only until February 10, 2027, so ask which version a team uses. [[h-eol]]"
+  ]);
+  add('pipe', [
+    { q: "Roll back or fix forward?", a: "Roll back first, if the old version works with today's data. Fix forward when going back would do more harm, for example after a database change that can't be undone." },
+    { q: "Which numbers show that delivery works well?", a: "The five DORA numbers: how often you deploy, how long a change takes, how often it fails, how fast you recover, and how much rework there is. [[dora]]" }
+  ], [
+    "A step fails when its command returns something other than 0. Everything else, such as red text in the log, doesn't count. [[g-syntax j-sh]]",
+    "Move an image between stages by its digest, or by a tag that's never used twice. [[d-best]]"
+  ]);
+  add('cisecret', [
+    { q: "How do you change a password with no downtime?", a: "Two valid ones for a while. Add the new one, switch, check that nobody uses the old one, remove it. AWS Secrets Manager can do this on a schedule, with two database users that take turns. Its simpler way changes one password, and then some calls can fail for a moment. [[sm-rotate sm-strat]]" },
+    { q: "A pull request from a fork fails because a token is empty.", a: "That's on purpose, because anyone can open a fork. Run its tests without secrets, and the rest after a review. [[g-usesecrets g-secure]]" }
+  ], [
+    "For repositories created, renamed or transferred after July 15, 2026, the token's subject has numbers in it: `repo:my-org@123456/my-repo@456789:ref:refs/heads/main`. An old trust policy doesn't match. [[g-oidc]]",
+    "An environment's secret wins over the repository's, and that one wins over the organization's. [[g-secrets]]",
+    "On the Free, Pro and Team plans, required reviewers work only in public repositories. [[g-env]]"
+  ]);
+  add('jenkins', [
+    { q: "Failed or unstable?", a: "Failed: a step returned an error. Unstable: the build ran to the end, but something marked it down, usually a test report. [[j-file j-syntax]]" }
+  ], [
+    "Groovy code runs on the controller. Only steps such as `sh` run on the agent, so don't read a large file with Groovy. [[j-best]]"
+  ]);
+
+  // ---------------------------------------------------------------- infrastructure as code
+  add('state', [
+    { q: "Why not keep the state in Git?", a: "There's no lock, old copies are everywhere, and passwords end up in the history. [[t-state t-sens]]" },
+    { q: "Are workspaces enough to separate test from production?", a: "Not if they need different access rights, because all workspaces share one place. [[t-ws t-cliws]]" },
+    { q: "Someone deleted the state file.", a: "Nobody runs apply. Bring back the last version from the bucket, and check it with a plan. [[t-s3 t-recover]]" }
+  ], [
+    "If the state can't be saved at the end, Terraform writes `errored.tfstate` next to your code. Fix the access and push it. A pipeline that throws its folder away loses it. [[t-src-apply]]",
+    "`.terraform.lock.hcl` is another kind of lock. It records the versions of the providers, and it does belong in Git. [[t-lockfile]]",
+    "Ephemeral values and write-only arguments never reach the state. [[t-ephemeral t-sens]]"
+  ]);
+  add('apply', [
+    { q: "How do you protect the production database from a bad plan?", a: "`prevent_destroy`, deletion protection in the cloud, and a person who reads every plan with a destroy in it. [[t-life]]" },
+    { q: "Who should run apply?", a: "The pipeline, from the main branch, after a review, with short-lived access and one run at a time. [[t-auto g-oidc]]" },
+    { q: "What does tainted mean?", a: "Terraform thinks the thing is damaged and will replace it next time. To ask for that yourself, use `-replace=ADDRESS`. [[t-taint]]" }
+  ], [
+    "Terraform works on 10 things at a time by default. [[t-apply]]",
+    "A provider can give up waiting after the thing was made. Then it's in the state, marked as tainted. Look at it before you apply again. [[t-src-taint t-taint]]",
+    "`create_before_destroy` makes the new one first. That works only if both can exist at the same time, so check the names. [[t-life]]",
+    "`-target` is for emergencies. It skips the rest, and other differences pile up unseen. [[t-plan]]"
+  ]);
+  add('cfn', [
+    { q: "Where's the reason for a rollback?", a: "In the stack's events. The newest one is at the top, so I look near the end for the FAILED line with the earliest time. Everything after it only shows the way back. [[a-status2 a-trouble]]" },
+    { q: "Can CloudFormation keep the finished part?", a: "Yes, you can choose to keep what was created successfully. It isn't available for updates that replace something. [[a-fail]]" }
+  ], [
+    "`DeletionPolicy: Snapshot` takes a snapshot and then deletes the database. To keep the database itself, use `Retain`. [[a-del]]",
+    "**A database that has to be replaced.** CloudFormation makes the new one first and deletes the old one only after the update has worked. Terraform destroys the old one first, unless you tell it not to. [[a-status2 a-rdsdb t-life]]"
+  ]);
+
+  // ---------------------------------------------------------------- monitoring and incidents
+  add('mlt', null, [
+    "`rate` is the one for alerts. `irate` looks only at the last two points, so it's for graphs of fast changes. [[p-func]]",
+    "Prometheus fetches the numbers from your app over HTTP. It isn't meant for exact counts, such as billing. [[p-over]]"
+  ]);
+  add('slo', [
+    { q: "SLO or SLA?", a: "Ask what happens if you miss it. If there's a price to pay, such as money back, it's an SLA. [[s-slo]]" },
+    { q: "Product wants to release, but the budget is gone.", a: "I show the number and the rule we agreed on. Urgent fixes go out, and new features wait. If they want an exception, somebody with that right decides it openly. [[w-budget]]" }
+  ], [
+    "99.99% leaves about 13 minutes in three months. So the person on call has to react within minutes, and the way back has to be quick. 99.999% leaves about 80 seconds, and at that point the system may have to repair itself. [[s-oncall w-oncall]]"
+  ]);
+  add('alert', [
+    { q: "When is an alert on a cause right?", a: "When it will hurt users soon and a person can still prevent it. A disk that will be full in four hours is a good one." }
+  ], [
+    "**A good start for 99.9% over 30 days:** wake somebody at burn rate 14.4 over 1 hour (2% of the budget) or 6 over 6 hours (5%). Open a ticket at 1 over 3 days (10%). [[w-alert]]",
+    "**Add a short window,** such as 5 minutes next to the 1 hour. Then the alert stops soon after the errors stop. [[w-alert]]"
+  ]);
+  add('incident', [
+    { q: "What does SEV-1 mean?", a: "The most serious class. The lower the number, the more urgent it is. [[pd-sev]]" }
+  ], [
+    "**Hand over out loud.** When the leader changes, the next one says that they have it now, and everybody hears it. [[s-manage]]",
+    "**Keep one shared document** open during the incident, with the state, the roles and the times. [[s-manage]]"
+  ]);
+
+  // ---------------------------------------------------------------- scripts
+  add('script', [
+    { q: "Now it's a CSV with three million rows, and some rows are broken. What changes?", a: "I'd use Python's `csv` module and read one row at a time, so the size doesn't matter. I check the header first, I skip the rows that have too many or too few fields, and I say at the end how many I skipped. [[py-csv]]" },
+    { q: "Your script says \"0 rows\", without an error. What do you think?", a: "I don't believe it yet. I'd look at the first lines of the file. One quote that's never closed turns everything after it into a single field. When I tried that with a small file, the script read 0 rows and didn't complain. With a big one, Python stopped with `field larger than field limit`. So I'd look for the open quote." }
+  ], [
+    "**Row by row is fast enough.** In a test, three million rows (59 MB) took about 1.4 seconds and 15 MB of memory.",
+    "**`csv.DictReader` doesn't stop at a broken row.** A field that's missing becomes `None`, and extra fields go into a list under the key `None`. So look for `None` before you count. [[py-csv]]"
+  ]);
+})();

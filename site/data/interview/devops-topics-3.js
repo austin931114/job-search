@@ -1,0 +1,260 @@
+// Containers and pipelines interview guide, part 5: topics on Helm and GitOps, pipelines, and infrastructure as code.
+(function () {
+  var G = window.INTERVIEW.devops;
+  G.topics = (G.topics || []).concat([
+    // ---------------------------------------------------------------- Helm and GitOps
+    { id: "helm", group: "helm", imp: "less", title: "Helm: charts, values and a failed release",
+      what: "Helm fills in a set of Kubernetes files from your settings, installs them as one release, and numbers every version so you can go back. A chart is the set of files with placeholders. Values are the settings that fill them. [[h-using]]",
+      breaks: [
+        "**`another operation (install/upgrade/rollback) is in progress`.** A pipeline job was canceled in the middle, so the release still says `pending-upgrade`. Make sure nobody is deploying, then roll back to the last good revision. [[h-action h-status]]",
+        "**Helm says `deployed`, but the Pods crash.** Without `--wait`, Helm 4 only checks that the cluster accepted the files. [[h-up]]",
+        "**A new setting has no effect.** Changing a ConfigMap doesn't restart the Pods. Put a hash of it in a Pod annotation, and every change becomes a rollout. [[h-tips]]",
+        "**The rollback brings back the files, not the data.** A database change stays."
+      ],
+      cmds: [
+        { c: "helm upgrade --install NAME ./chart -n NS -f values-prod.yaml --rollback-on-failure --timeout 5m", m: "One command for the first install and every update. It goes back if the update fails. Helm 3 calls the flag `--atomic`. [[h-up h-v4]]" },
+        { c: "helm template NAME ./chart -f values-prod.yaml", m: "Shows the finished files without touching the cluster. [[h-tmpl]]" },
+        { c: "helm history NAME -n NS", m: "The revisions and their status. [[h-hist]]" }
+      ],
+      q: "Would you use Helm for one service with one environment?",
+      a: "Probably not yet. Helm earns its place when you install the same thing more than once, such as three environments, or ten services with the same shape. Then I keep one chart and a small settings file for each, and I get numbered versions and one command to go back. With a single service, plain files do the job, and everybody can read them. The price of Helm is the templates. Once there are enough conditions in them, nobody can say what will end up in the cluster. So I keep the templates simple, I render them in the pipeline, and I read the difference before a risky release. There's also a middle way. Kustomize changes plain files without templates, but it has no release history. At Volvo Cars our microservices were deployed through Helm, so that's the setup I know from work.",
+      basis: "work", s: "h-using h-tmpl h-hist" },
+
+    { id: "gitops", group: "helm", imp: "less", title: "Push or pull: who deploys to the cluster",
+      what: "With push, the pipeline logs in to the cluster and deploys. With pull, a program inside the cluster watches a Git repository and keeps the cluster equal to it. The second way is called GitOps, and Argo CD and Flux are the common tools. [[gitops argo-over flux]]",
+      breaks: [
+        "**Someone changes the cluster by hand.** Argo CD marks the app `OutOfSync`. It puts things back by itself only if self-heal is on. [[argo-over argo-self]]",
+        "**You delete a file from Git, and the object stays.** Automatic sync deletes nothing unless you turn pruning on. [[argo-self]]",
+        "**The pipeline is green, but the old version still runs.** The pipeline only changed Git. The cluster follows a little later, so look at the sync status too."
+      ],
+      cmds: [
+        { c: "argocd app get NAME", m: "Sync status and health of one app. [[argo-get]]" }
+      ],
+      q: "Why would a team let the cluster pull its changes, when the pipeline could push them?",
+      a: "The main reason is access. With push, the pipeline needs the right to change production. So anyone who can change the pipeline, or steal its token, can change production too. With pull, the pipeline only writes to Git. The program inside the cluster has the rights, and nothing outside has to log in. The second reason is the record. Git shows who changed what and when, and going back means reverting a commit. And because the program keeps comparing, it notices when somebody changes the cluster by hand. It isn't free, though. There's one more system to run, secrets can't just go into Git, and a release now ends some time after the pipeline says it's done. For one cluster and a small team, I'd push from the pipeline with short-lived access. With many clusters, or strict rules about who may touch production, I'd choose pull.",
+      basis: "know", s: "gitops argo-over argo-self" },
+
+    // ---------------------------------------------------------------- pipelines
+    { id: "pipe", group: "cicd", imp: "more", title: "A pipeline, step by step",
+      what: "A pipeline takes every change through the same steps, so a release doesn't depend on who runs it. Build the image once and move that same image from staging to production. [[aws-once]] With **continuous delivery**, every good change is ready and a person approves production. With **continuous deployment**, it goes out by itself. [[aws-cd]]",
+      table: { head: ["Stage", "What runs", "What it stops"], rows: [
+        ["Pull request", "Style and type checks, unit tests, a test build [[aws-ci]]", "Broken code in the main branch"],
+        ["After the merge", "Build the image once, tag it with the commit, scan it, push it", "A build that nobody can trace"],
+        ["Staging", "Deploy, then a few tests against the running app", "Wrong settings, broken connections"],
+        ["Production", "Approval, release in steps, health checks [[g-env a-canary]]", "A bad release that reaches everyone"],
+        ["Afterwards", "Watch errors and response times", "A slow failure that nobody sees"]
+      ] },
+      breaks: [
+        "**Production gets its own build.** Then it runs something that nobody tested. [[aws-once]]",
+        "**Two deployments at the same time.** Allow one at a time, and never cancel one that has started. [[g-conc]]",
+        "**The database change breaks the old version.** Add the new column first, switch the code, remove the old one later."
+      ],
+      checks: ["Can you tell from the running app which commit it is? If not, tag the image with the commit and show the version on a status page."],
+      q: "Design a delivery pipeline for a Python API that runs in containers.",
+      a: "First I'd ask three things. How often do you release, how bad is an hour of downtime, and who has to approve? Then I go through it in order. On a pull request, the quick checks run: style, types, unit tests and a test build. After the merge, the image is built once, tagged with the commit, scanned and pushed. It goes to staging, and a few tests run against the real thing. Then a person approves, and that same image goes to production in steps. After each step, the pipeline looks at health checks and errors, and it goes back if they get worse. Access to the cloud is short-lived, so there's no stored key. At Proptimal I set this up for a team of four. Checks ran on every pull request, a push to main went to staging, and publishing a GitHub release went to production. So a person decided when, and every production release had a version.",
+      basis: "work", own: "How long your pipeline took, and the one thing you'd improve in it.", s: "aws-ci aws-cd aws-once g-env" },
+
+    { id: "failed", group: "cicd", imp: "more", title: "A failed build: sort it, then fix it",
+      what: "Read the first error, not the last one. Then put the failure in a group, because each group has a different first move.",
+      table: { head: ["Group", "The clue", "First move"], rows: [
+        ["The code", "The same test fails every time", "Run that test at that commit on your machine"],
+        ["A dependency moved", "Nothing changed in Git", "Compare versions with the last good build, then pin them"],
+        ["The environment", "Passes on the laptop, fails here", "Compare versions, variables, CPU type, files missing from Git"],
+        ["Access", "401, 403, or an empty value", "Find out which identity the job used"],
+        ["The machine", "Killed, disk full, timed out", "Memory, disk, run time"],
+        ["An outside service", "A timeout or 5xx from a registry", "Try again with a wait, and keep a cache"],
+        ["Chance", "Passes on a second run", "Write it down as a flaky test, with an owner"]
+      ] },
+      breaks: [
+        "**Green build, broken tests.** `pytest | tee test.log` returns the result of `tee`, so a failed test looks like a success. Use `set -o pipefail`. In GitHub Actions, `shell: bash` turns it on. [[bash-set g-syntax]]",
+        "**Run it again until it's green.** One more run to test for chance is fine. After that you're hiding a problem."
+      ],
+      cmds: [
+        { c: "gh run view RUN_ID --log-failed", m: "Only the steps that failed. [[gh-view]]" }
+      ],
+      q: "Nobody changed the code, but today's build fails. Where do you look?",
+      a: "At everything around the code. The build also uses packages, a base image, the build machine, tokens and outside services, and any of those can move without a commit. The quickest way to find it is to put today's log next to the last good one and go down line by line until they differ. Usually that's a version number. A package got a new release last night, or the base image behind the tag was replaced. If the logs are the same up to a 401, a token ran out. If it's a timeout, I check the status page of the registry. Once I know, I do two things. I get the build working again, for example by going back to the old version. And I take away the surprise: a lock file for the packages, a digest for the base image, and a reminder before tokens run out. If I only do the first part, it happens again next month.",
+      basis: "know", s: "d-best g-secure" },
+
+    { id: "slow", group: "cicd", imp: "less", title: "A slow pipeline, and caches",
+      what: "Measure first: which step takes the time, and which one only waits? Then cache, run jobs side by side, and run less. A cache makes later runs faster and can be gone at any time. An artifact is an output you want to keep, such as a test report. [[g-cache g-artifacts]]",
+      ex: { label: "A cache key that works", code: "key: pip-${{ runner.os }}-${{ hashFiles('requirements.txt') }}\nrestore-keys: pip-${{ runner.os }}-", note: "Same packages, same key. When the list changes, the key changes, and the second line finds the nearest older cache. [[g-cache]]" },
+      breaks: [
+        "**The cache never matches.** The key has the commit in it, so every commit gets a new one, and the 10 GB fill up. [[g-cache]]",
+        "**New pull requests start cold.** They can read the main branch's cache. If the workflow never runs on main, there isn't one. [[g-cache]]",
+        "**Docker builds start from zero.** Every job gets a new machine. Save the layers with `cache-to: type=gha,mode=max`. [[d-gha g-understand]]"
+      ],
+      checks: ["In GitHub Actions, open a run and compare the time of each step. Look for `Cache restored` or `Cache not found`."],
+      q: "The pipeline takes 40 minutes, and people have started to skip it. What do you do?",
+      a: "I'd take the skipping seriously, because a check that people avoid protects nobody. First I look at where the 40 minutes go. Often it's two or three steps: installing packages, building the image, and one long group of tests. Installing gets a cache, with a key that depends on the package list. For the image, I fix the order of the steps and save the layers between runs. Tests that don't depend on each other run side by side. Then I ask what has to run on every pull request. The slow end-to-end tests can run after the merge, or only when the code they cover changes. My target would be about ten minutes for the pull request, because people wait for that. I'd show the numbers before and after, and I'd keep an eye on them, because pipelines get slow one small step at a time. What I wouldn't do is remove a test only because it's slow.",
+      basis: "know", s: "g-cache d-gha g-understand" },
+
+    { id: "gha", group: "cicd", imp: "less", title: "GitHub Actions: how a workflow works",
+      what: "A workflow is a YAML file in the repository. An event, such as a push, starts it. Each job runs its steps on a fresh machine, and jobs run side by side unless one `needs` another. [[g-understand g-syntax]]",
+      ex: { label: "A deploy job", code: "deploy:\n  if: github.ref == 'refs/heads/main'\n  needs: test\n  runs-on: ubuntu-latest\n  environment: production    # its own secrets and approval\n  concurrency: production    # one deployment at a time\n  permissions:\n    contents: read\n    id-token: write          # may ask for an OIDC token\n  steps:\n    - uses: actions/checkout@v7\n    - uses: aws-actions/configure-aws-credentials@v6\n      with:\n        role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}\n        aws-region: us-east-1\n    - run: ./deploy.sh \"$GITHUB_SHA\"",
+        note: "For an action from outside, use the full commit hash, or a lockfile, because a tag can be moved. [[g-syntax g-oidcaws g-conc g-env g-secure]]" },
+      breaks: [
+        "**A stage is skipped, and nobody notices.** Look at the `if` line and at the event that started the run.",
+        "**A waiting deployment disappears.** `concurrency` keeps one running and one waiting. A newer one takes the waiting place, unless you set `queue: max`. [[g-conc]]",
+        "**A bot's commit starts nothing.** What a job does with the built-in `GITHUB_TOKEN` doesn't start other workflows, with a few exceptions. [[g-token]]"
+      ],
+      cmds: [
+        { c: "gh run view RUN_ID --log-failed", m: "The log of the failed steps, without the browser. [[gh-view]]" }
+      ],
+      q: "Take a workflow you know well. How does it work, and which lines would you check first in somebody else's?",
+      a: "I'll take our release process at Proptimal. It had three triggers. A pull request started the checks. A push to main deployed to staging. Publishing a release on GitHub deployed to production, so a person chose the moment. Every job starts on a clean machine, so the first steps are always the same: get the code, set up the language, install the packages. The deployment waits until the tests pass. In somebody else's workflow, I'd read four lines first. What is the token allowed to do? I want read access, and more only for the job that needs it. Can two deployments run at once? Is production an environment with its own secrets and an approval? And how does it get into the cloud, with a stored key or with short-lived access? Those four tell me how much damage one bad change could do.",
+      basis: "work", s: "g-syntax g-conc g-env g-oidc" },
+
+    { id: "cisecret", group: "cicd", imp: "more", title: "Secrets in a pipeline, and OIDC",
+      what: "The safest secret is the one you don't store. With OIDC (OpenID Connect), the job shows a signed token that says which repository and branch it comes from. The cloud checks it and gives access that runs out by itself. On AWS, that's a role that trusts your repository. [[g-oidc g-oidcaws]] What's left goes in the tool's secret store, for one environment only. [[g-env]]",
+      breaks: [
+        "**The secret is empty.** GitHub gives an empty text and no error. The run came from a fork or from Dependabot, or the secret belongs to an environment that the job doesn't name. [[g-secrets g-usesecrets]]",
+        "**The role refuses the job.** The trust policy doesn't match the token. If the job names an environment, the subject ends in `:environment:production`, and the branch isn't in it. [[g-oidc]]",
+        "**It leaked, although the log shows stars.** Masking hides the exact value and a few encodings of it. Anything else gets through. [[g-secrets g-src-mask]]",
+        "**A stranger's code runs with your secrets.** `pull_request_target` gives the run your secrets. It gets dangerous when the workflow also fetches and runs the code of the pull request. [[g-secure g-prtdoc]] Since December 2, 2026, GitHub blocks this trigger by default in public repositories. [[g-prtblog]]"
+      ],
+      cmds: [
+        { c: "aws sts get-caller-identity", m: "Put it in the job to see which account and role it really has. [[sts-who]]" }
+      ],
+      q: "A workflow deploys to AWS with an access key that somebody created two years ago. What would you change?",
+      a: "I'd replace the key with short-lived access. A key that's two years old may have been copied anywhere, and it works until somebody turns it off. The steps are clear. I tell AWS to trust tokens from GitHub. I create a role with only the rights the deployment needs. In its trust policy I name our repository and the production environment, so a fork can't use it. And on GitHub I let only the main branch deploy to that environment, because otherwise any branch could ask for it. Then the job asks for a token, gets access for a short time, and nothing is stored. I run both ways side by side for one release. When the new one works, I turn the old key off and wait a few days before I delete it, in case something else was using it. AWS shows when a key was last used, so I'd look at that first. And I'd check that the role can't do more than deploy, because a short-lived administrator is still an administrator.",
+      basis: "know", s: "g-oidcaws g-oidc g-env" },
+
+    { id: "jenkins", group: "cicd", imp: "less", title: "Jenkins, if you've used another tool",
+      what: "Jenkins is a build server that you run yourself. The controller plans the work, agents do it, and a `Jenkinsfile` in the repository describes the pipeline. [[j-nodes j-file]]",
+      table: { head: ["GitHub Actions", "Jenkins"], rows: [
+        ["Workflow file", "`Jenkinsfile` [[j-file]]"],
+        ["Job and step", "Stage and step [[j-syntax]]"],
+        ["Runner, `runs-on`", "Agent with a label [[j-glossary]]"],
+        ["Secret", "Credential, used with `withCredentials` [[j-creds j-file]]"],
+        ["Reusable workflow", "Shared library [[j-shared]]"]
+      ] },
+      breaks: [
+        "**Builds wait and never start.** No agent with that label is online. Jenkins takes an agent offline by itself when its disk is nearly full. [[j-nodes]]",
+        "**A password shows up in the process list.** With double quotes, Groovy writes the value into the command. Use single quotes, and the shell reads it. [[j-file j-creds]]",
+        "**Builds run on the controller.** Jenkins recommends 0 executors there, because a build could read the controller's own files. [[j-iso]]"
+      ],
+      checks: [
+        "Open the build, then Console Output, and read from the first error.",
+        "If nothing starts, open the agent's page. If Jenkins took it offline, the reason is there."
+      ],
+      q: "We use Jenkins, and you've used GitHub Actions. How would you get started here?",
+      a: "I haven't run Jenkins at work, so I'll say what carries over and what doesn't. The pipeline ideas are the same: stages, tests, one image, approvals. A Jenkinsfile sits in the repository like a workflow file. What's new for me is that you run the server. Somebody has to update it and its plugins, look after the agents, and take backups. So in my first week I'd read one real Jenkinsfile from start to end, follow a build through the console output, and ask who looks after the server today. Then I'd take a small fix, so I learn the whole path from a change to a release. When a build fails, I'd do what I do now: find the first error, and ask what changed since the last good one. I've learned tools quickly before. At Volvo Cars I picked up Terraform, Helm and Kubernetes in two weeks, because the work needed it.",
+      basis: "bridge", s: "j-nodes j-file" },
+
+    { id: "git", group: "cicd", imp: "less", title: "Git: taking a change back",
+      what: "`git revert` makes a new commit that undoes an old one, so the shared history stays as it is. `git reset` moves your branch back, so keep it for commits that nobody else has yet. [[git-revert git-reset]] A commit that seems lost can usually be found in the reflog, which records where your branch has been. [[git-reflog]]",
+      ex: { label: "A merge conflict", code: "<<<<<<< HEAD\ntimeout=30\n=======\ntimeout=60\n>>>>>>> feature", note: "The upper part is your branch, and the lower part is the one you're merging in. Keep what's right, delete the three marker lines, then `git add` and `git commit`. [[git-conflict]]" },
+      breaks: [
+        "**A forced push over a colleague's work.** Use `--force-with-lease`, which stops if the branch has moved since you looked. Better still, protect the main branch. [[git-push g-protect]]",
+        "**A clean merge, and the code is broken.** One side renamed a function, and the other side still calls the old name. Git can't see that. Tests can. [[git-conflict]]",
+        "**`git reset --hard`** overwrites your files. Changes that you never committed are gone. [[git-reset]]",
+        "**A committed password.** A new commit that deletes it doesn't help, because it's still in the history. Replace the password first. [[g-remove]]"
+      ],
+      cmds: [
+        { c: "git revert COMMIT", m: "Undoes one commit with a new one. For a merge commit, add `-m 1` to keep the main side. [[git-revert]]" },
+        { c: "git merge --abort", m: "Stops a merge with conflicts and goes back to before. [[git-merge]]" },
+        { c: "git bisect start", m: "Finds the commit that broke something, by cutting the list in half again and again. [[git-bisect]]" },
+        { c: "git reflog", m: "Where your branch was, step by step. [[git-reflog]]" }
+      ],
+      q: "The last merge to main broke production. How do you take it back?",
+      a: "First I get production working again, by deploying the last good version. If the old image is still there, I don't need Git for that. Then I take the change out of main with git revert. It makes a new commit that does the opposite, so everybody's history still fits together. I wouldn't reset main and force a push, because my colleagues already have that commit, and somebody's work could get lost. If it was a merge commit, revert has to know which side to keep, so I add dash m 1. There's one catch. Git now thinks that this branch is already merged. If the author fixes the bug on the same branch and merges it again, only the new commits come in. So they first have to revert my revert. I'd tell them that in the ticket. And then I'd ask why the checks let it through, and add the test that would have stopped it.",
+      basis: "know", s: "git-revert git-reset git-merge" },
+
+    // ---------------------------------------------------------------- infrastructure as code
+    { id: "state", group: "iac", imp: "more", title: "Terraform state and the lock",
+      what: "State is the record that links each line of your code to one real thing in the cloud. A team keeps it in one shared place, such as an S3 bucket with versions and encryption turned on. A lock stops two runs from changing it at the same time. [[t-purpose t-state t-lock t-s3]]",
+      ex: { label: "A shared state with a lock", code: "terraform {\n  backend \"s3\" {\n    bucket       = \"acme-tf-state\"\n    key          = \"orders/prod.tfstate\"\n    region       = \"us-east-1\"\n    encrypt      = true\n    use_lockfile = true\n  }\n}", note: "Locking through a DynamoDB table still works, but it's deprecated. [[t-s3]]" },
+      breaks: [
+        "**`Error acquiring the state lock`.** Read to the end. With a Lock Info part, someone holds it, or a dead run left it. With \"access denied\", the role may not write the lock file, and unlocking doesn't help. [[t-src-lock t-src-s3]]",
+        "**The plan wants to create everything.** Terraform opened an empty state: wrong folder, wrong workspace, wrong key. Don't apply. [[t-purpose t-ws]]",
+        "**Passwords in plain text.** `sensitive = true` only hides them on the screen. They're still in the state file. [[t-sens]]"
+      ],
+      cmds: [
+        { c: "terraform state list", m: "What Terraform thinks it owns. [[t-statecmd]]" },
+        { c: "terraform state pull > backup.tfstate", m: "A copy before you do anything risky. It can hold passwords, so delete it afterwards. [[t-recover t-sens]]" },
+        { c: "terraform force-unlock LOCK_ID", m: "Only when you know that the run is dead. [[t-lock t-force]]" }
+      ],
+      q: "Every Terraform job has failed for three hours with \"Error acquiring the state lock\". What do you do?",
+      a: "I read the whole message, because two different problems start with the same words. If it says access denied, nobody has to hold the lock. The job's role just can't write the lock file, so I fix the permission. If there's a Lock Info part, it tells me who took the lock and when. I look for that run in the pipeline's history. If it's still working, I wait. If somebody canceled it three hours ago, the lock is left over. Before I remove it, I read the log of that run, because it may have changed half of its things already. I tell the team, unlock it with the ID from the message, and run a plan. The plan shows what the canceled run left undone. And then I'd fix the reason: one apply at a time, and a new run may not cancel one that has started.",
+      basis: "know", own: "How you stored and locked the state at Volvo Cars, if you remember it.", s: "t-src-lock t-force t-s3 g-conc" },
+
+    { id: "apply", group: "iac", imp: "more", title: "Plan, apply, and an apply that fails halfway",
+      what: "Plan compares the code, the state and the real cloud, and shows what would change. Apply does it. If apply fails partway, Terraform keeps what's finished and records it. It doesn't go back. Things that don't depend on the failed part still get made. [[t-plan t-applytut t-src-walk]]",
+      table: { head: ["In the plan", "It means", "How careful"], rows: [
+        ["`+`", "Create [[t-manage]]", "Check names and sizes"],
+        ["`~`", "Change in place [[t-manage]]", "Does it cause a restart?"],
+        ["`-`", "Destroy [[t-manage]]", "Stop and make sure"],
+        ["`-/+`", "Destroy, then create again [[t-manage]]", "Stop. On a database, the data is gone"]
+      ] },
+      breaks: [
+        "**A rename destroys and creates.** You gave a resource a new name in the code. A `moved` block tells Terraform that it's the same thing. [[t-moved]]",
+        "**`already exists`.** The object is real, but the state doesn't know it. Import it. [[t-import]]",
+        "**One removed from the middle, six others change.** With `count`, everything after it gets a new number. `for_each` uses names. [[t-count110 t-foreach]]",
+        "**`Saved plan is stale`.** The state changed after the plan was saved. Make a new plan. [[t-src-stale]]"
+      ],
+      cmds: [
+        { c: "terraform plan -out=tfplan", m: "Saves the plan, so apply does exactly what was reviewed. [[t-plan]]" },
+        { c: "terraform apply tfplan", m: "Runs that plan and asks nothing. [[t-apply]]" }
+      ],
+      q: "An apply finishes 8 of 14 things and stops with an access error. What's true now, and what do you do?",
+      a: "Eight things exist, and Terraform wrote them down. The one that failed isn't there, or it's half made. What depends on it was never started. Nothing was undone. So the environment is incomplete, but Terraform knows exactly what's missing, and that's good. The error names the permission, so I fix that first, through a reviewed change. I don't create the missing piece by hand, because Terraform wouldn't know about it and would try to make a second one. Then I run a new plan. It should show only the rest. If it shows more, I find out why before I go on. I apply, and I plan once more to see that nothing is left. If somebody is waiting, I'd tell them after each step: what's done, what's missing, and when I'll write again. I used Terraform for our Azure platform at Volvo Cars, and reading the plan first is the habit I'd bring.",
+      basis: "work", s: "t-applytut t-src-walk t-import" },
+
+    { id: "drift", group: "iac", imp: "less", title: "Drift and import",
+      what: "Drift means that the real thing no longer matches the code, usually because somebody changed it by hand. Every plan checks for it. Import brings something that already exists under the code's control. [[t-drift t-plan t-import]]",
+      table: { head: ["You want to", "Use"], rows: [
+        ["Undo a change made by hand", "A normal `terraform apply` [[t-drift]]"],
+        ["Keep it", "Put it in the code. The next plan is empty [[t-drift]]"],
+        ["Let another tool own one setting", "`ignore_changes` [[t-life]]"],
+        ["Take over something that exists", "An `import` block, then plan [[t-import]]"],
+        ["Stop managing it, but keep it", "A `removed` block with `destroy = false` [[t-removed]]"]
+      ] },
+      breaks: [
+        "**Last night's fix disappears, or stays forever.** Someone opened a port during an incident. If the rules are written inside the security group, the next apply closes it, because it was never in the code. If each rule is a resource of its own, Terraform doesn't see the extra one, and the port stays open. [[t-drift tf-sg]]",
+        "**An import that also changes things.** The apply that imports makes every other change in the plan too. Go on only when you expect every one of them. [[t-stimport]]",
+        "**Things Terraform doesn't know.** A server that was made by hand never shows up in a plan. [[t-purpose]]"
+      ],
+      cmds: [
+        { c: "terraform plan -detailed-exitcode", m: "Returns 0 for no changes, 1 for an error and 2 for changes. Good for a nightly check. [[t-plan]]" }
+      ],
+      q: "The nightly check says that a server group has 7 machines and the code says 4. It says so every day. What's going on?",
+      a: "If the same difference comes back every day, something keeps making it. Here it's most likely the autoscaler. It adds machines when there's load, and that's its job. So this isn't somebody's mistake, and the worst thing I could do is apply. At a busy time, Terraform would cut the group from seven machines to four. The real question is who owns that number. I'd say that the autoscaler owns the current count, and the code owns the lowest and the highest value. So I tell Terraform to ignore changes to that one setting. Then the nightly check is quiet, and when it does report something, people take it seriously. I'd keep that list of ignored settings short, because each one is something Terraform will never warn me about again.",
+      basis: "know", s: "t-life t-drift" },
+
+    { id: "cfn", group: "iac", imp: "more", title: "CloudFormation next to Terraform",
+      what: "CloudFormation is AWS's own tool. A template describes the resources, and a stack is the group made from it. The big difference shows when a change fails: CloudFormation goes back by default, except in its express mode, and Terraform keeps what worked. [[a-what a-fail a-express t-applytut]]",
+      table: { head: ["Stack status", "What happened", "What you can do"], rows: [
+        ["`ROLLBACK_COMPLETE`", "The first create failed and was cleaned up [[a-status2]]", "Read the events, delete the stack, create it again"],
+        ["`UPDATE_ROLLBACK_COMPLETE`", "The update failed, and the old version is back [[a-status2]]", "Fix it and try again"],
+        ["`UPDATE_ROLLBACK_FAILED`", "The update failed, and so did the way back [[a-cont]]", "Fix the cause, then continue the rollback"]
+      ] },
+      breaks: [
+        "**Someone deleted a part by hand.** The update fails, CloudFormation wants to go back, and the part isn't there. [[a-cont a-trouble]]",
+        "**The preview was fine, and the update still failed.** A change set shows what would change. It doesn't promise that it works. [[a-change]]",
+        "**A skipped resource.** After `--resources-to-skip` it looks fine in the list, but it may not match the template. Repair it before the next update. [[a-cont]]"
+      ],
+      cmds: [
+        { c: "aws cloudformation describe-stack-events --stack-name NAME", m: "The newest line comes first. So look near the end for the FAILED line with the earliest time. If the rollback failed too, read that failure separately. [[a-status2 a-trouble]]" },
+        { c: "aws cloudformation continue-update-rollback --stack-name NAME", m: "Goes on with the way back, once the cause is fixed. [[a-cont]]" }
+      ],
+      q: "What's the difference between a failed Terraform apply and a failed CloudFormation update?",
+      a: "Terraform stops and keeps what worked. CloudFormation goes back to the last version that worked. So after a failed apply, the environment is half done, and the next step is mine: fix the cause, plan again, apply. After a failed stack update, the environment is usually back where it was, and my work is to find out why, in the stack's events. Each one gets stuck in its own way. With Terraform, it's often a lock that was left behind, or something that exists but isn't in the state. With CloudFormation, it's the case where the way back fails too, often because someone changed or deleted a part by hand. Then I fix that part and let the rollback continue. Neither of them brings back rows in a table. To be open about it, I used Terraform on Azure at Volvo Cars, and I know CloudFormation from its documentation, so I'd say so if you asked for a detail I haven't seen.",
+      basis: "bridge", s: "a-fail t-applytut a-cont" },
+
+    { id: "ansible", group: "iac", imp: "less", title: "Ansible: setting up servers",
+      what: "Terraform creates the servers. Ansible sets them up: packages, files, users, services. It needs no agent on the server. It logs in over SSH and runs a playbook, which is a YAML file with tasks. [[an-intro an-play]] **Idempotent** means that a second run changes nothing if everything is already right. [[an-gloss an-intro]]",
+      ex: { label: "A small playbook", code: "- name: Web servers\n  hosts: web\n  become: true\n  tasks:\n    - name: Write the nginx settings\n      ansible.builtin.template:\n        src: nginx.conf.j2\n        dest: /etc/nginx/nginx.conf\n      notify: Restart nginx\n  handlers:\n    - name: Restart nginx\n      ansible.builtin.service:\n        name: nginx\n        state: restarted", note: "The handler at the end runs only if the file really changed. [[an-hand]]" },
+      breaks: [
+        "**It changes something on every run.** Most modules check first, but not all of them. A plain shell command runs each time. [[an-play]]",
+        "**One server is different now.** If a task fails on one server, Ansible leaves it out of the rest and goes on with the others. [[an-play]]",
+        "**Passwords in the playbook.** Encrypt them with Ansible Vault, or read them from a secret store. [[an-vault]]"
+      ],
+      cmds: [
+        { c: "ansible-playbook site.yml --check --diff --limit HOST", m: "Shows what would change on one server. Normally it changes nothing, but a task with `check_mode: false` still runs. [[an-check]]" }
+      ],
+      q: "Where would you stop using Terraform and start using Ansible?",
+      a: "Terraform makes the machine, and Ansible sets it up. That's the short answer. If you'd like more: Terraform is good at things you create and delete, such as networks, servers and databases, and it keeps a record of them. Ansible is good at what's inside a server, such as packages, files and services. It has no record like that. It looks at the server and changes only what's different. With containers, there's less for Ansible to do, because the setup is already in the image. It still helps with older servers, with network devices, and with machines that you can't simply replace. I haven't used Ansible at work, so I know it from its documentation. The part that carries over is the habit. I'd run it in check mode on one server first, read the differences, and only then run it on all of them.",
+      basis: "bridge", s: "an-intro an-play an-check" }
+  ]);
+})();

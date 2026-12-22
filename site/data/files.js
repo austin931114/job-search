@@ -5,6 +5,7 @@ window.DATA_FILES = {
     "data/sites.js",
     "data/migrate.js",
     "roles/support.js",
+    "roles/devops.js",
     "roles/pm.js",
     "roles/analyst.js",
     "roles/solutions.js",
@@ -30,6 +31,16 @@ window.DATA_FILES = {
     "data/interview/network-scenarios.js",
     "data/interview/network-leadership.js",
     "data/interview/network-practice.js",
+    "data/interview/devops-sources.js",
+    "data/interview/devops-review.js",
+    "data/interview/devops-topics-1.js",
+    "data/interview/devops-topics-2.js",
+    "data/interview/devops-topics-3.js",
+    "data/interview/devops-topics-4.js",
+    "data/interview/devops-deep.js",
+    "data/interview/devops-patterns.js",
+    "data/interview/devops-scenarios.js",
+    "data/interview/devops-practice.js",
     "data/interview/web-sources.js",
     "data/interview/web-review.js",
     "data/interview/web-topics-1.js",
@@ -143,7 +154,12 @@ window.DATA_FILES = {
     "data/q/seloop.js",
     "data/q/decomp.js",
     "data/q/livecoding.js",
-    "data/q/evals.js"
+    "data/q/evals.js",
+    "data/q/docker.js",
+    "data/q/k8s.js",
+    "data/q/pipetools.js",
+    "data/q/sre.js",
+    "data/q/iac-plan.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -156,7 +172,8 @@ window.DATA_FILES = {
     "data/scen/script.js",
     "data/scen/sql.js",
     "data/scen/write.js",
-    "data/scen/solution-rounds.js"
+    "data/scen/solution-rounds.js",
+    "data/scen/devops.js"
   ],
   "terms": [
     "data/t/networking.js",
@@ -234,7 +251,11 @@ window.DATA_FILES = {
     "data/t/seloop.js",
     "data/t/decomp.js",
     "data/t/livecoding.js",
-    "data/t/evals.js"
+    "data/t/evals.js",
+    "data/t/docker.js",
+    "data/t/k8s.js",
+    "data/t/pipetools.js",
+    "data/t/sre.js"
   ],
   "guide": [
     "data/guide/support.js",
@@ -246,7 +267,8 @@ window.DATA_FILES = {
     "data/guide/dc-tech.js",
     "data/guide/support-deploy.js",
     "data/guide/support-interviews.js",
-    "data/guide/solutions-rounds.js"
+    "data/guide/solutions-rounds.js",
+    "data/guide/devops.js"
   ],
   "diagrams": [
     "data/diagrams.js"

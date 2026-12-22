@@ -5,7 +5,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "sup-net",
     "title": "Networking",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "networking"
@@ -22,7 +23,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "sup-linux",
     "title": "Linux",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "linux",
@@ -128,7 +130,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "sup-db",
     "title": "Databases",
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "topics": [
       "databases",

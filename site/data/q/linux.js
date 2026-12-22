@@ -9,10 +9,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "What is the usual order of the Linux boot process?",
     "o": [
@@ -43,10 +45,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A 4-CPU server shows a load average of `8.00 7.50 7.90`. What does this tell you?",
     "o": [
@@ -77,10 +81,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "An application fails with \"No space left on device\". `df -h` shows 40% used on that file system. Which command should you run next?",
     "o": [
@@ -111,10 +117,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "`df -h` shows that the file system holding `/var` is full. Which command shows which directories under `/var` use the most space?",
     "o": [
@@ -145,10 +153,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A nightly job on a Linux server stopped partway through. Its own log shows no error, and the wrapper script recorded exit code `137`. What do you check first?",
     "o": [
@@ -179,10 +189,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "An instance has become very slow. `free -m` shows most of its swap in use, and in `vmstat 1` the `si` and `so` columns stay well above zero every second. What is the bottleneck?",
     "o": [
@@ -213,10 +225,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "SSH fails with \"Permission denied (publickey)\". Which cause is most likely?",
     "o": [
@@ -247,10 +261,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "`ssh -i .ssh/my_private_key.pem ec2-user@203.0.113.25` fails with \"WARNING: UNPROTECTED PRIVATE KEY FILE!\" and \"Permissions 0777 for '.ssh/my_private_key.pem' are too open.\" What fixes it?",
     "o": [
@@ -281,10 +297,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "After a deployment, clients get \"Connection refused\" on port 8080 of a Linux server that you can still log in to. Which command on the server shows whether any process listens on port 8080, and which one?",
     "o": [
@@ -315,10 +333,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "more"
     },
     "q": "Two worker processes stopped overnight. The wrapper script logged exit code `143` for one and `137` for the other. What do the codes tell you?",
     "o": [
@@ -349,10 +369,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A systemd service named `nginx` fails to start. Which command shows the error messages it logged?",
     "o": [
@@ -383,10 +405,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "more"
     },
     "q": "A nightly cron job runs `/opt/backup.sh > /var/log/backup.log`. Last night the backup failed, but the log holds only the normal progress lines and no error message. Why?",
     "o": [
@@ -417,10 +441,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A database server has two EBS volumes, and its queries became slow. `top` shows a high `wa`. Which command shows which of the two volumes is the busy one?",
     "o": [
@@ -451,10 +477,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A script works when you run it from your shell. When cron runs it, the job's log shows \"/opt/report.sh: line 4: aws: command not found\". What is the most likely cause?",
     "o": [
@@ -485,10 +513,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "In `top`, a server shows `%Cpu(s): 5.0 us, 3.0 sy, 2.0 id, 90.0 wa, 0.0 st`. What is the server waiting on?",
     "o": [
@@ -519,10 +549,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A log file was deleted with `rm`, but `df` still shows the disk as full. Why?",
     "o": [
@@ -553,10 +585,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "SSH prints \"WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED\" and \"Host key verification failed\". What does this mean?",
     "o": [
@@ -587,10 +621,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "more"
     },
     "q": "A process has stopped responding: it uses no CPU and writes nothing to its log. Which command traces the system calls it makes, to see where it is blocked?",
     "o": [
@@ -621,10 +657,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "You launch a new Linux instance in a public subnet. `ssh -i key.pem ec2-user@203.0.113.25` waits, then fails with \"Connection timed out\". What do you check first?",
     "o": [
@@ -655,10 +693,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "Every program on a Linux instance that uses an internet host name fails, for example with \"Could not resolve host\". Yet `dig @169.254.169.253 example.com` returns an address. What do you check next?",
     "o": [
@@ -689,10 +729,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "An EC2 Linux instance fails to boot after someone edited `/etc/fstab`. What is the usual cause?",
     "o": [
@@ -723,10 +765,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "After a kernel update and a reboot, a Linux instance fails its instance status check. The system log ends with \"Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)\". Where did the boot stop?",
     "o": [
@@ -757,10 +801,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A customer says their server is almost out of memory and sends this output. What do you tell them?",
     "x": "               total        used        free      shared  buff/cache   available\nMem:           15800        4700         310         120       11390       11100\nSwap:           2047           0        2047",
@@ -792,10 +838,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A web service started by systemd fails with \"Too many open files\". An admin raises the limit in `/etc/security/limits.conf` and restarts the service. Nothing changes. Why?",
     "o": [
@@ -826,10 +874,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "`ps` shows 300 processes in state `Z` with the same parent. `kill -9` on them does nothing. What is the right step?",
     "o": [
@@ -860,10 +910,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "The unit file of `app.service` contains `Requires=postgresql.service`. After a reboot, the app sometimes starts before the database and fails. What is missing?",
     "o": [
@@ -894,10 +946,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "On a RHEL server, nginx gets \"Permission denied\" on a new folder. The owner and mode are right, and even `chmod 777` does not help. What do you check next?",
     "o": [
@@ -928,10 +982,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "One of ten identical servers reports \"certificate is not yet valid\" for every HTTPS site. The other nine work. What do you check first?",
     "o": [
@@ -962,10 +1018,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A customer grew an EBS volume from 50 to 100 GiB, but `df -h /` still shows 50 GiB. `lsblk` shows this. What is the next step?",
     "x": "NAME          SIZE TYPE MOUNTPOINTS\nnvme0n1       100G disk\n`-nvme0n1p1    50G part /",
@@ -997,10 +1055,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "An API call is slow. You measure it with `curl -w` and get these times, counted from the start of the request. Where is the time spent?",
     "x": "time_namelookup:    0.012\ntime_connect:       0.034\ntime_appconnect:    0.095\ntime_starttransfer: 4.190\ntime_total:         4.198",
@@ -1032,10 +1092,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A `t2.small` server is fast every morning and slow from the afternoon on. In CloudWatch, `CPUCreditBalance` falls to zero around noon. What is happening?",
     "o": [
@@ -1066,10 +1128,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A colleague runs `nc -zvu 10.0.4.8 514`, sees \"succeeded\", and says that the UDP port is open. Why is this not proof?",
     "o": [
@@ -1100,10 +1164,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A process in a container is killed. `dmesg` on the host shows \"Memory cgroup out of memory: Killed process 4711\". The host has 20 GB of memory available. Why was it killed?",
     "o": [
@@ -1134,10 +1200,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "You type `df` in a shell and press Enter. How does the shell start the program?",
     "o": [
@@ -1168,10 +1236,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "You create an EBS volume from a snapshot of a database disk and attach it to a new server. `lsblk -f` shows the volume with `xfs` in the column `FSTYPE`. What do you do next?",
     "o": [
@@ -1202,10 +1272,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "`/data` is mounted. You change its options in `/etc/fstab` and run `sudo mount -a`. It prints no error. What does that prove?",
     "o": [
@@ -1236,10 +1308,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "The first column of `access.log` is the address of the client. Which command shows the ten addresses with the most requests?",
     "o": [
@@ -1270,10 +1344,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A website had a problem between 3:00 and 3:20 last night. Now all is fine. The server is Amazon Linux 2023 and collects system statistics. Which tool shows the load and the memory of that time?",
     "o": [
@@ -1304,10 +1380,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A job has become slow. The server has 8 CPUs. `mpstat -P ALL 1` shows one CPU at 100 percent and seven almost idle. What is the best explanation?",
     "o": [
@@ -1338,10 +1416,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "The memory of a server is almost full. `ps aux` shows this. Which process do you look at first?",
     "x": "USER   PID  %CPU %MEM      VSZ      RSS COMMAND\nmonit  811   0.1  1.0 12582912   163840 agent\napp   1204   3.0 45.0  8388608  7340032 api\nroot     1   0.0  0.1   172032    13312 systemd",
@@ -1373,10 +1453,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "The OOM killer has ended a database at night. The customer wants to know why the database used too much memory. What do you tell them?",
     "o": [
@@ -1407,10 +1489,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "After a deployment, the app reports `No such file or directory` for `/srv/app/current/config.yml`. `ls -l /srv/app` shows `current -> releases/42`, but the folder `releases` has only `41` and `43`. What happened?",
     "o": [
@@ -1441,10 +1525,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "An app connects to an old address of the database. `dig db.example.com` on the same server (Amazon Linux 2023) shows the new address. What do you check first?",
     "o": [
@@ -1475,10 +1561,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A server with Amazon Linux 2023 was restarted an hour ago after a crash. `journalctl -b -1` says that there is no data for the boot before. Why is the old journal missing?",
     "o": [
@@ -1509,10 +1597,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A cron job runs every 5 minutes. On busy days it needs 12 minutes, and then its report has double lines. What is the simplest safe fix?",
     "o": [
@@ -1543,10 +1633,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "The file `/srv/app/report.csv` has the rights 644. The user `anna` still gets `Permission denied`. `ls -ld /srv/app` shows this. What is the reason?",
     "x": "drwxr-x--- 5 app app 4096 Dec 20 09:14 /srv/app",
@@ -1578,10 +1670,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A container has stopped with exit code 137. `docker inspect` shows `OOMKilled: false`. What is a likely reason?",
     "o": [
@@ -1612,10 +1706,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "`tcpdump` on the server shows a packet with the flag `[S]` from the client, and right after it a packet `[R.]` from the server. What does this tell you?",
     "o": [
@@ -1646,10 +1742,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "You are root and want to delete an old settings file. What do you do next?",
     "x": "# rm /srv/app/settings.conf\nrm: cannot remove '/srv/app/settings.conf': Operation not permitted\n# lsattr /srv/app/settings.conf\n----i---------e------- /srv/app/settings.conf",
@@ -1681,10 +1779,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "Since a network change, every call from one server to a partner is slow. `curl` shows these times, in seconds from the start of the call. What do you check first?",
     "x": "lookup 5.01   connect 5.03   first byte 5.12",
@@ -1716,10 +1816,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "New connections to a server normally need 0.02 seconds. Now some of them need 1.02 seconds, and a few need 2.02. What is the most likely reason?",
     "o": [
@@ -1750,10 +1852,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A customer wants to join two EBS volumes with RAID, so that the data is safer. What do you say?",
     "o": [
@@ -1784,10 +1888,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "The kernel log shows `task postgres:2214 blocked for more than 120 seconds`. What does it tell you?",
     "o": [
@@ -1818,10 +1924,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "After a reboot, SSH does not answer. The EC2 serial console shows this text. What helps?",
     "x": "You are in emergency mode.\nCannot open access to console, the root account is locked.",
@@ -1853,10 +1961,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "You started a long copy in an SSH session. After an hour, your connection broke. What happened to the copy?",
     "o": [
@@ -1887,10 +1997,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "linux"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "`top` shows a process `python3` with the number 2214. It uses a whole CPU. How do you find out most quickly which service it belongs to?",
     "o": [

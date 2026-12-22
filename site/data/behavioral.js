@@ -2995,7 +2995,8 @@ window.BEHAVIORAL = {
    "id": "pm-s03",
    "roles": [
     "pm",
-    "support"
+    "support",
+    "devops"
    ],
    "from": [
     "pm:pm-s03"
@@ -3028,7 +3029,8 @@ window.BEHAVIORAL = {
    "id": "pm-s04",
    "roles": [
     "pm",
-    "support"
+    "support",
+    "devops"
    ],
    "from": [
     "pm:pm-s04"
@@ -3155,7 +3157,8 @@ window.BEHAVIORAL = {
    "id": "pm-s08",
    "roles": [
     "pm",
-    "support"
+    "support",
+    "devops"
    ],
    "from": [
     "pm:pm-s08"
@@ -3189,7 +3192,8 @@ window.BEHAVIORAL = {
    "id": "pm-s09",
    "roles": [
     "pm",
-    "support"
+    "support",
+    "devops"
    ],
    "from": [
     "pm:pm-s09"
@@ -3890,7 +3894,8 @@ window.BEHAVIORAL = {
    "id": "p08",
    "roles": [
     "solutions",
-    "support"
+    "support",
+    "devops"
    ],
    "from": [
     "solutions:p08"
@@ -4146,7 +4151,8 @@ window.BEHAVIORAL = {
   {
    "id": "cb-04",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "devops"
    ],
    "from": [
     "data-ai:cb-04"
@@ -4203,7 +4209,8 @@ window.BEHAVIORAL = {
    "id": "cb-06",
    "roles": [
     "data-ai",
-    "support"
+    "support",
+    "devops"
    ],
    "from": [
     "data-ai:cb-06"
@@ -4232,7 +4239,8 @@ window.BEHAVIORAL = {
   {
    "id": "cb-07",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "devops"
    ],
    "from": [
     "data-ai:cb-07"
@@ -4612,7 +4620,8 @@ window.BEHAVIORAL = {
    "id": "ep-01",
    "roles": [
     "data-ai",
-    "support"
+    "support",
+    "devops"
    ],
    "from": [
     "data-ai:ep-01"
@@ -4646,7 +4655,8 @@ window.BEHAVIORAL = {
    "id": "ep-02",
    "roles": [
     "data-ai",
-    "support"
+    "support",
+    "devops"
    ],
    "from": [
     "data-ai:ep-02"
@@ -4676,7 +4686,8 @@ window.BEHAVIORAL = {
   {
    "id": "ep-03",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "devops"
    ],
    "from": [
     "data-ai:ep-03"
@@ -4703,7 +4714,8 @@ window.BEHAVIORAL = {
   {
    "id": "ep-04",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "devops"
    ],
    "from": [
     "data-ai:ep-04"
@@ -4730,7 +4742,8 @@ window.BEHAVIORAL = {
   {
    "id": "ep-05",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "devops"
    ],
    "from": [
     "data-ai:ep-05"
@@ -4757,7 +4770,8 @@ window.BEHAVIORAL = {
   {
    "id": "ep-06",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "devops"
    ],
    "from": [
     "data-ai:ep-06"
@@ -7547,6 +7561,89 @@ window.BEHAVIORAL = {
     ]
    ],
    "copy": "Please review my practice story for an Amazon Leadership Principle. Be direct. Say which principle it shows, whether my own actions are clear, whether the result is measurable, and what follow-up questions an interviewer would ask. Do not rewrite it into an invented story."
+  },
+  "devops": {
+   "mode": "star",
+   "title": "Behavioral practice",
+   "defaultEmp": "",
+   "lead": "Stories for DevOps, platform and site reliability interviews: an outage, a change you made through code, a disagreement, a mistake, and work you automated. The prompts are original practice, not an employer's questions.",
+   "how": [
+    "<b>Start with five stories</b> from your own work: something broke, you changed something risky, you disagreed, you made a mistake, you took away work that people did by hand.",
+    "<b>Say what you did yourself,</b> what you checked, and what changed afterwards. Be ready to say what you would do differently today.",
+    "<b>Have the numbers ready:</b> how long it lasted, how many people it hit, how long it takes now."
+   ],
+   "star": [
+    [
+     "s",
+     "Situation",
+     "where and when, in one or two sentences"
+    ],
+    [
+     "t",
+     "Task",
+     "what you were responsible for"
+    ],
+    [
+     "a",
+     "Action",
+     "what you did, step by step, with \"I\""
+    ],
+    [
+     "r",
+     "Result",
+     "what changed, with a number, and what you learned"
+    ]
+   ],
+   "checks": [
+    {
+     "k": "parts",
+     "label": "All four parts are written"
+    },
+    {
+     "k": "actionLongest",
+     "label": "Action is the longest part"
+    },
+    {
+     "k": "iOverWe",
+     "scope": "a",
+     "i": "\\bI\\b",
+     "we": "\\bwe\\b",
+     "flags": "gi",
+     "iFlags": "g",
+     "label": "Action says \"I\" more often than \"we\" ({i} to {we})"
+    },
+    {
+     "k": "number",
+     "label": "Result has a number"
+    },
+    {
+     "k": "words",
+     "min": 150,
+     "max": 350,
+     "label": "Total length fits about 2 minutes out loud (150 to 350 words, yours: {n})"
+    },
+    {
+     "k": "stShort",
+     "maxWords": 80,
+     "label": "Situation and task are short (under 80 words together)"
+    }
+   ],
+   "lookLabel": "What a strong answer to this prompt shows",
+   "avoidLabel": "Common weak patterns",
+   "checksNote": "The checks count words and look for patterns. They can't judge if a story is true or clear.",
+   "wpm": 140,
+   "drills": [],
+   "links": [
+    [
+     "Decisions: why that way?",
+     "interview.html?guide=devops#p-why"
+    ],
+    [
+     "Leading an incident",
+     "interview.html?guide=incident"
+    ]
+   ],
+   "copy": "Please review my practice story for a DevOps or platform engineering interview. Be direct. Say whether my own actions are clear, whether the result is measurable, what a technical interviewer would ask next, and what is missing about how the problem was found, fixed and prevented. Do not invent facts for me."
   },
   "pm": {
    "mode": "star",

@@ -8,10 +8,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "Staging passed. The team then builds the same commit again for production, and production fails in a way staging never showed. Which practice would have prevented this?",
     "o": [
@@ -42,10 +44,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "Which deployment strategy sends a small share of real traffic to the new version first, and moves the rest only if alarms stay quiet?",
     "o": [
@@ -76,10 +80,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A release changes the format of data that the service writes. Why can rolling back that release break the service?",
     "o": [
@@ -110,10 +116,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A release must rename a database column that the current code still uses. Which plan keeps a rollback safe?",
     "o": [
@@ -144,10 +152,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "A team wants to turn a new feature on for a few users, and off again in seconds, without a deployment. What fits?",
     "o": [
@@ -178,10 +188,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "What is the main advantage of an immutable deployment over updating servers in place?",
     "o": [
@@ -212,10 +224,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "Production broke right after a deployment, and the cause is not known yet. What is usually the first move?",
     "o": [
@@ -246,10 +260,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A bad commit was merged to main and deployed. Teammates have already pulled main. What is the safest way to undo it in Git?",
     "o": [
@@ -280,10 +296,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "more"
     },
     "q": "A Dockerfile ends with ENTRYPOINT node server.js, in shell form. What happens when ECS stops the task?",
     "o": [
@@ -314,10 +332,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "devops": "less"
     },
     "q": "In Amazon's own deployment pipelines, what is a one-box stage?",
     "o": [
@@ -382,10 +402,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A release changed the database schema, and the previous version cannot read the new rows. Errors are rising. What does Well-Architected say about rolling back here?",
     "o": [
@@ -416,10 +438,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "How does Well-Architected suggest you prove that a rollback works?",
     "o": [
@@ -450,10 +474,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "A post-incident timeline records incident start, detection, engagement, mitigation and resolution. Which one marks the moment customer impact was stopped or reduced?",
     "o": [
@@ -484,10 +510,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "deploy"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "devops": "less"
     },
     "q": "An Ansible task fails on 3 of 50 servers. With the default settings, what happens next?",
     "o": [

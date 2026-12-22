@@ -257,6 +257,22 @@ window.TOPIC_LIST = [
     "name": "ECS, ECR and EKS"
   },
   {
+    "id": "docker",
+    "name": "Docker"
+  },
+  {
+    "id": "k8s",
+    "name": "Kubernetes and Helm"
+  },
+  {
+    "id": "pipetools",
+    "name": "GitHub Actions, Jenkins and Git"
+  },
+  {
+    "id": "sre",
+    "name": "Monitoring and SLOs"
+  },
+  {
     "id": "serverless",
     "name": "Lambda and API Gateway"
   },

@@ -22,10 +22,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "less"
   },
   "from": [
    "support-reports:race-condition"
@@ -51,10 +53,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:mutex"
@@ -82,10 +86,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:process-scheduler"
@@ -113,10 +119,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:user-mode"
@@ -144,10 +152,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "osbasics"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "from": [
    "support-reports:shell-pipe"

@@ -42,10 +42,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "A shop owner says: \"We can be closed for an hour, but we must not lose any paid order.\" What are the two targets?",
   "o": [
@@ -76,10 +78,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "A faulty script deletes all orders in a production table. The data is also copied to a second Region at all times. What gets the orders back?",
   "o": [
@@ -110,10 +114,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "A system runs in two Availability Zones, and the servers in each are about 80 percent busy. The customer says: \"We're safe if one zone fails.\" Are they?",
   "o": [
@@ -144,10 +150,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "less"
   },
   "q": "What is the difference between a pilot light and a warm standby?",
   "o": [
@@ -178,10 +186,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "A customer has backups but has never tested a recovery. What is a good first test of those backups?",
   "o": [
@@ -416,10 +426,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "A click passes through three layers, and each layer tries a failed call three times. The service at the bottom is down. How many calls does one click cause there?",
   "o": [
@@ -450,10 +462,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "The service for \"similar products\" gets slow, and then the whole shop hangs. What is the best change?",
   "o": [
@@ -484,10 +498,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "A service needs two others to work. Each of the two promises 99.99 percent. What can the service promise at best, if nothing else ever fails?",
   "o": [
@@ -518,10 +534,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "less"
   },
   "q": "Before a team breaks something on purpose to test the system, what must be agreed first?",
   "o": [
@@ -552,10 +570,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "Which line from an incident review is the most useful?",
   "o": [
@@ -586,10 +606,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "less"
   },
   "q": "You let an AI agent help with incidents. Which right do you give it from the start?",
   "o": [
@@ -620,10 +642,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "A load test showed that the shop can take ten times the normal traffic. On launch day it broke at three times. The test always opened the same product page. What was wrong?",
   "o": [
@@ -654,10 +678,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "less"
+   "support": "less",
+   "devops": "less"
   },
   "q": "A company switches to its second Region during an outage. The new servers don't start, although the setup is a copy of the first. What did they forget?",
   "o": [
@@ -722,10 +748,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support"
   ],
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "imp": {
-   "support": "more"
+   "support": "more",
+   "devops": "more"
   },
   "q": "\"Someone deleted the production table one minute ago!\" What do you do first?",
   "o": [

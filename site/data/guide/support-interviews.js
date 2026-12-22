@@ -126,7 +126,8 @@ window.GUIDE = (window.GUIDE || []).concat([
   "id": "sup-scripts",
   "title": "Log files and small scripts",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts"
@@ -143,7 +144,8 @@ window.GUIDE = (window.GUIDE || []).concat([
   "id": "sup-osbasics",
   "title": "Operating system basics",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "osbasics"
@@ -177,7 +179,8 @@ window.GUIDE = (window.GUIDE || []).concat([
   "id": "sup-labs",
   "title": "Practice on your own computer",
   "roles": [
-   "support"
+   "support",
+   "devops"
   ],
   "topics": [
    "scripts",

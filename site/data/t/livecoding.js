@@ -25,8 +25,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "se-fde:live-coding"
     ]
@@ -53,8 +57,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "se-fde:clarifying-question"
     ]
@@ -80,8 +88,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "se-fde:happy-path"
     ]
@@ -109,8 +121,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "from": [
       "se-fde:unit-test"
     ]
@@ -139,8 +155,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "se-fde:reproduce-a-bug"
     ]
@@ -168,8 +188,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "se-fde:off-by-one"
     ]
@@ -197,8 +221,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "from": [
       "se-fde:trace-by-hand"
     ]
@@ -226,8 +254,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "from": [
       "se-fde:sliding-window"
     ]
@@ -254,8 +286,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "se-fde:binary-search"
     ]
@@ -284,8 +320,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "se-fde:breadth-first-search"
     ]
@@ -315,8 +355,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "livecoding"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "from": [
       "se-fde:stack-and-queue"
     ]

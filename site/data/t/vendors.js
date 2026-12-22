@@ -333,13 +333,18 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topics": [
       "vendors",
       "cs",
-      "capacity"
+      "capacity",
+      "sre"
     ],
     "roles": [
       "pm",
       "solutions",
-      "dc-capacity"
+      "dc-capacity",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "from": [
       "pm-prep:service-level-agreement",
       "solutions-prep:sla",

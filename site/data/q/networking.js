@@ -9,8 +9,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "q": "A user types a hostname into a browser. No cache holds the answer. In what order does a recursive resolver query DNS servers?",
     "o": [
       "Root server, then TLD server, then authoritative server",
@@ -40,8 +44,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "`www.example.com` points to a dualstack Application Load Balancer, which has both IPv4 and IPv6 addresses. `dig A www.example.com` returns addresses, but `dig AAAA www.example.com` returns none. The hosted zone has one alias A record for the name. What is missing?",
     "o": [
       "An alias record of type AAAA for `www.example.com` that points to the load balancer",
@@ -71,8 +79,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "A customer wants `example.com`, the zone apex, to point to their Application Load Balancer. Route 53 rejects the CNAME record they try to create there. What should they create instead?",
     "o": [
       "An alias A record for `example.com` that points to the load balancer",
@@ -102,8 +114,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "q": "A customer changed an A record 10 minutes ago. Some users still reach the old IP address. The record TTL is 3600. What is the most likely cause?",
     "o": [
       "The authoritative server rejected the change",
@@ -133,8 +149,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "A customer moved DNS for `example.com` to Route 53 by creating a hosted zone with records for their new server. A week later every user still reaches the old server, and `dig NS example.com` lists the old DNS provider's name servers. What is the fix?",
     "o": [
       "At the domain registrar, replace the name servers with the four name servers of the hosted zone",
@@ -164,8 +184,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "What is the correct order of the TCP three-way handshake?",
     "o": [
       "SYN, ACK, SYN-ACK",
@@ -195,8 +219,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "Which statement about TCP and UDP is correct?",
     "o": [
       "UDP guarantees ordered delivery, TCP does not",
@@ -226,8 +254,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "A team runs its own DNS server on an EC2 instance. The service is running, and the security group allows inbound TCP port 53 from the VPC. Lookups from other instances time out. What is missing?",
     "o": [
       "An inbound rule for UDP port 53, because ordinary DNS queries travel over UDP",
@@ -257,8 +289,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "q": "A client runs `curl` against a server and gets \"Connection refused\" right away. What does this usually mean?",
     "o": [
       "A firewall silently dropped the packets",
@@ -288,8 +324,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "q": "A client gets \"Connection timed out\" when it connects to port 443 on an EC2 instance. Which cause fits best?",
     "o": [
       "The web server process returned HTTP 500",
@@ -319,8 +359,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "q": "A customer says \"the website is down\". `ping` to the server works. `curl -v https://site` hangs at \"Trying 203.0.113.10:443...\". What have you learned?",
     "o": [
       "DNS is broken",
@@ -350,8 +394,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "Clients time out connecting to port 443 on a Linux instance. `tcpdump` on the instance shows each client SYN arriving, and nothing sent back. Where are the packets dropped?",
     "o": [
       "In a firewall inside the instance, such as `iptables` or `firewalld`",
@@ -412,8 +460,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "q": "`curl https://shop.example.com` fails with `SSL certificate problem: certificate has expired`. Which steps of the request worked?",
     "o": [
       "DNS and the TCP handshake worked; TLS failed, so no HTTP request was sent",
@@ -443,8 +495,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "q": "A browser shows a certificate warning for `https://example.com`, while `https://www.example.com` on the same load balancer loads fine. The certificate has not expired. Which cause is most likely?",
     "o": [
       "The certificate lists `www.example.com` but not `example.com` among its names",
@@ -474,8 +530,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "A customer switched their Application Load Balancer's HTTPS listener to a security policy that allows only TLS 1.2 and 1.3. Browsers still work, but a payment terminal that has not been updated for years now fails, and `ClientTLSNegotiationErrorCount` rises. What happened?",
     "o": [
       "The terminal supports only an older TLS version, so the two sides share no protocol and the TLS handshake fails",
@@ -505,8 +565,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "q": "A customer reports HTTP 403 from an API. Their token is valid, and the same request sent without a token gets 401 instead. What does the 403 mean?",
     "o": [
       "The token is missing or invalid, so the user must sign in again",
@@ -536,8 +600,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "q": "A customer's client retries every failed API call. Which two responses are worth retrying with backoff, because the same request can succeed later? (Select 2)",
     "o": [
       "429 Too Many Requests",
@@ -568,8 +636,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "q": "Users get HTTP 500 errors from a site behind an Application Load Balancer. In CloudWatch, `HTTPCode_Target_5XX_Count` rises with the errors, while `HTTPCode_ELB_5XX_Count` stays at zero. Where should you look first?",
     "o": [
       "At the application on the targets: it returned the 500, and the load balancer only passed it on",
@@ -599,8 +671,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "Users in one branch office say a website is slow, while other offices are fine. Which tool shows each router hop on the path from that office and where the delay or loss begins?",
     "o": [
       "`ping`",
@@ -630,8 +706,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "Which two tools capture or display raw packets so you can see a TCP handshake fail? (Select 2)",
     "o": [
       "`tcpdump`",
@@ -662,8 +742,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "Users reach a website from the internet, yet the web server's access log shows every request coming from `10.0.3.17`. Which explanation fits?",
     "o": [
       "`10.0.3.17` is a private address inside the VPC, such as the load balancer's; the client's address is in the `X-Forwarded-For` header",
@@ -693,8 +777,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "more"
+    },
     "q": "A database's security group allows inbound TCP 3306 from `10.0.1.0/24`. An application server at `10.0.1.20` connects to the MySQL database, but one at `10.0.2.15` times out. Why?",
     "o": [
       "A /24 fixes the first three numbers, so the rule covers only `10.0.1.0` to `10.0.1.255`, and `10.0.2.15` is outside it",
@@ -755,8 +843,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "A customer wants requests for `/api/*` to go to one group of servers and requests for `/images/*` to another. Which component can do this, and why?",
     "o": [
       "An Application Load Balancer, because it works at layer 7 and reads the HTTP request, including its path",
@@ -786,8 +878,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "A web server's security group allows inbound HTTPS from anywhere, and someone has deleted all of its outbound rules. Do clients still get responses?",
     "o": [
       "Yes: a security group is stateful, so replies to allowed inbound traffic go out whatever the outbound rules say",
@@ -817,8 +913,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "networking"
     ],
     "roles": [
-      "support"
+      "support",
+      "devops"
     ],
+    "imp": {
+      "devops": "less"
+    },
     "q": "A customer moved their web servers into a private subnet that reaches the internet through a NAT gateway. Users who browse to the NAT gateway's Elastic IP address get no response. Why, and what should they use instead?",
     "o": [
       "A NAT gateway only carries connections that the instances start; put an internet-facing load balancer in public subnets in front of the servers",

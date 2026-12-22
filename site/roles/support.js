@@ -15,8 +15,8 @@ window.ROLES.push({
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours 50 minutes. Each step's quiz has a More important only button when time is short. Steps 14 to 23 come up in every area: about 11 hours 25 minutes. Steps 24 to 27 are for Web and mobile: about 4 hours 50 minutes. The rest were for the online assessment: about 2 hours 55 minutes",
-    "less": "About 6 hours 10 minutes, if you have time. The first two are for the technical interviews, the others for the online assessment"
+    "more": "Steps 1 to 14 are for the Deployment interview: about 10 hours 50 minutes. Each step's quiz has a More important only button when time is short. Steps 15 to 24 come up in every area: about 11 hours 25 minutes. Steps 25 to 28 are for Web and mobile: about 4 hours 50 minutes. The rest were for the online assessment: about 2 hours 55 minutes",
+    "less": "About 6 hours 50 minutes, if you have time. The first three are for the technical interviews, the others for the online assessment"
   },
   "quizTitle": "Technical quiz",
   "quizLead": "Practice for technical interviews and the technical part of the online assessment. These are original questions written from AWS documentation, Apache documentation and other standard references. They are not Amazon's questions. Questions in the newer topics are tagged More important, Less important or Can skip.",
@@ -73,6 +73,20 @@ window.ROLES.push({
       "guides": [
         "sup-dep-eks"
       ]
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "tier": "more",
+      "minutes": 25,
+      "guide": "dev-docker"
+    },
+    {
+      "id": "k8s",
+      "name": "Kubernetes and Helm",
+      "tier": "more",
+      "minutes": 35,
+      "guide": "dev-k8s"
     },
     {
       "id": "serverless",
@@ -252,6 +266,20 @@ window.ROLES.push({
       "tier": "less",
       "minutes": 30,
       "guide": "sup-core"
+    },
+    {
+      "id": "pipetools",
+      "name": "GitHub Actions, Jenkins and Git",
+      "tier": "less",
+      "minutes": 20,
+      "guide": "dev-pipe"
+    },
+    {
+      "id": "sre",
+      "name": "Monitoring and SLOs",
+      "tier": "less",
+      "minutes": 20,
+      "guide": "dev-sre"
     }
   ],
   "related": [
@@ -265,7 +293,7 @@ window.ROLES.push({
     "python"
   ],
   "planTitle": "Priority list",
-  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. Steps 14 to 23 prepare what comes up in every area: incidents, networking, Linux, logs, customers, questions about you, operating systems, databases and AI tools. Steps 24 to 27 prepare the Web and mobile interview. The steps after them were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the newer topics, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
+  "planIntro": "Steps 1 to 14 prepare the Deployment technical interview, most important first. Steps 15 to 24 prepare what comes up in every area: incidents, networking, Linux, logs, customers, questions about you, operating systems, databases and AI tools. Steps 25 to 28 prepare the Web and mobile interview. The steps after them were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the newer topics, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
   "plan": [
     {
       "key": "dep-quick",
@@ -449,6 +477,43 @@ window.ROLES.push({
       ]
     },
     {
+      "key": "dep-docker",
+      "tier": "more",
+      "minutes": 60,
+      "name": "Docker and Kubernetes",
+      "why": "Amazon's posting for a Cloud Support Engineer in the Deployment area (Mexico City) lists work with container orchestration, and it names Docker and Jenkins. Learn what an exit code says, the four bad Pod states, and why a Service doesn't answer. Then run the live rounds in the interview guide out loud.",
+      "links": [
+        [
+          "Docker",
+          "guide.html#dev-docker"
+        ],
+        [
+          "Kubernetes",
+          "guide.html#dev-k8s"
+        ],
+        [
+          "Quiz: More important only",
+          "quiz.html?topics=docker,k8s&imp=more&count=all&start=1"
+        ],
+        [
+          "Whole quiz",
+          "quiz.html?topics=docker,k8s&count=all&start=1"
+        ],
+        [
+          "Interview guide",
+          "interview.html?guide=devops"
+        ],
+        [
+          "Live rounds",
+          "interview.html?guide=devops#round-1"
+        ]
+      ],
+      "topics": [
+        "docker",
+        "k8s"
+      ]
+    },
+    {
       "key": "dep-serverless",
       "tier": "more",
       "minutes": 20,
@@ -563,7 +628,7 @@ window.ROLES.push({
       "links": [
         [
           "Missed questions",
-          "quiz.html?topics=deploy,iac,cicd,containers,serverless,deployops,deploytrouble&mode=missed&count=all&start=1"
+          "quiz.html?topics=deploy,iac,cicd,containers,docker,k8s,serverless,deployops,deploytrouble&mode=missed&count=all&start=1"
         ]
       ],
       "topics": [
@@ -573,7 +638,9 @@ window.ROLES.push({
         "containers",
         "serverless",
         "deployops",
-        "deploytrouble"
+        "deploytrouble",
+        "docker",
+        "k8s"
       ],
       "missed": true
     },
@@ -1172,6 +1239,35 @@ window.ROLES.push({
         "aws-core"
       ],
       "missed": true
+    },
+    {
+      "key": "dep-pipes",
+      "tier": "less",
+      "minutes": 40,
+      "name": "Pipelines and monitoring outside AWS",
+      "why": "GitHub Actions, Jenkins and Git, and how a team sets a target and an alert. Do it if the posting or the recruiter names these tools.",
+      "links": [
+        [
+          "Pipelines",
+          "guide.html#dev-pipe"
+        ],
+        [
+          "Monitoring",
+          "guide.html#dev-sre"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=pipetools,sre&count=all&start=1"
+        ],
+        [
+          "Interview guide",
+          "interview.html?guide=devops#t-pipe"
+        ]
+      ],
+      "topics": [
+        "pipetools",
+        "sre"
+      ]
     },
     {
       "key": "labs",
