@@ -51,7 +51,7 @@
             basis: "work" },
           { id: "lp-mistake", imp: "more", q: "Tell me about a mistake that you made.",
             a: "[Choose a real mistake with a small or medium effect. Do not choose one that sounds like a strength.] The mistake was mine: [what you did, in one sentence]. The effect was [who was affected, and for how long]. I saw it when [how you noticed it]. I told [who] at once, before they found it themselves, and I said what I was doing about it. First I repaired the damage: [your steps]. Then I asked why it was possible at all, and I changed that: [for example a check, a test, or a second pair of eyes before a change]. Since then [what is different today]. What I learned is that it is better to say \"this was my mistake\" in the first minute than on the second day.",
-            basis: "frame", own: "This is only a frame, because no mistake is in your notes. Write your own example before the interview. This question is very common for Earn Trust." }
+            basis: "frame", own: "This is only a frame, because no mistake is in your notes. Write your own example before the interview. It fits Earn Trust: Amazon says that leaders are \"vocally self-critical\"." }
         ] }
     ]
   };

@@ -12,11 +12,11 @@
     { imp: "more", t: "The boot is a chain. Find the last link that worked.",
       d: "Firmware, GRUB (the boot loader), the kernel (the core of Linux), the root disk, systemd (the first process), then the services. [[m-bootup]]" },
     { imp: "more", t: "One bad line in `/etc/fstab` can stop the boot.",
-      d: "This file lists the disks to attach at boot. For extra disks use the UUID (a fixed disk ID) and `nofail`. Run `sudo mount -a` before you reboot. [[ebs-using]]" },
+      d: "This file lists the disks to mount (connect to a folder) at boot. For extra disks use the UUID (a fixed ID) and `nofail`. Test it before you reboot: `sudo findmnt --verify`, `sudo mount -a`, then `findmnt /data`. [[ebs-using m-mount m-findmnt]]" },
     { imp: "more", t: "\"Disk full\" has three forms.",
       d: "The space is used up (`df -h`). The inodes are used up (`df -i`); every file needs one inode, a small record. Or a deleted file is still open in a program and keeps its space (`sudo lsof +L1`). [[m-df m-lsof]]" },
     { imp: "more", t: "A bigger EBS disk needs three steps.",
-      d: "Grow the volume, then the partition (`growpart`), then the file system (`xfs_growfs` or `resize2fs`). [[ebs-extend]]" },
+      d: "Grow the volume, then the partition, if there is one (`growpart`), then the file system (`xfs_growfs` or `resize2fs`). [[ebs-extend]]" },
     { imp: "more", t: "Load is not the same as CPU use.",
       d: "Load average counts tasks that run, wait for a CPU, or are stuck waiting for the disk. Compare it with the number of CPUs (`nproc`). High load with an idle CPU points to the disk. [[m-uptime]]" },
     { imp: "more", t: "Low free memory is normal.",
@@ -46,8 +46,8 @@
     { imp: "more", see: "`No space left on device`", check: "Space first, then inodes.", cmd: "df -h; df -i", s: "m-df" },
     { imp: "more", see: "`df` says full, `du` finds much less", check: "Deleted files that a program still has open.", cmd: "sudo lsof +L1", s: "m-lsof m-unlink" },
     { imp: "more", see: "A service will not start", check: "Its own last log lines.", cmd: "journalctl -u NAME -n 50", s: "m-journalctl" },
-    { imp: "more", see: "A process vanished, or exit code 137", check: "The OOM killer, in the kernel log.", cmd: "sudo journalctl -k | grep -i \"killed process\"", s: "k-oom y-oomkill" },
-    { imp: "more", see: "Instance status check failed", check: "The last lines of the boot log.", cmd: "aws ec2 get-console-output --instance-id ID --latest --output text", s: "ec2-trouble-inst v-cliconsole" },
+    { imp: "more", see: "A process vanished, or exit code 137", check: "The OOM killer, in the kernel log. After a reboot, add `-b -1`.", cmd: "sudo journalctl -k | grep -i \"killed process\"", s: "k-oom y-oomkill m-journalctl" },
+    { imp: "more", see: "Instance status check failed", check: "The last lines of the boot log. (Old types such as T2: without `--latest`.)", cmd: "aws ec2 get-console-output --instance-id ID --latest --output text", s: "ec2-trouble-inst ec2-consoleout" },
     { imp: "more", see: "System status check failed", check: "The AWS side. Stop and start an EBS-backed instance.", cmd: "aws ec2 describe-instance-status --instance-ids ID", s: "ec2-status t-descstatus" },
     { imp: "more", see: "High load, but the CPU is idle", check: "Tasks that wait for the disk: columns `b` and `wa`.", cmd: "vmstat 1", s: "m-vmstat m-uptime" },
     { imp: "more", see: "CPU at 100 percent", check: "Which process, and since when.", cmd: "top", s: "m-top" },
@@ -56,7 +56,7 @@
     { imp: "more", see: "A cron job did not run", check: "Did cron start it? (Ubuntu: `-u cron`)", cmd: "journalctl -u crond --since today", s: "m-cron m-journalctl" },
     { imp: "more", see: "A container stops or restarts", check: "The exit code, then the last output.", cmd: "docker ps -a; docker logs NAME", s: "d-ps d-logs" },
     { imp: "more", see: "Bigger EBS volume, same size in Linux", check: "The partition and the file system did not grow yet.", cmd: "lsblk; df -hT", s: "ebs-extend" },
-    { imp: "less", see: "Slow at the same time every day (T type instance)", check: "CPU credits are used up.", cmd: "CloudWatch metric CPUCreditBalance", s: "ec2-burst" },
+    { imp: "less", see: "Slow at the same time every day (T type instance)", check: "CPU credits are used up. This slows only the standard mode.", cmd: "CloudWatch metric CPUCreditBalance", s: "ec2-burst w-unlim" },
     { imp: "less", see: "`Too many open files`", check: "The real limit of that process.", cmd: "cat /proc/PID/limits", s: "v-proclimits m-open" },
     { imp: "less", see: "`401` from `169.254.169.254`", check: "The request has no IMDSv2 token.", cmd: "curl -X PUT http://169.254.169.254/latest/api/token -H \"X-aws-ec2-metadata-token-ttl-seconds: 300\"", s: "ec2-imds" },
     { imp: "less", see: "`Exec format error`", check: "The CPU type of the server and of the program.", cmd: "uname -m; file PROGRAM", s: "m-execve w-file" }
@@ -75,7 +75,7 @@
     steps: [
       { imp: "more", t: "Ask.", d: "What exactly fails? Since when? For whom? What changed just before?" },
       { imp: "more", t: "Protect.", d: "If users are down, bring the service back first: send traffic to a healthy server, or go back to the last version. Save the logs or take a snapshot (a copy of the disk) before you change anything." },
-      { imp: "more", t: "Split the problem in two.", d: "Choose the check that removes half of the possible causes. Example: does `curl http://localhost` work on the server itself? Yes: look at the network. No: look at the app." },
+      { imp: "more", t: "Split the problem in two.", d: "Choose the check that removes half of the possible causes. Example: does `curl http://localhost` work on the server itself? Yes: look at the listen address, then the network. No: look at the app." },
       { imp: "more", t: "Say what each result means.", d: "\"If it is refused, I look at the service. If it times out, I look at the network.\" This sentence shows that you understand, and do not only know commands." },
       { imp: "more", t: "Fix the smallest thing. Then test like the customer.", d: "Change one thing at a time, and repeat exactly what the customer did." },
       { imp: "less", t: "Prevent.", d: "An alarm, a test, a limit, or a note in the runbook (the team's how-to page)." }
@@ -103,8 +103,8 @@
       { imp: "less", c: "sudo strace -f -p PID", m: "The requests (system calls) that a running process sends to the kernel. If it hangs, the last line shows what it waits for. It slows the process, so use it only for a short time. [[m-strace]]" }
     ] },
     { q: "Is it listening?", rows: [
-      { imp: "more", c: "sudo ss -tlnp", m: "Every TCP port that is open for connections, and the program behind it. `127.0.0.1:8080` means local only. `netstat -tlnp` is the older tool for the same job. [[m-ss m-netstat]]" },
-      { imp: "more", c: "curl -v http://localhost:8080/", m: "Does the app answer on the server itself? Yes: look at the network. No: look at the app. [[m-curl]]" },
+      { imp: "more", c: "sudo ss -tlnp", m: "Every TCP port that is open for connections, and the program behind it. `127.0.0.1:8080` means local only. `netstat -tlnp` is the older tool for the same job, and Ubuntu 24.04 does not include it by default. [[m-ss m-netstat w-ubman24]]" },
+      { imp: "more", c: "curl -v http://localhost:8080/", m: "Does the app answer on the server itself? Yes: check the listen address with `ss`, then the network. No: look at the app. [[m-curl]]" },
       { imp: "less", c: "sudo lsof -i :8080", m: "Which process uses this port. [[m-lsof]]" }
     ] },
     { q: "Is the disk full?", rows: [
@@ -113,20 +113,20 @@
       { imp: "more", c: "sudo du -xh -d 1 /var | sort -h", m: "The size of each folder, the biggest last. Go into the biggest one and repeat. [[m-du v-sort]]" },
       { imp: "more", c: "sudo lsof +L1", m: "Deleted files that are still open. They keep their space until the program closes them. [[m-lsof m-unlink]]" },
       { imp: "less", c: "sudo find /var -xdev -type f -size +500M", m: "Files larger than 500 MiB on this file system. [[m-find]]" },
-      { imp: "less", c: "lsblk -f", m: "Disks, partitions, file system types, UUIDs, and where they are mounted (attached). [[m-lsblk]]" },
+      { imp: "less", c: "lsblk -f", m: "Disks, partitions, file system types, UUIDs, and where they are mounted (connected to a folder). [[m-lsblk]]" },
       { imp: "less", c: "iostat -xz 1", m: "Is the disk slow? `r_await` and `w_await` are the average time of one read or write in milliseconds. Skip the first report. [[m-iostat]]" }
     ] },
     { q: "Is memory full? Is the CPU busy?", rows: [
       { imp: "more", c: "free -h", m: "Read `available`, not `free`. [[m-free]]" },
-      { imp: "more", c: "vmstat 1", m: "`r`: tasks waiting for a CPU. `b`: tasks blocked on the disk. `si` and `so`: memory moved from and to swap (disk used as memory). `st`: steal time. Skip the first line. [[m-vmstat]]" },
+      { imp: "more", c: "vmstat 1", m: "`r`: tasks that run or wait for a CPU (compare it with `nproc`). `b`: tasks blocked on the disk. `si` and `so`: memory moved from and to swap (disk used as memory). `st`: steal, the CPU time that the host gave to others. Skip the first line. [[m-vmstat]]" },
       { imp: "more", c: "ps aux --sort=-%mem | head", m: "The processes that use the most memory. `RSS` is the real memory, in KiB. [[m-ps]]" },
       { imp: "more", c: "uptime; nproc", m: "The load average, and the number of CPUs to compare it with. [[m-uptime w-nproc]]" },
-      { imp: "more", c: "sudo journalctl -k | grep -i \"killed process\"", m: "Did the OOM killer end a process? The line names it. [[m-journalctl y-oomkill]]" }
+      { imp: "more", c: "sudo journalctl -k | grep -i \"killed process\"", m: "Did the OOM killer end a process? The line names it. This shows only the time since the last boot. Add `-b -1` for the boot before. [[m-journalctl y-oomkill]]" }
     ] },
     { q: "What changed?", rows: [
       { imp: "more", c: "uptime -s", m: "When the server started. `last reboot` lists the earlier restarts. [[m-uptime m-last]]" },
       { imp: "more", c: "sudo dnf history", m: "Package changes on Amazon Linux, with date and time. On Ubuntu, read `/var/log/dpkg.log`. [[s-dnf u-pkg]]" },
-      { imp: "more", c: "journalctl --since \"1 hour ago\" -p err", m: "All errors of the last hour, from every service. [[m-journalctl]]" },
+      { imp: "more", c: "journalctl --since \"1 hour ago\" -p err", m: "Messages with the level error or worse, from every service. An error that an app only prints has the level info, so read `journalctl -u NAME` too. [[m-journalctl m-systemdexec]]" },
       { imp: "less", c: "sudo find /etc -type f -mmin -60", m: "Settings files that changed in the last 60 minutes. [[m-find]]" },
       { imp: "less", c: "systemctl list-timers", m: "Scheduled jobs: when each one ran last and runs next. [[m-systemctl]]" },
       { imp: "less", c: "CloudTrail event history", m: "Who changed something in the AWS account, for example a security group. [[y-cloudtrail]]" }
@@ -137,7 +137,7 @@
       { imp: "less", c: "timeout 3 bash -c '</dev/tcp/HOST/PORT' && echo open", m: "The same test without `nc`, which Amazon Linux 2023 does not include by default. [[m-bash w-alimage]]" },
       { imp: "more", c: "curl -v https://HOST/", m: "Shows every step: the name, the connection, the TLS (encryption) certificate and the answer. [[m-curl]]" },
       { imp: "less", c: "ping HOST", m: "Does the host answer at all? No answer proves little, because many firewalls block ping. [[m-ping ec2-connecting]]" },
-      { imp: "less", c: "sudo traceroute -T -p 443 HOST", m: "The path to the host, step by step. `*` means that this step did not answer. [[m-traceroute]]" },
+      { imp: "less", c: "sudo traceroute -T -p 443 HOST", m: "The path to the host, step by step. `*` means that this step did not answer. Ubuntu 24.04 does not include it by default. [[m-traceroute w-ubman24]]" },
       { imp: "more", c: "ip addr", m: "The network interfaces and IP addresses of this server. [[m-ipaddress]]" },
       { imp: "less", c: "ip route get 10.0.5.10", m: "Which interface and gateway (next step) the server uses for this address. [[m-iproute]]" }
     ] },
@@ -146,9 +146,9 @@
       { imp: "more", c: "grep -i -n -C 3 \"error\" FILE", m: "Find a word, upper or lower case, with line numbers and 3 lines around it. [[m-grep]]" },
       { imp: "more", c: "chmod 640 FILE", m: "The owner may read and write, the group may read, others nothing. [[m-chmod]]" },
       { imp: "more", c: "sudo chown app:app FILE", m: "Set the owner and the group. [[m-chown]]" },
-      { imp: "less", c: "find /var/log -name \"*.log\" -mtime +7", m: "Log files last changed more than 7 days ago. [[m-find]]" },
+      { imp: "less", c: "find /var/log -name \"*.log\" -mtime +7", m: "Log files last changed at least 8 days ago (`+7` means more than 7 full days). [[m-find]]" },
       { imp: "less", c: "tar -czf backup.tar.gz DIR", m: "Pack a folder into one file. `tar -tzf` lists what is inside, `tar -xzf` unpacks it. [[m-tar]]" },
-      { imp: "less", c: "crontab -l", m: "Show your cron jobs. `crontab -e` edits them. [[m-crontab1]]" }
+      { imp: "less", c: "crontab -l", m: "Show your cron jobs. `crontab -e` edits them. Amazon Linux 2023 does not include cron by default. [[m-crontab1 al-crontimers]]" }
     ] }
   ];
 })();

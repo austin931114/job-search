@@ -902,7 +902,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "kernel log"
     ],
     "short": "The command that prints the kernel's messages: hardware, drivers, disks, file systems and the OOM killer.",
-    "more": "It answers: did the kernel see something go wrong? The messages sit in a memory buffer, so old lines roll off and a reboot clears them. `dmesg -T` shows readable times; `journalctl -k` keeps them across reboots when the journal is persistent.",
+    "more": "It answers: did the kernel see something go wrong? The messages sit in a memory buffer, so old lines roll off and a reboot clears them. `dmesg -T` shows readable times; `journalctl -k` shows the current boot, and `journalctl -k -b -1` the boot before, when the journal is persistent.",
     "ex": "A process vanished at 03:12, and `dmesg -T` shows `Out of memory: Killed process 2314 (java)` at that minute.",
     "vs": "`journalctl -u name` shows what a service logged. `dmesg` shows what the kernel logged, including kills the service never had a chance to log.",
     "test": "Process killed with no trace in its own log, disk errors, or a file system suddenly read-only: check `dmesg` or `journalctl -k`. Boot messages are also in the EC2 system log.",

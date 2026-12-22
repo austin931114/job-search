@@ -17,25 +17,25 @@
         { c: "ip -s link", m: "Counters for errors and dropped packets. [[m-ip]]" }
       ],
       q: "A server can reach the internet, but not one private address, for example an office system behind a VPN. How do you check it?",
-      a: "I ask the server which way it would send the packet. The command is ip route get, with the address. It shows the interface and the gateway. If the packet goes to a Docker network, I have found a typical mistake: Docker chooses private ranges for its own networks, and one of them can be the same as the office range. If the packet goes to the normal gateway, the server is fine, and on AWS I look at the route table of the subnet. If the route is right, I test the port with nc. A timeout points to a security group, a network ACL or a firewall on the office side. And I always think about the way back, because the other side needs a route to my server too. I helped users with VPN and network problems at Volvo Cars. A good first question there is: what can you reach, and what can't you reach?",
+      a: "I ask the server which way it would send the packet. The command is ip route get, with the address. It shows the interface and the gateway. If the packet goes to a Docker network, I have found a typical mistake: Docker chooses private ranges for its own networks, and one of them can be the same as the office range. If the packet goes to the normal gateway, the server is fine, and on AWS I look at the route table of the subnet. If the route is right, I test the port with nc or curl. A timeout points to a security group, a network ACL or a firewall on the office side. And I always think about the way back, because the other side needs a route to my server too. I helped users with VPN and network problems at Volvo Cars. A good first question there is: what can you reach, and what can't you reach?",
       basis: "work", s: "m-iproute d-network t-routes" },
 
     { id: "dns", group: "net", imp: "more", title: "DNS: names and /etc/resolv.conf",
       what: "DNS turns a name such as `db.example.com` into an IP address. The file `/etc/resolv.conf` tells programs which DNS server to ask; on Amazon Linux 2023 and Ubuntu, a local service called systemd-resolved manages it. [[m-resolvconf kc-dns]]",
       breaks: [
         "The DNS server in the settings is wrong or not reachable. All names fail, but IP addresses work. [[m-resolvconf]]",
-        "Somebody edited `/etc/resolv.conf` by hand, and the change is gone after a restart. Put it into `/etc/systemd/resolved.conf.d/`. [[kc-dns]]",
+        "Somebody edited `/etc/resolv.conf` by hand, and the change is gone after a restart. On Amazon Linux 2023, put it into a file in `/etc/systemd/resolved.conf.d/`. On Ubuntu, put it into a netplan file in `/etc/netplan/`. [[kc-dns u-netcfg]]",
         "An old line in `/etc/hosts` wins over DNS. [[u-netcfg]]",
-        "Some lookups fail under heavy load. One network interface may send only 1,024 packets per second to the VPC DNS server, and the limit can't be raised. [[vpc-dns]]"
+        "Some lookups fail under heavy load. One network interface may send only 1,024 packets per second to the local AWS services. DNS shares this limit with instance metadata and time, and it can't be raised. [[vpc-dns r53-scaling]]"
       ],
       cmds: [
         { c: "getent hosts NAME", m: "The address that programs on this server really get, `/etc/hosts` included. [[x-getent]]" },
         { c: "dig NAME", m: "`NOERROR` with an answer is good. `NXDOMAIN`: the name does not exist. `SERVFAIL`: the DNS server had a problem. A timeout: no DNS server answered. [[u-dig2]]" },
-        { c: "dig @169.254.169.253 NAME", m: "Asks the VPC DNS server directly. If this works and plain `dig` fails, the settings of the server are wrong. [[vpc-dns]]" },
+        { c: "dig @169.254.169.253 NAME", m: "Asks the VPC DNS server directly. If this works and plain `dig` fails, the server asks another DNS server that is wrong or down. That address comes from the settings on the server, or from the DHCP options of the VPC (the network settings that each instance gets at the start). [[vpc-dns kc-dns]]" },
         { c: "resolvectl status", m: "Which DNS servers are used, for each interface. [[m-resolvectl]]" }
       ],
       q: "From a server you can ping an IP address, but not a name. What do you check?",
-      a: "The network works, because the IP address answers. So the problem is the step before: turning the name into an address. First I ask: does one name fail, or do all names fail? One name points to its DNS record, or to an old line in the hosts file. All names point to the DNS settings of the server. Then I use dig. If dig times out, the server can't reach its DNS server. I look at resolvectl status to see which server it uses, and then I ask the VPC DNS server directly, at 169.254.169.253. If that works, the mistake is in the local settings. I would not edit resolv.conf by hand, because systemd-resolved writes it again. At Volvo Cars I helped users with VPN and network problems. A name that works only inside the VPN is a good example: the name is right, but the computer asks the wrong DNS server.",
+      a: "The network works, because the IP address answers. So the problem is the step before: turning the name into an address. First I ask: does one name fail, or do all names fail? One name points to its DNS record, or to an old line in the hosts file. All names point to the DNS settings of the server. Then I use dig. If dig times out, the server can't reach its DNS server. I look at resolvectl status to see which server it uses, and then I ask the VPC DNS server directly, at 169.254.169.253. If that works, my server asks a DNS server that is wrong or down. That address comes from the settings on the server, or from the DHCP options of the VPC, the network settings that every instance gets at the start. I would not edit resolv.conf by hand, because systemd-resolved writes it again. At Volvo Cars I helped users with VPN and network problems. A name that works only inside the VPN is a good example: the name is right, but the computer asks the wrong DNS server.",
       basis: "work", s: "kc-dns vpc-dns u-dig2 m-resolvectl" },
 
     { id: "ports", group: "net", imp: "more", title: "Ports and listening services",
@@ -49,7 +49,7 @@
       cmds: [
         { c: "sudo ss -tlnp", m: "Address, port and program. No line for your port: nobody listens. [[m-ss]]" },
         { c: "curl -v http://localhost:8080/", m: "Tests the app on the server itself. [[m-curl]]" },
-        { c: "nc -zv SERVER 8080", m: "Tests the port from another machine. [[u-nc2]]" },
+        { c: "nc -zv SERVER 8080", m: "Tests the port from another machine. The standard Amazon Linux 2023 image has no `nc`. There, `curl -v http://SERVER:8080/` shows the same: connected, refused or a timeout. [[u-nc2 w-alimage]]" },
         { c: "sudo lsof -i :8080", m: "Which process holds the port. [[m-lsof]]" }
       ],
       q: "curl to localhost works on the server, but other machines get \"Connection refused\". What is the reason?",
@@ -62,7 +62,7 @@
         "The security group is open, but a `DROP` rule on the server throws the packets away. The client sees a timeout. [[m-iptables]]",
         "`firewall-cmd` without `--permanent` changes only the running rules. After a reload or a reboot they are gone. [[x-fwrun]]",
         "Somebody switches on `ufw` without a rule for SSH and is locked out. Allow SSH first. [[u-ufw]]",
-        "Ports that Docker publishes go around the `ufw` rules. [[d-portpub]]"
+        "Ports that Docker publishes go around the `ufw` rules. [[d-runcli]]"
       ],
       cmds: [
         { c: "sudo firewall-cmd --list-all", m: "The open services and ports in firewalld. [[x-fwcmd]]" },
@@ -71,7 +71,7 @@
         { c: "sudo iptables -L -n -v", m: "The rules with packet counters. A counter that grows on a `DROP` rule is your proof. [[m-iptables]]" }
       ],
       q: "The security group allows port 443, but clients still time out. What can block the traffic on the server itself?",
-      a: "First I check that a program listens on port 443, with ss. Then I check the outside again, the network ACL and the route, because they cause timeouts too. If all that is fine, I look at the local firewall. The tool depends on the system: firewalld on Red Hat type systems, ufw on Ubuntu, and iptables or nftables below them. The list of rules shows packet counters. If the counter of a drop rule grows while the client tries, I have found it. Then I add a rule for 443 and make it permanent, because with firewalld a normal change is gone after a reload. On EC2, many teams use only security groups, so a local firewall is easy to forget. I have only basic practice with firewall rules on the server. So I would change one rule at a time and keep a second session open, so that I don't lock myself out.",
+      a: "A timeout tells me that something drops the packets. If only the program were missing, the client would see \"refused\". So first I check the outside again, the network ACL and the route, because they cause timeouts too. If that is fine, I look at the local firewall. The tool depends on the system: ufw on Ubuntu, firewalld on Red Hat, and iptables or nftables below them. The standard Amazon Linux 2023 image has none of them, so there a local firewall exists only if somebody installed one. The list of rules shows packet counters. If the counter of a drop rule grows while the client tries, I have found it. Then I add a rule for 443 and make it permanent, because with firewalld a normal change is gone after a reload. On EC2, many teams use only security groups, so a local firewall is easy to forget. I have not managed firewall rules on a server at work. So I would change one rule at a time and keep a second session open, so that I don't lock myself out.",
       basis: "bridge", s: "m-iptables x-fwrun u-ufw m-ss" },
 
     // ------------------------------------------------------------ logs and scheduled jobs
@@ -80,7 +80,7 @@
       breaks: [
         "You look for `/var/log/messages`, but Amazon Linux 2023 does not have it by default. Use `journalctl`. [[al-journald]]",
         "The entries from before the reboot are gone, because the journal was kept only in memory. [[m-journaldconf]]",
-        "A very noisy service loses lines. By default the journal drops messages after 10,000 in 30 seconds from one service. [[m-journaldconf]]",
+        "A very noisy service loses lines. The journal has a limit for each service: 10,000 messages in 30 seconds by default, and more when the disk has a lot of free space. It drops the rest. [[m-journaldconf]]",
         "The app writes to its own file, so the journal is empty. Look in the app settings for the path."
       ],
       cmds: [
@@ -91,7 +91,7 @@
         { c: "grep -i -n -C 3 \"error\" FILE", m: "Every error, with the lines around it. [[m-grep]]" }
       ],
       q: "How do you use logs to find the cause of a crash?",
-      a: "I start with the time. When exactly did it fail? Then I read the logs around that time, in order, and I look for the first error, not the last one. The last errors are often only a result. On a Linux server I use journalctl with the service name and a time range. I also read the kernel log, because it shows things that the app can't see, such as the OOM killer. Then I compare with what changed: a deployment, an update, more traffic. I did this at Proptimal, where I was the freelance tech lead. We had a crash in production, and I debugged it from the logs. Before I change anything, I want to have one log line that explains the failure. If there is no such line, I add better logging first, because then the next crash will explain itself.",
+      a: "I start with the time. When exactly did it fail? Then I read the logs around that time, in order, and I look for the first error, not the last one. The last errors are often only a result. On a Linux server I use journalctl with the service name and a time range. I also read the kernel log, because it shows things that the app can't see, such as the OOM killer. Then I compare with what changed: a deployment, an update, more traffic. At Proptimal, where I was the freelance tech lead, we had a crash in production, and I debugged it from the logs. The app ran in containers on Render, not on a Linux server that I managed, but the method is the same. Before I change anything, I want to have one log line that explains the failure. If there is no such line, I add better logging first, because then the next crash will explain itself.",
       basis: "work", own: "What the first useful log line said, what the cause was, and what you changed so it does not come back.", s: "m-journalctl k-oom" },
 
     { id: "rotate", group: "logs", imp: "less", title: "Log rotation",
@@ -125,7 +125,7 @@
         { c: "crontab -l", m: "The jobs of the current user. Every user has a separate list. [[m-crontab1]]" },
         { c: "journalctl -u crond --since today", m: "Did cron start the job? On Ubuntu the service is called `cron`. [[m-cron v-cronfiles]]" },
         { c: "systemctl list-timers", m: "The systemd timers: last run and next run. [[m-systemctl]]" },
-        { c: "env -i /bin/sh -c '/opt/jobs/backup.sh'", m: "Runs the script with an empty environment, close to what cron does. [[t-env]]" }
+        { c: "env -i HOME=\"$HOME\" LOGNAME=\"$USER\" PATH=/usr/bin:/bin /bin/sh -c '/opt/jobs/backup.sh'", m: "Runs the script with almost no settings, close to what cron does. Do this as the user of the job. [[t-env m-crontab5]]" }
       ],
       q: "A script works when you run it yourself, but not from cron. Why?",
       a: "When I run it myself, my login shell has loaded my settings: the PATH, the variables, maybe a Python environment. Cron loads none of that. It starts the script with /bin/sh and its own PATH. So I check five things. One: did cron start it at all? The journal of crond tells me. Two: which user owns the job? Three: are all commands and files written with their full path? Four: where does the output go? I send it to a log file, with the errors too. Five: special characters, because a percent sign means a new line in a crontab. Then I repeat the problem by hand with an empty environment: env minus i, and then the command. I work with Python every day, so I would also look at the virtual environment. In cron I call the Python inside that environment with its full path.",
@@ -139,7 +139,7 @@
         "Instance check failed: wrong network or startup settings, memory used up, a damaged file system, or a kernel that does not fit. You fix it. [[ec2-status]]",
         "Attached EBS check failed (Nitro types only): the instance can't reach a volume or can't finish reads and writes. [[ec2-status]]",
         "The instance check also fails for a short time during a normal reboot. Wait some minutes. [[ec2-status]]",
-        "Both checks are fine, but the app is down. That is possible: the check can pass before all services have started. [[ec2-status]]"
+        "Both checks are fine, but the app is down. That is normal: the instance check only tests if the operating system answers on the network, not if your app works. An optional application status check can test the app over HTTP. [[ec2-status]]"
       ],
       cmds: [
         { c: "EC2 console: Status and alarms", m: "The result of each check for this instance. [[ec2-trouble-inst]]" },
@@ -156,20 +156,20 @@
         ["SSH", "Port 22 open for you, the right user name, your private key [[ec2-connecting]]", "The normal case"],
         ["EC2 Instance Connect", "Port 22 open for the AWS range, the package on the instance, an IAM permission. The key works for 60 seconds [[ec2-eic-pre ec2-eic-methods]]", "You have no key file"],
         ["Session Manager", "The SSM Agent, an IAM role on the instance, a way out on port 443 [[ssm-prereq]]", "Port 22 is closed, or the key is lost"],
-        ["Serial console", "Switched on for the account before, a Nitro instance, a Linux user with a password [[ec2-serial-access ec2-serial-pre]]", "The network, the firewall or the boot is broken"]
+        ["Serial console", "Switched on for the account in this Region, a Nitro instance, a Linux user with a password that was set before [[ec2-serial-access ec2-serial-pre]]", "The network, the firewall or the boot is broken"]
       ] },
       breaks: [
         "Session Manager shows `TargetNotConnected`: the agent does not run, has no role, or can't reach the Systems Manager service on port 443. [[ssm-trouble ssm-prereq]]",
         "A full disk or no free memory can stop the agent too. [[ssm-trouble]]",
-        "The serial console is off by default. If you did not prepare it, you can't use it in the emergency. [[ec2-serial-access]]"
+        "The serial console is off by default. An admin can switch it on for the account at any time. But to log in you need a Linux user with a password, and that password must be set before the emergency. [[ec2-serial-access]]"
       ],
       cmds: [
-        { c: "aws ssm start-session --target INSTANCE_ID", m: "Opens a shell without SSH. [[t-startsess]]" },
-        { c: "sudo systemctl status amazon-ssm-agent", m: "Is the agent running? [[ssm-trouble]]" },
+        { c: "aws ssm start-session --target INSTANCE_ID", m: "Opens a shell without SSH. Your computer needs the AWS CLI and the Session Manager plugin. Or use Connect in the EC2 console. [[t-startsess]]" },
+        { c: "sudo systemctl status amazon-ssm-agent", m: "Is the agent running? On Ubuntu the agent is normally a snap package, and its service is called `snap.amazon-ssm-agent.amazon-ssm-agent.service`. [[ssm-trouble y-ssmagentpre]]" },
         { c: "ssh -v -i key.pem ec2-user@HOST", m: "Shows every step of the SSH login, and where it stops. [[ec2-connecting m-ssh]]" }
       ],
       q: "You can't use SSH to reach an instance. What other ways in do you have, and what does each one need?",
-      a: "I have three other ways, and I choose by what is broken. If only port 22 is closed or the key is lost, Session Manager is my first choice. It needs the Systems Manager agent on the instance, an IAM role, and a way out on port 443, but no open port and no key. If I have no key file but port 22 is open, EC2 Instance Connect works: AWS puts a temporary public key on the instance for 60 seconds. If the network or the boot itself is broken, both are useless. Then I use the EC2 serial console, which works like a screen and keyboard on the machine. But it has to be prepared before: it is off by default, and I need a Linux user with a password. If nothing works, I attach the root volume to a helper instance. I have set up an EC2 instance myself, but I have not needed the serial console in an emergency yet. So for a customer I would check these points before there is a problem.",
+      a: "I have three other ways, and I choose by what is broken. If only port 22 is closed or the key is lost, Session Manager is my first choice. It needs the Systems Manager agent on the instance, an IAM role, and a way out on port 443, but no open port and no key. If I have no key file but port 22 is open, EC2 Instance Connect works: AWS puts a temporary public key on the instance for 60 seconds. If the network or the boot itself is broken, both are useless. Then I use the EC2 serial console, which works like a screen and keyboard on the machine. One thing must be prepared before: a Linux user with a password. The console is also off by default, but an admin can switch it on for the account at any time. If nothing works, I attach the root volume to a helper instance. I have set up an EC2 instance myself, but I have not needed the serial console in an emergency yet. So for a customer I would check these points before there is a problem.",
       basis: "bridge", s: "ssm-prereq ec2-eic-methods ec2-serial ec2-serial-access" },
 
     { id: "pubkey", group: "ec2", imp: "more", title: "\"Permission denied (publickey)\" and a lost key",
@@ -177,7 +177,7 @@
       breaks: [
         "Wrong user name. Amazon Linux uses `ec2-user`, Ubuntu uses `ubuntu`, Debian uses `admin`. [[ec2-connecting]]",
         "Wrong private key, or its file is open to other users. `chmod 400 key.pem` fixes the second one. [[ec2-connecting]]",
-        "Wrong rights on the server. The home folder and `.ssh` need 700, and `authorized_keys` needs 600. [[ec2-connecting]]",
+        "Wrong rights on the server. The home folder, `.ssh` and `authorized_keys` must belong to the user, and nobody else may write to them. A safe repair is 700 for the two folders and 600 for the file. [[m-sshd ec2-connecting]]",
         "The private key is lost. Then you add a new public key through another way in. [[kc-key]]"
       ],
       cmds: [
@@ -200,12 +200,12 @@
         "An AWS command in the script has no permission, because the instance has no role. [[ec2-userdata]]"
       ],
       cmds: [
-        { c: "cloud-init status --long", m: "`done` is good. With `error`, the details show what failed. [[s-cloudinit s-cloudfail]]" },
+        { c: "cloud-init status --long", m: "`done` means that cloud-init finished. It does not prove that every command in your script worked. With `error`, the details show what failed. [[s-cloudinit s-cloudfail]]" },
         { c: "sudo tail -n 100 /var/log/cloud-init-output.log", m: "The output of your script. Find the first error. [[ec2-userdata s-cloudinit]]" },
         { c: "sudo less /var/log/cloud-init.log", m: "What cloud-init did itself, step by step. [[s-cloudinit]]" }
       ],
       q: "You launch an instance with a user data script, but the app is not installed. What do you check?",
-      a: "I log in and check cloud-init, because it runs the script. Cloud-init status with the long option tells me if it is done or if there was an error. Then I read cloud-init-output.log, which has the output of my script, and I look for the first error. The usual reasons are: the first line with the shell is missing, a command waited for a yes, a package could not be downloaded because the subnet has no way to the internet, or an AWS command had no role. If I changed the script and only rebooted, that is the reason, because user data runs only at the first boot. After the fix I launch a new instance instead of repairing the old one. Then I know that the script works from start to end. I set up an EC2 GPU instance with drivers and several containers, so I know that such a setup has many steps. So I would let the script stop at the first error.",
+      a: "I log in and check cloud-init, because it runs the script. Cloud-init status with the long option tells me if it finished or if there was an error. But even if it says done, a command in the middle of my script can have failed. So I also read cloud-init-output.log, which has the output of my script, and I look for the first error. The usual reasons are: the first line with the shell is missing, a command waited for a yes, a package could not be downloaded because the subnet has no way to the internet, or an AWS command had no role. If I stopped the instance, changed the script and started it again, that is the reason, because user data runs only at the first boot. After the fix I launch a new instance instead of repairing the old one. Then I know that the script works from start to end. I set up an EC2 GPU instance with drivers and several containers, so I know that such a setup has many steps. So I would let the script stop at the first error.",
       basis: "work", s: "ec2-userdata s-cloudinit kc-userdata" },
 
     { id: "imds", group: "ec2", imp: "less", title: "Instance metadata (IMDSv2)",
@@ -235,17 +235,17 @@
         ["Cron", "Not installed by default [[al-crontimers]]", "Installed [[w-ubman26]]"],
         ["Extra security", "SELinux, permissive [[al-selinux]]", "AppArmor, on [[u-apparmor]]"],
         ["SSH service", "`sshd`", "`ssh` [[v-sshunit]]"],
-        ["`/bin/sh`", "Check with `ls -l /bin/sh`", "`dash`, not bash [[z-ubsh]]"]
+        ["`/bin/sh`", "`bash`. Check with `ls -l /bin/sh` [[w-alimage]]", "`dash`, not bash [[z-ubsh]]"]
       ] },
       breaks: [
         "Amazon Linux 2 reached its end of support on June 30, 2026. Customers who move to 2023 miss `crontab` and `/var/log/messages`. [[al2-faq al-crontimers al-journald]]",
-        "On Amazon Linux 2023, `dnf upgrade` says `Nothing to do`, because the version is locked. Use `sudo dnf check-release-update`. [[al-determ-usage]]",
+        "On Amazon Linux 2023, `dnf upgrade` says `Nothing to do`, because the version is locked. Use `sudo dnf check-release-update`. [[al-determ-usage al-determ]]",
         "On Ubuntu 24.04 and later, an automatic update can restart services. [[u-rel2404]]",
         "Amazon Linux 2027 exists only as a preview, so it is not for production yet. SELinux blocks by default there. [[al27-compare]]"
       ],
       cmds: [
         { c: "cat /etc/os-release", m: "Which Linux and which version. Always the first question. [[t-cat al-osrel]]" },
-        { c: "sudo dnf check-release-update", m: "Is there a newer Amazon Linux 2023 release? [[al-determ-usage]]" },
+        { c: "sudo dnf check-release-update", m: "Is there a newer Amazon Linux 2023 release? [[al-determ]]" },
         { c: "apt list --upgradeable", m: "Which updates are waiting on Ubuntu. [[t-apt]]" }
       ],
       q: "Which differences between Amazon Linux and Ubuntu matter when you support a customer?",
@@ -277,7 +277,7 @@
         "Data is written into the container instead of a volume, and it is lost when the container is removed. [[d-storage]]"
       ],
       cmds: [
-        { c: "docker image ls", m: "The images on this machine, with tag and age. [[d-storagedrv]]" },
+        { c: "docker image ls", m: "The images on this machine, with name, tag and size. [[d-storagedrv]]" },
         { c: "docker ps", m: "The running containers, and the image each one uses. [[d-ps]]" },
         { c: "docker system df", m: "How much disk space images, containers and volumes use. [[d-df]]" }
       ],
@@ -297,17 +297,17 @@
       breaks: [
         "A setting or a password is missing, so the app stops at the start. The reason is in the last log lines. [[d-logs]]",
         "The app writes its log to a file inside the container, so `docker logs` is empty. It shows only the normal output and the error output. [[d-viewlogs]]",
-        "A restart policy such as `always` hides the crash: the container looks up, but it started a minute ago. [[d-restart]]"
+        "A restart policy such as `always` hides the crash: `docker ps` shows `Up`, but the container started only a minute ago. [[d-restart]]"
       ],
       cmds: [
         { c: "docker ps -a", m: "Status and exit code, also for stopped containers. [[d-ps]]" },
         { c: "docker logs --tail 50 NAME", m: "The last output, also after the container stopped. [[d-logs]]" },
-        { c: "docker inspect -f \"{{.State.ExitCode}} {{.State.OOMKilled}} {{.RestartCount}}\" NAME", m: "Exit code, killed for memory or not, number of restarts. [[d-inspect d-restart w-swagger]]" },
+        { c: "docker inspect -f \"{{.State.ExitCode}} {{.State.OOMKilled}} {{.RestartCount}}\" NAME", m: "Exit code, killed for memory or not, number of restarts. If the container runs again, the first two start again at 0 and `false`. Then `docker events` still shows the old code. [[y-dockerevents w-swagger d-inspect d-restart]]" },
         { c: "docker exec -it NAME sh", m: "A shell inside a running container. [[d-exec]]" },
         { c: "docker run --rm -it --entrypoint sh IMAGE", m: "Starts the image with a shell, to look around when the app stops at once. [[d-runcli]]" }
       ],
       q: "A container exits right after it starts. What do you do?",
-      a: "I do three things in order. First, docker ps minus a, to see the exit code. Second, docker logs, to read the last lines. Third, docker inspect, to see the settings and if it was killed for memory. The code tells me the direction. Zero means that the command finished, so maybe the container has no long-running process. One is an error in the app, very often a missing variable or a database that it can't reach. 127 means that the start command was not found, for example a wrong path in the Dockerfile. 137 means that it was killed, often because of the memory limit. If the logs are empty, I start the same image with a shell instead of the app, and I run the start command by hand. Then I see the error directly. I use Docker every day, and at Proptimal the back end and the front end ran as containers on Render, so reading exit codes and logs is familiar to me.",
+      a: "I do three things in order. First, docker ps minus a, to see the exit code. Second, docker logs, to read the last lines. Third, docker inspect, to see the settings and if it was killed for memory. The code tells me the direction. Zero means that the command finished, so maybe the container has no long-running process. One is an error in the app, very often a missing variable or a database that it can't reach. 127 means that the start command was not found, for example a wrong path in the Dockerfile. 137 means that it was killed, often because of the memory limit. If the logs are empty, I start the same image with a shell instead of the app, and I run the start command by hand. Then I see the error directly. I use Docker every day, and at Proptimal the back end and the front end ran as containers on Render, so this order is close to my daily work.",
       basis: "work", s: "d-run d-ps d-logs d-inspect" }
   ]);
 })();
