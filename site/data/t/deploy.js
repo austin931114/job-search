@@ -340,7 +340,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "deploy",
-      "deploytrouble"
+      "deploytrouble",
+      "databases"
     ],
     "roles": [
       "support"

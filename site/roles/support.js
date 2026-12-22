@@ -15,8 +15,8 @@ window.ROLES.push({
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours 50 minutes. Each step's quiz has a More important only button when time is short. Steps 14 to 22 come up in every area: about 9 hours 55 minutes. Steps 23 to 26 are for Web and mobile: about 4 hours 50 minutes. The rest were for the online assessment: about 2 hours 55 minutes",
-    "less": "About 6 hours 40 minutes, if you have time. The first two are for the technical interviews, the others for the online assessment"
+    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours 50 minutes. Each step's quiz has a More important only button when time is short. Steps 14 to 23 come up in every area: about 11 hours 25 minutes. Steps 24 to 27 are for Web and mobile: about 4 hours 50 minutes. The rest were for the online assessment: about 2 hours 55 minutes",
+    "less": "About 6 hours 10 minutes, if you have time. The first two are for the technical interviews, the others for the online assessment"
   },
   "quizTitle": "Technical quiz",
   "quizLead": "Practice for technical interviews and the technical part of the online assessment. These are original questions written from AWS documentation, Apache documentation and other standard references. They are not Amazon's questions. Questions in the newer topics are tagged More important, Less important or Can skip.",
@@ -144,6 +144,14 @@ window.ROLES.push({
       "guide": "sup-osbasics"
     },
     {
+      "id": "databases",
+      "name": "Databases",
+      "tier": "more",
+      "minutes": 90,
+      "guide": "sup-db",
+      "interview": "db"
+    },
+    {
       "id": "aitools",
       "name": "AI tools at work",
       "tier": "more",
@@ -239,13 +247,6 @@ window.ROLES.push({
       "guide": "sup-ml"
     },
     {
-      "id": "databases",
-      "name": "Databases",
-      "tier": "less",
-      "minutes": 30,
-      "guide": "sup-db"
-    },
-    {
       "id": "aws-core",
       "name": "AWS core",
       "tier": "less",
@@ -264,7 +265,7 @@ window.ROLES.push({
     "python"
   ],
   "planTitle": "Priority list",
-  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. Steps 14 to 22 prepare what comes up in every area: incidents, networking, Linux, logs, customers, questions about you, operating systems and AI tools. Steps 23 to 26 prepare the Web and mobile interview. The steps after them were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the newer topics, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
+  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. Steps 14 to 23 prepare what comes up in every area: incidents, networking, Linux, logs, customers, questions about you, operating systems, databases and AI tools. Steps 24 to 27 prepare the Web and mobile interview. The steps after them were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the newer topics, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
   "plan": [
     {
       "key": "dep-quick",
@@ -828,6 +829,46 @@ window.ROLES.push({
       ]
     },
     {
+      "key": "db",
+      "tier": "more",
+      "minutes": 90,
+      "name": "Databases and SQL",
+      "why": "More than half of the AWS interview reports found so far name databases, mostly the basics. Start with the quick review, the drill and the quiz: about 45 minutes. For a job that works with databases, add the six live cases, out loud, and the topics tagged More important.",
+      "links": [
+        [
+          "Interview guide",
+          "interview.html?guide=db"
+        ],
+        [
+          "Drill: say it first",
+          "interview.html?guide=db#drill"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=databases&imp=more&count=all&start=1"
+        ],
+        [
+          "Exercises, with SQL",
+          "scenarios.html?topic=databases"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=databases&brief=1"
+        ],
+        [
+          "Quiz, all",
+          "quiz.html?topics=databases&count=all&start=1"
+        ],
+        [
+          "Guide",
+          "guide.html#sup-db"
+        ]
+      ],
+      "topics": [
+        "databases"
+      ]
+    },
+    {
       "key": "aitools",
       "tier": "more",
       "minutes": 30,
@@ -1247,30 +1288,6 @@ window.ROLES.push({
       ]
     },
     {
-      "key": "db",
-      "tier": "less",
-      "minutes": 30,
-      "name": "Databases",
-      "why": "No longer one of your profiles, but a few candidate reports mention SQL or database questions. Amazon's support skills map names SQL, performance, backup, restore, and migration.",
-      "links": [
-        [
-          "Terms",
-          "terms.html?topic=databases&brief=1"
-        ],
-        [
-          "Quiz",
-          "quiz.html?topics=databases&count=all&start=1"
-        ],
-        [
-          "Guide",
-          "guide.html#sup-db"
-        ]
-      ],
-      "topics": [
-        "databases"
-      ]
-    },
-    {
       "key": "core",
       "tier": "less",
       "minutes": 30,
@@ -1343,7 +1360,8 @@ window.ROLES.push({
     "rank": "Put in order",
     "write": "Written reply",
     "script": "Write a command or a small script",
-    "design": "Present and defend a design"
+    "design": "Present and defend a design",
+    "sql": "Write the SQL"
   },
   "scenarioTiers": {
     "judge": "less",
@@ -1351,7 +1369,8 @@ window.ROLES.push({
     "rank": "less",
     "write": "less",
     "script": "more",
-    "design": "less"
+    "design": "less",
+    "sql": "more"
   },
   "scenarioHowTitle": "How the feedback works",
   "scenarioHow": "<p>Each choice shows a reason after you submit. The reasons follow five working rules. Rule 2 and the no-blame part of rule 4 come from the AWS Well-Architected guidance on incidents. The others are common support practice and my reading of the Leadership Principles (Customer Obsession, Ownership, Earn Trust, Dive Deep):</p>\n<ol>\n<li>Own the case. Say who is working on it and when the next update comes.</li>\n<li>Restore service first. Analyze causes after recovery.</li>\n<li>Ask scoped questions: when it started, what changed, which resources, what share of users.</li>\n<li>State facts with evidence. Do not guess, blame, or promise what you cannot control.</li>\n<li>Protect the customer's security. Never use or ask for passwords or secret keys.</li>\n</ol>\n<p class=\"muted small\">Amazon does not publish how it scores the real simulation. It says the simulation may ask you to make decisions based on the Leadership Principles and to show problem-solving, prioritization, and interpersonal abilities. Use the reasons to learn the pattern, not to memorize answers.</p>",

@@ -1223,5 +1223,184 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "support-reports:sup-w08"
     ]
+  },
+  {
+    "id": "sup-db-w1",
+    "type": "write",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "topic": "databases",
+    "title": "They want a bigger server, but it is a lock",
+    "scenario": "Write the reply to this message. Aim for 80 to 160 words. You found out: a reporting tool has had an open transaction on the `orders` table since 09:20, a schema change waits for it, and 140 requests wait behind the change. The CPU is at 3%.\n\n\"Our shop hangs again. This is the third time this month. Your database is clearly too small for us. Please move us to the biggest size right now.\"",
+    "checks": [
+      {
+        "label": "Takes the problem seriously",
+        "re": "(sorry|apolog|understand|third time|I know|frustrat|thank you for|thanks for)"
+      },
+      {
+        "label": "Says that the server is not too small, with a number",
+        "re": "(3 ?%|CPU|not busy|almost idle|is idle|plenty of (room|capacity))"
+      },
+      {
+        "label": "Explains that requests wait, in plain words",
+        "re": "(wait|waiting|queue|line|behind)"
+      },
+      {
+        "label": "Names the report or the open transaction as the start",
+        "re": "(report|transaction|09:20|9:20)"
+      },
+      {
+        "label": "Says what happens now, and who decides",
+        "re": "(I will|I.ll|can I|may I|shall I|(want|like) me to|your (ok|okay|approval|go-ahead)|if you agree|please confirm)"
+      },
+      {
+        "label": "Says how it will not come back",
+        "re": "(limit|timeout|prevent|next time|so that it|in future|in the future|happen(s|ing)? again)"
+      },
+      {
+        "label": "No blame",
+        "not": "((is|was|.s) your fault|you should have|as I said|you failed)"
+      },
+      {
+        "label": "Length between 60 and 180 words",
+        "len": [
+          60,
+          180
+        ]
+      }
+    ],
+    "rubric": [
+      "Would a shop owner without database knowledge understand the reason?",
+      "Is there one clear question or decision for the customer?",
+      "Did you say why the bigger size would not help, without sounding like a lecture?",
+      "Did you promise only what you can do?"
+    ],
+    "model": "Hello,\n\nI'm sorry that this has happened for the third time. I looked at it right now, and the size of the server isn't the reason: it's using only 3% of its CPU.\n\nYour requests are waiting in a line. At 09:20, your reporting tool started to read the orders table and never finished properly. A change to that table is waiting for it, and all your customers' requests are waiting behind that change. A bigger server would have the same line.\n\nI can stop the waiting change now. The shop would be back within seconds, and the change can run again tonight. May I do that?\n\nAfterwards, I'd like to set two limits with you, so that neither a forgotten report nor a change can hold up the shop again.\n\nI'm here until this is solved, and I'll write again in 10 minutes at the latest.\n\nRegards,\n[Your name]",
+    "basis": "original",
+    "from": [
+      "support-db:sup-db-w1"
+    ]
+  },
+  {
+    "id": "sup-db-w2",
+    "type": "write",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "topic": "databases",
+    "title": "Some of the data is not coming back",
+    "scenario": "Write to the customer after a restore. Aim for 80 to 160 words. Facts: the `payments` table was dropped at 10:07. You restored it to 10:07, and 48,211 payments are back and match the count from last night plus today's log. Payments between 10:07 and 10:52 were never saved. The payment provider has its own list of them. A cleanup script with full rights dropped the table. The `orders` table was not touched.",
+    "checks": [
+      {
+        "label": "Says clearly that some payments are missing",
+        "re": "(missing|not in|never saved|(were|was)(n.t| not) saved|not included|lost|gone|do(n.t| not) have|could(n.t| not) be (saved|recovered|restored))"
+      },
+      {
+        "label": "Gives the time range",
+        "re": "10[:.]07[\\s\\S]*10[:.]52"
+      },
+      {
+        "label": "Says what is back, with a number",
+        "re": "48[, ]?211"
+      },
+      {
+        "label": "Gives a way to get the missing ones",
+        "re": "(payment provider|provider)"
+      },
+      {
+        "label": "Gives a next step with a time",
+        "re": "(by \\d|within|today|tomorrow|at \\d|in \\d+ (minutes|hours))"
+      },
+      {
+        "label": "Says how to prevent it",
+        "re": "(prevent|so that|permission|rights|own user|can(not|.t) drop|no longer|only .{1,40}(may|can) |again)"
+      },
+      {
+        "label": "Does not hide it behind soft words",
+        "not": "(minor inconsistenc|small discrepanc|some records may|might possibly)"
+      },
+      {
+        "label": "Length between 60 and 180 words",
+        "len": [
+          60,
+          180
+        ]
+      }
+    ],
+    "rubric": [
+      "Is the bad news in the first half of the message?",
+      "Could the customer tell their boss exactly what is missing after reading it once?",
+      "Do you say what you checked, and not only \"all good\"?",
+      "Is the next step yours, and does it have a time?"
+    ],
+    "model": "Hello,\n\nYour payments table is back, but not completely. Here is what we have and what is missing.\n\nBack: 48,211 payments, everything up to 10:07 this morning. I compared the count with last night's backup and today's log, and it matches.\n\nMissing: all payments between 10:07 and 10:52. The table didn't exist in that time, so they were never saved here. Your payment provider has them. If you send me their export for today, I'll load it and compare every payment with your orders. That takes about an hour once I have the file.\n\nYour orders were not affected.\n\nThe script that did this ran with full rights. I suggest giving it its own user that can't drop tables. I'll send you the exact commands by 3 PM today.\n\nPlease call me if anything here is unclear.\n\nRegards,\n[Your name]",
+    "basis": "original",
+    "from": [
+      "support-db:sup-db-w2"
+    ]
+  },
+  {
+    "id": "sup-db-w3",
+    "type": "write",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "topic": "databases",
+    "title": "Learn it, then explain it",
+    "scenario": "A colleague teaches you something new, and you have to use it right away. Read it once, then answer the customer in 80 to 160 words. Do not use the words \"transaction mode\".\n\nThe colleague: \"Our connection pooler works in transaction mode. An app gets a database connection only until its transaction ends, and the next transaction may get a different one. So if the app runs SET once after connecting, that setting can be missing later, or another app can end up with it. Set it for the database user with ALTER ROLE ... SET, or inside each transaction with SET LOCAL.\"\n\nThe customer: \"Since we use your pooler, some of our reports stop after 30 seconds, but only sometimes. We set the limit to 10 minutes right after connecting. Without the pooler it always works. Is the pooler broken?\"",
+    "checks": [
+      {
+        "label": "Answers the question: it is not broken",
+        "re": "(not broken|isn.t broken|is not a (bug|fault)|isn.t a (bug|fault)|works (as|the way|correctly|fine)|working (as|correctly|fine)|by design|nothing is wrong|nothing wrong)"
+      },
+      {
+        "label": "Explains that the connection changes",
+        "re": "(different|another|new|other|same) (database )?connection|shares?|sharing|lends?|borrow|gives? .{0,30}(back|to someone)"
+      },
+      {
+        "label": "Explains why it happens only sometimes",
+        "re": "(sometimes|by chance|happens? to|depends|when (you|it|the report) (get|gets|does|doesn.t))"
+      },
+      {
+        "label": "Gives a fix",
+        "re": "(SET LOCAL|ALTER ROLE|(for|with|to|on) (the|your|that|this) .{0,20}(user|login|account|role)|(inside|in|at the start of) (each|every|the) (transaction|report))"
+      },
+      {
+        "label": "Offers a next step",
+        "re": "(let me know|I can|I.ll|I will|would you like|shall I|please (run|try|test|send|tell))"
+      },
+      {
+        "label": "Leaves out the jargon",
+        "not": "(transaction mode|session state|session-level)"
+      },
+      {
+        "label": "Length between 60 and 180 words",
+        "len": [
+          60,
+          180
+        ]
+      }
+    ],
+    "rubric": [
+      "Could someone who has never heard of a pooler follow it?",
+      "Did you explain \"only sometimes\"? That is the part that worries the customer.",
+      "Is there one fix, and not a list of everything you just learned?",
+      "Did you say how they can see that it worked?"
+    ],
+    "model": "Hello,\n\nThe pooler isn't broken, but it works differently from a direct connection, and I understand why that's confusing.\n\nWithout the pooler, your report keeps one database connection the whole time. The pooler lends it a connection only for one piece of work, and then gives that connection to someone else. Next time, the report may get another one. Your 10-minute limit stays on the connection where you set it. So the report has the right limit when it happens to get that one, and the normal 30 seconds when it doesn't.\n\nThe fix is small: set the limit for the database user of the report, so that every new connection starts with it. Connections that are already open keep the old limit, so I'll renew those afterwards. Which user does the report log in with?\n\nOnce that's done, please run the report five times through the pooler. None of the runs should stop at 30 seconds.\n\nKind regards",
+    "basis": "original",
+    "from": [
+      "support-db:sup-db-w3"
+    ]
   }
 ]);

@@ -4,10 +4,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "ana-q01",
     "type": "sql",
     "roles": [
-      "analyst"
+      "analyst",
+      "support"
     ],
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "topic": "sql",
     "level": "Easy",
@@ -55,10 +57,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "ana-q02",
     "type": "sql",
     "roles": [
-      "analyst"
+      "analyst",
+      "support"
     ],
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "topic": "sql",
     "level": "Easy",
@@ -375,10 +379,12 @@ window.SCEN = (window.SCEN || []).concat([
     "id": "dai-sql-s04",
     "type": "sql",
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "title": "Latest status per account from a change feed",
     "area": "SQL",
@@ -488,6 +494,146 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.postgresql.org/docs/current/functions-subquery.html",
     "from": [
       "data-ai-prep:sql-s07"
+    ]
+  },
+  {
+    "id": "sup-db-s1",
+    "type": "sql",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "databases",
+      "sql"
+    ],
+    "topic": "databases",
+    "level": "Easy",
+    "who": "Support, checks after a move",
+    "title": "Which rows did not arrive?",
+    "scenario": "After a move, the new table `orders_new` has fewer rows than `orders_old`. List the `id` and `amount` of every order that is missing on the new side, smallest ID first.",
+    "exhibit": "orders_old\nid | amount\n1 | 40\n2 | 25\n3 | 60\n4 | 10\n5 | 75\n\norders_new\nid | amount\n1 | 40\n2 | 25\n5 | 80",
+    "hint": "Start with the old table, and keep the rows without a partner in the new one.",
+    "checks": [
+      {
+        "label": "Looks for rows without a match (NOT EXISTS, or LEFT JOIN with IS NULL)",
+        "re": "(not\\s+exists|not\\s+in|left\\s+(outer\\s+)?join[\\s\\S]*\\bis\\s+null)"
+      },
+      {
+        "label": "Compares the IDs",
+        "re": "\\.id\\s*=\\s*\\w+\\.id|using\\s*\\(\\s*id\\s*\\)|not\\s+in"
+      },
+      {
+        "label": "Starts from the old table",
+        "re": "from\\s+orders_old"
+      },
+      {
+        "label": "Sorts by ID",
+        "re": "order\\s+by\\s+\\w*\\.?id"
+      }
+    ],
+    "model": "SELECT o.id, o.amount\nFROM orders_old o\nWHERE NOT EXISTS (SELECT 1 FROM orders_new n WHERE n.id = o.id)\nORDER BY o.id;",
+    "result": "id | amount\n3 | 60\n4 | 10",
+    "e": "A count tells you how many are missing, not which ones. This query names them. Order 5 is on both sides, but its amount is 80 and not 75. A comparison by ID alone does not see that, so also compare a sum or the values: `JOIN ... ON n.id = o.id WHERE n.amount IS DISTINCT FROM o.amount`.",
+    "rubric": [
+      "Would your query still work if `orders_new.id` could be NULL?",
+      "Did you notice that order 5 differs, although it is not missing?",
+      "How would you do this with 500 million rows? (Compare counts and sums per day first.)"
+    ],
+    "src": "https://www.postgresql.org/docs/current/functions-subquery.html",
+    "from": [
+      "support-db:sup-db-s1"
+    ]
+  },
+  {
+    "id": "sup-db-s2",
+    "type": "sql",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "databases",
+      "sql"
+    ],
+    "topic": "databases",
+    "level": "Medium",
+    "who": "Support, cleaning up",
+    "title": "Find the duplicates and keep the newest",
+    "scenario": "A job ran three times, and some orders are in the table two or three times. List the rows that should be deleted: for each `order_no`, every row except the one that was loaded last. Return `id` and `order_no`, sorted by `id`.",
+    "exhibit": "orders\nid | order_no | loaded_at\n1 | A-1 | 2026-12-20 02:00\n2 | A-2 | 2026-12-20 02:00\n3 | A-1 | 2026-12-20 02:40\n4 | A-3 | 2026-12-20 02:00\n5 | A-2 | 2026-12-20 02:40\n6 | A-1 | 2026-12-20 03:10",
+    "hint": "Number the rows of each order from newest to oldest. Everything that is not number 1 can go.",
+    "checks": [
+      {
+        "label": "Numbers the rows with ROW_NUMBER()",
+        "re": "row_number\\s*\\(\\s*\\)"
+      },
+      {
+        "label": "Starts again for each order number (PARTITION BY order_no)",
+        "re": "partition\\s+by\\s+\\w*\\.?order_no"
+      },
+      {
+        "label": "Newest first (ORDER BY loaded_at DESC)",
+        "re": "order\\s+by\\s+\\w*\\.?loaded_at\\s+desc"
+      },
+      {
+        "label": "Keeps the first one and lists the rest",
+        "re": "(>\\s*1|<>\\s*1|!=\\s*1|>=\\s*2)"
+      }
+    ],
+    "model": "SELECT id, order_no\nFROM (\n  SELECT id, order_no,\n         ROW_NUMBER() OVER (PARTITION BY order_no\n                            ORDER BY loaded_at DESC, id DESC) AS n\n  FROM orders\n) AS numbered\nWHERE n > 1\nORDER BY id;",
+    "result": "id | order_no\n1 | A-1\n2 | A-2\n3 | A-1",
+    "e": "Show this list to the customer before anyone deletes anything. The `id DESC` decides when two rows have the same time, so the result is always the same. You cannot use `n` in the inner `WHERE`, because window functions are calculated after it. Afterwards, add a unique rule on `order_no`, so that a second run cannot do it again.",
+    "rubric": [
+      "What happens with two rows loaded in the same second?",
+      "Did you list the rows first, instead of writing a DELETE at once?",
+      "What stops the job from doing it again?"
+    ],
+    "src": "https://www.postgresql.org/docs/current/tutorial-window.html",
+    "from": [
+      "support-db:sup-db-s2"
+    ]
+  },
+  {
+    "id": "sup-db-s3",
+    "type": "sql",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "databases",
+      "sql"
+    ],
+    "topic": "databases",
+    "level": "Medium",
+    "who": "Support, a wrong report",
+    "title": "The revenue is too high",
+    "scenario": "The customer's report adds up `orders.amount` after a join with `payments`, and shows 190. The right total of all paid orders is 120. Write a query that returns the right total as `revenue`. An order counts as paid if it has at least one payment.",
+    "exhibit": "orders\nid | amount\n1 | 50\n2 | 70\n3 | 30\n\npayments\nid | order_id | paid\n11 | 1 | 50\n12 | 2 | 40\n13 | 2 | 30\n\n-- the report\nSELECT SUM(o.amount) AS revenue\nFROM orders o JOIN payments p ON p.order_id = o.id;",
+    "hint": "You only want to know if a payment exists. You do not need its columns.",
+    "checks": [
+      {
+        "label": "Asks whether a payment exists, or reduces payments to one row per order",
+        "re": "(exists|\\bin\\s*\\(|distinct|group\\s+by)"
+      },
+      {
+        "label": "Adds up the amount from orders",
+        "re": "sum\\s*\\(\\s*\\w*\\.?amount\\s*\\)"
+      },
+      {
+        "label": "Does not use SUM(DISTINCT ...)",
+        "not": "sum\\s*\\(\\s*distinct"
+      }
+    ],
+    "model": "SELECT SUM(o.amount) AS revenue\nFROM orders o\nWHERE EXISTS (SELECT 1 FROM payments p WHERE p.order_id = o.id);",
+    "result": "revenue\n120",
+    "e": "Order 2 was paid in two parts, so the join returns it twice, and 70 is added twice: 50 + 70 + 70 = 190. `EXISTS` never repeats a row. `SUM(DISTINCT amount)` looks right here, but it merges two different orders with the same amount. To explain it to the customer: \"Orders that were paid in two parts were counted twice.\"",
+    "rubric": [
+      "Did you check with one order by hand first?",
+      "Why is `SUM(DISTINCT ...)` a trap?",
+      "How would you say this in one sentence without the word join?"
+    ],
+    "src": "https://www.postgresql.org/docs/current/functions-subquery.html",
+    "from": [
+      "support-db:sup-db-s3"
     ]
   }
 ]);

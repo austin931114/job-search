@@ -1727,5 +1727,79 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "support-reports:sup-j21"
     ]
+  },
+  {
+    "id": "sup-db-j1",
+    "type": "judge",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "topic": "databases",
+    "title": "End a session that you do not know",
+    "scenario": "A customer's shop has been frozen for six minutes. The database is MySQL. You see one session of the user `finance_batch` that blocks everyone. It has been changing rows for 50 minutes. The customer's junior developer writes: \"Just kill it, please, quickly!\"",
+    "options": [
+      {
+        "t": "Say what it is and what ending it would undo, ask for the person who can decide, and give them two minutes before you go to the next name on the list.",
+        "why": "Best. Ending it throws away 50 minutes of finance work, and the way back can take long. Someone who may decide that has to say yes, and a short deadline keeps the shop in mind."
+      },
+      {
+        "t": "End the session at once, because the shop is down and the customer asked for it.",
+        "why": "It may be right in the end, but a junior developer may not know what finance is doing. Undoing 50 minutes of changes can take just as long, and the shop would stay frozen."
+      },
+      {
+        "t": "Restart the database, so that all locks are gone.",
+        "why": "It ends everyone's sessions and deletes the evidence. MySQL has to undo the same work anyway, and goes on with it after the start. It is the biggest step with no advantage."
+      },
+      {
+        "t": "Wait until the batch is done, so that nothing gets lost.",
+        "why": "Nobody knows how long that takes, and the customer hears nothing in the meantime."
+      }
+    ],
+    "best": 0,
+    "worst": 2,
+    "basis": "original",
+    "from": [
+      "support-db:sup-db-j1"
+    ]
+  },
+  {
+    "id": "sup-db-j2",
+    "type": "judge",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "topic": "databases",
+    "title": "Check a colleague's reply",
+    "scenario": "Before a reply goes out, you read it once more:\n\n\"Hi, we checked the database and everything is fine on our side. Please check your query. Kind regards\"\n\nThe customer had written that their order page has needed 20 seconds since this morning. Which change helps the most?",
+    "options": [
+      {
+        "t": "Say what you measured and when, what it means, and what comes next: \"At 14:05, your query needed 19 seconds, because it read the whole orders table. What was released this morning? I will write again at 15:00.\"",
+        "why": "Best. The customer sees that someone really looked, learns where the time goes, gets one clear question, and knows when the next message comes."
+      },
+      {
+        "t": "Attach the complete query plan, so that they can see it for themselves.",
+        "why": "A plan can help a database engineer as an attachment. As the answer itself, it leaves the customer with the same question as before."
+      },
+      {
+        "t": "Start with \"We are very sorry for the inconvenience\".",
+        "why": "It is kind, but the reply still does not say what was checked, or what happens next."
+      },
+      {
+        "t": "Send it as it is. The server has no problem, so it is true.",
+        "why": "The page needs 20 seconds, so for the customer nothing is fine. \"Our side\" and \"your query\" also sound as if you gave the ticket back."
+      }
+    ],
+    "best": 0,
+    "worst": 3,
+    "basis": "original",
+    "from": [
+      "support-db:sup-db-j2"
+    ]
   }
 ]);

@@ -1,0 +1,226 @@
+// Databases interview guide, part 6: what they ask next for each topic, and the deeper level.
+(function () {
+  var G = window.INTERVIEW.db, MORE = {
+    parts: {
+      next: [
+        { q: "Why is a new connection expensive?", a: "PostgreSQL starts a new process for each one, and there's a login and often encryption on top. That's why apps keep a pool. [[pg_arch]]" },
+        { q: "What if the page isn't in memory?", a: "The database reads it from disk, which is much slower. In a plan with buffers, `hit` means memory and `read` means that it had to ask the system for it. [[pg_exp]]" }
+      ],
+      deep: [
+        "Before the planner, PostgreSQL's rewriter replaces views with the queries behind them. So a slow \"table\" may be a view with five joins. [[pg_path]]",
+        "Pages are 8 kB in PostgreSQL and in SQL Server. SQL Server groups 8 of them into an extent. A candidate for Microsoft's support team was asked about pages and extents. [[ms_page r22]]"
+      ] },
+    dbtypes: {
+      next: [
+        { q: "When is DynamoDB the wrong choice?", a: "When nobody knows the questions yet, or when reports need sums over everything. A scan reads the whole table, and you pay for all of it. [[dd_scan]]" },
+        { q: "What is the difference between OLTP and OLAP?", a: "OLTP is many small reads and writes, like a shop. OLAP is few, large questions, like a yearly report. One stores rows together, the other usually columns." }
+      ] },
+    acid: {
+      next: [
+        { q: "Does Redis or DynamoDB have transactions?", a: "DynamoDB does, across several items. If two of them conflict, one fails and the app has to retry. Redis runs a group of commands together with `MULTI` and `EXEC`, but it doesn't undo them if one fails. [[dd_tx rd_tx]]" },
+        { q: "What happens to an open transaction if the app crashes?", a: "The server notices the lost connection and undoes it. Until it notices, the locks stay." }
+      ] },
+    keys: {
+      next: [
+        { q: "A number or a random UUID as the key?", a: "A growing number keeps new rows together, which is good for InnoDB, because it stores the table in key order. Random keys spread the writes over the whole table. [[my_idx]]" },
+        { q: "Does every warehouse enforce primary keys?", a: "No. Snowflake records them on standard tables but doesn't enforce them. So duplicates are possible, and the pipeline has to prevent them. [[sf_cons]]" }
+      ] },
+    wal: {
+      deep: [
+        "A checkpoint writes all changed pages to the data files. After it, older log isn't needed for crash recovery any more. By default it runs every 5 minutes, or sooner if about 1 GB of log was written. [[pg_walconf]]",
+        "Fewer checkpoints mean less writing but a longer recovery. [[pg_walconf]]",
+        "MySQL recovers by itself when it starts. There's a setting to force a start with damaged files, `innodb_force_recovery`, from 1 to 6. From 4 on, it can damage data for good. [[my_force]]",
+        "SQL Server has three recovery models. Simple reuses the log by itself, but you can only restore to a backup. Full allows any moment, and needs log backups. The third, bulk-logged, is for big imports. [[ms_rec]]"
+      ] },
+    slowcase: {
+      next: [
+        { q: "Nothing changed. Why is it slow now?", a: "Something did change, only not the code: more data, old statistics, more dead rows, or other values in the same query. AWS names these four as the most likely causes. [[rds_pgtri]]" },
+        { q: "What do you write in the first ten minutes?", a: "What I understood, what I'm checking, what I need from them, and when I'll write again." },
+        { q: "When do you escalate?", a: "When data may be lost, when I need access that I don't have, or when I have no idea left that I can test." }
+      ],
+      deep: [
+        "One busy query on an 8-core server shows as about 12% CPU. So \"CPU is low\" doesn't prove that nothing is working. Look at the sessions.",
+        "`pg_stat_statements` must be loaded at server start, so turning it on needs a restart. It keeps 5,000 statements by default. [[pg_stmt]]",
+        "AWS replaced Performance Insights with CloudWatch Database Insights in July 2026. Customers may still use the old name. [[rds_ins]]"
+      ] },
+    plans: {
+      next: [
+        { q: "Is a full table scan always bad?", a: "No. If the query needs most of the table, reading it in order is cheaper than jumping through an index." },
+        { q: "The plan is fast, but the page is slow. Why?", a: "The plan's time doesn't include sending the rows to the client. [[pg_explain]] So I look at the number of rows, the network, and how many queries the page runs." }
+      ],
+      deep: [
+        "Cost is the planner's own unit. Actual time is in milliseconds. Don't mix them up. [[pg_explain]]",
+        "`work_mem` is 4 MB by default, for each sort or hash step. A hash may use twice as much. [[pg_mem]]",
+        "MySQL shows a full scan as `type: ALL`, and extra work as `Using filesort` or `Using temporary`. [[my_expout]]"
+      ] },
+    indexes: {
+      next: [
+        { q: "How do you know that an index is safe to drop?", a: "Nothing has used it for a whole month, including the month-end jobs, on the replicas either. And it doesn't enforce uniqueness. I keep its definition so I can build it again." },
+        { q: "What does a covering index do?", a: "It holds every column that the query needs, so the database doesn't have to read the table. In PostgreSQL that works well only if vacuum keeps up. [[pg_idxonly]]" }
+      ],
+      deep: [
+        "In PostgreSQL, a `CREATE INDEX CONCURRENTLY` that fails leaves an invalid index behind. Queries ignore it, writes still pay for it. Drop it and try again. [[pg_create]]",
+        "From version 18, PostgreSQL can skip through an index on `(a, b)` for a filter on `b`. That's useful only if `a` has few different values. [[pg_idx]]"
+      ] },
+    stats: {
+      deep: [
+        "For columns that go together, PostgreSQL can learn the connection: `create statistics s (dependencies) on city, state from addr; analyze addr;`. In my test, the estimate went from 8 rows to 398. The truth was 400. [[pg_stats]]",
+        "SQL Server reuses a plan for the same query with other values. PostgreSQL may do that for a prepared statement, after five runs. A plan that is good for a small customer can be bad for the biggest one. SQL Server calls it a parameter-sensitive plan. [[ms_cpu pg_prep]]"
+      ] },
+    cpu: {
+      next: [
+        { q: "How do you count what the database can handle at once?", a: "Roughly the number of CPU cores. If 60 sessions all need the CPU on 8 cores, 52 of them wait for their turn." },
+        { q: "Would you scale up?", a: "To get them through today, maybe. But first I want to know if the work is useful. A bigger server makes a bad plan more expensive." },
+        { q: "The app has outgrown one server. What are the options?", a: "First: reads or writes? For reads, better queries, a cache, then replicas. For writes, bigger batches, then a bigger server. Splitting the data over several servers comes last, because then every query has to know where its data is." }
+      ],
+      deep: [
+        "SQL Server: compare a query's CPU time with its total time. If they're close, it's working. If CPU time is much lower, it's waiting. [[ms_slow]]",
+        "Common SQL Server causes: old statistics, a missing index, a plan that fits only some values, or simply more load. First check that it's `sqlservr` that uses the CPU. [[ms_cpu]]"
+      ] },
+    blocking: {
+      next: [
+        { q: "Why not just restart the database?", a: "It clears the lock, but it also throws everyone out and deletes the evidence. Next week we'd be here again." },
+        { q: "Does a long SELECT block an UPDATE?", a: "Not in PostgreSQL. Readers and writers don't block each other there. [[pg_mvcc]] It can block an `ALTER TABLE`, though." }
+      ],
+      deep: [
+        "`pg_blocking_pids` also lists sessions that are only ahead in the line. PostgreSQL calls that a soft block. [[pg_info]]",
+        "MySQL waits for a table's metadata lock for up to one year by default, so set `lock_wait_timeout` before a migration. [[my_vars]]",
+        "SQL Server: follow `blocking_session_id` to the session that isn't blocked itself. Microsoft calls it the head blocker. [[ms_block]]"
+      ] },
+    deadlock: {
+      next: [
+        { q: "How can an index reduce deadlocks?", a: "In MySQL, an update without a usable index locks every row it looks at. With one, it locks fewer rows, so it collides less often. [[my_lockset]]" }
+      ] },
+    isolation: {
+      deep: [
+        "PostgreSQL's Repeatable Read stops you with error 40001 if somebody changed your row. MySQL's applies your update to the newest version, so read, calculate and write can still lose an update. [[pg_iso my_read]]",
+        "Two doctors both check that the other is on call, and both sign off. Each change is fine alone, but together they break the rule. Only Serializable catches that. In my test, it cancelled one of them.",
+        "DynamoDB reads may be slightly old unless you ask for a strongly consistent read. [[dd_read]]"
+      ] },
+    vacuum: {
+      next: [
+        { q: "Vacuum ran. Why is the file still huge?", a: "It marks the space as free for new rows, but usually doesn't give it back to the disk. [[pg_vac]]" },
+        { q: "How do you get the space back?", a: "First, do we need it back? If yes, a rebuild. `VACUUM FULL` blocks the table while it works. Version 19 has `REPACK (CONCURRENTLY)`, which lets people work meanwhile. Plain `REPACK` blocks the table too. [[pg_vac pg_repack]]" }
+      ],
+      deep: [
+        "Not every open transaction holds cleanup back. In my test on the default level, one that had only read data didn't. One that had changed a row did.",
+        "Transaction numbers are reused, so vacuum also has to retire very old ones. If it can't for too long, PostgreSQL stops accepting writes. First remove what holds vacuum back, then vacuum the oldest tables. [[pg_vac]]"
+      ] },
+    cantconnect: {
+      next: [
+        { q: "Why does it work from your laptop but not from the server?", a: "The security group may allow my address and not the server's. I test from the server." },
+        { q: "What if the port is open and the login hangs?", a: "Then I look at the size of the packets, at encryption, and at whether the database is so busy that it can't accept anyone." }
+      ] },
+    login: {
+      deep: [
+        "SQL Server's error 18456 has a state in the server's log. State 8, for example, means a wrong password. The client never sees it. [[ms_18456]]",
+        "RDS for PostgreSQL 14 and older allow connections without encryption by default. From 15 on, `rds.force_ssl` is 1. [[rds_ssl]]"
+      ] },
+    pool: {
+      next: [
+        { q: "How many connections does an app need?", a: "Requests per second times the seconds each one holds a connection. 200 requests per second at 20 ms each need about 4. If each holds it for 2 seconds, they need 400." },
+        { q: "When doesn't RDS Proxy help?", a: "When the app changes session settings, for example with `SET`. Then the proxy keeps that client on one connection, which is called pinning. [[rds_pin]]" }
+      ],
+      deep: [
+        "PostgreSQL keeps three connections for administrators, so the app should never log in as one. [[pg_conn]]",
+        "PgBouncer in transaction mode lets many clients share a few connections. It breaks things that live in a session, such as `SET` or `LISTEN`. [[pgb_feat]]",
+        "A leak: connections that were borrowed and never given back. In Python, the usual reason is a session opened without a `with` block. Test it with a pool of one."
+      ] },
+    timeouts: {
+      next: [
+        { q: "Is it safe to try a write again after a timeout?", a: "Only if a second copy can't do harm. The first one may have been saved. Send a unique ID with each request, and make it a unique key." }
+      ],
+      deep: [
+        "PostgreSQL's own limits are all off by default. Set them for one user, not for the whole server: `alter role web set statement_timeout = '15s';`. Sessions that are already open keep the old value. [[pg_client]]",
+        "A statement that waits for a lock also uses up its statement timeout. So check for a lock before you tune the query."
+      ] },
+    replica: {
+      next: [
+        { q: "What is the difference between physical and logical replication?", a: "Physical copies the whole server, byte by byte, same version. Logical sends row changes for the tables you choose, so versions can differ. It doesn't copy schema changes. [[pg_lr pg_lrlim]]" },
+        { q: "The replica was repaired. How do you know that its data is right?", a: "Up to date isn't the same as correct. I'd compare the number of rows and a sum per table, for rows that don't change any more. For MySQL there's a tool that compares every table in small pieces. [[pt_sum]]" },
+        { q: "What does MySQL need?", a: "The binary log on the primary, a different server ID for each server, and a consistent copy of the data to start from. [[my_repl]]" }
+      ],
+      deep: [
+        "After a failover, the old primary can often come back as a replica with `pg_rewind`, which copies only what differs. [[pg_rewind]]",
+        "A slot protects the replica but can fill the primary's disk. `max_slot_wal_keep_size` sets a limit. By default there is none. [[pg_repl]]",
+        "In MongoDB, a new primary needs votes from a majority, such as two of three members. A new member first copies all data, then follows the oplog. [[mg_elec mg_sync]]"
+      ] },
+    lag: {
+      next: [
+        { q: "The metric says zero, but the data is old. How?", a: "Some metrics compare only two steps on the replica. I'd write the time into a small table on the primary every second, and read it on the replica." },
+        { q: "Would another replica help?", a: "Not if the primary writes faster than one replica can replay. The second one would fall behind too." }
+      ],
+      deep: [
+        "A PostgreSQL replica waits up to 30 seconds for a query that is in the way, then cancels it: `canceling statement due to conflict with recovery`. [[pg_repl pg_hot]]",
+        "`hot_standby_feedback` avoids most of these errors, but then the replica can hold back vacuum on the primary. [[pg_hot]]"
+      ] },
+    failover: {
+      next: [
+        { q: "RDS or Aurora?", a: "Aurora's replicas share one storage, so they lag less, and a failover usually takes under a minute. But it only speaks PostgreSQL and MySQL. RDS has more engines and runs the normal version of each. I'd ask how long they can be down and how much they read, then test both with their own queries. [[aur_ha aur_rep rds_fail]]" },
+        { q: "Did we lose data?", a: "With a synchronous standby, no confirmed write is lost. With an asynchronous one, the last moments may be missing. I'd check the newest records." }
+      ],
+      deep: [
+        "PostgreSQL by itself doesn't notice that the primary is dead. A tool such as Patroni does that. The hard part is to be sure that the old one is really off, so there are never two. [[pg_fail]]",
+        "MongoDB elects a new primary, normally within 12 seconds. Writes that only the old one had can be rolled back, unless they were confirmed by a majority. [[mg_elec mg_roll]]"
+      ] },
+    backup: {
+      next: [
+        { q: "How long will the restore take?", a: "I don't give a number before I know the size and how much log has to be replayed. I'd time a test restore. One interviewer calls a quick estimate a red flag. [[h_george]]" },
+        { q: "Have you ever tested a restore?", a: "Say the truth. If you haven't, say how you'd run a drill: the two targets first, a restore into a new database, a check of the data, and the time on paper. [[wa_restore]]" },
+        { q: "We have three replicas. Why backups?", a: "Replicas protect you from a broken server. They copy a wrong command within a second." }
+      ],
+      deep: [
+        "On your own PostgreSQL server you need a base backup and an unbroken archive of the log. You restore the whole server, not one table. [[pg_pitr]]",
+        "SQL Server and Oracle use the same idea: full backup, then differential or incremental ones, then the log up to the chosen moment. Oracle's tool is called RMAN. [[ms_rec ora_rman]]",
+        "`pg_dump` makes a consistent copy while people work, but it can't take you to a chosen second. [[pg_dump]]"
+      ] },
+    migrate: {
+      next: [
+        { q: "MySQL to SQL Server. What changes?", a: "It's a different engine, so data types, functions, stored code and the app's SQL all need a check. I'd convert the schema first, and test the app before I copy the data. One AWS candidate reports a question about this move. [[r22]]" },
+        { q: "The copy is behind and doesn't catch up. What now?", a: "Is it reading or writing? If only the target delay is high, look at the new database first: missing keys or indexes, triggers, or too small a server. If both are high, start at the source. [[kc_dms dms_tr]]" }
+      ],
+      deep: [
+        "For a full copy plus ongoing changes, create the extra indexes before the change phase starts. An update that finds no fitting index on the target reads the whole table. [[dms_best]]",
+        "A stopped DMS task can leave a replication slot on a PostgreSQL source. It keeps the log until someone removes it, and that can fill the disk. [[dms_pg]]",
+        "DMS waits for a transaction to commit before it sends it. One huge open transaction makes the delay jump. [[kc_dms]]",
+        "A MySQL source needs `binlog_format` set to `ROW`. On RDS, it also needs automatic backups, and the log must be kept long enough. [[dms_my]]"
+      ] },
+    upgrade: {
+      deep: [
+        "When you upgrade to PostgreSQL 18 or later, `pg_upgrade` carries most statistics over. RDS still advises running `ANALYZE`. [[pg_pgupg rds_major]]",
+        "Extensions aren't upgraded for you on RDS. Run `ALTER EXTENSION ... UPDATE` afterwards. [[rds_major]]"
+      ] },
+    disk: {
+      next: [
+        { q: "Can we just delete old rows?", a: "Not as the first step. A delete writes even more log, and the space usually doesn't go back to the disk. Dropping an old partition does free it at once. [[pg_vac]]" },
+        { q: "Our tempdb is full. What do you do?", a: "Find the session that uses it, and what it runs. A restart empties tempdb, but it also stops everyone, and the same query will fill it again. [[ms_tempdb]]" }
+      ] },
+    iostat: {
+      deep: [
+        "On RDS, look at `DiskQueueDepth`, `ReadLatency`, `WriteLatency` and the IOPS metrics. For smaller gp2 volumes, `BurstBalance` shows if the credit ran out. [[kc_iops]]",
+        "On RDS for PostgreSQL and MySQL, a gp3 volume under 400 GiB has 3,000 IOPS, and you can't buy more. From 400 GiB on, it starts at 12,000, and you can. [[rds_storage]]",
+        "In `vmstat`, `wa` is time in which the CPU had nothing to do but wait for the disk. `st` is time that the host took away from your virtual machine. [[m_vmstat]]"
+      ] },
+    joins: {
+      next: [
+        { q: "How many rows can a join return?", a: "Between none and all pairs. If a key appears 3 times on one side and 4 times on the other, you get 12 rows for it." },
+        { q: "How do you fix a sum that got too high?", a: "Sum first, then join. Or use `exists` if I only need to know that a payment is there." }
+      ] },
+    grouping: {
+      next: [
+        { q: "What is the difference between WHERE and HAVING?", a: "`WHERE` throws rows away before they're grouped. `HAVING` throws groups away afterwards. So a condition on a count has to be in `HAVING`. [[pg_agg]]" }
+      ] },
+    names: {
+      deep: [
+        "In SQL Server, each database has data files and a log file. tempdb is a system database that everyone shares, and it's created again at every start. [[ms_tempdb]]",
+        "Oracle: a switchover is planned and loses nothing. A failover is for a dead primary. [[ora_dg]]"
+      ] }
+  };
+  G.topics.forEach(function (t) {
+    var m = MORE[t.id]; if (!m) return;
+    if (m.next) t.next = m.next;
+    if (m.deep) t.deep = m.deep;
+    delete MORE[t.id];
+  });
+  if (Object.keys(MORE).length) throw new Error('db guide: no topic for ' + Object.keys(MORE).join(', '));
+})();

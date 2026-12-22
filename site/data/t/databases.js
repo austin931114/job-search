@@ -2456,5 +2456,736 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "aws-support-prep:aws-config"
     ]
+  },
+  {
+    "id": "acid",
+    "term": "ACID",
+    "full": "Atomic, consistent, isolated, durable",
+    "topic": "databases",
+    "match": [
+      "ACID"
+    ],
+    "short": "Four promises of a transaction: all or nothing, the rules hold, no half-finished work of others is visible, and a committed change survives a crash.",
+    "more": "The database keeps the last promise by writing each change to its log before it says \"committed\".",
+    "ex": "A bank transfer takes 50 from one account and adds it to another. If the server crashes in between, neither happens.",
+    "test": "Explain each letter with one example. The question behind it is often: what happens to my order if the server crashes right now?",
+    "see": [
+      "transaction",
+      "transaction-log",
+      "isolation-level"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:acid"
+    ]
+  },
+  {
+    "id": "isolation-level",
+    "term": "Isolation level",
+    "topic": "databases",
+    "match": [
+      "isolation level",
+      "Read Committed",
+      "Repeatable Read"
+    ],
+    "short": "How much a transaction sees of the changes that others commit while it runs.",
+    "more": "PostgreSQL, SQL Server and Oracle start with Read Committed: each statement sees what is committed at that moment. In SQL Server, a read also waits for open changes by default. MySQL starts with Repeatable Read: the whole transaction sees one picture.",
+    "ex": "A report adds up stock and orders in two queries. On Read Committed, a sale in between makes the two numbers disagree. On Repeatable Read in PostgreSQL or MySQL, both see the same moment. SQL Server needs Snapshot for that.",
+    "vs": "A lock makes others wait. An isolation level decides what you see.",
+    "test": "\"The numbers do not match when we run it during the day\" can be a question about this.",
+    "see": [
+      "transaction",
+      "db-lock",
+      "lost-update"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:isolation-level"
+    ]
+  },
+  {
+    "id": "lost-update",
+    "term": "Lost update",
+    "topic": "databases",
+    "match": [
+      "lost update"
+    ],
+    "short": "Two users read the same value, both change it, and the second write replaces the first.",
+    "ex": "Two requests read 100 credits. One writes 70, the other writes 50. The 30 are forgotten.",
+    "test": "Let the database calculate: `SET credits = credits - 50`. Or lock the row first with `SELECT ... FOR UPDATE`.",
+    "see": [
+      "isolation-level",
+      "transaction"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:lost-update"
+    ]
+  },
+  {
+    "id": "primary-key",
+    "term": "Primary key",
+    "topic": "databases",
+    "match": [
+      "primary key"
+    ],
+    "short": "The column, or group of columns, that names one row. It is unique and never empty.",
+    "ex": "`orders.id` is 88121 for exactly one order.",
+    "vs": "A foreign key points to a row in another table. In DynamoDB, the primary key is the partition key, plus the sort key if there is one.",
+    "test": "Snowflake records a primary key on normal tables but does not enforce it, so duplicates are possible there.",
+    "see": [
+      "foreign-key",
+      "partition-key",
+      "db-index"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-db:primary-key"
+    ]
+  },
+  {
+    "id": "foreign-key",
+    "term": "Foreign key",
+    "topic": "databases",
+    "match": [
+      "foreign key"
+    ],
+    "short": "A column that must point to an existing row in another table. The database refuses any other value, but accepts an empty one (NULL).",
+    "more": "PostgreSQL does not create an index on that column for you. Without one, deleting a customer has to read the whole orders table.",
+    "ex": "`orders.customer_id` holds the ID of a real customer, or NULL.",
+    "test": "Turn them off or create them later for a big load, then check the data when you turn them on.",
+    "see": [
+      "primary-key",
+      "db-index"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-db:foreign-key"
+    ]
+  },
+  {
+    "id": "normalization",
+    "term": "Normalization",
+    "topic": "databases",
+    "local": true,
+    "match": [
+      "normalization",
+      "normalized"
+    ],
+    "short": "Store each fact once, in the table where it belongs, and connect the tables with keys.",
+    "ex": "The customer's address is in `customers`, not in every order. When they move, one row changes.",
+    "vs": "Reports and warehouses often copy facts on purpose, so that they need fewer joins.",
+    "test": "Explain it with a spreadsheet that repeats an address 40 times. You do not need to recite the normal forms.",
+    "see": [
+      "relational-database",
+      "sql-join",
+      "data-warehouse"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:normalization"
+    ]
+  },
+  {
+    "id": "clustered-index",
+    "term": "Clustered index",
+    "topic": "databases",
+    "match": [
+      "clustered index"
+    ],
+    "short": "The table itself, stored in the order of one index.",
+    "more": "MySQL's InnoDB always does this with the primary key. SQL Server does it for the primary key too, unless you say otherwise. PostgreSQL does not: its rows and indexes are separate.",
+    "ex": "In InnoDB, a lookup by another index finds the primary key first and then goes to the table with it.",
+    "test": "In InnoDB, a long primary key makes every other index bigger, and a random one makes inserts slower.",
+    "see": [
+      "primary-key",
+      "db-index"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:clustered-index"
+    ]
+  },
+  {
+    "id": "composite-index",
+    "term": "Composite index",
+    "full": "An index on several columns",
+    "topic": "databases",
+    "match": [
+      "composite index",
+      "multicolumn index"
+    ],
+    "short": "One index on several columns, sorted by the first one, then by the second.",
+    "ex": "`(account_id, created_at)` goes straight to one account, with its rows already in order of time.",
+    "test": "Put the column with `=` first, then the one for sorting or ranges. An index on `(a, b)` helps little if the query filters only on `b`.",
+    "see": [
+      "db-index",
+      "covering-index",
+      "explain"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-db:composite-index"
+    ]
+  },
+  {
+    "id": "covering-index",
+    "term": "Covering index",
+    "topic": "databases",
+    "match": [
+      "covering index",
+      "index-only scan"
+    ],
+    "short": "An index that holds every column a query needs, so the database does not have to read the table.",
+    "ex": "A query asks only for `created_at` of one account. The index `(account_id, created_at)` has both.",
+    "test": "In PostgreSQL it works well only if vacuum keeps up. Look for `Heap Fetches` in the plan.",
+    "see": [
+      "composite-index",
+      "explain",
+      "pg-vacuum"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:covering-index"
+    ]
+  },
+  {
+    "id": "planner-statistics",
+    "term": "Planner statistics",
+    "topic": "databases",
+    "match": [
+      "planner statistics",
+      "table statistics",
+      "row estimate"
+    ],
+    "short": "What the database knows about its data, from samples: how many rows, how many different values, which ones are common.",
+    "more": "The planner uses them to guess how many rows each step returns, and chooses the plan by that guess.",
+    "ex": "After a big load it still expects 1 row for today and gets 200,000. It chooses a plan that is fine for 1 row.",
+    "test": "Compare estimated and actual rows in the plan. Far apart? Run `ANALYZE` first.",
+    "see": [
+      "explain",
+      "sequential-scan",
+      "cardinality"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-db:planner-statistics"
+    ]
+  },
+  {
+    "id": "n-plus-1-query",
+    "term": "N+1 queries",
+    "topic": "databases",
+    "local": true,
+    "match": [
+      "N+1"
+    ],
+    "short": "A page runs one query for a list, and then one more for every item in it.",
+    "ex": "1,200 projects lead to 1,201 queries. Each takes 0.1 ms in the database and 2.4 ms on the way.",
+    "vs": "In a data center, N+1 means one spare unit. It has nothing to do with this.",
+    "test": "The page is slow, but no single query is. Count the queries per page.",
+    "see": [
+      "sql-join",
+      "connection-pooling"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:n-plus-1-query"
+    ]
+  },
+  {
+    "id": "idle-in-transaction",
+    "term": "Idle in transaction",
+    "topic": "databases",
+    "match": [
+      "idle in transaction",
+      "idle in a transaction"
+    ],
+    "short": "A session that started a transaction and now does nothing. It keeps its locks until it commits or rolls back.",
+    "more": "`pg_cancel_backend` does not help, because no statement is running. `pg_terminate_backend` ends the session and undoes its changes.",
+    "ex": "Someone runs an `UPDATE` in a tool, gets a phone call, and never commits. Everyone who needs those rows waits.",
+    "test": "The usual start of a long line of waiting sessions. `idle_in_transaction_session_timeout` limits it.",
+    "see": [
+      "db-lock",
+      "head-blocker",
+      "transaction"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-db:idle-in-transaction"
+    ]
+  },
+  {
+    "id": "head-blocker",
+    "term": "Head blocker",
+    "topic": "databases",
+    "match": [
+      "head blocker",
+      "blocking session"
+    ],
+    "short": "The session at the start of a line of waiting sessions. It blocks others and waits for nobody.",
+    "ex": "140 requests wait for a migration, and the migration waits for a report. The report is the head blocker.",
+    "test": "Follow \"who waits for whom\" until you reach a session that waits for nobody. In PostgreSQL use `pg_blocking_pids`, in SQL Server `blocking_session_id`.",
+    "see": [
+      "db-lock",
+      "idle-in-transaction",
+      "deadlock"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-db:head-blocker"
+    ]
+  },
+  {
+    "id": "ddl",
+    "term": "DDL",
+    "full": "Data definition language",
+    "topic": "databases",
+    "match": [
+      "DDL",
+      "schema change"
+    ],
+    "short": "Statements that change the structure, such as `CREATE TABLE` and `ALTER TABLE`, and not the rows.",
+    "more": "In MySQL each of them commits by itself. In PostgreSQL most of them can be undone together with their transaction.",
+    "ex": "`ALTER TABLE orders ADD COLUMN note text;` is quick, but it needs the table alone for a moment.",
+    "test": "It waits behind a long query, and everyone else waits behind it. Use `lock_timeout` and try again.",
+    "see": [
+      "db-lock",
+      "transaction",
+      "db-migration"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:ddl"
+    ]
+  },
+  {
+    "id": "pg-vacuum",
+    "term": "Vacuum",
+    "full": "PostgreSQL's cleanup of old row versions",
+    "topic": "databases",
+    "match": [
+      "autovacuum",
+      "dead rows",
+      "dead tuples"
+    ],
+    "short": "PostgreSQL keeps the old version of a changed row. Vacuum later marks it as free space.",
+    "more": "It runs by itself in the background (autovacuum). It usually does not make the file smaller. It lets new rows use the space.",
+    "ex": "A table has 2 million live rows and 11 million dead ones, because an old transaction still needs them.",
+    "vs": "In Redshift, `VACUUM` also sorts the rows again. In Snowflake, there is nothing like it to run.",
+    "test": "If it runs but removes nothing, look for the oldest open transaction and for unused replication slots.",
+    "see": [
+      "table-bloat",
+      "idle-in-transaction",
+      "replication-slot"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:pg-vacuum"
+    ]
+  },
+  {
+    "id": "table-bloat",
+    "term": "Bloat",
+    "topic": "databases",
+    "match": [
+      "bloat"
+    ],
+    "short": "Space in a table or index that is full of dead rows or empty gaps, so every query reads more pages than it needs.",
+    "ex": "A table grows from 14 MB to 54 MB with the same number of live rows.",
+    "test": "Remove the reason first, then decide if a rebuild is worth it. `VACUUM FULL` blocks the table while it works.",
+    "see": [
+      "pg-vacuum"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:table-bloat"
+    ]
+  },
+  {
+    "id": "db-checkpoint",
+    "term": "Checkpoint (database)",
+    "topic": "databases",
+    "local": true,
+    "match": [
+      "checkpoint"
+    ],
+    "short": "A point up to which all changes are safely written from memory to the data files.",
+    "more": "After a crash, it repeats the log from the last checkpoint on. PostgreSQL does one at least every 5 minutes by default.",
+    "ex": "PostgreSQL spreads this writing over most of the 5 minutes, so that other work stays fast. `checkpoints are occurring too frequently` in its log is a hint to raise `max_wal_size`.",
+    "vs": "A checkpoint in Spark or Flink saves the state of a job, not database pages.",
+    "test": "Fewer checkpoints mean less writing, but a longer start after a crash.",
+    "see": [
+      "transaction-log"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:db-checkpoint"
+    ]
+  },
+  {
+    "id": "logical-replication",
+    "term": "Logical replication",
+    "topic": "databases",
+    "match": [
+      "logical replication"
+    ],
+    "short": "Copies the changes of chosen tables as rows, so that the two servers can have different versions.",
+    "ex": "Moving from PostgreSQL 14 to 17 with only minutes of downtime.",
+    "vs": "Physical (streaming) replication copies the whole server byte by byte, and both sides need the same major version.",
+    "test": "It does not copy schema changes, and it does not keep sequences up to date. Both are classic reasons for trouble on the day of the switch.",
+    "see": [
+      "replication",
+      "cutover",
+      "pipe-cdc"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:logical-replication"
+    ]
+  },
+  {
+    "id": "replication-slot",
+    "term": "Replication slot",
+    "topic": "databases",
+    "match": [
+      "replication slot"
+    ],
+    "short": "PostgreSQL's promise to keep every change until one certain reader has received it.",
+    "ex": "A trial of a copy tool ended nine days ago. Its slot stayed, and the change log grew to 760 GB.",
+    "test": "Disk full, but the tables are small? Look for inactive slots. `max_slot_wal_keep_size` sets a limit.",
+    "see": [
+      "replication",
+      "transaction-log",
+      "storage-full"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:replication-slot"
+    ]
+  },
+  {
+    "id": "cutover",
+    "term": "Cutover",
+    "topic": "databases",
+    "match": [
+      "cutover"
+    ],
+    "short": "The moment when the users move from the old system to the new one.",
+    "more": "Before it: rehearse, compare the data, decide how you would go back. During it: stop writes, wait until the last change has arrived, set the counters, move the app.",
+    "ex": "Sunday, 02:00: ten minutes read-only, then the app connects to the new database.",
+    "test": "Name the way back. After the first new order on the new side, going back would lose it.",
+    "see": [
+      "dms",
+      "logical-replication",
+      "pipe-cdc"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-db:cutover"
+    ]
+  },
+  {
+    "id": "backfill",
+    "term": "Backfill",
+    "topic": "databases",
+    "match": [
+      "backfill"
+    ],
+    "short": "Filling in old data afterwards, for example a new column for rows that already exist.",
+    "ex": "Update 80 million rows in batches of 5,000, with a commit after each batch and a pause if a replica falls behind.",
+    "test": "Ask: can it be stopped and started again? One huge `UPDATE` cannot.",
+    "see": [
+      "db-migration",
+      "transaction"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:backfill"
+    ]
+  },
+  {
+    "id": "statement-timeout",
+    "term": "Statement timeout",
+    "topic": "databases",
+    "match": [
+      "statement timeout",
+      "statement_timeout"
+    ],
+    "short": "A limit after which the database stops a statement by itself.",
+    "more": "In PostgreSQL it is off by default, and the time a statement waits for a lock counts too.",
+    "ex": "The web server gives up after 60 seconds, so the database limit is set to 55. Then no forgotten query keeps running.",
+    "vs": "`lock_timeout` limits only the waiting for a lock.",
+    "test": "Several layers have a timeout. Find out which one ended the request before you change any.",
+    "see": [
+      "db-lock",
+      "idle-in-transaction"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:statement-timeout"
+    ]
+  },
+  {
+    "id": "data-corruption",
+    "term": "Data corruption",
+    "topic": "databases",
+    "match": [
+      "data corruption",
+      "corrupted page",
+      "invalid page"
+    ],
+    "short": "Data on the disk that no longer is what the database wrote, usually because of hardware, storage or a file copy that was cut off.",
+    "ex": "`invalid page in block 0 of relation` for one table, while all other tables work.",
+    "test": "Keep a copy first. An index can be built again. A table has to come from a replica or a backup. Repair tools that delete pages are the last resort.",
+    "see": [
+      "db-snapshot",
+      "replication"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:data-corruption"
+    ]
+  },
+  {
+    "id": "tempdb",
+    "term": "tempdb",
+    "topic": "databases",
+    "match": [
+      "tempdb"
+    ],
+    "short": "SQL Server's shared work space for temporary tables, sorts and old row versions. It is created again at every start.",
+    "ex": "One report sorts a huge table and fills it. Queries of other people fail too.",
+    "test": "Find the session that uses it. A restart empties it, but the same query will fill it again.",
+    "see": [
+      "storage-full"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-db:tempdb"
+    ]
+  },
+  {
+    "id": "sql-exists",
+    "term": "EXISTS and NOT EXISTS",
+    "topic": "databases",
+    "code": true,
+    "match": [
+      "NOT EXISTS",
+      "EXISTS"
+    ],
+    "short": "Asks if at least one matching row is there, without joining it. It never multiplies rows.",
+    "ex": "`SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);` lists customers without orders.",
+    "vs": "`NOT IN` returns nothing at all if the list contains one NULL.",
+    "test": "\"Find the ones without\" is a common SQL task: use `NOT EXISTS`, or `LEFT JOIN` with `IS NULL`.",
+    "see": [
+      "left-join",
+      "sql-null",
+      "join-fan-out"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-db:sql-exists"
+    ]
   }
 ]);

@@ -370,6 +370,7 @@ Prep.ready(function (R) {
   /* checks shared by write, analyst sql and script: {label, re} must match, {label, not} must not match, {label, len:[min,max]} words.
      cs: true makes a pattern case-sensitive, because tail -F is not tail -f. */
   function runChecks(text, n) {
+    text = text.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"'); // an iPad types curly quotes, the checks look for straight ones
     var got = 0, h = '<h3>Automatic checks</h3><ul class="checks">';
     cur.checks.forEach(function (c) {
       var ok, fl = c.cs ? '' : 'i';

@@ -1,0 +1,216 @@
+// Databases interview guide, part 5: moves, upgrades and changes, the server underneath, SQL to write, and other engines.
+(function () {
+  var G = window.INTERVIEW.db;
+  G.topics = G.topics.concat([
+    // ------------------------------------------------------------ moves, upgrades and changes
+    { id: "migrate", group: "change", imp: "more", title: "Moving a database",
+      what: "Copy everything once, keep the copy up to date while the old one still runs, then switch the app over. AWS's posting for a database support engineer names migrations, and two AWS candidates report questions about them. [[aws_job r22]] AWS's tool for it is DMS, the Database Migration Service. In AWS Support, DMS can also mean a team: Developer and Mobile Services. [[aws_leo]]",
+      table: { head: ["What people check", "What they forget", "What happens then"],
+        rows: [
+          ["Row counts", "The ID counters (sequences)", "The first insert fails: `duplicate key value` [[pg_lrlim]]"],
+          ["Tables", "Other indexes, foreign keys, triggers. DMS creates tables and primary keys, and little else [[dms_tr]]", "Slow queries, and rules that no longer run"],
+          ["Data types", "Very long texts and JSON. DMS cuts them at 32 KB by default [[dms_best]]", "Broken documents, and a warning only in the task log [[dms_best]]"],
+          ["The app's user", "Rights, settings, time zone, and how text is sorted and compared", "`permission denied`, or other results"],
+          ["The copy is finished", "How you'd go back", "No way out on a bad night"]
+        ] },
+      checks: [
+        "Before: list the engine versions, size, extensions, tables without a primary key, long transactions, and how long the app may be down.",
+        "During: `CDCLatencySource` says how far DMS is behind in reading, `CDCLatencyTarget` in writing. If only the second one is high, check the new database first, then the network and DMS's own server. [[dms_lat kc_dms]]",
+        "Before the switch: turn on DMS data validation, or compare counts and sums yourself. [[dms_valid]]",
+        "The switch: stop writes, wait until nothing is left to copy, set the counters, turn on triggers and backups, move the app, and keep the old one for a while. [[pg_lrlim dms_best]]"
+      ],
+      q: "A customer wants to move a large database to AWS with very little downtime. How would you plan it?",
+      a: "I'd start with questions: which engine and version, how big, how many changes per second, and how much downtime is really allowed. If a few hours are fine, a dump and restore is simple and safe. If not, I copy everything once and keep the new one up to date by following the change log. On AWS that's the job of DMS, or of the engine's own replication when both sides are the same engine. Then I test before the real date: a full rehearsal with a copy, to see how long it takes and what breaks. The usual surprises are missing indexes, ID counters that start again at one, users and permissions, and very long texts that get cut. For the switch, I stop writes, wait until the copy is up to date, compare the numbers, and point the app at the new address. And I agree on a way back first: until when can we return, and what happens to new data?",
+      basis: "know", s: "dms_best dms_lat dms_valid pg_lrlim" },
+
+    { id: "upgrade", group: "change", imp: "less", title: "Upgrading the database",
+      what: "A minor version fixes bugs and is usually a short restart. A major version can change behavior, so it needs a test. [[pg_upg rds_major]]",
+      breaks: [
+        "Queries are slow afterwards. The planner has no statistics yet, or it now picks other plans. On RDS for PostgreSQL, run `ANALYZE` after a major upgrade. [[rds_major]]",
+        "The upgrade is refused: an old replication slot, an unfinished prepared transaction, or an extension that isn't supported. [[rds_major]]",
+        "The app can't connect any more: an old driver, or encryption that is now required. [[rds_ssl]]",
+        "There's no way back, because automatic backups were off and nobody took a snapshot. [[rds_major]]"
+      ],
+      cmds: [
+        { c: "select version();", m: "What is really running." },
+        { c: "pg_upgrade --check -b OLD/bin -B NEW/bin -d OLD/data -D NEW/data", m: "On your own server: looks for problems and changes nothing. [[pg_pgupg]]" },
+        { c: "ANALYZE;", m: "Fresh statistics for the whole database. Do it before the users come back. [[rds_major]]" }
+      ],
+      q: "How do you upgrade a production database to a new major version safely?",
+      a: "I'd do it twice: first on a copy, then for real. I restore a snapshot, upgrade that copy, and measure how long it takes. Then I run the app's tests and its most important queries against it, and compare the plans. I also read the release notes for things that were removed, and check the drivers and the extensions. For the real one, I take a snapshot just before, tell people the time window, and write down when we would go back. If an hour of downtime is too much, I'd use a blue/green deployment on RDS: the new version runs next to the old one and stays in sync, and the switch usually takes less than a minute. Afterwards I run ANALYZE, because old statistics may be gone, and I watch the slowest queries for a day. The old one stays until the customer has said that everything works.",
+      basis: "know", s: "rds_major rds_bg pg_pgupg" },
+
+    { id: "ddl", group: "change", imp: "less", title: "Changing a table that is in use",
+      what: "The change itself is often instant. Getting the lock for it is the risk. GitLab's database engineers review such changes for other teams. [[pg_alter gl_dbre]]",
+      table: { head: ["Step", "Why"],
+        rows: [
+          ["`set lock_timeout = '2s';`", "It gives up instead of making everyone wait behind it. [[pg_client]]"],
+          ["Add the column with no rewrite of the table", "A constant default is fine in PostgreSQL. A value that is different for each row rewrites the table. [[pg_alter]]"],
+          ["Fill old rows in small batches", "One huge update holds its locks to the end and makes replicas fall behind"],
+          ["Create the index `CONCURRENTLY`", "Writes keep working. If it fails, it leaves an invalid index to remove. [[pg_create]]"],
+          ["Add a constraint as `NOT VALID`, then validate it", "The long check runs with a weaker lock. [[pg_alter]]"],
+          ["Remove the old column in a later release", "The old code still reads it until every server has the new version"]
+        ] },
+      checks: [
+        "Look for long transactions first. One old report is enough to hold up the change.",
+        "PostgreSQL can undo a schema change inside a transaction. MySQL can't: `ALTER TABLE` commits everything before it. [[my_implicit]]"
+      ],
+      q: "A migration took 10 milliseconds in staging and froze production for four minutes. Why?",
+      a: "The change was fast, but it had to wait for its lock. In production some long query or an open transaction was using the table. The ALTER TABLE waited for it, and every new query on that table waited behind the ALTER. Staging had no such query, so nobody saw it. To get the site back, I cancel the migration first, because it can be run again. Then I look for the session it was waiting for. To prevent it, I give every migration a short lock timeout, like two seconds, so it fails instead of blocking everyone, and then tries again. I check for long transactions before I start. And I split big changes: add the column, fill it in small batches, build the index without blocking writes, and remove the old column in a later release. That way the old and the new version of the app both work at every step.",
+      basis: "know", s: "pg_alter pg_client pg_create" },
+
+    // ------------------------------------------------------------ the server underneath
+    { id: "disk", group: "server", imp: "less", title: "The disk is full",
+      what: "First make it write again safely. Then find what grew, or it fills up again. [[rds_trouble]]",
+      table: { head: ["What grew", "Why", "Safe fix"],
+        rows: [
+          ["Change log", "A replication slot that nobody reads, or archiving that fails [[pg_slots pg_pitr]]", "Drop the unused slot, or repair the archiving"],
+          ["Temporary files", "A huge sort or join [[pg_mem]]", "Cancel the query"],
+          ["A table", "Old data, or dead rows [[pg_vac]]", "Drop old partitions. A rebuild needs space first"],
+          ["SQL Server's log", "No log backups with the full recovery model [[ms_full]]", "Back up the log"],
+          ["tempdb in SQL Server", "Big sorts, temporary tables, old row versions [[ms_tempdb]]", "Find the session that uses it"]
+        ] },
+      checks: [
+        "Look at the shape of the free space graph. A steady slope is something that always grows. A cliff is one job.",
+        "On RDS, storage can grow in place but not shrink. For that you need a new copy, for example a blue/green deployment. [[rds_store rds_bgnew]]",
+        "RDS autoscaling has a maximum, and it waits between two increases. One big load can outrun it. [[rds_auto]]"
+      ],
+      q: "The disk is full, the database is down, and the tables are only 200 GB of 1 TB. Where do you look?",
+      a: "First I get it writing again, so I add storage. On RDS I choose the size carefully, because making it smaller later means moving to a new copy. Then I look for the other 800 gigabytes. My first guess is the change log. PostgreSQL keeps it for every registered reader, and if a tool was switched off but its replication slot stayed, the log grows forever. I list the slots and look for one that's inactive and holds a lot. Before I drop it, I ask the team if anything still needs it. I never delete log files by hand, because the database may need them to start. If it isn't the log, I check temporary files, server logs and other databases on the same machine. Last, I add alerts at several levels, and one for inactive slots, so next time we hear about it days earlier.",
+      basis: "know", s: "pg_slots rds_store rds_trouble" },
+
+    { id: "iostat", group: "server", imp: "less", title: "Reading iostat and vmstat",
+      what: "\"Here is the output. What do you see?\" An Elastic candidate reports that they had to compare iostat from two machines. [[m_iostat m_vmstat r22]]",
+      ex: { label: "Two servers, same workload (example numbers)",
+        code: "iostat -xy 1 1          r/s   w/s  r_await  w_await  aqu-sz  %util\nserver A   nvme1n1     2750   150      0.9      1.2     2.7     62\nserver B   nvme1n1     2860   140     38.0     41.0   114.4    100",
+        note: "Both finish about 3,000 reads and writes per second. A answers in 1 ms. On B, every request takes about 40 ms, and 114 of them stand in line. B's reads and writes add up to exactly 3,000 per second, a typical limit of a cloud disk. Check its type and settings." },
+      table: { head: ["Column", "What it tells you", "Trap"],
+        rows: [
+          ["`r_await`, `w_await`", "Milliseconds per read and write, including the time in line", "Compare with a good server, not with a fixed number"],
+          ["`aqu-sz`", "How many requests stand in line", "A long line with a short wait is fine"],
+          ["`%util`", "How much of the time the disk was busy", "On SSDs, 100% doesn't mean that it can't do more [[m_iostat]]"],
+          ["vmstat `r`", "Programs that want CPU now", "More than the number of cores means a line"],
+          ["vmstat `si`, `so`", "Memory moved from and to swap", "Steady numbers there mean too little memory"]
+        ] },
+      checks: [
+        "The first report shows the average since boot. Skip it, or use `-y`. [[m_iostat]]",
+        "Say what is normal first, then what isn't. Then give the next check."
+      ],
+      q: "Here is iostat from two database servers. Which one has a problem, and what would you check next?",
+      a: "I compare them line by line. Both finish about the same number of reads and writes per second. Server A answers each one in about a millisecond. Server B needs around forty, and more than a hundred requests are waiting in line. So B's disk gets more requests than it can answer. I also see that B's reads and writes add up to a round number, three thousand per second. That looks like a limit of the disk, not like broken hardware. So next I'd compare the disk type and its limits on both servers. On AWS I'd look at the queue depth and the IOPS metrics, and check if a burst credit has run out. I wouldn't trust the percent busy column alone, because modern disks do many things at once. What iostat doesn't tell me is why there are so many requests. So I'd look for a query that suddenly reads far more than before, and only then talk about a faster disk.",
+      basis: "know", s: "m_iostat kc_iops rds_storage" },
+
+    { id: "memory", group: "server", imp: "less", title: "Memory and swap",
+      what: "A database uses memory on purpose, to keep pages close. High use is normal. Swapping, and a killed process, are not.",
+      breaks: [
+        "Too many connections, or many big sorts at the same time. In PostgreSQL, `work_mem` counts for each sort, not for each query. [[pg_mem]]",
+        "Linux kills the database when memory runs out. The kernel log shows `Out of memory: Killed process`. PostgreSQL then closes all connections and usually recovers by itself. The apps must connect again. [[pg_kernel]]",
+        "The server swaps, and everything gets slow at once. On RDS, some swap is normal while enough memory stays free. [[kc_swap]]"
+      ],
+      cmds: [
+        { c: "free -h", m: "`available` is what programs can still get. A low `free` alone is normal. [[m_free]]" },
+        { c: "vmstat 1", m: "Watch `si` and `so`. Zeros are good. [[m_vmstat]]" },
+        { c: "journalctl -k | grep -i 'killed process'", m: "Was the database killed for memory?" }
+      ],
+      q: "The database restarted by itself last night. The log says a process was terminated by signal 9. What happened?",
+      a: "Signal 9 means that something killed it from outside. It didn't crash by itself. The most common reason on Linux is that the server ran out of memory, and the kernel picked the biggest process. So I look in the kernel's log at that time for the words \"killed process\". If I find it, I ask what used the memory: too many connections, one report with a huge sort, or another program on the same machine. In PostgreSQL the memory setting for sorts counts for each sort in each session, so a generous value and a hundred users can be too much. Restarting is the database's normal reaction, because the shared memory could be damaged. The data is fine, since it recovers from its log. To prevent it, I'd lower that setting or the number of connections, and give the one big report its own value. If it happens on RDS, I'd check the free memory metric first.",
+      basis: "know", s: "pg_kernel pg_mem kc_lowmem" },
+
+    // ------------------------------------------------------------ SQL
+    { id: "joins", group: "sql", imp: "more", title: "Joins, and rows that go missing",
+      what: "An inner join keeps only pairs. A left join keeps every row of the first table. [[pg_join]]",
+      ex: { label: "Find customers with no orders (tested on PostgreSQL 16)",
+        code: "select c.name\nfrom customers c\nleft join orders o on o.customer_id = c.id\nwhere o.id is null;\n\n-- the same with NOT EXISTS, which is safe with NULLs\nselect name from customers c\nwhere not exists (select 1 from orders o\n                  where o.customer_id = c.id);" },
+      breaks: [
+        "A filter such as `o.status = 'paid'` in `WHERE` removes the customers without orders. Put it into `ON`. [[pg_join]]",
+        "`NOT IN (select customer_id ...)` returns nothing at all if one `customer_id` is NULL. [[pg_sub]]",
+        "A join repeats rows. An order with two payments is counted twice, so the total is too high. In my test, 120 became 170."
+      ],
+      checks: [
+        "Count the rows before and after each join. If the number grows, one side has several matches.",
+        "Test your query on five rows that you can check in your head. Include a NULL and a customer without orders."
+      ],
+      q: "Write a query that shows every customer and the number of paid orders, including customers with none.",
+      a: "I start from the customers, because every one of them has to appear. Then I left join the orders, and here's the trap: the condition \"paid\" has to go into the join, not into the where. If I put it into the where, customers without orders have NULL there, so they get filtered out, and my left join has become an inner join. Then I group by customer and count the order's ID, not the star. Count star would give one for a customer with no orders, because the row still exists. Before I hand it over, I'd test it with a few rows: a customer with two paid orders, one with only a failed order, and one with none. I should see two, zero and zero. I say all this while I write, because the interviewer wants to hear how I check it.",
+      basis: "know", s: "pg_join",
+      c: ["select c.id, c.name, count(o.id) as paid_orders from customers c left join orders o on o.customer_id = c.id and o.status = 'paid' group by c.id, c.name order by paid_orders desc;"] },
+
+    { id: "grouping", group: "sql", imp: "more", title: "Grouping, and finding duplicates",
+      what: "`WHERE` filters rows before grouping. `HAVING` filters the groups afterwards. [[pg_agg]]",
+      ex: { label: "Three queries worth knowing by heart (tested)",
+        code: "-- values that appear more than once\nselect email, count(*)\nfrom customers\ngroup by email\nhaving count(*) > 1;\n\n-- share of failed orders per customer\nselect customer_id,\n  round(100.0 * count(*) filter (where status = 'failed')\n        / count(*), 1) as pct_failed\nfrom orders\ngroup by customer_id;\n\n-- delete the copies, keep the newest\ndelete from people p\nusing (select id, row_number() over\n         (partition by email order by id desc) as rn\n       from people where email is not null) d\nwhere p.id = d.id and d.rn > 1;",
+        note: "`filter` and `delete ... using` are PostgreSQL. In MySQL or SQL Server, write `sum(case when status = 'failed' then 1 else 0 end)` and `delete p from people p join (...) d on ...`." },
+      breaks: [
+        "`count(*)` counts rows. `count(column)` skips NULLs. The two numbers can differ.",
+        "`100 * 1 / 3` is 33 in many databases, because whole numbers stay whole. Write `100.0`.",
+        "`partition by` and `group by` put all empty values (NULL) into one group. Without `where email is not null`, the delete keeps only one of all the people without an email. I tried it.",
+        "A delete without checking. First run the inner select, look at the rows, then delete inside a transaction."
+      ],
+      checks: [
+        "Ask what counts as a duplicate: the same email, or the same email and the same day?",
+        "After the cleanup, add a unique constraint. Without it, the copies come back."
+      ],
+      q: "A table has duplicate rows. How do you find them, remove them, and stop them from coming back?",
+      a: "First I ask what a duplicate is here, for example the same email. To find them, I group by email and keep the groups with more than one row. Then I decide which one stays, usually the newest, and I ask the owner of the data, because the older row may have orders attached. To delete the others, I number the rows inside each email with row number, newest first, and delete everything above one. I look at that list before I delete, and I do it inside a transaction. To stop it, I add a unique constraint, so the database refuses the next copy. And I look for the cause. Often a job was repeated after a timeout, without a check. At work, scripts in SQL, Bash and C#, together with Great Expectations checks, cut our validation time by half. So I like checks that run on every load, not once a year.",
+      basis: "work", s: "pg_agg pg_win" },
+
+    { id: "window", group: "sql", imp: "less", title: "Window functions",
+      what: "They calculate over a group of rows but keep every row. Use them for \"the latest per customer\" and \"compared with the row before\". [[pg_win]]",
+      ex: { label: "The newest order of each customer (tested)",
+        code: "select customer_id, id, amount\nfrom (\n  select o.*, row_number() over\n    (partition by customer_id\n     order by created_at desc) as rn\n  from orders o\n) t\nwhere rn = 1;",
+        note: "You can't write `where row_number() ... = 1` directly, because window functions run after `WHERE`. That's why there is an outer query. [[pg_win]]" },
+      table: { head: ["Function", "Scores 90, 90, 80 become", "Use it for"],
+        rows: [
+          ["`row_number()`", "1, 2, 3", "Exactly one row per group"],
+          ["`rank()`", "1, 1, 3", "Places in a race"],
+          ["`dense_rank()`", "1, 1, 2", "\"The second highest value\""],
+          ["`lag(x)`", "The value of the row before", "Change from day to day"]
+        ] },
+      checks: [
+        "Say what a tie should do before you choose between the first three.",
+        "Say it in words first: \"For each customer, sort by date, take the first.\""
+      ],
+      q: "How would you get the latest order for every customer?",
+      a: "In words: for each customer, sort the orders by date, newest first, and take the first one. That's a window function. I use row number, partitioned by customer and ordered by date descending, and keep the rows with number one. It has to be in an inner query, because the number doesn't exist yet when the where clause runs. Then I ask one question: what if two orders have the same time? Row number picks one of them by chance, so I'd add the order ID to the sorting to get the same answer every time. If the table is big, I also think about speed. An index on customer and date helps, because the rows are then already in the right order. In PostgreSQL there's a shorter way with distinct on. But row number works in nearly every database, so I'd write that one in an interview.",
+      basis: "know", s: "pg_win pg_sel" },
+
+    // ------------------------------------------------------------ other engines
+    { id: "names", group: "engines", imp: "less", title: "The same thing in four relational databases",
+      what: "The questions stay the same, and only the names change. If the posting names an engine, treat its column as More important.",
+      table: { head: ["Question", "PostgreSQL", "MySQL", "SQL Server, Oracle"],
+        rows: [
+          ["Who is doing what?", "`pg_stat_activity` [[pg_act]]", "`SHOW FULL PROCESSLIST`", "`sys.dm_exec_requests` [[ms_exec]]. Oracle: `V$SESSION`"],
+          ["What cost the most?", "`pg_stat_statements` [[pg_stmt]]", "`sys.statement_analysis` [[my_sys]]", "Query Store [[ms_qs]]. Oracle: an AWR report [[ora_awr]]"],
+          ["Old row versions", "In the table, cleaned by vacuum [[pg_vac]]", "Undo log, cleaned by purge [[my_purge]]", "Version store in tempdb [[ms_tempdb]]. Oracle: undo"],
+          ["Change log", "WAL [[pg_wal]]", "Redo log and binary log [[my_rec]]", "Transaction log [[ms_log]]. Oracle: redo log"],
+          ["Take over", "A standby is promoted [[pg_fail]]", "A replica is promoted", "Always On groups. Oracle: Data Guard, switchover or failover [[ora_dg]]"],
+          ["Default isolation", "Read Committed [[pg_iso]]", "Repeatable Read [[my_iso]]", "Read Committed in both [[ms_iso ora_iso]]"]
+        ] },
+      checks: [
+        "Learn one engine well, and only the first commands of a second one.",
+        "Say it openly: \"I know PostgreSQL best. In SQL Server I'd look for the same thing in the requests view.\""
+      ],
+      q: "You know PostgreSQL. Our customers use SQL Server and Oracle. How would you handle that?",
+      a: "The questions stay the same in every relational database: is it working or waiting, which statement, what changed? What changes is where I look. In SQL Server, I'd start with the running requests and their wait types, and follow the blocking session to the first one. I've built ETL pipelines on SQL Server, and I've made a data warehouse 20% faster, so this work isn't new to me. Oracle I'd have to learn. I know the names of the parts: the redo log, undo, Data Guard for the standby, and the AWR report, which shows what the database did in one period, such as the bad hour. I wouldn't pretend to know more than that. For the first weeks I'd check the documentation before I change anything, and I'd ask a colleague to review my first cases. What I bring on day one is the method, and answers that customers understand.",
+      basis: "work", s: "ms_exec ms_block ora_awr ora_dg",
+      own: "Say which database the warehouse ran on, and what you changed to make it 20% faster. They will ask." },
+
+    { id: "nosql", group: "engines", imp: "less", title: "MongoDB, DynamoDB, Redis and Snowflake in one page",
+      what: "Learn one typical failure for each. That's usually enough, unless the job is at that company.",
+      table: { head: ["Engine", "Where to look first", "The typical failure"],
+        rows: [
+          ["MongoDB", "`db.currentOp()`, `.explain(\"executionStats\")` [[mg_op mg_plan]]", "`COLLSCAN`: four million documents read to return fifty. Index order: equality, sort, range [[mg_esr]]"],
+          ["DynamoDB", "The reason in the throttling error [[dd_throttle]]", "All writes use one key, such as today's date. One partition takes about 1,000 writes of up to 1 KB per second [[dd_part]]"],
+          ["Redis", "`SLOWLOG GET`, memory use [[rd_lat]]", "One slow command holds up everyone, because it does one thing at a time [[rd_lat]]"],
+          ["Snowflake", "Query History, then the query profile [[sf_prof]]", "The query waits in line, reads too many partitions, or spills to disk. Each needs a different fix [[sf_queue]]"]
+        ] },
+      checks: [
+        "Redis: if the primary keeps nothing on disk and restarts by itself, it comes back empty, and its replicas copy the empty state. [[rd_rep]]",
+        "MongoDB: a member that was away longer than the change log (oplog) reaches back needs a full new copy. [[mg_resync]]",
+        "DynamoDB: one Query or Scan call returns at most 1 MB. If rows are missing, the code probably reads only the first page. [[dd_page]]"
+      ],
+      q: "DynamoDB refuses some writes, but the table is far below its capacity. How can that be?",
+      a: "The limit isn't only for the table. Each partition has its own, about a thousand small writes per second. The partition key decides where an item goes. If the key is today's date, every write of the day lands in the same place, and that one partition is full while the rest of the table is idle. So I'd ask for the key and for the exact reason in the error, because DynamoDB says whether the table, an index or a key range is over the limit. If it's a key range and one key takes most of the writes, more capacity hardly helps. The writes have to be spread out. A quick way is to add a number from zero to nine to the key, so there are ten places. The price is that reading a full day now takes ten queries, so I'd agree on that with the customer first. In the long run, a key that already varies, like the device or the customer, is better.",
+      basis: "know", s: "dd_throttle dd_hot" }
+  ]);
+})();

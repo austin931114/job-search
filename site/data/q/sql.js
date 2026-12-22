@@ -15,6 +15,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support",
       "dc-capacity"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "You need regions whose total sales exceed 1,000,000. Where does the condition `SUM(amount) > 1000000` go?",
     "o": [
       "In a HAVING clause, after GROUP BY",
@@ -43,11 +46,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "sql-02",
     "t": "sql",
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "This query lists each customer and a number of orders. What does it show for Cara, who has no orders?\n\n`SELECT c.name, COUNT(*) AS n_orders FROM customers c LEFT JOIN orders o ON o.customer_id = c.id GROUP BY c.name;`",
     "x": "customers\nid | name\n1 | Ana\n2 | Ben\n3 | Cara\n\norders\nid | customer_id | status | amount\n10 | 1 | shipped | 40\n11 | 1 | returned | 25\n12 | 2 | pending | 60",
     "o": [
@@ -75,11 +83,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "sql-05",
     "t": "sql",
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "Four reps have scores 90, 90, 80, and 70. What does `RANK() OVER (ORDER BY score DESC)` give the rep with 80?",
     "o": [
       "3",
@@ -140,11 +153,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "sql-08",
     "t": "sql",
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A column holds 10, NULL, and 20. What do `AVG(v)`, `COUNT(v)`, and `COUNT(*)` return?",
     "o": [
       "10, 3, 3",
@@ -329,11 +347,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "sql-15",
     "t": "sql",
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "roles": [
-      "analyst"
+      "analyst",
+      "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "You want loans with no closing date. `WHERE close_date = NULL` returns no rows. Which condition works?",
     "o": [
       "`WHERE close_date = ''`",
@@ -360,11 +383,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "sql-03",
     "t": "sql",
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "After migrating `customers`, both systems return `COUNT(*) = 120000`. You also run `COUNT(email)`: the source returns `118500` and the target returns `96200`. What does this tell you?",
     "o": [
       "The target holds 22300 duplicate emails that COUNT merged into one",
@@ -391,11 +419,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "sol-sql-05",
     "t": "sql",
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Table `subscriptions(customer_id, plan, updated_at)` has many rows per customer. The customer wants one row per customer with the current plan. Which approach is correct?",
     "o": [
       "Number rows with `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY updated_at DESC)` in a subquery, then keep row number 1 in the outer query",
@@ -453,11 +486,16 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "sol-sql-08",
     "t": "sql",
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A customer's DBA asks for the plan of a slow `DELETE FROM events WHERE created_at < '2024-01-01'` on production. You want real timings. What should you do?",
     "o": [
       "Run `EXPLAIN ANALYZE` as is, since it only estimates and changes nothing",
@@ -707,13 +745,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "sql-06",
     "t": "sql",
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "roles": [
       "data-ai",
       "analyst",
-      "solutions"
+      "solutions",
+      "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A report lists customers who never ordered. One order has no customer. What does the query return?",
     "x": "customers          orders\nid | name          order_id | customer_id\n1  | ana           10       | 1\n2  | ben           11       | 1\n3  | cy            12       | NULL\n\nSELECT name FROM customers\nWHERE id NOT IN (SELECT customer_id FROM orders);",
     "o": [
@@ -743,12 +786,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "dai-sql-07",
     "t": "sql",
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "roles": [
       "data-ai",
-      "solutions"
+      "solutions",
+      "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "PostgreSQL rejects this query. Which rewrite returns each customer whose payments sum to more than 100 (ana 120, ben 150)?",
     "x": "payments\ncustomer | amount\nana      | 80\nana      | 40\nben      | 150\ncy       | 30\n\nSELECT customer, SUM(amount) AS total\nFROM payments\nWHERE total > 100\nGROUP BY customer;",
     "o": [
@@ -777,12 +825,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "id": "dai-sql-08",
     "t": "sql",
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "roles": [
       "data-ai",
-      "analyst"
+      "analyst",
+      "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "The goal is every user with their paid amount, or NULL if they have none. The query returns only ana. What fixes it?",
     "x": "users        pays\nid | name    user_id | status   | amt\n1  | ana     1       | paid     | 50\n2  | ben     1       | refunded | 20\n3  | cy      2       | refunded | 30\n\nSELECT u.name, p.amt\nFROM users u\nLEFT JOIN pays p ON p.user_id = u.id\nWHERE p.status = 'paid';",
     "o": [
@@ -812,15 +865,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "t": "sql",
     "topics": [
       "sql",
-      "livecoding"
+      "livecoding",
+      "databases"
     ],
     "roles": [
       "data-ai",
       "analyst",
-      "solutions"
+      "solutions",
+      "support"
     ],
     "imp": {
-      "solutions": "more"
+      "solutions": "more",
+      "support": "more"
     },
     "q": "Revenue per customer should be ana 140 and ben 70. The query shows ana 340. What is wrong?",
     "x": "ord                            items\norder_id | customer | total     order_id | sku\n1        | ana      | 100       1        | x\n2        | ana      | 40        1        | y\n3        | ben      | 70        1        | z\n                                2        | x\n                                3        | y\n\nSELECT o.customer, SUM(o.total) AS revenue,\n       COUNT(i.sku) AS n_items\nFROM ord o JOIN items i ON i.order_id = o.order_id\nGROUP BY o.customer;",

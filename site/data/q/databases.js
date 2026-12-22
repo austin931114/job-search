@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "What is the main purpose of an RDS Multi-AZ DB instance deployment?",
     "o": [
       "To scale read traffic",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "How does an RDS read replica receive changes from its source?",
     "o": [
       "Synchronous replication",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An application on EC2 cannot connect to a new RDS for PostgreSQL instance in the same VPC. The client reports `Connection timed out` on port 5432. What should you check first?",
     "o": [
       "The database password",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A MySQL application on RDS logs error 1040, `Too many connections`. Which actions address it? (Select 2)",
     "o": [
       "Use connection pooling, for example RDS Proxy, and close idle connections",
@@ -136,6 +148,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An app on RDS for MySQL fails with `Too many connections` a few hours after every restart. `DatabaseConnections` climbs steadily, even while traffic falls, and drops only when the app servers restart. What is the likely cause?",
     "o": [
       "The application opens connections and never closes them (a connection leak)",
@@ -167,6 +182,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A customer must be able to undo mistakes from the last two weeks on an RDS for MySQL database, and auditors require a monthly backup kept for seven years. What should they set up?",
     "o": [
       "Automated backups with a 14-day retention period, plus manual snapshots or AWS Backup for the seven-year copies",
@@ -198,6 +216,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A customer ran a bad `DELETE` at 14:05 and wants the data as it was at 14:00. What does RDS point-in-time recovery do?",
     "o": [
       "Rewinds the existing instance in place",
@@ -229,6 +250,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An RDS instance is in the `storage-full` state. What should the customer do, and how can they prevent it?",
     "o": [
       "Reboot the instance. Prevent it with Multi-AZ",
@@ -260,6 +284,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A customer changed a static parameter in a DB parameter group. The new value is not in effect. Why?",
     "o": [
       "Static parameters need a reboot of the DB instance to apply",
@@ -291,6 +318,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Replica lag keeps growing on an RDS MySQL read replica. Which cause is common?",
     "o": [
       "The replica is in the same Availability Zone",
@@ -322,6 +352,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "An Aurora MySQL cluster has a single DB instance, the writer. When its host failed, no data was lost, but the database stayed unavailable until the instance recovered. What shortens such outages?",
     "o": [
       "Add an Aurora Replica in another Availability Zone, so Aurora can promote it",
@@ -353,6 +386,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "Which Aurora endpoint should an application use for writes, so it keeps working after a failover?",
     "o": [
       "The instance endpoint of the current writer",
@@ -384,6 +420,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A mobile game stores each player's profile and progress and always reads and writes them by `player_id`. Players may grow from thousands to millions, and the game never joins tables. Which database fits best?",
     "o": [
       "A key-value NoSQL database such as DynamoDB",
@@ -413,6 +452,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "skip"
+    },
     "q": "A DynamoDB table uses provisioned capacity. How many read capacity units does one strongly consistent read per second of an 8 KB item need?",
     "o": [
       "1",
@@ -444,6 +486,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "Writes to a DynamoDB table in provisioned mode throttle, although the table uses well under its provisioned write capacity and the writes spread evenly over many partition key values. The table has a global secondary index with much less write capacity than the table. What is the likely cause?",
     "o": [
       "The index cannot keep up with the updates, so DynamoDB throttles the table writes (GSI back pressure)",
@@ -475,6 +520,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "Reads on a DynamoDB table throttle with the reason `TableReadKeyRangeThroughputExceeded`, although total consumed capacity is far below provisioned capacity. What is the likely cause?",
     "o": [
       "The provisioned read capacity of the table is too low",
@@ -506,6 +554,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A DynamoDB table `Orders` with partition key `order_id` is already in production. The app now needs all orders of one customer by `customer_id`, quickly and often. What should the team add?",
     "o": [
       "A global secondary index with partition key `customer_id`",
@@ -537,6 +588,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "Which DynamoDB capacity mode fits a new application with unknown, spiky traffic?",
     "o": [
       "Provisioned with no auto scaling",
@@ -568,6 +622,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A retailer runs its order system on RDS for PostgreSQL. Analysts want reports that scan and aggregate five years of sales, and running them on the order database slows checkout. Which kind of database is built for these reports?",
     "o": [
       "A data warehouse such as Amazon Redshift, loaded from the order database",
@@ -597,6 +654,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A query that filters on `customer_id` is slow. `EXPLAIN` shows a sequential scan of 50 million rows. What is the usual first fix?",
     "o": [
       "Add an index on `customer_id`",
@@ -628,6 +688,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An order service on RDS for MySQL sometimes fails with error 1213, `Deadlock found when trying to get lock; try restarting transaction`. What happened, and what should the application do?",
     "o": [
       "Two transactions waited for each other's locks and MySQL rolled one back. Retry it, and take locks in the same order everywhere",
@@ -659,6 +722,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "What does RDS Proxy do?",
     "o": [
       "Encrypts snapshots",
@@ -690,6 +756,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "An AWS DMS task copies RDS for MySQL to Aurora MySQL with a full load and then ongoing replication. The full load succeeds, but ongoing replication fails because the binary log it needs is not available. What should the customer fix on the source?",
     "o": [
       "Binary logging: turn on automated backups, set `binlog_format` to `ROW`, and keep binary logs long enough for DMS to read them",
@@ -721,6 +790,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "CPU on an RDS PostgreSQL instance is at 100%. Which tool shows the SQL statements that cause the load?",
     "o": [
       "AWS CloudTrail",
@@ -741,6 +813,1044 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DatabaseInsights.html",
     "from": [
       "aws-support-prep:db-24"
+    ]
+  },
+  {
+    "id": "db-40",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "The app hangs for everyone, and CPU is at 3%. Which session started it?",
+    "x": " pid  | state               | waiting_for | open_for | query\n 4412 | idle in transaction | {}          | 00:24:10 | UPDATE customers SET ...\n 4530 | active              | {4412}      | 00:19:02 | ALTER TABLE customers ...\n 4541 | active              | {4530}      | 00:18:55 | SELECT * FROM customers ...\n 4542 | active              | {4530}      | 00:18:51 | SELECT * FROM customers ...",
+    "o": [
+      "4412, because it waits for nobody and has an open transaction",
+      "4530, because the two others wait for it",
+      "4541, because it is the oldest waiting `SELECT`",
+      "None of them, because the CPU is not busy"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Follow the line to its head: 4541 and 4542 wait for 4530, and 4530 waits for 4412. 4412 waits for nobody. It is `idle in transaction`: its update is done, but it never committed, so it keeps its locks. Find its owner first. Low CPU fits, because waiting sessions do no work.",
+    "w": [
+      "",
+      "It blocks the others only because it is blocked itself. Cancelling it can be good first aid, but the line started with 4412.",
+      "It is a victim at the end of the line. Ending it changes nothing for the others.",
+      "Low CPU with many stuck users is the typical sign of a lock."
+    ],
+    "s": "https://www.postgresql.org/docs/current/functions-info.html",
+    "from": [
+      "support-db:db-40"
+    ]
+  },
+  {
+    "id": "db-41",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A report got slow after last night's load. What do you try first?",
+    "x": "Nested Loop  (cost=0.43..8.46 rows=1 width=12) (actual time=0.03..41250.7 rows=200000 loops=1)\n  ->  Index Scan using events_day_idx on events  (rows=1) (actual rows=200000 loops=1)\n  ->  Index Scan using users_pkey on users  (rows=1) (actual rows=1 loops=200000)",
+    "o": [
+      "Run `ANALYZE events`, and look at the plan again",
+      "Add an index on `users`",
+      "Move to a bigger server",
+      "Rewrite the join as a subquery"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The database expected 1 row and got 200,000, so its statistics do not know about last night's rows. For one row, a lookup per row is a good plan. For 200,000 it is not. `ANALYZE` refreshes the statistics, blocks no reads or writes, and usually takes seconds. Then make it the last step of the load.",
+    "w": [
+      "",
+      "The lookup in `users` already uses an index. The problem is that it runs 200,000 times.",
+      "The bad plan would stay, only on a more expensive server.",
+      "The planner would still guess one row, so it would likely choose the same way."
+    ],
+    "s": "https://www.postgresql.org/docs/current/planner-stats.html",
+    "from": [
+      "support-db:db-41"
+    ]
+  },
+  {
+    "id": "db-42",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "How much time did this step take in total?",
+    "x": "->  Index Scan using prices_pkey on prices  (cost=0.42..0.45 rows=1 width=8) (actual time=0.004..0.040 rows=1 loops=250000)",
+    "o": [
+      "About 10 seconds",
+      "0.04 milliseconds",
+      "About 1 second",
+      "You cannot tell without the cost"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The time in a plan is the average for one loop. 0.040 ms times 250,000 loops is 10,000 ms, so 10 seconds. A step that looks tiny can be the most expensive one. Ask why it ran so often.",
+    "w": [
+      "",
+      "That is one loop. The step ran 250,000 times.",
+      "That would be 0.004 ms per loop. The first number is the time until the first row, the second one the time until the last row.",
+      "Cost is the planner's own unit. The real time comes from `actual time` and `loops`."
+    ],
+    "s": "https://www.postgresql.org/docs/current/using-explain.html",
+    "from": [
+      "support-db:db-42"
+    ]
+  },
+  {
+    "id": "db-43",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "One customer's page is slow, everyone else's is fast. The query is `WHERE account_id = 500 ORDER BY created_at DESC LIMIT 20`. What helps most?",
+    "x": "Limit  (actual time=912.4..912.4 rows=20 loops=1)\n  ->  Index Scan Backward using tickets_created_idx on tickets  (actual rows=20 loops=1)\n        Filter: (account_id = 500)\n        Rows Removed by Filter: 1979980",
+    "o": [
+      "An index on `(account_id, created_at)`",
+      "An index on `(created_at, account_id)`",
+      "A smaller `LIMIT`",
+      "`VACUUM FULL` on the table"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The database walks from the newest ticket back and throws away 1,979,980 rows of other accounts until it has 20 for this one. With the account first in the index, it goes straight to this account, and the rows are already in order of time.",
+    "w": [
+      "",
+      "It helps a little. The time still comes first, so it walks through everyone's entries again, only inside the index.",
+      "It would stop a little earlier, but it still has to pass the tickets of all others first.",
+      "It gives back empty space. The rows it reads here are real rows of other accounts."
+    ],
+    "s": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+    "from": [
+      "support-db:db-43"
+    ]
+  },
+  {
+    "id": "db-44",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An index covers `(customer_id, created_at)`. Which two queries can use it well? (Select 2)",
+    "o": [
+      "`WHERE customer_id = 500`",
+      "`WHERE customer_id = 500 AND created_at > '2026-12-01'`",
+      "`WHERE created_at > '2026-12-01'`",
+      "`WHERE customer_id::text = '500'`"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "An index on several columns is sorted by the first one, then by the second. It works best when the query fixes the first column. A phone book sorted by last name does not help if you only know the first name. From version 18 on, PostgreSQL can skip through such an index, but only if the first column has few different values.",
+    "w": [
+      "",
+      "",
+      "The first column is missing. The database has to look through most of the index, or it scans the table.",
+      "The index holds `customer_id` as a number, not as text. A conversion or a function around the column hides it, unless there is an index on that expression."
+    ],
+    "s": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+    "from": [
+      "support-db:db-44"
+    ]
+  },
+  {
+    "id": "db-45",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "The database runs at 95% CPU on 8 cores. Which query do you work on first?",
+    "x": " calls per hour | mean time | query\n      9,000,000 |      3 ms | SELECT price FROM prices WHERE sku = $1\n            200 |    800 ms | SELECT ... FROM orders JOIN ...\n              1 | 40,000 ms | hourly report\n         60,000 |     10 ms | SELECT ... FROM carts WHERE user_id = $1",
+    "o": [
+      "The price lookup",
+      "The hourly report",
+      "The join on `orders`",
+      "The cart query"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Multiply calls by time. The price lookup needs 27,000 seconds of work per hour, and 8 cores have 28,800. The report needs 40 seconds, the join 160, the cart query 600. A fast query that runs all the time can cost the most. Ask what changed: often a cache is gone.",
+    "w": [
+      "",
+      "It is the slowest single query, but it costs only 40 seconds an hour.",
+      "200 times 0.8 seconds is 160 seconds an hour.",
+      "60,000 times 10 ms is 600 seconds an hour."
+    ],
+    "s": "https://www.postgresql.org/docs/current/pgstatstatements.html",
+    "from": [
+      "support-db:db-45"
+    ]
+  },
+  {
+    "id": "db-46",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "You run `SELECT pg_cancel_backend(4412);` on the session that blocks everyone. It returns true, but everyone still waits. Why?",
+    "o": [
+      "The session was idle in a transaction, so there was no running statement to cancel",
+      "The function only marks the session, and it ends after a minute",
+      "You need to run `VACUUM` before the lock is released",
+      "The function works only on replicas"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`pg_cancel_backend` stops a running statement. A session that is `idle in transaction` runs none, so it keeps its transaction and its locks. `pg_terminate_backend` ends the session and undoes its open changes. Ask the owner first, because that work is lost.",
+    "w": [
+      "",
+      "There is no such delay. The signal is sent at once.",
+      "`VACUUM` removes dead rows. It has nothing to do with locks of an open transaction.",
+      "It works on the server you are connected to, primary or replica."
+    ],
+    "s": "https://www.postgresql.org/docs/current/functions-admin.html",
+    "from": [
+      "support-db:db-46"
+    ]
+  },
+  {
+    "id": "db-47",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A shop needs a new index on its largest PostgreSQL table, on a weekday. Orders must keep coming in. What do you suggest?",
+    "o": [
+      "`CREATE INDEX CONCURRENTLY`, then check that the index is valid",
+      "`CREATE INDEX`, because it only reads the table",
+      "Copy the table, add the index, and swap the names",
+      "`REINDEX TABLE` during lunch"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A normal `CREATE INDEX` lets people read, but blocks every insert, update and delete until it is done. With `CONCURRENTLY` they keep working, but it takes longer. If it fails, it leaves an invalid index behind. Drop it or rebuild it.",
+    "w": [
+      "",
+      "It reads the table, but it also blocks all writes while it does.",
+      "Orders that arrive during the copy would be missing.",
+      "It rebuilds existing indexes and blocks writes as well."
+    ],
+    "s": "https://www.postgresql.org/docs/current/sql-createindex.html",
+    "from": [
+      "support-db:db-47"
+    ]
+  },
+  {
+    "id": "db-48",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An app runs in 10 containers with 4 worker processes each. Each process has its own pool: size 5, overflow 10. PostgreSQL allows 500 connections. What can happen at a peak?",
+    "o": [
+      "The app can ask for up to 600 connections, so some are refused",
+      "Nothing, because 10 containers need 150 connections at most",
+      "Nothing, because overflow connections do not count",
+      "The app can open 200 connections at most"
+    ],
+    "a": [
+      0
+    ],
+    "e": "10 containers times 4 processes times 15 connections is 600. Each process has its own pool, and people often forget to multiply by it. Lower the pool size, or put a shared pool such as PgBouncer or RDS Proxy in between.",
+    "w": [
+      "",
+      "That leaves out the 4 processes per container.",
+      "An overflow connection is a normal connection for the database.",
+      "That counts only the pool size of 5 and leaves out the overflow."
+    ],
+    "s": "https://docs.sqlalchemy.org/en/21/core/pooling.html",
+    "from": [
+      "support-db:db-48"
+    ]
+  },
+  {
+    "id": "db-49",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "Users see errors. The app's log says this, and the database is almost idle. What do you check first?",
+    "x": "TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00",
+    "o": [
+      "What the app does while it holds a connection",
+      "The security group of the database",
+      "`max_connections` of the database",
+      "The password in the app's settings"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The message comes from the app's own pool. All 15 connections were in use, and this request got none within 30 seconds. An idle database means that they are not used for queries. Look for a slow call between two queries, for example to another service, or for a place that never closes its session.",
+    "w": [
+      "",
+      "The app does have connections. A blocked port gives a timeout when it connects.",
+      "The database did not refuse anything. Its limit gives another message, such as `too many clients already`.",
+      "A wrong password gives a login error at once."
+    ],
+    "s": "https://docs.sqlalchemy.org/en/21/errors.html",
+    "from": [
+      "support-db:db-49"
+    ]
+  },
+  {
+    "id": "db-50",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A dashboard reads from a replica and is 40 minutes behind. What does this row from the primary tell you?",
+    "x": " application_name | state     | current_lsn | sent_lsn    | flush_lsn   | replay_lsn\n replica1         | streaming | 9F/C4000000 | 9F/C4000000 | 9F/C4000000 | 9F/02000000",
+    "o": [
+      "The replica has received everything, but it applies the changes too slowly or is blocked",
+      "The network between the two is too slow",
+      "The primary does not send any changes",
+      "Replication has stopped, and the replica must be built again"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Current, sent and flushed are equal, so all changes arrived and are on the replica's disk. Only replay is behind. On the replica, look for a long query that is in the way, a big transaction, or a disk or CPU at its limit.",
+    "w": [
+      "",
+      "Then `sent_lsn` would be behind `current_lsn`.",
+      "`sent_lsn` equals `current_lsn`, so it has sent everything.",
+      "The state says `streaming`, and the replica is catching up from its own disk."
+    ],
+    "s": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+    "from": [
+      "support-db:db-50"
+    ]
+  },
+  {
+    "id": "db-51",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A long report on a PostgreSQL replica stops with this error. What is the reason?",
+    "x": "ERROR:  canceling statement due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.",
+    "o": [
+      "The replica had to apply a cleanup from the primary, and the report still needed those old rows",
+      "The replica lost its connection to the primary",
+      "The report ran into `statement_timeout`",
+      "Two reports on the replica had a deadlock"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A replica has to repeat everything the primary does, cleanup too. If a query still needs the old rows, the replica waits up to 30 seconds by default, then cancels the query. Give long reports their own replica with a longer wait, or let that replica tell the primary what it still needs.",
+    "w": [
+      "",
+      "Then the data gets old, but queries keep working.",
+      "That error says `canceling statement due to statement timeout`.",
+      "A deadlock has its own message, and two reports that only read do not lock each other out."
+    ],
+    "s": "https://www.postgresql.org/docs/current/hot-standby.html",
+    "from": [
+      "support-db:db-51"
+    ]
+  },
+  {
+    "id": "db-52",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A company takes one full backup every night at 1:00 and nothing else. The server is lost at 17:00. How much data can they lose?",
+    "o": [
+      "Up to 16 hours: everything since the backup at 1:00",
+      "Nothing, because a full backup contains all data",
+      "About 5 minutes, because the change log is always kept",
+      "It depends on how fast the restore is"
+    ],
+    "a": [
+      0
+    ],
+    "e": "They can go back only to the last backup. That is their recovery point, whatever they promised. To lose less, they also have to save the change log all the time. How long the restore takes is the other number, the recovery time.",
+    "w": [
+      "",
+      "It contains all data up to 1:00.",
+      "Only if someone sets up log archiving, or a service such as RDS does it. Here there is nothing else.",
+      "That decides how long they are down, not how much is gone."
+    ],
+    "s": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html",
+    "from": [
+      "support-db:db-52"
+    ]
+  },
+  {
+    "id": "db-53",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A shop moved to a new PostgreSQL server with logical replication. All rows are there. The first new order fails with this error. What is missing?",
+    "x": "ERROR:  duplicate key value violates unique constraint \"orders_pkey\"\nDETAIL:  Key (id)=(1) already exists.",
+    "o": [
+      "The current value of the sequence that gives out order numbers",
+      "The primary key on `orders`",
+      "The last few orders",
+      "The right to insert into `orders`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Logical replication copies the rows but does not keep the sequence up to date, so the new server starts at 1, and that number is taken. Set it above the highest ID, for example `SELECT setval('orders_id_seq', (SELECT max(id) FROM orders));`. Do it for every table before users come in.",
+    "w": [
+      "",
+      "It is there. It is what refuses the second number 1.",
+      "All rows were counted. The number is taken, because the old rows arrived.",
+      "Then the message would be `permission denied`."
+    ],
+    "s": "https://www.postgresql.org/docs/current/logical-replication-restrictions.html",
+    "from": [
+      "support-db:db-53"
+    ]
+  },
+  {
+    "id": "db-54",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An AWS DMS task finished its full load. Now it is hours behind: `CDCLatencySource` is 5 seconds, `CDCLatencyTarget` is 4 hours. Where do you look?",
+    "o": [
+      "At the new database: missing indexes, triggers, or a server that is too small",
+      "At the old database: a long transaction",
+      "At the network between the old database and DMS",
+      "At the retention time of the binary log"
+    ],
+    "a": [
+      0
+    ],
+    "e": "DMS reads the changes almost at once, so the source side is fine. Writing them is slow. Look for tables without a primary or unique key first, because then DMS reads the whole table for each update. Missing indexes, triggers and a busy server slow it down too.",
+    "w": [
+      "",
+      "Then `CDCLatencySource` would be high too.",
+      "A slow network there would also show up as source latency.",
+      "If the log were deleted too early, the task would fail. It would not be slow on one side."
+    ],
+    "s": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Troubleshooting.html",
+    "from": [
+      "support-db:db-54"
+    ]
+  },
+  {
+    "id": "db-55",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Which two things does AWS DMS leave for you to create on the new database? (Select 2)",
+    "o": [
+      "Secondary indexes",
+      "Foreign keys",
+      "Tables",
+      "Primary keys"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "DMS does a basic conversion: tables with their primary keys. Other indexes, foreign keys, user accounts, stored procedures and similar things have to come from a schema conversion or from your own scripts. Put them on the list for the move.",
+    "w": [
+      "",
+      "",
+      "DMS can create them, if they do not exist yet.",
+      "DMS creates them together with the tables."
+    ],
+    "s": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_BestPractices.html",
+    "from": [
+      "support-db:db-55"
+    ]
+  },
+  {
+    "id": "db-56",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A customer upgraded RDS for PostgreSQL from 14 to 17 last night. Everything works, but almost every query is slow. CPU is high. What do you do first?",
+    "o": [
+      "Run `ANALYZE` on the database",
+      "Go back to version 14",
+      "Add indexes for the slowest queries",
+      "Reboot the instance"
+    ],
+    "a": [
+      0
+    ],
+    "e": "An upgrade to version 17 or lower does not carry the planner's statistics over. The database plans without knowing how much data there is, and many plans are bad at once. `ANALYZE` fixes that in minutes. If one query stays slow, compare its plan and the settings.",
+    "w": [
+      "",
+      "RDS has no way to downgrade. You would restore a snapshot and lose the orders since then.",
+      "The indexes are still there. The planner does not know when to use them.",
+      "It does not create statistics, and it empties the memory."
+    ],
+    "s": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_UpgradeDBInstance.PostgreSQL.MajorVersion.Process.html",
+    "from": [
+      "support-db:db-56"
+    ]
+  },
+  {
+    "id": "db-57",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A PostgreSQL server has 200 GB of data, but its 1 TB disk is full. What does this output tell you?",
+    "x": " slot_name | active | kept_log\n cdc_trial | f      | 760 GB\n replica1  | t      | 16 MB",
+    "o": [
+      "An unused slot makes the server keep 760 GB of change log",
+      "The replica is 760 GB behind",
+      "The table files need `VACUUM FULL`",
+      "The backups are stored on the same disk"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A replication slot promises: I keep every change until you have read it. `cdc_trial` is not active, so nobody reads, and the log grows. Ask who used it, then drop it. Later, set `max_slot_wal_keep_size` and alert on inactive slots.",
+    "w": [
+      "",
+      "The replica is active and only 16 MB behind.",
+      "The tables are only 200 GB. The space is in the change log.",
+      "Nothing here is about backups, and the slot explains the 760 GB."
+    ],
+    "s": "https://www.postgresql.org/docs/current/view-pg-replication-slots.html",
+    "from": [
+      "support-db:db-57"
+    ]
+  },
+  {
+    "id": "db-58",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Two requests use credits at the same moment: 30 and 50, from a balance of 100. The balance ends at 50. How do you prevent it?",
+    "x": "-- what the app does\nSELECT credits FROM wallet WHERE id = 1;      -- both read 100\n-- the app subtracts\nUPDATE wallet SET credits = 50 WHERE id = 1;  -- the other one wrote 70",
+    "o": [
+      "`UPDATE wallet SET credits = credits - 50 WHERE id = 1 AND credits >= 50;`",
+      "Run the `SELECT` a second time before the `UPDATE`",
+      "Add an index on `wallet.id`",
+      "Turn on autocommit"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Both read the old balance, and the second write replaced the first one. This is called a lost update. If the database does the subtraction in one statement, it waits for the first one and uses the new balance. If no row changes, there was not enough credit. `SELECT ... FOR UPDATE` works too.",
+    "w": [
+      "",
+      "It makes the gap smaller, but another request can still come in between.",
+      "It makes the statements faster. The two can still overlap.",
+      "It changes nothing. Even inside one transaction, both requests can read 100 first."
+    ],
+    "s": "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "from": [
+      "support-db:db-58"
+    ]
+  },
+  {
+    "id": "db-59",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A PostgreSQL table with 200 million old log rows fills the disk. Nobody needs any of them, so the customer runs `DELETE FROM logs;`. It takes hours, and afterwards the disk is just as full. What fits better?",
+    "o": [
+      "`TRUNCATE logs;`, because it empties the table at once and gives the space back",
+      "`DROP TABLE logs;`, because the app will create it again",
+      "`DELETE` in small steps, because each step frees some disk space",
+      "`ANALYZE logs;`, because it removes the deleted rows from the disk"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`TRUNCATE` does not visit each row, and it frees the disk space at once. Three warnings: it removes every row, it needs the table alone for a moment, and it refuses if another table has a foreign key to this one. If they want to keep the newest rows, split the table by month, so that an old month can be dropped.",
+    "w": [
+      "",
+      "The next insert fails, unless somebody creates the table again, with its indexes and rights.",
+      "Small steps are kinder to other users. But a deleted row leaves its space inside the table file, so the disk stays full.",
+      "`ANALYZE` only refreshes the statistics. `VACUUM` makes the space free for new rows, but it usually does not give it back to the disk."
+    ],
+    "s": "https://www.postgresql.org/docs/current/sql-truncate.html",
+    "from": [
+      "support-db:db-59"
+    ]
+  },
+  {
+    "id": "db-60",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A PostgreSQL table gets bigger and slower every day. Autovacuum ran two minutes ago. What is the likely reason?",
+    "x": " relname | n_live_tup | n_dead_tup | last_autovacuum\n orders  |  2,000,000 | 11,400,000 | 2 minutes ago\n\n application_name | state               | open_for     | backend_xid\n notebook         | idle in transaction | 3 days 02:14 | 918277",
+    "o": [
+      "The old open transaction may still need the dead rows, so vacuum cannot remove them",
+      "Autovacuum is turned off",
+      "The table needs more indexes",
+      "The disk is too slow for vacuum"
+    ],
+    "a": [
+      0
+    ],
+    "e": "PostgreSQL keeps old versions of a row as long as an open transaction could still need them. The notebook changed something three days ago and never committed (it has a `backend_xid`), so it holds back cleanup for the whole database. Ask its owner, end it, and the next vacuum can remove the rows.",
+    "w": [
+      "",
+      "It ran two minutes ago.",
+      "Indexes do not remove dead rows. They make each write more expensive.",
+      "It did finish. It was not allowed to remove the rows."
+    ],
+    "s": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+    "from": [
+      "support-db:db-60"
+    ]
+  },
+  {
+    "id": "db-61",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An app gets this error. What do you know for sure?",
+    "x": "FATAL:  no pg_hba.conf entry for host \"10.0.4.17\", user \"app\", database \"shop\", no encryption",
+    "o": [
+      "The network path works, and PostgreSQL itself refused this kind of connection",
+      "A firewall drops the packets",
+      "The password is wrong",
+      "The database `shop` does not exist"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The answer comes from PostgreSQL, so DNS, routes and security groups are fine. No rule allows this user, this database and this address without encryption. The last words are the hint: turn on encryption in the app, or change the rule.",
+    "w": [
+      "",
+      "Then you would get a timeout and no message from the database.",
+      "The password was not checked yet. A wrong one gives `password authentication failed`.",
+      "It could be missing too. PostgreSQL checks these rules first, so you cannot tell yet."
+    ],
+    "s": "https://www.postgresql.org/docs/current/client-authentication-problems.html",
+    "from": [
+      "support-db:db-61"
+    ]
+  },
+  {
+    "id": "db-62",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A project page takes 3 seconds for a customer with 1,200 projects. No query takes longer than 0.1 ms. The way to the database and back takes 2.4 ms. What is going on?",
+    "o": [
+      "The page runs one query per project, and the way back and forth adds up",
+      "The database needs more CPU",
+      "An index is missing on the project ID",
+      "The connection pool is empty"
+    ],
+    "a": [
+      0
+    ],
+    "e": "1,201 queries times 2.4 ms is about 2.9 seconds, almost all of it on the network. This is called an N+1 problem: 1 query for the list, then N more. Load the details of all projects with one or a few queries.",
+    "w": [
+      "",
+      "Each query is done in 0.1 ms. The database hardly works.",
+      "A missing index makes single queries slow. These are fast.",
+      "Then the time would be spent waiting for a connection, for small customers too."
+    ],
+    "s": "https://docs.sqlalchemy.org/en/21/orm/queryguide/relationships.html",
+    "from": [
+      "support-db:db-62"
+    ]
+  },
+  {
+    "id": "db-63",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A migration has three `ALTER TABLE` steps in one transaction. Step 3 fails. What is left of steps 1 and 2?",
+    "o": [
+      "In PostgreSQL nothing is left. In MySQL, steps 1 and 2 stay",
+      "In both databases nothing is left",
+      "In both databases steps 1 and 2 stay",
+      "In MySQL nothing is left. In PostgreSQL, steps 1 and 2 stay"
+    ],
+    "a": [
+      0
+    ],
+    "e": "MySQL commits before and after each `ALTER TABLE`, so there is no way back with a rollback. PostgreSQL can undo most schema changes together with the transaction. So after a failed migration on MySQL, compare the real tables with the script before you run it again.",
+    "w": [
+      "",
+      "MySQL has already committed the first two.",
+      "PostgreSQL undoes them with the transaction.",
+      "It is the other way round."
+    ],
+    "s": "https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/implicit-commit.html",
+    "from": [
+      "support-db:db-63"
+    ]
+  },
+  {
+    "id": "db-64",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "SQL Server refuses all writes with error 9002. What is the fix?",
+    "x": " name | recovery_model_desc | log_reuse_wait_desc\n shop | FULL                | LOG_BACKUP",
+    "o": [
+      "Take a log backup now, and then regularly",
+      "Take a full backup more often",
+      "Restart SQL Server",
+      "Delete the log file"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The log is full, and the last column says what it waits for: a log backup. In the full recovery model, only that lets SQL Server reuse the space. If the business does not need to go back to a moment in time, the simple model is another way, but that is its decision.",
+    "w": [
+      "",
+      "A full backup does not free the log in this model.",
+      "The log is still full after the restart.",
+      "The database needs it to start and to stay correct. You could lose data."
+    ],
+    "s": "https://learn.microsoft.com/en-us/sql/relational-databases/logs/troubleshoot-a-full-transaction-log-sql-server-error-9002?view=sql-server-ver16",
+    "from": [
+      "support-db:db-64"
+    ]
+  },
+  {
+    "id": "db-65",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Two servers do the same number of writes. Which one has a problem, and where?",
+    "x": "server A   w/s 820   w_await  1.1   aqu-sz   0.9   %util 71\nserver B   w/s 810   w_await 41.0   aqu-sz  33.2   %util 99",
+    "o": [
+      "Server B: each write waits about 40 times longer, and a queue builds up at the disk",
+      "Server A: it is at 71% although its queue is short",
+      "Both: more than 70% is always too much",
+      "Neither: they do the same number of writes"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The work is the same, but on B each write takes 41 ms and not 1. About 33 requests wait or are in progress at any time. So the disk of B cannot keep up. On a cloud volume, compare the numbers with its limit for operations and throughput.",
+    "w": [
+      "",
+      "It answers each write in about a millisecond. That is healthy.",
+      "For SSDs and cloud volumes, `%util` says little, because they do many things at once.",
+      "The number is the same, but the time per write is not."
+    ],
+    "s": "https://man7.org/linux/man-pages/man1/iostat.1.html",
+    "from": [
+      "support-db:db-65"
+    ]
+  },
+  {
+    "id": "db-66",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A SQL Server query took 30 seconds. Its CPU time was 0.2 seconds. What does that mean?",
+    "o": [
+      "It waited for almost the whole time, so look at its wait type and at blocking",
+      "Its plan reads too many rows",
+      "The server needs more CPU cores",
+      "The statistics are old"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Compare the total time with the CPU time. If they are close, the query works too much. If CPU time is much lower, it waits: for a lock, for the disk, or for the client. While it runs, `sys.dm_exec_requests` shows the wait type and the session that blocks it. Afterwards, look in Query Store.",
+    "w": [
+      "",
+      "Reading many rows costs CPU. Here there was almost none.",
+      "It hardly used the ones it has.",
+      "Old statistics lead to a bad plan, and that would show up as CPU time or many reads."
+    ],
+    "s": "https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/troubleshoot-slow-running-queries",
+    "from": [
+      "support-db:db-66"
+    ]
+  },
+  {
+    "id": "db-67",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A MongoDB query is slow. What do these numbers from `explain(\"executionStats\")` say?",
+    "x": "stage: COLLSCAN\nnReturned: 20\ntotalKeysExamined: 0\ntotalDocsExamined: 1900000\nexecutionTimeMillis: 1450",
+    "o": [
+      "It read 1.9 million documents to return 20, without an index",
+      "It used an index, but the index is too big",
+      "It returned 1.9 million documents",
+      "It waited for a lock"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`COLLSCAN` means that it read the whole collection. 1.9 million documents for 20 results is the same sign as a big \"Rows Removed by Filter\" in PostgreSQL. An index for the filter and the sort order brings the two numbers close together.",
+    "w": [
+      "",
+      "An index would show as `IXSCAN`, and `totalKeysExamined` would not be 0.",
+      "`nReturned` is what came back: 20.",
+      "These numbers show work, not waiting."
+    ],
+    "s": "https://www.mongodb.com/docs/manual/tutorial/analyze-query-plan/",
+    "from": [
+      "support-db:db-67"
+    ]
+  },
+  {
+    "id": "db-68",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "PostgreSQL reports `invalid page in block 0` for one table. The other tables work. What do you do first?",
+    "o": [
+      "Take a copy or a snapshot, then find out how much is damaged",
+      "Run a repair that deletes the bad page",
+      "Restore last night's backup over the live database",
+      "Run `VACUUM FULL` on the table"
+    ],
+    "a": [
+      0
+    ],
+    "e": "First keep what is there, because every attempt to repair can make it worse. Then check which tables and indexes are damaged. An index can be built again. For a table, look for a clean copy: a replica, because it gets changes and not files, or the last good backup.",
+    "w": [
+      "",
+      "It throws rows away. That is the last resort, not the first step.",
+      "You would lose everything since the backup, also from the healthy tables.",
+      "It has to read the damaged page too, and it fails there or loses the evidence."
+    ],
+    "s": "https://wiki.postgresql.org/wiki/Corruption",
+    "from": [
+      "support-db:db-68"
+    ]
+  },
+  {
+    "id": "db-69",
+    "t": "databases",
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A user's request ended with \"504 Gateway Timeout\" after 60 seconds. They try again and again. The database gets slower each time. Why?",
+    "o": [
+      "The web server gave up, but the database may still run every one of those queries",
+      "Each error adds a row to the error table",
+      "The database locks the user after five errors",
+      "A 504 restarts the database"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The timeout belongs to the web server in front. The query behind it often runs on. Each retry adds one more copy, and they take the resources from each other. Look for old copies of the same query, end them, and give the app's own queries a shorter limit than the web server.",
+    "w": [
+      "",
+      "That would cost almost nothing.",
+      "PostgreSQL and MySQL do not count web errors.",
+      "The web server sends that answer. It does not touch the database."
+    ],
+    "s": "https://www.postgresql.org/docs/current/runtime-config-client.html",
+    "from": [
+      "support-db:db-69"
     ]
   }
 ]);

@@ -933,5 +933,137 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "support-reports:sup-r07"
     ]
+  },
+  {
+    "id": "sup-db-r1",
+    "type": "rank",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "topic": "databases",
+    "title": "The app hangs, and the database is quiet",
+    "scenario": "Users of a web app wait forever when they save. The CPU of the database is at 3%. Put your steps in order.",
+    "items": [
+      {
+        "t": "Ask who is affected and since when, and what was started at that time.",
+        "why": "It takes a minute, and \"a script at 11:00\" can end the search."
+      },
+      {
+        "t": "List all sessions with an open transaction, their state, and what they wait for.",
+        "why": "Low CPU with stuck users means waiting. This shows whether it is a lock."
+      },
+      {
+        "t": "Follow the line of waiting sessions to the one that waits for nobody.",
+        "why": "Ending a session at the end of the line changes nothing. Ending a waiting schema change can free the rest, but the cause stays."
+      },
+      {
+        "t": "Contact the owner of that session, or the person who leads the incident.",
+        "why": "Ending it undoes its work. That is not your decision alone."
+      },
+      {
+        "t": "Let the owner finish it, or end this one session, and check that saving works again.",
+        "why": "The smallest step that brings people back."
+      },
+      {
+        "t": "Set a limit for idle transactions, and write down what happened.",
+        "why": "Otherwise it comes back next week."
+      }
+    ],
+    "e": "Scope, look, narrow, ask, fix, prevent. The first two can also happen at the same time. A restart would also clear the lock, but it throws out everyone and deletes the evidence.",
+    "src": "https://www.postgresql.org/docs/current/functions-info.html",
+    "from": [
+      "support-db:sup-db-r1"
+    ]
+  },
+  {
+    "id": "sup-db-r2",
+    "type": "rank",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "topic": "databases",
+    "title": "The last hour of a database move",
+    "scenario": "A shop moves to a new PostgreSQL server with replication. The copy is complete, and changes arrive within seconds. Put the steps of the switch in order.",
+    "items": [
+      {
+        "t": "Stop writes: put the shop into read-only mode.",
+        "why": "From now on, nothing new can appear on the old side."
+      },
+      {
+        "t": "Wait until the last change has arrived, and compare counts and sums.",
+        "why": "This works only while nobody writes."
+      },
+      {
+        "t": "Set the counters for new IDs above the highest number.",
+        "why": "Logical replication does not keep them up to date. Without this step, the first order can fail."
+      },
+      {
+        "t": "Run one test order on the new database as the app's own user.",
+        "why": "It checks rights, counters and the connection in one go."
+      },
+      {
+        "t": "Point the app to the new database, and open the shop.",
+        "why": "Everything before this can still be undone without loss."
+      },
+      {
+        "t": "Keep the old database, unchanged, until you are sure.",
+        "why": "It is the way back, and the proof if someone misses a row."
+      }
+    ],
+    "e": "The order protects the data: no new writes, then compare, then repair what replication leaves out, then test, then open. Decide before the switch how long going back is an option, because new orders do not exist on the old side.",
+    "src": "https://www.postgresql.org/docs/current/logical-replication-restrictions.html",
+    "from": [
+      "support-db:sup-db-r2"
+    ]
+  },
+  {
+    "id": "sup-db-r3",
+    "type": "rank",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "topic": "databases",
+    "title": "A table was dropped by mistake",
+    "scenario": "A customer calls: a script dropped the `payments` table ten minutes ago. Other tables still get new orders. The database runs on Amazon RDS with automated backups. Put your steps in order.",
+    "items": [
+      {
+        "t": "Make sure that the script cannot run again, and stop the jobs that write payments.",
+        "why": "First prevent more damage."
+      },
+      {
+        "t": "Find the exact time of the drop, with its time zone, from the script's log.",
+        "why": "The restore needs the last moment before it."
+      },
+      {
+        "t": "Restore to that moment as a new database, next to the live one.",
+        "why": "RDS always creates a new instance, and the live one keeps the new orders."
+      },
+      {
+        "t": "Check the restored table: the count, and the newest payment.",
+        "why": "A quick look now saves a second restore later."
+      },
+      {
+        "t": "Copy the table into the live database, all or nothing, and compare.",
+        "why": "A copy that breaks in the middle must not leave half a table."
+      },
+      {
+        "t": "Confirm to the customer what is back, which payments are missing, and how to get them.",
+        "why": "Payments made after the drop are in no backup."
+      }
+    ],
+    "e": "Do not switch the app to the restored copy: the orders of the last ten minutes are not in it.",
+    "src": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html",
+    "from": [
+      "support-db:sup-db-r3"
+    ]
   }
 ]);

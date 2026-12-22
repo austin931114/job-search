@@ -374,14 +374,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "topics": [
       "sql",
-      "analysis"
+      "analysis",
+      "databases"
     ],
     "roles": [
       "solutions",
       "analyst",
       "data-ai",
-      "dc-capacity"
+      "dc-capacity",
+      "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "from": [
       "solutions-prep:window-function",
       "analyst-prep:window-function",
@@ -1117,11 +1122,16 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "conditional-aggregation"
     ],
     "topics": [
-      "sql"
+      "sql",
+      "databases"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "from": [
       "data-ai-prep:join-fan-out"
     ]

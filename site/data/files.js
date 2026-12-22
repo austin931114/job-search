@@ -57,7 +57,16 @@ window.DATA_FILES = {
     "data/interview/se-topics-2.js",
     "data/interview/se-patterns.js",
     "data/interview/se-scenarios.js",
-    "data/interview/se-practice.js"
+    "data/interview/se-practice.js",
+    "data/interview/db-sources.js",
+    "data/interview/db-review.js",
+    "data/interview/db-topics-1.js",
+    "data/interview/db-topics-2.js",
+    "data/interview/db-topics-3.js",
+    "data/interview/db-topics-4.js",
+    "data/interview/db-patterns.js",
+    "data/interview/db-scenarios.js",
+    "data/interview/db-practice.js"
   ],
   "questions": [
     "data/q/networking.js",
