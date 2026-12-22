@@ -374,5 +374,175 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-deploy:dep-11"
     ]
+  },
+  {
+    "id": "dep-12",
+    "t": "deploy",
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A release changed the database schema, and the previous version cannot read the new rows. Errors are rising. What does Well-Architected say about rolling back here?",
+    "o": [
+      "Rolling forward with a fix can be safer, because the change altered data that a rollback cannot cleanly reverse",
+      "Always roll back first, whatever happened to the data",
+      "Restore last night's database backup, then roll back",
+      "Wait for the next scheduled release"
+    ],
+    "a": [
+      0
+    ],
+    "e": "OPS04-BP02: not every failure calls for a rollback. Rolling forward with a fix can be safer when a change altered persistent state that a rollback cannot cleanly reverse. Decide the path and what triggers it in advance, and test it.",
+    "w": [
+      "",
+      "Rolling back the code does not roll back the data, and the old version cannot read the new rows.",
+      "That loses every write since the backup. It is a last resort, not the first step.",
+      "Waiting leaves users hurt."
+    ],
+    "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops04-bp02.html",
+    "from": [
+      "support-deploy:dep-12"
+    ]
+  },
+  {
+    "id": "dep-13",
+    "t": "deploy",
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "How does Well-Architected suggest you prove that a rollback works?",
+    "o": [
+      "Run roll forward, roll back, and roll forward again",
+      "Keep the rollback steps in a document that has been reviewed",
+      "Check that the previous artifact is still in the repository",
+      "Ask the team to confirm that they know the steps"
+    ],
+    "a": [
+      0
+    ],
+    "e": "OPS04-BP02 says to confirm recovery regularly by running roll forward, rollback and roll forward again. A rollback that has not run recently is unproven, so treat it as a risk.",
+    "w": [
+      "",
+      "A rollback that is documented but never run is the classic trap: it can fail when you need it.",
+      "The old artifact is needed, but having it does not prove the steps work.",
+      "Knowing the steps is not the same as having run them."
+    ],
+    "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops04-bp02.html",
+    "from": [
+      "support-deploy:dep-13"
+    ]
+  },
+  {
+    "id": "dep-14",
+    "t": "deploy",
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A post-incident timeline records incident start, detection, engagement, mitigation and resolution. Which one marks the moment customer impact was stopped or reduced?",
+    "o": [
+      "Mitigation",
+      "Detection",
+      "Engagement",
+      "Resolution"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In OPS07-BP01, mitigation marks when customer impact was halted or reduced, and resolution marks when the incident was fully resolved. Add every deployment and configuration change to the same timeline.",
+    "w": [
+      "",
+      "Detection is when an alarm or a person first noticed the impact.",
+      "Engagement is when the right responders were involved.",
+      "Resolution is when the incident was fully resolved, which can come later."
+    ],
+    "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/ops07-bp01.html",
+    "from": [
+      "support-deploy:dep-14"
+    ]
+  },
+  {
+    "id": "dep-15",
+    "t": "deploy",
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An Ansible task fails on 3 of 50 servers. With the default settings, what happens next?",
+    "o": [
+      "Ansible stops running tasks on those 3 servers and carries on with the other 47",
+      "Ansible stops the whole run on all 50 servers",
+      "Ansible retries the failed task until it passes",
+      "Ansible rolls back what it changed on the 3 servers"
+    ],
+    "a": [
+      0
+    ],
+    "e": "By default, when a task fails on a host, Ansible stops executing on that host and continues on the others. The run ends with some servers done and some half done. any_errors_fatal or max_fail_percentage stop the whole run instead. Ansible does not roll back.",
+    "w": [
+      "",
+      "That needs any_errors_fatal, or a max_fail_percentage that the failures go over.",
+      "Ansible retries a task only when the task asks for it, with retries and until.",
+      "Ansible has no rollback. Fix the cause and run the playbook again."
+    ],
+    "s": "https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_error_handling.html",
+    "from": [
+      "support-deploy:dep-15"
+    ]
+  },
+  {
+    "id": "dep-16",
+    "t": "deploy",
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Which command shows what Puppet would change on a server, without changing anything?",
+    "o": [
+      "puppet agent --test --noop",
+      "puppet agent --test",
+      "chef-client --why-run",
+      "ansible-playbook site.yml --check"
+    ],
+    "a": [
+      0
+    ],
+    "e": "--noop is Puppet's dry run, and --test runs the agent once in the foreground. chef-client --why-run is the same idea for Chef, and --check is Ansible's check mode.",
+    "w": [
+      "",
+      "Without --noop, the agent applies the changes.",
+      "That is Chef's dry run, not Puppet's.",
+      "That is Ansible's dry run, not Puppet's."
+    ],
+    "s": "https://help.puppet.com/core/9/Content/PuppetCore/Markdown/agent.htm",
+    "from": [
+      "support-deploy:dep-16"
+    ]
   }
 ]);

@@ -597,5 +597,53 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-deploy:deregistration-delay"
     ]
+  },
+  {
+    "id": "state-manager",
+    "term": "State Manager (Systems Manager)",
+    "topic": "deployops",
+    "match": [
+      "State Manager"
+    ],
+    "short": "A Systems Manager tool that keeps managed nodes in a state you define: an association applies a document to them on a schedule.",
+    "more": "AWS-ApplyAnsiblePlaybooks runs Ansible playbooks and AWS-ApplyChefRecipes runs Chef recipes. aws ssm describe-association-executions shows each run.",
+    "see": [
+      "configuration-management"
+    ],
+    "topics": [
+      "deployops"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:state-manager"
+    ]
+  },
+  {
+    "id": "aws-health-dashboard",
+    "term": "AWS Health Dashboard",
+    "topic": "deployops",
+    "match": [
+      "AWS Health Dashboard"
+    ],
+    "short": "The console page that shows AWS events that can affect your services and resources, and planned changes. Every customer has it, at no extra cost.",
+    "more": "In an incident, look at it early: is this an AWS problem, or something that changed in the account?",
+    "test": "Is it AWS, or is it us? Look here, then at what changed.",
+    "topics": [
+      "deployops"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-deploy:aws-health-dashboard"
+    ]
   }
 ]);

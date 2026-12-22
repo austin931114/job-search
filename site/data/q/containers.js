@@ -374,5 +374,39 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-deploy:ctr-11"
     ]
+  },
+  {
+    "id": "ctr-12",
+    "t": "containers",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A customer wants an ECS service to roll back by itself when its error-rate alarm fires during a deployment. What do you set up?",
+    "o": [
+      "Deployment alarms on the service, with rollback turned on",
+      "A longer health check grace period",
+      "A larger desired count",
+      "A lifecycle hook on the Auto Scaling group"
+    ],
+    "a": [
+      0
+    ],
+    "e": "ECS can mark a deployment failed when a named CloudWatch alarm goes into ALARM, and roll back to the last completed deployment if rollback is turned on. The deployment circuit breaker catches tasks that never reach a steady state; alarms catch a version that runs but hurts users.",
+    "w": [
+      "",
+      "That gives new tasks more time before health checks count. It does not roll back when an alarm fires.",
+      "More tasks do not change what happens when the alarm fires.",
+      "Lifecycle hooks pause instance launches or terminations. They do not roll back an ECS deployment."
+    ],
+    "s": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-alarm-failure.html",
+    "from": [
+      "support-deploy:ctr-12"
+    ]
   }
 ]);

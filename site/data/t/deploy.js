@@ -591,5 +591,112 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-deploy:bake-time"
     ]
+  },
+  {
+    "id": "configuration-management",
+    "term": "Configuration management",
+    "topic": "deploy",
+    "match": [
+      "configuration management"
+    ],
+    "short": "Tools such as Ansible, Chef and Puppet that set up what runs inside servers (packages, files, users, services) and keep it that way.",
+    "more": "You describe the state you want, and the tool changes only what differs. Ansible pushes over SSH and needs no agent. Chef and Puppet run an agent on each server that pulls its settings.",
+    "vs": "Terraform and CloudFormation create the servers and other resources. Configuration management sets up what is inside them.",
+    "see": [
+      "check-mode",
+      "state-manager"
+    ],
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-deploy:configuration-management"
+    ]
+  },
+  {
+    "id": "check-mode",
+    "term": "Check mode (dry run)",
+    "topic": "deploy",
+    "match": [
+      "check mode",
+      "why-run"
+    ],
+    "short": "A run that reports what would change and changes nothing: Ansible --check (with --diff), chef-client --why-run, puppet agent --test --noop.",
+    "more": "In Ansible, modules that do not support check mode report nothing and do nothing, so a clean dry run is not full proof.",
+    "see": [
+      "configuration-management"
+    ],
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:check-mode"
+    ]
+  },
+  {
+    "id": "automatic-rollback",
+    "term": "Automatic rollback",
+    "topic": "deploy",
+    "match": [
+      "automatic rollback",
+      "automatic rollbacks"
+    ],
+    "short": "A deployment that reverses itself when it fails or when a CloudWatch alarm fires, without waiting for a person.",
+    "more": "CodeDeploy deployment groups, ECS deployment alarms and CloudFormation rollback triggers all do this. Amazon's own pipelines roll back on alarms for fault rate, latency and CPU, often before the on-call engineer joins.",
+    "test": "Ask which alarm starts the rollback, and when the rollback last ran.",
+    "see": [
+      "rollback",
+      "bake-time"
+    ],
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-deploy:automatic-rollback"
+    ]
+  },
+  {
+    "id": "fault-injection-service",
+    "term": "AWS Fault Injection Service (FIS)",
+    "topic": "deploy",
+    "match": [
+      "Fault Injection Service",
+      "AWS FIS"
+    ],
+    "short": "An AWS service that runs fault injection experiments on real AWS resources, to see how a workload copes with failures.",
+    "more": "It has guardrails that stop an experiment or roll it back when set conditions are met. AWS advises running experiments outside production first.",
+    "see": [
+      "game-day"
+    ],
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:fault-injection-service"
+    ]
   }
 ]);

@@ -15,7 +15,7 @@ window.ROLES.push({
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours. Each step's quiz has a More important only button when time is short. Step 14 is for Web and mobile: about 1 hour 15 minutes. Step 15 is about incidents and customer advice, and step 16 about networking. Both come up in every area: about 2 hours 20 minutes. The rest were for the online assessment: about 3 hours 40 minutes",
+    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours 40 minutes. Each step's quiz has a More important only button when time is short. Step 14 is for Web and mobile: about 1 hour 15 minutes. Step 15 is about incidents and customer advice, and step 16 about networking. Both come up in every area: about 2 hours 20 minutes. The rest were for the online assessment: about 3 hours 40 minutes",
     "less": "About 3 hours 20 minutes, if you have time"
   },
   "quizTitle": "Technical quiz",
@@ -31,11 +31,12 @@ window.ROLES.push({
       "id": "deploy",
       "name": "Deployment basics and the three core questions",
       "tier": "more",
-      "minutes": 115,
+      "minutes": 145,
       "guide": "sup-dep",
       "guides": [
         "sup-dep-core",
         "sup-dep-lp",
+        "sup-dep-incident",
         "sup-dep-basics",
         "sup-dep-tools",
         "sup-dep-compare"
@@ -241,13 +242,17 @@ window.ROLES.push({
     {
       "key": "dep-lp",
       "tier": "more",
-      "minutes": 30,
-      "name": "Leadership Principle stories, Have Backbone first",
-      "why": "Any round can include principle questions, and Have Backbone; Disagree and Commit was your weakest. Fill in the bracketed details from memory, then tell each story out loud in about two minutes.",
+      "minutes": 50,
+      "name": "Leadership Principle stories, and a release that causes an incident",
+      "why": "Any round can include principle questions, and Have Backbone; Disagree and Commit was your weakest. Fill in the bracketed details from memory, then tell each story out loud in about two minutes. Then the release side of an incident: the job posting asks you to lead incidents and talk about risk with senior people.",
       "links": [
         [
           "Guide",
           "guide.html#sup-dep-lp"
+        ],
+        [
+          "A release causes an incident",
+          "guide.html#sup-dep-incident"
         ],
         [
           "Practice",
@@ -258,16 +263,16 @@ window.ROLES.push({
     {
       "key": "dep-basics",
       "tier": "more",
-      "minutes": 50,
-      "name": "Deployment basics, Git and Docker, and comparisons",
-      "why": "CI/CD, deployment strategies, how Amazon deploys its own services, rollback safety, infrastructure as code, git revert and the container stop signal, and the pairs people confuse. Then the quiz.",
+      "minutes": 60,
+      "name": "Deployment basics, tools and comparisons",
+      "why": "CI/CD, deployment strategies, how Amazon deploys its own services, rollback safety, infrastructure as code, git revert and the container stop signal, Ansible, Chef and Puppet, and the pairs people confuse. Then the quiz.",
       "links": [
         [
           "Guide",
           "guide.html#sup-dep-basics"
         ],
         [
-          "Git and Docker",
+          "Git, Docker and Ansible",
           "guide.html#sup-dep-tools"
         ],
         [
@@ -438,7 +443,7 @@ window.ROLES.push({
     {
       "key": "dep-scen",
       "tier": "more",
-      "minutes": 70,
+      "minutes": 75,
       "name": "Customer scenarios, out loud",
       "why": "For each one, say your checks in order before you open it. This is the core of a support interview.",
       "links": [
@@ -471,8 +476,8 @@ window.ROLES.push({
     {
       "key": "dep-practice",
       "tier": "more",
-      "minutes": 50,
-      "name": "63 practice questions",
+      "minutes": 55,
+      "name": "69 practice questions",
       "why": "Easy to hard. Answer out loud, then open the answer.",
       "links": [
         [

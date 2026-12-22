@@ -510,5 +510,39 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-deploy:dops-15"
     ]
+  },
+  {
+    "id": "dops-16",
+    "t": "deployops",
+    "topics": [
+      "deployops"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A customer wants their EC2 instances to apply the same Ansible playbook every day, without running a separate Ansible control machine. Which AWS feature fits?",
+    "o": [
+      "A Systems Manager State Manager association with the AWS-ApplyAnsiblePlaybooks document",
+      "An EventBridge rule that starts a CodeBuild project",
+      "An AWS Config conformance pack",
+      "AWS OpsWorks for Chef Automate"
+    ],
+    "a": [
+      0
+    ],
+    "e": "State Manager keeps managed nodes in a state you define: an association applies a document on a schedule, and AWS-ApplyAnsiblePlaybooks runs Ansible playbooks. describe-association-executions shows each run.",
+    "w": [
+      "",
+      "That runs a build somewhere else. It does not apply configuration on each instance or report each instance's result.",
+      "A conformance pack checks resources against Config rules. It does not run playbooks.",
+      "OpsWorks reached its end of life in May 2024."
+    ],
+    "s": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state-manager-ansible.html",
+    "from": [
+      "support-deploy:dops-16"
+    ]
   }
 ]);
