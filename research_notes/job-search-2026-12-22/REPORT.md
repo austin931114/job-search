@@ -168,3 +168,50 @@ None of these is new: all were open before 2026-12-21, and the 12-21 check did n
   - New Pending lines for the title-review, Built In, M.C. Dean and Arlington finds.
 - `career-data/data/scan-history.tsv`: rows written by the scanner and the sweep. `dead-boards.tsv` and `empty-boards.tsv` record boards the sweep found gone or empty.
 - This report.
+
+## 7. Applications sent today (another session, from the 2026-12-21 list)
+
+This section was written by the session that submits applications. It covers what was sent after the search above was written.
+
+The owner asked for more applications with no daily cap ("if there is chance, should apply"). This round took the next 15 clean jobs from the Apply list in `research_notes/job-search-2026-12-21/REPORT.md`. Helpers built a report, a tailored CV and a form draft for each one. Each application went in through Chrome after the owner approved any answer that was not a standing answer.
+
+### 7.1 Applications submitted (12)
+
+| # | Company | Role | Score | Where | Pay | New answers the owner approved |
+|---|---|---|---|---|---|---|
+| 069 | Alarm.com | Program Manager, Corporate IT | 3.9 | Tysons, office 4 days | $90K-$115K | Office 4 days a week; band $100K-$110K |
+| 066 | Woolpert | Business Intelligence Developer | 3.6 | Remote US | $75.4K-$94.3K | Salary $90,000; privacy and CLEAR identity-check acknowledgements |
+| 065 | NICE | AI Interactions Engineer, CX | 4.1 | Remote US | $102K-$125K | Salary "$100,000 to $120,000"; research questions; 120-word Proptimal agent text. Owner entered the email code |
+| 073 | Confiant | Support Engineer | 3.7 | Remote US | $85K-$160K (level III) | none |
+| 070 | Kin Insurance | Revenue Operations Analyst, AI Agents | 4.1 | Remote (VA allowed) | $70K-$80K | Privacy policy agreed; texts No |
+| 071 | MeridianLink | Implementation Analyst | 3.8 | Remote US | $69.8K-$90K | Applicant certification (credit check, drug screen, overtime) |
+| 076 | BJAK | Applied AI Engineer - AI Finance Agent | 3.7 | Remote US | not posted | Same answers as 062; recruitment consent |
+| 075 | Inovalon | Cloud Operations Engineer | 3.5 | Remote US | $94K-$131K | Applied despite "Senior SRE" in the body; 40-mile office rule Yes |
+| 077 | Socure | Data Scientist II, Client Analysis | 3.6 | Tysons hub, Tue and Wed | $130K-$155K | Salary $130K-$140K; why-text; two data consents; no long time off |
+| 078 | Onebrief | Business Intelligence Analyst | 3.7 | Remote US | $126K-$154K | BI experience text; no clearance |
+| 079 | ElevenLabs | Forward Deployed Engineer - USA | 3.5 | Remote US, customer travel | not posted | Three optional texts |
+| 068 | Hilton | Analyst, Workforce Insights & Analytics | 3.8 | McLean hybrid | $67.5K-$95K | Privacy and e-signature consent; salary $85,000; Excel pivot tables Yes; tax-credit question declined. Owner entered the email code |
+
+Each one is recorded in the tracker (`career-data/data/applications.md`, status Applied, note "2026-12-22 no-cap batch"), the first line of its draft, and the Status line of its report.
+
+### 7.2 Not applied (3)
+
+- 067 Entrata, Implementation Project Manager: Entrata hires exempt roles only in 12 states, and Virginia is not one of them. No files written.
+- 072 SAI360, Presales Consultant (3.4): owner skipped. Four required essays need real presales stories that are not in the CV.
+- 074 Duetto, Technical Support Specialist (3.6): owner skipped. It requires 2+ years in hospitality.
+
+### 7.3 Also today
+
+- Clipboard (058): the owner received the take-home invitation. Tracker row 58 notes it; prep runs in a separate session.
+- New standing rule from the owner: no daily cap on applications; apply wherever there is a chance.
+
+### 7.4 What may come next
+
+- Socure travel can reach about 30%; ElevenLabs travel is not stated. Ask in the first call.
+- Expect assessments from BJAK (online test) and a 60-minute task from Carrot (from 2026-12-21).
+
+### 7.5 Left on the 2026-12-21 list
+
+Still waiting for checks before applying (see section 1 of the 2026-12-21 report): PenFed (site down), Oddball, SOSi, Xentity, Northramp, Evolv, TEKsystems, Agilent, Machinify, Zillow, M.C. Dean, Coinbase Custody, the new-graduate programs. The rest of the Apply and Consider lists are not yet prepared.
+
+Running total: 20 on 2026-12-18, 10 on 2026-12-21/22 (054 to 064), 12 here (065 to 079) = 42 applications.

@@ -13,7 +13,7 @@
 **Closing date:** not stated. Published 2026-12-19.
 **PDF:** output/071-meridianlink-implementation-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 071
-**Status:** Evaluated 2026-12-22; not submitted yet.
+**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch). Answers: 18+ Yes, may contact current and past employers Yes, never fired No, essential functions Yes, sponsorship No, heard via Other (Built In); applicant certification 'I agree' (credit check, drug screen, at-will, overtime; owner approved). Diversity survey blank.
 
 **Apply.** A remote implementation role that onboards banks and credit unions onto MeridianLink's DecisionLender loan software: configuration, integrations, project schedules and client communication. Your requirements-to-specs, API and integration work fits. Banking, lending software and formal project management are new to you.
 

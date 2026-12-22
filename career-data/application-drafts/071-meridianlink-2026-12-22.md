@@ -1,4 +1,4 @@
-Not submitted yet (prepared 2026-12-22 for the owner's no-cap batch).
+Submitted 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch). Ashby showed "Your application was successfully submitted."
 
 # Application draft: MeridianLink, Implementation Analyst
 
