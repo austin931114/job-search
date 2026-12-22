@@ -508,7 +508,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cloudwatch"
     ],
     "topics": [
-      "deployops"
+      "deployops",
+      "web"
     ],
     "roles": [
       "support"

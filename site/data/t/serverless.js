@@ -120,7 +120,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cold-start"
     ],
     "topics": [
-      "serverless"
+      "serverless",
+      "web"
     ],
     "roles": [
       "support"
@@ -150,7 +151,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "lambda-concurrency"
     ],
     "topics": [
-      "serverless"
+      "serverless",
+      "web"
     ],
     "roles": [
       "support"
@@ -244,7 +246,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "http-502"
     ],
     "topics": [
-      "serverless"
+      "serverless",
+      "web"
     ],
     "roles": [
       "support"

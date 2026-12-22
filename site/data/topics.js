@@ -267,5 +267,9 @@ window.TOPIC_LIST = [
   {
     "id": "deploytrouble",
     "name": "Deployment troubleshooting practice"
+  },
+  {
+    "id": "web",
+    "name": "Web and mobile apps"
   }
 ];

@@ -20,7 +20,15 @@ window.DATA_FILES = {
     "data/interview/linux-patterns.js",
     "data/interview/linux-scenarios.js",
     "data/interview/linux-leadership.js",
-    "data/interview/linux-practice.js"
+    "data/interview/linux-practice.js",
+    "data/interview/web-sources.js",
+    "data/interview/web-review.js",
+    "data/interview/web-topics-1.js",
+    "data/interview/web-topics-2.js",
+    "data/interview/web-topics-3.js",
+    "data/interview/web-patterns.js",
+    "data/interview/web-scenarios.js",
+    "data/interview/web-practice.js"
   ],
   "questions": [
     "data/q/networking.js",
@@ -162,7 +170,8 @@ window.DATA_FILES = {
     "data/t/containers.js",
     "data/t/serverless.js",
     "data/t/deployops.js",
-    "data/t/deploytrouble.js"
+    "data/t/deploytrouble.js",
+    "data/t/web.js"
   ],
   "guide": [
     "data/guide/support.js",

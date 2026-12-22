@@ -353,7 +353,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "immutable-deployment"
     ],
     "topics": [
-      "cicd"
+      "cicd",
+      "web"
     ],
     "roles": [
       "support"

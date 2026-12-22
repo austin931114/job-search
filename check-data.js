@@ -181,7 +181,7 @@ Object.keys(DIAG).forEach((k) => (DIAG[k].qs || []).forEach((id) => { if (!qIds.
 
 // ---------------------------------------------------------------- interview guides (site/interview.html)
 // Every item has a tag, every source is an https page that the guide uses, every [[key]] names a source, a spoken
-// answer takes 30 to 90 seconds (75 to 225 words), and no table has more than 4 columns.
+// answer takes 30 to 90 seconds (75 to 225 words; an answer marked points may be shorter), and no table has more than 4 columns.
 const IV = W.INTERVIEW || {};
 Object.keys(IV).forEach((k) => {
   const g = IV[k], w = 'interview ' + k, src = g.sources || {}, used = new Set();
@@ -191,6 +191,7 @@ Object.keys(IV).forEach((k) => {
   const cite = (keys, at) => keys.split(/\s+/).filter(Boolean).forEach((s) => { used.add(s); if (!src[s]) bad(at, 'unknown source ' + s); });
   (function look(x, at, key) {
     if (typeof x === 'string') {
+      if (key === 'code') return; // shown as it is, not read as markup
       if (key === 's') return cite(x, at);
       (x.match(/\[\[[^\]]*\]\]/g) || []).forEach((m) => cite(m.slice(2, -2), at));
       const plain = x.replace(/\[\[[^\]]*\]\]/g, '');
@@ -207,8 +208,8 @@ Object.keys(IV).forEach((k) => {
   asked.forEach((x) => {
     const len = String(x.a || '').split(/\s+/).filter(Boolean).length;
     if (!isStr(x.q)) bad(w + ' ' + x.id, 'no question');
-    if (len < 75 || len > 225) bad(w + ' ' + x.id, 'the model answer has ' + len + ' words, it needs 75 to 225');
-    if (['work', 'bridge', 'know', 'frame'].indexOf(x.basis) < 0) bad(w + ' ' + x.id, 'basis must be work, bridge, know or frame');
+    if ((len < 75 && x.basis !== 'points') || len > 225) bad(w + ' ' + x.id, 'the model answer has ' + len + ' words, it needs 75 to 225');
+    if (['work', 'bridge', 'know', 'frame', 'points'].indexOf(x.basis) < 0) bad(w + ' ' + x.id, 'basis must be work, bridge, know, frame or points');
   });
   // The page as interview.js draws it: every id once, and every link inside the page has its target.
   try {
@@ -218,12 +219,12 @@ Object.keys(IV).forEach((k) => {
     if (/undefined|\[\[|\]\]|NaN/.test(html.replace(/<code>[^<]*<\/code>/g, ''))) bad(w, 'the page shows undefined, NaN or a raw [[source]]');
   } catch (e) { bad(w, 'interview.js can not draw it: ' + e.message); }
   (g.topics || []).forEach((t) => {
-    if (!isStr(t.what) || !(t.breaks || []).length || !(t.cmds || []).length) bad(w + ' ' + t.id, 'needs what, breaks and cmds');
+    if (!isStr(t.what) || !((t.breaks || []).length || (t.checks && t.table)) || !(t.cmds || t.checks || []).length) bad(w + ' ' + t.id, 'needs what, breaks (or a table, with checks), and cmds or checks');
     if (!(g.topicGroups || []).some((x) => x.id === t.group)) bad(w + ' ' + t.id, 'unknown group ' + t.group);
     if (t.diagram && !DIAG[t.diagram]) bad(w + ' ' + t.id, 'missing diagram ' + t.diagram);
   });
   (g.scenarios || []).forEach((s) => {
-    if (!isStr(s.says) || !isStr(s.fix) || (s.steps || []).length < 3 || !s.steps.every((x) => isStr(x.do) && isStr(x.tells))) bad(w + ' ' + s.id, 'needs says, 3 or more steps with do and tells, and a fix');
+    if (!isStr(s.says) || !isStr(s.fix) || (s.steps || []).length < 3 || !s.steps.every((x) => isStr(x) || (isStr(x.do) && isStr(x.tells)))) bad(w + ' ' + s.id, 'needs says, 3 or more steps (a sentence, or do and tells), and a fix');
     if (!(g.scenarioGroups || []).some((x) => x.id === s.group)) bad(w + ' ' + s.id, 'unknown group ' + s.group);
   });
   (g.practice || []).forEach((p, i) => { if (!isStr(p.q) || !isStr(p.a) || ['easy', 'medium', 'hard'].indexOf(p.level) < 0) bad(w + ' practice ' + (i + 1), 'needs q, a and a level'); });

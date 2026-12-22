@@ -1,0 +1,1135 @@
+// Term cards, primary topic Web and mobile apps. A card marked local is underlined only inside this topic.
+// Fields: id, term, topic, match (aliases), short, ex, vs, test, local, topics, roles, imp, from.
+window.GLOSSARY = (window.GLOSSARY || []).concat([
+ {
+  "id": "origin-web",
+  "term": "Origin (web)",
+  "topic": "web",
+  "match": [
+   "same origin",
+   "another origin",
+   "other origins",
+   "Origin (web)"
+  ],
+  "short": "The scheme, host and port of a page together, such as `https://app.example.com`. If any of the three differs, it's a different origin.",
+  "ex": "`https://example.com` and `https://www.example.com` are two origins.",
+  "vs": "A CloudFront origin is the server that CloudFront fetches files from. Same word, different idea.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:origin-web"
+  ]
+ },
+ {
+  "id": "cors",
+  "term": "CORS",
+  "topic": "web",
+  "match": [
+   "CORS",
+   "cross-origin resource sharing"
+  ],
+  "short": "Reply headers that tell a browser which other sites may read this reply. Only browsers enforce it.",
+  "ex": "The page is on `app.example.com` and calls `api.example.com`. The API must answer with `Access-Control-Allow-Origin: https://app.example.com`.",
+  "test": "\"It works in curl but not in the browser\" points here.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:cors"
+  ]
+ },
+ {
+  "id": "preflight",
+  "term": "Preflight",
+  "topic": "web",
+  "match": [
+   "preflight",
+   "preflights"
+  ],
+  "short": "An OPTIONS request that the browser sends by itself before some calls to another site, to ask if the method and headers are allowed.",
+  "ex": "A POST with a JSON body needs one. A plain GET usually doesn't.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:preflight"
+  ]
+ },
+ {
+  "id": "cookie",
+  "term": "Cookie",
+  "topic": "web",
+  "match": [
+   "cookie",
+   "cookies"
+  ],
+  "short": "A small piece of text the server asks the browser to keep and send back with each request.",
+  "vs": "A token is usually added by the app's own code. A cookie is sent by the browser without being asked.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:cookie"
+  ]
+ },
+ {
+  "id": "samesite",
+  "term": "SameSite",
+  "topic": "web",
+  "match": [
+   "SameSite"
+  ],
+  "short": "A cookie setting that says whether the cookie is sent when the request starts on another site: `Strict`, `Lax` or `None`.",
+  "test": "A page embedded in another site loses the cookie with `Lax` or `Strict`. A sign-in that comes back by a normal redirect still works with `Lax`.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:samesite"
+  ]
+ },
+ {
+  "id": "session-web",
+  "term": "Session (web)",
+  "topic": "web",
+  "match": [
+   "session store",
+   "session's ID",
+   "Session (web)"
+  ],
+  "short": "The server's memory of a signed-in user. The browser usually holds only the session's ID, in a cookie.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:session-web"
+  ]
+ },
+ {
+  "id": "claim",
+  "term": "Claim",
+  "topic": "web",
+  "match": [
+   "claim",
+   "claims"
+  ],
+  "short": "One fact inside a token, such as `exp` (when it ends) or `aud` (who it's for).",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:claim"
+  ]
+ },
+ {
+  "id": "pkce",
+  "term": "PKCE",
+  "topic": "web",
+  "match": [
+   "PKCE"
+  ],
+  "short": "A one-time secret that proves the app finishing a sign-in is the one that started it. Say \"pixy\". Browser and mobile apps use it, since they can't keep a fixed secret.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:pkce"
+  ]
+ },
+ {
+  "id": "token-scope",
+  "term": "Scope (token)",
+  "topic": "web",
+  "match": [
+   "scope",
+   "scopes"
+  ],
+  "short": "One named permission in an access token, such as `orders.read`.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:token-scope"
+  ]
+ },
+ {
+  "id": "access-token",
+  "term": "Access token and ID token",
+  "topic": "web",
+  "match": [
+   "access token",
+   "ID token",
+   "access tokens",
+   "ID tokens"
+  ],
+  "short": "The access token says what the user may do. The ID token says who the user is.",
+  "test": "With a Cognito authorizer on a REST API, sending the wrong one gives a 401.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:access-token"
+  ]
+ },
+ {
+  "id": "cache-control",
+  "term": "Cache-Control",
+  "topic": "web",
+  "match": [
+   "Cache-Control"
+  ],
+  "short": "The reply header that says who may keep a copy and for how long.",
+  "ex": "`no-cache` means \"check first\". `no-store` means \"don't keep it\".",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:cache-control"
+  ]
+ },
+ {
+  "id": "etag",
+  "term": "ETag",
+  "topic": "web",
+  "match": [
+   "ETag"
+  ],
+  "short": "A version tag for a file. The browser sends it back to ask \"has this changed?\" and gets a 304 if it hasn't.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:etag"
+  ]
+ },
+ {
+  "id": "cdn",
+  "term": "CDN",
+  "topic": "web",
+  "match": [
+   "CDN"
+  ],
+  "short": "Content delivery network: servers in many places that keep copies of your files near users. CloudFront is AWS's CDN.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:cdn"
+  ]
+ },
+ {
+  "id": "graphql",
+  "term": "GraphQL",
+  "topic": "web",
+  "match": [
+   "GraphQL"
+  ],
+  "short": "A way to ask an API for exactly the fields you need, with one address for everything. Errors come back inside the body.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:graphql"
+  ]
+ },
+ {
+  "id": "websocket",
+  "term": "WebSocket",
+  "topic": "web",
+  "match": [
+   "WebSocket",
+   "WebSockets"
+  ],
+  "short": "A connection that stays open so the app and the server can both send at any time.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:websocket"
+  ]
+ },
+ {
+  "id": "spa",
+  "term": "Single-page app (SPA)",
+  "topic": "web",
+  "match": [
+   "SPA",
+   "single-page app",
+   "single-page apps"
+  ],
+  "short": "A site that loads one HTML page and lets JavaScript draw every screen after that.",
+  "test": "\"Refreshing a page gives 404\" is the classic problem.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:spa"
+  ]
+ },
+ {
+  "id": "ssr",
+  "term": "Server-side rendering (SSR)",
+  "topic": "web",
+  "match": [
+   "SSR",
+   "server-side rendering"
+  ],
+  "short": "The server builds the HTML for each page before sending it. Next.js can do this.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:ssr"
+  ]
+ },
+ {
+  "id": "har",
+  "term": "HAR file",
+  "topic": "web",
+  "match": [
+   "HAR file",
+   "HAR"
+  ],
+  "short": "A saved copy of the browser's Network list. It lets you study a customer's problem without seeing their screen. Treat it as private.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:har"
+  ]
+ },
+ {
+  "id": "api-stage",
+  "term": "Stage (API Gateway)",
+  "topic": "web",
+  "match": [
+   "Stage (API Gateway)",
+   "stage name"
+  ],
+  "short": "A named, deployed copy of an API, such as `dev` or `prod`.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:api-stage"
+  ]
+ },
+ {
+  "id": "api-authorizer",
+  "term": "Authorizer",
+  "topic": "web",
+  "match": [
+   "authorizer",
+   "authorizers"
+  ],
+  "short": "The check in API Gateway that decides whether a caller may use a route. It can be IAM, Cognito, a JWT check or your own Lambda function.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:api-authorizer"
+  ]
+ },
+ {
+  "id": "usage-plan",
+  "term": "Usage plan and API key",
+  "topic": "web",
+  "match": [
+   "usage plan",
+   "usage plans",
+   "API key",
+   "API keys"
+  ],
+  "short": "An API key identifies a caller, and a usage plan sets that caller's rate and quota. HTTP APIs don't have them.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:usage-plan"
+  ]
+ },
+ {
+  "id": "integration-latency",
+  "term": "IntegrationLatency",
+  "topic": "web",
+  "match": [
+   "IntegrationLatency"
+  ],
+  "short": "The part of an API call that was spent waiting for the backend. Latency is the whole call.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:integration-latency"
+  ]
+ },
+ {
+  "id": "execution-environment",
+  "term": "Execution environment",
+  "topic": "web",
+  "match": [
+   "execution environment"
+  ],
+  "short": "One running copy of a Lambda function, with its own memory and `/tmp` folder. Lambda often uses it again for later calls, but doesn't promise to.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:execution-environment"
+  ]
+ },
+ {
+  "id": "handler",
+  "term": "Handler",
+  "topic": "web",
+  "match": [
+   "handler"
+  ],
+  "short": "The function in your code that Lambda calls for each event. Code outside it runs once per copy.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:handler"
+  ]
+ },
+ {
+  "id": "lambda-execution-role",
+  "term": "Execution role",
+  "topic": "web",
+  "match": [
+   "execution role"
+  ],
+  "short": "The IAM role that says what a Lambda function may do, such as read a table or write logs.",
+  "vs": "The resource-based policy says who may call the function.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:lambda-execution-role"
+  ]
+ },
+ {
+  "id": "resource-policy",
+  "term": "Resource-based policy",
+  "topic": "web",
+  "match": [
+   "resource-based policy",
+   "bucket policy"
+  ],
+  "short": "A policy attached to the thing itself, such as a function, bucket or queue. It says who may use it.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:resource-policy"
+  ]
+ },
+ {
+  "id": "report-line",
+  "term": "REPORT line",
+  "topic": "web",
+  "match": [
+   "REPORT line"
+  ],
+  "short": "The line Lambda writes at the end of every call, with the time and the memory used. A failed call can also show a status.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:report-line"
+  ]
+ },
+ {
+  "id": "async-invoke",
+  "term": "Async invocation",
+  "topic": "web",
+  "match": [
+   "async",
+   "asynchronous"
+  ],
+  "short": "The caller hands over the event and doesn't wait for the result. Lambda does the retries.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:async-invoke"
+  ]
+ },
+ {
+  "id": "dlq",
+  "term": "Dead-letter queue",
+  "topic": "web",
+  "match": [
+   "dead-letter queue",
+   "dead-letter queues",
+   "DLQ"
+  ],
+  "short": "A queue that keeps events which failed too many times, so you can study them and send them again.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:dlq"
+  ]
+ },
+ {
+  "id": "cognito-pools",
+  "term": "User pool and identity pool",
+  "topic": "web",
+  "match": [
+   "user pool",
+   "identity pool",
+   "user pools",
+   "identity pools"
+  ],
+  "short": "In Cognito, a user pool signs people in and gives tokens. An identity pool swaps a token for temporary AWS credentials.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:cognito-pools"
+  ]
+ },
+ {
+  "id": "managed-login",
+  "term": "Managed login (hosted UI)",
+  "topic": "web",
+  "match": [
+   "managed login",
+   "hosted UI"
+  ],
+  "short": "The sign-in page that Cognito hosts for you. The hosted UI is its older version.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:managed-login"
+  ]
+ },
+ {
+  "id": "callback-url",
+  "term": "Callback URL",
+  "topic": "web",
+  "match": [
+   "callback URL",
+   "callback URLs"
+  ],
+  "short": "The address the sign-in page sends the user back to. It must match the allowed list exactly.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:callback-url"
+  ]
+ },
+ {
+  "id": "cloudfront-behavior",
+  "term": "Cache behavior",
+  "topic": "web",
+  "match": [
+   "cache behavior",
+   "cache behaviors"
+  ],
+  "short": "A CloudFront rule for a path, such as `/api/*`. It sets the origin, the caching and the allowed methods.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:cloudfront-behavior"
+  ]
+ },
+ {
+  "id": "cache-key",
+  "term": "Cache key",
+  "topic": "web",
+  "match": [
+   "cache key"
+  ],
+  "short": "The parts of a request that CloudFront uses to decide if two requests are \"the same\". If something isn't in the key, everyone gets the same copy.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:cache-key"
+  ]
+ },
+ {
+  "id": "oac",
+  "term": "Origin Access Control (OAC)",
+  "topic": "web",
+  "match": [
+   "OAC",
+   "Origin Access Control"
+  ],
+  "short": "The setting that lets CloudFront read a private S3 bucket, together with a bucket policy that names the distribution.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:oac"
+  ]
+ },
+ {
+  "id": "presigned-url",
+  "term": "Presigned URL",
+  "topic": "web",
+  "match": [
+   "presigned URL",
+   "presigned URLs"
+  ],
+  "short": "A link that lets someone upload or download one S3 file without AWS keys. It works until it expires, as often as they like.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:presigned-url"
+  ]
+ },
+ {
+  "id": "multipart-upload",
+  "term": "Multipart upload",
+  "topic": "web",
+  "match": [
+   "multipart upload",
+   "multipart"
+  ],
+  "short": "Sending a large file to S3 in parts. If one part fails, only that part is sent again.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:multipart-upload"
+  ]
+ },
+ {
+  "id": "amplify",
+  "term": "AWS Amplify",
+  "topic": "web",
+  "match": [
+   "Amplify"
+  ],
+  "short": "A service that builds a web app from Git and hosts it, with HTTPS and a CDN. It can also create a backend.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:amplify"
+  ]
+ },
+ {
+  "id": "web-waf",
+  "term": "AWS WAF",
+  "topic": "web",
+  "match": [
+   "WAF"
+  ],
+  "short": "A web firewall that checks requests against rules. By default, a blocked request gets a 403.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:web-waf"
+  ]
+ },
+ {
+  "id": "appsync-graphql",
+  "term": "AppSync",
+  "topic": "web",
+  "match": [
+   "AppSync"
+  ],
+  "short": "AWS's managed GraphQL service. A resolver fetches each field from a database or function.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:appsync-graphql"
+  ]
+ },
+ {
+  "id": "visibility-timeout",
+  "term": "Visibility timeout",
+  "topic": "web",
+  "match": [
+   "visibility timeout"
+  ],
+  "short": "How long a queue message stays hidden after a worker takes it. If it isn't deleted in time, it comes back.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:visibility-timeout"
+  ]
+ },
+ {
+  "id": "sqs-queue",
+  "term": "SQS",
+  "topic": "web",
+  "match": [
+   "SQS"
+  ],
+  "short": "AWS's message queue. It holds messages until a worker is ready.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:sqs-queue"
+  ]
+ },
+ {
+  "id": "sns-topic",
+  "term": "SNS",
+  "topic": "web",
+  "match": [
+   "SNS"
+  ],
+  "short": "AWS's service for sending one message to many receivers at once.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:sns-topic"
+  ]
+ },
+ {
+  "id": "device-token",
+  "term": "Device token",
+  "topic": "web",
+  "match": [
+   "device token",
+   "device tokens"
+  ],
+  "short": "The address of one app on one phone, used for push messages. It can change, for example after a reinstall.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:device-token"
+  ]
+ },
+ {
+  "id": "connection-pool",
+  "term": "Connection pool",
+  "topic": "web",
+  "match": [
+   "connection pool"
+  ],
+  "short": "A small set of open database connections that many requests share.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:connection-pool"
+  ]
+ },
+ {
+  "id": "credential-chain",
+  "term": "Credential provider chain",
+  "topic": "web",
+  "match": [
+   "credential provider chain"
+  ],
+  "short": "The list of places where an AWS SDK looks for credentials. It stops at the first ones it finds.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:credential-chain"
+  ]
+ },
+ {
+  "id": "request-id",
+  "term": "Request ID",
+  "topic": "web",
+  "match": [
+   "request ID",
+   "request IDs"
+  ],
+  "short": "The ID a service gives to one request. API Gateway and Lambda each make their own, so have the API's access log record both.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:request-id"
+  ]
+ },
+ {
+  "id": "p99",
+  "term": "p95 and p99",
+  "topic": "web",
+  "match": [
+   "p99",
+   "p95"
+  ],
+  "short": "The time that 95 or 99 of 100 calls beat. It shows the slow few that an average hides.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:p99"
+  ]
+ },
+ {
+  "id": "aws-x-ray",
+  "term": "X-Ray",
+  "topic": "web",
+  "match": [
+   "X-Ray"
+  ],
+  "short": "AWS's tracing service. It records one request's path through your services, and the time of each step.",
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-interview:aws-x-ray"
+  ]
+ },
+ {
+  "id": "rum-canary",
+  "term": "RUM and canary",
+  "topic": "web",
+  "match": [
+   "RUM",
+   "canary"
+  ],
+  "short": "RUM collects load times and errors from real users. A canary is a script that acts like a user on a schedule.",
+  "local": true,
+  "topics": [
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-interview:rum-canary"
+  ]
+ }
+]);

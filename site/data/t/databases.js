@@ -2073,14 +2073,18 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "gsi"
     ],
     "topics": [
-      "databases"
+      "databases",
+      "web"
     ],
     "roles": [
       "support"
     ],
     "from": [
       "aws-support-prep:eventually-consistent-read"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "ddb-capacity-mode",

@@ -22,14 +22,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pagination"
     ],
     "topics": [
-      "api"
+      "api",
+      "web"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:rest-api"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "idempotent",
@@ -52,14 +57,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "webhook"
     ],
     "topics": [
-      "api"
+      "api",
+      "web"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:idempotent"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "retry-after",
@@ -259,14 +269,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "oidc"
     ],
     "topics": [
-      "api"
+      "api",
+      "web"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:oauth-2"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "authorization-code-grant",
@@ -434,14 +449,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "oauth-2"
     ],
     "topics": [
-      "api"
+      "api",
+      "web"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:jwt"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "saml",
@@ -536,14 +556,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "saml"
     ],
     "topics": [
-      "api"
+      "api",
+      "web"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:oidc"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "scim",

@@ -6,9 +6,10 @@
   'use strict';
   var TIERS = { more: 'More important', less: 'Less important', skip: 'Can skip' };
   var LEVELS = [['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']];
-  var BASIS = { work: 'tied to your work', bridge: 'honest bridge, no direct experience', know: 'knowledge only', frame: 'a frame to fill in' };
-  // Places to look at in the AWS console. They are shown as text, not as commands.
-  var PLACE = /^(EC2 console|CloudTrail|CloudWatch)/;
+  var BASIS = { work: 'tied to your work', bridge: 'honest bridge, no direct experience', know: 'knowledge only', frame: 'a frame to fill in', points: 'the points to make' };
+  // Places to look at in the AWS console, a browser or a phone. They are shown as text, not as commands.
+  var PLACE = /^(EC2 console|CloudTrail|CloudWatch|Browser:|Phone:)/;
+  var COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
 
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   // A short command stays on one line. A long one may wrap, but only between its words.
@@ -57,7 +58,7 @@
     // A question with its spoken answer, closed until tapped.
     function answer(x, label) {
       var a = paragraphs(x.a).map(function (p) { return '<p>' + txt(p).replace(/\[([^\[\]]+)\]/g, '<mark class="blank">[$1]</mark>') + '</p>'; }).join('');
-      return '<details class="model"><summary>' + (label || 'Model answer') + ' <span class="how">about ' + seconds(x.a) + ' seconds, ' + BASIS[x.basis] + '</span></summary>' + a +
+      return '<details class="model"><summary>' + (label || (x.basis === 'points' ? 'Short answer' : 'Model answer')) + ' <span class="how">about ' + seconds(x.a) + ' seconds, ' + BASIS[x.basis] + '</span></summary>' + a +
         (x.c ? '<div class="written"><b>The commands in writing</b><ul>' + x.c.map(function (c) { return '<li>' + command(c) + '</li>'; }).join('') + '</ul></div>' : '') +
         (x.own ? '<p class="own"><b>Add your own detail:</b> ' + txt(x.own) + '</p>' : '') + sources(x.s) + '</details>';
     }
@@ -81,10 +82,10 @@
       }), G.symptoms.map(function (x) { return x.imp; }), 'symptoms') + '</div>');
 
     // 2. How to answer
-    section('answer', 'How to answer', 'Six steps that work for every troubleshooting question.',
+    section('answer', 'How to answer', COUNT[G.method.steps.length] + ' steps that work for every troubleshooting question.',
       '<div class="card"><p>' + txt(G.method.intro) + '</p><ol class="plain">' + G.method.steps.map(function (x) {
         return '<li data-imp="' + x.imp + '"><div class="ih"><b>' + fmt(x.t) + '</b>' + tag(x.imp) + '</div>' + txt(x.d) + '</li>';
-      }).join('') + '</ol><h3>Sentences you can use</h3>' + list(G.method.phrases) + '<div class="callout tip"><span class="label">Tip</span><p>' + txt(G.method.tip) + '</p></div></div>');
+      }).join('') + '</ol>' + (G.method.table ? '<h3>' + fmt(G.method.table.title) + '</h3>' + table(G.method.table.head, G.method.table.rows.map(function (r) { return r.map(txt); })) : '') + '<h3>Sentences you can use</h3>' + list(G.method.phrases) + '<div class="callout tip"><span class="label">Tip</span><p>' + txt(G.method.tip) + '</p></div></div>');
 
     // 3. Topics
     function topic(t) {
@@ -92,8 +93,8 @@
         (t.diagram ? '<div data-diagram="' + esc(t.diagram) + '"></div>' : '') +
         (t.table ? table(t.table.head, t.table.rows.map(function (r) { return r.map(txt); })) : '') +
         (t.ex ? '<h4>' + fmt(t.ex.label) + '</h4><pre><code>' + esc(t.ex.code) + '</code></pre>' + (t.ex.note ? '<p class="small">' + txt(t.ex.note) + '</p>' : '') : '') +
-        '<h4>How it breaks</h4>' + list(t.breaks) +
-        '<h4>How to check it</h4><dl class="cmds">' + t.cmds.map(function (c) { return '<div><dt>' + command(c.c) + '</dt><dd>' + txt(c.m) + '</dd></div>'; }).join('') + '</dl>' +
+        (t.breaks && t.breaks.length ? '<h4>How it breaks</h4>' + list(t.breaks) : '') +
+        '<h4>How to check it</h4>' + (t.checks ? list(t.checks) : '') + (t.cmds ? '<dl class="cmds">' + t.cmds.map(function (c) { return '<div><dt>' + command(c.c) + '</dt><dd>' + txt(c.m) + '</dd></div>'; }).join('') + '</dl>' : '') +
         '<h4>Likely question</h4><p class="ask">' + fmt(t.q) + '</p>' + answer(t) + '</article>';
     }
     function inGroup(items, id) { return items.filter(function (x) { return x.group === id; }); }
@@ -124,9 +125,10 @@
     // 6. Scenarios
     function scenario(s) {
       return '<li class="item" id="' + s.id + '" data-imp="' + s.imp + '"><div class="ih"><h4>' + fmt(s.title) + '</h4>' + tag(s.imp) + '</div><p class="says">"' + fmt(s.says) + '"</p>' +
-        '<details class="model"><summary>Order of checks <span class="how">' + s.steps.length + ' steps</span></summary><ol class="steps">' + s.steps.map(function (x) {
+        '<details class="model"><summary>Order of checks <span class="how">' + s.steps.length + ' steps</span></summary>' + (s.first ? '<p><b>Ask first:</b> ' + txt(s.first) + '</p>' : '') + '<ol class="steps">' + s.steps.map(function (x) {
+          if (typeof x === 'string') return '<li>' + txt(x) + '</li>';
           return '<li><b>' + fmt(x.do) + '</b>' + (x.cmd ? '<span class="cmd">' + command(x.cmd) + '</span>' : '') + ' <span class="tells">' + txt(x.tells) + '</span></li>';
-        }).join('') + '</ol><p class="fix"><b>Then:</b> ' + txt(s.fix) + '</p>' + sources(s.s) + '</details></li>';
+        }).join('') + '</ol><p class="fix"><b>Then:</b> ' + txt(s.fix) + '</p>' + (s.tell ? '<p><b>Tell the customer:</b> "' + txt(s.tell) + '"</p>' : '') + sources(s.s) + '</details></li>';
     }
     section('scenarios', 'Troubleshooting scenarios', G.scenarios.length + ' cases. Say your order of checks first, then open it.',
       '<div class="card index-card">' + G.scenarioGroups.map(function (g) {
@@ -137,7 +139,7 @@
 
     // 7. Leadership Principles
     var L = G.leadership;
-    section('principles', 'Leadership Principles', 'Four that fit a support interview, with answers to make your own.',
+    if (L) section('principles', 'Leadership Principles', COUNT[L.items.length] + ' that fit a support interview, with answers to make your own.',
       '<div class="card"><p>' + txt(L.intro) + '</p><div class="callout trap"><span class="label">Before the interview</span><p>' + txt(L.tip) + '</p></div></div>' + L.items.map(function (p) {
         return '<div class="card" id="lp-' + p.id + '" data-imp="' + p.imp + '"><div class="ih"><h3>' + fmt(p.name) + '</h3>' + tag(p.imp) + '</div><p class="what">' + txt(p.plain) + '</p><p class="small muted">' + txt(p.official) + '</p><ol class="rows">' + p.qs.map(question).join('') + '</ol></div>';
       }).join(''), L.items.map(function (p) { return { id: 'lp-' + p.id, t: p.name }; }), 'Principles');
@@ -159,7 +161,7 @@
     // 10. Sources, by publisher, with the numbers used in the text
     var GROUPS = [
       ['AWS documentation', /^https:\/\/(docs\.)?aws\.amazon\.com\//], ['AWS Knowledge Center', /^https:\/\/repost\.aws\//], ['Linux man pages', /^https:\/\/man7\.org\//],
-      ['Docker documentation', /^https:\/\/(docs\.docker\.com|raw\.githubusercontent\.com\/moby)\//], ['Ubuntu documentation', /ubuntu\.com\//], ['Amazon on interviews', /^https:\/\/www\.aboutamazon\.com\//], ['Other official documentation', /./]
+      ['MDN web docs', /^https:\/\/developer\.mozilla\.org\//], ['Docker documentation', /^https:\/\/(docs\.docker\.com|raw\.githubusercontent\.com\/moby)\//], ['Ubuntu documentation', /ubuntu\.com\//], ['Amazon on interviews', /^https:\/\/www\.aboutamazon\.com\//], ['Other official documentation', /./]
     ], left = order.slice();
     section('sources', 'Sources', order.length + ' official pages. Each one was opened and checked on ' + G.checked + '.',
       '<div class="card" data-nogloss>' + GROUPS.map(function (g) {

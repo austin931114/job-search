@@ -8,14 +8,14 @@ window.ROLES.push({
   "name": "Cloud support engineer (interviews and online assessment)",
   "short": "Cloud support",
   "title": "AWS support practice",
-  "lead": "Practice for the Support Engineer II role (AWS Support Engineering): the Deployment technical interviews first, then the online assessment. The questions and scenarios here are practice written from public documentation.",
+  "lead": "Practice for the Support Engineer II role (AWS Support Engineering): the technical interviews first (Deployment, then Web and mobile), then the online assessment. The questions and scenarios here are practice written from public documentation.",
   "tiers": {
     "more": "More important",
     "less": "Less important",
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "Steps 1 to 13 are for the Deployment interview: about 7 hours 45 minutes. The rest were for the online assessment: about 4 hours 35 minutes",
+    "more": "Steps 1 to 13 are for the Deployment interview: about 7 hours 45 minutes. Step 14 is for Web and mobile: about 1 hour. The rest were for the online assessment: about 4 hours 35 minutes",
     "less": "About 3 hours 20 minutes, if you have time"
   },
   "quizTitle": "Technical quiz",
@@ -477,6 +477,23 @@ window.ROLES.push({
         "deploytrouble"
       ],
       "missed": true
+    },
+    {
+      "key": "web",
+      "tier": "more",
+      "minutes": 60,
+      "name": "Web and mobile apps on AWS",
+      "why": "Amazon's posting for developer and mobile support asks for HTTP, troubleshooting API calls and serverless services. Parts 1, 5 and 6 of the guide take about 25 minutes with Only More important switched on. Then open the topics you are least sure of.",
+      "links": [
+        [
+          "Interview guide",
+          "interview.html?guide=web"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=web&brief=1"
+        ]
+      ]
     },
     {
       "key": "spark",
