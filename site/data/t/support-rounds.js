@@ -1,0 +1,386 @@
+// Term cards, primary topic Support practice: the words of support interviews and support teams (guide: interview.html?guide=support).
+// Written for this site on 2026-12-22. Fields as in support.js.
+window.GLOSSARY = (window.GLOSSARY || []).concat([
+  {
+    "id": "triage",
+    "term": "Triage",
+    "topic": "support",
+    "match": [
+      "triage"
+    ],
+    "short": "Sorting new cases quickly: how bad, for how many people, who should take it, and what comes first.",
+    "more": "The word comes from hospitals. Nobody is treated during triage. You only decide the order.",
+    "ex": "Ten new tickets in the morning. One shop can't take payments, two are the same bug, four are questions, and three belong to the billing team.",
+    "vs": "Troubleshooting looks for the cause of one problem. Triage decides which problem you look at first.",
+    "test": "In a queue exercise, read everything before you answer anything, and say what you sort by.",
+    "see": [
+      "case-severity",
+      "blast-radius",
+      "workaround"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:triage"
+    ]
+  },
+  {
+    "id": "workaround",
+    "term": "Workaround",
+    "topic": "support",
+    "match": [
+      "workaround",
+      "workarounds"
+    ],
+    "short": "A way to keep working although the problem is still there.",
+    "more": "It buys time. Say that it's temporary, what it costs, and who is working on the fix. Take it out again when the fix is there.",
+    "ex": "The export button fails. Until it's repaired, support creates the file by hand, and the customer's deadline is safe.",
+    "vs": "A fix removes the cause. After a workaround, the cause is still there.",
+    "test": "In a live round, offer a way to help the users now, before you know the cause. Some teams score this step by itself.",
+    "see": [
+      "known-issue",
+      "time-to-resolution"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:workaround"
+    ]
+  },
+  {
+    "id": "repro-steps",
+    "term": "Reproduction steps",
+    "full": "Often called a repro",
+    "topic": "support",
+    "match": [
+      "reproduction steps",
+      "steps to reproduce"
+    ],
+    "short": "The shortest list of steps that makes the problem happen again, on another machine too.",
+    "more": "Good steps name the version, the kind of account, the exact input, what you expected, and what happened instead. One command that shows the fault is best of all.",
+    "ex": "1. Log in as a user with read access. 2. Open a report with more than 1,000 rows. 3. Click Export. Expected: a file. What happens: error 500 after 30 seconds.",
+    "vs": "A description tells what the customer felt. Steps let an engineer see it.",
+    "test": "\"I couldn't reproduce it\" isn't an end. Say what you tried, and ask what is different on the customer's side.",
+    "see": [
+      "known-issue",
+      "har",
+      "request-id"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:repro-steps"
+    ]
+  },
+  {
+    "id": "known-issue",
+    "term": "Known issue",
+    "topic": "support",
+    "match": [
+      "known issue",
+      "known issues"
+    ],
+    "short": "A bug that is already understood and written down, with a workaround if there is one.",
+    "more": "Look for it before you start to search. Connect your case to it, so that the product team sees how many customers it hits.",
+    "ex": "Three customers report the same error after version 8.2. It's on the list: repaired in 8.2.1, workaround below. Each answer takes five minutes.",
+    "vs": "A new bug has to be reproduced and reported first.",
+    "test": "In a case exercise, say that you'd look at the status page, the known issues and the latest changes before you dig.",
+    "see": [
+      "workaround",
+      "repro-steps",
+      "runbook"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:known-issue"
+    ]
+  },
+  {
+    "id": "blast-radius",
+    "term": "Blast radius",
+    "topic": "support",
+    "match": [
+      "blast radius"
+    ],
+    "short": "How much is hit when something goes wrong: one user, one customer, one region, or everyone.",
+    "more": "People use it in two ways. During a fault: how far does it reach? Before a change: how much can it break? Small steps keep it small.",
+    "ex": "A new rule is switched on for 5 customers first. It has a mistake, and 5 customers notice, not 5,000.",
+    "vs": "Severity says how bad it is for those who are hit. The blast radius says how many they are.",
+    "test": "\"Who else has it?\" is the question about the blast radius. Ask it in the first minute.",
+    "see": [
+      "triage",
+      "case-severity"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:blast-radius"
+    ]
+  },
+  {
+    "id": "first-meaningful-response",
+    "term": "First meaningful response",
+    "full": "Time to first meaningful response, TTFMR",
+    "topic": "support",
+    "match": [
+      "first meaningful response"
+    ],
+    "short": "The first reply that moves a case forward: a step to try, a question that is really needed, or an offer to look at it together.",
+    "more": "An automatic \"we got your request\" doesn't count. A team that only measures the first reply can look fast and help nobody.",
+    "ex": "A customer writes at 9:00. At 9:01 an automatic message arrives. At 9:40 an engineer asks for the time and the ID of one failed request. The first meaningful response took 40 minutes.",
+    "vs": "First response time counts any reply. Time to resolution runs until the problem is solved.",
+    "test": "In a writing exercise, ask yourself: what can the customer do after reading this that they couldn't do before?",
+    "see": [
+      "first-response-target",
+      "time-to-resolution"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:first-meaningful-response"
+    ]
+  },
+  {
+    "id": "time-to-resolution",
+    "term": "Time to resolution",
+    "full": "TTR, or MTTR for the average",
+    "topic": "support",
+    "match": [
+      "time to resolution",
+      "MTTR"
+    ],
+    "short": "How long it takes from the customer's first message until the problem is solved.",
+    "more": "MTTR is the average over many cases. Be careful with the R: some teams mean resolve, others repair, restore or respond.",
+    "ex": "Reported on Monday at 10:00, a workaround at 11:00, the fix on Thursday. The customer could work again after an hour, and the time to resolution is three days.",
+    "vs": "The first response time only says when somebody answered.",
+    "test": "If they ask how you'd measure good support, name it, and say why it isn't enough: hard cases take long, and closing a case too early looks fast.",
+    "see": [
+      "first-meaningful-response",
+      "csat",
+      "workaround"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:time-to-resolution"
+    ]
+  },
+  {
+    "id": "csat",
+    "term": "CSAT",
+    "full": "Customer satisfaction score",
+    "topic": "support",
+    "match": [
+      "CSAT",
+      "customer satisfaction score"
+    ],
+    "short": "What customers answer when they are asked how happy they were with the help, often on a scale from 1 to 5.",
+    "more": "It is usually given as the share of good answers. Only some people answer, so read their comments as well as the number.",
+    "ex": "Of 40 answers, 34 are a 4 or a 5. That is a CSAT of 85%.",
+    "vs": "NPS asks whether people would recommend the company. That is about much more than one case.",
+    "test": "If they ask how you know that you did well, name it together with something that doesn't depend on mood, such as cases that had to be opened again.",
+    "see": [
+      "time-to-resolution"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:csat"
+    ]
+  },
+  {
+    "id": "swarming",
+    "term": "Swarming",
+    "topic": "support",
+    "match": [
+      "swarming"
+    ],
+    "short": "Several people look at a hard case together from the start, instead of passing it up from level to level.",
+    "more": "One person stays responsible and talks to the customer. The others help in the same conversation, and everyone learns from it.",
+    "ex": "A case about failed logins comes in. The engineer who has it asks in the team's channel, and two colleagues join: one knows the login service, one had a similar case last week.",
+    "vs": "In a team with levels, level 1 hands the case to level 2, and the customer often has to tell the story again.",
+    "test": "If the recruiter says that the team swarms, expect questions about how you ask for help, and how you give it.",
+    "see": [
+      "escalation",
+      "follow-the-sun"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:swarming"
+    ]
+  },
+  {
+    "id": "follow-the-sun",
+    "term": "Follow the sun",
+    "topic": "support",
+    "match": [
+      "follow the sun",
+      "follow-the-sun"
+    ],
+    "short": "Teams in different time zones take over from each other, so that a case is worked on around the clock.",
+    "more": "The weak point is the handover. What isn't written down is lost at the end of each shift.",
+    "ex": "An outage starts at 16:00 in New York. At 18:00 the team in Sydney takes over. The note says what has been ruled out, what comes next, and that the customer expects a message at 19:00 Virginia time.",
+    "vs": "On call, one person can be woken up at night. With follow the sun, somebody is at work anyway.",
+    "test": "Ask about it: which hours would be mine, and what does a handover look like here?",
+    "see": [
+      "on-call",
+      "swarming"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:follow-the-sun"
+    ]
+  },
+  {
+    "id": "on-call",
+    "term": "On call",
+    "topic": "support",
+    "match": [
+      "on-call"
+    ],
+    "short": "Being the person who is contacted at night or on weekends when something urgent breaks.",
+    "more": "Good teams take turns, write down what to do for the usual alarms, and give time off after a bad night.",
+    "ex": "One week in six, your phone rings when a customer opens a case with the highest urgency.",
+    "vs": "A shift is work at fixed hours. On call, you are free until the phone rings.",
+    "test": "Ask how often, how many calls there are on a normal night, and what happens the next morning. Decide your own limit before the interview.",
+    "see": [
+      "follow-the-sun",
+      "runbook"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:on-call"
+    ]
+  },
+  {
+    "id": "work-sample",
+    "term": "Work sample",
+    "full": "Also: take-home exercise, skills test",
+    "topic": "support",
+    "match": [
+      "work sample",
+      "take-home exercise"
+    ],
+    "short": "A small piece of the real work, done as part of the interview: answer a ticket, repair a server, explain a page.",
+    "more": "Ask how long it should take, what you may use, and how it is judged. Real work for real customers should be paid.",
+    "ex": "You get four made-up tickets and two days. They look at whether the answers are right, clear and kind.",
+    "vs": "A quiz tests what you know. A work sample shows how you work.",
+    "test": "Write down what you assumed, and what you'd do with more time.",
+    "see": [
+      "role-play",
+      "panel-interview"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:work-sample"
+    ]
+  },
+  {
+    "id": "role-play",
+    "term": "Role play",
+    "full": "Also: mock call",
+    "topic": "support",
+    "match": [
+      "role play",
+      "role-play",
+      "mock call"
+    ],
+    "short": "The interviewer plays a customer, and you answer as if it were real.",
+    "more": "Stay in the role until they stop it. What counts is how you listen, what you ask, and whether the customer knows at the end what happens next.",
+    "ex": "\"Our invoices have the wrong logo since yesterday, and we send them tonight!\" You answer in the first person, as the support engineer.",
+    "vs": "In a behavioral question you tell what you did in the past. In a role play you do it now.",
+    "test": "Say the problem back, ask two or three questions, say what you'll do, and give a time.",
+    "see": [
+      "work-sample",
+      "triage"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:role-play"
+    ]
+  },
+  {
+    "id": "panel-interview",
+    "term": "Panel interview",
+    "topic": "support",
+    "match": [
+      "panel interview"
+    ],
+    "short": "Several interviewers at once, or several interviews on one day, each with its own topic.",
+    "more": "People use the word for both. Ask which one is meant, who will be there, and how long it takes.",
+    "ex": "45 minutes with a support engineer, a manager and someone from the product team. Each has one question about the same case.",
+    "vs": "Amazon's loop is several interviews one after the other.",
+    "test": "Write down the names at the start. Look at the person who asked, then include the others.",
+    "see": [
+      "role-play",
+      "work-sample"
+    ],
+    "topics": [
+      "support"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "support-rounds:panel-interview"
+    ]
+  }
+]);

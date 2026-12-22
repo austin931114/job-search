@@ -42,7 +42,15 @@ window.DATA_FILES = {
     "data/interview/incident-sources.js",
     "data/interview/incident-review.js",
     "data/interview/incident-topics.js",
-    "data/interview/incident-cases.js"
+    "data/interview/incident-cases.js",
+    "data/interview/support-sources.js",
+    "data/interview/support-review.js",
+    "data/interview/support-topics-1.js",
+    "data/interview/support-topics-2.js",
+    "data/interview/support-topics-3.js",
+    "data/interview/support-patterns.js",
+    "data/interview/support-scenarios.js",
+    "data/interview/support-practice.js"
   ],
   "questions": [
     "data/q/networking.js",
@@ -188,7 +196,8 @@ window.DATA_FILES = {
     "data/t/deployops.js",
     "data/t/deploytrouble.js",
     "data/t/web.js",
-    "data/t/incident.js"
+    "data/t/incident.js",
+    "data/t/support-rounds.js"
   ],
   "guide": [
     "data/guide/support.js",

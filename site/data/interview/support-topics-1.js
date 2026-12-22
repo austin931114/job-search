@@ -1,0 +1,268 @@
+// Rounds and customers interview guide, part 3: the rounds, one by one.
+// "The 15 accounts" are the support interview accounts counted in research/29-support-interview-experiences-2026-12-22.md.
+(function () {
+  var G = window.INTERVIEW.support;
+  G.topicGroups = [
+    { id: "rounds", title: "The rounds" },
+    { id: "you", title: "Questions about you" },
+    { id: "customer", title: "The customer" },
+    { id: "tools", title: "Logs and evidence" },
+    { id: "ready", title: "Getting ready" }
+  ];
+  G.topics = (G.topics || []).concat([
+    { id: "r-path", group: "rounds", imp: "more", title: "The usual path, round by round",
+      what: "Most support interviews are built from the same six parts. The order and the names differ, so ask which ones you'll get. The numbers here come from 15 accounts by support candidates at 7 companies, written between 2020 and 2024. Many of them were hired from college, and each is one person's memory.",
+      table: { head: ["Part", "What it tests", "What people met"],
+        rows: [
+          ["Recruiter call", "Do you talk clearly, and do the hours fit?", "Time zones came up in the first call. [[c_crest]]"],
+          ["Multiple-choice test", "Networking, operating systems, Linux, sometimes SQL", "9 of 15, nearly all college hiring. [[c_nx21 c_nx24 c_gt20]]"],
+          ["Technical talk", "How deep your basics go, and what you do when they end", "30 to 40 minutes at Cisco, 45 at Microsoft, 2 hours at NetApp. [[c_cisco c_az c_netapp]]"],
+          ["Scenario or hands-on round", "How you search for a fault while someone watches", "90 minutes at GitLab. 45 at PostHog, with no live coding. [[e_gl e_ph]]"],
+          ["Writing exercise", "Can a customer act on what you write?", "GitLab gives you 6 calendar days. [[e_gl]]"],
+          ["Manager, HR or team talk", "Why support, your past work, how you treat people", "14 of 15. [[c_ms2 c_sfj c_nx25]]"]
+        ] },
+      breaks: [
+        "You prepare only the technical part. One person who was hired calls the last round, about the person, the most important one. [[c_nx25]]",
+        "The order changes. One candidate expected the manager second and got the manager first. [[c_amz]]",
+        "You learn the format on the day itself, because you didn't ask."
+      ],
+      checks: [
+        "Ask the recruiter: which parts, how long, who's in the room, and do I share a screen?",
+        "Ask what you may use: notes, documentation, AI tools.",
+        "Write one line for each round: what does it test? Prepare that.",
+        "If they offer a preparation call, take it. Someone who passed at AWS says the same. [[c_tamloop]]"
+      ],
+      q: "What do you ask the recruiter before the interviews start?",
+      a: "I'd like to prepare for the right things, so I have a few short questions. Which rounds are there, and how long is each one? Who will I talk to: a support engineer, a manager, or both? Is any round hands-on, and will I share my screen or work on one of your machines? Is there a writing exercise, and do I do it during the call or at home? What may I use: my notes, the documentation, an AI tool? Which products does this team support most? If I could prepare only one thing, what would you pick? And one for my planning: when do you expect to decide? Before I go: is there anything on my resume that you'd like me to explain to the team?",
+      next: [
+        { q: "Do you have other interviews running?", a: "\"Yes, and this is the one I'd like most, because [reason]. I expect to hear from the others by [date].\" It's fine to have a deadline. Say it early." },
+        { q: "What pay do you expect?", a: "\"What range do you have for this role?\" Then name yours in one sentence, and stop talking." },
+        { q: "Can you do the writing exercise this week?", a: "\"Yes. When does the clock start, and may I ask questions while I work on it?\"" }
+      ],
+      deep: [
+        "PostHog, as published: a first talk, 45 minutes of support scenarios with the team lead, 30 minutes with an executive, then a paid day of work. [[e_ph]]",
+        "One support manager's five steps: a first call, a broken Linux machine with a written reply, a critique of old tickets, a talk with the manager, and a small cloud project shown to the team. [[i_process]]",
+        "Google, one account from 2020: a test, a coding round, a round on systems, a round of support scenarios, a talk about behavior, and four weeks later one more hour of debugging. [[c_gt20]]",
+        "AWS's order is in the other guides on this site. It is a phone interview first, then a loop of usually four."
+      ],
+      basis: "frame" },
+
+    { id: "r-ladder", group: "rounds", imp: "more", title: "Questions that get harder until you stop",
+      what: "The interviewer starts with something easy and goes one step deeper each time, until you can't answer. Then they change the topic. Reaching the end is part of the plan. It isn't a failure. 4 of the 15 accounts describe it. [[c_gtse c_nx21 c_nx25 c_netapp]] Someone who passed at AWS saw the same: the deeper they answered, the deeper the next question went. [[c_tamloop]] In AWS's Deployment area, one person met it with network questions. [[c_dep21]] An AWS interviewer says it from the other side: they push every candidate until they hear \"I don't know\". [[i_nick]]",
+      breaks: [
+        "You guess when you reach the end, and you say it as a fact. A Microsoft interviewer describes two camps: people who say \"I don't know\", and people who make something up. The first is the right one. [[i_msblog]] For the AWS interviewer, a wrong answer counts four times worse than \"I don't know\", and a secret search during the call is worse still. [[i_nick]]",
+        "You use a big word you can't explain. Every word you say can be the next question.",
+        "You give one short sentence and stop. They can't see how much more you know."
+      ],
+      checks: [
+        "Take one topic. Write five questions about it, each deeper than the last. Answer them out loud until you stop. Learn one step past that.",
+        "Have one topic where you can go very deep. For one person who was hired it was Linux. [[c_nx25]]",
+        "At the end of what you know, say three things: what you're sure of, where it stops, and how you'd find out. [[c_tamphone]] Someone hired at AWS believes that being honest at this point helped. [[c_dep21]]"
+      ],
+      q: "You've answered four questions about DNS. The fifth is more than you know. What do you say?",
+      a: "That's where my knowledge ends, so let me show you exactly where. I know that my computer asks a resolver, and that the resolver works its way down from the root servers to the ones in charge of the name. I know that each answer may be kept for a set time, the TTL, and that this is why a change can look different from two places. What I don't know from memory is [the exact thing they asked]. My guess would be [one sentence], and please take it as a guess. To find out, I'd run `dig +trace` on a real name and compare it with the documentation. That takes a few minutes. If a customer had asked me, I'd tell them the part I'm sure of, and give them a time for the rest.",
+      next: [
+        { q: "And how does that work underneath?", a: "One more layer, if you have it. If not: \"I know what it does. How it does it, I'd have to look up.\"" },
+        { q: "Are you sure?", a: "\"Here's why I think so. And here's how I'd check it.\" Don't change your answer only because they asked." },
+        { q: "What if that's not it?", a: "The next idea, and what the first one's failure tells you." }
+      ],
+      deep: [
+        "Build one ladder on paper. For a web error: What does 502 mean? Who sends it? How does a load balancer decide that a server is healthy? What happens to a request that's running while the server is taken out? How would you prove that from the logs?",
+        "When they jump to another topic, that's normal. They've found your limit there and want to find the next one. One hired candidate then had a second round that went deeper into what the first one had left open. [[c_nx25]]",
+        "There's a second kind of follow-up. It doesn't go deeper, it takes something away. You say that you'd read the log, and now there is no log. One Microsoft candidate met that. [[c_ms2]] For each check you like, have a second way to find out the same thing.",
+        "The networking guide on this site practices the same thing with network questions. It also has the very wide question: tell me everything you know about load balancers. Ask what they're after before you start. The AWS interviewer is surprised how few people do. [[i_nick]]"
+      ],
+      basis: "know" },
+
+    { id: "r-broken", group: "rounds", imp: "more", title: "The broken system round",
+      what: "You get a machine or a web page that's broken on purpose, often in more than one place. You type, or you tell the interviewer what to type. They score how you search. GitLab's technical interview is built on this, and candidates report it at Google, at a large cloud provider and at ThousandEyes. [[e_gl c_gtse c_beops c_te]] In one support team, the engineer who runs the round is asked a single question afterwards: would you want to work on a problem with this person again? [[i_pair]]",
+      table: { head: ["Version", "What happens"],
+        rows: [
+          ["You type", "One team shares a Linux machine with faults both easy and hidden. About an hour, then you write the reply a customer would get. [[i_process]]"],
+          ["They type", "One interviewer runs any command you name on a web server that's broken at several layers. You get hints. [[i_hn]]"],
+          ["You lead a junior", "The interviewer plays a new colleague who only does exactly what you say. [[i_sre]]"],
+          ["Small tasks in a row", "Count requests in a web log, say what kind of machine this is, find out why it's slow. [[c_beops]]"]
+        ] },
+      breaks: [
+        "You skip the first step. A third of one interviewer's candidates get stuck on the very first fault: the name doesn't exist in DNS. [[i_hn]]",
+        "You suspect your own laptop for too long. One lookup against a public resolver rules it out. [[i_hn]]",
+        "You run commands that aren't needed, or one that does harm. Both are on a published scoring list. [[i_exercises]]",
+        "You can't say why you chose this check and not another. An AWS support engineer keeps meeting people who want to test a website's port 80 with `ping`. That can't work: `ping` doesn't use ports. [[i_eason]]",
+        "You look at the application's log last. A candidate who wasn't hired names that as one of their mistakes. [[c_gsre]]",
+        "You fix what hurts and stop. They also want the cause, and how to keep it from coming back. [[i_sre]]",
+        "You type in silence."
+      ],
+      checks: [
+        "Go from the outside in: name, connection, certificate, web server, app, disk.",
+        "Before each command, say what you expect. After it, say what it ruled out.",
+        "After each fix, load the page again and read the new error from the start. Expect a second fault.",
+        "Ask if you may look things up. Some teams allow manual pages and Google, because they score thinking, not memory. But know the basics: strong resumes failed there because the person couldn't see what was running on port 80. [[i_pair]]",
+        "Keep two lists where they can see them: what I know, what I've ruled out.",
+        "Finish with the two sentences you'd send the customer."
+      ],
+      q: "Here's a web page that doesn't load. I'll type whatever you tell me. Where do you start?",
+      a: "I'd start with what you see. Please open the page and read me the exact error. Then I'll go from the outside in, and I'll say what each step rules out. First the name: please run `dig` on it, once as it is and once with `@8.8.8.8`. If both come back empty, the name is missing, and the server doesn't matter yet. If I get an address, I want to know about the connection, so please run `curl -v`. Refused means that we reached the machine and nothing is listening. A long wait means that something drops our traffic. If it connects, I read the status code and go to the server's log. I expect more than one fault, so after each fix we load the page again. If I'm stuck for a few minutes, I'll tell you what I've ruled out and ask for a hint.",
+      next: [
+        { q: "What do you expect to see?", a: "Say it before you press Enter. A wrong guess is fine. No guess isn't." },
+        { q: "You've gone quiet. What are you thinking?", a: "Read out what's on the screen, and what it rules out." },
+        { q: "There is no log. What now?", a: "\"Then I ask the machine. Is the app busy or waiting, and what is it connected to? `ps` and `ss -tnp` show both. After that, I look at the other side: the database, or the service it calls.\" The fourth simulation on this page is made for this." },
+        { q: "It works now. Are we done?", a: "\"Not yet. I want to know why it broke, and that it survives a restart.\"" },
+        { q: "Would you do that on a customer's server?", a: "\"Not without asking. I'd copy the file first, and tell them what I'm about to change.\"" }
+      ],
+      deep: [
+        "One interviewer publishes what's broken in the exercise, layer by layer: the DNS name, two network rules in the cloud, the server's own firewall, the stopped web server, the address it listens on, and the certificate. Exact commands aren't required. Knowing where to look is. [[i_hn]]",
+        "One published scoring list: did they find the cause, how long did it take, did they run commands that weren't needed or did harm, and was the suggested fix right and useful? [[i_exercises]]",
+        "A guide for hiring reliability engineers looks at six things: the range of tools, a methodical search, a quick way to help the users now, a full fix, the root cause, and what would prevent a repeat. [[i_sre]]",
+        "Someone who has sat several of these rounds usually met files that can't be changed, access rules of SELinux and typing mistakes in configuration files, now and then a missing package. [[i_faults]] `lsattr` shows if a file is locked against changes.",
+        "The blocks can be short. One account of the last round at Meta describes 15 minutes for each. [[c_meta]] Practice at that length too.",
+        "Some teams do it together with you: 30 minutes of live Linux, to see how you work and talk with others. [[i_team]] Small slips are normal. One interviewer learned the most from the reaction to them: a laugh and a quick repair, or no idea what just happened. [[i_slip]]",
+        "A plan for 60 minutes: 5 for questions, 40 for the search, 10 for the fix and the proof, 5 for the message to the customer."
+      ],
+      basis: "know" },
+
+    { id: "r-role", group: "rounds", imp: "more", title: "The customer role play",
+      what: "The interviewer becomes the customer. Sometimes you get the story before the call. Sometimes they just start. 5 of the 15 accounts had one. [[c_ms2 c_sfj c_git c_nx24 c_nx25]] A Microsoft candidate in Taiwan got the situation in advance and played it in English. [[c_mstw]] Elastic says that its panel may include one. [[e_elhire]]",
+      breaks: [
+        "You solve it in your head and forget the person.",
+        "You describe what you'd say. Say it.",
+        "You don't ask what changed. In one account the customer had changed something just before, and only questions brought it out. [[c_nx25]]",
+        "You promise something so that the call ends well."
+      ],
+      checks: [
+        "Stay in the role until they stop it.",
+        "Keep this order: say it back, ask two or three questions, say what you'll do, give a time.",
+        "Always ask: does anyone else see it, and what changed just before?",
+        "Expect a small push, such as \"are you sure?\". It's a calm version of a hard customer, to see if you stay steady. [[i_calm]]",
+        "Practice with a friend, and tell them to interrupt you."
+      ],
+      q: "I'm your customer. The weekly report stopped arriving, and my boss wants it now. Go.",
+      a: "Thanks for calling. Let me make sure that I've got it: the report that comes by email hasn't arrived, and your boss is waiting for it. Is that right? (They say yes.) Two quick questions. Does anyone else get theirs? (Nobody does.) So it's not your mailbox. It's something on the sending side. Did anything change since last week, such as a new email address or a new domain? (They moved to a new domain on Monday.) That could be it, and I can check it. First, your boss: I'll download this week's report and send it to you by hand in the next ten minutes. Then I'll find out why the emails are refused. I'll call you at three o'clock with what I know, even if I'm not finished. Is this the best number for you?",
+      next: [
+        { q: "\"That's what the last person told me too.\"", a: "\"Then you've been through this once already, and I'm sorry. What happened when you tried it?\"" },
+        { q: "\"Can't you just fix it?\"", a: "\"I can do this part now. For the other part we need your administrator. I'll send you the exact sentence for them.\"" },
+        { q: "How do you think that went?", a: "One thing that worked, one thing you'd do differently. Two sentences." }
+      ],
+      deep: [
+        "There's usually a hidden cause. You get to it with three questions: what changed, who else has it, and since when.",
+        "If it's not your first language, slow down. Short sentences sound calm.",
+        "After it ends, they may switch back and ask why you asked something. Have a reason for every question."
+      ],
+      basis: "know" },
+
+    { id: "r-tickets", group: "rounds", imp: "less", title: "The written ticket exercise",
+      what: "You get made-up tickets and write the replies. Some teams give you days, some give you an hour. Some show you an old reply and ask what you'd do better.",
+      table: { head: ["Version", "What it looks like"],
+        rows: [
+          ["At home", "Questions and tickets, answered in your own time. GitLab: 6 calendar days. [[e_gl]]"],
+          ["A queue against the clock", "Easy and hard tickets mixed, 60 to 90 minutes, then a talk about how you did it. [[i_labs]]"],
+          ["Three channels", "A phone ticket, a public forum post and a GitHub issue. [[e_crdb]]"],
+          ["Critique", "An old ticket: how could the engineer have handled it better? [[i_process]]"]
+        ] },
+      breaks: [
+        "You start with ticket 1, and time runs out before the urgent one.",
+        "You answer the first question in a ticket and miss the second.",
+        "You rush. The designer of one such test scores accuracy first, then how clear and professional it is. Half the speed of a trained colleague is plenty. [[i_labs]]",
+        "On a public forum, you ask for private data."
+      ],
+      checks: [
+        "Read every ticket once before you answer any. Note for each: how many people, how bad, how long to solve?",
+        "Send short first replies to the worst ones. Then work.",
+        "Write down what you assumed, and what you'd do with more time.",
+        "For a critique: name one good thing, then say what the customer still can't do after reading it."
+      ],
+      q: "You have one hour and eight tickets. How do you spend it?",
+      a: "The first five minutes, I read all eight and answer none. For each one I note three things: how many people are affected, whether they can still work, and whether I know the answer already. Then I sort. A customer who can't work at all comes first, even if the ticket is hard. They get a short reply now: what I understood, what I'm checking, and when I'll write again. Next come the ones I can finish in a few minutes, because each of those frees a customer. The long ones get the time that's left, in order of damage. If I can't finish one, I write down the next step and the open question, so a colleague can take over. In the last five minutes I read my replies again and look for two mistakes: a question I didn't answer, and a step I haven't tested. If I finish only six, I want six that are right.",
+      next: [
+        { q: "Why did you start with this one?", a: "\"It was the only one where the customer couldn't work at all.\"" },
+        { q: "This customer has written three times. What do you notice?", a: "\"That nobody ever answered the second question. I'd start there.\"" },
+        { q: "What would you do with one more hour?", a: "Read it from the list you kept while you worked." }
+      ],
+      deep: [
+        "Things that can hide in a ticket: two problems in one message, a password in plain text, a wrong assumption, a request for a date you can't promise, and a feature that doesn't exist. Find them before you write.",
+        "Score yourself on five points. Understood: did I say the problem back? Complete: is every question answered? Correct: did I test it? Next step: who does what by when? Tone: would I like to get this?",
+        "Read each reply out loud, and cut a fifth."
+      ],
+      basis: "know" },
+
+    { id: "r-learn", group: "rounds", imp: "less", title: "Learn something new, then explain it",
+      what: "They give you a topic you don't know and a little time. Then you explain it, or answer a ticket with it. That's close to the real job. A Microsoft group round gave ten minutes to look a topic up and three to present it, a later candidate in Taiwan got a technical article to work from, and Cockroach Labs publishes this exercise. [[c_ms1 c_mstw e_crdb]] MongoDB says that it checks how quickly you take in new information. [[e_mdbce]]",
+      breaks: [
+        "You try to read everything, and then you have no time to think.",
+        "You repeat the document's own words. They hear that at once.",
+        "You hide what you didn't understand. A good question about it scores better."
+      ],
+      checks: [
+        "Ten minutes: two for the headings and pictures, five for what matters, three to prepare what you'll say.",
+        "Always answer the same four questions. What's it for? How does it work, in one picture? What breaks? What would I check first?",
+        "End with one honest open question.",
+        "Practice: take any page from a product's docs, set a timer for ten minutes, then record yourself for two."
+      ],
+      q: "Take ten minutes with this page, then explain it to me as if I were a customer.",
+      a: "Here's what I understood. [The feature] is for [the problem it solves], so you'd use it when [situation]. It works in three steps. First [step one]. Then [step two]. At the end you get [result]. One detail surprised me: [detail]. It matters to you, because [what it means for the customer]. If it went wrong, I'd expect one of two things: [most likely fault] or [second fault]. The first thing I'd check is [where to look], and if all is well you'd see [what it shows]. One thing isn't clear to me from this page: [honest question]. I'd look for it in the reference, or ask a colleague who knows this part, before I told a customer anything about it. Shall I go through one of the steps again, or would an example help more?",
+      next: [
+        { q: "What didn't you understand?", a: "Name it. \"What happens when two of these run at once. The page doesn't say.\"" },
+        { q: "Now explain it in one sentence.", a: "What it does, and for whom. Leave out how." }
+      ],
+      deep: [
+        "Cockroach Labs says what its version is for: how well you learn something unfamiliar, ask questions about it, and explain it to a third person. [[e_crdb]]",
+        "Look for the page's limits and exceptions first. That's where many tickets about a feature begin.",
+        "An example with real numbers beats a definition. \"If you send 100 requests and the limit is 60, the last 40 get an error.\""
+      ],
+      basis: "frame" },
+
+    { id: "r-code", group: "rounds", imp: "less", title: "A small script or a few SQL queries",
+      what: "Support interviews test code lightly, if at all. Of the 15 accounts, 4 had a coding task, 3 say that there was no coding, and 6 had questions about databases or SQL. [[c_sfj c_sfi c_cisco c_nx24]] Google was the hardest: one full round of easy to medium coding problems. [[c_gt20]] Hands-on tasks are often about text: read a log, count, filter. [[c_beops c_amz]] A senior role at ThousandEyes asked for a small command-line tool in 45 minutes. [[c_te]]",
+      ex: { label: "Which hour had the most errors? Eight lines of Python",
+        code: "from collections import Counter\n\nerrors = Counter()\nwith open(\"app.log\") as log:\n    for line in log:                      # one line at a time, so a huge file is fine\n        parts = line.split()              # date, time, level, message...\n        if len(parts) > 2 and parts[2] == \"ERROR\":\n            errors[parts[1][:2]] += 1     # \"14:03:11\" -> \"14\"\nfor hour, count in errors.most_common(3):\n    print(hour, count)",
+        note: "For lines such as `2026-12-22 14:03:11 ERROR payment timed out`." },
+      breaks: [
+        "You practice algorithm puzzles for weeks, and then you can't count lines in a log.",
+        "You start to type before you've said what it should print.",
+        "You forget the empty file, the short line and the last hour."
+      ],
+      checks: [
+        "Be able to do three things without looking them up: read a file line by line, count by a key, print the top three.",
+        "In SQL: `JOIN`, `GROUP BY`, `HAVING`, a missing value and a duplicate.",
+        "Say the plan. Write a small piece. Run it. Then the next piece.",
+        "At the end, say what you'd add if it ran every day: a test, a log line, an alert."
+      ],
+      q: "Here's a log file with a million lines. Which hour had the most errors? Talk me through it.",
+      a: "First I look at five lines, because the format decides everything. I see a date, a time, a level and a message. My plan: keep the lines where the level is ERROR, take the hour, count per hour, show the largest. On the command line that's one line with `awk`, `sort` and `uniq -c`. In Python I'd read the file line by line, so a million lines don't fill the memory, and count in a dictionary. Before I trust the number, I check two things. Do all the hours together add up to the number of ERROR lines? And are there lines that don't fit the format, such as the rest of a long error message? I'd count those and tell you how many I skipped. Then I'd give you the hour, the count, and how that compares with a normal hour, because 500 errors may be usual for this system.",
+      next: [
+        { q: "The file has 50 gigabytes. Does that still work?", a: "\"Yes, it reads one line at a time. It'll take a while, so I'd test it on the first million lines.\"" },
+        { q: "How would you test it?", a: "\"Ten lines where I know the answer, and one of them broken.\"" },
+        { q: "Can you make it faster?", a: "\"I'd measure first. Then do less work: filter early, read the file once.\"" }
+      ],
+      deep: [
+        "When the posting names a language, expect questions about the language itself. One Salesforce account is mostly Java, down to threads and collections. A Microsoft web apps candidate lists about 50 questions over two rounds, many of them on .NET. [[c_sfj c_ms2]]",
+        "SQL worth practicing for support: the newest row for each customer, customers with no orders, finding duplicates, and a total that doubles after a `JOIN`.",
+        "A shell loop counts as code too. The Amazon candidate wrote small scripts to list the largest folders. [[c_amz]]"
+      ],
+      basis: "know" },
+
+    { id: "r-trial", group: "rounds", imp: "skip", title: "Build something, or work a paid day",
+      what: "A few companies end with a small project that you present, or with paid trial work. PostHog pays 1,000 USD for one full day of tickets and technical work, and gives you more than anyone could finish. [[e_ph]] One support manager asks for a small cloud setup, an hour or two of work, shown to the team. [[i_process]] Automattic's paid trial took three to six weeks in 2015. [[c_ais]] Skip this unless the recruiter says that there is one.",
+      breaks: [
+        "You try to finish everything. Choosing what matters is the test. [[e_ph]]",
+        "You go quiet for hours.",
+        "You don't write down what you left out, so nobody can give you credit for it."
+      ],
+      checks: [
+        "Set up the product before the day starts. [[e_ph]]",
+        "Ask early: what would a good result look like to you?",
+        "Send a short note at midday: done, doing, stuck.",
+        "Keep a list called \"With more time\"."
+      ],
+      q: "You have one day and more work than fits into it. How do you choose?",
+      a: "I'd spend the first half hour on the choice itself. I read everything once, and I ask what a good day would look like to you. Then I sort by who's waiting. Customers who can't work come first, so I'd take those tickets before anything that improves next month. After that I pick one larger thing where I can show a finished result, not three that are half done. I'd tell you what I chose and what I left, and why, so you can correct me early. Around midday I'd send a short note: done, doing, stuck. For everything I didn't reach, I'd write one line on what I'd do first. At the end, you should be able to see what I did, what I decided, and what I'd do tomorrow, without asking me.",
+      next: [
+        { q: "Why did you leave this out?", a: "\"It helps next month. These three customers needed help today.\"" }
+      ],
+      deep: [
+        "PostHog's advice for its day: ask early, share progress and blockers, stop after 8 to 10 hours, write down your assumptions, and open at least one pull request. [[e_ph]]",
+        "At AWS in Japan, a beginner's process in 2024 had a design to draw up at home and a five-minute talk about it. The questions after that: why this way, what would give in first with more users, and what would you do against an attack? [[c_jp]]",
+        "Unpaid exercises should be short. One support manager calls more than an hour or two too long, and says that real work should be paid. [[i_exercises]] You may ask how much time they expect."
+      ],
+      basis: "know" }
+  ]);
+})();
