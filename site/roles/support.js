@@ -182,7 +182,7 @@ window.ROLES.push({
     "ops"
   ],
   "planTitle": "Priority list",
-  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. The steps after them were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the Deployment topics and in Spark, Hadoop and networking in depth, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
+  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. Step 14 prepares the Web and mobile one. The steps after it were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the Deployment topics and in Spark, Hadoop and networking in depth, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
   "plan": [
     {
       "key": "dep-quick",
