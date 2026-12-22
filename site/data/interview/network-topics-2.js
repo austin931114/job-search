@@ -130,14 +130,19 @@
       breaks: [
         "The line itself is down: a cable or a port.",
         "The line is up, but **BGP**, the protocol that shares routes, is down.",
+        "The office announces more ranges than the virtual interface allows. Then BGP goes down. For a private or transit one, the default is 100 for IPv4 and 100 for IPv6. You can raise each to 1,000.",
         "BGP is up, but a range is not announced, or the VPC does not learn the route.",
         "There is only one line and no backup."
       ],
-      checks: ["Console: Direct Connect, Virtual interfaces, state and BGP status.", "`aws directconnect describe-virtual-interfaces`"],
+      checks: [
+        "Console: Direct Connect, Virtual interfaces, state and BGP status.",
+        "`aws directconnect describe-virtual-interfaces`",
+        "The routes in both directions: `aws directconnect list-virtual-interface-routes --virtual-interface-id dxvif-0abc`"
+      ],
       q: "A customer has Direct Connect. Do they still need a VPN?",
       a: "Often yes, for two reasons. The first is encryption. Direct Connect is private, but it is not encrypted by default. If the customer's rules demand encryption, they can run a VPN over the line, or use MACsec, which encrypts the line itself where it is supported. The second is backup. One line can fail. A Site-to-Site VPN over the internet is a cheap second way. It is slower, but the business can go on. AWS prefers the Direct Connect route when both announce the same range, so the switch can be automatic. I would ask what happens to the customer when the line is down for four hours. The answer tells us if they need a backup, and which kind. I have never worked with Direct Connect. I see it as the same routing questions as with a VPN, on a private cable. I would check the details in the documentation before I advise a customer.",
       basis: "bridge",
-      s: "dx-welcome dx-workingwithvirtualinterfaces dx-encryption-in-transit dx-ts-routing vpn-vpn-route-priority"
+      s: "dx-welcome dx-workingwithvirtualinterfaces dx-limits dx-prefix-controls dx-encryption-in-transit dx-ts-routing vpn-vpn-route-priority"
     },
     {
       id: "cvpn",
@@ -145,6 +150,9 @@
       imp: "less",
       title: "Client VPN",
       what: "AWS Client VPN lets single users connect from their laptops to a VPC and to the networks behind it. You link it to one or more subnets, and then you add routes and **authorization rules**, which say who may go where.",
+      more: [
+        "Instead of subnets, you can link it to a transit gateway. It also changes what the server sees. With subnets, an IPv4 request comes from an address of the Client VPN. With a transit gateway, it comes from the user's own VPN address."
+      ],
       breaks: [
         "No authorization rule for the network. By default everything is denied.",
         "The route is missing for one of the linked subnets, so it works only sometimes.",
@@ -159,7 +167,7 @@
       q: "A VPN user connects without a problem but cannot open an internal site. What do you check?",
       a: "Connected only means that the tunnel to the VPN works. The way behind it is separate. I test in the order of the path. First the name: does it resolve to a private address? If not, the user asks the wrong DNS server. Then the port: does the laptop reach the site on port 443? If it times out, I check three things on the VPN side. Is there a route to that network? May this user go there? And does the site's security group accept traffic from the VPN? Then I compare. Does it work for a colleague? Does it work in the office? If only this user fails, it is their group or their laptop. This is close to what I did at Volvo Cars. I supported more than 1,000 platform users with VPN, sign-in and network problems. I have not run AWS Client VPN itself.",
       basis: "bridge",
-      s: "cvpn-cvpn-working-rules cvpn-cvpn-working-routes cvpn-no-internet-access cvpn-intermittent-access cvpn-client-cannot-connect cvpn-what-is"
+      s: "cvpn-cvpn-working-rules cvpn-cvpn-working-routes cvpn-no-internet-access cvpn-intermittent-access cvpn-client-cannot-connect cvpn-what-is cvpn-cvpn-tgw"
     },
     {
       id: "ike",
@@ -323,7 +331,11 @@
       imp: "less",
       title: "Route 53 health checks and failover",
       what: "A Route 53 health check tests an address from several places in the world, every 10 or 30 seconds. If it fails, Route 53 stops giving out that address and can answer with a backup.",
+      more: [
+        "That is the kind for **public** addresses. Since November 2026 there is a second kind for **private** ones. It runs from inside your VPC, so the server stays closed to the internet. It can also test a server in the office, over a VPN or Direct Connect."
+      ],
       breaks: [
+        "The address is private, but the check is the public kind. Its checkers cannot reach the server.",
         "A firewall blocks the health checkers. The check is red, although the site works.",
         "The check is green, although users see a certificate warning. HTTPS checks do not validate the certificate.",
         "Everything is unhealthy. Route 53 then treats all as healthy, because it must give some answer.",
@@ -333,7 +345,7 @@
       q: "The health check is red, but the site opens in your browser. Why?",
       a: "The health check and my browser are two different clients. So I compare them. First, the source address. The checkers come from public AWS addresses. If the security group allows only the office, my browser works and the checkers are blocked. AWS has a ready list of their addresses, a prefix list, that I can allow. Second, the request. The check may ask for another path or another port. It accepts only a code from 200 to 399, and it wants the answer within two seconds after it connects. A slow page looks fine to me and red to the checker. Third, the name. If the server needs the right host name, the check must send it. The status command shows the reason that each checker reports, so I read that first. I have not used Route 53 health checks. The comparison is the one I would use for any \"works here, fails there\" case.",
       basis: "bridge",
-      s: "r53-dns-failover-determining-health-of-endpoints r53-dns-failover-router-firewall-rules r53-dns-failover-problems r53-dns-failover-simple-configs"
+      s: "r53-dns-failover-determining-health-of-endpoints r53-health-checks-private-endpoints r53-health-checks-creating-values r53-dns-failover-router-firewall-rules r53-dns-failover-problems r53-dns-failover-simple-configs"
     },
     {
       id: "phz",
@@ -349,9 +361,9 @@
       ],
       checks: ["`aws route53 list-hosted-zones-by-vpc --vpc-id vpc-0abc --vpc-region us-east-1`", "`dig db.internal.example.com` on an instance in the VPC."],
       q: "A private zone and a public zone have the same name. What happens inside the VPC?",
-      a: "Inside the VPC the private zone wins. Route 53 looks there first. If the name is in it, the VPC gets the private answer. If the name is not in it, the VPC gets NXDOMAIN, \"no such name\", even if the public zone has the record. By default there is no second try with public DNS. So the typical complaint is: \"www works everywhere, only not from our servers.\" The fix is to copy the missing record into the private zone. There is a newer setting that asks public DNS next, but it is off by default. To avoid this, I would use a separate name for internal things, such as internal.example.com. I have not run private zones on AWS. The DNS for the Proptimal site is at Cloudflare. If two answers differed there, I would ask the same question: who answered?",
+      a: "Inside the VPC the private zone wins. Route 53 looks there first. If the name is in it, the VPC gets the private answer. If the name is not in it, the VPC gets NXDOMAIN, \"no such name\", even if the public zone has the record. By default there is no second try with public DNS. So the typical complaint is: \"www works everywhere, only not from our servers.\" The fix is to copy the missing record into the private zone. There is a newer setting that asks public DNS next. It is off by default, and it needs an advanced hosted zone, which costs extra. To avoid this, I would use a separate name for internal things, such as internal.example.com. I have not run private zones on AWS. The DNS for the Proptimal site is at Cloudflare. If two answers differed there, I would ask the same question: who answered?",
       basis: "bridge",
-      s: "r53-hosted-zone-private-considerations r53-hosted-zone-private-public-dns-fallback vpc-amazondns-concepts"
+      s: "r53-hosted-zone-private-considerations r53-hosted-zone-private-public-dns-fallback r53-hosted-zone-tiers vpc-amazondns-concepts"
     },
     {
       id: "res",
@@ -414,12 +426,13 @@
       ],
       checks: [
         "`aws elbv2 describe-target-health --target-group-arn <arn> --query \"TargetHealthDescriptions[].[Target.Id,TargetHealth.State,TargetHealth.Reason]\" --output table`",
-        "From inside the VPC: `curl -v http://10.0.2.15:8080/health`"
+        "From inside the VPC: `curl -v http://10.0.2.15:8080/health`",
+        "For checks in the past: the health check logs of the ALB. They are off by default, and they show the reason of each failure."
       ],
       q: "After a deployment, all targets are unhealthy. How do you find the cause?",
       a: "I read the reason code first. It tells me if the target was silent or if it answered with the wrong code. If it is a timeout, I check if the app is running and on which port. A new version may listen on another port, or only on 127.0.0.1, which nobody outside can reach. Then I check the security group: it must allow the health check port from the load balancer. If it is a code mismatch, the app answers. Perhaps the health path moved, or it now sends a login page. By default the ALB wants a 200. Because all targets fail at the same moment, right after a deployment, the new version is my first suspect. So I would roll back first and look at the details afterwards. I have run a web service in containers on EC2. There, the port of the machine is mapped to the port of the container. The two can be different, so I would check the mapping early.",
       basis: "work",
-      s: "alb-target-group-health-checks alb-load-balancer-troubleshooting alb-target-group-register-targets alb-check-target-health"
+      s: "alb-target-group-health-checks alb-load-balancer-troubleshooting alb-target-group-register-targets alb-check-target-health alb-load-balancer-health-check-logs"
     },
     {
       id: "5xx",
@@ -434,13 +447,13 @@
       ],
       checks: [
         "`HTTPCode_ELB_5XX_Count` is made by the ALB. `HTTPCode_Target_5XX_Count` is made by the app.",
-        "Access log: if `target_processing_time` is -1, the target gave no answer.",
+        "Access log: it is off by default. You can send it to S3 or to CloudWatch Logs. If `target_processing_time` is -1, the target gave no answer.",
         "`TargetResponseTime` shows if the app gets slower."
       ],
       q: "Users get a 504 from the load balancer. What do you do?",
       a: "A 504 means that the load balancer waited and got nothing. There are two cases. It could not connect to the target, or it connected and the app was too slow. I tell them apart by time. If the error comes after about 10 seconds, it is the connection. If it comes after about 60 seconds, the app is slow. The access log shows the same. For the connection, I check the target's security group, the network ACL and the port. For a slow app, I look at the response time and then at what the app waits for. Often that is the database or another service. I do not start by raising the timeout. That only makes users wait longer. It helps only if the work is really long, and then a background job is better. I learned the path from load balancer to database step by step. A 504 tells me to start at the load balancer and walk inwards.",
       basis: "know",
-      s: "alb-load-balancer-troubleshooting alb-load-balancer-cloudwatch-metrics alb-load-balancer-access-logs alb-application-load-balancers"
+      s: "alb-load-balancer-cloudwatch-logs alb-load-balancer-troubleshooting alb-load-balancer-cloudwatch-metrics alb-load-balancer-access-logs alb-application-load-balancers"
     },
     {
       id: "cf",

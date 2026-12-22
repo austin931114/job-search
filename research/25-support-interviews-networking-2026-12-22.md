@@ -120,6 +120,7 @@ Two formats repeat outside AWS: the interviewer plays the customer, and a compar
 | `iperf3`, LAN and WAN, the machine's own firewall | `#t-iperf`, `#t-switch`, `#t-sgnacl` |
 | Docker networks, published ports, and how traffic gets into a Kubernetes cluster | `#t-docker`, `#t-k8s` |
 | Looking for risks before something breaks | `#t-review` |
+| What AWS changed in 2025 and 2026, so that older notes are out of date | `#t-news` |
 | Two laptops side by side, and only one works | `#nq-w20` |
 | A call returns 200, but a part of the work is missing | `#nq-p13` |
 | Auto Scaling replaces servers again and again | `#nsc-50` |
@@ -127,11 +128,13 @@ Two formats repeat outside AWS: the interviewer plays the customer, and a compar
 | The commands from memory, 27 tasks | `#drill` |
 | AI tools, risk talks and work across teams | 3 of the 9 new behavioral prompts |
 
-The guide has 83 topics, 48 pattern questions, 50 scenarios and 84 practice questions. Around it there are 33 quiz questions and 27 term cards in the topic Networking in depth, one study guide section, and one step in the study plan. The step links the guide, the quiz, the term cards and both study guide sections on networks, so the old and the new items are studied together.
+The guide has 84 topics, 48 pattern questions, 50 scenarios and 84 practice questions. Around it there are 33 quiz questions and 27 term cards in the topic Networking in depth, one study guide section, and one step in the study plan. The step links the guide, the quiz, the term cards and both study guide sections on networks, so the old and the new items are studied together.
 
 ## How the guide was checked
 
 - **Fact checks:** eleven agents, each with its own part, tried to refute the text against the saved official pages. They found 185 problems, 18 of them wrong statements. I read each one again on the source page and corrected it. The record, with the corrections that matter most, is in [fact-checks.md](../research_notes/networking-guide-2026-12-22/fact-checks.md).
+
+- **Changes at AWS:** the titles of about 5,000 AWS announcements from January 2025 to December 2026 were searched for network subjects. Each change that touches the guide was read on the AWS page. Twelve passages were corrected or got a line more, and `#t-news` lists the ten changes that matter most in an interview. The older quiz questions and term cards were searched for the same facts, and none was out of date.
 
 The Linux commands of the drill were also run once in a Linux container. `node check-data.js` finds no problems. The pages were opened in a headless browser in tablet and phone sizes.
 

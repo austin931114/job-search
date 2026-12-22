@@ -184,7 +184,11 @@
         "No line at all: the packet never arrived. Check DNS and routes.",
         "Some things are never recorded, such as questions to the Amazon DNS server."
       ],
-      checks: ["Lines arrive with a delay of some minutes, so wait before you decide.", "In CloudWatch Logs Insights:"],
+      checks: [
+        "Lines arrive with a delay of some minutes, so wait before you decide.",
+        "You can add fields to the format. Newer ones name the tag of the instance or the Kubernetes pod.",
+        "In CloudWatch Logs Insights:"
+      ],
       q: "The flow log shows ACCEPT for the request and REJECT for the reply. What does it tell you?",
       a: "It tells me that the request passed all rules on the way in. The security group and the network ACL both said yes. Then the answer was blocked on the way out. It cannot be the security group. A security group remembers the connection and lets the reply go. So it is the network ACL. It remembers nothing and needs its own rule for the reply. I open the outbound rules of the network ACL for that subnet. The reply goes to the client's temporary port. So I look for a rule that allows ports 1024 to 65535 to the client's address. Usually it is missing, or it covers only a part of the range. One exception: packets that arrive late, after the connection has closed, also show as REJECT. So I look for a pattern and not at one line. After the fix, I test again and wait, because flow logs come with some delay. I have not used flow logs in production. I learned to read the lines from the AWS examples, and this pair is the most useful one to know.",
       basis: "bridge",
@@ -286,6 +290,43 @@
       a: "I look for two things: what exists only once, and what can run full. First the things that exist only once. Do the load balancer and the app run in two or more zones? Does each zone have its own NAT gateway? If there is a VPN, are both tunnels up? With Business Support+ or a higher plan, Trusted Advisor checks this for me. If not, I do it by hand. Then the things that can run full: free addresses in each subnet, connections through the NAT gateway to one destination, and the limits of the account. A higher limit can take time, so I would ask for it today. Then I ask when they last tested a failure. I would suggest a game day in a copy of the real setup: we take one zone out on purpose, and everybody knows the time. I would not do this in production one week before the big day. At the end the customer gets a short list. Each line has the risk, what it would cost them, and what to do first. I have not done such a review on AWS yet. I would follow one request from the user to the database, and ask at each step what happens if this part is gone.",
       basis: "bridge",
       s: "man-usposting wellarchitected-framework-rel02-bp01 wellarchitected-framework-rel02-bp02 wellarchitected-framework-fnd07-bp01 wellarchitected-framework-rel12-bp05 awssupport-user-trusted-advisor awssupport-user-fault-tolerance-checks vpc-nat-gateways-regional general-gr-aws-service-limits"
+    },
+    {
+      id: "news",
+      group: "see",
+      imp: "less",
+      title: "Older notes that are out of date",
+      what: "AWS changes its network services many times a year, so older articles and notes can be wrong today. These are the changes from 2025 and 2026 that touch typical interview questions.",
+      table: {
+        head: ["Older notes say", "Today"],
+        rows: [
+          ["Route 53 can check only public addresses", "A second kind of health check runs from inside your VPC and tests private ones"],
+          [
+            "A private zone always hides the public records of the same name",
+            "That is still the default. An **advanced** hosted zone can ask public DNS next"
+          ],
+          [
+            "Two networks with the same range cannot talk through a transit gateway",
+            "They can, with its 1:1 NAT. It gives each network a second range"
+          ],
+          ["A NAT gateway lives in one zone", "There is also a **regional** one for all zones"],
+          ["Direct Connect takes 100 routes from the office", "100 is only the default. You can raise it to 1,000"],
+          ["A public ACM certificate is valid for 395 days", "198 days, so a renewal must work without a person"],
+          ["ACM can prove a domain by email", "That ends in 2027: no new ones after March 31, no renewals after September 30"],
+          ["An ALB cannot change the path of a request", "It can rewrite the path and the host name before the target gets them"],
+          ["The logs of an ALB go only to S3", "They can go to CloudWatch Logs too"],
+          ["Client VPN needs a VPC", "It can also be linked to a transit gateway"]
+        ]
+      },
+      breaks: [
+        "You tell a customer \"AWS cannot do this\", and since last month it can.",
+        "You recommend something new that does not exist in the customer's Region yet."
+      ],
+      checks: ["The page \"Document history\" of an AWS guide shows what changed, and when.", "`aws.amazon.com/new` lists every announcement."],
+      q: "A customer says: \"Route 53 cannot check a private address, so we cannot have failover inside our VPC.\" You remember it the same way. What do you do?",
+      a: "I do not answer from memory, even if I agree with the customer. Limits like this one change. So I open the current AWS page first, and I look at its date or at the history of the document. Here we would both be wrong. For a long time, the health checkers could reach only public addresses. Since November 2026 there is a private kind. It runs from inside the VPC, so the server stays closed to the internet. So I tell the customer: that was true, and it has changed. I send the link. And I say what they need: a source for the checks in their VPC, and security groups that let it reach the server. If they cannot use it, I still know the older way: a CloudWatch alarm that the health check follows. If I am not sure, I say so and come back at a time that I promise. A wrong \"that is not possible\" can send a customer into weeks of extra work.",
+      basis: "know",
+      s: "r53-health-checks-private-endpoints r53-dns-failover-determining-health-of-endpoints r53-hosted-zone-tiers tgw-tgw-nat vpc-nat-gateways-regional dx-prefix-controls man-acm198 man-acmemail alb-rule-transforms alb-load-balancer-cloudwatch-logs cvpn-cvpn-tgw vpc-whatsnew"
     },
     {
       id: "curl",

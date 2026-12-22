@@ -12,6 +12,7 @@ window.INTERVIEW.network = {
   sources: {
     "acm-acm-concepts": { t: "ACM: AWS Certificate Manager concepts", u: "https://docs.aws.amazon.com/acm/latest/userguide/acm-concepts.html" },
     "acm-dns-validation": { t: "ACM: AWS Certificate Manager DNS validation", u: "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html" },
+    "acm-email-to-dns-migration": { t: "ACM: Migrating from email to DNS validation", u: "https://docs.aws.amazon.com/acm/latest/userguide/email-to-dns-migration.html" },
     "acm-managed-renewal": { t: "ACM: Managed certificate renewal in AWS Certificate Manager", u: "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html" },
     "acm-troubleshooting-renewal": { t: "ACM: Troubleshoot managed certificate renewal", u: "https://docs.aws.amazon.com/acm/latest/userguide/troubleshooting-renewal.html" },
     "alb-application-load-balancers": { t: "ALB: Application Load Balancers", u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html" },
@@ -40,10 +41,15 @@ window.INTERVIEW.network = {
       t: "ALB: Access logs for your Application Load Balancer",
       u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html"
     },
+    "alb-load-balancer-cloudwatch-logs": {
+      t: "ALB: CloudWatch Logs for your Application Load Balancer",
+      u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-logs.html"
+    },
     "alb-load-balancer-cloudwatch-metrics": {
       t: "ALB: CloudWatch metrics for your Application Load Balancer",
       u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html"
     },
+    "alb-load-balancer-health-check-logs": { t: "ALB: Health check logs", u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-health-check-logs.html" },
     "alb-load-balancer-listeners": {
       t: "ALB: Listeners for your Application Load Balancers",
       u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-listeners.html"
@@ -53,6 +59,7 @@ window.INTERVIEW.network = {
       u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html"
     },
     "alb-rule-action-types": { t: "ALB: Action types for listener rules", u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html" },
+    "alb-rule-transforms": { t: "ALB: Transforms for listener rules", u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-transforms.html" },
     "alb-target-group-health-checks": {
       t: "ALB: Health checks for Application Load Balancer target groups",
       u: "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
@@ -260,6 +267,7 @@ window.INTERVIEW.network = {
       t: "Client VPN: Troubleshooting AWS Client VPN: Client software returns a TLS error when trying to connect to Client VPN",
       u: "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/client-cannot-connect.html"
     },
+    "cvpn-cvpn-tgw": { t: "Client VPN: Transit Gateway integration with Client VPN", u: "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-tgw.html" },
     "cvpn-cvpn-working-routes": { t: "Client VPN: AWS Client VPN routes", u: "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-working-routes.html" },
     "cvpn-cvpn-working-rules": { t: "Client VPN: AWS Client VPN authorization rules", u: "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-working-rules.html" },
     "cvpn-how-it-works": { t: "Client VPN: How AWS Client VPN works", u: "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/how-it-works.html" },
@@ -280,6 +288,11 @@ window.INTERVIEW.network = {
     "dx-encryption-in-transit": {
       t: "Direct Connect: Encryption in AWS Direct Connect",
       u: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"
+    },
+    "dx-limits": { t: "Direct Connect: Direct Connect quotas", u: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/limits.html" },
+    "dx-prefix-controls": {
+      t: "Direct Connect: Inbound prefix controls for Direct Connect",
+      u: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/prefix-controls.html"
     },
     "dx-ts-routing": { t: "Direct Connect: Troubleshoot routing issues", u: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/ts-routing.html" },
     "dx-welcome": { t: "Direct Connect: What is Direct Connect?", u: "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html" },
@@ -417,6 +430,14 @@ window.INTERVIEW.network = {
     },
     "lam-services-apigateway-errors": { t: "Lambda: Handling Lambda errors with an API Gateway API", u: "https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway-errors.html" },
     "lam-troubleshooting-networking": { t: "Lambda: Troubleshoot networking issues in Lambda", u: "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-networking.html" },
+    "man-acm198": {
+      t: "AWS announcement: ACM certificates are valid for 198 days (February 2026)",
+      u: "https://aws.amazon.com/about-aws/whats-new/2026/02/aws-certificate-manager-updates-default/"
+    },
+    "man-acmemail": {
+      t: "AWS Security Blog: ACM ends email validation in 2027",
+      u: "https://aws.amazon.com/blogs/security/aws-certificate-manager-will-discontinue-email-validation-to-prove-domain-validation-for-certificates/"
+    },
     "man-applecell": { t: "Apple: mobile data for each app", u: "https://support.apple.com/en-us/109323" },
     "man-appleipv6": { t: "Apple: IPv6-only networks", u: "https://developer.apple.com/support/ipv6/" },
     "man-awsinterviewer": {
@@ -551,6 +572,14 @@ window.INTERVIEW.network = {
       t: "Route 53: How health checks work in simple Amazon Route 53 configurations",
       u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-simple-configs.html"
     },
+    "r53-health-checks-creating-values": {
+      t: "Route 53: Values that you specify when you create or update health checks",
+      u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-creating-values.html"
+    },
+    "r53-health-checks-private-endpoints": {
+      t: "Route 53: Private endpoint health checks",
+      u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-private-endpoints.html"
+    },
     "r53-hosted-zone-private-considerations": {
       t: "Route 53: Considerations when working with a private hosted zone",
       u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-considerations.html"
@@ -559,6 +588,7 @@ window.INTERVIEW.network = {
       t: "Route 53: Public DNS fallback for private hosted zones",
       u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-public-dns-fallback.html"
     },
+    "r53-hosted-zone-tiers": { t: "Route 53: Hosted zone tiers", u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-tiers.html" },
     "r53-hosted-zones-private": { t: "Route 53: Working with private hosted zones", u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-private.html" },
     "r53-migrate-dns-domain-in-use": {
       t: "Route 53: Making Route 53 the DNS service for a domain that's in use",
@@ -725,6 +755,7 @@ window.INTERVIEW.network = {
       u: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
     },
     "vpc-what-is-amazon-vpc": { t: "VPC: What is Amazon VPC?", u: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html" },
+    "vpc-whatsnew": { t: "VPC: Document history", u: "https://docs.aws.amazon.com/vpc/latest/userguide/WhatsNew.html" },
     "vpc-workwithroutetables": { t: "VPC: Manage subnet route tables", u: "https://docs.aws.amazon.com/vpc/latest/userguide/WorkWithRouteTables.html" },
     "vpn-cgw-best-practice": {
       t: "Site-to-Site VPN: Best practices for an AWS Site-to-Site VPN customer gateway device",

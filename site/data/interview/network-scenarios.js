@@ -276,11 +276,11 @@
         "Is it in use by an AWS service, such as a load balancer? Otherwise it may not be renewed.",
         "Is the CNAME record for the validation still in DNS?",
         "Does the domain still use the DNS zone where that record is?",
-        "Was it validated by email? Then the owner of the domain must click a link for every renewal.",
+        "Was it validated by email? Then the owner of the domain must click a link for every renewal. After September 30, 2027, ACM will not renew these at all, so switch them to DNS validation before.",
         "Check every Region. Each one has its own certificate."
       ],
-      fix: "ACM does not renew an expired certificate. Request a new one with DNS validation, add the CNAME record, and put the new certificate on the load balancer. Leave the record in place.",
-      s: "acm-managed-renewal acm-troubleshooting-renewal acm-dns-validation"
+      fix: "ACM does not renew an expired certificate. Request a new one with DNS validation, add the CNAME record, and put the new certificate on the load balancer. Leave the record in place. A public certificate from ACM is now valid for 198 days. Until February 2026 it was 395. So a broken renewal shows sooner.",
+      s: "acm-managed-renewal acm-troubleshooting-renewal acm-dns-validation acm-email-to-dns-migration man-acmemail man-acm198"
     },
     {
       id: "nsc-16",
@@ -435,12 +435,13 @@
       says: "Route 53 says unhealthy. I can open the site.",
       steps: [
         "Read the reason that the checkers report: `aws route53 get-health-check-status`.",
+        "Is the address private? The public kind of check cannot reach it. Use a private endpoint health check, which runs from your VPC.",
         "Does a security group or firewall block the health checkers?",
         "Does the check use the right port, path and host name?",
         "Does the page answer within 2 seconds after the connection, with a code from 200 to 399?"
       ],
       fix: "Allow the prefix list of the health checkers, or point the check to a fast and simple path.",
-      s: "r53-dns-failover-determining-health-of-endpoints r53-dns-failover-router-firewall-rules"
+      s: "r53-dns-failover-determining-health-of-endpoints r53-dns-failover-router-firewall-rules r53-health-checks-private-endpoints"
     },
     {
       id: "nsc-23",
@@ -737,7 +738,7 @@
       title: "Direct Connect: BGP is up, but no traffic",
       says: "The line and BGP are green. Our servers cannot reach the VPC.",
       steps: [
-        "Does the customer announce the office range over BGP?",
+        "Does the customer announce the office range over BGP? `aws directconnect list-virtual-interface-routes` lists the routes in both directions.",
         "Does the VPC's route table know it? Turn on propagation, or add a route.",
         "Does the customer's router receive the VPC range from AWS? With a Direct Connect gateway, check its list of allowed prefixes, the address ranges that it may announce.",
         "Are there more than 100 propagated routes? That is the limit for one table.",

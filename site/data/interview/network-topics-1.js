@@ -470,7 +470,7 @@
       ],
       checks: [
         "`openssl s_client -connect www.example.com:443 -servername www.example.com </dev/null | openssl x509 -noout -text`. Look for \"Not After\" and \"Subject Alternative Name\".",
-        "Console: Certificate Manager (ACM), status and renewal. `aws acm describe-certificate --certificate-arn <arn>`"
+        "Console: Certificate Manager (ACM), status and renewal. A public certificate from ACM is valid for 198 days. `aws acm describe-certificate --certificate-arn <arn>`"
       ],
       q: "Users get a certificate warning. If they click it away, the site works. Where do you look?",
       a: "The site works after the click, so the network, the server and the app are fine. Only the proof of identity fails. There are three main causes: the date, the name and the chain. I look at the certificate that users really get. Has it expired? Is the exact name on it? A wildcard covers only one level. So star dot example.com does not cover example.com itself. Does the server send the full chain? If not, some devices accept it and others do not. Then I ask who shows the certificate. With a CDN or a load balancer in front, it is not the one on the web server. If ACM should have renewed it, I check if the CNAME record for the proof is still in DNS. Once it has expired, I need a new certificate. The site I work on at Proptimal is behind Cloudflare's CDN. So I would start with the certificate that the CDN shows.",

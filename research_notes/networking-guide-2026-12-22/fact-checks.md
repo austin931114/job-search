@@ -56,6 +56,20 @@ The numbers of claims are estimates by the checkers. The first four rows cover t
 | Troubleshooting is the core, and short facts are only the way in | Both count. In the newest report, most questions in the phone interview were about basics |
 | The network basics are the same for every area | The postings for four areas begin with the same basics. One candidate says that the questions differ by team |
 
+## What AWS changed
+
+About 5,000 AWS announcements from January 2025 to December 2026 were searched for network subjects. These changed the text of the guide:
+
+| Change | Since | Source |
+|---|---|---|
+| Route 53 can check private addresses, from inside a VPC | November 2026 | [Route 53](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-private-endpoints.html) |
+| Public ACM certificates are valid for 198 days, before that 395 | February 2026 | [announcement](https://aws.amazon.com/about-aws/whats-new/2026/02/aws-certificate-manager-updates-default/) |
+| ACM ends email validation: no new certificates after March 31, 2027, no renewals after September 30, 2027 | August 2026 | [AWS Security Blog](https://aws.amazon.com/blogs/security/aws-certificate-manager-will-discontinue-email-validation-to-prove-domain-validation-for-certificates/) |
+| Direct Connect accepts up to 1,000 ranges on a private or transit virtual interface. The default is still 100 | August 2026 | [Direct Connect](https://docs.aws.amazon.com/directconnect/latest/UserGuide/prefix-controls.html) |
+| Client VPN can be linked to a transit gateway, and then the server sees the address of the user | April 2026 | [Client VPN](https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-tgw.html) |
+| The logs of an ALB can go to CloudWatch Logs | July 2026 | [ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-logs.html) |
+| An ALB can rewrite the path and the host name | October 2025 | [ALB](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-transforms.html) |
+
 ## Other checks
 
 - All subnet results were calculated again by a script.
