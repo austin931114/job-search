@@ -374,5 +374,141 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-deploy:dops-11"
     ]
+  },
+  {
+    "id": "dops-12",
+    "t": "deployops",
+    "topics": [
+      "deployops"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "Right after a deployment, an Application Load Balancer returns 503 to every request. Which cause fits a 503 that the load balancer itself sends?",
+    "o": [
+      "The target group has no registered targets, or none in use",
+      "Every registered target is failing its health check",
+      "The targets answer more slowly than the idle timeout",
+      "The app returns a malformed response"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A 503 from an Application Load Balancer means the target group had nowhere to send the request: no registered targets, or none in use. Check describe-target-health, and whether the new Auto Scaling group or ECS service is attached to the target group.",
+    "w": [
+      "",
+      "Unhealthy targets alone do not cause a 503. When every registered target is unhealthy, the load balancer sends requests to all of them anyway.",
+      "That gives a 504.",
+      "That gives a 502."
+    ],
+    "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html",
+    "from": [
+      "support-deploy:dops-12"
+    ]
+  },
+  {
+    "id": "dops-13",
+    "t": "deployops",
+    "topics": [
+      "deployops"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "All four targets in a target group fail their health checks at the same time. What does the Application Load Balancer do with new requests?",
+    "o": [
+      "Sends them to all four targets anyway",
+      "Returns 503 to every request",
+      "Holds them until a target passes its health check",
+      "Sends them to another target group on the same load balancer"
+    ],
+    "a": [
+      0
+    ],
+    "e": "This is called failing open: if a target group contains only unhealthy registered targets, the load balancer routes requests to all of them, whatever their health. Users then see the app's own errors.",
+    "w": [
+      "",
+      "A 503 comes when there are no registered targets, or none in use.",
+      "The load balancer does not hold requests while it waits for a healthy target.",
+      "It does not move traffic to another target group by itself."
+    ],
+    "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html",
+    "from": [
+      "support-deploy:dops-13"
+    ]
+  },
+  {
+    "id": "dops-14",
+    "t": "deployops",
+    "topics": [
+      "deployops"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "During every deployment, some users get 5xx errors on requests that were in progress on the old targets. Which setting do you check first?",
+    "o": [
+      "The deregistration delay, compared with how quickly the old version shuts down",
+      "The health check interval",
+      "The listener's TLS security policy",
+      "The bucket for the access logs"
+    ],
+    "a": [
+      0
+    ],
+    "e": "When a target is deregistered, the load balancer stops sending it new requests and gives open ones time to finish, 300 seconds by default. If the target closes connections before that, clients get 5xx errors. The app should finish its open requests when it gets SIGTERM, and the delay should be longer than they take.",
+    "w": [
+      "",
+      "The interval sets how often health is checked. It does not protect requests in flight on a target that is being removed.",
+      "A TLS policy problem fails every request, not only those during deployments.",
+      "Access logs help you see the errors. They do not cause or prevent them."
+    ],
+    "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html",
+    "from": [
+      "support-deploy:dops-14"
+    ]
+  },
+  {
+    "id": "dops-15",
+    "t": "deployops",
+    "topics": [
+      "deployops"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A customer sees 502 errors. HTTPCode_ELB_502_Count has no data points, but HTTPCode_Target_5XX_Count rises at the same time. Where did the 502s come from?",
+    "o": [
+      "The application on the targets returned them",
+      "The load balancer could not connect to the targets",
+      "The load balancer's idle timeout ran out",
+      "The clients closed their connections early"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The HTTPCode_ELB metrics count only errors that the load balancer made. Errors the targets return count as HTTPCode_Target_5XX_Count. So the app, or something behind it, sent these 502s.",
+    "w": [
+      "",
+      "A failed connection to a target is a load balancer 502, and it would show in HTTPCode_ELB_502_Count.",
+      "That gives a 504 from the load balancer.",
+      "The load balancer logs that as a 460, not a 502."
+    ],
+    "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html",
+    "from": [
+      "support-deploy:dops-15"
+    ]
   }
 ]);

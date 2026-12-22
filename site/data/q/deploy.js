@@ -238,5 +238,141 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-deploy:dep-07"
     ]
+  },
+  {
+    "id": "dep-08",
+    "t": "deploy",
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A bad commit was merged to main and deployed. Teammates have already pulled main. What is the safest way to undo it in Git?",
+    "o": [
+      "git revert the commit, then let the pipeline deploy the result",
+      "git reset --hard to the commit before it, then force-push",
+      "Delete main and create it again",
+      "git commit --amend the bad commit"
+    ],
+    "a": [
+      0
+    ],
+    "e": "git revert records a new commit that reverses the earlier one, so history stays the same and everyone's copy still matches. To stop the harm fast, roll back the deployment first, then revert the code so the next build does not bring the bug back.",
+    "w": [
+      "",
+      "That rewrites history teammates already have. Git's documentation warns against resetting commits you have given to others.",
+      "That destroys history and breaks everyone's copy.",
+      "Amend rewrites the last commit, which also changes history, and the bad commit may not be the last one."
+    ],
+    "s": "https://git-scm.com/docs/git-revert",
+    "from": [
+      "support-deploy:dep-08"
+    ]
+  },
+  {
+    "id": "dep-09",
+    "t": "deploy",
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A Dockerfile ends with ENTRYPOINT node server.js, in shell form. What happens when ECS stops the task?",
+    "o": [
+      "The app never receives SIGTERM, so after the stop timeout ECS sends SIGKILL and the container exits with code 137",
+      "The app stops at once with exit code 0",
+      "ECS cannot start the task",
+      "The container restarts instead of stopping"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Shell form runs the command through /bin/sh -c, which does not pass signals on, so the app is not PID 1 and never gets SIGTERM. ECS waits for the stop timeout, 30 seconds by default, then sends SIGKILL. Use exec form: ENTRYPOINT [\"node\", \"server.js\"].",
+    "w": [
+      "",
+      "That needs the app to receive and handle SIGTERM.",
+      "Shell form starts fine. The problem shows only when the task stops.",
+      "A stopped task is not restarted. The service may start a new task in its place."
+    ],
+    "s": "https://docs.docker.com/reference/dockerfile/",
+    "from": [
+      "support-deploy:dep-09"
+    ]
+  },
+  {
+    "id": "dep-10",
+    "t": "deploy",
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "In Amazon's own deployment pipelines, what is a one-box stage?",
+    "o": [
+      "The first step of a production wave: the change goes to one machine or container that serves a small share of the requests",
+      "A test environment that runs on one large server",
+      "A deployment that replaces every server at once",
+      "A manual approval before production"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Each production wave starts with a one-box stage, which typically serves at most about ten percent of the requests in its Region or Availability Zone. Alarms watch it during a bake time, and the pipeline rolls back by itself if they fire.",
+    "w": [
+      "",
+      "Pre-production stages (alpha, beta, gamma) do the testing. One-box is in production.",
+      "That is the opposite: one-box limits how many requests see a new change.",
+      "One-box is automatic. It does not wait for a person."
+    ],
+    "s": "https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments",
+    "from": [
+      "support-deploy:dep-10"
+    ]
+  },
+  {
+    "id": "dep-11",
+    "t": "deploy",
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A customer starting a new container web app asks whether to use AWS App Runner. What should you know?",
+    "o": [
+      "App Runner has been closed to new customers since April 30, 2026, and AWS points them to Amazon ECS Express Mode",
+      "App Runner is AWS's newest container service",
+      "App Runner was shut down for all customers in 2024",
+      "App Runner now runs only Lambda functions"
+    ],
+    "a": [
+      0
+    ],
+    "e": "AWS closed App Runner to new customers on April 30, 2026. Existing customers can keep using it and creating services. AWS recommends Amazon ECS Express Mode instead.",
+    "w": [
+      "",
+      "It is in maintenance: no new features are planned.",
+      "It still runs for existing customers. OpsWorks is the deployment service that ended in 2024.",
+      "It runs containers, not Lambda functions."
+    ],
+    "s": "https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html",
+    "from": [
+      "support-deploy:dep-11"
+    ]
   }
 ]);

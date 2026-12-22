@@ -306,5 +306,73 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-deploy:ctr-09"
     ]
+  },
+  {
+    "id": "ctr-10",
+    "t": "containers",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An EKS managed node group update fails with PodEvictionFailure. What is the most likely cause?",
+    "o": [
+      "A PodDisruptionBudget allows no disruption, so a pod could not be evicted within 15 minutes",
+      "The new nodes could not join the cluster within 15 minutes",
+      "The node IAM role cannot pull images from ECR",
+      "A pod's readiness probe fails on the new nodes"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In the upgrade phase, EKS drains each old node. If a pod does not leave within 15 minutes and the update was not forced, it fails with PodEvictionFailure. A strict PodDisruptionBudget is the usual blocker: kubectl get pdb -A shows 0 allowed disruptions. Fix the budget, or force the update with the customer's agreement.",
+    "w": [
+      "",
+      "That fails with NodeCreationFailure, in the scale-up phase.",
+      "That shows up as ImagePullBackOff on pods, not as an eviction failure.",
+      "A failing readiness probe keeps a pod out of traffic. It does not stop a pod on an old node from being evicted."
+    ],
+    "s": "https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html",
+    "from": [
+      "support-deploy:ctr-10"
+    ]
+  },
+  {
+    "id": "ctr-11",
+    "t": "containers",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Three days ago a customer upgraded their EKS cluster by one minor version, and a critical workload broke. What can they do with the cluster itself?",
+    "o": [
+      "Roll it back to the previous minor version, after rolling back the managed node groups",
+      "Nothing: an EKS cluster can never go back to an earlier version",
+      "Roll it back to any earlier version within 30 days",
+      "Pause the upgrade and resume it later"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Since July 2026, EKS can roll a cluster back to the previous minor version within 7 days of an in-place upgrade. Roll back the managed node groups first. Add-ons are not rolled back. After 7 days, the way back is a new cluster and a migration.",
+    "w": [
+      "",
+      "That was true before July 2026.",
+      "The window is 7 days, and only to the previous minor version.",
+      "A control plane upgrade cannot be paused or stopped once it starts."
+    ],
+    "s": "https://docs.aws.amazon.com/eks/latest/userguide/rollback-cluster.html",
+    "from": [
+      "support-deploy:ctr-11"
+    ]
   }
 ]);

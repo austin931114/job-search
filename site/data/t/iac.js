@@ -551,5 +551,109 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-deploy:cdk-bootstrap"
     ]
+  },
+  {
+    "id": "creation-policy",
+    "term": "CreationPolicy",
+    "topic": "iac",
+    "match": [
+      "CreationPolicy"
+    ],
+    "short": "A CloudFormation setting that makes a resource wait for success signals before it counts as created.",
+    "more": "The default is 1 signal within 5 minutes, and the wait can be up to 12 hours. With no signal in time, the resource fails and the stack rolls back.",
+    "see": [
+      "cfn-signal"
+    ],
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-deploy:creation-policy"
+    ]
+  },
+  {
+    "id": "cfn-signal",
+    "term": "cfn-signal",
+    "topic": "iac",
+    "match": [
+      "cfn-signal"
+    ],
+    "short": "A CloudFormation helper script that sends a success or failure signal from an instance, usually at the end of its user data script.",
+    "more": "Its Region defaults to us-east-1. It needs a network path to the CloudFormation endpoint.",
+    "test": "A stack that waits on an instance and then fails: check that cfn-signal ran, and that it named the right Region.",
+    "see": [
+      "creation-policy"
+    ],
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-deploy:cfn-signal"
+    ]
+  },
+  {
+    "id": "stackset",
+    "term": "StackSet",
+    "topic": "iac",
+    "match": [
+      "StackSet",
+      "StackSets",
+      "stack instance",
+      "stack instances"
+    ],
+    "short": "Deploys one CloudFormation template as stack instances in many accounts and Regions, in one operation.",
+    "more": "Self-managed StackSets need an administration role, and an execution role in each target account. Service-managed ones use AWS Organizations.",
+    "see": [
+      "failure-tolerance"
+    ],
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:stackset"
+    ]
+  },
+  {
+    "id": "failure-tolerance",
+    "term": "Failure tolerance (StackSets)",
+    "topic": "iac",
+    "match": [
+      "failure tolerance"
+    ],
+    "short": "How many stack instances may fail in each Region before a StackSet operation stops. The default is 0.",
+    "more": "When failures pass it, CloudFormation stops in that Region and skips the later ones. With a tolerance above 0, an operation can report SUCCEEDED while some accounts failed.",
+    "see": [
+      "stackset"
+    ],
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:failure-tolerance"
+    ]
   }
 ]);

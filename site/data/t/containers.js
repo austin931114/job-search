@@ -554,5 +554,129 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-deploy:helm"
     ]
+  },
+  {
+    "id": "pod-disruption-budget",
+    "term": "PodDisruptionBudget (PDB)",
+    "topic": "containers",
+    "match": [
+      "PodDisruptionBudget",
+      "PodDisruptionBudgets",
+      "pod disruption budget"
+    ],
+    "short": "A Kubernetes rule that keeps a minimum number of a workload's pods running during planned disruptions, such as draining a node.",
+    "more": "kubectl get pdb -A shows each budget and its allowed disruptions. A budget that allows 0 blocks every drain.",
+    "ex": "A workload with one replica and a budget that needs one available pod can never be evicted, so a node group update fails.",
+    "test": "If a drain or a node group update hangs, check the budgets first.",
+    "see": [
+      "pod-eviction-failure"
+    ],
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-deploy:pod-disruption-budget"
+    ]
+  },
+  {
+    "id": "pod-eviction-failure",
+    "term": "PodEvictionFailure",
+    "topic": "containers",
+    "match": [
+      "PodEvictionFailure"
+    ],
+    "short": "The error when an EKS managed node group update cannot drain a node, because a pod did not leave within 15 minutes.",
+    "more": "Fix the blocker, usually a PodDisruptionBudget, and run the update again. Force ignores the budgets, so agree it with the customer first.",
+    "see": [
+      "pod-disruption-budget"
+    ],
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-deploy:pod-eviction-failure"
+    ]
+  },
+  {
+    "id": "eks-upgrade-insights",
+    "term": "EKS upgrade insights",
+    "topic": "containers",
+    "match": [
+      "upgrade insights",
+      "cluster insights"
+    ],
+    "short": "Checks EKS runs on a cluster for problems the next Kubernetes version would cause, such as calls to APIs that it removes.",
+    "more": "They refresh every 24 hours. For now they warn, and do not block an upgrade.",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:eks-upgrade-insights"
+    ]
+  },
+  {
+    "id": "eks-version-rollback",
+    "term": "EKS version rollback",
+    "topic": "containers",
+    "match": [
+      "version rollback"
+    ],
+    "short": "Since July 2026, an EKS cluster can go back to the previous minor version within 7 days of an in-place upgrade.",
+    "more": "Roll back the managed node groups first. Add-ons are not rolled back. It is not possible after the automatic upgrade at the end of extended support.",
+    "see": [
+      "eks-extended-support"
+    ],
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:eks-version-rollback"
+    ]
+  },
+  {
+    "id": "eks-extended-support",
+    "term": "Extended support (EKS)",
+    "topic": "containers",
+    "match": [
+      "extended support"
+    ],
+    "short": "12 more months of support for a Kubernetes version after its 14 months of standard support, at a higher price per cluster.",
+    "more": "When it ends, EKS upgrades the control plane by itself, without notice. Nodes and add-ons are not upgraded.",
+    "topics": [
+      "containers"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:eks-extended-support"
+    ]
   }
 ]);

@@ -550,5 +550,52 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-deploy:decode-auth-message"
     ]
+  },
+  {
+    "id": "fail-open",
+    "term": "Fail open (load balancer)",
+    "topic": "deployops",
+    "match": [
+      "fail open",
+      "fails open",
+      "failing open"
+    ],
+    "short": "When every registered target is unhealthy, an Application Load Balancer sends requests to all of them anyway.",
+    "more": "Users then see the app's own errors, not a 503. A 503 means there are no registered targets, or none in use.",
+    "topics": [
+      "deployops"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-deploy:fail-open"
+    ]
+  },
+  {
+    "id": "deregistration-delay",
+    "term": "Deregistration delay",
+    "topic": "deployops",
+    "match": [
+      "deregistration delay",
+      "connection draining"
+    ],
+    "short": "How long a load balancer lets open requests finish on a target that is being removed: 300 seconds by default.",
+    "more": "If the old version shuts down sooner, requests that are still in progress get 5xx errors.",
+    "topics": [
+      "deployops"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-deploy:deregistration-delay"
+    ]
   }
 ]);

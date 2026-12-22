@@ -447,5 +447,149 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-deploy:config-drift"
     ]
+  },
+  {
+    "id": "git-revert",
+    "term": "git revert",
+    "topic": "deploy",
+    "match": [
+      "git revert"
+    ],
+    "short": "Undoes a commit by adding a new commit that reverses it, so history stays as it was.",
+    "vs": "git reset moves the branch, which rewrites history once the commits are pushed.",
+    "see": [
+      "git-reset"
+    ],
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-deploy:git-revert"
+    ]
+  },
+  {
+    "id": "git-reset",
+    "term": "git reset",
+    "topic": "deploy",
+    "match": [
+      "git reset"
+    ],
+    "short": "Moves the current branch to another commit. With --hard it also throws away uncommitted work.",
+    "more": "For commits other people already have, publishing it needs a force-push, which rewrites shared history.",
+    "see": [
+      "git-revert"
+    ],
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:git-reset"
+    ]
+  },
+  {
+    "id": "exec-form",
+    "term": "Exec form and shell form (Dockerfile)",
+    "topic": "deploy",
+    "match": [
+      "exec form",
+      "shell form"
+    ],
+    "short": "Exec form writes CMD or ENTRYPOINT as a JSON list, so the program runs directly as PID 1 and receives signals.",
+    "more": "In shell form, /bin/sh -c runs the program and does not pass signals on. SIGTERM never reaches the app, so every stop ends in SIGKILL and exit code 137.",
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-deploy:exec-form"
+    ]
+  },
+  {
+    "id": "multi-stage-build",
+    "term": "Multi-stage build",
+    "topic": "deploy",
+    "match": [
+      "multi-stage build",
+      "multi-stage builds"
+    ],
+    "short": "A Dockerfile with several FROM stages. The last stage copies in only what the app needs to run, so build tools stay out of the final image.",
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:multi-stage-build"
+    ]
+  },
+  {
+    "id": "one-box",
+    "term": "One-box stage",
+    "topic": "deploy",
+    "match": [
+      "one-box"
+    ],
+    "short": "In Amazon's pipelines, the first step of each production wave: one machine or container that serves a small share of the requests.",
+    "see": [
+      "bake-time"
+    ],
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:one-box"
+    ]
+  },
+  {
+    "id": "bake-time",
+    "term": "Bake time",
+    "topic": "deploy",
+    "match": [
+      "bake time"
+    ],
+    "short": "A wait after a deployment step while alarms watch for problems, before the change goes wider.",
+    "more": "Amazon's pipelines wait at least an hour after each one-box stage. ECS's built-in blue/green, linear and canary deployments also have a bake time.",
+    "see": [
+      "one-box"
+    ],
+    "topics": [
+      "deploy"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-deploy:bake-time"
+    ]
   }
 ]);

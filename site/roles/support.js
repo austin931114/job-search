@@ -15,7 +15,7 @@ window.ROLES.push({
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "Steps 1 to 13 are for the Deployment interview: about 7 hours 45 minutes. Step 14 is for Web and mobile: about 1 hour. Step 15 is Networking, which comes up in both: about 1 hour 20 minutes. The rest were for the online assessment: about 3 hours 40 minutes",
+    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours. Each step's quiz has a More important only button when time is short. Step 14 is for Web and mobile: about 1 hour. Step 15 is Networking, which comes up in both: about 1 hour 20 minutes. The rest were for the online assessment: about 3 hours 40 minutes",
     "less": "About 3 hours 20 minutes, if you have time"
   },
   "quizTitle": "Technical quiz",
@@ -31,12 +31,13 @@ window.ROLES.push({
       "id": "deploy",
       "name": "Deployment basics and the three core questions",
       "tier": "more",
-      "minutes": 100,
+      "minutes": 115,
       "guide": "sup-dep",
       "guides": [
         "sup-dep-core",
         "sup-dep-lp",
         "sup-dep-basics",
+        "sup-dep-tools",
         "sup-dep-compare"
       ]
     },
@@ -44,7 +45,7 @@ window.ROLES.push({
       "id": "iac",
       "name": "Terraform, CloudFormation and CDK",
       "tier": "more",
-      "minutes": 60,
+      "minutes": 70,
       "guide": "sup-dep-terraform",
       "guides": [
         "sup-dep-cfn"
@@ -65,7 +66,7 @@ window.ROLES.push({
       "id": "containers",
       "name": "ECS, ECR and EKS",
       "tier": "more",
-      "minutes": 35,
+      "minutes": 45,
       "guide": "sup-dep-ecs",
       "guides": [
         "sup-dep-eks"
@@ -80,20 +81,21 @@ window.ROLES.push({
     },
     {
       "id": "deployops",
-      "name": "IAM, CloudTrail, Systems Manager and Auto Scaling",
+      "name": "IAM, CloudTrail, Systems Manager, Auto Scaling and load balancers",
       "tier": "more",
-      "minutes": 45,
+      "minutes": 60,
       "guide": "sup-dep-iam",
       "guides": [
         "sup-dep-ssm",
-        "sup-dep-asg"
+        "sup-dep-asg",
+        "sup-dep-elb"
       ]
     },
     {
       "id": "deploytrouble",
       "name": "Deployment troubleshooting practice",
       "tier": "more",
-      "minutes": 140,
+      "minutes": 165,
       "guide": "sup-dep-scenarios",
       "guides": [
         "sup-dep-patterns",
@@ -243,13 +245,17 @@ window.ROLES.push({
     {
       "key": "dep-basics",
       "tier": "more",
-      "minutes": 35,
-      "name": "Deployment basics and comparisons",
-      "why": "CI/CD, deployment strategies, rollback safety, infrastructure as code, and the pairs people confuse. Then the quiz.",
+      "minutes": 50,
+      "name": "Deployment basics, Git and Docker, and comparisons",
+      "why": "CI/CD, deployment strategies, how Amazon deploys its own services, rollback safety, infrastructure as code, git revert and the container stop signal, and the pairs people confuse. Then the quiz.",
       "links": [
         [
           "Guide",
           "guide.html#sup-dep-basics"
+        ],
+        [
+          "Git and Docker",
+          "guide.html#sup-dep-tools"
         ],
         [
           "Comparisons",
@@ -271,9 +277,9 @@ window.ROLES.push({
     {
       "key": "dep-iac",
       "tier": "more",
-      "minutes": 60,
+      "minutes": 70,
       "name": "Terraform, CloudFormation and CDK",
-      "why": "Core question 1 is about Terraform. Know state, locks, import and drift, and how CloudFormation's rollback differs.",
+      "why": "Core question 1 is about Terraform. Know state, locks, import and drift, and how CloudFormation's rollback differs. Then CloudFormation signals and StackSets, two more ways a deployment stops halfway.",
       "links": [
         [
           "Terraform",
@@ -331,9 +337,9 @@ window.ROLES.push({
     {
       "key": "dep-containers",
       "tier": "more",
-      "minutes": 35,
+      "minutes": 45,
       "name": "ECS, ECR and EKS",
-      "why": "Tasks that stop at start, image pulls, rollouts and pod roles. Your Kubernetes and registry work fits here.",
+      "why": "Tasks that stop at start, image pulls, rollouts, pod roles, and EKS upgrades and node group updates. Your Kubernetes and registry work fits here.",
       "links": [
         [
           "ECS and ECR",
@@ -383,9 +389,9 @@ window.ROLES.push({
     {
       "key": "dep-ops",
       "tier": "more",
-      "minutes": 45,
-      "name": "IAM, CloudTrail, Systems Manager and Auto Scaling",
-      "why": "Permission failures in deployments, who changed what, secrets, and groups that keep replacing instances.",
+      "minutes": 60,
+      "name": "IAM, CloudTrail, Systems Manager, Auto Scaling and load balancers",
+      "why": "Permission failures in deployments, who changed what, secrets, groups that keep replacing instances, and what 502, 503 and 504 from a load balancer mean.",
       "links": [
         [
           "IAM and CloudTrail",
@@ -398,6 +404,10 @@ window.ROLES.push({
         [
           "Auto Scaling",
           "guide.html#sup-dep-asg"
+        ],
+        [
+          "Load balancers",
+          "guide.html#sup-dep-elb"
         ],
         [
           "Quiz, More important",
@@ -415,7 +425,7 @@ window.ROLES.push({
     {
       "key": "dep-scen",
       "tier": "more",
-      "minutes": 60,
+      "minutes": 70,
       "name": "Customer scenarios, out loud",
       "why": "For each one, say your checks in order before you open it. This is the core of a support interview.",
       "links": [
@@ -435,9 +445,9 @@ window.ROLES.push({
     {
       "key": "dep-patterns",
       "tier": "more",
-      "minutes": 40,
+      "minutes": 45,
       "name": "Pattern practice",
-      "why": "27 questions in the three patterns, with spoken answers.",
+      "why": "32 questions in the three patterns, with spoken answers.",
       "links": [
         [
           "Guide",
@@ -448,8 +458,8 @@ window.ROLES.push({
     {
       "key": "dep-practice",
       "tier": "more",
-      "minutes": 40,
-      "name": "50 practice questions",
+      "minutes": 50,
+      "name": "63 practice questions",
       "why": "Easy to hard. Answer out loud, then open the answer.",
       "links": [
         [

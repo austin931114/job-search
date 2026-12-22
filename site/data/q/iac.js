@@ -340,5 +340,107 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-deploy:iac-10"
     ]
+  },
+  {
+    "id": "iac-11",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A template with a CreationPolicy works in us-east-1. In eu-west-1 the same stack times out waiting for the instance's signal, and the logs show that cfn-signal ran. What is the most likely cause?",
+    "o": [
+      "cfn-signal was not given a Region, and it defaults to us-east-1",
+      "eu-west-1 needs a longer timeout for every stack",
+      "CreationPolicy works only in us-east-1",
+      "The instance needs credentials with cloudformation:SignalResource"
+    ],
+    "a": [
+      0
+    ],
+    "e": "cfn-signal's --region option defaults to us-east-1. Without it, the signal goes to the wrong Region, and the stack in eu-west-1 never receives it. Pass the stack's own Region, for example from the AWS::Region pseudo parameter.",
+    "w": [
+      "",
+      "Timeouts do not depend on the Region.",
+      "CreationPolicy works in every Region.",
+      "cfn-signal needs no credentials when it runs on the instance: CloudFormation checks that the instance belongs to the stack."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/cfn-signal.html",
+    "from": [
+      "support-deploy:iac-11"
+    ]
+  },
+  {
+    "id": "iac-12",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A stack update uses AutoScalingRollingUpdate with WaitOnResourceSignals. Too few new instances signal success before PauseTime. What happens?",
+    "o": [
+      "The update fails and the stack rolls back, using the update policy from before the update",
+      "CloudFormation keeps the new instances and marks the update complete",
+      "CloudFormation deletes the Auto Scaling group",
+      "The stack waits until someone approves it"
+    ],
+    "a": [
+      0
+    ],
+    "e": "MinSuccessfulInstancesPercent (100 by default) sets how many instances must signal success. If PauseTime passes first, the update fails and CloudFormation rolls back, using the UpdatePolicy from the template before this update. A PauseTime that is too short can make the rollback fail too.",
+    "w": [
+      "",
+      "Too few signals means the update failed, so it is not marked complete.",
+      "A failed update rolls back. It does not delete the group.",
+      "Rolling updates have no approval step."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-attribute-updatepolicy.html",
+    "from": [
+      "support-deploy:iac-12"
+    ]
+  },
+  {
+    "id": "iac-13",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A StackSet operation runs in 4 Regions, one after another, with the failure tolerance left at 0. One account fails in the first Region. What happens?",
+    "o": [
+      "The operation stops in that Region and does not try the later Regions",
+      "It skips the failed account and finishes all 4 Regions",
+      "It rolls back every account in every Region",
+      "It retries the failed account until it succeeds"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Failure tolerance counts failures in each Region, and it is 0 by default. When failures pass it, CloudFormation stops the operation in that Region and does not try the Regions after it. Accounts already done keep the change, and failed ones show OUTDATED. Fix the cause, then update the StackSet again.",
+    "w": [
+      "",
+      "That happens only if the failure tolerance allows at least one failure.",
+      "StackSets do not roll back the accounts that succeeded.",
+      "It does not retry by itself."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacksets-concepts.html",
+    "from": [
+      "support-deploy:iac-13"
+    ]
   }
 ]);

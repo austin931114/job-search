@@ -262,7 +262,7 @@ window.TOPIC_LIST = [
   },
   {
     "id": "deployops",
-    "name": "IAM, CloudTrail, Systems Manager and Auto Scaling"
+    "name": "IAM, CloudTrail, Systems Manager, Auto Scaling and load balancers"
   },
   {
     "id": "deploytrouble",
