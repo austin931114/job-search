@@ -410,4 +410,193 @@
       ]
     }
   ];
+  G.drill = [
+    {
+      title: "Names",
+      rows: [
+        {
+          q: "Which address does DNS give for a name, and how long may it be kept?",
+          imp: "more",
+          c: "dig NAME",
+          m: "The number between the name and `IN` is the TTL, in seconds. [[man-dig rfc-1035]]"
+        },
+        {
+          q: "Ask one certain DNS server, not the usual one.",
+          imp: "more",
+          c: "dig NAME @8.8.8.8",
+          m: "Compare the two answers. Inside a VPC, `@169.254.169.253` asks the DNS server of the VPC. [[man-dig vpc-amazondns-concepts]]"
+        },
+        {
+          q: "Which DNS server does this Linux machine ask?",
+          imp: "more",
+          c: ["cat /etc/resolv.conf", "resolvectl status"],
+          m: "If the file shows 127.0.0.53, a small service on the machine answers first. The second command then shows the real server. [[man-resolvconf man-resolvectl man-resolvedsvc]]"
+        },
+        {
+          q: "Which address do the programs on this Linux machine really use?",
+          imp: "less",
+          c: "getent ahosts NAME",
+          m: "It reads the hosts file too. So it can differ from the answer of the DNS server. [[man-getent man-hosts]]"
+        },
+        {
+          q: "Follow the question from the root servers down to the servers of the domain.",
+          imp: "less",
+          c: "dig +trace NAME",
+          m: "If this answer is new and the normal one is old, a cache still holds the old one. Some networks block this test. [[man-dig]]"
+        },
+        {
+          q: "Which name belongs to this address?",
+          imp: "less",
+          c: "dig -x 203.0.113.20",
+          m: "It asks for the PTR record. Many addresses have none. [[man-dig]]"
+        }
+      ]
+    },
+    {
+      title: "Ports and connections",
+      rows: [
+        {
+          q: "Can this machine reach port 5432 on another machine?",
+          imp: "more",
+          c: "nc -vz -w 5 HOST 5432",
+          m: "Open, \"refused\", or nothing for 5 seconds. Nothing means a route or a firewall. [[man-nc]]"
+        },
+        {
+          q: "Which program listens on port 443 here?",
+          imp: "more",
+          c: "sudo ss -ltnp | grep :443",
+          m: "Look at the address too. `127.0.0.1` means that only this machine can connect. [[man-ss]]"
+        },
+        {
+          q: "Show all TCP connections with their state.",
+          imp: "more",
+          c: "ss -tan",
+          m: "Many in `SYN-SENT`: the other side does not answer. Many in `CLOSE-WAIT`: the app here does not close its connections. [[man-ss rfc-9293]]"
+        },
+        {
+          q: "How many connections does this machine have in total?",
+          imp: "less",
+          c: "ss -s",
+          m: "A short summary. Good on a busy machine. [[man-ss]]"
+        },
+        {
+          q: "How long does a round trip take on a connection that is open now?",
+          imp: "less",
+          c: "ss -ti",
+          m: "Read `rtt`, in milliseconds. [[man-ss]]"
+        }
+      ]
+    },
+    {
+      title: "Web and certificates",
+      rows: [
+        {
+          q: "Show every step of a web request.",
+          imp: "more",
+          c: "curl -v https://www.example.com",
+          m: "Address, connection, certificate, answer. The first step that fails names the layer. [[man-curl]]"
+        },
+        {
+          q: "Show only the status code and the headers.",
+          imp: "more",
+          c: "curl -sI https://www.example.com",
+          m: "It sends a HEAD request, so no body comes back. [[man-curl rfc-9110]]"
+        },
+        {
+          q: "A page is slow. Which step takes the time?",
+          imp: "more",
+          c: "curl -s -o /dev/null -w \"name %{time_namelookup} tcp %{time_connect} tls %{time_appconnect} first byte %{time_starttransfer}\\n\" URL",
+          m: "Each number counts from the start, so look for the big jump between two numbers. [[man-curl]]"
+        },
+        {
+          q: "Until when is the certificate of a site valid?",
+          imp: "more",
+          c: "openssl s_client -connect HOST:443 -servername NAME </dev/null | openssl x509 -noout -enddate",
+          m: "Read `notAfter`. On Linux, add `-ext subjectAltName` to see the names. [[man-openssl man-opensslx509]]"
+        },
+        {
+          q: "Test a new server before you change the DNS record.",
+          imp: "less",
+          c: "curl -v --resolve www.example.com:443:203.0.113.20 https://www.example.com",
+          m: "For this one call, curl uses your address for the name. [[man-curl]]"
+        }
+      ]
+    },
+    {
+      title: "The way and the packets",
+      rows: [
+        {
+          q: "Which addresses does this machine have, and which router does it use?",
+          imp: "more",
+          c: ["ip addr", "ip route"],
+          m: "`default via` names the router. If the machine has only an address that starts with 169.254, usually no DHCP server answered. [[man-ipaddr man-iproute rfc-3927]]"
+        },
+        {
+          q: "Where on the way to a site does it stop? A firewall blocks the normal test.",
+          imp: "more",
+          c: "sudo traceroute -T -p 443 HOST",
+          m: "It uses TCP to port 443, which the site needs anyway. Stars in one line prove nothing if later lines answer. [[man-traceroute]]"
+        },
+        {
+          q: "Do the packets of one client arrive at this machine?",
+          imp: "more",
+          c: "sudo tcpdump -ni any host CLIENT_IP and port 443",
+          m: "`[S]` and then `[S.]`: the machine answers. Only `[S]`, again and again: it stays silent. Nothing at all: the packets do not arrive. [[man-tcpdump man-pcapfilter]]"
+        },
+        {
+          q: "Save the packets in a file, to open it later in Wireshark.",
+          imp: "less",
+          c: "sudo tcpdump -ni any -w case.pcap port 443",
+          m: "Stop it with Ctrl+C. The file can hold private data, so ask the customer first. [[man-tcpdump]]"
+        },
+        {
+          q: "Which way does this machine take to one certain address?",
+          imp: "less",
+          c: "ip route get 10.0.9.9",
+          m: "It names the router, the network interface and the sender address. [[man-iproute]]"
+        },
+        {
+          q: "Where do packets get lost, measured over many packets?",
+          imp: "less",
+          c: "mtr -rw HOST",
+          m: "Read the last line first. Loss in the middle that does not go on to the end is usually harmless. [[man-mtr]]"
+        },
+        {
+          q: "Does a packet of 1500 bytes fit through without being cut?",
+          imp: "less",
+          c: "ping -M do -s 1472 HOST",
+          m: "1472 bytes of data and 28 bytes of headers make 1500. [[man-ping]]"
+        },
+        {
+          q: "Which hardware address belongs to an address in the same network?",
+          imp: "less",
+          c: "ip neigh",
+          m: "This is the ARP table. `FAILED` means that nobody answered. [[man-ipneigh]]"
+        }
+      ]
+    },
+    {
+      title: "AWS",
+      rows: [
+        {
+          q: "Which user or role are you for AWS right now?",
+          imp: "more",
+          c: "aws sts get-caller-identity",
+          m: "It needs no permission. Run it on both sides when a call works here and not there. [[sts-apireference-api-getcalleridentity]]"
+        },
+        {
+          q: "Which targets of a load balancer are unhealthy, and why?",
+          imp: "more",
+          c: "aws elbv2 describe-target-health --target-group-arn ARN",
+          m: "Read the reason code, for example `Target.Timeout`. [[alb-check-target-health alb-target-group-health-checks]]"
+        },
+        {
+          q: "Which route table does this subnet use?",
+          imp: "more",
+          c: "aws ec2 describe-route-tables --filters Name=association.subnet-id,Values=SUBNET_ID",
+          m: "An empty list means that the subnet uses the main route table. [[vpc-subnet-route-tables]]"
+        }
+      ]
+    }
+  ];
 })();

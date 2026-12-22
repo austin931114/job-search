@@ -52,7 +52,7 @@ The numbers of claims are estimates by the checkers. The first four rows cover t
 | Before | After |
 |---|---|
 | Nobody reports a coding task | Three older reports about beginners' jobs in India had small ones |
-| The loop has two technical interviews and two about the Leadership Principles | Three reports from 2022 and 2024 say so, and so does a technical account manager who passed in 2025. Another report from 2025 says something else: all four were mostly about the Leadership Principles |
+| The loop has two technical interviews and two about the Leadership Principles | Four reports from 2022 and 2024 say so, and so does a technical account manager who passed in 2025. Another report from 2025 says something else: all four were mostly about the Leadership Principles |
 | Troubleshooting is the core, and short facts are only the way in | Both count. In the newest report, most questions in the phone interview were about basics |
 | The network basics are the same for every area | The postings for four areas begin with the same basics. One candidate says that the questions differ by team |
 
@@ -60,12 +60,13 @@ The numbers of claims are estimates by the checkers. The first four rows cover t
 
 - All subnet results were calculated again by a script.
 - `node check-data.js` looks at the form of every item, its sources and its links.
+- The Linux commands of the drill were compared with the manuals and then run once in a Linux container.
 - Every new source link was opened. Pages of teamblind.com refuse such a check and open only in a browser.
 - The pages were opened in a headless browser, in tablet and phone sizes, in light and dark mode: no script errors and no sideways scrolling of the page.
 - In the new quiz questions, the right answer is never clearly the longest one.
 
 ## What was not checked
 
-- The commands were compared with the manuals, not run in an AWS account.
+- The AWS commands were compared with the reference, not run in an AWS account.
 - AWS re:Post refuses automated readers, so its articles were neither used nor cited.
 - What people report about interviews cannot be checked. It is labelled as reported.

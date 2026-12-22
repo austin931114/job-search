@@ -8,14 +8,14 @@ What real interviews for AWS support and similar jobs look like, which network t
 - **TCP and DNS are named most**, in reports and in AWS's own postings. In the reports, the OSI model, HTTP, ports, certificates, the way from an address to a page, DHCP and the command-line tools follow. In the postings, routing, switching, the OSI model and HTTP follow.
 - **Short facts and troubleshooting both count.** Expect many short questions about basics, and cases in which something is broken. Say what you check first, and why.
 - **AWS's postings for different areas begin with the same network basics.** The ones for Deployment and for Developer and Mobile Services, both in Mexico City, share the same list word for word ([Deployment][dep], [Developer and Mobile][mob]).
-- **The likely shape:** one phone interview of 45 to 60 minutes with an engineer (Amazon says one or two), then four interviews of 45 to 60 minutes. Four reports name two technical ones and two about the Leadership Principles. Another one, from 2025, says that all four were mostly about the Leadership Principles. No report from a Support Engineer II interview in the United States could be opened, so this is not confirmed.
+- **The likely shape:** one phone interview of 45 to 60 minutes with an engineer (Amazon says one or two), then four interviews of 45 to 60 minutes. Five reports name two technical ones and two about the Leadership Principles. Another one, from 2025, says that all four were mostly about the Leadership Principles. No report from a Support Engineer II interview in the United States could be opened, so this is not confirmed.
 - **On the site:** open the [networking guide](../site/interview.html) with `?guide=network`. The study guide section "Networking: practice these first" ranks the first 23 things to say out loud.
 
 ## How this was researched
 
 1. **A research run** with 102 agents: 5 search angles, 20 sources opened (16 of them could be read), 79 claims pulled out. The 25 most important claims went to three agents each, who tried to refute them. 24 held and 1 fell. The findings with their evidence are in [interview-findings.md](../research_notes/networking-guide-2026-12-22/interview-findings.md).
 2. **AWS's own postings.** I read the public search data of amazon.jobs on 2026-12-22 and kept the 73 postings for AWS support engineers. 24 of them are for cloud support engineers and associates. All 24 mention networks, 16 name single topics, and all of these 16 name DNS and TCP/IP. Of the other 49, 48 describe the Support Engineer II and III jobs in the United States, and one a Domain Specialist Engineer in Brazil. They name only wide areas. One row per posting: [aws-support-postings.csv](../research_notes/networking-guide-2026-12-22/aws-support-postings.csv).
-3. **Five more pages, read later on the same day:** a technical account manager's phone interview and loop ([1][tam1], [2][tam2]), a thread about the analytics area from 2022 ([thread][ana2], mostly advice), and two views of the daily work. They are not in the count of 20.
+3. **Six more pages, read later on the same day:** a technical account manager's phone interview and loop ([1][tam1], [2][tam2]), a thread about the analytics area from 2022 ([thread][ana2], mostly advice), a report about an interview with nothing but commands ([thread][cmd]), and two views of the daily work. They are not in the count of 20.
 4. **Earlier notes in this repository**, mainly [05](05-test-focus-and-relearning.md), [07](07-interview-depth-and-practice-tool.md), [19](19-deployment-interview-guide-2026-12-22.md), [22](22-database-troubleshooting-2026-12-22.md), [23](23-containers-and-pipelines-2026-12-22.md) and [24](24-web-fundamentals-interviews-2026-12-22.md).
 
 No leaked questions were looked for or used. The questions were written for this guide, and their answers come from official documentation.
@@ -25,9 +25,10 @@ No leaked questions were looked for or used. The questions were written for this
 | Part | What is known | How sure |
 |---|---|---|
 | Phone interview | Most likely one call of 45 to 60 minutes with an engineer on or near the team. Amazon says [one or two][faq]. Many short questions and a few cases, or one or two long cases, plus some Leadership Principle questions ([interviewer][who], [2025 report][c25], [2024 report][c24]). A technical account manager who passed in 2025 names about 15 technical questions in 40 to 45 minutes, and one about an earlier project ([report][tam1]) | Likely |
-| Loop | Most likely four interviews of 45 to 60 minutes. Three reports (two from March 2022, one from December 2024) name two technical ones and two about the Leadership Principles. The technical account manager had one wide technical interview, one deep one, one with the hiring manager and one with the bar raiser ([2025][tam2]). In the [other report of 2025][c25], all four were mostly about the Leadership Principles. The [report of June 2024][c24] had only two interviews. One interviewer is the bar raiser. Amazon says [two to seven people][loop], and its [guide of 2025][guide] says four to six | Likely |
+| Loop | Most likely four interviews of 45 to 60 minutes. Four reports (three from March and April 2022, one from December 2024) name two technical ones and two about the Leadership Principles. The technical account manager had one wide technical interview, one deep one, one with the hiring manager and one with the bar raiser ([2025][tam2]). In the [other report of 2025][c25], all four were mostly about the Leadership Principles. The [report of June 2024][c24] had only two interviews. One interviewer is the bar raiser. Amazon says [two to seven people][loop], and its [guide of 2025][guide] says four to six | Likely |
 | Leadership Principles | About two to four questions in each interview. A candidate who was hired in 2025 was told to prepare 12 to 16 stories and writes that the same story twice costs points ([report][c25]) | Likely |
 | Follow-up questions | They can go into your own examples. The same candidate was asked for the exact SQL command and for the name of a setting from their own story ([report][c25]) | One report |
+| Commands | In April 2022, one of the two technical interviews of a candidate was only about Linux and network commands. The candidate did not remember many of them and got an offer all the same. An Amazon employee in the thread reports the same from another interview, and says that it depends on the interviewer ([thread][cmd]) | Two reports |
 | Coding | Three people from 2022 and 2023 say that there are no puzzles. Three older reports about beginners' jobs in India (2020 to 2022) had small coding tasks. Expect simple questions about a language that you name | Likely |
 | Live exercise | Apart from those coding tasks, no AWS support report that could be read mentions one. Amazon says that [the recruiter tells you in advance][phone] if there is one | Likely |
 | AI | Amazon can record a remote interview and write it down with AI. You choose yes or no in your profile, and [Amazon says][faq] that it does not change the result | Official |
@@ -123,6 +124,7 @@ Two formats repeat outside AWS: the interviewer plays the customer, and a compar
 | A call returns 200, but a part of the work is missing | `#nq-p13` |
 | Auto Scaling replaces servers again and again | `#nsc-50` |
 | How `traceroute` works | `#t-trace`, now tagged More important |
+| The commands from memory, 27 tasks | `#drill` |
 | AI tools, risk talks and work across teams | 3 of the 9 new behavioral prompts |
 
 The guide has 83 topics, 48 pattern questions, 50 scenarios and 84 practice questions. Around it there are 33 quiz questions and 27 term cards in the topic Networking in depth, one study guide section, and one step in the study plan. The step links the guide, the quiz, the term cards and both study guide sections on networks, so the old and the new items are studied together.
@@ -131,7 +133,7 @@ The guide has 83 topics, 48 pattern questions, 50 scenarios and 84 practice ques
 
 - **Fact checks:** eleven agents, each with its own part, tried to refute the text against the saved official pages. They found 185 problems, 18 of them wrong statements. I read each one again on the source page and corrected it. The record, with the corrections that matter most, is in [fact-checks.md](../research_notes/networking-guide-2026-12-22/fact-checks.md).
 
-`node check-data.js` finds no problems. The pages were opened in a headless browser in tablet and phone sizes.
+The Linux commands of the drill were also run once in a Linux container. `node check-data.js` finds no problems. The pages were opened in a headless browser in tablet and phone sizes.
 
 ## What stays unknown
 
@@ -151,6 +153,7 @@ Glassdoor, Medium, Indeed, Quora, LeetCode, Reddit, Naukri and some smaller site
 [c25]: https://interview.tw/c/QOLX
 [tam1]: https://newsletter.bigtechcareers.com/p/the-aws-technical-phone-interview-tam-role
 [tam2]: https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience
+[cmd]: https://www.teamblind.com/post/aws-technical-interview-vi7sozbp
 [ana2]: https://www.teamblind.com/post/aws-cloud-support-engineer-analytics-pszokhou
 [five]: https://easoncao.com/five-years-at-amazon-as-cloud-support-engineer-in-aws/
 [leo]: https://leozzmc.github.io/en/posts/c0ef3a5f.html

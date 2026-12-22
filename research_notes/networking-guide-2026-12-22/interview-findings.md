@@ -28,6 +28,7 @@ Confidence: medium. The counts are a tally made for this research. Nobody voted 
 - Security groups against network ACLs, peering and PrivateLink: 0.
 - Ports and DHCP come only from the 15 older sources.
 - No report says that they showed the output of a command or a packet capture.
+- One of two technical interviews was only about Linux and network commands (April 2022, offer in Dublin). The candidate names no single network command. A person with an Amazon label had the same in an interview for technical account managers ([thread][cmd]). This thread is not in the count of 20.
 
 ## 3. Short facts and troubleshooting both count
 
@@ -52,7 +53,7 @@ Confidence: medium. Three votes on the interviewer, the others read once.
 
 Confidence: medium. Three votes on the interviewer, the others read once.
 
-- Two technical interviews and two about behavior: three reports from March 2022 and December 2024 ([1][rk], [2][ana], [3][scd]).
+- Two technical interviews and two about behavior: four reports from March 2022, April 2022 and December 2024 ([1][rk], [2][ana], [3][cmd], [4][scd]).
 - The technical account manager (February 2025), 22 days after the phone interview: one wide technical interview, one deep one with three behavioral questions, one with the hiring manager and one with the bar raiser, over two days ([report][tam2]).
 - Other shapes: four interviews over two days, mostly about behavior (March 2025), and only two interviews (June 2024).
 - Reports from Herndon and Dallas on Glassdoor show the same split. They could be seen only in search results, so they count less.
@@ -161,6 +162,7 @@ Confidence: low. Two people, read once.
 [c24]: https://www.goodjob.life/experiences/6956558e8814aca60b5d6dac
 [c25]: https://interview.tw/c/QOLX
 [leo]: https://leozzmc.github.io/en/posts/c0ef3a5f.html
+[cmd]: https://www.teamblind.com/post/aws-technical-interview-vi7sozbp
 [tam1]: https://newsletter.bigtechcareers.com/p/the-aws-technical-phone-interview-tam-role
 [tam2]: https://newsletter.bigtechcareers.com/p/the-aws-loop-interview-experience
 [five]: https://easoncao.com/five-years-at-amazon-as-cloud-support-engineer-in-aws/

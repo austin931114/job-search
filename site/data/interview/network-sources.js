@@ -467,6 +467,7 @@ window.INTERVIEW.network = {
     "man-nginxws": { t: "nginx: WebSocket", u: "https://nginx.org/en/docs/http/websocket.html" },
     "man-openssl": { t: "openssl s_client manual", u: "https://docs.openssl.org/master/man1/openssl-s_client/" },
     "man-opensslerr": { t: "OpenSSL certificate errors", u: "https://docs.openssl.org/master/man3/X509_STORE_CTX_get_error/" },
+    "man-opensslx509": { t: "openssl x509 manual", u: "https://docs.openssl.org/master/man1/openssl-x509/" },
     "man-pcapfilter": { t: "tcpdump filter manual", u: "https://www.tcpdump.org/manpages/pcap-filter.7.html" },
     "man-ping": { t: "ping manual", u: "https://man7.org/linux/man-pages/man8/ping.8.html" },
     "man-resolvconf": { t: "resolv.conf manual", u: "https://man7.org/linux/man-pages/man5/resolv.conf.5.html" },
@@ -653,6 +654,7 @@ window.INTERVIEW.network = {
     "sdk-for-java-developer-guide-jvm-ttl-dns": { t: "AWS: Set the JVM TTL for DNS name lookups", u: "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/jvm-ttl-dns.html" },
     "sdkref-guide-feature-imds-credentials": { t: "AWS SDKs: IMDS credential provider", u: "https://docs.aws.amazon.com/sdkref/latest/guide/feature-imds-credentials.html" },
     "sdkref-guide-feature-retry-behavior": { t: "AWS SDKs: Retry behavior", u: "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html" },
+    "sts-apireference-api-getcalleridentity": { t: "AWS sign-in API: GetCallerIdentity", u: "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html" },
     "sts-apireference-commonerrors": { t: "AWS sign-in API: Common Error Types", u: "https://docs.aws.amazon.com/STS/latest/APIReference/CommonErrors.html" },
     "systems-manager-userguide-session-manager": {
       t: "Systems Manager: AWS Systems Manager Session Manager",
