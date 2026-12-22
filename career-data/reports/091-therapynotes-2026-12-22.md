@@ -13,7 +13,7 @@
 **Closing date:** not stated. Published 2026-12-21.
 **PDF:** output/091-therapynotes-cloud-systems-eng-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 091
-**Status:** Evaluated 2026-12-22; not submitted yet.
+**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch 2). Workable form; Tofu AI-screening consent (owner); salary $115,000
 
 **Apply.** A remote Azure infrastructure job: Terraform, AKS, Python and Bash, much like your Volvo platform work. The gaps are Windows Server, PowerShell, Packer and Ansible, Azure networking (VWAN, Azure Firewall), Datadog, and on-call.
 
