@@ -7,9 +7,9 @@ Checked on 2026-12-22, for entry and mid level roles in Northern Virginia and re
 - **The round is a customer conversation with a diagram.** You get a vague need, ask questions, draw five to seven boxes, say what breaks, and pick one option.
 - **Most of the risk is at the start.** A candidate for OpenAI's forward deployed role was stopped for designing before asking about the customer ([blog account][cand-openai]). A candidate who got an offer from Databricks said that skipping the stakeholder questions would have failed the round ([candidate report][cand-dbx]).
 - **Learn one answer shape and four designs.** The shape is topic 1. The designs are topics 3 to 6. Topics 7 to 12 are the parts you reach for when someone asks "what happens when that fails?"
-- **One employer says what it grades.** DataDome's integration case for a remote US role checks whether you can "understand a technical product, explain how it is deployed, adapt to different stakeholders, and connect technical capabilities to customer outcomes" ([posting][ddome-job]).
+- **Two employers say what they look for.** DataDome's integration case for a remote US role checks whether you can "understand a technical product, explain how it is deployed, adapt to different stakeholders, and connect technical capabilities to customer outcomes" ([posting][ddome-job]). Firecrawl's 55-minute customer scenario round looks for "technical depth, customer instincts, and how you think about growing revenue, not rehearsed pitches" ([posting][firecrawl-job]).
 - **Skip large-scale theory.** Sharding, consensus, consistent hashing and the CAP theorem appear in 0 of the 858 postings I counted, and in none of the role guides and candidate reports I read.
-- **Expect practical coding next to it.** Databricks lists a design interview and a live coding assessment in the same process ([posting][dbx-job]).
+- **Expect practical coding at some employers.** On Databricks' job board, 38 US postings name a design interview, and all 38 also list live coding ([example][dbx-sse]). Turing and Cresta list a coding step for forward deployed roles ([Turing][turing-job], [Cresta][cresta-job]). DataDome, Firecrawl and Backblaze list none.
 
 ## How to read this
 
@@ -25,7 +25,7 @@ Each topic has three levels. Level 1 is the idea and an answer you can say in 60
 
 A sentence with no link is my own reasoning or arithmetic. "Blog account", "candidate report" and "vendor guide" mark claims that rest only on self-reported or commercial pages. All practice questions and the companies in them are invented.
 
-**How it was checked.** For 25 of the main claims, separate AI reviewers tried to disprove each one from its source. Two failed as worded and are corrected here ([list](../research_notes/light-system-design-2026-12-22/fact-checks.md)). I checked the rest against the cited pages once.
+**How it was checked.** For 25 of the main claims, separate AI reviewers tried to disprove each one from its source. Two failed as worded, so one is corrected here and the other is left out ([list](../research_notes/light-system-design-2026-12-22/fact-checks.md)). I checked the rest against the cited pages once.
 
 **Contents**
 
@@ -41,19 +41,19 @@ A sentence with no link is my own reasoning or arithmetic. "Blog account", "cand
 
 ### Job postings
 
-I counted words in 858 US postings from 165 companies, taken from public Greenhouse, Ashby and Lever job boards on 2026-12-22. "Your target" is the 319 postings, from 93 companies, that are not senior and are either remote in the US or in Virginia and DC. The full list with links is in `research_notes/light-system-design-2026-12-22/posting-term-counts.csv`.
+I counted words in 858 US postings from 165 companies, taken from public Greenhouse, Ashby and Lever job boards on 2026-12-22. "Your target" is the 269 postings, from 86 companies, that are not senior, are remote in the US or in Virginia and DC, and do not ask for US citizenship or a security clearance. Another 50 fit on level and place but ask for citizenship, a clearance or the ability to get one, so they are left out. The full list with links is in `research_notes/light-system-design-2026-12-22/posting-term-counts.csv`.
 
-| Named in the posting | Your target (319) | Forward deployed (216) | Solutions, sales engineers and architects (553) | Implementation (89) |
+| Named in the posting | Your target (269) | Forward deployed (216) | Solutions, sales engineers and architects (553) | Implementation (89) |
 |---|---|---|---|---|
-| APIs or integrations | 64% | 61% | 57% | 72% |
-| Architecture or solution design | 63% | 63% | 70% | 62% |
-| LLMs, generative AI or agents | 50% | 53% | 51% | 29% |
-| Discovery | 45% | 27% | 51% | 18% |
-| Reliability or failure modes | 22% | 35% | 31% | 29% |
-| CRM, ERP, HR or ticketing system | 22% | 13% | 20% | 26% |
-| Trade-offs | 21% | 37% | 14% | 20% |
-| "Real time" | 14% | 13% | 17% | 10% |
-| Retrieval or vector search | 12% | 20% | 13% | 1% |
+| APIs or integrations | 63% | 61% | 57% | 72% |
+| Architecture or solution design | 62% | 63% | 70% | 62% |
+| LLMs, generative AI or agents | 52% | 53% | 51% | 29% |
+| Discovery | 49% | 27% | 51% | 18% |
+| CRM, ERP, HR or ticketing system | 26% | 13% | 20% | 26% |
+| Reliability or failure modes | 20% | 35% | 31% | 29% |
+| Trade-offs | 16% | 37% | 14% | 20% |
+| "Real time" | 14% | 13% | 16% | 10% |
+| Retrieval or vector search | 13% | 20% | 12% | 1% |
 | Webhooks, queues, Kafka or event-driven | 7% | 6% | 9% | 9% |
 | ETL or data pipelines | 6% | 13% | 8% | 6% |
 | Single sign-on, OAuth, SAML or SCIM | 3% | 1% | 6% | 4% |
@@ -61,24 +61,37 @@ I counted words in 858 US postings from 165 companies, taken from public Greenho
 | Caching, idempotency | under 1% each | 1% and under 1% | under 1% each | 0% and 2% |
 | Change data capture, dead-letter queue | 0% | 0% | 0% | 0% |
 
+A few large employers move one row a lot. OpenAI, Databricks and Ramp wrote 27 of the 44 target postings that mention trade-offs. If every employer counts equally, that row falls from 16% to 7%. The top four rows keep their order.
+
 Postings ask for integration and design, and they almost never name the building blocks. So the tags on queues, idempotency, retries and rate limits do not rest on postings. They rest on a few explicit postings, on employer guides, and on candidate reports. Gusto, for example, asks its forward deployed solutions engineers for "webhooks, event-driven systems, auth patterns, data modeling, idempotency, and failure modes, not just happy-path builds" ([posting][gusto-job]). Applied Systems wants a remote implementation engineer to guide customers on "webhook strategies, retry and failure handling, schema design" ([posting][applied-job]).
 
 ### What employers publish about the round
 
-| Employer and role | What it says |
-|---|---|
-| Databricks, solutions architect for federal healthcare (Maryland, Virginia and DC, 6+ years) | The third of six steps is a "Design and Architecture Interview", before live coding and a presentation ([posting][dbx-job]). Its 2025 prep guide says you act as the architect, "asking questions to understand customer needs" before you pitch ([guide][dbx-prep]). |
-| DataDome, forward deployed solution engineer (remote US, 5+ years, 3+ considered) | A practical case built around an integration, plus a customer-facing presentation. The posting says what it grades ([posting][ddome-job]). |
-| Mistral, infrastructure solution architect (Europe) | A 60-minute system design interview ([posting][mistral-job]) |
-| Deepgram, senior pre-sales solutions engineer (Singapore) | "Expect discovery, solution design, and a short hands-on exercise", plus an architecture walkthrough of a past win ([posting][deepgram-job]) |
-| GitLab, solutions architect | A 60-minute mock customer meeting with published grading criteria ([panel instructions][gitlab-panel]) |
-| Attio, solutions engineer | A 45-minute technical case interview and a mock demo ([posting][attio-job]) |
-| Backblaze, solutions engineer | Walk through a proof of concept you ran, "including a result the customer did not hope for" ([posting][backblaze-job]) |
-| Qualtrics, software engineers | The only employer page I found that lists grading areas for a design round. 40 to 45 minutes ([guide][qualtrics]). |
+Few employers publish this. In my sample, I found interview steps in postings from 12 of the 165 companies. The table adds a few from outside it.
+
+| Employer and role | The round closest to this one | Coding step listed |
+|---|---|---|
+| Databricks, senior solutions engineer (US, 4+ years) | The process may include a "design and architecture interview", third of six steps, before a build, demo and pitch presentation ([posting][dbx-sse]). Its 2025 prep guide says you act as the architect, "asking questions to understand customer needs" before you pitch ([guide][dbx-prep]). | Yes, live coding |
+| Databricks, solutions architect for federal healthcare (Maryland, Virginia and DC, 6+ years) | The same six steps ([posting][dbx-job]). It asks for US citizenship. | Yes, live coding |
+| DataDome, forward deployed solution engineer (remote US, 5+ years, 3+ considered) | A practical case built around an integration, plus a customer-facing presentation. The posting says what it grades ([posting][ddome-job]). | No |
+| Firecrawl, forward deployed engineer (San Francisco, 3+ years) | A 55-minute "Technical & Customer Scenario Interview". Then a paid trial of about 40 hours: "Build a POC, scope an integration, or run a technical discovery" ([posting][firecrawl-job]). | No |
+| Turing, staff forward deployed engineer (New York, 8+ years) | A 45-minute "client readiness interview" on "an ambiguous customer problem" ([posting][turing-job]) | Yes, 60 minutes |
+| Cresta, senior forward deployed engineer (remote US, 3+ years) | Not described | Yes, a self-paced CoderPad test comes first ([posting][cresta-job]) |
+| Mistral, AI deployment strategist (Palo Alto, 5+ years) | A one-hour customer role-play and scoping exercise ([posting][mistral-ds-job]) | No |
+| Mistral, infrastructure solution architect (Europe) | A 60-minute system design interview ([posting][mistral-job]) | No |
+| Deepgram, senior pre-sales solutions engineer (Singapore) | "Expect discovery, solution design, and a short hands-on exercise", plus an architecture walkthrough of a past win ([posting][deepgram-job]) | A hands-on exercise |
+| GitLab, solutions architect | A 60-minute mock customer meeting with published grading criteria ([panel instructions][gitlab-panel]) | Not stated |
+| Attio, solutions engineer (San Francisco, 2+ years) | A 45-minute technical case interview and a mock demo ([posting][attio-job]) | No |
+| Parloa, senior solution engineer (New York, 6+ years) | A take-home case study, then you present it ([posting][parloa-job]) | No |
+| Backblaze, solutions engineer (remote US) | Walk through a proof of concept you ran, "including a result the customer did not hope for" ([posting][backblaze-job]) | No |
+| Veeva, associate technical consultant (entry level) | A real-world scenario that you get three days ahead and present ([posting][veeva-job]) | Yes, 30 minutes in CoderPad |
+| Qualtrics, software engineers | The only employer page I found that lists grading areas for a design round. 40 to 45 minutes ([guide][qualtrics]). | Not stated |
+
+So the round has two common forms. One is a named design interview. The other is a customer case, scenario or role-play. The same answer works in both.
 
 ### Candidate reports from 2026
 
-These are few and self-reported.
+These are few and self-reported. The first four sit on sites that sell or promote interview preparation.
 
 - **OpenAI, forward deployed:** a 60-minute solution design round on an open customer scenario. A separate technical screen covered rate limits, retry patterns, latency and how to judge AI quality ([blog account][cand-openai]).
 - **Databricks, forward deployed:** a deliberately vague business problem was the most important round. Coding was separate and "not absurd LeetCode" ([candidate report][cand-dbx]).
@@ -88,7 +101,7 @@ These are few and self-reported.
 
 ## 1. The answer structure
 
-**More important.** Rests on employer guides ([Qualtrics][qualtrics], [Palantir][palantir], [Databricks][dbx-prep]) and two candidate reports ([OpenAI][cand-openai], [Databricks][cand-dbx]).
+**More important.** Rests on employer guides ([Qualtrics][qualtrics], [Palantir][palantir], [Databricks][dbx-prep]) and two candidate reports ([OpenAI][cand-openai], [Databricks][cand-dbx]). Turing describes the same task: "work through an ambiguous customer problem and communicate your approach" ([posting][turing-job]).
 
 ### Level 1: the core idea
 
@@ -195,7 +208,7 @@ Then say it back: "So this is a one-way flow of about 4,000 results a day from t
 
 ## 2. How interviewers grade
 
-**More important.** Rests on published criteria from [DataDome][ddome-job], [GitLab][gitlab-panel] and [Qualtrics][qualtrics], and guidance from [Palantir][palantir] and [OpenAI][openai-guide]. DataDome's one sentence is the closest match. I found no employer that publishes a full rubric for this round.
+**More important.** Rests on published criteria from [DataDome][ddome-job], [Firecrawl][firecrawl-job], [GitLab][gitlab-panel] and [Qualtrics][qualtrics], and guidance from [Palantir][palantir] and [OpenAI][openai-guide]. DataDome and Firecrawl are the closest match, with one sentence each. I found no employer that publishes a full rubric for this round.
 
 ### Level 1: the core idea
 
@@ -213,6 +226,7 @@ They grade how you get to the design more than the design. OpenAI says its inter
 | You ask useful questions | "Discovery Skills" ([GitLab][gitlab-panel]) | "What does a mistake cost you today?" |
 | You connect parts to value | "Connect technical capabilities to customer outcomes" ([DataDome][ddome-job]) | "This box is what cuts the phone calls." |
 | You fit the message to the listener | "Adapt to different stakeholders" ([DataDome][ddome-job]) | "For your security team, the short answer is this." |
+| You think about the whole account | "Technical depth, customer instincts, and how you think about growing revenue, not rehearsed pitches" ([Firecrawl][firecrawl-job]) | "Once this works for one team, two others have the same problem." |
 | You plan for failure | "Anticipate various production failure scenarios" ([Qualtrics][qualtrics]) | "If their API is down, orders wait here and nothing is lost." |
 | You can defend each part | If you choose a message queue over a REST API, "be prepared to explain your reasoning" ([Qualtrics][qualtrics]) | "I need the queue because their side closes at night." |
 | You decide | "Deliver a functioning idea first, then expand it afterwards" ([Palantir][palantir]) | "I would ship this version. Here is what it gives up." |
@@ -262,7 +276,7 @@ How this differs from a senior software round (my reading of the sources above):
 - *Say:* "If the user needs the answer on the screen now, I would call it directly. Here nobody is waiting, and their system goes down for maintenance every Sunday. So I save the request and send it from a queue. The cost is one more thing to watch."
 - *Then the detail:* Give the case where the simpler option wins, then the fact about this customer that rules it out.
 
-**Q2. "You have five minutes with the customer's operations lead. What do you ask?"** More important. Rests on two candidate reports ([OpenAI][cand-openai], [Databricks][cand-dbx]) and discovery appearing in 45% of target postings.
+**Q2. "You have five minutes with the customer's operations lead. What do you ask?"** More important. Rests on two candidate reports ([OpenAI][cand-openai], [Databricks][cand-dbx]) and discovery appearing in 49% of target postings.
 
 - *Say:* "Show me the last time this went wrong. Who noticed, what did it cost, and what did they do by hand? Then: how many a day, how soon does someone act on it, and what would make you call this a success in three months?"
 - *Then the detail:* Start with a real event, because it brings out details and numbers that a general description hides. End with a target.
@@ -296,7 +310,7 @@ The strong answer uses fewer parts. It scores on need, numbers, failure, choice 
 
 ## 3. Integrate a customer's CRM with a product
 
-**More important.** Rests on postings: 64% of target postings ask for APIs or integrations, and 22% name a CRM, ERP, HR or ticketing system. Checkr asks its solutions architects to map "API calls, webhooks, and data flows" into solution designs ([posting][checkr-job]).
+**More important.** Rests on postings: 63% of target postings ask for APIs or integrations, and 26% name a CRM, ERP, HR or ticketing system. Checkr asks its solutions architects to map "API calls, webhooks, and data flows" into solution designs ([posting][checkr-job]).
 
 ### Level 1: the core idea
 
@@ -368,7 +382,7 @@ Common follow-ups:
 
 ### Questions
 
-**Q1. "The same customer gets sent twice. How do you avoid two records?"** More important. Rests on inference: it is the first thing that goes wrong in any integration, and 64% of target postings ask for integrations.
+**Q1. "The same customer gets sent twice. How do you avoid two records?"** More important. Rests on inference: it is the first thing that goes wrong in any integration, and 63% of target postings ask for integrations.
 
 - *Say:* "I never use plain 'create'. I write by a shared ID, so the second send updates the first record. For the first load, where no shared ID exists yet, I match on email or tax number, and a person reviews the unclear ones."
 - *Then the detail:* Put the ID in a field marked unique. Decide what happens when one email belongs to two people.
@@ -410,7 +424,7 @@ Three decisions came out of the table. The flow is one-way until the job starts.
 
 ## 4. Sync data between two systems
 
-**More important.** Rests on one 2026 candidate report of this exact design type ([Google, forward deployed][cand-google]) and on integration wording in 64% of target postings. That is thin: only 2% of target postings use the word "sync". Treat this as the second half of topic 3, because "and what if they edit it on their side?" is the natural next question.
+**More important.** Rests on one 2026 candidate report of this exact design type ([Google, forward deployed][cand-google]) and on integration wording in 63% of target postings. That is thin: only 2% of target postings use the word "sync". Treat this as the second half of topic 3, because "and what if they edit it on their side?" is the natural next question.
 
 ### Level 1: the core idea
 
@@ -447,7 +461,7 @@ My default is one fast method plus a slow full comparison.
 - **Each field has one owner.** Removes the conflict for those fields.
 - **One system is the authority for shared fields.** Less code, but some fields become read-only on the other side.
 
-HubSpot's Salesforce integration lets you choose a rule for each field, such as prefer Salesforce unless blank, always use Salesforce, two-way, or do not sync. In two-way mode the latest value wins, and deleting a value on one side deletes it on the other ([HubSpot][hs-map]).
+HubSpot's Salesforce integration lets you choose a rule for each field, such as prefer Salesforce unless blank, always use Salesforce, two-way, or do not sync. In two-way mode the latest value wins, and deleting a value on one side deletes it on the other ([HubSpot][hs-map]). A whole contact is different: deleting one in HubSpot does not delete it in Salesforce ([sync settings][hs-settings]).
 
 **Loops.** Your write to B fires an event, your worker copies it back to A, and so on. Virtuous calls this the hardest problem in a two-way sync and uses two defenses together: mark every write with its source, and hold back outgoing writes for a short time after an incoming change ([Virtuous][virtuous]).
 
@@ -610,7 +624,7 @@ So a two-hour outage loses nothing from Stripe, and loses every GitHub event unl
 - *Say:* "I ask how soon someone acts on it. Within minutes, webhooks. If hourly is fine, or their system cannot call us, polling. Even with webhooks I keep a slow poll as a safety net, because events get lost."
 - *Then the detail:* Polling every minute is 1,440 calls a day for each thing you check. Set that against the source's daily limit.
 
-**Q2. "Your endpoint was down for two hours. What did you lose?"** More important. Rests on the reliability wording in 22% of target postings, and inference.
+**Q2. "Your endpoint was down for two hours. What did you lose?"** More important. Rests on the reliability wording in 20% of target postings, and inference.
 
 - *Say:* "It depends on the sender. Some retry for days, some never do. So I check their retry rule, ask their API for everything changed in those two hours, and run it through the normal path. Repeats are safe because we skip known IDs."
 - *Then the detail:* Afterwards, put the receiver on something simple and separate from the main app, so a bad release does not take both down.
@@ -645,7 +659,7 @@ That last point is what makes this a good answer: the design follows what the me
 
 ## 6. Retrieval-augmented assistant over a customer's documents
 
-**More important** for companies that sell AI. Rests on postings: 50% of target postings name LLMs, generative AI or agents, and 12% name retrieval or vector search (20% for forward deployed roles). It also rests on a candidate report of a deep round on retrieval, chunking and evaluation ([OpenAI, blog account][cand-openai]). One independent guide could not confirm a separate "AI design" round and expects the topic inside a general design round ([The Forward Deployed, blog][tfd]).
+**More important** for companies that sell AI. Rests on postings: 52% of target postings name LLMs, generative AI or agents, and 13% name retrieval or vector search (20% for forward deployed roles). It also rests on a candidate report of a deep round on retrieval, chunking and evaluation ([OpenAI, blog account][cand-openai]). One independent guide could not confirm a separate "AI design" round and expects the topic inside a general design round ([The Forward Deployed, blog][tfd]).
 
 ### Level 1: the core idea
 
@@ -738,7 +752,7 @@ Common follow-ups:
 - *Say:* "I collect about 100 real questions with the right answer and the right document, including some with no answer. I check whether the right passage was found, then whether the answer is supported and correct. After launch I watch how often people get no answer, thumbs down, and what they search for next."
 - *Then the detail:* A person labels the first set. A model can grade more later, once you have checked its grades against the person's.
 
-**Q3. "It gave a confident wrong answer to a customer. Walk me through it."** More important. Rests on inference. 28% of target postings ask for troubleshooting or debugging.
+**Q3. "It gave a confident wrong answer to a customer. Walk me through it."** More important. Rests on inference. 27% of target postings ask for troubleshooting or debugging.
 
 - *Say:* "I pull the log for that question and look at the passages it was given. If the right one is missing, it is a search problem. If it is there, it is a prompt or model problem. If the passage itself is wrong, it is a document problem. Then I add this question to the test set."
 - *Then the detail:* First limit the harm: correct the customer, and turn off that topic if it could repeat.
@@ -772,7 +786,7 @@ A crane rental firm has 6,000 service manuals. Mechanics ask questions from a ph
 
 ## 7. Queues
 
-**More important.** Rests on [Qualtrics][qualtrics], which uses "a message queue instead of a REST API" as its example of a choice to defend, and on 22% of target postings asking for reliability. Few postings say the word: queues, webhooks, Kafka and event-driven together reach 7%.
+**More important.** Rests on [Qualtrics][qualtrics], which uses "a message queue instead of a REST API" as its example of a choice to defend, and on 20% of target postings asking for reliability. Few postings say the word: queues, webhooks, Kafka and event-driven together reach 7%.
 
 ### Level 1: the core idea
 
@@ -850,7 +864,7 @@ Common follow-ups:
 - *Say:* "The message was only hidden, not deleted. The timer runs out and another worker picks it up and starts again. So the first half may happen twice, and each step has to be safe to repeat."
 - *Then the detail:* Set the hiding time longer than the slowest normal job, or extend it while working. Too short causes double work. Too long delays recovery.
 
-**Q3. "The line keeps growing. What do you do?"** Less important. Rests on 28% of target postings asking for troubleshooting, and inference.
+**Q3. "The line keeps growing. What do you do?"** Less important. Rests on 27% of target postings asking for troubleshooting, and inference.
 
 - *Say:* "First, is more coming in, or are we slower? If more is coming in, add workers, as long as the system behind them can take it. If we are slower, find the slow step. Often it is the other side's rate limit, and more workers make that worse."
 - *Then the detail:* Say the sum out loud: arrivals per second against workers divided by seconds per job. If more arrives than you can handle, the line never clears by itself.
@@ -860,7 +874,7 @@ Common follow-ups:
 - *Say:* "Per customer, yes. Across customers, no. So I group by customer ID, which keeps order where it matters and still lets us work in parallel."
 - *Then the detail:* Order has a price. One stuck message blocks everything behind it in its group, so keep the groups small.
 
-**Q5. "How do Kafka transactions give exactly-once?"** Can skip. Rests on postings: Kafka appears in about 2% of target postings.
+**Q5. "How do Kafka transactions give exactly-once?"** Can skip. Rests on postings: Kafka appears in about 1% of target postings.
 
 - *Enough to say:* "Kafka can save the results and its reading position together, so work that stays inside Kafka is not doubled. For anything outside Kafka, I still make the receiver safe to repeat."
 
@@ -968,7 +982,7 @@ A shipping quote page calls a partner API for tax zones. Each call takes 900 mil
 
 ## 9. Batch versus streaming
 
-**Less important** as theory. Rests on postings: "streaming" appears in 5% of target postings and "batch" in under 1%. The question inside it, "do you really need real time?", is more important: 14% of target postings use the phrase.
+**Less important** as theory. Rests on postings: "streaming" appears in 4% of target postings, mostly at Databricks, and "batch" in under 1%. The question inside it, "do you really need real time?", is more important: 14% of target postings use the phrase.
 
 ### Level 1: the core idea
 
@@ -1054,7 +1068,7 @@ A regional bus operator asks for a real-time ridership dashboard. Buses upload t
 
 ## 10. Idempotency
 
-**More important.** Rests on two postings that spell it out, one for a forward deployed solutions engineer ([Gusto][gusto-job]: "idempotency, and failure modes") and one for an applied AI engineer ([Appian][appian-job]: "retries, idempotency, partial failure"). A [vendor guide][vendor-openai] also lists it for OpenAI's design round. The word appears in under 1% of postings, so expect the situation, not the term.
+**More important.** Rests on two postings that spell it out, one for a forward deployed solutions engineer ([Gusto][gusto-job]: "idempotency, and failure modes") and one for a lead applied AI engineer ([Appian][appian-job]: "retries, idempotency, partial failure"). A [vendor guide][vendor-openai] also lists it for OpenAI's design round. The word appears in under 1% of postings, so expect the situation, not the term.
 
 ### Level 1: the core idea
 
@@ -1151,7 +1165,7 @@ A climbing gym chain renews 14,000 memberships on the first of the month. The jo
 
 ## 11. Retries
 
-**More important.** Rests on a blog account that lists retry patterns among the technical questions ([OpenAI][cand-openai]), and on two postings: "retry and failure handling" for a remote implementation engineer ([Applied Systems][applied-job]) and "retries, idempotency, partial failure" for an applied AI engineer ([Appian][appian-job]). The words "retry" or "rate limit" appear in about 1% of postings.
+**More important.** Rests on a blog account that lists retry patterns among the technical questions ([OpenAI][cand-openai]), and on two postings: "retry and failure handling" for a remote implementation engineer ([Applied Systems][applied-job]) and "retries, idempotency, partial failure" for a lead applied AI engineer ([Appian][appian-job]). The words "retry" or "rate limit" appear in about 1% of postings.
 
 ### Level 1: the core idea
 
@@ -1284,6 +1298,7 @@ Common follow-ups:
 | API | Published limit |
 |---|---|
 | HubSpot, marketplace OAuth apps | 110 requests per 10 seconds per account ([HubSpot][hs-usage]) |
+| HubSpot, private apps | 100 requests per 10 seconds on Free and Starter, 190 on Professional and Enterprise, plus a daily limit of 250,000 to 1 million by plan ([HubSpot][hs-usage]) |
 | HubSpot search | 5 requests per second per account ([search API][hs-search]) |
 | Salesforce Enterprise Edition | 100,000 per 24 hours plus 1,000 per license, and 25 requests at once that run 20 seconds or longer ([Salesforce][sf-limits]) |
 | Stripe, live mode | 100 requests per second, 25 per endpoint ([Stripe][stripe-rate]) |
@@ -1294,6 +1309,7 @@ Common follow-ups:
 - **A minute limit can act like a second limit.** Anthropic notes that 60 requests per minute may be enforced as 1 per second ([Claude][claude-rl]). Space calls evenly.
 - **Headers.** 429 means too many requests, and the response may include Retry-After ([RFC 6585][rfc6585]). Standard headers that show the remaining budget are still a draft ([RateLimit draft][rl-draft]), so each API has its own.
 - **Not every 429 is worth retrying.** On the Claude API, reaching the monthly spending cap also returns 429, with no `retry-after` header, and retries keep failing ([Claude][claude-rl]).
+- **Some 429s are not about rate.** Stripe also returns one when two requests touch the same object at the same moment. If that happens often, it says to send those requests one after another ([Stripe][stripe-rate]).
 - **Ignoring the wait makes it worse.** Microsoft Graph keeps counting your usage while you are throttled, and says following Retry-After is the fastest way back ([Microsoft Graph][graph-throttle]).
 - **Overnight AI work.** Anthropic's batch API takes up to 100,000 requests at half price, usually finishes within an hour, and expires after 24 ([Claude batches][claude-batch]).
 - **Fixed windows leak.** A limit that resets each minute lets a client send a full minute's worth just before the reset and again just after. A sliding window smooths that out ([Cloudflare][cf-rl]).
@@ -1347,7 +1363,7 @@ A software firm wants a summary on each of its 90,000 old support tickets, and o
 
 ## Ten design prompts with model answers
 
-All ten are invented. Practice each one out loud for 20 minutes before you read the answer. Draw the diagram from left to right while you talk, one box per sentence.
+All ten are invented. Practice each one out loud for 20 minutes before you read the answer. Draw the diagram from left to right while you talk, one box per sentence. When you have done these, there are [12 shorter ones](../research_notes/light-system-design-2026-12-22/more-practice-prompts.md).
 
 | Prompt | Type | Tag |
 |---|---|---|
@@ -1364,7 +1380,7 @@ All ten are invented. Practice each one out loud for 20 minutes before you read 
 
 ### Prompt 1. Training status on the account page
 
-**More important.** Rests on 64% of target postings asking for APIs or integrations.
+**More important.** Rests on 63% of target postings asking for APIs or integrations.
 
 > We sell safety training software. A building materials distributor has 320 sales reps on Salesforce Enterprise Edition. They want each customer account to show how many workers finished their training. A rep should also hear quickly when a certificate expires. Design it.
 
@@ -1476,7 +1492,7 @@ Garages --> Receiver --> Queue (by job) --> Workers --> Job table --> Live board
 
 ### Prompt 4. The grant rules assistant
 
-**More important** for companies that sell AI. Rests on 50% of target postings naming LLMs or agents, and a blog account of a deep retrieval round ([OpenAI][cand-openai]).
+**More important** for companies that sell AI. Rests on 52% of target postings naming LLMs or agents, and a blog account of a deep retrieval round ([OpenAI][cand-openai]).
 
 > A university research office keeps 9,000 documents on grant rules, contracts and past decisions in SharePoint. Staff email the same questions all day. Some folders are restricted. Design an assistant.
 
@@ -1587,7 +1603,7 @@ All calls --> Daily counter --> Alert at 80%, pause non-urgent work at 90%
 
 ### Prompt 7. Twelve thousand emails a day
 
-**More important** for companies that sell AI. Rests on 50% of target postings naming LLMs, generative AI or agents, and inference.
+**More important** for companies that sell AI. Rests on 52% of target postings naming LLMs, generative AI or agents, and inference.
 
 > A ferry company gets 12,000 customer emails a day. Forty agents sort them by hand and then answer. They want AI to sort them and draft replies. At first, nothing may be sent without an agent. Design it.
 
@@ -1704,7 +1720,7 @@ SAFETY    Two emergency admin accounts, held by their security team
 
 ### Prompt 10. The missing orders
 
-**Less important.** Rests on one blog account of a round that starts from a diagram and a vague complaint ([Cohere][cand-cohere]), and on 28% of target postings asking for troubleshooting or debugging.
+**Less important.** Rests on one blog account of a round that starts from a diagram and a vague complaint ([Cohere][cand-cohere]), and on 27% of target postings asking for troubleshooting or debugging.
 
 > A garden supply shop says 140 of yesterday's 9,600 orders never reached the warehouse. The design is: shop, webhook, receiver, queue, worker, warehouse API. Find out why.
 
@@ -1757,7 +1773,7 @@ All of these are **Can skip** for this round.
 |---|---|
 | Sharding, consensus, consistent hashing, CAP theorem | 0 of 858 postings, and none of the role guides or candidate reports I read |
 | How change data capture reads logs | 0 of 858 postings |
-| Kafka internals and transactions | Kafka is in about 2% of target postings |
+| Kafka internals and transactions | Kafka is in about 1% of target postings |
 | How vector indexes are built | Not in any role guide I read. Know what they trade away. |
 | Eviction algorithms, writing a rate limiter | These belong in coding rounds |
 | Memorizing quotas | They change. Know which kinds of limits exist and where to look. |
@@ -1767,9 +1783,9 @@ All of these are **Can skip** for this round.
 ## What I could not confirm
 
 - **How often anything is asked.** No source counts it. The tags are judgments.
-- **A full rubric for this round.** DataDome gives one sentence, GitLab gives criteria for a customer meeting, and Qualtrics gives areas for software engineers. My practice rubric combines them.
+- **A full rubric for this round.** DataDome and Firecrawl give one sentence each, GitLab gives criteria for a customer meeting, and Qualtrics gives areas for software engineers. My practice rubric combines them.
 - **Employers on other job systems.** My sample covers three job board systems. It misses employers on Workday and similar systems, which includes many federal contractors in Northern Virginia.
-- **Candidate reports.** There are only five. Two come from one blog and two from one commercial prep site, which fills some hidden sections with stock text, so I used only the visible parts. Reports for solutions engineers and implementation engineers are the thinnest.
+- **Candidate reports.** There are only five. Two come from one blog that promotes an interview prep site, and two from one commercial prep site, which fills some hidden sections with stock text, so I used only the visible parts. Reports for solutions engineers and implementation engineers are the thinnest.
 - **Pages I could not open.** Glassdoor blocked me, so the Adyen report comes from a search summary. Palantir's 2011 post comes from a public copy. Salesforce's developer site refused direct downloads, so those facts come from its official PDF guides, and from two online guides that were read through a web reader and checked three times.
 - **Numbers age.** I read every limit on 2026-12-22. Check a number again before you quote it to an employer.
 
@@ -1911,3 +1927,11 @@ Ranked by how many different questions each one helps you answer.
 [vendor-dbx]: https://www.aced.io/guides/databricks-forward-deployed-engineer-interview
 [vendor-openai]: https://www.aced.io/guides/openai-forward-deployed-engineer-interview
 [virtuous]: https://docs.virtuous.org/crm/workflows/build-a-two-way-sync
+[dbx-sse]: https://databricks.com/company/careers/open-positions/job?gh_jid=8918561002
+[firecrawl-job]: https://jobs.ashbyhq.com/firecrawl/bda40f47-a69b-44d4-ac1a-3f86f20d802d
+[turing-job]: https://job-boards.greenhouse.io/turing/jobs/6299525004
+[cresta-job]: https://job-boards.greenhouse.io/cresta/jobs/4759347008
+[parloa-job]: https://jobs.ashbyhq.com/parloa/e3610c00-e7ad-4111-b401-91d055c22f2e
+[mistral-ds-job]: https://jobs.ashbyhq.com/mistral.ai/196d6d6c-94fc-4bea-af95-0f410da90ff7
+[veeva-job]: https://jobs.lever.co/veeva/0893f708-83d9-4a62-8011-5223ec3d373b
+[hs-settings]: https://knowledge.hubspot.com/salesforce/manage-your-salesforce-integration-settings
