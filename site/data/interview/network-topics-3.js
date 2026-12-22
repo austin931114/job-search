@@ -367,7 +367,8 @@
         code: "$ dig www.example.com\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR\n;; ANSWER SECTION:\nwww.example.com.   300   IN   A   203.0.113.10\n;; SERVER: 10.0.0.2#53"
       },
       breaks: [
-        "dig asks DNS directly. Your app may use another way, for example the file /etc/hosts or its own saved copy.",
+        "dig asks a DNS server. Your app may use another way, for example the file /etc/hosts or its own saved copy.",
+        "On Ubuntu, dig first asks a small service on the machine itself, and that one reads /etc/hosts too. To ask the real server, name it: `dig NAME @SERVER`.",
         "You see an old answer and think that it is the real one. Ask the authoritative server."
       ],
       checks: [
@@ -378,7 +379,7 @@
       q: "dig gives you NXDOMAIN for one name and SERVFAIL for another. What does each one tell you?",
       a: "NXDOMAIN is a clear answer: this name does not exist in the zone that was asked. So I check the spelling, and whether the record is there. In a VPC I also check for a private zone with the same name, because it can hide the public record. And if the record is brand new, somebody may still have the old \"no such name\" in memory. SERVFAIL is no real answer. It says: I tried, and something went wrong. The resolver could not get a good answer from the domain's name servers. So I look at those. Are they the right ones at the registrar? Do they answer when I ask them directly? Is DNSSEC, the signature on DNS records, set up wrongly? In short: NXDOMAIN is about the record. SERVFAIL is about the servers. The site I work on at Proptimal uses Cloudflare for DNS, so there I would ask Cloudflare's name servers directly.",
       basis: "work",
-      s: "man-dig rfc-1035 rfc-2308 r53-hosted-zone-private-considerations r53-dns-configuring-dnssec-troubleshoot"
+      s: "man-resolvedsvc man-dig rfc-1035 rfc-2308 r53-hosted-zone-private-considerations r53-dns-configuring-dnssec-troubleshoot"
     },
     {
       id: "nc",
@@ -605,6 +606,7 @@
           ["10 seconds", "An Application Load Balancer could not connect to the target: 504"],
           ["5 seconds", "A Linux machine waits this long before it asks the next DNS server"],
           ["3 seconds", "The default time limit of a Lambda function"],
+          ["1 second more to connect, or 2, or 3", "The first packet got lost, and Linux sent it again"],
           ["55,000", "Connections at one time from one NAT gateway address to one destination"],
           ["1,024 per second", "DNS packets that one network interface may send to the VPC's DNS server"],
           ["1024 to 65535", "Ports that a network ACL must allow for replies"],
@@ -617,7 +619,7 @@
       q: "A customer says: \"The request always fails after the same time.\" Why does the exact number of seconds help you?",
       a: "Because a failure at the same second again and again is almost never a coincidence. It is a time limit that somebody has set. So I ask for the exact number, and I measure it myself with curl. Then I compare. About 60 seconds and a 504: the Application Load Balancer waited for the app. About 10 seconds and a 504: it could not even connect to the app. 29 seconds: that is API Gateway. 350 quiet seconds: a NAT gateway or a Network Load Balancer dropped a connection without traffic. 5 extra seconds at the start of a call: the first DNS server does not answer, and the machine asks the next one. The number only gives me the first suspect. I still prove it. I look for the same time in the log of that service. Then I decide which side is wrong. Often the limit is fine, and the app is too slow. To raise the limit would only hide the problem. I learned these numbers from the documentation. The habit behind them works everywhere: ask for the exact time before you guess.",
       basis: "know",
-      s: "alb-load-balancer-troubleshooting alb-edit-load-balancer-attributes apigw-api-gateway-execution-service-limits-table vpc-nat-gateway-troubleshooting nlb-update-idle-timeout man-resolvconf"
+      s: "alb-load-balancer-troubleshooting alb-edit-load-balancer-attributes apigw-api-gateway-execution-service-limits-table vpc-nat-gateway-troubleshooting nlb-update-idle-timeout man-resolvconf apigw-supported-gateway-response-types man-ipsysctl lam-configuration-timeout vpc-nat-gateway-basics vpc-amazondns-concepts vpc-amazon-vpc-limits ec2-network-mtu tgw-transit-gateway-quotas vpn-vpn-limits vpc-subnet-sizing"
     },
     {
       id: "roleplay",

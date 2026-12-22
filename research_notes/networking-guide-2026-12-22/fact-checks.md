@@ -75,6 +75,7 @@ About 5,000 AWS announcements from January 2025 to December 2026 were searched f
 - All subnet results were calculated again by a script.
 - `node check-data.js` looks at the form of every item, its sources and its links.
 - The Linux commands of the drill were compared with the manuals and then run once in a Linux container.
+- When Linux sends a lost first packet again was measured in a container with a new kernel: after 1, 2, 3, 4, 5, 7 and 11 seconds. The kernel documentation says the same. Older kernels wait 1, 3 and 7 seconds.
 - Every new source link was opened. Pages of teamblind.com refuse such a check and open only in a browser.
 - The pages were opened in a headless browser, in tablet and phone sizes, in light and dark mode: no script errors and no sideways scrolling of the page.
 - In the new quiz questions, the right answer is never clearly the longest one.

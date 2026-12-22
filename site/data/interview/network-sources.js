@@ -469,6 +469,7 @@ window.INTERVIEW.network = {
     "man-iperf": { t: "iperf3 manual", u: "https://software.es.net/iperf/invoking.html" },
     "man-ipneigh": { t: "ip neighbour manual", u: "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html" },
     "man-iproute": { t: "ip route manual", u: "https://man7.org/linux/man-pages/man8/ip-route.8.html" },
+    "man-ipsysctl": { t: "Linux kernel documentation: network settings", u: "https://docs.kernel.org/networking/ip-sysctl.html" },
     "man-iptables": { t: "iptables manual", u: "https://man7.org/linux/man-pages/man8/iptables.8.html" },
     "man-iptablesext": { t: "iptables: reject and drop", u: "https://man7.org/linux/man-pages/man8/iptables-extensions.8.html" },
     "man-kbridge": { t: "Linux kernel: how a bridge (switch) works", u: "https://docs.kernel.org/networking/bridge.html" },
