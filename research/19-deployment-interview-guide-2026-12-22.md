@@ -10,6 +10,7 @@ This note records how the Deployment guide for Amazon's Support Engineer II tech
 - **Sources:** 272 distinct pages are cited, 205 of them on docs.aws.amazon.com. All were fetched on 2026-12-22. 271 loaded, and 1 MySQL manual page refuses automated readers.
 - **Checked:** a research run voted on the interview facts and the basics of Terraform. Then seven fact-check agents, one per area, opened every cited page and tried to refute each claim. They found about 150 problems. Each disputed or new fact was read again on the live page before it was fixed.
 - `node check-data.js`: no problems in the Deployment data. At the time of writing, the Linux interview guide, which another session was still editing, had one note: an unused source. `node tests/serve-test.js`: 41 passed, 0 failed. The pages were drawn in headless Chrome at iPad width (820 pixels).
+- **Second pass, the same evening (section 9):** the two postings read directly, 16 candidate accounts counted by theme, three more fact checks, and the 2026 AWS announcements. The guide now has 23 sections, 79 quiz questions and 115 term cards, and cites 394 distinct pages.
 
 ## 1. What the owner asked for
 
@@ -112,3 +113,126 @@ Old facts are the main risk. Several of these changed in 2024 to 2026, so older 
 - `site/guide.html`, `check-data.js`, `site/style.css`: the `guides` list and closed model answers.
 - `research_notes/deployment-guide-2026-12-22/`: the research run's report and the seven fact-check reports.
 - `private/deployment-guide/README.md` (git-ignored, on the owner's computer only): the parts not cleared for the public repository.
+
+## 9. Second pass: what the interviews cover (2026-12-22, evening)
+
+The owner asked for a second pass with real reviews and experiences, similar jobs, the preparation already done here, and material that fits the site's structure. Candidate accounts were used only to find themes and depth. No question lists were copied, pages that list interview questions were not used, nothing about the online assessment was used, and every practice question is new.
+
+### How it was researched
+
+- **A research run** with 105 agents: 5 search angles, 23 sources fetched, 105 claims pulled out. The 25 most important claims went to three agents each, who tried to refute them: 20 held and 5 fell. Report: [second-pass/workflow-report.md](../research_notes/deployment-guide-2026-12-22/second-pass/workflow-report.md).
+- **The two postings, read directly** on atoz.amazon: [second-pass/postings.md](../research_notes/deployment-guide-2026-12-22/second-pass/postings.md). One claim the run refuted turned out to be right: posting 10604686 does list scripting (UNIX Shell, Python and others) and security among its preferred qualifications.
+- **Three fact checks**, one agent each, against official pages: EKS, CloudFormation and load balancers; Git, Docker, the Builders' Library and service status; configuration management and Jenkins. They are in [second-pass/checks/](../research_notes/deployment-guide-2026-12-22/second-pass/checks/). Each new or changed fact was read again on the live page before it went into the guide.
+- **A search for candidate accounts** by one more agent, on sites that let automated readers in. 16 AWS accounts were kept. For this note I read five of them again myself: hmd21, blrk22, gfg22, ec22 and leo21. Blind now answers automated readers with a challenge page, so the other Blind threads rest on earlier notes (25, and the Linux report list) and on the agent's reading. Glassdoor refuses automated readers, so its accounts are search results only, and they are marked that way.
+- **AWS announcements from 2026.** The dev session collected AWS's What's New list from March 11 to December 22, 2026: 2,397 posts, 165 of them about a deployment service. I read the 20 posts behind the new 2026 table, and each one is linked.
+- **The notes already here:** [25](25-support-interviews-networking-2026-12-22.md) (how AWS support interviews run, networking), [27](27-web-mobile-interview-coverage-2026-12-22.md) (web and mobile), [29](29-support-interview-experiences-2026-12-22.md) (support interviews at other companies, 15 accounts), [26](26-linux-interview-coverage-2026-12-22.md) (Linux, with its report list in `research_notes/linux-interview-coverage-2026-12-22/reports.csv`) and [23](23-containers-and-pipelines-2026-12-22.md) (DevOps interviews elsewhere).
+
+### What the postings ask for
+
+The Support Engineer II posting (job 10624392, the same text as 10619106 and the other US postings) names no deployment tool. Its basic qualifications ask for:
+- troubleshooting in three or more of nine areas, DevOps being one;
+- a customer-facing lead or advisor role;
+- talks with senior people about incidents, trade-offs and risk;
+- leading technical work across teams;
+- building with AI and AI agents.
+
+Its duties add leading critical incidents across services, Well-Architected health reviews, and game days and disaster recovery exercises.
+
+The Deployment/DevOps posting of the same team (job 10604686, Mexico City) is the closest description of the area. Its basic qualifications:
+- Linux or Windows and network troubleshooting, with named tools;
+- two of deployment, container orchestration and configuration management;
+- tools such as Chef, Puppet, Docker, Jenkins and Ansible;
+- a customer-facing role;
+- AI tools.
+
+Its preferred qualifications: the whole deployment lifecycle, hypervisors, Kubernetes and Docker, scripting, security, and 24x7 incident management with post-incident reviews.
+
+### What candidates report
+
+Each account counts once per row. The guide's table at `guide.html#sup-dep-map` is built from the same list, so the numbers match.
+
+| What they say | Accounts, of 16 | Which |
+|---|---|---|
+| Networking basics: TCP/IP, the OSI model, DNS, load balancers | 12 (2021 to 2025, 1 undated) | blind21, gd21, hmd21, ec22, blrk22, blind22, gfg22, ec23, gj24, gd24, gd25, gdD |
+| Linux commands and tools, asked as recall or inside a case | 9 (2021 to 2025, 1 undated) | blind21, hmd21, ec22, blind22, gfg22, ec23, tw25, gd25, gdD |
+| Leadership Principle questions in every interview, and often whole interviews of them | 9 (2021 to 2025, 1 undated) | hmd21, ec22, blrk22, blind22, gfg22, bl24, tw25, gd25, gdB |
+| How the operating system works: boot, memory and swap, processes, permissions, disks | 6 (2021 to 2025) | hmd21, ec22, gfg22, ec23, gd24, gd25 |
+| Technical questions are mostly troubleshooting, talked through out loud | 6 (2021 to 2025) | leo21, ec22, gfg22, ec23, bl24, tw25 |
+| Topics follow your area and background, but not always your resume: one DevOps candidate got no questions on the container skills on theirs | 6 (2021 to 2025, 1 undated) | blind21, ec22, blind22, bl24, tw25, gdB |
+| Follow-up questions go deeper until you reach your limit | 4 (2021 to 2025) | blind21, ec22, gj24, tw25 |
+| Git, infrastructure as code, and CI/CD | 3 (2023 to 2025, 1 undated) | ec23, tw25, gdD |
+| No puzzles and little coding: at most the basics of a language, or one easy problem | 3 (2022 to 2025) | ec22, gfg22, tw25 |
+| Docker and containers, and a little Kubernetes | 2 (2023 to 2025) | ec23, gd25 |
+| Deployment strategies and rollback: blue/green, canary, rolling | 2 (2021 to 2023) | gd21, ec23 |
+
+The accounts:
+
+| Id | Account | Kind |
+|---|---|---|
+| blind21 | [Blind, a Deployment thread, 2021](https://www.teamblind.com/post/tips-for-clearing-amz-cloud-support-engineer-deployment-4efdxxdr) | candidate |
+| gd21 | [Glassdoor, 2021](https://www.glassdoor.com/Interview/Amazon-Interview-RVW51338134.htm) | search result only |
+| leo21 | [a blog post on three areas, interviews in 2021](https://leozzmc.github.io/en/posts/c0ef3a5f.html) | candidate |
+| hmd21 | [a candidate's notes, Dublin, 2021](https://hackmd.io/@IoRnhqcdQVaC4ubGj_5ojA/Sk_2ue3wt) | candidate |
+| ec22 | [a former AWS support engineer's FAQ, 2022](https://easoncao.com/aws-cloud-support-engineer-faq/) | former AWS engineer |
+| blrk22 | [Blind, 2022](https://www.teamblind.com/post/amazon-cloud-support-engineer-rkjknvdl) | candidate |
+| blind22 | [Blind, Dublin, 2022](https://www.teamblind.com/post/aws-technical-interview-vi7sozbp) | candidate |
+| gfg22 | [GeeksforGeeks, Bangalore, 2022](https://www.geeksforgeeks.org/amazon-interview-experience-for-aws-cloud-support-associates-july-2022/) | candidate |
+| ec23 | [the same engineer on AWS's container and deployment team, tips, 2023](https://easoncao.com/aws-cloud-support-engineer-interview-tips-and-required-skills/) | former AWS engineer |
+| gj24 | [goodjob.life, Taiwan, 2024](https://www.goodjob.life/experiences/6956558e8814aca60b5d6dac) | candidate |
+| bl24 | [Blind, 2024](https://www.teamblind.com/post/aws-cloud-support-interview-loop-35p81ly7) | search result only |
+| gd24 | [Glassdoor, Dublin, 2024](https://www.glassdoor.com/Interview/Amazon-Web-Services-Interview-E7470741-RVW97154200.htm) | search result only |
+| tw25 | [interview.tw, Taiwan, 2025](https://interview.tw/c/QOLX) | candidate |
+| gd25 | [Glassdoor, 2025](https://www.glassdoor.co.in/Interview/Amazon-Web-Services-Interview-E7470741-RVW103896863.htm) | search result only |
+| gdB | [Glassdoor, undated](https://www.glassdoor.com.au/Interview/Amazon-Web-Services-Interview-E7470741-RVW92811347.htm) | search result only |
+| gdD | [Glassdoor, undated](https://www.glassdoor.com/Interview/Amazon-Interview-E6036-RVW94343179.htm) | search result only |
+
+What stands out:
+- **Three accounts name the Deployment area.**
+  - ec23 comes from a former engineer on the AWS team that supports ECS, EKS, Fargate, ECR, CloudFormation and other deployment services. That team values Linux container and virtualization features, container networking, performance analysis (I/O, process state, CPU, memory), and Kubernetes and Docker. This is the account closest to the owner's area, and the guide names it.
+  - In blind21, the comments name load balancing, DNS, CDN, autoscaling, a Linux deep dive, and logging and performance. The poster had heard that AWS questions are rare unless AWS is on the resume.
+  - In leo21, the writer failed the last technical round of the Deployment area, and most questions were troubleshooting.
+- **No readable account from 2021 on names the questions of a Deployment loop.** The deployment-specific evidence is two Glassdoor search results (gd21: rollback in blue/green and canary compared with rolling; gdD: networking, DevOps, CI/CD and Linux) and a former AWS engineer's tips (ec23).
+- **No account describes a live terminal or a shared screen.** One entry-level account (gfg22) had one basic coding problem.
+- **How to phrase checks.** The [AWS Support FAQ](https://aws.amazon.com/premiumsupport/faqs/) says support does not include "system administration tasks, or remote access to customer systems and accounts", and that its screen sharing is view-only. So an answer in a customer case says what the engineer would ask the customer to run, and why. The Linux session found this, and I read the page again.
+- **Similar jobs:** GitLab's own hiring handbook describes 90 minutes on a broken system over SSH, with web search allowed. Note 29 found that the interviewer played the customer in 5 of 15 accounts at other companies.
+
+### What changed on the site
+
+| Gap | Where it is now |
+|---|---|
+| What the interviews cover, and where each part is on the site | `guide.html#sup-dep-map`, step 1 of the plan |
+| The posting's incident duties, from the release side: restore first, roll back or roll forward, alarms that roll back, the review timeline, testing the rollback | `guide.html#sup-dep-incident`, step 3. It links to the shared incident guide (`interview.html?guide=incident`) for the general method |
+| Configuration management (Ansible, Chef, Puppet, State Manager, OpsWorks retired) and Jenkins | `guide.html#sup-dep-tools`, step 4 |
+| Git revert and reset, the container stop signal, multi-stage builds | `guide.html#sup-dep-tools` |
+| Load balancers: health checks, failing open, the deregistration delay, 502, 503 and 504 | `guide.html#sup-dep-elb`, step 9 |
+| EKS upgrades and node group updates; CloudFormation signals, rolling updates and StackSets | `guide.html#sup-dep-eks`, `guide.html#sup-dep-cfn` |
+| How Amazon deploys its own services; services that are retired or closed to new customers | `guide.html#sup-dep-basics`, `guide.html#sup-dep-compare` |
+| 2026 features that change what you check (15 rows) | `guide.html#sup-dep-compare`, Less important |
+| How to phrase checks in a customer case: ask the customer to run it, because support does not log in | `guide.html#sup-dep-map` and the "How to use this" box of `guide.html#sup-dep-scenarios` |
+
+After the second pass, the Deployment guide has 23 sections, 46 customer scenarios, 32 pattern questions and 69 practice questions, with 79 quiz questions (62 More important) and 115 term cards (84 More important) in its 7 topics. It cites 394 distinct pages, 252 of them on docs.aws.amazon.com. Before each push: `node check-data.js` on a clean copy found no problems, `node tests/serve-test.js` passed 41 of 41, every link into an interview guide resolved to its anchor (49 in the section file), and the page was drawn in headless Chrome at iPad width.
+
+### Facts that changed since the first pass
+
+- **Well-Architected was reorganized on 2026-11-16.** Deployment risk is now OPS04, post-incident analysis OPS07-BP01, runbooks REL08-BP01 and immutable infrastructure REL08-BP04. The older pillar pages still load but say they are for historical reference only, so the guide's links now go to the framework pages.
+- **The Builders' Library moved to builder.aws.com,** and the old addresses redirect. **Ansible's documentation moved** to `docs.ansible.com/projects/ansible/`.
+- **OpsWorks reached its end of life in May 2024:** May 26 for Stacks in an AWS blog post, May 1 on AWS's list of services in full shutdown. Its user guide is gone.
+- **Service status on 2026-12-22:**
+  - App Runner closed to new customers on 2026-04-30.
+  - Proton shut down on 2026-10-07.
+  - CodeCatalyst closed to new customers on 2025-11-07.
+  - ECS has had built-in blue/green since July 2025, and linear and canary since October 2025.
+  - EKS has had version rollback since July 2026.
+- **2026 features that change the checks:**
+  - ECS Action Logs, which show why a task failed to start.
+  - ECS pause hooks and Early Success Criteria, which change what "stuck" and "successful" mean.
+  - ECR replication of deletions: an image can vanish in another Region.
+  - EKS lifecycle events in EventBridge, and EKS CA rotation.
+  - CloudFormation's default quota of 300,000 stacks, up from 2,000.
+
+### What stays unknown
+
+- No public account describes a US Support Engineer II loop in the Deployment area. So the number of technical interviews and their exact topics stay unconfirmed. Ask the recruiter which areas the interviews cover.
+- No official data says which deployment failures are most common in AWS Support cases. The order of the scenarios rests on judgment.
+- Is incident leadership tested in a technical interview, or only through Leadership Principle questions? Unknown.
+- The year of gd25 (2025) comes from two notes that agree (note 27 and the agent's report), but the review itself could not be opened.
