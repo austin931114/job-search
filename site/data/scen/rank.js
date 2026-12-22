@@ -765,5 +765,169 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "technician-prep:r04"
     ]
+  },
+  {
+    "id": "sup-r04",
+    "type": "rank",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "scripts"
+    ],
+    "title": "A log task with an interviewer watching",
+    "scenario": "\"Here is a log file. Find out which customers had the most errors.\" You have 15 minutes. Put the steps in order.",
+    "items": [
+      {
+        "t": "Ask what counts as an error, and how big the file is",
+        "why": "Two short questions prevent the wrong answer."
+      },
+      {
+        "t": "Look at the first three lines",
+        "why": "Now you know which field holds what."
+      },
+      {
+        "t": "Say your plan in one sentence",
+        "why": "The interviewer can stop you before you lose five minutes."
+      },
+      {
+        "t": "Build the command step by step, and look at each output",
+        "why": "A mistake shows up where it's made."
+      },
+      {
+        "t": "Compare the total with the number of lines",
+        "why": "Lines that don't fit would otherwise be lost without a word."
+      },
+      {
+        "t": "Say what you would change for a file 100 times larger, or for a daily run",
+        "why": "It shows that you think further than the task."
+      }
+    ],
+    "e": "Many people start to type at once. The first two steps take a minute, and they decide if the rest is right.",
+    "basis": "original",
+    "from": [
+      "support-reports:sup-r04"
+    ]
+  },
+  {
+    "id": "sup-r05",
+    "type": "rank",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "osbasics"
+    ],
+    "title": "\"The server is slow\"",
+    "scenario": "A customer writes that a Linux server is slow. You are signed in to it. Put the steps in order.",
+    "items": [
+      {
+        "t": "Ask what exactly is slow, since when, and for whom",
+        "why": "\"Slow\" can mean one page, one user or everything."
+      },
+      {
+        "t": "Look at the load and at the CPU, memory and disk numbers for a minute (`uptime`, `vmstat 1`)",
+        "why": "It shows in one minute which of the three is short, or that none is."
+      },
+      {
+        "t": "Find the process that uses the short resource",
+        "why": "Now you have a name and not only a number."
+      },
+      {
+        "t": "Compare with the time before: when did it start, and what changed then?",
+        "why": "A release, a new job or more traffic explains most cases."
+      },
+      {
+        "t": "Make one change that you can undo, and measure again",
+        "why": "Two changes at once don't tell you which one helped."
+      },
+      {
+        "t": "Write down the cause, the proof and what prevents it",
+        "why": "The case is closed when it doesn't come back."
+      }
+    ],
+    "e": "From the customer's words to a number, from the number to a process, from the process to a cause. If no resource is short, look for what the slow process is waiting for.",
+    "basis": "original",
+    "from": [
+      "support-reports:sup-r05"
+    ]
+  },
+  {
+    "id": "sup-r06",
+    "type": "rank",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "websec"
+    ],
+    "title": "An access key is on the internet",
+    "scenario": "A customer's AWS access key was in a public repository since yesterday. An app in production uses it. CloudTrail shows no strange calls so far. Put the steps in order.",
+    "items": [
+      {
+        "t": "Create a new key and switch the app to it",
+        "why": "The app goes on working when the old key stops."
+      },
+      {
+        "t": "Deactivate the old key",
+        "why": "From now on, nobody can use it. If something was forgotten, you can turn it on again for a moment."
+      },
+      {
+        "t": "Search CloudTrail for everything that the old key did since yesterday, in all regions",
+        "why": "Look for new users, new keys and new servers."
+      },
+      {
+        "t": "Delete the old key",
+        "why": "Only when nothing needs it any more."
+      },
+      {
+        "t": "Replace the key with a role, and scan the code for other secrets",
+        "why": "Then there is nothing left that could be published next time."
+      }
+    ],
+    "e": "If CloudTrail already shows strange calls, the order changes: deactivate the old key at once and accept that the app stops for a moment.",
+    "src": "https://repost.aws/knowledge-center/potential-account-compromise",
+    "from": [
+      "support-reports:sup-r06"
+    ]
+  },
+  {
+    "id": "sup-r07",
+    "type": "rank",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "title": "Five minutes for your design",
+    "scenario": "You may present an app that you designed, and you have five minutes. Put the parts in order.",
+    "items": [
+      {
+        "t": "Who uses it, and what must it be good at?",
+        "why": "Without this, nobody can judge your choices."
+      },
+      {
+        "t": "The path of one request, from the name to the database",
+        "why": "One path explains the drawing better than a list of boxes."
+      },
+      {
+        "t": "Two decisions, each with the reason and with what you gave up",
+        "why": "This is what they want to hear: how you decide."
+      },
+      {
+        "t": "The weakest point, named by yourself",
+        "why": "They will find it anyway. It's better if you say it first."
+      },
+      {
+        "t": "What you would do next with one more week",
+        "why": "It ends with a plan and leads to the questions."
+      }
+    ],
+    "e": "About one minute for each part. Practice with a timer, and stop in the middle of a sentence when the time is over: next time you will be shorter.",
+    "basis": "original",
+    "from": [
+      "support-reports:sup-r07"
+    ]
   }
 ]);

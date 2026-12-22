@@ -402,14 +402,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "mcp"
     ],
     "topics": [
-      "llm"
+      "llm",
+      "aitools"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:tool-use"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "agentic-loop",
@@ -433,14 +438,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "human-approval"
     ],
     "topics": [
-      "llm"
+      "llm",
+      "aitools"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:agentic-loop"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "parallel-tool-calls",
@@ -494,14 +504,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "human-approval"
     ],
     "topics": [
-      "llm"
+      "llm",
+      "aitools"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:indirect-prompt-injection"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "prompt-shields",
@@ -587,14 +602,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "indirect-prompt-injection"
     ],
     "topics": [
-      "llm"
+      "llm",
+      "aitools"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:human-approval"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "least-privilege-agent",
@@ -616,14 +636,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "security-trimming"
     ],
     "topics": [
-      "llm"
+      "llm",
+      "aitools"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:least-privilege-agent"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "mcp",
@@ -648,14 +673,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "least-privilege-agent"
     ],
     "topics": [
-      "llm"
+      "llm",
+      "aitools"
     ],
     "roles": [
-      "data-ai"
+      "data-ai",
+      "support"
     ],
     "from": [
       "data-ai-prep:mcp"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "llm-as-judge",

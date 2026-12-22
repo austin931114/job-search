@@ -1167,7 +1167,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "The list of functions that were running when the code failed, with file names and line numbers.",
   "ex": "In Python, read the last line first. It holds the error itself.",
   "topics": [
-   "web"
+   "web",
+   "scripts"
   ],
   "roles": [
    "support"
@@ -1176,8 +1177,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support": "more"
   },
   "from": [
-   "support-interview:stack-trace"
-  ]
+   "support-interview:stack-trace",
+   "support-reports:stack-trace"
+  ],
+  "more": "In Python, read it from the bottom: the last line says what went wrong, and the lines above say where. In Java, the first line has the message, and \"Caused by\" lower down often has the real reason.",
+  "vs": "A log line says what the program wanted to tell you. A stack trace shows where it was.",
+  "test": "Find the lowest line that belongs to your own code, and not to a library."
  },
  {
   "id": "memory-leak",
@@ -1190,7 +1195,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "Memory that a program keeps although it doesn't need it any more. It grows until the program slows down or is killed.",
   "test": "\"Fine after each restart, slow after two days\" points here.",
   "topics": [
-   "web"
+   "web",
+   "osbasics"
   ],
   "roles": [
    "support"
@@ -1199,8 +1205,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support": "more"
   },
   "from": [
-   "support-interview:memory-leak"
-  ]
+   "support-interview:memory-leak",
+   "support-reports:memory-leak"
+  ],
+  "more": "A restart helps for a while, always for about the same time. Draw the memory use (`RSS`) over some days: a leak climbs in a line and never comes back down. A cache climbs too, but then it levels off.",
+  "ex": "A service is ended by the out-of-memory killer about every six days.",
+  "vs": "A load peak also needs much memory, but it goes down when the load does."
  },
  {
   "id": "event-loop",
@@ -1260,7 +1270,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "short": "Proof that a message comes from the holder of a private key and wasn't changed. Anyone can check it with the public key.",
   "ex": "Cognito signs its tokens. Your API checks them with Cognito's public key.",
   "topics": [
-   "web"
+   "web",
+   "webbase"
   ],
   "roles": [
    "support"
@@ -1269,8 +1280,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support": "more"
   },
   "from": [
-   "support-interview:digital-signature"
-  ]
+   "support-interview:digital-signature",
+   "support-reports:digital-signature"
+  ],
+  "more": "Certificates, SAML answers and many tokens are signed. A signature doesn't hide the content: anyone can read a signed token.",
+  "vs": "An HMAC does a similar job with one shared secret. Then either side could have made it.",
+  "test": "\"Signature isn't valid\"? Compare the key first, then check whether the content was changed on the way."
  },
  {
   "id": "data-key",
@@ -1554,7 +1569,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "Text from one person runs as code in another person's page, because the site shows it as HTML and not as text.",
   "topics": [
-   "web"
+   "web",
+   "websec"
   ],
   "roles": [
    "support"
@@ -1563,8 +1579,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support": "more"
   },
   "from": [
-   "support-interview:xss"
-  ]
+   "support-interview:xss",
+   "support-reports:xss"
+  ],
+  "more": "The page prints text from users without encoding it. The script can then act in the visitor's name. Encode text when you print it. A content security policy is a second line of defense.",
+  "ex": "A product review contains a script tag, and it runs for every reader.",
+  "vs": "CSRF doesn't put a script into the page. It makes the browser send a request from another site."
  },
  {
   "id": "csrf",
@@ -1576,7 +1596,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "Another website makes your browser send a request to a site where you're signed in. Your cookie goes along, so the site thinks you meant it.",
   "topics": [
-   "web"
+   "web",
+   "websec"
   ],
   "roles": [
    "support"
@@ -1585,8 +1606,13 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support": "more"
   },
   "from": [
-   "support-interview:csrf"
-  ]
+   "support-interview:csrf",
+   "support-reports:csrf"
+  ],
+  "more": "The site believes that you wanted it. A secret token in each form stops it, because the other site can't know the token. `SameSite` cookies help too.",
+  "ex": "A page with a hidden form that changes your email address at a shop.",
+  "vs": "CORS decides who may read an answer. It doesn't stop a simple form from being sent.",
+  "test": "403 \"invalid CSRF token\" after a long pause: the form is old. Reload the page."
  },
  {
   "id": "sql-injection",
@@ -1597,7 +1623,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "Text from a form ends up inside a database command and changes what the command does. Parameters stop it.",
   "topics": [
-   "web"
+   "web",
+   "websec"
   ],
   "roles": [
    "support"
@@ -1606,8 +1633,13 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support": "more"
   },
   "from": [
-   "support-interview:sql-injection"
-  ]
+   "support-interview:sql-injection",
+   "support-reports:sql-injection"
+  ],
+  "more": "It happens when an app glues text into SQL. With parameters, the database gets the command and the values separately, so a value can never become a command.",
+  "ex": "`WHERE name = '` + text + `'` is open to it. `WHERE name = %s` with a parameter isn't.",
+  "vs": "XSS runs in the visitor's browser. SQL injection runs in the database.",
+  "test": "The fix is parameters. Removing quotation marks isn't enough."
  },
  {
   "id": "idor",
@@ -1640,7 +1672,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "Many computers send traffic to one site at the same time, until real users can't get in.",
   "topics": [
-   "web"
+   "web",
+   "websec"
   ],
   "roles": [
    "support"
@@ -1649,8 +1682,13 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support": "more"
   },
   "from": [
-   "support-interview:ddos"
-  ]
+   "support-interview:ddos",
+   "support-reports:ddos"
+  ],
+  "more": "Attacks on layers 3 and 4 fill the network or the table of open connections. Attacks on layer 7 send normal-looking requests to pages that cost a lot of work. The second kind is harder to tell apart from customers.",
+  "ex": "A flood of searches: each one is a normal request, and together they keep the database at 100%.",
+  "vs": "A busy day also brings orders. A flood brings requests for one path and no orders.",
+  "test": "Ask who asks for what. One path, one user agent, no pictures loaded: probably a flood."
  },
  {
   "id": "rate-based-rule",
@@ -1664,7 +1702,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "A rule in AWS WAF that blocks a sender with too many requests in a short time.",
   "topics": [
-   "web"
+   "web",
+   "websec"
   ],
   "roles": [
    "support"
@@ -1673,8 +1712,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support": "less"
   },
   "from": [
-   "support-interview:rate-based-rule"
-  ]
+   "support-interview:rate-based-rule",
+   "support-reports:rate-based-rule"
+  ],
+  "more": "Start in count mode, look at whom it would hit, then block. One address can stand for a whole office, and thousands of addresses can stay below any limit.",
+  "ex": "Block an address with more than 300 requests in five minutes, but only for `/login`.",
+  "vs": "An API's own rate limit usually counts per key or customer and answers 429. A blocked request in WAF gets a 403 by default."
  },
  {
   "id": "aws-shield",
@@ -1687,7 +1730,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   ],
   "short": "Protection against floods of traffic. The Standard version is on for every customer, free of charge. The Advanced version costs extra and adds help from specialists.",
   "topics": [
-   "web"
+   "web",
+   "websec"
   ],
   "roles": [
    "support"
@@ -1696,7 +1740,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "support": "less"
   },
   "from": [
-   "support-interview:aws-shield"
-  ]
+   "support-interview:aws-shield",
+   "support-reports:aws-shield"
+  ],
+  "more": "Standard stops the common attacks on the network and transport layers. Advanced costs extra and adds more detection and help from AWS's experts. Neither of them makes caching and rate limits unnecessary.",
+  "vs": "Shield is about too much traffic. AWS WAF looks at what a single web request contains.",
+  "test": "Flood of SYN packets: Shield. Flood of searches: WAF, cache, rate limit."
  }
 ]);

@@ -103,7 +103,7 @@ Prep.ready(function (R) {
       if (done) out.push(done + ' of ' + qs.length + ' answered, ' + Math.round(100 * r / tries) + '% right');
     }
     if (st.types || st.scenTopic) {
-      var all = mineS.filter(function (x) { return (!st.types || st.types.indexOf(x.type) >= 0) && (!st.scenTopic || x.topic === st.scenTopic); });
+      var all = mineS.filter(function (x) { return (!st.types || st.types.indexOf(x.type) >= 0) && (!st.scenTopic || x.topic === st.scenTopic || (x.topics || []).indexOf(st.scenTopic) >= 0); });
       var n = all.filter(function (x) { return scen[x.id]; }).length;
       if (n) out.push(n + ' of ' + all.length + ' scenarios done');
     }

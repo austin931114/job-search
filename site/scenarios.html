@@ -72,7 +72,7 @@
 <script>
 // One engine for every scenario type of the old one-role pages: judge, mc, rank, write (aws-support-prep and
 // the four pages copied from it), calc (datacenter-ops-prep), sql, design and debug (data-ai-prep), and sql,
-// case and charts (analyst-prep). Results are saved as scen.items[id] = { got, max, at }, drafts as scen.drafts[id].
+// case and charts (analyst-prep); script came later (support). Results are saved as scen.items[id] = { got, max, at }, drafts as scen.drafts[id].
 Prep.ready(function (R) {
   var P = window.Prep;
   if (R && R.scenarioTitle) document.title = R.scenarioTitle;
@@ -84,9 +84,9 @@ Prep.ready(function (R) {
   // ---------------------------------------------------------------- labels
   var GENERIC = {
     judge: 'Most and least effective response', mc: 'Read and decide', rank: 'Put in order', write: 'Written reply',
-    sql: 'SQL exercise', calc: 'Calculations', debug: 'Debug a failure', design: 'Design prompt', 'case': 'Business case'
+    sql: 'SQL exercise', script: 'Write a command or a small script', calc: 'Calculations', debug: 'Debug a failure', design: 'Design prompt', 'case': 'Business case'
   };
-  var ORDER = ['judge', 'mc', 'calc', 'sql', 'case', 'debug', 'design', 'rank', 'write'];
+  var ORDER = ['judge', 'mc', 'calc', 'sql', 'script', 'case', 'debug', 'design', 'rank', 'write'];
   // The word for a written item, by the role the item was written for.
   var NOUN = { support: 'reply', solutions: 'reply', 'dc-capacity': 'message', 'dc-tech': 'note', pm: 'answer', analyst: 'answer', 'data-ai': 'answer' };
   // What to compare with the model answer, by the role the item was written for (as the old pages said it).
@@ -115,6 +115,7 @@ Prep.ready(function (R) {
       '<li><b>Calculations and business cases</b> check each number you enter and show the working.</li>' +
       '<li><b>Written items</b> get keyword checks, a self-check list, and a model answer.</li>' +
       '<li><b>SQL items</b> do not run your query. Some check for the clauses a correct query needs; others ask you to tick a rubric. Both then show a model query and the expected result.</li>' +
+      '<li><b>Commands and scripts</b> are not run either. The page checks for the parts that a working answer needs, then shows a tested model and what it prints.</li>' +
       '</ul><p class="muted small">Pick a role on the start page to see the working rules its reasons follow. No employer publishes how it scores exercises like these. Use the reasons to learn the pattern, not to memorize answers.</p>';
   P.roleLinks($('howCard'));
 
@@ -194,13 +195,13 @@ Prep.ready(function (R) {
     var sv = saved();
     queue = ITEMS.filter(function (i) { return chosen.indexOf(i.type) >= 0 && (!onlyNew || !sv.items[i.id]); });
     if (!queue.length) { alert(onlyNew ? 'You have done every item of the chosen types.' : 'Choose at least one type.'); return; }
-    // Keep types grouped and this role's items first. SQL exercises and cases keep their written order, which runs
+    // Keep types grouped and this role's items first. SQL exercises, scripts and cases keep their written order, which runs
     // from easier to harder; the other types are shuffled.
     var grouped = [];
     TYPES.forEach(function (t) {
       var part = queue.filter(function (i) { return i.type === t; });
       var mine = part.filter(function (i) { return P.inRole(i); }), other = part.filter(function (i) { return !P.inRole(i); });
-      if (t === 'sql' || t === 'case') {
+      if (t === 'sql' || t === 'script' || t === 'case') {
         var byIndex = function (a, b) { return INDEX[a.id] - INDEX[b.id]; };
         grouped = grouped.concat(mine.sort(byIndex), other.sort(byIndex));
       } else grouped = grouped.concat(P.shuffle(mine), P.shuffle(other));
@@ -233,9 +234,10 @@ Prep.ready(function (R) {
     $('submit').textContent = selfScored(cur) ? 'Show the model answer'
       : cur.type === 'write' ? 'Check my ' + noun(cur)
       : cur.type === 'sql' ? 'Check my query'
+      : cur.type === 'script' ? 'Check my answer'
       : cur.type === 'calc' || cur.type === 'case' ? 'Check my numbers' : 'Submit';
     if (selfScored(cur)) showDraft();
-    else ({ judge: showJudge, mc: showMc, debug: showMc, rank: showRank, write: showWrite, sql: showSql, calc: showCalc, 'case': showCase })[cur.type]();
+    else ({ judge: showJudge, mc: showMc, debug: showMc, rank: showRank, write: showWrite, sql: showSql, script: showSql, calc: showCalc, 'case': showCase })[cur.type]();
     window.scrollTo(0, 0);
   }
 
@@ -365,12 +367,13 @@ Prep.ready(function (R) {
     $('fb').innerHTML = h + '</ol>' + srcLink();
   }
 
-  /* checks shared by write and analyst sql: {label, re} must match, {label, not} must not match, {label, len:[min,max]} words */
+  /* checks shared by write, analyst sql and script: {label, re} must match, {label, not} must not match, {label, len:[min,max]} words.
+     cs: true makes a pattern case-sensitive, because tail -F is not tail -f. */
   function runChecks(text, n) {
     var got = 0, h = '<h3>Automatic checks</h3><ul class="checks">';
     cur.checks.forEach(function (c) {
-      var ok;
-      try { ok = c.len ? (n >= c.len[0] && n <= c.len[1]) : c.not ? !(new RegExp(c.not, 'i').test(text)) : new RegExp(c.re, 'i').test(text); }
+      var ok, fl = c.cs ? '' : 'i';
+      try { ok = c.len ? (n >= c.len[0] && n <= c.len[1]) : c.not ? !(new RegExp(c.not, fl).test(text)) : new RegExp(c.re, fl).test(text); }
       catch (e) { ok = false; }
       if (ok) got++;
       h += '<li><span class="' + (ok ? 'ok">Found' : 'no">Missing') + '</span> ' + P.fmt(c.label) + (c.len ? ' (yours: ' + n + ')' : '') + '</li>';
@@ -418,7 +421,7 @@ Prep.ready(function (R) {
     $('redo').addEventListener('click', redo);
   }
 
-  /* sql with regex checks (analyst): the page does not run the query */
+  /* sql with regex checks (analyst) and script (support): the page does not run the query or the script */
   function tabIndent(ta) {
     ta.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab' || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -428,9 +431,11 @@ Prep.ready(function (R) {
     });
   }
   function showSql() {
-    var d = saved().drafts[cur.id] || '', id = cur.id;
-    $('body').innerHTML = '<textarea id="reply" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Write your query here. The page does not run it. Your draft is saved in this browser."></textarea>' +
-      (cur.hint ? '<details><summary>Hint</summary><p>' + P.fmt(cur.hint) + '</p></details>' : '');
+    var d = saved().drafts[cur.id] || '', id = cur.id, script = cur.type === 'script';
+    $('body').innerHTML = '<textarea id="reply" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Write your ' + (script ? 'command or script' : 'query') + ' here. The page does not run it. Your draft is saved in this browser."></textarea>' +
+      (cur.hint ? '<details><summary>Hint</summary><p>' + P.fmt(cur.hint) + '</p></details>' : '') +
+      (script && cur.setup ? '<details><summary>Try it in a real terminal</summary><p class="small">Paste this into a terminal on a Mac or on Linux. It makes the folder <code>practice</code> in your home folder, with the files shown above, and goes into it.</p><pre data-nogloss>' + P.esc(cur.setup) + '</pre><button id="copyS">Copy</button></details>' : '');
+    if (script && cur.setup) $('copyS').addEventListener('click', function () { P.copyText(cur.setup + '\n', this); });
     var ta = $('reply'); ta.value = d;
     ta.addEventListener('input', function () { var v = ta.value; store(function (s) { s.drafts[id] = v; }); });
     tabIndent(ta);
@@ -453,6 +458,27 @@ Prep.ready(function (R) {
     $('copyW').addEventListener('click', function () {
       P.copyText('Please review my SQL for a practice exercise for this role: ' + roleOf(cur) + '. Say whether it returns the expected result on the sample rows, name any bug, and show the smallest fix.\n\nTASK\n' + cur.scenario +
         '\n\nTABLES\n' + (cur.exhibit || '') + '\n\nMY QUERY\n' + text + '\n\nEXPECTED RESULT\n' + (cur.result || '(not given)'), this);
+    });
+    $('redo').addEventListener('click', redo);
+  }
+
+  function submitScript() {
+    var text = $('reply').value;
+    if (text.trim().length < 8) { alert('Write your command or script first.'); return; }
+    // Curly quotes and long dashes from a tablet keyboard count as plain ones. Lines that are only a comment are left out.
+    var code = text.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, '--').replace(/^[ \t]*#[^\n]*/gm, ' ');
+    var c = runChecks(code, 0), h = c.html;
+    h += '<p class="muted small">The checks look for the parts that a working answer needs. An answer can pass them all and still be wrong, and a good answer written another way can miss one. What it prints decides, so try yours in a terminal.</p>';
+    h += '<h3>Model answer</h3><pre data-nogloss>' + P.esc(cur.model) + '</pre><h3>What it prints</h3><pre data-nogloss>' + P.esc(cur.result) + '</pre>';
+    if (cur.e) h += '<p>' + P.fmt(cur.e) + '</p>';
+    h += rubricHtml();
+    h += '<div class="row" style="margin-top:10px"><button id="copyW">Copy for Claude feedback</button><button id="redo">Edit and check again</button></div>';
+    $('fb').innerHTML = '<div class="feedback ' + band(c.got, cur.checks.length, 1) + '"><b>' + c.got + ' of ' + cur.checks.length + ' automatic checks passed.</b></div>' + h + srcLink();
+    $('reply').readOnly = true;
+    finish(c.got, cur.checks.length);
+    $('copyW').addEventListener('click', function () {
+      P.copyText('Please review my answer to a practice exercise (' + (cur.area || 'command line') + ') for this role: ' + roleOf(cur) + '. Say whether it solves the task, name any bug or missing case, and show the smallest fix.\n\nTASK\n' + taskText() +
+        '\n\nMY ANSWER\n' + text + '\n\nWHAT THE MODEL ANSWER PRINTS\n' + cur.result, this);
     });
     $('redo').addEventListener('click', redo);
   }
@@ -593,7 +619,7 @@ Prep.ready(function (R) {
   // ---------------------------------------------------------------- buttons
   $('submit').addEventListener('click', function () {
     if (selfScored(cur)) return submitDraft();
-    ({ judge: submitJudge, mc: submitMc, debug: submitMc, rank: submitRank, write: submitWrite, sql: submitSql, calc: submitCalc, 'case': submitCase })[cur.type]();
+    ({ judge: submitJudge, mc: submitMc, debug: submitMc, rank: submitRank, write: submitWrite, sql: submitSql, script: submitScript, calc: submitCalc, 'case': submitCase })[cur.type]();
   });
   $('next').addEventListener('click', function () { idx++; if (idx < queue.length) show(); else end(); });
   $('quit').addEventListener('click', end);

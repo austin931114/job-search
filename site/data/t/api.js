@@ -90,11 +90,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:retry-after"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "content-type",
@@ -120,11 +124,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:content-type"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "pagination",
@@ -151,11 +159,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:pagination"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "rate-limit",
@@ -182,11 +194,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:rate-limit"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "idempotency-key",
@@ -210,11 +226,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:idempotency-key"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "api-key",
@@ -242,11 +262,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:api-key"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "oauth-2",
@@ -306,11 +330,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:authorization-code-grant"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "client-credentials-grant",
@@ -334,11 +362,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:client-credentials-grant"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "refresh-token",
@@ -362,11 +394,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:refresh-token"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "scope",
@@ -391,11 +427,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:scope"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "bearer-token",
@@ -421,11 +461,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:bearer-token"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "jwt",
@@ -495,11 +539,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:saml"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "saml-assertion",
@@ -528,11 +576,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:saml-assertion"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "oidc",
@@ -595,11 +647,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:scim"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "webhook",
@@ -623,11 +679,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:webhook"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "webhook-signature",
@@ -652,11 +712,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:webhook-signature"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "curl-verbose",
@@ -680,11 +744,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:curl-verbose"
-    ]
+    ],
+    "imp": {
+      "support": "more"
+    }
   },
   {
     "id": "ip-allowlist",
@@ -711,11 +779,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:ip-allowlist"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "api-deprecation",
@@ -739,10 +811,134 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "api"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:api-deprecation"
+    ],
+    "imp": {
+      "support": "less"
+    }
+  },
+  {
+    "id": "jwks",
+    "term": "JWKS and key ID",
+    "full": "JSON Web Key Set",
+    "topic": "api",
+    "match": [
+      "JWKS"
+    ],
+    "short": "The public keys of a sign-in service, at a fixed address. A token names the right one in its header (`kid`).",
+    "more": "The service changes its keys from time to time. An app that has copied one key then rejects every new token. An app that asks again when it sees an unknown `kid` goes on working.",
+    "ex": "Since Monday, all tokens are \"invalid signature\". The `kid` in the token isn't in the app's old copy.",
+    "vs": "The private key never leaves the sign-in service.",
+    "test": "Decode the header of the token, and look for its `kid` in the key set.",
+    "see": [
+      "jwt",
+      "oidc",
+      "digital-signature"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-reports:jwks"
+    ]
+  },
+  {
+    "id": "partial-success",
+    "term": "Partial success",
+    "topic": "api",
+    "match": [
+      "partial success",
+      "partial failure"
+    ],
+    "short": "One call carries many entries. Some work and some fail, and the call as a whole can still return 200.",
+    "more": "The answer then lists a result for each entry. A client that checks only the status loses the failed ones without a sign.",
+    "ex": "500 users are sent, the answer is 200, and 497 arrive. The three errors are in the answer.",
+    "vs": "Some APIs do all or nothing: one bad entry and nothing is saved.",
+    "test": "Compare three numbers: sent, accepted, rejected.",
+    "see": [
+      "idempotent",
+      "dlq"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-reports:partial-success"
+    ]
+  },
+  {
+    "id": "polling",
+    "term": "Polling",
+    "topic": "api",
+    "match": [
+      "polling"
+    ],
+    "short": "Asking an API again and again whether there is something new.",
+    "more": "It's simple and works behind any firewall. But it's always a little late, and it uses up the rate limit. Many systems use webhooks for speed and one slow poll a day to find what was missed.",
+    "ex": "200 stores ask every 10 seconds. That is 1,200 calls a minute, mostly for nothing.",
+    "vs": "With a webhook, the other side calls you.",
+    "test": "Work out the calls per minute before you start.",
+    "see": [
+      "webhook",
+      "rate-limit"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-reports:polling"
+    ]
+  },
+  {
+    "id": "oauth-state",
+    "term": "state parameter",
+    "topic": "api",
+    "match": [
+      "state parameter"
+    ],
+    "short": "A random value that an app sends along when a sign-in begins, and checks when the user comes back.",
+    "more": "It proves that the answer belongs to a sign-in that this browser started. The app keeps it in the session or in a cookie. If the cookie is lost on the way, the check fails with a \"state mismatch\".",
+    "ex": "Sign-in fails for users who start on `example.com` and come back to `www.example.com`.",
+    "vs": "PKCE protects the code that comes back. `state` protects the user from a sign-in that someone else started.",
+    "test": "Look in the HAR file whether the cookie from the start is sent with the last request.",
+    "see": [
+      "oauth-2",
+      "pkce",
+      "samesite"
+    ],
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-reports:oauth-state"
     ]
   }
 ]);

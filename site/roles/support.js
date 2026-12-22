@@ -8,15 +8,15 @@ window.ROLES.push({
   "name": "Cloud support engineer (interviews and online assessment)",
   "short": "Cloud support",
   "title": "AWS support practice",
-  "lead": "Practice for the Support Engineer II role (AWS Support Engineering): the technical interviews first (Deployment, then Web and mobile, then Incidents and Networking), then the online assessment. The questions and scenarios here are practice written from public documentation.",
+  "lead": "Practice for the Support Engineer II role (AWS Support Engineering): the technical interviews first (Deployment, then what comes up in every area, then Web and mobile), then the online assessment. The questions and scenarios here are practice written from public documentation.",
   "tiers": {
     "more": "More important",
     "less": "Less important",
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours 50 minutes. Each step's quiz has a More important only button when time is short. Step 14 is for Web and mobile: about 1 hour 15 minutes. Step 15 is about incidents and customer advice, and step 16 about networking. Both come up in every area: about 2 hours 20 minutes. The rest were for the online assessment: about 3 hours 40 minutes",
-    "less": "About 3 hours 20 minutes, if you have time"
+    "more": "Steps 1 to 13 are for the Deployment interview: about 9 hours 50 minutes. Each step's quiz has a More important only button when time is short. Steps 14 to 20 come up in every area: about 7 hours. Steps 21 to 24 are for Web and mobile: about 4 hours 50 minutes. The rest were for the online assessment: about 3 hours 40 minutes",
+    "less": "About 6 hours 40 minutes, if you have time. The first two are for the technical interviews, the others for the online assessment"
   },
   "quizTitle": "Technical quiz",
   "quizLead": "Practice for technical interviews and the technical part of the online assessment. These are original questions written from AWS documentation, Apache documentation and other standard references. They are not Amazon's questions. Questions in the newer topics are tagged More important, Less important or Can skip.",
@@ -105,24 +105,12 @@ window.ROLES.push({
       ]
     },
     {
-      "id": "web",
-      "name": "Web and mobile apps on AWS",
-      "tier": "more",
-      "minutes": 40
-    },
-    {
       "id": "support",
       "name": "Incidents, reviews and customer advice",
       "tier": "more",
       "minutes": 25,
-      "guide": "sup-sup"
-    },
-    {
-      "id": "spark",
-      "name": "Spark",
-      "tier": "more",
-      "minutes": 60,
-      "guide": "sup-spark"
+      "guide": "sup-sup",
+      "interview": "incident"
     },
     {
       "id": "netdeep",
@@ -133,6 +121,70 @@ window.ROLES.push({
       "guides": [
         "sup-netdeep"
       ]
+    },
+    {
+      "id": "scripts",
+      "name": "Log files and small scripts",
+      "tier": "more",
+      "minutes": 50,
+      "guide": "sup-scripts"
+    },
+    {
+      "id": "customers",
+      "name": "Working with customers",
+      "tier": "more",
+      "minutes": 20,
+      "interview": "support"
+    },
+    {
+      "id": "osbasics",
+      "name": "Operating system basics",
+      "tier": "more",
+      "minutes": 45,
+      "guide": "sup-osbasics"
+    },
+    {
+      "id": "aitools",
+      "name": "AI tools at work",
+      "tier": "more",
+      "minutes": 30,
+      "guide": "sup-aitools"
+    },
+    {
+      "id": "web",
+      "name": "Web and mobile apps on AWS",
+      "tier": "more",
+      "minutes": 40,
+      "interview": "web"
+    },
+    {
+      "id": "webbase",
+      "name": "Web basics: HTTP, browsers, certificates and DNS",
+      "tier": "more",
+      "minutes": 135,
+      "guide": "sup-web",
+      "guides": [
+        "sup-web-browser",
+        "sup-web-path",
+        "sup-web-cases"
+      ]
+    },
+    {
+      "id": "api",
+      "name": "APIs, webhooks and sign-in",
+      "tier": "more",
+      "minutes": 80,
+      "guide": "sup-api",
+      "guides": [
+        "sup-auth"
+      ]
+    },
+    {
+      "id": "spark",
+      "name": "Spark",
+      "tier": "more",
+      "minutes": 60,
+      "guide": "sup-spark"
     },
     {
       "id": "hadoop",
@@ -161,6 +213,16 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 20,
       "guide": "sup-bd"
+    },
+    {
+      "id": "websec",
+      "name": "Attacks and protection",
+      "tier": "less",
+      "minutes": 35,
+      "guide": "sup-websec",
+      "guides": [
+        "sup-labs"
+      ]
     },
     {
       "id": "analytics",
@@ -197,12 +259,12 @@ window.ROLES.push({
     "streaming",
     "llm",
     "obs",
-    "api",
     "linuxnet",
-    "ops"
+    "ops",
+    "python"
   ],
   "planTitle": "Priority list",
-  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. Step 14 prepares the Web and mobile one. Steps 15 and 16 prepare what comes up in both: incidents with customer advice, and networking. The steps after it were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the Deployment topics and in Spark, Hadoop and networking in depth, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
+  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. Steps 14 to 20 prepare what comes up in every area: incidents, networking, logs, customers, operating systems and AI tools. Steps 21 to 24 prepare the Web and mobile interview. The steps after them were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the newer topics, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
   "plan": [
     {
       "key": "dep-quick",
@@ -515,35 +577,6 @@ window.ROLES.push({
       "missed": true
     },
     {
-      "key": "web",
-      "tier": "more",
-      "minutes": 75,
-      "name": "Web and mobile apps on AWS",
-      "why": "Amazon's posting for developer and mobile support asks for HTTP, troubleshooting API calls and serverless services. Read part 1 of the guide, then the three patterns and the scenarios with Only More important switched on. Each topic ends with what they ask next. The quiz has outputs to read, such as logs and tokens.",
-      "links": [
-        [
-          "Interview guide",
-          "interview.html?guide=web"
-        ],
-        [
-          "Quiz, More important",
-          "quiz.html?topics=web&imp=more&count=all&start=1"
-        ],
-        [
-          "Quiz, all",
-          "quiz.html?topics=web&count=all&start=1"
-        ],
-        [
-          "Terms",
-          "terms.html?topic=web&brief=1"
-        ]
-      ],
-      "topics": [
-        "web"
-      ],
-      "missed": true
-    },
-    {
       "key": "incident",
       "tier": "more",
       "minutes": 60,
@@ -575,7 +608,7 @@ window.ROLES.push({
     {
       "key": "netdeep",
       "tier": "more",
-      "minutes": 80,
+      "minutes": 85,
       "name": "Networking for the technical interview",
       "why": "Networking comes up in both interview areas, because most \"my app is down\" cases are network problems. Open Start here first: it lists what interviews ask most, and the answers to practice out loud first. Then take the quiz.",
       "links": [
@@ -606,6 +639,266 @@ window.ROLES.push({
       ],
       "topics": [
         "netdeep"
+      ]
+    },
+    {
+      "key": "scripts",
+      "tier": "more",
+      "minutes": 50,
+      "name": "Read a log",
+      "why": "More than half of the 47 employers counted for this page name logs in their support postings, and a log is where most cases are solved. Count errors, follow one request through several logs, and mind the time zone. Keep a terminal open.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-scripts"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=scripts&imp=more&count=all&start=1"
+        ],
+        [
+          "Quiz, all",
+          "quiz.html?topics=scripts&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=scripts&brief=1"
+        ]
+      ],
+      "topics": [
+        "scripts"
+      ]
+    },
+    {
+      "key": "script-ex",
+      "tier": "more",
+      "minutes": 60,
+      "name": "Write the command: 15 exercises",
+      "why": "Every report that we found for the job title \"Support Engineer\" at Amazon or AWS names log files or shell scripts, although only one of them could be read in full. People who applied as Cloud Support Engineer had no coding. Do the nine exercises in the shell first. The six in Python are extra.",
+      "links": [
+        [
+          "Practice",
+          "scenarios.html?types=script"
+        ],
+        [
+          "Guide",
+          "guide.html#sup-scripts"
+        ]
+      ],
+      "types": [
+        "script"
+      ]
+    },
+    {
+      "key": "customers",
+      "tier": "more",
+      "minutes": 90,
+      "name": "The rounds, and working with customers",
+      "why": "In 5 of 15 accounts from other employers, the interviewer played the customer, and Amazon's posting asks for customer-facing work. Read how the rounds run, take the quiz, and then write two of the replies with a timer.",
+      "links": [
+        [
+          "Interview guide",
+          "interview.html?guide=support"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=customers&imp=more&count=all&start=1"
+        ],
+        [
+          "Quiz, all",
+          "quiz.html?topics=customers&count=all&start=1"
+        ],
+        [
+          "Decide",
+          "scenarios.html?types=judge,rank&topic=customers"
+        ],
+        [
+          "Write a reply",
+          "scenarios.html?types=write&topic=customers"
+        ]
+      ],
+      "topics": [
+        "customers"
+      ],
+      "types": [
+        "judge",
+        "rank",
+        "write"
+      ],
+      "scenTopic": "customers"
+    },
+    {
+      "key": "osbasics",
+      "tier": "more",
+      "minutes": 45,
+      "name": "Operating system basics",
+      "why": "Processes, memory, waiting and deadlocks: the ideas behind the Linux commands. Operating systems or Linux came up in 8 of 15 accounts from other employers, and in older accounts of AWS support as a whole round.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-osbasics"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=osbasics&imp=more&count=all&start=1"
+        ],
+        [
+          "Quiz, all",
+          "quiz.html?topics=osbasics&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=osbasics&brief=1"
+        ]
+      ],
+      "topics": [
+        "osbasics"
+      ]
+    },
+    {
+      "key": "aitools",
+      "tier": "more",
+      "minutes": 30,
+      "name": "AI tools at work",
+      "why": "Your posting lists \"building with AI and AI agents in daily engineering work\" as a basic qualification. No account says how they ask about it. Prepare one true story: what you built, how you checked it, and what you don't let it do.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-aitools"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=aitools&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=aitools&brief=1"
+        ],
+        [
+          "Prompts for your story",
+          "behavioral.html"
+        ]
+      ],
+      "topics": [
+        "aitools"
+      ]
+    },
+    {
+      "key": "web",
+      "tier": "more",
+      "minutes": 75,
+      "name": "Web and mobile apps on AWS",
+      "why": "Amazon's posting for developer and mobile support asks for HTTP, troubleshooting API calls and serverless services. Read part 1 of the guide, then the three patterns and the scenarios with Only More important switched on. Each topic ends with what they ask next. The quiz has outputs to read, such as logs and tokens.",
+      "links": [
+        [
+          "Interview guide",
+          "interview.html?guide=web"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=web&imp=more&count=all&start=1"
+        ],
+        [
+          "Quiz, all",
+          "quiz.html?topics=web&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=web&brief=1"
+        ]
+      ],
+      "topics": [
+        "web"
+      ],
+      "missed": true
+    },
+    {
+      "key": "webbase",
+      "tier": "more",
+      "minutes": 75,
+      "name": "Web basics, part 1: requests and the browser",
+      "why": "The basics under every web case: who answered, what the status code says, and why a page works for you and not for the customer. Status codes, headers, cookies, caching and CORS, with curl and the browser's own tools.",
+      "links": [
+        [
+          "Requests",
+          "guide.html#sup-web"
+        ],
+        [
+          "The browser",
+          "guide.html#sup-web-browser"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=webbase&imp=more&count=all&start=1"
+        ],
+        [
+          "Quiz, all",
+          "quiz.html?topics=webbase&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=webbase&brief=1"
+        ]
+      ],
+      "topics": [
+        "webbase"
+      ]
+    },
+    {
+      "key": "webpath",
+      "tier": "more",
+      "minutes": 60,
+      "name": "Web basics, part 2: certificates, DNS and 30 cases",
+      "why": "What can fail between the browser and the app. Then 30 short cases in the two patterns \"works here, fails there\" and \"only sometimes\". Say your first check out loud before you open each one.",
+      "links": [
+        [
+          "On the way",
+          "guide.html#sup-web-path"
+        ],
+        [
+          "30 cases",
+          "guide.html#sup-web-cases"
+        ],
+        [
+          "Read and decide",
+          "scenarios.html?types=mc&topic=webbase"
+        ]
+      ],
+      "types": [
+        "mc"
+      ],
+      "scenTopic": "webbase"
+    },
+    {
+      "key": "api",
+      "tier": "more",
+      "minutes": 80,
+      "name": "APIs, webhooks and sign-in",
+      "why": "More than half of the 47 employers name APIs in their support postings. Pages, rate limits, retries and webhooks first. Then sign-in: 401 or 403, OAuth, OpenID Connect and SAML.",
+      "links": [
+        [
+          "APIs",
+          "guide.html#sup-api"
+        ],
+        [
+          "Sign-in",
+          "guide.html#sup-auth"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=api&imp=more&count=all&start=1"
+        ],
+        [
+          "Quiz, all",
+          "quiz.html?topics=api&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=api&brief=1"
+        ]
+      ],
+      "topics": [
+        "api"
       ]
     },
     {
@@ -770,10 +1063,19 @@ window.ROLES.push({
       "links": [
         [
           "Missed questions",
-          "quiz.html?topics=spark,netdeep,hadoop,networking,linux,bigdata,databases,analytics,aiml,aws-core&mode=missed&count=all&start=1"
+          "quiz.html?topics=support,scripts,customers,osbasics,aitools,web,webbase,api,websec,spark,netdeep,hadoop,networking,linux,bigdata,databases,analytics,aiml,aws-core&mode=missed&count=all&start=1"
         ]
       ],
       "topics": [
+        "support",
+        "scripts",
+        "customers",
+        "osbasics",
+        "aitools",
+        "web",
+        "webbase",
+        "api",
+        "websec",
         "spark",
         "netdeep",
         "hadoop",
@@ -788,9 +1090,53 @@ window.ROLES.push({
       "missed": true
     },
     {
+      "key": "labs",
+      "tier": "less",
+      "minutes": 120,
+      "name": "Practice on your own computer",
+      "why": "Four exercises with real output, about 30 minutes each: ten tasks in a set of logs, a web server that misbehaves on purpose, bad certificates, and a small app that you present and defend in five minutes.",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-labs"
+        ],
+        [
+          "Present a design",
+          "scenarios.html?types=design"
+        ]
+      ],
+      "types": [
+        "design"
+      ]
+    },
+    {
+      "key": "websec",
+      "tier": "less",
+      "minutes": 35,
+      "name": "Attacks and protection",
+      "why": "Rarely a question of its own, and often the next question: how do you tell an attack from a busy day, what stops it, and what do you do when a key has leaked?",
+      "links": [
+        [
+          "Guide",
+          "guide.html#sup-websec"
+        ],
+        [
+          "Quiz",
+          "quiz.html?topics=websec&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=websec&brief=1"
+        ]
+      ],
+      "topics": [
+        "websec"
+      ]
+    },
+    {
       "key": "sim",
       "tier": "less",
-      "minutes": 40,
+      "minutes": 65,
       "name": "Work simulation",
       "why": "Written for the online assessment. The diagnosis items are also good practice for \"a customer says...\" questions in an interview.",
       "links": [
@@ -908,7 +1254,7 @@ window.ROLES.push({
     {
       "key": "write",
       "tier": "less",
-      "minutes": 20,
+      "minutes": 40,
       "name": "Written customer replies",
       "why": "A written part of the assessment, and useful for explaining a technical answer to a customer in plain words.",
       "links": [
@@ -947,18 +1293,22 @@ window.ROLES.push({
   "background": "<p class=\"muted\">Why the list is in this order, and where the facts come from.</p>\n\n  <div class=\"card\">\n    <h3 style=\"margin-top:0\">What the online assessment contains</h3>\n    <div class=\"tw\"><table>\n      <tr><th>Module</th><th>Length</th><th>What is known</th><th>Source</th></tr>\n      <tr><td>Work Simulation</td><td>About 20 minutes</td><td>Tasks tied to the job: answer a customer question, choose how to resolve an issue, read a chart, find information in several sources</td><td><span class=\"tag src-amazon\">Amazon</span></td></tr>\n      <tr><td>Work Styles Survey</td><td>About 10 minutes</td><td>Built on the Leadership Principles. Pick which of two statements describes you, or rate how well a statement fits</td><td><span class=\"tag src-amazon\">Amazon</span></td></tr>\n      <tr><td>Technical Competency Test</td><td>35 to 45 minutes</td><td>You choose up to 3 role profiles. Candidates report multiple choice questions, with networking and Linux in every profile</td><td><span class=\"tag src-amazon\">Amazon</span> <span class=\"tag src-advice\">Candidate reports</span></td></tr>\n      <tr><td>Feedback survey</td><td>Optional</td><td>Not scored</td><td><span class=\"tag src-amazon\">Amazon</span></td></tr>\n    </table></div>\n    <ul>\n      <li>The assessment is untimed and takes 60 to 75 minutes. You may pause and resume.</li>\n      <li>Amazon's rule: \"All assessments must be completed solely by the applicant.\" Use no other person and no AI tool during the real assessment.</li>\n      <li>Amazon publishes no question count, scoring method, or pass mark. Candidates report that a fail ends the process.</li>\n      <li>Planned profiles: <b>AI &amp; Machine Learning, Analytics, Big Data</b>. Big Data replaced Databases on 2026-12-15: your resume shows Spark work at two jobs and no database administration. Do not choose \"Support Requiring Government Security Clearance\".</li>\n    </ul>\n  </div>\n\n  <div class=\"card\">\n    <h3 style=\"margin-top:0\">Why this order</h3>\n    <div class=\"tw\"><table>\n      <tr><th>Rule</th><th>Evidence</th><th>In the list</th></tr>\n      <tr><td><b>Depth on Spark, networking and Hadoop first.</b></td><td>Interview reports name Spark internals, HDFS, YARN and Hive, and every posting asks for networking. Technical interviews go deeper than single facts, and the older topics here cover these areas only briefly. The order is a judgment</td><td>Steps 1 to 3</td></tr>\n      <tr><td><b>Networking and Linux before the other profiles.</b></td><td>Every current AWS Cloud Support Engineer posting lists operating system troubleshooting and networking (HTTP, TCP/IP, DNS, routing) first. Candidates describe the technical test as \"networking and bash scripts\" (Blind, 2021). No source describes the questions for each profile</td><td>Steps 4 and 5</td></tr>\n      <tr><td><b>Then the Leadership Principles and the simulation.</b></td><td>Amazon builds the work styles survey on the principles, and says the work simulation may ask you to decide by them. Amazon also says no advance preparation is required, so the list gives them one read and one practice round</td><td>Steps 6 and 9</td></tr>\n      <tr><td><b>Big data before Analytics and AI and ML.</b></td><td>Amazon's Big Data posting asks for Spark, Hive, and data lakes, and interview reports name Spark internals, HDFS, and YARN. The Analytics and AI and ML topics in these pages are a best guess, and your work covers many of their concepts. Databases left your profiles on 2026-12-15, so it moved to the Less important group</td><td>Step 7, then steps 10 and 11</td></tr>\n      <tr><td><b>Test yourself. Do not reread.</b></td><td>A meta-analysis of 118 articles found that practice testing beats rereading by about half a standard deviation (g = 0.51). <a href=\"https://pubmed.ncbi.nlm.nih.gov/25150680/\" target=\"_blank\" rel=\"noopener\">Rowland 2014</a> and Adesope, Trevisan, and Sundararajan 2017 (Review of Educational Research 87(3), DOI 10.3102/0034654316689306)</td><td>Each topic ends in its quiz</td></tr>\n      <tr><td><b>Recall first, then look at the options.</b></td><td>Studies disagree on whether recall practice or multiple-choice practice helps more. Answering from memory and then checking the options is safe under both views. <a href=\"https://pubmed.ncbi.nlm.nih.gov/24059563/\" target=\"_blank\" rel=\"noopener\">Smith and Karpicke 2014</a></td><td>The \"Recall first\" option in the quiz, on by default</td></tr>\n      <tr><td><b>Redo your misses after a gap.</b></td><td>For a test about a week away, the best review gap tested was 1 day, and the gain for multiple-choice recognition is small. A gap of a few hours before a test the next day is an extrapolation, not a tested result. <a href=\"https://pubmed.ncbi.nlm.nih.gov/19076480/\" target=\"_blank\" rel=\"noopener\">Cepeda et al. 2008</a></td><td>Step 8, done last</td></tr>\n      <tr><td><b>Practice the day before, not only right before.</b></td><td>Practice tests taken 1 to 6 days before the final test showed a larger effect than those taken less than 1 day before (g = 0.82 against 0.56, a comparison across studies). Adesope et al. 2017</td><td>Quizzes first. Before the test, only your misses</td></tr>\n      <tr><td><b>Spend most of the time on the technical test.</b></td><td>It is the only module with knowledge you can study. Amazon says the other modules need no advance preparation. The share is a judgment, not a measured result</td><td>Most of the list's time</td></tr>\n    </table></div>\n    <p><b>What Amazon says:</b> \"For all other roles, no advance preparation is required to complete the assessment(s). Just be yourself and do your best.\" Amazon publishes no topic list for support engineering roles and no retake rule on its assessments page or its assessment FAQ. <a href=\"https://atoz.amazon/en-us/jobs/hiring-process/assessments\" target=\"_blank\" rel=\"noopener\">Assessments page</a>, <a href=\"https://atoz.amazon/en-us/faq/assessment\" target=\"_blank\" rel=\"noopener\">assessment FAQ</a></p>\n    <p class=\"muted small\">Not verified by the research: studies on how situational judgment tests and work style surveys are scored, and whether coaching changes scores. The advice for those two modules rests on Amazon's own pages and on inference.</p>\n  </div>\n\n  <div class=\"card\" id=\"practice\">\n    <h3 style=\"margin-top:0\">Official free practice material</h3>\n    <p>Each set has 20 questions written by AWS, with feedback and recommended reading on every question. They copy the style of AWS certification exams. No source says they match the hiring test. They need a free AWS Builder ID.</p>\n    <ul>\n      <li><a href=\"https://skillbuilder.aws/learn/2JS5H1Z9KP/official-practice-question-set-aws-certified-data-engineer--associate-deac01--english/VX268Y5VBA\" target=\"_blank\" rel=\"noopener\">Data Engineer Associate practice question set</a> (analytics and databases)</li>\n      <li><a href=\"https://skillbuilder.aws/learn/FCCHUGZKPJ/official-practice-question-set-aws-certified-machine-learning--associate-mlac02--english/6HKC8HDE5C\" target=\"_blank\" rel=\"noopener\">Machine Learning Engineer Associate practice question set</a></li>\n      <li><a href=\"https://skillbuilder.aws/learn/4URFGY63KV/official-practice-question-set-aws-certified-ai-practitioner--aifc01--english/FVG43Y1PAX\" target=\"_blank\" rel=\"noopener\">AI Practitioner practice question set</a></li>\n      <li><a href=\"https://skillbuilder.aws/learn/P9D6ZEQPZD/official-practice-question-set-aws-certified--cloudops-engineer--associate-soac03--english/GSPTRV2VHG\" target=\"_blank\" rel=\"noopener\">CloudOps Engineer Associate practice question set</a> (operations and troubleshooting)</li>\n      <li><a href=\"https://atoz.amazon/en-us/jobs/hiring-process/assessments\" target=\"_blank\" rel=\"noopener\">Amazon's page about its assessments</a></li>\n      <li><a href=\"https://www.aboutamazon.com/about-us/leadership-principles\" target=\"_blank\" rel=\"noopener\">Amazon's Leadership Principles</a></li>\n    </ul>\n    <h3>Topic maps from AWS</h3>\n    <p>Amazon publishes no syllabus for this test. These AWS certification exam guides are the closest first-party topic lists. No AWS page links them to the hiring test.</p>\n    <ul>\n      <li><a href=\"https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html\" target=\"_blank\" rel=\"noopener\">Data Engineer Associate (DEA-C01) exam guide</a> for Analytics. Its troubleshooting skills are in <a href=\"https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain3.html\" target=\"_blank\" rel=\"noopener\">Domain 3, Data Operations and Support</a>.</li>\n      <li><a href=\"https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html\" target=\"_blank\" rel=\"noopener\">Machine Learning Engineer Associate (MLA-C02) exam guide</a> for AI and Machine Learning. It covers SageMaker AI and Bedrock, including RAG, knowledge bases, guardrails, and agents.</li>\n      <li><a href=\"https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html\" target=\"_blank\" rel=\"noopener\">CloudOps Engineer Associate (SOA-C03) exam guide</a> for operations and database operations. AWS lists Cloud Support Engineer as a candidate role for it.</li>\n    </ul>\n  </div>\n\n  <div class=\"card\">\n    <h3 style=\"margin-top:0\">How to get feedback</h3>\n    <ul>\n      <li><b>In the page.</b> Every quiz answer shows why, a diagram when one fits, and links to the study guide section and the source. Every simulation choice shows a reason. The work styles drill shows a consistency report.</li>\n      <li><b>From Claude.</b> Each page has a \"Copy for Claude\" button. It copies your results, or your written reply with the criteria. Paste it into a Claude session and ask for feedback, more questions on your weak topics, or an explanation of any answer.</li>\n      <li><b>Progress</b> is saved in this browser only, so each device keeps its own. Nothing is sent anywhere.</li>\n    </ul>\n  </div>",
   "footer": "Unofficial practice written for one candidate on 2026-12-15. It is not affiliated with Amazon or AWS and contains no Amazon assessment content. The technical facts come from public documentation, linked beside each answer.",
   "scenarioTitle": "Work simulation practice",
-  "scenarioLead": "Original scenarios for a cloud support role. These are not Amazon's questions. Amazon says its work simulation uses tasks such as answering a customer question, choosing how to resolve an issue, reading a chart, and finding information from several sources.",
+  "scenarioLead": "Original scenarios for a cloud support role. These are not Amazon's questions. Amazon says its work simulation uses tasks such as answering a customer question, choosing how to resolve an issue, reading a chart, and finding information from several sources. The commands, scripts and designs to present are for the technical interviews.",
   "scenarioTypes": {
     "judge": "Most and least effective response",
     "mc": "Diagnosis, charts, and sources",
     "rank": "Put in order",
-    "write": "Written reply"
+    "write": "Written reply",
+    "script": "Write a command or a small script",
+    "design": "Present and defend a design"
   },
   "scenarioTiers": {
     "judge": "less",
     "mc": "more",
     "rank": "less",
-    "write": "less"
+    "write": "less",
+    "script": "more",
+    "design": "less"
   },
   "scenarioHowTitle": "How the feedback works",
   "scenarioHow": "<p>Each choice shows a reason after you submit. The reasons follow five working rules. Rule 2 and the no-blame part of rule 4 come from the AWS Well-Architected guidance on incidents. The others are common support practice and my reading of the Leadership Principles (Customer Obsession, Ownership, Earn Trust, Dive Deep):</p>\n<ol>\n<li>Own the case. Say who is working on it and when the next update comes.</li>\n<li>Restore service first. Analyze causes after recovery.</li>\n<li>Ask scoped questions: when it started, what changed, which resources, what share of users.</li>\n<li>State facts with evidence. Do not guess, blame, or promise what you cannot control.</li>\n<li>Protect the customer's security. Never use or ask for passwords or secret keys.</li>\n</ol>\n<p class=\"muted small\">Amazon does not publish how it scores the real simulation. It says the simulation may ask you to make decisions based on the Leadership Principles and to show problem-solving, prioritization, and interpersonal abilities. Use the reasons to learn the pattern, not to memorize answers.</p>",

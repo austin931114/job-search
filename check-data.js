@@ -63,6 +63,7 @@ ROLES.forEach((r) => {
     if (!topicIds.has(t.id)) bad(w, 'topic ' + t.id + ' is not in data/topics.js');
     if (['more', 'less', 'skip'].indexOf(t.tier) < 0) bad(w, 'topic ' + t.id + ' has no tier');
     if (t.guide && !gdIds.has(t.guide)) bad(w, 'topic ' + t.id + ' points to missing guide section ' + t.guide);
+    if (t.interview && !(W.INTERVIEW || {})[t.interview]) bad(w, 'topic ' + t.id + ' points to missing interview guide ' + t.interview);
     // guides: more sections the topic places after its main one, in order.
     if (t.guides != null && !Array.isArray(t.guides)) bad(w, 'topic ' + t.id + ' guides must be a list');
     (t.guides || []).forEach((id) => { if (!gdIds.has(id)) bad(w, 'topic ' + t.id + ' points to missing guide section ' + id); });
@@ -114,7 +115,7 @@ Q.forEach((q) => {
 
 // ---------------------------------------------------------------- scenarios
 uniqueIds(S, 'scenario');
-const TYPES = ['judge', 'mc', 'rank', 'write', 'sql', 'calc', 'debug', 'design', 'case'];
+const TYPES = ['judge', 'mc', 'rank', 'write', 'sql', 'script', 'calc', 'debug', 'design', 'case'];
 const opts = (o) => Array.isArray(o) && o.length >= 2 && o.every((x) => x && isStr(x.t) && isStr(x.why));
 S.forEach((s) => {
   const w = 'scenario ' + s.id;
@@ -134,6 +135,17 @@ S.forEach((s) => {
       try { new RegExp(c.re || c.not, 'i'); } catch (e) { bad(w, 'check ' + i + ' has a bad pattern'); }
     });
     if (!isStr(s.model)) bad(w, 'no model answer');
+  }
+  if (s.type === 'script') {
+    if (!isStr(s.model) || !isStr(s.result)) bad(w, 'needs a model answer and what it prints (result)');
+    if (!Array.isArray(s.checks) || !s.checks.length) bad(w, 'no checks');
+    // The page leaves out lines that are only a comment. The model answer has to pass its own checks.
+    const code = String(s.model).replace(/^[ \t]*#[^\n]*/gm, ' ');
+    (s.checks || []).forEach((c, i) => {
+      if (!c || !isStr(c.label)) return bad(w, 'check ' + i + ' has no label');
+      const fl = c.cs ? '' : 'i';
+      try { if (c.not ? new RegExp(c.not, fl).test(code) : !new RegExp(c.re, fl).test(code)) bad(w, 'the model answer fails its own check: ' + c.label); } catch (e) { bad(w, 'check ' + i + ' has a bad pattern'); }
+    });
   }
   if (s.type === 'calc' && !(Array.isArray(s.parts) && s.parts.length && s.parts.every((p) => isStr(p.label) && typeof p.answer === 'number'))) bad(w, 'parts need a label and a numeric answer');
   if (s.type === 'case' && !(Array.isArray(s.steps) && s.steps.every((st) => st.a != null && isStr(st.how)))) bad(w, 'every step needs an answer and its working');

@@ -117,7 +117,13 @@ window.DATA_FILES = {
     "data/q/deployops.js",
     "data/q/deploytrouble.js",
     "data/q/webaws.js",
-    "data/q/support.js"
+    "data/q/support.js",
+    "data/q/webbase.js",
+    "data/q/scripts.js",
+    "data/q/osbasics.js",
+    "data/q/customers.js",
+    "data/q/aitools.js",
+    "data/q/websec.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -127,6 +133,7 @@ window.DATA_FILES = {
     "data/scen/judge.js",
     "data/scen/mc.js",
     "data/scen/rank.js",
+    "data/scen/script.js",
     "data/scen/sql.js",
     "data/scen/write.js"
   ],
@@ -197,6 +204,11 @@ window.DATA_FILES = {
     "data/t/deploytrouble.js",
     "data/t/web.js",
     "data/t/incident.js",
+    "data/t/webbase.js",
+    "data/t/scripts.js",
+    "data/t/osbasics.js",
+    "data/t/aitools.js",
+    "data/t/websec.js",
     "data/t/support-rounds.js"
   ],
   "guide": [
@@ -207,7 +219,8 @@ window.DATA_FILES = {
     "data/guide/data-ai.js",
     "data/guide/dc-capacity.js",
     "data/guide/dc-tech.js",
-    "data/guide/support-deploy.js"
+    "data/guide/support-deploy.js",
+    "data/guide/support-interviews.js"
   ],
   "diagrams": [
     "data/diagrams.js"

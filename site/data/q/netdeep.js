@@ -2247,5 +2247,583 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-interview:nd-66"
     ]
+  },
+  {
+    "id": "nd-67",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A company opens a new floor with its own subnet. Every device there ends up with a `169.254.x.x` address. The DHCP server is in another subnet and works for the other floors. What is missing?",
+    "o": [
+      "A DHCP relay on the new floor's router",
+      "A second IP address on the DHCP server",
+      "A DNS record that points to the DHCP server",
+      "A longer lease time"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The first DHCP message is a broadcast, and a router doesn't pass broadcasts on to another subnet. The relay agent, usually on the router, sends it to the server. The server also needs a range of addresses for the new subnet. So check both: the relay and the range.",
+    "w": [
+      "",
+      "It could answer, but the question never reaches it.",
+      "A device without an address can't use DNS.",
+      "The devices never get an address in the first place."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc2131.html",
+    "from": [
+      "support-reports:nd-67"
+    ]
+  },
+  {
+    "id": "nd-68",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "The DHCP server stops at 9:00. At 9:05 everyone still works. During the day, one device after another loses its address. Why not all at once?",
+    "o": [
+      "Each device keeps its address until its own lease ends",
+      "The devices share the last address among themselves",
+      "The router takes over and hands out addresses for a while",
+      "The DHCP server stops slowly"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A lease is an address on loan. A device first asks for more time when half of the lease is over, and it keeps trying. With a lease of 8 hours, a device that renewed at 8:50 works until 16:50. So \"it started at a different time for everyone\" can point to a DHCP server that died hours ago.",
+    "w": [
+      "",
+      "Two devices can't use the same address without trouble.",
+      "It does so only if it runs a DHCP server, and then nothing would stop.",
+      "It stopped at 9:00. The devices don't notice until they ask."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc2131.html",
+    "from": [
+      "support-reports:nd-68"
+    ]
+  },
+  {
+    "id": "nd-69",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A printer with a fixed address drops off the network now and then, always when a certain laptop is in the office. What do you suspect?",
+    "o": [
+      "Both have the same IP address at times",
+      "The laptop uses up the bandwidth of the network",
+      "The printer's cable is broken",
+      "The laptop has a virus that attacks printers"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The DHCP server gave the printer's address to the laptop. The other devices then send to whichever of the two answered last. Look at the ARP table: the MAC address behind this IP changes. Move the printer out of the range, or reserve the address for it.",
+    "w": [
+      "",
+      "Then other devices would suffer too, not only the printer.",
+      "The cable doesn't know when the laptop is there.",
+      "Look for a simple cause first."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc5227.html",
+    "from": [
+      "support-reports:nd-69"
+    ]
+  },
+  {
+    "id": "nd-70",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A client sends 500 bytes of data in a TCP segment with the sequence number 1000. All of it arrives. Which acknowledgment number comes back?",
+    "o": [
+      "1500",
+      "1000",
+      "1001",
+      "500"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The number names the next byte that the receiver expects. Bytes 1000 to 1499 have arrived, so it asks for 1500. In the handshake, a SYN counts as one: a SYN with 1000 is acknowledged with 1001.",
+    "w": [
+      "",
+      "That would say: \"I am still waiting for byte 1000.\"",
+      "That would be right after a single byte, or after a SYN with the number 1000.",
+      "The number is a position in the stream, not an amount."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc9293.html",
+    "from": [
+      "support-reports:nd-70"
+    ]
+  },
+  {
+    "id": "nd-71",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "In a packet capture, the client sends the acknowledgment number 1500 four times in a row, while more data from the server keeps arriving. What does that tell the server?",
+    "o": [
+      "The part that starts at 1500 hasn't arrived",
+      "All the data that was sent so far has arrived",
+      "The client is too busy to take any more data",
+      "The client wants to close the connection now"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The number names the next byte that the client waits for. Later data has arrived, but the client can't confirm it past the gap. After three such repeats, the server sends the missing part again without waiting for its timer (fast retransmit). A few of these are normal. Many mean that the path loses packets.",
+    "w": [
+      "",
+      "Then the number would rise with every new segment.",
+      "It would say that with a window of 0.",
+      "That takes a FIN."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc5681.html",
+    "from": [
+      "support-reports:nd-71"
+    ]
+  },
+  {
+    "id": "nd-72",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A download starts fast and then stops. In the capture, the client keeps sending `win 0`. Who is the slow one?",
+    "o": [
+      "The client's program, which reads too slowly",
+      "The server, which has no more data to send now",
+      "The network, which loses packets",
+      "The DNS server"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In every segment, the receiver says how much more it can take. `win 0` means that its buffer is full: stop for now. Look at the client: its disk may be slow, or the program may be busy with something else. The network and the server are fine.",
+    "w": [
+      "",
+      "The server is waiting for permission to send.",
+      "Then you would see segments that are sent again.",
+      "The connection has been open for a while."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc9293.html",
+    "from": [
+      "support-reports:nd-72"
+    ]
+  },
+  {
+    "id": "nd-73",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A copy between two continents runs at about 5 Mbit/s, on a line with 1 Gbit/s. The round trip takes 100 ms. Four copies at the same time run at 5 Mbit/s each. What limits a single copy?",
+    "o": [
+      "The TCP window, which is only 64 KB",
+      "The line between the continents, which is full",
+      "The server's disk",
+      "Packet loss on the line"
+    ],
+    "a": [
+      0
+    ],
+    "e": "64 KB every 100 ms is about 5 Mbit/s, whatever the line can do. Modern systems use larger windows (window scaling), so ask which device or old setting turns this off. A program that opens several connections, or a copy of the data closer to the reader, helps too.",
+    "w": [
+      "",
+      "Then four copies would share the 5 Mbit/s.",
+      "Four copies together read four times as fast.",
+      "Loss is possible, but the exact number points to the window."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc7323.html",
+    "from": [
+      "support-reports:nd-73"
+    ]
+  },
+  {
+    "id": "nd-74",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "`ss` on a proxy shows 15,000 connections in `TIME-WAIT`. The customer thinks this is a leak. What do you say?",
+    "o": [
+      "It's normal after many short connections",
+      "It's a leak in the program, which forgets to close connections",
+      "An attack is running, so block the clients",
+      "The server needs more memory"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The side that closes first keeps the connection in this state for a while, so that late packets don't end up in a new connection. It becomes a problem only if a client opens so many connections to one server that it runs out of ports. Then reuse connections: keep-alive, or a pool.",
+    "w": [
+      "",
+      "That state is `CLOSE-WAIT`.",
+      "A half-open attack shows as `SYN-RECV`.",
+      "These entries are small."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc9293.html",
+    "from": [
+      "support-reports:nd-74"
+    ]
+  },
+  {
+    "id": "nd-75",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "Two computers are plugged into the same switch. They have addresses in different subnets and are in different VLANs. What do they need to talk to each other?",
+    "o": [
+      "A router, or a switch that can also route",
+      "Nothing, because the same switch connects them",
+      "A longer network cable",
+      "A DNS server"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A switch passes frames on by MAC address, inside one network. A router passes packets on by IP address, between networks. A VLAN is a separate network on the same switch. A hub, the old kind of box, sent everything to every port.",
+    "w": [
+      "",
+      "A VLAN splits one switch into several separate ones.",
+      "The cable has nothing to do with the VLAN.",
+      "DNS turns names into addresses. It doesn't carry traffic."
+    ],
+    "s": "https://docs.openstack.org/neutron/latest/admin/intro-basic-networking.html",
+    "from": [
+      "support-reports:nd-75"
+    ]
+  },
+  {
+    "id": "nd-76",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "Which of these works at layer 7, so that it can choose a server by the address in the web request?",
+    "o": [
+      "An Application Load Balancer",
+      "A switch with several VLANs",
+      "A router between two networks",
+      "A Network Load Balancer"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The layers are most useful as a way to look for a fault from the bottom up: is there a link, an address, a route, an open port, a TLS connection, an HTTP answer? Name the first layer that fails, and you know which tool and which team you need.",
+    "w": [
+      "",
+      "It works at layer 2, with MAC addresses.",
+      "It works at layer 3, with IP addresses.",
+      "It works at layer 4, with IP addresses and ports. It doesn't read the web request."
+    ],
+    "s": "https://aws.amazon.com/elasticloadbalancing/features/",
+    "from": [
+      "support-reports:nd-76"
+    ]
+  },
+  {
+    "id": "nd-77",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A user is 200 ms away from a server (there and back). How long does a new HTTPS connection with TLS 1.3 need, at the least, until the first byte of the page arrives?",
+    "o": [
+      "About 600 ms",
+      "About 200 ms",
+      "About 400 ms",
+      "About 1,200 ms"
+    ],
+    "a": [
+      0
+    ],
+    "e": "One trip for TCP, one for TLS 1.3, one for the request and its answer: 3 x 200 ms. DNS comes on top. TLS 1.2 needs one more trip. That's why open connections are reused, and why a CDN near the user helps even if the page itself can't be cached.",
+    "w": [
+      "",
+      "That would be enough only if the connection were already open.",
+      "That leaves out the handshake of TCP or of TLS.",
+      "That would be six trips. TLS 1.3 needs fewer."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc8446.html",
+    "from": [
+      "support-reports:nd-77"
+    ]
+  },
+  {
+    "id": "nd-78",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A firewall allows DNS over UDP port 53 only. Most names work. A few names with very long answers never resolve. Why?",
+    "o": [
+      "Long answers need TCP, and that is blocked",
+      "Long answers need a faster internet line",
+      "The DNS server has deleted these names",
+      "UDP works only for names inside the company"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The server marks an answer as cut short, and the client then asks again over TCP. Test it with `dig +tcp name`. Open port 53 for both. \"Works for most names, fails for some\" is a good reason to think of the size of the answer.",
+    "w": [
+      "",
+      "The size is a few kilobytes at most.",
+      "It answers, but the answer is cut short.",
+      "UDP carries any DNS question."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc7766.html",
+    "from": [
+      "support-reports:nd-78"
+    ]
+  },
+  {
+    "id": "nd-79",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "On one Linux server, every new connection to a name takes 5 seconds longer than on the others. After that it's fast. `/etc/resolv.conf` lists two DNS servers. What do you check?",
+    "o": [
+      "Whether the first DNS server in the list answers",
+      "Whether the website is slow",
+      "Whether the disk is full",
+      "Whether the certificate of the website is still valid"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Linux asks the first server, waits 5 seconds by default, and then asks the second one. So everything works, only late. Test each one with `dig @ADDRESS example.com`, and remove or replace the dead one. A delay with a round number is nearly always a timeout.",
+    "w": [
+      "",
+      "The other servers reach the same website quickly.",
+      "That gives an error, not an even 5 seconds.",
+      "A bad certificate fails. It doesn't wait."
+    ],
+    "s": "https://man7.org/linux/man-pages/man5/resolv.conf.5.html",
+    "from": [
+      "support-reports:nd-79"
+    ]
+  },
+  {
+    "id": "nd-81",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A new app on EC2 can call web APIs, but it can't send email directly to other mail servers. The connections to port 25 time out. The security group allows all outbound traffic. Why?",
+    "o": [
+      "AWS blocks port 25 to the internet by default",
+      "The other mail servers are down",
+      "Email needs a public DNS name for each user",
+      "The app needs an inbound rule for port 25 as well"
+    ],
+    "a": [
+      0
+    ],
+    "e": "This limits spam. Send through Amazon SES or another mail service on one of its other ports, or ask AWS to lift the block. When a security group and the routes are right and one port still fails, look for a rule of the provider.",
+    "w": [
+      "",
+      "All of them at once is unlikely.",
+      "A user needs an address. The server is what needs a name.",
+      "It opens the connections itself, and answers are let in."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html",
+    "from": [
+      "support-reports:nd-81"
+    ]
+  },
+  {
+    "id": "nd-82",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "An old program can sign in to an FTP server, but listing the files hangs. A firewall is in front of the client. What do you try?",
+    "o": [
+      "Passive mode for the data connection",
+      "A new password",
+      "A larger window for TCP",
+      "Port 443 instead of port 21 for the sign-in"
+    ],
+    "a": [
+      0
+    ],
+    "e": "FTP uses one connection for commands and another one for data. In active mode, the server calls the client back, and the client's firewall drops that. In passive mode, the client opens both. SFTP needs only one connection, over SSH, and is encrypted.",
+    "w": [
+      "",
+      "The sign-in works.",
+      "Not a single byte of the list arrives.",
+      "FTP servers don't listen there."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc1579.html",
+    "from": [
+      "support-reports:nd-82"
+    ]
+  },
+  {
+    "id": "nd-83",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A network team says: \"We use OSPF inside the company and BGP to our providers.\" Why two protocols?",
+    "o": [
+      "OSPF is for paths in one network, BGP for paths between networks",
+      "OSPF is for IPv4 addresses, and BGP is for IPv6 addresses only",
+      "OSPF is the old version of BGP, and the team hasn't replaced it yet",
+      "OSPF encrypts what it carries, and BGP doesn't"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With OSPF, every router in one organization knows the same map and works out the shortest paths from it. BGP runs between organizations. Each has a number (an AS number), and BGP says which networks can be reached through whom, so that each side can apply its own rules. AWS uses BGP for Direct Connect and for VPNs with dynamic routing.",
+    "w": [
+      "",
+      "Both exist for IPv4 and for IPv6.",
+      "They are two protocols for two jobs, and both are in use.",
+      "Neither encrypts your data. They only exchange routes."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc2328.html",
+    "from": [
+      "support-reports:nd-83"
+    ]
+  },
+  {
+    "id": "nd-84",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A company's router sends traffic for AWS into VPN tunnel 1. The route was typed in by hand (a static route). Tunnel 1 breaks, and the traffic still goes there. What would have moved it to tunnel 2 without a person?",
+    "o": [
+      "Dynamic routing with BGP on both tunnels",
+      "A second static route with exactly the same priority",
+      "A shorter TTL on the DNS record of the servers",
+      "A larger subnet on the company's side"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With BGP, both sides keep checking that the other one answers. When a tunnel dies, its routes go away, and the router uses those of the second tunnel. A plain static route stays until someone changes it. AWS recommends devices that support BGP for this reason.",
+    "w": [
+      "",
+      "The router still doesn't notice that tunnel 1 is dead. Part of the traffic would go on getting lost.",
+      "DNS gives the address of a server. It doesn't choose the tunnel.",
+      "The size of the subnet has no influence on the path."
+    ],
+    "s": "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-static-dynamic.html",
+    "from": [
+      "support-reports:nd-84"
+    ]
   }
 ]);

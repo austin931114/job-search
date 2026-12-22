@@ -998,5 +998,230 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "technician-prep:w02"
     ]
+  },
+  {
+    "id": "sup-w05",
+    "type": "write",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "title": "Rewrite a colleague's reply",
+    "scenario": "A colleague wants to send this. Rewrite it in 60 to 130 words. The facts: the certificate on the customer's load balancer expired last night. ACM couldn't renew it, because the CNAME record that proves the ownership was deleted. ACM doesn't renew a certificate that has expired. The customer has to request a new one, put the record back, and choose the new certificate on the load balancer.",
+    "exhibit": "Hi, as already explained in the documentation, you have to keep the validation CNAME in place. You removed it, so obviously the ACM cert couldn't renew and TLS handshakes fail now. Please fix it on your side and close this case. Regards",
+    "checks": [
+      {
+        "label": "Says what visitors see now",
+        "re": "(visitor|user|customer|browser)[\\s\\S]*(warning|error|can't|cannot|not (open|reach|load))|(warning|error)[\\s\\S]*(visitor|user|browser)"
+      },
+      {
+        "label": "Names the cause without blame",
+        "re": "(record|CNAME)"
+      },
+      {
+        "label": "Asks for a new certificate and the record",
+        "re": "(new certificate|request)[\\s\\S]*(record|CNAME)|(record|CNAME)[\\s\\S]*(new certificate|request)"
+      },
+      {
+        "label": "Doesn't forget the load balancer",
+        "re": "(choose|select|attach|set|change|switch|pick)[\\s\\S]{0,80}(load balancer|listener)|(load balancer|listener)[\\s\\S]{0,80}(choose|select|new)"
+      },
+      {
+        "label": "Says what happens next or how long it takes",
+        "re": "(minutes?|hours?|then|after that|as soon as|once)"
+      },
+      {
+        "label": "Offers help",
+        "re": "(I'll|I will|I can|let me know|happy to|call|check)"
+      },
+      {
+        "label": "No blame and no \"obviously\"",
+        "not": "(obviously|as already explained|you removed|your fault|you should have|close this case)"
+      },
+      {
+        "label": "Length between 50 and 150 words",
+        "len": [
+          50,
+          150
+        ]
+      }
+    ],
+    "rubric": [
+      "Does the first sentence say what is wrong right now?",
+      "Can someone who doesn't know ACM follow the steps?",
+      "Is the old reply's lesson still in it, as a tip for next time?"
+    ],
+    "model": "Hello,\n\nvisitors to your shop see a certificate warning since last night. The certificate on your load balancer has expired. AWS tried to renew it, but the DNS record that proves you own the name was missing.\n\nThis gets the shop back:\n1. Request a new certificate in ACM for the same name, and choose DNS validation.\n2. Add the CNAME record that ACM shows you to your DNS zone.\n3. When the status is \"Issued\", choose the new certificate on the load balancer's HTTPS listener.\n\nStep 2 decides how long it takes. Often it's a few minutes. If you send me the name of your DNS provider, I can tell you where the setting is.\n\nI'll check the status at 11:00 and write to you either way. Please leave the record in place afterwards. ACM then renews the certificate by itself next time.",
+    "basis": "original",
+    "from": [
+      "support-reports:sup-w05"
+    ]
+  },
+  {
+    "id": "sup-w06",
+    "type": "write",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "title": "Explain a cache to a shop owner",
+    "scenario": "A shop owner without technical knowledge asks: \"I changed the price an hour ago. I see the new one, and my customers still see the old one. How can that be?\" The page is stored in a CDN for up to 24 hours. Explain it in 50 to 110 words, and say what happens next.",
+    "checks": [
+      {
+        "label": "Explains the copy in everyday words",
+        "re": "(copy|copies|photo|print|snapshot)"
+      },
+      {
+        "label": "Says why the owner sees the new price",
+        "re": "you (see|are|get|look)|your (own|browser|computer)|signed in|logged in"
+      },
+      {
+        "label": "Says what you do now",
+        "re": "(clear|delete|remove|refresh|empty|throw)[\\s\\S]{0,60}(cop|cache|it|them)|I('ll| will| have|'ve)"
+      },
+      {
+        "label": "Gives a time",
+        "re": "\\b(\\d+|a few|ten|five|one) ?(minutes?|hours?)|right away|now"
+      },
+      {
+        "label": "No jargon",
+        "not": "\\b(TTL|invalidat\\w*|edge location|origin|Cache-Control|CDN node|purge)\\b"
+      },
+      {
+        "label": "Length between 40 and 120 words",
+        "len": [
+          40,
+          120
+        ]
+      }
+    ],
+    "rubric": [
+      "Would your grandparents understand it?",
+      "Did you answer the hidden worry: which price is valid for an order?",
+      "Did you say how to avoid it next time?"
+    ],
+    "model": "To keep your shop fast, copies of its pages are stored in many cities, a bit like printed catalogs in local branches. You changed the original, but some branches still hand out the old print. You see the new price because you are signed in as the owner and always get the original.\n\nI'm removing the old copies now. In about five minutes, everyone should see the new price. Orders are always calculated with the new one, so nobody pays a wrong amount.\n\nNext time, press \"Clear stored pages\" after a price change. If you like, I can set it up so that this happens by itself.",
+    "basis": "original",
+    "from": [
+      "support-reports:sup-w06"
+    ]
+  },
+  {
+    "id": "sup-w07",
+    "type": "write",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "title": "A public answer in the forum",
+    "scenario": "Write a public forum reply of 70 to 150 words. The post says: \"Since yesterday your API gives me 429 on everything. Did you change something? This is unacceptable, my users are angry!\" You know: nothing was changed, the limit is 100 calls per minute for each key, and the documentation has a page about limits. You can't see from the post what their app does. Internal rule: promise nothing in public, and don't hint at future features.",
+    "checks": [
+      {
+        "label": "Says what 429 means, in one sentence",
+        "re": "429[\\s\\S]*(too many|limit|more than|100)|(too many|limit)[\\s\\S]*429"
+      },
+      {
+        "label": "Says that nothing was changed",
+        "re": "(no change|not changed|haven't changed|didn't change|have not changed|nothing (was |has )?(been )?changed|hasn't changed|has not changed|is the same)"
+      },
+      {
+        "label": "Gives a way to check it",
+        "re": "(count|check|look|log|header|Retry-After)"
+      },
+      {
+        "label": "Points to the documentation",
+        "re": "(docs?|documentation|page|guide|link)"
+      },
+      {
+        "label": "Moves private details out of the forum",
+        "re": "(don't post|do not post|not here|private|support case|open a (case|ticket)|case with)"
+      },
+      {
+        "label": "Promises nothing",
+        "not": "(we('ll| will) (fix|look into|raise|increase)|coming soon|on our roadmap|we plan)"
+      },
+      {
+        "label": "Length between 60 and 170 words",
+        "len": [
+          60,
+          170
+        ]
+      }
+    ],
+    "rubric": [
+      "Does it help the next person who finds this post?",
+      "Is it friendly without giving in on a fact?",
+      "Did you avoid guessing what their app does?"
+    ],
+    "model": "Hi, and sorry that your users are affected.\n\nA 429 means that more than 100 calls arrived within one minute with the same key. We haven't changed this limit or anything around it this week, so the first question is what sends more calls than before.\n\nTwo checks usually find it:\n- Count your calls per minute since yesterday, for each part of your app. A new release, a second copy of a job, or a retry without a pause are common reasons.\n- Look at the header `Retry-After` in the answer. It says how many seconds to wait. An app that repeats at once stays at the limit.\n\nThe page about limits in our docs shows an example with waiting times. If the numbers don't explain it, please open a support case with the time of one failed call. Don't post your key here.",
+    "basis": "original",
+    "from": [
+      "support-reports:sup-w07"
+    ]
+  },
+  {
+    "id": "sup-w08",
+    "type": "write",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "title": "Hand a case over to the engineering team",
+    "scenario": "Write a note of 80 to 170 words for the engineering team. Facts: customer Northwind, production. Since 14:06 UTC about 1% of `POST /checkout` calls end in a 504 after 30 seconds. Request ID for example: 0f5b745a. The app's log says \"timeout after 30s calling payments.internal\". The last release was three days ago. A test call from the app server to payments.internal takes 40 ms, but 1 of 50 hangs. The customer can live with it until 18:00, when a sale begins.",
+    "checks": [
+      {
+        "label": "Begins with the effect on the customer",
+        "re": "^[\\s\\S]{0,260}(checkout|payment|order)"
+      },
+      {
+        "label": "Since when, in UTC",
+        "re": "14:06"
+      },
+      {
+        "label": "One example with its ID",
+        "re": "0f5b745a"
+      },
+      {
+        "label": "What you tested, with the result",
+        "re": "(1 of 50|one of 50|1 in 50|2 ?%|50 (test )?calls)"
+      },
+      {
+        "label": "What is ruled out",
+        "re": "(release|deploy)"
+      },
+      {
+        "label": "The deadline",
+        "re": "18:00"
+      },
+      {
+        "label": "A clear question or request",
+        "re": "(please|can you|could you|we need|need you|\\?)"
+      },
+      {
+        "label": "Length between 70 and 190 words",
+        "len": [
+          70,
+          190
+        ]
+      }
+    ],
+    "rubric": [
+      "Can an engineer start without asking you anything?",
+      "Did you keep facts and guesses apart?",
+      "Is the deadline near the top?"
+    ],
+    "model": "Northwind (production): about 1% of checkouts fail. Deadline: 18:00 UTC, a sale begins.\n\nWhat happens: since 14:06 UTC, about 1 in 100 `POST /checkout` calls ends in a 504 after exactly 30 seconds. Example: request 0f5b745a, 14:06:07.\n\nWhat I know:\n- The app logs \"timeout after 30s calling payments.internal\" for each of them.\n- Test calls from the app server to payments.internal: 49 of 50 take about 40 ms, 1 of 50 hangs.\n- No release on our side for three days.\n\nMy guess, not proven: one of the servers behind payments.internal accepts connections and doesn't answer.\n\nPlease check: do the hanging calls all go to the same server? If so, can you take it out of service before 18:00?\n\nI'm keeping the customer informed every hour, next at 16:00 UTC, and I can repeat the test at any time.",
+    "basis": "original",
+    "from": [
+      "support-reports:sup-w08"
+    ]
   }
 ]);

@@ -1400,5 +1400,412 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "technician-prep:m06"
     ]
+  },
+  {
+    "id": "sup-m10",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "webbase"
+    ],
+    "title": "A CORS error that isn't one",
+    "scenario": "Since noon, the shop's page can't load orders. The front-end team says: \"It's CORS. Please change the CORS settings.\" You have the console and one `curl` call. What do you do first?",
+    "exhibit": "Browser console, https://shop.example.com\n  Access to fetch at 'https://api.example.com/orders' from origin 'https://shop.example.com'\n  has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the\n  requested resource.\n\n$ curl -si -H 'Origin: https://shop.example.com' https://api.example.com/orders\nHTTP/2 500\ncontent-type: text/html\nx-request-id: 7c1f09ab\n\n<h1>Internal Server Error</h1>\n\n$ curl -si -H 'Origin: https://shop.example.com' https://api.example.com/health\nHTTP/2 200\naccess-control-allow-origin: https://shop.example.com",
+    "options": [
+      {
+        "t": "Look for request `7c1f09ab` in the API's log, and find the reason for the 500",
+        "why": "Correct. `/health` sends the CORS header, so the settings work. The error page is made before the header is added, and the browser then reports only the missing header."
+      },
+      {
+        "t": "Add `Access-Control-Allow-Origin: *` to the API, so that every page can read its answers",
+        "why": "The console would then show the 500. The orders still wouldn't load, and the API would be open to every website."
+      },
+      {
+        "t": "Ask the users to empty the browser's cache, because old headers may still be stored there",
+        "why": "`curl` has no such cache, and it gets the 500 too."
+      },
+      {
+        "t": "Ask the front-end team to send the request without the `Origin` header",
+        "why": "The browser adds this header by itself, and a page can't remove it."
+      }
+    ],
+    "a": 0,
+    "src": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSMissingAllowOrigin",
+    "from": [
+      "support-reports:sup-m10"
+    ]
+  },
+  {
+    "id": "sup-m11",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "osbasics"
+    ],
+    "title": "Slow every afternoon",
+    "scenario": "A server with 4 CPUs is slow every afternoon. The customer wants to buy faster CPUs. What does this tell you?",
+    "exhibit": "$ vmstat 1 5\nprocs -----------memory---------- ---swap-- -----io---- -system-- ------cpu-----\n r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st\n 1  4 3981212  71204   1020  88312 5120 6844  9210  7012 2911 4120  9  6 31 54  0\n 0  5 3990400  69980    980  87004 6012 7120  8804  7330 3010 4302  8  7 28 57  0\n 1  5 3998816  70112    964  86220 5904 6990  9120  7218 2980 4288 10  6 27 57  0",
+    "options": [
+      {
+        "t": "Memory is short. The server keeps moving pages to and from the disk",
+        "why": "Correct. `si` and `so` stay high in every line, hardly any memory is free, and the cache is small. The waiting for the disk comes from there."
+      },
+      {
+        "t": "The CPUs are too slow: `wa` is above 50, so they can't keep up with the work",
+        "why": "`wa` is time in which a CPU has nothing to do and a disk request is open. Faster CPUs would wait just as long."
+      },
+      {
+        "t": "The disk is broken or too small, because four or five processes are waiting for it",
+        "why": "They wait for swapping. A healthy disk looks like this too when memory runs out."
+      },
+      {
+        "t": "The network is overloaded, because `in` is about 3,000",
+        "why": "`in` counts interrupts of all kinds. About 3,000 per second is nothing special."
+      }
+    ],
+    "a": 0,
+    "e": "Next question: which process grew since the morning? Sort by memory with `ps aux --sort=-rss | head`.",
+    "src": "https://man7.org/linux/man-pages/man8/vmstat.8.html",
+    "from": [
+      "support-reports:sup-m11"
+    ]
+  },
+  {
+    "id": "sup-m12",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "osbasics"
+    ],
+    "title": "12% CPU, and still too slow",
+    "scenario": "A nightly import takes six hours. The server has 8 CPUs, and the graph shows 12 to 13% CPU all night. The customer says: \"The CPU is bored, so it can't be the CPU.\" What do you answer?",
+    "exhibit": "$ top -H -p 4121            (threads of the import)\n%Cpu(s): 12.4 us,  0.3 sy,  0.0 ni, 87.1 id,  0.1 wa,  0.0 hi,  0.1 si,  0.0 st\n\n    PID USER      PR  NI    VIRT    RES  S  %CPU  %MEM     TIME+ COMMAND\n   4121 shop      20   0 2210344 812004  R  99.7   5.0 341:12.08 import\n   4128 shop      20   0 2210344 812004  S   0.3   5.0   0:41.70 import\n   4129 shop      20   0 2210344 812004  S   0.0   5.0   0:02.11 import",
+    "options": [
+      {
+        "t": "One thread is at its limit. Splitting the work helps, and more CPUs don't",
+        "why": "Correct. One of eight CPUs is 12.5% of the total. The import can't go faster until it does parts of the work at the same time, or does less work."
+      },
+      {
+        "t": "The customer is right. The time must be lost on the disk or in the network",
+        "why": "`wa` is 0.1, and the thread is in state `R`. It isn't waiting for a disk."
+      },
+      {
+        "t": "The server needs 16 CPUs, because the graph can't rise above 13% with only eight",
+        "why": "Then the graph would show 6%, and the import would still take six hours."
+      },
+      {
+        "t": "The import has too little memory and has to read its data again and again",
+        "why": "It uses 5%, and nothing points to swapping."
+      }
+    ],
+    "a": 0,
+    "src": "https://man7.org/linux/man-pages/man1/top.1.html",
+    "from": [
+      "support-reports:sup-m12"
+    ]
+  },
+  {
+    "id": "sup-m13",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "osbasics",
+      "netdeep"
+    ],
+    "title": "From Windows to a database",
+    "scenario": "An app on Windows can't reach a database on Linux since a change this morning. The database team says that the database is running. What does this output tell you?",
+    "exhibit": "PS C:\\> Test-NetConnection db1.example.internal -Port 5432\n\nComputerName           : db1.example.internal\nRemoteAddress          : 10.20.4.17\nRemotePort             : 5432\nInterfaceAlias         : Ethernet\nSourceAddress          : 10.20.9.30\nPingSucceeded          : True\nPingReplyDetails (RTT) : 1 ms\nTcpTestSucceeded       : False",
+    "options": [
+      {
+        "t": "Name and route are fine. The port is blocked, or nothing listens there",
+        "why": "Correct. Ask the database team for `ss -tlnp` (does it listen on `10.20.4.17` or only on `127.0.0.1`?), and check the firewall rules between the two networks."
+      },
+      {
+        "t": "The server is down",
+        "why": "It answered the ping in 1 ms."
+      },
+      {
+        "t": "DNS gives a wrong address, so the app talks to a server that isn't the database",
+        "why": "It gives an address in the right network, and a server answers there. You could compare it with the database server's own address, but nothing points to DNS."
+      },
+      {
+        "t": "The app uses a wrong password, so the database ends the connection at once",
+        "why": "No connection was made, so no password was sent."
+      }
+    ],
+    "a": 0,
+    "src": "https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection",
+    "from": [
+      "support-reports:sup-m13"
+    ]
+  },
+  {
+    "id": "sup-m14",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "scripts"
+    ],
+    "title": "Two logs, one request, five hours apart",
+    "scenario": "A customer writes: \"Our app logged the payment error five hours before the user clicked. Your clock is wrong!\" What is going on?",
+    "exhibit": "load balancer:\n2026-12-21T14:06:07.412Z  POST /checkout  504  id=0f5b745a\n\napp log:\n2026-12-21 09:06:07,398  ERROR  id=0f5b745a  timeout after 30s calling payments.internal",
+    "options": [
+      {
+        "t": "The app writes local time without a zone. Both lines are from the same moment",
+        "why": "Correct. The difference is exactly five hours, which is New York against UTC in winter. The minutes and seconds agree."
+      },
+      {
+        "t": "The app's clock is five hours slow, and nobody has set it since the server was installed",
+        "why": "A wrong clock is rarely off by exactly five hours, to the second. Look at the zone first."
+      },
+      {
+        "t": "These are two different requests that happen to look alike in the two logs",
+        "why": "They have the same ID."
+      },
+      {
+        "t": "The load balancer kept the request for five hours",
+        "why": "It answered with a 504 after a timeout, and such a timeout is a matter of seconds."
+      }
+    ],
+    "a": 0,
+    "e": "Turn all times into UTC before you compare them, and suggest that the app writes the zone into its log, for example `2026-12-21T09:06:07-05:00`.",
+    "basis": "original",
+    "from": [
+      "support-reports:sup-m14"
+    ]
+  },
+  {
+    "id": "sup-m15",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "scripts"
+    ],
+    "title": "The average looks bad, the 95th percentile looks fine",
+    "scenario": "A customer asks how a page can have an average of 360 ms when 95% of its requests take less than 182 ms. What do you answer?",
+    "exhibit": "/checkout, 1,491 requests\n\nmedian            67 ms\n95th percentile  182 ms\naverage          360 ms\nslowest       30,012 ms",
+    "options": [
+      {
+        "t": "A few requests take very long and pull the average up. They are fewer than 5%",
+        "why": "Correct. Fourteen requests of 30 seconds add about 280 ms to the average of 1,491 requests. Look at the 99th percentile and at those requests."
+      },
+      {
+        "t": "One of the numbers is wrong, because an average always lies below the 95th percentile",
+        "why": "It often does, but not always. A few extreme values are enough."
+      },
+      {
+        "t": "Most requests take about 360 ms",
+        "why": "Half of them take 67 ms or less."
+      },
+      {
+        "t": "The page got slower during the day, so the morning and the evening don't fit together",
+        "why": "These numbers have no time in them. For that you would need a graph."
+      }
+    ],
+    "a": 0,
+    "e": "30,012 ms is also a hint: a round number of seconds usually means a timeout setting.",
+    "basis": "original",
+    "from": [
+      "support-reports:sup-m15"
+    ]
+  },
+  {
+    "id": "sup-m16",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "api",
+      "scripts"
+    ],
+    "title": "The export always has 100 orders",
+    "scenario": "A customer exports orders every night with this script. The file always holds exactly 100 orders, although the shop has thousands. What is wrong?",
+    "exhibit": "url = \"https://api.example.com/orders?limit=500\"\norders = []\nwhile url:\n    r = requests.get(url, headers=auth, timeout=10)\n    r.raise_for_status()\n    page = r.json()\n    orders += page[\"items\"]\n    if len(page[\"items\"]) < 500:\n        break\n    url = page[\"next\"]\n\n# first answer: {\"items\": [... 100 orders ...], \"next\": \"https://api.example.com/orders?limit=500&after=ord_100\"}",
+    "options": [
+      {
+        "t": "The API gives at most 100 per page, and the script takes the short page for the last one",
+        "why": "Correct. Only `next` tells you if there is more. Take out the two lines with the test, and the loop ends when `next` is empty."
+      },
+      {
+        "t": "The API is broken, because it ignores `limit=500` and doesn't even answer with an error",
+        "why": "Most APIs have a largest page size, and many cut a larger wish without an error. The documentation names it."
+      },
+      {
+        "t": "The timeout of 10 seconds is too short, so the script stops after the first page of the export",
+        "why": "Then the script would stop with an error, and there would be no file with 100 orders."
+      },
+      {
+        "t": "The token may only see 100 orders",
+        "why": "Rights rarely stop at a round number, and the answer names a next page."
+      }
+    ],
+    "a": 0,
+    "src": "https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api",
+    "from": [
+      "support-reports:sup-m16"
+    ]
+  },
+  {
+    "id": "sup-m17",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "api"
+    ],
+    "title": "Peaks every 30 seconds",
+    "scenario": "After a short outage at 14:00, an API doesn't recover. The log shows the number of requests per second. What do you think is happening?",
+    "exhibit": "14:03:00   9,412   (8,900 answered with 503)\n14:03:01     311\n14:03:02     298\n ...\n14:03:29     305\n14:03:30   9,388   (8,871 answered with 503)\n14:03:31     302\n ...\n14:04:00   9,401   (8,866 answered with 503)",
+    "options": [
+      {
+        "t": "Thousands of clients retry at the same second, every 30 seconds",
+        "why": "Correct. They all failed at 14:00 and all wait the same time. Each peak knocks the API over again. Random waiting times spread the load."
+      },
+      {
+        "t": "An attacker sends traffic at fixed times",
+        "why": "Possible, but the peaks began with the outage, and they fit a fixed waiting time. Check the clients' user agents before you say it."
+      },
+      {
+        "t": "A nightly job runs too often and starts again before it has finished",
+        "why": "It would not start with the outage and send 9,000 requests in one second from many clients."
+      },
+      {
+        "t": "The API needs 30 times more servers, so that it can take the peaks",
+        "why": "Between the peaks it has almost nothing to do. The clients are the problem."
+      }
+    ],
+    "a": 0,
+    "e": "Two things help now: let the API answer with `Retry-After` and a different number for each client, and drop requests early while it's overloaded. For later: exponential waits with a random part in the client.",
+    "src": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+    "from": [
+      "support-reports:sup-m17"
+    ]
+  },
+  {
+    "id": "sup-m18",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "scripts"
+    ],
+    "title": "The line that could delete everything",
+    "scenario": "A customer wants to run this script as root every night and asks you to look over it. Which line worries you most?",
+    "exhibit": "1  #!/bin/bash\n2  CONFIG=/etc/shop/backup.conf\n3  source $CONFIG                      # sets BACKUP_DIR and KEEP_DAYS\n4  cd $BACKUP_DIR\n5  rm -rf $BACKUP_DIR/old/*\n6  mysqldump shop | gzip > shop.sql.gz\n7  echo \"done\"",
+    "options": [
+      {
+        "t": "Line 5: if `BACKUP_DIR` is empty, it deletes in the wrong place",
+        "why": "Correct. If the settings file is missing, line 3 fails, the script goes on, and `/old/*` is deleted. With `rm -rf $BACKUP_DIR/*` it would be everything. `set -euo pipefail` at the top stops it there. `${BACKUP_DIR:?}` in line 5 is a second lock."
+      },
+      {
+        "t": "Line 1: it should be `#!/bin/sh`, so that it runs on every system",
+        "why": "`bash` is fine here, and nothing gets safer with `sh`."
+      },
+      {
+        "t": "Line 6: `gzip` makes the backup slow and may block the database",
+        "why": "Compressing takes some time, and it isn't dangerous. A real problem in this line: a failing `mysqldump` goes unnoticed."
+      },
+      {
+        "t": "Line 7: the message has no date, so nobody knows when it ran",
+        "why": "That is worth fixing, but it breaks nothing. \"done\" is printed even when everything failed, though."
+      }
+    ],
+    "a": 0,
+    "e": "Also mention lines 4 and 6: if `cd` fails, the backup lands in the wrong folder, and without `pipefail` a failed dump looks like success.",
+    "src": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html",
+    "from": [
+      "support-reports:sup-m18"
+    ]
+  },
+  {
+    "id": "sup-m19",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "webbase",
+      "netdeep"
+    ],
+    "title": "The new address is there, and it isn't",
+    "scenario": "A customer moved the shop to a new server at 14:00 and changed the DNS record at that moment. At 14:20 some visitors still land on the old server. What do you tell them?",
+    "exhibit": "14:20  $ dig @ns1.example-dns.net shop.example.com +noall +answer       (the zone's own server)\n       shop.example.com.   3600  IN  A  203.0.113.80\n\n14:20  $ dig @resolver.provider.example shop.example.com +noall +answer (a visitor's provider)\n       shop.example.com.   1730  IN  A  198.51.100.10",
+    "options": [
+      {
+        "t": "The change is correct. This provider keeps the old answer for up to 29 more minutes",
+        "why": "Correct. The zone's own server gives the new address. The provider's copy has 1,730 seconds left, and then it asks again. Leave the old server running until then."
+      },
+      {
+        "t": "The DNS change failed at this provider and has to be made again, this time with a new TTL",
+        "why": "The zone's own server already gives the new address. A second change wouldn't reach the provider any sooner."
+      },
+      {
+        "t": "It takes 24 to 48 hours until the whole internet knows the new address, so please wait",
+        "why": "This is a saying from the time of long TTLs. Here the output names the exact time that is left."
+      },
+      {
+        "t": "The visitors should restart their computers",
+        "why": "The old answer is stored at the provider, and not only on their computers."
+      }
+    ],
+    "a": 0,
+    "e": "For the next move: lower the TTL to 60 seconds one day before, make the change, and raise it again afterwards.",
+    "src": "https://www.rfc-editor.org/rfc/rfc1034",
+    "from": [
+      "support-reports:sup-m19"
+    ]
+  },
+  {
+    "id": "sup-m20",
+    "type": "mc",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "websec",
+      "webbase"
+    ],
+    "title": "Attack, sale, or bug?",
+    "scenario": "A shop's API gets eight times more traffic than usual since 11:00, and the customer thinks of an attack. What do these numbers from the access log point to?",
+    "exhibit": "since 11:00                      requests    addresses\nGET /api/v3/notifications         412,880        9,204\nall other paths                    61,020        9,877\n\nstatus of /api/v3/notifications   401: 412,102    200: 778\nuser agent of these requests      ShopApp/7.2.0: 411,950\ntime between two requests of one address: 2.0 s, 2.0 s, 2.0 s, 2.0 s ...\norders today                      normal",
+    "options": [
+      {
+        "t": "A bug in the shop's own app: version 7.2.0 repeats a refused request every two seconds",
+        "why": "Correct. The same version, the same path, always a 401, and exact two-second steps from real customers' addresses. Ask when 7.2.0 came out. Answer this path cheaply until the fix is there."
+      },
+      {
+        "t": "An attack that tries stolen passwords, because almost all of the requests end in a 401",
+        "why": "Guesses go to the sign-in page. Here one path is called again and again with a token that isn't accepted."
+      },
+      {
+        "t": "A sale or a newsletter, because the requests come from thousands of real customers",
+        "why": "Orders are normal, and visitors of a sale open many different pages."
+      },
+      {
+        "t": "A DDoS attack from 9,204 computers, which should be blocked at the firewall right away",
+        "why": "It has the same effect. But the addresses are those of customers, who also use the other paths. Blocking them would lock out the shop's own customers."
+      }
+    ],
+    "a": 0,
+    "e": "\"Whom does it come from, and what do they have in common?\" answers this faster than any security tool.",
+    "basis": "original",
+    "from": [
+      "support-reports:sup-m20"
+    ]
   }
 ]);

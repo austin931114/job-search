@@ -53,6 +53,9 @@ private/
 .env.*
 node_modules/
 
+# Practice logs that labs/support/make_log.py writes.
+labs/support/practice-logs/
+
 # System files.
 .DS_Store
 Thumbs.db

@@ -69,7 +69,7 @@ The role travels in the address: `site/quiz.html?role=analyst&topics=sql&start=1
 | `site/interview.html` | Interview guides: one area in depth on one page, `?guide=linux`, `?guide=web` (web and mobile apps on AWS), `?guide=network` (networks in general and on AWS) or `?guide=incident` (incidents, reviews and customer advice, for every support area), with a row of links to switch. A quick review that prints on one sheet, how to answer, topics with model answers, commands by question, the three question patterns, troubleshooting scenarios, Leadership Principles (Linux and networking), practice questions with a separate answer section, and numbered sources. A button shows only the More important items |
 | `site/terms.html` | Term cards: definition, example, what it is confused with, what to remember. Merged cards keep the other roles' wording. Mandarin for the technician terms |
 | `site/quiz.html` | Multiple-choice questions with a reason for every option, practice, test, missed and second-pass modes, an importance filter, exhibits, diagrams, videos and sources |
-| `site/scenarios.html` | Judgment, read-and-decide, ordering, written replies with checks, SQL exercises, capacity calculations, business cases, design and debugging prompts |
+| `site/scenarios.html` | Judgment, read-and-decide, ordering, written replies with checks, SQL exercises, commands and small scripts with checks, capacity calculations, business cases, design and debugging prompts |
 | `site/behavioral.html` | Employer values, prompts, a STAR builder with each role's checks and timers, and choice drills |
 | `site/workstyles.html` | The Amazon work styles drill with a consistency report (support role) |
 | `site/study.html` | Study next: one next step from your recorded answers, with missed, due and mastered questions by topic, percent right per topic, a trend by day, and the rules and their settings |
@@ -86,7 +86,7 @@ The old folders now hold only small pages with the old file names, which open th
 |---|---|
 | `site/data/files.js` | The data files of each kind, in load order. A new data file must be listed here |
 | `site/data/topics.js` | Every topic id with its name |
-| `site/roles/<role>.js` | One profile per role: topics in study order with tier, minutes and the guide sections each one places (`guide`, then the `guides` list), the study plan, page text, scenario types and rules, checklist and background |
+| `site/roles/<role>.js` | One profile per role: topics in study order with tier, minutes and the guide sections each one places (`guide`, then the `guides` list) or the interview guide it links to (`interview`), the study plan, page text, scenario types and rules, checklist and background |
 | `site/data/q/<topic>.js` | Quiz questions, by primary topic |
 | `site/data/scen/<type>.js` | Scenario items, by type |
 | `site/data/t/<topic>.js` | Term cards, by primary topic |
@@ -97,9 +97,10 @@ The old folders now hold only small pages with the old file names, which open th
 | `site/data/migrate.js` | How the old ids map to the shared ids, for progress and old links |
 | `site/data/sites.js` | Labels for source links, such as "AWS documentation" for `docs.aws.amazon.com` |
 | `site/chart.js` | The small bar and line charts in the data interpretation scenarios |
+| `labs/support/` | Practice files for the support role: `make_log.py` writes log files with faults to find, and `web_lab.py` is a small web server that misbehaves on purpose. The tasks and answers are in `site/guide.html#sup-labs`. They need only Python, and they aren't served to other devices |
 | `site/interview.js`, `interview.css` | Draws an interview guide from its data. `check-data.js` uses the same drawing code to check the finished page |
 
-Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item; items added on 2026-12-21, the web and mobile term cards and the networking items added on 2026-12-22 use `support-interview:id`, the general sales operations items added on 2026-12-22 use `sales-ops-takehome:id`, and the support role's Deployment items added on 2026-12-22 use `support-deploy:id`). A question or term can also have `imp`, how important it is for a role, such as `{ "support": "more" }` (`more`, `less` or `skip`). The pages show it as a tag, the quiz puts unseen More important questions first, and `quiz.html?topics=spark&imp=more&count=all&start=1` leaves out the rest. To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id. `research/16-one-site-design.md` explains the design and lists every merge.
+Every item has `roles` (role ids), `topics` (topic ids, first one primary) and `from` (the old `track:id` of every source item; items added on 2026-12-21, the web and mobile term cards and the networking items added on 2026-12-22 use `support-interview:id`, the general sales operations items added on 2026-12-22 use `sales-ops-takehome:id`, the support role's Deployment items added on 2026-12-22 use `support-deploy:id`, and its web, API, log, operating system, customer, AI and security items added on 2026-12-22 use `support-reports:id`). A question or term can also have `imp`, how important it is for a role, such as `{ "support": "more" }` (`more`, `less` or `skip`). The pages show it as a tag, the quiz puts unseen More important questions first, and `quiz.html?topics=spark&imp=more&count=all&start=1` leaves out the rest. To add a role: add `site/roles/<id>.js`, list it in `site/data/files.js`, and tag new or existing items with the id. `research/16-one-site-design.md` explains the design and lists every merge.
 
 ### Check the data
 

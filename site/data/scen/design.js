@@ -141,5 +141,66 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "data-ai-prep:des-s05"
     ]
+  },
+  {
+    "id": "sup-d01",
+    "type": "design",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "title": "Five minutes: a photo service on AWS",
+    "area": "Present and defend",
+    "minutes": 20,
+    "scenario": "A customer wants a small service: users upload a photo, the service makes a small version of it, and a page shows both. About 200 uploads a day now, and ten times as many before holidays. Take ten minutes to draw it. Then present it out loud in five minutes, with a timer. Then answer these five questions, one minute each: What breaks first with 100 times more uploads? One Availability Zone fails: what happens? Someone uploads a file of 5 GB: what stops it? How do you bring out a new version, and how do you go back? What costs the most each month?",
+    "checks": [
+      "Begins with the users and what matters to them, before the first AWS service.",
+      "Follows one photo from the browser to the page, in one line of steps.",
+      "Uploads go to S3 directly with a short-lived signed form or address, so that large files don't pass through a function or a server.",
+      "The small version is made after the upload, by an event, with a retry and a place for photos that fail again and again.",
+      "The same event may come twice: the result is the same if it does.",
+      "Names two decisions with the reason and with what was given up.",
+      "Limits the size and the type of a file, and says where that is checked.",
+      "Names the weakest point without being asked.",
+      "Answers \"I don't know\" questions with what they would check.",
+      "Stays within five minutes."
+    ],
+    "model": "Who and what: a few hundred people a day upload a photo from their phone. It must not get lost, and the small version should be there within seconds.\n\nThe path of one photo: the page asks our API for permission to upload. The API (API Gateway and Lambda) checks the sign-in and gives back a signed upload form for S3 (a POST policy) that is valid for five minutes and only for files up to 20 MB. The browser sends the photo straight to S3. S3 puts an event into a queue. A Lambda function takes it, makes the small version, saves it in a second bucket and writes one line into DynamoDB. The page reads that line and shows both pictures through CloudFront.\n\nDecision 1: no servers. With 200 photos a day they would be idle most of the time. What I give up: a limit of 30 minutes per run and less control. For photos, that is fine.\nDecision 2: a queue between S3 and the function. It costs a second, and it means that a peak or a bug doesn't lose photos. Failed ones go to a second queue, and an alarm tells us.\n\nWeakest point: strange files. A broken or huge picture can end the function. So I limit size and type at the upload, and I test with bad files.\n\nNext: delete the originals after a year, if the customer agrees.\n\nAnswers in short\n- 100 times more: 20,000 a day is still little for this design. First I would look at the function's concurrency limit and at the size of the DynamoDB items.\n- One zone fails: S3, SQS, Lambda and DynamoDB all work across several zones. Some photos may take longer.\n- 5 GB: the signed form has a largest size, and S3 refuses more. A plain signed address for `PUT` has no such limit.\n- New version: a new Lambda version behind an alias, 10% of the traffic first. Going back means pointing the alias to the old version.\n- Cost: storage of the originals, because it grows for ever. The functions cost almost nothing.",
+    "src": "https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-HTTPPOSTConstructPolicy.html",
+    "from": [
+      "support-reports:sup-d01"
+    ]
+  },
+  {
+    "id": "sup-d02",
+    "type": "design",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "api"
+    ],
+    "title": "Five minutes: receive payment webhooks",
+    "area": "Present and defend",
+    "minutes": 20,
+    "scenario": "A payment provider sends your shop a webhook for every payment: up to 50 per second on busy days. It expects an answer within 10 seconds, repeats failed ones for three days, may send the same one twice, and doesn't promise the order. Take ten minutes to design the receiver. Then present it in five minutes, out loud. Then answer these questions, one minute each: How do you know that a message really comes from the provider? The database is down for an hour: what happens? \"Paid\" arrives before \"created\": what do you do? How do you notice that no webhooks arrive at all? How do you test it without real payments?",
+    "checks": [
+      "Checks the signature on the raw body, before anything is parsed.",
+      "Refuses old messages by their time stamp.",
+      "Saves the event and answers within a second. The real work comes afterwards, from a queue.",
+      "Uses the event's ID to notice duplicates, with a rule in the database and not only in the code.",
+      "Doesn't rely on the order: compares a time or a version, or asks the provider's API for the current state.",
+      "Says what happens when the database or the queue is down, and why the provider's retries help.",
+      "Has an alarm for \"no events for 15 minutes\", and a daily comparison with the provider's list.",
+      "Keeps failed events in a separate place where a person can see them and run them again.",
+      "Names two decisions with what was given up."
+    ],
+    "model": "What it must be good at: no payment gets lost, and none is booked twice. Speed matters less.\n\nThe path of one event: the provider calls our address over HTTPS. A small receiver checks the signature over the raw bytes and the time stamp, puts the raw event into a queue, and answers 200. That takes a few milliseconds. A worker takes the event from the queue and writes its ID into a table with a unique rule. If the ID is already there, it stops: a duplicate. Otherwise it updates the order in the same transaction.\n\nDecision 1: answer first, work later. If I did the work first, a slow database would cause timeouts, and the provider would send everything again. What I give up: the shop shows \"paid\" a second or two later.\nDecision 2: the event is only a hint. For \"paid\", the worker asks the provider's API for the current state of the payment. So the order of events doesn't matter. What I give up: one more call per event, and I must respect the provider's rate limit.\n\nWeakest point: the receiver itself. If it is down, we depend on the provider's repeats. So it stays small and runs in two zones.\n\nAnswers in short\n- Real sender: an HMAC signature with a shared secret, compared in constant time, and nothing older than five minutes.\n- Database down for an hour: the events wait in the queue and are handled afterwards. Nothing is lost.\n- \"Paid\" before \"created\": the worker asks for the current state and creates the order if it is missing.\n- Silence: an alarm when no event has come for 15 minutes in the daytime, and a nightly comparison with the provider's list of payments.\n- Tests: the provider's test mode, and stored examples: a good one, a changed one, an old one, the same one twice.",
+    "src": "https://docs.stripe.com/webhooks",
+    "from": [
+      "support-reports:sup-d02"
+    ]
   }
 ]);

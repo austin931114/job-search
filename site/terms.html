@@ -139,7 +139,8 @@ Prep.ready(function (R) {
     order.forEach(function (topic) {
       var items = groups[topic].slice().sort(function (a, b) { return a.term.toLowerCase() < b.term.toLowerCase() ? -1 : 1; });
       var t = P.topicInfo(topic), gid = 'topic-' + topic, sec = P.guideFor(topic);
-      var link = sec ? '<a href="' + P.esc(P.href('guide.html#' + sec)) + '">Study guide' + (t.n ? ' ' + t.n : '') + '</a>' : '';
+      var link = sec ? '<a href="' + P.esc(P.href('guide.html#' + sec)) + '">Study guide' + (t.n ? ' ' + t.n : '') + '</a>'
+        : t.interview ? '<a href="' + P.esc(P.href('interview.html', 'guide=' + t.interview)) + '">Interview guide</a>' : '';
       html += '<section class="gl-group" id="' + gid + '" data-topic="' + P.esc(topic) + '">' +
         '<div class="gl-head"><p class="tier-line">' + tierLabel(t, R) + ' <span>' + items.length + ' terms</span>' + (link ? ' <span>·</span> ' + link : '') + '</p>' +
         '<h2>' + P.esc(t.name) + '</h2></div>' +

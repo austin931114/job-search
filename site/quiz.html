@@ -150,8 +150,10 @@ Prep.ready(function (R) {
     }
     return '';
   }
+  // A topic without a section of its own can have an interview guide instead.
   function guideHref(t) {
-    var id = guideId(t), page = 'guide.html' + (id ? '#' + id : '');
+    var id = guideId(t), page = 'guide.html' + (id ? '#' + id : ''), iv = P.topicInfo(t).interview;
+    if (!id && iv) return P.href('interview.html', 'guide=' + iv);
     if (P.role === 'all') return P.href(page);
     var mine = P.topicInfo(t).tier !== 'skip';
     return P.href(page, mine ? (P.scope() !== 'role' ? 'scope=' + P.scope() : '') : 'scope=' + (P.scope() === 'all' ? 'all' : 'related'));
@@ -200,7 +202,7 @@ Prep.ready(function (R) {
     var lab = P.el('label', { 'class': 'check' });
     lab.innerHTML = '<input type="checkbox" value="' + P.esc(t) + '"' + (checked ? ' checked' : '') + '> <span><b>' + P.esc(info.name) + '</b> ' + tag +
       ' <span class="muted small">' + qs.length + ' question' + (qs.length === 1 ? '' : 's') + ', ' + seen + ' seen' + (pct === null ? '' : ', ' + pct + '% right so far') + '</span>' +
-      ' <a class="small" href="' + P.esc(guideHref(t)) + '">Study guide' + (info.n ? ' ' + info.n : '') + '</a></span>';
+      ' <a class="small" href="' + P.esc(guideHref(t)) + '">' + (!guideId(t) && info.interview ? 'Interview guide' : 'Study guide' + (info.n ? ' ' + info.n : '')) + '</a></span>';
     return lab;
   }
   function renderSetup() {
@@ -532,7 +534,7 @@ Prep.ready(function (R) {
       } else d.appendChild(fig);
     }
     var t = session ? home(item) : q.t, info = P.topicInfo(t), links = [];
-    links.push('<a href="' + P.esc(guideHref(t)) + '" target="_blank" rel="noopener">Study guide: ' + (info.n ? info.n + ' ' : '') + P.esc(info.name) + '</a>');
+    links.push('<a href="' + P.esc(guideHref(t)) + '" target="_blank" rel="noopener">' + (!guideId(t) && info.interview ? 'Interview guide: ' : 'Study guide: ' + (info.n ? info.n + ' ' : '')) + P.esc(info.name) + '</a>');
     var vf = P.videoFor(q.id), vid = vf && vf.v;
     if (vid) links.push('<a href="https://www.youtube.com/watch?v=' + encodeURIComponent(vid.id) + (vid.start ? '&amp;t=' + vid.start + 's' : '') + '" target="_blank" rel="noopener">Watch: ' + P.esc(vid.title) + (vid.seconds ? ' (' + P.fmtDur(vid.seconds) + ')' : '') + ' ↗</a>');
     if (q.s) links.push('<a href="' + P.esc(q.s) + '" target="_blank" rel="noopener">Source: ' + P.esc(P.sourceLabel(q.s)) + ' ↗</a>');

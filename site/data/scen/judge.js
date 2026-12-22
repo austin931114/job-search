@@ -1473,5 +1473,259 @@ window.SCEN = (window.SCEN || []).concat([
     "from": [
       "technician-prep:j05"
     ]
+  },
+  {
+    "id": "sup-j15",
+    "type": "judge",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "title": "A customer who wants to reinstall everything",
+    "scenario": "A customer's web server answers slowly since this morning. They write: \"We've wasted enough time. We'll delete the server and install everything new tonight.\" You have looked at the case for ten minutes. The disk is 100% full.",
+    "options": [
+      {
+        "t": "Show them the full disk, offer to free space together now, and name what a new server would lose: the logs",
+        "why": "Best. It brings one fact, offers a faster way, and leaves the decision with the customer."
+      },
+      {
+        "t": "Agree, send the steps for a new installation, and offer to check the new server tomorrow morning",
+        "why": "Worst. The cause goes along to the new server or comes back in a few weeks, and the evidence is gone."
+      },
+      {
+        "t": "Tell them that a new installation is never a solution, and that you need until tomorrow for your analysis",
+        "why": "Sometimes it is one. Without a reason, this sounds like a lecture."
+      },
+      {
+        "t": "Ask them to wait until your analysis is complete, without saying yet what you have found so far",
+        "why": "They have lost patience already. You have a finding, so share it."
+      }
+    ],
+    "best": 0,
+    "worst": 1,
+    "basis": "original",
+    "from": [
+      "support-reports:sup-j15"
+    ]
+  },
+  {
+    "id": "sup-j16",
+    "type": "judge",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "title": "\"Are you sure?\"",
+    "scenario": "You explain in an interview that an ALB sends a 504 when the target takes too long. The interviewer looks up and asks: \"Are you sure?\" You are fairly sure.",
+    "options": [
+      {
+        "t": "\"Yes. After 60 seconds without an answer, the ALB sends the 504 itself. Its access log would show that.\"",
+        "why": "Best. You stay with your answer, give the reason, and say how you would prove it. The question often only tests this."
+      },
+      {
+        "t": "\"Oh, then it's probably a 502. I sometimes mix up the two, because both come from the load balancer.\"",
+        "why": "Worst. You drop a correct answer because of a look. With a customer, that costs trust."
+      },
+      {
+        "t": "\"Yes, I'm completely sure. I've seen this many times, and it has always been exactly like that.\"",
+        "why": "It's right, but it's only a claim. The interviewer learns nothing about your reasons."
+      },
+      {
+        "t": "\"I think so, but I'm not certain. I would have to read it up before I say anything wrong here.\"",
+        "why": "That is honest if you are unsure. Here you know it, and you also know how to check it."
+      }
+    ],
+    "best": 0,
+    "worst": 1,
+    "basis": "original",
+    "from": [
+      "support-reports:sup-j16"
+    ]
+  },
+  {
+    "id": "sup-j17",
+    "type": "judge",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "title": "Half the facts are missing",
+    "scenario": "A new case, production, high severity: \"Our API is broken since the weekend. Please fix it as soon as possible!!\" Nothing else. You can see the account, but not which API is meant: there are six.",
+    "options": [
+      {
+        "t": "Reply within minutes: say what you see so far, and ask for one failing request with its time and error",
+        "why": "Best. One request with a time answers most other questions. The customer sees that work has begun."
+      },
+      {
+        "t": "Send your standard list of 15 questions, so that all the facts you may need are there from the start",
+        "why": "It looks thorough, but the customer needs an hour for it, and most answers won't help."
+      },
+      {
+        "t": "Check all six APIs first, so that your first reply is complete, even if that takes an hour or two",
+        "why": "The customer hears nothing in the meantime and doesn't know if anyone is there."
+      },
+      {
+        "t": "Close the case, explain what a good case needs, and ask for a new one with all of the details",
+        "why": "Worst. Production is down for them, and you send them back to the start."
+      }
+    ],
+    "best": 0,
+    "worst": 3,
+    "basis": "original",
+    "from": [
+      "support-reports:sup-j17"
+    ]
+  },
+  {
+    "id": "sup-j18",
+    "type": "judge",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "customers",
+      "osbasics"
+    ],
+    "title": "The app crashed, and there is no log",
+    "scenario": "A customer's app stops about once a day. There is no error in its log: the last line is a normal request. The customer restarts it each time and asks what to do.",
+    "options": [
+      {
+        "t": "Read the kernel log and the exit code for that minute, and record memory and more detail for the next crash",
+        "why": "Best. A log that just ends often means that something from outside ended the process, for example for lack of memory. You also make sure that the next crash leaves evidence."
+      },
+      {
+        "t": "Say that nothing can be found without an error in the log, and ask them to write again when there is one",
+        "why": "Worst. The missing error is a clue in itself, and other logs exist."
+      },
+      {
+        "t": "Install the newest version of the app, because the crash may have been fixed there without being mentioned",
+        "why": "It could help by chance. If it doesn't, you know as little as before."
+      },
+      {
+        "t": "Add a job that restarts the app every hour, so that the crash can't surprise anyone during the day",
+        "why": "This hides the problem, and each restart breaks someone's request."
+      }
+    ],
+    "best": 0,
+    "worst": 1,
+    "basis": "original",
+    "from": [
+      "support-reports:sup-j18"
+    ]
+  },
+  {
+    "id": "sup-j19",
+    "type": "judge",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "title": "A post in the public forum",
+    "scenario": "Someone writes in your company's public forum: \"Your platform is broken. I deployed to a second region, and now I get errors. Works fine on my laptop!\" There is no known outage. Hundreds of people will read the answer.",
+    "options": [
+      {
+        "t": "Name two checks that usually explain this, link to the page that shows how, and ask for the exact error",
+        "why": "Best. It helps this person and everyone who finds the post later. It promises nothing, and it keeps private data out."
+      },
+      {
+        "t": "Write that the team is looking into it and that a fix will come soon, so that readers see that you care",
+        "why": "Worst. You promise a fix before you know if there is a fault on your side."
+      },
+      {
+        "t": "Answer that the platform is running normally, so the mistake must be in their code or in their settings",
+        "why": "It may be true, but you don't know it yet. In public it reads like an insult."
+      },
+      {
+        "t": "Ask them to post their settings file and account number, so that you can check it for them right away",
+        "why": "Secrets and account data don't belong in a public forum."
+      }
+    ],
+    "best": 0,
+    "worst": 1,
+    "basis": "original",
+    "from": [
+      "support-reports:sup-j19"
+    ]
+  },
+  {
+    "id": "sup-j20",
+    "type": "judge",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "customers"
+    ],
+    "title": "A hint that you don't understand",
+    "scenario": "In a live exercise you look for the reason why a service doesn't start. After five minutes the interviewer says: \"Have you thought about who runs it?\" You don't know what they mean.",
+    "options": [
+      {
+        "t": "Say what you take from it and test it: \"You mean the user? Then I check which user the service runs as.\"",
+        "why": "Best. You use the hint, show how you think, and give the interviewer the chance to say yes or no."
+      },
+      {
+        "t": "Say \"good point\", and then finish your own idea first, because you've almost reached the end of it",
+        "why": "Worst. Hints are help. Whoever ignores one also ignores customers and colleagues."
+      },
+      {
+        "t": "Ask: \"Can you tell me the answer? I would really like to learn what the reason is in this case.\"",
+        "why": "It ends the exercise. Ask about the hint and not about the solution."
+      },
+      {
+        "t": "Stay silent and think about the hint for a few minutes, until you know for sure what was meant by it",
+        "why": "Thinking is fine. But without a word, nobody sees it, and the time runs."
+      }
+    ],
+    "best": 0,
+    "worst": 1,
+    "basis": "original",
+    "from": [
+      "support-reports:sup-j20"
+    ]
+  },
+  {
+    "id": "sup-j21",
+    "type": "judge",
+    "roles": [
+      "support"
+    ],
+    "topics": [
+      "aitools",
+      "customers"
+    ],
+    "title": "The AI tool blames the network",
+    "scenario": "An AI tool has read a customer's logs and writes: \"Root cause: packet loss in the VPC.\" The customer's manager is waiting for your message. The log lines that you know show timeouts for one database, and other connections are fine.",
+    "options": [
+      {
+        "t": "Ask for the log lines behind the claim. Tell the manager what is certain now, and what you check next",
+        "why": "Best. Packet loss would hit other connections too, so the claim doesn't fit. The manager gets facts instead of a guess."
+      },
+      {
+        "t": "Pass the sentence on as it is, since the tool has read all of the logs and you have seen only a part",
+        "why": "Worst. Now the customer's network team spends the afternoon on a wrong track, with your name on it."
+      },
+      {
+        "t": "Pass it on, but add that an AI tool thinks so and that the customer's network team should confirm it",
+        "why": "This moves the check to the customer. It's still a guess that doesn't fit the facts."
+      },
+      {
+        "t": "Ignore the tool from now on, since it was wrong here, and read all of the logs line by line yourself",
+        "why": "It can still help to group and search. Only its conclusions need a check."
+      }
+    ],
+    "best": 0,
+    "worst": 1,
+    "basis": "original",
+    "from": [
+      "support-reports:sup-j21"
+    ]
   }
 ]);

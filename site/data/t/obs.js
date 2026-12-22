@@ -57,14 +57,19 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "opentelemetry"
     ],
     "topics": [
-      "obs"
+      "obs",
+      "scripts"
     ],
     "roles": [
-      "solutions"
+      "solutions",
+      "support"
     ],
     "from": [
       "solutions-prep:structured-log"
-    ]
+    ],
+    "imp": {
+      "support": "less"
+    }
   },
   {
     "id": "opentelemetry",

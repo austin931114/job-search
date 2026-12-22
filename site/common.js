@@ -131,7 +131,8 @@
     return {
       id: id, name: (t && t.name) || base.name, color: base.color,
       tier: t ? (t.tier || 'less') : 'skip', n: t ? r.topics.indexOf(t) + 1 : 0,
-      minutes: t ? t.minutes : 0, why: t ? t.why : '', guide: t ? t.guide : '', who: t ? t.who : ''
+      minutes: t ? t.minutes : 0, why: t ? t.why : '', guide: t ? t.guide : '', who: t ? t.who : '',
+      interview: t ? t.interview || '' : ''
     };
   }
   // Priority of a topic for the current role: its place in the profile, or after all of them.

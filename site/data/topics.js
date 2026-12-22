@@ -271,5 +271,29 @@ window.TOPIC_LIST = [
   {
     "id": "web",
     "name": "Web and mobile apps"
+  },
+  {
+    "id": "webbase",
+    "name": "Web basics: HTTP, browsers, certificates and DNS"
+  },
+  {
+    "id": "scripts",
+    "name": "Log files and small scripts"
+  },
+  {
+    "id": "osbasics",
+    "name": "Operating system basics"
+  },
+  {
+    "id": "customers",
+    "name": "Working with customers"
+  },
+  {
+    "id": "aitools",
+    "name": "AI tools at work"
+  },
+  {
+    "id": "websec",
+    "name": "Attacks and protection"
   }
 ];
