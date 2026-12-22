@@ -7,6 +7,7 @@ Checked on 2026-12-22, for entry and mid level roles in Northern Virginia and re
 - **The round is a customer conversation with a diagram.** You get a vague need, ask questions, draw five to seven boxes, say what breaks, and pick one option.
 - **Most of the risk is at the start.** A candidate for OpenAI's forward deployed role was stopped for designing before asking about the customer ([blog account][cand-openai]). A candidate who got an offer from Databricks said that skipping the stakeholder questions would have failed the round ([candidate report][cand-dbx]).
 - **Learn one answer shape and four designs.** The shape is topic 1. The designs are topics 3 to 6. Topics 7 to 12 are the parts you reach for when someone asks "what happens when that fails?"
+- **One employer says what it grades.** DataDome's integration case for a remote US role checks whether you can "understand a technical product, explain how it is deployed, adapt to different stakeholders, and connect technical capabilities to customer outcomes" ([posting][ddome-job]).
 - **Skip large-scale theory.** Sharding, consensus, consistent hashing and the CAP theorem appear in 0 of the 858 postings I counted, and in none of the role guides and candidate reports I read.
 - **Expect practical coding next to it.** Databricks lists a design interview and a live coding assessment in the same process ([posting][dbx-job]).
 
@@ -58,13 +59,14 @@ I counted words in 858 US postings from 165 companies, taken from public Greenho
 | Caching, idempotency | under 1% each | 1% and under 1% | under 1% each | 0% and 2% |
 | Change data capture, dead-letter queue | 0% | 0% | 0% | 0% |
 
-Postings ask for integration and design, and they almost never name the building blocks. So the tags on queues, idempotency, retries and rate limits do not rest on postings. They rest on a few explicit postings, on employer guides, and on candidate reports. Gusto, for example, asks its forward deployed solutions engineers for "webhooks, event-driven systems, auth patterns, data modeling, idempotency, and failure modes, not just happy-path builds" ([posting][gusto-job]).
+Postings ask for integration and design, and they almost never name the building blocks. So the tags on queues, idempotency, retries and rate limits do not rest on postings. They rest on a few explicit postings, on employer guides, and on candidate reports. Gusto, for example, asks its forward deployed solutions engineers for "webhooks, event-driven systems, auth patterns, data modeling, idempotency, and failure modes, not just happy-path builds" ([posting][gusto-job]). Applied Systems wants a remote implementation engineer to guide customers on "webhook strategies, retry and failure handling, schema design" ([posting][applied-job]).
 
 ### What employers publish about the round
 
 | Employer and role | What it says |
 |---|---|
-| Databricks, senior solutions architect | The process includes a "Design and Architecture Interview", then live coding, then a presentation ([posting][dbx-job]). Its 2025 prep guide says you act as the architect, "asking questions to understand customer needs" before you pitch ([guide][dbx-prep]). |
+| Databricks, solutions architect for federal healthcare (Maryland, Virginia and DC, 6+ years) | The third of six steps is a "Design and Architecture Interview", before live coding and a presentation ([posting][dbx-job]). Its 2025 prep guide says you act as the architect, "asking questions to understand customer needs" before you pitch ([guide][dbx-prep]). |
+| DataDome, forward deployed solution engineer (remote US, 5+ years, 3+ considered) | A practical case built around an integration, plus a customer-facing presentation. The posting says what it grades ([posting][ddome-job]). |
 | Mistral, infrastructure solution architect (Europe) | A 60-minute system design interview ([posting][mistral-job]) |
 | Deepgram, senior pre-sales solutions engineer (Singapore) | "Expect discovery, solution design, and a short hands-on exercise", plus an architecture walkthrough of a past win ([posting][deepgram-job]) |
 | GitLab, solutions architect | A 60-minute mock customer meeting with published grading criteria ([panel instructions][gitlab-panel]) |
@@ -107,7 +109,7 @@ The minutes are my own split. Qualtrics describes the same order: gather require
 
 ### Level 2: working depth
 
-Eight questions cover most prompts. Each one matters because the answer changes a box.
+Eight questions cover most prompts. Each one matters because the answer changes a box. Salesforce's guide for architects raises many of the same points before you pick a tool: timing, whether to copy the data, which system is right, what the user must see, and what happens on failure ([Salesforce][sf-dataint]).
 
 | Ask | The answer decides |
 |---|---|
@@ -155,7 +157,7 @@ Common follow-ups:
 **Q2. "Halfway through, I am adding a requirement: some of this data may not leave the country. What changes?"** More important. Rests on a [vendor guide][vendor-aws] that describes interviewers raising requirements, and inference.
 
 - *Say:* "The flow stays the same, but where each box runs changes. I would go box by box: storage, queue, logs, backups and any outside AI service. Then I would ask which fields the rule covers, because removing them early may be cheaper than moving everything."
-- *Then the detail:* Logs, error trackers and backups are the copies people forget. Say what you would check with the customer's legal or security team instead of guessing the law.
+- *Then the detail:* Logs, error trackers and backups are copies too, and easy to forget. Say what you would check with the customer's legal or security team instead of guessing the law.
 
 **Q3. "You described two designs. Which one do you pick?"** More important. Rests on Palantir's advice to explain the alternatives and still "arrive at some concrete approach" ([Palantir][palantir]).
 
@@ -191,7 +193,7 @@ Then say it back: "So this is a one-way flow of about 4,000 results a day from t
 
 ## 2. How interviewers grade
 
-**More important.** Rests on published criteria from [Qualtrics][qualtrics] and [GitLab][gitlab-panel], and guidance from [Palantir][palantir] and [OpenAI][openai-guide]. I found no employer that publishes a rubric for this exact round.
+**More important.** Rests on published criteria from [DataDome][ddome-job], [GitLab][gitlab-panel] and [Qualtrics][qualtrics], and guidance from [Palantir][palantir] and [OpenAI][openai-guide]. DataDome's one sentence is the closest match. I found no employer that publishes a full rubric for this round.
 
 ### Level 1: the core idea
 
@@ -207,7 +209,8 @@ They grade how you get to the design more than the design. OpenAI says its inter
 |---|---|---|
 | You solve the stated need | A design that misses the requirements "significantly lowers your chances of passing" ([Qualtrics][qualtrics]) | "Let me repeat the goal before I draw." |
 | You ask useful questions | "Discovery Skills" ([GitLab][gitlab-panel]) | "What does a mistake cost you today?" |
-| You connect parts to value | "Value Articulation" ([GitLab][gitlab-panel]) | "This box is what cuts the phone calls." |
+| You connect parts to value | "Connect technical capabilities to customer outcomes" ([DataDome][ddome-job]) | "This box is what cuts the phone calls." |
+| You fit the message to the listener | "Adapt to different stakeholders" ([DataDome][ddome-job]) | "For your security team, the short answer is this." |
 | You plan for failure | "Anticipate various production failure scenarios" ([Qualtrics][qualtrics]) | "If their API is down, orders wait here and nothing is lost." |
 | You can defend each part | If you choose a message queue over a REST API, "be prepared to explain your reasoning" ([Qualtrics][qualtrics]) | "I need the queue because their side closes at night." |
 | You decide | "Deliver a functioning idea first, then expand it afterwards" ([Palantir][palantir]) | "I would ship this version. Here is what it gives up." |
@@ -260,7 +263,7 @@ How this differs from a senior software round (my reading of the sources above):
 **Q2. "You have five minutes with the customer's operations lead. What do you ask?"** More important. Rests on two candidate reports ([OpenAI][cand-openai], [Databricks][cand-dbx]) and discovery appearing in 45% of target postings.
 
 - *Say:* "Show me the last time this went wrong. Who noticed, what did it cost, and what did they do by hand? Then: how many a day, how soon does someone act on it, and what would make you call this a success in three months?"
-- *Then the detail:* Start with a real event, because people describe events more accurately than processes. End with a number.
+- *Then the detail:* Start with a real event, because it brings out details and numbers that a general description hides. End with a target.
 
 **Q3. "Explain this design to their finance director."** Less important. Rests on postings: about half (53%) of target postings name executives or non-technical audiences.
 
@@ -304,10 +307,11 @@ A CRM (customer relationship management system) is where sales teams keep custom
 ### Level 2: working depth
 
 ```
-CRM --(change events, or "modified since" query)--> Intake --> Queue --> Worker --> Our database
- ^                                                                         |
- |                                                                         +--> Error list for a person
- +------------------- Nightly check: compare counts and IDs <----------------- Our database
+CRM --(events or a "changed since" query)--> Queue --> Worker --> Our database
+                                                         |
+                                                         +--> Errors: a person looks
+
+NIGHTLY  Compare counts and IDs on both sides --> Fix the differences
 ```
 
 1. **Connect.** Use OAuth so nobody shares a password. Use a separate integration user. Salesforce's own guidance includes an API-only user for this ([Integration Patterns][sf-patterns]).
@@ -329,10 +333,10 @@ Salesforce names its integration patterns, and the names are useful words for th
 
 Common follow-ups:
 
-- **"They have 40 custom fields."** Sync the ten someone uses. Store the rest later, on request.
+- **"They have 40 custom fields."** Sync the ten someone uses. Add the rest later, on request.
 - **"Their admin renames a field."** The write fails or goes empty. Check the schema daily and alert before the sync runs.
 - **"The CRM is down for an hour."** Our side keeps working, changes wait in the queue, and we resume from the last saved point.
-- **"Should reps see our data inside the CRM?"** Either copy a few summary fields over, or show a live panel. Copying lets them report on it. A panel is always current.
+- **"Should reps see our data inside the CRM?"** Either copy a few summary fields over, or show a live panel. Copying lets them report on it. A panel is always current. Salesforce's first rule is to avoid copying data unless you need to ([Salesforce][sf-dataint]).
 
 ### Level 3: deep dive
 
@@ -340,8 +344,11 @@ Common follow-ups:
 - **What polling costs.** Asking about 5 object types every minute is 7,200 calls a day, about 6% of 115,000. Asking about every record one by one is what empties the allowance (see [prompt 6](#prompt-6-the-integration-that-ate-the-api-allowance)).
 - **Batch sizes.** Salesforce accepts up to 200 records per collections call and returns up to 2,000 per query page ([REST API guide][sf-rest]). Above 2,000 records, Salesforce points to Bulk API 2.0 ([Salesforce limits][sf-limits]). HubSpot batches take up to 100 records ([HubSpot contacts][hs-contacts]).
 - **HubSpot speed.** 110 requests per 10 seconds per account for marketplace OAuth apps ([usage guidelines][hs-usage]). Search is slower: 5 requests per second and at most 10,000 results per query ([search API][hs-search]).
+- **Success can hide failures.** A Salesforce batch call can return 200 while single records inside it failed. Read the result for each record ([REST API guide][sf-rest]). [Prompt 10](#prompt-10-the-missing-orders) is built on this kind of trap.
+- **Upsert can create by surprise.** If your ID was lost, for example when two accounts were merged, nothing matches and Salesforce creates a new record. When you only ever update, say so: single-record calls have an update-only option ([REST API guide][sf-rest]).
 - **Ambiguous match.** If an external ID matches several records, Salesforce returns a 300 error and writes nothing ([REST API guide][sf-rest]). Treat that as work for a person, not a retry.
-- **Event memory.** Salesforce keeps change events for 72 hours and gives each a replay ID ([Integration Patterns][sf-patterns]). If your side is down longer, you need a full comparison.
+- **Event memory.** Salesforce keeps high-volume events for 72 hours and gives each a replay ID ([Integration Patterns][sf-patterns]). If your side is down longer, you need a full comparison.
+- **Which Salesforce event tool.** Change Data Capture for plain record changes, Platform Events when you need your own message format. Salesforce marks neither one as suited to large volumes ([data guide][sf-dataint]). The older Outbound Messages still work, but Salesforce does not plan to invest in them further ([event guide][sf-event]).
 - **Record locks.** Salesforce advises grouping child records by parent in bulk loads to avoid lock conflicts ([Integration Patterns][sf-patterns]).
 - **A real product's settings.** Outreach pulls CRM changes every 10 minutes by default, and waits 60 seconds before pushing an update so that several edits go out as one call ([Outreach][outreach]).
 
@@ -414,12 +421,11 @@ Give every field one owner, match records once, send only changes, and never rea
 ### Level 2: working depth
 
 ```
-System A --changes--> Queue A --> Worker --(update or insert, marked "from sync")--> System B
-System B --changes--> Queue B --> Worker --(update or insert, marked "from sync")--> System A
-                                    |
-                    Link table: ID in A, ID in B, last change seen on each side
-                                    |
-                    Nightly compare: missing, extra, different
+System A --changes--> Queue A --> Worker A --(marked "from sync")--> System B
+System B --changes--> Queue B --> Worker B --(marked "from sync")--> System A
+
+Both workers use   Link table: ID in A, ID in B, last change seen on each side
+NIGHTLY            Compare A and B --> missing, extra, different
 ```
 
 **How to notice changes**
@@ -431,7 +437,7 @@ System B --changes--> Queue B --> Worker --(update or insert, marked "from sync"
 | Webhooks | Fast, few calls | Can be lost, repeated or out of order |
 | Change data capture | Catches deletes, keeps order | Needs database access or a paid feature |
 
-Most real designs use one fast method plus a slow full comparison.
+My default is one fast method plus a slow full comparison.
 
 **Who wins when both sides change?** One CRM vendor's guide describes three patterns ([Virtuous][virtuous]):
 
@@ -453,7 +459,8 @@ Common follow-ups:
 
 - **The timestamp trap.** If you ask for "modified after 10:00:00", a record saved in that same second can be missed. Ask from a little before the last point and rely on update-or-insert to absorb repeats. Airbyte describes its incremental syncs as at-least-once for this kind of reason ([Airbyte][airbyte]).
 - **Save the bookmark last.** Store the new position only after the writes succeed. A crash then repeats work and does not skip it. Use the source system's clock, not yours.
-- **Bookmarks expire.** Microsoft Graph change tokens for directory objects last 7 days ([Graph delta query][graph-delta]). Salesforce change events last 72 hours ([Integration Patterns][sf-patterns]). Salesforce's list of deleted records goes back 15 days, and its list of updated records 30 days ([REST API guide][sf-rest]). A longer outage means a full comparison.
+- **Bookmarks expire.** Microsoft Graph change tokens for directory objects last 7 days ([Graph delta query][graph-delta]). Salesforce keeps high-volume events for 72 hours ([Integration Patterns][sf-patterns]). Salesforce's list of deleted records goes back 15 days, and its list of updated records 30 days ([REST API guide][sf-rest]). A longer outage means a full comparison.
+- **New field, old data.** In HubSpot's Salesforce integration, a new field mapping does not copy existing values. Someone has to resync them. For a contact that never synced that field, the first sync starts from Salesforce's value, which can overwrite a newer one in HubSpot ([HubSpot][hs-map]).
 - **Delete safety.** Microsoft's account provisioning has a deletion threshold: above it, an admin must approve before anything is removed ([Microsoft Entra][entra-delete]). Copy the idea.
 - **How often to compare.** Virtuous suggests every 4 to 12 hours, so that normal events have time to arrive first ([Virtuous][virtuous]). HubSpot's data sync checks for changes every 5 minutes ([HubSpot data sync][hs-datasync]).
 - **Cost of a full comparison.** 600,000 records at 100 per call is 6,000 calls. At 10 calls a second that is 10 minutes, so nightly is realistic.
@@ -514,7 +521,7 @@ In the interview, say the fixes in that order: ownership prevents it, the pause 
 
 ## 5. Event-driven pipeline with webhooks and queues
 
-**Less important** as a full design. Rests on postings: webhooks, queues, Kafka or event-driven systems appear in 7% of target postings. The question inside it, webhook or polling, is more important. [Gusto][gusto-job], [Checkr][checkr-job] and [Merge][merge-job] all list webhooks as something you must understand.
+**Less important** as a full design. Rests on postings: webhooks, queues, Kafka or event-driven systems appear in 7% of target postings. The question inside it, webhook or polling, is more important. [Gusto][gusto-job], [Checkr][checkr-job], [Merge][merge-job] and [Applied Systems][applied-job] all name webhooks in their duties or requirements.
 
 ### Level 1: the core idea
 
@@ -527,11 +534,12 @@ Accept fast, save first, work later, and expect repeats.
 ### Level 2: working depth
 
 ```
-Sender --webhook--> Receiver --> Queue --> Worker --> Database --> Screen or report
-                      |                     |
-                      +--> Raw event store  +--(after 5 failures)--> Dead-letter queue --> Alert, fix, replay
-                                |
-Sender <--"what changed since?"-- Hourly gap check
+Sender --webhook--> Receiver --> Queue --> Worker --> Database --> Screen, report
+                       |                     |
+                       v                     v  after 5 failures
+                Raw event store       Dead-letter queue --> Alert, fix, replay
+
+HOURLY  Ask the sender "what changed since?" --> Fill the gaps
 ```
 
 **Webhook or polling?**
@@ -545,6 +553,8 @@ Sender <--"what changed since?"-- Hourly gap check
 | Needs | A public, secured address | Only outgoing access |
 
 Pick webhooks when someone acts within minutes. Pick polling when the source has no webhooks, when the customer's network blocks incoming calls, or when hourly is fine. Shopify tells developers not to rely on webhooks alone and to run reconciliation jobs ([Shopify][shopify-hooks]).
+
+**When not to use events at all.** Salesforce names two cases: a person is waiting for the answer, or the data changes so rarely that a batch is simpler ([event guide][sf-event]).
 
 **Why each box is there**
 
@@ -576,7 +586,7 @@ So a two-hour outage loses nothing from Stripe, and loses every GitHub event unl
 
 - **Order and repeats.** Stripe does not promise order, says duplicates happen, and warns against using the event's `created` time to sort them ([Stripe][stripe-webhooks]).
 - **Signatures.** The usual method is HMAC-SHA256, a keyed fingerprint, over the message ID, timestamp and body ([Standard Webhooks][std-webhooks]). Use the raw body, because parsing and rewriting JSON changes the bytes. Compare in constant time, and reject timestamps more than about 5 minutes off ([OWASP][owasp-webhook]).
-- **How long to keep event IDs.** At least as long as the sender may resend. Stripe retries for 3 days and allows manual resends for up to 30 ([Stripe][stripe-webhooks]), so 30 days is a sensible choice there.
+- **How long to keep event IDs.** Across the sender's whole retry period ([OWASP][owasp-webhook]), and longer if someone can resend by hand. Stripe retries for 3 days and allows manual resends for up to 30 ([Stripe][stripe-webhooks]), so 30 days is a sensible choice there.
 - **Managed event buses also give up.** Amazon EventBridge retries for 24 hours and up to 185 times, then drops the event unless you set a dead-letter queue ([EventBridge][eb-retry]). Azure Event Grid defaults to 30 attempts or 24 hours ([Event Grid][eg-retry]).
 - **Queue plus AWS Lambda.** AWS advises a visibility timeout of at least 6 times the function timeout and at least 5 receives before the dead-letter queue. By default one failure returns the whole batch, unless you report failures item by item ([Lambda with SQS][lambda-sqs]).
 
@@ -646,16 +656,23 @@ Find the right passages that this user is allowed to see, make the model answer 
 ### Level 2: working depth
 
 ```
-PREPARE   Documents --> Extract text --> Split into passages --> Add title, date, who may read --> Search index
-                                                                                                      ^
-ANSWER    Question + user identity --> Search (keyword + meaning, filtered by permission) ------------+
-                                          |
-                                          +--> Rerank --> Best passages + question --> Model --> Answer with sources
-                                                                                          |
-                                                                            Log, feedback, weekly test set
+PREPARE  Documents --> Extract text --> Split --> Add title, date, who may read
+                                                               |
+                                                               v
+                                                          Search index
+                                                               ^
+                                                               |
+ANSWER   Question + who is asking --> Search by keyword and meaning,
+                                      only what this person may read
+                                                               |
+                                                               v
+                            Answer with sources <-- Model <-- Rerank
+                                     |
+                                     v
+                       Log, feedback, weekly test set
 ```
 
-- **Why search at all?** If everything is under about 200,000 tokens, roughly 500 pages, Anthropic says you can put it all in the prompt and skip retrieval ([Anthropic][ctx-retrieval]).
+- **Why search at all?** A small set of documents can go straight into the prompt. In 2024 Anthropic drew that line at about 200,000 tokens, roughly 500 pages ([Anthropic][ctx-retrieval]). Most Claude models now accept 1 million ([Claude docs][claude-ctx]), so ask how big the set is before you design a search.
 - **Why two kinds of search?** Search by meaning finds "time off" when the user types "vacation". Keyword search finds exact codes and part numbers, which meaning search can miss ([Anthropic][ctx-retrieval]).
 - **Permissions.** Apply them inside the search, not after the answer. Every passage needs its own copy of the document's permissions ([Azure AI Search][az-doclevel]).
 - **Evaluation.** Test retrieval first, then the answer. Microsoft lists groundedness, completeness, utilization, relevance and correctness as measures for the answer ([Microsoft][az-rag-eval]).
@@ -727,7 +744,7 @@ Common follow-ups:
 **Q4. "Why retrieval and not one very long prompt?"** Less important. Rests on inference.
 
 - *Say:* "For a small set of documents I would use the long prompt. Retrieval earns its place when documents outgrow the prompt, change often, or have different permissions."
-- *Then the detail:* Anthropic puts the line at about 200,000 tokens ([Anthropic][ctx-retrieval]). Mention cost too: you pay for a long prompt on every question, although prompt caching lowers that.
+- *Then the detail:* Bring the cost. At $2 per million input tokens ([Claude Sonnet 5.6 price][claude-models]), a 500,000-token prompt costs about $1 per question before caching. Five retrieved passages of 500 tokens cost half a cent.
 
 **Q5. "Explain how an HNSW index builds its graph."** Can skip. Rests on inference: no role guide I read mentions it.
 
@@ -826,7 +843,7 @@ Common follow-ups:
 - *Say:* "Nobody is waiting for the result, and their system is slow in the mornings. The queue holds the work until they can take it. If a person needed the answer on the screen, I would call directly with a short timeout."
 - *Then the detail:* Name the cost too: the user sees "saved, syncing" instead of "done".
 
-**Q2. "The worker crashes halfway through a message. What happens?"** More important. Rests on inference. It is the standard test of whether you understand at-least-once.
+**Q2. "The worker crashes halfway through a message. What happens?"** More important. Rests on inference. It checks whether you understand at-least-once.
 
 - *Say:* "The message was only hidden, not deleted. The timer runs out and another worker picks it up and starts again. So the first half may happen twice, and each step has to be safe to repeat."
 - *Then the detail:* Set the hiding time longer than the slowest normal job, or extend it while working. Too short causes double work. Too long delays recovery.
@@ -1001,7 +1018,7 @@ Common follow-ups:
 **Q1. "The customer says they need real time. What do you say?"** More important. Rests on 14% of target postings using the phrase, and inference.
 
 - *Say:* "I ask what happens in the minute after the number changes. If nobody acts, five minutes is probably fine, and it costs much less. If a person is standing there waiting, then we talk about seconds."
-- *Then the detail:* Offer two prices. "Every 15 minutes, live in three weeks. Within seconds, live in three months, with someone on call." Customers often choose the first.
+- *Then the detail:* Offer two prices. "Every 15 minutes, live in three weeks. Within seconds, live in three months, with someone on call." Then let them choose.
 
 **Q2. "Last night's job failed halfway. Is it safe to run again?"** Less important. Rests on inference and [Airflow's best practices][airflow-best].
 
@@ -1060,9 +1077,9 @@ The third way, in SQL:
 ```sql
 BEGIN;
 INSERT INTO processed_events (event_id) VALUES ('evt_123')
-ON CONFLICT DO NOTHING;            -- 0 rows inserted: seen before, so your code stops here
+ON CONFLICT DO NOTHING;  -- 0 rows inserted: seen before, so your code stops here
 UPDATE accounts SET credit = credit + 10 WHERE id = 7;
-COMMIT;                            -- both are saved, or neither is
+COMMIT;                  -- both are saved, or neither is
 ```
 
 The two writes must succeed or fail together. If you save the ID first and crash, the work is skipped forever. If you do the work first and crash, it happens twice.
@@ -1079,6 +1096,7 @@ Common follow-ups:
 - **Consequence:** if your retry can happen days later, a 24-hour key is not enough. Check whether the object exists before you create it.
 - **Same key, different request.** A proposed web standard suggests 422 for a reused key with a different body and 409 when the first request is still running ([draft standard][idem-draft], not final).
 - **Amazon's advice.** The caller supplies the request ID, the ID is saved in the same step as the change, and a late repeat gets an equivalent answer, not an error ([Builders' Library][bl-idem]).
+- **Salesforce's advice.** The most typical way to build a receiver that is safe to repeat is to track unique message IDs sent by the caller ([Integration Patterns][sf-patterns]).
 - **Built-in helpers have windows.** SQS FIFO removes duplicates for 5 minutes ([SQS FIFO][sqs-fifo-dedupe]). The AWS Powertools helper for Python remembers for 1 hour by default ([Powertools][powertools]). A repeat after the window runs again.
 - **"Exactly once."** Between two systems, it means at-least-once delivery plus a receiver that ignores repeats. Kafka can offer it inside Kafka, and says other destinations generally need to cooperate ([Kafka design][kafka-design]).
 
@@ -1098,7 +1116,7 @@ Common follow-ups:
 - *Say:* "Yes, with the same key as the first try. If the first one worked, they return that result. If it did not, this one does the work. Without a key, I would look up whether the payment exists before trying again."
 - *Then the detail:* A timeout means "unknown", not "failed". A new key on each retry defeats the purpose.
 
-**Q2. "The same message reaches your worker twice. What happens?"** More important. Rests on inference: every common queue and webhook sender says this can happen.
+**Q2. "The same message reaches your worker twice. What happens?"** More important. Rests on inference. Amazon SQS and Stripe both say it can happen ([SQS][sqs-std], [Stripe][stripe-webhooks]).
 
 - *Say:* "Nothing bad. The worker records the message ID in the same transaction as the change. The second time, the ID is already there, so it skips the work and reports success."
 - *Then the detail:* The ID and the change must be saved together. If the work calls another system, pass the same ID along as its key.
@@ -1131,7 +1149,7 @@ A climbing gym chain renews 14,000 memberships on the first of the month. The jo
 
 ## 11. Retries
 
-**More important.** Rests on a blog account that lists retry patterns among the technical questions ([OpenAI][cand-openai]) and on an applied AI engineer posting that names "retries, idempotency, partial failure" ([Appian][appian-job]). The words "retry" or "rate limit" appear in about 1% of postings.
+**More important.** Rests on a blog account that lists retry patterns among the technical questions ([OpenAI][cand-openai]), and on two postings: "retry and failure handling" for a remote implementation engineer ([Applied Systems][applied-job]) and "retries, idempotency, partial failure" for an applied AI engineer ([Appian][appian-job]). The words "retry" or "rate limit" appear in about 1% of postings.
 
 ### Level 1: the core idea
 
@@ -1173,7 +1191,7 @@ Common follow-ups:
 - **Retry budget.** Google caps retries at 3 attempts per request and at 10% of a client's requests. In the worst case that cuts the extra load from 3 times to 1.1 times ([Google SRE][sre-overload]).
 - **Choosing a timeout.** Amazon picks an acceptable rate of false timeouts, such as 0.1%, and sets the timeout at the matching point, the 99.9th percentile of response time ([Builders' Library][bl-retries]).
 - **Short retries do not survive an outage.** With waits of 1, 2, 4, 8, 16, 32 and 60 seconds, you give up after about 2 minutes. An hour's outage needs a queue that holds the work, not a loop in memory.
-- **Built-in retries you may forget.** Lambda retries a failed asynchronous call twice, after 1 minute and then 2 ([Lambda][lambda-async]). SDKs often retry too. Count them before adding your own.
+- **Built-in retries you may forget.** Lambda retries a failed asynchronous call twice, after 1 minute and then 2 ([Lambda][lambda-async]). Anthropic's SDK also retries on its own ([Claude][claude-rl]). Count these before adding your own.
 - **Daily limits are different.** If you get a 429 because the day's allowance is gone, a growing wait will not help. Pause the job until the limit resets.
 - **Retry-After has two forms:** a number of seconds, or a date ([RFC 9110][rfc9110]). Handle both.
 
@@ -1240,7 +1258,7 @@ Know the budget, spend it on purpose, and slow down before you are told to.
 
 ### Level 2: working depth
 
-**Four kinds of limit**, and most APIs have more than one:
+**Four kinds of limit.** One API can have several at once:
 
 | Kind | Example | What helps |
 |---|---|---|
@@ -1358,20 +1376,20 @@ All ten are invented. Practice each one out loud for 20 minutes before you read 
 **Math.** Their allowance is 100,000 + 320 x 1,000 = 420,000 calls per 24 hours ([Salesforce limits][sf-limits]). At 200 records per call ([REST API guide][sf-rest]), 48,000 accounts take 240 calls. With 300 alerts, that is 540 calls, about 0.1% of the allowance.
 
 ```
-NIGHTLY  Our database --> Changed accounts --> Batches of 200 --> Salesforce (upsert by our ID)
-                                                    |
-                                                    +--> Rejected rows --> Review list
-URGENT   Certificate expires --> Queue --> Worker --> Salesforce: one task for the rep
-CHECK    Every Monday: compare totals per branch --> Report the differences
+NIGHTLY  Changed accounts --> Batches of 200 --> Salesforce (update, never create)
+                                                 |
+                                                 +--> Rejected rows --> Review list
+URGENT   Certificate expires --> Queue --> Worker --> Salesforce: task for the rep
+MONDAY   Compare totals per branch --> Report the differences
 ```
 
 **Say it**
 
-> The data goes one way, from us to them, at two speeds, so I would build two small paths. Each night we find the accounts whose numbers changed and write them in batches of 200, matched on our own account ID, so running it twice is harmless. Rows that Salesforce rejects go to a list that one person reviews. Expired certificates are urgent and few, so each one goes through a queue and becomes a task for the rep within minutes. If Salesforce is down, both paths wait and catch up. We use about 0.1% of their daily calls, so we will not disturb their other tools. I would start with one branch and three fields. Success is reps opening these tasks, and fewer calls to our support team asking who is certified.
+> The data goes one way, from us to them, at two speeds, so I would build two small paths. Each night we find the accounts whose numbers changed and write them in batches of 200, using the Salesforce ID we saved when we linked each account. We only update and never create, so running it twice is harmless. Rows that Salesforce rejects go to a list that one person reviews. Expired certificates are urgent and few, so each one goes through a queue and becomes a task for the rep within minutes. If Salesforce is down, both paths wait and catch up. We use about 0.1% of their daily calls, so we will not disturb their other tools. I would start with one branch and three fields. Success is reps opening these tasks, and fewer calls to our support team asking who is certified.
 
 **What breaks**
 
-- An account was merged in Salesforce, so our ID is gone. The row lands on the review list.
+- An account was merged in Salesforce, so the ID we saved is gone. The update fails and the row lands on the review list. A plain upsert would have created a second account ([REST API guide][sf-rest]).
 - The same expiry fires twice. The key is certificate ID plus expiry date, so there is one task.
 - An admin removes a field. A check before the nightly run catches it and alerts us.
 
@@ -1392,7 +1410,7 @@ CHECK    Every Monday: compare totals per branch --> Report the differences
 - How soon? Within 10 minutes.
 - Any duplicates today? "Maybe 4%." That is about 3,400 people.
 
-**The key insight.** Those answers turn a two-way sync into two one-way flows. Phone and email go from app to CRM. Status goes from CRM to app. No field has two owners, so there are no conflicts to settle.
+**What the answers change.** They turn a two-way sync into two one-way flows. Phone and email go from app to CRM. Status goes from CRM to app. No field has two owners, so there are no conflicts to settle.
 
 ```
 Scheduling app --phone, email--> Queue --> Worker A --> CRM
@@ -1404,7 +1422,7 @@ Every night: compare both sides --> missing, extra, different --> One named pers
 
 **Say it**
 
-> I would start with who owns each field. Volunteers own their phone and email in the app, and staff own status in the CRM. So this is really two one-way syncs, which is much safer. First we clean up. We match people on email and phone together, link the clear matches, and give the unclear ones to staff. The link table stores both IDs, so we never match by name again. After that, each change goes through a queue, and a worker writes only the fields it is allowed to write. That also stops loops. Each night we compare both sides and send one person a short list. I would go live with one city first, and call it done when the nightly list has been under ten people for two weeks.
+> I would start with who owns each field. Volunteers own their phone and email in the app, and staff own status in the CRM. So this is really two one-way syncs, which is much safer. First we clean up. We match people on email and phone together, link the clear matches, and give the unclear ones to staff. The link table stores both IDs, so we only match people once. After that, each change goes through a queue, and a worker writes only the fields it is allowed to write. That also stops loops. Each night we compare both sides and send one person a short list. I would go live with one city first, and call it done when the nightly list has been under ten people for two weeks.
 
 **What breaks**
 
@@ -1433,10 +1451,10 @@ Every night: compare both sides --> missing, extra, different --> One named pers
 **Math.** 300,000 events a day is about 3.5 a second, and 70 a second in a storm. At 100 milliseconds each, 7 workers just keep up. With 15 we can handle 150 a second.
 
 ```
-Garages --webhook--> Receiver --> Queue (grouped by job) --> Workers --> Job table --> Live board
-                        |                                       |
-                        |                                       +--> Dead-letter queue --> Alert
-                        +--> Raw event store --> Nightly billing
+Garages --> Receiver --> Queue (by job) --> Workers --> Job table --> Live board
+               |                               |
+               |                               +--> Dead-letter queue --> Alert
+               +--> Raw event store --> Nightly billing
 ```
 
 **Say it**
@@ -1445,7 +1463,7 @@ Garages --webhook--> Receiver --> Queue (grouped by job) --> Workers --> Job tab
 
 **What breaks**
 
-- We are down for 30 minutes in a storm. About 126,000 events wait. At 150 a second, with 70 still arriving, that clears in about 26 minutes. Show the newest jobs first.
+- Our workers stop for 30 minutes in a storm. About 126,000 events wait in the queue. At 150 a second, with 70 still arriving, that clears in about 26 minutes. Show the newest jobs first.
 - A garage goes silent. No event looks the same as no news. Alert when an open job has no update for 30 minutes.
 - "Done" arrives before "arrived". The job only moves forward, never back.
 - A garage's clock is wrong. Store their time and ours.
@@ -1467,16 +1485,17 @@ Garages --webhook--> Receiver --> Queue (grouped by job) --> Workers --> Job tab
 - How often do documents change? Weekly. Contracts are restricted, about 1,200 files.
 - How will you judge it? Fewer emails, and no leak of a restricted file.
 
-**Math.** 9,000 documents x 12 pages x about 500 tokens = 54 million tokens. That is far above the 200,000 or so that fit in one prompt ([Anthropic][ctx-retrieval]), so we need retrieval. At 512 tokens per passage with 25% overlap, it is about 140,000 passages and under 1 GB of vectors. That is small, so any search service will do.
+**Math.** 9,000 documents x 12 pages x about 500 tokens = 54 million tokens. Even a model that accepts 1 million tokens cannot take that in one prompt ([Claude docs][claude-ctx]), so we need retrieval. At 512 tokens per passage with 25% overlap, it is about 140,000 passages and under 1 GB of vectors. That is small, so any search service will do.
 
 ```
-PREPARE  SharePoint --changes and permissions--> Extract, split, label --> Search index
-                                                                              ^
-ASK      Staff member (signed in) --> App --> Search: keyword + meaning ------+
-                                               only files their groups may read
-                                                  |
-                                                  v
-                                     Rerank --> Model --> Answer with links to the pages
+PREPARE  SharePoint --files, permissions--> Extract, split, label --> Index
+                                                                        ^
+                                                                        |
+ASK      Signed-in person --> App --> Search by keyword and meaning ----+
+                                      (only files their groups may read)
+                                          |
+                                          v
+                                      Rerank --> Model --> Answer with page links
 LEARN    Log question, passages, answer, rating --> Weekly review --> Test set
 ```
 
@@ -1497,7 +1516,7 @@ LEARN    Log question, passages, answer, rating --> Weekly review --> Test set
 
 ### Prompt 5. The file that comes at 2 a.m.
 
-**Less important.** Rests on inference: older systems that only export files are common in implementation work, and 72% of implementation postings ask for APIs or integrations.
+**Less important.** Rests on inference. 72% of implementation postings ask for APIs or integrations, and not every customer system can offer an API.
 
 > A benefits company covers workers at 40 employers. Each employer sends a full list of covered people as a file at 2 a.m. Our pharmacy product must know who is covered. The project lead asks for real-time updates. Design it.
 
@@ -1508,14 +1527,14 @@ LEARN    Log question, passages, answer, rating --> Weekly review --> Test set
 - What happens to someone hired at noon? About 30 people a day call support.
 - Can any employer send changes another way? Not this year.
 
-**Math.** 1% of 210,000 is 2,100 changes. At 10 writes a second that takes under 4 minutes. Time is not the problem. Trusting the file is.
+**Math.** 1% of 210,000 is 2,100 changes. At 10 writes a second that takes under 4 minutes. Speed is fine. The risk is a bad file.
 
 ```
-File at 2:00 --> Landing area (kept as received) --> Checks: columns, row count, duplicates
-             --> Compare with yesterday --> Added, changed, removed --> Apply in one step --> Coverage
-                                                |
-                                                +--> More than 5% removed? Stop, call a person
-NOON     Support screen --> "Covered until the next file" --> Logged, ends after 24 hours
+2 A.M.  File --> Keep a copy --> Check columns, row count, duplicates
+             --> Compare with yesterday --> Apply the differences in one step
+                          |
+                          +--> More than 5% removed? Stop and call a person
+DAY     Support screen --> "Covered until the next file" --> Ends after 24 hours
 ```
 
 **Say it**
@@ -1528,6 +1547,7 @@ NOON     Support screen --> "Covered until the next file" --> Logged, ends after
 - The same file arrives twice. The comparison finds no differences, so nothing happens.
 - A column moves. The check fails before anything is applied.
 - One employer's file is bad. Apply the other 39.
+- A small employer loses 2 of its 20 people. That is 10%, so the stop rule also needs a minimum, such as 10 people.
 
 **Trade-off.** A full list is bigger than a list of changes, but it repairs itself: any mistake is gone the next night. I would keep the full list.
 
@@ -1539,14 +1559,14 @@ NOON     Support screen --> "Covered until the next file" --> Logged, ends after
 
 > A customer with 60 Salesforce Enterprise Edition licenses is angry. Since your integration went live, their other tools stop working every afternoon. Your integration checks each open order for changes every 10 minutes. There are about 1,200 open orders. What do you do?
 
-**Math.** Every 10 minutes is 144 times a day. 144 x 1,200 orders = 172,800 calls. Their allowance is 100,000 + 60 x 1,000 = 160,000 per 24 hours, shared by all their tools ([Salesforce limits][sf-limits]). We use more than all of it.
+**Math.** Every 10 minutes is 144 times a day. 144 x 1,200 orders = 172,800 calls. Their allowance is 100,000 + 60 x 1,000 = 160,000 per 24 hours, shared by all their tools ([Salesforce limits][sf-limits]). Our integration alone needs more than that.
 
 ```
-BEFORE  Timer --> 1,200 separate lookups --> Salesforce             172,800 calls a day
-TODAY   Same, but once an hour --> Salesforce                        28,800 calls a day
-AFTER   Timer --> One query: "orders changed since 14:10"               144 calls a day
-                    |
-                    +--> Daily counter --> Alert at 80%, pause non-urgent work at 90%
+BEFORE  Every 10 minutes: 1,200 separate lookups            172,800 calls a day
+TODAY   Every hour: 1,200 separate lookups                   28,800 calls a day
+AFTER   Every 10 minutes: "orders changed since 14:10"          144 calls a day
+
+All calls --> Daily counter --> Alert at 80%, pause non-urgent work at 90%
 ```
 
 **Say it**
@@ -1559,7 +1579,7 @@ AFTER   Timer --> One query: "orders changed since 14:10"               144 call
 - Deleted orders do not show up in "changed since". Ask for deleted records separately, or compare once a night.
 - Another tool uses up the allowance. Our counter shows it was not us.
 
-**Trade-off.** A query every 10 minutes is simple. Change events use fewer calls and arrive in seconds, but need setup in their system, and they are kept for only 72 hours ([Integration Patterns][sf-patterns]). Ten minutes was fast enough, so I would stay with the query.
+**Trade-off.** A query every 10 minutes is simple. Change events use fewer calls and arrive in seconds, but need setup in their system, and Salesforce keeps high-volume events for only 72 hours ([Integration Patterns][sf-patterns]). Ten minutes was fast enough, so I would stay with the query.
 
 **If they add "we need it within 10 seconds":** switch to change events, and keep the query once an hour as the safety net.
 
@@ -1579,12 +1599,13 @@ AFTER   Timer --> One query: "orders changed since 14:10"               144 call
 **Math.** At about 1,500 tokens each, 12,000 emails is 18 million input tokens a day. If the busiest hour has 15% of them, that is 30 emails and 45,000 tokens a minute. Compare that with the provider's limit before promising anything.
 
 ```
-Mailbox --> Queue --> Sort (small model, fixed list of topics)
+Mailbox --> Queue --> Sort (small model, plus a word list for safety)
                         |--> Safety or medical --> Phone alert, top of the list
                         |--> Not sure -----------> Normal list, no draft
-                        +--> Known topic --------> Look up booking and policy --> Draft --> Agent sends
-AI service down?  Every email goes to the normal list, as it does today
-Agents' edits and corrected topics --> Weekly test set
+                        +--> Known topic --------> Look up booking and policy
+                                                     --> Draft --> Agent sends
+AI DOWN  Every email goes to the normal list, as it does today
+LEARN    Agents' edits and corrected topics --> Weekly test set
 ```
 
 **Say it**
@@ -1618,11 +1639,12 @@ Agents' edits and corrected topics --> Weekly test set
 **Math.** 8,000 x 14 = 112,000 cycles a day, a little over 1 per second, and about 3.4 million a month. Volume is easy. Correctness is the job.
 
 ```
-Machine --> Receiver --> Queue --> Worker --> Cycles table (one row per machine + cycle number)
-(numbers every cycle,
- keeps the last 30 days)
-DAILY    Look for gaps in the numbers --> Ask that machine to send them again
-DAY 4    Close the month --> Invoice --> Late arrivals go on the next invoice, clearly marked
+Machine --> Receiver --> Queue --> Worker --> Cycles table
+(numbers its cycles,                          (one row per machine
+ keeps 30 days)                                and cycle number)
+
+DAILY   Look for gaps in the numbers --> Ask that machine to send them again
+DAY 4   Close the month --> Invoice --> Late cycles go on the next invoice
 ```
 
 **Say it**
@@ -1634,6 +1656,7 @@ DAY 4    Close the month --> Invoice --> Late arrivals go on the next invoice, c
 - A machine is replaced and starts again at 1. Add an installation number to the ID.
 - A machine's clock is wrong. If the time is impossible, use the arrival time and flag it.
 - The invoice job runs twice. One invoice per building and month, enforced by the database.
+- A machine goes silent on the last day. No gap shows, because no later number has arrived. So check when each machine was last heard from before closing the month.
 
 **Trade-off.** Invoice on day 1 and send corrections, or wait until day 4 and be right. Billing disputes cost more than three days, so I would wait.
 
@@ -1655,10 +1678,10 @@ DAY 4    Close the month --> Invoice --> Late arrivals go on the next invoice, c
 **Two separate problems.** Single sign-on answers "who are you?" Provisioning answers "should you still have an account?" The usual standards are SAML or OpenID Connect for the first and SCIM for the second. With sign-on alone, a leaver cannot sign in again, but an open session or an API key may keep working.
 
 ```
-SIGN IN   Person --> Our app --> Company sign-in page --> Our app (knows who, and which groups)
-ACCOUNTS  Company directory --create, update, deactivate--> Our user API --> User table
-                                                                               |
-                                                        Deactivated --> End sessions, revoke keys
+SIGN IN   Person --> Our app --> Company sign-in page --> Our app (who, groups)
+ACCOUNTS  Company directory --add, change, deactivate--> Our user API --> Users
+                                                              |
+                              Deactivated? End sessions, revoke keys
 SAFETY    Two emergency admin accounts, held by their security team
 ```
 
@@ -1742,10 +1765,10 @@ All of these are **Can skip** for this round.
 ## What I could not confirm
 
 - **How often anything is asked.** No source counts it. The tags are judgments.
-- **A real rubric for this round.** Qualtrics publishes areas for software engineers, and GitLab publishes criteria for a customer meeting. My practice rubric combines them.
+- **A full rubric for this round.** DataDome gives one sentence, GitLab gives criteria for a customer meeting, and Qualtrics gives areas for software engineers. My practice rubric combines them.
 - **Employers on other job systems.** My sample covers three job board systems. It misses employers on Workday and similar systems, which includes many federal contractors in Northern Virginia.
 - **Candidate reports.** There are only five. Two come from one blog and two from one commercial prep site, which fills some hidden sections with stock text, so I used only the visible parts. Reports for solutions engineers and implementation engineers are the thinnest.
-- **Pages I could not open.** Glassdoor blocked me, so the Adyen report comes from a search summary. Palantir's 2011 post comes from a public copy. Salesforce's developer site refused automated reading, so those facts come from its official PDF guides.
+- **Pages I could not open.** Glassdoor blocked me, so the Adyen report comes from a search summary. Palantir's 2011 post comes from a public copy. Salesforce's developer site refused direct downloads, so those facts come from its official PDF guides, and from two online guides that were read through a web reader and checked three times.
 - **Numbers age.** I read every limit on 2026-12-22. Check a number again before you quote it to an employer.
 
 ## The 20 things to learn first
@@ -1778,6 +1801,7 @@ Ranked by how many different questions each one helps you answer.
 [airflow-best]: https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html
 [anthropic-ai]: https://www.anthropic.com/candidate-ai-guidance
 [apigw]: https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html
+[applied-job]: https://www.builtinaustin.com/job/solutions-and-implementation-engineer/13362745
 [appian-job]: https://job-boards.greenhouse.io/appian/jobs/8204996
 [attio-job]: https://jobs.ashbyhq.com/attio/eef50b66-c092-4018-bff5-08b81889a4f4
 [az-aside]: https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside
@@ -1803,11 +1827,14 @@ Ranked by how many different questions each one helps you answer.
 [checkr-job]: https://job-boards.greenhouse.io/checkr/jobs/8310728
 [claude-batch]: https://platform.claude.com/docs/en/build-with-claude/batch-processing
 [claude-cache]: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+[claude-ctx]: https://platform.claude.com/docs/en/build-with-claude/context-windows
+[claude-models]: https://platform.claude.com/docs/en/models/overview
 [claude-rl]: https://platform.claude.com/docs/en/api/rate-limits
 [ctx-retrieval]: https://www.anthropic.com/research/contextual-retrieval
-[dbx-job]: https://databricks.com/company/careers/open-positions/job?gh_jid=8819053002
+[dbx-job]: https://databricks.com/company/careers/open-positions/job?gh_jid=8893782002
 [dbx-prep]: https://www.databricks.com/sites/default/files/2025-04/field-engineering-careers-site-interview-prep-april-2025-002.pdf
 [dbx-trigger]: https://docs.databricks.com/aws/en/structured-streaming/triggers
+[ddome-job]: https://job-boards.greenhouse.io/ddome/jobs/8985278002
 [debezium-eos]: https://debezium.io/documentation/reference/stable/configuration/eos.html
 [debezium-pg]: https://debezium.io/documentation/reference/stable/connectors/postgresql.html
 [deepgram-job]: https://jobs.ashbyhq.com/Deepgram/d28f0a61-4a59-4817-b101-3457077b01b7
@@ -1855,6 +1882,8 @@ Ranked by how many different questions each one helps you answer.
 [rl-draft]: https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/
 [sb-dlq]: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues
 [sb-lock]: https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement
+[sf-dataint]: https://architect.salesforce.com/docs/architect/decision-guides/guide/data-integration.html
+[sf-event]: https://architect.salesforce.com/docs/architect/decision-guides/guide/event-driven.html
 [sf-limits]: https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/salesforce_app_limits_cheatsheet.pdf
 [sf-patterns]: https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/integration_patterns_and_practices.pdf
 [sf-rest]: https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/api_rest.pdf
