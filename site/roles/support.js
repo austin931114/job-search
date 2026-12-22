@@ -8,14 +8,14 @@ window.ROLES.push({
   "name": "Cloud support engineer (interviews and online assessment)",
   "short": "Cloud support",
   "title": "AWS support practice",
-  "lead": "Practice for the Support Engineer II role (AWS Support Engineering): the technical interviews first (Deployment, then Web and mobile), then the online assessment. The questions and scenarios here are practice written from public documentation.",
+  "lead": "Practice for the Support Engineer II role (AWS Support Engineering): the technical interviews first (Deployment, then Web and mobile, then Networking), then the online assessment. The questions and scenarios here are practice written from public documentation.",
   "tiers": {
     "more": "More important",
     "less": "Less important",
     "skip": "Can skip"
   },
   "tierNotes": {
-    "more": "Steps 1 to 13 are for the Deployment interview: about 7 hours 45 minutes. Step 14 is for Web and mobile: about 1 hour. The rest were for the online assessment: about 4 hours 35 minutes",
+    "more": "Steps 1 to 13 are for the Deployment interview: about 7 hours 45 minutes. Step 14 is for Web and mobile: about 1 hour. Step 15 is Networking, which comes up in both: about 1 hour 20 minutes. The rest were for the online assessment: about 3 hours 40 minutes",
     "less": "About 3 hours 20 minutes, if you have time"
   },
   "quizTitle": "Technical quiz",
@@ -112,7 +112,10 @@ window.ROLES.push({
       "name": "Networking in depth",
       "tier": "more",
       "minutes": 55,
-      "guide": "sup-netdeep"
+      "guide": "sup-netfirst",
+      "guides": [
+        "sup-netdeep"
+      ]
     },
     {
       "id": "hadoop",
@@ -182,7 +185,7 @@ window.ROLES.push({
     "ops"
   ],
   "planTitle": "Priority list",
-  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. Step 14 prepares the Web and mobile one. The steps after it were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the Deployment topics and in Spark, Hadoop and networking in depth, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
+  "planIntro": "Steps 1 to 13 prepare the Deployment technical interview, most important first. Step 14 prepares the Web and mobile one. Step 15 prepares the networking questions, which come up in both. The steps after it were written for the online assessment. Work down the list: the order is by importance, not by day. For each topic, read or skim the guide, take its quiz, and tap any underlined word you do not remember. In the Deployment topics and in Spark, Hadoop and networking in depth, every question, term and guide part is tagged More important, Less important or Can skip. Times assume about a minute per question.",
   "plan": [
     {
       "key": "dep-quick",
@@ -496,6 +499,42 @@ window.ROLES.push({
       ]
     },
     {
+      "key": "netdeep",
+      "tier": "more",
+      "minutes": 80,
+      "name": "Networking for the technical interview",
+      "why": "Networking comes up in both interview areas, because most \"my app is down\" cases are network problems. Open Start here first: it lists what interviews ask most, and the answers to practice out loud first. Then take the quiz.",
+      "links": [
+        [
+          "Start here",
+          "guide.html#sup-netfirst"
+        ],
+        [
+          "Interview guide",
+          "interview.html?guide=network"
+        ],
+        [
+          "Quiz, More important",
+          "quiz.html?topics=netdeep&imp=more&count=all&start=1"
+        ],
+        [
+          "Quiz, all",
+          "quiz.html?topics=netdeep&count=all&start=1"
+        ],
+        [
+          "Terms",
+          "terms.html?topic=netdeep&brief=1"
+        ],
+        [
+          "Guide",
+          "guide.html#sup-netdeep"
+        ]
+      ],
+      "topics": [
+        "netdeep"
+      ]
+    },
+    {
       "key": "spark",
       "tier": "more",
       "minutes": 60,
@@ -521,34 +560,6 @@ window.ROLES.push({
       ],
       "topics": [
         "spark"
-      ]
-    },
-    {
-      "key": "netdeep",
-      "tier": "more",
-      "minutes": 55,
-      "name": "Networking in depth",
-      "why": "Every AWS Cloud Support Engineer posting asks for networking. This part covers what the basic networking topic leaves out: VPNs, routing, packet size, connection states, DNS failures and flow logs.",
-      "links": [
-        [
-          "Guide",
-          "guide.html#sup-netdeep"
-        ],
-        [
-          "Quiz, More important",
-          "quiz.html?topics=netdeep&imp=more&count=all&start=1"
-        ],
-        [
-          "Quiz, all",
-          "quiz.html?topics=netdeep&count=all&start=1"
-        ],
-        [
-          "Terms",
-          "terms.html?topic=netdeep&brief=1"
-        ]
-      ],
-      "topics": [
-        "netdeep"
       ]
     },
     {
@@ -597,6 +608,10 @@ window.ROLES.push({
         [
           "Guide",
           "guide.html#sup-net"
+        ],
+        [
+          "Interview guide",
+          "interview.html?guide=network"
         ]
       ],
       "topics": [

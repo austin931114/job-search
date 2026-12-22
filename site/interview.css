@@ -4,7 +4,7 @@
 .iv code { white-space: nowrap; }
 .iv code.long { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .iv code.long span { white-space: nowrap; }
-.iv pre code { white-space: pre-wrap; }
+.iv pre code { white-space: pre-wrap; background: none; padding: 0; }
 /* The guide explains its terms, so the underline of the pop-up explanations is quiet here. */
 .iv button.term { text-decoration-color: var(--line); text-decoration-thickness: 1px; }
 .iv .card > h3:first-child, .iv .ih h3, .iv .ih h4 { margin-top: 0; }

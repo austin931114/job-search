@@ -99,6 +99,7 @@
       return '<article class="card item" id="t-' + t.id + '" data-imp="' + t.imp + '"><div class="ih"><h3>' + fmt(t.title) + '</h3>' + tag(t.imp) + '</div><p class="what">' + txt(t.what) + '</p>' +
         (t.diagram ? '<div data-diagram="' + esc(t.diagram) + '"></div>' : '') +
         (t.table ? table(t.table.head, t.table.rows.map(function (r) { return r.map(txt); })) : '') +
+        (t.more || []).map(function (p) { return '<p>' + txt(p) + '</p>'; }).join('') +
         (t.ex ? '<h4>' + fmt(t.ex.label) + '</h4><pre><code>' + esc(t.ex.code) + '</code></pre>' + (t.ex.note ? '<p class="small">' + txt(t.ex.note) + '</p>' : '') : '') +
         (t.breaks && t.breaks.length ? '<h4>' + fmt(say('breaks', 'How it breaks')) + '</h4>' + list(t.breaks) : '') +
         (t.checks || t.cmds ? '<h4>' + fmt(say('checks', 'How to check it')) + '</h4>' + (t.checks ? list(t.checks) : '') + (t.cmds ? '<dl class="cmds">' + t.cmds.map(function (c) { return '<div><dt>' + command(c.c) + '</dt><dd>' + txt(c.m) + '</dd></div>'; }).join('') + '</dl>' : '') : '') +

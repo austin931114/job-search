@@ -1125,5 +1125,1127 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-interview:nd-33"
     ]
+  },
+  {
+    "id": "nd-34",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A laptop joins the office network and opens `https://www.example.com` for the first time. Its DNS server is in another network. Which order is right?",
+    "o": [
+      "DHCP, then ARP for the router, then DNS, then TCP, TLS and HTTP",
+      "DNS, then DHCP, then ARP for the router, then TCP, HTTP and TLS",
+      "DHCP, then TCP and TLS, then ARP for the router, then DNS and HTTP",
+      "ARP for the address of the website, then DHCP, then DNS, then HTTP"
+    ],
+    "a": [
+      0
+    ],
+    "e": "DHCP gives the laptop its address, its router and its DNS server. To send anything to another network, it needs the hardware address of the router, and ARP finds it. Then DNS turns the name into an address, TCP opens the connection, TLS encrypts it, and HTTP carries the request. If an interviewer stops you at one step, you know where you are.",
+    "w": [
+      "",
+      "Without DHCP the laptop does not know any DNS server yet.",
+      "TCP needs an address to connect to, so DNS comes before it. And nothing leaves the network before ARP has found the router.",
+      "ARP works only inside the local network. The website is far away, so the laptop asks for the address of the router."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc2131.html#section-3.1",
+    "from": [
+      "support-interview:nd-34"
+    ]
+  },
+  {
+    "id": "nd-35",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "You plan a subnet for 100 instances, and every instance needs one address. Which is the smallest subnet that works in AWS?",
+    "o": [
+      "`/25`",
+      "`/26`",
+      "`/24`",
+      "`/27`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A `/25` has 128 addresses. AWS keeps 5 in each subnet, so 123 are left. The way to count: 2 to the power of (32 minus the number), then minus 5. In real life leave room to grow, because load balancers, endpoints and new versions of an app take addresses too.",
+    "w": [
+      "",
+      "It has 64 addresses, and you can use 59.",
+      "It works, with 251 addresses for you, but it is not the smallest.",
+      "It has 32 addresses, and you can use 27."
+    ],
+    "s": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html",
+    "from": [
+      "support-interview:nd-35"
+    ]
+  },
+  {
+    "id": "nd-36",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "VPC A uses `10.0.0.0/22`. VPC B uses `10.0.3.0/24`. The customer cannot create a peering connection between them. Why?",
+    "o": [
+      "The two ranges overlap: B lies inside A",
+      "The two VPCs need ranges of the same size",
+      "A peering connection needs public addresses",
+      "`10.0.3.0/24` is not a private range"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A `/22` is as big as four `/24` ranges: 10.0.0, 10.0.1, 10.0.2 and 10.0.3. So all of B lies inside A, and a router could not tell the two apart. Peering needs ranges without overlap. If nobody can change the addresses, AWS PrivateLink can offer one service from one VPC to the other.",
+    "w": [
+      "",
+      "The size does not matter. Only an overlap does.",
+      "Peering uses private addresses.",
+      "Everything that starts with 10 is private."
+    ],
+    "s": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html",
+    "from": [
+      "support-interview:nd-36"
+    ]
+  },
+  {
+    "id": "nd-37",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "App servers come and go with Auto Scaling, and their addresses change. The database must accept only them, on port 5432. Which rule fits best in the security group of the database?",
+    "o": [
+      "Allow 5432 from the security group of the app servers",
+      "Allow 5432 from `0.0.0.0/0`, because the addresses change",
+      "Allow 5432 from the current address of each app server",
+      "Allow 5432 from the security group of the database itself"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A rule can name another security group as its source. Then every server with that group gets in, however often the addresses change. One trap: this works with private addresses. If the app connects to the public address of the database, the rule does not match.",
+    "w": [
+      "",
+      "This opens the database to everyone who has a path to it.",
+      "It works today and breaks when the next server starts.",
+      "This lets the database servers talk to each other. The app servers are not in this group."
+    ],
+    "s": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+    "from": [
+      "support-interview:nd-37"
+    ]
+  },
+  {
+    "id": "nd-38",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An ECS service runs on EC2 instances in a public subnet, in `awsvpc` network mode. Its tasks cannot reach the internet. The instances themselves can. Why?",
+    "o": [
+      "Each task has its own network interface, without a public IP address",
+      "The security group of the instances blocks the outgoing traffic of the tasks",
+      "An internet gateway does not work with containers",
+      "The tasks need an execution role before they can use the network"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In `awsvpc` mode a task does not share the network of its host. It has its own interface, and on EC2 instances this interface gets no public address. An internet gateway is then of no use. Put the tasks into a private subnet with a NAT gateway, or use VPC endpoints for AWS services.",
+    "w": [
+      "",
+      "In this mode a task has its own security group.",
+      "It does. It only needs a public address behind it.",
+      "This role lets ECS pull the image and write logs. It does not open a network path."
+    ],
+    "s": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking-awsvpc.html",
+    "from": [
+      "support-interview:nd-38"
+    ]
+  },
+  {
+    "id": "nd-39",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An EKS cluster has enough processor and memory, but new pods do not start. The subnets of its nodes have almost no free addresses. What is the link?",
+    "o": [
+      "By default, each pod needs its own IP address from the VPC",
+      "Each pod needs its own public IP address",
+      "The cluster stops all pods when a subnet is nearly full",
+      "Pods use the address of their node, so the subnets are not the cause"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The network plugin of EKS gives each pod a real address from the VPC. So a subnet can run out of addresses while the machines are still half idle. Look at the free addresses with `aws ec2 describe-subnets`. The way out is more room: new subnets, or one more address range for the VPC.",
+    "w": [
+      "",
+      "Pods use private addresses.",
+      "There is no such rule. Running pods keep their addresses.",
+      "Only pods that share the network of the host do this. It is not the default."
+    ],
+    "s": "https://docs.aws.amazon.com/eks/latest/best-practices/ip-opt.html",
+    "from": [
+      "support-interview:nd-39"
+    ]
+  },
+  {
+    "id": "nd-40",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A CodeDeploy deployment to EC2 instances in a new private subnet fails. Every lifecycle event is marked as skipped, so no script ran. What do you check first?",
+    "o": [
+      "If the CodeDeploy agent runs and has a way out to AWS",
+      "If one of the scripts in the AppSpec file has an error",
+      "If the load balancer can reach the instances on port 80",
+      "If the instances allow SSH from CodeDeploy"
+    ],
+    "a": [
+      0
+    ],
+    "e": "When all events are skipped, the instance never started the work. The agent on the instance asks CodeDeploy for work, over HTTPS on port 443. In a private subnet it needs a way out: a NAT gateway or VPC endpoints. A wrong clock on the instance also breaks it, with the message `Signature expired`.",
+    "w": [
+      "",
+      "A script error fails at one event. Here no event started.",
+      "That matters later, when the instances get traffic again.",
+      "CodeDeploy never logs in. The agent opens the connection from the inside."
+    ],
+    "s": "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-deployments.html#troubleshooting-skipped-lifecycle-events",
+    "from": [
+      "support-interview:nd-40"
+    ]
+  },
+  {
+    "id": "nd-41",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An app on an EC2 instance gets its permissions from the role of the instance. The same app in a Docker container on this instance finds no credentials. What is the usual cause?",
+    "o": [
+      "The hop limit of the metadata service is too low for a container",
+      "The role of an instance is not valid for software in containers",
+      "The security group blocks the address of the metadata service",
+      "The container needs its own public IP address to ask for keys"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The app asks the metadata service at `169.254.169.254` for its keys. In the newer version, IMDSv2, the answer has a hop limit. The usual default is 1, and Amazon Linux 2023 starts with 2. The bridge network of Docker counts as one more hop, so the answer never arrives. For containers, AWS suggests a hop limit of 2. You change it with `aws ec2 modify-instance-metadata-options`.",
+    "w": [
+      "",
+      "It is. A program in a container may use these keys, if it can reach the metadata service.",
+      "Security groups do not filter traffic to the metadata service.",
+      "The metadata service answers at a local address. It needs no internet."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instancedata-data-retrieval.html#imds-considerations",
+    "from": [
+      "support-interview:nd-41"
+    ]
+  },
+  {
+    "id": "nd-42",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "AWS CLI calls work on one server. On the next server, with the same role, every call fails with `Signature expired`. What do you check?",
+    "o": [
+      "The clock of the server that fails",
+      "The security group of the server that fails",
+      "The certificate of the AWS endpoint",
+      "The permissions of the role"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Each call is signed with the current time. If the clock of the server is too far off, AWS refuses the call. The network is fine, because AWS answered. Compare `date -u` on both servers. On EC2, a time service is at `169.254.169.123`.",
+    "w": [
+      "",
+      "A blocked path gives a timeout, not an answer from AWS.",
+      "A certificate problem ends the connection before AWS can read the call.",
+      "A missing permission gives `AccessDenied`. And the same role works on the other server."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/set-time.html",
+    "from": [
+      "support-interview:nd-42"
+    ]
+  },
+  {
+    "id": "nd-43",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A web shop ran on one server. Now there are two behind an Application Load Balancer, and users lose their login again and again. What is the most likely cause?",
+    "o": [
+      "Each server knows only the sessions in its own memory",
+      "The load balancer deletes the cookies of the app",
+      "The health check logs the users out",
+      "The DNS record of the shop points to only one server"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The next request can land on the other server, and that server does not know the user. The quick help is sticky sessions: the load balancer sets the cookie `AWSALB` and sends the user back to the same server. The lasting fix is one shared place for the sessions, such as a cache or a database.",
+    "w": [
+      "",
+      "It passes them on.",
+      "A health check only asks a server for a page. It has nothing to do with users.",
+      "It points to the load balancer. With only one server, the problem would be gone."
+    ],
+    "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html#sticky-sessions",
+    "from": [
+      "support-interview:nd-43"
+    ]
+  },
+  {
+    "id": "nd-44",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A chat page uses a WebSocket (a connection that stays open) through an Application Load Balancer. Only users who are silent for a minute lose the connection. What is happening?",
+    "o": [
+      "The load balancer closes a connection without data after 60 seconds",
+      "A WebSocket may stay open for only 60 seconds, then it must start again",
+      "The security group forgets an open connection after one minute",
+      "The DNS record has a TTL of 60 seconds"
+    ],
+    "a": [
+      0
+    ],
+    "e": "If something fails only after silence, think of an idle timeout. For an Application Load Balancer the default is 60 seconds. Let the app send a small message more often than that, or raise the value.",
+    "w": [
+      "",
+      "It can stay open for a long time, as long as data flows. Active users prove it.",
+      "It has a timeout too, but for an open connection it is longer than one minute.",
+      "The TTL says how long a name may be cached. An open connection does not ask DNS again."
+    ],
+    "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html#connection-idle-timeout",
+    "from": [
+      "support-interview:nd-44"
+    ]
+  },
+  {
+    "id": "nd-45",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "An Application Load Balancer ends HTTPS and speaks HTTP to the app. The app redirects every HTTP request to HTTPS. Users see `ERR_TOO_MANY_REDIRECTS`. What is the fix?",
+    "o": [
+      "Let the app read `X-Forwarded-Proto` before it redirects",
+      "Give the load balancer a longer idle timeout",
+      "Turn on sticky sessions for the target group",
+      "Open port 443 in the security group of the app servers"
+    ],
+    "a": [
+      0
+    ],
+    "e": "To the app, every request looks like HTTP, because the load balancer speaks HTTP to it. So it redirects, the browser comes back with HTTPS, and the app sees HTTP again. The header says how the user really connected. A simpler way: let the load balancer do the redirect, and take it out of the app.",
+    "w": [
+      "",
+      "Every answer is fast here. There are just too many of them.",
+      "Each server gives the same wrong answer.",
+      "The app speaks HTTP. The redirect proves that the request reaches it."
+    ],
+    "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/x-forwarded-headers.html#x-forwarded-proto",
+    "from": [
+      "support-interview:nd-45"
+    ]
+  },
+  {
+    "id": "nd-46",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "Small photos upload without a problem. Big ones fail at once with HTTP 413. The app runs on EC2 with nginx in front, behind an Application Load Balancer. Where do you look first?",
+    "o": [
+      "At `client_max_body_size` in nginx",
+      "At the MTU of the instance",
+      "At the security group of the load balancer",
+      "At the health check of the target group"
+    ],
+    "a": [
+      0
+    ],
+    "e": "413 means that the request is too big for the one who answers. So somebody on the path has a limit. If nobody changed it, nginx refuses a body of more than 1 MB. For really big files, let the client send them straight to Amazon S3.",
+    "w": [
+      "",
+      "Packets that are too big end in silence and a timeout, not in a clear answer.",
+      "It allows or drops packets. It knows nothing about the size of a file.",
+      "A health check only decides which servers get requests. It does not look at the size of a request."
+    ],
+    "s": "https://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size",
+    "from": [
+      "support-interview:nd-46"
+    ]
+  },
+  {
+    "id": "nd-47",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A team creates a VPC endpoint for its new private API in API Gateway and turns private DNS on. Now calls from this VPC to a partner's public API Gateway address in the same Region fail. Everywhere else they work. Why?",
+    "o": [
+      "Inside the VPC, the name of the public API now leads to the endpoint",
+      "The endpoint used up the last free addresses of the subnet",
+      "The partner must allow the range of the VPC in a security group",
+      "The endpoint works in one zone, and the calls come from another"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Private DNS changes what a name means inside this VPC. The default names of all API Gateway APIs in this Region now lead to the endpoint, and it does not serve public APIs. The proof: `dig` gives a private address inside the VPC and a public one outside. To reach the public API again, turn private DNS off and call the private API in another way, for example with its own DNS records.",
+    "w": [
+      "",
+      "Then new servers would fail to start. Names would not change.",
+      "A public API has no security group.",
+      "A call can reach an endpoint in another zone. And this call is not meant for the endpoint at all."
+    ],
+    "s": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-private-apis.html",
+    "from": [
+      "support-interview:nd-47"
+    ]
+  },
+  {
+    "id": "nd-48",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "`mtr` to a server shows 60% loss at step 4 and 0% loss at every later step, also at the server. What does this mean?",
+    "o": [
+      "Nothing is lost. Router 4 just does not answer every test",
+      "Router 4 drops 60% of all traffic that passes through it",
+      "The server at the end is overloaded and drops packets",
+      "The network of the customer is broken"
+    ],
+    "a": [
+      0
+    ],
+    "e": "mtr counts who answers a test packet. A router may limit such answers, because it has more important work. So read the last line first. Loss is real if it starts at one step and stays until the end.",
+    "w": [
+      "",
+      "Then the loss would show at every later step too.",
+      "The last line shows the server, and it has no loss.",
+      "Then the loss would start at the first steps."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc1812.html#section-4.3.2.8",
+    "from": [
+      "support-interview:nd-48"
+    ]
+  },
+  {
+    "id": "nd-49",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Two laptops in one office open the same website at the same time. The website sees one and the same sender address. How does each reply find the right laptop?",
+    "o": [
+      "The office router gave each connection its own port",
+      "The website writes the name of the laptop into each reply",
+      "The router sends every reply to both laptops",
+      "Each laptop has its own public IP address"
+    ],
+    "a": [
+      0
+    ],
+    "e": "This is NAT with ports, also called port address translation (PAT). On the way out, the router changes the address and the port of the sender, and it remembers which laptop they belong to. A NAT gateway in AWS does the same. Its ports are limited: 55,000 connections at the same time for each of its addresses to one destination.",
+    "w": [
+      "",
+      "The website knows only the address and the port of the router.",
+      "A reply goes to one laptop. The router keeps a table that says which one.",
+      "Then the website would see two addresses."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2",
+    "from": [
+      "support-interview:nd-49"
+    ]
+  },
+  {
+    "id": "nd-50",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A VPC gets a new DHCP option set with a new DNS server. An hour later, some running instances still ask the old DNS server. What is going on?",
+    "o": [
+      "They keep the old settings until they renew their lease",
+      "A new option set works only for new instances",
+      "The option set must first be added to each route table",
+      "The instances must be stopped and started before they change"
+    ],
+    "a": [
+      0
+    ],
+    "e": "An instance asks for its network settings only from time to time. AWS says that a change arrives within a few hours. To be faster, renew the lease in the operating system. You cannot edit an option set. You create a new one and link it to the VPC.",
+    "w": [
+      "",
+      "Running instances take it too, a bit later.",
+      "An option set belongs to the VPC, not to a route table.",
+      "AWS says that no restart is needed."
+    ],
+    "s": "https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSet.html",
+    "from": [
+      "support-interview:nd-50"
+    ]
+  },
+  {
+    "id": "nd-51",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "An old cluster program finds its partners with a message to everyone in the network, a broadcast. It works in the office and fails in a VPC. Why?",
+    "o": [
+      "A VPC does not support broadcast",
+      "The security group must allow the broadcast address",
+      "The servers must be in the same Availability Zone",
+      "The subnet is too small for a broadcast"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In an office, a switch passes a broadcast on to every machine in the same network. A VPC looks like such a network, but AWS does not support broadcast in it. Give the program a fixed list of its partners, or DNS names.",
+    "w": [
+      "",
+      "No rule can help, because the VPC does not deliver such a message.",
+      "Even in one subnet it does not work.",
+      "The size does not matter."
+    ],
+    "s": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html",
+    "from": [
+      "support-interview:nd-51"
+    ]
+  },
+  {
+    "id": "nd-52",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A packet capture shows a complete three-way handshake. Then the server sends the same large packet again and again, and no ACK comes back. What do you check next?",
+    "o": [
+      "The packet size along the path, because only small packets arrive",
+      "The port of the client, because nothing seems to listen on it",
+      "The DNS name, because it seems to point to the wrong server",
+      "The app on the server, because it seems to have crashed"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A packet that is sent again is a retransmission: no confirmation came in time. The handshake uses tiny packets, and they arrived. If only the big ones get lost, think of the MTU, and of a firewall that drops the message about it. If small ones get lost too, think of a bad line.",
+    "w": [
+      "",
+      "A closed port ends the attempt during the handshake.",
+      "The client found a server, or there would be no connection.",
+      "TCP in the operating system repeats the packet, not the app. What is missing is the ACK from the client."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc2923.html#section-2",
+    "from": [
+      "support-interview:nd-52"
+    ]
+  },
+  {
+    "id": "nd-53",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Two AWS accounts each start a server in `us-east-1a`, to keep them close together. The delay between them is higher than expected. What can be the reason?",
+    "o": [
+      "The same zone name can be a different place in each account",
+      "Traffic between two accounts always leaves the Region",
+      "`us-east-1a` is the name of a whole Region",
+      "Servers of two accounts can only talk over the internet"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In older Regions such as us-east-1, accounts from before November 2025 each have their own mapping of the letters. Compare the zone ID, for example `use1-az1`. It means the same place in every account.",
+    "w": [
+      "",
+      "It can stay inside the Region, for example over VPC peering.",
+      "The Region is `us-east-1`. The letter stands for a zone in it.",
+      "Peering, a transit gateway or a shared VPC connect them privately."
+    ],
+    "s": "https://docs.aws.amazon.com/global-infrastructure/latest/regions/az-ids.html",
+    "from": [
+      "support-interview:nd-53"
+    ]
+  },
+  {
+    "id": "nd-54",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A user connects to AWS Client VPN without an error. They reach the servers in the VPC, but nothing in a peered VPC. What do you compare first?",
+    "o": [
+      "The routes and authorization rules for the peered range",
+      "The password of the user, and the group they belong to",
+      "The certificate of the endpoint, and who signed it",
+      "The pre-shared key of the tunnel on both sides"
+    ],
+    "a": [
+      0
+    ],
+    "e": "For each target range, Client VPN needs two things: a route, and an authorization rule that says who may go there. One range works here, so the connection itself is fine. After that, check the security groups and the way back from the peered VPC.",
+    "w": [
+      "",
+      "The sign-in works, because the user is connected. The group can matter, but only through an authorization rule.",
+      "With a bad certificate, there would be no connection.",
+      "A pre-shared key belongs to Site-to-Site VPN. Client VPN uses certificates or a sign-in."
+    ],
+    "s": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/cvpn-working-routes.html",
+    "from": [
+      "support-interview:nd-54"
+    ]
+  },
+  {
+    "id": "nd-55",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "The customers of a company must put the addresses of a web service on their firewall list. The service runs behind Application Load Balancers in two Regions. What gives them fixed addresses?",
+    "o": [
+      "AWS Global Accelerator in front of both Regions",
+      "An Elastic IP address on each Application Load Balancer",
+      "A Route 53 record that points to both load balancers",
+      "A longer TTL on the DNS record of the service"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The addresses of an Application Load Balancer can change, so nobody should put them on a list. Global Accelerator gives two fixed IPv4 addresses and leads each user to a healthy Region nearby.",
+    "w": [
+      "",
+      "You cannot attach one. A Network Load Balancer can have them.",
+      "The name stays the same, but the addresses behind it can change.",
+      "It only makes an old address live longer."
+    ],
+    "s": "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-components.html",
+    "from": [
+      "support-interview:nd-55"
+    ]
+  },
+  {
+    "id": "nd-56",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A busy server looks up many names. At peak times some lookups get no answer, and the others work. Processor and memory are fine. Which limit fits?",
+    "o": [
+      "DNS packets per second from one network interface",
+      "The number of records in one Route 53 hosted zone",
+      "The number of open connections of the server",
+      "The number of lookups for one name within its TTL"
+    ],
+    "a": [
+      0
+    ],
+    "e": "One network interface can send 1,024 packets per second to the DNS resolver of the VPC. Questions above this limit get no answer, and the app calls it \"sometimes\". AWS does not raise the limit. The help is a small DNS cache on the server, so that it asks less often.",
+    "w": [
+      "",
+      "A full zone would not come and go with the traffic.",
+      "Then other connections would fail too, not only lookups.",
+      "The TTL says how long an answer may be kept. It does not limit the number of questions."
+    ],
+    "s": "https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-dns",
+    "from": [
+      "support-interview:nd-56"
+    ]
+  },
+  {
+    "id": "nd-57",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Your laptop asks its DNS resolver for `www.example.com`. How is this question different from the questions that the resolver then asks?",
+    "o": [
+      "The laptop wants the final answer, and the resolver collects hints",
+      "The laptop asks over TCP, and the resolver asks over UDP",
+      "The laptop asks the root servers, and the resolver asks only its cache",
+      "There is no difference, both ask the servers of example.com"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The question of the laptop is recursive: do the whole work and give me the result. The resolver asks in an iterative way. A root server says who knows `.com`, the `.com` server says who knows `example.com`, and that server has the record. If the answer is in the cache, the resolver asks nobody.",
+    "w": [
+      "",
+      "Both mostly use UDP.",
+      "It is the other way around. The laptop asks only its resolver.",
+      "The laptop never talks to them directly."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc1034.html#section-4.3.1",
+    "from": [
+      "support-interview:nd-57"
+    ]
+  },
+  {
+    "id": "nd-58",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "TLS uses a key pair (one public key, one secret key) and also one shared key. What is each of them for?",
+    "o": [
+      "The key pair proves who the server is, and the shared key encrypts the data",
+      "The key pair encrypts all the data, and the shared key is only a spare",
+      "The shared key proves who the client is, and the key pair encrypts the data",
+      "The key pair is for old browsers, and the shared key is for new ones"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Encryption with a key pair is called asymmetric. It is good for a proof: the server shows a certificate with the public key and proves that it has the secret one. Encryption with one shared key is called symmetric, and it is faster. Both sides agree on this key in the handshake.",
+    "w": [
+      "",
+      "The data is encrypted with the shared key, because that is faster.",
+      "It is the other way around, and it is about the server. A normal website does not check who the client is with a key.",
+      "Every TLS connection to a website uses both."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc8446.html#section-2",
+    "from": [
+      "support-interview:nd-58"
+    ]
+  },
+  {
+    "id": "nd-59",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A POST with a JSON body gets the answer `415`. The same call works in another tool. Which part of the request do you compare first?",
+    "o": [
+      "The header `Content-Type`",
+      "The header `Host`",
+      "The path in the request line",
+      "The port on the side of the client"
+    ],
+    "a": [
+      0
+    ],
+    "e": "An HTTP request has a request line, headers and an empty line, and often a body. `Content-Type` tells the server how to read the body, and 415 means that the server does not accept this type. A typical case: `curl -d` calls its data a web form, so JSON needs the extra header `Content-Type: application/json`.",
+    "w": [
+      "",
+      "A wrong host leads you to another site. You would see a 404 or a strange page.",
+      "A wrong path normally gives a 404. API Gateway can give a 403 for it.",
+      "The system picks it by chance for each connection. The server does not care."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.16",
+    "from": [
+      "support-interview:nd-59"
+    ]
+  },
+  {
+    "id": "nd-60",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Two instances stand in different Availability Zones. One `iperf3` connection between them reaches about 5 Gbps. With `-P 10`, ten connections together reach three times as much. What does this tell you?",
+    "o": [
+      "The path has room, and a single connection has its own limit",
+      "The network between the two zones has a fault",
+      "The security group slows down the first connection",
+      "The instance has used up its network credits"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Between two zones, AWS normally limits one single connection to 5 Gbps. An app that needs more opens several connections at the same time. ENA Express, an option of some instance types, can raise the limit to 25 Gbps. `iperf3` is a clean test, because no disk and no app are part of it.",
+    "w": [
+      "",
+      "About 5 Gbps is the normal limit of one connection, so nothing here points to a fault. With lost packets, one connection would usually stay far below it.",
+      "A security group allows traffic or blocks it. It does not limit the speed.",
+      "Then ten connections would be slow too."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ena-express.html",
+    "from": [
+      "support-interview:nd-60"
+    ]
+  },
+  {
+    "id": "nd-61",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "On an EC2 instance, a container was started with `-p 127.0.0.1:8080:80`. `curl http://localhost:8080` works there, but nobody outside can open the page. What is the reason?",
+    "o": [
+      "Docker opened the port only for the machine itself",
+      "The app in the container listens on the wrong port",
+      "The container must use the network mode `host`",
+      "The security group must allow port 80"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With `-p 8080:80`, Docker opens the port on all addresses of the machine. With `127.0.0.1` in front, only the machine itself can use it. `docker ps` shows the difference: `0.0.0.0:8080->80/tcp` or `127.0.0.1:8080->80/tcp`.",
+    "w": [
+      "",
+      "Then `curl` on the machine would fail too.",
+      "Not needed. A published port is enough, if it is open on the other addresses of the machine too.",
+      "It must allow 8080, the port of the machine. But as long as Docker listens only on 127.0.0.1, no rule helps."
+    ],
+    "s": "https://docs.docker.com/engine/network/port-publishing/",
+    "from": [
+      "support-interview:nd-61"
+    ]
+  },
+  {
+    "id": "nd-62",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "On one Linux laptop, www.example.com leads to an old server, even after a restart. All other laptops are fine. `dig www.example.com @DNS-SERVER` asks the DNS server of the office directly and shows the new address. Where does the old address most likely come from?",
+    "o": [
+      "From the hosts file of this laptop",
+      "From the DNS server of the office",
+      "From a long TTL of the DNS record",
+      "From the route table of the laptop"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Programs can read the hosts file before they ask DNS. `dig` with an `@` asks only that DNS server. So the two can disagree. `getent ahosts www.example.com` shows what programs on this laptop really use.",
+    "w": [
+      "",
+      "`dig` asked exactly this server and got the new address.",
+      "The other laptops would see the old address too, and `dig` would show it.",
+      "Routes decide on the way to an address. They do not turn a name into an address."
+    ],
+    "s": "https://man7.org/linux/man-pages/man5/hosts.5.html",
+    "from": [
+      "support-interview:nd-62"
+    ]
+  },
+  {
+    "id": "nd-63",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A program sends ten messages to SQS in one batch call and gets the code 200. Only eight messages arrive. What did the program not look at?",
+    "o": [
+      "The list of failed messages in the body of the answer",
+      "The 5xx code that SQS sends for each lost message",
+      "The timeout of the connection to SQS",
+      "The route to SQS through the NAT gateway"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In a batch call, some messages can succeed and others can fail. SQS reports each one in the body and can still answer 200. So read the list `Failed`: it names the reason for each message. Repair what is wrong, and send only those messages again.",
+    "w": [
+      "",
+      "There is one code for the whole call, and it was 200.",
+      "The answer came, so the call did not time out.",
+      "The call reached SQS and got an answer. The network worked."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessageBatch.html",
+    "from": [
+      "support-interview:nd-63"
+    ]
+  },
+  {
+    "id": "nd-64",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A Site-to-Site VPN has two tunnels, and both are up. In the office, both end on the same router. Which failure still cuts off the office?",
+    "o": [
+      "The router in the office breaks",
+      "AWS replaces the endpoint of one tunnel",
+      "One Availability Zone in AWS has a problem",
+      "One of the two tunnels goes down"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Two tunnels help against a failure on the AWS side. The router and the internet line of the office still exist only once. A second router, and better a second provider, closes this gap.",
+    "w": [
+      "",
+      "The second tunnel can carry the traffic in this time.",
+      "The two tunnels end in different zones.",
+      "This is what the second tunnel is for."
+    ],
+    "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel02-bp02.html",
+    "from": [
+      "support-interview:nd-64"
+    ]
+  },
+  {
+    "id": "nd-65",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "In Kubernetes, three pods of an app are ready, and each one answers on its own address. A call to the Service of the app fails. `kubectl get endpointslices` shows no address for this Service. What do you fix first?",
+    "o": [
+      "The labels that the Service looks for",
+      "The `targetPort` of the Service",
+      "The Ingress in front of the Service",
+      "The health check of the pods"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A Service finds its pods by labels. If no pod has the label that it looks for, the list of addresses stays empty, and the call has nowhere to go. Compare the selector of the Service with the labels of the pods. Often it is a typing mistake.",
+    "w": [
+      "",
+      "A wrong port gives an error too, but the addresses of the pods would be in the list.",
+      "The call goes straight to the Service. The Ingress is not on this way.",
+      "The pods are ready, so this check passes."
+    ],
+    "s": "https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/",
+    "from": [
+      "support-interview:nd-65"
+    ]
+  },
+  {
+    "id": "nd-66",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "You create an Ingress in a new Kubernetes cluster. The command succeeds, but no load balancer appears, and nobody can open the site. What is most likely missing?",
+    "o": [
+      "An Ingress controller",
+      "The DNS service of the cluster",
+      "A network policy that allows the Ingress",
+      "A second pod for the app"
+    ],
+    "a": [
+      0
+    ],
+    "e": "An Ingress is only a set of rules. A controller has to carry them out. In EKS, the AWS Load Balancer Controller creates an Application Load Balancer for each Ingress.",
+    "w": [
+      "",
+      "It answers name lookups inside the cluster. It does not create load balancers.",
+      "Without any policy, everything is allowed. Nothing has to be opened.",
+      "More pods help against failures. They do not create a load balancer."
+    ],
+    "s": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+    "from": [
+      "support-interview:nd-66"
+    ]
   }
 ]);

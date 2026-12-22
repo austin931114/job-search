@@ -338,6 +338,14 @@ window.BEHAVIORAL = {
      "role": "pm",
      "src": "https://atoz.amazon/en-us/discover/leadership-principles",
      "from": "pm:amzn-simplify"
+    },
+    {
+     "id": "amzn-learn",
+     "name": "Learn and Be Curious",
+     "text": "Keep learning, look for ways to improve yourself, and act on your curiosity about new things.",
+     "role": "support",
+     "src": "https://atoz.amazon/en-us/discover/leadership-principles",
+     "from": "support:amzn-learn"
     }
    ],
    "about": [
@@ -3731,7 +3739,8 @@ window.BEHAVIORAL = {
   {
    "id": "p05",
    "roles": [
-    "solutions"
+    "solutions",
+    "support"
    ],
    "from": [
     "solutions:p05"
@@ -3742,12 +3751,15 @@ window.BEHAVIORAL = {
    "emp": [
     "affirm",
     "outreach",
-    "gitlab"
+    "gitlab",
+    "amazon"
    ],
    "values": [
     "affirm-people",
     "outreach-advisor",
-    "gitlab-customer"
+    "gitlab-customer",
+    "amzn-customer",
+    "amzn-trust"
    ],
    "look": [
     "What caused the frustration, in their view",
@@ -3761,7 +3773,8 @@ window.BEHAVIORAL = {
   {
    "id": "p06",
    "roles": [
-    "solutions"
+    "solutions",
+    "support"
    ],
    "from": [
     "solutions:p06"
@@ -3772,12 +3785,15 @@ window.BEHAVIORAL = {
    "emp": [
     "affirm",
     "outreach",
-    "gitlab"
+    "gitlab",
+    "amazon"
    ],
    "values": [
     "affirm-fine",
     "outreach-advisor",
-    "gitlab-customer"
+    "gitlab-customer",
+    "amzn-backbone",
+    "amzn-trust"
    ],
    "look": [
     "Why you said no, with evidence",
@@ -3825,7 +3841,8 @@ window.BEHAVIORAL = {
   {
    "id": "p08",
    "roles": [
-    "solutions"
+    "solutions",
+    "support"
    ],
    "from": [
     "solutions:p08"
@@ -3838,14 +3855,16 @@ window.BEHAVIORAL = {
     "outreach",
     "affirm",
     "dataiku",
-    "rescale"
+    "rescale",
+    "amazon"
    ],
    "values": [
     "sumo-hungry",
     "outreach-advisor",
     "affirm-push",
     "dataiku-learn",
-    "rescale-growth"
+    "rescale-growth",
+    "amzn-learn"
    ],
    "look": [
     "How little you knew at the start",
@@ -3859,7 +3878,8 @@ window.BEHAVIORAL = {
   {
    "id": "p09",
    "roles": [
-    "solutions"
+    "solutions",
+    "support"
    ],
    "from": [
     "solutions:p09"
@@ -3872,14 +3892,17 @@ window.BEHAVIORAL = {
     "outreach",
     "gitlab",
     "dataiku",
-    "rescale"
+    "rescale",
+    "amazon"
    ],
    "values": [
     "sumo-win",
     "outreach-team",
     "gitlab-ownership",
     "dataiku-team",
-    "rescale-team"
+    "rescale-team",
+    "amzn-ownership",
+    "amzn-customer"
    ],
    "look": [
     "Why one team could not solve it alone",
@@ -3954,7 +3977,8 @@ window.BEHAVIORAL = {
   {
    "id": "p12",
    "roles": [
-    "solutions"
+    "solutions",
+    "support"
    ],
    "from": [
     "solutions:p12"
@@ -3966,13 +3990,16 @@ window.BEHAVIORAL = {
     "gitlab",
     "sumo",
     "outreach",
-    "affirm"
+    "affirm",
+    "amazon"
    ],
    "values": [
     "gitlab-customer",
     "sumo-cust",
     "outreach-advisor",
-    "affirm-people"
+    "affirm-people",
+    "amzn-customer",
+    "amzn-learn"
    ],
    "look": [
     "A real moment when helping a user mattered to you",
@@ -4127,7 +4154,8 @@ window.BEHAVIORAL = {
   {
    "id": "cb-06",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "support"
    ],
    "from": [
     "data-ai:cb-06"
@@ -4136,10 +4164,12 @@ window.BEHAVIORAL = {
    "q": "Tell me about a tool, script, or automation you built that other people kept using.",
    "theme": "Repeatable innovation",
    "emp": [
-    "coinbase"
+    "coinbase",
+    "amazon"
    ],
    "values": [
-    "coinbase-innov"
+    "coinbase-innov",
+    "amzn-simplify"
    ],
    "look": [
     "Says what manual work it replaced and how much time it saved",
@@ -4533,7 +4563,8 @@ window.BEHAVIORAL = {
   {
    "id": "ep-01",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "support"
    ],
    "from": [
     "data-ai:ep-01"
@@ -4542,10 +4573,14 @@ window.BEHAVIORAL = {
    "q": "Tell me about a production outage in a cloud environment where a customer was waiting on you. What did you do in the first 30 minutes?",
    "theme": "Customer First (company page)",
    "emp": [
-    "eplus"
+    "eplus",
+    "amazon"
    ],
    "values": [
-    "eplus-cust"
+    "eplus-cust",
+    "amzn-ownership",
+    "amzn-bias",
+    "amzn-customer"
    ],
    "look": [
     "Says how you confirmed the impact and its scope",
@@ -4562,7 +4597,8 @@ window.BEHAVIORAL = {
   {
    "id": "ep-02",
    "roles": [
-    "data-ai"
+    "data-ai",
+    "support"
    ],
    "from": [
     "data-ai:ep-02"
@@ -4571,10 +4607,12 @@ window.BEHAVIORAL = {
    "q": "Describe a time you had to tell a customer or a manager something they did not want to hear, such as a missed date or a risky design.",
    "theme": "Respectful communication and cooperation",
    "emp": [
-    "eplus"
+    "eplus",
+    "amazon"
    ],
    "values": [
-    "eplus-comm"
+    "eplus-comm",
+    "amzn-trust"
    ],
    "look": [
     "States the message plainly and early",
@@ -5577,6 +5615,268 @@ window.BEHAVIORAL = {
     "Action: how you noticed it returned, what you changed one at a time, and how you proved the cause.",
     "Result: the lasting fix, and the check you now run after any fix.",
     "Link it: in break-fix work, a memory error that returns after a DIMM swap points at the slot or the processor, not the new DIMM."
+   ]
+  },
+  {
+   "id": "sup-b01",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b01"
+   ],
+   "cluster": "bad-news",
+   "q": "Tell me about a time a customer or user did not get what they expected from you. What did you do next?",
+   "theme": "A missed expectation",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-customer",
+    "amzn-trust"
+   ],
+   "look": [
+    "What the person expected, and what they really got.",
+    "How early you told them, in plain words.",
+    "What you offered instead, with a date.",
+    "What you changed so that it does not happen again."
+   ],
+   "avoid": [
+    "Blaming the customer for a wrong expectation.",
+    "A story in which the customer heard it too late."
+   ]
+  },
+  {
+   "id": "sup-b02",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b02"
+   ],
+   "cluster": "detail",
+   "q": "Tell me about a technical problem where your first idea about the cause was wrong. How did you find the real one?",
+   "theme": "Finding the real cause",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-dive",
+    "amzn-ownership"
+   ],
+   "look": [
+    "Why the first idea looked right.",
+    "The fact that did not fit.",
+    "The next test, and why you chose it.",
+    "The real cause, and how you proved it."
+   ],
+   "avoid": [
+    "Jumping from the symptom to the solution.",
+    "\"We found the bug\", without your own steps."
+   ]
+  },
+  {
+   "id": "sup-b03",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b03"
+   ],
+   "cluster": "urgent",
+   "q": "Tell me about a day when several people needed your help at the same time. How did you decide who came first?",
+   "theme": "Several urgent cases",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-results",
+    "amzn-customer",
+    "amzn-bias"
+   ],
+   "look": [
+    "How you compared the impact: how many people, how bad, any workaround.",
+    "What you told the people who had to wait, and when.",
+    "What you finished, moved or handed over.",
+    "The result for each of them."
+   ],
+   "avoid": [
+    "First come, first served, without a look at the impact.",
+    "Silence for the people who had to wait."
+   ]
+  },
+  {
+   "id": "sup-b04",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b04"
+   ],
+   "cluster": "influence",
+   "q": "Tell me about a problem you could not solve alone. When did you ask for help, and what did you bring with you?",
+   "theme": "Asking for help in time",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-ownership",
+    "amzn-trust"
+   ],
+   "look": [
+    "What you had tried before, and for how long.",
+    "Why you asked at that moment and not later.",
+    "The facts you handed over: times, errors, tests, impact.",
+    "How you stayed responsible until the end."
+   ],
+   "avoid": [
+    "Handing the problem over and forgetting it.",
+    "Waiting too long because of pride."
+   ]
+  },
+  {
+   "id": "sup-b05",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b05"
+   ],
+   "cluster": "fix-returned",
+   "q": "Tell me about a problem that came back again and again. How did you end it for good?",
+   "theme": "A problem that came back",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-standards",
+    "amzn-ownership",
+    "amzn-dive"
+   ],
+   "look": [
+    "How you noticed the pattern.",
+    "Why the earlier fixes did not hold.",
+    "The lasting fix, and who had to agree to it.",
+    "The number of cases before and after."
+   ],
+   "avoid": [
+    "Fixing each case faster instead of removing the cause."
+   ]
+  },
+  {
+   "id": "sup-b06",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b06"
+   ],
+   "cluster": "explain",
+   "q": "Tell me about a time you explained a technical problem to somebody who was not technical. How did you know that they understood it?",
+   "theme": "Plain words",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-customer",
+    "amzn-trust"
+   ],
+   "look": [
+    "What the person needed to decide or to do.",
+    "The picture or the words you chose, and what you left out.",
+    "How you checked that it was clear.",
+    "What the person did next."
+   ],
+   "avoid": [
+    "Explaining the technology and not what it means for the person."
+   ]
+  },
+  {
+   "id": "sup-b07",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b07"
+   ],
+   "cluster": "fast-quality",
+   "q": "Tell me about an engineering task in which an AI tool or agent helped you. How did you check that its answer was right?",
+   "theme": "Working with AI tools",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-standards",
+    "amzn-learn"
+   ],
+   "look": [
+    "A real task, and why the tool was a good choice for it.",
+    "How you checked the result: a test, a document or a second source.",
+    "A mistake of the tool that you found.",
+    "What you would never hand over to it."
+   ],
+   "avoid": [
+    "\"I use it for everything\", without one example.",
+    "Trusting an answer that you could not explain yourself."
+   ]
+  },
+  {
+   "id": "sup-b08",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b08"
+   ],
+   "cluster": "risky-change",
+   "q": "Tell me about an incident in which someone senior wanted a quick decision, and every option had a risk. What did you recommend?",
+   "theme": "Risk and trade-offs in an incident",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-bias",
+    "amzn-trust",
+    "amzn-backbone"
+   ],
+   "look": [
+    "The options, each with its risk in one sentence.",
+    "Your clear recommendation, and the reason.",
+    "What you did not know yet, said openly.",
+    "The way back if it went wrong."
+   ],
+   "avoid": [
+    "A list of options without a recommendation.",
+    "Hiding a risk because the person was senior."
+   ]
+  },
+  {
+   "id": "sup-b09",
+   "roles": [
+    "support"
+   ],
+   "from": [
+    "support-interview:sup-b09"
+   ],
+   "cluster": "influence",
+   "q": "Tell me about technical work that you led across several teams, such as an incident or a move to a new system. How did you keep everybody on the same page?",
+   "theme": "Leading work across teams",
+   "emp": [
+    "amazon"
+   ],
+   "values": [
+    "amzn-ownership",
+    "amzn-results"
+   ],
+   "look": [
+    "Who the teams were, and what each one needed.",
+    "One plan, one place for the facts, and a fixed time for updates.",
+    "A problem between the teams, and how you solved it.",
+    "The result, with a number."
+   ],
+   "avoid": [
+    "Saying \"we\" for every action.",
+    "Describing meetings instead of decisions."
    ]
   }
  ],
@@ -6629,10 +6929,10 @@ window.BEHAVIORAL = {
    "mode": "star",
    "title": "Behavioral practice: Amazon",
    "defaultEmp": "amazon",
-   "lead": "The online assessment for this role has no interview, but its Work Simulation and Work Styles Survey are built on Amazon's Leadership Principles. This page shows the Amazon values, prompts and drill items that exist in the shared base (written for the program manager role). The prompts are original practice, not Amazon's questions.",
+   "lead": "Amazon asks about its Leadership Principles in the phone interview and in the interview loop, next to the technical questions. The prompts here are original practice, not Amazon's questions. Some are written for support work, and others are shared with other roles.",
    "how": [
     "<b>Read all 16 principles</b> in the <a href=\"guide.html#sup-lp\">study guide section on the Leadership Principles</a>, then do the <a href=\"workstyles.html\">work styles drill</a>.",
-    "<b>Link each principle to something you did.</b> The prompts below are mapped to 9 of the principles.",
+    "<b>Link each principle to something you did.</b> The prompts below are mapped to 10 of the principles.",
     "<b>Do the \"two ways to act\" drill</b> for the Amazon items to see how the principles read in practice."
    ],
    "star": [
