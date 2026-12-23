@@ -99,7 +99,7 @@ Study sheet for the job family: [Business, sales or revenue operations](../../si
 - More important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case` and [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a case with a review call is reported at Roo.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: one deal per hospital-provider pair, data standards, retiring spreadsheets.
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: stages, conversion and the forecast; its fill rate term already uses a staffing marketplace ([15]).
-- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats` and [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: fee tests, and cohorts compared at the same age.
+- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats` and [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: fee tests planned before launch ("Designing an A/B test: effect size, sample and length"), holdouts ("Recommending without a test"), randomizing by hospital ("When users affect each other: cluster and switchback tests"), and cohorts compared at the same age.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: "check a surprising number against a second source".
 - More important: [SQL](../../site/subject.html?id=sql) `sql` and [Excel](../../site/subject.html?id=excel) `excel`: "Strong SQL and spreadsheet skills".
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the weekly scorecard, and what fixing each stalled step is worth.
@@ -112,9 +112,8 @@ Study sheet for the job family: [Business, sales or revenue operations](../../si
 - Can skip: none. No report shows that a Roo round leaves any of these out.
 
 Missing from the site (site search, 2026-12-23; [16]):
-- Holdout groups: the site mentions a holdout only in passing (as of 2026-12-23). The A/B test term covers a control group and deciding the measure in advance, but not a holdout fixed before launch for a fee test, or randomizing by hospital to avoid spillover.
-- Cohorts too young to read: the "Cohort retention" term says to compare cohorts at the same age; nothing covers a funnel with a long time to convert, marking young cohorts, or a time-to-placement curve.
-- Two-sided marketplaces and placement funnels: matching, mutual interest, placement fees, and attribution across business units that share a placement. Only the fill rate term and one question mention a staffing marketplace.
+- Cohorts too young to read: the "Cohort retention" term says to compare cohorts at the same age, and "The funnel and stage conversion" counts a funnel by the cohort that entered a stage; nothing covers marking young cohorts or a time-to-placement curve.
+- Two-sided marketplaces and placement funnels: matching, mutual interest, placement fees, and attribution across business units that share a placement. Only two fill rate terms, one question and one line in "How SaaS makes money: seats, usage and outcomes" (fill rate and take rate) mention a staffing marketplace.
 - HubSpot deal pipeline setup: required properties per stage, and one deal associated with two records. The `worktools` HubSpot card has the words, not the setup.
 - Veterinary industry basics: relief and locum work, technicians, practice managers.
 

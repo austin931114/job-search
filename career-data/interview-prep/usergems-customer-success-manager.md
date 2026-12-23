@@ -95,15 +95,16 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce is required and Catalyst is used; the page covers HubSpot and Gainsight.
 - More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro` and [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: a recorded video screen is on record for 2025.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names UserGems among go-to-market tools and as the only employer in its group whose posting sets a net retention target, with NRR and GRR medians and why AI agents cut seat counts at renewal (added to the site 2026-12-23).
 - Less important: [The mock demo](../../site/subject.html?id=demo) `demo` (in the first-week ramp), [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`, [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot` (ROI), [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (a CEO chat in 2024), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase` and [Improve a dashboard](../../site/subject.html?id=dash) `dash` (usage and pipeline trends in the account review), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow` (slow replies), [Pay, references and the offer](../../site/subject.html?id=offer) `offer`.
 - Can skip: none. No source shows a round that leaves a topic out. Coding and cloud subjects are left off because the posting does not ask for them (no reports either way).
 
 Missing from the site:
 - An account review for a pipeline product: pipeline and meetings sourced, ROI against cost, and crediting pipeline when several tools touched a deal: the likely work sample.
-- ABM and buying signals: job changes, intent, website visits, buying groups.
+- Account-based marketing (ABM) and buying signals: job changes and website visits. The site defines intent signals (`gtm-build`) and the roles in a buying group (`discovery`), not these.
 - Mutual action plans: named in the posting.
-- Salesforce for a CSM: accounts, contacts, opportunities and renewal opportunities (the site covers HubSpot and Gainsight, not Salesforce).
-- Renewal and expansion talks against a net retention target, as the owner of the number.
+- Salesforce for a CSM: renewal opportunities and the views a CSM works from. "Leads, contacts, accounts and opportunities" (`crm-data`) defines Salesforce's records, but not a CSM's use of them.
+- Renewal and expansion talks against a net retention target, as the owner of the number. `ind-saas` now gives NRR and GRR medians, and its practice questions include a renewal where the customer cuts seats by 30%; planning a book of accounts against the target and leading the upsell talk are not covered.
 
 ## Gaps and how to answer them (Less important)
 

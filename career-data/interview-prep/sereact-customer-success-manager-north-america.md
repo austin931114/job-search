@@ -114,8 +114,8 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`. Evidence: Sereact's plans for its customer-facing jobs describe a role-relevant take-home and a technical fit interview about skills for the role, with no coding step ([5]); coding and design take-homes are reported only for engineering ([9]) [candidate reports only].
 
 Missing from the site:
-- Warehouse fulfillment basics: piece picking, goods-to-person systems such as AutoStore, WMS and WCS, induction, sortation, returns, 3PL contracts, peak season. A site search finds no "WMS", "AutoStore" or "3PL" (2026-12-23).
-- Robot picking station metrics: picks per hour, first-grasp success, mispicks, interventions and remote help rate, uptime, mean time to repair.
+- Warehouse fulfillment basics: piece picking, goods-to-person systems such as AutoStore, WCS, induction, sortation, returns. The site now has a warehouse flow from receiving to shipping, a WMS and peak sizing (practice cases 1 and 2 in "Supply chain cases out loud", `sc-case`) and "Choosing or renewing a 3PL" (in "Freight cost analysis", `freight`); a site search finds no "AutoStore" (2026-12-23).
+- Robot picking station metrics: picks per hour, first-grasp success, mispicks, interventions and remote help rate, uptime, mean time to repair. The site has a pick rate and pick accuracy only for human pickers (practice case 2 in "Supply chain cases out loud").
 - Robotics business models: Robotics-as-a-Service versus purchase or lease, what renews, how a second site is sold.
 - Change management on a warehouse floor: shift leads, operators, training, safety.
 

@@ -103,6 +103,7 @@ Study sheet for the job family: [Program or project manager](../../site/prepare.
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: status to Construction, Infrastructure & Operations, Procurement and leaders.
 - More important: [Data center construction and commissioning](../../site/subject.html?id=dc-build) `dc-build` and [Power and cooling](../../site/subject.html?id=dc-power) `dc-power`: what drives a build schedule, where design packages sit in it, and the fluency the posting asks for.
 - More important: [Data center and colocation basics](../../site/subject.html?id=dc-basics) `dc-basics` and [Capacity planning](../../site/subject.html?id=dc-capacity) `dc-capacity`: the vocabulary, MW and rack density.
+- More important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: the guide's Vultr line (cloud servers and GPUs, 33 locations), why Vultr is a neocloud and not a hyperscaler, and why power and memory now limit new builds, for "What do you know about our industry?" (added to the site 2026-12-23).
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk` and [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: contract changes after design starts, and an intake queue with requirements you can check.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Walk me through your project](../../site/subject.html?id=project) `project` and [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: the behavioral rounds and how data center employers hire.
 - Less important: [Vendors, contracts and buying](../../site/subject.html?id=vendors) `vendors`, [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`, [Server hardware, drives and RAID](../../site/subject.html?id=hw) `hw` (what goes in a server BOM), [Change orders and cost reports](../../site/subject.html?id=changes) `changes`, [Delays and recovery schedules](../../site/subject.html?id=delay) `delay`, [Capex, opex and budget tracking](../../site/subject.html?id=capex) `capex`, [Delivery and capacity forecasts](../../site/subject.html?id=dc-forecast) `dc-forecast`.
@@ -112,13 +113,13 @@ Study sheet for the job family: [Program or project manager](../../site/prepare.
 - Not on the list: support troubleshooting, Linux, networking, AI and SQL topics. They are outside the posting; there are no reports either way.
 
 Missing from the site:
-- The data center design process: basis of design, schematic design, design development, construction documents, design reviews, and RFIs from the design side. This is the work you would schedule.
+- The data center design process: schematic design, design development, construction documents, and RFIs from the design side. The site now defines the basis of design ("Commissioning: test scripts, failed tests and turnover"), design reviews ("Design reviews and the quality plan") and the construction RFI (an `ind-build` term), but not the design phases. This is the work you would schedule.
 - GPU cluster design inputs, as Vultr's AI Cluster Architect posting frames them: a fixed power envelope, GPU, storage and network choices, and cooling.
 - Hardware BOMs for a GPU cluster build: what is in one and which parts have the longest lead times.
 - Smartsheet and Jira Plans: the tools Vultr's delivery TPMs name.
-- Running intake for a pooled team of specialists: intake forms, priority rules and allocation by specialty.
+- Running intake for a pooled team of specialists: intake forms, priority rules and allocation by specialty. The nearest site topic, "Use case intake and prioritization (AI business analyst and enablement)", scores AI ideas on value, effort and risk.
 
-Where the site and the record differ: none found. The site does not mention Vultr; the tracker and report 026 agree with the live posting on pay ([2] [12] [13]).
+Where the site and the record differ: none found. The site names Vultr only in `ind-dc`, which agrees with this card on 33 locations; the tracker and report 026 agree with the live posting on pay ([2] [12] [13]).
 
 ## Gaps and how to answer them (Less important)
 
