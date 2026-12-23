@@ -3,7 +3,7 @@
 Researched 2026-12-23 for the card `career-data/interview-prep/sovos-ai-growth-engineer.md`. Inputs read: evaluation report `career-data/reports/082-sovos-2026-12-22.md`, JD file `career-data/jds/082-2026-12-22_sovos_ai-growth-engineer.md`, the application draft `career-data/application-drafts/082-sovos-2026-12-22.md` (process lines only), tracker row 82 (status Applied 2026-12-22, no-cap batch 2), site file `site/data/guide/ai-rounds.js`, and the repo note `research_notes/Data and AI interview verification/coverage-ai-eng.md`.
 
 - Posting: Hirebridge job 613322, "US-Remote" listing (the role is also posted for other Sovos locations; the 2026-12-22 job-search report lists Atlanta, Wilmington and Hopkins), pay not posted, no closing date (as of 2026-12-22; [posting](https://recruit.hirebridge.com/v3/Jobs/JobDetails.aspx?cid=6875&jid=613322&locvalue=1170), JD file; `research_notes/job-search-2026-12-22/REPORT.md`).
-- Pay already stated: the application form's salary band chosen was "G - 106,000-120,000" (as of 2026-12-22; report 082 section D). Keep the recruiter answer consistent with it.
+- Pay already stated: the application form asked for a salary band, and the band chosen is recorded in report 082 section D (as of 2026-12-22). Cards should say "give the same band you chose on the form" rather than repeat the number.
 - Legitimacy: High Confidence (report 082, section G).
 
 ## 1. Interview steps in order, number of rounds, time to offer
