@@ -1453,5 +1453,122 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "bi-ae": "less"
     }
+  },
+  {
+    "id": "ae-sql-05",
+    "t": "sql",
+    "topics": [
+      "sql"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae",
+      "data-ai"
+    ],
+    "q": "Finance says amounts plus fees come to 1,150. This query returns 750. What is wrong?",
+    "x": "orders\norder_id | amount | fee\n1 | 400 | 50\n2 | 300 | NULL\n3 | 250 | 50\n4 | 100 | NULL\n\nSELECT SUM(amount + fee) AS total FROM orders;",
+    "o": [
+      "`amount + fee` is NULL when fee is NULL, so SUM skips orders 2 and 4. Use `SUM(amount + COALESCE(fee, 0))`",
+      "SUM leaves out every row that has a NULL in any column",
+      "The query needs `GROUP BY order_id`",
+      "SUM rounds each row before it adds them up"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Arithmetic with NULL gives NULL, so `300 + NULL` is NULL, not 300. SUM skips NULL inputs, so orders 2 and 4 drop out: 450 + 300 = 750. `SUM(amount) + SUM(fee)` also gives 1,150, because each SUM skips only the missing fees. Ask whether a missing fee means 0 before you write the COALESCE (tested on PostgreSQL 16 and SQLite).",
+    "w": [
+      "",
+      "SUM skips only NULL values of the expression it adds. Here the expression is NULL for two rows, because one of its parts is.",
+      "That gives one total per order, and orders 2 and 4 would show NULL.",
+      "SUM does not round. The two missing rows explain the gap of 400."
+    ],
+    "s": "https://www.postgresql.org/docs/current/sql-expressions.html",
+    "from": [
+      "bi-ae:ae-sql-05"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "more",
+      "data-ai": "more"
+    }
+  },
+  {
+    "id": "ae-sql-06",
+    "t": "sql",
+    "topics": [
+      "sql"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae",
+      "data-ai"
+    ],
+    "q": "`created_at` is a timestamp. This query should return March revenue, 900, but it returns 700. Why?",
+    "x": "orders\norder_id | created_at | amount\n1 | 2026-03-01 00:00:00 | 200\n2 | 2026-03-15 13:20:00 | 500\n3 | 2026-03-31 18:45:00 | 200\n4 | 2026-04-01 00:00:00 | 300\n\nSELECT SUM(amount) AS revenue\nFROM orders\nWHERE created_at BETWEEN '2026-03-01' AND '2026-03-31';",
+    "o": [
+      "`'2026-03-31'` means midnight at the start of March 31, so the order at 18:45 that day is left out. Use `created_at >= '2026-03-01' AND created_at < '2026-04-01'`",
+      "BETWEEN leaves out both end points, so the order on March 1 is missing",
+      "The order on April 1 at midnight is counted by mistake",
+      "SUM cannot add amounts after a filter on a timestamp"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Compared with a timestamp, the date `'2026-03-31'` becomes `2026-03-31 00:00:00`. BETWEEN includes both ends, so it keeps rows up to that midnight and loses the rest of March 31: order 3, 200. A half-open range, from the first moment of the month up to but not including the first moment of the next month, keeps every row once. It works the same for dates and timestamps (tested on PostgreSQL 16 and SQLite).",
+    "w": [
+      "",
+      "BETWEEN includes both end points. Order 1, at midnight on March 1, is in the result.",
+      "April 1 at midnight is after the upper bound, so it is not counted.",
+      "SUM adds whatever rows the filter keeps. The filter is what is wrong."
+    ],
+    "s": "https://www.postgresql.org/docs/current/functions-comparison.html",
+    "from": [
+      "bi-ae:ae-sql-06"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "more",
+      "data-ai": "less"
+    }
+  },
+  {
+    "id": "ae-sql-07",
+    "t": "sql",
+    "topics": [
+      "sql"
+    ],
+    "roles": [
+      "analyst",
+      "bi-ae",
+      "data-ai"
+    ],
+    "q": "Revenue by region adds up to 1,000, but `SELECT SUM(amount) FROM orders` returns 1,250. What is the cause?",
+    "x": "orders\norder_id | region_id | amount\n1 | 1 | 400\n2 | 2 | 600\n3 | 3 | 150\n4 | NULL | 100\n\nregions\nregion_id | region_name\n1 | East\n2 | West\n\nSELECT r.region_name, SUM(o.amount) AS revenue\nFROM orders o\nJOIN regions r ON r.region_id = o.region_id\nGROUP BY r.region_name;",
+    "o": [
+      "Orders 3 and 4 find no region, and the inner join drops them. Use a LEFT JOIN and show them as `COALESCE(r.region_name, 'Unknown')`",
+      "SUM skips the largest orders when the total gets too big",
+      "GROUP BY drops a region that has only one order",
+      "The join repeats some orders, which makes the total too low"
+    ],
+    "a": [
+      0
+    ],
+    "e": "An inner join keeps only the orders that find a region. Order 3 has a region code that `regions` does not have yet, and order 4 has none, so 250 drops out without any error. Find such rows with a LEFT JOIN and `WHERE r.region_id IS NULL`. Keep them in the report as Unknown, and add a test that every region_id in orders exists in `regions`, such as dbt's `relationships` test (tested on PostgreSQL 16 and SQLite).",
+    "w": [
+      "",
+      "SUM has no such limit. A total below the raw table means that rows went missing.",
+      "GROUP BY keeps every group, even one with a single row.",
+      "A join that repeats rows makes a total too high, not too low."
+    ],
+    "s": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+    "from": [
+      "bi-ae:ae-sql-07"
+    ],
+    "imp": {
+      "analyst": "more",
+      "bi-ae": "more",
+      "data-ai": "more"
+    }
   }
 ]);
