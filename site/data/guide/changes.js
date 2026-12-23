@@ -449,6 +449,10 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Older material still says",
+        "trap": "Check OCSP, or wait for the CA's expiry email. Let's Encrypt has offered neither since 2025, so expiry is caught by your own monitoring."
+      },
+      {
         "h": "Good to know",
         "ul": [
           "Public certificates are becoming server-only: Let's Encrypt dropped client authentication in February 2026, and Chrome requires server-only certificates issued from March 15, 2027. Mutual TLS, where the client also shows a certificate, then needs a private CA.",
@@ -456,10 +460,6 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Since January 2026, Let's Encrypt offers 6-day certificates, also for IP addresses."
         ],
         "tier": "less"
-      },
-      {
-        "h": "Older material still says",
-        "trap": "Check OCSP, or wait for the CA's expiry email. Let's Encrypt has offered neither since 2025, so expiry is caught by your own monitoring."
       }
     ],
     "check": [
@@ -500,15 +500,15 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Older material still says",
+        "trap": "Chrome is about to remove third-party cookies. Google dropped that plan, so the classic case is still a cookie that works in Chrome and fails in Safari."
+      },
+      {
         "h": "Good to know",
         "ul": [
           "The rewrite of the cookie standard (rfc6265bis) is approved and waits at the RFC Editor (as of December 2026)."
         ],
         "tier": "less"
-      },
-      {
-        "h": "Older material still says",
-        "trap": "Chrome is about to remove third-party cookies. Google dropped that plan, so the classic case is still a cookie that works in Chrome and fails in Safari."
       }
     ],
     "check": [
@@ -547,16 +547,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Older material still says",
+        "trap": "Older guides teach the implicit grant for browser apps and the password grant for an app's own login page. Both are out: use the authorization code flow with PKCE."
+      },
+      {
         "h": "Good to know",
         "ul": [
           "OAuth 2.1 gathers the RFC 9700 rules into one document, but it is still a draft: draft 18 is dated December 11, 2026 (as of December 2026).",
           "The FIDO Alliance estimated 7 billion passkeys in use in October 2026. Its Passkey Index of 15 large consumer services says more than a third of successful sign-ins there use one (as of October 2026)."
         ],
         "tier": "less"
-      },
-      {
-        "h": "Older material still says",
-        "trap": "Older guides teach the implicit grant for browser apps and the password grant for an app's own login page. Both are out: use the authorization code flow with PKCE."
       }
     ],
     "check": [
@@ -601,16 +601,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Older material still says",
+        "trap": "Amazon Linux 2 is the current Amazon Linux. It has been out of support since June 30, 2026."
+      },
+      {
         "h": "Good to know",
         "ul": [
           "systemd 258 (September 2025) removed cgroup v1, and systemd 260 (March 2026) removed SysV init scripts; Ubuntu 26.04 is the last Ubuntu that runs them. An old service that starts from `/etc/init.d` needs a unit file on newer systems.",
           "Debian 13 (August 2025) keeps /tmp in RAM and cleans old files from /tmp and /var/tmp on new installs, so a file left there may be gone after a reboot."
         ],
         "tier": "less"
-      },
-      {
-        "h": "Older material still says",
-        "trap": "Amazon Linux 2 is the current Amazon Linux. It has been out of support since June 30, 2026."
       }
     ],
     "check": [

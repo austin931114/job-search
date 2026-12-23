@@ -3,11 +3,14 @@
 **URL:** https://job-boards.greenhouse.io/appspace/jobs/6268604004
 **Legitimacy:** High Confidence
 **Report:** [038](../reports/038-appspace-2026-12-18.md)
-**Tracker:** #38, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-18 in batch 1, approved by the owner in chat (date from the tracker note; the report has no status line)
+**Tracker:** #38, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-18 in batch 1, approved by the owner in chat; the date is from the tracker note, as the report has no status line
 **Researched:** 2026-12-23
 **Sources:** about 12 Glassdoor reviews (database developer, developer, customer success manager and unnamed roles; none for a sales engineer role; 3 customer success reports first seen in a second search on 2026-12-23), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports (Indeed's Malaysia page showed only overall figures, from fewer than 10 interviews), 8 employer pages, 5 news and other, including 2 prep-site guides that are not counted as reports (about 12 candidate reports in all; one search summary dated a report 2026, but that date is uncertain, and most date from 2014 to 2023). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403, Indeed HTTP 403 and Dataford HTTP 429 on 2026-12-23, so no report or guide was read in full.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the employer publishes its general hiring steps, but no candidate report exists for any sales engineer or pre-sales role at Appspace; about 12 reports for other roles are search summaries, mostly from 2014 to 2023, and the two prep-site guides found are gated and may be machine-written.
+**Process in one line:** employer page: a pre-screen with a Talent Acquisition Specialist, Google Meet interviews with the hiring manager, a team leader, a peer or a stakeholder, for some specialty roles a skills assessment, a mock demo or an in-person lunch, then feedback and the offer; no sales engineer report; one customer success loop took about two weeks (February 2022) [candidate reports only].
+**Study first:** [Discovery: what does the customer need?](../../site/subject.html?id=discovery), [The mock demo](../../site/subject.html?id=demo), [Explain it in plain words](../../site/subject.html?id=explain)
+**Biggest risk:** the pay may sit below your $80,000 floor and the loop will probe a pre-sales record you do not have, so ask for the range at the first call and back every customer-facing claim with one concrete client story.
 
 ## The 15-minute version (More important)
 

@@ -36,14 +36,14 @@ Typical: 4 steps after the application, about 3 hours in all if the panel is one
 - Carrot says it will share context on the team, business priorities, customers and what success looks like during the process (as of 2026-11-19; [1]).
 - The other Carrot postings that print a loop start with a 30-minute recruiter screen and a hiring manager interview of 30 to 45 minutes; five of the 10 print none, the Software Engineer posting among them (read 2026-12-23; [24]; also seen in search results, [6]). Carrot's other data loop, for a Sr. Data Engineer (updated 2026-09-17), adds a 45-minute cross-functional panel, a 30-minute executive leadership conversation and a 15-minute hiring manager wrap-up, with no task. This job's list has neither of the last two, so a short extra call is possible but not promised [inferred from JD] (the researcher's inference from that posting). An older Carrot Business Intelligence Analyst listing on job boards gave the same first two steps (search summary, date not shown; [26]).
 - Carrot's candidate FAQ, cited in earlier research, is gone: it returned HTTP 404 at both of its addresses ([5]). Pages at careers.carrot.com belong to a different company called Carrot, so do not use them for this process.
-- Glassdoor reports for other Carrot jobs (search summaries): a Data Engineer reached the hiring manager, then got a respectful rejection (June 2025); a candidate did a take-home and no final interview was set up (job and date not shown); a sales enablement candidate heard nothing after a follow-up call was offered (January 2026); one called the process OK, with a sour ending (July 2025) ([22]) [candidate reports only, 4].
+- Glassdoor reports for other Carrot jobs (search summaries): a Data Engineer reached the hiring manager, then got a respectful rejection, and said the interviews were set up promptly (summaries date it June 2025 or January 2026); a sales enablement and proposal candidate had a hiring manager call, then a take-home with two days to finish it, sent their availability for the final round and heard nothing after following up, with the rejection more than a week later (January 2026); a third called the process OK, with a sour, unprofessional ending (interview July 2025) ([22]) [candidate reports only, 3]. Corrected on 2026-12-23 (review): the card listed 4 reports, but its take-home report and its sales enablement report are one review (RVW102072009, search summaries of 2026-12-23).
 - Real messages come only from @get-carrot.com addresses ([1]). When you applied, Greenhouse said Carrot uses an AI talent matching tool (as of 2026-12-22; [3]).
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (Less important)
 - What they probe: not reported. Likely why Carrot's mission, remote setup and pay [inferred from JD].
-- Pay: the form answers recorded in the evaluation report include no pay figure ([3]); the posted base is $98,000 to $125,000 plus equity, with no bonus (as of 2026-11-19; [1]).
+- Pay: the application form asked no pay question (as of 2026-12-22; [28]); the posted base is $98,000 to $125,000 plus equity, with no bonus (as of 2026-11-19; [1]). Corrected on 2026-12-23 (review): this line pointed to the form answers in the evaluation report; it now describes only the form.
 - Ask what the performance task looks like, and where it falls in the order.
 - Follow-up depth: not reported; no reports either way for this job.
 
@@ -54,12 +54,12 @@ Typical: 4 steps after the application, about 3 hours in all if the panel is one
 
 ### Cross-functional panel interviews (More important)
 - What they probe [inferred from JD]: partners from teams that use reports (finance, customer success, member or clinical operations) ask how you handle requests that conflict, how you define a metric, and how you deliver an urgent analysis.
-- Health data context: Carrot says Carrot Intelligence uses only grouped, de-identified data, and that individual conversations are never shared with employers (as of 2026-04; [9], [15]). Expect a question on reporting health data safely [inferred from JD].
+- Health data context: Carrot says it works only with de-identified, grouped data from Good Answers, a part of Carrot Intelligence, and never shares individual conversations with employers (as of 2026-12-01; [27]). Expect a question on reporting health data safely [inferred from JD]. Corrected on 2026-12-23 (review): this was dated April 2026 and cited to the Carrot Intelligence launch, which does not say it ([9], read 2026-12-23); it comes from the Good Answers release.
 - Follow-up depth: not reported. No reports either way for this job, so the tag follows the posting's must-haves.
 - A strong answer defines one metric so that two teams get the same number, explains how you rank or push back on requests, and hides small counts in reports that employers see.
 
 ### Performance task (More important)
-- Format, tools and AI rules: not reported. Length: 60 minutes ([1]).
+- Format, tools and AI rules: not reported for this job. Length: 60 minutes ([1]). For a sales enablement and proposal job, the task came after the hiring manager call as a take-home with two days to finish it (January 2026; [22]) [candidate reports only, 1], so a 60-minute task may still arrive as a take-home; ask.
 - The must-haves it can test: intermediate to advanced SQL (joins, CTEs, window functions); a BI tool such as Tableau, Looker, DOMO or Power BI; basic statistics (experiment design, hypothesis testing, significance, probability, distributions) (as of 2026-11-19; [1]).
 - Practice, from the evaluation report: a window-function query (running totals, rank within a group), a reusable member or claims data model, and a simple A/B test with a judgment on significance, each with a short write-up under a timer ([3]). For BI rounds at other employers, see the repository study in [23].
 - Follow-up depth: not reported. No reports either way for this job, so the tag follows the posting, which names the task and its length.

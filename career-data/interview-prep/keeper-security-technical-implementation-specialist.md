@@ -28,10 +28,10 @@ Typical: a recruiter call, then the team or hiring manager, with some teams addi
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application screener | Required question on the Greenhouse form about leading an enterprise SaaS implementation | No one (form) | A knockout on implementation experience | Report 162 |
-| 2 | Recruiter screen | Phone or video; length not reported | Recruiter (HR) | Background, motivation, pay, location | [2] employer page; [13] candidate report |
-| 3 | Personality and cognitive tests | Online: an adjective list, then a timed test of about 50 questions; vendor not confirmed | No live person | Reasoning speed; work style | [1] employer page (assessments); [13] candidate report; [17] prep site |
+| 2 | Recruiter screen | Phone or video; length not reported | Recruiter (HR) | Background, motivation, pay, location | [2] employer page; [13] candidate report (March 2025) |
+| 3 | Personality and cognitive tests | Online: an adjective list, then a timed test of about 50 questions; vendor not confirmed | No live person | Reasoning speed; work style | [1] employer page (assessment providers); [13] candidate report, March 2025 [candidate reports only, 1 of 6]; [17] prep site |
 | 4 | Team or hiring manager interview(s) | Video; length not reported | Hiring manager, team members | Technical depth and customer handling | [2] employer page |
-| 5 | Senior leader or panel | Engineering reports: developers, then "higher-ups" or the CTO | Not reported for this role | Fit and judgment | [2]; [16] candidate reports |
+| 5 | Senior leader or panel | Engineering reports: developers, then "higher-ups" or the CTO | Not reported for this role | Fit and judgment | [2] employer page (the CTO); [16] candidate report, date not shown [candidate reports only] |
 | 6 | References and checks | References with your consent before the final offer; background check after the offer; E-Verify | | Verification | [1] employer page |
 
 A take-home or technical exercise is not reported for this role. The careers page names a creative assessment only for some teams such as design (as of 2026-12-23; [2]).
@@ -39,13 +39,13 @@ A take-home or technical exercise is not reported for this role. The careers pag
 ## What each round tests, and how to prepare (More important)
 
 ### Application screener and recruiter screen (More important)
-- What they probe: background and motivation; most candidates start with a recruiter (as of 2026-12-23; [2]). The form also asked for compensation expectations (report 162).
+- What they probe: background and motivation; most candidates start with a recruiter (as of 2026-12-23; [2]). The form also asked which enterprise SaaS products you have personally implemented, and for compensation expectations (as of 2026-12-22; [1]; report 162).
 - Questions reported: none for this role. Likely [inferred from JD]: tell me about your implementation experience; how many customer projects have you run at once; which identity providers have you worked with; why security software.
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - A one-minute story: client-facing solution engineering, enterprise data integrations on Azure and AWS, containers and APIs, and one fault you traced end to end.
   - An answer to the implementation screening question that matches the form (see the application draft).
-  - On pay, give the same number you gave on the form (it is in the application draft). The role is remote from a list of US states on the form, and report 162 confirms your location is on it.
+  - On pay: Keeper posts no range, only "above market annual bonuses" (as of 2026-12-22; [1]). Give the same number you gave on the form (it is in the application draft). The role is remote from a list of US states on the form, with a hybrid option near Chicago (as of 2026-12-22; [1]), and report 162 confirms your location is on it.
 
 ### Personality and cognitive tests (More important)
 - Reported: after the HR screen, a personality survey that lists adjectives without definitions, and a cognitive test of about 50 questions with a short time limit; the candidate finished about half and says a fail removes you from all Keeper openings (Senior Software Engineer, March 2025; [13]) [candidate reports only, 1 of 6]. No report says whether implementation candidates take it; no reports either way for this title.
