@@ -51,7 +51,7 @@ Typical: two to four or more rounds after the online test, sometimes with system
 - Follow-up depth: not reported. Report 005 expects follow-ups on late or duplicate events, checkpoints and backpressure after a first streaming answer ([2]) [inferred from JD].
 - A strong answer: your batch Spark work at Stampin' Up! and the Azure Spark platform at Volvo Cars, then the streaming ideas, said as ideas. Do not stretch a batch story into a streaming one; report 005 says that would be easy to spot ([2]).
 
-### Hiring manager and project walkthrough (Less important)
+### Hiring manager and project walkthrough (More important)
 - Reported: a behavioral talk with the hiring manager and a project walkthrough ([15]) [candidate reports only]. A 2024 Comcast data engineer said the questions were about daily work plus behavior, and whiteboards and LeetCode were less likely ([15]) [candidate reports only; 2024 source].
 - Follow-up depth: not reported.
 - Likely [inferred from JD]: report 005's red-flag questions ([2]). "Why data engineering?": pipelines run through your whole history, and LLM systems only work on clean data. "Java or Scala?": say what your CV shows (Python, SQL, C#); offer to learn Scala only if that is true. "Nights and weekends?": decide your answer before the screen, and ask what on-call looks like.

@@ -58,7 +58,7 @@ Typical: not reported for support. Glassdoor snippets give six months (a Jr Engi
 - Follow-up depth: not reported.
 - A strong answer: [Data Accuracy] Lost rows in the Proptimal extraction pipeline, told for a non-technical listener (report 073 rates "root cause explained" strong; [2]).
 
-### Demo or whiteboard (Less important)
+### Demo or whiteboard (More important)
 - The posting asks that you can demonstrate and whiteboard Confiant's products ([1]). Prepare a 5-minute drawing: the publisher page, the auction, where Confiant checks the ad, and what happens when it blocks one (the re-auction) [inferred from JD].
 - Follow-up depth: not reported.
 

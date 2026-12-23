@@ -40,7 +40,7 @@ Typical: about 5 steps after the application review (Coinbase says only about 5%
 - Follow-up depth: not reported.
 - A strong answer: one minute on leading a 4-engineer team as technical lead and product owner on a financial modeling platform, your habit of verifying output, and automation with a person in control; then one honest sentence on crypto.
 
-### Online assessment (Less important)
+### Online assessment (More important)
 - A short reasoning and culture test, scored against internal benchmarks ([4]). One 2026 report describes more questions than anyone can finish ([15]) [candidate reports only].
 - Follow-up depth: not reported (a timed test).
 - Prepare: one timed reasoning practice set, so the speed does not surprise you.
@@ -111,8 +111,8 @@ In order of importance:
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the tenet questions; Coinbase's guide says the recruiter checks tenet fit ([4]).
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: Coinbase's guide says the recruiter asks how the mission resonates and about crypto ([4]); why custody, honestly.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: trackers and spreadsheets are required; already a strength.
+- More important: [Online tests](../../site/subject.html?id=tests) `tests`: the reasoning assessment that every candidate takes; one timed practice set is the preparation.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the gaps are launch coordination and custody; report 138 calls it the right level with the wrong background so far.
-- Less important: [Online tests](../../site/subject.html?id=tests) `tests`: the reasoning assessment; one timed practice set is the preparation.
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how operations and program loops run.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer says so. Coinbase's guide gives coding tests (CodeSignal, live coding) only to Product, Engineering and Design roles, and other roles get a work trial ([4]); report 138 also expects no coding test ([2]).
 

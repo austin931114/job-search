@@ -13,7 +13,7 @@
 
 - Posting status: Greenhouse returned "not found" (HTTP 404) for job 8447396 on 2026-12-23, while it listed 218 other Coinbase jobs ([3]). Watch for a reply or a reposting.
 - The evidence is thin for this exact seat. No report exists for this title or for IT's Governance and Analytics team. The nearest are analytics engineering reports from 2026 at higher levels (Senior and Manager), so this lower band may be easier ([12] [13]) [candidate reports only]. Coinbase's own six stages are the frame ([4]).
-- What decides it: SQL, data modeling and two Python questions. A Senior Analytics Engineer had a screen of 4 SQL and 2 Python questions, then finals with technical execution, a domain round and a design presentation built as slides ([12]) [candidate reports only]. Practice SQL with window functions on messy data with duplicates, and practical Python (dictionaries, pandas merges and groupby), not algorithms.
+- What decides it: SQL, data modeling and two Python questions. A Senior Analytics Engineer had a screen of 4 SQL and 2 Python questions, then finals with technical execution, a domain round and a design presentation built as slides ([12]) [candidate reports only]. Practice SQL with window functions on messy data with duplicates, and practical Python (dictionaries, pandas merges and groupby) before algorithm puzzles.
 - The biggest gap: no production dbt or Airflow (critical, missing; [2]). Honest answer: "My pipelines were Spark jobs and scripted ETL, not dbt or Airflow. The ideas carry over: layered models, tests, scheduling and loads that can rerun safely." Report 051 suggests a small dbt practice project first; if you build it, present it as practice ([2]).
 - For "why us": the team builds the governed data layer IT and EE leadership use, so that every leadership number can be traced and trusted (as of 2026-12-18; [1]). That is your Great Expectations work (validation time cut 50%) and the lost-rows fix (40 rows read to all 301). The recruiter will also ask about crypto ([4]); your crypto market data agent is the only crypto work on your CV, so say that plainly.
 - Application limit: the posting allows at most 3 applications in any 6 months (as of 2026-12-18; [1]); this was your first, and the custody role your second ([16]). Other Coinbase card: [Specialist, Custody Product Operations](coinbase-custody-product-operations-specialist.md).
@@ -41,7 +41,7 @@ Typical: 5 to 6 stages after the application review; Coinbase says about 60 days
 - Follow-up depth: not reported.
 - A strong answer: one minute on production ETL into cloud warehouses (Spark into Azure Synapse at Stampin' Up!, automated SQL Server ETL at Yatta Ops with a 20% warehouse performance gain), then one honest sentence on crypto and on dbt.
 
-### Online assessment (Less important)
+### Online assessment (More important)
 - A short reasoning and culture test from a vendor; scored against internal benchmarks ([4]). One 2026 report describes it as more questions than anyone can finish ([14]) [candidate reports only].
 - Follow-up depth: not reported (a timed test).
 - Prepare: one timed reasoning practice set, so the speed does not surprise you. Ask the recruiter which test comes.
@@ -112,8 +112,8 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: responsible generative AI with human oversight is required; the AI questions and the AI-assisted round.
 - More important: [Git](../../site/subject.html?id=git) `git`: GitHub pull requests and CI/CD are required.
 - More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Looker and Tableau are named; you prepare the datasets behind them.
+- More important: [Online tests](../../site/subject.html?id=tests) `tests`: the reasoning assessment that every candidate takes; one timed practice set is the preparation.
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the Senior screen's Python felt like LeetCode easy to medium ([12]); practice practical data code first.
-- Less important: [Online tests](../../site/subject.html?id=tests) `tests`: the reasoning assessment; one timed practice set is the preparation.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the work trial, if this role gets one.
 - Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: how these loops usually run.
 
