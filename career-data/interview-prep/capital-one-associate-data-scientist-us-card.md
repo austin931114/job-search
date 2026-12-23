@@ -1,0 +1,174 @@
+# Interview Intel: Capital One, Associate, Data Scientist - US Card
+
+**URL:** https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/McLean-VA/Associate--Data-Scientist---US-Card_R1005289-1
+**Legitimacy:** High Confidence
+**Report:** [042](../reports/042-capital-one-ds-2026-12-18.md)
+**Tracker:** #42, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-18 ([4])
+**Researched:** 2026-12-23
+**Sources:** about 6 Glassdoor reviews (read as search summaries), 1 Blind post (read as a search summary), 0 Reddit threads, 0 LeetCode Discuss posts, 7 other candidate reports (aced.io and PracHub: 4 read in full, 1 read in full by an earlier session, 2 read as search summaries), 12 employer pages, 7 news and other (about 14 candidate reports in all, at least 6 of them from 2025 or 2026); plus 6 files in this repository
+**Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
+**Evidence strength:** Strong: Capital One publishes the outline of its process, and 4 data scientist reports read in full (3 dated 2025 or 2026) describe a 90-minute notebook test and a Power Day of three or four interviews; none is for this requisition, and the Power Day mix differs between reports.
+
+## The 15-minute version (More important)
+
+- What decides it: the Power Day, a virtual day of three or four interviews back to back: a statistics role play, one or two business cases, a technical round (reading code, or defending your data challenge), and job fit [candidate reports only, 3 of 4 read in full] (as of 2026-08; [23], [24], [26]). Capital One's own pages confirm a Power Day on Zoom with one or two job fit interviews for everyone, but say the mix varies by job (checked 2026-12-16; [5], [7]).
+- The test to practice: the data science online test that candidates report is CodeSignal, 90 minutes, four tasks in Python notebooks scored by hidden tests, on data cleaning and merging, summary statistics, feature preparation and a basic model (topics only) [candidate reports only, 2 read in full] ([23], [25]). It is not the 70-minute test of four data structures and algorithms questions that Capital One describes for its AI and machine learning engineering track ([6]). Practice pandas under a timer.
+- Biggest gap: no credit card work, and no Databricks or PySpark named in your CV (as of 2026-12-18; [3]). Honest answer: "I have built Spark ETL pipelines and used SparkSQL, not Databricks. I have not worked on cards, so I studied how card revenue, losses and fraud trade-offs work." Say the last part only after you study it.
+- For "why us": Capital One is moving its cards onto the Discover network it bought in 2025: all new cards by the end of Q3 2026, the whole base by Q1 2027 (search summaries, as of 2026-04; [17], [18]). That changes the data that fraud and authorization models learn from, and this team builds models for marketing, acquisitions, underwriting and fraud (as of 2026-12-17; [1]).
+- Before the recruiter call, decide whether three office days a week in McLean work for you. The posting lists McLean only and is tagged Not Remote, and the careers site says hybrid associates are in the office three days a week ([1], [11]).
+
+## Interview steps, in order (More important)
+
+Typical: 4 to 6 steps after the application: an online test, a recruiter call, often a hiring manager call or a mini-case, sometimes a take-home, a Power Day, then team matching. About one month from start to end in one report, and six weeks or more in another [candidate reports only, 2] ([23], [26]). Capital One's pages confirm the outline, not the mix (checked 2026-12-16; [5], [7]).
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Online assessment | Reported for data science: CodeSignal, 90 minutes, four Python notebook tasks, hidden tests. The FAQ names a Virtual Job Tryout of 20 to 45 minutes; the general page an hour-long virtual exam for some jobs | No one | Data work in pandas, summary statistics, a basic model | [5] [7] employer pages; [23] [25] [27] [28] candidate reports |
+| 2 | Recruiter screen | Phone | A recruiter | Background, logistics, next steps | [5] employer page; [26] candidate report |
+| 3 | Hiring manager call or mini-case | A 30-minute phone interview with the hiring manager; mini-cases take about 30 minutes, on video | The hiring manager | Fit; a short case | [5] employer page; [26] [28] candidate reports |
+| 4 | Data Science Challenge (take-home) | Done before Power Day, then presented there | No one, then interviewers | Data work, written communication, predictive modeling | [5] employer page; [24] [29] candidate reports |
+| 5 | Power Day | Virtual, on Zoom; three or four interviews back to back, about 45 minutes each in one summary | Data scientists and managers | Statistics role play, business cases, code review or data challenge deep dive, job fit | [5] [7] employer pages; [23] [24] [26] [29] [30] candidate reports |
+| 6 | Team matching | After Power Day; a short get-to-know-you call | An interested team | Fit with a team | [24] [26] candidate reports |
+
+- Glassdoor search text gave Capital One's Data Scientist interviews 3.2 of 5 for difficulty and 53% positive experiences. Seen only in search results on 2026-12-23, not checked on the page, and the number of reports was not shown ([29]). The aced.io report rated the process Moderate, the PracHub report Medium ([23], [26]).
+- Results came fast after Power Day in two reports, the same day or the next night ([24], [26]); one August 2026 candidate had no reply about two weeks after the online test ([25]) [candidate reports only].
+- Ask the recruiter which assessment applies: the Virtual Job Tryout, the CodeSignal notebook, the take-home Data Science Challenge, or more than one. Capital One's pages do not settle it for this team (as of 2026-12-23; [5], [7]).
+
+## What each round tests, and how to prepare (More important)
+
+### Online assessment (More important)
+- Reported format: CodeSignal, 90 minutes, four tasks in Jupyter-style notebooks, scored by hidden tests; pacing was the hard part (2025 and 2026; [23], [25]) [candidate reports only, 2 read in full].
+- Reported topic areas: cleaning and merging tables in pandas (CSV files, SQL-style merges), computing metrics and summary statistics, feature preparation (missing values, ordinal encoding, fitting versus transforming), and a basic model with a train and test split, judged on imbalanced data by precision and recall ([23], [25]) [candidate reports only].
+- An intern report: three of the four tasks were pandas work on a real-world table (search summary, date not shown; [28]). A November 2026 principal-level candidate lost about 20 of the 90 minutes when the notebook did not load, and still passed (search summary; [27]) [candidate reports only].
+- Strong preparation: timed pandas drills (merge, groupby, missing values, encoding); a scikit-learn split with the transform fitted on the training data only; then precision and recall on an imbalanced target.
+
+### Statistics role play (More important)
+- Reported: critique a flawed model and explain its problems to a non-technical stakeholder; the topics were encoding variables, choosing a model that gives probabilities, and multicollinearity ([23]) [candidate reports only, 1 read in full]. One Glassdoor reviewer says Power Day leaned heavily on statistics (search summary; [29]) [candidate reports only].
+- A strong answer gives plain words first, then the fix: what is wrong, why it matters to the business, and what you would change. Practice p-values, A/B tests, overfitting and multicollinearity in plain words.
+
+### Business cases (More important)
+- Reported case themes: revenue from given assumptions and an income statement ([23]); pricing and capacity for an amusement park ([24]); network economics, with net value per customer, break-even with fixed and variable costs, and a graph of demand against price and profit ([26]); insurance, with the target customer, the break-even claim rate and choosing risk groups ([26]) [candidate reports only, 3 reports]. One summary describes briefing a pretend client after 15 minutes with slides ([29]) [candidate reports only].
+- Capital One says the case is a made-up scenario like the work of the job ([9]); its AI and machine learning case uses products the public can see and needs no financial background ([6]); strategy cases have a numbers part, and calculators are allowed when appropriate ([10]). It advises candidates to explain their process and use feedback during the interview ([7]).
+- A strong answer gives a structure first, does the arithmetic out loud, and ends with a recommendation that weighs cost against risk. Prepare one fraud case and one credit case: class imbalance, the threshold, the cost of a false positive against a false negative, precision, recall and AUC.
+
+### Technical round: code review or data challenge deep dive (More important)
+- Code review, reported once: basic shell scripting, explaining a Python class, judging unit test coverage, and finding maintainability problems in a script ([23]) [candidate reports only]. Another report had a coding-style case ([24]).
+- Data challenge deep dive: walk through your slides. The follow-ups went to why Python or R, which packages and charts, how one variable was used, and which part you enjoyed most ([24]) [candidate reports only]. That is the reported depth: your choices, not proofs.
+- Older Glassdoor text (mixed years, mostly before 2024): easy algorithm-style coding with harder SQL, and a case with about ten follow-ups on machine learning and data problems (search summary; [29]) [candidate reports only].
+- A strong answer reads the code aloud, names the risk in each problem, and proposes the test you would add.
+
+### Job fit and hiring manager (More important)
+- Every candidate has one or two job fit interviews on Power Day, and behavioral interviews assess skills such as problem solving, influence or results focus (checked 2026-12-16; [5]).
+- Reported content: team preferences and an ethics question about AI and customers ([23]); helping others, a mistake and an achievement ([24]) [candidate reports only].
+
+### Team matching (Less important)
+- After Power Day, HR shares results with hiring managers, and an interested team sets up a short call ([26]); one candidate was invited the same night ([24]); a Senior Data Scientist in August 2025 was rejected after matching stalled (search summary; [29]) [candidate reports only].
+
+## Values and the behavioral round (More important)
+
+- Capital One's six values sit under two headings (checked 2026-12-16; [8], [34]):
+  - Excellence: Strategically Bold, Intellectually Rigorous, Responsible.
+  - Do the right thing: Vulnerable, Teamwork Mindset, Respectful.
+- The page files Responsible under Excellence, and lists no value called Succeed Together ([34]). Strategically Bold means breakout ideas and thinking like an entrepreneur while respecting the strategic plan; Responsible means acting ethically and thoughtfully in any role; Vulnerable is framed as courage; Teamwork Mindset means sharing information, time and knowledge ([34]). No text was captured for Intellectually Rigorous or Respectful.
+- Style: one or two job fit interviews for every candidate, judged on problem solving, influence or results focus ([5]); an ethics question was reported once ([23]) [candidate reports only]. The sources do not name STAR.
+- Stories to have ready (the value match follows the evaluation report's story table, [3]):
+  - Intellectually Rigorous: [Fine-Tuning] Patent classification at UC Berkeley Haas, with how you validated it.
+  - Responsible: [Agentic] Human-in-the-loop LLM agent at Proptimal, told around the choice to let a deterministic engine compute every number.
+  - Teamwork Mindset: [Leadership] Technical lead and product owner at Proptimal.
+  - Results focus: [Efficiency] Support processing time at Volvo Cars, a classifier tied to a business number.
+  - The implementation step most entry candidates lack: [Deployment] Cancer-detection model on AWS.
+
+## Company facts (Less important; the first three bullets More important)
+
+- (More important) What it sells, and to whom: a Fortune 100 company that grew out of credit cards, based in McLean, VA ([1]). It now owns Discover and its payment networks: the all-stock deal closed 2025-05-18, and the 2025 10-K puts the Global Payment Network (Discover Network, PULSE, Diners Club International, Network Partners) in Consumer Banking (checked 2026-12-16; [13], [33]).
+- (More important) The team: US Card Data Science builds and deploys models across the card lifecycle (marketing, acquisitions, underwriting and fraud prevention), works with software engineers and product managers, uses Python, SQL or Databricks, and PySpark, and takes models from design through validation to implementation (as of 2026-12-17; [1]). McLean pay: $116,600 to $133,100 plus incentive pay ([1]).
+- (More important) News from 2025 and 2026:
+  - The network move: debit was nearly done by the January 2026 earnings call ([19]); per the Q1 2026 results, all new cards were due on the Discover network by the end of Q3 2026, with full conversion by Q1 2027, and acceptance abroad was named as one issue; business and co-branded cards stay off the Discover network for now (search summaries; [17], [18]).
+  - Q3 2026, released 2026-10-20: net income $3.5 billion, or $5.61 per diluted share; total net revenue up 3% to $16.3 billion; credit card loans $276.4 billion; CEO Richard Fairbank said the Discover integration is going well; the release calls Capital One the only major US bank fully on the public cloud ([12]).
+  - Brex, a business payments company and not US Card: announced 2026-01-22 for $5.15 billion, closed 2026-04-07 ([14], [15]).
+  - Layoffs: about 1,139 to 1,161 jobs at the former Discover headquarters in Riverwoods, Illinois, mostly by May 2026, none customer-facing, per Capital One. These cuts are not US Card data science and not McLean (search summaries; [20], [21], [22]).
+- Market context: the network move changes the transaction data that fraud and authorization models learn from, so drift monitoring and model updates are likely in 2026 and 2027. This is an inference in the research notes, not a reported fact.
+
+## Five questions to ask (More important)
+
+1. "New cards were due on the Discover network by the end of Q3 2026, with the whole base by Q1 2027. How is US Card data science handling the change in transaction data for fraud and authorization models?" [the network move; [17], [16]]
+2. "The posting covers marketing, acquisitions, underwriting and fraud. Which of these is this seat in, and what decision does the team's main model drive?" [the team description; [1]]
+3. "Do you model in Databricks and PySpark today? What do validation and model risk review look like before a model goes live?" [the stack in the posting; [1]]
+4. For the recruiter: "Which assessment applies here: the CodeSignal notebook, the take-home Data Science Challenge, or both?" [Capital One's interview page and an August 2026 report; [5], [25]]
+5. "I have read that team matching follows Power Day. How does matching work for this requisition?" [two reports; [24], [26]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Data scientist](../../site/prepare.html?job=data-sci)
+
+In order of importance:
+- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the statistics role play, in plain words.
+- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: overfitting, precision and recall, and data splits.
+- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: Power Day cases heavy on numbers.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the 90-minute pandas notebook test.
+- More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: underwriting and fraud trade-offs, and what a score cutoff trades away.
+- More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the reported code review round.
+- More important: [Online tests](../../site/subject.html?id=tests) `tests`: find out which test applies, then practice that kind.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a model's flaw explained to a business partner.
+- Less important: [Walk me through your project](../../site/subject.html?id=project) `project`: the data challenge deep dive and one full model story.
+- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: job fit stories.
+- Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: who earns what on a card payment, for the network move.
+- Less important: [SQL](../../site/subject.html?id=sql) `sql`: SQL-style merges, and the harder SQL in older reports.
+- Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: PySpark is in the posting.
+- Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the Data Science Challenge, if it is assigned.
+- Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: Capital One's analyst process, the nearest family on the site.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: older reports mention easy puzzle-style coding; the data science test reported in 2025 and 2026 is pandas.
+
+Missing from the site:
+- Encoding categories (ordinal and one-hot) and fitting an encoder or scaler on the training data only (fit versus transform): a reported test topic ([25]); `ml` covers splits and leakage, but no subject covers encoding.
+- Multicollinearity: how to spot it (correlated features, unstable coefficients, variance inflation) and why it matters when you explain a model: reported in the statistics role play ([23]); no subject covers it.
+
+## Gaps and how to answer them (Less important)
+
+- Databricks and PySpark (high, partial; [3]): "I have built Spark ETL pipelines and used SparkSQL; I have not used Databricks." Say PySpark only if your Stampin' Up! pipelines were written in it; your CV does not say. An hour in a Databricks community notebook lets you describe it honestly.
+- Clustering and sentiment analysis (high, partial; [3]): classification is the center of your model work, and NLP text classification is close to sentiment. Say plainly that you have not shipped a clustering model.
+- Credit card domain (meaningful, missing; [3]): learn card revenue (interest, interchange, fees), losses (charge-offs), response rate in marketing, approval rate in acquisitions, and fraud precision against customer friction.
+- Engineering titles, not data science (likely question; [3]): "My model work is data science work: three classifiers and a segmentation model deployed on AWS. I want more of my time on modeling and its business use."
+- Why Associate (likely question; [3]): "It matches the work in the posting and my goal of modeling full time, and the pay range fits."
+- A likely coding round (flag; [3]): practice 10 to 15 easy and medium Python and SQL problems under a timer, plus the pandas drills above.
+- Office days (flag; [3]): the report calls the commute borderline. Settle your answer on three days a week in McLean before the screen.
+
+## Sources (Can skip)
+
+Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md (researched 2026-12-23). Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so every Glassdoor claim rests on search-result text. Pages marked "checked 2026-12-16" were read by an earlier session.
+
+1. Capital One, "Associate, Data Scientist - US Card" (posting R1005289), https://www.capitalonecareers.com/job/mclean/associate-data-scientist-us-card/1732/103214378112, posted 2026-12-17, read 2026-12-23 through the saved copy in [2]. employer page
+2. Repository file: career-data/jds/042-2026-12-18_capital-one_associate-data-scientist-us-card.md (saved copy of [1], fetched 2026-12-18), read 2026-12-23.
+3. Repository file: career-data/reports/042-capital-one-ds-2026-12-18.md (evaluation report, 2026-12-18), read 2026-12-23.
+4. Repository file: career-data/data/applications.md, row 42 (tracker), read 2026-12-23.
+5. Capital One, "What to expect during your Capital One interview", https://www.capitalonecareers.com/what-to-expect-during-your-capital-one-interview-students-101, undated with a 2026 footer, checked 2026-12-16 and seen in search results 2026-12-23. employer page
+6. Capital One, "Insider tips for AI and machine learning interviews", https://www.capitalonecareers.com/insider-tips-for-ai-and-machine-learning-interviews-tech-101-cdev, undated with a 2026 footer, checked 2026-12-16. employer page
+7. Capital One, careers FAQ, https://www.capitalonecareers.com/faq, checked 2026-12-16. employer page
+8. Capital One, "How we work", https://www.capitalonecareers.com/how-we-work, checked 2026-12-16. employer page
+9. Capital One, "4 tips to ace your Capital One case interview", https://www.capitalonecareers.com/4-tips-to-ace-your-capital-one-case-interview-101-students, checked 2026-12-16. employer page
+10. Capital One, "Strategy interviewing", https://www.capitalonecareers.com/strategy-interviewing, checked 2026-12-16. employer page
+11. Capital One, "A hybrid work model at Capital One", https://www.capitalonecareers.com/a-hybrid-work-model-at-capital-one-101, cited in the evaluation report [3]. employer page
+12. Capital One, Q3 2026 earnings release (SEC Form 8-K, Exhibit 99.1), https://www.sec.gov/Archives/edgar/data/0000927628/000092762826000142/ex991q32026earningsrelease.htm, 2026-10-20, read 2026-12-23. employer page (filing)
+13. Capital One, 2025 Form 10-K, https://www.sec.gov/Archives/edgar/data/927628/000092762826000024/cof-20251231.htm, filed 2026, checked 2026-12-16. employer page (filing)
+14. Capital One newsroom, "Capital One completes acquisition of Brex", https://www.capitalone.com/about/newsroom/capital-one-completes-acquisition-of-brex/, 2026-04-07, search-result text only, seen 2026-12-23. employer page
+15. Business Wire, "Capital One to Acquire Brex", https://www.businesswire.com/news/home/20260122016437/en/Capital-One-to-Acquire-Brex, 2026-01-22, search-result text only, seen 2026-12-23. employer page (press release)
+16. Zacks, "COF Q3 earnings call highlights integration and spending plans", https://www.zacks.com/stock/news/3011873/cof-q3-earnings-call-highlights-integration-and-spending-plans, October 2026, search-result text only, seen 2026-12-23. news
+17. eMarketer, "Capital One Q1 2026 earnings reflect tightened underwriting, groundwork for Discover transition", https://www.emarketer.com/content/capital-one-q1-2026-earnings-reflect-tightened-underwriting--groundwork-discover-transition, April 2026, search-result text only, seen 2026-12-23. news
+18. PaymentsJournal, "Capital One starts migrating core cards to Discover network", https://www.paymentsjournal.com/capital-one-starts-migrating-core-cards-to-discover-network/, 2026, search-result text only, seen 2026-12-23. news
+19. The Motley Fool, Capital One Q4 2025 earnings call transcript, https://www.fool.com/earnings/call-transcripts/2026/01/22/capital-one-cof-q4-2025-earnings-call-transcript, 2026-01-22, search-result text only, seen 2026-12-23. news
+20. NBC Chicago, "Capital One to lay off more than 1,100 in latest round of cuts at suburban facility", https://www.nbcchicago.com/news/local/capital-one-to-lay-off-more-than-1100-in-latest-round-of-cuts-at-suburban-facility/3903806/, 2026, search-result text only, seen 2026-12-23. news
+21. Banking Dive, Discover application engineer jobs cut, https://www.bankingdive.com/news/discover-capital-one-jobs-disappearing-application-engineers/817334/, 2026, search-result text only, seen 2026-12-23. news
+22. Banking Dive, Capital One Discover job cuts, https://www.bankingdive.com/news/capital-one-discover-job-cuts-layoffs/813908/, 2026, cited in the evaluation report [3]. news
+23. aced.io (formerly Exponent), Capital One Data Scientist interview experience, https://www.aced.io/experiences/capital-one-data-scientist-interview-0056f8, date unclear (probably 2025), read 2026-12-23. candidate report
+24. PracHub, "Capital One Data Scientist: a smooth Power Day of case, BQ, case and DC", https://prachub.com/interview-experiences/capital-one-data-scientist-interview-experience-a-smooth-power-day-of-case-bq-case-and-dc, interview October 2025, page dated 2026-08-24, read 2026-12-23. candidate report
+25. PracHub, "Capital One Data Scientist: four CodeSignal tasks and no reply after nearly two weeks", https://prachub.com/interview-experiences/capital-one-data-scientist-interview-experience-four-codesignal-tasks-and-no-reply-after-nearly-two-weeks, 2026-08-30, read 2026-12-23 (topic areas only recorded). candidate report
+26. PracHub, "Capital One Data Scientist: passed Power Day, now waiting on team matching", https://prachub.com/interview-experiences/capital-one-data-scientist-interview-experience-passed-power-day-now-waiting-on-team-matching, page dated 2026-08-25 (its stated interview date does not fit the steps it describes), read 2026-12-23. candidate report
+27. PracHub, "Capital One Principal Data Scientist: a CodeSignal notebook delay and a passing OA", https://prachub.com/interview-experiences/capital-one-principal-data-scientist-interview-experience-a-codesignal-notebook-delay-and-a-passing-oa, November 2026, search-result text only, seen 2026-12-23. candidate report
+28. PracHub, "Capital One Intern Data Scientist: CodeSignal, HM call and a four-round Powerday", https://prachub.com/interview-experiences/capital-one-intern-data-scientist-interview-experience-codesignal-hm-call-and-a-four-round-powerday, date not shown, search-result text only, seen 2026-12-23. candidate report
+29. Glassdoor, Capital One interview reviews (about 5 data scientist and intern reviews, mostly 2024 to 2026, pooled from search-result text), for example https://www.glassdoor.co.uk/Interview/Capital-One-Interview-E3736-RVW99296445.htm, https://www.glassdoor.co.uk/Interview/Capital-One-Interview-E3736-RVW102930612.htm and https://www.glassdoor.co.uk/Interview/Capital-One-Interview-E3736-RVW103336353.htm, seen 2026-12-23. candidate reports
+30. Glassdoor, Capital One review RVW92637009, https://www.glassdoor.com/Interview/Capital-One-Interview-E3736-RVW92637009.htm, search-result text only, cited in the evaluation report [3]: a case on a machine learning business problem, a statistics role play, a hiring manager round and a technical code round. candidate report
+31. Blind, "Capital One Power Day, senior data analyst", https://www.teamblind.com/post/capital-one-power-day-senior-data-analyst-tfhixyvg, search-result text only, seen 2026-12-23 (nearest family: one technical, one role play, one business case, one job fit interview). candidate report
+32. PracHub, "Capital One data analyst interview: SQL and final business case", https://prachub.com/interview-experiences/capital-one-data-analyst-interview-sql-and-final-business-case-815590f1a8, July 2026, read by an earlier session (nearest family: the final business case felt decisive). candidate report
+33. Repository file: research/11-analyst-hiring.md (Capital One process and Discover facts, checked 2026-12-16).
+34. Repository files: research_notes/Employer values verification B/voter1-capitalone-do-the-right-thing-four-values.md, voter2-capitalone-two-headings.md, voter2-capitalone-strategically-bold.md, voter1-capitalone-interview-stages.md and voter1-capitalone-power-day-virtual-video.md (values and stages, checked 2026-12-16).
+35. Repository files: research_notes/Role hiring research recheck/voter2-capitalone-aiml-assessment.md, voter1-capitalone-pre-powerday-steps.md, voter1-capitalone-aiml-case-no-finance-background.md, voter2-capitalone-faq-case-interview.md and voter2-capitalone-strategy-calculators.md (checked 2026-12-16).
