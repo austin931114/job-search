@@ -313,3 +313,66 @@ Role codes here: Ctrl for project controls, scheduler, planner and cost roles; P
 | C96 | Plan capacity with constraints | Capacity and energy | DC | dcc-capacity (The capacity stack; Forecasting a run-out date); dcc-c03; pm-m03 | Covered | |
 | C97 | Cooling designs, heat exchangers, Bernoulli's equation | DC electrical and mechanical | DC | dcc-cooling (How heat leaves the hall); t/cooling | Shallow | Heat exchanger is a term only; Bernoulli has no hit |
 | C98 | A rack power sizing question | Capacity and energy | DC | dcc-c01; dcc-power (Units and the 80% rule); dct-rack (Power) | Covered | |
+
+### 2b. Recruiter guides and vendor lists (R rows)
+
+| id | Short question | Topic | Role | Best site item | Score | What is missing |
+|---|---|---|---|---|---|---|
+| R01 | Your largest project and three decisions you owned (B) | Behavioral | DC | pm-s01; design: ownproject | Covered | |
+| R02 | Sequence electrical and cooling paths to meet a reliability target | DC electrical and mechanical | DC | dcc-power (Redundancy; Uptime Institute tiers); pm-dcbuild (What drives the schedule) | Shallow | No sequencing logic: which path energizes first, concurrent maintenance during build |
+| R03 | Recover a late critical-path delivery; dates, float used, testing protected | Delay and recovery | DC | pm-dcbuild (When equipment is late; Plan the tests as work); dcc-m02; dcc-r02 | Covered | |
+| R04 | A tight MEP interface in a data hall resolved before install; BIM, RFI, submittal records | DC design and procurement | DC | RFI and submittal steps in pm-vendors and pm-procore | Shallow | The core is missing: MEP coordination, clash checks, BIM against field measures |
+| R05 | When commissioning and operators first reviewed access, test points, controls submittals | Commissioning | DC | pm-dcbuild (Commissioning levels) | Shallow | No early commissioning review in design and submittals |
+| R06 | Prequalify mission-critical trades beyond price | Stakeholders and vendors | DC | dcc-proc (The sourcing cycle: prequalify); dcc-bids | Covered | |
+| R07 | Owner-furnished equipment: who does each step from receipt to warranty | Supply constraints | DC | dcc-proc (Contract terms on equipment and construction buys: OFCI) | Shallow | OFCI defined; no step-by-step owner (receive, store, set, start up, warranty) |
+| R08 | The first 48 hours after a trade fell behind | Delay and recovery | DC | pm-delay (Recover the time; Report it); pm-j01 | Shallow | No first-days script: verify the cause, crew numbers, recovery plan, contract notice |
+| R09 | Forecast final cost at 70 percent; EAC method; reconcile all parts; unfinished testing | Cost forecasts | DC | pm-cost (Other EAC forms and TCPI); pm-changes (Worked example: one cost code) | Shallow | No escalation, contingency drawdown or retest allowance in the forecast |
+| R10 | How you track changes; explain one variance | Change control | DC | pm-changes (The change log; The monthly cost report) | Covered | |
+| R11 | Energization and the integrated systems test; go or no-go; failed test; readiness tracker | Commissioning | DC | pm-dcbuild (Commissioning levels; Plan the tests as work) | Shallow | No go or no-go criteria, failed-test handling or readiness tracker |
+| R12 | A logic revision you made | P6 use | Ctrl | pm-planning (Logic links); pm-p6 (Out-of-sequence progress) | Shallow | No item on documenting a logic change (reason, log, effect on the path) |
+| R13 | Explain negative float | Float | Ctrl | pm-p6 (Critical path in P6: float or longest path) | Covered | |
+| R14 | Explain a recovery plan | Delay and recovery | Ctrl | pm-delay (Recover the time) | Covered | |
+| R15 | Retained logic or progress override for out-of-sequence work | P6 use | Ctrl | pm-p6 (Out-of-sequence progress: retained logic or progress override) | Covered | |
+| R16 | Defend your completion forecast; actuals against assumptions; turnover drivers | Delay and recovery | Ctrl | pm-p6 (A monthly update, step by step) | Shallow | No item on defending a forecast date |
+| R17 | Build and keep a commissioning plan from owner requirements to turnover | Commissioning | DC | pm-dcbuild (Commissioning levels) | Shallow | Levels only; no plan contents (owner's project requirements, basis of design, scripts, issues log) |
+| R18 | Turn an approved controls sequence into a functional test procedure | Commissioning | DC | none ("sequence of operations" has no hit) | Missing | Nothing on writing a test procedure from a sequence |
+| R19 | In a utility-loss test cooling does not recover: next steps | Commissioning | DC | pm-dcbuild names the test only | Missing | Nothing on diagnosing a failed test (single fault against integration failure) |
+| R20 | A deficiency from discovery to verified closure | Commissioning | DC | none (no deficiency or issues log item) | Missing | No deficiency workflow |
+| R21 | A contractor disputes a failed test that threatens turnover | Commissioning | DC | pm-changes (dispute avoidance in passing) | Missing | No test dispute item (the criteria in the script, witness records, retest) |
+| R22 | Handover in two weeks, testing incomplete, training behind | Commissioning | DC | design: golive (Handover step); pm-dcbuild | Shallow | No turnover readiness check or open-items list at acceptance |
+| R23 | When an overrun first showed, and forecast against final cost | Cost forecasts | Ctrl | pm-cost (Other EAC forms and TCPI) | Shallow | No forecast trend tracking or early-warning item |
+| R24 | Verified progress and milestone risk in P6 leading to corrective action | P6 use | Ctrl | pm-p6 (A monthly update, step by step); pm-cost (Measuring EV honestly) | Shallow | Assumptions, data gaps and trade-offs behind the report are not covered |
+| R25 | A change from early trend through review and approval | Change control | Ctrl | pm-changes (From event to change order; The change log) | Covered | |
+| R26 | Exposure assumptions shaping contingency | Cost forecasts | Ctrl | pm-changes (The change log: exposure); pm-cost (Contingency reserve and management reserve) | Shallow | No contingency drawdown logic from exposure |
+| R27 | How a P6 delay changed the EAC and contingency | Cost forecasts | Ctrl | pm-delay; pm-cost | Shallow | Time-related costs (general conditions, extended overhead) have no hit |
+| R28 | Manage tasks on a project's critical path | Critical path and CPM | DC | pm-planning (Worked example: critical path); pm-p6 | Covered | |
+| R29 | Steps when a project falls behind | Delay and recovery | DC | pm-delay (Recover the time) | Covered | |
+| R30 | Preferred PM tools and why (Procore, MS Project) | Tools | DC | pm-procore | Shallow | No MS Project item |
+| R31 | Your earned value experience, and what you did | Earned value | Ctrl | pm-cost (Say it in 60 seconds) | Covered | |
+| R32 | How earned value benefits the organization | Earned value | Ctrl | pm-cost (Say it in 60 seconds) | Covered | |
+| R33 | Prepare for an Integrated Baseline Review | Earned value | Ctrl | none | Missing | No IBR item (performance baseline, control accounts, risks, interviews) |
+| R34 | An EV example from a control account; read CPI, SPI, VAC | Earned value | Ctrl | pm-cost (Worked example: earned value); quizzes in q/cost (VAC) | Covered | |
+| R35 | What makes a high-quality schedule | Schedule health | Ctrl | pm-p6 (Checking a schedule's health: DCMA 14 checks) | Covered | GAO's four schedule characteristics are not named |
+| R36 | Helped a team build an effective WBS (B) | Behavioral | Ctrl | pm-planning (Work breakdown structure); pm-s03 | Shallow | No WBS story prompt; the follow-up on getting data from colleagues is not handled |
+| R37 | Take over someone else's EV analysis or schedule | Schedule health | Ctrl | pm-r01; pm-p6 (Checking a schedule's health); pm-cost (Measuring EV honestly) | Covered | |
+
+### 2c. Older and undated forum rows (O rows, scored, not counted)
+
+| id | Short question | Topic | Best site item | Score | What is missing |
+|---|---|---|---|---|---|
+| O01 | Free float against total float | Float | pm-planning (Worked example: critical path) | Covered | |
+| O02 | Capacity reviews across time horizons | Capacity and energy | dcc-capacity (Forecasting a run-out date); dcc-forecast | Shallow | No short, mid and long horizon split |
+| O03 | ARIMA forecasting models | Capacity and energy | none (no hit) | Missing | No time-series model item |
+| O04 | A safety situation in a data center | DC safety | dct-safe; pm-j08; dcc-b19 | Covered | |
+| O05 | Your IT, data center, PM and leadership experience (B) | Behavioral | all-b02 | Covered | |
+| O06 | Many questions on the site's equipment | DC electrical and mechanical | dcc-power; dct-hw | Covered | At basics depth |
+| O07 | An acted-out case: explain and justify each step | Practical test | dcc-analysis (Working a scenario out loud) | Covered | |
+| O08 | Power and space, fiber, networking, plus general system design | DC electrical and mechanical | dcc-power; dct-rack (Fiber); network guide; design: structure | Covered | |
+| O09 | Global change, floats, constraints, milestones | P6 use | pm-p6 (The parts of a P6 project) | Covered | |
+| O10 | Delay analysis; ways to bring a schedule forward | Delay and recovery | pm-delay; pm-planning (Shortening the schedule) | Covered | |
+| O11 | Percent complete with a performance factor: actions and finish | Earned value | pm-cost (Formulas; Other EAC forms and TCPI) | Covered | |
+| O12 | A WBS exercise | Practical test | pm-planning (Work breakdown structure) | Covered | |
+| O13 | Your experience creating schedules | P6 use | pm-p6 | Covered | |
+| O14 | A scenario on resolving a work issue | Behavioral | pm-j01 to pm-j08 | Covered | |
+| O15 | Your program management experience (B) | Behavioral | pm-s01 | Covered | |
+| O16 | Program sense: phases, workstreams, stakeholders, maturity; cooling and fire systems | DC industry | pm-dcbuild; dcc-cooling | Shallow | Fire protection has one passing hit |

@@ -1531,8 +1531,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Performance Insights",
       "database load"
     ],
-    "short": "The CloudWatch tool that breaks database load down by SQL statement, wait event, host and user, and that replaced the Performance Insights dashboard in mid-2026. The Performance Insights API still works.",
-    "more": "Database load counts average active sessions: how many sessions are running or waiting at each moment. Standard mode is the default; Advanced mode adds execution plans, lock analysis and per-query statistics.",
+    "short": "The CloudWatch tool that breaks database load down by SQL statement, wait event, host and user, and that replaced the Performance Insights dashboard in mid-2026. The Performance Insights API still works (as of December 2026).",
+    "more": "Database load counts average active sessions: how many sessions are running or waiting at each moment. As of December 2026, the main AWS page says Standard mode is the default (one AWS overview page says Advanced); Advanced mode adds execution plans, lock analysis and per-query statistics.",
     "ex": "CPU on RDS for PostgreSQL sits at 100 percent. Database Insights shows one `SELECT` causing most of the load, mostly on CPU, and `EXPLAIN` on that statement shows a sequential scan.",
     "test": "Which SQL causes the load: Database Insights. Operating system detail per process: Enhanced Monitoring. Who changed the instance: CloudTrail. Configuration history: AWS Config.",
     "see": [
@@ -3088,7 +3088,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "logical replication"
     ],
     "short": "Copies the changes of chosen tables as rows, so that the two servers can have different versions.",
-    "ex": "Moving from PostgreSQL 14 to 17 with only minutes of downtime.",
+    "ex": "Moving from PostgreSQL 14, which reached end of life on November 12, 2026, to 18 with only minutes of downtime.",
     "vs": "Physical (streaming) replication copies the whole server byte by byte, and both sides need the same major version.",
     "test": "It does not copy schema changes, and it does not keep sequences up to date. Both are classic reasons for trouble on the day of the switch.",
     "see": [

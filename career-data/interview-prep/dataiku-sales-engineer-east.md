@@ -38,7 +38,7 @@ Typical: 4 or 5 steps over a few weeks; summaries range from about one day to fi
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter or HR screen (More important)
-- Likely topics [inferred from JD]: why pre-sales; the East territory and travel, which the posting does not state; pay. The posted base is $128,000 to $160,000, and commission or other variable pay may apply to eligible roles (as of 2026-12-15; [1]). If the form asked for pay, give the same number again (see the tracker note).
+- Likely topics [inferred from JD]: why pre-sales; the East territory and travel, which the posting does not state; pay. The posted base is $128,000 to $160,000, and commission or other variable pay may apply to eligible roles (as of 2026-12-15; [1]). The tracker records no pay answer from the form; if you gave one, give the same number again.
 - Ask: which requisition fits a first-time sales engineer, since a Sales Engineer II (East) posting carried the same text and pay [2]; what the technical round covers; the demo brief (length, persona, product), which no source gives.
 
 ### Hiring manager (More important)

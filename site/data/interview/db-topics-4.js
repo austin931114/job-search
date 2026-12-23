@@ -46,7 +46,9 @@
     plans: {
       next: [
         { q: "Is a full table scan always bad?", a: "No. If the query needs most of the table, reading it in order is cheaper than jumping through an index." },
-        { q: "The plan is fast, but the page is slow. Why?", a: "The plan's time doesn't include sending the rows to the client. [[pg_explain]] So I look at the number of rows, the network, and how many queries the page runs." }
+        { q: "The plan is fast, but the page is slow. Why?", a: "The plan's time doesn't include sending the rows to the client. [[pg_explain]] So I look at the number of rows, the network, and how many queries the page runs." },
+        { q: "How would you speed up a query that joins several tables?", a: "Read the plan and find the step where the rows grow or the time goes. Check that the join keys and the filters have indexes, and compare estimated with actual rows, because a big gap points to old statistics. Filter or sum each table before the join, so less is joined. And check that no join multiplies rows by accident. [[pg_explain pg_joinplan]]" },
+        { q: "What are nested loop, hash and merge joins?", a: "A nested loop reads the inner table once for each outer row, which is fine when the outer side is small and the inner has an index. A hash join loads one side into a hash table, then looks up each row of the other. A merge join walks both sides sorted on the join key. Up to a set number of tables, PostgreSQL tries nearly every join order; above it, it uses a faster, rougher search. [[pg_joinplan]]" }
       ],
       deep: [
         "Cost is the planner's own unit. Actual time is in milliseconds. Don't mix them up. [[pg_explain]]",
@@ -112,7 +114,13 @@
         { q: "What if the port is open and the login hangs?", a: "Then I look at the size of the packets, at encryption, and at whether the database is so busy that it can't accept anyone." }
       ] },
     login: {
+      next: [
+        { q: "What is row level security in PostgreSQL?", a: "Policies on a table decide which rows each user can see or change. You turn it on with `alter table ... enable row level security`, and with no policy nobody sees any row. The table's owner and superusers skip it, unless you add `force row level security`. A `using` rule hides rows silently, so a query returns zero rows or an update changes none, with no error. [[pg_rls]]" },
+        { q: "A Supabase user sees an empty table, but the data is there. Why?", a: "Usually row level security: it's on, and no policy lets this user read. For someone who isn't signed in, `auth.uid()` is null, so a rule like `auth.uid() = user_id` matches nothing. The service role key skips all policies, which is why the same query works from a server with that key, and why that key must never reach the browser. [[sb_rls]]" },
+        { q: "And when an insert fails because of a policy?", a: "That's the `with check` part. A new or changed row that doesn't pass it raises an error instead of being dropped silently. \"Permission denied for table\" is something else: it comes from missing grants, not from a policy. [[pg_rls]]" }
+      ],
       deep: [
+        "Policies are checked for every row, so index the columns they test. In Supabase, write `(select auth.uid())` in a policy, so the value is worked out once for the query instead of once per row. [[sb_rls]]",
         "SQL Server's error 18456 has a state in the server's log. State 8, for example, means a wrong password. The client never sees it. [[ms_18456]]",
         "RDS for PostgreSQL 14 and older allow connections without encryption by default. From 15 on, `rds.force_ssl` is 1. [[rds_ssl]]"
       ] },
@@ -204,11 +212,51 @@
     joins: {
       next: [
         { q: "How many rows can a join return?", a: "Between none and all pairs. If a key appears 3 times on one side and 4 times on the other, you get 12 rows for it." },
-        { q: "How do you fix a sum that got too high?", a: "Sum first, then join. Or use `exists` if I only need to know that a payment is there." }
+        { q: "How do you fix a sum that got too high?", a: "Sum first, then join. Or use `exists` if I only need to know that a payment is there." },
+        { q: "What kinds of join are there?", a: "Inner keeps only matching pairs. Left keeps every row of the left table, with nulls where nothing matches, and right is the mirror. Full outer keeps the unmatched rows of both. Cross pairs every row with every row. A self join joins a table to itself, like employees to their managers. For \"has at least one\" or \"has none\", `exists` and `not exists` don't multiply rows. [[pg_sel]]" }
       ] },
     grouping: {
       next: [
-        { q: "What is the difference between WHERE and HAVING?", a: "`WHERE` throws rows away before they're grouped. `HAVING` throws groups away afterwards. So a condition on a count has to be in `HAVING`. [[pg_agg]]" }
+        { q: "What is the difference between WHERE and HAVING?", a: "`WHERE` throws rows away before they're grouped. `HAVING` throws groups away afterwards. So a condition on a count has to be in `HAVING`. [[pg_agg]]" },
+        { q: "How would you rewrite several subqueries that each count something as one query?", a: "With conditional aggregation: one pass over the table, and a `case` inside each sum, like `sum(case when status = 'paid' then 1 else 0 end) as paid`. PostgreSQL also has `count(*) filter (where status = 'paid')`. The table is read once instead of once per count. [[pg_agg]]" }
+      ] },
+    window: {
+      next: [
+        { q: "How do you find the second highest salary?", a: "Number the rows with `dense_rank() over (order by salary desc)` and keep number 2. `dense_rank` gives ties the same number and leaves no gap, so two people sharing the top salary still leave the next salary as number 2. With `rank`, it would be 3. For each department, add `partition by department_id`. [[pg_winfn]]" },
+        { q: "How do you get a running total?", a: "`sum(amount) over (order by created_at)`. With an `order by` and no frame, the frame runs from the first row of the partition to the current row, plus any rows with the same date, so rows that tie all get the same total. Write `rows between unbounded preceding and current row` if each row must add only itself. [[pg_win]]" },
+        { q: "How do you compare each row with the one before?", a: "`lag(amount) over (partition by customer_id order by created_at)` gives the previous amount of the same customer, or null for the first row. Subtract it to get the change. `lead` looks at the next row instead. [[pg_winfn]]" }
+      ] },
+    nosql: {
+      next: [
+        { q: "A Snowflake query is slow. What do you look at?", a: "First Query History: did it wait in the queue, or run long? Time in the queue means the warehouse is busy, so more clusters or a separate warehouse help. If it ran long, open the query profile and its most expensive steps. Then compare partitions scanned with partitions total, look for bytes spilled to local or remote storage, and for joins that put out far more rows than they take in. [[sf_prof sf_qp sf_queue]]" },
+        { q: "What does spilling mean, and how do you fix it?", a: "The warehouse ran out of memory for a step and wrote to its local disk, then to remote storage, and each is much slower. The fixes are a larger warehouse, which has more memory, or smaller batches of data. The `bytes_spilled` columns in `account_usage.query_history` show which queries do it. [[sf_spill]]" },
+        { q: "Why can UNION make a query slower?", a: "`union` removes duplicates, which takes an extra step over all the rows. If duplicates can't occur, or don't matter, `union all` skips that step. The query profile shows it as an extra aggregation. [[sf_qp]]" }
+      ],
+      deep: [
+        "Partitions scanned close to partitions total means the filter skipped almost nothing, so the query read nearly the whole table. [[sf_qp]]"
+      ] },
+    redis: {
+      next: [
+        { q: "How does high availability work in Redis?", a: "Replicas copy the primary asynchronously. Sentinels watch it, and when enough of them agree that it's down, a majority must authorize one Sentinel to promote a replica and point the others and the clients to it. Run at least three Sentinels on separate machines. Because the copies are asynchronous, writes the old primary had confirmed can still be lost, and `min-replicas-to-write` shrinks that window. [[rd_sent rd_rep]]" },
+        { q: "How does Redis Cluster split the data?", a: "Every key belongs to one of 16,384 hash slots, and each primary owns a range of them, with replicas that take over if it fails. A command on several keys works only if they share a slot, so you put the shared part in braces, like `user:{123}:profile` and `user:{123}:account`. Slots can be moved between nodes while the cluster keeps running. [[rd_clus]]" },
+        { q: "Why choose one data type over another?", a: "Choose by the operation you need. A hash holds a small object whose fields you read and change one at a time. A sorted set keeps members ordered by a score, so a leaderboard or a range by time is one command. A list is a queue with fast work at both ends. A stream is an append-only log that consumer groups read at least once. When they keep asking why, name the operation and its cost in memory. [[rd_types]]" }
+      ],
+      deep: [
+        "An AOF that was cut off at the end in a crash loads anyway, with `aof-load-truncated yes`, the default. Damage in the middle stops the start: keep a copy of the file, then run `redis-check-aof`, first without `--fix`. [[rd_pers]]",
+        "Since Redis 7.0 the AOF is several files: a base file, incremental files, and a manifest that lists them. [[rd_pers]]",
+        "For a lab task, one primary, one replica and three Sentinels can run on one computer. Write keys, stop the primary, and record which replica took over, how long it took, and whether the last writes survived. [[rd_sent]]"
+      ] },
+    mongo: {
+      next: [
+        { q: "What is Atlas, in one minute?", a: "MongoDB's own cloud service. It runs replica sets and sharded clusters for you, with monitoring and the Performance Advisor built in. Connections are accepted only from addresses on the project's IP access list, so a new app server that can't connect is usually missing from it. Temporary entries can expire after up to a week. [[mg_atlasip mg_pa]]" },
+        { q: "How does a replica set elect a new primary?", a: "If the members lose contact with the primary for 10 seconds, one calls an election and needs votes from a majority. A set can have up to 50 members, but only 7 of them vote. The median election should not normally take more than 12 seconds, and nothing is written until it ends. Writes that only the old primary had can be rolled back, unless a majority confirmed them. [[mg_elec mg_roll]]" },
+        { q: "How do you choose a shard key?", a: "One with many different values, where no single value is very common, and that most queries include. Queries with the shard key go to one shard, and the others ask every shard. Avoid a key that only grows, like a time: every insert lands on the last range, on one shard. A hashed shard key spreads such inserts. Since MongoDB 5.0 a collection can get a new key with `reshardCollection`. [[mg_skey]]" }
+      ] },
+    cap: {
+      next: [
+        { q: "How do you keep counts right when the work runs on many machines?", a: "Make each key belong to one worker: route every event of a session by a hash of its ID, so one machine counts it and no two disagree. Or let each machine count its share and add up the partial counts at the end, which works because the order of adding doesn't matter. Then deal with duplicates: give each event an ID and drop repeats, because retries over a network deliver some events twice." },
+        { q: "What does W + R > RF mean?", a: "RF is the number of copies. If a write waits for W copies and a read asks R copies, and W + R is more than RF, at least one of the copies the read asks has the write. With three copies, QUORUM writes and reads (2 and 2) give that. `ONE` and `ONE` is faster but may read an old copy. [[cas_dyn]]" },
+        { q: "How is Redis Cluster different from a ring?", a: "It uses a fixed set of 16,384 hash slots instead. Each primary owns some slots, and growing the cluster means moving whole slots, not rehashing keys. The effect is the same: only the keys in the moved slots travel. [[rd_clus]]" }
       ] },
     names: {
       deep: [

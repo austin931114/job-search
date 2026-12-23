@@ -98,6 +98,12 @@ Legend: [E] employer page, [N] news or other, [C] candidate report. "Read as sea
 - Employee reviews are split: one sales employee praised a culture of winning; a former employee called it cold and transactional, and Keeper replied that its culture is about collaboration, innovation and accountability. Built In's AI-written summaries describe a fast, often high-pressure pace. Read as search summaries [C, N] — [Glassdoor employee review](https://www.glassdoor.com/Reviews/Employee-Review-Keeper-Security-E748901-RVW103704150.htm); [Built In, Keeper culture](https://builtin.com/company/keeper-security-inc/faq/culture-values)
 - Reported behavioral question (prep site, not a candidate report): turn a dissatisfied customer into an advocate [N] — [InterviewPrep, Keeper Security interview questions](https://interviewprep.org/keeper-security-interview-questions/)
 
+#### Hologram
+- Careers page values (paraphrased headings, read 2026-12-23): ownership and follow-through; steadiness under pressure; amplifying impact through collaboration, inclusion and judgment; simplicity (fix problems at the root, measure success by what you remove); relentless excellence (experiment, learn from failure). Work whenever and wherever suits; asynchronous work is celebrated [E] — [Hologram careers](https://hologram.io/careers/)
+- Older value set on Hologram's blog: ownership (everyone gets equity), transparency (vision, metrics and plans open to all), mindfulness (seek diverse views, change your mind on new information). Read as search summaries; posts undated, older than the current careers page [E] — [Hologram blog, value of ownership](https://www.hologram.io/blog/holograms-value-of-ownership/); [Hologram blog, transparency](https://www.hologram.io/blog/how-we-act-on-our-value-of-transparency/)
+- The posting's "What Makes a Hologrammer?": curiosity and excellence; dig deeper when things break, ask "why" before "how"; tenacious ownership (follow through until devices are online and stable), genuine technical challenges, relentless growth (as of 2026-12-11) [E] — [Hologram posting](https://job-boards.greenhouse.io/hologram/jobs/8233166003)
+- Behavioral round format: no source describes it. The cross-team (30 min), area leadership (60 min) and executive (30 min) steps are the likely places [inferred from the posting].
+
 ### Inferences
 (to fill)
 
@@ -120,6 +126,14 @@ Legend: [E] employer page, [N] news or other, [C] candidate report. "Read as sea
 - Offices: El Dorado Hills CA, Chicago IL (headquarters), Cork Ireland, Tokyo Japan; remote hiring across most US states (read 2026-12-23) [E] — [Keeper careers](https://www.keepersecurity.com/careers)
 - Customer counts differ by release (93,000 on the careers page; 95,000 in July 2026; 100,000 in December 2026). Use the latest company figure with its date.
 - Funding, layoffs, acquisitions: none found in 2025 or 2026 searches (2026-12-23).
+
+#### Hologram
+- Hologram sells cellular IoT connectivity: SIMs (Hyper eUICC SIMs), a dashboard and API; more than 6,000 businesses, 190 countries, 550 carrier networks; over 3 TB of data a day; contractual 99.95% uptime SLA; customers quoted include Verkada (tens of thousands of cellular devices) and Farmer's Fridge (50% connectivity cost cut across 2,000 smart fridges); CEO Ben Forgan, CTO Pat Wilbur (2026-04-29) [N] — [IoT M2M Council, Hologram Conductor](https://iotm2mcouncil.org/iot-library/news/iot-newsdesk/hologram-conductor-helps-iot-teams-manage-fleets/)
+- April 2026: launched Conductor, policy-based SIM orchestration that provisions, switches and audits eUICC profiles over the air, with rules-based failover and API-triggered profile switches; alpha with current Hyper SIMs; new SGP.32-compliant Hyper SIMs in limited quantities, with broader supply and full Conductor API support expected in summer 2026 [N] — [IoT M2M Council, Hologram Conductor](https://iotm2mcouncil.org/iot-library/news/iot-newsdesk/hologram-conductor-helps-iot-teams-manage-fleets/)
+- May 2026 product update: proactive alerts, cleaner billing, coverage visibility, faster device setup. Read as a search summary [E] — [Hologram blog, product update](https://www.hologram.io/blog/hologram-product-update/)
+- Market context: Hologram's own 2026 trends post says 37 operators will phase out 2G and 39 will retire 3G during 2025 and 2026, forcing legacy IoT devices to migrate. Read as a search summary [E] — [Hologram blog, cellular IoT trends](https://hologram.io/blog/cellular-iot-trends/)
+- Funding: a $65 million Series B, dated by one source to 2021; no 2025 or 2026 funding, layoff, acquisition or leadership change found (search 2026-12-23) [N, 2021 source] — [citybiz, Hologram Series B](https://www.citybiz.co/?p=120092)
+- Headquarters Chicago; founded 2013 (search summary) [N] — [CB Insights, Hologram](https://www.cbinsights.com/company/hologram)
 
 ### Inferences
 (to fill)

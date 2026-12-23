@@ -215,6 +215,67 @@
       ],
       q: "DynamoDB refuses some writes, but the table is far below its capacity. How can that be?",
       a: "The limit isn't only for the table. Each partition has its own, about a thousand small writes per second. The partition key decides where an item goes. If the key is today's date, every write of the day lands in the same place, and that one partition is full while the rest of the table is idle. So I'd ask for the key and for the exact reason in the error, because DynamoDB says whether the table, an index or a key range is over the limit. If it's a key range and one key takes most of the writes, more capacity hardly helps. The writes have to be spread out. A quick way is to add a number from zero to nine to the key, so there are ten places. The price is that reading a full day now takes ten queries, so I'd agree on that with the customer first. In the long run, a key that already varies, like the device or the customer, is better.",
-      basis: "know", s: "dd_throttle dd_hot" }
+      basis: "know", s: "dd_throttle dd_hot" },
+
+    { id: "redis", group: "engines", imp: "less", title: "Redis: persistence, copies and Cluster",
+      what: "Redis keeps all data in memory. Two optional files bring it back after a restart: RDB snapshots and the AOF log of writes. Replicas keep copies, Sentinel promotes a replica when the primary dies, and Redis Cluster splits the keys over several primaries. [[rd_pers rd_sent rd_clus]]",
+      why: "Less important for most support jobs: the reported questions on persistence, high availability, clustering and data types all came from one interview at Redis itself. More important if the employer makes Redis or runs it as a service.",
+      table: { head: ["Part", "What it does", "What goes wrong"],
+        rows: [
+          ["RDB", "A snapshot of all data at one moment, written by a child process, for example after 1,000 changes in 60 seconds [[rd_pers]]", "Whatever changed since the last snapshot is lost in a crash"],
+          ["AOF", "A log of every write, replayed at start. With `appendfsync everysec`, the default, a crash loses about one second [[rd_pers]]", "The file grows until Redis rewrites it in the background. A damaged file needs `redis-check-aof` [[rd_pers]]"],
+          ["Sentinel", "At least three Sentinels on separate machines watch the primary. A majority of them must agree before one promotes a replica [[rd_sent]]", "Copies are made asynchronously, so writes the old primary had confirmed can be lost [[rd_sent]]"],
+          ["Cluster", "16,384 hash slots spread over the primaries. A key's slot is CRC16 of the key, modulo 16,384 [[rd_clus]]", "A command on several keys works only if they are all in the same slot [[rd_clus]]"]
+        ] },
+      checks: [
+        "`INFO persistence`: `rdb_last_bgsave_status` and `aof_last_write_status` say whether the last snapshot and the last log write worked, and `aof_enabled` whether the log is on. [[rd_info]]",
+        "`INFO replication`: `role` says master or replica, and on a replica `master_link_status` says whether the link to the primary is up or down. [[rd_info]]",
+        "`SENTINEL get-master-addr-by-name mymaster` asks Sentinel which server is the primary now. Apps should ask Sentinel instead of keeping an old address. [[rd_sent]]",
+        "`redis-cli -c` follows the cluster's redirects to the node that holds the key. [[rd_clus]]"
+      ],
+      terms: ["redis-rdb", "redis-aof", "redis-sentinel", "redis-hash-slot", "asynchronous-replication"],
+      q: "How does Redis keep data safe if the server restarts or dies?",
+      a: "Redis holds everything in memory, so it needs a file to come back from. There are two kinds, and you can use both. RDB is a snapshot of all the data at one moment. It's compact and quick to load, but whatever changed since the last snapshot is lost in a crash. AOF is a log of every write, which Redis replays at start. How much you can lose depends on how often it flushes the log to disk: always is the safest and slowest, every second is the default and loses about one second, and no leaves it to the operating system. The log keeps growing, so Redis rewrites it in the background into a shorter list of commands that builds the same data. When both are on, Redis loads the AOF at restart, because it's the more complete one. Files don't help if the whole machine is gone. For that there are replicas, and Sentinel or Redis Cluster to promote one. So my first question to the customer is how many seconds of writes they can afford to lose.",
+      basis: "know", s: "rd_pers rd_sent rd_clus" },
+
+    { id: "mongo", group: "engines", imp: "less", title: "MongoDB: replica sets, indexes and Atlas",
+      what: "MongoDB stores documents. A replica set is one primary and its copies, which elect a new primary if it fails. Indexes and `explain` work much as in a relational database. Sharding splits a collection over several replica sets by a shard key. Atlas is MongoDB's cloud service, which runs all of this for you. [[mg_elec mg_plan mg_shard]]",
+      why: "Less important unless the employer makes MongoDB: the two reported questions, on Atlas and on indexes, came from MongoDB itself.",
+      table: { head: ["Problem", "Where to look", "What it usually is"],
+        rows: [
+          ["The app can't connect to Atlas", "The project's IP access list [[mg_atlasip]]", "The app's address isn't on it. Atlas accepts connections only from addresses or CIDR ranges on the list"],
+          ["A query is slow", "`.explain(\"executionStats\")`, and the Performance Advisor in Atlas [[mg_plan mg_pa]]", "`COLLSCAN`, or a compound index in the wrong order: equality, then sort, then range [[mg_esr]]"],
+          ["Writes fail for a few seconds", "Whether an election happened [[mg_elec]]", "The primary was lost. An election starts after 10 seconds without contact, and nothing is written until it ends"],
+          ["One shard does all the work", "The shard key [[mg_skey]]", "A key that only grows, like a time, sends every insert to the same shard"]
+        ] },
+      checks: [
+        "In `executionStats`, compare `totalDocsExamined` with `nReturned`. Many examined for few returned means a missing or poor index. [[mg_plan]]",
+        "The Performance Advisor, on M10 clusters and larger, suggests indexes from the slow queries it sees. [[mg_pa]]",
+        "Drivers can notice a lost primary and retry certain writes once, so many apps see a pause during an election, not an error. [[mg_elec]]"
+      ],
+      terms: ["mongodb-replica-set", "mongodb-shard-key", "shard"],
+      q: "A customer on MongoDB Atlas says their queries got slow. Where do you start?",
+      a: "First the facts: which query, since when, and did anything change, such as a deploy, much more data, or a dropped index. In Atlas I'd open the Query Profiler or the Performance Advisor, which show the slow operations and suggest indexes. Then I take the slowest query and run explain with execution stats. The two numbers I compare are documents examined and documents returned. If it reads four million documents to return fifty, it's a collection scan or a poor index. For a compound index the order of fields matters: fields tested for equality first, then the sort field, then the range. Before I suggest a new index, I remember that every index slows writes down a little and needs memory, so I look for an existing one that only needs another field. If the plans look fine, I check the cluster itself: CPU, memory, disk, and whether an election happened, because nothing is written until there is a new primary. I'd send the customer the query, the plan and the change I propose, with the reason.",
+      basis: "know", s: "mg_pa mg_plan mg_esr mg_elec" },
+
+    { id: "cap", group: "copies", imp: "less", title: "Data on many machines: CAP, quorums and consistent hashing",
+      what: "When data lives on several machines, two questions come up. Where does each key live? Consistent hashing answers that. And what happens when the machines can't reach each other? The CAP theorem says that during such a split, called a partition, a system has to choose between answering every request (availability) and giving every reader the latest data (consistency). [[cap_brewer cas_dyn]]",
+      why: "Less important: two reported questions, both from SRE interviews. Know the idea and one example of each.",
+      table: { head: ["Idea", "What it means", "Example"],
+        rows: [
+          ["CAP", "During a network split, refuse some requests, or answer with data that may be old", "A shop that keeps taking orders on both sides of a split has to merge them later [[cap_brewer]]"],
+          ["Consistent hashing", "Servers and keys sit on one ring of hash values. A key belongs to the next server on the ring", "A new server takes over only the keys next to it. With hash modulo the number of servers, nearly every key moves [[cas_dyn]]"],
+          ["Quorum", "With RF copies, a write waits for W of them and a read asks R. If W + R is more than RF, every read reaches at least one copy with the latest write", "RF 3, and QUORUM (2) for both writes and reads [[cas_dyn]]"],
+          ["Hash slots", "A fixed number of slots, and whole slots move between servers", "Redis Cluster has 16,384 [[rd_clus]]"]
+        ] },
+      checks: [
+        "Brewer's own correction: splits are rare, so the choice between consistency and availability only matters while one lasts. The rest of the time a system can have both. [[cap_brewer]]",
+        "Virtual nodes: each server takes many places on the ring, so the load spreads evenly and a new server takes a little from every other one. [[cas_dyn]]",
+        "In Cassandra the consistency level is chosen for each request: `ONE` is fastest, `QUORUM` and `ALL` wait for more copies. [[cas_dyn]]"
+      ],
+      terms: ["cap-theorem", "consistent-hashing", "read-write-quorum", "replication"],
+      q: "How do you decide which machine holds a key, and what happens when the machines lose contact?",
+      a: "The simple way to place a key is its hash modulo the number of servers. The problem is that adding one server changes the answer for nearly every key, so nearly all the data moves. Consistent hashing puts servers and keys on one ring of hash values, and a key belongs to the next server on the ring. Add a server and only the keys between it and its neighbor move. Real systems give each server many points on the ring, called virtual nodes, so the load stays even. For lost contact there's the CAP theorem. When the network splits, a system can't both answer every request and give every reader the latest write, so it has to choose. A bank balance should refuse rather than be wrong. A shopping cart can accept and merge later. Brewer, who stated it, later pointed out that splits are rare, so the choice only applies while one lasts. Quorums are the usual middle way: with three copies, write to two and read from two, and every read sees the newest write.",
+      basis: "know", s: "cas_dyn cap_brewer" }
   ]);
 })();

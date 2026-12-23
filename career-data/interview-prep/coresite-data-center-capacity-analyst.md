@@ -42,6 +42,7 @@ Typical: 2 to 4 rounds after the application; about 17 days on average across 34
 - Reported at CoreSite: "walk me through your resume" (as of 2026-12-23; [1]). The question what you know about CoreSite appears in search summaries of CoreSite reports ([2] [candidate reports only]).
 - Likely questions [inferred from JD]: why an analyst seat after engineering titles; the finance or business operations background the posting asks for; the Reston schedule, which the posting does not state [3] [4].
 - A strong answer: one minute that leads with automation and accuracy (validation time cut 50%, support processing time cut 90%, rows read rising from 40 to all 301) and names the Data Center Intelligence program (as of 2026-12-15; [3] [4]). Then ask whether AutoCAD and Revit are needed on day one, which inventory tool the team uses, and whether the equipment mitigation tasks are analysis and coordination rather than hands-on work [4].
+- Pay: the posted base is $96,000 to $113,200, plus an annual bonus and equity tied to individual and company performance (as of 2026-12-15; [3]). The evaluation suggests asking where an offer would land in that range, the bonus target and the form of the equity [4]. If a form asked you for a number, give the same one again.
 
 ### Hiring manager (More important)
 - What they probe: past project examples, asked in a conversational way ([1] [candidate reports only]); handling stakeholders with competing priorities, reported for other roles ([4] [candidate reports only]).

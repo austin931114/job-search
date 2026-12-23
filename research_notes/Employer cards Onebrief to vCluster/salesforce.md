@@ -233,7 +233,7 @@ Salesforce prints no rule on AI tools during FDE interviews. Its 2026 sales page
 ### Cited Findings
 - Sales roadmap: in a presentation you may discuss the AI tools you used to prepare, your prompts and the decisions you made (read 2026-12-23; [Trailhead sales](https://trailhead.salesforce.com/content/learn/modules/strategies-for-a-successful-sales-team-interview/ace-your-sales-interview)).
 - Engineering roadmap: no AI tool rule is stated; cameras must be on in all virtual interviews (read 2026-12-23; [Trailhead engineering](https://trailhead.salesforce.com/content/learn/modules/strategies-for-successful-software-engineer-interviews-26/explore-your-interview-roadmap)).
-- How we hire: Salesforce "uses an automated employment decision tool to help our recruiters assess and evaluate candidates' resumes", and candidates can opt out through a separate form; candidates are expected to be on camera in each virtual interview (read 2026-12-23; [How we hire](https://www.salesforce.com/company/careers/culture/how-we-hire/)).
+- How we hire: Salesforce uses an "automated employment decision tool" to help recruiters assess resumes, and candidates can opt out through a separate form; candidates are expected to be on camera in each virtual interview (read 2026-12-23; [How we hire](https://www.salesforce.com/company/careers/culture/how-we-hire/)).
 - The posting: AI tools help recruiters assess resumes; humans make every selection and hiring decision (as of 2026-12-16; posting archived in report 017).
 
 ### Inferences

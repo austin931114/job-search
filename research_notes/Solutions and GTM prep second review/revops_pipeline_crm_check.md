@@ -113,25 +113,25 @@ Short names used below:
 | V-88 | topics-2 territory.more.1 | "In the Bridge Group's 2026 survey, 48% of account executives reached quota. [[bridge]] So if only 3 of 20 sellers (15%) reach it ..." | Correct | Bridge as in V-75. Recomputed: 3 / 20 = 15%. | https://www.bridgegroupinc.com/research/2026-ae-models-motions-metrics | 2026-12-23 |
 | V-89 | topics-2 territory.a, territory.s | Potential, results, workload; move accounts with no open deals; s: "th_terr sf_terr" | Correct | Trailhead backs going back to the data and taking care with accounts that have late-stage deals. | https://trailhead.salesforce.com/content/learn/modules/sales-territories-and-forecasting/manage-territories-and-crush-your-sales-goals | 2026-12-23 |
 | V-90 | topics-2 routing.what | "The usual order: first match it to an existing account and its owner, then apply territory rules, and only then rotate ... Speed matters, because leads go cold fast. [[leandata hbr_leads]]" | Correct | LeanData (a vendor, April 20, 2026) matches a lead to its account, then applies territory rules, with round robin as the fallback. HBR (March 2011) found most companies answer online leads far too slowly. | https://www.leandata.com/blog/lead-routing-software-guide/; https://hbr.org/2011/03/the-short-life-of-online-sales-leads | 2026-12-23 |
-| V-91 | topics-2 routing.table row 1 | "The owner of the company or its parent gets it [[leandata]]" | Partly right | LeanData sends a matched lead to the account owner. It says nothing about parent accounts. Fix RC-19. | https://www.leandata.com/blog/lead-routing-software-guide/ | 2026-12-23 |
+| V-91 | topics-2 routing.table row 1 | "The owner of the company or its parent gets it [[leandata]]" | Correct | LeanData's account-based routing sends a matched lead to the account owner, and it says good lead-to-account matching must handle subsidiaries, which covers a lead from a company whose parent is the account. It doesn't name the parent's owner outright. | https://www.leandata.com/blog/lead-routing-software-guide/ | 2026-12-23 |
 | V-92 | topics-2 routing.table row 2 | "By region, size or industry, in a numbered list [[sf_assign]]" | Correct | Help: each assignment rule has ordered rule entries, and only one rule of each type is in effect at a time. | https://help.salesforce.com/s/articleView?id=service.customize_leadrules.htm&type=5 | 2026-12-23 |
 | V-93 | topics-2 routing.table row 3, routing.more.0 | "The next seller in turn [[hs_rotate]]"; "HubSpot can rotate records to owners in a workflow, with load balanced, round robin or random spreading, and can skip sellers who are set to away. [[hs_rotate]]" | Correct | HubSpot (updated December 15, 2026) lists those three ways to spread records and says users set to Away are not assigned records. | https://knowledge.hubspot.com/workflows/assign-and-rotate-record-owners-using-workflows | 2026-12-23 |
 | V-94 | topics-2 routing.table row 4 | "A ramping seller gets a smaller share, such as 10% to 15% of the team's leads at first, raised as they ramp [[revhero]]" | Correct | RevenueHero (a vendor, August 19, 2026) suggests starting new hires at perhaps 10 to 15% of the team's lead flow and raising it as they ramp. The source title names it a routing vendor. | https://www.revenuehero.io/blog/weighted-lead-routing-explained | 2026-12-23 |
-| V-95 | topics-2 routing.more.1, routing.checks.1 | "**Weighted shares** are weight divided by the sum of weights: weights 1, 1 and 0.5 give 40%, 40% and 20%. [[revhero]]" | Partly right | The arithmetic is right: 1 / 2.5 = 40% and 0.5 / 2.5 = 20%. The RevenueHero page gives no weight-over-sum formula. Fix RC-20. | https://www.revenuehero.io/blog/weighted-lead-routing-explained | 2026-12-23 |
+| V-95 | topics-2 routing.more.1, routing.checks.1 | "**Weighted shares** are weight divided by the sum of weights: weights 1, 1 and 0.5 give 40%, 40% and 20%. [[revhero]]" | Partly right | The arithmetic is right: 1 / 2.5 = 40% and 0.5 / 2.5 = 20%. The RevenueHero page gives no weight-over-sum formula. Fix RC-19. | https://www.revenuehero.io/blog/weighted-lead-routing-explained | 2026-12-23 |
 | V-96 | topics-2 routing.more.2 | "Research in Harvard Business Review found that most companies answer online leads too slowly. [[hbr_leads]] A routing vendor says a reply within five minutes greatly improves the chance of reaching the person, compared with 30 minutes or more. [[leandata]]" | Correct | HBR as in V-90; one of its three authors then led a sales software company, InsideSales.com. LeanData says a reply within five minutes greatly raises the chance of connecting compared with 30 minutes or more. The vendor claim is labeled as a vendor's. | https://hbr.org/2011/03/the-short-life-of-online-sales-leads; https://www.leandata.com/blog/lead-routing-software-guide/ | 2026-12-23 |
 | V-97 | topics-2 routing.why, routing.imp | "Routing is the case in none of the 21 descriptions, [[count]] but Clipboard names account distribution among the systems its analysts own. [[clip_job]]"; Less important | Correct | Count note lines 67 and 320; the posting names account distribution. | https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md; https://jobs.ashbyhq.com/clipboard/5981222f-7c67-410f-a898-f9eb525c2cc3 | 2026-12-23 |
 | V-98 | topics-2 routing.breaks, routing.checks.0, routing.next, routing.a, routing.s | Round robin before matching; vacations; "check that the parent account is set"; four steps; s: "leandata hs_rotate" | Correct | LeanData's order and HubSpot's Away rule back them. next.0's advice on the parent account is the guide's own and cites nothing. | https://www.leandata.com/blog/lead-routing-software-guide/; https://knowledge.hubspot.com/workflows/assign-and-rotate-record-owners-using-workflows | 2026-12-23 |
 | V-99 | topics-2 bottleneck.what | "Most cases end the same way ... recommend one thing. Clipboard says there is rarely one right answer, and asks you to show your work, explain trade-offs, state your assumptions and note the questions you would ask. [[clip_hire]]" | Correct | Count note line 56: a case typically ends in a recommendation. Clipboard's hiring post (5 February 2026) says there is rarely a single right answer and asks candidates to show their work, explain trade-offs, call out assumptions and write down the questions they would ask. | https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md; https://www.clipboard.com/resources/blog/how-we-hire-at-clipboard | 2026-12-23 |
 | V-100 | topics-2 bottleneck.table, bottleneck.more, bottleneck.breaks, bottleneck.checks, bottleneck.next | Five steps; "Start with the answer."; data traps | Correct | No source cited. Consistent with count note line 60 (a clear thesis backed by the data). | none | 2026-12-23 |
 | V-101 | topics-2 bottleneck.why | "A case of some kind is in 16 of 21 descriptions, and 5 of 21 ask you to analyze go-to-market data and recommend. [[count]]" | Correct | Count note lines 56 and 60. | https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md | 2026-12-23 |
-| V-102 | topics-2 bottleneck.why | "Rippling's case asked for bottlenecks in go-to-market data. [[count g_rippling]]" | Cannot verify | Glassdoor returned HTTP 403, and I did not work around it. Count note line 29 (S4) records it as a candidate report, and line 22 says such rows rest on a search tool's summary of a page that could not be opened. The guide states it as fact, without that label. Fix RC-21. | https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW104214580.htm; https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md | 2026-12-23 |
-| V-103 | topics-2 bottleneck.why | "Advice from a sales strategy case: focus on structure, thought process and data mindset. [[b_linkedin]]" | Partly right | The Blind thread (September 2021) asks how to prepare for LinkedIn's sales strategy and operations case study interview, and a reply gives that advice. It is a forum reply about preparing, not advice from the case, and the text doesn't say it is a candidate forum. Fix RC-22. | https://www.teamblind.com/post/linkedin-sales-strategy-and-operations-case-study-interview-7v3rarpn | 2026-12-23 |
+| V-102 | topics-2 bottleneck.why | "Rippling's case asked for bottlenecks in go-to-market data. [[count g_rippling]]" | Cannot verify | Glassdoor returned HTTP 403, and I did not work around it. Count note line 29 (S4) records it as a candidate report, and line 22 says such rows rest on a search tool's summary of a page that could not be opened. The guide states it as fact, without that label. Fix RC-20. | https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW104214580.htm; https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md | 2026-12-23 |
+| V-103 | topics-2 bottleneck.why | "Advice from a sales strategy case: focus on structure, thought process and data mindset. [[b_linkedin]]" | Partly right | The Blind thread (September 2021) asks how to prepare for LinkedIn's sales strategy and operations case study interview, and a reply gives that advice. It is a forum reply about preparing, not advice from the case, and the text doesn't say it is a candidate forum. Fix RC-21. | https://www.teamblind.com/post/linkedin-sales-strategy-and-operations-case-study-interview-7v3rarpn | 2026-12-23 |
 | V-104 | topics-2 bottleneck.a, bottleneck.s, bottleneck.imp | Check the data, split, recommend, state risks; s: "b_linkedin clip_hire"; More important | Correct | Both sources back the approach; count note line 311 tags it More important. | https://www.clipboard.com/resources/blog/how-we-hire-at-clipboard; https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md | 2026-12-23 |
 | V-105 | topics-2 sqlops.what, sqlops.more.1, sqlops.breaks, sqlops.checks | "The hard part is not the syntax. It is deciding what one row means, and not counting a deal twice."; survivor map | Correct | No source cited. Standard practice. | none | 2026-12-23 |
 | V-106 | topics-2 sqlops.table rows 1 to 3 | Conditional sums; "Group by a cleaned-up key, such as lower-case name plus ZIP, and keep groups with more than one row"; "Number the history rows per deal, newest first, and keep row 1" | Correct | Ran each idea in SQLite 3.51.3 on made-up data; each returned the expected rows. | none (tested) | 2026-12-23 |
-| V-107 | topics-2 sqlops.table row 4 | "Accounts with no owner"; "Left join accounts to active users and keep the ones with no match" | Partly right | The method is right and tested, but it returns accounts whose owner is missing or inactive, so the label is too narrow. For practice: the condition on active users must sit in the ON clause; in WHERE, the query returns nothing. Fix RC-23. | none (tested) | 2026-12-23 |
+| V-107 | topics-2 sqlops.table row 4 | "Accounts with no owner"; "Left join accounts to active users and keep the ones with no match" | Partly right | The method is right and tested, but it returns accounts whose owner is missing or inactive, so the label is too narrow. For practice: the condition on active users must sit in the ON clause; in WHERE, the query returns nothing. Fix RC-22. | none (tested) | 2026-12-23 |
 | V-108 | topics-2 sqlops.ex | The win rate query with SUM(CASE ...), "1.0 *" and NULLIF; "NULLIF stops a division by zero in a segment with no decided deals. 1.0 makes the division a decimal." | Correct | Runs in SQLite 3.51.3. A segment with no decided deals returns NULL; without 1.0 the rates come out as 0 by integer division, as the note says. | none (tested) | 2026-12-23 |
-| V-109 | topics-2 sqlops.why | "SQL is named in 2 of 3 postings: a strong plus at Clipboard and required at Kin. [[clip_job kin_job]]" | Partly right | Clipboard: SQL and Python experience are strong pluses. Kin's list of what you'll bring has basic SQL and familiarity with Looker or Databricks-style reporting, or the ability to pick them up quickly; SQL proficiency with joins and aggregation is a bonus. Whether the pick-up option covers SQL is unclear, so "required" claims more than the posting says. The count note (lines 84 and 312) says required too. Fix RC-24. | https://jobs.ashbyhq.com/clipboard/5981222f-7c67-410f-a898-f9eb525c2cc3; https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc | 2026-12-23 |
+| V-109 | topics-2 sqlops.why | "SQL is named in 2 of 3 postings: a strong plus at Clipboard and required at Kin. [[clip_job kin_job]]" | Partly right | Clipboard: SQL and Python experience are strong pluses. Kin's list of what you'll bring has basic SQL and familiarity with Looker or Databricks-style reporting, or the ability to pick them up quickly; SQL proficiency with joins and aggregation is a bonus. Whether the pick-up option covers SQL is unclear, so "required" claims more than the posting says. The count note (lines 84 and 312) says required too. Fix RC-23. | https://jobs.ashbyhq.com/clipboard/5981222f-7c67-410f-a898-f9eb525c2cc3; https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc | 2026-12-23 |
 | V-110 | topics-2 sqlops.why | "An older Clipboard posting asked for joins, CTEs and window functions. [[count]] Only 1 of 21 descriptions has a timed SQL or Excel test" | Correct | Count note line 87: Clipboard's earlier Canada posting (removed 2026-03-27, read on Built In) asked for strong SQL with joins, CTEs and window functions. Line 64: a timed SQL or Excel test, 1 of 21. | https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md | 2026-12-23 |
 | V-111 | topics-2 sqlops.more.0 | "**SOQL** is Salesforce's own query language. It has no JOIN: a query starts from one object and reaches related records through their relationships. [[sf_soql]] Clipboard names it as a nice-to-have. [[clip_job]]" | Correct | Salesforce: relationship queries are like SQL joins, but you can't write arbitrary SQL joins. Clipboard's Nice to Have names SOQL. There is no SOQL code in the 13 topics to run. | https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-relationships.html; https://jobs.ashbyhq.com/clipboard/5981222f-7c67-410f-a898-f9eb525c2cc3 | 2026-12-23 |
 | V-112 | topics-2 sqlops.a, sqlops.s, sqlops.imp | Clean key, group with ZIP or phone, join back, a looser list, counts; s: "clip_job"; More important | Correct | The logic is tested in V-106. Clipboard names deduplication as a duty. Count note line 312 tags SQL More important. | https://jobs.ashbyhq.com/clipboard/5981222f-7c67-410f-a898-f9eb525c2cc3; https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md | 2026-12-23 |
@@ -146,7 +146,7 @@ Short names used below:
 | L-06 | sources count | "Our count: 21 sales and revenue operations process descriptions, 3 of them postings, and 8 growth operations postings (research note, 2026-12-23)" | Correct | GitHub returns HTTP 200, and the title matches the note: 21 descriptions with S1 to S3 as postings, and G1 to G8. | https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md | 2026-12-23 |
 | L-07 | sources forrester_quota | "Forrester blog: sales success is not about hitting quota (May 2020)" | Correct | Opens; same title, May 19, 2020. | https://www.forrester.com/blogs/sales-success-not-about-hitting-quota/ | 2026-12-23 |
 | L-08 | sources fpp | "Hyndman and Athanasopoulos, Forecasting: Principles and Practice, 5.8 forecast accuracy" | Correct | Opens in a browser (curl timed out) and redirects to toolbox.html#sec-accuracy, section 5.8, Evaluating point forecast accuracy. Optional: update the URL to the new address. | https://otexts.com/fpp3/accuracy.html | 2026-12-23 |
-| L-09 | sources g_rippling | "Glassdoor: a Rippling revenue strategy and operations interview (June 2026)" | Cannot verify | HTTP 403. The title matches count note line 29 (S4, June 2026). Fix RC-21 labels the claim that cites it. | https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW104214580.htm | 2026-12-23 |
+| L-09 | sources g_rippling | "Glassdoor: a Rippling revenue strategy and operations interview (June 2026)" | Cannot verify | HTTP 403. The title matches count note line 29 (S4, June 2026). Fix RC-20 labels the claim that cites it. | https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW104214580.htm | 2026-12-23 |
 | L-10 | sources hbr_leads | "Harvard Business Review: the short life of online sales leads (2011)" | Correct | Opens; same title, March 2011. | https://hbr.org/2011/03/the-short-life-of-online-sales-leads | 2026-12-23 |
 | L-11 | sources hs_coverage | "HubSpot for Startups: what pipeline coverage is" | Correct | Opens; a HubSpot for Startups page on pipeline coverage, modified 2026-10-19. | https://www.hubspot.com/startups/resources/know-your-numbers/what-is-pipeline-coverage | 2026-12-23 |
 | L-12 | sources hs_dedupe | "HubSpot: deduplication of records" | Correct | Opens; same subject. | https://knowledge.hubspot.com/records/deduplication-of-records | 2026-12-23 |
@@ -456,21 +456,7 @@ Replacement:
       sf_terr: { g: DOCS, t: "Salesforce Help: Sales Territories Concepts", u: SF + "sales.tm2_territory_mgmt_overview.htm&type=5" },
 ```
 
-### RC-19 (V-91, Partly right): topics-2, routing.table, row "Match to the account", column "How it works"
-
-Current:
-
-```text
-The owner of the company or its parent gets it [[leandata]]
-```
-
-Replacement:
-
-```text
-The owner of the account it matches gets it [[leandata]]
-```
-
-### RC-20 (V-95, Partly right): topics-2, routing.more.1
+### RC-19 (V-95, Partly right): topics-2, routing.more.1
 
 Current:
 
@@ -484,7 +470,7 @@ Replacement:
 **Weighted shares** are weight divided by the sum of weights: weights 1, 1 and 0.5 give 40%, 40% and 20%.
 ```
 
-### RC-21 (V-102, Cannot verify): topics-2, bottleneck.why
+### RC-20 (V-102, Cannot verify): topics-2, bottleneck.why
 
 Current:
 
@@ -498,7 +484,7 @@ Replacement:
 A candidate's report, which we read only as a Glassdoor search summary, says Rippling's case asked for bottlenecks in go-to-market data. [[count g_rippling]]
 ```
 
-### RC-22 (V-103, Partly right): topics-2, bottleneck.why
+### RC-21 (V-103, Partly right): topics-2, bottleneck.why
 
 Current:
 
@@ -512,7 +498,7 @@ Replacement:
 A reply on Blind about preparing for LinkedIn's sales strategy and operations case advises structure, thought process and data mindset. [[b_linkedin]]
 ```
 
-### RC-23 (V-107, Partly right): topics-2, sqlops.table, row 4, column "Question"
+### RC-22 (V-107, Partly right): topics-2, sqlops.table, row 4, column "Question"
 
 Current:
 
@@ -526,7 +512,7 @@ Replacement:
 Accounts with no active owner
 ```
 
-### RC-24 (V-109, Partly right): topics-2, sqlops.why
+### RC-23 (V-109, Partly right): topics-2, sqlops.why
 
 Current:
 
@@ -561,7 +547,7 @@ A corrected fact can stand in several places. These lines carry the same wording
 - `site/data/interview/revops-review.js` line 12: "Open pipeline divided by what is left of the target ... [[hs_coverage]]" (RC-2).
 - `site/data/interview/revops-topics-1.js` line 382: "Won divided by decided (won plus lost)" (RC-1, no citation there).
 - `site/data/t/salesops.js` line 800: the validation rule term's example, "A close date before the created date stops the save." (RC-11 and RC-13).
-- `research/36-solutions-gtm-verification-2026-12-23.md` line 192 repeats "required at Kin" (RC-24), and the count note says "required" on lines 84 and 312.
+- `research/36-solutions-gtm-verification-2026-12-23.md` line 192 repeats "required at Kin" (RC-23), and the count note says "required" on lines 84 and 312.
 - `site/data/q/salesops.js` line 1075 already says "In an Apex merge", which matches RC-8.
 
 ### Other observations
