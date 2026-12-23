@@ -46,7 +46,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Terraform backend"
     ],
     "short": "Where Terraform stores its state, such as an S3 bucket.",
-    "more": "A remote backend lets a team share one state. The S3 backend can lock the state with a lock file next to it (`use_lockfile`, Terraform 1.10 and later). Locking with a DynamoDB table still works but is deprecated since Terraform 1.11.",
+    "more": "A remote backend lets a team share one state. The S3 backend can lock the state with a lock file next to it (`use_lockfile`, Terraform 1.10 and later). Locking with a DynamoDB table still works in Terraform 1.17 (December 2026) but is deprecated since Terraform 1.11.",
     "ex": "A backend block naming the bucket, the key `prod/app.tfstate`, and `use_lockfile = true`.",
     "vs": "A workspace is a separate state inside one backend.",
     "test": "If CI plans to create everything, it is probably reading a different backend key or workspace.",

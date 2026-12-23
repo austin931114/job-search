@@ -534,7 +534,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "ex": "\"...and the release went out a day late. Since then I test the rollback on a copy before every change. Last month that caught a broken script before anyone saw it.\"",
     "vs": "STAR ends at the result. STAR(R) ends at the lesson, with proof that you use it.",
     "test": "Say one habit and one later time you used it. \"I learned a lot\" isn't a reflection.",
-    "s": "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips.html",
     "see": [
       "star-method",
       "growth-mindset"
@@ -564,7 +563,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "ex": "\"I didn't know Kubernetes when the job started. I rebuilt our test setup in a small cluster at home over two weekends, and asked a colleague to review it.\"",
     "vs": "Saying that you love learning is a claim. A growth mindset story names what you learned, how, and what it let you do.",
     "test": "Have one story where you were wrong or weak at something, and what you did about it.",
-    "s": "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips.html",
     "see": [
       "star-r"
     ],
@@ -595,7 +593,6 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "ex": "You get a short brief about a made-up customer, prepare 20 minutes of slides, and the panel interrupts as their leadership team would.",
     "vs": "A role play is a live conversation with no slides. A presentation round has slides and a fixed time, then questions.",
     "test": "Ask the recruiter who the audience is, how long it runs, and whether there's a prep call.",
-    "s": "https://www.elastic.co/careers/how-we-hire",
     "see": [
       "role-play",
       "ebr"

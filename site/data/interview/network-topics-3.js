@@ -397,7 +397,7 @@
       ],
       next: [
         { q: "What does `dig +trace` show that a normal dig does not?", a: "It does the resolver's work itself. It asks a root server, then follows each answer to the next set of name servers: those for .com, then those for the domain. So you see each step, and a broken step, such as name servers at the registrar that do not match the zone, shows up where it happens. [[man-dig rfc-1034]]" },
-        { q: "How do you find the name that belongs to an IP address?", a: "`dig -x 203.0.113.10` asks for the PTR record, the record that maps an address back to a name. Mail servers often check it. Many addresses have none, so an empty answer is not an error by itself. [[man-dig rfc-1035]]" },
+        { q: "How do you find the name that belongs to an IP address?", a: "`dig -x 203.0.113.10` asks for the PTR record, the record that maps an address back to a name. The owner of the address must set it up, so an empty answer only means that nobody did. [[man-dig rfc-1035]]" },
         { q: "dig shows the new address, but the app still goes to the old one. Why?", a: "dig asks a DNS server directly. The app asks the system, and the system may read the hosts file first or answer from a saved copy. `getent hosts NAME` shows what the system itself answers, so compare it with dig. [[man-getent man-hosts man-dig]]" }
       ],
       q: "dig gives you NXDOMAIN for one name and SERVFAIL for another. What does each one tell you?",

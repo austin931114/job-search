@@ -252,10 +252,11 @@
         "**English inside a Mandarin sentence is safe.** API, pipeline, deploy, RAG and SLA are commonly said in English in both places.",
         "**Default to Taiwan words with a Taiwanese firm.** With TSMC, Foxconn, Quanta, Wistron or Delta, Taiwan wording is the natural default. With a team run from the mainland, switching the words in this table is enough; you don't need a mainland accent.",
         "**Some pairs are tendencies, not rules.** The shared Wikipedia list itself notes that 文件 and 檔案 are used interchangeably in practice. [[cg_it]]",
+        "**Where the pairs come from.** Chinese Wikipedia's shared list of IT terms, a few company pages and one mainland news report. Taiwan's official term databases were not checked, so look a word up there before you rely on it in writing.",
         "**Many term cards on this site have Mandarin too.** The terms page shows the Taiwan and mainland forms on those cards, and has a Mandarin recall mode."
       ],
       breaks: [
-        "Saying 文件 to a mainland team when you mean a file, not a document.",
+        "Saying 文件 to a mainland team when you mean a document: they may hear a file. Say 文档 there.",
         "Translating every English term, which sounds stiff in tech talk."
       ],
       checks: [

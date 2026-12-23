@@ -437,11 +437,11 @@
       deep: [
         "**Two kinds of search.** Search by meaning finds \"time off\" when the user types \"vacation\". Keyword search finds exact codes. In Anthropic's test from 2024, the right passage was not among the best 20 in 5.7% of cases with meaning only, 2.9% with context lines and keywords added, and 1.9% with a reranker on top. Twenty passages also worked better than five or ten [[ctx_retrieval]].",
         "**Size of a passage.** Microsoft suggests starting with 512 tokens and 25% overlap [[az_chunk]]. Treat it as a first try, and test.",
-        "**Rights can be stale.** Foundry IQ (called Azure AI Search until November 2026) keeps a copy of the permissions for some sources, so a change does not count at once [[az_doclevel]]. For secret files, check at the source again before you show the answer.",
+        "**Rights can be stale.** Foundry IQ (Azure AI Search) keeps a copy of the permissions for some sources, so a change does not count at once [[az_doclevel]]. For secret files, check at the source again before you show the answer. Microsoft's docs now print both names together, so expect either name [[az_search]].",
         "**Right source, wrong answer.** Microsoft shows an example with groundedness 0.9 and correctness 0.4: the source was right and the conclusion was wrong [[az_rageval]]. So one score is not enough.",
         "**A search that shows a list** is a design of its own. Say which fields are searched, what comes first, which filters there are, and what happens with a typing error or with no result. Take 20 real searches, write down the best result for each, and change one setting at a time. Algolia's exercise is of this kind [[algolia]].",
         "**Shared stores.** OWASP lists leaks between customers in a shared vector store as a risk of its own [[llm08]].",
-        "**The sum.** At $2 per million input tokens, a prompt of 500,000 tokens costs $1 per question. From the cache it is about 5 cents, plus the first write. Twenty passages of 500 tokens cost 2 cents without any cache."
+        "**The sum.** At $2 per million input tokens (Sonnet 5.6, as of December 2026), a prompt of 500,000 tokens costs $1 per question. From the cache it is about 5 cents, plus the first write. Twenty passages of 500 tokens cost 2 cents without any cache."
       ],
       s: "ctx_retrieval az_doclevel az_rageval",
       own: "a search or an assistant you built, what failed first, and how you found out."
@@ -658,7 +658,7 @@
       basis: "sample",
       deep: [
         "**Prices on 2026-12-22, per million tokens in and out.** Claude Opus 5.6: $4 and $20. Sonnet 5.6: $2 and $10. Haiku 5.5: from $0.10 and $0.50 [[claude_models]]. So the small one is about 20 times cheaper than Sonnet for short prompts.",
-        "**Batch.** Half price, up to 100,000 requests in one batch, most finish within an hour, and it ends after 24 hours [[claude_batch]].",
+        "**Batch (as of December 2026).** Half price, up to 100,000 requests in one batch, most finish within an hour, and it ends after 24 hours [[claude_batch]].",
         "**Why output is expensive.** It costs five times the input here, and the model writes it one token after the other. The tokens it uses to think count as output too [[claude_think]]. Ask for short answers, and test a lower effort setting.",
         "**Limits count too.** AI services limit requests and tokens per minute [[claude_rl]]. A big first load can block your live users, so give it its own share or run it at night."
       ],

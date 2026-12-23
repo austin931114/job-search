@@ -225,6 +225,35 @@
     "**Keep one shared document** open during the incident, with the state, the roles and the times. [[s-manage]]"
   ]);
 
+  // ---------------------------------------------------------------- follow-ups added from the question bank map (2026-12-23)
+  add('signals', [
+    { q: "How would you monitor a Kubernetes cluster?", a: "Two kinds of numbers. Use: metrics-server reads CPU and memory per Pod and node from each kubelet, and `kubectl top` and the HPA use it. State: kube-state-metrics reads the API server and turns objects into metrics, such as Pods that aren't ready, restarts, and Deployments short of replicas. On top of both, the four signals for each service, and alerts on what users feel. [[k-resmon ksm]]" },
+    { q: "A site goes down often. CPU, disk and I/O look fine. What else do you collect?", a: "The four signals for each service, especially latency at the 99th percentile and the error rate, not averages. Then what the service waits on: the database, other services, queues, connection pools. Saturation can sit in a place the host graphs don't show, such as a full pool of connections. Traces of slow requests show where the time went, and the logs around each outage show what happened first. [[s-mon o-traces]]" }
+  ]);
+  add('rbac', [
+    { q: "How do people log in to a cluster with the company's single sign-on?", a: "Kubernetes has no user accounts of its own. With OIDC, the API server trusts tokens from an identity provider: you give it the issuer URL, the client ID, and which claims hold the user name and the groups. kubectl sends the ID token, and the API server checks its signature itself, without calling the provider. Then RBAC decides what that user and those groups may do. A token can't be revoked, so keep it short-lived. [[k-authn k-rbac]]" },
+    { q: "Several teams share one cluster. How do you keep them apart?", a: "A namespace for each team or app, with RBAC so each team changes only its own. A ResourceQuota per namespace, so one team can't use up the cluster, which needs requests and limits on the Pods. NetworkPolicies, starting from deny all plus DNS. Taints and tolerations if a team needs its own nodes. For strict separation, a cluster per tenant, which costs more to run. [[k-tenancy k-quota k-netpol]]" },
+    { q: "What's an operator, and how is it different from a controller?", a: "A controller is a loop that watches objects and changes the cluster until it matches them, such as the one that keeps a Deployment's copies running. An operator is a controller for a custom resource of your own, such as a database. You write what you want, and it does the steps a person would: create it, back it up, upgrade it. [[k-operator]]" }
+  ]);
+  add('gitops', [
+    { q: "You run twenty clusters. Do you write twenty Argo CD Applications by hand?", a: "No. An ApplicationSet makes them from one template. A generator gives the list: a fixed list, every cluster Argo CD knows, or the folders and files in a Git repository. A new cluster then gets its apps without new files. [[argo-appset]]" },
+    { q: "During an incident somebody fixed the cluster by hand. What does Argo CD do?", a: "It shows the app as out of sync with Git. If self-heal is on, it puts the cluster back to what Git says, so the hand fix is undone. So in an incident, make the fix in Git, or turn self-heal off on purpose and write that down. [[argo-self]]" }
+  ]);
+  add('git', [
+    { q: "How do you delete a branch, here and on the server?", a: "`git branch -d NAME` deletes it locally, and refuses if it isn't merged. `-D` deletes it anyway. That doesn't touch the server: `git push origin --delete NAME` removes it there. [[git-branch git-push]]" }
+  ]);
+  add('ansible', [
+    { q: "What goes in an inventory?", a: "The list of machines, in groups such as `[web]` and `[db]`, written in INI or YAML. Every host is also in the group `all`. Variables for a group or a host go in the folders `group_vars/` and `host_vars/`. [[an-inv]]" },
+    { q: "Restart a service on fifty servers right now, without a playbook.", a: "An ad hoc command: `ansible web -m ansible.builtin.service -a \"name=httpd state=restarted\" --become`. It runs one module on every host in the group. For a real change I'd still write a playbook, so the next person can read it and run it again. [[an-adhoc]]" },
+    { q: "What's a role?", a: "A fixed folder layout that packs the tasks, handlers, templates, files and variables for one job, such as nginx, so many playbooks can use it. Values in `defaults/` are meant to be overridden. Values in `vars/` are hard to override. [[an-roles]]" },
+    { q: "The same variable is set in three places. Which one wins?", a: "Ansible has a fixed order of 22 levels. Extra vars on the command line, `-e`, always win, and role defaults lose to everything else. When a value surprises me, I look for a place higher in that order that sets it. [[an-vars]]" },
+    { q: "When does a handler run?", a: "Only when a task that notifies it reports a change, and then once, after all the tasks of the play, however many tasks notified it. `meta: flush_handlers` runs the waiting handlers earlier. [[an-hand]]" }
+  ]);
+  add('azure', [
+    { q: "System-assigned or user-assigned managed identity?", a: "A system-assigned identity belongs to one resource and is deleted with it. A user-assigned one is a resource of its own, so several resources can share it, and it outlives them. Either way the code gets a token without a stored secret. [[az-mi]]" },
+    { q: "Design Azure Pipelines for an app made of many microservices.", a: "One pipeline per service, each with a path trigger, so a change under that service's folder runs only its pipeline. The shared steps live in templates in their own repository, referenced as `template: build.yml@templates` with the ref pinned. An extends template can make every pipeline use the approved steps, and environments with approvals guard production. [[az-trigger az-tmpl az-pipe]]" }
+  ]);
+
   // ---------------------------------------------------------------- scripts
   add('script', [
     { q: "Now it's a CSV with three million rows, and some rows are broken. What changes?", a: "I'd use Python's `csv` module and read one row at a time, so the size doesn't matter. I check the header first, I skip the rows that have too many or too few fields, and I say at the end how many I skipped. [[py-csv]]" },

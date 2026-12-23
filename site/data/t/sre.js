@@ -208,7 +208,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Prometheus"
     ],
     "short": "A widely used tool that fetches numbers from your services every few seconds, stores them, and checks alert rules.",
-    "more": "It's pull: the app offers a page with numbers, and Prometheus reads it. Alertmanager sends the alerts. Grafana draws the graphs.",
+    "more": "It's pull: the app offers a page with numbers, and Prometheus reads it. Since Prometheus 3.0 (November 2024), it can also receive OpenTelemetry metrics pushed to it over OTLP, the OpenTelemetry protocol. Alertmanager sends the alerts. Grafana draws the graphs.",
     "ex": "rate(http_requests_total[5m])",
     "vs": "It's made for numbers over time. It isn't a log tool, and not for exact bills.",
     "test": "A graph has a gap: could Prometheus reach the app at that time?",
