@@ -42,7 +42,7 @@ A take-home or technical exercise is not reported for this role. The careers pag
 - What a strong answer shows:
   - A one-minute story: client-facing solution engineering, enterprise data integrations on Azure and AWS, containers and APIs, and one fault you traced end to end.
   - An answer to the implementation screening question that matches the form (see the application draft).
-  - On pay, give the same number you gave on the form (see the tracker note). The role is remote from a list of US states on the form, and report 162 confirms your location is on it.
+  - On pay, give the same number you gave on the form (it is in the application draft). The role is remote from a list of US states on the form, and report 162 confirms your location is on it.
 
 ### Personality and cognitive tests (More important)
 - Reported: after the HR screen, a personality survey that lists adjectives without definitions, and a cognitive test of about 50 questions with a short time limit; the candidate finished about half and says a fail removes you from all Keeper openings (Senior Software Engineer, March 2025; [13]) [candidate reports only, 1 of 6]. No report says whether implementation candidates take it; no reports either way for this title.

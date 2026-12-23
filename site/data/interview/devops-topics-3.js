@@ -95,7 +95,7 @@
     { id: "gha", group: "cicd", imp: "less", title: "GitHub Actions: how a workflow works",
       what: "A workflow is a YAML file in the repository. An event, such as a push, starts it. Each job runs its steps on a fresh machine, and jobs run side by side unless one `needs` another. [[g-understand g-syntax]]",
       ex: { label: "A deploy job", code: "deploy:\n  if: github.ref == 'refs/heads/main'\n  needs: test\n  runs-on: ubuntu-latest\n  environment: production    # its own secrets and approval\n  concurrency: production    # one deployment at a time\n  permissions:\n    contents: read\n    id-token: write          # may ask for an OIDC token\n  steps:\n    - uses: actions/checkout@v7\n    - uses: aws-actions/configure-aws-credentials@v6\n      with:\n        role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}\n        aws-region: us-east-1\n    - run: ./deploy.sh \"$GITHUB_SHA\"",
-        note: "For an action from outside, use the full commit hash, or a lockfile, because a tag can be moved. [[g-syntax g-oidcaws g-conc g-env g-secure]]" },
+        note: "For an action from outside, use the full commit hash, or a lockfile, because a tag can be moved. [[g-syntax g-oidcaws g-conc g-env g-secure]] The action versions here are the newest as of December 2026, and `ubuntu-latest` has meant Ubuntu 26.04 since November 2026. [[g-ubu26]]" },
       breaks: [
         "**A stage is skipped, and nobody notices.** Look at the `if` line and at the event that started the run.",
         "**A waiting deployment disappears.** `concurrency` keeps one running and one waiting. A newer one takes the waiting place, unless you set `queue: max`. [[g-conc]]",
@@ -115,7 +115,7 @@
         "**The secret is empty.** GitHub gives an empty text and no error. The run came from a fork or from Dependabot, or the secret belongs to an environment that the job doesn't name. [[g-secrets g-usesecrets]]",
         "**The role refuses the job.** The trust policy doesn't match the token. If the job names an environment, the subject ends in `:environment:production`, and the branch isn't in it. [[g-oidc]]",
         "**It leaked, although the log shows stars.** Masking hides the exact value and a few encodings of it. Anything else gets through. [[g-secrets g-src-mask]]",
-        "**A stranger's code runs with your secrets.** `pull_request_target` gives the run your secrets. It gets dangerous when the workflow also fetches and runs the code of the pull request. [[g-secure g-prtdoc]] Since December 2, 2026, GitHub blocks this trigger by default in public repositories. [[g-prtblog]]"
+        "**A stranger's code runs with your secrets.** `pull_request_target` gives the run your secrets. It gets dangerous when the workflow also fetches and runs the code of the pull request. [[g-secure g-prtdoc]] Since December 2, 2026, GitHub blocks this trigger by default in public repositories on GitHub.com, not on GitHub Enterprise Server, and an owner can allow it again by policy. [[g-prtblog]]"
       ],
       cmds: [
         { c: "aws sts get-caller-identity", m: "Put it in the job to see which account and role it really has. [[sts-who]]" }
@@ -284,7 +284,7 @@
       ] },
       breaks: [
         "**The image doesn't pull on AKS.** The kubelet identity has no pull role on that registry, for example after a new registry or a new cluster. `az aks check-acr` tests it from the cluster. [[az-acr]]",
-        "**A cluster on an old version.** AKS supports three minor versions, about 12 months each. From June 1, 2027, it upgrades a cluster that stays on an unsupported version by itself, without waiting for your maintenance window. [[az-aksver]]",
+        "**A cluster on an old version.** AKS supports three minor versions, about 12 months each. From June 1, 2027 (planned as of December 2026), it upgrades a cluster that stays on an unsupported version by itself, without waiting for your maintenance window. [[az-aksver]]",
         "**Ingress NGINX on AKS.** Microsoft's managed NGINX in the application routing add-on got only critical security patches, and only through November 2026. Plan the move to the Gateway API or another controller. [[az-nginx k-ingretire]]",
         "**A Pod loses its Azure access after a restart.** Without the `azure.workload.identity/use` label, Workload ID doesn't set the Pod up. [[az-wid]]"
       ],

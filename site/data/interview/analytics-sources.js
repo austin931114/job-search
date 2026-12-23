@@ -66,10 +66,10 @@ window.INTERVIEW = window.INTERVIEW || {};
       "asa-p": { g: RES, t: "American Statistical Association: statement on p-values (March 7, 2016)", u: "https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf" },
       miller: { g: RES, t: "Evan Miller: How not to run an A/B test (peeking, and a sample size rule of thumb)", u: "https://www.evanmiller.org/how-not-to-run-an-ab-test.html" },
       "ms-srm": { g: RES, t: "Microsoft Research: diagnosing sample ratio mismatch in A/B testing", u: "https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/" },
-      novelty: { g: RES, t: "Sadeghi and others (Microsoft): Novelty and primacy, a long-term estimator for online experiments (arXiv 2102.12893)", u: "https://arxiv.org/abs/2102.12893" },
+      novelty: { g: RES, t: "Novelty and primacy: a long-term estimator for online experiments (arXiv 2102.12893)", u: "https://arxiv.org/abs/2102.12893" },
       switchback: { g: RES, t: "Bojinov, Simchi-Levi and Zhao: Design and analysis of switchback experiments (arXiv 2009.00148)", u: "https://arxiv.org/abs/2009.00148" },
       "de-icc": { g: RES, t: "Rutterford, Copas and Eldridge: sample size methods for cluster randomized trials (Int J Epidemiol 2015)", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4521133" },
-      strat: { g: RES, t: "Kang, Ragan and Park: issues in outcomes research, randomization methods (J Athl Train 2008)", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2267325/" },
+      strat: { g: RES, t: "Kang, Ragan and Park: randomization techniques for clinical trials (J Athl Train 2008)", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2267325/" },
       "did-cu": { g: RES, t: "Columbia Public Health: difference-in-difference estimation", u: "https://www.publichealth.columbia.edu/research/population-health-methods/difference-difference-estimation" },
 
       // Finance and government pages
