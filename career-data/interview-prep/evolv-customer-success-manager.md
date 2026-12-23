@@ -66,6 +66,7 @@ No report covers customer success at Evolv. Steps 1 to 3 come from one sales int
 - No Evolv source mentions a presentation. QBRs are a named duty, so have a 10-minute outline ready anyway [inferred from JD]: goals from the success plan; scans, alerts and detections against last quarter; training completion; open issues and owners; next quarter's plan; the renewal date.
 - Earlier Evolv CSM postings named renewal rate, system usage, NPS and upsell rate as the job's KPIs (date not shown; [24]).
 - Follow-up depth: not reported.
+
 ## Values and the behavioral round (More important)
 
 - Stated values: Do the right thing, always; Put people first; Own it; Win together; Be bold, stay curious (as of 2026-12-18; [1], [3]).

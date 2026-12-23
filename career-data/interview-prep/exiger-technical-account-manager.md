@@ -70,6 +70,7 @@ Typical: 2 to 3 rounds after the application; from about 3 weeks (intern, April 
 ### Case or test (Less important)
 - Reported only for research roles, not for client delivery ([13], [14], [15]; [17]) [candidate reports only]. No reports either way for a TAM. If one comes, expect SQL or Python on a data flow [inferred from JD].
 - Follow-up depth: not reported.
+
 ## Values and the behavioral round (More important)
 
 - Stated values: Mission Inspired, Imagination Driven, Trust Anchored, Compassion Focused (as of 2026-12-23; [3]).

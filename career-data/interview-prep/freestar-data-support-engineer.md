@@ -63,9 +63,11 @@ Typical: 3 steps (screen, written assignment, final interview), about 4 weeks, f
 ### Written assignment or final interview (Less important)
 - Reported for a marketing role only (2025; [14]) [candidate reports only, 1 of 4]. For a data role, a written task would most likely be a root cause write-up [inferred from JD]: what happened, what is confirmed, what is not, the fix, and how to stop it recurring.
 - Follow-up depth: not reported.
+
 ### Culture Index Survey (Less important)
 - A self-report survey of work traits used in hiring; it does not measure cognitive ability ([13]). Freestar's use of it shows only in the form question ([18]).
 - Follow-up depth: not applicable; it is a survey, not an interview.
+
 ## Values and the behavioral round (Less important)
 
 - Stated culture: "Publisher First" and a "We Not Me" attitude; weekly catch-ups and monthly all-hands; fully remote (as of 2026-12-23; [3]). A separate values page was not found.

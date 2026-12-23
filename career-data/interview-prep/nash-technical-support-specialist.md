@@ -60,9 +60,11 @@ Typical: not reported. No candidate report for Nash was found ([10]), and the ca
 - Not reported. The team is the active shift for P1 incidents: it coordinates communication, engages Engineering at once, and keeps customers and internal teams informed until resolution ([1]).
 - Practice [inferred from JD]: set severity, send the first update, agree the update interval, and hand over cleanly at shift end.
 - Follow-up depth: not reported.
+
 ### Final or hiring manager interview (Less important)
 - Not reported. The posting looks for people who enjoy the detective work of ambiguous problems, communicate clearly under pressure and take ownership ([1]).
 - Follow-up depth: not reported.
+
 ## Values and the behavioral round (Less important)
 
 - Stated values: no formal list found. The careers page stresses remote-first work, trusting people to work from anywhere, and equity because "You are building this" (as of 2026-12-23; [3]).
