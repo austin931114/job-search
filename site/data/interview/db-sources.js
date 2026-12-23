@@ -45,6 +45,8 @@ window.INTERVIEW.db = { id: "db", roles: ["support"], topic: "databases", name: 
     // PostgreSQL
     pg_over: { g: "PostgreSQL", t: "How PostgreSQL works inside",
       u: "https://www.postgresql.org/docs/current/overview.html" },
+    pg_versions: { g: "PostgreSQL", t: "PostgreSQL versioning policy: which versions are supported, and until when",
+      u: "https://www.postgresql.org/support/versioning/" },
     pg_arch: { g: "PostgreSQL", t: "Client and server",
       u: "https://www.postgresql.org/docs/current/tutorial-arch.html" },
     pg_path: { g: "PostgreSQL", t: "The path of a query",

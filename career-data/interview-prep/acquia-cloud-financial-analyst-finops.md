@@ -126,7 +126,7 @@ In order of importance:
 
 Missing from the site:
 - FinOps cost allocation, showback and chargeback, including how to split a shared Amazon EKS cluster's cost across customers and products: no subject; the site's subjects and texts have no match for showback, cost allocation or shared cluster cost (its chargebacks are card chargebacks).
-- AWS commitments: Reserved Instances and Savings Plans, their coverage, utilization and amortization: no match for either; the site mentions Spot Instances only for EMR clusters.
+- AWS commitments: Reserved Instances and Savings Plans, their coverage, utilization and amortization: no match for either; the site mentions Spot Instances only in passing, for EMR clusters and Auto Scaling groups.
 - Cloud cost tools: AWS Cost Explorer, the AWS Cost and Usage Report and CloudZero, and Domo's own features: worktools shows how to answer for any tool you have not used and the three layers every BI tool shares, and it names Domo, but it checked no Domo product facts, and nothing covers the other three.
 - Cost to serve and gross margin by customer and by subscription: bizcase has a term card for unit economics (revenue and cost for one unit), but nothing covers cost to serve or margin by customer.
 - Cloud cost anomalies and tagging coverage: bizcase teaches how to split a number that moved, but nothing covers cost anomaly alerts or how complete the cost tags are.

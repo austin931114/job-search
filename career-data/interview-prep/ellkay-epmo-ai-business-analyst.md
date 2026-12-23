@@ -57,7 +57,7 @@ Typical: 2 or 3 rounds; about 2 weeks in a 2021 report ([10] [candidate reports 
 - Prepare [inferred from JD]: the intake workflow from the 15-minute version, plus one scorecard for executives: which projects are on track, where risks are growing, and whether a process change worked [1]. The evaluation suggests trying Asana's AI Studio material before an interview [2]. Whether a free plan includes AI Studio was not checked, and any account would be one you create yourself.
 
 ### Director round (More important)
-- Reported: a director after the hiring manager, with nothing on its content ([10] [candidate reports only, 1 of about 5]). The posting prefers experience presenting recommendations to senior leaders, so tag it by the posting [1].
+- Reported: a director after the hiring manager, with nothing on its content ([10] [candidate reports only, 1 of about 5]). No reports either way on its content, but the posting prefers experience presenting recommendations to senior leaders, which a director round is likely to test [1] [inferred from JD].
 - Follow-up depth: not reported.
 - Prepare [inferred from JD]: results, cost and risk in a few sentences, and one recommendation you made to senior leaders and what changed [1].
 

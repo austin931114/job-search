@@ -24,7 +24,7 @@ Pages that refused or are gone were not worked around: The Muse (HTTP 403), GovC
 
 ### Takeaway
 
-Almost all are right. Two claims go past their source: the Pink row adds "with the request for proposal", which Shipley's page does not say, and the capture plan list leaves out the solution, which Shipley's description of the plan names. The list of pursuit stages has no source. The SAM.gov card leaves out that award data now lives there. The warning that companies may use other colors, or give a color a different job, holds: Shipley and Loopio give Pink and White different jobs.
+Almost all are right. Two claims go past their source: the Pink row adds "with the request for proposal", which Shipley's page does not say, and the capture plan list leaves out the solution, which Shipley's description of the plan names. The list of pursuit stages is a fair simple version of vendor lists, but no source shows that it is a common naming. The SAM.gov card leaves out that award data now lives there. The warning that companies may use other colors, or give a color a different job, holds: Shipley and Loopio give Pink and White different jobs.
 
 ### Cited Findings
 
@@ -46,7 +46,7 @@ Almost all are right. Two claims go past their source: the Pink row adds "with t
 
 ### Gaps
 
-- No source I found names the six pursuit stages "identify, qualify, capture, proposal, submit, award". Row T-24 stays Cannot verify until one is found.
+- No source I found uses exactly the six stage names "identify, qualify, capture, proposal, submit, award"; two vendor lists come close (T-24).
 - No government source I found gives a typical time from submission to award; the PALT figures run from the solicitation (GAO) or from a complete acquisition package (Interior) to the award.
 
 ## Do the Leidos and other posting claims match the postings?
@@ -138,7 +138,7 @@ The guide's counts match the count note exactly, and every tag follows from its 
 | T-21 | GUIDE, capture, why | Leidos asks the analyst to coordinate the sector gate reviews; a Leesburg capture analyst posting asks for capture briefings, gate review materials and PWin assessments | Correct | Leidos: "Coordinate Sector Gate Reviews". Leesburg: "Develop and present capture briefings, gate review materials, PWin assessments, and pursuit recommendations." | [Leidos posting](https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824); [Capture analyst posting](https://www.clearancejobs.com/jobs/9348109/capture-analyst) | 2026-12-23 |
 | T-22 | GUIDE, capture, more 1 | "In Shipley's words, decision gates decide whether a pursuit goes on, while color team reviews strengthen the capture plan and the proposal between the gates, and are often more tactical than strategic." | Correct | Shipley: "While decision gates determine whether to advance an opportunity to the next phase or end pursuit, color teams strengthen capture planning and proposal development efforts between gates." "Color team reviews are often more tactical than strategic." | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
 | T-23 | GUIDE, capture, more 2, breaks, checks 1 and 2, next | The analyst supports and leaders decide; stale PWin, decks that differ from the CRM, actions with no owner; the one-slide sketch | Correct | Shipley: "Decision gates reflect executives' strategies, directions, goals, and priorities". The rest is method advice. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
-| T-24 | GUIDE, capture, checks 3 | "Learn one common way to name the stages of a federal pursuit: identify, qualify, capture, proposal, submit, award." | Cannot verify | No source opened names these six stages or shows that this naming is common. The hedge that companies differ is right. | (none found) | 2026-12-23 |
+| T-24 | GUIDE, capture, checks 3 | "Learn one common way to name the stages of a federal pursuit: identify, qualify, capture, proposal, submit, award." | Partly right | No source I found uses these six names or shows that this naming is common. Two vendor lists come close: GovDash runs from "Opportunity Identification" and "Capture & Positioning" through "Proposal Development" to "Award & Debrief", with pre-RFP planning and submission steps between; GovCon in a Box (updated September 3, 2026) has "Qualification", "Capture", "Proposal" and "Award / loss analysis" among its steps. Shipley "defines seven formal phases, numbered 0 through 6", from "Phase 0: Market Segmentation" to "Phase 6: Post-Submittal Activities". So the list is a fair simple version, and the hedge that companies differ is right. | [GovDash](https://www.govdash.com/glossary/business-development-in-govcon); [GovCon in a Box steps](https://www.govconinabox.com/fractional-bd/govcon-business-development); [Shipley lifecycle](https://www.shipleywins.com/blogs/business-development-lifecycle) | 2026-12-23 |
 | T-25 | GUIDE, capture, q and a | One gate slide: decision, facts, cost to bid, risks, open actions; 141 words | Correct | Method answer, consistent with the purpose of a gate in Shipley's pages. 141 words. | [Shipley capture](https://www.shipleywins.com/blogs/cap-mgmt) | 2026-12-23 |
 | T-26 | GUIDE, capture, terms, see, s | terms capture-plan, gate-review, pwin, color-team; see se#t-rfp; s "shipley leidos_job" | Correct | All exist; se#t-rfp resolves to "Security questionnaires and requests for proposal". | (script) | 2026-12-23 |
 | T-27 | GUIDE, colors, imp | Tag "less" | Correct | Note: Less important, 2 of 8, "Analysts coordinate them; they do not run them"; not in the Leidos posting. | [Count note](https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md) | 2026-12-23 |
@@ -294,7 +294,7 @@ Replacement:
 and PWin or competitive intelligence in 3 of 8. [[count]]
 ```
 
-### RB-4 (T-24, Cannot verify): site/data/interview/revops-topics-1.js, topic capture, field checks
+### RB-4 (T-24, Partly right): site/data/interview/revops-topics-1.js, topic capture, field checks
 
 Current:
 ```text
@@ -303,7 +303,7 @@ Learn one common way to name the stages of a federal pursuit: identify, qualify,
 
 Replacement:
 ```text
-Learn the rough order of a federal pursuit: find the opportunity, decide whether to pursue it, position to win it (capture), write and submit the proposal, then wait for the award. Companies name and split the stages differently, so ask how this one does.
+Learn one simple way to name the stages of a federal pursuit: identify, qualify, capture, proposal, submit, award. Companies name and split them differently, so ask how this one does.
 ```
 
 ### RB-5 (T-31, Partly right): site/data/interview/revops-topics-1.js, topic colors, table row Pink
@@ -696,7 +696,7 @@ Where I disagree:
 2. R-56 and R-57 mark the feddata and update counts Correct, and R-44 and F-34 settle on "PWin or a competitive assessment in 2 of 8". All three rest on G7's search summary. Read in full, G7 adds one to each count, and to the pipeline count (T-06, T-20, T-44, T-51).
 3. R-58 marks "only in tests for commission analysts" Correct. The two sources are Excel practice material, not tests for commission analysts (T-57).
 4. F-38 replaced "early draft" in the Pink row with "complies with the request for proposal", which Shipley's page does not say either (T-31).
-5. F-36 kept the six stage names as "one common way to name the stages". No source names them, so the claim is still Cannot verify (T-24).
+5. F-36 kept "one common way to name the stages". Two vendor lists come close, but neither uses these six names, so I would call it "one simple way" (T-24).
 6. G-53 marks the pipeline-coverage card Correct. HubSpot and Salesloft divide by the target for the period, so the card's single definition is one of two (C-02).
 7. G-60 led to the current matching-rule test, which says rules do not act on old duplicates. Salesforce says a duplicate rule also defines what happens when a user views a record with duplicates (C-07).
 8. The earlier files do not flag the capture plan list (T-17, C-23), the SAM.gov card (C-27), the G6 misquote in the count note (N-11) or the missing Varicent key under the leaveout answer (T-65).
@@ -704,7 +704,7 @@ Where I disagree:
 ## Counts
 
 - Rows checked: 132 (66 topic rows T-01 to T-66, 12 source rows S-01 to S-12, 11 count note rows N-01 to N-11, and 43 card rows C-01 to C-43). Some rows group claims that share one source.
-- Rows per verdict: Correct 108; Partly right 20; Wrong 1; Outdated 0; Cannot verify 3. Four of the Correct rows (C-08, C-09, C-37, C-42) were read in the built-in browser after developer.salesforce.com refused the fetch tool; see the top of this file.
+- Rows per verdict: Correct 108; Partly right 21; Wrong 1; Outdated 0; Cannot verify 2. Four of the Correct rows (C-08, C-09, C-37, C-42) were read in the built-in browser after developer.salesforce.com refused the fetch tool; see the top of this file.
 - Fixes needed: 29 (RB-1 to RB-29): 10 in the guide (one of them, RB-2, adds a source line to the sources file), 5 in the term cards and 14 in the count note. Six more copies of the same wording outside the scope are listed as RX-1 to RX-6.
 - Tags: all six topic tags follow from the counts and the note's rule; none changes after the recount.
 - Answers: all six model answers are between 128 and 148 words, and no fix changes one. All tables have at most 3 columns, the same number of cells in every row, and no [[key]] in a heading.
