@@ -124,6 +124,7 @@ In order of importance:
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: this posting prefers Python, but the shared form asked about Node.js and one AI and ML candidate's technical interview turned to it [candidate reports only]; answer at your true level.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
 - More important: [Payment networks](../../site/subject.html?id=payments) `payments`: payments are one of the named workflows.
+- More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the posting names claims, renewals and payments, with insurance on the plus list; it covers how an insurer earns (premiums against claims and expenses, the combined ratio), the US rules on insurers' AI, and how payment companies earn. Its sample answer has a sentence for BJAK; check its user count against this card's dated figure before you use it.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting names building with AI tools; ask the rules before the test.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: one 2026 report describes an HR call with behavioral and past-experience questions, before or after the test [candidate reports only].
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the behavioral questions in that HR call; give each story your own part and a number.
@@ -133,7 +134,7 @@ In order of importance:
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: no US posting shows pay, and the report says it may be below US norms; ask for the range first.
 
 Missing from the site:
-- Insurance renewals and premiums an agent touches (how a renewal works, what moves a premium, and what an agent may tell a customer about either): the posting names renewals; `agents` (its topic "Design an agent for a claims, support or finance task") covers a claims agent with policy checks and a person approving every payment, but no subject covers renewals or premiums. (Narrowed on 2026-12-23.)
+- Insurance renewals and premiums an agent touches (how a renewal works, what moves a premium, and what an agent may tell a customer about either): the posting names renewals; `agents` (its topic "Design an agent for a claims, support or finance task") covers a claims agent with policy checks and a person approving every payment, and `ind-fin` covers how an insurer earns and the US rules on insurers' AI, but no subject covers how a policy renewal works or what moves one customer's premium. (Narrowed on 2026-12-23, twice.)
 - A test that uses your phone as a second camera on your keyboard and monitor while you share your screen (how to set it up, since the site's test station advice keeps the phone off the desk): candidates describe this setup for BJAK, and `oa-ai` and `oa-start` cover webcams, one monitor and closed apps but not a phone camera. (Narrowed on 2026-12-23; the weighted shortest path item was removed, since `code-puzzle` now covers it.)
 
 ## Gaps and how to answer them (Less important)

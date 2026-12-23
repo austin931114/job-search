@@ -1142,7 +1142,7 @@
       table: {
         head: ["Part", "What it is", "What they ask"],
         rows: [
-          ["Apex triggers", "Code that runs before or after records are inserted, updated or deleted.A trigger runs on up to 200 records at a time [[qb2_sf_bulk]]", "Why queries and saves must sit outside loops"],
+          ["Apex triggers", "Code that runs before or after records are inserted, updated or deleted. A before trigger can check or change a record before it is saved; an after trigger can read values the system set, such as the record Id [[qb2_sf_trig]]. A trigger runs on up to 200 records at a time [[qb2_sf_bulk]]", "Why queries and saves must sit outside loops"],
           ["Governor limits", "Limits for each transaction, such as 100 queries in normal code and 200 in async code, and 150 statements that save data [[qb2_sf_bulk]]", "Which limit you hit most, and how you stayed under it"],
           ["Test classes", "To deploy, tests must cover at least 75% of the Apex code, all of them must pass, and every trigger needs some coverage [[qb2_sf_test]]", "How you test a trigger with 200 records"],
           ["Async Apex", "Future methods for calls to outside services, batch Apex for large jobs, queueable Apex for jobs that follow each other, and scheduled Apex for a set time [[qb2_sf_async]]", "Which one for a nightly clean-up of a million records"],

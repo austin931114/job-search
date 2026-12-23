@@ -120,6 +120,7 @@ In order of importance:
 - More important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`: the posting rules out people who see AI as demos rather than working systems.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the technical call may open your own code.
 - More important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: the posting names latency and cost; the study sheet marks it More important for BJAK.
+- More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the posting names KYC, risk review and payments for a neobank app; it covers what KYC and anti-money laundering rules ask of a bank, what identity and document checks cost, and an audit trail for each decision. Its sample answer has a sentence for BJAK; check its user count against this card's dated figure before you use it.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: TypeScript and JavaScript are named in the posting, and cv.md lists Next.js and React but not the languages; answer at your true level.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: one 2026 report describes an HR call with behavioral and past-experience questions, before or after the test [candidate reports only].
@@ -132,7 +133,7 @@ In order of importance:
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: no US posting shows pay, and the report says it may be below US norms; ask for the range first.
 
 Missing from the site:
-- KYC and AML basics for an agent (identity and document checks, sanctions screening, an audit trail, and which steps need a person): the posting names KYC and risk review, and no subject mentions KYC.
+- Sanctions screening, and how a KYC review agent splits the work between automatic checks and a person: the posting names KYC and risk review; `ind-fin` now covers customer identification, anti-money laundering reports, the cost of identity and document checks, and an audit trail for each decision, but no subject covers sanctions screening or the review flow itself. (Narrowed on 2026-12-23.)
 - A test that uses your phone as a second camera on your keyboard and monitor while you share your screen (how to set it up, since the site's test station advice keeps the phone off the desk): candidates describe this setup for BJAK, and `oa-ai` and `oa-start` cover webcams, one monitor and closed apps but not a phone camera. (Narrowed on 2026-12-23; the weighted shortest path item was removed, since `code-puzzle` now covers it.)
 
 ## Gaps and how to answer them (Less important)

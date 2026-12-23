@@ -117,6 +117,7 @@ In order of importance:
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: other US roles have a role-play, and a steering call is a likely one.
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: the posting names steering calls with operational leaders, and the London report says the loop tested stakeholder communication.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: the posting names KPIs, adoption, renewals and expansion.
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: the posting names conversions, expansions and renewals; it explains net revenue retention and what a buyer asks before signing.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a slipping account and its recovery.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the posting asks you to learn each team's workflows, usage and barriers.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the posting asks you to read dashboards and check what sits behind the numbers.
@@ -129,11 +130,12 @@ In order of importance:
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the careers page names a talent partner call that asks about your background.
 - More important: [Your questions to them](../../site/subject.html?id=questions) `questions`: the careers page asks you to come to the first call with questions, and calls the first interview your chance to learn about the role.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting says you need not have done this exact role, and the report lists no account portfolio as a risk; give the pull toward the work and proof you have done some of it.
+- More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: the posting calls US public sector or human services experience a big plus; it covers where county money comes from, budget years, contracts and grants, the 2026 pressure on human services work, and AI that drafts case notes with a person approving.
 - More important: [Public sector data](../../site/subject.html?id=gov) `gov`: the posting calls US public sector or human services experience a big plus; this covers the rules on personal data.
 - Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: account manager and implementation rounds.
 
 Missing from the site:
-- How US county human services work (child protective and adult services, what caseworkers record in case notes, and who decides to buy a tool): the posting calls US public sector or human services experience a big plus, and `gov` covers only data privacy.
+- How US county human services work day to day (child protective and adult services, what caseworkers record in case notes, and who in a county signs off on a new tool): the posting calls US public sector or human services experience a big plus; `ind-gov` now covers county money, budget years, contracts and grants, and AI drafting case notes with a person approving, and `gov` covers data privacy, but no subject covers the services themselves. (Narrowed on 2026-12-23.)
 - How to run one training session for frontline staff who did not ask for a tool (an agenda, practice on their own cases, a follow-up visit): training is one of the named levers; `pm-implement` now covers a train-the-trainers phase and users who resist, and `advise` covers workshops where a customer decides something, but no subject covers the session itself. (Narrowed on 2026-12-23.)
 
 ## Gaps and how to answer them (Less important)
