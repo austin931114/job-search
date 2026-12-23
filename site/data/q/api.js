@@ -1343,5 +1343,210 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-reports:api-39"
     ]
+  },
+  {
+    "id": "api-sol-01",
+    "t": "api",
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A merchant's developer asks which of the payment provider's three keys may go in the checkout page's JavaScript: the API key, the HMAC key or the client key. What do you answer?",
+    "o": [
+      "Only the client key",
+      "Only the API key, because the page calls the API",
+      "The HMAC key, so the page can check webhooks",
+      "All three, as long as the site uses HTTPS"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The client key is public by design. It only lets the page load the provider's payment form, and Adyen accepts it only from the website addresses you allow. The API key is a secret for calls from your server. The HMAC key checks, on your server, that a webhook really came from the provider.",
+    "w": [
+      "",
+      "The API key must stay on the server. A copy in the page lets anyone call the API as the merchant.",
+      "Webhooks arrive at the server, not the page, and a copied HMAC key lets anyone forge them.",
+      "HTTPS protects a key on the way, but anyone who opens the page can still read it."
+    ],
+    "s": "https://docs.adyen.com/development-resources/client-side-authentication/",
+    "from": [
+      "solutions-gtm-2026-12-23:api-sol-01"
+    ]
+  },
+  {
+    "id": "api-sol-02",
+    "t": "api",
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "A customer's architect asks which standard does which job: proving who the user is, or granting an app access to an API. What is the best answer?",
+    "o": [
+      "OpenID Connect or SAML proves who signed in; OAuth 2.0 grants access",
+      "OAuth 2.0 proves who signed in; SAML grants access to APIs",
+      "SCIM proves who signed in; LDAP grants access",
+      "Each of them does both jobs, so pick any"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Authentication proves that you are who you say you are. Authorization grants permission to do something. Microsoft's identity docs map OpenID Connect, and SAML in many enterprise apps, to authentication, and OAuth 2.0 to authorization. SCIM creates and removes accounts, and LDAP reads and writes a directory.",
+    "w": [
+      "",
+      "OAuth 2.0 alone is not a sign-in protocol. OpenID Connect adds sign-in on top of it.",
+      "SCIM provisions accounts and LDAP is a directory protocol. Neither is how a cloud app signs people in or grants API access.",
+      "Each solves one problem. Mixing them up is how an integration ends up with the wrong token."
+    ],
+    "s": "https://learn.microsoft.com/en-us/entra/identity-platform/authentication-vs-authorization",
+    "from": [
+      "solutions-gtm-2026-12-23:api-sol-02"
+    ]
+  },
+  {
+    "id": "api-sol-03",
+    "t": "api",
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "q": "A partner's SOAP service answers your call with a `Fault` whose code is `Sender`. Whose fix is it, and should you retry?",
+    "o": [
+      "Yours: the message was wrong, so fix the request before you send it again",
+      "The partner's: their server failed, so retry the same message later",
+      "Nobody's: a Fault is only a warning, so read the rest of the reply",
+      "The network team's: the connection broke before the reply"
+    ],
+    "a": [
+      0
+    ],
+    "e": "In SOAP 1.2 the Fault code says where the problem is. `Sender` means the message was badly formed or lacked information, and it is generally not to be resent without a change. `Receiver` means the processing failed on their side, and the same message could succeed later. REST says the same with 4xx against 5xx status codes.",
+    "w": [
+      "",
+      "That describes the `Receiver` code.",
+      "A Fault means the call failed.",
+      "A broken connection gives no SOAP reply at all."
+    ],
+    "s": "https://www.w3.org/TR/soap12-part1/",
+    "from": [
+      "solutions-gtm-2026-12-23:api-sol-03"
+    ]
+  },
+  {
+    "id": "api-sol-04",
+    "t": "api",
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "q": "Your team wants to rename the response field `cust_id` to `customer_id` in a public API. How do you ship it without breaking clients?",
+    "o": [
+      "Add `customer_id` beside `cust_id`, and drop the old one only in a new version",
+      "Rename it in place, because JSON clients read fields by position, not by name",
+      "Rename it, and answer `410 Gone` to clients that still ask for the old field",
+      "Rename it, and explain the change to every client in the release notes"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Renaming or removing a response field breaks clients. Adding one does not, as long as clients ignore fields they do not know. GitHub, for example, ships breaking changes only in a new version, named in the `X-GitHub-Api-Version` header, and supports the previous version for at least 24 months. The `Deprecation` and `Sunset` headers tell clients what is going away and when.",
+    "w": [
+      "",
+      "Clients read fields by name, so a rename breaks every client that reads it.",
+      "GitHub answers 410 for an API version it no longer supports. It is not a way to rename a field.",
+      "Clients break the moment it ships, whatever the notes say."
+    ],
+    "s": "https://docs.github.com/en/rest/about-the-rest-api/api-versions",
+    "from": [
+      "solutions-gtm-2026-12-23:api-sol-04"
+    ]
+  },
+  {
+    "id": "api-sol-05",
+    "t": "api",
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "less"
+    },
+    "q": "Your endpoint can return JSON or XML. A request arrives with only `Accept: text/csv`. Which answers follow HTTP's rules? Pick two.",
+    "o": [
+      "`406 Not Acceptable`",
+      "`200` with JSON, your default format, labeled `Content-Type: application/json`",
+      "`200` with JSON, labeled `Content-Type: text/csv`",
+      "`415 Unsupported Media Type`"
+    ],
+    "a": [
+      0,
+      1
+    ],
+    "e": "`Accept` lists the formats the client can read. The server picks one and names it in `Content-Type`. When nothing matches, it may answer 406, or send its default format, which MDN calls sometimes the better choice. Either way, `Content-Type` must say what the body really is.",
+    "w": [
+      "",
+      "",
+      "The label must match the body. A client that trusts it will fail to read the reply.",
+      "415 is about the format of the body the client sent, not the format it wants back."
+    ],
+    "s": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/406",
+    "from": [
+      "solutions-gtm-2026-12-23:api-sol-05"
+    ]
+  },
+  {
+    "id": "api-sol-06",
+    "t": "api",
+    "topics": [
+      "api"
+    ],
+    "roles": [
+      "solutions"
+    ],
+    "imp": {
+      "solutions": "more"
+    },
+    "q": "After a change on the domain controllers, a customer's old on-premises app fails for everyone with \"Strong Authentication Required\". It binds to Active Directory on port 389 with a name and password. What is the likely cause and fix?",
+    "o": [
+      "The domain now requires LDAP signing. Move the app to LDAPS on port 636",
+      "Every user's password expired at once. Reset the passwords in bulk",
+      "Port 389 is now closed for good. Point the app at port 443 instead",
+      "The app must now use SCIM, so replace LDAP with a SCIM connector"
+    ],
+    "a": [
+      0
+    ],
+    "e": "When a domain requires LDAP signing, it rejects unsigned SASL binds and simple binds on a clear text connection, and such clients stop working with \"Strong Authentication Required\". LDAPS on TCP port 636 starts TLS before any LDAP traffic, so the bind is protected. The domain controller then needs a certificate that the app trusts and that names it.",
+    "w": [
+      "",
+      "Expired passwords give invalid credentials, result code 49, for those users, not this message for everyone.",
+      "443 is HTTPS. LDAP over TLS uses 636, or 3269 for the global catalog.",
+      "SCIM adds and removes accounts in cloud apps. It does not check a password at sign-in."
+    ],
+    "s": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/enable-ldap-signing-in-windows-server",
+    "from": [
+      "solutions-gtm-2026-12-23:api-sol-06"
+    ]
   }
 ]);

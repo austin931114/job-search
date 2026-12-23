@@ -355,7 +355,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "OTE"
     ],
     "short": "Base pay plus the variable part that you get if the target is met in full.",
-    "more": "For pre-sales jobs, common splits are 70/30, 75/25 and 80/20. Ask what the variable part depends on, and how many people reached their target last year.",
+    "more": "For pre-sales jobs, common splits are 70/30, 75/25 and 80/20. Ask what the variable part depends on, and how the team did against its targets this year and last.",
     "ex": "$160,000 at 75/25 means $120,000 base and $40,000 variable.",
     "vs": "Base pay is safe. The rest depends on a target that you may not control alone.",
     "test": "When they ask about pay, first find out if they mean base or on-target earnings.",

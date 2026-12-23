@@ -415,7 +415,8 @@
       },
       more: [
         "**One setup you may meet.** A staffing firm tells companies to run it for 30 minutes, plus 15 to talk about it. You get one paragraph the day before. The \"buyer\" holds back four facts. Finding two is normal, and three is good. [[kore1]]",
-        "**Why this tag.** About 42% of managers in the survey used a separate discovery exercise, and 75% rated the skill 8 or more out of 10. [[survey]] Discovery is named in 59% of solutions engineer postings and in 19% of forward deployed ones. [[tally]] Practice it for both. Cognition and Zymbly play a customer with forward deployed candidates, too. [[ac_cog zymbly]]"
+        "**Why this tag.** About 42% of managers in the survey used a separate discovery exercise, and 75% rated the skill 8 or more out of 10. [[survey]] Discovery is named in 59% of solutions engineer postings and in 19% of forward deployed ones. [[tally]] Practice it for both. Cognition and Zymbly play a customer with forward deployed candidates, too. [[ac_cog zymbly]]",
+        "**Partner architect loops are different.** None of the partner sources in our counts has a discovery call or a demo with a buyer. [[tally_se]] The partner reports in our question bank, from Pennylane, Lakeside and older AWS pages, and Shopify's posting agree. [[qb1_partner]] For those jobs, see Partner solutions architect."
       ],
       breaks: [
         "Offering a solution before the questions are done. One open guide calls this the most common reason for failing the round. [[dg_sa]]",
@@ -433,7 +434,10 @@
       next: [
         { q: "The buyer answers with one word.", a: "Go smaller. \"Tell me about yesterday morning\" works better than \"Tell me about your process\"." },
         { q: "\"Can you just show us the product?\"", a: "\"Gladly. What must I be sure to show?\" One answer is enough to start." },
-        { q: "\"Do you use MEDDPICC or BANT?\"", a: "Both are checklists of what to know about a deal. Use them after the call, to see what is missing. Do not read them out during the call." }
+        { q: "\"Do you use MEDDPICC or BANT?\"", a: "Both are checklists of what to know about a deal. Use them after the call, to see what is missing. Do not read them out during the call." },
+        { q: "The buyer names a problem. How far do you dig?", a: "Three levels: what happens, what it costs, and who feels it. \"How often? What does one case cost you? Who gets the call?\" Stop when you have a number and a name." },
+        { q: "And \"We don't know what it costs.\"", a: "Offer a guess for them to correct: \"Is it closer to an hour a week, or to a day?\" Then ask who would know, and offer to work it out with that person after the call." },
+        { q: "And \"Why are you asking so many questions?\"", a: "\"So that I show you the two things that matter to you, and not twenty. One more question, and then I'll show you something.\" Then keep that promise." }
       ],
       q: "How do you run a first call with a new customer?",
       a: "I have one goal: to leave knowing what the problem costs them and who wants it solved. Before the call I read their website and our notes, and I write down two guesses. I open with a plan. \"I'd like to ask how you do this today. Then I'll show you one thing if it fits, and we'll agree on a next step.\" Then I ask about the last time it went wrong, because a real case gets better answers than a general question. When I hear a problem, I stay on it. How often? Who has to fix it? What does that cost? I say little, and I write down their own words. Near the end I ask how they'd know that it worked, and who has to agree. Then I say it all back in three sentences, and ask what I got wrong. We agree on one next step with a date and a name. After the call I check my list for gaps, such as budget or security. Those become my first questions next time.",
@@ -466,7 +470,8 @@
       },
       more: [
         "**This plan is ours, for 30 minutes.** GitLab's panel has 10 to 15 minutes of discovery, 20 to 30 of demo and 15 to 20 of discussion. [[gl_panel]] Sourcegraph puts discovery and demo into 20 to 30 minutes, with notes from the sales team to start from. [[sourcegraph]] An article on Salesforce's blog describes the usual round as 30 to 45 minutes with slides and a demo, and the sales leader plays the customer. [[sf_what]]",
-        "**Why this tag.** About 81% of managers in the survey used a demo exercise, and about 71% call it a strong or a good sign. [[survey]] A demo or a presentation is in 15 of the 22 solutions jobs that print their steps. Demos are named in 59% of solutions engineer postings, by 29 of 32 employers, and in 20% of forward deployed ones. [[tally]]"
+        "**Why this tag.** About 81% of managers in the survey used a demo exercise, and about 71% call it a strong or a good sign. [[survey]] A demo or a presentation is in 15 of the 22 solutions jobs that print their steps. Demos are named in 59% of solutions engineer postings, by 29 of 32 employers, and in 20% of forward deployed ones. [[tally]]",
+        "**Two cases from our question bank.** ThoughtSpot has asked how you would change a demo for a CTO and for a product manager. That comes from a list of users' questions. [[qb1_pf_sol]] Samsara's final round for one sales engineer was a demo with the company's own devices, which the candidate installed. [[qb1_samsara]] Partner architect loops are the exception: no source that we have shows a demo to a buyer there. [[qb1_partner]] See Partner solutions architect."
       ],
       breaks: [
         "A tour of features. PostHog says it does not care about the content of the demo. It wants to see how you deal with the customer. [[posthog]]",
@@ -487,7 +492,10 @@
         { q: "\"Can it do this?\" (It cannot.)", a: "\"Not today. What would you use it for?\" Then show the closest thing, or write it down for after." },
         { q: "\"Is this the version with the problem that our security team read about?\" (You have never heard of it.)", a: "\"I don't know that one, and I don't want to guess. I'll check today and write to you.\" Then go on with the demo. A staffing firm tells companies to ask about something that does not exist, to see who bluffs. [[kore1]]" },
         { q: "The screen freezes.", a: "Say so in one sentence, go to the backup, and keep talking about their task. Do not repair it in front of them." },
-        { q: "\"Sorry, we only have ten minutes.\"", a: "Show the end result and the one job that hurts most. Offer the rest for another day." }
+        { q: "\"Sorry, we only have ten minutes.\"", a: "Show the end result and the one job that hurts most. Offer the rest for another day." },
+        { q: "The head of engineering and a product manager share the call. How do you split it?", a: "Ask each what they need to see. Show the product person the user's job and the result first. Then give the engineer how it fits their systems, its security, and the work to run it. Keep one customer story through both halves." },
+        { q: "And the engineer keeps cutting in with deep technical questions.", a: "Answer briefly if it takes a minute. Otherwise park it: write it down where they can see it, and offer a technical session. Then say when you will come back to it." },
+        { q: "\"You will set up our devices yourself and demo them.\"", a: "Install and test them days before, on the kind of network that you will use. Record a short video of it working, and decide what you show if a device fails, such as yesterday's data. Bring spares and cables." }
       ],
       q: "You have two minutes to open a demo. What do you say?",
       a: "\"Thanks for making time. Last week you told me that your branch managers start the day without yesterday's returns, and that it costs each of them about half an hour. You also said that the bigger problem is trust. They've stopped believing the report. Did I get that right? Good. In the next twenty minutes I'll show you two things. First, what a branch manager sees at half past six. Then, how you can tell that the numbers are complete. I'll leave out setup and price for now, and we can talk about both at the end. Please stop me at any point. And for your data team, I'll show where the checks run. Let me start with the finished result.\" Then I'd show that screen, and stay quiet for a moment. I open like this for three reasons. It proves that I listened. It gives them a chance to correct me. And it tells each person in the room what's in it for them, before I show a single feature.",
@@ -589,8 +597,10 @@
       next: [
         { q: "The time is nearly up. How do you close the meeting?", a: "Say in one sentence what you heard. Name one next step, with a date and a person. Then ask, \"Is there anything that could stop this?\"" },
         { q: "\"Which competitor worries you?\"", a: "Name one. Say what it does well, and for whom you would choose it." },
+        { q: "\"Is your product better than theirs?\"", a: "\"For this job yes, because of this. For that other job, I'd pick theirs.\" An honest limit makes the rest believable." },
         { q: "They repeat the same objection.", a: "\"It sounds as if I haven't answered it. What am I missing?\"" },
-        { q: "\"Is your product better than theirs?\"", a: "\"For this job yes, because of this. For that other job, I'd pick theirs.\" An honest limit makes the rest believable." }
+        { q: "And then: \"Let me think about it.\"", a: "Ask what they will think about, and what would make it a yes. Then offer one small next step with a date, such as a call with a customer who had the same worry." },
+        { q: "And \"Tell me about an objection that you could not answer.\"", a: "A real one: what they said, what you asked, the proof that you tried, and how it ended, even if it ended in a no. Then what you would do earlier next time. The practice prompts have one on this." }
       ],
       q: "The customer says: \"Your competitor does the same for half the price.\"",
       a: "\"That's a big gap, so let's look at it properly. What's in their offer?\" I want to know if it covers the same people, the same data and the same support. Then I ask what they liked about it. If price is the only difference left, that's good news for me. If they liked something else, then that is the real talk. Next I go back to their own numbers. \"You told me that each late order costs you about 40 dollars, and that you have 200 a month. Which product cuts that more? We can test it in two weeks, side by side.\" I don't say anything bad about the other product. If it's good enough for this job, I say so. They'd find out anyway. And I don't offer a discount. \"The price is my colleague's side. I'll make sure they know what you're comparing it with, and they'll call you tomorrow.\" Then I check. \"If the test shows what we expect, is the price still a problem?\"",

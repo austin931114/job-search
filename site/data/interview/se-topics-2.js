@@ -496,12 +496,12 @@
     {
       id: "fit",
       group: "fde",
-      imp: "skip",
+      imp: "less",
       title: "What fits into two weeks",
       terms: ["scope-creep", "first-version"],
       see: "design#t-productize design#t-golive",
       what: "You get a list of wishes that is too long, and a short, fixed time. They watch what you cut, how you explain it, and how you say it to the customer.",
-      why: "Its only source is one forward deployed round. A prep guide describes it at Stripe: you get a list of requests and choose what a team can deliver in two weeks. [[ac_stripe]] That is 1 of 10 named forward deployed employers. [[tally_fde]] Nothing in the solutions engineer, partner, presales or GTM sources has it. [[tally_se]] The skill still matters. Scoping the work, or breaking a problem down, is named in 48% of forward deployed postings and 18% of solutions engineer ones. [[tally]] Breaking down a vague problem covers it, so practice it there.",
+      why: "Less important. A prep guide describes it at Stripe: you get a list of requests and choose what a team can deliver in two weeks. [[ac_stripe]] That is 1 of 10 named forward deployed employers. [[tally_fde]] The question bank of 2026-12-23 (research note 45) adds two more reports: a Databricks delivery architect was asked for their own way to run a project, from the plan and the people to what they hand over, and a Palantir case asked for something that could ship within a week. [[qb2_bank qb2_dbx_dsa qb2_pal_taxi]] Nothing in the solutions engineer, partner, presales or GTM sources has it. [[tally_se]] That is a lack of reports, not proof that it is never asked. The skill still matters. Scoping the work, or breaking a problem down, is named in 48% of forward deployed postings and 18% of solutions engineer ones. [[tally]] Breaking down a vague problem covers it, so practice it there.",
       table: {
         head: ["Ask about each wish", "Then"],
         rows: [
@@ -534,12 +534,12 @@
     {
       id: "change",
       group: "fde",
-      imp: "skip",
+      imp: "less",
       title: "When they change the problem halfway",
       terms: ["riskiest-assumption", "trade-off"],
       see: "design#t-pushback",
       what: "In the middle of your answer, the interviewer adds a fact. The data is wrong, the budget is half, or the user is somebody else. This is planned. They want to see you change the plan without starting again.",
-      why: "It is rare. 3 of the 76 reports show a change in the middle: 2 for solutions architects and 1 of the 45 forward deployed ones. Others mention follow-up questions. [[tally]] None of the 20 solutions engineer loops and none of the 8 GTM engineer loops that print their steps has it. [[tally_se]] A former hiring manager at AWS changed the problem on purpose. Good candidates adapted their design, and did not start again with another one. [[exaws]] So treat it as one more question inside The design round, not as a round of its own.",
+      why: "Less important. In our first count it was rare. 3 of the 76 reports show a change in the middle: 2 for solutions architects and 1 of the 45 forward deployed ones. Others mention follow-up questions. [[tally]] None of the 20 solutions engineer loops and none of the 8 GTM engineer loops that print their steps has it. [[tally_se]] A former hiring manager at AWS changed the problem on purpose. Good candidates adapted their design, and did not start again with another one. [[exaws]] The question bank of 2026-12-23 (research note 45) has 6 of 417 rows where a rule or a part is added midway: in Palantir's learning and decomposition rounds, a wild card at Scale AI, an extra part at Rippling, and a changed requirement in a prep guide for Google. [[qb2_bank c_palinf qb2_pal_fold qb2_scale_poker qb2_rippling qb1_ac_goog]] So it is not one to skip. Treat it as one more question inside The design round and the coding rounds, not as a round of its own.",
       table: {
         head: ["Say these four things", "Example"],
         rows: [
@@ -559,7 +559,8 @@
         "Learn the four sentences in the table."
       ],
       next: [
-        { q: "\"And now the old fact is true again.\"", a: "Smile, and say which parts you would keep anyway." }
+        { q: "\"And now the old fact is true again.\"", a: "Smile, and say which parts you would keep anyway." },
+        { q: "\"Here is one more rule.\" And then another one.", a: "Keep a short list of all the rules so far, where both of you can see it. Check each new rule against the list. If two clash, say so, and ask which one wins. In one Palantir report, a new limit came right after each answer. [[c_palinf]]" }
       ],
       q: "You have planned for half an hour around hourly data. Now you hear that it arrives only once a week. What do you do?",
       a: "\"All right. So hourly data is gone, and we get one file a week. Let me see what survives.\" The person and the goal haven't changed. The store manager still wants fewer empty shelves. What dies is the alert during the day, because we can't see the day. So I ask, \"Is there anything we do see daily? Deliveries, or a photo of the shelf?\" If there is, a small daily signal may be worth more than the big weekly file. If there isn't, I change the decision that we support. Instead of \"What is empty now?\" we answer, \"What should we order more of for next week?\" A weekly file is good enough for that. I say what we lose. \"We'll no longer catch a surprise on a Tuesday.\" And I'd note one step for later: find out why it comes once a week. Sometimes it's only a setting that nobody has touched in years. Then we could have the first plan after all.",
@@ -569,12 +570,12 @@
     {
       id: "learning",
       group: "fde",
-      imp: "less",
+      imp: "more",
       title: "Learning something new in front of them",
       terms: ["first-version"],
       see: "support#t-r-learn support#t-g-labs",
       what: "You get a tool, a document or a small language that you have never seen, and then tasks that use it. The point is how fast and how carefully you learn. It may be a real library, one of the company's own products, or an invented language that works like SQL. Then you change or extend something with it, step by step.",
-      why: "As a round it is known mostly from Palantir, 1 of 10 named forward deployed employers. [[tally_fde]] Palantir's timeline for students names it next to decomposition. [[pal_students]] One infrastructure candidate had it next to a vague problem and a debugging round. [[c_palinf]] For its strategists, a prep site describes an invented query language, and says that you should be quick in normal SQL first. [[pf_pal]] No solutions engineer source names it, but GTM engineer hiring measures it. Clay's guide for hiring GTM engineers looks for people who learn by tinkering, and a Clay posting expects candidates who have not used Clay to show growing skill with it during the interviews. [[clay_hire clay_job]] So it stays Less important. For Palantir, treat it as More important.",
+      why: "As a round it is known mostly from Palantir, 1 of 10 named forward deployed employers. [[tally_fde]] Palantir's timeline for students names it next to decomposition. [[pal_students]] One infrastructure candidate had it next to a vague problem and a debugging round. [[c_palinf]] For its strategists, a prep site describes an invented query language, and says that you should be quick in normal SQL first. [[pf_pal]] No solutions engineer source names it, but GTM engineer hiring measures it. Clay's guide for hiring GTM engineers looks for people who learn by tinkering, and a Clay posting expects candidates who have not used Clay to show growing skill with it during the interviews. [[clay_hire clay_job]] The question bank of 2026-12-23 (research note 45) has 6 of 417 rows on learning fast. 4 of them are Palantir learning rounds, with 8 reports from January 2025 to December 2026: an invented query language from its documentation, a library or a database format from its documentation, and one of its own products, with rules added after each answer. [[qb2_bank qb2_pal_lr1 qb2_pal_lr2 qb2_pal_lr3 qb2_pal_lr4 qb2_pal_lib qb2_pal_lib2]] One candidate says that you can't really prepare for it. [[qb2_pal_lr5]] That is one opinion: the steps below can be practiced. So it is More important for forward deployed jobs, and for any loop that names a learning round.",
       table: {
         head: ["Minutes", "What you do"],
         rows: [
@@ -593,10 +594,17 @@
       checks: [
         "Once a week, take a library that you have never used. Build one small thing in 45 minutes with only its documentation.",
         "Afterwards, write down every question you had, and make each one more precise.",
-        "Say what you still do not know. \"I haven't read the part on errors, so I won't touch it.\""
+        "Say what you still do not know. \"I haven't read the part on errors, so I won't touch it.\"",
+        "Practice writing queries on paper, then check them by hand on three rows. In one report the queries could not be run at all, and SQL was expected, although the candidate had been told that no preparation was needed. [[qb2_pal_lr2]]",
+        "On the Scenarios page, do \"A query language you have never seen\": a one-page manual, questions to answer on paper, then a rule added after you have learned it."
       ],
       next: [
-        { q: "\"Do you want a hint?\"", a: "\"Yes, please.\" Taking a hint well is part of the round." }
+        { q: "\"Do you want a hint?\"", a: "\"Yes, please.\" Taking a hint well is part of the round." },
+        { q: "\"Why did you write the query this way?\"", a: "Say the business question, where you started and why: \"Orders point to customers, so I start from orders and filter first.\" Then name one other way, and why you did not take it. One strategist was asked this in an object-style query language. [[c_palds]]" },
+        { q: "\"Ten minutes ago you used the wrong link between two objects. What now?\"", a: "Say it plainly: \"I joined on the wrong key.\" Fix it, run again the earlier answers that used it, and say which ones changed. The same report had a question on how you would fix a mistake of your own. [[c_palds]]" },
+        { q: "\"Good. Now a new rule applies.\"", a: "Read it twice, and say which of your steps it touches. Change only those, and check that the old answers still hold. When rules keep coming, keep a short list of them on screen. [[c_palinf]]" },
+        { q: "\"What does your solution cost, and how would you improve it?\"", a: "Count the passes over the data and what you keep in memory. Then name one change, such as a dictionary instead of a search, or filtering earlier. A Seoul report had this question after a library task, which also asked for a functional style: functions that return new values instead of changing a list in a loop. [[qb2_pal_lib]]" },
+        { q: "\"Here is a research paper. Read it, and then we will ask about it.\"", a: "Read the summary, the figures and the conclusion first, then the method. Note the problem, the main idea, how they measured it, and one weakness. Say what you did not understand, instead of guessing. A Scale AI loop had this round. [[qb2_scale_paper]]" }
       ],
       q: "You get the documentation of a tool that you have never seen, and an hour. How do you spend the first ten minutes?",
       a: "I read, even if it feels slow. First the task, twice, because it tells me which part of the document matters. Then the headings, and I choose two sections. I skip the history and the options. Then I take the smallest example in the document and run it, or follow it by hand. I want to see one thing go in and one thing come out. After that I say it back to you. \"So a rule has a filter and an action, and rules run from top to bottom. Is that right?\" If I'm wrong, I want to know it now. Then I ask one precise question, the one that the document doesn't answer. And I say my first step: \"I'll make it work for one record, then for the whole file.\" For the rest of the hour I work in small steps and run each one. If I'm stuck for more than three minutes, I say where, and what I've ruled out. That's also how I'd work in the first week with a customer's system.",
@@ -989,7 +997,7 @@
         head: ["Step at AWS", "What it is", "How common"],
         rows: [
           ["Online assessments", "A work style test of 10 to 20 minutes and a work sample of 20 to 60 minutes [[aws_hire]]", "Printed by AWS, and in 2 of 9 reports"],
-          ["Phone screen", "About an hour that mixes cloud basics and your own tools with the Leadership Principles", "6 of 9 reports"],
+          ["Phone screen", "About an hour that mixes technical questions, such as cloud basics and your own tools, with the Leadership Principles", "6 of 9 reports, and 4 of them name both parts"],
           ["The loop", "4 or 5 interviews of about an hour, and one candidate was told 5 to 7 hours in all [[tally_fde]]. Loops include a bar raiser, a neutral third party [[aws_hire]]", "4 of 9 reports"],
           ["Leadership Principles", "True stories in STAR form, with follow-up questions on the details", "7 of 9 reports"],
           ["Some coding", "One medium problem, or an online coding exam. 4 of the 9 say that there was no LeetCode or no coding question", "3 of 9 reports"]

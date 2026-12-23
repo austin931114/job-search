@@ -26,7 +26,7 @@ Tag columns give the tag of the main site item. "n/a" means the items are in fil
 | Current role, resume and day-to-day work | 17 | DEV-01 DEV-60 DEV-74 DEV-76 IT-19 IT-20 IT-30 IT-10 IT-28 TSEC-10 TSED-09 TSED-11 TSED-21 TSED-49 TSED-54 SRE-66 TAM-34 | TSE 6, IT 5, DevOps-platform 4, SRE 1, TAM 1 | 14/2/1 | 17/0/0 | support#y-resume (more) + 2 next rows; support#a-role next | more | more |
 | Angry or unhappy customer | 14 | IT-04 IT-05 IT-29 TAM-03 TAM-15 TAM-21 TAM-27 TSEA-01 TSEA-31 TSEA-37 TSEA-49 TSEA-50 TSED-07 TSED-38 | TSE 7, TAM 4, IT 3 | 14/0/0 | 14/0/0 | support#u-angry (more), incident#adv-hard, support#p-line | more | more |
 | Why this job, this company, this field | 12 | DEV-29 DEV-56 DEV-71 IT-15 IT-26 IT-23 SRE-65 TAM-17 TAM-19 TAM-20 TAM-45 TSEC-65 | TAM 4, DevOps-platform 3, IT 3, SRE 1, TSE 1 | 9/3/0 | 12/0/0 | support#y-why (more) + 1 next row; support#a-role | more | more |
-| Troubleshooting method, out loud | 11 | ZH-10 TSEA-14 TSEA-15 TSEA-22 TSEC-24 TSED-08 TSED-12 TSED-26 TSED-42 SRE-83 TSEC-17 | TSE 9, SRE 2 | 7/3/1 | 10/0/1 | new support#r-method (more); support#r-broken; scenarios | more (r-broken) | more |
+| Troubleshooting method, out loud | 11 | ZH-10 TSEA-14 TSEA-15 TSEA-22 TSEC-24 TSED-08 TSED-12 TSED-26 TSED-42 SRE-83 TSEC-17 | TSE 9, SRE 2 | 7/3/1 | 11/0/0 | new support#r-method (more); support#r-broken; scenarios | more (r-broken) | more |
 | Behavioral stories: hard project, values, working alone | 10 | TSEC-09 TSED-15 TSED-24 TSED-58 TSEC-19 SRE-81 IT-13 TSED-06 TAM-28 DEV-93 | TSE 6, SRE 1, IT 1, TAM 1, DevOps-platform 1 | 7/3/0 | 10/0/0 | support#y-stories (more) + 3 next rows | more | more |
 | Introduce yourself | 9 | DEV-73 DEV-47 TSEA-10 TSEC-11 TSEC-63 TSEC-64 TSEC-16 TSEC-62 SRE-08 | TSE 6, DevOps-platform 2, SRE 1 | 8/1/0 | 9/0/0 | support#y-resume (more), support#p-why | more | more |
 | TAM: account risk, many accounts, account plan | 9 | TAM-08 TAM-13 TAM-14 TAM-31 TAM-39 TAM-40 TAM-42 TAM-46 TAM-12 | TAM 9 | 2/5/2 | 9/0/0 | new support#a-churn (more), a-book (more), a-plan (less); se#tam, se#objections | none in support | more / less |
@@ -165,7 +165,7 @@ Tag columns give the tag of the main site item. "n/a" means the items are in fil
 | TSED-26 | Technical knowledge and troubleshooting skills tied to the job description | Troubleshooting method, out loud | support#t-y-resume; support method | C | same | C |
 | TSED-42 | Scenario-based troubleshooting questions | Troubleshooting method, out loud | support scenarios | C | support scenarios | C |
 | SRE-83 | Scenarios on service readiness checks, troubleshooting method, incident management and chang... | Troubleshooting method, out loud | incident#t-pre-launch; it-tickets changes; support method | C | same | C |
-| TSEC-17 | Common causes of slow macOS performance, and how to fix them | Troubleshooting method, out loud | none (no macOS) | M | none | M |
+| TSEC-17 | Common causes of slow macOS performance, and how to fix them | Troubleshooting method, out loud | none (no macOS) | M | it-pc h3 "A Mac that is slow" (added later, see map-HANDED) | C |
 | SRE-71 | A website is down after a deployment, on a system you do not know. Troubleshoot. | Incident leadership chain | incident#t-inc-lead; incident#s-p-down | C | same | C |
 | SRE-72 | Follow-up: confirm it is down for everyone, not just you; inform stakeholders; alerting; who... | Incident leadership chain | incident#t-inc-lead (chain not there) | S | incident#t-inc-lead next (4 rows) | C |
 | SRE-96 | On-call round: walk through a real past incident and name each decision point. | Incident leadership chain | devops#t-post; incident#t-inc-review | S | incident#t-inc-review next "decision by decision" | C |
@@ -351,7 +351,7 @@ The other 17 are in files other sessions are editing (devops, linux, network and
 
 Left open (rows still Shallow or Missing):
 
-- TSEC-17 (Microsoft, slow macOS): Missing. No macOS material on the site. Belongs with the operating systems material, not this family's files.
+- TSEC-17 (Microsoft, slow macOS): Missing when this map was written. Later closed: the it-pc section of the IT guide now has "A Mac that is slow" (see map-HANDED), so it is Covered.
 - SRE-09 (Google SRE track choice, systems or software; Linux or networking for the domain round): Missing. An SRE recruiter question; fits the SRE or DevOps rounds pages.
 - SRE-97 (a specific low-latency network card brand), TSEA-28 and TSEA-29 (Salesforce Lightning Web Components and Apex), TSEC-60 (Oracle CX sales process): Missing. Each is one employer's own product. Left out on purpose; an interview for those jobs needs that product's docs.
 - TSEA-23, TSEA-24 (inheritance and polymorphism), TSEC-44 ("What is Java?"): Missing. Programming basics; belong to the coding family.

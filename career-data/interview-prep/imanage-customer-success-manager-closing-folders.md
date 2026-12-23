@@ -10,11 +10,11 @@
 **Evidence strength:** Weak: no candidate has reported an iManage customer success interview; the steps come from 2025 and 2026 reports for support, intern and project roles, and the values from iManage's own post on interviewing.
 **Process in one line:** likely a recruiter or HR screen, the hiring manager, one or two team interviews, sometimes a department head; about 3 to 5 short video rounds over 3 to 5 weeks (company average 24 days).
 **Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [The mock demo](../../site/subject.html?id=demo), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories)
-**Biggest risk:** the form asked whether you are in Pacific time and you answered No, so the screen may end there unless you offer a fixed window of Pacific hours.
+**Biggest risk:** the job needs Pacific hours and you work on Eastern time, so the screen may end early unless you offer a fixed window of Pacific hours.
 
 ## The 15-minute version (More important)
 
-- "West Coast" means hours, not a location. The posting wants someone in Pacific time or able to cover some Pacific hours, with location flexible (as of 2026-12-22; [1]). You answered No to the form's Pacific question ([3]). Offer a fixed window, for example 11:00 to 19:30 Eastern (8:00 to 16:30 Pacific) on set days.
+- "West Coast" means hours, not a location. The posting wants someone in Pacific time or able to cover some Pacific hours, with location flexible (as of 2026-12-22; [1]). Offer a fixed window, for example 11:00 to 19:30 Eastern (8:00 to 16:30 Pacific) on set days.
 - What decides it: training legal professionals and growing their use of Closing Folders: journey maps, rollout and training plans, webinars and demos "from C Suite to IT administrators", and account plans that raise adoption and find expansion for Sales (as of 2026-12-22; [1]).
 - Evidence is thin: no iManage customer success interview is reported (as of 2026-12-23; [7]); other customer-facing roles in 2025 and 2026 describe a recruiter screen, the hiring manager, then a team or panel round judged on scenarios and culture fit ([6]) [candidate reports only].
 - The one exercise: a 10-minute training on one feature, the AI checklist importer, for associates and paralegals, then how you would change it for a managing partner and for IT. Add a 90-day plan for one practice group: who you train first, the number you track (active deals a month), and what you do at day 30 if it has not moved [inferred from JD].
@@ -42,7 +42,7 @@ Typical: 3 to 5 conversations. Glassdoor's iManage average is 24 days from 69 in
 ### Recruiter or HR screen (More important)
 - What they probe: Glassdoor's summary of all iManage reviews says non-engineering roles focus on scenarios, experience and culture fit (as of 2026-12-23; [7]) [candidate reports only].
 - Likely questions [inferred from JD]: "What Pacific hours can you cover from Virginia?"; "Why customer success, and why legal technology?"; "Can you travel 4 to 5 times a year?" ([1]). Follow-up depth: not reported.
-- Pay: posted $90,000 to $125,000; if asked, $110,000 sits inside it (as of 2026-12-23; [1], [3]).
+- Pay: posted $90,000 to $125,000 (as of 2026-12-23; [1]). If asked, give a number inside that range (`hire-pay`).
 - Your angle: one minute on client work and the legal-document AI.
 
 ### Hiring manager (More important)

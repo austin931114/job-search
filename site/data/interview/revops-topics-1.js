@@ -37,7 +37,8 @@
         "**Clipboard prints its steps.** First a review of your application, looking for things you built, automated or owned. Then a take-home of about 2 hours, with 48 hours to hand it in, on a fictional company with a mock website and a CRM. AI tools are encouraged. Then a 30-minute walkthrough: you demo what you built, explain your decisions and make a small live change. Then 30 minutes with the manager. Some people also talk with an executive, and then come references. [[clip_job]]",
         "**Kin** names interviews with recruiters, hiring managers and team members, and a skills assessment \"if applicable\", without saying what kind. [[kin_job]]",
         "**Leidos** reports, all for other jobs, describe behavioral and resume questions. Three of the four describe panels: interviewers in pairs in one report, three or more people in another. None mentions a take-home. [[count g_leidos]]",
-        "**People read the work.** Clipboard says that people, not AI, review every case. They look for ownership, clarity and judgment, and say there is rarely one right answer. [[clip_hire]]"
+        "**People read the work.** Clipboard says that people, not AI, review every case. They look for ownership, clarity and judgment, and say there is rarely one right answer. [[clip_hire]]",
+        "**Show your builds at the first step.** Clipboard's first step reviews \"evidence of things you've built, automated, or owned\". [[clip_job]] So make that evidence easy to open. For each build, give a link to the code or a short write-up, a screen video of a minute or two, and one number, such as hours saved or rows fixed. Put the best one near the top of your resume, and add the links wherever the form allows. Leave out anything that belongs to an employer or a customer."
       ],
       breaks: [
         "Preparing for a SQL test that never comes, and not for the defense of a case.",
@@ -47,11 +48,13 @@
       checks: [
         "Ask the recruiter what kind of case it is, how long it should take, the rule on AI tools, and who is in the walkthrough.",
         "Read the posting twice and list its duties. The case is usually a small copy of one of them.",
-        "Practice one case from start to end, out loud, with a clock."
+        "Practice one case from start to end, out loud, with a clock.",
+        "If the recruiter names a spreadsheet test, read the topic The live spreadsheet test."
       ],
       next: [
-        { q: "\"How long did the take-home take you?\"", a: "The true number. If it took longer than asked, say so, and say what you would cut next time." },
-        { q: "\"Why sales operations?\"", a: "One reason from your past (you liked fixing the data and the process behind a number), and one about this team." }
+        { q: "\"Why sales operations?\"", a: "One reason from your past (you liked fixing the data and the process behind a number), and one about this team." },
+        { q: "\"What do you think will be hardest for us in the next few years?\"", a: "Name two challenges, each with where you read it. For a public company: the risk factors in its annual report (Item 1A of the 10-K, which lists the most significant risks), its last earnings call, and its main competitors. For a private one: its blog, its postings and its competitors. [[qb4_g_sfops qb4_sec_10k]]" },
+        { q: "\"Pick one. What could sales operations do about it?\"", a: "Turn it into a number the team can watch, such as the win rate against one competitor, build the report, and suggest one change to test for a quarter." }
       ],
       q: "The recruiter asks: \"Do you have any questions about our process?\"",
       a: "Yes, a few. First, what is the case like? Is it a file and a question, or something that I build? Second, how long do you expect it to take, and may I use AI tools? If I may, would you like a short note on how I used them and how I checked the results? Third, who is in the walkthrough, and will they ask me to change something live? That tells me whether to bring a few slides or a running system. I'd also like to know what the manager round focuses on, and whether there's a talk with a senior leader at the end. And one about the job itself: what does a great first three months look like? That tells me which part of the case matters most to you.",

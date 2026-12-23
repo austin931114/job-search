@@ -44,7 +44,7 @@ Scope: the 61 rows of bank-NET.tsv. Before scores were written first, then the s
 | NAT | DEV-06 | DevOps | 1/0/0 | 1/0/0 | network#nat (3 next) | More / More |
 | Encryption and TLS | TAM-01 | TAM | 1/0/0 | 1/0/0 | web#crypto, network#tls next | More / More |
 | DDoS | TSEA-05 | TSE | 1/0/0 | 1/0/0 | web#web-attacks, sup-websec, network#proxy next | unchanged |
-| Security incident | TSEA-38 | TSE | 0/1/0 | 0/1/0 | sup-websec (not changed) | unchanged |
+| Security incident | TSEA-38 | TSE | 0/1/0 | 1/0/0 | sup-websec (Level 2 block added later, see map-HANDED) | unchanged |
 | Product: Workday | IT-16 | IT | 0/0/1 | 0/0/1 | none | none |
 | Product: Salesforce Apex | TSEA-27 | TSE | 0/0/1 | 0/0/1 | none | none |
 
@@ -91,7 +91,7 @@ Scope: the 61 rows of bank-NET.tsv. Before scores were written first, then the s
 | TSEA-12 | Questions on APIs | APIs | web#web-rest, sup-api | C | same, plus web-rest next | C |
 | TSEA-26 | SOAP vs REST | APIs | web#web-rest | C | unchanged | C |
 | TSEA-27 | HTTP callout from Apex | Product: Salesforce Apex | none | M | none (product) | M |
-| TSEA-38 | Account breach suspected: first steps | Security incident | sup-websec | S | unchanged | S |
+| TSEA-38 | Account breach suspected: first steps | Security incident | sup-websec | S | sup-websec, card "Guessed and stolen sign-ins": Level 2 first steps in order (added later, see map-HANDED) | C |
 | TSEA-41 | Customer's slow network | Slow network | network#close, #curl, #trace | S | network#curl next, #ss next (`ss -ti` retransmissions), #handshake next | C |
 | TSEA-42 | DHCP source IP and the four messages | DHCP | network#dhcp | S | network#dhcp next (0.0.0.0 to 255.255.255.255, UDP 67 and 68), net-41 | C |
 | TSEA-52 | Root cause of a user's slow internet | Slow network | network#close, #curl | S | network#usernet next "The internet is slow for one user" | C |
@@ -258,7 +258,7 @@ Left open:
 - SRE-89 and SRE-90 ask for code (a transparent proxy, a load balancer). The concepts are now covered; there is no coding practice of that kind, and the brief says not to write one.
 - SRE-49 names a protocol the bank does not record. The site now explains CRC errors on a link; the protocol itself is unknown.
 - TSED-52 (WebNFS on a public site): the general rule is covered; WebNFS itself is not explained, as no primary source was read for it.
-- TSEA-38 (suspected account breach) was not changed; sup-websec covers stolen sign-ins at a Shallow level.
+- TSEA-38 (suspected account breach) was not changed in this pass. Later closed: sup-websec now has the first steps in order (see map-HANDED), so it is Covered.
 - IT-16 (Workday) and TSEA-27 (Salesforce Apex) are product questions outside these files.
 - Not done: practice and review items for the new topic `usernet`.
 

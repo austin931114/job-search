@@ -398,7 +398,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Government contracts, and answering with little federal experience",
         "tier": "less",
         "ul": [
-          "**Only the contracting officer changes the contract.** Under the federal construction changes clause, an informal order counts as a change only if the contractor gives written notice, as in Submittals, change orders and acceptance. Nobody else's say-so changes the scope or the price.",
+          "**Only the contracting officer changes the contract.** Under the federal construction changes clause, an informal order from the contracting officer counts as a change only if the contractor gives written notice, as in Submittals, change orders and acceptance. Nobody else's say-so changes the scope or the price.",
           "**Notice clauses run the job.** Differing site conditions need written notice before the conditions are disturbed (FAR 52.236-2). A contractor behind the approved schedule catches up without extra cost to the government, and the contracting officer may require more shifts or overtime (FAR 52.236-15).",
           "**Quality and acceptance.** The contractor controls the quality of its work, and the government's quality assurance checks it (FAR Part 46). Acceptance is final except for latent defects, fraud, gross mistakes amounting to fraud, and warranty rights (FAR 52.246-12).",
           "**Savings are shared.** A value engineering proposal splits the saving between the government and the contractor (FAR 52.248-3); the numbers are in Value engineering when the client wants to cut cost, in Change orders and cost reports.",
@@ -2040,7 +2040,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "**Treat each control as a requirement**: give it an owner, the evidence it needs and the gate it blocks. PMI's PMP outline of July 2026 asks a project manager to confirm the compliance requirements, such as security, health and safety and regulation, and to measure how far the project complies.",
           "**Put the reviews in the schedule** as activities with durations and predecessors. A security review or a sign-off often sits on the critical path, so it cannot be a checkbox in the last week.",
-          "**Federal systems**: NIST's Risk Management Framework (SP 800-37) builds security and privacy into the system development life cycle: categorize the system, select, implement and assess the controls, authorize the system, then monitor it. The authorization is a milestone that go-live depends on, so plan its evidence early.",
+          "**Federal systems**: NIST's Risk Management Framework (SP 800-37) builds security and privacy into the system development life cycle in seven steps: prepare, categorize the system, select, implement and assess the controls, authorize the system, then monitor it. The authorization is a milestone that go-live depends on, so plan its evidence early.",
           "**Data quality**: agree the checks before the data moves, such as record counts, totals and a sample of records compared by hand, and name the person who signs.",
           "**If someone wants to skip a control** to hit a date: keep the control and offer a faster path, such as starting the evidence earlier or adding a reviewer. An exception goes in writing to the person who owns that risk."
         ]
@@ -2178,7 +2178,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "NIST SP 800-37 Rev. 2: Risk Management Framework",
         "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
-        "why": "Security built into the system development life cycle: categorize, select, implement, assess, authorize, monitor"
+        "why": "Security built into the system development life cycle: prepare, categorize, select, implement, assess, authorize, monitor"
       }
     ]
   },

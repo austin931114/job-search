@@ -886,7 +886,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
-        "p": "GSA puts the line simply: functional testing takes over where the construction checklists end. Each stage needs the one before it finished and signed. In the five levels in Data center construction programs, these are levels 3, 4 and 5."
+        "p": "GSA puts the line simply: functional testing takes over where the construction checklists end. The checklists run on both sides of startup: installation is checked before the equipment is started, and balancing follows it. The functional test needs all of that finished and signed, and the integrated test needs every functional test. In the five levels in Data center construction programs, these are levels 3, 4 and 5."
       },
       {
         "h": "Go or no-go: energization and the integrated test",
@@ -984,7 +984,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Follow-up chain: energization and the integrated test",
         "tier": "more",
         "ol": [
-          "**They ask:** Walk me through how you get a data hall to energization and the integrated systems test. **You say:** Each system goes through startup, checklists and its functional test, each stage signed before the next. Then a go or no-go on written criteria, and the integrated test with load banks and the operators.",
+          "**They ask:** Walk me through how you get a data hall to energization and the integrated systems test. **You say:** Each system goes through its installation checks, startup and balancing, then its functional test, each signed before the next step. Then a go or no-go on written criteria, and the integrated test with load banks and the operators.",
           "**Then:** Tell startup, pre-functional, functional and integrated testing apart. **You say:** Startup: the vendor makes the equipment run. Pre-functional: it is installed right. Functional: each system meets its design in every mode. Integrated: all of them together, including a power failure.",
           "**Then:** What were your go or no-go criteria? **You say:** Functional tests passed on every system in scope, no top-priority issues open on them, the procedure approved, resources and witnesses booked, operators trained, and stop criteria in the script. One named person decides.",
           "**Then:** A test fails. What do you do? **You say:** Make it safe, save the trends, check each system against its own test, then the handoffs between them. Log the issue with an owner, and retest the failed scenario.",
