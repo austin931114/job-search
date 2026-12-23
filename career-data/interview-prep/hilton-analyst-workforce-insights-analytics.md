@@ -12,8 +12,8 @@
 ## The 15-minute version (More important)
 
 - What decides it: whether you can turn data from several HR systems into a correct, explained recurring report. The core duties are recurring workforce and recruiting reports, dashboards, data audits and automation (as of 2026-12-23; [1]).
-- The one thing to practice: a timed Excel task on HR data. Build headcount by month with a pivot table, join exits to employees with an exact-match lookup, compute a turnover rate with a named denominator, and present three findings. Excel with pivot tables and VLOOKUP is the only required tool (as of 2026-12-23; [1]); Hilton analyst cases used a small data set presented with follow-up questions [candidate reports only, 4 of 9] ([4] [5] [6] [7]).
-- The first gate may be a recorded video: some Hilton analyst and intern processes open with a one-way video (HireVue in three reports), 3 to 6 questions, about 1 minute to prepare and 1 to 3 minutes per answer [candidate reports only, 4 of 9] ([4] [7]).
+- The one thing to practice: a timed Excel task on HR data. Build headcount by month with a pivot table, join exits to employees with an exact-match lookup, compute a turnover rate with a named denominator, and present three findings. Excel with pivot tables and VLOOKUP is the only required tool (as of 2026-12-23; [1]); Hilton analyst cases used a small data set presented with follow-up questions [candidate reports only, 4 of 9] (as of 2023 to 2025; [4] [5] [6] [7]).
+- The first gate may be a recorded video: some Hilton analyst and intern processes open with a one-way video (HireVue in three reports), 3 to 6 questions, about 1 minute to prepare and 1 to 3 minutes per answer [candidate reports only, 4 of 9] (as of 2023 to 2025 and undated; [4] [7]).
 - Biggest gap, with an honest answer: Oracle HCM, Oracle Recruiting Cloud, OTBI and Power BI are preferred and new to you. Say: "I have not used Oracle HCM. I pull from source systems with SQL and tie totals back to the source, and I would learn the OTBI workforce subject areas first. I build dashboards in Tableau, which the posting accepts" (as of 2026-12-23; [1]).
 - Level: the evaluation may see you as over-qualified (report 068). Present yourself as an analyst who automates recurring reports and checks the numbers; keep the LLM work short.
 - Why Hilton: it expects about 130,000 hires in 2026 and filled 61% of its 2025 hotel and corporate leadership roles from inside, so workforce and recruiting data drive real decisions (as of 2026-11-12; [12]).
@@ -24,34 +24,34 @@ Typical: 3 to 4 steps after the application (sometimes a recorded video, a recru
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recorded video screen (some jobs) | One-way video (HireVue in three reports); 3 to 6 questions; about 1 minute to prepare, 1 to 3 minutes per answer; due within 7 days of the link in one report | No live person | Motivation, behavioral basics, how you speak | [4] [7] candidate reports (4 of 9; a fifth describes a video screen that may have been live [6]); Hilton's tips do not mention it [2] |
-| 2 | Recruiter screen | Phone or video, 20 to 30 minutes | Recruiter | Resume, why Hilton, why hospitality, salary expectations | [2] employer page; [6] [7] candidate reports |
-| 3 | Hiring manager interview | Video or in person; 30 minutes in one report | Hiring manager; the role reports to the Director, HR Analytics & Forecasting [1] | Past data work, tools, behavioral examples | [2] employer page; [6] [7] candidate reports |
-| 4 | Case or exercise with the team | A small data set analyzed and presented (PowerPoint; Power BI in one HR report), then follow-up questions | The wider team, or the group's leaders | Analysis, data checks, a clear story | [4] [5] [6] [7] candidate reports (4 of 9) |
-| 5 | Online Excel or SQL test | not reported by candidates; one undated third-party prep site describes a 45-minute SQL and Excel video round | not reported | Excel and SQL | [8] other, unverified |
-| 6 | Offer | Recruiters give feedback; status shows in the Oracle candidate profile | Recruiter | | [2] [3] employer pages |
+| 1 | Recorded video screen (some jobs) | One-way video (HireVue in three reports); 3 to 6 questions; about 1 minute to prepare, 1 to 3 minutes per answer; due within 7 days of the link in one report | No live person | Motivation, behavioral basics, how you speak | candidate reports, 4 of 9 (as of 2023 to 2025 and undated; [4] [7]); a fifth describes a video screen that may have been live (as of 2025 or 2026; [6]); Hilton's tips do not mention it (as of 2023-01-24; [2]) |
+| 2 | Recruiter screen | Phone or video, 20 to 30 minutes | Recruiter | Resume, why Hilton, why hospitality, salary expectations | employer page (as of 2023-01-24; [2]); candidate reports (as of 2020 to 2026; [6] [7]) |
+| 3 | Hiring manager interview | Video or in person; 30 minutes in one report | Hiring manager; the role reports to the Director, HR Analytics & Forecasting (as of 2026-12-23; [1]) | Past data work, tools, behavioral examples | employer page (as of 2023-01-24; [2]); candidate reports (as of 2020 to 2026; [6] [7]) |
+| 4 | Case or exercise with the team | A small data set analyzed and presented (PowerPoint; Power BI in one HR report), then follow-up questions | The wider team, or the group's leaders | Analysis, data checks, a clear story | candidate reports, 4 of 9 (as of 2023 to 2025; [4] [5] [6] [7]) |
+| 5 | Online Excel or SQL test | not reported by candidates; one undated third-party prep site describes a 45-minute SQL and Excel video round | not reported | Excel and SQL | other, unverified (as of 2026-12-23, date read; [8]) |
+| 6 | Offer | Recruiters give feedback; status shows in the Oracle candidate profile | Recruiter | | employer pages (as of 2023-01-24; [2]) (as of 2026-12-23, date read; [3]) |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recorded video screen (More important)
-- What they probe: motivation and basic behavioral examples [candidate reports only, 4 of 9] ([4] [7]).
-- Questions reported: five recorded questions in the 2023 LAUNCH analytics screen, wording not given ([4]); three questions in a McLean intern screen ([7]); general personality questions in a 2025 or 2026 analyst video screen that may have been live ([6]) [candidate reports only].
+- What they probe: motivation and basic behavioral examples [candidate reports only, 4 of 9] (as of 2023 to 2025 and undated; [4] [7]).
+- Questions reported: five recorded questions in the 2023 LAUNCH analytics screen, wording not given (as of 2023-11; [4]); three questions in a McLean intern screen (as of 2023 to 2025; [7]); general personality questions in a 2025 or 2026 analyst video screen that may have been live (as of 2025 or 2026; [6]) [candidate reports only].
 - Follow-up depth: none; the video is one-way.
 - What a strong answer shows:
   - 60 to 90 seconds per answer: the situation in one sentence, what you did, one number, the result.
-  - Practice on camera with a timer; the screen allows up to 3 attempts per question in one report ([4]).
+  - Practice on camera with a timer; the screen allows up to 3 attempts per question in one report (as of 2023-11; [4]).
 
 ### Recruiter screen (More important)
-- What they probe: your background, why you applied, why hospitality; some candidates were asked for salary expectations early [candidate reports only] ([6] [7]).
-- Questions reported: walk me through your resume and past experience (McLean, Aug 2026); a question about hospitality (Nov 2025); why you applied ([6] [7]) [candidate reports only].
+- What they probe: your background, why you applied, why hospitality; some candidates were asked for salary expectations early [candidate reports only] (as of 2020 to 2026; [6] [7]).
+- Questions reported: walk me through your resume and past experience (McLean, Aug 2026); a question about hospitality (Nov 2025); why you applied (as of 2020 to 2026; [6] [7]) [candidate reports only].
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - On pay, give the same number you gave on the form (see the tracker note).
   - Ask which rounds come next, whether there is an Excel task or a case, and how many days a week are in the McLean office (the posting says hybrid without a number; report 068).
 
 ### Hiring manager interview (More important)
-- What they probe: past data work, the tools you use, behavioral examples [candidate reports only] ([6] [7]).
-- Questions reported: past data mining experience (McLean, 2020); a task you found very difficult; rate yourself on a list of tools ([6] [7]) [candidate reports only].
+- What they probe: past data work, the tools you use, behavioral examples [candidate reports only] (as of 2020 to 2026; [6] [7]).
+- Questions reported: past data mining experience (McLean, 2020); a task you found very difficult; rate yourself on a list of tools (as of 2020 to 2026; [6] [7]) [candidate reports only].
 - Likely questions [inferred from JD]: How would you build a monthly turnover report, and how would you check it? Headcount from the HR system and from the recruiting system disagree: what do you do? How would you automate a weekly report? An HR leader needs numbers by tomorrow: how do you scope it? Which definitions would you write down first?
 - Follow-up depth: not reported for this team. If you rate yourself high on a tool, expect a "show me how" follow-up [inferred from the tool-rating question].
 - What a strong answer shows:
@@ -60,23 +60,23 @@ Typical: 3 to 4 steps after the application (sometimes a recorded video, a recru
   - Your stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline, and [Automation] Validation automation at Stampin' Up!
 
 ### Case or exercise with the team (More important)
-- What they probe: analysis of a small data set, a clear story and a recommendation, and calm answers to follow-ups [candidate reports only, 4 of 9] ([4] [5] [6] [7]).
+- What they probe: analysis of a small data set, a clear story and a recommendation, and calm answers to follow-ups [candidate reports only, 4 of 9] (as of 2023 to 2025; [4] [5] [6] [7]).
 - Questions reported: a take-home case on a small data set, presented with follow-up questions (LAUNCH, 2023) ([4]); dummy HR data sets like those the HR team uses, with analysis and presentations, plus a question on analyzing several data sets at once with DAX in Power BI (HR Data Analyst, EMEA, 2024) ([5]); a final case building a PowerPoint from data (Launch Analyst, 2025) ([7]); a case with the broader team (Analyst, Nov 2025) ([6]) [candidate reports only].
-- Follow-up depth: four follow-up questions after the LAUNCH case presentation, topics not given ([4]); for the DAX question, how far it went is not reported ([5]).
+- Follow-up depth: four follow-up questions after the LAUNCH case presentation, topics not given (as of 2023-11; [4]); for the DAX question, how far it went is not reported (as of 2024-11; [5]).
 - What a strong answer shows:
   - Data checks first (duplicates, rehires, missing departments, dates), then the trend, then one recommendation with its number.
   - Hide or group very small counts so that no person can be identified [inferred from JD: HR data].
   - In Power BI terms: an employee table and an events table joined on employee ID, and a measure for headcount on a date [inferred from JD].
 
 ### Online Excel or SQL test (Less important)
-- No Hilton candidate report mentions one; an undated third-party prep site claims a 45-minute SQL and Excel video round ([8]). No reports either way for this team.
+- No Hilton candidate report mentions one; an undated third-party prep site claims a 45-minute SQL and Excel video round (as of 2026-12-23, date read; [8]). No reports either way for this team.
 - The topics are still More important, because the posting requires Excel and names SQL (as of 2026-12-23; [1]).
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
 
-- Hilton's values spell its name: Hospitality, Integrity, Leadership, Teamwork, Ownership, Now. Integrity means doing the right thing all the time; Now means urgency and discipline (as of 2020; [9]); the values were still in use in 2025 ([10]) [2019 source, values still cited in 2025].
-- Style: Hilton's tips ask for behavioral answers with specific examples and numbers; no method is named (as of 2023-01-24, still on the site 2026-12-23; [2]). Some candidates say the recruiter and manager screens focus on values and past experience [candidate reports only] ([7]).
+- Hilton's values spell its name: Hospitality, Integrity, Leadership, Teamwork, Ownership, Now. Integrity means doing the right thing all the time; Now means urgency and discipline (as of 2020; [9]); the values were still in use in 2025 (as of 2025-10-09; [10]) [2019 source, values still cited in 2025].
+- Style: Hilton's tips ask for behavioral answers with specific examples and numbers; no method is named (as of 2023-01-24, still on the site 2026-12-23; [2]). Some candidates say the recruiter and manager screens focus on values and past experience [candidate reports only] (as of 2023 to 2025; [7]).
 - Stories to have ready:
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: bad data found and fixed, with a row-count check (Integrity, Ownership).
   - [Automation] Validation automation at Stampin' Up!: automated checks on a recurring load (Now).
@@ -87,8 +87,8 @@ Typical: 3 to 4 steps after the application (sometimes a recorded video, a recru
 
 - More important: Hilton is a hotel company with 28 brands, more than 9,600 properties and about 1.4 million rooms in 144 countries and territories; comparable RevPAR rose 5.8% and net unit growth was 6.0% in Q3 2026 (as of 2026-09-30; [11]). Its team members work in managed and franchised hotels and in corporate offices (as of 2026-11-12; [12]).
 - More important: The team is Corporate HR's Insights & Analytics team, under the Director, HR Analytics & Forecasting. It serves HR teams, the HR Analytics team and HR Technology, from Oracle HCM, Oracle Recruiting Cloud and OTBI (as of 2026-12-23; [1]). Hilton has about 500,000 team members and expects about 130,000 hires in 2026 across managed, franchised and corporate (as of 2026-11-12; [12]).
-- More important: Recent news: No. 1 on the World's Best Workplaces list for the second year in a row (Nov 2026; [12]); Jeff Moore named EVP and CTO, with AI agents in Hilton's tech plans (Oct 2026; [11] [14]); the stock listing moved to Nasdaq, ticker HLT, from 2026-11-05 ([13]); Apartment Collection by Hilton launched (Jan 2026; [17]). Layoffs: none found for Hilton in 2026 (as of 2026-12-23; [15]).
-- Less important: Marriott confirmed corporate job cuts in October 2026 ([15]) while Hilton keeps hiring; use it only as background for "why Hilton".
+- More important: Recent news: No. 1 on the World's Best Workplaces list for the second year in a row (Nov 2026; [12]); Jeff Moore named EVP and CTO, with AI agents in Hilton's tech plans (Oct 2026; [11] [14]); the stock listing moved to Nasdaq, ticker HLT, from 2026-11-05 (as of 2026-10-20; [13]); Apartment Collection by Hilton launched (Jan 2026; [17]). Layoffs: none found for Hilton in 2026 (as of 2026-12-23; [15]).
+- Less important: Marriott confirmed corporate job cuts in October 2026 (as of 2026-10-28; [15]) while Hilton keeps hiring; use it only as background for "why Hilton".
 - Less important: A Hilton HR data listing describes preparing HR and labor data for upload into Oracle HCM Cloud and reporting vacancy rates (as of 2026-12-23; [16]) [search summary].
 
 ## Five questions to ask (More important)

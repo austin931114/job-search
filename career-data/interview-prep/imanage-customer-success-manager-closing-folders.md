@@ -97,7 +97,7 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: one feature told to a partner, a paralegal and IT.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: journey maps and account plans start here.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: iManage's sample questions.
-- More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: scenarios reported for a 2026 support panel; no reports either way for this job.
+- More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: scenarios reported for a 2026 support panel.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: a partner who prefers the old way; expansion with Sales.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no customer success title.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
@@ -113,14 +113,14 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - Customer success or adoption role (required; partial, [3]): "In consulting and solution engineering I learned the goal, removed what blocked it, and showed the result in numbers."
-- Training from C-suite to IT (required; partial): "I present to executives. For training I start with one workflow and one champion per group, and check usage a week later."
+- Training from C-suite to IT (required; partial): "I present to executives. For training I start with one workflow and one champion per group, then check usage."
 - Expansion for Sales (core duty; missing): "I have not sold. I would find expansion in usage data and hand it to the account executive with the evidence."
 - Law firm work, JD or paralegal (preferred; partial): your legal-document AI is real; do not call it law firm work.
 - Pacific hours (required; partial): offer the fixed window you will keep.
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer cards Onebrief to vCluster/imanage.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor list pages showed a sign-in wall after page 1; single reviews were read without signing in.
+Compiled from research_notes/Employer cards Onebrief to vCluster/imanage.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor list pages showed a sign-in wall after page 1; single reviews were readable.
 
 1. iManage, "Customer Success Manager, Closing Folders (West Coast)", Greenhouse, https://job-boards.greenhouse.io/imanage/jobs/4563437009, posted 2026-12-22, read through [2]. employer page
 2. Repository file: career-data/jds/167-2026-12-23_imanage_customer-success-manager-closing-folders.md (saved copy of [1]).

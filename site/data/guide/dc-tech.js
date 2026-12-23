@@ -167,7 +167,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "order": 43,
     "from": "dc-it-2026-12-23",
-    "sub": "How to work a hardware ticket at a desk, blue screens and crashing apps, plus Windows 11, BitLocker and new PCs.",
+    "sub": "How to work a hardware ticket at a desk, blue screens and crashing apps, plus Windows 11, BitLocker, new PCs and slow Macs.",
     "when": "About 45 minutes with the quiz",
     "tag": "<span class=\"tag src-amazon\">Verified</span>",
     "sources": 14,

@@ -15,11 +15,11 @@
 ## The 15-minute version (More important)
 
 - What the job is: the title says Solutions Engineering Analyst, but the text hires "a Data Validation Analyst (Junior Sales Engineer)" for the GTM Data Validation team in the Corporate practice, to support new-logo sales. You help prospects "gain trust in our data, methodologies, and product outputs" and "Troubleshoot data quality issues to overcome skepticism" (as of 2026-12-23; [1]).
-- What decides it: the data exercise. No one has reported this title's loop. In the nearby analyst and specialist loops, several from 2026, candidates did a short case, then a week-long take-home, then a live review that one called "basically a case study" [candidate reports only] ([9] [10]). Defend your method before your results: one reviewer says a method different from the expected one led to a no [candidate reports only] ([9] [18]).
-- The one exercise to practice: take a public retailer's reported quarterly sales and a made-up panel estimate, and show the gap, its likely causes (panel coverage, who is missing from the panel, calendar shifts) and how you would explain it to a buyer in two minutes (report 060, section F; [14]) [inferred from JD].
+- What decides it: the data exercise. No one has reported this title's loop. In the nearby analyst and specialist loops, several from 2026, candidates did a short case, then a week-long take-home, then a live review that one called "basically a case study" [candidate reports only] ([9] [10]). Defend your method before your results: one reviewer says a method different from the expected one led to a no [candidate reports only] ([9] [17]).
+- The one exercise to practice: take a public retailer's reported quarterly sales and a made-up panel estimate, and show the gap, its likely causes (panel coverage, who is missing from the panel, calendar shifts) and how you would explain it to a buyer in two minutes (report 060, section F; [13]) [inferred from JD].
 - Recording: a February 2026 candidate wrote that the recruiter had not said the interview would be "recorded and transcribed using a 3rd party AI tool" [candidate reports only] (search summary, read 2026-12-23; [10]). Ask at the start of each call whether it is recorded or transcribed.
-- Biggest gap and the answer: no sales engineering work and no alternative data work (report 060, section B; [14]). Say alternative data is new, then show how you learn a data domain by building checks on it: the lost rows in the Proptimal extraction pipeline ([Data Accuracy] in the story bank: 40 rows to all 301) and the KPI dashboards for Aden ([Reporting]).
-- References and form answers: the form says reference calls with former managers are "a final step in the hiring process", so line up two or three people now. Keep the screen consistent with the form: a minimum salary of $100,000 against a posted base "anticipated to be $125K", and your answers to why this role and why now (as of 2026-12-21; [1] [16]).
+- Biggest gap and the answer: no sales engineering work and no alternative data work (report 060, section B; [13]). Say alternative data is new, then show how you learn a data domain by building checks on it: the lost rows in the Proptimal extraction pipeline ([Data Accuracy] in the story bank: 40 rows to all 301) and the KPI dashboards for Aden ([Reporting]).
+- References and form answers: the form says reference calls with former managers are "a final step in the hiring process", so line up two or three people now. Keep the screen consistent with the form: a minimum salary of $100,000 against a posted base "anticipated to be $125K", and your answers to why this role and why now (as of 2026-12-21; [1] [14] [15]).
 - Best "why us" fact: on 2026-10-27 YipitData published a pre-IPO analysis of Anthropic's business spend, and on 2026-05-12 it announced an Ulta Beauty partnership (as of 2026-12-23; [6]). Its latest named raise is the Carlyle-led Series E of "up to $475 million", announced 2021-12-06 (older source, still the latest round found; [7]), so do not call it recent funding.
 
 ## Interview steps, in order (More important)
@@ -28,28 +28,28 @@ YipitData prints no interview steps in the posting, the job feed or its careers 
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Application questions | Why this role at YipitData; why now; minimum salary; New York State tax withholding; reference calls | None | Motivation, pay | [16] form |
+| 1 | Application questions | Why this role at YipitData; why now; minimum salary; New York State tax withholding; reference calls | None | Motivation, pay | [15] form |
 | 2 | Recruiter or HR screen | Not described; a 2026 Data Specialist loop started with an HR talk | Recruiter or HR | The "why" answers, pay, background | [10] [candidate reports only, stand-in] |
 | 3 | Short case | About one hour, called "somewhat easy" | Not reported | Analysis | [10] [candidate reports only, stand-in] |
 | 4 | Take-home | About a week; data on one well-known public consumer company; small analysis questions; SQL, Google Sheets or Excel, and Python in a 2025 data analyst loop | None | Analysis and method | [9] [10] [11] [candidate reports only, stand-in] |
 | 5 | Live review of the take-home | "basically a case study": explain the trends, forecast the company's results; topics named include missing data and estimating billings by segment | The team; once a brief case with the VP of product | Method, business sense | [10] [11] [candidate reports only, stand-in] |
 | 6 | Behavioral rounds | One or two, on past projects where data analysis had real impact | Team members | Ownership, impact | [10] [candidate reports only, stand-in] |
-| 7 | Reference calls | You arrange calls with former managers and others | Your references | Your track record | [16] form |
+| 7 | Reference calls | You arrange calls with former managers and others | Your references | Your track record | [15] form |
 
-Typical: Glassdoor's summary of 88 YipitData data specialist reports gives one-on-one interviews 25%, presentation 17%, skills test 15% and phone 13% [candidate reports only] ([9] [18]). Some loops run longer: four back-to-back interviews with different departments in Shanghai, and 5 rounds with 8 interviewers in Hong Kong (undated) [candidate reports only] ([10]). Time to offer: not reported.
+Typical: Glassdoor's summary of 88 YipitData data specialist reports gives one-on-one interviews 25%, presentation 17%, skills test 15% and phone 13% [candidate reports only] ([9] [17]). Some loops run longer: four back-to-back interviews with different departments in Shanghai, and 5 rounds with 8 interviewers in Hong Kong (undated) [candidate reports only] ([10]). Time to offer: not reported.
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter or HR screen (More important)
 - What they probe: in the stand-in loops, an HR talk, then questions on past projects (2026; [10]); older Data Specialist posts describe an online session about the company, the career path and pay (about 2019 to 2020; [11]) [candidate reports only]. Follow-up depth: not reported.
-- Likely: why YipitData, why this role and why now (the form asked all three); your minimum salary; how you work with sales people [inferred from JD] (as of 2026-12-21; [16]).
+- Likely: why YipitData, why this role and why now (the form asked all three); your minimum salary; how you work with sales people [inferred from JD] (as of 2026-12-21; [15]).
 - Your angle: say the same things you wrote on the form. Pay is a single figure, "anticipated to be $125K" (as of 2026-12-23; [1]).
 
 ### Short case and take-home (More important)
 - What they probe (stand-in): a short case of about an hour, then a week-long take-home using data on one well-known public consumer company, with small analysis questions that SQL or Google Sheets can answer; a 2025 data analyst loop used Python [candidate reports only] ([9] [10] [11]). Format and topics only; no task text is recorded here.
-- How it is judged (stand-in): on correct analysis and on "following the expected method"; one reviewer says a different method led to a no; one candidate wrote a 15-page report and was turned down with one sentence of feedback [candidate reports only] ([9] [10] [18]). A 2020 post said the role asked less for coding and more for data insight, business sense and equity research thinking, and a 2021 post said machine learning or time-series models were not needed [candidate reports only] (older sources, 2020 and 2021, used because 2026 reports describe the same exercise; [11]).
+- How it is judged (stand-in): on correct analysis and on "following the expected method"; one reviewer says a different method led to a no; one candidate wrote a 15-page report and was turned down with one sentence of feedback [candidate reports only] ([9] [10] [17]). A 2020 post said the role asked less for coding and more for data insight, business sense and equity research thinking, and a 2021 post said machine learning or time-series models were not needed [candidate reports only] (older sources, 2020 and 2021, used because 2026 reports describe the same exercise; [11]).
 - Your angle: keep it short and plain; state the method you chose and one you rejected, with the reason; flag missing data and how you handled it.
-- AI tools: no rule is published in the posting, the careers page or the form (read 2026-12-21 to 2026-12-23; [1] [5] [16]). Ask the recruiter whether AI assistants may be used on the take-home.
+- AI tools: no rule is published in the posting, the careers page or the form (read 2026-12-21 to 2026-12-23; [1] [5] [15]). Ask the recruiter whether AI assistants may be used on the take-home.
 
 ### Live review of the take-home (More important)
 - What they probe (stand-in): explain the trends in your data and forecast the company's results (2021 to 2022); missing data and estimating billings by segment (partly 2026) [candidate reports only] ([10] [11]). A one-week assignment was followed by a review session in a 2022 Data Consultant loop [candidate reports only] ([12]).
@@ -59,7 +59,7 @@ Typical: Glassdoor's summary of 88 YipitData data specialist reports gives one-o
 
 ### Behavioral rounds and the sales team (Less important)
 - What they probe (stand-in): past projects where data analysis had real impact (2026 Data Specialist; [10]) [candidate reports only].
-- Likely: how you would work with an Account Executive on a new-logo deal, and what you own versus what they own; a data quality bug you found and how you proved the fix [inferred from JD] (report 060, section F; [14]).
+- Likely: how you would work with an Account Executive on a new-logo deal, and what you own versus what they own; a data quality bug you found and how you proved the fix [inferred from JD] (report 060, section F; [13]).
 - Your angle: lead with a data quality story, then a stakeholder story where you had to say a number was wrong.
 
 ## Values and the behavioral round (More important)
@@ -77,7 +77,7 @@ Stories to have ready:
 
 ## Company facts (Less important; the first three bullets More important)
 
-- The team: the Corporate team works with organizations such as Traeger, FanDuel, Uber and Harbor Freight to make sense of outside data; the Solutions Engineering team works with Sales and Data Product "to demonstrate the accuracy and reliability of our data"; the job asks for 1 to 4 years in sales engineering, client-facing data analysis, technical customer success or account management; it is US remote, may bring New York State tax withholding, and does not sponsor visas (as of 2026-12-23; [1] [17]).
+- The team: the Corporate team works with organizations such as Traeger, FanDuel, Uber and Harbor Freight to make sense of outside data; the Solutions Engineering team works with Sales and Data Product "to demonstrate the accuracy and reliability of our data"; the job asks for 1 to 4 years in sales engineering, client-facing data analysis, technical customer success or account management; it is US remote, may bring New York State tax withholding, and does not sponsor visas (as of 2026-12-23; [1] [16]).
 - The data: card transactions, consumer receipts, B2B spend and cloud spend; a 14M+ consumer panel; $1.8T+ in yearly B2B software and AI spend tracked; 500,000+ companies; "40+ always-on sources"; an AI Insight Agent with a free trial whose answers show the panel size and coverage behind them (read 2026-12-23; [3]). YipitData says it is "Trusted by 650+ of the world's leading investors, brands, and retailers" (read 2026-12-23; [4]).
 - The company: founded in New York City in 2013; co-founder and CEO Vinicius Vacanti; 750+ team members (read 2026-12-23; [4]). The Carlyle-led Series E of "up to $475 million" was announced 2021-12-06, and Bloomberg reported a valuation of more than $1 billion (older sources, 2021, still the latest round found; [7] [8]). How much of the $475 million was drawn is not disclosed.
 - News, from YipitData's press page: the Anthropic spend analysis, which found the top 1% of business customers account for nearly half of observed B2B spend (2026-10-27); the Ulta Beauty partnership (2026-05-12); ZoomInfo's founder and CEO joining YipitData's board (2026-04-13); a release with the beauty brand ONE/SIZE (2025-08-25). The page lists no 2025 or 2026 funding, acquisitions or layoffs (read 2026-12-23; [6]).
@@ -110,14 +110,14 @@ Missing from the site:
 - Alternative data basics: what a card or receipt panel is; panel size, coverage and who is missing; how a panel estimate is scaled to a company's revenue; backtesting an estimate against reported results; seasonality and calendar shifts in weekly data; and MNPI (material non-public information) as a term investors use. This is the job's whole domain.
 - Google Sheets: the stand-in reports name it for the take-home, and the site covers only Excel.
 
-Where the site and the record differ: the site does not mention YipitData. Report 060 suggests reading about "email receipts"; YipitData's own pages say "receipts" and "consumer receipts" ([3] [14]).
+Where the site and the record differ: the site does not mention YipitData. Report 060 suggests reading about "email receipts"; YipitData's own pages say "receipts" and "consumer receipts" ([3] [13]).
 
 ## Gaps and how to answer them (Less important)
 
-- No sales engineering or account management history, and no quota or deal support on the CV (report 060, section B; [14]). Answer: present the job as data validation for a sales team, which is analysis you have done, and show one customer-facing story.
-- Alternative data is new ([14]). Answer: "I have not worked with panel data yet. Here is how I would test whether a panel tracks a company's revenue." Then walk the backtest.
-- The take-home method: write down your method and one alternative before you start, so the review can follow your reasoning ([9] [18]).
-- References: the final step needs former managers; contact them before the take-home review ([16]).
+- No sales engineering or account management history, and no quota or deal support on the CV (report 060, section B; [13]). Answer: present the job as data validation for a sales team, which is analysis you have done, and show one customer-facing story.
+- Alternative data is new ([13]). Answer: "I have not worked with panel data yet. Here is how I would test whether a panel tracks a company's revenue." Then walk the backtest.
+- The take-home method: write down your method and one alternative before you start, so the review can follow your reasoning ([9] [17]).
+- References: the final step needs former managers; contact them before the take-home review ([15]).
 
 ## Sources (Can skip)
 
@@ -133,9 +133,8 @@ Where the site and the record differ: the site does not mention YipitData. Repor
 10. YipitData interview reviews, 2026 and undated (Data Analyst, Data Specialist, Shanghai, Hong Kong), Glassdoor, read as search summaries 2026-12-23, with review pages https://www.glassdoor.com/Interview/YipitData-Interview-E423131-RVW103394596.htm (header "Data Analyst Interview", dated 2026-04-01), https://www.glassdoor.com/Interview/YipitData-Interview-E423131-RVW103082843.htm, https://www.glassdoor.com/Interview/YipitData-Interview-E423131-RVW104444113.htm, https://fr.glassdoor.ch/Entretien/YipitData-Entretien-E423131-RVW105316102.htm and https://www.glassdoor.ca/Interview/YipitData-Interview-E423131-RVW102875931.htm; which detail belongs to which review is not known (candidate reports, stand-in roles)
 11. YipitData interview threads, 1point3acres tag page, about 2019 to 2022, read as search summaries 2026-12-23 (threads not opened; only the tag page is linked because some threads may describe the take-home itself), https://www.1point3acres.com/bbs/tag/yipitdata (candidate reports, stand-in roles)
 12. YipitData posts, Blind, 2021 to 2022, read 2026-12-23, https://www.teamblind.com/company/YipitData/posts (candidate reports, stand-in roles)
-13. YipitData offer comparison, LeetCode Discuss, read as a search summary 2026-12-23 (no interview detail; not counted), https://leetcode.com/discuss/post/7924734/ (other)
-14. Repository file: career-data/reports/060-yipitdata-2026-12-21.md, evaluation report, 2026-12-21
-15. Repository file: career-data/data/applications.md, row 60, read 2026-12-23
-16. Repository file: career-data/application-drafts/060-yipitdata-2026-12-21.md, the form questions (10 to 12 and 18) and answers, read 2026-12-23
-17. Repository file: career-data/jds/060-2026-12-21_yipitdata_solutions-engineering-analyst.md, the posting text, saved 2026-12-21
-18. Repository file: research_notes/Solutions and GTM prep verification/coverage_se_presales.md, lines 171 to 184, the earlier Glassdoor snippets for YipitData, read 2026-12-23
+13. Repository file: career-data/reports/060-yipitdata-2026-12-21.md, evaluation report, 2026-12-21
+14. Repository file: career-data/data/applications.md, row 60, read 2026-12-23
+15. Repository file: career-data/application-drafts/060-yipitdata-2026-12-21.md, the form questions (10 to 12 and 18) and answers, read 2026-12-23
+16. Repository file: career-data/jds/060-2026-12-21_yipitdata_solutions-engineering-analyst.md, the posting text, saved 2026-12-21
+17. Repository file: research_notes/Solutions and GTM prep verification/coverage_se_presales.md, lines 171 to 184, the earlier Glassdoor snippets for YipitData, read 2026-12-23
