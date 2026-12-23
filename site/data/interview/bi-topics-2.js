@@ -314,7 +314,7 @@
         "**False alarms add up.** With 200 independent checks that each fire wrongly 1% of the time, expect 2 false alarms a day, and an 87% chance of at least one (worked out: 1 - 0.99^200 = 0.866). This is why most checks should warn, and few should page someone.",
         "**Compare like with like.** Compare Monday with past Mondays. A fixed limit such as \"at least 1,000 rows\" fires every holiday.",
         "**dbt freshness settings:** `warn_after` and `error_after`, each with a `count` and a `period` of minute, hour or day. If you set neither, dbt does not check that table. [[dbt-fresh]]",
-        "**Two commands for it.** The docs now recommend `dbt freshness`, which covers sources and models, and call `dbt source freshness` legacy. [[dbt-fresh]] dbt 1.12.8 has only the older one (tested).",
+        "**Two commands for it.** The docs now recommend `dbt freshness`, which covers sources and models, and call `dbt source freshness` legacy. [[dbt-fresh]] dbt 1.12.8, the newest dbt Core v1 release as of December 2026, has only the older one (tested).",
         "**Snowflake** has built-in data metric functions that run on a schedule. An expectation turns the result into pass or fail. [[sf-dmf]]",
         "**Databricks** pipeline expectations can keep the bad row and count it (the default), drop it, or fail the update. [[dbx-expect]]",
         "**AI-written SQL needs the same checks.** In the dbt Labs survey, 72% said they prioritize AI-assisted coding, and 24% said the same for AI-assisted pipeline work such as testing. [[dbt-survey]]"
