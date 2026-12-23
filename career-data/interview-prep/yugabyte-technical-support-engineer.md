@@ -8,7 +8,7 @@
 **Sources:** 7 to 9 Glassdoor reviews (search summaries: 1 Yugabyte support report from 2021, 4 to 6 Yugabyte engineering and testing reports, 2 Cockroach Labs support reports from 2020 as a peer), 1 Blind post (2022), 0 Reddit threads, 2 LeetCode Discuss posts (engineering, about 2024 and undated), 0 1point3acres or other Mandarin posts (searched, none found), 0 other candidate reports, 18 employer pages, 9 news and other (10 to 12 candidate reports in all, 2 to 4 of them from 2025 or 2026, all testing or intern roles in India). Not reachable: Reddit, Indeed, full Glassdoor and LeetCode text.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: one Yugabyte support report (2021) and two from a peer (Cockroach Labs, 2020); the steps rest on those, Yugabyte's three published steps, and a detailed posting.
-**Process in one line:** recruiter screen, a behavioral or hiring manager talk, one or two troubleshooting rounds, perhaps a written exercise, then a support leader or executive; about 4 to 5 rounds; Yugabyte says it replies in 7 to 14 business days and decides in under 14 business days.
+**Process in one line:** recruiter screen, a behavioral or hiring manager talk, one or two troubleshooting rounds, perhaps a written exercise, then a support leader or executive; about 4 to 5 rounds; Yugabyte says it replies in 7 to 14 business days and decides within 14.
 **Study first:** [How to search for a fault, out loud](../../site/subject.html?id=method), [Written answers and ticket exercises](../../site/subject.html?id=writing), [Replicas, failover and backups](../../site/subject.html?id=db-copies)
 **Biggest risk:** on-call and weekend work are possible, not settled: the current posting says Monday to Friday, but the 2025 US posting for this title required a global rotation with weekend support.
 
@@ -47,14 +47,14 @@ Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own nu
 - Stories: a time you escalated early with good evidence (worth more here than a lone fix); [Community] Guiding the Aden/Hive open-source project (helping others); [Efficiency] Support processing time at Volvo Cars (90% less time).
 
 ### Troubleshooting rounds (More important)
-- What they probe: the posting's live cases are distributed systems behaving unexpectedly, replication lag climbing and certificates expiring in production; you must have used find and grep, reproduce issues and document the steps, escalate with enough evidence to act on, and read source code to see why a validation fails (as of 2026-12-23; [1]).
+- What they probe: the posting's live cases, distributed systems behaving unexpectedly, replication lag climbing and certificates expiring in production; also find and grep, documented repros, escalations engineering can act on, and reading source code to see why a validation fails (as of 2026-12-23; [1]).
 - Reported, peer only: Cockroach Labs support candidates got a scenario with missing records while the SQL tools could not connect, and in one case a take-home of 3 support questions on SQL and database issues (2020, older source; [28]) [candidate reports only]. Follow-up depth at Yugabyte: not reported.
 - Likely chains [inferred from JD]:
   - "Clients cannot connect after the weekend": prove it is the certificate (the error text, the expiry shown on the universe Health tab; alerts start 30 days ahead); node to node or client to node; can it rotate without downtime on this version ([22]).
   - "Find every log file changed in the last hour that holds this error": then count per node; then the logs rotated, so look in the support bundle and the `.out` and `.err` files ([21]).
   - "A customer sees a read restart error": what it means; why clock skew causes it; what to change ([18]).
   - "A write timed out. Did it commit?": how the Raft leader decides; what in the logs proves it; what you tell the customer before you know (from an editor-written guide, not counted; [30]).
-- Timed algorithm test: no reports either way for US support. Yugabyte engineering and testing loops, format only: in India in 2025, a 1-hour online test with 2 data structures problems, LeetCode-hard problems on HackerRank, and up to 4 coding rounds ([26]); hour-long coding rounds for a remote SDE 2 (about 2024; [24]); a frontend exercise (2022; [27]) [candidate reports only]. The 2025 US posting asked for Python, Bash or Java ([5]).
+- Timed algorithm test: no reports either way for US support. Engineering and testing loops, format only: in India in 2025, a 1-hour test with 2 data structures problems, LeetCode-hard problems on HackerRank, up to 4 coding rounds ([26]); hour-long coding rounds for an SDE 2 (about 2024; [24]); a frontend exercise (2022; [27]) [candidate reports only]. The 2025 US posting asked for Python, Bash or Java ([5]).
 
 ### Written exercise, maybe (Less important)
 - Unconfirmed: an earlier repository note recorded a take-home of several hours in the 2021 report, but the summary read on 2026-12-23 did not show it ([25]) [candidate reports only]. The posting calls notes the job ([1]).
@@ -75,10 +75,9 @@ Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own nu
 - (More important) What it sells: YugabyteDB, an open source distributed database based on PostgreSQL 15 since v2025.1 (released 2025-07-23; [19], [20]), offered as open source, as self-managed YugabyteDB Anywhere and as the managed YugabyteDB Aeon (as of 2026-12-23; [23]); users include Shopify, Paramount+, GM, Kroger, Fiserv and NPCI ([1]).
 - (More important) The team: global, filed under Sales & Marketing; support engineers run incident channels and customer calls, write CEs to database engineering, and prepare offshore teams for overnight issues; Remote, Americas, Central Time preferred (as of 2026-12-23; [1]). The only other support opening is the APJ role in India, among 21 jobs ([7]).
 - (More important) Leaders and growth: co-founders Karthik Ranganathan and Kannan Muthukkaruppan are each listed as Co-Founder and Co-CEO; Mikhail Bautin is the third founder; building began in February 2016 (as of 2026-12-23; [9]). A September 2026 release calls Ranganathan CEO, so the titles conflict ([11]). That release claims over 125% more new paying customer logos in the first half of the fiscal year than a year earlier (company claim, as of 2026-09-17; [11]).
-- 2026 products: v2026.1 with YugabyteDB AMP for many small agent databases, vector search, an MCP server and Connection Manager, a built-in pooler (as of 2026-06-26; [12]); the Meko context engine, which the company says cuts agent token use up to 90% (as of 2026-12-03; [10]).
+- 2026 products: v2026.1 with YugabyteDB AMP for many small agent databases, vector search, an MCP server and Connection Manager, a built-in pooler (as of 2026-06-26; [12]); the Meko context engine for AI agents (as of 2026-12-03; [10]).
 - News: a place in Gartner's 2026 Magic Quadrant for cloud operational databases, reported as a Niche Player (as of 2026-11-16; [10], [13]).
 - Funding: a $188M Series C in October 2021, about $290M in all (older source, the latest round found; as of 2026-12-16; [2], [14]); no 2026 round or layoff on its news list (as of 2026-12-23; [10]).
-- Support terms: Severity One is production down with no workaround, a 1-hour response and round-the-clock effort; Severity Two to Four get 4 business hours, 8 business hours and the next business day (as of 2021-03-29, older source, the only published model found; [8]).
 
 ## Five questions to ask (More important)
 
@@ -88,7 +87,7 @@ Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own nu
 4. Which deployments make most of the queue (Anywhere, Aeon or open source), and how much is migrations, such as Voyager moves off Oracle or upgrades to PostgreSQL 15? [19], [23]
 5. With 2026.1, AMP and Meko out this year, what new tickets is the team seeing, and how is support trained on them? [11], [12]
 
-Backups: when does a new hire first take a Severity One case or run an incident channel? Who does support report to under Sales & Marketing? Is this one seat or several, open since May? [1]
+Backup: when does a new hire first take a Severity One case or run an incident channel? [1]
 
 ## Site topics to study for this job (More important)
 
@@ -97,13 +96,13 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 In order of importance:
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: notes, handovers to offshore teams, escalations.
-- More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: support engineers here are incident commanders. The site's incident term says the lead does not debug ([32]); Yugabyte's support engineers both run the incident and investigate, so do not present that rule as Yugabyte's.
+- More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: support engineers here are incident commanders. The site says the lead does not debug ([32]); here they run the incident and also investigate.
 - More important: [Replicas, failover and backups](../../site/subject.html?id=db-copies) `db-copies`, [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`, [Connections: refused, timed out, too many](../../site/subject.html?id=db-connect) `db-connect` and [SQL](../../site/subject.html?id=sql) `sql`: replication lag, PostgreSQL plans (YSQL reuses PostgreSQL's query layer), connection tickets.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`, [Linux in short](../../site/subject.html?id=linux-short) `linux-short` and [TLS and certificates](../../site/subject.html?id=tls) `tls`: find, grep, large logs, expiring certificates.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`.
 - Less important: [Locks and transactions](../../site/subject.html?id=db-locks) `db-locks` (isolation levels), [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change` (Voyager, PostgreSQL 11 to 15), [Database products: Redis and MongoDB](../../site/subject.html?id=db-products) `db-products` (the site's only shard key text is MongoDB's), `db-choose`, `db-server`, `disk`, `load`, `process`.
 - Less important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad` (crashing pods), [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive` (multi-region), `net-short`, `tcp`, `linux-net`, `firewalls` (port checks between nodes), `aws-core`.
-- Less important: `postmortem`, `angry`, `explain`, `roleplay`, `scripts`, `recruiter`, `limit`, `questions`, `offer`.
+- Less important: `postmortem`, `angry`, `explain`, `roleplay`, `scripts`, `recruiter`, `limit`, `questions`, `offer`, `hire-pay`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for US support; one light session, more if the recruiter names HackerRank.
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
@@ -112,14 +111,13 @@ Missing from the site:
 - Sharding and tablets: hash sharding spreads rows over at most 64K tablets; range sharding keeps key order and splits as data grows ([16]).
 - Time: hybrid logical clocks order transactions; clock skew can cause a read restart error; the three isolation levels match PostgreSQL's ([18]).
 - Cross-region replication: xCluster (asynchronous, one or two directions), read replicas and CDC ([17]).
-- Vendor support mechanics: severity levels and response targets ([8]); support bundles, an archive per universe with master and tablet server logs, `.out` and `.err` files, flags and metrics, kept ten days by default ([21]).
+- Vendor support mechanics: severity levels (2021 agreement, older source, the only one found: Severity One is production down, a 1-hour response and round-the-clock effort; [8]); support bundles, an archive per universe with master and tablet server logs, `.out` and `.err` files, flags and metrics, kept ten days by default ([21]).
 
 ## Gaps and how to answer them (Less important)
 
 - No support title: support experience is a plus, not a must ([1], [2]). Lead with debugging stories and the classifier that cut support processing time 90%.
 - Distributed databases: "Not yet. I know PostgreSQL plans and isolation levels, and I have read how YugabyteDB shards tables into tablets and replicates them with Raft."
 - Incident command: not in your CV. Say so, then how you would run the channel: one lead, one person on customer updates, a timeline.
-- On-call: possible; ask early.
 
 ## Sources (Can skip)
 
@@ -135,7 +133,7 @@ All read 2026-12-23 unless stated; Glassdoor and LeetCode pages were read as sea
 8. Yugabyte, software support services agreement, https://trust.yugabyte.com/legal/software-support-services-agreement-20210329/, 2021-03-29. employer page
 9. Yugabyte, About, https://www.yugabyte.com/about/. employer page
 10. Yugabyte, News, https://www.yugabyte.com/news/?pg=1. employer page
-11. StorageNewsletter, Yugabyte release on growth and new product lines, https://www.storagenewsletter.com/2026/09/17/yugabyte-accelerates-agentic-ai-momentum-with-new-product-lines-global-expansion-and-industry-recognition/, 2026-09-17. news
+11. StorageNewsletter, Yugabyte growth release, https://www.storagenewsletter.com/2026/09/17/yugabyte-accelerates-agentic-ai-momentum-with-new-product-lines-global-expansion-and-industry-recognition/, 2026-09-17. news
 12. DBTA, YugabyteDB 2026.1, https://www.dbta.com/Editorial/News-Flashes/YugabyteDB-20261-Offers-PostgreSQL-Built-for-Agent-Fleets-175492.aspx, 2026-06-26. news
 13. Webull, copy of the Gartner Magic Quadrant release, https://www.webull.com/news/15934390844059648, search summary. news
 14. Simplify, Yugabyte, https://simplify.jobs/c/YugaByte. other
