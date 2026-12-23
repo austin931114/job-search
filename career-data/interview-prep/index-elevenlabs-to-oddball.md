@@ -242,4 +242,4 @@ These are the [tracker](../data/applications.md) rows (as of 2026-12-23) for emp
 - Evidence: no card is rated Strong; 11 are Medium and 31 Weak. Each card's "Evidence strength" line gives its reason in one sentence. Read [candidate reports only] as one or a few people's experience.
 - One Nash documentation page held instructions aimed at AI tools; the researcher ignored them.
 - Refresh: late on 2026-12-23 the cards' study lists were refreshed to link 155 more subjects added to the site that day (industry, online test, hiring and role subjects), and the cards' "Missing from the site" lines were rewritten to match.
-- The site keeps changing. The cards' "Missing from the site" lines rest on word searches of the site; the lists above say where a line is out of date.
+- The site keeps changing. The cards' "Missing from the site" lines, and the lists above, rest on word searches of the site late on 2026-12-23. A subject added after that may cover an item still listed as missing, so search the site before studying an item from another source.
