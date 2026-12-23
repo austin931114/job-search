@@ -108,7 +108,7 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 
 Missing from the site:
 - Pharmacy discount card economics (who pays, fees per fill, the pharmacy benefit manager link): how Optum Perks earns.
-- Health content and marketing analytics (search traffic, conversion from an article to a coupon or a claim): the core of RVO's brands. Only nearby pieces exist: conversion rate for online stores in the study guide section "Ecommerce basics: the order, the funnel and the numbers", and attribution rules in a ROAS practice question of the Industry knowledge guide (`site/interview.html?guide=industry`).
+- Health content and marketing analytics (search traffic, attribution, conversion from an article to a coupon or a claim): the core of RVO's brands. Nearest on the site: conversion rate in the study guide section "Ecommerce basics: the order, the funnel and the numbers", and one ad attribution question in the Industry knowledge guide (`site/interview.html?guide=industry`).
 - Product event tracking (what to log, who owns the spec, how events are tested): the posting asks you to set up tracking upstream.
 - Decision engines (rules or models that pick an offer, and how to prove they work): a named duty.
 - Privacy for consumer health data outside HIPAA (marketing data from health sites and apps): `ind-health` now names Washington's My Health My Data Act and the FTC's Health Breach Notification Rule in one row of the topic "Healthcare rules: where each one stands in December 2026", but not what they require of marketing data.

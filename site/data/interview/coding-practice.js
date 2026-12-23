@@ -166,6 +166,27 @@
     { level: "hard", imp: "less", q: "Code the true fewest transfers for balances +4, +3, -3, -2 and -2.",
       a: "A search: settle person i fully by moving their balance to each person j of the other sign, recurse on i + 1, then undo; stop early on an exact match. It gave 3, against greedy's 4, and agreed with a count by subsets on 300 random cases (tested)." },
     { level: "hard", imp: "more", q: "A job service has 2 workers and a 0.35-second limit. Jobs take 0.2 seconds, 0.5 seconds, raise an error, and a fourth is cancelled while it waits. What are the final statuses?",
-      a: "done, failed (timed out), failed (the error) and cancelled. Right after submitting all four were pending; a moment later the first two were running (tested). [[py-asyncio-task]]" }
+      a: "done, failed (timed out), failed (the error) and cancelled. Right after submitting all four were pending; a moment later the first two were running (tested). [[py-asyncio-task]]" },
+    // ---- third pass (2026-12-23), one report each
+    { level: "medium", imp: "less", q: "Read the rule `a > 1 or b > 2 and c > 3` into rule data. What comes out, and why?",
+      a: "An `any` node holding `a > 1` and an `all` node holding `b > 2` and `c > 3`. `and` binds tighter than `or`, so the parser reads an `or` of `and` groups, with one small function for each level (tested)." },
+    { level: "medium", imp: "less", q: "Two $12.50 receipts from the same cafe, dated 1 and 2 December, and two $12.50 charges posted on 2 and 3 December. Taking the best charge for each receipt sends both receipts to the 2 December charge. What do you change?",
+      a: "Keep it one to one: sort every candidate pair by score and take a pair only if neither side is used yet. The 2 December receipt then took the 2 December charge and the other receipt the other charge; the amounts are equal, so either pairing balances (tested)." },
+    { level: "easy", imp: "less", q: "Your search puts every right article in the top 3 for 3 of 4 labeled questions and none for the fourth, \"can i get my money back\", whose answers are refund articles. What is recall at 3, and why did the fourth miss?",
+      a: "0.75. The question shares no word with the refund articles, so a score built on shared words gives them 0; a keyword score such as BM25 has the same blind spot, and embeddings are what catch the meaning (tested)." },
+    { level: "medium", imp: "less", q: "Thread A takes lock 1 then lock 2; thread B takes lock 2 then lock 1, each pausing in between. What happens, and what is the fix?",
+      a: "A deadlock: each holds the lock the other needs. With A's `acquire` limited to half a second, A gave up and released lock 1, and only then did B finish; with both threads taking lock 1 first, both finished (tested). The fix is one fixed order for taking locks. [[ostep-deadlock]]" },
+    { level: "easy", imp: "less", q: "Keys 900, 1030, 1100 and 1200 are kept in a sorted list. Find the largest key at or below 1050 in O(log n).",
+      a: "1030: `i = bisect.bisect_right(keys, 1050)`, then `keys[i - 1]` if i is above 0, else None (tested). Java's TreeMap calls this `floorKey`. [[py-bisect]] [[java-treemap]]" },
+    { level: "medium", imp: "less", q: "East won 2 of 2 attempts and north 31 of 40, and a success is worth the same in both. You have 10 units and no cap. Why not send all 10 to east?",
+      a: "Two attempts say little. Smoothed with one made-up win and one made-up loss, east is 0.75 and north 0.76, so north edges ahead (tested); better still, set a cap or keep a few units to learn more about the small groups." },
+    { level: "easy", imp: "less", q: "A group has 3 rows, and one has no value. What do pandas `size` and `count` return for it, and which PySpark expressions match them?",
+      a: "3 and 2 (tested with pandas 2.2.2). In PySpark, `count(expr('*'))` counts every row like `size`, and `count('years')` skips nulls like `count`. [[spark-count]]" },
+    { level: "medium", imp: "less", q: "A watch list page ticks every movie as watched. The network tab shows `\"watched\": \"0\"` for a movie that the table stores as 0. Where is the bug?",
+      a: "In the API: the store is right and the response is wrong. It sends the string \"0\", and in JavaScript every non-empty string counts as true; sending `bool(w)` fixed the page (tested). [[mdn-truthy]]" },
+    { level: "easy", imp: "less", q: "A logger is set to INFO. It gets a debug, an info and an error call, then `set_level('ERROR')`, then a warning. Which lines are written?",
+      a: "The info and the error. The debug is below INFO, and the warning is below ERROR once the level has changed (tested)." },
+    { level: "medium", imp: "less", q: "200 of 2,000 users converted without a feature and 240 of 2,000 with it. Is the difference likely to be chance? And with 200 users in each group at the same rates?",
+      a: "With 2,000 in each group, the pooled two-proportion z is 2.02 and the p-value 0.043, below 0.05. With 200 in each, the p-value is 0.52: no evidence either way (tested). [[nist-2prop]]" }
   ];
 })();
