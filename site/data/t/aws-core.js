@@ -925,7 +925,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Every instance gets a system status check, for the AWS host, and an instance status check, for your operating system. Instances built on the Nitro System also get an attached EBS status check, for the volumes they use. Results appear in the console and as CloudWatch metrics such as `StatusCheckFailed_System` and `StatusCheckFailed_AttachedEBS`.",
     "ex": "An instance shows a failed status check in the console. Which check failed decides the next step: a system check means stop and start; an instance check means read the system log and fix the operating system.",
     "vs": "A load balancer health check tests whether an application answers. An instance can pass its EC2 status checks while its application is down.",
-    "test": "System check fails: AWS side; stop and start an EBS-backed instance to move hosts. Instance check fails: customer side, such as network configuration, full disk or kernel. A CloudWatch alarm can reboot or recover the instance automatically.",
+    "test": "System check fails: AWS side; stop and start an EBS-backed instance to move hosts. Instance check fails: customer side, such as network or startup configuration, exhausted memory, a corrupted file system or an incompatible kernel. A full disk is not on AWS's list. A CloudWatch alarm can reboot or recover the instance automatically.",
     "see": [
       "system-status-check",
       "instance-status-check",

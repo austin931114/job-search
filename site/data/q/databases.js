@@ -835,7 +835,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Database Insights charts database load and breaks it down by SQL statement, wait event, host and user, so it shows which statements use the CPU. It replaced the Performance Insights dashboard, which reached end of life on July 31, 2026.",
+    "e": "Database Insights charts database load and breaks it down by SQL statement, wait event, host and user, so it shows which statements use the CPU. It replaced the Performance Insights dashboard in mid-2026. The Performance Insights API still works.",
     "w": [
       "CloudTrail records AWS API calls, such as who modified the instance, not the SQL running inside it.",
       "",
