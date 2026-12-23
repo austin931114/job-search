@@ -475,7 +475,7 @@ A second session checked this work the same day and tried to prove each claim wr
 
 **Study sheets and roles.** `leader` is More important on the data analyst and business operations final rounds and Less on the analytics engineer final round, each with its reason. `pm-people` is Less important on the data analyst and analytics engineer final rounds and the business operations manager round, with a note that its topic on pushing back is More important. `credit` stays Less important on the data scientist case round, with a note that it is More important for Capital One and other card lenders. The role tags that section 9 lists as missing are added, except on the 15 Python rows.
 
-**Drill numbers.** The page numbers each guide's drills from 1, but many pointers in this note and the coverage notes counted from 0, partly because the review's own brief said so. Every pointer now uses the page's number and was checked against the drill text.
+**Drill numbers.** The page numbers each guide's drills from 1, but many pointers in this note and the coverage notes counted from 0, partly because the review's own brief said so. All 284 drill numbers in this note and the 7 coverage and change notes were checked against the drill each line means: 221 were one too low and 1 pointed at a drill that had moved, and all 222 are fixed; 58 were right. Every pointer now uses the page's number.
 
 **For the owner to decide:**
 - Keep the 11 new More important tags above?

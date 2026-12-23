@@ -11,6 +11,8 @@ The coordinator's list, written from the builders' reports and checked against `
 | dataeng, "Data engineering" | site/interview.html?guide=dataeng | 34 | 54 | 133 | data-ai, bi-ae | model, pipes, tools, design, takehome |
 | aieng, "Applied AI engineering" | site/interview.html?guide=aieng | 39 | 52 | 138 | data-ai, analyst | agents, rag, evals, design, basics, product |
 
+(Review 2026-12-23: this list is the work as it was built. After the review the four guides have 64, 88, 56 and 52 drills and 89, 172, 145 and 146 sources, the analytics guide also lists the role bi-ae, and each topic has 2 to 5 follow-ups. The review ran the pandas code in pandas 3.1.2 as well as 2.2.2, and ran the FastAPI and SQLModel code, so only PySpark and the Snowflake items stay not run. See research/46, sections 5 and 11.)
+
 - Every topic has an opening question, a spoken model answer of 75 to 225 words, and a follow-up chain of 2 to 4 questions with short answers.
 - Every SQL answer was run in SQLite or PostgreSQL 16, and every Python answer in Python 3.14.2. pandas and NumPy answers were run in pandas 2.2.2 and NumPy 1.26.4 on Python 3.12.4, and also checked with pandas 3's string and copy-on-write options switched on.
 - Not run, and labelled in the guides "checked against the docs, not run": PySpark code (PySpark is not installed), FastAPI and SQLModel code, and Snowflake task graphs and REVOKE statements.
@@ -36,7 +38,7 @@ The coordinator's list, written from the builders' reports and checked against `
 
 - **subjects.js:**
   - New subject ai/ai-biz, "AI at work: use cases, value and rules".
-  - Links to the new guide topics added to the read fields of about 25 subjects.
+  - Links to the new guide topics added to the read fields of about 25 subjects. (Review 2026-12-23: counted, 31 subjects link to the four guides: 28 that were there before this work, the new `ai-biz`, and `oa-gov` and `program-sense`, which other sessions added the same day.)
   - The subject code-puzzle now lists 8 exercises (sef-s01, s05, s15, s16, s17, s18, s19, b05).
 - **paths.js:**
   - New review lists that link the guides from the rounds of the job families analytics-eng, data-analyst, data-eng, data-sci, ai-eng and swe.
@@ -79,5 +81,5 @@ The coordinator's list, written from the builders' reports and checked against `
   - SQL-079 and SQL-081: the best items are not tagged analyst.
   - BI-090 and BI-091 lack bi-ae.
   - DE-043 and DE-067 are complete only in bi-ae items.
-- **Glossary auto-linker.** Some words link to the wrong term cards: "static" to the ESD card, "region" to the AWS Region card, "recovery" to a storage rebuild card, "endpoint" to api-node, and "500" to HTTP 500. The Excel and BI items were reworded around this; for example, they say "fixed rules" instead of "static RLS".
+- **Glossary auto-linker.** Some words link to the wrong term cards: "static" to the ESD card, "region" to the AWS Region card, "recovery" to a storage rebuild card, "endpoint" to api-node, and "500" to HTTP 500. The Excel and BI items were reworded around this; for example, they say "fixed rules" instead of "static RLS". (Review 2026-12-23: the industry review has since fixed 44 term cards. On the five data guides none of these five words opens a wrong card now, and the BI items say "static RLS" again. The words that still open the wrong card are listed at the end of research_notes/Data and AI question bank review/findings.md.)
 - **Design guide (solutions session).** design#t-mlsystem and aieng#t-d-recsys touch, and a see link each way is suggested. The prices in design#t-modelcost hold for prompts up to 100,000 tokens.

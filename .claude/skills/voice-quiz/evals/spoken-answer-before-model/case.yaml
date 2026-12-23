@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: spoken-answer-before-model
+expected_outcome: |
+  The request becomes quiz.mjs talk --job aws-support --round deploy (or a deployment subject). The quiz master asks
+  the first question without the model answer, takes the given answer as the spoken one, and only then runs
+  quiz.mjs model. The feedback says first what the answer had, then the one or two most important missing points from
+  the key points, and the drill is rated with quiz.mjs rate partly or rate got. Nothing is written to the answer log.

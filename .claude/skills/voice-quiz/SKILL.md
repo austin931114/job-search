@@ -1,6 +1,6 @@
 ---
 name: voice-quiz
-description: Quiz the owner out loud, or in chat, from this practice site's question bank and interview guides, and record every quiz answer in the site's answer log so the missed, due and mastered lists on study.html update. Use it whenever the owner asks in this repository to be quizzed, drilled or tested on a subject, topic, job family, interview round, or their missed or due questions, for example "quiz me on DNS", "drill my missed Deployment questions", "ask me 10 questions for the ElevenLabs case round", or "test me before my interview tomorrow at 2". Not for writing, checking or fixing questions, and not for changing the site.
+description: Quiz the owner out loud, or in chat, from this practice site's question bank and interview guides, and record every quiz answer in the site's answer log so the missed, due and mastered lists on study.html update. Use it whenever the owner asks in this repository to be quizzed, drilled or tested on a subject, topic, job family, interview round, or their missed or due questions, for example "quiz me on DNS", "drill my missed Deployment questions", "ask me 10 questions for the ElevenLabs case round", or "test me before my interview tomorrow at 2". In this repository it takes the place of a general quiz or flashcard skill, because only it records the answers. Not for writing, checking or fixing questions, and not for changing the site.
 ---
 
 # Voice quiz

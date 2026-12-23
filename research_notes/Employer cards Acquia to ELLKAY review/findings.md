@@ -9,7 +9,7 @@ How sources were read: employer pages, posting APIs (Greenhouse, Ashby, Lever, W
 - Facts checked: about 1,450 (several reviewers gave estimates).
 - Problems found: 257, all fixed. About 190 were wrong or unsupported facts, about 50 were breaks of the public repository rules, and about 15 were layout fixes that two reviewers counted in the same column. "Wrong" below uses each reviewer's own count.
 - Layout: at the start, the card checker found 131 problems, all of them layout: 111 missing header lines (Process in one line, Study first, Biggest risk) and 20 Tracker lines in the old shape. At the end it reports 0 problems on all 37 cards.
-- Evidence strength: Capital One went from Strong to Medium and Boomi from Weak to Medium to Weak. The set is now 12 Medium, 1 Medium to Weak, 24 Weak and none Strong.
+- Evidence strength: Capital One went from Strong to Medium and Boomi from Weak to Medium to Weak. The 37 reviewed cards are 12 Medium, 1 Medium to Weak, 24 Weak and none Strong. With the row 118 card, added after the review at Medium to Weak, the set is 12 Medium, 2 Medium to Weak and 24 Weak.
 
 ## One row per card
 
@@ -73,7 +73,7 @@ Other checks:
 - Card checker: all 37 cards, 0 problems at the end. It checks the title, the header lines and their order, the Tracker shape, the Study first links, the nine sections, em and en dashes, every subject and study sheet id, names matching the site, no subject listed twice, More important before Less important before Can skip, and a source for each Can skip.
 - Rule scans over the 37 cards, the index and the 15 note files: form questions without answers and employer requirement lines remain (for example "the form asks about work authorization"); no line states the owner's status or answers. Every person still named is a CEO or a founder. One former American Forests CEO is named as the previous CEO; that is a CEO, so the line stays.
 - Site sample: 10 subject pages and 1 study sheet rendered with the right titles on a local server with a scratch answer log (`worktools`, `ind-saas`, `hire-fit`, `code-data`, `oa-start`, `design-connect`, `ind-fin`, `oa-code-other`, `hire-manager`, `ind-health`, and `prepare.html?job=analytics-eng`).
-- Tracker: 40 rows in the name range have status Applied, Assessment or Interview. 37 have cards here. Row 117 (Amazon Web Services, Support Engineer II, Interview) and row 58 (Clipboard, Assessment) are prepared by other sessions. Row 118 (Amazon Web Services, Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery) has no card in any set. Every card's title, location and pay match its row (Comcast's card title adds "(FreeWheel)"). Where a posting has closed or changed since the row was written (Coinbase row 51, Capital One row 42, Dataiku row 4), the card says so.
+- Tracker: 40 rows in the name range have status Applied, Assessment or Interview. 37 have cards here. Row 117 (Amazon Web Services, Support Engineer II, Interview) and row 58 (Clipboard, Assessment) are prepared by other sessions. Row 118 (Amazon Web Services, Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery) had no card in any set; one was written after the review (see "Added after the review"). Every card's title, location and pay match its row (Comcast's card title adds "(FreeWheel)"). Where a posting has closed or changed since the row was written (Coinbase row 51, Capital One row 42, Dataiku row 4), the card says so.
 
 ## Public repository rules
 
@@ -107,6 +107,7 @@ When it happens:
 - Coinbase (rows 51 and 138): a 30-minute timed reasoning and culture test from an unnamed vendor comes early (one 2026 report: 50 questions in 15 minutes), and both postings expect quarterly in-person working sessions. Row 51's posting is gone, so if a recruiter writes, confirm the role is open.
 - Carrot (row 55): a 60-minute performance task of unreported format; ask whether it is live or a take-home, which tools, and the rule on AI.
 - Beam (row 139): the take-home's rules, including AI use, are not published; ask for them in writing.
+- Amazon Web Services (row 118): if online assessments come, some must be finished within a set time. Ask the recruiter whether the phone screen has a coding problem (one 2025 associate screen had a medium one [candidate reports only]). Amazon asks candidates not to use generative AI tools during interviews unless allowed.
 
 Level, pay, location and other standing issues:
 - ArmorCode (row 140): asks 7+ years in a customer-facing technical role against the CV's 4+; travel up to 25 percent; pay not posted, so the pay limit cannot be checked.
@@ -125,6 +126,7 @@ Level, pay, location and other standing issues:
 - Dataiku (row 4): the tracker note asking which of two requisitions fits is out of date, since the SE II job is gone; the level of the hire is a question for the recruiter.
 - Dune (row 59): practicing on Dune now needs an account with a card, which is the owner's step; pay not posted; the posting prefers New York or London and has quarterly offsites.
 - Backblaze (row 8): req 342 (applied) posts $99,000 to $108,000, and req 370 has the same text at $128,000 to $144,000; both were open, and the tracker leaves the choice to the owner. The hiring manager seats are open too, so the manager may change during the loop.
+- Amazon Web Services (row 118): five office days a week in Arlington; the posting states no travel, while the A2C intern postings say the full-time role travels up to 75 percent, so ask in the first call. An associate seat in an early-career program; base $98,200 to $160,000 in Arlington, which includes $80,000 and has a midpoint of $129,100.
 - Others, no action: Deepgram (row 158) follows up slowly, so ask for the timeline; Confiant (row 73) hires at level III or IV, and report 073 says aim for III; CircleCI (row 22) asks for Mountain or Central time, so ask whether that means where you live or the hours you work; BaubleBar (row 61) has been open since 2026-10-20, with core hours 9 to 6 Eastern; Appspace (row 38) posts no pay, and its form asked about travel; ELLKAY (row 63) had 884 applicants; Affirm (rows 87 and 147) holds an in-person onboarding of unstated place and length; Canvas Medical (row 101) needs nothing.
 
 ## Not fixed, and why
@@ -136,7 +138,7 @@ Level, pay, location and other standing issues:
 
 ## Follow-ups outside this set
 
-1. Tracker row 118 (Amazon Web Services, Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery, applied 2026-12-22) has no interview card.
+1. Done after the review: tracker row 118 (Amazon Web Services, Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery, applied 2026-12-22) had no interview card, and now has `career-data/interview-prep/amazon-web-services-associate-delivery-consultant-ai-ml.md` (see "Added after the review").
 2. Evaluation reports in `career-data/reports/`, which are public: report 042 (lines 39 and 49) and report 101 (line 9) state the owner's residency or work authorization status; report 042 (line 100) gives the owner's form pay answer; report 159's Status line states the owner's answer to an AI-use question; report 202's Status line holds form answers. The owner decides whether to change them.
 3. The CircleCI support engineer's blog handle, removed here, is still in `research/29-support-interview-experiences-2026-12-22.md` and `site/data/interview/support-sources.js`.
 4. `research_notes/Support infra prep verification/web-api.md` line 101 credits a Chainguard hiring manager and assessment account to review RVW95797754; the summaries of 2026-12-23 put it in RVW101963079.

@@ -354,7 +354,7 @@ A second pass, the same day, after the site gained the interview guide `analytic
 How this pass was scored:
 
 - The rules are the same as in the first pass. Covered rows stayed Covered: no item cited in section 1 was removed, because no quiz, exercise or study guide line for statistics or cases changed between the two inventories. Every Shallow and Missing row was scored again.
-- Drills are named analytics#p1 to analytics#p54 in file order, as in the inventory's IP lines. Topics are named analytics#id.
+- Drills are named by the number the page shows them with, from analytics#p1 (a review on 2026-12-23 renumbered them from the inventory's count, which starts at 0). Topics are named analytics#id.
 - One rule is now written down. Where a row reports a follow-up, the site must teach that exact twist. Where a row has no follow-ups and relies on the bank's usual chain, the idea is enough. For example, ST-021 reports "time of day as categories". The site shows how to enter a category (region), but it never shows a numeric input whose effect is not a straight line, so ST-021 stays Shallow. ST-022 to ST-024 rely only on the chain's "categories versus linear" step, and the categories paragraph in analytics#st-regression answers that step.
 - The worked numbers in all 37 topics and 54 drills were checked again by hand, and all of them are right (see the end of this section).
 
