@@ -5,7 +5,7 @@
 **Report:** [024](../reports/024-shopify-2026-12-17.md)
 **Tracker:** #24, score 3.3/5, status Applied (as of 2026-12-23); applied 2026-12-17
 **Researched:** 2026-12-23
-**Sources:** 13 Glassdoor reviews (4 engineering or unnamed roles, 4 Solutions Engineer, 3 online assessment accounts, 2 Partner Manager; all read as search summaries because Glassdoor pages are blocked), 1 Blind post (2021; not re-read: blocked), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (not searched: budget, and Shopify posts there are engineering), about 5 1point3acres posts (engineering and data science, read as search summaries), 0 other candidate reports, 11 employer pages, 8 news and other (about 19 candidate reports in all, at least 6 of them from 2025 or 2026; none for this title). Not searched: Reddit and Indeed (both blocked) and LeetCode Discuss.
+**Sources:** 13 Glassdoor reviews (4 engineering or unnamed roles, 4 Solutions Engineer, 3 online assessment accounts, 2 Partner Manager; all read as search summaries because Glassdoor pages are blocked), 1 Blind post (2021; not re-read: blocked), 0 Reddit threads (blocked), 0 LeetCode Discuss posts (not searched: budget, and Shopify posts there are engineering), about 5 1point3acres posts (engineering and data science, read as search summaries), 0 other candidate reports, 11 employer pages, 8 news and other (about 19 candidate reports in all, at least 6 of them from 2025 or 2026; none for this title). Not searched: Indeed (blocked).
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: no candidate report covers a Partner Solutions Architect loop; this card uses Shopify's printed steps plus Solutions Engineer loops (2022 to 2024) and Partner Manager loops (2025) as labeled stand-ins.
 **Process in one line:** an online assessment (a cognitive and personality test in 2025 and 2026 reports), a Life Story conversation about your career, a craft assessment, then craft interviews that may include project deep dives, a design critique, a SQL dataset exercise or solving a problem with an interviewer; the order varies; about 4 to 6 steps over 2 weeks to a few months.
@@ -14,7 +14,7 @@
 
 ## The 15-minute version (More important)
 
-- Who the job serves: not agencies. It onboards high-value cross-border commerce partners (Merchant of Record and duties or landed-cost providers) and tax partners (calculation, filing and remittance, compliance and fiscalization). You advise them during their build rather than build it, and keep them on an established timeline to adoption and activation (as of 2026-12-23; [1]).
+- Who the job serves: not agencies; it onboards high-value cross-border commerce partners (Merchant of Record and duties or landed-cost providers) and tax partners (calculation, filing and remittance, compliance and fiscalization). You advise them during their build rather than build it, and keep them on a set timeline to adoption and activation (as of 2026-12-23; [1]).
 - What decides it: no one has reported this title's loop. The labeled stand-in is Shopify's Solutions Engineer loop (2022 to 2024): recruiter, Life Story, hiring manager, then a case or a demo for a mock business, with questions on how you handle platform limitations [candidate reports only] ([11]). Expect your form answer on "the most complex Cross Border or Tax project you've supported" to come back (as of 2026-12-17; [25]).
 - The online assessment: 2025 and 2026 reports describe a cognitive test, often with a personality test, sometimes before any human conversation; one report names the vendor Criteria Corp [candidate reports only] ([12] [13]). Practice one timed cognitive test (short verbal, number and logic items) before it arrives.
 - The one exercise to practice: a one-page walk-through of an international order with a Merchant of Record (the company that sells to the shopper and owns the tax duty): duty-inclusive prices, checkout, an edited or refunded order, and who remits the tax. Shopify's Fall '26 Edition added duty-inclusive prices in Managed Markets and has Shopify Tax calculate, collect and remit US sales tax for new merchants (as of 2026-10-28; [8] [9]).
@@ -55,28 +55,27 @@ Typical: 4 to 6 steps. Time to offer: single reviews report about 2 to 4 weeks [
 ### Craft assessment and craft interviews (More important)
 - What they probe: deep dives on past projects, a design critique, exploring a dataset using SQL, or solving a problem with an interviewer (read 2026-12-23; [1]). The posting wants deep expertise in web technologies, APIs, integrations and data flows, command of Shopify's architecture, and someone who designs and validates complex architectures ([1]).
 - Reported, stand-in (Solutions Engineer, 2022 to 2024): how you handle conversations about platform limitations; performance issues you have seen with large-scale integrations, and how you solved them; your Shopify and entrepreneurial experience; one thing you achieved in your last role. One candidate was rejected for lack of ecommerce experience. Follow-ups: not reported [candidate reports only] ([11]).
-- Likely: walk through an international order from the shopper clicking Buy to the tax being remitted; a Merchant of Record partner wants to take over pricing and duties, so which parts of Shopify would they touch and what would you check first; advising another company's engineers on an integration you did not own [inferred from JD].
-- A likely follow-up chain for the cross-border question, not reported: where duties are calculated and shown; what happens on a refund or an edited order; which side holds the tax liability; how you would test it before launch [inferred from JD].
-- Your angle: the SQL option is your strongest ground. For the design critique, review a partner's integration design out loud: what it depends on, where it fails, what you would change and why. Use the Proptimal extraction pipeline ([Data Accuracy]: 40 rows to all 301) for "a data flow you fixed".
+- Likely: walk through an international order from Buy to the tax being remitted; a Merchant of Record partner wants to take over pricing and duties: which parts of Shopify would they touch, and what would you check first; advising another company's engineers [inferred from JD]. A likely follow-up chain, not reported: where duties are shown; a refund or an edited order; who holds the tax liability; how you test before launch [inferred from JD].
+- Your angle: the SQL option is your strongest ground. For the design critique, review a partner's integration design out loud: what it depends on, where it fails, what you would change. Use the Proptimal extraction pipeline ([Data Accuracy]: 40 rows to all 301) as a data flow you fixed.
 - AI tools: Shopify publishes no candidate rule. Engineering posts say AI tools such as Cursor were allowed in pair programming if you understood and checked the code (2025 to 2026; [15]) [candidate reports only]; ask before the craft assessment.
 
 ### Partnerships-side conversations (Less important)
-- Reported, nearby Partner Manager loops (2 reports, April and October 2025, both without offers): why you want to work at Shopify; your current role's duties; no case study described. Follow-ups: not reported [candidate reports only] ([14]).
-- Your angle: describe the job as a technical account role for a set of platform partners: their architecture on Shopify's APIs, a launch plan, and the issues between their engineers and Shopify's product teams [inferred from JD].
+- Reported, nearby Partner Manager loops (April and October 2025, no offers): why Shopify; your current duties; no case study [candidate reports only] ([14]).
+- Your angle: technical account work for platform partners: their architecture on Shopify's APIs, a launch plan, and issues between their engineers and Shopify's product teams [inferred from JD].
 
 ## Values and the behavioral round (More important)
 
 - Shopify publishes no single named values list. Its candidate guide has sections on craftsmanship, decreasing friction for entrepreneurs and reflexive AI use, and says everyone must re-qualify for their job every year (read 2026-12-23; [2]).
-- CEO Tobi Lütke's March 2025 memo, reproduced on Shopify's AI usage page, says AI usage questions go into performance and peer reviews and that teams must show why AI cannot do the work before asking for more headcount (read 2026-12-23; [3]); it became public in April 2025 (as of 2025-04-08; [19] [20]).
+- CEO Tobi Lütke's March 2025 memo, on Shopify's AI usage page, puts AI usage into performance and peer reviews, and makes teams show why AI cannot do the work before asking for headcount (read 2026-12-23; [3]); it became public in April 2025 ([19] [20]).
 - The posting asks for hands-on experience building and shipping with AI tools and models, and a high learning aptitude ([1]).
 - The Life Story is the behavioral round; no rubric is published (read 2026-12-23; [1] [2]).
 
 Stories to have ready:
-- AI at work: the human-in-the-loop LLM agent at Proptimal ([Agentic]) and prompt caching ([Cost]).
+- AI at work: the human-in-the-loop agent at Proptimal ([Agentic]) and prompt caching ([Cost]).
 - Advising engineers you do not manage: guiding the Aden/Hive open-source project ([Community]).
 - Learning a new domain fast: patent classification at UC Berkeley Haas ([Fine-Tuning]).
 - Keeping a project on a timeline: technical lead and product owner at Proptimal ([Leadership]).
-- A data standard across many sources: the normalized CVE database at CrowdStrike ([Standards]), as your nearest match to tax and duty data from many providers.
+- A data standard across many sources: the normalized CVE database at CrowdStrike ([Standards]), the nearest match to tax and duty data from many providers.
 
 ## Company facts (Less important; the first three bullets More important)
 
@@ -114,7 +113,7 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 
 Missing from the site:
 - Ecommerce and Shopify platform basics: the Admin GraphQL API, apps and app extensions, checkout extensibility, Shopify Functions, webhooks and Markets.
-- Cross-border commerce: Merchant of Record, duties and landed cost, DDP versus DDU, Managed Markets with Global-e. The core of the job.
+- Cross-border commerce, the core of the job: Merchant of Record, duties and landed cost, DDP versus DDU, Managed Markets with Global-e.
 - Sales tax and VAT basics: nexus (when a seller must collect a state's tax), calculation, filing and remittance, fiscalization.
 - Agentic commerce: the Universal Commerce Protocol, the Catalog API, Checkout MCP and Agentic Storefronts.
 - The Shopify partner program: how partners are paid and listed.

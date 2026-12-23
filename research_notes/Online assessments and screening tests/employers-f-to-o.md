@@ -1,5 +1,13 @@
 # Online assessments and screening tests sent by employers F to O (2025 and 2026)
 
+## Corrections from the review of 2026-12-23
+
+These notes are a dated log and stay as written. Where a line below disagrees with one of these bullets, the bullet is right.
+
+- **Lumen names a test platform.** The notes said no source names a test platform for Lumen (Lumen row in section 1, the "No test platform is named" line, the Lumen section and the "No primary source" line). Lumen's careers FAQ names a Vervoe skills assessment for some roles, tailored to each job. Lumen asks you to finish it as soon as possible and at the latest within 3 days of applying, and considers only those who finish it. The saved posting (req 344886) still has no assessment wording. Sources: https://jobs.lumen.com/global/en/faq (no date shown, read 2026-12-23) and https://jobs.lumen.com/global/en/interviewing-at-lumen (no date shown).
+- **Microsoft's Codility timing.** The notes said 2 coding problems in about 80 to 110 minutes (Microsoft row and the Microsoft section). The cited Blind thread gives 2 problems in 70 minutes. Other Blind threads, seen only as snippets, give 2 to 4 problems in 60 to 140 minutes, and most are old. Source: https://www.teamblind.com/post/microsoft-codility-test-for-senior-swe-gejqpvoc (2022-01-17, candidate report).
+- **Keeper's vendor.** The notes said no source names Keeper's vendor and that Predictive Index was only a guess. A prep site, seen only as a search summary, names Predictive Index for Keeper, so PI is likely but still not confirmed; Keeper's postings mention assessment providers but name none. Sources: https://dataford.io/interview-guides/keeper-security/marketing-analytics-specialist (prep site, undated) and Keeper's Greenhouse posting 4566217009 (updated 2026-12-22).
+
 ## 1. Which tests each employer sends, for which role type (the employer rows)
 
 ### Takeaway

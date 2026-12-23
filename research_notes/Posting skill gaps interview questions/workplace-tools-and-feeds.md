@@ -2,7 +2,7 @@
 
 Researched 2026-12-23. Covers support engineer, implementation and customer success, solutions, sales or revenue operations, and data analyst jobs in the United States. I checked product facts against the vendors' own docs. Interview evidence is secondary: prep guides, Glassdoor and Indeed reports, one Blind thread and staffing firm articles. I count it for each group. "(search summary)" marks a fact that came from the search tool's summary of a page I did not open myself. Treat those as a little weaker than fetched pages. No Reddit thread came up for any query.
 
-Tags: **More important**, **Less important** and **Can skip** reflect how often the interview evidence asks about an item, weighed against how often the owner's 170 saved postings name the tool.
+Tags: **More important**, **Less important** and **Can skip** reflect how often the interview evidence asks about an item, weighed against how often the owner's 170 saved postings name the tool. (Second review, 2026-12-23: Can skip is kept only for memorized trivia, such as menu paths and plan tiers, or for an item a source shows the round does not test. The other Can skip items are now Less important.)
 
 ## Key question 1: How often do recruiters screen on a named tool, and how much does it matter compared with the ideas behind it?
 
@@ -74,7 +74,7 @@ The best documented practical test is the spreadsheet task: a pivot table, a loo
 - **Less important:** writing JQL live. Learn the 5 clause patterns in key question 4 so you can write one on a whiteboard.
 - **Less important:** talking through a HubSpot workflow or a Zap: trigger, filter or branch, action, error path, then test plan.
 - **Less important (CS jobs):** a mock EBR or QBR presentation. That is a customer success skill, not a tool skill, so it belongs to a different study note.
-- **Can skip:** an exercise inside a vendor's product, unless you are interviewing at that vendor.
+- **Less important:** an exercise inside a vendor's product; More important when you are interviewing at that vendor. (Can skip until the second review.)
 
 ### Gaps
 - Outside Zendesk itself (2021), I found no candidate report of a Zendesk macro exercise. I also found no 2025 or 2026 candidate report of a HubSpot workflow build test, a live JQL test or a Zapier build test.
@@ -312,7 +312,7 @@ The 60-second answers below follow this pattern. Words in square brackets are fo
 Tags
 - **More important:** JQL basics, work types and workflows, filters and boards. 12 postings name Jira, and prep guides ask candidates to write a query.
 - **Less important:** Confluence (6 postings, no interview source). Know that it holds runbooks and known-issue pages linked from tickets.
-- **Can skip:** Slack or Teams as tools (no interview source). How you communicate during an incident is asked in other rounds, covered in other notes.
+- **Less important:** Slack or Teams as tools (no interview source, and little to learn about the tools themselves; Can skip until the second review, but 10 saved postings name them). How you communicate during an incident is asked in other rounds, covered in other notes.
 
 Likely questions and follow-ups
 - "Have you used Jira?" Follow-up: "How would you find all open escalations older than a week?"
@@ -378,7 +378,7 @@ Tags
 - **More important (RevOps, CS, solutions):** objects, properties, associations, pipelines, workflow enrollment, and imports that use a unique ID. 9 postings name HubSpot.
 - **Less important:** Salesforce details such as objects, fields, reports and validation rules, unless the title says admin. I verified no Salesforce facts.
 - **Less important (CS jobs only):** Gainsight's health scores, CTAs and Journey Orchestrator. 3 postings (5 in the first count, which matched "Catalyst" in an investor list; corrected 2026-12-23), and Gainsight's own postings say "preferred".
-- **Can skip:** HubSpot marketing email design and plan tiers.
+- **Can skip:** HubSpot plan tiers (trivia). **Less important:** HubSpot marketing email design, which no saved posting asks for (Can skip until the second review).
 
 Likely questions and follow-ups
 - "Describe your experience with Salesforce or HubSpot." Follow-up: "How would you audit CRM data hygiene?"
@@ -435,7 +435,7 @@ Key terms
 #### E. BI tools other than Tableau, Power BI and Looker: Sigma, Domo, Qlik, Metabase
 Tags
 - **Less important:** 8 postings (9 in the first count, which matched "Two Sigma"; corrected 2026-12-23), but no interview source found. Prepare the general BI answer and one or two facts per tool.
-- **Can skip:** Qlik's load scripts and Domo's Magic ETL, unless the posting names them. Both are unverified here.
+- **Less important:** Qlik's load scripts and Domo's Magic ETL; More important when the posting names the tool. Both are unverified here. No saved posting names Qlik, and 1 names Domo. (Can skip until the second review.)
 
 Likely questions and follow-ups (my inference from what other BI rounds ask, not from a source)
 - "Have you used Sigma or Domo?" Follow-up: "How would you check that a dashboard number is right?"

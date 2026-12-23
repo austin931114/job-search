@@ -81,7 +81,7 @@ Divide a salary by 2,080 hours (52 weeks of 40 hours) to get a base hourly figur
 ### Inferences
 Multipliers from the BLS September 2026 data (my arithmetic). "W2 factor" leaves out legally required benefits because the W2 agency pays them; "1099 factor" includes them.
 - All private workers: W2 1.33; 1099 1.43.
-- Management, professional and related: W2 1.37; 1099 1.46.
+- Management, professional and related: W2 1.36; 1099 1.46. (The review of 2026-12-23 corrected the W2 figure: (79.78 minus 5.12) divided by 54.70 is 1.365.)
 - Professional and related: W2 1.35; 1099 1.44.
 - Professional and business services, management, professional and related: W2 1.38; 1099 1.47.
 - Information industry, management, professional and related: W2 1.45; 1099 1.54.
