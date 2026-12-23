@@ -12,7 +12,7 @@ Neil Churman, President and CEO. Woolpert's own release announced his promotion 
 ### Cited Findings
 - "Woolpert has promoted Neil Churman to chief executive officer." He had been president since early 2024. He succeeded Scott Cattran, who had led the company since 2015 and became executive chairman, continuing to lead the board (as of 2025-01-23; [Woolpert news release](https://woolpert.com/news/woolpert-appoints-neil-churman-as-chief-executive-officer/)).
 - April 24, 2026: "The ranking highlights Woolpert's momentum under President and CEO Neil Churman"; Woolpert placed No. 36 on Engineering News-Record's 2026 Top 500 Design Firms list, up from its previous position (as of 2026-04-24; [Amerisurv](https://amerisurv.com/?p=24647)).
-- The search for "Woolpert CEO 2026" returned only executive hires below the CEO in 2025 and 2026, such as an executive vice president of global operations and one of infrastructure, and no CEO change (as of 2026-12-23; search summary; round 1 also found none on Woolpert's news page).
+- The search for "Woolpert CEO 2026" found a biography page updated April 12, 2026 that still lists him as President and Chief Executive Officer, and an April 2026 hire of an executive vice president for global operations below him; the summary found no CEO change in 2026 (as of 2026-12-23; [The Official Board, Neil Churman](https://www.theofficialboard.com/biography/neil-churman-d79g7), search summary).
 
 ### Inferences
 - Use "Neil Churman, President and CEO since January 2025" on the card.

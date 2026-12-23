@@ -13,11 +13,11 @@ Why the study site missed many of the questions in Amazon's online assessment an
 | 2026-12-16, the day of the online assessment (commit 790a612) | 68 | 45 | 91 |
 | 2026-12-22, the morning of the recruiter call (f19cd33) | 80 | 42 | 82 |
 | 2026-12-23, the morning of this audit (dc9caf9) | 164 | 35 | 5 |
-| 2026-12-23, after this audit (working tree) | [after] | [after] | [after] |
+| 2026-12-23, after this audit (working tree, 13:44) | 196 | 5 | 3 |
 
 - **On the morning of the recruiter call, not one of the 47 Deployment questions was Covered** (0 Covered, 7 Shallow, 40 Missing), and only 12 of 42 Web and Mobile questions. The Deployment guide was written that afternoon.
 - **What was still missing this morning was depth.** No follow-up on the site went more than one level, and the 23 Deployment study guide sections had no follow-up questions at all. Reports from 2024 and 2025 say the interviewer keeps going "until you cannot answer" and asks for the exact setting name or SQL behind any claim.
-- **This audit added follow-up chains:** an opening question, a spoken answer of about 60 seconds, then 2 or 3 follow-ups that go deeper, each with a short answer. [after: counts of sections, chains and quiz questions.]
+- **This audit added follow-up chains:** an opening question, a spoken answer of about 60 seconds, then 2 or 3 follow-ups that go deeper, each with a short answer. In all: 29 study guide sections with 103 chains and 261 follow-ups, and 67 quiz questions. Afterwards 196 of the 204 rows were Covered. Every Deployment, Web and Mobile, Data, Databases and AI and ML row is now Covered. The 8 rows left are Linux, Windows and networking items, and 5 of them are tagged Can skip.
 - **Study these 15 topics first:** see [The 15 topics to study first](#the-15-topics-to-study-first).
 
 ## Why the earlier research missed the questions
@@ -40,18 +40,29 @@ Why the study site missed many of the questions in Amazon's online assessment an
 
 | Area | Rows | 12-16 | 12-22 morning | 12-23 morning | After |
 |---|---|---|---|---|---|
-| Deployment | 47 | 0 / 6 / 41 | 0 / 7 / 40 | 31 / 16 / 0 | [after] |
-| Web and Mobile | 42 | 12 / 9 / 21 | 12 / 10 / 20 | 40 / 2 / 0 | [after] |
-| Networking | 28 | 19 / 3 / 6 | 23 / 2 / 3 | 26 / 1 / 1 | [after] |
-| Linux and OS | 32 | 12 / 9 / 11 | 13 / 8 / 11 | 24 / 6 / 2 | [after] |
-| Troubleshooting | 10 | 6 / 2 / 2 | 6 / 2 / 2 | 10 / 0 / 0 | [after] |
-| Scripting | 4 | 0 / 2 / 2 | 0 / 2 / 2 | 3 / 1 / 0 | [after] |
-| Data | 26 | 10 / 10 / 6 | 17 / 7 / 2 | 17 / 7 / 2 | [after] |
-| Databases | 11 | 6 / 3 / 2 | 6 / 3 / 2 | 10 / 1 / 0 | [after] |
-| AI and ML | 4 | 3 / 1 / 0 | 3 / 1 / 0 | 3 / 1 / 0 | [after] |
-| **All** | **204** | **68 / 45 / 91** | **80 / 42 / 82** | **164 / 35 / 5** | [after] |
+| Deployment | 47 | 0 / 6 / 41 | 0 / 7 / 40 | 31 / 16 / 0 | 47 / 0 / 0 |
+| Web and Mobile | 42 | 12 / 9 / 21 | 12 / 10 / 20 | 40 / 2 / 0 | 42 / 0 / 0 |
+| Networking | 28 | 19 / 3 / 6 | 23 / 2 / 3 | 26 / 1 / 1 | 26 / 1 / 1 |
+| Linux and OS | 32 | 12 / 9 / 11 | 13 / 8 / 11 | 24 / 6 / 2 | 27 / 3 / 2 |
+| Troubleshooting | 10 | 6 / 2 / 2 | 6 / 2 / 2 | 10 / 0 / 0 | 10 / 0 / 0 |
+| Scripting | 4 | 0 / 2 / 2 | 0 / 2 / 2 | 3 / 1 / 0 | 3 / 1 / 0 |
+| Data | 26 | 10 / 10 / 6 | 17 / 7 / 2 | 17 / 7 / 2 | 26 / 0 / 0 |
+| Databases | 11 | 6 / 3 / 2 | 6 / 3 / 2 | 10 / 1 / 0 | 11 / 0 / 0 |
+| AI and ML | 4 | 3 / 1 / 0 | 3 / 1 / 0 | 3 / 1 / 0 | 4 / 0 / 0 |
+| **All** | **204** | **68 / 45 / 91** | **80 / 42 / 82** | **164 / 35 / 5** | **196 / 5 / 3** |
 
-Each cell is Covered / Shallow / Missing.
+Each cell is Covered / Shallow / Missing. The scores after this audit are in [bank_scores_after.md](../research_notes/Amazon%20support%20interview%20question%20bank/bank_scores_after.md). 32 rows moved up, all to Covered, and none moved down. A few of those moves come from other sessions' work on the same day: B133 (LVM) and B145 (Windows crashes) were raised by new Linux and IT support material, not by this audit.
+
+**Still Shallow or Missing after this audit (8 rows):**
+
+- **More important:** B121, what the kernel is and how a kernel process differs from a user process. It is Shallow: the site explains system calls, signals and memory, but no answer covers the kernel as a whole or kernel mode against user mode.
+- **Less important:** B134, slow NFS or SMB file sharing, and B146, Windows administration (Sysprep and the registry are missing). Both are Shallow.
+- **Can skip:**
+  - Shallow: B116 (OSPF) and B163 (PowerShell basics).
+  - Missing: B117 (Ethernet cable color order), B148 (an overheating device) and B149 (where cache files are kept).
+  - Each rests on one source, a vendor list or a report from before 2024.
+
+The Linux and Windows rows belong to the topics of the support and infrastructure question bank (note 44), which was editing those guides at the same time, so this audit left them to it.
 
 ## What was added
 
