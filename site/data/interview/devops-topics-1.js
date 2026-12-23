@@ -22,7 +22,7 @@
       basis: "work", own: "One image you made smaller or faster, with the numbers before and after.", s: "d-history d-opt d-multi g-understand" },
 
     { id: "dfail", group: "docker", imp: "more", title: "Build and start errors: what the message means",
-      terms: ["build-cache", "shebang", "port", "no-space-left"],
+      terms: ["build-cache", "daemon", "rate-limit", "published-port", "no-space-left"],
       what: "Ask which stage failed. A build error is in the build output. If the container never started, `docker run` itself prints the reason. If it started and died, the reason is in `docker logs`. [[d-exit d-runref]]",
       table: { head: ["You see", "It means", "Check first"], rows: [
         ["`failed to compute cache key`, `not found`", "`COPY` can't find the file in the build folder [[d-ctx]]", "The path, the folder you build from, and `.dockerignore`"],

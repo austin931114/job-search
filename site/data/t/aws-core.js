@@ -922,7 +922,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "status check"
     ],
     "short": "An automatic test that EC2 runs every minute on each instance, reporting OK or impaired, to catch host, network and operating system problems.",
-    "more": "The two main ones are the system status check, for the AWS host, and the instance status check, for your operating system. Results appear in the console and as CloudWatch metrics such as `StatusCheckFailed_System`.",
+    "more": "Every instance gets a system status check, for the AWS host, and an instance status check, for your operating system. Instances built on the Nitro System also get an attached EBS status check, for the volumes they use. Results appear in the console and as CloudWatch metrics such as `StatusCheckFailed_System` and `StatusCheckFailed_AttachedEBS`.",
     "ex": "An instance shows a failed status check in the console. Which check failed decides the next step: a system check means stop and start; an instance check means read the system log and fix the operating system.",
     "vs": "A load balancer health check tests whether an application answers. An instance can pass its EC2 status checks while its application is down.",
     "test": "System check fails: AWS side; stop and start an EBS-backed instance to move hosts. Instance check fails: customer side, such as network configuration, full disk or kernel. A CloudWatch alarm can reboot or recover the instance automatically.",
@@ -1125,10 +1125,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "EBS-backed"
     ],
     "short": "Network-attached block storage for EC2: a virtual disk that keeps its data when the instance stops and can be backed up with snapshots.",
-    "more": "A volume lives in one Availability Zone and attaches to instances there. Volume types trade price against performance: gp3 is the current general purpose SSD type, io2 gives high and steady IOPS, and st1 and sc1 are cheaper hard disk types.",
+    "more": "A volume lives in one Availability Zone and attaches to instances there. A Multi-AZ volume (gp3 or io2, chosen when it is created) also keeps a synchronous copy in a second zone, and you fail over to it by hand. Volume types trade price against performance: gp3 is the current general purpose SSD type, io2 gives high and steady IOPS, and st1 and sc1 are cheaper hard disk types.",
     "ex": "A customer cannot attach a volume to an instance. The volume is in `us-east-1a` and the instance in `us-east-1b`. Fix: snapshot the volume and create a new one from it in `us-east-1b`.",
     "vs": "Instance store is local to the host and temporary. S3 is object storage over HTTPS. EBS is a persistent disk, usually attached to one instance.",
-    "test": "EBS volumes are bound to one Availability Zone; snapshots move the data elsewhere. An EBS-backed instance can stop and start with its data intact. For slow disks, check the volume type and its IOPS and throughput limits.",
+    "test": "EBS volumes are bound to one Availability Zone (a Multi-AZ volume keeps a standby copy in a second zone, but fails over only by hand); snapshots move the data elsewhere. An EBS-backed instance can stop and start with its data intact. For slow disks, check the volume type and its IOPS and throughput limits.",
     "see": [
       "gp3",
       "iops",
@@ -1274,7 +1274,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "Each Region has at least three. Spreading resources over two or more zones protects against losing one. Zone names like `us-east-1a` may point to different physical zones in different accounts; AZ IDs like `use1-az1` never do.",
     "ex": "Two accounts both report problems in `us-east-1a`, but their AZ IDs differ, so they are in different physical zones. Ask for AZ IDs when comparing across accounts.",
     "vs": "A Region is a geographic area containing several Availability Zones. A subnet lives in one zone; a VPC spans all zones of its Region.",
-    "test": "High availability means at least two Availability Zones: subnets, instances or Multi-AZ databases in each. EBS volumes and subnets are zonal; S3 and DynamoDB are Regional.",
+    "test": "High availability means at least two Availability Zones: subnets, instances or Multi-AZ databases in each. EBS volumes and subnets are zonal (an EBS Multi-AZ volume adds a standby copy in a second zone); S3 and DynamoDB are Regional.",
     "see": [
       "region",
       "subnet",

@@ -216,13 +216,16 @@ window.PATHS = {
       match: 'data engineer|\\betl\\b|data platform|data infrastructure|data warehouse|snowflake|databricks|big data|data (systems|architect|integration)|database (engineer|specialist|developer|admin)',
       also: ['Associate Data Engineer', 'Snowflake Data Engineer', 'Data Platform Engineer', 'ETL Developer'],
       about: 'You move data from where it starts to where it is used, on time and complete.',
-      sure: 'Thin: five postings, one employer that prints its steps, and a few single reports. There is no interview guide of its own, so this sheet takes its parts from the study guide for data and AI and from the BI, design and database guides. (Research note 13)',
+      sure: 'Thin: the 8 analytics and data engineer postings applied to, 11 data engineer reports read mostly as summaries, and the printed steps of Amazon and Coinbase. There is no interview guide of its own, so this sheet takes its parts from the study guide for data and AI and from the BI, design and database guides. (Research notes 13 and 37)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter' },
-        { id: 'sqlpy', name: 'SQL and Python, live', what: 'One report from 2026 describes four SQL questions and two in Python, from easy to medium. Some teams that work like software teams ask algorithm puzzles.', more: ['sql', 'code-data'], less: ['db-slow', 'code-puzzle', 'code-read', 'reconcile'] },
-        { id: 'tech', name: 'Pipelines, models and tools', short: 'Pipelines and tools', what: 'A load that runs twice, rows that arrive late, a table that is too slow or too expensive. Read the tools that the posting names.', more: ['pipes', 'model', 'quality', 'warehouse', 'stream'], less: ['dbt', 'reconcile', 'db-choose', 'dynamo', 'azure', 'pipeline', 'terraform'], review: ['bi'] },
+        { id: 'test', name: 'Online test', what: '3 of 11 reports start with a HackerRank or CodeSignal test of SQL and Python. The employer decides whether its AI helper is on, so ask.', more: ['sql', 'code-data', 'tests'], less: ['code-puzzle'] },
+        { id: 'sqlpy', name: 'SQL and Python, live', what: 'Live SQL came up in 6 of 11 reports, and Python in 6. One report from 2026 describes four SQL questions and two in Python, from easy to medium. Some teams that work like software teams ask algorithm puzzles.',
+          more: ['sql', 'code-data', ['code-read', '6 of the 8 postings applied to name debugging, and Coinbase has candidates debug a code base live.'], ['reconcile', 'Two numbers that should agree: a common data engineer SQL task.']], less: ['db-slow', 'code-puzzle'] },
+        { id: 'tech', name: 'Pipelines, models and tools', short: 'Pipelines and tools', what: 'A load that runs twice, rows that arrive late, a table that is too slow or too expensive. Read the tools that the posting names.',
+          more: ['pipes', 'model', 'quality', ['warehouse', 'Snowflake is in 6 of the 8 postings applied to.'], ['dbt', 'If the posting names it: 6 of the 8 postings applied to do.']], less: [['stream', 'More important if the posting names Kafka, Spark or streaming: 3 of the 8 do.'], 'reconcile', 'db-choose', 'dynamo', 'azure', 'pipeline', 'terraform'], review: ['bi'] },
         { id: 'design', name: 'Design a data system', short: 'Design', what: 'You draw the way of the data from the source to the report, and say what happens when a part fails. One candidate showed slides for about 25 minutes, and then had 20 minutes of questions.', more: ['design-how', 'pipes', 'stream', 'design-defend'], less: ['model', 'warehouse', 'design-blocks', 'survive', 'quality'], review: ['design'] },
-        { id: 'takehome', kind: 'takehome', more: ['takehome', 'quality', 'model'], less: ['pipes', 'code-data'] },
+        { id: 'takehome', kind: 'takehome', more: ['takehome', 'quality', 'model', ['pipes', 'Guides for data engineer take-homes check first that a rerun does no harm.'], ['code-data', 'These take-homes are Python and SQL builds.']] },
         { id: 'final', kind: 'final' }
       ] },
 
@@ -277,8 +280,8 @@ window.PATHS = {
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-analyst'] },
         { id: 'takehome', kind: 'takehome', name: 'Take-home with business data', short: 'Take-home', what: 'A file with customers, deals or orders, and a question from the business. Look for the same account twice, empty fields and totals that do not match. Then answer the question, and say what you assumed.', more: ['takehome', 'reconcile', 'salesops', 'ai-tools', 'quality'], less: ['excel', 'sql', 'explain', 'project'] },
-        { id: 'tech', name: 'Interview: data, CRM and process', short: 'Technical', what: 'How a sales pipeline works, how you find and repair bad data, and how you would automate one step.', more: ['salesops', 'reconcile', 'sql', 'excel'], less: ['metrics', 'dash', 'design-connect', 'powerbi', 'quality'], review: ['bi'] },
-        { id: 'case', name: 'Business case', what: 'A number moved, or two teams disagree. Split it into parts, and end with one recommendation.', more: ['bizcase', 'metrics', 'explain'], less: ['pm-agile', 'stats', 'dash'] },
+        { id: 'tech', name: 'Interview: data, CRM and process', short: 'Technical', what: 'How a sales pipeline works, how you find and repair bad data, and how you would automate one step.', more: ['salesops', 'reconcile', 'sql', 'excel', ['pm-agile', 'For business analyst titles: user stories, acceptance criteria and process maps.']], less: ['metrics', 'dash', 'design-connect', 'powerbi', 'quality'], review: ['bi'] },
+        { id: 'case', name: 'Business case', what: 'A number moved, or two teams disagree. Split it into parts, and end with one recommendation.', more: ['bizcase', 'metrics', 'explain'], less: [['pm-agile', 'More important for business analyst titles: the case can be a set of requirements to write.'], 'stats', 'dash'] },
         { id: 'manager', kind: 'manager' },
         { id: 'final', kind: 'final' }
       ] },
