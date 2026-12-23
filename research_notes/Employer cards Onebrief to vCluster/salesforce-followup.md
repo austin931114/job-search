@@ -11,7 +11,7 @@ Blind gave two new Salesforce reports, both from December 2025. 1point3acres and
 - 1point3acres and other Mandarin sources: searched twice ("Salesforce FDE 面经" on the open web; "Salesforce FDE forward deployed 面试" on 1point3acres.com). None found for Salesforce FDE. The only Salesforce hit was a 2022 referral post unrelated to FDE; the other hits were FDE posts about Google, Palantir and other employers (searched 2026-12-23).
 - Blind: found 2 new reports ([FDE tech interview, 2025-12-11](https://www.teamblind.com/post/salesforce-fde-tech-interview-od4c5cn4); [Deployment Strategist leadership role, 2025-12-21](https://www.teamblind.com/post/deployment-strategist-leadership-role-salesforce-6wdlqhu1)). Re-read 1 known post ([Salesforce AI FDE, 2025-10-01](https://www.teamblind.com/post/salesforce-ai-forward-deployed-engineer-ing24ep7)): still no interview detail; one reply calls the process chaotic, others are about Amazon, Globant, Cisco and other employers (read 2026-12-23).
 - LeetCode Discuss: searched once. None for FDE. Salesforce software engineer posts (MTS, SMTS, LMTS, full stack) exist; see section 2 (search summary, 2026-12-23).
-- Glassdoor: searched three times (search summaries only). New details for FDE reviews and for nearby solutions engineer reviews; see sections 2 and 3.
+- Glassdoor: searched twice (search summaries only). New details for FDE reviews and for nearby solutions engineer reviews; see sections 2 and 3.
 - Reddit: not searched (blocked to all tools in this session). Indeed: not searched (blocked).
 - Salesforce's own pages: [How we hire](https://www.salesforce.com/company/careers/culture/how-we-hire/) re-read on 2026-12-23 (section 4). The datainterview.com FDE guide returned HTTP 429 and was not read.
 

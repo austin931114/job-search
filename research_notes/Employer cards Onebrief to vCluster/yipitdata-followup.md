@@ -9,7 +9,7 @@ Read this next to `yipitdata.md`. Web searches used for YipitData: 6, plus a sha
 
 ### Cited Findings
 - 1point3acres: searched twice ("YipitData 面经" on the open web; "YipitData 面试 analyst" on 1point3acres.com). Found about 6 interview threads (Data Specialist, data science and analyst; about 2019 to 2022) and a 2021 referral post (search summaries, 2026-12-23; [1point3acres YipitData tag](https://www.1point3acres.com/bbs/tag/yipitdata)).
-- Glassdoor: searched 3 times (summaries) and opened one review in the browser: the header reads "Data Analyst Interview", dated 2026-04-01; the text sat behind a sign-in wall and was not read (2026-12-23; [RVW103394596](https://www.glassdoor.com/Interview/YipitData-Interview-E423131-RVW103394596.htm)).
+- Glassdoor: searched twice (summaries) and opened one review in the browser: the header reads "Data Analyst Interview", dated 2026-04-01; the text sat behind a sign-in wall and was not read (2026-12-23; [RVW103394596](https://www.glassdoor.com/Interview/YipitData-Interview-E423131-RVW103394596.htm)).
 - Blind: searched once and read the company post list: 4 posts from 2021 to 2022, one with process detail; no 2025 or 2026 interview posts (read 2026-12-23; [Blind YipitData posts](https://www.teamblind.com/company/YipitData/posts)).
 - LeetCode Discuss: searched (shared query). 1 post compares a YipitData offer in India with another offer; no interview detail (search summary, 2026-12-23; [LeetCode post](https://leetcode.com/discuss/post/7924734/)).
 - Reddit: not searched (blocked). Indeed: not searched (HTTP 403).

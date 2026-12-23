@@ -166,7 +166,7 @@ Study sheet for the job family: `site/prepare.html?job=support`.
 - Less important:
   - `api-fault`, `signin` (single sign-on for event admins and attendees), `explain`, `postmortem`, `ai-tools`, `worktools` (Salesforce), `crm-data`, `hire-intro`, `hire-leaving`, `takehome` (Client Success roles report work products).
 - Can skip:
-  - `code-puzzle`: every Client Success department report (Solutions Consultant 2024 and 2026, Project Manager 2024 and 2025, Implementation Analyst 2019) describes no coding test; the coding tasks reported at RainFocus (React questions, React and API take-homes, a live feature task) are for developer roles (search summary, 2026-12-23).
+  - `code-puzzle` (moderate evidence): every Client Success department report (Solutions Consultant 2024 and 2026, Project Manager 2024 and 2025, Implementation Analyst 2019) describes no coding test; where those reports explain a skills test, it was a work product or an assignment presented to a director, not code; the coding tasks reported at RainFocus (React questions, React and API take-homes, a live feature task) are for developer roles (search summary, 2026-12-23). Practical troubleshooting (`patterns`, `browser`) stays More important.
 Missing from the site:
 - Event technology basics: registration paths and attendee types, payments and refunds, session catalog and agenda builder, speaker and exhibitor portals, meetings, lead retrieval, badge printing and check-in, the mobile app, hybrid streaming, post-event reports.
 - Running a 24/7 support desk: severity matrix, SLA clocks, Salesforce Service Cloud cases, knowledge-centered service, CSAT and average handle time, shift handover.

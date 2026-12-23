@@ -10,11 +10,12 @@ Scope: the 61 rows of bank-NET.tsv. Before scores were written first, then the s
 - Follow-up chains (`next`): 34 new chains with 99 rows in all.
   - Network guide: 32 existing topics got their first chain (89 rows), and the new topic has 5 more rows.
   - Web guide: `web-headers` got its first chain (3 rows), and `web-cache` and `web-rest` got 1 row each.
-  - More important network topics with no chain: 54 before, 26 after. All 26 left are AWS-only topics (vpc, subnet, route, igw, natgw, sgnacl, vpcdns, gwe, ife, peer, s2s, up, elb, tg, 5xx, cf, apigw, lambda), container topics (docker, ctr, k8s, depnet), flow, review, numbers and stories.
+  - More important network topics with no chain: 54 before, 19 after. All 19 left are AWS-only topics, which another session owns (vpc, subnet, route, igw, natgw, sgnacl, vpcdns, gwe, ife, peer, s2s, up, elb, tg, 5xx, cf, apigw, lambda, flow).
+  - Second pass, asked for by the coordinator: 27 more rows in 9 more chains. Network docker, ctr, k8s, depnet, review, numbers and stories got 3 rows each (21), and web api-compare and api-codes got 3 each (6). With them, every More important topic in this family's files has a chain except the AWS-only ones. Totals for the family: 43 new chains, 126 rows.
 - Topics added: 1 interview topic (`network#usernet`, "A user has no internet, no Wi-Fi or no VPN") and 2 scenarios (`network#nsc-51`, `network#nsc-52`).
 - Quiz items added: 12 (net-41 to net-46, nd-85 to nd-88, web-34, web-35).
 - Terms added: 3 (neighbor-discovery, split-tunnel, vary-header).
-- Sources added: 21 network keys and 2 web keys. Every fact was checked against the page on 2026-12-23.
+- Sources added: 22 network keys (21 in the first pass, `codedeploy-agent-config` in the second) and 2 web keys. Every fact was checked against the page on 2026-12-23.
 - Tags changed: 2, both from Less important to More important (`network#proxy`, and the "CDNs, proxies and load balancers" h3 in `sup-web-path`). New items were tagged by frequency: `usernet` More, and quiz items net-43 and net-45 More for support.
 
 ## 2. Topic table (sorted by row count)
@@ -160,6 +161,25 @@ Network guide, `site/data/interview/network-sources.js`: 21 new keys after `man-
 | limit | next, 2 rows: correcting an earlier answer; something you never used | rfc-1035 |
 | openq | next, 2 rows: everything about DNS; everything about TCP | rfc-1034 rfc-2308 man-dig rfc-9293 man-nc man-ss man-tcpdump |
 
+Second pass (coordinator follow-up), `site/data/interview/network-topics-3.js`, and one new source key `codedeploy-agent-config` (CodeDeploy agent configuration reference) in `network-sources.js`:
+
+| Item | Added | Source keys |
+|---|---|---|
+| docker | next, 3 rows: two containers on one machine (a user-defined network, names, open ports); `--network host`; published ports open on every address by default | man-dockerbridge man-dockerhost man-dockerports |
+| ctr | next, 3 rows: Fargate task networking; endpoints to pull an image without NAT (ecr.api, ecr.dkr, S3 gateway, CloudWatch Logs); EKS nodes out of pod addresses | amazonecs-developerguide-fargate-task-networking amazonecs-developerguide-task-networking-awsvpc amazonecr-userguide-vpc-endpoints amazonecs-developerguide-task-cannot-pull-image amazonecs-developerguide-resource-initialization-error eks-userguide-cni-increase-ip-addresses |
+| k8s | next, 3 rows: testing a Service from a pod inside the cluster; liveness vs readiness probes; a new network policy makes other callers time out | man-kdebugsvc man-kdns man-kpodlife man-knetpol |
+| depnet | next, 3 rows: NAT gateway or endpoints; an interface endpoint that still times out (private DNS, its security group); a company proxy and the agent's `:proxy_uri:` | pl-gateway-endpoints pl-privatelink-access-aws-services vpc-nat-gateway-basics pl-create-interface-endpoint codedeploy-agent-config codedeploy-userguide-troubleshooting-deployments |
+| review | next, 3 rows: one NAT gateway for three zones; enough addresses for ten times the load; running a game day | vpc-nat-gateway-basics vpc-nat-gateways-regional amazonecs-developerguide-task-networking-awsvpc eks-userguide-cni-increase-ip-addresses vpc-subnet-sizing wellarchitected-framework-rel12-bp05 |
+| numbers | next, 3 rows: measuring the number; a quiet connection lost after 350 seconds (keepalive); exactly 5 seconds more at the start (resolv.conf) | man-curl vpc-nat-gateway-troubleshooting man-ipsysctl man-resolvconf man-dig |
+| stories | next, 3 rows: "what would you do differently"; a number you do not remember; your part and the team's part (method only, no story of the owner's work) | (method, no new facts) |
+
+Second pass, `site/data/interview/web-topics-2.js`:
+
+| Item | Added | Source keys |
+|---|---|---|
+| api-compare | next, 3 rows: both calls work in curl, only the browser fails; what to ask the customer for (no live tokens); a check after each deployment | w_cors w_corserr g_net |
+| api-codes | next, 3 rows: `$context.status` vs `$context.integration.status`; which codes a client may retry; a 429 with few calls (account, stage, method, API key limits, rate and burst) | a_restvars a_logvars w_retryafter b_retry k_retry a_throttle a_plans |
+
 `site/data/interview/network-scenarios.js`: nsc-51 "A user's laptop has no internet" (group remote, More; man-ipconfig rfc-3927 man-ping man-wifiwin); nsc-52 "On the VPN, internal sites do not open" (group remote, Less; cvpn-split-tunnel-vpn cvpn-no-internet-access man-resolvedns).
 
 Web guide:
@@ -240,4 +260,6 @@ Left open:
 - TSED-52 (WebNFS on a public site): the general rule is covered; WebNFS itself is not explained, as no primary source was read for it.
 - TSEA-38 (suspected account breach) was not changed; sup-websec covers stolen sign-ins at a Shallow level.
 - IT-16 (Workday) and TSEA-27 (Salesforce Apex) are product questions outside these files.
-- Not done for lack of time: chains for the container topics in the network guide (docker, ctr, k8s, depnet) and for `numbers`; practice and review items for the new topic.
+- Not done: practice and review items for the new topic `usernet`.
+
+Check after the second pass: `node check-data.js` reports 5 problems, none in this family's files: `guide/changes.js`, `aieng-review.js`, `aieng-sources.js`, `analytics-review.js` and `analytics-sources.js` are "not listed in data/files.js". The three subject problems listed above no longer appear in that run.

@@ -10,7 +10,7 @@ No Vultr interview report exists for the FDE, support, reliability or program ma
 ### Cited Findings
 - 1point3acres and other Mandarin sources: searched ("Vultr 面经 面试"). None found; results were product reviews in Chinese (searched 2026-12-23).
 - Blind: searched once. None about a Vultr interview; one post lists Vultr among final rounds its author failed, with no detail (search summary, 2026-12-23).
-- Glassdoor: searched twice (summaries); see section 2. A third search for data center, program manager and reliability roles found only postings, no reports (2026-12-23).
+- Glassdoor: searched twice (summaries). One search found the reports in section 2; the other, for data center, program manager and reliability roles, found only postings, no reports (2026-12-23).
 - LeetCode Discuss: searched (shared query). None found.
 - Reddit: not searched (blocked). Indeed: not searched (blocked).
 - Primary sources for the AMD facts: [Vultr blog, 2025-12-02](https://blogs.vultr.com/vultr-amd-ai-supercluster), [Reuters via The Star, 2025-12-02](https://www.thestar.com.my/tech/tech-news/2025/12/03/vultr-to-invest-1-billion-in-ohio-ai-cluster-using-amd-chips), [HPE press release, 2026-09-30](https://www.hpe.com/us/en/newsroom/press-release/2026/09/hpe-secures-its-first-amd-helios-order-in-12-billion-deal-with-vultr.html).
