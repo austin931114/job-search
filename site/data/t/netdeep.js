@@ -315,7 +315,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "TIME_WAIT"
     ],
     "short": "A short waiting state after a TCP connection has closed, on the side that closed first.",
-    "more": "It makes sure that late packets do not end up in a new connection.",
+    "more": "It makes sure that late packets do not end up in a new connection, and that the last ACK can be sent again if it got lost. The TCP standard says to wait twice the longest packet lifetime (2 x 2 minutes). Linux waits 60 seconds. If the client closed first, it cannot use that temporary port again for the same server during the wait, so very many short connections can run out of ports.",
     "ex": "A busy proxy shows thousands of these. It is usually harmless.",
     "vs": "`CLOSE_WAIT` means that the local program forgot to close.",
     "test": "Reuse connections before you change kernel settings.",

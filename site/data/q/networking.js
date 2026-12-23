@@ -839,6 +839,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An office laptop shows the IPv4 address `169.254.37.12` and cannot reach anything, while other laptops on the same network work. What happened?",
     "o": [
       "No DHCP server answered its requests, so it gave itself a link-local address",
@@ -872,7 +875,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "less"
     },
     "q": "A customer wants requests for `/api/*` to go to one group of servers and requests for `/images/*` to another. Which component can do this, and why?",
     "o": [
@@ -907,7 +911,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "more"
     },
     "q": "A web server's security group allows inbound HTTPS from anywhere, and someone has deleted all of its outbound rules. Do clients still get responses?",
     "o": [
@@ -942,7 +947,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "less"
     },
     "q": "A customer moved their web servers into a private subnet that reaches the internet through a NAT gateway. Users who browse to the NAT gateway's Elastic IP address get no response. Why, and what should they use instead?",
     "o": [
