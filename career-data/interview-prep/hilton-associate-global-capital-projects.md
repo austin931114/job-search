@@ -117,7 +117,7 @@ Missing from the site: office occupancy and utilization analysis (seats, peak an
 - No facilities, real estate, construction or procurement experience (missing): "This is new to me. I learn a domain by mapping its process first; here I would start with the capital approval steps and how Hilton Supply Management buys."
 - Budgeting not in the CV (partial): "I have not owned a project budget. I have worked on cost, as in [Cost] Prompt caching at Proptimal, and I built a formula-driven Excel export for a financial modeling platform."
 - No PMP or CAPM (preferred): say so plainly, and that you know the basics of scope, schedule, cost and risk control from leading a team as product owner.
-- Occupancy and utilization analysis (partial): "I have statistics and industrial engineering training; I would define the measures with the team first, then build the trend from badge or booking data."
+- Occupancy and utilization analysis (partial): "I would define the measures with the team first, such as seats used against seats available, then build the trend from badge or booking data."
 - On-site work: the posting text asks for it; confirm the days before the final round.
 
 ## Sources (Can skip)

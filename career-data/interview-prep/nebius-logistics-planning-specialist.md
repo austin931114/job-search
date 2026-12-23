@@ -5,11 +5,11 @@
 **Report:** [097](../reports/097-nebius-2026-12-22.md)
 **Tracker:** #97, score 3.2/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 2 Glassdoor reviews (second-hand: cited in an earlier repository note, not re-read), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 8 employer pages, 1 news and other (2 candidate reports in all, 0 of them known to be from 2025 or 2026)
+**Sources:** 2 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 8 employer pages, 1 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager
-**Evidence strength:** Weak: Nebius publishes interview steps for engineers only; no report exists for any Nebius logistics or planning job; the posting and Nebius's own shareholder letter are detailed; no Mandarin search was run because the search budget ran out.
+**Evidence strength:** Weak: Nebius publishes interview steps for engineers only; no report exists for any Nebius logistics or planning job; the only 2 candidate reports are Glassdoor reviews for technical roles, cited in an earlier repository note and not re-read, with no dates recorded, so neither is counted as 2025 or 2026; the posting and Nebius's own shareholder letter are detailed; no Mandarin search was run because the search budget ran out.
 **Where the job is based:** not stated. The posting gives only "United States", with no city or office, and it is not tagged remote, while 18 other Nebius jobs are tagged "Remote - United States"; travel is "rare", with occasional visits to warehouses or data center sites (as of 2026-12-23; [1] [4]). Nebius says remote work is typically 1 to 2 days a week and asks candidates to raise remote needs in the first recruiter call ([2]). No Nebius office or site in Virginia appears in its postings or its shareholder letter ([4] [6]). Ask in the first call: if the job is tied to a site or office outside Northern Virginia, it fails your location rule.
-**US data center sites it may support:** the posting names none. Nebius's own postings and Q3 2026 letter name: Vineland, New Jersey (colocation; the remaining Microsoft tranches are due in Q2 2027); Kansas City, Missouri; Independence, Missouri (warehouse and facilities jobs; the letter's owned Missouri site has 1.1 GW under contract and deploys from 2027); Birmingham, Alabama (owned site deploying from 2027); Oklahoma; Minnesota; Philadelphia, Pennsylvania; and South Carolina (a 50 MW colocation, "our eighth US site", online in 2027) (as of 2026-12-23; [4] [6]). Taiwan to US is one of the job's lanes, so it may support any of these within its assigned scope [inferred from JD].
+**US data center sites it may support:** the posting names none. Nebius's own job postings name Vineland, New Jersey; Kansas City and Independence, Missouri (including warehouse logistics jobs); Birmingham, Alabama; Oklahoma; Minnesota; and Philadelphia, Pennsylvania (as of 2026-12-23; [4]). The Q3 2026 letter maps US sites in Minnesota, Pennsylvania, Kansas City, New Jersey, Missouri, Oklahoma, South Carolina and Alabama. It says the New Jersey colocation is delayed, with the rest of the Microsoft capacity there due in Q2 2027; the owned Missouri and Alabama sites start deploying in 2027, and Missouri now has 1.1 GW under contract; a 50 MW South Carolina colocation, "our eighth US site", comes online in 2027 (as of 2026-11-12; [6]). The job's scope is a region, a lane or a group of projects, and Taiwan to US is one of its lanes, so it may support any of these sites [inferred from JD] ([1]).
 
 ## The 15-minute version (More important)
 
@@ -17,7 +17,7 @@
 - What decides it: whether you can keep one plan that joins demand (site, item family, quantity, required-on-site date, priority) with supply (shipments, ETAs, vendor confirmations), publish a rolling 2 to 8 week delivery forecast by site and week, and chase every gap until it closes. The Planning Manager decides; the specialist owns data quality within an assigned region, lane or group of projects (as of 2026-12-23; [1]).
 - The one thing to practice: a small Excel planning sheet with demand lines and required-on-site dates, shipment lines with ETAs, a weekly forecast by site, a gap list sorted into no supply, late ETA, quantity mismatch and missing confirmation, and one forecast accuracy number. The posting requires advanced Excel with pivot tables and VLOOKUP or XLOOKUP ([1]); the site's delivery forecast subject was built from this posting.
 - Biggest gap, with an honest answer: no logistics planning, international shipping, ERP or TMS work (report 097). Say: "Logistics planning is new to me. I own data quality for a living: I found why a pipeline lost rows and got every row read, and I build the dashboards people plan from. I would learn your lanes, lead times and tools first."
-- Why Nebius: it is building fast in the US, with more than 4 GW of power contracted and 5 GW expected by the end of 2026, new owned sites in Missouri and Alabama from 2027, and hardware plans that move when a colocation site slips, as in New Jersey (as of 2026-11-12; [6]).
+- Why Nebius: it is building fast in the US, with more than 4 GW of power contracted and 5 GW expected by the end of 2026, new owned sites in Missouri and Alabama from 2027, and colocation dates that slipped into 2027, as in New Jersey (as of 2026-11-12; [6]); this job keeps deliveries in step with those dates [inferred from JD].
 
 ## Interview steps, in order (More important)
 
@@ -71,7 +71,7 @@ Typical, for engineers only: a reply within three business days, a recruiter cal
 
 ## Values and the behavioral round (More important)
 
-- Nebius names no formal values. The posting's culture line lists fast moving, bold thinking, constant growth, meaningful impact, and "Trust and real ownership" (as of 2026-12-23; [1]); the careers page speaks of a fast-moving culture with trust and autonomy ([2]).
+- Nebius names no formal values. The posting's culture line lists fast moving, bold thinking, constant growth, meaningful impact, and "Trust and real ownership" (as of 2026-12-23; [1]).
 - Style: not reported for any role. The posting splits the work plainly, the Planning Manager decides and the specialist owns data quality, so expect questions on owning data and raising problems early [inferred from JD] ([1]).
 - Stories to have ready:
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: a data gap chased to closure.
@@ -81,7 +81,7 @@ Typical, for engineers only: a reply within three business days, a recruiter cal
 
 ## Company facts (Less important; first three bullets More important)
 
-- More important: Nebius is an AI cloud company headquartered in Amsterdam and listed on Nasdaq as NBIS (as of 2026-12-23; [1] [7]). Q3 2026 revenue was $980.8 million, up 571%, and the AI cloud was about 99% of group revenue; ARR was $6.4 billion at the end of September (as of 2026-09-30; [6] [7]). It has long-term agreements with Microsoft and Meta ([6]).
+- More important: Nebius is an AI cloud company headquartered in Amsterdam and listed on Nasdaq as NBIS (as of 2026-12-23; [1] [7]). Q3 2026 revenue was $980.8 million, up 571%, and ARR was $6.4 billion at the end of September (as of 2026-09-30; [6] [7]). It has long-term agreements with Microsoft and Meta ([6]).
 - More important: The team: Logistics, with Transport, Transport Coordination, Warehouse and Back Office teams; demand comes from Project Managers, ITDC, Procurement and RMA (as of 2026-12-23; [1]). A logistics project office is rolling out NetSuite workflows, WMS and TMS phases, a planning tool and Project44 tracking across EMEA, the US and APAC ([5]). Warehouse staff flag shortages to Logistics Planning ([4]).
 - More important: Capacity news: the New Jersey colocation was delayed while its power moves to Bloom fuel cells; more than half of the Microsoft capacity there is due by the end of 2026 and the rest in Q2 2027; other colocation dates moved into the first half of 2027; the Missouri site grew by 300 MW to 1.1 GW under contract; a South Carolina colocation comes in 2027; all power and components for 2027 are secured (as of 2026-11-12; [6]).
 - Less important: Other 2026 news: a $3.5 billion financing facility with Citi (Oct), the Inferize acquisition (Oct), a Palantir partnership (Sep) and a Cloudflare partnership (Dec) ([8]). 2026 capex is about $27 billion; the 2027 outlook is revenue of $12 to 13 billion, capex of $40 to 45 billion and more than 1 GW of new capacity a year ([6]). Layoffs: none seen in the pages read; no layoff search was run (as of 2026-12-23).
@@ -118,16 +118,16 @@ In order of importance:
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Nebius bans AI tools in interviews unless stated.
 - Can skip: none; no source shows which topics the rounds leave out.
 
-Missing from the site: Project44 and TMS shipment tracking (milestones and ETA updates), named in the posting; export controls and licensing for GPU shipments, named in the logistics project manager posting and covered by "trade compliance" in this one; the RMA flow (returns of failed hardware), a demand source in the posting; 3PL and dock-to-stock basics; slot booking and security pre-arrival information at sites.
+Missing from the site: Project44 and TMS shipment tracking (milestones and ETA updates), named in the posting; export controls and licensing for GPU shipments, named in the logistics project manager posting (this posting's bonus list names customs and trade compliance); the RMA flow (returns of failed hardware), a demand source in the posting; 3PL and dock-to-stock basics; slot booking and security pre-arrival information at sites.
 
 ## Gaps and how to answer them (Less important)
 
-- Logistics, supply chain or demand planning experience (missing): "My planning background is my operations research training. I have not held a planning job; I would start by learning your lanes, lead times and gap types."
+- Logistics, supply chain or demand planning experience (missing): "I have not held a planning job. I would start by learning your lanes, lead times and gap types, and I would check the plan's data the way I check a pipeline's data."
 - International shipments across EMEA, APAC and North America (missing): say so; know the basics: Incoterms decide who pays freight and carries risk, and customs codes set the duty.
 - Carriers, forwarders, OEMs, ODMs and 3PLs (missing): explain who each one is, and how you would track their confirmations in one list.
 - Advanced Excel (partial): "I built a formula-driven Excel export checked against a recalculation engine; I can build pivot tables and lookups live."
 - ERP, TMS, Project44 and Jira (missing): ask which ERP they run (NetSuite appears in a sister posting, [5]); bridge with your data pipeline work, which is how data gets from those systems into a plan.
-- Strengths to lead with: dashboards, data quality checks that cut validation time 50%, and GPU-era AI platform work (report 097).
+- Strengths to lead with: dashboards, data quality checks that cut validation time 50%, and AI platform work that gives you GPU exposure (report 097).
 
 ## Sources (Can skip)
 

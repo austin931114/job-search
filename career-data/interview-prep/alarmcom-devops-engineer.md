@@ -5,7 +5,7 @@
 **Report:** [110](../reports/110-alarmcom-2026-12-22.md)
 **Tracker:** #110, score 3.8/5, status Applied (as of 2026-12-23); applied 2026-12-22 in the owner-approved no-cap batch 3 of that day
 **Researched:** 2026-12-23
-**Sources:** about 10 Glassdoor reviews (of about 19 seen for Alarm.com) plus the Glassdoor summary page, 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 1 other candidate report page (Indeed's summary), 6 employer pages, 4 news and other (about 11 candidate report sources in all, 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor and Indeed blocked full reading on 2026-12-23.
+**Sources:** about 19 Glassdoor reviews seen for Alarm.com (none for this role; 1 Build and Release Engineer report with no content is the nearest), 0 Blind posts (not searched directly), 0 Reddit threads (2 searches), 0 LeetCode Discuss posts, 0 other candidate reports (Indeed showed only overall figures), 7 employer pages, 4 news and other (about 19 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403 and Indeed HTTP 403 on 2026-12-23, so no page was read in full.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no DevOps, build, SRE or platform report with questions exists at Alarm.com; one Build and Release Engineer report (September 2024) shows no content, and the rest are software and device engineer reports from 2019 to 2026, all read as search summaries.
 
@@ -63,7 +63,7 @@ Typical: 3 to 5 steps over 2 to 5 weeks [inferred from JD and candidate reports]
   - On-call: triage an escalation from an engineering team, write a runbook, run a blameless review.
 - A strong answer shows:
   - Depth where you have it: Terraform infrastructure as code, Kubernetes clusters with Helm-deployed services, Azure architecture, Crossplane, GitHub Actions and Bash ([17]).
-  - A calm order of checks for a failed deployment: pipeline logs, kubectl describe and events, then a rollback ([17]).
+  - A calm order of checks for a failed deployment: pipeline logs, kubectl describe and events, then a rollback.
   - Honest mapping for the tools you lack: ArgoCD pulls the desired state from Git into the cluster; a Jenkinsfile is a pipeline written as code, like a GitHub Actions workflow.
 
 ### Take-home (Less important)
@@ -92,7 +92,7 @@ Typical: 3 to 5 steps over 2 to 5 weeks [inferred from JD and candidate reports]
   - Q3 2026 (released 2026-11-05): SaaS and license revenue $191.2M, up 9.0%; total revenue $279.4M, up 9.0%; 2026 guidance raised to SaaS and license revenue of $756.1M to $756.3M ([5]).
   - Acquisitions: 81% of CHeKT on 2025-02-10; through EnergyHub, Bridge to Renewables (2025-08-15) and the assets of Resideo Grid Services (2025-11-21) ([4]). CellGate (cellular gate access and video intercoms) on 2026-10-30 for $61.7M cash at closing; it will run on its own, like OpenEye and CHeKT, with platform links planned later ([6], search summary only; the deal is confirmed in [5]).
   - Products in Q3 2026: a battery video doorbell, two indoor cameras and AI Video Clip Summaries ([5]).
-  - Leadership: CEO Steve Trundle bought shares on 2025-11-18 ([8], search summary only); the longtime CFO retired in 2025 and Kevin Bradley was named CFO ([7], search summary only). No CEO change found.
+  - Leadership: CEO Steve Trundle bought shares on 2025-11-18 ([8], search summary only); the longtime CFO retired in 2025 and Kevin Bradley was named CFO ([7], search summary only; the article's own date was not seen). No CEO change found.
   - Layoffs: none found for 2025 or 2026; a tracker lists one employee-reported layoff in October 2024 ([9], search summary only).
 - (Less important) For "why us": acquired businesses that run on their own now may later move onto shared build and release pipelines, which is Tooling Team work [inferred from JD and the filings].
 
@@ -150,7 +150,7 @@ Missing from the site:
 3. Alarm.com, careers page, https://www.alarm.com/about/careers.aspx, read 2026-12-23. Employer page.
 4. Alarm.com, Form 10-K for FY2025, SEC, https://www.sec.gov/Archives/edgar/data/1459200/000145920026000005/alrm-20251231.htm, filed February 2026, read 2026-12-23 (first 200,000 characters). Employer filing.
 5. Alarm.com, Q3 2026 earnings release (8-K exhibit 99.1), SEC, https://www.sec.gov/Archives/edgar/data/0001459200/000145920026000018/ex991earningsreleaseseptem.htm, released 2026-11-05, read 2026-12-23. Employer filing.
-6. Alarm.com, Form 10-Q for Q3 2026 (CellGate terms), SEC, https://www.sec.gov/Archives/edgar/data/0001459200/000145920026000019/alrm-20260930.htm, filed November 2026, seen 2026-12-23 as a search summary only. Employer filing.
+6. Alarm.com, Form 10-Q for Q3 2026 (CellGate terms), SEC, https://www.sec.gov/Archives/edgar/data/0001459200/000145920026000019/alrm-20260930.htm, filed November 2026, seen 2026-12-23 as a search summary only; also SecurityInfoWatch, "Alarm.com Reports 9% Revenue Growth, Acquires CellGate", https://www.securityinfowatch.com/alarms-monitoring/news/55417602/alarmcom-alarmcom-reports-9-revenue-growth-acquires-cellgate, November 2026, search summary only. Employer filing and news.
 7. Security Systems News, "Longtime Alarm.com CFO to retire", https://securitysystemsnews.com/article/longtime-alarm-com-cfo-to-retire, date not seen, seen 2026-12-23 as a search summary only. News.
 8. InsiderTrades, Alarm.com CEO share purchase, https://www.insidertrades.com/alerts/nasdaq-alrm-insider-buying-and-selling-2025-11-21, 2025-11-21, seen 2026-12-23 as a search summary only. News.
 9. TrueUp, Alarm.com company page (layoff tracker), https://api.trueup.io/co/alarm-com, undated, seen 2026-12-23 as a search summary only. Aggregator.

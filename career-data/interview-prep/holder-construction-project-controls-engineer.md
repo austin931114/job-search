@@ -13,7 +13,7 @@
 
 - What decides it: whether you can explain how a subcontractor's potential change is reviewed, priced, logged and turned into a change order, and why billing must match the work. That is the first duty, followed by MEP manifest billing and exposure to subcontractor cash flow and owner billing (as of 2026-12-23; [1]).
 - The one thing to practice: talk through a potential change review out loud: scope against the contract and drawings, quantities, rates and markups, backup, time impact, a log entry the same day, a written reply to the subcontractor [inferred from JD; the site's changes subject has the steps].
-- Expect one direct technical question. The only project controls report (a manager, 2024) was asked how to find discrepancies in cash flow projections, and said the questions tested reasoning to a solution [candidate reports only, 1 of 9] ([8]).
+- Expect direct technical questions. The only project controls report (a manager, 2024) was asked how to find discrepancies in cash flow projections, and said the questions tested reasoning to a solution [candidate reports only, 1 of 9] ([8]).
 - Biggest gap, with an honest answer: no construction work (report 016). Say: "Construction cost is new to me. I check numbers for a living: I found why an extraction pipeline lost rows and got every row read. I would learn your change process and Procore first."
 - Why Holder: data center work in Northern Virginia; more than 90% of its clients come back (as of 2026-12-23; [6]), and it has delivered more than 6.4 GW of data center capacity (as of 2026-12-12; [7]).
 - Check first: the posting is five months old (refreshed 2026-12-02); a Cost Engineer posting in Bristow, VA with the same duties opened on 2026-11-03 (as of 2026-12-23; [1] [3]).
@@ -37,7 +37,7 @@ Typical: 2 steps after the application (a short recruiter or HR phone screen, th
 - Questions reported: tell us about yourself and why you applied (Office Engineer, Atlanta, 2024); a very brief call on your experience and the work (undated) ([9]) [candidate reports only].
 - Follow-up depth: not reported.
 - What a strong answer shows:
-  - A one-minute answer: two quantitative degrees, accuracy work with data, and why data center construction in Northern Virginia.
+  - A one-minute answer: the data accuracy work you have done, and why data center construction and this project.
   - On pay, give the same number you gave on the form (see the tracker note).
   - Ask whether the Manassas seat is still open, and what MEP manifest billing means on this project.
 
@@ -74,9 +74,9 @@ Typical: 2 steps after the application (a short recruiter or HR phone screen, th
 
 - More important: Holder is a general contractor and construction manager founded in 1960, with eight offices and projects in more than 30 states (as of 2026-12-23; [6]); it is based in Atlanta with about 2,400 associates and has delivered more than 6.4 GW of data center capacity (as of 2026-12-12; [7]). Beth Lowry is president and CEO (president in 2022, CEO in 2024) (as of 2026-05-27; [14]).
 - More important: The team is Project Controls on the CloudHQ MCC7 project in Manassas (the posting's office name) (as of 2026-12-23; [1]). MCC7 is a planned 36 MW building at 10131 Harry J Parrish Blvd in CloudHQ's 100-acre MCC campus; listings disagree on its ready date, Q3 2026 or 2027 ([10] [11]). The senior engineer on the same project handles cost projections with MEP subcontractors, cash flow, owner billing, change reviews, a backlog tracked by count, value and age, document control and prime contract reporting (as of 2026-12-23; [2]).
-- More important: Tools and documents: Holder's project cost manager posting names HELIX, Procore, cost dashboards and KPIs, invoices in D365, and change documents called CORs, SCOs and PCCOs (as of 2026-12-23; [4]). HELIXproject is Holder's own job-site app ([16]).
+- More important: Tools and documents: Holder's project cost manager posting names HELIX, Procore, cost dashboards and KPIs, invoices in D365, and change documents called CORs, SCOs and PCCOs (as of 2026-12-23; [4]). HELIXproject is an app published by Holder Construction Group ([16]). Procore's own guide shows how a potential change order (PCO) is created for a prime contract ([15]).
 - Less important: News: ENR's 2026 Top 400 says contractor revenue rose 11.8% to $671.4 billion in 2025, driven by data centers, with skilled labor the limit ([12]); Holder booked about $8.53 billion in ENR's 2026 telecom sector, which includes data centers ([13], secondary); a $500,000 research endowment at Kennesaw State (May 2026; [14]); a HammerTech case study on its standard safety workflows (Apr 2026; [7]). Layoffs: none found (as of 2026-12-23; report 016).
-- Less important: Holder also built a 96 MW CloudHQ building in Ashburn (as of 2023-11; [17]) [2023 source].
+- Less important: In November 2023 Holder was building a 96 MW CloudHQ data center in Ashburn (as of 2023-11; [17]) [2023 source].
 
 ## Five questions to ask (More important)
 
@@ -136,6 +136,6 @@ Missing from the site: Holder's change document names (COR, SCO, PCCO) and how t
 13. Buildermuse, "Skanska vs Whiting-Turner vs DPR vs Holder: data center builders", https://buildermuse.com/commercial/skanska-vs-whiting-turner-dpr-holder-data-center/, 2026, read 2026-12-23 as a search summary. other
 14. Metro Atlanta CEO, "Construction company invests in shared research at Kennesaw State", https://metroatlantaceo.com/news/2026/05/construction-company-invests-shared-research-kennesaw-state/, 2026-05-27, read 2026-12-23. news
 15. Procore, "Create a potential change order for a prime contract", https://support.procore.com/products/online/user-guide/project-level/prime-contracts/tutorials/create-a-potential-change-order-for-a-prime-contract, no date, read 2026-12-23 as a search summary. other
-16. Apple App Store, "HELIXproject" (Holder Construction Group, LLC), https://apps.apple.com/us/app/-/id690149934, 2019, read 2026-12-23 as a search summary. other
+16. Apple App Store, "HELIXproject" (Holder Construction Group, LLC), https://apps.apple.com/us/app/id690149934, 2019, read 2026-12-23 as a search summary. other
 17. Industrial Info Resources, "Virginia leads US for data centers under construction", https://www.industrialinfo.com/news/article/virginia-leads-us-for-data-centers-under-construction--325221, 2023-11, read 2026-12-23 as a search summary. news
 18. Holder Construction (Greenhouse), public job board API, 294 jobs, https://boards-api.greenhouse.io/v1/boards/holderconstruction/jobs, read 2026-12-23. employer page

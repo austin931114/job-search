@@ -13,13 +13,13 @@
 
 - What decides it: the manager interview on freight and numbers. Legrand's own steps are an HR interview on personality, motivation and values, then a manager interview on technical skills and background (as of 2026-12-23; [2]). The job is freight spend, carrier performance, lane and mode studies, budget, accruals and variance, and carrier bids (as of 2026-12-23; [1]).
 - The one thing to practice: a freight savings analysis in Excel. Take a year of shipments with cost, weight, lane, mode, carrier and accessorials; compute cost per shipment and per pound by lane and carrier; find the top savings (mode shift, consolidation, accessorial causes) and what each costs in service; show it in three slides. Advanced Excel is the one required skill ([1]); a case or practical exercise presented on site appears in some Legrand processes [candidate reports only, 2 of 10] ([7]).
-- Know the vocabulary cold: parcel, LTL, truckload, intermodal, freight class, fuel surcharge, accessorials such as detention and liftgate, routing guide, on-time pickup and delivery, and an accrual for freight that moved but is not billed yet. The posting names these ideas ([1]); a 2025 supply chain report advises knowing supply chain basics and spreadsheets [candidate reports only] ([5]).
-- Biggest gap, with an honest answer: no transportation job (report 012). Say: "Freight is new to me. I bring the analysis: I build the pipelines, models and dashboards that turn large data sets into decisions, and my operations research training is where lane and network models come from."
-- Why Legrand: data center sales grew close to 40% organically in 2026, and North and Central America is now about 47% of the group with 26.6% organic growth (as of 2026-11-05; [10]); the 2026 purchases of Kratos and Girtz add US plants and freight lanes ([11] [12]).
+- Know the vocabulary cold: parcel, LTL, truckload and intermodal; accessorials (extra charges such as detention and liftgate); fuel programs; routing guides; on-time pickup and delivery; and an accrual for freight that moved but is not billed yet. The posting asks for working knowledge of modes, carrier pricing, freight terminology, rate structures and accessorials ([1]); a 2025 supply chain report advises knowing supply chain basics and spreadsheets [candidate reports only] ([5]).
+- Biggest gap, with an honest answer: no transportation job (report 012). Say: "Freight is new to me. I bring the analysis: I build the pipelines, models and dashboards that turn large data sets into decisions, and I learn a new field's data fast."
+- Why Legrand: data center sales grew nearly 40% in the first nine months of 2026, and North and Central America is now about 47% of the group, with 26.6% organic growth (as of 2026-11-05; [10]); the 2026 purchases of Kratos and Girtz add US plants and freight lanes ([11] [12]).
 
 ## Interview steps, in order (More important)
 
-Typical: 2 to 4 interviews after the application (an HR interview, a hiring manager interview, and in some jobs a panel, a case or a practical exercise); 2 weeks in three reports, 30 days to 4 months in others (as of 2026-12-23; [2] [6] [7]) [candidate reports only for the timeline]. A third-party site gives an average of 4 interviews and an answer within a week ([8]). No report covers this title: the steps come from supply chain intern, business data analyst, product manager, sourcing, material planner and analyst reports.
+Typical: 2 to 4 interviews after the application (an HR interview, a hiring manager interview, and in some jobs a panel, a case or a practical exercise); 2 weeks in three reports, 30 days to 4 months in others (as of 2026-12-23; [2] [6] [7]) [candidate reports only for the timeline]. Legrand runs hiring locally by business unit and country, so the North America steps may differ from the group page ([16]). A third-party site gives an average of 4 interviews and an answer within a week ([8]). No report covers this title: the steps come from supply chain intern, business data analyst, product manager, sourcing, material planner and analyst reports.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -85,7 +85,7 @@ Typical: 2 to 4 interviews after the application (an HR interview, a hiring mana
 
 - More important: Legrand is a listed French group, "the global specialist in electrical and digital building infrastructures", selling to residential, commercial and data center markets (as of 2026-12-23; [1]). 2025 sales rose 13%; data centers were about 26% of sales and North and Central America 42.2% (as of 2026-02-12; [9]). Sales for the first nine months of 2026 were 8,329.4 million euros, up 19.5% (as of 2026-11-05; [10]).
 - More important: The team: the Electrical Infrastructure division (brands Girtz, Avtron, Power Bus Way, Cablofil, Connectrac, Wiremold, Pass & Seymour), cost center "CAB Administration", posting location Mascoutah, IL, remote in the US, travel up to 25%; it works with Supply Chain, Finance, Operations, IT, business units and carriers across parcel, LTL, truckload, intermodal, air and ocean (as of 2026-12-23; [1]). North and Central America has over 9,200 employees ([4]).
-- More important: News: Kratos Industries (Feb 2026), an Arvada, Colorado maker of switchboards and switchgear for data center gray space, joined the Data, Power and Control division, with an investment in Accelsius liquid cooling ([11]); Girtz Industries (Jun 2026), a Monticello, Indiana maker of modular power enclosures with more than 300 employees ([12]); seven acquisitions in 2026 with about 450 million euros of revenue, and the 2026 organic growth target raised to 11% to 13% (Nov 2026; [10]). Layoffs: 178 job cuts planned in France by 2028 ([13]); none found in the US (as of 2026-12-23; report 012).
+- More important: News: Kratos Industries (Feb 2026), an Arvada, Colorado maker of switchboards and switchgear for data center gray space, joined the Data, Power and Control division, with an investment in Accelsius liquid cooling ([11]); Girtz Industries (Jun 2026), a Monticello, Indiana maker of modular power enclosures with more than 300 employees ([12]); seven acquisitions in 2026 with about 450 million euros of revenue, and the 2026 organic growth target raised to 11% to 13% (Nov 2026; [10]). Layoffs: 178 job cuts planned in France by 2028 ([13]); no 2026 North America layoffs found (as of 2026-12-16; report 012).
 - Less important: The Girtz release put Girtz in the Electrical Wiring Systems division, while the posting lists it under Electrical Infrastructure, so the division may have been renamed or reorganized [inferred] ([1] [12]).
 - Less important: Legrand aims at 15 billion euros of revenue by 2030 ([12]); a trade report says its US data center sales grew more than 50% in 2025 ([14]) [search summary].
 
@@ -95,7 +95,7 @@ Typical: 2 to 4 interviews after the application (an HR interview, a hiring mana
 2. Are the new Kratos and Girtz plants moving onto Legrand's carrier contracts and routing guide, and is that part of this job? [[11] [12]]
 3. How is spend split across parcel, LTL and truckload, and which accessorials cost the most? [[1]]
 4. How is the 25% travel spread, and is Mascoutah the team's home site? [[1]]
-5. Data center sales grew close to 40% in 2026. Has that changed freight, for example more expedites or oversized loads? [[10]]
+5. Data center sales grew nearly 40% in the first nine months of 2026. Has that changed freight, for example more expedites or oversized loads? [[10]]
 
 ## Site topics to study for this job (More important)
 
@@ -127,8 +127,8 @@ Missing from the site: how a TMS and a freight audit and payment provider struct
 - Transportation domain (missing): "I have not worked in freight. I have learned the basics the posting lists, modes, freight class, accessorials, and I would spend my first weeks in the TMS and freight audit data."
 - Advanced Excel (partial): "My Excel proof is a formula-driven export I built and checked against a recalculation engine; I can build the pivot tables and lookups an analyst uses, live."
 - Financial acumen, accruals and variance (partial): explain a variance by volume, rate, mix, accessorials and fuel; do not claim budget or accrual work you have not done.
-- Three to five years of analytical work (partial): name the BI Engineer role at Yatta Ops, the Aden dashboards and the Volvo Cars support analysis, and use the 4+ years figure from the resume.
-- Network and lane optimization (partial): speak to the operations research method, not to a project the CV does not name.
+- Three to five years of analytical work (partial): name the BI Engineer role at Yatta Ops, the Aden dashboards and the Volvo Cars support analysis as analysis that ended in decisions (report 012).
+- Network and lane optimization (partial): explain the method (lanes, costs and service limits, then compare scenarios), and do not claim a freight project the CV does not name.
 - TMS, ERP and carrier sourcing (missing): ask which systems they use; bridge with system testing and turning requirements into specs.
 
 ## Sources (Can skip)
@@ -146,6 +146,6 @@ Missing from the site: how a TMS and a freight audit and payment provider struct
 11. Legrand North America, "Legrand Announces Acquisition of Kratos Industries and Strategic Investment in Accelsius Two-Phase Liquid Cooling Technology", https://legrand.us/about-us/newsroom/press/legrand-acquires-kratos-industries, 2026-02-12, read 2026-12-23. employer page
 12. Legrand North America, "Legrand acquires Girtz Industries", https://www.legrand.us/about-us/newsroom/press/legrand-acquires-girtz-industries, 2026-06-10, read 2026-12-23. employer page
 13. Eurofound, "Restructuring event 300521: Legrand, France", https://apps.eurofound.europa.eu/restructuring-events/detail/300521, 2026, read 2026-12-16 for report 012, not re-read. news
-14. Electrical Trends, "Legrand's record growth driven by data centers, with 50% growth in US", https://electricaltrends.com/2026/02/16/legrands-record-growth-driven-by-data-centers-with-50-growth-in-us/, 2026-02-16, read 2026-12-23 as a search summary. news
+14. Electrical Trends, "Legrand's Record Growth Driven by Data Centers With >50% Growth in US", https://electricaltrends.com/2026/02/16/legrands-record-growth-driven-by-data-centers-with-50-growth-in-us/, 2026-02-16, read 2026-12-23 as a search summary. news
 15. Repository note, "Supply family coverage" (logistics analyst interviews at other employers), research_notes/Program and behavioral prep check/supply-family-coverage.md, 2026-12-23, read 2026-12-23. other
-16. Legrand group, "The recruitment process at Legrand", https://legrandgroup.com/en/node/4354, no date, read 2026-12-23 as a search summary (recruiting is managed locally by business unit and country). employer page
+16. Legrand group, "Recruitment process", https://legrandgroup.com/en/node/4354, no date, read 2026-12-23 as a search summary (recruiting is managed locally by business unit and country). employer page

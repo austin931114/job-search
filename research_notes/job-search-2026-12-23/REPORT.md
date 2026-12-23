@@ -246,7 +246,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 181 | NOVEC | Network Engineer I | 2.8 | UKG Ready (sign-in) | Prepared |
 | 182 | Exostar | Customer Success Manager | 3.0 | UKG (sign-in) | Prepared |
 | 183 | Merative | Technical Support Engineer I | 3.0 | Workday (sign-in) | Prepared |
-| 184 | NICE | Product Solution Consultant | 3.0 | Greenhouse | Prepared |
+| 184 | NICE | Product Solution Consultant | 3.0 | Greenhouse | Applied |
 | 185 | ISC (Integrated Specialty Coverages) | Business Systems Analyst III | 3.0 | Greenhouse | Prepared; the form requires signing a no-AI statement |
 | 186 | Evio | Software Engineer (AWS / Python) | 2.8 | Greenhouse | Prepared |
 | 187 | Launchmetrics | Customer Success Manager (talent pool) | 3.0 | Teamtailor | Prepared |
