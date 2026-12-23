@@ -74,6 +74,27 @@ Blocked or empty:
 | DEV-46 | Design a cluster platform: shared versus dedicated clusters, multi-tenancy, quotas, NetworkPolicy, upgrades, Terraform state. Follow-ups: why, what if it fails, how does it scale? | Platform engineer (10 years) | NVIDIA | technical | 2026-10 | leetcode | [S6](#s6) | browser | k8s, design, iac |
 | DEV-47 | Troubleshooting: resource requests and limits, QoS classes, pod eviction, and enforcing resource policies. | Platform engineer (10 years) | NVIDIA | technical | 2026-10 | leetcode | [S6](#s6) | browser | k8s, ts-method |
 | DEV-48 | GitOps scenarios: managing many clusters with Argo CD or Flux, drift, Helm, developer self-service. | Platform engineer (10 years) | NVIDIA | technical | 2026-10 | leetcode | [S6](#s6) | browser | k8s, cicd, iac |
+| DEV-49 | Two coding questions about cloud tasks, in the Power Day coding round. | Senior DevOps engineer | Capital One | coding | 2025-01 | other (Taro) | [S7](#s7) | browser | code-script, cloud-aws |
+| DEV-50 | Power Day architecture round and a use case round (topics not given). | Senior DevOps engineer | Capital One | final | 2025-01 | other (Taro) | [S7](#s7) | browser | design |
+| DEV-51 | Tell us about a time you had to navigate changing requirements. | Senior DevOps engineer | Capital One (McLean VA) | behavioral | 2025-06 | other (Taro) | [S8](#s8) | browser | beh-story |
+| DEV-52 | Power Day case study (business problem with no set prep). | Senior DevOps engineer | Capital One (McLean VA) | panel | 2025-06 | other (Taro) | [S8](#s8) | browser | other:case-interview, cloud-cost |
+| DEV-53 | What is your experience with PowerShell scripting and with git? | DevOps engineer | Leidos | technical | 2025-06 | glassdoor | [S9](#s9) | snippet | code-script, git |
+| DEV-54 | What interests you most about cloud engineering? | Cloud engineer | Booz Allen Hamilton (Washington DC) | recruiter | 2025-01 | glassdoor | [S10](#s10) | snippet | beh-why |
+| DEV-55 | Lots of networking questions, then read a piece of Terraform code and explain it. | Senior cloud engineer | Optum (health) | technical | 2025-10 | glassdoor | [S11](#s11) | snippet | net-ip-subnet, net-routing-nat, iac |
+| DEV-56 | How do you manage the lifecycle of a pipeline? | DevOps engineer | Optum (health) | technical | 2026-01 | glassdoor | [S11](#s11) | snippet | cicd |
+| DEV-57 | Questions on .NET development and on Ansible. | SRE / DevOps engineer | GEICO | technical | 2024-02 | glassdoor | [S12](#s12) | snippet | config-mgmt, other:dotnet |
+| DEV-58 | Explain the tools you use on your current project; scenario questions on Kubernetes, AWS, Python, Jenkins and CI/CD. | DevOps engineer | JPMorgan Chase (Bengaluru) | technical | 2025 (early) | glassdoor | [S13](#s13) | snippet | beh-resume, k8s, cicd, cloud-aws |
+| DEV-59 | Expert-level Docker questions, pressed hard by the interviewer. | DevOps engineer | Wells Fargo (Hyderabad) | technical | 2026 | glassdoor | [S13](#s13) | snippet | docker |
+| DEV-60 | What does Terraform do in particular situations? Plus observability, Docker image optimization and Kubernetes troubleshooting. | Platform engineer | dunnhumby | technical | 2025-02 | glassdoor | [S14](#s14) | snippet | iac, obs, docker, k8s |
+| DEV-61 | Three technical rounds: system design, a basic data structures and algorithms exercise, Kubernetes, Terraform, CI/CD and monitoring; then an executive round. | Platform engineer | HelloFresh | technical | 2025-12 | glassdoor | [S14](#s14) | snippet | design, code-algo, k8s, iac |
+| DEV-62 | Deep dive on cloud infrastructure: best practices, Kubernetes, migrations, API gateway; then coding and git questions. | Senior platform engineer | Palo Alto Networks | technical | 2025-12 | glassdoor | [S15](#s15) | snippet | k8s, cloud-aws, api, git, code-algo |
+| DEV-63 | Kubernetes deep dive: Cluster Autoscaler and CoreDNS. | Senior DevOps engineer | Palo Alto Networks (Bengaluru) | technical | 2025 | glassdoor | [S15](#s15) | snippet | k8s, net-dns, scale |
+| DEV-64 | Kubernetes questions answered with kubectl, Docker questions, and an easy coding screen. | Platform engineer | Capgemini | phone screen | 2024-05 | glassdoor | [S14](#s14) | snippet | k8s, docker, code-algo |
+| DEV-65 | Design a Kubernetes platform where users upload their application runtime and it scales to load on its own. | Engineer (platform team) | CoreWeave | technical | 2025-12 | glassdoor | [S14](#s14) | snippet | k8s, design, scale |
+| DEV-66 | Coding is required, LeetCode medium to hard, with data structures, plus CI/CD pipeline questions, over three rounds. | Senior DevOps engineer | Meta | coding | 2025-04 | other (Taro) | [S16](#s16) | snippet | code-algo, cicd |
+| DEV-67 | How would you automate infrastructure? | SRE / DevOps engineer | TikTok USDS (filed under Apple on Taro) | technical | 2025-11 | other (Taro) | [S17](#s17) | browser | iac, config-mgmt |
+| DEV-68 | Many Kubernetes trivia questions. | Senior DevOps engineer | NVIDIA | technical | 2025-08 | other (Taro) | [S17](#s17) | browser | k8s |
+| DEV-69 | Self-paced online test of three medium coding tasks (simulation style), before a panel of three engineers. | Network DevOps engineer | Verizon (Ashburn VA) | assessment | 2025-03 | other (Taro) | [S17](#s17) | browser | code-algo |
 
 
 ## 3. Older, not counted

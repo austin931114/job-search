@@ -261,14 +261,14 @@ Correct today but likely to change. Suggested wording: "(as of December 2026)".
 
 | What | Count |
 |---|---|
-| Site claims checked against a 2025 or 2026 source in this pass | 42 |
+| Site claims checked against a 2025 or 2026 source in this pass | 49 (for one of them, the default Database Insights mode, two AWS pages disagree) |
 | Site claims seen but checked only from stable knowledge, not reopened (for example AQE on since Spark 3.2.0, `acks=all` default, `utcnow()` deprecated since 3.12, microbatch since dbt 1.9) | 9 |
 | Fixes needed in the requested files | 4 (two incomplete `QUALIFY` engine lists, one dbt naming statement, one missing "legacy" note) |
 | Fixes needed outside the requested files | 1 (`t/dsml.js` 503, Python 3.8 and 3.9 example) |
 | Wrong numbers or dates found in More important items | 0 |
 | Items to give an as-of date | 24 |
-| Site claims I could not verify | 4 (see below) |
-| Changes listed in Part A | 74 |
+| Site claims I could not verify | 5 (four dbt items and one AWS date, see below) |
+| Changes listed in Part A | 78 |
 
 ### Not verified, and why
 - The dbt items "dbt v1.12 has active support until 2027-07-15" (`guide/data-ai.js` 92), "In dbt v2, `dbt build` runs all unit tests first" (`t/dbt.js` 643), "simple metrics replaced measures" from dbt 1.12 (`interview/bi-topics-1.js` 397) and "The certification exam page lists dbt 1.11" (`interview/bi-topics-2.js` 82). docs.getdbt.com refused further fetches (rate limit), and the web search budget was used up.
