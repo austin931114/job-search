@@ -73,12 +73,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
-    "q": "A data set has 1% positive cases. A model predicts \"negative\" for every row. What is its accuracy, and why is that misleading?",
+    "q": "A data set has 1% positive cases. A model predicts \"negative\" for every row. What is its accuracy, and what does that number hide?",
     "o": [
-      "1%, because it finds no positives",
-      "99%, because accuracy hides that the model finds no positive case",
-      "50%, because it guesses",
-      "100%, because it never errs on negatives"
+      "1%. It hides that the model is right on every negative row",
+      "99%. It hides that the model finds no positive case",
+      "50%. It hides that the model guesses between two classes at random",
+      "100%. It hides that the data set has so few positive cases"
     ],
     "a": [
       1
@@ -106,10 +106,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "What is the purpose of a validation set, as distinct from a test set?",
     "o": [
-      "To train the model weights",
-      "To tune hyperparameters and choose a model. The test set is held back for one final check",
-      "To store production data",
-      "To replace the training set when data is small"
+      "To update the model weights at the end of each epoch",
+      "To tune hyperparameters and choose a model",
+      "To give one final, unbiased score before the release",
+      "To replace the training set when labeled data is scarce"
     ],
     "a": [
       1
@@ -118,7 +118,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "The training set trains the weights. The validation set only scores candidate settings, so the model never learns from it directly.",
       "",
-      "Validation data is a held-out part of the labeled data, used before release. Production data is what the deployed model scores later.",
+      "That is the job of the test set. The validation set has already guided your choices, so its score is no longer unbiased.",
       "A model must learn its weights from training data. With little data you split carefully, but validation never replaces training."
     ],
     "s": "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
@@ -138,9 +138,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Training loss jumps up and down and never settles. Which hyperparameter is the first suspect?",
     "o": [
       "A learning rate that is too high",
-      "A batch size of 32",
-      "Too many validation rows",
-      "Too few output classes"
+      "A batch size of 32 samples",
+      "Too many rows held back for validation",
+      "Too few classes in the output"
     ],
     "a": [
       0
@@ -168,20 +168,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A SageMaker training job fails at start with an S3 `AccessDenied` error for its input data. The execution role has the `AmazonSageMakerFullAccess` managed policy. What should you check?",
     "o": [
-      "Whether the execution role allows that bucket and prefix, and the KMS key policy if the data is encrypted",
-      "The S3 permissions of the user who started the job",
-      "The account's service quota for the training instance type",
-      "The learning rate and the number of epochs"
+      "Whether the execution role can read that bucket and prefix",
+      "Whether the user who started the training job has read access to S3",
+      "Whether the account has quota for that instance type",
+      "Whether the execution role can pull the training image from Amazon ECR"
     ],
     "a": [
       0
     ],
-    "e": "The job reads S3 with its execution role, not with the identity that started it. `AmazonSageMakerFullAccess` does not cover all of S3: it grants access only to buckets or objects with `SageMaker`, `Sagemaker`, `sagemaker`, or `aws-glue` in the name. Add read access to the input location, and `kms:Decrypt` if a KMS key encrypts the data.",
+    "e": "The job reads S3 with its execution role, not with the identity that started it. `AmazonSageMakerFullAccess` does not cover all of S3: it mainly covers buckets and objects with `SageMaker`, `Sagemaker`, `sagemaker`, or `aws-glue` in the name, and objects with the tag `SageMaker=true`. Add read access to the input location, and `kms:Decrypt` if a KMS key encrypts the data.",
     "w": [
       "",
       "The caller only starts the job and passes the role. While it runs, the job reads S3 with the execution role's permissions.",
       "A quota problem fails when the job is created, with `ResourceLimitExceeded`. `AccessDenied` from S3 is a permissions problem.",
-      "Hyperparameters shape training after the data loads. They cannot cause an S3 permission error."
+      "The error names S3 and the input data. The training image comes from Amazon ECR, which needs different permissions."
     ],
     "s": "https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html",
     "from": [
@@ -199,10 +199,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A request to create a SageMaker endpoint fails with `ResourceLimitExceeded` for `ml.g5.xlarge for endpoint usage`. What does the customer need?",
     "o": [
-      "An IAM policy that allows `sagemaker:CreateEndpoint`",
-      "A service quota increase for that instance type and usage, or a different instance type",
-      "Retries with exponential backoff",
-      "A larger S3 bucket"
+      "An IAM policy that allows the `sagemaker:CreateEndpoint` action",
+      "A service quota increase for that instance type and usage",
+      "Retries with exponential backoff and jitter",
+      "A higher instance count in the endpoint configuration"
     ],
     "a": [
       1
@@ -212,7 +212,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A missing permission returns `AccessDeniedException`. This error names a quota, so the caller was allowed to make the request.",
       "",
       "Backoff helps with short bursts of throttled requests. An instance quota stays used up until it is raised or instances are freed.",
-      "S3 buckets have no size to raise, and endpoint instance quotas have nothing to do with storage."
+      "More instances count against the same quota, so the request would fail again."
     ],
     "s": "https://repost.aws/knowledge-center/sagemaker-resource-limit-exceeded-error",
     "from": [
@@ -261,10 +261,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A new SageMaker real-time endpoint stays in `Creating` and then fails its health check. Which cause is common for a custom container?",
     "o": [
-      "The container crashed at start, or did not answer the health check in time, for example while loading a large model",
+      "The container crashed at start or did not answer in time",
       "The callers lack permission to invoke the endpoint",
-      "The account has no quota left for that instance type",
-      "Auto scaling is not set up on the endpoint"
+      "The account has no quota left for that instance type in this Region",
+      "Auto scaling is not set up, so no second container can take over"
     ],
     "a": [
       0
@@ -293,9 +293,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An application gets `ThrottlingException` (HTTP 429) from Amazon Bedrock at peak hours. Which actions help? (Select 2)",
     "o": [
       "Retry with exponential backoff and jitter",
-      "Request a quota increase, or use Provisioned Throughput or the Reserved Tier for steady high traffic",
-      "Delete and re-create the IAM role",
-      "Lower the temperature setting"
+      "Request a higher quota for the model",
+      "Delete the IAM role and create it again",
+      "Lower the temperature setting of the model"
     ],
     "a": [
       0,
@@ -324,10 +324,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A call to Amazon Bedrock `InvokeModel` returns `AccessDeniedException`. Which cause is most likely?",
     "o": [
-      "The prompt is too long",
-      "The caller IAM identity lacks permission for the action on that model, or the account has no access to the model",
-      "The model is overloaded",
-      "The response was filtered by a guardrail"
+      "The prompt is longer than the model's context window",
+      "The caller's IAM identity lacks permission for that model",
+      "The model is overloaded and refuses new requests",
+      "A guardrail filtered the response for breaking a content policy"
     ],
     "a": [
       1
@@ -355,10 +355,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A Bedrock request fails with `ValidationException`, and retrying gives the same error. What kind of problem is this?",
     "o": [
-      "A network outage",
-      "The request itself is wrong: a malformed body, a wrong parameter, or input beyond a model limit",
-      "A quota problem",
-      "An expired TLS certificate"
+      "A network outage between the client and the Bedrock endpoint",
+      "A mistake in the request itself, such as a wrong parameter",
+      "A quota that is used up, such as requests per minute",
+      "An expired TLS certificate on the client machine"
     ],
     "a": [
       1
@@ -367,7 +367,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "A network outage shows up as timeouts or connection errors. A 400 reply means Bedrock received and read the request.",
       "",
-      "Quota problems return 429 `ThrottlingException`, which can pass after backoff. A 400 fails the same way every time.",
+      "Too many requests per minute return 429 `ThrottlingException`, which can pass after backoff. A `ValidationException` fails the same way every time.",
       "A certificate problem breaks the TLS connection, before Bedrock can read the request and return an API error."
     ],
     "s": "https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html",
@@ -386,10 +386,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A model states a false fact with full confidence. What is this called, and which step reduces it?",
     "o": [
-      "Overfitting. Add more epochs",
-      "Hallucination. Ground answers in retrieved sources and check them",
-      "Throttling. Add retries",
-      "Drift. Restart the endpoint"
+      "Overfitting. Train the model for more epochs on the same data",
+      "Hallucination. Ground answers in retrieved sources",
+      "Throttling. Add retries with backoff",
+      "Drift. Restart the endpoint to reload the model"
     ],
     "a": [
       1
@@ -417,8 +417,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A SageMaker real-time endpoint returns errors under load and `CPUUtilization` is at its limit. Which fix matches the service design?",
     "o": [
-      "Configure auto scaling on the endpoint variant, or use more or larger instances",
-      "Request a Bedrock quota increase",
+      "Configure auto scaling on the endpoint variant",
+      "Request a higher Amazon Bedrock quota for requests per minute",
       "Switch the endpoint to batch transform",
       "Have clients retry at once, without backoff"
     ],
@@ -448,20 +448,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A prompt and its documents exceed the model context window. What happens, and what is a standard fix?",
     "o": [
-      "The model silently reads everything",
-      "The request is rejected or the input is cut. Split documents into chunks and retrieve only the relevant ones",
-      "The model trains on the extra text",
-      "The cost drops"
+      "The model reads the whole input, but more slowly. Raise the client timeout",
+      "The input is rejected or cut. Send only the relevant chunks",
+      "The model trains on the extra text. Start a new session to clear it",
+      "The request is throttled with a 429 error. Retry it with backoff"
     ],
     "a": [
       1
     ],
     "e": "The context window is the most tokens a model can handle in one request: the prompt, the documents and the reply together. On Amazon Bedrock, a Claude request whose input alone is longer than the window is rejected with a 400 validation error (`ValidationException`), so retrying never helps. Chunking with retrieval sends only the relevant passages and keeps the input inside the window.",
     "w": [
-      "The window is a hard limit. Input beyond it is refused or dropped, never quietly read.",
+      "The window is a hard limit. Input beyond it is refused or dropped, so a longer timeout does not help.",
       "",
       "Answering a request never trains the model. Weights change only in a separate training or fine-tuning job.",
-      "You pay for the tokens processed, so sending more text never makes a request cheaper."
+      "A 429 error means too many requests or tokens in a short time, and it can pass after a wait. Input beyond the window is still too long on every retry."
     ],
     "s": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
     "from": [
@@ -510,10 +510,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A customer says a SageMaker training job shows `Failed` and asks why. Which check comes first?",
     "o": [
-      "Read the job's `FailureReason` from `DescribeTrainingJob`, then the training container's logs in CloudWatch Logs",
-      "Search CloudTrail event history for the training script's error output",
+      "Read `FailureReason` from `DescribeTrainingJob`, then the CloudWatch logs",
+      "Find the `CreateTrainingJob` event in CloudTrail and read the script's error there",
       "Rerun the job on a larger instance type to see if it passes",
-      "Look in AWS Config for the error the job reported"
+      "Open the job in AWS Config, then read the error in its configuration timeline"
     ],
     "a": [
       0
@@ -572,10 +572,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A user asks a support assistant \"I forgot my login.\" The knowledge base returns a passage titled \"Resetting your password,\" though the two texts share no words. What makes this match possible?",
     "o": [
-      "An embedding model turns both texts into vectors, and texts with similar meaning get vectors that are close together",
+      "An embedding model gave both texts vectors that are close together",
       "A keyword search found a word that both texts share",
-      "The foundation model was fine-tuned on the help articles",
-      "A guardrail reworded the question before the search"
+      "The foundation model was fine-tuned on the help articles and recalls them",
+      "A guardrail reworded the question before the search, so that the words match"
     ],
     "a": [
       0
@@ -603,10 +603,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A bank's assistant on Amazon Bedrock must never give investment advice or show account numbers. Both rules are in the system prompt, but testers still talk the model into breaking them. What is the more reliable control?",
     "o": [
-      "A guardrail with a denied topic for investment advice and a sensitive information filter that masks account numbers",
-      "The same rules repeated in stronger words in the system prompt",
-      "A lower temperature, so the model follows instructions more closely",
-      "Provisioned Throughput for the model"
+      "A guardrail with a denied topic and a sensitive information filter",
+      "The same rules repeated in stronger words in the system prompt, with examples",
+      "A lower temperature, so that the model follows its instructions more closely",
+      "Provisioned Throughput that is reserved for this assistant"
     ],
     "a": [
       0
@@ -665,10 +665,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A team wants to predict how many support tickets will arrive next week, from the counts of past weeks. Which kind of problem is this, and how is it measured?",
     "o": [
-      "Regression, measured by how far predicted counts fall from actual counts, for example with mean squared error",
+      "Regression, measured by mean squared error",
       "Classification, measured by precision and recall",
-      "Clustering, because past weeks have no labels",
-      "Classification, because tickets fall into categories such as billing or outages"
+      "Clustering, because past weeks have no labels to learn from",
+      "Classification, because tickets fall into categories such as billing"
     ],
     "a": [
       0
@@ -696,8 +696,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Calls to a model on Amazon Bedrock fail now and then with HTTP 503 `ServiceUnavailableException`. The account is well under its quotas for that model. Which response fits best?",
     "o": [
-      "Retry with exponential backoff and jitter, and consider cross-Region inference to spread requests across Regions",
-      "Request a higher quota for tokens per minute",
+      "Retry with exponential backoff and consider cross-Region inference",
+      "Request a higher tokens-per-minute quota for the model in that Region",
       "Add `bedrock:InvokeModel` to the caller's IAM policy",
       "Shorten the prompt to fit the context window"
     ],
@@ -727,10 +727,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A role's IAM policy allows `bedrock:InvokeModel` on all models. Calls to one third-party model still return `AccessDeniedException`, while other models work. What should you check next?",
     "o": [
-      "A service control policy (SCP) that denies that model, and whether the model's first-use subscription succeeded, which needs AWS Marketplace permissions",
-      "The quota for tokens per minute on that model",
+      "Whether an SCP blocks the model, or its AWS Marketplace subscription failed",
+      "The tokens per minute quota on that model, which may be lower than on others",
       "The temperature and maximum tokens in the request body",
-      "Whether the client retries with exponential backoff and jitter"
+      "Whether the client retries with exponential backoff and jitter after the error"
     ],
     "a": [
       0

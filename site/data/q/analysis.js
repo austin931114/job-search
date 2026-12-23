@@ -146,20 +146,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A cabinet list has 500 rows; the circuit list has 900 rows keyed by cabinet ID. You want every cabinet, including those with no circuits yet. Which SQL join do you use?",
     "o": [
-      "INNER JOIN",
-      "cabinets LEFT OUTER JOIN circuits ON cabinets.id = circuits.cabinet_id",
-      "CROSS JOIN",
-      "circuits RIGHT JOIN nothing"
+      "`cabinets INNER JOIN circuits`",
+      "`cabinets LEFT OUTER JOIN circuits`",
+      "`cabinets CROSS JOIN circuits`",
+      "`cabinets RIGHT OUTER JOIN circuits`"
     ],
     "a": [
       1
     ],
-    "e": "A left outer join returns every row from the left table; where no right row matches, the right columns are null. An inner join returns only cabinets that have at least one circuit, so cabinets with none would silently disappear.",
+    "e": "A left outer join returns every row from the left table. Where no right row matches, the right columns are null. An inner join returns only cabinets that have at least one circuit, so cabinets with none would silently disappear. The join condition here is `ON cabinets.id = circuits.cabinet_id`.",
     "w": [
       "An inner join drops cabinets with no circuits.",
       "",
       "A cross join pairs every cabinet with every circuit: 450,000 rows.",
-      "This is not valid SQL."
+      "A right join keeps every row of the right table, here `circuits`. Cabinets with no circuits are dropped."
     ],
     "s": "https://www.postgresql.org/docs/current/tutorial-join.html",
     "from": [

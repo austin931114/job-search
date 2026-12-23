@@ -168,10 +168,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "VPC A is peered with VPC B, and VPC B is peered with VPC C. Can instances in A reach C through B?",
     "o": [
-      "Yes, once VPC B's route tables send traffic between A and C",
-      "No. Peering is not transitive, so A and C need their own peering connection or a transit gateway",
-      "Yes, once the security groups in C allow traffic from A's CIDR block",
-      "Yes, as long as all three VPCs are in the same Region"
+      "Yes, because the route tables in B can forward traffic between A and C over both connections",
+      "No, peering is not transitive, so B does not pass the traffic on",
+      "Yes, once the security groups in C allow inbound traffic from the CIDR block of A",
+      "Yes, as long as all three VPCs are in the same Region and their CIDR blocks do not overlap"
     ],
     "a": [
       1
@@ -261,10 +261,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A new IAM role for a batch job gets `AccessDenied` on `s3:PutObject` to a bucket in the same account. The message ends \"because no identity-based policy allows the s3:PutObject action\". What fixes it?",
     "o": [
-      "Add an Allow for `s3:PutObject` on the bucket's objects to the role's permissions policy",
-      "Find and remove the explicit Deny that names the role",
-      "Turn off S3 Block Public Access for the bucket",
-      "Add `s3:PutObject` to the role's trust policy"
+      "Allow `s3:PutObject` on the bucket's objects in the role's permissions policy",
+      "Find the explicit Deny for `s3:PutObject` that names the role, and remove it from the bucket policy",
+      "Turn off S3 Block Public Access for the bucket and its objects",
+      "Allow `s3:PutObject` on the bucket's objects in the trust policy of the batch job's role"
     ],
     "a": [
       0
@@ -385,10 +385,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A database server on EC2 uses one 100 GiB gp2 volume. It is fast each morning but slow every afternoon, with high I/O wait. In the slow period the volume's IOPS stay flat near 300, and its `BurstBalance` metric is 0. What is happening, and what is a fix?",
     "o": [
-      "The volume has spent its I/O burst credits and is held to its baseline of 3 IOPS per GiB. Change it to gp3, which needs no credits, while it stays attached",
-      "The instance's CPU is overloaded. Move to a larger instance type",
-      "The volume is failing. Restore it from the last snapshot",
-      "The account has reached an EBS quota. Request a quota increase"
+      "The volume has spent its burst credits. Change its type to gp3",
+      "The instance's CPU is overloaded in the afternoon. Move to a larger instance type",
+      "The volume is starting to fail. Restore the last snapshot to a new volume",
+      "The account has reached its EBS quota for gp2 storage. Request a quota increase"
     ],
     "a": [
       0
@@ -478,10 +478,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An Application Load Balancer with the default 60-second idle timeout sits in front of a Node.js app. Users get a few random HTTP 502 errors each hour, mostly after quiet periods. The app's keep-alive timeout is 5 seconds. What is the likely cause and fix?",
     "o": [
-      "The app closes idle connections that the load balancer still reuses. Set the app's keep-alive timeout longer than the idle timeout",
-      "Some requests are slower than the idle timeout. Raise the idle timeout",
-      "Some targets fail their health checks. Lower the unhealthy threshold",
-      "The target group sometimes has no registered targets. Register more targets"
+      "The app closes idle connections too early. Raise its keep-alive timeout above 60 seconds",
+      "Some requests take longer than the 60-second idle timeout. Raise the idle timeout of the load balancer",
+      "Some targets fail their health checks for a short time. Lower the unhealthy threshold of the target group",
+      "The target group has no registered targets for short periods. Register more targets in each Availability Zone"
     ],
     "a": [
       0
@@ -509,10 +509,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A team moved their app from port 80 to port 8080 and updated the target group. Now every target is unhealthy with reason `Target.Timeout`, yet `curl localhost:8080` on each instance works. What is the likely cause?",
     "o": [
-      "The instances' security group does not allow port 8080 from the load balancer",
-      "The health check path now returns 404",
-      "The target group has no registered targets",
-      "The listener still uses port 80"
+      "The instances' security group does not allow port 8080",
+      "The health check path on port 8080 now returns 404 instead of 200",
+      "The target group has had no registered targets since the change",
+      "The listener of the load balancer still uses port 80, not 8080"
     ],
     "a": [
       0
@@ -540,10 +540,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A customer deleted 200 objects from an S3 bucket by mistake. Versioning was never enabled. They say S3 is designed for 99.999999999% durability, so AWS must be able to bring the objects back. What do you tell them?",
     "o": [
-      "Durability protects stored objects from hardware failure, not from the owner's own deletes; without versioning or a backup, the objects cannot be recovered",
-      "AWS Support can restore deleted objects from S3's internal redundant copies",
-      "Enable versioning now, then remove the delete markers to bring the objects back",
-      "Restore them from S3 Glacier, where S3 keeps deleted objects for a while"
+      "Without a backup the objects are gone. Durability covers hardware failure, not your own deletes",
+      "AWS Support can restore the objects from the redundant copies that give S3 its durability",
+      "You can enable versioning on the bucket now. Then remove the delete markers to bring the 200 objects back",
+      "You can restore the objects from S3 Glacier, where S3 keeps deleted data for 30 days"
     ],
     "a": [
       0
@@ -571,10 +571,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A team uploads a new `index.html` to the S3 bucket behind their CloudFront distribution. A direct S3 request returns the new file, but `curl` through CloudFront still returns the old one. What explains this, and what is the fix?",
     "o": [
-      "CloudFront serves its cached copy until it expires. Create an invalidation for `/index.html`, or use versioned file names",
+      "CloudFront serves its cached copy until it expires. Create an invalidation for `/index.html`",
       "S3 is eventually consistent after an overwrite. Wait until every S3 copy has the new version",
       "Users' browsers have cached the old page. Ask them to clear their browser cache",
-      "S3 Versioning is on, so CloudFront keeps getting the first version. Turn versioning off"
+      "S3 Versioning is on, so CloudFront keeps getting the first version of `index.html`. Turn versioning off"
     ],
     "a": [
       0
@@ -602,10 +602,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "CloudFront returns HTTP 502 for a custom origin. Which cause is common?",
     "o": [
-      "CloudFront cannot complete the TLS handshake with the origin, for example a certificate that does not match the origin domain name",
+      "CloudFront cannot complete the TLS handshake with the origin",
       "The origin takes longer to respond than the CloudFront origin response timeout",
       "Browsers do not trust the certificate that the distribution presents to them",
-      "The requested object is not yet in the edge cache"
+      "The requested object is not yet in the edge cache, so there is nothing to return"
     ],
     "a": [
       0
@@ -615,7 +615,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "An origin that answers too slowly makes CloudFront return 504 Gateway Timeout, not 502.",
       "A viewer-side certificate problem gives a browser warning before any HTTP response; a 502 comes from CloudFront's connection to the origin.",
-      "A cache miss is normal: CloudFront fetches the object from the origin, and only a failed origin connection turns it into an error."
+      "A cache miss is normal: CloudFront then fetches the object from the origin, and only a problem with that request turns it into an error."
     ],
     "s": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/http-502-bad-gateway.html",
     "from": [
@@ -633,10 +633,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A Lambda function transcodes uploaded videos. Some videos need about 2 hours of processing even with the most memory, and the function's timeout is already at its maximum. What should the customer do?",
     "o": [
-      "Run the transcoding as a container task on Amazon ECS or as an AWS Batch job, started and tracked by Step Functions",
-      "Request a Service Quotas increase for the function timeout",
-      "Retry timed-out invocations with exponential backoff",
-      "Request a higher Lambda concurrency quota"
+      "Run the transcoding as an Amazon ECS task or an AWS Batch job",
+      "Request a Service Quotas increase that raises the function timeout to 3 hours",
+      "Retry the timed-out invocations with exponential backoff",
+      "Request a higher Lambda concurrency quota for the account"
     ],
     "a": [
       0
@@ -757,15 +757,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "RTO is 4 hours and RPO is 15 minutes. What does the RPO mean?",
     "o": [
-      "The service must be back within 15 minutes",
-      "At most 15 minutes of data may be lost, measured back from the failure",
-      "Backups are kept for 15 minutes",
-      "Failover tests run every 15 minutes"
+      "The service must be back within 15 minutes of the failure",
+      "At most the last 15 minutes of data may be lost",
+      "Backups are kept for at least 15 minutes",
+      "Failover tests run at least every 15 minutes"
     ],
     "a": [
       1
     ],
-    "e": "Recovery point objective is the maximum acceptable data loss, measured in time. Recovery time objective is the maximum acceptable time to restore service.",
+    "e": "Recovery point objective is the maximum acceptable data loss, measured in time back from the failure. Recovery time objective is the maximum acceptable time to restore service.",
     "w": [
       "That is the recovery time objective, how soon service must return; here the RTO is 4 hours.",
       "",

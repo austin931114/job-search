@@ -15,15 +15,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A CodeDeploy deployment to 10 instances failed after 5, with automatic rollback off. What state is the fleet in?",
     "o": [
-      "Mixed: the instances that finished run the new revision, and the rest run the old one",
+      "The first 5 run the new revision, and the rest run the old one",
       "All 10 run the old revision, because CodeDeploy undid the first 5",
-      "All 10 run the new revision",
-      "All 10 are stopped"
+      "All 10 run the new revision, and the failed ones report an error",
+      "The first 5 run the new revision, and the rest are stopped"
     ],
     "a": [
       0
     ],
-    "e": "Without automatic rollback, nothing undoes the instances that finished. Decide quickly whether to deploy the last good revision or fix and deploy again. Then find the first failed lifecycle event on a failed instance.",
+    "e": "Without automatic rollback, nothing undoes the instances that finished. The instance where it failed can be in between, because lifecycle events that already ran are not undone. Decide quickly whether to deploy the last good revision or fix and deploy again. Then find the first failed lifecycle event on a failed instance.",
     "w": [
       "",
       "That needs a rollback, and even then it is a new deployment of the old revision.",
@@ -50,14 +50,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "About 1 request in 10 fails. The service runs on 10 instances behind a load balancer. What is the most likely cause?",
     "o": [
       "One instance is unhealthy or differs from the others",
-      "The load balancer is out of capacity",
-      "The database is down",
-      "DNS resolution is failing"
+      "The load balancer has too little capacity for 10 instances",
+      "The database is down, so every query to it fails",
+      "DNS resolution is failing for the load balancer's name"
     ],
     "a": [
       0
     ],
-    "e": "A failure rate that matches one share of the fleet points to one bad target: a deployment that failed on that host, a full disk, a different launch template version, or one bad Availability Zone. Check each target's health in the target group, and the load balancer access logs, which show which target served each failed request. Then take it out of service.",
+    "e": "A failure rate that matches one share of the fleet points to one bad target: a deployment that failed on that host, a full disk, or a different launch template version. A bad Availability Zone would hit a larger share, such as a third or a half. Check each target's health in the target group, and the load balancer access logs, which show which target served each failed request. Then take it out of service.",
     "w": [
       "",
       "A load balancer problem would usually hit requests on every target.",
@@ -83,10 +83,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "The same image works in staging and fails in production. What do you compare first?",
     "o": [
-      "The environments: configuration, permissions, network, quotas and data",
-      "The image's source code",
-      "The Dockerfile",
-      "The build logs"
+      "The environments: configuration, permissions, network and data",
+      "The source code in the image, starting with the most recent commits",
+      "The Dockerfile: base image, installed packages, user and entrypoint",
+      "The build logs, from the first step to the final push"
     ],
     "a": [
       0
@@ -117,20 +117,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A build passes on a developer's laptop and fails in CodeBuild with \"toomanyrequests\" while pulling a base image from Docker Hub. What is the fix?",
     "o": [
-      "Pull the base image through Amazon ECR, for example with a pull through cache rule, instead of pulling from Docker Hub anonymously",
-      "Turn on privileged mode",
-      "Raise the build timeout",
-      "Run the build in a VPC"
+      "Pull the base image through Amazon ECR instead",
+      "Turn on privileged mode in the project's environment",
+      "Raise the build timeout to give the image pull more time",
+      "Run the build in a VPC with private subnets and no NAT gateway"
     ],
     "a": [
       0
     ],
-    "e": "\"toomanyrequests\" is Docker Hub's pull rate limit, which shared build hosts reach more often than a laptop. Pulling through ECR, or logging in to Docker Hub with your own account, avoids it.",
+    "e": "\"toomanyrequests\" is Docker Hub's pull rate limit, which shared build hosts reach more often than a laptop. Pulling through ECR, for example with a pull through cache rule, or logging in to Docker Hub with your own account, avoids it. A pull through cache rule for Docker Hub needs Docker Hub credentials in Secrets Manager.",
     "w": [
       "",
       "Privileged mode lets Docker run. It does not change Docker Hub's limit.",
       "Waiting longer does not lift a rate limit.",
-      "A VPC does not change the limit, and adds the need for a NAT gateway."
+      "Without a NAT gateway, the build cannot reach Docker Hub at all."
     ],
     "s": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache.html",
     "from": [
@@ -151,20 +151,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An Auto Scaling instance refresh failed at 40 percent, with auto rollback off. What state is the group in?",
     "o": [
-      "About 40 percent of instances use the new launch template version, and the rest the old one",
-      "All instances are back on the old version",
-      "All instances use the new version",
-      "The group was deleted"
+      "About 40 percent use the new version, and the rest the old one",
+      "All instances went back to the old version when the refresh failed",
+      "All instances use the new version, but the refresh is marked as failed",
+      "About 40 percent are stopped, and the rest still use the old version"
     ],
     "a": [
       0
     ],
-    "e": "Instances already replaced keep the new settings. With auto rollback on, the group would replace them back with the previous settings. Without it, roll back yourself, or fix the cause and start a new refresh.",
+    "e": "Instances already replaced keep the new settings. With auto rollback on, the group would replace them back with the previous settings. Without it, start a new refresh, either with the previous settings or after fixing the cause. A refresh that has ended can no longer be rolled back.",
     "w": [
       "",
       "That only happens with a rollback.",
       "The refresh never reached the rest.",
-      "A failed refresh never deletes the group."
+      "A failed refresh does not stop instances. The ones already replaced keep running with the new settings."
     ],
     "s": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-rollback.html",
     "from": [
@@ -185,15 +185,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A CI job running `terraform apply` was killed by a timeout. What do you do before running apply again?",
     "o": [
-      "Make sure no run is active, release a leftover lock with force-unlock, run plan, and import anything that was created but not recorded",
-      "Delete the state and start over",
-      "Run apply with `-lock=false`",
-      "Nothing, because Terraform resumes the killed run"
+      "Make sure no run is active, release a leftover lock, and check a new plan",
+      "Delete the state file, initialize the backend again, and start with an empty state",
+      "Turn off locking with `-lock=false` for this run, and leave the old lock in place",
+      "Nothing, because Terraform resumes the killed run where it stopped"
     ],
     "a": [
       0
     ],
-    "e": "A killed run can leave the state lock held, and objects created in the cloud but not saved in state. Plan shows what Terraform believes is missing. If it wants to create something that already exists, import it.",
+    "e": "A killed run can leave the state lock held, and objects created in the cloud but not saved in state. `terraform force-unlock` releases the lock. Plan shows what Terraform believes is missing. If it wants to create something that already exists, import it.",
     "w": [
       "",
       "Without state, Terraform tries to create everything again.",

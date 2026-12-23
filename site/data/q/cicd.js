@@ -15,10 +15,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Deployments fail at ApplicationStop. The new revision has a fixed stop script, yet they still fail. Why?",
     "o": [
-      "ApplicationStop runs the script from the last successfully deployed revision, which is still broken",
-      "CodeDeploy caches scripts for 24 hours",
-      "The new revision was never uploaded to S3",
-      "ApplicationStop runs after ApplicationStart"
+      "ApplicationStop runs the script of the last successfully deployed revision",
+      "CodeDeploy caches hook scripts on the instances for 24 hours after a deployment",
+      "The new revision was never uploaded to S3, and the agent found no bundle there",
+      "ApplicationStop runs after ApplicationStart, and stops the new version instead"
     ],
     "a": [
       0
@@ -28,7 +28,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "There is no such cache. The order of events explains it.",
       "Then the failure would come later, at DownloadBundle.",
-      "ApplicationStop is the first event of an in-place deployment."
+      "ApplicationStop runs before ApplicationStart, and even before the new revision is downloaded."
     ],
     "s": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html",
     "from": [
@@ -49,10 +49,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A CodeDeploy deployment to EC2 shows no lifecycle events at all on the instances, then fails. What do you check first?",
     "o": [
-      "Whether the CodeDeploy agent is installed and running on the instances",
-      "Whether the AppSpec file has a ValidateService hook",
-      "Whether the load balancer uses HTTPS",
-      "Whether the deployment configuration is AllAtOnce"
+      "Whether the CodeDeploy agent is installed and running",
+      "Whether the AppSpec file in the revision has a ValidateService hook",
+      "Whether the load balancer in front of the instances uses an HTTPS listener",
+      "Whether the deployment configuration is AllAtOnce or OneAtATime"
     ],
     "a": [
       0
@@ -117,10 +117,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "CodeDeploy rolled back a failed deployment automatically. What did it actually do?",
     "o": [
-      "Started a new deployment of the last known good revision, with a new deployment ID",
-      "Restored the instances from snapshots",
-      "Undid each lifecycle event in reverse order",
-      "Stopped the instances"
+      "Started a new deployment of the last known good revision",
+      "Restored the instances from snapshots taken before the deployment",
+      "Undid the lifecycle events one by one, in reverse order",
+      "Stopped the failed instances and left the others alone"
     ],
     "a": [
       0
@@ -151,10 +151,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "After a CodeBuild project was put in a VPC, its builds time out downloading packages from the internet. The project uses public subnets. What is wrong?",
     "o": [
-      "A build in a VPC needs private subnets with a route to a NAT gateway. Public subnets do not give it internet access",
-      "CodeBuild cannot run in a VPC",
-      "The project needs privileged mode",
-      "The buildspec must list the subnets"
+      "The build needs private subnets with a route to a NAT gateway",
+      "CodeBuild does not support VPCs and needs the network that AWS manages",
+      "The project needs privileged mode before its builds can open connections",
+      "The buildspec must list the public subnets that the build should use"
     ],
     "a": [
       0
@@ -186,14 +186,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A CodeBuild project that runs `docker build` fails with \"Cannot connect to the Docker daemon\". What fixes it?",
     "o": [
       "Turn on privileged mode in the project's environment",
-      "Give the build more memory",
-      "Run the build in a VPC",
-      "Add a post_build phase"
+      "Give the build more memory by choosing a larger compute type",
+      "Run the build in a VPC that has a route to the internet",
+      "Move the `docker build` command to the `post_build` phase"
     ],
     "a": [
       0
     ],
-    "e": "Building Docker images in CodeBuild needs privileged mode, which lets the build run the Docker daemon. Without it, docker commands find no daemon.",
+    "e": "Privileged mode lets the build run a Docker daemon in its own container. Without it, docker commands find no daemon. A dedicated Docker server for the project is another way to build images.",
     "w": [
       "",
       "More memory does not start a daemon.",
@@ -217,22 +217,22 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "less"
     },
-    "q": "A pipeline waits at a manual approval action, and nobody responds. What happens?",
+    "q": "An AWS CodePipeline execution waits at a manual approval action, and nobody responds. What happens?",
     "o": [
-      "After 7 days the action fails, and so does that pipeline execution",
-      "It waits forever",
-      "It approves itself after 24 hours",
-      "The pipeline is deleted"
+      "By default, the action and the execution fail after 7 days",
+      "The action goes on waiting, with no limit on how long it takes",
+      "The action approves itself after 24 hours, and the pipeline goes on",
+      "The pipeline is disabled, and an administrator has to turn it on again"
     ],
     "a": [
       0
     ],
-    "e": "An approval action with no response within 7 days fails. When someone is ready to approve, retry the stage or release a new change.",
+    "e": "An approval action with no response fails after 7 days. That is the default, and each action can have its own timeout, from 5 minutes to 60 days. When someone is ready to approve, retry the stage or release a new change.",
     "w": [
       "",
-      "It does not wait forever. It times out after 7 days.",
+      "It does not wait forever. It times out, by default after 7 days.",
       "Nothing is ever approved automatically.",
-      "A timeout never deletes a pipeline."
+      "The timeout fails that one execution. The pipeline stays on, and a new change can start it again."
     ],
     "s": "https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals.html",
     "from": [
@@ -253,10 +253,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A pipeline runs in SUPERSEDED mode. Two commits arrive while a deploy stage is busy. What happens?",
     "o": [
-      "The newer execution replaces the older one that is waiting to enter the stage, so only the newer change goes on",
-      "Both run in parallel",
-      "Both wait in a queue and run in order",
-      "Both fail"
+      "The newer execution replaces the older one waiting for the stage",
+      "Both executions enter the stage at once and run in parallel",
+      "Both executions wait in a queue and enter the stage one after the other",
+      "The newer execution fails, and the older one goes on through the stage"
     ],
     "a": [
       0

@@ -18,10 +18,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "What is the main purpose of an RDS Multi-AZ DB instance deployment?",
     "o": [
-      "To scale read traffic",
-      "High availability: a synchronously replicated standby in another Availability Zone takes over on failure",
-      "To reduce storage cost",
-      "To serve users in another Region with low latency"
+      "Read scaling, with a standby in another Availability Zone that answers part of the queries",
+      "High availability, with a standby in another Availability Zone that takes over on failure",
+      "Lower storage cost, with one volume that both instances share",
+      "Low latency, with a second copy close to users in another Region"
     ],
     "a": [
       1
@@ -54,10 +54,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "How does an RDS read replica receive changes from its source?",
     "o": [
-      "Synchronous replication",
+      "Synchronous replication, so each write waits for the replica",
       "Asynchronous replication, so the replica can lag behind",
-      "Nightly snapshot restore",
-      "S3 export"
+      "A nightly restore of the source's latest snapshot",
+      "An hourly export of changed rows through Amazon S3"
     ],
     "a": [
       1
@@ -90,15 +90,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An application on EC2 cannot connect to a new RDS for PostgreSQL instance in the same VPC. The client reports `Connection timed out` on port 5432. What should you check first?",
     "o": [
-      "The database password",
-      "The security group inbound rule for port 5432 from the application, then the network ACLs",
-      "The `max_connections` parameter",
-      "Whether the endpoint answers ping"
+      "The user name and password in the application's settings",
+      "The inbound rules of the database's security group",
+      "The `max_connections` value in the instance's parameter group",
+      "The endpoint's answer to a ping from the application server"
     ],
     "a": [
       1
     ],
-    "e": "A timeout means no reply came back: something dropped the packets, most often a security group without an inbound rule for the database port (5432 for PostgreSQL, 3306 for MySQL, 1433 for SQL Server). Password and connection-limit errors come from the database itself, so they prove the network path works.",
+    "e": "A timeout means no reply came back: something dropped the packets, most often a security group without an inbound rule for the database port (5432 for PostgreSQL, 3306 for MySQL, 1433 for SQL Server). The rule must allow that port from the application. If it does, check the network ACLs next. Password and connection-limit errors come from the database itself, so they prove the network path works.",
     "w": [
       "A wrong password returns an authentication error from the database, which proves the network path works, while a timeout means no reply at all.",
       "",
@@ -126,10 +126,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A MySQL application on RDS logs error 1040, `Too many connections`. Which actions address it? (Select 2)",
     "o": [
-      "Use connection pooling, for example RDS Proxy, and close idle connections",
-      "Raise `max_connections` or move to a larger instance class with more memory",
-      "Turn on Multi-AZ",
-      "Shorten the backup window"
+      "Add connection pooling, for example with RDS Proxy",
+      "Raise `max_connections`, or use a larger instance class",
+      "Turn on Multi-AZ, so that the standby takes half of them",
+      "Shorten the backup window, which holds connections open"
     ],
     "a": [
       0,
@@ -139,8 +139,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "",
-      "The Multi-AZ standby accepts no connections, so the limit on the primary stays the same.",
-      "The backup window only sets when the daily backup runs and does not change the connection limit."
+      "The standby of a Multi-AZ DB instance accepts no connections, so the limit on the primary stays the same. Only a Multi-AZ DB cluster has standbys that serve reads.",
+      "The backup window only sets when the daily backup runs. It holds no connections open and does not change the connection limit."
     ],
     "s": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Troubleshooting.html#USER_ConnectToInstance.max_connections",
     "from": [
@@ -163,15 +163,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An app on RDS for MySQL fails with `Too many connections` a few hours after every restart. `DatabaseConnections` climbs steadily, even while traffic falls, and drops only when the app servers restart. What is the likely cause?",
     "o": [
-      "The application opens connections and never closes them (a connection leak)",
-      "The instance class is too small for the traffic",
-      "A security group rule blocks new connections",
-      "Replica lag on a read replica"
+      "The app does not close the connections it opens",
+      "The instance class is too small for the number of users",
+      "A security group rule blocks new connections to the database",
+      "A read replica is lagging, so connections pile up on the primary"
     ],
     "a": [
       0
     ],
-    "e": "`DatabaseConnections` counts client connections to the instance. A count that rises while traffic falls, and drops back only when the app restarts, means connections are opened and never closed or returned to a pool. Fix the code, and let the server close idle connections sooner, for example with a lower `wait_timeout`.",
+    "e": "`DatabaseConnections` counts client connections to the instance. A count that rises while traffic falls, and drops back only when the app restarts, means a connection leak: connections are opened and never closed or returned to a pool. Fix the code, and let the server close idle connections sooner, for example with a lower `wait_timeout`.",
     "w": [
       "",
       "Traffic falls while connections keep rising, so load does not explain it, and a bigger class with a higher limit only delays the errors.",
@@ -199,10 +199,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer must be able to undo mistakes from the last two weeks on an RDS for MySQL database, and auditors require a monthly backup kept for seven years. What should they set up?",
     "o": [
-      "Automated backups with a 14-day retention period, plus manual snapshots or AWS Backup for the seven-year copies",
-      "Automated backups with a seven-year retention period",
-      "A read replica in another Region as the seven-year copy",
-      "Multi-AZ, because the standby keeps a second copy of the data"
+      "Automated backups kept for 14 days, plus monthly manual snapshots kept for seven years",
+      "Automated backups with a seven-year retention period, which covers mistakes and audits alike",
+      "A read replica in another Region that serves as the seven-year copy",
+      "Multi-AZ, because the standby in another zone keeps a second copy of the data"
     ],
     "a": [
       0
@@ -271,20 +271,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An RDS instance is in the `storage-full` state. What should the customer do, and how can they prevent it?",
     "o": [
-      "Reboot the instance. Prevent it with Multi-AZ",
-      "Increase allocated storage. Prevent it with storage autoscaling and a CloudWatch alarm on FreeStorageSpace",
-      "Delete the parameter group. Prevent it with read replicas",
-      "Change the master password. Prevent it with IAM authentication"
+      "Reboot the instance to clear its storage. Prevent it with Multi-AZ",
+      "Increase the allocated storage. Prevent it with storage autoscaling",
+      "Delete old automated backups to free storage. Prevent it with a shorter retention period",
+      "Move to a larger instance class. Prevent it with a CPU alarm"
     ],
     "a": [
       1
     ],
     "e": "An instance that runs out of storage might no longer be available until it gets more allocated storage. Storage autoscaling grows storage before it runs out, up to a maximum you set, and a CloudWatch alarm on FreeStorageSpace warns early.",
     "w": [
-      "A reboot frees no space, and the Multi-AZ standby holds the same data, so it is just as full.",
+      "RDS reboots only an instance that is `available`, and a reboot adds no storage. The Multi-AZ standby holds the same data, so it is just as full.",
       "",
-      "A parameter group holds engine settings, not data, and a read replica copies the data, so neither frees space.",
-      "Passwords and IAM authentication control who can sign in and have nothing to do with disk space."
+      "RDS keeps automated backups in Amazon S3, so deleting them frees no space on the instance's own storage.",
+      "The instance class sets CPU and memory. Allocated storage is a separate setting, so the instance stays just as full."
     ],
     "s": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Troubleshooting.html#CHAP_Troubleshooting.Storage",
     "from": [
@@ -308,9 +308,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A customer changed a static parameter in a DB parameter group. The new value is not in effect. Why?",
     "o": [
       "Static parameters need a reboot of the DB instance to apply",
-      "Parameter groups apply only to new instances",
-      "Static parameters cannot be changed",
-      "The change needs a Multi-AZ failover test"
+      "A changed parameter group applies only to instances created afterwards",
+      "Static parameters are read-only, so RDS ignored the change",
+      "The change needs a Multi-AZ failover test to take effect"
     ],
     "a": [
       0
@@ -343,17 +343,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Replica lag keeps growing on an RDS MySQL read replica. Which cause is common?",
     "o": [
-      "The replica is in the same Availability Zone",
-      "Heavy or long-running writes on the source, or a replica that is smaller or busier than the source",
-      "Deletion protection is on for the source",
-      "The source uses gp3 storage"
+      "The replica is in the same Availability Zone as the source",
+      "The replica is too small for the source's write load",
+      "Deletion protection is on for the source, which slows replication",
+      "The source and the replica both use gp3 storage volumes"
     ],
     "a": [
       1
     ],
-    "e": "MySQL replication is asynchronous, so the replica falls behind whenever the source writes faster than the replica can apply the changes, for example during heavy or long transactions, or on a replica smaller than its source. Watch the `ReplicaLag` metric.",
+    "e": "MySQL replication is asynchronous, so the replica falls behind whenever the source writes faster than the replica can apply the changes, for example during heavy or long transactions, or on a replica that is smaller or busier than its source. Watch the `ReplicaLag` metric.",
     "w": [
-      "Replicas can be in any Availability Zone, and lag comes from how fast changes are applied, not from where the replica sits.",
+      "A replica can be in any Availability Zone, and sharing the source's zone does not slow it down. Location matters only across Regions, where the longer network path adds lag.",
       "",
       "Deletion protection only blocks deleting the instance and has no effect on replication.",
       "gp3 is an ordinary storage type for source and replica alike and does not by itself make lag grow."
@@ -515,15 +515,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Writes to a DynamoDB table in provisioned mode throttle, although the table uses well under its provisioned write capacity and the writes spread evenly over many partition key values. The table has a global secondary index with much less write capacity than the table. What is the likely cause?",
     "o": [
-      "The index cannot keep up with the updates, so DynamoDB throttles the table writes (GSI back pressure)",
-      "A hot partition in the table",
-      "The table needs more provisioned write capacity",
-      "Some items are larger than 400 KB"
+      "The index is short of write capacity, so DynamoDB throttles the table's writes",
+      "A hot partition in the table gets most of the writes",
+      "The table needs more provisioned write capacity, because each write also updates the index",
+      "Some items are larger than 400 KB, so DynamoDB throttles them"
     ],
     "a": [
       0
     ],
-    "e": "Every table write that changes indexed attributes also writes to the GSI and uses the index's own write capacity. When the index runs short, DynamoDB throttles the writes to the table, and the exception names the index. Give each GSI at least the table's write capacity.",
+    "e": "Every table write that changes indexed attributes also writes to the GSI and uses the index's own write capacity. When the index runs short, DynamoDB throttles the writes to the table, and the exception names the index. This is called GSI back pressure. Give each GSI at least the table's write capacity.",
     "w": [
       "",
       "Writes spread evenly over many partition key values, so no table partition is overloaded.",
@@ -584,9 +584,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A DynamoDB table `Orders` with partition key `order_id` is already in production. The app now needs all orders of one customer by `customer_id`, quickly and often. What should the team add?",
     "o": [
       "A global secondary index with partition key `customer_id`",
-      "A local secondary index on `customer_id`",
-      "A `Scan` with a filter on `customer_id`",
-      "Strongly consistent reads"
+      "A local secondary index with sort key `customer_id`",
+      "A parallel `Scan` of the table with a filter on `customer_id`",
+      "Strongly consistent reads for queries on `customer_id`"
     ],
     "a": [
       0
@@ -721,10 +721,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An order service on RDS for MySQL sometimes fails with error 1213, `Deadlock found when trying to get lock; try restarting transaction`. What happened, and what should the application do?",
     "o": [
-      "Two transactions waited for each other's locks and MySQL rolled one back. Retry it, and take locks in the same order everywhere",
-      "The instance reached `max_connections`. Raise the limit",
-      "The read replica fell behind. Wait until replica lag is 0",
-      "The instance is short of CPU. Move to a larger instance class"
+      "Two transactions waited for each other's locks. Retry the failed one",
+      "The transaction found no free connection. Raise `max_connections` in the parameter group",
+      "The read replica held a lock because it fell behind. Wait until replica lag is 0",
+      "The instance is short of CPU, so transactions time out. Move to a larger instance class"
     ],
     "a": [
       0
@@ -733,7 +733,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "The connection limit gives error 1040, `Too many connections`, when a client connects, while error 1213 comes from two running transactions.",
-      "Replica lag delays reads on a replica and does not cause lock conflicts on the source, where the orders are written.",
+      "Replica lag means that a replica returns older data. It does not cause lock conflicts on the source, where the orders are written.",
       "A deadlock is a lock cycle, not a capacity problem, so more CPU or memory does not break it."
     ],
     "s": "https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html",
@@ -757,10 +757,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "What does RDS Proxy do?",
     "o": [
-      "Encrypts snapshots",
-      "Pools and shares database connections, which helps applications that open many short connections such as Lambda functions",
-      "Converts SQL to NoSQL",
-      "Replicates data across Regions"
+      "Encrypts snapshots with a customer managed KMS key",
+      "Pools and shares database connections among many clients",
+      "Caches the results of frequent queries in memory",
+      "Replicates data to a second Region and sends reads to the closest copy"
     ],
     "a": [
       1
@@ -769,7 +769,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "Snapshots of an encrypted instance are encrypted with its KMS key, and RDS Proxy has nothing to do with snapshots.",
       "",
-      "No service converts SQL to NoSQL; moving data to DynamoDB is a migration, for example with AWS DMS.",
+      "RDS Proxy passes each query on to the database and keeps no results. Caching is a job for a service such as ElastiCache.",
       "Cross-Region copies come from cross-Region read replicas or Aurora global databases, not from a proxy."
     ],
     "s": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
@@ -791,18 +791,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An AWS DMS task copies RDS for MySQL to Aurora MySQL with a full load and then ongoing replication. The full load succeeds, but ongoing replication fails because the binary log it needs is not available. What should the customer fix on the source?",
     "o": [
-      "Binary logging: turn on automated backups, set `binlog_format` to `ROW`, and keep binary logs long enough for DMS to read them",
-      "Turn on Multi-AZ for the target",
-      "Create a read replica of the source",
-      "Open the source security group to the replication instance"
+      "Turn on automated backups and keep the binary logs long enough for DMS",
+      "Turn on Multi-AZ, so that a standby keeps a copy of the binary log",
+      "Create a read replica of the source in the same Region",
+      "Open the source's security group so that the replication instance can read the binary log"
     ],
     "a": [
       0
     ],
-    "e": "Ongoing replication is change data capture: DMS reads committed changes from the source's binary log and applies them to the target. On RDS for MySQL, automated backups turn binary logging on, and RDS purges the logs quickly unless you raise `binlog retention hours`.",
+    "e": "Ongoing replication is change data capture: DMS reads committed changes from the source's binary log and applies them to the target. On RDS for MySQL, automated backups turn binary logging on, and RDS purges the logs quickly unless you raise `binlog retention hours`. DMS also needs `binlog_format` set to `ROW`.",
     "w": [
       "",
-      "Multi-AZ on the target protects the target's availability and has nothing to do with reading the source's log.",
+      "Multi-AZ adds a standby for failover. On RDS for MySQL, automated backups turn binary logging on, and a retention setting decides how long the logs stay.",
       "DMS needs no read replica, because it reads the binary log of the instance it connects to.",
       "The full load already read every table from the source, so the network path and security group work."
     ],
@@ -827,10 +827,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "CPU on an RDS PostgreSQL instance is at 100%. Which tool shows the SQL statements that cause the load?",
     "o": [
-      "AWS CloudTrail",
-      "Amazon CloudWatch Database Insights (database load by SQL and wait event), the successor to Performance Insights",
-      "AWS Config",
-      "Enhanced Monitoring"
+      "CloudTrail event history",
+      "CloudWatch Database Insights",
+      "AWS Config advanced queries",
+      "Amazon RDS Enhanced Monitoring"
     ],
     "a": [
       1
@@ -839,7 +839,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "CloudTrail records AWS API calls, such as who modified the instance, not the SQL running inside it.",
       "",
-      "AWS Config records how resource configurations change over time and shows nothing about queries.",
+      "AWS Config records how resource configurations change over time. Its advanced queries search the current configurations, not the SQL that a database runs.",
       "Enhanced Monitoring shows operating system metrics and processes, so it shows that the engine uses the CPU, not which SQL does."
     ],
     "s": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DatabaseInsights.html",

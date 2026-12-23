@@ -49,10 +49,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A weighted alias sends 10 percent of traffic to version 9, and about 10 percent of calls fail. How do you confirm that version 9 is the cause?",
     "o": [
-      "Split the errors by the version that ran each call, in the logs or the metrics",
-      "Look at when the alias was last changed",
-      "Count the function's layers",
-      "Check the account's concurrency limit"
+      "Split the errors by executed version in the logs and metrics",
+      "Look at when the alias was last changed, and compare it with the first errors",
+      "Compare the layers of version 9 with those of the old one",
+      "Check the account's concurrency limit for throttled calls"
     ],
     "a": [
       0
@@ -83,10 +83,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Right after a deployment, every invocation fails with Runtime.ImportModuleError. What is the likely cause?",
     "o": [
-      "The handler setting or the package is wrong, such as a missing dependency or a wrong file layout",
-      "The function ran out of time",
-      "The account is being throttled",
-      "The execution role lacks S3 permissions"
+      "The handler setting or the package is wrong",
+      "The function ran out of time while it loaded its code",
+      "The account is over its limit, and the calls are throttled",
+      "The execution role lacks S3 or DynamoDB permissions"
     ],
     "a": [
       0
@@ -151,10 +151,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "After a Lambda change, a REST API with Lambda proxy integration returns 502. The function's logs show no errors. What is likely?",
     "o": [
-      "The function's return value no longer has the format proxy integration needs, such as a statusCode and a string body",
-      "The API hit its throttling limit",
-      "The change was never deployed to the stage",
-      "The client's token expired"
+      "The function's return value no longer has the format API Gateway needs",
+      "The API hit its throttling limit when the new code took longer to answer",
+      "The change was never deployed to the API stage that clients call",
+      "The client's token expired, and the API now rejects its requests"
     ],
     "a": [
       0
@@ -185,15 +185,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A REST API in API Gateway returns 504 after about 29 seconds on slow requests. What does it mean?",
     "o": [
-      "The backend took longer than the integration timeout, which is 29 seconds by default",
-      "The Lambda function ran out of memory",
-      "The client was throttled",
-      "The API key is missing"
+      "The backend took longer than the integration timeout",
+      "The Lambda function ran out of memory and stopped before it answered",
+      "The client sent too many requests and was throttled",
+      "The API key is missing from the request headers"
     ],
     "a": [
       0
     ],
-    "e": "504 is an integration timeout: the backend did not answer in time. Make the backend faster, or move long work to an asynchronous pattern, such as accepting the request and returning a job ID.",
+    "e": "504 is an integration timeout: the backend did not answer within the limit, 29 seconds by default. Make the backend faster, or move long work to an asynchronous pattern, such as accepting the request and returning a job ID.",
     "w": [
       "",
       "A crash for memory shows in the Lambda logs as an error, not as a timeout at 29 seconds.",
@@ -219,10 +219,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "During a traffic spike, synchronous calls to a Lambda function fail with TooManyRequestsException. What happened?",
     "o": [
-      "The function reached its concurrency limit, so Lambda throttled new invocations",
-      "The deployment package is too large",
-      "The function's alias was deleted",
-      "The timeout is too short"
+      "The function reached its concurrency limit",
+      "The deployment package was larger than Lambda can load",
+      "The function's alias was deleted by the last deployment",
+      "The function's timeout was shorter than the calls needed"
     ],
     "a": [
       0

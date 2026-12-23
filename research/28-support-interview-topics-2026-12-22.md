@@ -112,7 +112,9 @@ The practice files are in [labs/support](../labs/support/README.md): logs with m
 
 Six of the older cards on AI, 19 cards and 15 questions on APIs, and one on logs already existed for other roles. They now belong to the support role too.
 
-One weakness remains in the older quiz questions of this role: the right option is the longest one in 357 of 485. Whoever always picks the longest option gets a good score without knowing anything. In the new questions it is 13 of 162.
+The older quiz questions of this role used to give the answer away: the right option was the longest one in 355 of 485. On December 22, 2026, 254 of them got new options, 221 here and 33 in a separate change to the Linux quiz. Now the right option is the longest in 126 of the 485 (26%) and the shortest in 113 (23%). With four options, pure chance is 25%. Before the 221 new versions went online, readers who did not have the key answered them, and picked the marked option every time. Every important detail that was cut from a right option is in its explanation. The readers also found wrong or unclear wording in 44 questions, and it was corrected.
+
+One weakness remains, in the scenarios with options: in 7 of the 8 older ones, the right option is still the longest.
 
 ## How people who were hired prepared
 

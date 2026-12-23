@@ -13,12 +13,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "more"
     },
-    "q": "A deployment role can create Lambda functions, but creating one with an execution role fails with AccessDenied. Which permission is missing?",
+    "q": "A deployment role has `lambda:CreateFunction`, but creating a function fails with AccessDenied because of its execution role. Which permission is missing?",
     "o": [
       "`iam:PassRole` on the execution role",
-      "`lambda:InvokeFunction`",
-      "`sts:GetCallerIdentity`",
-      "`iam:CreateUser`"
+      "`lambda:InvokeFunction` on the new function",
+      "`sts:GetCallerIdentity` for the deployment role",
+      "`iam:GetRole` on the execution role"
     ],
     "a": [
       0
@@ -28,7 +28,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "That permission runs a function. Creating one does not need it.",
       "Any identity can call GetCallerIdentity, and it does not affect this.",
-      "No user is being created."
+      "GetRole reads the details of a role. Handing a role to a service needs PassRole."
     ],
     "s": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html",
     "from": [
@@ -49,15 +49,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A deployment works in the dev account and fails with AccessDenied in the prod account, though the IAM policies are identical. What should you suspect?",
     "o": [
-      "A service control policy or a permissions boundary that applies only in prod",
-      "The prod account has more IAM users",
-      "CloudTrail is turned off in prod",
-      "The two accounts use different AWS CLI versions"
+      "A service control policy or a permissions boundary in prod",
+      "A larger number of IAM users in the prod account",
+      "A CloudTrail trail that is turned off in prod, so calls are refused",
+      "An older AWS CLI or SDK version on the machine that deploys to prod"
     ],
     "a": [
       0
     ],
-    "e": "A request is allowed only if every policy type that applies allows it, and an explicit deny anywhere wins. An SCP on the prod organizational unit, or a permissions boundary, can block what the identity's own policy allows. Newer error messages often name the type of policy that denied the call.",
+    "e": "An SCP, a permissions boundary and the role's own policy must all allow the request, and an explicit deny anywhere wins. An SCP on the prod organizational unit, or a permissions boundary, can block what the identity's own policy allows. Newer error messages often name the type of policy that denied the call.",
     "w": [
       "",
       "The number of users does not change one role's permissions.",
@@ -81,17 +81,17 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "support": "more"
     },
-    "q": "A security group rule disappeared overnight. How do you find who removed it?",
+    "q": "An inbound security group rule disappeared overnight. How do you find who removed it?",
     "o": [
-      "Search CloudTrail event history in that Region for RevokeSecurityGroupIngress, and read userIdentity",
-      "Read the VPC flow logs",
-      "Check the instances' CPU metrics",
-      "Read the instance's system log"
+      "Search CloudTrail event history for RevokeSecurityGroupIngress",
+      "Read the VPC flow logs, and look for traffic that the security group rejected",
+      "Check the CloudWatch metrics of the instances for that night",
+      "Read the instance's system log, and look for changes by the root user"
     ],
     "a": [
       0
     ],
-    "e": "CloudTrail records API calls: who made them, when, from where, and with which parameters. Event history keeps 90 days of management events in each Region, with no setup.",
+    "e": "CloudTrail records API calls: who made them, when, from where, and with which parameters. The event's userIdentity field shows who removed the rule. Event history keeps 90 days of management events in each Region, with no setup, so search in the security group's Region.",
     "w": [
       "",
       "Flow logs show traffic, not who changed a rule.",
@@ -118,9 +118,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An Auto Scaling group with ELB health checks terminates new instances about a minute after launch. The app needs four minutes to start. What is the likely fix?",
     "o": [
       "Raise the health check grace period above the app's start-up time",
-      "Use a bigger instance type",
-      "Remove the load balancer",
-      "Lower the desired capacity"
+      "Use a bigger instance type, which can pass the health check sooner",
+      "Remove the load balancer from the Auto Scaling group",
+      "Lower the desired capacity, so that fewer instances start at the same time"
     ],
     "a": [
       0
@@ -151,10 +151,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "New instances in an Auto Scaling group fail to launch with Client.InternalError. The AMI's volumes are encrypted with a customer managed KMS key. What is missing?",
     "o": [
-      "A key policy that lets the Auto Scaling service-linked role use the key",
-      "A larger EBS volume",
-      "An Elastic IP address",
-      "A newer launch template version"
+      "A key policy that allows the Auto Scaling service-linked role",
+      "A larger EBS volume, with enough extra space for the encrypted data",
+      "An Elastic IP address, so that the instances can reach the KMS endpoint",
+      "A newer launch template version that points to the same KMS key"
     ],
     "a": [
       0
@@ -163,7 +163,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "Volume size does not affect access to the key.",
-      "IP addresses have nothing to do with encryption.",
+      "Amazon EC2 calls KMS for the volumes. The instance itself needs no network path to KMS.",
       "A new version with the same key fails the same way."
     ],
     "s": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/key-policy-requirements-EBS-encryption.html",
@@ -185,10 +185,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An instance in a private subnet does not appear as a Systems Manager managed node, so Session Manager cannot reach it. What is the most likely cause?",
     "o": [
-      "It cannot reach the Systems Manager endpoints: no NAT gateway and no VPC endpoints",
-      "Port 22 is closed in its security group",
-      "It has no SSH key pair",
-      "Its instance type is too small"
+      "It has no path to Systems Manager through a NAT gateway or VPC endpoints",
+      "Port 22 is closed in its security group, or in the network ACL of the subnet",
+      "It has no SSH key pair for Session Manager to log in with",
+      "Its instance type is too small to run SSM Agent together with the application"
     ],
     "a": [
       0
@@ -219,10 +219,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A database password in Secrets Manager was rotated. ECS tasks that get it as an environment variable start failing to connect. Why?",
     "o": [
-      "ECS sets the variable when the task starts, so running tasks still use the old password",
-      "Secrets Manager deletes the old version at once",
-      "ECS refreshes secrets every minute",
-      "The task role lost its permissions"
+      "ECS sets the variable at task start, so running tasks keep the old value",
+      "Secrets Manager deletes the old version at once, before the tasks get the new one",
+      "ECS refreshes the variable every minute, and the tasks fail in between",
+      "The task role lost its permission to read the secret when the password changed"
     ],
     "a": [
       0
@@ -232,7 +232,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Rotation keeps the previous version, labeled AWSPREVIOUS.",
       "ECS does not refresh secrets in running tasks.",
-      "The tasks worked before the rotation, so permissions did not change."
+      "Rotation changes the secret's value, not IAM permissions. ECS reads the secret with the task execution role, not the task role."
     ],
     "s": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html",
     "from": [
@@ -253,10 +253,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "When a service scales out quickly, some new tasks fail to read their settings from Parameter Store with ThrottlingException. What helps?",
     "o": [
-      "Cache the values, retry with backoff, or turn on higher throughput for Parameter Store",
-      "Split the settings into more parameters",
-      "Give each task more CPU",
-      "Read the parameters from another Region"
+      "Cache the values, retry with backoff, or turn on higher throughput",
+      "Split the settings into more parameters, with a smaller value in each",
+      "Give each task more CPU, more memory, or a faster network",
+      "Read the parameters from another Region that is closer to the users"
     ],
     "a": [
       0
@@ -287,10 +287,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A Run Command job to 100 instances passes its error threshold partway through. What happens?",
     "o": [
-      "Systems Manager stops sending the command to more instances. Instances that already ran it stay changed",
-      "It undoes the command on every instance",
-      "It retries the failed instances until they succeed",
-      "It continues to all 100 and reports at the end"
+      "It stops sending the command to more instances and undoes nothing",
+      "It undoes the command on the instances that already ran it",
+      "It retries the failed instances until the errors are below the threshold",
+      "It continues to the end and then reports the failed instances"
     ],
     "a": [
       0
@@ -321,10 +321,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A launch template that works in us-east-1 fails in eu-west-1 with an invalid AMI ID. Why?",
     "o": [
-      "AMIs are Regional. Copy the AMI to eu-west-1 and use the new ID there",
-      "The instance type was retired",
-      "Launch templates do not work in Europe",
-      "The AMI must be made public first"
+      "AMIs are Regional, so eu-west-1 needs a copy with its own ID",
+      "The instance type in the template was retired in eu-west-1",
+      "Launch templates work in us-east-1, but they are not supported in eu-west-1",
+      "The AMI must be public before its ID works in another Region"
     ],
     "a": [
       0
@@ -355,15 +355,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An EC2 call fails with UnauthorizedOperation and an encoded authorization failure message. How do you read the message?",
     "o": [
-      "With `aws sts decode-authorization-message`, which needs the sts:DecodeAuthorizationMessage permission",
-      "Decode it from base64 in a browser",
-      "Only AWS Support can read it",
-      "Look for it in CloudWatch Logs"
+      "Decode it with `aws sts decode-authorization-message`",
+      "Decode it from base64, for example with `base64 --decode`",
+      "Open a support case, because only AWS Support can read it",
+      "Look up the request ID in CloudWatch Logs and read the plain text"
     ],
     "a": [
       0
     ],
-    "e": "Some services, including EC2, return an encoded message with details of a denied request, such as the action, the resource and the context. STS decodes it into readable JSON for callers with permission.",
+    "e": "Some services, including EC2, return an encoded message with details of a denied request, such as the action, the resource and the context. STS decodes it into readable JSON for callers with the `sts:DecodeAuthorizationMessage` permission.",
     "w": [
       "",
       "The message is encoded so that only callers with permission can read it.",
@@ -457,10 +457,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "During every deployment, some users get 5xx errors on requests that were in progress on the old targets. Which setting do you check first?",
     "o": [
-      "The deregistration delay, compared with how quickly the old version shuts down",
-      "The health check interval",
-      "The listener's TLS security policy",
-      "The bucket for the access logs"
+      "The deregistration delay of the target group",
+      "The health check interval of the target group",
+      "The TLS security policy of the listener",
+      "The S3 bucket for the load balancer's access logs"
     ],
     "a": [
       0
@@ -525,10 +525,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer wants their EC2 instances to apply the same Ansible playbook every day, without running a separate Ansible control machine. Which AWS feature fits?",
     "o": [
-      "A Systems Manager State Manager association with the AWS-ApplyAnsiblePlaybooks document",
-      "An EventBridge rule that starts a CodeBuild project",
-      "An AWS Config conformance pack",
-      "AWS OpsWorks for Chef Automate"
+      "A Systems Manager State Manager association that runs a document every day",
+      "An EventBridge rule that starts a CodeBuild project every day at a set time",
+      "An AWS Config conformance pack with a daily rule evaluation",
+      "An AWS OpsWorks for Chef Automate server for the instances"
     ],
     "a": [
       0

@@ -17,10 +17,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "`terraform apply` creates 3 of 5 new resources and then fails on the 4th. What does Terraform do?",
     "o": [
-      "Keeps the 3 created resources, records them in state, and reports the error. It does not roll back",
+      "Keeps the 3 resources, records them in state, and reports the error",
       "Deletes the 3 created resources, like a CloudFormation rollback",
       "Leaves the 3 resources but forgets them, so they are no longer in state",
-      "Retries the 4th resource until it succeeds"
+      "Retries the 4th resource until it succeeds, then creates the 5th"
     ],
     "a": [
       0
@@ -53,20 +53,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Every `terraform plan` fails with \"Error acquiring the state lock\". The CI job that held the lock crashed an hour ago. What is the safe fix?",
     "o": [
-      "Confirm no run is still active, run `terraform force-unlock` with the lock ID, then run plan",
-      "Delete the state file and run apply",
-      "Run every command with `-lock=false` from now on",
-      "Import every resource again"
+      "Confirm no run is active, then use `terraform force-unlock`",
+      "Delete the state file to remove the lock, and run apply again",
+      "Run `terraform plan` with `-lock=false`, and then apply the same way",
+      "Import the resources again into a state file with a new lock"
     ],
     "a": [
       0
     ],
-    "e": "The lock stops two runs from writing state at once, and a crashed run can leave it behind. Remove it only after you confirm nothing holds it. Then plan shows what the dead run may have changed.",
+    "e": "The lock stops two runs from writing state at once, and a crashed run can leave it behind. Remove it only after you confirm nothing holds it. `terraform force-unlock` needs the lock ID. After that, plan shows what the dead run may have changed.",
     "w": [
       "",
       "Without state, Terraform forgets every resource and tries to create them all again.",
       "Turning off locking lets two runs corrupt the state.",
-      "Nothing is missing from state. The lock is the only problem."
+      "The error is about the lock. Anything missing from state would show in the next plan."
     ],
     "s": "https://developer.hashicorp.com/terraform/cli/commands/force-unlock",
     "from": [
@@ -89,15 +89,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "After an apply error, the plan says a resource \"is tainted, so must be replaced\". What does tainted mean?",
     "o": [
-      "Terraform thinks the object may be damaged or incomplete, so the next apply destroys and creates it again",
-      "Someone changed the object outside Terraform",
-      "The object was deleted outside Terraform",
-      "Another run has locked the object"
+      "Terraform thinks the object may be damaged or incomplete",
+      "Someone changed the object in the console or with another tool",
+      "The object was deleted in the console, but it is still in the state",
+      "Another run has locked the object, and its change is not finished"
     ],
     "a": [
       0
     ],
-    "e": "An object is tainted when its creation did not finish cleanly, for example when a creation-time provisioner failed. If you check it and it is fine, `terraform untaint` keeps it. To force a replacement on purpose, use `terraform apply -replace=ADDRESS`.",
+    "e": "An object is tainted when its creation did not finish cleanly, for example when a creation-time provisioner failed. The next apply destroys it and creates it again. If you check it and it is fine, `terraform untaint` keeps it. To force a replacement on purpose, use `terraform apply -replace=ADDRESS`.",
     "w": [
       "",
       "That is drift. Plan shows it as an update back to the code, not as tainted.",
@@ -125,15 +125,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A run created an S3 bucket but crashed before saving state. Now apply fails because the bucket already exists. What fixes it?",
     "o": [
-      "Import the bucket into state, with `terraform import` or an import block, then run plan",
-      "Run `terraform refresh`",
-      "Delete the state file",
-      "Rename the bucket in the code"
+      "Import the bucket into state, then run plan",
+      "Run `terraform refresh` to add the bucket to the state",
+      "Delete the state file and run apply again",
+      "Rename the bucket in the code, and leave the old one as it is"
     ],
     "a": [
       0
     ],
-    "e": "The bucket exists, but Terraform has no record of it. Importing links the real object to its resource address. Plan should then show no change, or only real differences.",
+    "e": "The bucket exists, but Terraform has no record of it. Importing, with `terraform import` or an import block, links the real object to its resource address. Plan should then show no change, or only real differences.",
     "w": [
       "",
       "Refresh only updates objects already in state. It cannot find an object Terraform never recorded.",
@@ -197,10 +197,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A stack update failed, and the rollback also failed, because someone deleted one of its resources by hand. The stack is in `UPDATE_ROLLBACK_FAILED`. What do you do?",
     "o": [
-      "Fix the cause if you can, then continue the update rollback, skipping the resource only if it cannot be fixed",
-      "Delete the stack straight away",
-      "Run update-stack again with a fixed template",
-      "Wait, because CloudFormation retries by itself"
+      "Fix the cause, then run `continue-update-rollback`",
+      "Delete the stack, and create it again from the last good template",
+      "Run `update-stack` again with a fixed template",
+      "Wait, because CloudFormation retries the rollback by itself"
     ],
     "a": [
       0
@@ -233,10 +233,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A new stack failed on its first create and is now in `ROLLBACK_COMPLETE`. What can you do with it?",
     "o": [
-      "Only delete it, then create it again after fixing the cause",
-      "Update it with a fixed template",
-      "Run continue-update-rollback on it",
-      "Import the failed resource into it"
+      "Delete it, fix the cause, and create it again",
+      "Update it with a fixed template, then check the events",
+      "Run `continue-update-rollback` on it, then update it",
+      "Import the failed resource into it with a change set"
     ],
     "a": [
       0
@@ -269,15 +269,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A change set shows Replacement: True for a database. What does it mean?",
     "o": [
-      "CloudFormation will create a new database and then delete the old one, so its data is lost unless you protect it",
+      "CloudFormation will create a new database and delete the old one",
       "The settings will change in place with no interruption",
-      "The database will only restart once",
-      "The change set cannot be executed"
+      "The database will restart once to load the new settings",
+      "The change set cannot be executed until the database has a `DeletionPolicy`"
     ],
     "a": [
       0
     ],
-    "e": "Some property changes need a new physical resource. CloudFormation creates the replacement, points the stack at it, and deletes the old one during cleanup. For a database, avoid the change, or set DeletionPolicy and UpdateReplacePolicy to Snapshot or Retain first.",
+    "e": "Some property changes need a new physical resource. CloudFormation creates the replacement, points the stack at it, and deletes the old one during cleanup, so its data is lost unless you protect it. For a database, avoid the change, or set DeletionPolicy and UpdateReplacePolicy to Snapshot or Retain first.",
     "w": [
       "",
       "That is Replacement: False with no interruption.",
@@ -305,10 +305,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "`cdk deploy` fails in a new account and asks whether the environment is bootstrapped. What is missing?",
     "o": [
-      "The bootstrap resources, created by `cdk bootstrap` in that account and Region",
-      "The AWS CLI on the laptop",
-      "A Terraform backend",
-      "A CodePipeline pipeline"
+      "The CDKToolkit stack in that account and Region",
+      "The AWS CLI, which CDK calls to create the resources",
+      "A Terraform backend that stores the state of the app",
+      "A CodePipeline pipeline that deploys to the new account"
     ],
     "a": [
       0
@@ -316,7 +316,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "CDK needs resources in each account and Region it deploys to, such as storage for assets and IAM roles for deploying. `cdk bootstrap` creates them in a stack named CDKToolkit.",
     "w": [
       "",
-      "The CDK CLI calls AWS itself. What is missing is in the account, not on the laptop.",
+      "The CDK CLI calls AWS itself and does not use the AWS CLI. What is missing is in the account.",
       "CDK deploys through CloudFormation, not Terraform.",
       "CDK can deploy without any pipeline."
     ],
@@ -341,10 +341,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "In Terraform's S3 backend, what does `use_lockfile = true` do?",
     "o": [
-      "Writes a lock file next to the state in S3, so two runs cannot change the state at once",
-      "Encrypts the state file",
-      "Keeps older versions of the state",
-      "Stops Terraform from reading the state"
+      "Stops two runs from changing the state at the same time",
+      "Encrypts the state file with a key that is stored in the bucket",
+      "Keeps older versions of the state next to the current one",
+      "Stops Terraform from reading the state until you unlock it by hand"
     ],
     "a": [
       0
@@ -413,10 +413,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A stack update uses AutoScalingRollingUpdate with WaitOnResourceSignals. Too few new instances signal success before PauseTime. What happens?",
     "o": [
-      "The update fails and the stack rolls back, using the update policy from before the update",
+      "The update fails, so CloudFormation rolls back the stack",
       "CloudFormation keeps the new instances and marks the update complete",
-      "CloudFormation deletes the Auto Scaling group",
-      "The stack waits until someone approves it"
+      "CloudFormation deletes the Auto Scaling group and creates a new one",
+      "The stack waits, and someone has to approve the missing instances"
     ],
     "a": [
       0

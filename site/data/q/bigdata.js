@@ -44,10 +44,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Why is it risky to remove core nodes from a running EMR cluster, compared with task nodes?",
     "o": [
-      "Core nodes hold HDFS data, so removing them can lose data. Task nodes hold none",
-      "Core nodes cost more",
-      "Task nodes run the primary services",
-      "There is no difference"
+      "Core nodes hold HDFS data that can be lost, and task nodes hold none",
+      "Core nodes cost more than task nodes of the same size",
+      "Core nodes run the primary services, such as the YARN ResourceManager",
+      "There is no difference, as both node types hold HDFS data"
     ],
     "a": [
       0
@@ -75,10 +75,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "What is the difference between HDFS and EMRFS on an EMR cluster?",
     "o": [
-      "HDFS stores data on the cluster disks and is lost when the cluster ends. EMRFS reads and writes data in Amazon S3, which persists",
-      "HDFS is for logs only",
-      "EMRFS is faster for every workload",
-      "They are two names for the same file system"
+      "HDFS uses the cluster's own disks. EMRFS uses Amazon S3",
+      "HDFS is only for cluster logs. EMRFS is for the input and output of jobs",
+      "HDFS is the older, slower one. EMRFS is faster for every workload",
+      "HDFS and EMRFS are two names for the same file system on the core nodes"
     ],
     "a": [
       0
@@ -106,10 +106,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A Spark job on EMR fails with \"Container killed by YARN for exceeding memory limits\". Which change usually helps?",
     "o": [
-      "Raise executor memory or memory overhead, or use more partitions so each task handles less data",
-      "Lower the HDFS replication factor",
-      "Turn off speculative execution only",
-      "Delete the cluster logs"
+      "Raise executor memory or memory overhead",
+      "Lower the HDFS replication factor to free memory on the nodes",
+      "Turn off speculative execution, so tasks do not run twice",
+      "Delete old cluster logs to free space on the nodes"
     ],
     "a": [
       0
@@ -168,10 +168,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A notebook cell with `filter` and `map` on 1 TB of data finishes in a second, but the next cell, `count()`, runs for ten minutes. Which difference between a Spark transformation and an action explains this?",
     "o": [
-      "Transformations are lazy and build a plan. Actions trigger execution and return or write a result",
+      "Transformations are lazy and build a plan. Actions run it",
       "Transformations run at once. Actions are lazy",
       "Transformations run on the driver. Actions run on the executors",
-      "Actions always shuffle data. Transformations never do"
+      "Actions shuffle data over the network. Transformations do not"
     ],
     "a": [
       0
@@ -199,9 +199,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "What is the role of the Spark driver?",
     "o": [
-      "It stores HDFS blocks",
-      "It runs the application main program, builds the plan, and schedules tasks on executors",
-      "It runs the tasks on each partition and keeps cached data",
+      "It stores the HDFS blocks that the tasks read",
+      "It runs the main program and schedules tasks on the executors",
+      "It runs the tasks on each partition and keeps the cached data in memory",
       "It grants containers to applications across the cluster"
     ],
     "a": [
@@ -232,10 +232,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A job must reduce 2,000 partitions to 100 before writing, with the least extra work. Which call fits?",
     "o": [
-      "`repartition(100)`, because it avoids a shuffle",
-      "`coalesce(100)`, because it merges partitions without a full shuffle",
-      "`collect()`",
-      "`cache()`"
+      "`repartition(100)`, which skips the shuffle and keeps sizes even",
+      "`coalesce(100)`, which avoids a full shuffle",
+      "`collect()`, which gathers the rows in one place",
+      "`cache()`, which keeps the data in memory"
     ],
     "a": [
       1
@@ -264,15 +264,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Which Spark operation causes a shuffle?",
     "o": [
-      "`filter`",
-      "`map`",
-      "`groupByKey` or a join on non-co-partitioned data",
-      "`select` of one column"
+      "`filter` that drops most of the rows",
+      "`map` with a function on each row",
+      "`groupByKey` on a pair RDD",
+      "`select` of one column in a wide table"
     ],
     "a": [
       2
     ],
-    "e": "A shuffle moves rows between partitions, across the network, so that all rows with the same key meet. Wide transformations such as `groupByKey`, `reduceByKey`, `join`, and `repartition` need one, while narrow ones such as `map`, `filter`, and `select` work inside each partition.",
+    "e": "A shuffle moves rows between partitions, across the network, so that all rows with the same key meet. Wide transformations such as `groupByKey`, `reduceByKey`, `join`, and `repartition` need one, while narrow ones such as `map`, `filter`, and `select` work inside each partition. A `join` can skip it when both sides are already partitioned by the join key in the same way.",
     "w": [
       "`filter` keeps or drops rows inside each partition, so no data moves.",
       "`map` changes each row where it is, so no data moves.",
@@ -326,15 +326,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "In HDFS, what does the NameNode store?",
     "o": [
-      "The file data blocks",
-      "The file system metadata: the directory tree and the block locations",
-      "YARN application logs",
-      "Hive table definitions"
+      "The data blocks of the files, on its local disks",
+      "The directory tree and the block locations",
+      "The logs of the YARN applications on the cluster",
+      "The Hive table definitions and their partitions"
     ],
     "a": [
       1
     ],
-    "e": "The NameNode keeps the HDFS namespace: the directory tree, the file names, and which DataNodes hold each block. DataNodes store the blocks themselves, so while the NameNode is down the data is still on disk but no client can find it.",
+    "e": "The NameNode keeps the HDFS namespace: the directory tree, the file names, and which DataNodes hold each block. This is the metadata of the file system. DataNodes store the blocks themselves, so while the NameNode is down the data is still on disk but no client can find it.",
     "w": [
       "DataNodes store the blocks. The NameNode only records where they are.",
       "",
@@ -357,10 +357,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "What does YARN do in a Hadoop cluster?",
     "o": [
-      "Stores table metadata",
-      "Manages cluster resources and schedules application containers",
-      "Replicates HDFS blocks",
-      "Runs SQL queries directly"
+      "Stores the metadata of the Hive tables",
+      "Manages cluster resources and schedules containers",
+      "Splits files into blocks and replicates them between nodes",
+      "Runs SQL queries directly on the files in the cluster"
     ],
     "a": [
       1
@@ -388,10 +388,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "In Hive, what is the difference between partitioning and bucketing?",
     "o": [
-      "Partitioning splits a table into directories by column value. Bucketing splits data into a fixed number of files by a hash of a column",
-      "Partitioning hashes rows. Bucketing makes directories",
-      "Both make one file per row",
-      "Bucketing applies only to external tables"
+      "Partitioning makes a directory per value. Bucketing hashes rows into files",
+      "Partitioning hashes rows into a fixed number of files. Bucketing makes a directory per value",
+      "Partitioning makes a directory for each row. Bucketing makes a file for each row",
+      "Partitioning works on managed tables. Bucketing applies only to external tables"
     ],
     "a": [
       0
@@ -419,10 +419,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An EMR step failed. Where do you look first for the reason?",
     "o": [
-      "The step `stderr` and `stdout` logs, in the console or in the S3 log location of the cluster",
-      "VPC Flow Logs",
-      "The IAM credential report",
-      "CloudTrail event history"
+      "The step's `stderr` and `stdout` logs, in the console or S3",
+      "The VPC Flow Logs for the time in which the step was running",
+      "The cluster's CloudWatch metrics, such as `HDFSUtilization`",
+      "The CloudTrail event history, filtered by `AddJobFlowSteps`"
     ],
     "a": [
       0
@@ -431,7 +431,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "Flow logs record network traffic, so they cannot show why an application step failed.",
-      "The credential report lists IAM users and the state of their passwords and keys. It has no job errors.",
+      "CloudWatch metrics are numbers, such as the share of HDFS in use. They do not hold the error message of a step.",
       "CloudTrail records the API call that added the step, not the application error inside it."
     ],
     "s": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-manage-view-web-log-files.html",
@@ -450,9 +450,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An EMR cluster terminated without anyone asking. Which causes are common? (Select 2)",
     "o": [
-      "Auto-termination: the cluster was set to end after its last step or after an idle period",
+      "Auto-termination after the last step or an idle period",
       "The primary node ran on a Spot Instance that was reclaimed",
-      "Termination protection was turned on",
+      "Termination protection was turned on for the cluster",
       "A step failed while its action on failure was set to continue"
     ],
     "a": [
@@ -482,10 +482,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Spark code calls `df.collect()` on a 200 GB DataFrame and the application fails. Why?",
     "o": [
-      "`collect` brings all rows to the driver, which runs out of memory",
-      "`collect` deletes the source data",
-      "`collect` needs HDFS",
-      "`collect` is a transformation and never runs"
+      "`collect` pulls every row into the driver's memory",
+      "`collect` copies the rows to each executor, which fills its memory",
+      "`collect` needs HDFS and fails on data in S3",
+      "`collect` is a transformation, so it waits for an action to start it"
     ],
     "a": [
       0
@@ -493,7 +493,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "`collect()` copies every row of the result into the driver, a single process, so a large DataFrame overflows its memory. With default settings Spark aborts first, because the result is larger than `spark.driver.maxResultSize` (1g). Look at a sample with `take` or `show`, or write the full result to storage.",
     "w": [
       "",
-      "`collect` only reads data. It never deletes the source.",
+      "Sending the same data to each executor is what a broadcast does. `collect` sends the rows to the driver.",
       "`collect` works with any source, such as S3 or HDFS.",
       "`collect` is an action, so it does run the whole plan. That is why it moves all the data."
     ],

@@ -44,10 +44,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Two large Redshift tables are joined on `customer_id` very often. Which distribution choice collocates the joining rows without storing a full copy of each table on every node?",
     "o": [
-      "EVEN distribution on both",
+      "EVEN distribution for both tables",
       "KEY distribution on `customer_id` for both tables",
-      "ALL distribution on both",
-      "A sort key on `customer_id` only"
+      "ALL distribution for both tables, sorted on `customer_id`",
+      "A compound sort key on `customer_id` for both tables"
     ],
     "a": [
       1
@@ -75,10 +75,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Queries on a Redshift table got slower after months of deletes and updates. Which maintenance commands address this?",
     "o": [
-      "VACUUM to reclaim space and re-sort rows, and ANALYZE to refresh planner statistics",
-      "COPY and UNLOAD",
-      "GRANT and REVOKE",
-      "BEGIN and COMMIT"
+      "VACUUM and ANALYZE on that table",
+      "COPY and UNLOAD on that table",
+      "EXPLAIN and CANCEL on the slow queries",
+      "BEGIN and COMMIT around each update"
     ],
     "a": [
       0
@@ -86,8 +86,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "A delete or update only marks the old rows as deleted, so scans keep reading them until VACUUM reclaims the space and restores the sort order. ANALYZE refreshes the statistics the planner uses to choose how to scan and join. Redshift runs both automatically, but it pauses the background vacuum under heavy load, so busy tables can fall behind.",
     "w": [
       "",
-      "COPY loads data and UNLOAD exports it. Neither reclaims deleted rows or refreshes statistics.",
-      "GRANT and REVOKE change permissions. They do not change how the data is stored or planned.",
+      "COPY loads data and UNLOAD exports it. Neither removes the deleted rows that scans still read.",
+      "EXPLAIN shows the plan of a query and CANCEL stops a running one. Neither changes how the table is stored.",
       "BEGIN and COMMIT mark the edges of a transaction. They do not clean up deleted rows."
     ],
     "s": "https://docs.aws.amazon.com/redshift/latest/dg/query-performance-improvement-opportunities.html",
@@ -106,10 +106,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A Redshift `COPY` from S3 fails with a load error. Where do you find the row and the reason?",
     "o": [
-      "CloudTrail event history",
-      "The system table `STL_LOAD_ERRORS` (or the view `SYS_LOAD_ERROR_DETAIL`)",
-      "The S3 access log",
-      "VPC Flow Logs"
+      "The CloudTrail event history, in the event for the failed `COPY`",
+      "The `STL_LOAD_ERRORS` table or `SYS_LOAD_ERROR_DETAIL` view",
+      "The S3 server access log of the bucket with the source files",
+      "The VPC Flow Logs of the subnet that the Redshift cluster uses"
     ],
     "a": [
       1
@@ -137,10 +137,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A Redshift cluster shows disk usage near 100% and queries fail with \"Disk Full\". Which causes are common? (Select 2)",
     "o": [
-      "Queries with large intermediate results, such as a join with no join condition, that spill to disk",
+      "Joins that spill huge intermediate results to disk",
       "Tables that were never vacuumed after large deletes",
-      "Too many IAM roles attached",
-      "A short snapshot retention period"
+      "Too many IAM roles that are attached to the cluster",
+      "A long retention period for the cluster's snapshots"
     ],
     "a": [
       0,
@@ -169,9 +169,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Short dashboard queries on a Redshift cluster wait behind long ETL queries every morning. What does Redshift workload management (WLM) control that helps here?",
     "o": [
-      "How rows are spread across the compute nodes",
-      "How queries are queued and how memory and concurrency are shared among them",
-      "When deleted rows are reclaimed and tables re-sorted",
+      "How rows are spread across the nodes, so queries move less data",
+      "How queries are queued and share memory and concurrency",
+      "When deleted rows are reclaimed and tables are sorted again",
       "How files are loaded from S3 in parallel"
     ],
     "a": [
@@ -198,9 +198,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
-    "q": "Two Athena queries on the same table return the same 20 rows, but one costs far more than the other. Both run on the default engine, without a Capacity Reservation. What explains the difference?",
+    "q": "Two Athena queries on the same table return the same 20 rows, but one costs far more than the other. Both run on Athena engine version 3, without a Capacity Reservation. What explains the difference?",
     "o": [
-      "The costly query scanned far more data, for example all columns of CSV files or every partition",
+      "The costly query scanned far more data, for example every partition",
       "The costly query ran longer, and Athena bills each query by its run time",
       "The costly query ran in a workgroup with a higher price per query",
       "The costly query ran on a larger Athena cluster with more nodes"
@@ -208,11 +208,11 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "On the default engine without a Capacity Reservation, Athena bills each query by the bytes it scans in S3, not by run time or rows returned. A filter on a partition column, a columnar format such as Parquet that reads only the needed columns, and compression all cut the data scanned, so the same answer costs less.",
+    "e": "On Athena engine version 3 without a Capacity Reservation, Athena bills each query by the bytes it scans in S3, not by run time or rows returned. A filter on a partition column, a columnar format such as Parquet that reads only the needed columns, and compression all cut the data scanned, so the same answer costs less.",
     "w": [
       "",
-      "Capacity Reservations bill by time, per DPU-hour. Without one, Athena counts bytes scanned, however long the query runs.",
-      "Workgroups separate users, settings, and cost tracking. Every workgroup pays the same rate per byte scanned.",
+      "Capacity Reservations and the DuckDB engine (preview) bill by time. Engine version 3 without a reservation counts bytes scanned, however long the query runs.",
+      "Workgroups separate users, settings and cost tracking. Without a Capacity Reservation, engine version 3 charges them all the same rate per byte scanned.",
       "Athena is serverless: there is no cluster to size or pay for by the hour, unlike provisioned Redshift or EMR."
     ],
     "s": "https://aws.amazon.com/athena/pricing/",
@@ -231,15 +231,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "New Hive-style partition folders (`dt=2026-12-14/`) were added in S3. An Athena query returns no rows for that date. What fixes it?",
     "o": [
-      "Run `MSCK REPAIR TABLE` or `ALTER TABLE ADD PARTITION`, or use partition projection",
+      "Run `MSCK REPAIR TABLE` or `ALTER TABLE ADD PARTITION`",
       "Wait for S3 to become consistent, then run the query again",
-      "Grant the user read access to the new folder",
-      "Increase the query timeout"
+      "Grant the user `s3:GetObject` on the new partition",
+      "Raise the DML query timeout in Service Quotas"
     ],
     "a": [
       0
     ],
-    "e": "Athena finds the data of a partitioned table through the partition list in the Data Catalog, so a new folder stays invisible until it is registered. `MSCK REPAIR TABLE`, `ALTER TABLE ADD PARTITION`, or a crawler registers it. Partition projection computes the partitions from table properties, so nothing needs registering.",
+    "e": "Athena finds the data of a partitioned table through the partition list in the Data Catalog, so a new folder stays invisible until it is registered. `MSCK REPAIR TABLE`, `ALTER TABLE ADD PARTITION`, or a crawler registers it. Partition projection computes the partitions from table properties, so nothing needs registering. The new DuckDB engine (preview) has no `MSCK REPAIR TABLE`: there you call `glue_repair_table`. It also cannot read tables that use partition projection.",
     "w": [
       "",
       "S3 is strongly consistent for new objects and listings, so the files are visible at once. The catalog just does not list the partition yet.",
@@ -262,10 +262,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An Athena query fails with `HIVE_PARTITION_SCHEMA_MISMATCH`. What does it mean?",
     "o": [
-      "The S3 bucket is in another Region",
-      "A partition has a column type that differs from the table schema",
-      "The query scanned more than 1 TB",
-      "The workgroup has no result location"
+      "The partition's S3 bucket is in another Region than the table",
+      "A partition and the table disagree on a column type",
+      "The query scanned more than 1 TB of data in one partition",
+      "The workgroup has no query result location"
     ],
     "a": [
       1
@@ -293,19 +293,19 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A Glue crawler created the table that Athena uses for CSV files in S3. New files now carry an extra column, but the table does not show it. What brings the new column into the table?",
     "o": [
-      "Run the crawler again, on a schedule or after new data lands, so it updates the table in the Data Catalog",
-      "Run `MSCK REPAIR TABLE`",
-      "Turn on job bookmarks",
-      "Turn on partition projection for the table"
+      "Run the crawler again, so it updates the table",
+      "Run `MSCK REPAIR TABLE` in Athena to add the new files",
+      "Turn on job bookmarks, so the crawler notices the new files",
+      "Turn on partition projection in the table properties"
     ],
     "a": [
       0
     ],
-    "e": "A crawler reads the data, infers the schema and partitions, and writes the table definitions to the Glue Data Catalog that Athena, Redshift Spectrum, and EMR all use. By default a new run updates the table to match the data, so it adds the new column. Its settings can instead add new columns only or ignore changes.",
+    "e": "A crawler reads the data, infers the schema and partitions, and writes the table definitions to the Glue Data Catalog that Athena, Redshift Spectrum, and EMR all use. By default a new run updates the table to match the data, so it adds the new column. Its settings can instead add new columns only or ignore changes. Run it on a schedule or after new data lands.",
     "w": [
       "",
       "`MSCK REPAIR TABLE` only adds partitions it finds in S3. It never changes the columns of the table.",
-      "Job bookmarks let a Glue ETL job skip data it already processed. They do not touch table definitions.",
+      "Job bookmarks let a Glue ETL job skip data it already processed. They do nothing for a crawler and do not touch table definitions.",
       "Partition projection computes partition locations from table properties. It does not detect new columns."
     ],
     "s": "https://docs.aws.amazon.com/glue/latest/dg/crawler-schema-changes-prevent.html",
@@ -355,10 +355,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A Glue Spark job fails with \"java.lang.OutOfMemoryError: Java heap space\" on the driver. Which cause is common?",
     "o": [
-      "The job lists or collects a very large number of small files or rows into driver memory",
+      "The job reads a very large number of small files",
       "The executors have too little memory for one oversized task",
-      "The job role lacks `s3:ListBucket`",
-      "The source bucket has S3 Versioning turned on"
+      "The job role lacks `s3:ListBucket` on the source bucket",
+      "The source bucket has S3 Versioning on, so old versions are read too"
     ],
     "a": [
       0
@@ -386,10 +386,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Producers write to a provisioned Kinesis data stream with a well-spread partition key. Traffic doubled this week, and now every shard returns `ProvisionedThroughputExceededException`. What fixes it?",
     "o": [
-      "Add shards, or switch the stream to on-demand capacity mode",
-      "Use a partition key with more distinct values",
+      "Add shards or switch the stream to on-demand mode",
+      "Use a partition key with more distinct values, such as a UUID",
       "Register the consumers for enhanced fan-out",
-      "Raise the stream retention period"
+      "Raise the retention period of the stream"
     ],
     "a": [
       0
@@ -417,10 +417,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "The `GetRecords.IteratorAgeMilliseconds` metric of a Kinesis stream keeps rising. What does this mean?",
     "o": [
-      "Producers send data too slowly",
-      "Consumers fall behind: records wait longer and longer before they are read",
+      "Producers send data more slowly than consumers read it",
+      "Consumers fall behind, so records wait longer",
       "A hot shard is throttling the producers",
-      "The retention period was raised"
+      "The retention period was raised, so old records stay longer"
     ],
     "a": [
       1
@@ -479,9 +479,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "Data sent to Amazon Data Firehose appears in S3 only after a delay. What explains the delay?",
     "o": [
-      "Firehose buffers records by size and by time before it delivers a batch",
-      "S3 is eventually consistent",
-      "Firehose waits for a manual approval",
+      "Firehose buffers records by size and by time",
+      "S3 is eventually consistent, so new objects show up late",
+      "Firehose waits for a consumer to poll it",
       "The data is replicated to another Region first"
     ],
     "a": [
@@ -491,7 +491,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "S3 is strongly consistent: an object is readable as soon as Firehose writes it. The wait happens before delivery.",
-      "Firehose delivers on its own. There is no approval step.",
+      "Firehose delivers to its destination on its own. Consumers that poll for records belong to Kinesis Data Streams.",
       "Firehose delivers straight to the destination you set. It does not copy data to another Region first."
     ],
     "s": "https://docs.aws.amazon.com/firehose/latest/dev/create-configure-backup.html#buffering-hints",
@@ -541,10 +541,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "After a data node failed, an Amazon OpenSearch Service domain shows cluster health \"red\". What does red mean?",
     "o": [
-      "All shards are assigned",
-      "At least one primary shard is not assigned, so some data is unavailable",
-      "Only replica shards are unassigned",
-      "The domain is being upgraded"
+      "All shards are assigned, but the cluster has one node fewer",
+      "At least one primary shard is not assigned to a node",
+      "Every primary is assigned, but at least one replica is not",
+      "The domain is being upgraded, so searches fail for a while"
     ],
     "a": [
       1
@@ -707,8 +707,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An Athena table uses partition projection with a date range that ends on 2026-11-30. A query for 2026-12-05 returns no rows and no error, although the files are in S3. Why?",
     "o": [
-      "The date is outside the projected range, so Athena does not look for that partition",
-      "The new partition is not in the Glue Data Catalog yet",
+      "The date is outside the projected range, so Athena skips it",
+      "The partition for that date is not in the Glue Data Catalog yet",
       "The query was charged the 10 MB minimum, so it stopped early",
       "The files are Parquet, which partition projection cannot read"
     ],
@@ -877,10 +877,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Five consumer applications read the same Kinesis stream with `GetRecords`. All of them fall behind with read throttling, while writes are fine. Which change gives each application its own read capacity?",
     "o": [
-      "Enhanced fan-out, with each application registered as a consumer",
-      "A longer retention period for the stream",
-      "A partition key with more different values",
-      "Record compression with GZIP in the consumers"
+      "Enhanced fan-out with registered consumers",
+      "A longer retention period, so slow applications can catch up",
+      "A partition key with more distinct values",
+      "Record compression with GZIP in each application"
     ],
     "a": [
       0

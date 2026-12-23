@@ -54,9 +54,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Fargate tasks in private subnets with no NAT gateway fail with CannotPullContainerError and a timeout. What fixes it without giving them internet access?",
     "o": [
       "VPC endpoints for `ecr.api` and `ecr.dkr`, plus an S3 gateway endpoint",
-      "A larger task size",
-      "A public IP on each task",
-      "A longer health check grace period"
+      "A larger task size, with more CPU and memory for downloading the image",
+      "A public IP on each task, turned on with `assignPublicIp` in the service",
+      "A longer health check grace period, so that slow pulls have time to finish"
     ],
     "a": [
       0
@@ -90,9 +90,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "New ECS tasks stop seconds after starting, with \"Essential container in task exited\". Where do you look next?",
     "o": [
       "The container's own logs and its exit code",
-      "The ECR lifecycle policy",
-      "The task's security group",
-      "The load balancer's access logs"
+      "The ECR lifecycle policy for the container image",
+      "The task's security group and its inbound rules",
+      "The access logs of the load balancer"
     ],
     "a": [
       0
@@ -126,9 +126,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An ECS rolling deployment keeps launching new tasks that fail, and never finishes. Which setting makes ECS stop and go back by itself?",
     "o": [
       "The deployment circuit breaker, with rollback turned on",
-      "minimumHealthyPercent set to 0",
-      "A larger desired count",
-      "Tag immutability in ECR"
+      "A `minimumHealthyPercent` of 0 in the deployment configuration",
+      "A larger desired count, with room for failed tasks",
+      "Tag immutability on the ECR repository, which protects the old image"
     ],
     "a": [
       0
@@ -161,10 +161,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A Kubernetes Deployment's rollout passes its progress deadline. What does Kubernetes do?",
     "o": [
-      "Reports ProgressDeadlineExceeded in the Deployment's status, and does not roll back by itself",
-      "Rolls back to the previous ReplicaSet automatically",
-      "Deletes all pods of the Deployment",
-      "Pauses the other Deployments in the namespace"
+      "Reports ProgressDeadlineExceeded in the status, and does not roll back",
+      "Rolls back to the previous ReplicaSet, and reports ProgressDeadlineExceeded",
+      "Deletes the new pods that are not ready, and keeps the old ones",
+      "Pauses the other Deployments in the same namespace as a precaution"
     ],
     "a": [
       0
@@ -173,7 +173,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "Kubernetes only reports a stalled rollout.",
-      "Old pods keep running. Nothing is deleted.",
+      "Kubernetes deletes nothing here. The new pods stay, even when they are not ready.",
       "Each Deployment is independent."
     ],
     "s": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
@@ -233,15 +233,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Pods should use their own IAM role through IAM roles for service accounts, but CloudTrail shows their calls made with the node's role. What is the likely cause?",
     "o": [
-      "The service account annotation or the role's trust policy is wrong, or the pods started before the change, so the SDK fell back to the node role",
-      "Pods always use the node role for S3",
-      "IAM roles for service accounts only work on Fargate",
-      "The node group is too small"
+      "The service account had no role annotation when the pods started",
+      "S3 and some other services accept the node's role, but not a pod's role",
+      "IAM roles for service accounts work for pods on Fargate, but not on EC2 nodes",
+      "The node group is too small, and pods have to share credentials"
     ],
     "a": [
       0
     ],
-    "e": "With IRSA, a pod gets its role through its service account. If the annotation is missing, the trust policy names another namespace or service account, or the pods were not restarted after the change, the SDK finds the node's credentials instead.",
+    "e": "With IRSA, a pod gets its role through its service account. If the annotation is missing, or was added after the pods started, the pods have no token for the role, and the SDK finds the node's credentials instead. Fix the annotation and restart the pods. A wrong trust policy looks different: the call usually fails with `AccessDenied` on `AssumeRoleWithWebIdentity`.",
     "w": [
       "",
       "Pods can use their own roles for any AWS service.",
@@ -305,10 +305,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Pods of one Deployment behave differently: some run the new code and some the old. The pod spec uses the image tag `latest`. What is the likely cause?",
     "o": [
-      "The tag moved to a new image, and pods that pulled at different times got different images",
-      "The Deployment's maxSurge is too high",
-      "The Service caches responses",
-      "The pods use different service accounts"
+      "The tag moved, so pods that pulled at different times got different images",
+      "The Deployment's `maxSurge` is set too high for its number of replicas",
+      "The Service caches responses, and some users still see answers from the old code",
+      "The pods use different service accounts, and each account pulls its own image"
     ],
     "a": [
       0
@@ -341,7 +341,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An EKS managed node group update fails with PodEvictionFailure. What is the most likely cause?",
     "o": [
-      "A PodDisruptionBudget allows no disruption, so a pod could not be evicted within 15 minutes",
+      "A PodDisruptionBudget allows no disruptions",
       "The new nodes could not join the cluster within 15 minutes",
       "The node IAM role cannot pull images from ECR",
       "A pod's readiness probe fails on the new nodes"
@@ -354,7 +354,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "That fails with NodeCreationFailure, in the scale-up phase.",
       "That shows up as ImagePullBackOff on pods, not as an eviction failure.",
-      "A failing readiness probe keeps a pod out of traffic. It does not stop a pod on an old node from being evicted."
+      "A failing readiness probe keeps a pod out of traffic. By itself it does not block an eviction. A PodDisruptionBudget does."
     ],
     "s": "https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html",
     "from": [
@@ -377,10 +377,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Three days ago a customer upgraded their EKS cluster by one minor version, and a critical workload broke. What can they do with the cluster itself?",
     "o": [
-      "Roll it back to the previous minor version, after rolling back the managed node groups",
-      "Nothing: an EKS cluster can never go back to an earlier version",
-      "Roll it back to any earlier version within 30 days",
-      "Pause the upgrade and resume it later"
+      "Roll it back to the previous minor version",
+      "Nothing, because an EKS cluster cannot go back to an earlier version",
+      "Roll it back to any earlier minor version within 30 days",
+      "Pause the upgrade, and resume it after the workload is fixed"
     ],
     "a": [
       0
@@ -414,9 +414,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A customer wants an ECS service to roll back by itself when its error-rate alarm fires during a deployment. What do you set up?",
     "o": [
       "Deployment alarms on the service, with rollback turned on",
-      "A longer health check grace period",
-      "A larger desired count",
-      "A lifecycle hook on the Auto Scaling group"
+      "A longer health check grace period for tasks in a deployment",
+      "A larger desired count for the service, with an alarm on running tasks",
+      "A lifecycle hook on the Auto Scaling group that starts a rollback"
     ],
     "a": [
       0

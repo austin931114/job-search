@@ -17,10 +17,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Staging passed. The team then builds the same commit again for production, and production fails in a way staging never showed. Which practice would have prevented this?",
     "o": [
-      "Build the artifact once, and deploy that same artifact to staging and then to production",
-      "Run the production build on a bigger build server",
-      "Deploy to production first, so staging can confirm it",
-      "Tag every image latest, so both environments match"
+      "Build the artifact once, and deploy it to both environments",
+      "Run the production build on a bigger server than the staging build",
+      "Deploy to production first, and let staging confirm the result later",
+      "Tag the images `latest`, so that both environments pull the same one"
     ],
     "a": [
       0
@@ -125,15 +125,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A release must rename a database column that the current code still uses. Which plan keeps a rollback safe?",
     "o": [
-      "Add the new column, write to both, move reads to the new one, and drop the old column in a later release",
-      "Rename the column in the same release as the code change",
-      "Drop the old column first, then deploy the new code",
-      "Stop all servers, rename the column, and start them again"
+      "Add a new column, write to both, move reads, and drop the old one in a later release",
+      "Rename the column in the same release as the code change, inside one database transaction",
+      "Add the new column, drop the old one at once, and then deploy code that uses the new name",
+      "Stop the servers, rename the column, and start them again with the new code"
     ],
     "a": [
       0
     ],
-    "e": "This is expand and contract. First add what the new code needs while keeping what the old code needs, so both versions work during the deploy and after a rollback. Remove the old column only when no version that needs it can be deployed again.",
+    "e": "This is expand and contract. First add what the new code needs while keeping what the old code needs, so both versions work during the deploy and after a rollback. Copy the existing rows into the new column before you move the reads. Remove the old column only when no version that needs it can be deployed again.",
     "w": [
       "",
       "Servers still on the old code during the deploy, or after a rollback, fail because their column is gone.",
@@ -197,15 +197,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "What is the main advantage of an immutable deployment over updating servers in place?",
     "o": [
-      "New servers start from a known image, so none carries leftovers from earlier changes, and the old servers stay available until the new ones are healthy",
-      "It needs fewer servers during the deployment",
-      "It needs no health checks",
-      "It updates every server at the same moment"
+      "It starts servers from a known image, so no old changes are left on them",
+      "It needs fewer servers during the deployment than an in-place update does",
+      "It needs no health checks if the new servers start from a well-tested image",
+      "It updates the servers at the same moment, so users do not see two versions"
     ],
     "a": [
       0
     ],
-    "e": "Immutable infrastructure replaces servers instead of changing them. Every server matches its image, which removes configuration drift, and going back means returning to the old servers. The cost is extra capacity during the deployment.",
+    "e": "Immutable infrastructure replaces servers instead of changing them. Every server matches its image, which removes configuration drift. The old servers stay available until the new ones are healthy, and going back means returning to them. The cost is extra capacity during the deployment.",
     "w": [
       "",
       "It needs more capacity, not less, because new servers run beside the old ones for a while.",
@@ -234,9 +234,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Production broke right after a deployment, and the cause is not known yet. What is usually the first move?",
     "o": [
       "Roll back to the last version that worked, then find the cause",
-      "Debug in production until the cause is found",
-      "Deploy a guessed fix at once",
-      "Wait to see whether the errors stop"
+      "Debug in production until the cause is found, then deploy a tested fix",
+      "Deploy a fix for the most likely cause, and test it later",
+      "Wait five or ten minutes to see whether the errors stop"
     ],
     "a": [
       0
@@ -305,15 +305,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A Dockerfile ends with ENTRYPOINT node server.js, in shell form. What happens when ECS stops the task?",
     "o": [
-      "The app never receives SIGTERM, so after the stop timeout ECS sends SIGKILL and the container exits with code 137",
-      "The app stops at once with exit code 0",
-      "ECS cannot start the task",
-      "The container restarts instead of stopping"
+      "The app gets no SIGTERM, so ECS kills it after the stop timeout",
+      "The app gets SIGTERM, closes its connections, and exits with code 0",
+      "Nothing, because ECS refuses to start a task whose image uses shell form",
+      "ECS restarts the container instead of stopping it"
     ],
     "a": [
       0
     ],
-    "e": "Shell form runs the command through /bin/sh -c, which does not pass signals on, so the app is not PID 1 and never gets SIGTERM. ECS waits for the stop timeout, 30 seconds by default, then sends SIGKILL. Use exec form: ENTRYPOINT [\"node\", \"server.js\"].",
+    "e": "Shell form runs the command through /bin/sh -c, which does not pass signals on, so the app is not PID 1 and never gets SIGTERM. ECS waits for the stop timeout, 30 seconds by default, then sends SIGKILL, and the container exits with code 137. Use exec form: ENTRYPOINT [\"node\", \"server.js\"]. As PID 1, the app must also handle SIGTERM itself, or the signal is ignored.",
     "w": [
       "",
       "That needs the app to receive and handle SIGTERM.",
@@ -341,18 +341,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "In Amazon's own deployment pipelines, what is a one-box stage?",
     "o": [
-      "The first step of a production wave: the change goes to one machine or container that serves a small share of the requests",
-      "A test environment that runs on one large server",
-      "A deployment that replaces every server at once",
-      "A manual approval before production"
+      "A first production step that serves a small share of the requests",
+      "A test environment before production that runs on a single large server",
+      "A production deployment that replaces the servers of a Region at once",
+      "A manual approval by an engineer or a manager before a production release"
     ],
     "a": [
       0
     ],
-    "e": "Each production wave starts with a one-box stage, which typically serves at most about ten percent of the requests in its Region or Availability Zone. Alarms watch it during a bake time, and the pipeline rolls back by itself if they fire.",
+    "e": "Each production wave starts with a one-box stage. The change goes to one machine or container, which typically serves at most about ten percent of the requests in its Region or Availability Zone. Alarms watch it during a bake time, and the pipeline rolls back by itself if they fire.",
     "w": [
       "",
-      "Pre-production stages (alpha, beta, gamma) do the testing. One-box is in production.",
+      "One box means one machine or container out of many, not one large server. The last test stage, gamma, has a one-box step too.",
       "That is the opposite: one-box limits how many requests see a new change.",
       "One-box is automatic. It does not wait for a person."
     ],
@@ -375,10 +375,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer starting a new container web app asks whether to use AWS App Runner. What should you know?",
     "o": [
-      "App Runner has been closed to new customers since April 30, 2026, and AWS points them to Amazon ECS Express Mode",
-      "App Runner is AWS's newest container service",
-      "App Runner was shut down for all customers in 2024",
-      "App Runner now runs only Lambda functions"
+      "App Runner was closed to new customers in April 2026",
+      "App Runner is AWS's newest container service and gets most new features",
+      "App Runner was shut down in 2024, together with AWS OpsWorks",
+      "App Runner now runs Lambda functions, and containers moved to Amazon ECS"
     ],
     "a": [
       0
@@ -411,10 +411,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A release changed the database schema, and the previous version cannot read the new rows. Errors are rising. What does Well-Architected say about rolling back here?",
     "o": [
-      "Rolling forward with a fix can be safer, because the change altered data that a rollback cannot cleanly reverse",
-      "Always roll back first, whatever happened to the data",
-      "Restore last night's database backup, then roll back",
-      "Wait for the next scheduled release"
+      "Rolling forward with a fix can be safer, because the data has changed",
+      "Rolling back comes first, whatever has happened to the data",
+      "Restoring last night's backup comes first, and then the code is rolled back",
+      "Waiting for the next scheduled release is safer, because the fix gets full testing"
     ],
     "a": [
       0
@@ -519,10 +519,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An Ansible task fails on 3 of 50 servers. With the default settings, what happens next?",
     "o": [
-      "Ansible stops running tasks on those 3 servers and carries on with the other 47",
-      "Ansible stops the whole run on all 50 servers",
-      "Ansible retries the failed task until it passes",
-      "Ansible rolls back what it changed on the 3 servers"
+      "Ansible stops on those 3 servers and carries on with the other 47",
+      "Ansible stops the whole run on the 50 servers and reports the 3 failures",
+      "Ansible retries the failed task on the 3 servers until it passes",
+      "Ansible rolls back its changes on the 3 servers and then goes on"
     ],
     "a": [
       0

@@ -157,10 +157,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer moved DNS for `example.com` to Route 53 by creating a hosted zone with records for their new server. A week later every user still reaches the old server, and `dig NS example.com` lists the old DNS provider's name servers. What is the fix?",
     "o": [
-      "At the domain registrar, replace the name servers with the four name servers of the hosted zone",
-      "Lower the TTL of the records in the hosted zone",
-      "Wait a few more days for resolver caches to expire",
-      "Allow UDP port 53 in the new web server's security group"
+      "Enter the hosted zone's four name servers at the domain registrar",
+      "Lower the TTL of the records in the hosted zone to 60 seconds",
+      "Wait a few more days until the cached name servers expire",
+      "Allow UDP and TCP port 53 in the security group of the new web server"
     ],
     "a": [
       0
@@ -228,14 +228,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Which statement about TCP and UDP is correct?",
     "o": [
       "UDP guarantees ordered delivery, TCP does not",
-      "TCP is connection-oriented and retransmits lost segments. UDP is connectionless and does not retransmit",
-      "Both TCP and UDP use a three-way handshake",
-      "Only TCP uses port numbers; UDP addresses the host only"
+      "TCP retransmits lost segments, UDP does not",
+      "Both TCP and UDP start with a three-way handshake",
+      "TCP uses port numbers, UDP addresses just the host"
     ],
     "a": [
       1
     ],
-    "e": "TCP sets up a connection with a handshake, delivers data in order, and resends what is lost. UDP sends independent datagrams with no handshake and no delivery guarantee, which suits small, fast exchanges such as DNS queries, where the client simply asks again.",
+    "e": "TCP is connection-oriented: it sets up a connection with a handshake, delivers data in order, and resends what is lost. UDP is connectionless: it sends independent datagrams with no handshake and no delivery guarantee, which suits small, fast exchanges such as DNS queries, where the client simply asks again.",
     "w": [
       "It is the other way round: TCP delivers data in order, while UDP may deliver datagrams out of order or not at all.",
       "",
@@ -297,10 +297,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A client runs `curl` against a server and gets \"Connection refused\" right away. What does this usually mean?",
     "o": [
-      "A firewall silently dropped the packets",
-      "The host is reachable, but nothing listens on that port (the host sent a TCP reset)",
-      "DNS could not resolve the name",
-      "The TLS certificate has expired"
+      "The port is open, but a firewall silently dropped the packets",
+      "The host is up, but nothing listens on that port",
+      "The host is up, but DNS could not resolve its name",
+      "The TLS certificate has expired, so curl closed the connection"
     ],
     "a": [
       1
@@ -332,9 +332,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A client gets \"Connection timed out\" when it connects to port 443 on an EC2 instance. Which cause fits best?",
     "o": [
-      "The web server process returned HTTP 500",
-      "A security group, network ACL, or route drops the packets, so no reply comes back",
-      "The instance has the wrong TLS certificate",
+      "The web server process took the request and returned HTTP 500",
+      "The security group or a network ACL drops the packets",
+      "The instance sent a TLS certificate for the wrong host name",
       "The web server is not running, and the host sent a TCP reset"
     ],
     "a": [
@@ -367,15 +367,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer says \"the website is down\". `ping` to the server works. `curl -v https://site` hangs at \"Trying 203.0.113.10:443...\". What have you learned?",
     "o": [
-      "DNS is broken",
-      "The host answers ICMP, but TCP port 443 is filtered, so check the security group, network ACL, and host firewall rules for 443",
-      "The TLS certificate is invalid",
-      "The application returned a 500 error"
+      "DNS is broken and `curl` cannot find the server",
+      "The host answers ICMP, but TCP port 443 is filtered",
+      "The TLS certificate is not valid, so the connection cannot open",
+      "The application is up, but it answers with a 500 error"
     ],
     "a": [
       1
     ],
-    "e": "`ping` uses ICMP, so it proves nothing about TCP port 443. curl stuck at \"Trying\" has sent its SYN and heard nothing back, so something drops traffic to 443; a TLS or HTTP error could only appear after the connection opens.",
+    "e": "`ping` uses ICMP, so it proves nothing about TCP port 443. curl stuck at \"Trying\" has sent its SYN and heard nothing back, so something drops traffic to 443. A TLS or HTTP error could only appear after the connection opens. Next, check the rules for port 443 in the security group, the network ACL, and the host firewall.",
     "w": [
       "curl already shows the IP address it is trying, so the name resolved; DNS has done its part.",
       "",
@@ -538,10 +538,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer switched their Application Load Balancer's HTTPS listener to a security policy that allows only TLS 1.2 and 1.3. Browsers still work, but a payment terminal that has not been updated for years now fails, and `ClientTLSNegotiationErrorCount` rises. What happened?",
     "o": [
-      "The terminal supports only an older TLS version, so the two sides share no protocol and the TLS handshake fails",
-      "The certificate no longer lists the name the terminal connects to",
+      "The terminal supports only TLS versions before 1.2",
+      "The TLS certificate no longer lists the name the terminal connects to",
       "The security group stopped allowing port 443 from the terminal",
-      "The targets started returning HTTP 502 to the terminal"
+      "The targets started to answer the terminal with HTTP 502"
     ],
     "a": [
       0
@@ -644,10 +644,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Users get HTTP 500 errors from a site behind an Application Load Balancer. In CloudWatch, `HTTPCode_Target_5XX_Count` rises with the errors, while `HTTPCode_ELB_5XX_Count` stays at zero. Where should you look first?",
     "o": [
-      "At the application on the targets: it returned the 500, and the load balancer only passed it on",
+      "At the application on the targets: it returned the 500",
       "At the load balancer: it could not reach a healthy target",
       "At the client: a 500 means the request was malformed",
-      "At the security groups between the load balancer and the targets"
+      "At the security groups: they keep the load balancer from the targets"
     ],
     "a": [
       0
@@ -679,20 +679,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Users in one branch office say a website is slow, while other offices are fine. Which tool shows each router hop on the path from that office and where the delay or loss begins?",
     "o": [
-      "`ping`",
-      "`traceroute`",
-      "`dig`",
-      "`curl -v`"
+      "`ping example.com`",
+      "`traceroute example.com`",
+      "`dig +trace example.com`",
+      "`curl -v https://example.com`"
     ],
     "a": [
       1
     ],
-    "e": "`traceroute` sends probes with a rising TTL, the hop counter in each IP packet, so every router on the path reports itself and its delay; `mtr` repeats this continuously and adds loss for each hop. The hop where delay or loss starts and persists to the end is where to look.",
+    "e": "`traceroute` sends probes with a rising TTL, the hop counter in each IP packet, so each router on the path answers in turn. It measures the round-trip time to each one, and prints `*` when no answer comes in time; `mtr` repeats this continuously and adds loss for each hop. The hop where delay or loss starts and persists to the end is where to look.",
     "w": [
-      "`ping` measures delay and loss to the destination as a whole; it cannot show which hop adds them.",
+      "`ping` measures delay and loss to the destination as a whole. It cannot show which hop adds them.",
       "",
-      "`dig` asks DNS servers for records; it shows nothing about the routers between the office and the site.",
-      "`curl -v` shows the connection and HTTP exchange from one end; it cannot point at a hop on the path."
+      "`dig +trace` follows the DNS delegation from the root servers down. It shows nothing about the routers between the office and the site.",
+      "`curl -v` shows the connection and HTTP exchange from one end. It cannot point at a hop on the path."
     ],
     "s": "https://man7.org/linux/man-pages/man8/traceroute.8.html",
     "from": [
@@ -750,7 +750,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Users reach a website from the internet, yet the web server's access log shows every request coming from `10.0.3.17`. Which explanation fits?",
     "o": [
-      "`10.0.3.17` is a private address inside the VPC, such as the load balancer's; the client's address is in the `X-Forwarded-For` header",
+      "The address belongs to a load balancer inside the VPC",
       "The users share one public NAT address, and `10.0.3.17` is that address",
       "The VPC's NAT gateway replaces the users' addresses on the way in",
       "The security group rewrites client addresses as it filters them"
@@ -851,10 +851,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer wants requests for `/api/*` to go to one group of servers and requests for `/images/*` to another. Which component can do this, and why?",
     "o": [
-      "An Application Load Balancer, because it works at layer 7 and reads the HTTP request, including its path",
-      "A Network Load Balancer, because it works at layer 4 and routes by TCP port",
-      "A route table, because it works at layer 3 and routes by destination address",
-      "A security group, because it filters each request by its URL"
+      "An Application Load Balancer, because it works at layer 7 and reads the path",
+      "A Network Load Balancer, because it works at layer 4 and routes by port",
+      "A route table, because it works at layer 3 and routes by destination IP address",
+      "A security group, because it works at layer 7 and filters by URL"
     ],
     "a": [
       0
@@ -886,10 +886,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A web server's security group allows inbound HTTPS from anywhere, and someone has deleted all of its outbound rules. Do clients still get responses?",
     "o": [
-      "Yes: a security group is stateful, so replies to allowed inbound traffic go out whatever the outbound rules say",
-      "No: replies to the clients' ephemeral ports (1024 to 65535) need an outbound rule",
-      "No: the server needs an outbound rule for TCP port 443 to send its responses",
-      "Only clients inside the VPC still get responses"
+      "Yes: a security group is stateful, so replies to allowed traffic may go out",
+      "No: replies go to ephemeral ports (1024 to 65535), so they need an outbound rule",
+      "No: the security group needs an outbound rule for TCP port 443",
+      "Yes, but only for clients inside the VPC, which use the local route"
     ],
     "a": [
       0
@@ -921,15 +921,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer moved their web servers into a private subnet that reaches the internet through a NAT gateway. Users who browse to the NAT gateway's Elastic IP address get no response. Why, and what should they use instead?",
     "o": [
-      "A NAT gateway only carries connections that the instances start; put an internet-facing load balancer in public subnets in front of the servers",
-      "The NAT gateway's security group does not allow inbound HTTPS; add a rule for port 443",
-      "Port forwarding for port 443 is not turned on in the NAT gateway",
-      "The NAT gateway must sit in the private subnet with the servers to receive traffic for them"
+      "The NAT gateway accepts no inbound connections. Use an internet-facing load balancer",
+      "The NAT gateway's security group does not allow inbound HTTPS. Add a rule for port 443",
+      "The NAT gateway has port forwarding turned off. Use a forwarding rule for port 443",
+      "The NAT gateway sits in the wrong subnet. Use a second one in the servers' private subnet"
     ],
     "a": [
       0
     ],
-    "e": "A NAT gateway rewrites the source address of connections that private instances start and maps the replies back; a connection that starts outside matches nothing, so it is dropped. To serve users, use an entry point that accepts inbound connections, such as an internet-facing load balancer, which reaches the servers by their private addresses.",
+    "e": "A NAT gateway rewrites the source address of connections that private instances start and maps the replies back. A connection that starts outside matches nothing, so it is dropped. To serve users, use an entry point that accepts inbound connections, such as an internet-facing load balancer in public subnets, which reaches the servers by their private addresses.",
     "w": [
       "",
       "A NAT gateway cannot have a security group at all, and no rule could make it accept connections that start outside.",

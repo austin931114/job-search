@@ -17,9 +17,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A nightly Spark job joins ad events to campaigns on `advertiser_id`. In the Spark UI, 199 tasks of the join stage finish in seconds and one task runs for 40 minutes. What is the most likely cause?",
     "x": "Stage 14 (sort-merge join on advertiser_id), 200 tasks\n               min      median    max\nDuration       2 s      4 s       40 min\nShuffle read   90 MB    150 MB    31 GB",
     "o": [
-      "The cluster needs more executors so the slow task gets more CPU.",
-      "One join key holds a large share of the rows, so one shuffle partition is far bigger than the rest.",
-      "`spark.sql.shuffle.partitions` is too low for the data volume.",
+      "The cluster has too few executors, so the slow task has to wait for CPU time.",
+      "One join key holds a large share of the rows, so one partition is huge.",
+      "`spark.sql.shuffle.partitions` is too low, so each join task has to read too much data.",
       "The executor that ran the slow task has a slow local disk."
     ],
     "a": [
@@ -127,10 +127,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "This PySpark job reads the source data twice. Why, and what is the fix?",
     "x": "events = spark.read.parquet(\"s3://bucket/events/\")\nclean = events.filter(col('country') == 'US').withColumn(...)\nclean.write.parquet(\"s3://bucket/out/us/\")\nprint(clean.count())",
     "o": [
-      "Transformations are lazy, so each action recomputes `clean` from the source. Call `clean.cache()` before the first action.",
-      "Spark caches every DataFrame by default, so the second read means the cache was evicted.",
-      "`filter` is an action, so it ran once when defined and again for the write.",
-      "Move `count()` before the write so Spark can reuse the count result for the write."
+      "Each action recomputes `clean` from the source. Call `clean.cache()` before the write.",
+      "Spark caches every DataFrame by default, but this one was evicted. Add executor memory.",
+      "`filter` is an action, so it read the source when defined. Put it after `withColumn`.",
+      "The write cannot use a later count. Move `count()` before the write."
     ],
     "a": [
       0
@@ -564,10 +564,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A provisioned Kinesis data stream has 10 shards and uses `advertiser_id` as the partition key. One advertiser sends about 3 MB/s. `WriteProvisionedThroughputExceeded` is high on one shard while the other shards are nearly idle. What fixes it?",
     "o": [
-      "Switch the stream to on-demand mode.",
-      "Register an enhanced fan-out consumer.",
-      "Use a higher-cardinality partition key so that advertiser's records spread across shards.",
-      "Increase the stream's retention period."
+      "Switch the stream to on-demand mode, so that it scales for that advertiser's key.",
+      "Register an enhanced fan-out consumer for the shard that is being throttled.",
+      "Use a higher-cardinality partition key for that advertiser's records.",
+      "Increase the retention period of the stream to seven days."
     ],
     "a": [
       2

@@ -49,10 +49,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A signed-in user opens `/orders`, and it works. Then they open `/invoices` and get 403. Five minutes later `/invoices` works, and `/orders` gives 403. The API uses a Lambda authorizer. What is going on?",
   "o": [
-   "The user's role changes every five minutes",
-   "The authorizer's answer is cached, and it allows only the path that was asked for first",
-   "The API is throttled",
-   "The token expires every five minutes"
+   "The user's role changes every five minutes and takes time to apply",
+   "The authorizer's answer is cached, and it allows only the first path",
+   "The API is throttled and answers every second path with 403",
+   "The token expires after five minutes, and the authorizer then refuses it"
   ],
   "a": [
    1
@@ -84,10 +84,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "The route requires the scope `orders/read`. The user is signed in, but the API refuses the call. This is the middle part of the token that the app sends. What is wrong?",
   "x": "{\n  \"sub\": \"a1b2c3\",\n  \"iss\": \"https://cognito-idp.us-east-1.amazonaws.com/us-east-1_AbCdEf\",\n  \"aud\": \"3n4example\",\n  \"token_use\": \"id\",\n  \"exp\": 1893456000\n}",
   "o": [
-   "The token comes from the wrong service",
-   "The signature is broken",
-   "The app sends the ID token. The access token carries the scopes",
-   "The user has no account"
+   "The token comes from the wrong service, as `iss` shows",
+   "The signature is broken, and the API rejects the token",
+   "The app sends the ID token, not the access token",
+   "The user's account is missing in the user pool"
   ],
   "a": [
    2
@@ -118,10 +118,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "One customer of your REST API gets 429 near the end of each month. All other customers are fine, and the servers are quiet. What do you check first?",
   "o": [
-   "The CPU of the servers",
-   "The certificate of the API",
-   "The CORS settings",
-   "The monthly quota of the usage plan that belongs to their API key"
+   "The CPU load of the servers at the end of the month",
+   "The certificate of the API and its expiry date",
+   "The CORS settings for the customer's domain",
+   "The quota in the customer's usage plan"
   ],
   "a": [
    3
@@ -187,10 +187,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "A function in a VPC fails on every call. What does this log tell you?",
   "x": "START RequestId: 8c1f2e90 Version: 42\nsettings loaded in 38 ms\nconnecting to 10.0.2.15:5432\n8c1f2e90 Task timed out after 30.00 seconds\nREPORT RequestId: 8c1f2e90 Duration: 30000.00 ms  Billed Duration: 30000 ms  Memory Size: 512 MB  Max Memory Used: 74 MB",
   "o": [
-   "It needs more memory",
-   "It waits for a database that never answers. Check the security groups between the two",
-   "The code is slow",
-   "The database refused the password"
+   "It needs more memory than the 512 MB it has",
+   "It waits for a database that does not answer",
+   "Its own code is too slow for a limit of 30 seconds",
+   "The database refused the password of the function"
   ],
   "a": [
    1
@@ -221,10 +221,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Files uploaded to S3 start a function. Last week, 14 files were never processed, and nobody saw an error. What most likely happened?",
   "o": [
-   "S3 deleted the files",
-   "The events are still waiting and will run next week",
-   "The function failed three times for each file, and then the events were dropped",
-   "The function's role may not write logs"
+   "S3 deleted the 14 files after the function had failed on them",
+   "The events are still waiting in a queue and will run next week",
+   "Lambda dropped the events after three failed tries",
+   "The function's role is not allowed to write its logs to CloudWatch"
   ],
   "a": [
    2
@@ -255,15 +255,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A function reads from an SQS queue. Its timeout is 30 seconds, and the queue's visibility timeout is 30 seconds too. Some orders are handled twice. What do you change?",
   "o": [
-   "Make the visibility timeout shorter",
-   "Turn off the dead-letter queue",
-   "Raise the function's memory",
-   "Make the visibility timeout much longer than the function's timeout. AWS suggests six times"
+   "Lower the visibility timeout to 10 seconds",
+   "Turn off the dead-letter queue, which sends the orders back",
+   "Raise the function's memory to make it end sooner",
+   "Raise the visibility timeout to 180 seconds"
   ],
   "a": [
    3
   ],
-  "e": "When the visibility timeout ends, the message shows up again, although the first worker may still be busy with it. The function should also be safe to run twice, because a standard queue may deliver a copy anyway.",
+  "e": "When the visibility timeout ends, the message shows up again, although the first worker may still be busy with it. So this timeout must be much longer than the function's timeout. AWS suggests six times, here 180 seconds. The function should also be safe to run twice, because a standard queue may deliver a copy anyway.",
   "w": [
    "Then messages come back even sooner, and more of them are handled twice.",
    "It only collects messages that failed too often. It doesn't cause copies.",
@@ -289,9 +289,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Lambda takes 10 messages from a queue. Number 7 fails, and the function throws an error. What happens to the other nine?",
   "o": [
-   "All ten come back to the queue, unless the function reports exactly which ones failed",
-   "Only number 7 comes back",
-   "All ten are deleted",
+   "All ten come back to the queue for a new try",
+   "Only number 7 comes back, and the others are done",
+   "All ten are deleted from the queue",
    "Number 7 goes straight to the dead-letter queue"
   ],
   "a": [
@@ -323,10 +323,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "You remove a user from the Cognito group `admins`. Half an hour later they can still open the admin page. Why?",
   "o": [
-   "Cognito needs a day to update groups",
-   "Their token was made before the change, and the group is written inside it",
-   "The browser caches the admin page",
-   "Groups have no effect on access"
+   "Cognito needs up to a day to update its groups",
+   "Their token still contains the old group",
+   "The browser still shows the admin page from its cache",
+   "Groups in Cognito have no effect on what a user may open"
   ],
   "a": [
    1
@@ -392,10 +392,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Search works when you call the server directly. Through CloudFront, every search shows the same results, whatever people type. What is the likely cause?",
   "o": [
-   "The search service is down",
-   "The user's browser is too old",
-   "The certificate of the site is wrong",
-   "The query string isn't part of the cache key, so all searches share one copy"
+   "The search service is overloaded and returns the same list",
+   "The user's browser is too old and keeps the first result",
+   "The certificate of the site doesn't match the CloudFront domain",
+   "The cache key leaves out the query string"
   ],
   "a": [
    3
@@ -426,10 +426,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A React site is on S3 behind CloudFront. The home page works, and links work. Pressing refresh on `/dashboard` gives 403. How do you fix it?",
   "o": [
-   "Answer 403 and 404 from S3 with `/index.html` and status 200",
-   "Make the bucket public",
-   "Upload the site again",
-   "Clear the CloudFront cache"
+   "Answer 403 and 404 with `/index.html` and status 200",
+   "Make the bucket public for visitors who open `/dashboard`",
+   "Upload the site again, because files are missing in S3",
+   "Clear the old 403 from the CloudFront cache"
   ],
   "a": [
    0
@@ -460,10 +460,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Right after a release, some users see a white page. Their Network panel shows 404 for a file named `app.3f9a1c.js`. What happened?",
   "o": [
-   "The new code has an error",
-   "Their old HTML asks for a script file that the release deleted",
-   "Their internet is slow",
-   "The API is down"
+   "The code of the new release has an error, so the browser cannot run it",
+   "Their HTML is old, so it asks for a script that the release deleted",
+   "Their internet is too slow to load the script in time",
+   "The API is down, so the page has no data to show"
   ],
   "a": [
    1
@@ -494,10 +494,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A script makes download links that should work for 24 hours. They stop after about one hour with an \"expired\" error. Why?",
   "o": [
-   "S3 allows only one hour",
-   "The files were deleted",
-   "The links were signed with temporary credentials that ran out after an hour",
-   "The user's clock is wrong"
+   "S3 allows links to live for only one hour, whatever you ask for",
+   "The files were deleted an hour after the script had run",
+   "The links were signed with temporary credentials",
+   "The user's clock is wrong and makes the links seem too old"
   ],
   "a": [
    2
@@ -528,10 +528,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "An API with a Lambda function behind it takes small files. An 8 MB file fails, although API Gateway accepts up to 10 MB. What is the best fix?",
   "o": [
-   "Raise the function's memory",
-   "Raise the function's timeout",
-   "Send the file twice",
-   "Give the app a presigned URL and let it upload straight to S3"
+   "Raise the function's memory, so that a file of 8 MB fits into one call",
+   "Raise the function's timeout, so that the upload can finish",
+   "Send the file again with retries and a growing wait",
+   "Give the app a presigned URL, so that it uploads straight to S3"
   ],
   "a": [
    3
@@ -540,7 +540,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "w": [
    "The size limit of a call doesn't grow with memory.",
    "The call is refused because of its size, before time matters.",
-   "It fails for the same reason both times.",
+   "It fails for the same reason each time.",
    ""
   ],
   "s": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
@@ -562,10 +562,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A user saves a new name. The page reloads and shows the old name. A second later it's right. The data is in DynamoDB. What is the most likely reason?",
   "o": [
-   "The read used the default mode, which may show data that is a moment old",
-   "The write failed",
-   "The table has no index",
-   "Two users have the same name"
+   "The read used the default mode, which may return old data",
+   "The write failed and the table kept the old name",
+   "The table has no index for names, which makes reads slow",
+   "Two users have the same name, and the page showed the other one first"
   ],
   "a": [
    0
@@ -597,10 +597,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "The page calls an HTTP API and gets this error. The same call works in curl. What do you check first?",
   "x": "Access to fetch at 'https://api.example.com/orders' from origin\n'https://shop.example.com' has been blocked by CORS policy: Response to\npreflight request doesn't pass access control check:\nIt does not have HTTP ok status.",
   "o": [
-   "Whether the user typed the right password",
-   "Whether the OPTIONS request is refused, for example because the route demands a token",
-   "Whether the database is slow",
-   "Whether `Access-Control-Allow-Origin` has a typing error"
+   "Whether the user signed in with the right password",
+   "Whether the OPTIONS request is refused with a 401 or 403",
+   "Whether a slow database makes the call end in a 504",
+   "Whether the `Access-Control-Allow-Origin` header has a typing error"
   ],
   "a": [
    1
@@ -666,15 +666,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "About one request in three fails. What do these lines from the load balancer's log tell you?",
   "x": "time | path | status | target | target status\n10:15:01 | /orders | 200 | 10.0.1.12 | 200\n10:15:01 | /orders | 200 | 10.0.2.31 | 200\n10:15:02 | /orders | 502 | 10.0.3.8 | -\n10:15:04 | /cart | 200 | 10.0.1.12 | 200\n10:15:05 | /cart | 502 | 10.0.3.8 | -\n10:15:07 | /orders | 200 | 10.0.2.31 | 200",
   "o": [
-   "The path `/orders` is broken",
-   "All servers are overloaded",
-   "The clients send bad requests",
-   "One server, 10.0.3.8, gives no answer. Take it out of service first"
+   "The path `/orders` is broken on each of the servers",
+   "All three servers are overloaded",
+   "The clients send bad requests, which get a 502",
+   "The server 10.0.3.8 gives no valid answer"
   ],
   "a": [
    3
   ],
-  "e": "Every 502 went to the same target, and the dash means that no reply came back from it. Remove it, so that users are fine. Then find out why the health check didn't notice.",
+  "e": "Every 502 went to the same target, and the dash means that no valid reply came back: the server refused or cut the connection, or sent something broken. Silence until the time is up would be a 504. Remove it, so that users are fine. Then find out why the health check didn't notice.",
   "w": [
    "It works on the other two servers, and `/cart` fails too.",
    "The other two answer every request with 200.",
@@ -701,10 +701,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "The app says \"too many connections\". This is what the Postgres database reports. What is the likely cause?",
   "x": "connections by state\nstate | count\nactive | 3\nidle | 12\nidle in transaction | 82",
   "o": [
-   "The app opens transactions and doesn't finish them",
-   "The database has too much work",
-   "The disk is full",
-   "The connection limit is too low"
+   "The app doesn't finish its transactions, so they stay open",
+   "The database has too much work, so connections pile up at peak times",
+   "The disk is full, so transactions cannot finish",
+   "The connection limit is too low for the number of users of the app"
   ],
   "a": [
    0
@@ -736,15 +736,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "A page takes five seconds. You time one request with curl. Where do you look next?",
   "x": "step | seconds since the start\nname lookup | 0.004\nconnected | 0.021\nTLS finished | 0.058\nfirst byte | 4.912\ntotal | 4.930",
   "o": [
-   "At the DNS settings",
-   "On the server: a trace or the log of this request, then the slowest query",
-   "At the size of the download",
-   "At the certificate"
+   "At the DNS settings and the name servers",
+   "At the server's log or a trace of this request",
+   "At the size of the download and the user's bandwidth",
+   "At the certificate and the TLS settings"
   ],
   "a": [
    1
   ],
-  "e": "Between \"TLS finished\" and \"first byte\", the server is thinking. That took almost five seconds, so the network is fine and the work on the server is slow.",
+  "e": "Between \"TLS finished\" and \"first byte\", the server is thinking. That took almost five seconds, so the network is fine and the work on the server is slow. Open a trace or the log of this request, and then look at its slowest query.",
   "w": [
    "The name was found in 4 milliseconds.",
    "",
@@ -770,10 +770,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A Standard workflow has five steps. Step 3 charges the card, and step 4 failed for 200 orders. You fixed the function behind step 4. How do you continue without charging anyone twice?",
   "o": [
-   "Start all 200 workflows again",
-   "Delete the failed runs",
-   "Use redrive. It goes on from the failed step and keeps the results of the others",
-   "Wait. Step Functions tries again by itself the next day"
+   "Start the 200 workflows again with the same input",
+   "Delete the runs that failed in step 4",
+   "Use redrive to go on from the failed step",
+   "Wait until Step Functions tries again the next day"
   ],
   "a": [
    2
@@ -804,10 +804,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "An EventBridge rule should start a function for each new order. The rule's metrics show that it matched, but the function never ran. What do you check first?",
   "o": [
-   "Whether the event has the right fields",
-   "Whether the bus is in the right Region",
-   "Whether the function has enough memory",
-   "Whether the function's own policy allows EventBridge to call it"
+   "Whether the event has the right fields for the rule",
+   "Whether the EventBridge bus is in the right Region",
+   "Whether the function has enough memory for the event",
+   "Whether EventBridge may call the function"
   ],
   "a": [
    3
@@ -838,10 +838,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A new app sends password emails with Amazon SES. The team gets them, and customers don't. What is the most likely reason?",
   "o": [
-   "The account is still in the sandbox, so SES sends only to verified addresses",
-   "The customers' mailboxes are full",
-   "The app's certificate has expired",
-   "SES needs a week to warm up"
+   "The SES account is still in the sandbox",
+   "The customers' mailboxes are full and refuse new emails",
+   "The app's TLS certificate has expired",
+   "SES needs a week to warm up before it sends to customers"
   ],
   "a": [
    0
@@ -872,10 +872,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "An SNS topic should send orders to an SQS queue. SNS shows that messages are published, but the queue stays empty. What do you check first?",
   "o": [
-   "The visibility timeout",
-   "The queue's policy. It must allow this topic to send messages",
-   "The dead-letter queue of the worker",
-   "The size of the messages"
+   "The visibility timeout of the SQS queue",
+   "The topic's permission in the queue's policy",
+   "The dead-letter queue of the worker that reads the orders",
+   "The size of the messages and the limit of the topic"
   ],
   "a": [
    1
@@ -906,10 +906,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Two sensors go offline and come back every few seconds, always in turn. All others are fine. The disconnect events say `DUPLICATE_CLIENTID`. What happened?",
   "o": [
-   "Their batteries are empty",
-   "The network is too slow",
-   "Both use the same client ID, so each new connection ends the other one",
-   "Their certificates have expired"
+   "Their batteries are empty, so they drop out in turn",
+   "The network is too slow, so messages arrive twice",
+   "Both use the same client ID, so each one cuts off the other",
+   "Their certificates have expired, so the server refuses their client IDs"
   ],
   "a": [
    2
@@ -940,15 +940,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Push messages reach Android phones, but iPhones got none since yesterday. Nothing was released. What do you check first?",
   "o": [
-   "Whether the message text is too long for all phones",
-   "Whether the users have internet",
-   "Whether the SNS topic was deleted",
-   "Whether the Apple certificate or key that SNS uses has expired or was revoked"
+   "Whether the text of the messages is too long for the phones",
+   "Whether the iPhone users are connected to the internet",
+   "Whether the SNS topic was deleted yesterday",
+   "Whether the Apple certificate or key is still valid"
   ],
   "a": [
    3
   ],
-  "e": "Android and Apple have separate push services, and each needs its own credentials. A push certificate for Apple expires after a year. When one platform stops on one day, look there first.",
+  "e": "Android and Apple have separate push services, and each needs its own credentials. A push certificate for Apple expires after a year, and a certificate or key can also be revoked. When one platform stops on one day, look there first.",
   "w": [
    "Android phones still get it.",
    "It would not stop for all iPhones on the same day.",
@@ -1009,10 +1009,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "q": "Two calls come from the same page. The first works, and the second fails. What is the difference that matters?",
   "x": "POST /orders      -> 201\ncontent-type: application/json\n{\"item\": 17, \"count\": 2}\n\nPUT /orders/42    -> 415\ncontent-type: text/plain;charset=UTF-8\n{\"item\": 17, \"count\": 3}",
   "o": [
-   "The count is 3",
-   "The second call says that its body is plain text, and the server wants JSON",
-   "PUT isn't allowed",
-   "The user isn't signed in"
+   "The count of 3 is higher than the server allows",
+   "The content type says text instead of JSON",
+   "The server doesn't allow a PUT for this path",
+   "The user isn't signed in for the second call"
   ],
   "a": [
    1
@@ -1043,10 +1043,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A database password was changed. Since then, some calls of a function fail to sign in, and others work. After a few hours, all is well. Why?",
   "o": [
-   "The database accepts both passwords in turn",
-   "The new password has a typing error",
-   "Copies of the function that were already running still use the password they read at the start",
-   "The network drops some passwords"
+   "The database accepts both passwords in turn until the change is complete",
+   "The new password has a typing error in the settings of the function",
+   "The older copies of the function still use the old password",
+   "The network loses some of the passwords on the way"
   ],
   "a": [
    2
@@ -1077,15 +1077,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Traffic to your function hasn't changed, but since this morning its calls are throttled. Nobody touched it. What could have happened?",
   "o": [
-   "Somebody published a new version",
-   "The function has too much memory",
-   "The function's timeout is too short",
-   "Another function in the same account and Region uses up the shared concurrency"
+   "Somebody published a new version with a lower limit",
+   "The function has so much memory that fewer copies may run",
+   "The function's timeout is too short for this morning's calls",
+   "Another function uses up the shared concurrency"
   ],
   "a": [
    3
   ],
-  "e": "All functions in a Region share one limit, 1,000 by default. A busy import job can take it all. Reserve a share for the function that matters, and put a ceiling on the import job.",
+  "e": "All functions of an account in the same Region share one limit, 1,000 by default. A busy import job can take it all. Reserve a share for the function that matters, and put a ceiling on the import job.",
   "w": [
    "A new version doesn't lower the limit.",
    "Memory has no effect on how many copies may run.",
@@ -1111,10 +1111,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "You switch a function URL from the auth type NONE to AWS_IAM. Now curl gets 403, and the function's log shows nothing. Why?",
   "o": [
-   "The request must now be signed with AWS credentials that may call the function",
-   "The function crashes at the start",
+   "The request must now be signed with AWS credentials",
+   "The function crashes at the start, before it writes a log line",
    "The URL changes when you change the setting",
-   "curl can't use HTTPS"
+   "curl can't send requests over HTTPS to Lambda"
   ],
   "a": [
    0
@@ -1145,10 +1145,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A function reads changes from a DynamoDB stream. One bad record makes it fail, and now no newer changes are handled. What do you set up?",
   "o": [
-   "A longer timeout",
-   "A limit for retries, smaller batches after an error, and a place for failed records",
-   "A second function on the same stream",
-   "A bigger table"
+   "A longer timeout, so the function can finish the record",
+   "A retry limit and a queue for the failures",
+   "A second function on the same stream to share the work",
+   "A bigger table with more capacity for its stream"
   ],
   "a": [
    1
@@ -1179,15 +1179,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "After the cache was restarted, the database went down under the load, and the site with it. What would have softened this best?",
   "o": [
-   "Giving all entries the same expiry time",
-   "Making the cache bigger",
-   "Letting only one request refill each entry, and spreading out the expiry times",
-   "Sending all requests straight to the database"
+   "Giving all entries the same expiry time, so they stay in step",
+   "Making the cache big enough for more entries",
+   "Letting one request refill an entry while the others wait",
+   "Sending all requests to the database for a while"
   ],
   "a": [
    2
   ],
-  "e": "An empty cache sends every request to the database at once. Refill slowly, let one request do the work while the others wait, and know in advance if the database can live without the cache.",
+  "e": "An empty cache sends every request to the database at once. Refill slowly, let one request do the work while the others wait, and know in advance if the database can live without the cache. Spread out the expiry times too, so that the entries don't all run out in the same moment.",
   "w": [
    "Then they all run out in the same moment, and it happens again.",
    "It's empty after a restart, whatever its size.",
@@ -1213,10 +1213,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A script writes 25 items to DynamoDB in one batch. The call succeeds, but three items are missing. What did the script ignore?",
   "o": [
-   "The item count of the table",
-   "The order of the items",
-   "A missing permission",
-   "The list of unprocessed items in the reply"
+   "The item count that the table shows after the call",
+   "The order of the items within the batch",
+   "A missing permission for three of the items",
+   "The unprocessed items in the reply"
   ],
   "a": [
    3
@@ -1247,10 +1247,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "In API Gateway, Latency is 900 ms and IntegrationLatency is 100 ms. What does that tell you?",
   "o": [
-   "Your backend is fast. The time goes into API Gateway's own steps, such as an authorizer",
-   "Your backend takes 900 ms",
-   "The user's phone is slow",
-   "The two numbers must be wrong"
+   "API Gateway's own steps take 800 ms",
+   "Your backend takes 900 ms to answer API Gateway",
+   "The user's phone takes 800 ms to load the reply",
+   "The two numbers must be wrong if they differ"
   ],
   "a": [
    0
@@ -1281,10 +1281,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A live price page on a WebSocket API stops updating after some quiet time. A page refresh fixes it. What do you add to the app?",
   "o": [
-   "More memory for the function behind it",
-   "A small message every few minutes, and code that connects again by itself",
-   "A longer timeout in the browser's settings",
-   "A second API"
+   "More memory for the function that sends the prices",
+   "A small message every few minutes and a reconnect",
+   "A longer timeout for connections in the browser's settings",
+   "A second WebSocket API that takes over after some time"
   ],
   "a": [
    1
@@ -1315,10 +1315,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A user changes the number at the end of `/orders/1041` to `1042` and sees another customer's order. They're signed in correctly. What is missing?",
   "o": [
-   "A longer password",
-   "HTTPS",
-   "A check on the server that this order belongs to this user",
-   "A longer order number"
+   "A longer password and a second factor at sign-in",
+   "HTTPS for each page that shows customer data",
+   "A check on the server of who owns the order",
+   "A long random order number that is hard to guess"
   ],
   "a": [
    2
@@ -1383,9 +1383,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "AWS WAF at CloudFront blocks a flood of requests, but the servers behind the load balancer are still busy with it. What do you check?",
   "o": [
-   "Whether the load balancer accepts requests that don't come from CloudFront",
-   "Whether the site's certificate is valid",
-   "Whether CloudFront's cache is full",
+   "Whether requests can reach the load balancer directly",
+   "Whether the site's certificate is valid for the load balancer",
+   "Whether CloudFront's cache is full and passes the flood on",
    "Whether the servers have the newest software"
   ],
   "a": [
@@ -1417,10 +1417,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "You add a new AWS WAF rule to a busy shop. How do you find out if it would block real customers?",
   "o": [
-   "Turn it on at night and wait for complaints",
-   "Run it in count mode first, and read what it would have blocked",
-   "Try it with your own browser",
-   "Ask the rule's author"
+   "Turn it on for one night and wait for complaints",
+   "Run it in count mode first and read its matches",
+   "Try it with your own browser on the pages of the shop",
+   "Ask the rule's author if it is safe for shops"
   ],
   "a": [
    1
@@ -1451,10 +1451,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A customer read that SNS now takes messages of up to 1 MiB. Their 600 KB message is still refused. What is the most likely reason?",
   "o": [
-   "SNS never takes more than 256 KB",
-   "The new size works only in a few Regions",
-   "The topic still has its old limit. The larger size is switched on for each topic",
-   "The message must be split into parts of 256 KB"
+   "SNS never takes messages of more than 256 KB",
+   "The new size works only in a few Regions, not in theirs",
+   "The limit of the topic has not been raised yet",
+   "The message must be split into parts of 256 KB before it's sent"
   ],
   "a": [
    2
@@ -1485,15 +1485,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A job in an on-demand Lambda function needs 22 minutes and is cut off after 15. A colleague says: \"That's the maximum, you must split it.\" What is right in December 2026?",
   "o": [
-   "The colleague is right, 15 minutes is fixed",
-   "More memory raises the maximum time",
-   "AWS Support can raise the maximum if you ask",
-   "The maximum is 30 minutes since November. Raise the function's own timeout, then ask if splitting is still worth it"
+   "The colleague is right. 15 minutes is fixed, so split the job into parts",
+   "More memory raises the maximum time. Double it to get 30 minutes",
+   "AWS Support can raise the maximum. Ask for 30 minutes",
+   "The maximum is now 30 minutes. Raise the function's own timeout"
   ],
   "a": [
    3
   ],
-  "e": "Check the documentation before you quote a limit. Splitting can still be a good idea: if minute 21 fails, a job in parts doesn't start again from zero.",
+  "e": "The maximum has been 30 minutes since November 2026. Check the documentation before you quote a limit. Splitting can still be a good idea: if minute 21 fails, a job in parts doesn't start again from zero.",
   "w": [
    "It was fixed for years. Since November 2026 it's 30 minutes.",
    "More memory brings more CPU and may shorten the job. The time limit is a separate setting.",
@@ -1521,9 +1521,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "x": "HTTP/2 404\nx-cache: Error from cloudfront\nlambda-web-error-type: Platform.InvalidEndpoint",
   "o": [
    "CloudFront must not pass on the visitor's `Host` header",
-   "The app needs a route for this page",
-   "The function needs more memory",
-   "CloudFront's cache must be cleared"
+   "The app needs a route for each page that CloudFront asks for",
+   "The function needs more memory for calls from CloudFront",
+   "CloudFront must remove the `404` from its cache"
   ],
   "a": [
    0

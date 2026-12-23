@@ -14,15 +14,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A customer's integration worked all morning. Now every call returns `401` with `WWW-Authenticate: Bearer error=\"invalid_token\", error_description=\"The access token expired\"`. What do you tell them to do?",
     "o": [
-      "Get a new access token, for example with the refresh token, and resend the call",
-      "Ask an admin to grant the integration user more permissions",
-      "Wait for the rate limit window to reset and try again",
-      "Switch the request from `POST` to `PUT` so it can be retried"
+      "Get a new access token and send the call again",
+      "Ask an admin to grant the user behind the access token more permissions",
+      "Wait for the rate limit window to reset and send the call again",
+      "Switch the call from `POST` to `PUT` and retry"
     ],
     "a": [
       0
     ],
-    "e": "Under the bearer token rules, `invalid_token` with status 401 means the token itself is expired, revoked, or malformed. The client can obtain a new token and retry. Permissions are a different error: `insufficient_scope` with status 403.",
+    "e": "Under the bearer token rules, `invalid_token` with status 401 means the token itself is expired, revoked, or malformed. The client can obtain a new token, for example with its refresh token, and retry. Permissions are a different error: `insufficient_scope` with status 403.",
     "w": [
       "",
       "More permissions do not revive an expired token; the server cannot accept the token at all.",
@@ -84,10 +84,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A customer's bulk export script gets `HTTP/1.1 429 Too Many Requests` with `Retry-After: 120`. Their script retries right away in a loop. What should the script do?",
     "o": [
-      "Retry immediately but from a second API key",
-      "Treat 429 as fatal and stop the export",
-      "Wait at least 120 seconds before sending the next request",
-      "Wait 120 milliseconds, then retry"
+      "Retry right away, but switch to a second API key",
+      "Treat 429 as a fatal error and stop the export",
+      "Wait at least 120 seconds, then retry",
+      "Wait at least 120 milliseconds, then retry"
     ],
     "a": [
       2
@@ -120,14 +120,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A customer runs `curl -v -d '{\"name\":\"demo\"}' https://api.example.com/v1/items` and gets `415`. The verbose output shows `> Content-Type: application/x-www-form-urlencoded`. What is wrong?",
     "o": [
       "The server rejected the token, so the body was never read",
-      "The JSON is invalid because the keys use double quotes",
-      "The server is down and the `>` line is its error message",
-      "The body is JSON but curl labeled it as form data; use `--json` or set the header"
+      "The JSON is broken: keys must use single quotes",
+      "The `>` line shows that curl got form data back, not JSON",
+      "The body is JSON, but curl labeled it as form data"
     ],
     "a": [
       3
     ],
-    "e": "With `-d`, curl sends a POST with the content type `application/x-www-form-urlencoded`. A server that expects JSON answers 415 Unsupported Media Type. `--json` sends the data with `Content-Type: application/json` and `Accept: application/json`.",
+    "e": "With `-d`, curl sends a POST with the content type `application/x-www-form-urlencoded`. A server that expects JSON answers 415 Unsupported Media Type. To fix it, use `--json`, which sends the data with `Content-Type: application/json` and `Accept: application/json`, or set the `Content-Type` header yourself with `-H`.",
     "w": [
       "An auth failure returns 401 or 403, not 415.",
       "Double quotes are correct in JSON; single quotes would be invalid.",
@@ -154,9 +154,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A `PUT` returns `422 Unprocessable Content` with `{\"message\": \"content is not valid Base64\"}`. The customer plans to add automatic retries. What do you tell them?",
     "o": [
-      "The request parsed fine but the data broke a rule; fix the field, since an unchanged retry fails again",
+      "The data broke a rule, so a retry fails until the field is fixed",
       "The server had a temporary fault, so retries with backoff will fix it",
-      "The JSON could not be parsed, so check for a missing bracket",
+      "The JSON could not be parsed, so look for a missing bracket or comma",
       "The token is missing a scope, so request a new token"
     ],
     "a": [
@@ -365,10 +365,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "On a call, a customer pastes a signed JWT access token into chat and says it is safe because \"it is signed, so nobody can read it\". What is correct?",
     "o": [
-      "They are right: signing encrypts the claims",
-      "Only the header is readable; the payload is encrypted",
-      "Nobody can use it without the signing key",
-      "Anyone can decode and read the claims; signing only shows they were not changed"
+      "They are right: signing also encrypts the claims in the token",
+      "Anyone can read the header, but the payload is encrypted by the signature",
+      "It is safe, because nobody can use it without the signing key",
+      "Anyone can decode and read the claims, because signing hides nothing"
     ],
     "a": [
       3
@@ -435,10 +435,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A customer uses SAML SSO with your GitLab group. An employee left and was disabled in their identity provider, but still shows as a group member. What closes this gap?",
     "o": [
-      "Shorten the SAML session to five minutes",
-      "Ask the employee to sign out",
-      "Set up SCIM so the identity provider deprovisions the user",
-      "Rotate the SAML signing certificate"
+      "Shorten the SAML session for the group to five minutes",
+      "Delete the user in the identity provider instead of disabling them",
+      "Set up SCIM provisioning with the identity provider",
+      "Rotate the SAML signing certificate of the identity provider"
     ],
     "a": [
       2
@@ -446,7 +446,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "SSO checks a user only when they sign in. SCIM is a separate API that the identity provider calls to create and deactivate users and sync group membership. With GitLab SCIM, removing a user in the identity provider revokes their group membership after the next sync.",
     "w": [
       "A shorter session limits sign in but does not remove the membership record.",
-      "A departed employee cannot be relied on, and signing out does not remove membership.",
+      "Without SCIM, the identity provider does not tell GitLab about the deletion, so the membership stays.",
       "",
       "A new certificate affects sign in for everyone and does not deprovision anyone."
     ],
@@ -506,14 +506,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A customer's test call to your staging API fails with `SSL certificate problem: self-signed certificate`. Their engineer proposes adding `-k` to every `curl` command, including production scripts. What do you recommend?",
     "o": [
       "Use `-k` everywhere, since the data is already encrypted",
-      "Switch the URL to `http://` to skip TLS",
-      "Add `-v` so curl trusts the certificate",
-      "Pass the staging CA certificate with `--cacert` and keep verification on"
+      "Switch the staging URL to `http://` to avoid the TLS check",
+      "Add `-v` so that curl accepts the certificate",
+      "Give curl the staging certificate with `--cacert`"
     ],
     "a": [
       3
     ],
-    "e": "curl verifies the server certificate against its CA store and checks it was issued for the host name. `-k` turns that check off, and the curl docs say never to skip it in production. For a self-signed or private CA, give curl that CA file with `--cacert`.",
+    "e": "curl verifies the server certificate against its CA store and checks it was issued for the host name. `-k` turns that check off, and the curl docs say never to skip it in production. This message means that the server's own certificate is self-signed, so give curl that certificate with `--cacert`. With a certificate from a private CA the message is a different one, and curl needs the CA's certificate.",
     "w": [
       "Without verification, curl cannot tell your server from an impostor.",
       "Plain HTTP sends the token and data unencrypted.",

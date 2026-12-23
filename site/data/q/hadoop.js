@@ -15,10 +15,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A client writes a file to HDFS with 3 copies of each block. How does the data travel?",
     "o": [
-      "To the first DataNode, which passes it to the second, which passes it to the third",
-      "To the NameNode, which copies it to three DataNodes",
+      "To one DataNode, which passes it on to the next one",
+      "To the NameNode, which copies each block to three DataNodes",
       "To three DataNodes at the same time, straight from the client",
-      "To one DataNode, and a nightly job makes the other two copies"
+      "To one DataNode, and a nightly job makes the other copies"
     ],
     "a": [
       0
@@ -491,15 +491,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "In MapReduce, what does a combiner do?",
     "o": [
-      "It adds up map output on the same machine, so that less data is sent to the reducers",
+      "It aggregates map output on the same machine",
       "It merges the final files of all reducers into one file",
-      "It joins two input tables before the map step",
-      "It decides which reducer gets each key"
+      "It joins two input tables before the map step starts",
+      "It decides which reducer gets each key in the map output"
     ],
     "a": [
       0
     ],
-    "e": "The combiner is an optional local reduce step after the map. Spark's `reduceByKey` uses the same idea. Knowing the idea is enough here.",
+    "e": "The combiner is an optional local reduce step after the map. It makes the data that is sent to the reducers smaller. Spark's `reduceByKey` uses the same idea. Knowing the idea is enough here.",
     "w": [
       "",
       "The combiner works on map output, before the reducers run.",
@@ -525,10 +525,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An HBase table uses the event time as the start of its row key. All new writes hit one RegionServer, while the others are idle. Why?",
     "o": [
-      "Rows are stored in key order, so new times always land in the same region",
-      "HBase sends all writes to the HMaster's machine first",
-      "The table has too few columns, so it cannot be split",
-      "The write-ahead log can exist on only one server"
+      "Rows are sorted by key, so new ones go to one region",
+      "HBase sends all new rows to the HMaster's machine first",
+      "The table has too few columns besides the key, so it cannot be split",
+      "The write-ahead log can exist on only one server at a time"
     ],
     "a": [
       0
@@ -593,10 +593,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "On EMR 7.x, Spark jobs run in cluster mode, and task nodes are Spot Instances. Sometimes a whole application fails, or starts again from the beginning, when a single task node is reclaimed. Most of the time, only a few tasks are repeated. What explains the difference?",
     "o": [
-      "Sometimes the lost node was running the application master, and the driver inside it",
-      "Sometimes the lost node held the only HDFS copy of the input",
+      "Sometimes the lost node ran the application master and the driver",
+      "Sometimes the lost node held the only HDFS copy of the application's input",
       "Sometimes the lost node was the primary node of the cluster",
-      "Sometimes the lost node had the only network path to S3"
+      "Sometimes the lost node had the only network path to S3 and its files"
     ],
     "a": [
       0

@@ -83,10 +83,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A Site-to-Site VPN shows its tunnel as up. Office network `10.20.0.0/24` reaches the VPC, but the new office network `10.20.8.0/24` does not. What do you check first?",
     "o": [
-      "Whether the routes and the tunnel's traffic selectors include the new network",
-      "Whether the pre-shared key has expired",
-      "Whether the VPC has an internet gateway",
-      "Whether the instances have public IP addresses"
+      "Whether routes and traffic selectors cover the new network",
+      "Whether the pre-shared key expired when the new network was added",
+      "Whether the VPC has an internet gateway that the new network can use",
+      "Whether the instances have public IP addresses that the new network can reach"
     ],
     "a": [
       0
@@ -389,10 +389,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A VPC uses `10.0.0.0/16`. An office announces `10.0.5.0/24` to it over a VPN with route propagation. An instance in the VPC sends a packet to `10.0.5.9`. Where does it go?",
     "o": [
-      "It stays in the VPC, because the local route wins over the propagated one",
-      "To the office, because the /24 route is more specific",
-      "Nowhere, because overlapping routes cancel each other",
-      "To both, because the VPC copies the packet"
+      "It stays in the VPC, because the local route wins",
+      "It goes to the office, because the /24 route is more specific",
+      "It goes nowhere, because overlapping routes cancel each other",
+      "It goes to both, because the VPC copies it to each matching route"
     ],
     "a": [
       0
@@ -457,15 +457,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Over a VPN, `ping` works, SSH logins work, and small web pages load. Copying a large file with `scp` hangs every time. What is the most likely cause?",
     "o": [
-      "Large packets do not fit the path, and the message that reports this is blocked",
-      "The remote server's disk is full, so it cannot save the file",
-      "The DNS server is slow, so large transfers run out of time",
-      "The security group allows only small packets on port 22"
+      "The VPN lowers the MTU, so large packets get lost without an error",
+      "The disk of the remote server is full, so it cannot save the large file",
+      "The DNS server answers slowly over the VPN, so large transfers time out",
+      "The security group limits the size of the packets that port 22 accepts"
     ],
     "a": [
       0
     ],
-    "e": "Each path has a largest packet size, the MTU. A VPN lowers it, because it adds its own headers. When a packet is too big and may not be split, a router should send back the ICMP message \"fragmentation needed\". If a firewall blocks all ICMP, the sender never finds out and sends the same large packet again and again. Small traffic works and large traffic hangs: that pattern is the clue.",
+    "e": "Each path has a largest packet size, the MTU. A VPN lowers it, because it adds its own headers. When a packet is too big and may not be split, a router should send back the ICMP message \"fragmentation needed\". If this message is blocked on its way back, the sender never finds out and sends the same large packet again and again, even though `ping` gets through. Small traffic works and large traffic hangs: that pattern is the clue.",
     "w": [
       "",
       "A full disk gives an error message. It does not make the copy hang.",
@@ -663,10 +663,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "`ss -tan` on an application server shows 9,000 connections in `CLOSE-WAIT` (`netstat` writes it `CLOSE_WAIT`), and the number grows until the application reports \"Too many open files\". Where is the fault?",
     "o": [
-      "In the application, which does not close connections that the other side has closed",
+      "In the application, which does not close its side of the connections",
       "In the kernel, which keeps closed connections for too long",
       "In the network, which drops the last packets of each connection",
-      "In the clients, which open connections and never close them"
+      "In the clients, which open connections to the application and never close them"
     ],
     "a": [
       0
@@ -867,15 +867,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Servers in an office, connected by VPN, must resolve names in a Route 53 private hosted zone. What do you set up?",
     "o": [
-      "A Resolver inbound endpoint in the VPC, and a forwarding rule on the office DNS server",
-      "A Resolver outbound endpoint in the VPC, and nothing in the office",
-      "A public copy of the zone, so that the office can use the internet",
+      "A Resolver inbound endpoint that the office DNS forwards to",
+      "A Resolver outbound endpoint that the office DNS forwards to",
+      "A public copy of the zone that the office reads over the internet",
       "The VPC's own DNS address, set directly on each office server"
     ],
     "a": [
       0
     ],
-    "e": "Name the direction from the point of view of the VPC. Inbound: queries come into AWS from the office. Outbound: queries leave the VPC for the office's DNS servers, with a rule that says which domains to forward. AWS now calls this service Route 53 VPC Resolver.",
+    "e": "Name the direction from the point of view of the VPC. Inbound: queries come into AWS from the office. The inbound endpoint sits in the VPC, and a forwarding rule on the office DNS server points to it. Outbound: queries leave the VPC for the office's DNS servers, with a rule that says which domains to forward. AWS now calls this service Route 53 VPC Resolver.",
     "w": [
       "",
       "Outbound is for the other direction: the VPC asks the office.",
@@ -1038,10 +1038,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A customer will move a website to a new IP address on Saturday at 10:00. Its DNS record has a TTL of 24 hours. What should they do so that users move within minutes?",
     "o": [
-      "Lower the TTL to 60 seconds on Thursday, more than 24 hours ahead, and then change the address on Saturday",
-      "Lower the TTL to 60 seconds and change the address together on Saturday",
-      "Raise the TTL to 48 hours, so that resolvers check more carefully",
-      "Delete the record on Friday, and create it again on Saturday"
+      "Lower the TTL to 60 seconds on Thursday, then move the site on Saturday",
+      "Lower the TTL to 60 seconds and change the address at the same time on Saturday",
+      "Raise the TTL to 48 hours on Thursday, so that the change has time to spread",
+      "Delete the record on Friday and create it with the new address on Saturday"
     ],
     "a": [
       0

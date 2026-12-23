@@ -731,8 +731,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A Spark job runs on YARN without the external shuffle service. A stage fails with `FetchFailedException: Failed to connect to ip-10-0-3-41`. One minute earlier, the driver log says that the executor on that host was \"killed by YARN for exceeding memory limits\". What is the root cause?",
     "o": [
-      "The executor that held the shuffle files was killed for using too much memory",
-      "The security group blocks traffic between the two nodes",
+      "An executor with shuffle files used too much memory",
+      "The security group blocks shuffle traffic between the executors",
       "The S3 bucket with the input data is throttling requests",
       "The driver ran out of memory and closed its connections"
     ],
@@ -765,15 +765,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A Spark job on EMR reads and writes only S3. During a large join it fails with \"No space left on device\". Which space is full?",
     "o": [
-      "The local disks of the core or task nodes, which hold shuffle and spill files",
-      "The S3 bucket, which has reached its storage quota",
+      "The nodes' local disks, which hold shuffle files",
+      "The output bucket in S3, which has reached its storage quota",
       "The NameNode's memory, which holds the list of S3 objects",
       "The driver's heap, which holds the rows of the join"
     ],
     "a": [
       0
     ],
-    "e": "A shuffle writes its data to local disk, even if the input and output are in S3. Memory that overflows (spill) goes there too. Fixes: add EBS storage or larger nodes, use more partitions, fix skew that fills one node, and shuffle less data by filtering early.",
+    "e": "A shuffle writes its data to the local disks of the core and task nodes, even if the input and output are in S3. Memory that overflows (spill) goes there too. Fixes: add EBS storage or larger nodes, use more partitions, fix skew that fills one node, and shuffle less data by filtering early.",
     "w": [
       "",
       "S3 has no fixed bucket size that fills up like this.",

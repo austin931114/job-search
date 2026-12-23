@@ -31,7 +31,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The kernel cannot start itself: firmware runs at power-on and starts the bootloader, which loads the kernel.",
       "",
       "Firmware always runs first, and the kernel starts init, so init cannot come before the kernel.",
-      "This is the order reversed: systemd comes last, once the kernel has mounted the root file system."
+      "This is the order reversed: systemd comes last, once the root file system is mounted."
     ],
     "s": "https://man7.org/linux/man-pages/man7/bootup.7.html",
     "from": [
@@ -173,7 +173,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Exit code `137` is 128 + 9: the process was ended by SIGKILL, which it cannot catch, so it had no chance to log anything. The usual sender is the kernel's OOM killer, which ends a process when memory runs out and records the kill in the kernel log. Look there with `dmesg` or `journalctl -k` for an \"Out of memory: Killed process\" line.",
     "w": [
       "",
-      "A full disk makes writes fail with \"No space left on device\", an error the job would log; it does not kill the process.",
+      "A full disk makes writes fail with \"No space left on device\". The job may be unable to log that, but it would end with its own error code, not with 137.",
       "The job has already exited, so `top` cannot show it, and busy CPUs slow a process down but never kill it.",
       "Blocked traffic makes connections time out, an error the job would log; it does not end the process with a signal."
     ],
@@ -354,7 +354,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "The numbers are swapped: `143` is 128 + 15 (SIGTERM) and `137` is 128 + 9 (SIGKILL).",
-      "A program's own errors usually exit with small codes such as 1; codes above 128 mean a signal ended it.",
+      "A program's own errors usually exit with small codes such as 1. `143` and `137` are 128 plus a signal number, so a signal ended each process.",
       "A normal, successful exit is code `0`; any other code reports a failure or a signal."
     ],
     "s": "https://man7.org/linux/man-pages/man1/bash.1.html#EXIT_STATUS",
@@ -570,7 +570,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "`df` reads live figures; a reboot would free the space only because it ends the process holding the file.",
       "",
-      "`rm` removes the name at once; the data stays only while some process keeps the file open.",
+      "`rm` removes the name at once and keeps no copy. The data is still there because a process has the file open.",
       "A corrupt file system logs errors in `dmesg` and may turn read-only; here the space is simply still in use."
     ],
     "s": "https://man7.org/linux/man-pages/man2/unlink.2.html",

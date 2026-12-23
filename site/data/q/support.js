@@ -87,10 +87,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A faulty script deletes all orders in a production table. The data is also copied to a second Region at all times. What gets the orders back?",
   "o": [
-   "A switch to the second Region",
-   "A second Availability Zone",
-   "A restore to a point in time just before the delete",
-   "A restart of the database"
+   "A switch of the app to the copy in the second Region",
+   "A second Availability Zone that takes over from the first",
+   "A restore to a point in time before the delete",
+   "A restart of the production database"
   ],
   "a": [
    2
@@ -123,9 +123,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A system runs in two Availability Zones, and the servers in each are about 80 percent busy. The customer says: \"We're safe if one zone fails.\" Are they?",
   "o": [
-   "Yes. Two zones are always enough",
-   "Yes. New servers start by themselves",
-   "No. A system needs at least two Regions",
+   "Yes. There are two zones, so one can take over for the other",
+   "Yes. New servers start by themselves in the other zone within 2 minutes",
+   "No. A safe system needs servers in at least two Regions",
    "No. The other zone would need 160 percent, so it would fail too"
   ],
   "a": [
@@ -159,19 +159,19 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "What is the difference between a pilot light and a warm standby?",
   "o": [
-   "A warm standby can answer some users at once. A pilot light must start its servers first",
-   "A pilot light holds no data",
-   "A warm standby is only a backup file",
-   "They are two names for the same plan"
+   "A warm standby already runs. A pilot light must start its servers first",
+   "A pilot light holds no data. A warm standby has a copy that is a few minutes old",
+   "A warm standby is a backup file. A pilot light is a small system that already runs",
+   "They are two names for the same disaster recovery plan"
   ],
   "a": [
    0
   ],
-  "e": "Both keep the data ready in a second place. The warm standby also runs a small version of the system, so it's faster and costs more.",
+  "e": "Both keep the data ready in a second place. The warm standby also runs a small version of the system, so it can answer some users at once. It's faster and costs more.",
   "w": [
    "",
-   "It does. The data is live there. Only the servers are off.",
-   "That describes \"backup and restore\", the slowest plan.",
+   "A pilot light does hold the data, and it is live there. Only the servers are off.",
+   "A plan with only a backup file is \"backup and restore\", the slowest one. And it's the warm standby that already runs.",
    "The difference is whether anything can answer users right away."
   ],
   "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp02.html",
@@ -195,10 +195,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A customer has backups but has never tested a recovery. What is a good first test of those backups?",
   "o": [
-   "Switch the live system over at noon",
-   "Restore a backup into an empty place, check the data and write down how long it took",
-   "Read the recovery document together",
-   "Delete the production database and see what happens"
+   "Switch the live system over at noon, when the whole team can watch",
+   "Restore one into an empty place, time it and check the data",
+   "Read the recovery document together, step by step, and sign it off",
+   "Delete one production table and see how fast the team gets it back"
   ],
   "a": [
    1
@@ -229,10 +229,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "The recovery test took three hours. The agreed RTO is one hour. What do you tell the customer?",
   "o": [
-   "The test was bad luck, so repeat it until it takes one hour",
-   "The RTO is only a wish, so nothing needs to change",
-   "The plan doesn't meet the goal. Either accept three hours or pay for a faster plan",
-   "Remove the test, because it worries people"
+   "The test was bad luck. Repeat it on a quiet day until it takes one hour",
+   "The RTO is a wish, not a promise, so nothing in the plan needs to change",
+   "The plan misses the goal. Accept three hours or pay for a faster plan",
+   "Stop these tests for now, because the results worry people"
   ],
   "a": [
    2
@@ -331,10 +331,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Which sentence explains a trade-off well to a customer?",
   "o": [
-   "\"It depends on many factors.\"",
-   "\"Checking all traffic makes it harder for an attacker to move on. It adds a small delay and a monthly cost. For payment data I'd do it.\"",
-   "\"The most secure design is always the best one.\"",
-   "\"You should turn on everything AWS offers.\""
+   "\"It depends on many factors. Every customer has to weigh them up carefully for their own situation.\"",
+   "\"Checking all traffic stops more attacks, but adds delay and cost. For payment data, I'd do it.\"",
+   "\"The most secure design is the best one. We should check the traffic between every pair of servers.\"",
+   "\"You should turn on every security service that AWS offers, so that you don't have to worry later.\""
   ],
   "a": [
    1
@@ -399,10 +399,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A customer shows you a design with one server and one database. What do you ask first?",
   "o": [
-   "\"Why didn't you use Kubernetes?\"",
-   "\"Which programming language is it?\"",
-   "\"Can we move it to three Regions?\"",
-   "\"What does it cost you when this is down for an hour?\""
+   "\"Why didn't you use Kubernetes here?\"",
+   "\"Which programming language do you use?\"",
+   "\"Can we move it to three Regions before you go live?\"",
+   "\"What does an hour of downtime cost you?\""
   ],
   "a": [
    3
@@ -435,10 +435,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A click passes through three layers, and each layer tries a failed call three times. The service at the bottom is down. How many calls does one click cause there?",
   "o": [
-   "27",
-   "3",
-   "9",
-   "6"
+   "27, because the tries multiply",
+   "3, because the last layer makes three tries",
+   "9, because each layer adds three tries",
+   "6, because the two lower layers make three tries each"
   ],
   "a": [
    0
@@ -471,10 +471,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "The service for \"similar products\" gets slow, and then the whole shop hangs. What is the best change?",
   "o": [
-   "A longer timeout",
-   "A short timeout, and the page shows no such box when the service doesn't answer",
-   "More retries",
-   "The same service on a bigger machine"
+   "A longer timeout, so that the slow service has enough time to answer",
+   "A short timeout, after which the page leaves this part out",
+   "More retries, with a short wait between them",
+   "A bigger machine with more memory for that service"
   ],
   "a": [
    1
@@ -505,12 +505,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "support": "less",
    "devops": "less"
   },
-  "q": "A service needs two others to work. Each of the two promises 99.99 percent. What can the service promise at best, if nothing else ever fails?",
+  "q": "A service needs two others to work. Each of the two promises 99.99 percent, and they fail independently of each other. What can the service promise at best, if nothing else ever fails?",
   "o": [
    "99.99 percent",
    "99.999 percent",
-   "About 99.98 percent",
-   "199.98 percent"
+   "99.98 percent",
+   "99.995 percent"
   ],
   "a": [
    2
@@ -520,7 +520,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "Its own number can't be as good as each part when it needs both.",
    "Needing more parts never makes it better.",
    "",
-   "You multiply the numbers. You don't add them."
+   "That's half the failures of one part. When both must work, the failures add up."
   ],
   "s": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html",
   "from": [
@@ -543,15 +543,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Before a team breaks something on purpose to test the system, what must be agreed first?",
   "o": [
-   "That nobody outside the team hears about it",
-   "That the test runs until the system fails completely",
-   "Who gets the blame if it goes wrong",
-   "What normal looks like in numbers, and at which point the test stops"
+   "That nobody outside the team hears about the test, so that it stays realistic",
+   "That the test runs until the system fails and shows its limit",
+   "Who gets the blame if the test goes wrong and users notice",
+   "What normal looks like and when the test stops"
   ],
   "a": [
    3
   ],
-  "e": "Without \"normal\", you can't see a change, and without a stop rule, a test turns into an outage. Start in a test system, and go to the live one later.",
+  "e": "Write down \"normal\" in numbers. Without it, you can't see a change, and without a stop rule, a test turns into an outage. Start in a test system, and go to the live one later.",
   "w": [
    "People who might be affected need to know that it's planned.",
    "The goal is to learn, with as little harm as possible.",
@@ -579,15 +579,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "Which line from an incident review is the most useful?",
   "o": [
-   "\"Alarm on failed orders per minute, tested by causing one failure. Owner: Mia. Done by March 14.\"",
-   "\"Be more careful with releases.\"",
-   "\"Root cause: human error.\"",
-   "\"Improve monitoring soon.\""
+   "\"Alarm on failed orders per minute. Owner: Mia. Due: March 14.\"",
+   "\"Everybody must be more careful with releases and check each step twice.\"",
+   "\"Root cause: human error. On March 12 an engineer typed the wrong command.\"",
+   "\"Improve the monitoring of the shop as soon as possible.\""
   ],
   "a": [
    0
   ],
-  "e": "A good action changes the system, has one owner and one date, and somebody can check that it's done.",
+  "e": "A good action changes the system, has one owner and one date, and somebody can check that it's done. To test this alarm, cause one failure.",
   "w": [
    "",
    "Nobody can check this, and it changes nothing.",
@@ -651,10 +651,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A load test showed that the shop can take ten times the normal traffic. On launch day it broke at three times. The test always opened the same product page. What was wrong?",
   "o": [
-   "The test ran for too short a time",
-   "The test had too few servers",
-   "The cache answered almost every request, so the database was never tested",
-   "Load tests never match reality"
+   "The test was too short, so the memory of the web servers did not fill up",
+   "The test had too few servers, so it sent less traffic than real users do",
+   "The cache answered almost every call, so the database was not tested",
+   "Load tests never match real traffic, so the result means little"
   ],
   "a": [
    2
@@ -687,10 +687,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A company switches to its second Region during an outage. The new servers don't start, although the setup is a copy of the first. What did they forget?",
   "o": [
-   "The second Region is slower",
-   "The users are in another country",
-   "The DNS name can't change",
-   "The quotas in the second Region were never raised"
+   "The second Region is slower, so servers need longer to start",
+   "The users are in another country, far from the second Region",
+   "The DNS name of the app still points to the first Region",
+   "The quotas in the second Region were not raised"
   ],
   "a": [
    3
@@ -721,15 +721,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "A customer says: \"The AWS status page is green, so it can't be AWS.\" What do you tell them?",
   "o": [
-   "The public page shows broad events. Their own AWS Health view can show one that touches only their account",
-   "They're right, a green page rules AWS out",
-   "The page is always wrong",
-   "Only support staff can see such events"
+   "The page shows broad events. Look at AWS Health for your own account",
+   "You're right, a green page rules AWS out. The fault must be on your side",
+   "The page is wrong most of the time. There is no point in looking at it",
+   "Only support staff can see events that touch a single account, so open a case"
   ],
   "a": [
    0
   ],
-  "e": "Look at the view for their own account and check the customer's side at the same time. Don't let \"whose fault is it?\" stop the work.",
+  "e": "The public page shows broad events, while AWS Health can show one that touches only their account. Look at that view and check the customer's side at the same time. Don't let \"whose fault is it?\" stop the work.",
   "w": [
    "",
    "It rules out only broad, public events.",
@@ -757,15 +757,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   "q": "\"Someone deleted the production table one minute ago!\" What do you do first?",
   "o": [
-   "Create a new empty table with the same name right away",
-   "Pause the jobs and app parts that write, note the exact time, and look for the point-in-time backup",
-   "Look for the person who did it",
-   "Switch the app off and wait for AWS"
+   "Create a new empty table with the same name right away, so that the app works again",
+   "Pause all writes, note the exact time and find the backup",
+   "Look for the person who did it and ask why they deleted the table",
+   "Switch the app off and wait until AWS brings the table back"
   ],
   "a": [
    1
   ],
-  "e": "Stop the damage, note the time, then restore. A deleted DynamoDB table comes back from the copy that AWS makes at the delete, if point-in-time recovery was on. The restore creates a new table. Check it before the app uses it.",
+  "e": "Stop the damage first: pause the jobs and the app parts that write. Note the time, then restore. A deleted DynamoDB table comes back from the copy that AWS makes at the delete, if point-in-time recovery was on. The restore creates a new table. Check it before the app uses it.",
   "w": [
    "The app may fill it with half of the data, and that makes the repair harder.",
    "",
