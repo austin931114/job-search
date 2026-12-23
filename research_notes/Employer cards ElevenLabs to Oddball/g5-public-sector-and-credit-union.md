@@ -2,7 +2,7 @@
 
 Scope: eight roles from the tracker (rows 13, 20, 40, 41, 52, 53, 54, 86). Notes saved early and extended as research went on (work stopped once on a usage limit). Pages were read on 2026-12-23 unless a date says otherwise. PDFs from county sites were saved by WebFetch and read with pdftotext. Glassdoor pages could not be opened (the fetch safety check was rate-limited), so Glassdoor is counted only as search-result summaries.
 
-Status of this file: Fairfax and Loudoun process sections done; Navy Federal, Leidos, values, news, questions and site topics added below as research finished.
+Status of this file (2026-12-23): all sections done: Fairfax and Loudoun, Navy Federal, Leidos, and values, questions and site topics. The eight cards are in career-data/interview-prep/.
 
 ## Fairfax and Loudoun: what the county HR pages and rules say about each hiring step, what changed in 2025 and 2026, and what candidates report
 
@@ -58,7 +58,7 @@ Loudoun candidate reports (Glassdoor, read only as search-result summaries):
 - How long a Loudoun eligible list lasts: not stated on the pages read.
 - Fairfax general-government contract terms on probation or hiring pay: the contract PDF was not read in full.
 - No candidate report for the three exact county titles, and none from 2025 or 2026 for Loudoun at all.
-- Which software PRCS Connect runs on (the IT Technician posting asks about RecTrac, Active and CivicRec) is not confirmed by any page read.
+- Which software runs PRCS Connect is not confirmed. The IT Technician posting itself names RecTrac (password resets for "internal applications such as RecTrac and Jotform"; saved copy in career-data/jds/052), so PRCS staff use RecTrac.
 - No 1point3acres, Zhihu or Xiaohongshu post was found for either county (searches with the county names and 面经 returned nothing relevant).
 
 ## Navy Federal Credit Union: hiring steps, assessments, interview formats, the rule on AI tools, and what the four loops test
