@@ -4538,7 +4538,7 @@ window.BEHAVIORAL = {
    "theme": "How others see you",
    "emp": [],
    "values": [],
-   "tip": "**More important.** Reported by a project manager candidate at Coalfire, and one of several about-you questions that project and implementation rounds ask. Give three words a teammate would really use, each with one short real example. Expect the interviewer to pick one and ask for the full story, so keep a story ready for each word. If they ask for a short written essay on why you fit (a vendor guide says Peraton sometimes asks for about 500 words), use the same parts: three strengths with proof, tied to the posting, and one closing line on why this job. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**More important.** Reported by a project manager candidate at Coalfire, and one of several about-you questions that project and implementation rounds ask. Give three words a teammate would really use, each with one short real example. Expect the interviewer to pick one and ask for the full story, so keep a story ready for each word. If they ask for a short written essay on why you fit (a vendor guide says Peraton sometimes asks for about 500 words), use the same parts: three strengths with proof, tied to the posting, and one closing line on why this job. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here. No report gave the follow-ups, so the ones below are likely ones, not reported ones.",
    "look": [
     "Three words a teammate would really use.",
     "One short real example for each.",
@@ -8634,7 +8634,7 @@ window.BEHAVIORAL = {
     "\"I work too hard.\"",
     "A gap in the main skill of the job, with no plan for it."
    ],
-   "why": "**More important.** In our question bank of 2026-12-23 (research note 45), a Palantir hiring manager asked which weakness could stop you in the job, then for more depth, and how it would show on a team or with a customer. A Pennylane partner architect was asked about their own risks six months in.",
+   "why": "**More important.** In our question bank of 2026-12-23 (research note 45), a Palantir hiring manager asked which weakness could stop you in the job, then for more depth, and how you would handle it on a team or with a customer. A Pennylane partner architect was asked about their own risks six months in.",
    "src": "https://www.aced.io/experiences/palantir-forward-deployed-engineer-interview-414e04",
    "follow": [
     {

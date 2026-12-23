@@ -118,7 +118,7 @@ Ask about engagement load, PMO tools, the CMMC pause, the hybrid schedule, and a
 - 2. "Which tools does the PMO use: MS Project, Salesforce, Atlas?" Basis: MS Project in the JD, Salesforce in the Project Coordinator posting, Atlas in 2026 news ([Lever postings API](https://api.lever.co/v0/postings/tevora?mode=json); [Tevora news](https://www.tevora.com/news-events/)).
 - 3. "With CMMC Phase II paused in July, how is the federal practice planning its C3PAO work for 2027?" Basis: [DoD CIO, About CMMC](https://dodcio.defense.gov/CMMC/About/); [C3PAO release](https://www.tevora.com/news-events/tevora-authorized-to-conduct-official-cmmc-audits-for-defense-contractors-with-c3pao-status/).
 - 4. "What does hybrid mean for the Fairfax team: how many days a week in the office?" Basis: hybrid listed with "Work From Home Remote Flexibility" (posting).
-- 5. For the recruiter: "Do PMs on federal or CMMC engagements need any background investigation or U.S. citizenship?" Basis: the C3PAO status and the risk in section 8.
+- 5. For the recruiter: "Would this role take part in CMMC Level 2 assessments, and what background investigation would that need?" (wording set in review on 2026-12-23). Basis: the C3PAO status and the risk in section 8.
 
 ### Inferences
 - None.
@@ -161,9 +161,9 @@ Not on the site yet:
 The posting itself has no citizenship or clearance wording, and none of Tevora's 21 open postings does. The open questions are whether federal or CMMC engagements bring screening rules, the hybrid office schedule, the pay, and the missing coordinator title, MS Project and CAPM.
 
 ### Cited Findings
-- The PM posting asks only "Eligible to work in the United States"; none of the 21 Tevora postings, including the Federal ones, mentions U.S. citizenship, a clearance, a U.S. person rule or a background investigation (as of 2026-12-23; [Lever postings API](https://api.lever.co/v0/postings/tevora?mode=json))
+- The PM posting asks only "Eligible to work in the United States"; none of the 21 Tevora postings, including the Federal ones, mentions U.S. citizenship, a clearance or a background investigation (as of 2026-12-23; [Lever postings API](https://api.lever.co/v0/postings/tevora?mode=json))
 - The sister Project Coordinator posting requires a valid driver's license and "No bankruptcies or negative reports on credit report"; 1 of 4 PM stage entries on Glassdoor is a background check (as of 2026-12-23; [Lever postings API](https://api.lever.co/v0/postings/tevora?mode=json); [Glassdoor PM interviews](https://www.glassdoor.com/Interview/Tevora-Project-Manager-Interview-Questions-EI_IE966150.0,6_KO7,22.htm))
-- Tevora is now a C3PAO; its release says nothing about assessor citizenship, background investigations or clearances (as of 2026-09-14; [C3PAO release](https://www.tevora.com/news-events/tevora-authorized-to-conduct-official-cmmc-audits-for-defense-contractors-with-c3pao-status/))
+- Tevora is now a C3PAO; its release says nothing about background investigations or clearances for its staff (as of 2026-09-14; [C3PAO release](https://www.tevora.com/news-events/tevora-authorized-to-conduct-official-cmmc-audits-for-defense-contractors-with-c3pao-status/))
 - Pay $72,384 to $85,000; the form asked the candidate to agree to the posted range (as of 2026-12-22; [evaluation report](../../career-data/reports/095-tevora-2026-12-22.md))
 - Hybrid at Fairfax or Irvine; benefits list "Work From Home Remote Flexibility" (as of 2026-12-22; [posting](https://jobs.lever.co/tevora/da5652da-afe8-4e3e-8a96-690a31dfe134))
 - 3 to 5 years as a project coordinator preferred; MS Project and CAPM not in the CV (as of 2026-12-22; evaluation report)

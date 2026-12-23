@@ -1147,7 +1147,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "It is public by design. At Adyen it starts with `test_` or `live_`, renders the secure card fields of Drop-in and Components, and is not used for API requests. Adyen accepts it only from the website addresses (origins) you allow, and those must use HTTPS in live.",
     "ex": "The checkout page loads the payment form with the client key, and the server then creates the payment with the secret API key.",
     "vs": "A secret API key stays on the server and can change the account. An HMAC key checks webhooks.",
-    "test": "Asked which key may go in the page, say: only the client key, limited to the sites you allow.",
+    "test": "Asked which key may go in the page, say: only the client key, which Adyen accepts only from the sites you allow.",
     "see": [
       "api-key",
       "hmac-key"
@@ -1245,7 +1245,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "LDAP signing"
     ],
     "short": "The protocol that programs use to read and write a directory such as Active Directory.",
-    "more": "A program first binds, signing in to the directory, often with a name and password, then searches from a base with a scope and a filter. A wrong name or password gives result code 49. LDAPS runs it over TLS on port 636, or 3269 for the global catalog. A domain that requires LDAP signing rejects simple binds on a plain connection to port 389.",
+    "more": "A program first binds, signing in to the directory, often with a name and password, then searches from a base with a scope and a filter. A wrong name or password gives result code 49. LDAPS runs it over TLS on port 636, or 3269 for the global catalog. A domain that requires LDAP signing rejects simple binds on a plain connection to port 389. New Windows Server 2025 domains require it by default.",
     "ex": "An on-premises app binds as a service account and searches `OU=Staff,DC=example,DC=com` for `(mail=pat@example.com)`.",
     "vs": "SAML and OpenID Connect sign people in to cloud apps through an identity provider. LDAP talks to the directory itself.",
     "test": "Name the two steps, bind and search, and the usual faults: a wrong password, a wrong base, or a certificate the app does not trust.",
