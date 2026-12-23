@@ -430,10 +430,15 @@ window.SCEN = (window.SCEN || []).concat([
   "type": "script",
   "roles": [
    "support",
-   "devops"
+   "devops",
+   "solutions"
   ],
+  "imp": {
+   "solutions": "less"
+  },
   "topics": [
-   "scripts"
+   "scripts",
+   "livecoding"
   ],
   "area": "Python",
   "level": "Easy",
@@ -476,10 +481,15 @@ window.SCEN = (window.SCEN || []).concat([
   "type": "script",
   "roles": [
    "support",
-   "devops"
+   "devops",
+   "solutions"
   ],
+  "imp": {
+   "solutions": "more"
+  },
   "topics": [
-   "scripts"
+   "scripts",
+   "livecoding"
   ],
   "area": "Python",
   "level": "Medium",
@@ -535,10 +545,15 @@ window.SCEN = (window.SCEN || []).concat([
   "type": "script",
   "roles": [
    "support",
-   "devops"
+   "devops",
+   "solutions"
   ],
+  "imp": {
+   "solutions": "less"
+  },
   "topics": [
-   "scripts"
+   "scripts",
+   "livecoding"
   ],
   "area": "Python",
   "level": "Medium",
@@ -585,10 +600,15 @@ window.SCEN = (window.SCEN || []).concat([
   "type": "script",
   "roles": [
    "support",
-   "devops"
+   "devops",
+   "solutions"
   ],
+  "imp": {
+   "solutions": "less"
+  },
   "topics": [
-   "scripts"
+   "scripts",
+   "livecoding"
   ],
   "area": "Python",
   "level": "Medium",
@@ -627,11 +647,16 @@ window.SCEN = (window.SCEN || []).concat([
   "type": "script",
   "roles": [
    "support",
-   "devops"
+   "devops",
+   "solutions"
   ],
+  "imp": {
+   "solutions": "less"
+  },
   "topics": [
    "scripts",
-   "api"
+   "api",
+   "livecoding"
   ],
   "area": "Python",
   "level": "Harder",
@@ -674,11 +699,16 @@ window.SCEN = (window.SCEN || []).concat([
   "type": "script",
   "roles": [
    "support",
-   "devops"
+   "devops",
+   "solutions"
   ],
+  "imp": {
+   "solutions": "more"
+  },
   "topics": [
    "scripts",
-   "api"
+   "api",
+   "livecoding"
   ],
   "area": "Python",
   "level": "Harder",
@@ -729,11 +759,16 @@ window.SCEN = (window.SCEN || []).concat([
   "type": "script",
   "roles": [
    "support",
-   "devops"
+   "devops",
+   "solutions"
   ],
+  "imp": {
+   "solutions": "less"
+  },
   "topics": [
    "scripts",
-   "deployops"
+   "deployops",
+   "livecoding"
   ],
   "area": "Python",
   "level": "Medium",
