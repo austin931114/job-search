@@ -265,7 +265,7 @@ window.SUBJECTS = [
     { id: 'k8s-bad', name: 'Kubernetes: the four bad states', can: 'Work through Pending, ImagePullBackOff, CrashLoopBackOff and OOMKilled in the right order.',
       read: 'devops#pending devops#pull devops#crash devops#oomk', cases: 'devops#round-1 devops#cs-pull devops#cs-start devops#cs-oom devops#cs-zone devops#cs-gpu devops#cs-evict devops#cs-kill', topics: 'k8s containers', find: '\\bPending\\b|ImagePull|CrashLoop|OOMKilled|evict' },
     { id: 'ecs-eks', name: 'ECS, ECR and EKS', can: 'Say why a task stops, why an image is not pulled, and how a Pod gets its rights.',
-      read: 'sup-dep-ecs', deeper: 'sup-dep-eks sup-chd-ecs sup-chd-eks', also: 'network#ctr', rest: 'containers' },
+      read: 'sup-dep-ecs', deeper: 'sup-dep-eks sup-chd-ecs sup-chd-eks', also: 'network#ctr', q: 'chd-11 chd-12', rest: 'containers' },
     { id: 'pipeline', name: 'Pipelines: build, test, release', can: 'Describe a pipeline step by step, and find out why it is red when nobody changed the code.',
       read: 'devops#pipe devops#failed devops#cisecret devops#slow devops#gha devops#jenkins devops#gitops', deeper: 'dev-pipe sup-dep-pipeline sup-dep-codedeploy sol-devsecops sup-chd-pipeline', cases: 'devops#round-3 devops#wr-flow devops#cs-green devops#cs-key devops#cs-old devops#cs-rename devops#cs-night devops#cs-agent support#s-pending', rest: 'cicd pipetools devsecops' },
     { id: 'git', name: 'Git', can: 'Undo a change that others already have, and solve a conflict.',

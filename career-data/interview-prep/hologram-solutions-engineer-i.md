@@ -114,7 +114,7 @@ Typical: the six steps printed on the posting, with no recruiter screen printed 
 2. With 2G and 3G shutting down in 2025 and 2026, how many escalations are migrations of older devices? [trends post, [14]]
 3. Which AI-driven support tools does the team run today, and what should a new solutions engineer improve first? [posting, [1]]
 4. Of your Level 2 escalations, how many turn out to be device or firmware problems rather than SIM or carrier problems? [troubleshooting guides, [8], [9]]
-5. How do you measure a successful onboarding: time to the first data session, devices live, or tickets in the first 90 days? [posting: "from first order through" production, [1]]
+5. How do you measure a successful onboarding: time to the first data session, devices live, or tickets in the first 90 days? [posting: first order to production, [1]]
 
 ## Site topics to study for this job (More important)
 

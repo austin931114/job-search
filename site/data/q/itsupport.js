@@ -433,7 +433,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Microsoft Entra Connect Sync runs its sync cycle every 30 minutes by default. On the sync server, `Start-ADSyncSyncCycle -PolicyType Delta` syncs the latest changes now, if you are allowed to run it. After the account arrives, it still needs a license before Teams and the mailbox work.",
+    "e": "Microsoft Entra Connect Sync runs its sync cycle every 30 minutes by default. On the sync server, `Start-ADSyncSyncCycle -PolicyType Delta` syncs the latest changes now, if you are allowed to run it. After the account arrives, it still needs a license before the mailbox and the apps work. Some Microsoft 365 suites are sold without Teams. With one of those, Teams needs its own license too.",
     "w": [
       "",
       "Synced accounts are created by the sync, not by Microsoft.",

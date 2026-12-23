@@ -131,7 +131,7 @@ Missing from the site:
 - Cost to serve and gross margin by customer and by subscription: bizcase has a term card for unit economics (revenue and cost for one unit), but nothing covers cost to serve or margin by customer.
 - Cloud cost anomalies and tagging coverage: bizcase teaches how to split a number that moved, but nothing covers cost anomaly alerts or how complete the cost tags are.
 - Month-end cloud accruals: estimating AWS, GCP and Snowflake usage before the invoice and fixing the difference later: capex explains accruing work done but not yet invoiced, and metrics and reconcile have a term card for the period close, but nothing covers usage-based cloud bills, and there is no match for GAAP.
-- A driver-based cloud cost forecast and a 3-year plan: the forecast subjects cover deliveries and sales pipelines only.
+- A driver-based cloud cost forecast and a 3-year plan: dc-capacity forecasts a run-out date from a growth rate, pm-budget forecasts a project's final cost and measures forecast error, and excel has FORECAST.ETS, but nothing builds a cloud cost forecast from usage, customer growth and the roadmap, or a plan for several years.
 
 ## Gaps and how to answer them (Less important)
 
