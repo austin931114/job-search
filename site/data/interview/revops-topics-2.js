@@ -529,6 +529,11 @@
         "Say what one row means before every query.",
         "Practice the window function for the latest row per group until you can write it without looking."
       ],
+      next: [
+        { q: "\"How would you rate your SQL?\"", a: "Your level in one sentence, then what you have written: joins, grouping and window functions, with one real example. Then one thing you have not done yet, such as tuning a slow query." },
+        { q: "\"Write one now: the latest stage of each deal.\"", a: "Number each deal's history rows newest first with `ROW_NUMBER() OVER (PARTITION BY deal_id ORDER BY changed_at DESC)`, and keep row 1. Say what one row means before you start." },
+        { q: "\"Two changes have the same time. Which one wins?\"", a: "Either, and the pick can change between runs, because the order is not unique. Add a tie-breaker to the order, such as the history row's ID, then check that every deal returns one row. [[qb4_ms_rownumber]]" }
+      ],
       q: "\"Find accounts that might be duplicates, using SQL.\"",
       a: "I'd start by making a key that ignores the differences that don't matter. Lower-case the name, remove punctuation and words like \"Inc\" or \"LLC\", and trim the spaces. Then I'd group by that key plus something that should match for the same place, such as the ZIP code or the phone with only its digits, and keep the groups with more than one account. That gives a list of possible duplicates, not a list to merge. Next I'd join each group back to its accounts to show the details side by side: address, owner, won deals, created date. That's what a person needs to decide. I'd also run a looser version, for example the same phone with different names, as a separate list of weaker matches. And I'd report the counts: how many groups, how many accounts, and how many of those have open deals, because those need the most care.",
       basis: "sample",
