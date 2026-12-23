@@ -388,7 +388,7 @@
           a: "One rule in the model that matches the signed-in email to a table of who may see what. Then I check that they only have the Viewer role.",
           basis: "points",
           detail: [
-            "Keep a table with one row per person and region. Put the managers in one security group, and add that group to the role in the Power BI service. Microsoft recommends groups for this. [[pbi-rls2]] A new manager then needs two things: a place in the group and a row in the table. People without a role usually see no data at all. [[pbi-rls]] Check the rule with View As in Power BI Desktop, then with one real Viewer account. Do not rely on \"Test as role\" alone. Microsoft says that it uses your own identity when the rule depends on who is signed in. [[pbi-rls]] The rule itself is in **Power BI**."
+            "Keep a table with one row per person and region. Put the managers in one security group, and add that group to the role in the Power BI service. Microsoft recommends groups for this. [[pbi-rls2]] A new manager then needs two things: a place in the group and a row in the table. People without a role usually see no data at all. [[pbi-rls]] Check the rule with View As in Power BI Desktop. In the service, use Test as role and pick a real person under \"Now viewing as\", because a rule that depends on who is signed in shows the data of the identity named there. For a DirectQuery model with single sign-on, Test as role does not work, so sign in as a real Viewer instead. [[pbi-rls]] The rule itself is in **Power BI**."
           ],
           why: "More important for Power BI titles. Row-level security in 5 of 25 BI postings (our count), and in at least 5 of 68 Power BI interviews in one vendor's count. [[v-ma-pbi]]" },
         { id: "q-service-4", imp: "less", q: "`VLOOKUP`, `XLOOKUP` or a PivotTable?",
@@ -407,10 +407,10 @@
           why: "LOD use cases reported at EXL and Deloitte [[c-exl c-deloitte-tab]] (candidate reports only)." },
         { id: "q-tableau-2", imp: "less",
           q: "Your top 3 stations list shows one station after you filter to Reston. Why?",
-          a: "The top 3 was picked from all stations before the city filter ran. Only one of those three is in Reston. I would make the city filter a context filter.",
+          a: "The top 3 was picked from all stations, because Tableau works out the top N and the city filter at the same step, each on all the rows. Only one of those three is in Reston. I would make the city filter a context filter.",
           basis: "points",
           detail: [
-            "Tableau picks the top N before it applies ordinary dimension filters, so the city filter does not narrow the list first. A context filter runs before both, so the top 3 is then chosen from Reston only."
+            "By default, each Tableau filter looks at all the rows, without regard to the other filters. The top N and the city filter are both dimension filters, so the top 3 is chosen from every station, and the city filter keeps only the one in Reston. A context filter runs before both, so the top 3 is then chosen from Reston only. [[tab-order]]"
           ],
           why: "Filter order and top N are the first example in Tableau's own docs; [[tab-order]] no report of it being asked was found." },
         { id: "q-looker-1", imp: "less", q: "How does Looker avoid double counting?",

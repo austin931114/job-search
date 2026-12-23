@@ -167,11 +167,11 @@
       deep: [
         "**Failed refreshes stop the schedule.** After four failures in a row, or an error such as an expired password, Power BI turns the refresh schedule off. You have to turn it on again. [[pbi-sched]]",
         "**Incremental refresh depends on folding.** Microsoft calls it important that the date filter folds back to the source. [[pbi-incr]] If it does not, Power Query pulls everything and filters afterward.",
-        "**`Formula.Firewall` errors** come from Power Query's privacy rules. They stop one query from passing data between sources whose privacy levels do not fit together. [[pbi-firewall]]",
+        "**`Formula.Firewall` errors** come from Power Query's Data Privacy Firewall. One kind says a query reads a data source and also uses another query, which the firewall did not allow (some products now relax this rule). The other kind says one query combines sources whose privacy levels cannot be used together. [[pbi-firewall]]",
         "**Projects in Git.** A Power BI project (PBIP) saves the model and the report as text files, so a teammate can review what changed. [[pbi-pbip]]",
         "**`VLOOKUP` traps.** It returns the closest match unless you add `FALSE`, and it can only return columns to the right of the one it searches. [[xl-vlookup]] `XLOOKUP` looks for an exact match by default. [[xl-xlookup]]",
         "**If the posting names Fabric,** learn three words. OneLake is the shared storage. A lakehouse is a set of files and tables in it that works like a database. [[fabric]] Direct Lake lets Power BI load those tables without a scheduled import. [[pbi-lake]]",
-        "**Older Microsoft tools: Can skip,** unless the posting names them. SSRS makes paginated reports, the kind made for printing. [[ms-ssrs]] SSIS moves and cleans data. [[ms-ssis]] SSAS holds data models on a company's own server. Power BI's models run on the same engine, called Analysis Services. [[ms-ssas]]",
+        "**Older Microsoft tools: Can skip,** unless the posting names them. SSRS makes paginated reports, the kind made for printing. Starting with SQL Server 2025, Microsoft puts on-premises reporting under Power BI Report Server instead. [[ms-ssrs]] SSIS moves and cleans data. [[ms-ssis]] SSAS holds data models on a company's own server. Power BI's models run on the same engine, called Analysis Services. [[ms-ssas]]",
         "**Ready-made tests are short.** One vendor's Power BI test takes 10 minutes. [[v-testgorilla]] Another has 40 multiple-choice questions in 50 minutes. [[v-mettl]]"
       ] },
     { id: "tableau", group: "tools", imp: "less", title: "Tableau",
@@ -217,7 +217,7 @@
       basis: "know",
       s: "tab-rel tab-lod tab-order tab-calc",
       deep: [
-        "**The order Tableau works in:** extract filters, data source filters, context filters, then sets, top N and `FIXED`, then dimension filters, `INCLUDE` and `EXCLUDE`, measure filters, table calculations and totals, table calculation filters, and last the trend and reference lines. [[tab-order]]",
+        "**The order Tableau works in:** extract filters, data source filters, context filters, then sets and `FIXED`, then dimension filters, which include top N filters (Tableau applies the two at the same step), then `INCLUDE` and `EXCLUDE`, measure filters, table calculations and totals, table calculation filters, and last the trend and reference lines. [[tab-order]]",
         "**Table calculations** need every dimension in the view to be either partitioning (where to restart) or addressing (which way to move). [[tab-calc]]",
         "**A view with more than 1,000 marks** may be drawn by the server, and those views do not yet meet accessibility standards. [[tab-access]]",
         "**Extract refresh** can be full or incremental. Incremental adds the new rows. Since version 2024.2 it can also reload a recent period, such as the last two months. [[tab-refresh]] Corrections older than that are still missed, so plan a full refresh now and then."
