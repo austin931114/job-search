@@ -39,6 +39,9 @@ The application form also says Acquia may use AI to help screen candidates (seen
 - Likely questions [inferred from JD]: why move from data and AI engineering toward FinOps (managing and explaining cloud spend) and FP&A (financial planning and analysis); comfort with the posted $90,000 to $100,000 band; working to month-end deadlines, since usage costs are allocated to divisions on the first business day of the month (as of 2026-12-21; [1]).
 - A strong answer: you already follow cost through cloud architecture, you have cut a real cost (69 percent fewer uncached LLM prompt tokens through prompt caching), and now you want to own the financial story of the spend ([2]). On pay: if the form asked for a number, give the same one (see the tracker note).
 
+### Online test (Can skip)
+- Only Acquia engineering reports mention one (one said 50 questions in 15 minutes; platform not named) ([13]) [candidate reports only]. For this finance role it is unlikely [inferred from JD].
+
 ### Hiring manager: the Senior Director, FP&A (More important)
 - Likely questions [inferred from JD]: what an accrual is, and how to accrue AWS, GCP and Snowflake usage before the invoice arrives; how to allocate usage-based costs to divisions; a variance against plan and forecast; a driver-based cloud forecast (usage, customer growth, roadmap); how to keep numbers traceable to one source of truth ([1]).
 - The gaps in the evaluation report (GAAP accruals, CloudZero, Domo, Cost Explorer) are the most likely probing points (as of 2026-12-22; [2]).
@@ -55,6 +58,9 @@ The application form also says Acquia may use AI to help screen candidates (seen
 - Not reported for finance, and no published Acquia FP&A case or exercise was found (as of 2026-12-23). A customer success candidate gave a final presentation to a group ([13]) [candidate reports only].
 - Possible case [inferred from JD]: turn a raw cost table into a short recommendation; cost to serve and margin by customer; unit economics such as cost per customer, site or environment ([1]).
 - A strong answer fits on one page: the number, what drove it, the action and what it saves. Check that the parts add up to the total before you present.
+
+### Identity check (Can skip)
+- The application form asked for consent to CLEAR ID identity verification (seen 2026-12-23; [2]), so expect an identity step at some point [inferred from the form]. There is nothing to study for it.
 
 ## Values and the behavioral round (Less important)
 

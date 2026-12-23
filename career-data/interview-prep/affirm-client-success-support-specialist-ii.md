@@ -30,7 +30,7 @@ Typical: about 3 to 4 rounds [inferred from JD and source 11]; 1 to 3 weeks in m
 | 2 | Hiring manager call | 30 minutes in 2019; in 2024 a Toronto candidate said the first interview was long and hard to schedule | The hiring manager, likely a client success manager on the Revenue team | Client experience, priorities | [11] [candidate reports only]; who [inferred from JD] |
 | 3 | Take-home or role play | A take-home exercise in 2019; today's format not reported, perhaps a merchant business review built from performance data | not reported | Data-informed recommendations | [11] [candidate reports only]; content [inferred from JD] |
 | 4 | Final round or panel | A 5-hour onsite with a 45-minute lunch with an Affirm "buddy" in 2019; likely virtual now | Cross-functional partners | Scenarios and behavior | [11] [candidate reports only]; format today and who [inferred from JD] |
-| 5 | Online test | None reported for this family | none | not reported | [11] |
+| 5 | Online test | not reported for this family; the evaluation report expects no coding test | none | not reported | [11] [candidate reports only]; [2] |
 
 Other reports: one called the process very smooth, and one complained of being ghosted ([11]) [candidate reports only]. Before any call, AI tools help review applications and humans make every hiring decision; genuine recruiting email comes only from affirm.com or us.greenhouse-mail.io (read 2026-12-23; [3]).
 
@@ -54,6 +54,9 @@ Other reports: one called the process very smooth, and one complained of being g
 ### Final round with partners (Less important)
 - Reported: a time you had competing demands and how you handled them (2025); the 2019 final was a 5-hour onsite ([11]) [candidate reports only].
 - A strong answer shows that you resolve requests with internal teams and report progress, as the posting asks (as of 2026-12-11; [1]).
+
+### Online test (Can skip)
+- None is reported for Affirm's client success family ([11]) [candidate reports only], and the evaluation report expects no coding test ([2]).
 
 ## Values and the behavioral round (More important)
 

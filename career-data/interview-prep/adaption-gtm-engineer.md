@@ -34,6 +34,9 @@ A model from another company, not Adaption: a GTM engineering posting at Ashby, 
 
 ## What each round tests, and how to prepare (More important)
 
+### Application review (Can skip)
+- Already done: the Ashby form had six basic fields and no essays (applied 2026-12-22; [2]). The postings say Adaption weighs what you have built most ([3]).
+
 ### Intro call (More important)
 - No reported questions exist for this employer (as of 2026-12-23).
 - Likely questions [inferred from JD]: why a founding GTM role after data and AI engineering; who buys Adaptive Data and AutoScientist, and how you would find them; how the hybrid setup with SF HQ visits and offsites works for you ([1]).
@@ -56,6 +59,9 @@ A model from another company, not Adaption: a GTM engineering posting at Ashby, 
 ### Team and values talks (Less important)
 - Likely questions [inferred from JD]: a fast experiment that failed and what changed after it; a time you gave direct feedback; something you shipped yourself without being asked.
 - A strong answer is short, has a number, and ends with what you do differently now.
+
+### References (Can skip)
+- Not reported. If asked, name people who saw you ship pipelines or agents [inferred from JD].
 
 ## Values and the behavioral round (More important)
 

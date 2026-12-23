@@ -62,10 +62,10 @@ Typical: not known for this title. A senior software engineer's process took abo
 
 ### Coding round (Less important)
 - Reported for a senior software engineer only: one LeetCode-style medium problem; the candidate felt the interviewer was not engaged and got no feedback (late 2025; [10]) [candidate reports only, 1 of 4]. No reports either way for implementation roles, and the posting names no coding test.
-
+- Follow-up depth: not reported.
 ### Founder or leader call (Less important)
 - A senior engineer had a reference call with the CTO, who suggested applying (2024; [11]) [candidate reports only, 1 of 4]. The site's implementation sheet notes that 6 of 7 customer success jobs at other employers include a founder or senior leader ([20]). Fieldguide's CEO and co-founder spent five years at EY in audit and advisory ([19]).
-
+- Follow-up depth: not reported.
 ## Values and the behavioral round (More important)
 
 - Stated values: Fearless, Fast, Lovable, Owners, Win-win, Inclusive (as of 2026-12-18; [1], [3]).

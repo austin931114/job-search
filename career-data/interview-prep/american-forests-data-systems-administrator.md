@@ -33,6 +33,9 @@ One candidate found HR disorganized and poor at communicating (May 2024), and a 
 
 ## What each round tests, and how to prepare (More important)
 
+### Application (Can skip)
+- Already done: the ADP Workforce Now form, with the optional AI resume review left on (applied 2026-12-22; [2] [16]).
+
 ### Recruiter or HR screen (More important)
 - Reported: your interest in the role, your relevant experience and what DEI means to you (2024); short answers on technical skills; one New York report called it a relaxed conversation and rated it easy ([12]) [candidate reports only].
 - Pay: the budget range is $85,000 to $95,000 (as of 2026-12-21; [1]); the form had no salary question ([16]), so answer from the posted range if asked.
