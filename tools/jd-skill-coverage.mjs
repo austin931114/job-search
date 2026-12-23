@@ -43,7 +43,7 @@ const SKILLS = [
   ['Python web frameworks (Django, Flask, FastAPI)', /Django|Flask|FastAPI/, ''],
   ['pandas and notebooks', /pandas|numpy|jupyter|notebooks?\b/i, 'code-data'],
   ['Software testing', /unit test|integration test|automated test|test automation|\bQA\b|quality assurance|pytest|testing frameworks?|software testing|test (cases|plans|scripts)|user acceptance|\bUAT\b|regression test/i, 'code-read'],
-  ['Code review', /code reviews?/i, 'code-read'],
+  ['Code review', /code reviews?|review(s|ing)? (of )?(pull requests|PRs|code)\b(?! repository)|pull[- ]request reviews?/i, 'code-read'],
   ['Debugging', /debug/i, 'code-read'],
   ['Git and version control', /\bGit(Hub|Lab)?\b|version control|source control/i, 'git'],
   ['Algorithms and data structures', /algorithms?|data structures/i, 'code-puzzle'],
@@ -104,7 +104,7 @@ const SKILLS = [
   ['Security and vulnerability management', /vulnerabilit|\bCVEs?\b|patch(ing|es)\b|security (best practices|controls|posture|operations|tools)|cybersecurity (best practices|controls|principles|fundamentals)|hardening|data (security|protection)|information security|application security|cloud security|encryption/i, 'websec'],
   ['Compliance and regulated work (SOC 2, FedRAMP, NIST)', /SOC ?2|ISO ?27001|FedRAMP|\bNIST\b|\bCMMC\b|\bPCI\b|compliance\b|regulat(ory|ed|ions)/i, 'design-access qmsr'],
   ['SSO, OAuth and SAML', /\bSSO\b|single sign-on|OAuth|\bSAML\b|OpenID|\bOIDC\b|Okta/i, 'signin'],
-  ['Data privacy (HIPAA, GDPR)', /HIPAA|GDPR|CCPA|\bPII\b|\bPHI\b|data privacy|privacy (laws|regulations)/i, 'health'],
+  ['Data privacy (HIPAA, GDPR)', /HIPAA|GDPR|CCPA|\bPII\b|\bPHI\b|data privacy|privacy (laws|regulations)|(governance|access controls),? (and )?privacy\b|privacy (in mind|for sensitive)/i, 'health'],
   ['ITIL and IT service management', /\bITIL\b|\bITSM\b|service management|change advisory|service desk|help ?desk/i, 'it-desk'],
   ['ServiceNow', /ServiceNow/i, 'it-desk'],
   ['IT hardware and end-user support', /desktops?|laptops?|printers?|end[- ]user|hardware (support|troubleshooting)|imaging|peripherals/i, 'it-desk hw'],
@@ -165,14 +165,14 @@ const SKILLS = [
   // ------------------------------------------------ AI and machine learning
   ['LLMs (large language models)', /\bLLMs?\b|large language models?|foundation models?|GPT|Claude\b|Gemini|OpenAI|Anthropic/, 'aicost rag'],
   ['Generative AI', /generative AI|GenAI|Gen AI/i, 'rag agents'],
-  ['AI agents and agentic workflows', /\bagents?\b|agentic/i, 'agents', /\bagents?\b|agentic/],
+  ['AI agents and agentic workflows', /(?<!(Procurement|Purchasing|insurance|estate|human|live|call center|contact center) )(?<!brokers and )\bagents?\b(?!\/Front| level| to source)|agentic/i, 'agents', /\bagents?\b|agentic/],
   ['RAG and vector search', /\bRAG\b|retrieval[- ]augmented|vector (databases?|search|stores?)|embeddings?|semantic search|Pinecone|pgvector/i, 'rag'],
   ['Prompt engineering', /prompt(s|ing| engineering| design)?\b/i, 'aieval rag'],
   ['LLM evaluation and testing', /\bevals?\b|evaluation (of|for) (AI|LLM|models)|LLM evaluation|model evaluation|evaluat(e|ing) (AI|LLM|model)|hallucination|faithfulness/i, 'aieval'],
   ['AI frameworks (LangChain, LangGraph, LlamaIndex)', /LangChain|LangGraph|LlamaIndex|CrewAI|AutoGen|DSPy|Semantic Kernel/i, 'agents'],
   ['MCP and tool calling', /\bMCP\b|Model Context Protocol|tool[- ]calling|function[- ]calling|tool use/i, 'agents'],
   ['AI guardrails, safety and governance', /guardrails?|responsible AI|AI (governance|safety|ethics|risk)|model risk/i, 'agents aieval'],
-  ['AI coding tools (Claude Code, Copilot, Cursor)', /Claude Code|GitHub Copilot|(?<!(Microsoft|365) )\bCopilot\b(?! (Studio|experiences))|Cursor\b|Codex|AI[- ](coding|assisted (coding|development))|Windsurf/, 'ai-tools'],
+  ['AI coding tools (Claude Code, Copilot, Cursor)', /Claude Code|GitHub Copilot|(?<!(Microsoft|365) )\bCopilot\b(?! (Studio|experiences))|Cursor\b|Codex|AI[- ](coding|assisted (coding|development))|Windsurf|\bcoding agents?\b|[Vv]ibe[- ]coding|AI assistants?\b[^.]{0,40}\b(write|debug)[^.]{0,30}\b(SQL|code)|debugging with Claude/, 'ai-tools'],
   ['AI tools at work', /AI tools|AI-first|ChatGPT|use of AI|using AI|leverag(e|ing) AI|AI (adoption|literacy|fluency|assistants?|productivity)/i, 'ai-tools'],
   ['Machine learning', /machine learning|\bML\b|predictive model|classification|clustering|scikit|XGBoost/, 'ml'],
   ['Deep learning frameworks (PyTorch, TensorFlow)', /PyTorch|TensorFlow|Keras|(?<!(companies|customers|clients|brands|industries) (like|including|such as) [^.]{0,120})Hugging ?Face/i, 'ml'],
@@ -184,7 +184,7 @@ const SKILLS = [
   ['Salesforce', /Salesforce|\bSFDC\b|Sales Cloud|Service Cloud/i, 'crm-data'],
   ['HubSpot', /HubSpot/i, 'worktools crm-data'],
   ['CRM systems in general', /\bCRMs?\b/, 'crm-data'],
-  ['Support ticketing tools (Zendesk, Jira Service Management)', /Zendesk|Freshdesk|\bIntercom\b|Jira Service|ticketing (system|tool|platform)s?|help desk software/i, 'worktools reply'],
+  ['Support ticketing tools (Zendesk, Jira Service Management)', /Zendesk|Freshdesk|\bIntercom\b|Jira Service|ticketing (or case management )?(system|tool|platform)s?|case management (system|tool|platform)s?|help desk software/i, 'worktools reply'],
   ['Jira', /\bJira\b/i, 'worktools pm-agile'],
   ['Confluence and wikis', /Confluence|wikis?\b|Notion\b/i, 'worktools writing'],
   ['Slack and Teams', /\bSlack\b|Microsoft Teams|MS Teams/, 'worktools'],
@@ -209,10 +209,10 @@ const SKILLS = [
   ['Discovery and requirements gathering', /discovery|requirements? (gathering|elicitation|analysis)|gather(ing)? requirements|business requirements|user stories/i, 'discovery pm-agile'],
   ['Proofs of concept and pilots', /proofs? of (concept|value)|\bPOCs?\b|\bPOVs?\b|pilots?\b|prototyp/i, 'pilot'],
   ['RFPs and security questionnaires', /\bRFPs?\b|\bRFIs?\b|security questionnaires?|proposals?\b/i, 'pilot'],
-  ['Product feedback and voice of the customer', /product feedback|voice of the customer|feature requests?|feedback to (the )?(internal )?(product|engineering|R&D|help shape)|customer advoca|advocate for (the )?customers?/i, 'advise onboarding'],
+  ['Product feedback and voice of the customer', /product feedback|voice of (the )?customers?|feature requests?|feedback to (the )?(internal )?(product|engineering|R&D|help shape)|(feedback|insights)( and [^.]{0,40})? (with|to) (the )?(product|engineering)|(product|engineering) teams?, translating (customer|client) feedback|(customer|client) (feedback|insights) (into|to improve|for) (the )?(product|roadmap)|(customer|client) feedback and insights to relay|provide customer insights|close the loop with product|customer advoca|advocate for (the )?customers?/i, 'advise onboarding'],
   ['Sales engineering and pre-sales', /pre-?sales|sales engineer|solutions? engineer|technical (win|sales)/i, 'rounds-solutions demo'],
   ['Sales and revenue operations', /revenue operations|\bRevOps\b|sales operations|sales ops|\bGTM\b|go-to-market|pipeline (management|reviews?|hygiene)|territor|quota/i, 'salesops routing'],
-  ['Consulting', /consult(ing|ative)\b(?! (appropriate|magazine))/i, 'advise discovery vague'],
+  ['Consulting', /(?<!Solutions? )consult(ing|ative|ancy)\b(?! (appropriate|magazine))|(?<!(third-party|Solutions?) )\bconsultants?\b(?!,? (vendors|contractors))(?<!architects, consultants)/i, 'advise discovery vague'],
   ['Business cases and ROI', /business cases?|\bROI\b|cost[- ]benefit|value realization|return on investment|value (assessments?|engineering)/i, 'bizcase pilot'],
   // ------------------------------------------------ communication and work habits
   ['Written and verbal communication', /communicat/i, 'explain writing', /communicat|plain words|explain/i],
@@ -248,7 +248,7 @@ const SKILLS = [
   ['IT certifications (CompTIA, CCNA)', /CompTIA|\bA\+|Network\+|Security\+|\bCCNA\b|\bCCNP\b|\bMCSA\b|\bRHCSA\b|\bCKA\b|\bCISSP\b/, 'it-desk', /CompTIA|CCNA|certif/],
   // ------------------------------------------------ domains
   ['SaaS and B2B software', /\bSaaS\b|B2B software|enterprise software/i, 'metrics'],
-  ['Healthcare', /health ?care (industry|data|technology|organi[sz]ations|clients|customers|providers|systems|IT|software|space)|healthcare\b(?! (benefits|coverage|plans?|insurance|options|administration))|clinical|\bpatients\b|patient (care|data|records?|safety|outcomes|experience|engagement)|(?<!animal )\bhospitals?\b(?![^.]{0,60}veterinar)|(?<!(companies|customers|clients|brands|industries) (like|including|such as) [^.]{0,120})pharma|\bpayers?\b/i, 'health', /health ?care|clinical|patients?\b|hospital|HIPAA/i],
+  ['Healthcare', /health ?care (industry|data|technology|organi[sz]ations|clients|customers|providers|systems|IT|software|space)|healthcare\b(?! (benefits|coverage|plans?|insurance|options|administration))|clinical|\bpatients\b|patient (care|data|records?|safety|outcomes|experience|engagement)|(?<!animal )\bhospitals?\b(?![^.]{0,60}veterinar|-provider)|(?<!(companies|customers|clients|brands|industries) (like|including|such as) [^.]{0,120})pharma|\bpayers?\b/i, 'health', /health ?care|clinical|patients?\b|hospital|HIPAA/i],
   ['Financial services and banking', /financial services|banking|\bbanks?\b|fintech|lending|credit (cards?|risk)|mortgage|capital markets/i, 'credit payments'],
   ['Payments', /payments? (processing|industry|networks?|platforms?|infrastructure|methods|systems|gateways?|processors?|rails|data)|card networks?|\bacquir(er|ing) banks?|card issuers?|\bPCI\b|checkout|payment flows?/i, 'payments'],
   ['Advertising technology', /\bad[- ]?tech\b|programmatic (advertising|ads?|media|ecosystem|buying|trading)|header bidding|Prebid|\bDSPs?\b|(?<!Plans \()\bSSPs?\b|\bad (serving|servers?|exchanges?|operations|ops)\b|\b(ad|advertising|media) impressions|impressions (served|delivered)/i, 'adtech'],
@@ -294,7 +294,7 @@ fs.readFileSync(path.join(ROOT, 'career-data', 'data', 'applications.md'), 'utf8
 });
 const textOf = (f) => (f.endsWith('.pdf') ? execFileSync('pdftotext', ['-layout', path.join(JDS, f), '-'], { encoding: 'utf8' }) : fs.readFileSync(path.join(JDS, f), 'utf8'));
 const titleOf = (t, f) => (t.match(/^\W*Title:\**\s*(.+)$/m) || t.match(/^#\s*(.+?):\s/m) || [0, f.split('_')[2].replace(/-/g, ' ')])[1];
-const BOILER = /benefit|arbitration|critical illness|employer contributions?|insurance|dental|vision (insurance|coverage|care|plans?)|401\(?k|paid time|\bPTO\b|parental|wellness|equal (employment )?opportunity|\bEEO|disabilit|veteran|accommodation|background check|drug|e-?verify|sponsorship|salary|compensation|pay range/i;
+const BOILER = /benefit|arbitration|critical illness|employer contributions?|insurance (premiums|coverage|plans?|benefits?|options)|\b(life|health|medical|dental|disability|accident|hospital|pet|supplemental|vision|AD&D) insurance|dental|vision (insurance|coverage|care|plans?)|401\(?k|paid time|\bPTO\b|parental|wellness|equal (employment )?opportunity|\bEEO|disabilit|veteran|accommodation|background check|drug|e-?verify|sponsorship|salary|compensation|pay range/i;
 const HEAD = /^\W*(Source|URL|Apply|Retrieved|Fetched|Read|Posted|Pay|Salary|Location|Job ID|Conditions|Employer|Hiring organization)\b[^:]*:/i;
 const PREF = /prefer|nice[ -]to[ -]have|bonus|\ba plus\b|desired|ideal(ly)?|good to have|stand out|extra credit/i;
 const postings = fs.readdirSync(JDS).filter((f) => /\.(md|pdf)$/.test(f)).sort().map((f) => {

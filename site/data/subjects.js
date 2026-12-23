@@ -172,7 +172,7 @@ window.SUBJECTS = [
     { id: 'open', name: 'What happens when you open a website', can: 'Tell the way from the address to the page, and say which error belongs to which step.',
       read: 'network#open network#path', deeper: 'sup-web sup-web-path sup-ch-web-basics sup-ch-aws-path', also: 'web#web-open', cases: 'network#nsc-4 web#r03', topics: 'netdeep', find: 'opens? (a|the) (web|page|site)|types? (a|the|an) address|step by step|whole way|could not resolve', rest: 'webbase' },
     { id: 'ip', name: 'Layers, IP addresses and subnet math', can: 'Name the layers with an example each, and work out how many addresses a /26 has.',
-      read: 'network#layers network#ip network#cidr network#dhcp network#usernet network#mtu network#switch network#arp', cases: 'network#nsc-51', topics: 'networking netdeep linuxnet', find: 'subnet mask|CIDR|/2[0-9]\\b|/1[0-9]\\b|private (IP )?address|DHCP|\\bARP\\b|MAC address|\\bMTU\\b|OSI|layer [0-9]|IPv4|octet|switch' },
+      read: 'network#layers network#ip network#cidr network#dhcp network#mtu network#switch network#arp', also: 'network#usernet', topics: 'networking netdeep linuxnet', find: 'subnet mask|CIDR|/2[0-9]\\b|/1[0-9]\\b|private (IP )?address|DHCP|\\bARP\\b|MAC address|\\bMTU\\b|OSI|layer [0-9]|IPv4|octet|switch' },
     { id: 'tcp', name: 'TCP, UDP and ports', can: 'Explain the handshake, and why "refused" and a timeout point to different causes.',
       read: 'network#tcpudp network#handshake network#ports network#numbers network#close', cases: 'network#nsc-5 network#nsc-49 network#nsc-8 support#s-keepalive', topics: 'networking netdeep linuxnet webbase', find: '\\bTCP\\b|\\bUDP\\b|\\bSYN\\b|handshake|ephemeral|\\bRST\\b|TIME_WAIT|keep-?alive|idle timeout|refused|\\bports?\\b' },
     { id: 'dns', name: 'DNS', can: 'Say how a name becomes an address, plan a move with the TTL, and tell NXDOMAIN from SERVFAIL.',
@@ -222,8 +222,8 @@ window.SUBJECTS = [
       read: 'linux#ways linux#pubkey linux#imds linux#distros', cases: 'linux#sc-timeout linux#sc-refused linux#sc-pubkey linux#sc-ssm linux#sc-locked network#nsc-3', topics: 'linux aws-core networking', find: '\\bSSH\\b|key pair|Session Manager|serial console|\\bIMDS|instance metadata|authorized_keys|Amazon Linux|Ubuntu' },
     { id: 'os', name: 'Operating system basics', can: 'Explain a process and a thread, virtual memory, and what is different on Windows.',
       read: 'sup-osbasics', deeper: 'dct-cli devops#windows psk-virt', also: 'web#code-cs', all: 'osbasics', rest: 'linuxnet' },
-    { id: 'it-desk', name: 'Windows accounts, PCs and the IT service desk', can: 'Say why a user cannot sign in, what you check when a PC will not start, and which ticket comes first.',
-      read: 'it-accounts it-pc it-tickets chg-it-desk', deeper: 'it-m365', also: 'network#usernet', rest: 'itsupport' },
+    { id: 'it-desk', name: 'Windows accounts, PCs and the IT service desk', can: 'Say why a user cannot sign in or get online, what you check when a PC will not start, and which ticket comes first.',
+      read: 'it-accounts it-pc network#usernet it-m365 it-tickets chg-it-desk', cases: 'network#nsc-51', q: 'net-42 net-46', rest: 'itsupport' },
     { id: 'it-analyst', name: 'Application analyst work: reports, audits, testing and records requests', can: 'Say how you test a change before release, what an account audit looks for, and how fast a records request must be answered.',
       read: 'it-apps', q: 'its-16 its-17 its-18', term: 'test-environment otbi fast-formula foia' }
   ] },
@@ -378,7 +378,7 @@ window.SUBJECTS = [
     { id: 'langs', name: 'Languages in the posting that you do not use yet', can: 'Answer "do you know Java?" honestly, and explain the main ideas of Java, JavaScript and Go in plain words.',
       read: 'psk-langs', term: 'goroutine' },
     { id: 'scripts', name: 'Log files and small scripts', can: 'Count errors in a log with one line of shell, and write a script that fails safely.',
-      read: 'web#code-logs linux#textlogs devops#script linux#script support#t-count devops#sre-files devops#sre-bigdata', deeper: 'sup-scripts', cases: 'devops#sc-gap devops#sc-diff devops#sc-merge devops#sc-order', rest: 'scripts' }
+      read: 'web#code-logs linux#textlogs devops#script linux#script support#t-count devops#sre-files devops#sre-bigdata sup-scripts', cases: 'devops#sc-gap devops#sc-diff devops#sc-merge devops#sc-order', rest: 'scripts' }
   ] },
 
   { id: 'design', name: 'System and solution design', list: [
