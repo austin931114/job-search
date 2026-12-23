@@ -51,6 +51,7 @@ const SESSION = opt.session || process.env.QUIZ_SESSION ||
 
 function fail(msg) { console.log('ERROR: ' + msg); process.exit(1); }
 function list(v) { return v && v !== true ? String(v).split(/[\s,]+/).filter(Boolean) : []; }
+function many(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
 
 // ------------------------------------------------------------------ data, loaded the way a page loads it
 function loadData() {
@@ -301,7 +302,7 @@ async function start() {
   save(s);
   const counts = { missed: 0, due: 0, unseen: 0, other: 0 };
   chosen.forEach((id) => { const x = st[id]; if (!x || !x.n) counts.unseen++; else if (x.status === 'missed') counts.missed++; else if (x.due || (x.short && x.short.due)) counts.due++; else counts.other++; });
-  console.log('Quiz: ' + s.label + '. ' + chosen.length + ' questions: ' + counts.missed + ' missed before, ' + counts.due + ' due again, ' + counts.unseen + ' new' + (counts.other ? ', ' + counts.other + ' seen and right' : '') + '.');
+  console.log('Quiz: ' + s.label + '. ' + many(chosen.length, 'question') + ': ' + counts.missed + ' missed before, ' + counts.due + ' due again, ' + counts.unseen + ' new' + (counts.other ? ', ' + counts.other + ' seen and right' : '') + '.');
   console.log('A miss or a guess comes back once at the end, so the quiz can run longer than ' + chosen.length + '. Run end to stop at any time.');
   console.log('Answers: ' + (s.dryRun ? 'not recorded (dry run)' : s.target === 'server' ? 'sent to ' + s.server + '/api/answers' : s.file ? 'written to ' + where(s.file) : 'NOT recorded (no server, no log file)') + '. Role: ' + role + (role === 'all' ? ' (name one with --role to see its tags)' : '') + '.' +
     (s.interviewAt ? ' Interview: ' + new Date(s.interviewAt).toString().slice(0, 21) + (Learn.isShortNotice(s.interviewAt) ? ' (short schedule on).' : ' (more than 48 hours away: day schedule).') : ''));
@@ -357,7 +358,7 @@ async function answer() {
   if (q.s) console.log('Source: ' + q.s);
   const firsts = s.queue.filter((x) => !x.repeat).length, reps = s.queue.filter((x) => x.repeat).length;
   console.log('Progress: ' + (item.repeat ? 'missed question ' + s.queue.slice(0, s.idx + 1).filter((x) => x.repeat).length + ' of ' + reps + ' asked again'
-    : (s.idx + 1) + ' of ' + firsts + ' questions' + (reps ? ', then ' + reps + ' missed to ask again' : '')) + '. The answer is recorded when you run next, skip or end.');
+    : (s.idx + 1) + ' of ' + many(firsts, 'question') + (reps ? ', then ' + reps + ' missed to ask again' : '')) + '. The answer is recorded when you run next, skip or end.');
 }
 async function recallMissed() {
   const s = load(); if (!s || !s.staged) fail('No answer is waiting to be recorded.');
@@ -496,7 +497,7 @@ async function talk() {
   }
   const s = { kind: 'talk', root: ROOT, label: topics.slice(0, count).map((x) => x.t.title).slice(0, 4).join(', ') + (topics.length > 4 ? ' and more' : ''), idx: 0, queue, results: [], startedAt: Date.now() };
   save(s);
-  console.log('Spoken answers: ' + queue.length + ' questions on ' + s.label + '. Nothing goes to the answer log; the summary lists what to say again.');
+  console.log('Spoken answers: ' + many(queue.length, 'question') + ' on ' + s.label + '. Nothing goes to the answer log; the summary lists what to say again.');
   console.log('');
   showTalk(s);
 }
@@ -549,7 +550,7 @@ function find() {
   if (!words.length) fail('Give some words, such as: find dns');
   const hit = (s) => words.every((w) => String(s).toLowerCase().indexOf(w) >= 0);
   const subs = Object.values(D.subjects).filter((s) => hit(s.id + ' ' + s.name)).slice(0, 15);
-  console.log('Subjects (--subjects): ' + (subs.length ? subs.map((s) => s.id + ' (' + s.name + ', ' + subjectQuestions(D, s.id).length + ' questions)').join('; ') : 'none'));
+  console.log('Subjects (--subjects): ' + (subs.length ? subs.map((s) => s.id + ' (' + s.name + ', ' + many(subjectQuestions(D, s.id).length, 'question') + ')').join('; ') : 'none'));
   const jobs = D.paths.jobs.filter((j) => hit(j.id + ' ' + j.name + ' ' + (j.short || '') + ' ' + (j.also || []).join(' ')) || (j.match && new RegExp(j.match, 'i').test(words.join(' '))));
   console.log('Job families (--job, --round): ' + (jobs.length ? jobs.map((j) => j.id + ' (' + j.name + '; rounds: ' + roundsOf(D, j).map((r) => r.id).join(', ') + ')').join('; ') : 'none'));
   const cards = D.cards.filter((c) => hit(c.id + ' ' + c.employer + ' ' + c.title)).slice(0, 10);
