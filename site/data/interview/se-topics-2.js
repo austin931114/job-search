@@ -8,6 +8,8 @@
       group: "tech",
       imp: "more",
       title: "The technical talk without code",
+      terms: ["rest-api", "http-status-code", "join-fan-out", "webhook"],
+      see: "web#t-web-open design#t-basics web#t-web-status",
       what: "For about an hour, a future colleague asks how systems work. You explain, compare and find faults out loud. Nobody writes code, and clear explaining counts as much as knowing.",
       table: {
         head: ["Area", "In SE postings", "Employers, of 32", "Be able to say"],
@@ -49,6 +51,8 @@
       group: "tech",
       imp: "more",
       title: "Coding on messy data",
+      terms: ["live-coding", "clarifying-question", "happy-path", "edge-case", "pagination", "set-lookup"],
+      see: "support#t-r-code devops#t-coding web#t-code-write",
       what: "You get 30 to 60 minutes for something practical: read a file, call an API, clean and join records, count something. It is common for forward deployed engineers. For solutions engineers it depends on the company, so ask.",
       ex: {
         label: "A typical small task: the latest city for each customer",
@@ -91,6 +95,8 @@
       group: "tech",
       imp: "less",
       title: "When the coding round is a puzzle",
+      terms: ["big-o", "sliding-window", "binary-search", "breadth-first-search", "stack-and-queue", "set-lookup"],
+      see: "web#t-code-cs",
       what: "Some forward deployed loops have a classic problem: a list, a text or a small network, and 30 to 45 minutes. They want to hear how you get from a slow idea to a better one. A few patterns solve many of these problems.",
       table: {
         head: ["What the task says", "What to try first", "In Python"],
@@ -142,6 +148,8 @@
       group: "tech",
       imp: "less",
       title: "Coding with an AI assistant",
+      terms: ["unit-test", "agentic-loop", "edge-case"],
+      see: "design#t-verify devops#t-ai support#t-y-ai",
       what: "Some employers now let you use an AI coding tool in the interview, or even expect it. Then they watch how you split the work, check the result and explain it.",
       table: {
         head: ["The rule", "Who"],
@@ -186,6 +194,8 @@
       group: "tech",
       imp: "more",
       title: "The take-home project",
+      terms: ["take-home", "first-version", "unit-test", "trade-off"],
+      see: "design#t-defense bi#t-takehome",
       what: "You build something small, or write a plan, in your own time. Often it is one and a half to six hours of work. Then you defend it in a call, and that call is where most of the judging happens.",
       table: {
         head: ["Share of your time", "What to do"],
@@ -198,7 +208,7 @@
       },
       more: [
         "**This split comes from an open guide** for forward deployed interviews. [[dg_fde]]",
-        "**Why this tag.** 19 of the 76 reports have a take-home: 12 forward deployed, 4 customer success and 3 solutions architect. Of the 54 jobs that print their steps, 14 name work at home. [[tally]] Published exercises run from 90 minutes to about four to six hours. [[cassi ethyca kong]] ClickHouse says three to four hours, and gives you three working days. [[clickhouse]] OpenAI gives about a week to hand it in, but a prep guide says that the building may take only a few hours. [[ac_openai]]",
+        "**Why this tag.** 19 of the 76 reports have a take-home: 12 forward deployed, 4 customer success and 3 solutions architect. Of the 54 jobs that print their steps, 14 name work at home. [[tally]] Published exercises run from 90 minutes to about four hours. [[cassi ethyca matic]] ClickHouse says three to four hours, and gives you three working days. [[clickhouse]] OpenAI gives about a week to hand it in, but a prep guide says that the building may take only a few hours. [[ac_openai]]",
         "**Some ask you to build nothing.** Ethyca wants you to find faults in a product that you do not know, and to say what to do about them. [[ethyca]] Clicks Health wants written instructions for an AI agent, and the places where you expect it to fail. [[clicks]] Terminal gives 72 hours for a case, and then you present it. [[terminal]]"
       ],
       breaks: [
@@ -236,6 +246,8 @@
       group: "tech",
       imp: "less",
       title: "Working in code you did not write",
+      terms: ["reproduce-a-bug", "stack-trace", "trace-by-hand", "off-by-one"],
+      see: "design#t-debug web#t-code-read",
       what: "You get someone else's code with something wrong in it, and about an hour. They watch your method: how you read, how you guess, and how you prove that the fix is right.",
       table: {
         head: ["Step", "Say it like this"],
@@ -277,6 +289,8 @@
       group: "tech",
       imp: "more",
       title: "The design round",
+      terms: ["non-functional-requirement", "trade-off", "message-queue", "permission-filter"],
+      see: "design#t-structure design#t-kinds design#t-rag design#t-app",
       what: "You design a system for a made-up customer and draw it while you talk. It is a conversation, not a test with one answer. The questions you ask at the start count as much as the picture.",
       table: {
         head: ["Minutes", "What you do"],
@@ -288,7 +302,7 @@
           ["38 to 45", "Say what you left out, the risk that worries you, and the first two weeks"]
         ]
       },
-      more: ["**This plan is ours, for 45 minutes.**", "**Why this tag.** 10 of the 76 reports have a design round, half of them for solutions architects. 10 of the 54 jobs that print their steps name one. [[tally]] Databricks prints a design and architecture interview for solutions engineers. [[dbx_post]]"],
+      more: ["**This plan is ours, for 45 minutes.**", "**Why this tag.** 10 of the 76 reports have a design round, half of them for solutions architects. 10 of the 54 jobs that print their steps name one. [[tally]] Databricks prints a design and architecture interview for solutions engineers. [[dbx_post]]", "**There is a guide of its own.** It is called Solution design, and the links at the end of this topic lead to it. It counts wider than this page. With broad problems, AI cases, role-plays and small builds that you defend, it finds a design round in 42 of 99 reports."],
       breaks: [
         "A list of services. A former AWS hiring manager turned such answers down even when they were correct, because they showed no decision. [[exaws]]",
         "No numbers at all: users, records per day, seconds, dollars.",
@@ -319,6 +333,8 @@
       group: "tech",
       imp: "less",
       title: "Online tests",
+      terms: ["edge-case", "big-o"],
+      see: "web#t-code-cs",
       what: "This is a test that you take alone, before or after the first call. It can be work situations, multiple choice about the cloud, or timed code. Most of the ones we found are at a few employers.",
       table: {
         head: ["Kind", "What it checks", "Where we saw it"],
@@ -353,6 +369,8 @@
       group: "tech",
       imp: "less",
       title: "Testing an AI feature",
+      terms: ["eval-set", "grader", "rubric", "outcome-check", "pass-at-k", "regression-set"],
+      see: "design#t-aieval design#t-guardrails bi#t-ai",
       what: "This is how you know that an AI feature works before a customer relies on it. You need real cases, a way to score the answers, and a number that must not fall. People call these tests **evals**. At AI companies, treat this topic as More important.",
       table: {
         head: ["Step", "Example: an assistant for refund questions"],
@@ -396,6 +414,8 @@
       group: "fde",
       imp: "more",
       title: "Breaking down a vague problem",
+      terms: ["decomposition", "problem-statement", "work-and-waiting-time", "bottleneck", "starting-value", "first-version", "riskiest-assumption"],
+      see: "design#t-structure design#t-clarify bi#t-case",
       what: "You get one open sentence from a made-up customer, and up to an hour. There is no single right answer. They watch how you find the person, the goal, the data and the first step. It is the round that forward deployed interviews are known for.",
       table: {
         head: ["Minutes", "What you do", "What you say"],
@@ -445,6 +465,8 @@
       group: "fde",
       imp: "less",
       title: "What fits into two weeks",
+      terms: ["scope-creep", "first-version"],
+      see: "design#t-productize design#t-golive",
       what: "You get a list of wishes that is too long, and a short, fixed time. They watch what you cut, how you explain it, and how you say it to the customer.",
       table: {
         head: ["Ask about each wish", "Then"],
@@ -481,6 +503,8 @@
       group: "fde",
       imp: "less",
       title: "When they change the problem halfway",
+      terms: ["riskiest-assumption", "trade-off"],
+      see: "design#t-pushback",
       what: "In the middle of your answer, the interviewer adds a fact. The data is wrong, the budget is half, or the user is somebody else. This is planned. They want to see you change the plan without starting again.",
       table: {
         head: ["Say these four things", "Example"],
@@ -491,7 +515,7 @@
           ["What I check next", "\"Is there any other sign during the week?\""]
         ]
       },
-      more: ["**Why this tag.** Three of the 76 reports show a change in the middle, and others mention follow-up questions. [[tally]] An exercise for Kong, public in a personal GitHub account, warns that the requirements may shift partway through, as in real projects. [[kong]]"],
+      more: ["**Why this tag.** Three of the 76 reports show a change in the middle, and others mention follow-up questions. [[tally]] A former hiring manager at AWS changed the problem on purpose. Good candidates adapted their design, and did not start again with another one. [[exaws]]"],
       breaks: [
         "Defending the old plan.",
         "Starting again from zero.",
@@ -507,13 +531,15 @@
       q: "You have planned for half an hour around hourly data. Now you hear that it arrives only once a week. What do you do?",
       a: "\"All right. So hourly data is gone, and we get one file a week. Let me see what survives.\" The person and the goal haven't changed. The store manager still wants fewer empty shelves. What dies is the alert during the day, because we can't see the day. So I ask, \"Is there anything we do see daily? Deliveries, or a photo of the shelf?\" If there is, a small daily signal may be worth more than the big weekly file. If there isn't, I change the decision that we support. Instead of \"What is empty now?\" we answer, \"What should we order more of for next week?\" A weekly file is good enough for that. I say what we lose. \"We'll no longer catch a surprise on a Tuesday.\" And I'd note one step for later: find out why it comes once a week. Sometimes it's only a setting that nobody has touched in years. Then we could have the first plan after all.",
       basis: "sample",
-      s: "kong dg_fde"
+      s: "exaws tally dg_fde"
     },
     {
       id: "learning",
       group: "fde",
       imp: "less",
       title: "Learning something new in front of them",
+      terms: ["first-version"],
+      see: "support#t-r-learn support#t-g-labs",
       what: "You get a tool, a document or a small language that you have never seen, and then tasks that use it. The point is how fast and how carefully you learn. It may be a real library, one of the company's own products, or an invented language that works like SQL. Then you change or extend something with it, step by step.",
       table: {
         head: ["Minutes", "What you do"],
@@ -548,6 +574,8 @@
       group: "fde",
       imp: "less",
       title: "The trial day",
+      terms: ["clarifying-question", "first-version"],
+      see: "support#t-r-trial",
       what: "Some startups want to work with you before they decide. It can be half a day, a full day or two days, in their office or at a customer. You get a real task, or one that is close to it. 4 of the 10 postings with a trial say that it is paid. If yours does not say, ask.",
       table: {
         head: ["When", "What you do", "What you say"],
@@ -590,6 +618,8 @@
       group: "similar",
       imp: "more",
       title: "Solutions architect",
+      terms: ["solutions-architect", "non-functional-requirement", "rto", "rpo"],
+      see: "design#t-app design#t-clouds design#t-recovery",
       what: "This is the closest relative. At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At AWS and Google Cloud it is a pre-sales job as well, with more design and more breadth. Microsoft's cloud solution architect works mostly after the sale. [[ms_csa]]",
       table: {
         head: ["In 24 reports", "At least"],
@@ -634,6 +664,8 @@
       group: "similar",
       imp: "less",
       title: "Technical account manager and customer success",
+      terms: ["csm", "health-score", "churn", "nrr", "ebr"],
+      see: "bi#t-saas incident#t-adv-leaders",
       what: "Here the customer has already bought. You keep them running, using the product and renewing. Interviews ask less about winning and more about priorities, bad news and use.",
       table: {
         head: ["Employer", "What is printed or reported"],
@@ -675,6 +707,8 @@
       group: "similar",
       imp: "less",
       title: "Implementation and onboarding",
+      terms: ["field-map", "data-migration-validation", "user-acceptance-test", "cutover", "hypercare"],
+      see: "design#t-crm design#t-golive design#t-migrate",
       what: "You take a customer from the signed contract to daily use: plan, data, connections, training, going live. The titles are implementation analyst, consultant, specialist or engineer. The work is close to forward deployed work, with more planning and less new code.",
       table: {
         head: ["Stage", "What they ask about it"],
@@ -686,7 +720,7 @@
           ["Going live", "What do you do if it fails on the first morning?"]
         ]
       },
-      more: ["**Why this tag.** We found few reports for these jobs, so the evidence is thin. An exercise for Kong, public in a personal GitHub account, is the best picture: a kickoff call with a played customer, a written recap within a day, a build with a surprise in it, and a call to show the result. [[kong]] MeridianLink says that its video interview may include an exercise for the job. [[meridian]] Agave prints a mock onboarding call of 30 minutes, with a team member as the customer. [[agave]]"],
+      more: ["**Why this tag.** We found few reports for these jobs, so the evidence is thin. The best picture comes from one take-home for a job in professional services: a kickoff call with a played customer, a written recap, a build, and a call to show the result. We found it in a private person's account, so we do not name or link it. MeridianLink says that its video interview may include an exercise for the job. [[meridian]] Agave prints a mock onboarding call of 30 minutes, with a team member as the customer. [[agave]]"],
       breaks: [
         "Starting with the software and not with the customer's day.",
         "No plan for wrong or missing data.",
@@ -705,13 +739,15 @@
       q: "You start a new implementation on Monday. What do you do in the first week?",
       a: "On Monday I read what we sold them, and I ask our salesperson what was promised out loud. Those two are not always the same. On Tuesday I meet the customer. I want three people there: the one who pays, the one who will use it every day, and the one who has the data. I ask what must work on the first day, and what date can't move, such as the end of the quarter. On Wednesday I ask for a sample of the real data, the ugly part too. Old records, special characters, empty fields. On Thursday I load that sample, and I count. If a thousand rows went in, are there a thousand, and is the total the same? That's where I find the surprises, while there's still time. On Friday I send half a page. What we agreed, who owes what by when, the two risks I see, and the test that decides whether we go live. Then I ask them to correct it. If that page is right, the next six weeks are much easier.",
       basis: "know",
-      s: "kong meridian ethyca"
+      s: "meridian agave"
     },
     {
       id: "strategist",
       group: "similar",
       imp: "less",
       title: "Deployment strategist and deployment manager",
+      terms: ["deployment-strategist", "problem-statement", "work-and-waiting-time"],
+      see: "design#t-kinds design#t-agents",
       what: "You find out where a customer should use the product, prove that it pays, and get people to use it. There is less code than in a forward deployed job, and more presenting to leaders.",
       table: {
         head: ["Employer", "What people report"],
@@ -748,6 +784,7 @@
       group: "end",
       imp: "more",
       title: "The questions you ask them",
+      see: "support#t-g-ask",
       what: "Every round ends with \"What questions do you have?\" It is still part of the interview. Good questions show that you already think about the work, and the answers tell you if the job is a good one.",
       table: {
         head: ["Ask", "A good sign", "A warning"],
@@ -785,6 +822,7 @@
       group: "end",
       imp: "less",
       title: "Pay",
+      terms: ["on-target-earnings", "sales-quota", "sales-pipeline"],
       what: "Many solutions engineer jobs pay a base and a variable part. The two together are called **on-target earnings** (OTE). You get the full amount only if the target is met, so ask how often that happens. Forward deployed jobs are often paid like engineering jobs, with a base and company stock.",
       table: {
         head: ["Example", "What was printed"],
@@ -821,6 +859,7 @@
       group: "end",
       imp: "less",
       title: "References, timing and the offer",
+      terms: ["back-channel-reference"],
       what: "After the last round they check your story, compare people and decide. Some employers ask for references earlier than you may expect. Many also ask people you did not name.",
       table: {
         head: ["Employer", "What it says about timing or references"],
@@ -857,6 +896,7 @@
       group: "end",
       imp: "skip",
       title: "What you can leave out",
+      terms: ["bant", "meddpicc"],
       what: "These things appear in many guides, but we found little sign of them in postings, employers' pages or reports. Leave them until everything else on this page is easy.",
       table: {
         head: ["Leave out", "Because"],

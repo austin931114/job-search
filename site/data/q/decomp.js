@@ -194,14 +194,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "For example: \"The goal and the user stay the same. The live screen is gone. With yesterday's numbers I can still plan tomorrow's staff, so that comes first.\" New facts in the middle are often planned. Kong's published exercise, for example, changes the request halfway. They want to see if you can keep what is still good.",
+    "e": "For example: \"The goal and the user stay the same. The live screen is gone. With yesterday's numbers I can still plan tomorrow's staff, so that comes first.\" New facts in the middle are often planned. A former hiring manager at AWS describes doing this on purpose. They want to see if you can keep what is still good.",
     "w": [
       "Real customers tell you such things every week.",
       "Everything you say from now on stands on a fact that is no longer true.",
       "",
       "You lose time, and you show that you can't tell what is still good."
     ],
-    "s": "https://github.com/alexscottan/kong-ps-exercise",
+    "s": "https://dev.to/djinn/i-hired-aws-sas-for-5-years-now-that-ive-left-i-can-tell-you-the-truth-138o",
     "from": [
       "se-fde:dec-06"
     ]

@@ -355,7 +355,7 @@
       ],
       fix: "A nightly file with a check is not exciting, but it runs next week. Clicking through the old screens with a program comes last, because it is slow, and stops at every message that it doesn't expect.",
       tell: "We don't need all of it. We need the stock list once a night. Ms. Ortiz told me that a report is printed at two o'clock. If we save that as a file instead, we can start on Monday. You won't see live numbers with it, only last night's. Is that all right for the first month?",
-      s: "pal_exist kong"
+      s: "pal_exist"
     },
     {
       id: "ss-20",

@@ -16,6 +16,8 @@
       group: "process",
       imp: "more",
       title: "The solutions engineer rounds, in order",
+      terms: ["solutions-engineer", "account-executive", "recruiter-screen", "mock-discovery", "mock-demo"],
+      see: "design#t-kinds support#t-r-path",
       what: "A solutions engineer (SE) helps win the technical yes before a sale. The interviews usually go from talking to doing: first your past, then what you know, then a round where you act with a customer. People call the whole set the **loop**.",
       table: {
         head: ["Round", "In 22 jobs", "Usual length", "What it decides"],
@@ -60,6 +62,8 @@
       group: "process",
       imp: "more",
       title: "The forward deployed engineer rounds, in order",
+      terms: ["forward-deployed-engineer", "decomposition", "live-coding", "take-home"],
+      see: "design#t-kinds devops#t-rounds",
       what: "A forward deployed engineer (FDE) builds with the customer, inside the customer's systems. The first calls are the same as for a solutions engineer. After that there is more building: code, a vague problem to break down, a design, and often a take-home.",
       table: {
         head: ["Round", "In 25 jobs", "In 45 reports", "What it looks like"],
@@ -114,6 +118,8 @@
       group: "process",
       imp: "more",
       title: "The recruiter call",
+      terms: ["recruiter-screen", "on-target-earnings"],
+      see: "support#t-y-why support#t-y-resume",
       what: "This is a call of about 30 minutes with someone who is often not an engineer. They check pay, place and dates, and they write down what you say. The hiring manager then reads those notes.",
       table: {
         head: ["They need to write down", "So give them"],
@@ -157,6 +163,8 @@
       group: "process",
       imp: "more",
       title: "The hiring manager, and your past work",
+      terms: ["trade-off", "starting-value", "technical-win"],
+      see: "design#t-ownproject support#t-y-resume bi#t-walkthrough",
       what: "You spend 30 to 60 minutes with your future manager. Expect questions about why you want this job, what you did before, and how you handled real situations. [[gl_hm]] Some managers go deep into one project, until they reach the end of what you did yourself.",
       table: {
         head: ["Level", "They ask", "Have ready"],
@@ -204,6 +212,8 @@
       group: "process",
       imp: "more",
       title: "Why this job, why us, why now",
+      terms: ["solutions-engineer", "forward-deployed-engineer"],
+      see: "support#t-y-why support#t-y-product",
       what: "These are three questions, and each needs its own answer. Pre-sales managers gave motivation 9.3 out of 10 for importance, and technical skills that a person already has on the first day 6.1. [[survey]] That does not make technical skill optional. The same managers gave demos 9.1.",
       table: {
         head: ["Question", "A strong answer has", "A weak answer has"],
@@ -242,6 +252,8 @@
       group: "process",
       imp: "more",
       title: "Behavioral questions",
+      terms: ["bar-raiser", "root-cause"],
+      see: "support#t-y-stories",
       what: "These questions start with \"Tell me about a time\". They ask for one real case, not for your opinion. They come up in every kind of loop, sometimes as a full round and sometimes inside a technical one.",
       table: {
         head: ["Have a story where", "It fits questions about"],
@@ -291,6 +303,7 @@
       group: "process",
       imp: "more",
       title: "The talk with a founder, a senior leader or a salesperson",
+      terms: ["account-executive", "executive-sponsor"],
       what: "You often meet somebody who will not be your manager: a founder, a vice president, or the salesperson you would work with. Mostly it is one of the last talks. At a small company it can be the very first one. There is little technology in it. They ask themselves one thing: would I send this person to our best customer?",
       table: {
         head: ["Who", "What they want to know", "What to give them"],
@@ -336,6 +349,8 @@
       group: "customer",
       imp: "more",
       title: "The discovery round",
+      terms: ["discovery-call", "open-ended-question", "identify-pain", "happy-ears", "champion", "success-criteria"],
+      see: "design#t-clarify support#t-u-call",
       what: "The interviewer plays a customer. You ask questions until you know what the problem costs, who decides, and what a good result would be. Sometimes it is a round of its own. At other companies it is the first part of the demo round, and GitLab gives it 10 to 15 minutes. [[gl_panel]]",
       table: {
         head: ["You want to know", "Ask", "Listen for"],
@@ -386,6 +401,8 @@
       group: "customer",
       imp: "more",
       title: "The mock demo",
+      terms: ["mock-demo", "feature-tour", "parking-lot", "demo-environment", "before-and-after-scenario"],
+      see: "design#t-defense",
       what: "You show a product to a panel that plays a customer. For solutions engineers it is one of the three steps that weigh most, next to the hiring manager and the panel. [[survey]] Forward deployed engineers more often show their own project or take-home.",
       table: {
         head: ["Minutes", "Part", "What you do"],
@@ -441,6 +458,8 @@
       group: "customer",
       imp: "more",
       title: "Presenting your own work",
+      terms: ["payback-period", "trade-off", "parking-lot"],
+      see: "design#t-defense bi#t-dashboard",
       what: "You get 20 to 45 minutes to present a project or your take-home, and then questions. In forward deployed loops this is more common than a product demo.",
       table: {
         head: ["Minutes", "Part", "The point"],
@@ -487,6 +506,8 @@
       group: "customer",
       imp: "more",
       title: "Objections and competitors",
+      terms: ["objection-handling", "fud", "proof-point", "trap-setting-question"],
+      see: "design#t-pushback incident#t-adv-hard support#t-u-idea",
       what: "An objection is a reason not to go on, such as the price, security, a competitor, or \"we tried that before\". It usually comes in the middle of a demo or a role-play, and often it is not the real reason.",
       table: {
         head: ["They say", "It may mean", "Ask first"],
@@ -527,6 +548,8 @@
       group: "customer",
       imp: "more",
       title: "Planning a proof of concept",
+      terms: ["proof-of-concept", "proof-of-value", "success-criteria", "time-box", "evaluation-plan", "scope-creep"],
+      see: "design#t-golive",
       what: "A proof of concept (POC) is a short test, best done with the customer's own data. Many people also say proof of value or pilot, but ask what the company means. At GitLab, a pilot is a test with a small group of real users. [[gl_pov]] The test exists to settle one decision. Interviewers ask how you would plan one, and about one that you ran.",
       table: {
         head: ["On one page", "Example with a made-up clinic group"],
@@ -573,6 +596,8 @@
       group: "customer",
       imp: "less",
       title: "The business case: does it pay for itself?",
+      terms: ["payback-period", "starting-value", "positive-business-outcome"],
+      see: "design#t-numbers bi#t-saas incident#t-adv-leaders",
       what: "Some companies give you facts about a customer and ask if the purchase pays. You turn the problem into money, with the customer's own numbers. The same skill helps when somebody says \"too expensive\".",
       table: {
         head: ["Step", "What you ask or say", "Example: a maker of kitchen counters"],
@@ -615,6 +640,7 @@
       group: "customer",
       imp: "more",
       title: "Working with the account executive",
+      terms: ["account-executive", "sales-stage", "economic-buyer", "technical-win", "sales-quota"],
       what: "The account executive (AE) is the salesperson. They own the deal and the price, and you own the technical side. Interviewers want to hear that you respect the other half of the job.",
       table: {
         head: ["Step", "Account executive", "You"],
@@ -653,6 +679,8 @@
       group: "customer",
       imp: "less",
       title: "Teach me something in three minutes",
+      terms: ["workshop"],
+      see: "support#t-r-learn",
       what: "You explain one technical idea to someone who does not know it. It is short, but it shows the daily work: finding the right level, and noticing when the other person is lost.",
       table: {
         head: ["Listener", "What a database index is"],
@@ -688,6 +716,8 @@
       group: "customer",
       imp: "less",
       title: "The upset customer",
+      terms: ["account-escalation", "service-level-agreement", "root-cause"],
+      see: "support#t-u-angry incident#t-inc-update incident#t-adv-hard",
       what: "Someone plays a customer whose system is down, or who was promised something that did not come. We found it in a guide, an exercise and a posting: at Stripe and Ethyca for forward deployed jobs, and at Sira for customer success. [[ac_stripe ethyca sira]]",
       ex: {
         label: "An update in five lines, for a made-up fault",
@@ -719,6 +749,8 @@
       group: "customer",
       imp: "less",
       title: "Security questionnaires and requests for proposal",
+      terms: ["request-for-proposal", "security-questionnaire", "soc-2-report", "data-residency"],
+      see: "design#t-security",
       what: "A request for proposal (RFP) is a long list of questions that a buyer sends to several sellers. A security questionnaire is the same idea for security. Both are part of the work at larger companies, and seldom a round of their own.",
       table: {
         head: ["Security area", "What buyers want to know"],

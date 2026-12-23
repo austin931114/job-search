@@ -50,7 +50,7 @@
           a: "Halfway through [the project], [what changed], and we still delivered [what you delivered] on [the date]. We had [how far you were], and the change meant that [what no longer worked]. I first wrote down what stayed true. The [user] and the [goal] had not changed, and [part of the work] could stay. Then I listed what had to go. I took that list to [who decides], with one question: \"If we can keep only one of these two, which one hurts more to lose?\" They chose [which]. I cut [what you cut], and I told the people who were waiting for it myself. [One detail about how you did the new part.] In the end [the result]. The part I'm glad about is that we didn't start again from zero. What I'd do earlier is ask what could change. Now I put the riskiest assumption into the first week, so that if it breaks, it breaks early.",
           basis: "frame",
           own: "A new data source, a lost colleague, a cut budget or a new rule all work. Show the list of what stayed. That is the part most people leave out.",
-          s: "tally kong"
+          s: "tally"
         },
         {
           id: "sq-s5",

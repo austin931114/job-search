@@ -594,7 +594,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Is the open question a real question, and not a hint?"
     ],
     "model": "Subject: What we agreed today, and what changed\n\nHi Priya, hi Omar,\n\nThank you for the meeting. Here is what I took from it. Please correct me if something is wrong.\n\nWhat changed: the order system can send one file a night, so a live screen isn't possible today. Priya told us that she doesn't need one. She needs to know which orders are late before the trucks are loaded.\n\nWhat you'll get: a list of late orders by email, every working day at 6:00, for one warehouse. Priya, which one shall we start with?\n\nNot included for now: the live screen, and the other two warehouses.\n\nWho does what:\n- Omar sends me a sample file by Thursday.\n- I show you both the first list next Tuesday at 10:00.\n\nOne open question: when an address is wrong, who can fix it, and where? Priya, could you name a person before Tuesday?\n\nBest regards,",
-    "src": "https://github.com/alexscottan/kong-ps-exercise",
+    "basis": "original",
     "from": [
       "se-fde:sef-w02"
     ]
