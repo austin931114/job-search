@@ -4391,7 +4391,7 @@ window.BEHAVIORAL = {
    "theme": "Your leadership style",
    "emp": [],
    "values": [],
-   "tip": "**More important.** Asked at QTS for data center work, and at The Home Depot. A second QTS report asked 'Your favorite and least favorite kinds of project', and 'your management style'. Give two habits, each with one real example from work where the people did not report to you, then one thing you are still working on. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**More important.** Asked at QTS for data center work, and at The Home Depot. A second QTS report asked 'Your favorite and least favorite kinds of project', and 'your management style'. Give two habits, each with one real example from work where the people did not report to you, then one thing you are still working on. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here. The first follow-up below was asked at QTS; the other two are likely ones, not reported ones.",
    "look": [
     "Two habits, each with one real example.",
     "Examples where the people did not report to you.",
@@ -4488,7 +4488,7 @@ window.BEHAVIORAL = {
    "theme": "Resistance and trust",
    "emp": [],
    "values": [],
-   "tip": "**More important.** Reported by program manager candidates at Leidos (coworkers or staff who resist change) and ServiceNow (someone who doubts your expertise). Say why the people resisted or doubted you, in their terms. Then what you did: listen first, involve them early, run a small pilot or lower the cost of the change for them, give a small proof, and admit what you did not know. End with what they agreed to and how it went. Use only real events.",
+   "tip": "**More important.** Reported by program manager candidates at Leidos (coworkers or staff who resist change) and ServiceNow (someone who doubts your expertise). Say why the people resisted or doubted you, in their terms. Then what you did: listen first, involve them early, run a small pilot or lower the cost of the change for them, give a small proof, and admit what you did not know. End with what they agreed to and how it went. Use only real events. No report gave the follow-ups, so the ones below are likely ones, not reported ones.",
    "look": [
     "Why they resisted or doubted you, in their terms.",
     "What you did first: listened, involved them, or ran a small pilot.",

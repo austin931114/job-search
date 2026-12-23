@@ -66,15 +66,11 @@ Project Manager reports from 2025 or 2026: none found. The CMMC rule (32 CFR 170
 - The quality assurance person must be a CMMC Certified Assessor (b)(13) (same source).
 - 170.4 defines the Assessment Team for Level 2 as the CMMC Certified Assessors and CMMC Certified Professionals taking part; "participating" is not defined (read 2026-12-23; [32 CFR 170.4](https://www.law.cornell.edu/cfr/text/32/170.4)).
 - CAICO, the body that certifies CMMC professionals: CCPs and CCAs must "Hold an active Tier 3 favorable determination". The Defense Department is to give the CAICO a list of "equivalent" background checks that meet the requirement, and the CAICO will share the list once it has it. A Tier 3 cannot be expedited, though a current clearance "may expedite" processing (as of 2024-09-25; [CAICO FAQ](https://cyberab.org/portals/0/Documents/FAQforcurrentCCPCCA9252024.pdf)). Older source; no later list of equivalents was found (searched 2026-12-23).
-- A June 2025 industry blog reports a Defense Department CMMC program official saying the department can confirm a foreign assessor's clearance through its counterparts in countries with security agreements, which satisfies the Tier 3 requirement; the same blog quotes the FAQ as saying non-U.S. companies may use "an approved U.S.-based or foreign-based C3PAO" for their assessment. Secondary source (as of 2025-06-03; [Summit 7](https://www.summit7.us/blog/does-my-international-company-have-to-do-cmmc)).
-- A staffing blog applies the Tier 3 rule to CCAs and CCPs and says nothing about project managers or citizenship (as of 2026-10-26; [ClearedJobs.Net](https://blog.clearedjobs.net/cmmc-level-2-staffing/)).
-- A search summary said an assessor posting at another C3PAO made U.S. citizenship mandatory because of the Tier 3 requirement. The postings it likely came from now return HTTP 404, so this is unverified ([posting 1](https://apply.workable.com/oct-consulting-llc/jobs/view/F3D046E4BF.md), [posting 2](https://apply.workable.com/oct-consulting-llc/jobs/view/D6D5C79022.md); search summary, 2026-12-23).
-- The Defense Department FAQ has a question titled "Can non-U.S. citizens or organizations be part of the CMMC Ecosystem, e.g., C3PAOs?" (item D-Q4 in version 5); its answer could not be read (search summary, 2026-12-23; [FAQ v5](https://dowcio.war.gov/Portals/0/Documents/CMMC/CMMC-FAQsv5.pdf)).
+- A staffing blog applies the Tier 3 rule to CCAs and CCPs and says nothing about project managers (as of 2026-10-26; [ClearedJobs.Net](https://blog.clearedjobs.net/cmmc-level-2-staffing/)).
 - None of Tevora's 21 postings mentions citizenship, a clearance or a background investigation (first round, as of 2026-12-23).
 
 ### Inferences
 - Coordinating a Level 2 assessment (scheduling fieldwork, sending evidence requests, handling the client) could be read as "participating" or not. "This includes" names the team and quality assurance as examples, not as a closed list. Only Tevora can say how it reads it.
-- Some C3PAOs appear to require citizenship for assessors as their own policy. That is a company choice, not the rule.
 - The PM sits in a PMO that serves every practice (PCI, SOC, ISO and others), so Tevora may be able to keep a PM off CMMC assessments if needed.
 
 ### Gaps
