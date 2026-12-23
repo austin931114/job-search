@@ -1,0 +1,20 @@
+# Review of the online tests guide, 2026-12-23: one row per claim checked
+
+What was reviewed: the material that the session "Online assessments and screening tests" added on 2026-12-23: the guide `site/interview.html?guide=oa` (files `site/data/interview/oa-*.js`), the quiz `site/data/q/oatests.js`, the term cards `site/data/t/oatests.js`, the 8 subjects in the group "Online tests and screens" (`site/data/subjects.js`), the links in `site/data/paths.js`, the section `ai-rnd` that the subject `rounds-ai` reads (`site/data/guide/ai-rounds.js`), research note 39 and the report `reports/Online assessments and screening tests.md`.
+
+How: each claim was checked against the vendor's or employer's own page where one could be opened on 2026-12-23, and against the employer cards in `career-data/interview-prep/`. A claim counts as wrong when the source says something different, as outdated when the source changed in 2025 or 2026, and as unsupported when the cited source does not say it. Line numbers are those of the files before this review (commit `9294e90` and its parent). Candidate reports are labeled as such.
+
+Verdicts: **OK** (the source says it), **Wrong**, **Outdated**, **Unsupported**, **Privacy** (the text stated or implied the owner's own status, which the brief keeps out of the public repository), **Gap** (missing coverage). Fixes say where the change was made.
+
+## 1. The owner's details in public files
+
+| # | Claim (short) | File:line | Source checked | Verdict | Fix |
+|---|---|---|---|---|---|
+| P1 | "USA Hire is out of reach without citizenship" (idea "Skip only with evidence", source `cfr73`) | `site/data/interview/oa-review.js:22` | The brief's rule on the owner's citizenship, residency and clearance status; the tracker `career-data/data/applications.md` (no federal job, 2026-12-23) | Privacy | Now: USA Hire tests only federal applicants, and no federal job is in the tracker. Source `usahire`. |
+| P2 | "the jobs are open to you: Fairfax states that lawful permanent residents are eligible" | `site/data/interview/oa-topics-3.js:153` | Same rule; tracker rows for local governments | Privacy, and Outdated (a sixth local government row, Town of Vienna, was added 2026-12-23) | Sentence removed; the count now names all six rows and says Vienna is not yet checked. |
+| P3 | Federal USA Hire row: "the competitive federal service admits only US citizens ..." | `site/data/interview/oa-topics-3.js:229` | Same rule; tracker | Privacy | Reason is now that no federal job is in the tracker. |
+| P4 | Police, sheriff and 911 exams "some require citizenship" | `site/data/interview/oa-topics-3.js:230` | Same rule | Privacy | Reason is now that they are outside the target roles; the typing and polygraph steps are named. |
+| P5 | Sources `ffx_faq` ("including eligibility") and `cfr73` | `site/data/interview/oa-sources.js:83, 105` | Unused after P1 to P4 | Privacy | Both sources removed. |
+| P6 | Fairfax row "permanent residents are eligible"; public safety "some need citizenship"; USA Hire "you cannot hold a clearance"; 5 CFR 7.3 row | `research/39-online-assessments-and-screening-tests-2026-12-23.md:301, 303, 310, 314` | Same rule | Privacy | Phrases and the 5 CFR 7.3 link removed; USA Hire is Can skip because no federal job is in the tracker. |
+| P7 | Same four statements in the report | `reports/Online assessments and screening tests.md:208, 223, 239, 240` | Same rule | Privacy | Same fix; line 208 now notes the unchecked Town of Vienna row. |
+| P8 | Eligibility analysis tied to "a green card holder who cannot hold a clearance" (19 lines in sections 3, 4 and 6) | `research_notes/Online assessments and screening tests/government-tests.md:5, 155, 158, 167, 168, 176, 185, 192, 197, 199, 203, 204, 208, 209, 214, 215, 220, 250, 256, 259, 263` | Same rule | Privacy | Text moved verbatim to `private/online-tests/work-eligibility-county-notes.md` (git-ignored); the public note keeps the test and background check facts. Older commits still hold the old text; rewriting history is the owner's decision. |

@@ -563,7 +563,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "from": "analyst-prep:arr",
         "term": "ARR",
         "short": "The yearly value of recurring revenue contracts at a point in time.",
-        "ex": "Cisco reports ARR for its subscription and software business.",
+        "ex": "Cisco's fiscal 2022 earnings release defined ARR as the annualized revenue run-rate of active subscriptions, term licenses and maintenance contracts. Its release of November 12, 2026 no longer reports ARR.",
         "vs": "Bookings are new contract value; revenue is what is recognized in the period.",
         "test": "Use the company's own definition from its filings."
       }

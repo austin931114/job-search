@@ -172,7 +172,7 @@ const SKILLS = [
   ['AI frameworks (LangChain, LangGraph, LlamaIndex)', /LangChain|LangGraph|LlamaIndex|CrewAI|AutoGen|DSPy|Semantic Kernel/i, 'agents'],
   ['MCP and tool calling', /\bMCP\b|Model Context Protocol|tool[- ]calling|function[- ]calling|tool use/i, 'agents'],
   ['AI guardrails, safety and governance', /guardrails?|responsible AI|AI (governance|safety|ethics|risk)|model risk/i, 'agents aieval'],
-  ['AI coding tools (Claude Code, Copilot, Cursor)', /Claude Code|GitHub Copilot|(?<!(Microsoft|365) )\bCopilot\b(?! (Studio|experiences))|Cursor\b|Codex|AI[- ](coding|assisted (coding|development))|Windsurf|\bcoding agents?\b|[Vv]ibe[- ]coding|AI assistants?\b[^.]{0,40}\b(write|debug)[^.]{0,30}\b(SQL|code)|debugging with Claude/, 'ai-tools'],
+  ['AI coding tools (Claude Code, Copilot, Cursor)', /Claude Code|GitHub Copilot|(?<!(Microsoft|365|Claude and|Claude or) )\bCopilot\b(?! (Studio|experiences))|\bco-pilots?\b|Cursor\b|Codex|AI[- ](coding|assisted (coding|development))|Windsurf|\bcoding agents?\b|[Vv]ibe[- ]coding|AI assistants?\b[^.]{0,40}\b(write|debug)[^.]{0,30}\b(SQL|code)|debugging with Claude/, 'ai-tools'],
   ['AI tools at work', /AI tools|AI-first|ChatGPT|use of AI|using AI|leverag(e|ing) AI|AI (adoption|literacy|fluency|assistants?|productivity)/i, 'ai-tools'],
   ['Machine learning', /machine learning|\bML\b|predictive model|classification|clustering|scikit|XGBoost/, 'ml'],
   ['Deep learning frameworks (PyTorch, TensorFlow)', /PyTorch|TensorFlow|Keras|(?<!(companies|customers|clients|brands|industries) (like|including|such as) [^.]{0,120})Hugging ?Face/i, 'ml'],
