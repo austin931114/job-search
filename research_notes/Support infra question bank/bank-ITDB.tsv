@@ -1,0 +1,59 @@
+ID	Family	Question	Role	Employer	Round	Date	SourceType	ReadHow	Tags	File	RoleGroup
+ZH-02	DB	Follow-up to ZH-01: how would you keep the session counts consistent when the work runs across many machines?	SRE	Google	coding	2025 (est.)	1p3a	snippet	db-dist, design	q-chinese-sources.md	SRE
+IT-02	IT	How would you handle a computer that will not power on?	IT role (county)	Milwaukee County, WI	unknown	est. 2024 (from review number)	glassdoor	snippet	hw-pc, ts-method	q-it-analyst-technician.md	IT
+IT-09	IT	What is your experience with help desk ticketing software?	Desktop Support	New Carbon Company	unknown	est. 2024 (page entries late 2024)	glassdoor	snippet	itil-ticket	q-it-analyst-technician.md	IT
+IT-17	IT	Give an example of walking someone through a fix over the phone.	Information Technology Specialist	Turlock Unified School District, CA	unknown	2025-08	glassdoor	snippet	it-remote, cust-explain, beh-story	q-it-analyst-technician.md	IT
+IT-21	IT	A computer has power but the screen stays black. How do you troubleshoot it?	IT Help Desk Technician	Dallas Independent School District, TX	panel (online, several IT supervisors)	est. 2025 (page dated 2025)	glassdoor	snippet	hw-pc, ts-method	q-it-analyst-technician.md	IT
+IT-27	IT	Record video answers to IT knowledge questions, then remote into a PC and work through a set of support tickets.	IT Support Technician	Support Adventure (managed service provider)	hands-on	2025-05	glassdoor	snippet	it-remote, cust-roleplay, ts-method	q-it-analyst-technician.md	IT
+IT-32	IT	What would you do about a blue screen (BSOD)?	Sr. IT Specialist (senior title; the question fits junior roles)	Leidos	unknown	2025-10	glassdoor	snippet	win-os, ts-method	q-it-analyst-technician.md	IT
+IT-33	IT	How do you rank competing tickets by urgency, impact and resolution targets? (7 of 134 interviews; follow-ups on many requests at once and breaking ties)	IT support (mixed)	not shown (vendor removes employers)	unknown	2026-10 (last asked)	vendor	page	itil-ticket, cust-priority	q-it-analyst-technician.md	IT
+IT-35	IT	An account keeps locking even with the correct password. How do you find the root cause? (2 of 134)	IT support	not shown	unknown	2026-11	vendor	page	win-ad, ts-method	q-it-analyst-technician.md	IT
+IT-36	IT	What shows an AD account is locked, and what are the steps to unlock it?	IT support	not shown	unknown	2026-05	vendor	page	win-ad	q-it-analyst-technician.md	IT
+IT-37	IT	A user gets Microsoft sign-in approval prompts they did not request. What do you check, and why is a password reset not enough?	IT support	not shown	unknown	2026-10	vendor	page	m365, it-security, auth	q-it-analyst-technician.md	IT
+IT-38	IT	A USB printer will not connect. What do you check first?	IT support	not shown	unknown	2026-06	vendor	page	hw-pc	q-it-analyst-technician.md	IT
+IT-39	IT	How do you recover an email deleted from Deleted Items? Follow-up: Outlook online versus offline mode.	IT support	not shown	unknown	2026-08	vendor	page	m365	q-it-analyst-technician.md	IT
+IT-44	IT	How do you enroll a device in Intune? Follow-up: how configuration policies and Conditional Access work together.	IT support	not shown	unknown	2026-08	vendor	page	m365, auth	q-it-analyst-technician.md	IT
+IT-45	IT	What signs show an email is spam or phishing? (2 of 134)	IT support	not shown	unknown	2026-10	vendor	page	it-security	q-it-analyst-technician.md	IT
+IT-47	IT	A user says their computer is running slowly. What steps do you take?	IT Support Technician	not shown (prep list)	unknown	2025-04	vendor	snippet	win-os, ts-method	q-it-analyst-technician.md	IT
+SRE-92	DB	Consistent hashing and the CAP theorem.	SRE	Media.net	technical	2026-08	leetcode	browser	db-dist, scale	q-sre.md	SRE
+SRE-98	DB	SQL challenges on optimizing complex queries.	SRE or DevOps	Quant and fintech firms (not named)	assessment	2025	blog	page	db-sql, db-trouble	q-sre.md	SRE
+TAM-16	DB	How much do you know about MongoDB Atlas?	CSM	MongoDB	unknown	2024-26*	glassdoor	snippet	product	q-tam.md	TAM
+TAM-18	DB	Generic SQL and NoSQL technology questions (topic only).	CSM	MongoDB	unknown	2024-26*	glassdoor	snippet	db-dist, db-sql	q-tam.md	TAM
+TAM-22	IT	A customer is rolling out Teams. How would you help make it a success?	CSAM	Microsoft	unknown	2024-26?	glassdoor	snippet	m365, tam-account	q-tam.md	TAM
+TAM-32	IT	A question on Power Platform (topic only).	Customer success (title not confirmed)	Microsoft	unknown	2024-26?	glassdoor	snippet	product, m365	q-tam.md	TAM
+TAM-44	DB	How does Elastic's partner network add to its competitive advantage?	TAM	Elastic	unknown	2026-02	vendor	page	product, other:partners	q-tam.md	TAM
+TAM-48	DB	Explain the difference between SQL and NoSQL databases.	TAM	Elastic	unknown	2024 (approx.)	vendor	page	db-dist	q-tam.md	TAM
+TSEA-18	DB	How strong is your SQL? The screen probed SQL skill and warned weak SQL would make the technical screen hard	Support Engineer	Supabase	phone screen	2025-08	glassdoor	snippet	db-sql	q-tse-api-devtools.md	TSE
+TSEA-19	DB	Explain Postgres row-level security	Support Engineer	Supabase	phone screen	2025-08	glassdoor	snippet	db-sql, security, product	q-tse-api-devtools.md	TSE
+TSEA-25	DB	Basic SQL concept questions	Technical Support Engineer	Salesforce	technical	2025 to 2026 (page level)	glassdoor	snippet	db-sql	q-tse-api-devtools.md	TSE
+TSEA-40	DB	How would you speed up a query that joins several tables?	Support Engineer	Atlassian	unknown	c. 2025-12	vendor	page	db-trouble	q-tse-api-devtools.md	TSE
+TSEC-12	IT	What is free/busy in Outlook (calendar availability)?	Technical Support Engineer (Exchange)	Microsoft	technical	2024-11 (interview before 2023-11)	other	browser	m365	q-tse-cloud-vendors.md	TSE
+TSEC-13	IT	What is Autodiscover?	Technical Support Engineer (Exchange)	Microsoft	technical	2024-11 (interview before 2023-11)	other	browser	m365	q-tse-cloud-vendors.md	TSE
+TSEC-20	IT	Why has UEFI replaced BIOS in modern computers?	Support Engineer	Microsoft	unknown	2025 (approx)	vendor	page	hw-pc	q-tse-cloud-vendors.md	TSE
+TSEC-22	IT	A customer's application keeps crashing: how do you debug it?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	ts-method, win-os	q-tse-cloud-vendors.md	TSE
+TSEC-28	IT	What software conflicts can make an application crash at launch?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	win-os, ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-31	IT	A user forgot their password and is locked out of AD: how do you restore access?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	win-ad	q-tse-cloud-vendors.md	TSE
+TSEC-32	IT	How would you use Event Viewer or dump files to analyze a BSOD?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	win-os	q-tse-cloud-vendors.md	TSE
+TSEC-39	DB	SQL coding	Google Cloud (as above)	Google	coding	2026-03	glassdoor	snippet	db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-45	DB	What is SQL and what is it mainly used for?	Technical Support Engineer	Google	unknown	2026-10 (interview 2026-04)	other	browser	db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-46	DB	What types of SQL join are there?	Technical Solutions Consultant (adjacent)	Google	phone screen	2025-03	medium	browser	db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-47	DB	Write two SQL queries; then rewrite a nested subquery using CASE	TSC (adjacent)	Google	phone screen	2025-03	medium	browser	db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-48	DB	Questions on SQL window functions	TSC (adjacent)	Google	phone screen	2025-03	medium	browser	db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-52	DB	A troubleshooting scenario (database context)	TSC (adjacent)	Google	technical	2025-03	medium	browser	ts-method, db-trouble	q-tse-cloud-vendors.md	TSE
+TSEC-53	DB	Follow-ups on database indexing and query optimization, based on the candidate's own answers	TSC (adjacent)	Google	technical	2025-03	medium	browser	db-trouble	q-tse-cloud-vendors.md	TSE
+TSEC-54	DB	SQL with DENSE_RANK and RANK, then a two-part medium to hard query	TSC (adjacent)	Google	technical	2025-03	medium	browser	db-sql	q-tse-cloud-vendors.md	TSE
+TSED-01	DB	Online test task: write an SQL query and a Bash script (topics only)	Technical Support Engineer II (Paris)	Datadog	assessment	2025-03	glassdoor	snippet	db-sql, code-script	q-tse-data-observability.md	TSE
+TSED-10	DB	How would you optimize a slow database?	Technical Services Engineer (Sydney)	MongoDB	technical	2025-03	glassdoor	snippet	db-trouble	q-tse-data-observability.md	TSE
+TSED-13	DB	Questions on indexing	Technical Services Engineer (Sydney)	MongoDB	technical	2025-03	glassdoor	snippet	db-trouble, product	q-tse-data-observability.md	TSE
+TSED-16	DB	Medium to hard SQL problems in the style of LeetCode and HackerRank	Cloud Support Engineer (Dublin, CA)	Snowflake	technical	2024	glassdoor	snippet	db-sql	q-tse-data-observability.md	TSE
+TSED-18	DB	Questions on the Snowflake platform and its database	Cloud Support Engineer	Snowflake	technical	2024	glassdoor	snippet	product	q-tse-data-observability.md	TSE
+TSED-20	DB	HackerRank round with medium SQL questions	Support Engineer (Dublin)	Snowflake	assessment	2025-05	glassdoor	snippet	db-sql	q-tse-data-observability.md	TSE
+TSED-33	DB	Spark and Hive partitioning	Technical Solutions Engineer (Bengaluru)	Databricks	technical	2025-01	glassdoor	snippet	product, scale	q-tse-data-observability.md	TSE
+TSED-34	DB	Spark architecture and performance tuning	Technical Solutions Engineer (Bengaluru)	Databricks	technical	2025-01	glassdoor	snippet	product, scale	q-tse-data-observability.md	TSE
+TSED-44	DB	How does AOF persistence (backup) work?	Technical Support Engineer	Redis	final	2025-04	glassdoor	snippet	product	q-tse-data-observability.md	TSE
+TSED-45	DB	How does high availability work in Redis?	Technical Support Engineer	Redis	final	2025-04	glassdoor	snippet	product, db-dist	q-tse-data-observability.md	TSE
+TSED-46	DB	How does Redis clustering work?	Technical Support Engineer	Redis	final	2025-04	glassdoor	snippet	product, db-dist	q-tse-data-observability.md	TSE
+TSED-47	DB	Why is one data type better than another for a case? Interviewer keeps digging deeper	Technical Support Engineer	Redis	final	2025-04	glassdoor	snippet	product	q-tse-data-observability.md	TSE
+TSED-48	DB	Lab task: set up a lab and share the results (topic only)	Technical Support Engineer	Redis	take-home	2024-10	other	browser	product	q-tse-data-observability.md	TSE
+TSED-56	DB	Database basics and core concepts	Technical Support Engineer	Couchbase	technical	2024-10	other	browser	db-sql	q-tse-data-observability.md	TSE
+TSED-59	DB	SQL query analysis and optimization	Support Engineer	Snowflake	technical	2025-12	vendor	snippet	db-trouble, db-sql	q-tse-data-observability.md	TSE

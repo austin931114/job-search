@@ -1,0 +1,62 @@
+ID	Family	Question	Role	Employer	Round	Date	SourceType	ReadHow	Tags	File	RoleGroup
+DEV-06	NET	How does an application in a private network reach external networks?	DevOps engineer	Not named	technical	2025-08	blog	page	net-routing-nat, cloud-aws	q-devops-platform.md	DevOps-platform
+DEV-25	NET	A server has a public IP. Isn't that insecure?	DevOps engineer (junior)	Not named	technical	2025	blog	page	security, net-vpn-firewall	q-devops-platform.md	DevOps-platform
+DEV-57	NET	Many networking questions, then read a piece of Terraform code and explain it; a second, deeper hour followed.	Senior cloud engineer	Optum (health)	technical	2025-10	glassdoor	snippet	net-ip-subnet, net-routing-nat, iac	q-devops-platform.md	DevOps-platform
+IT-01	NET	During a network outage, what is the first thing you do?	IT role (county)	Charleston County Government, SC	panel	2024-10	glassdoor	snippet	ts-method, net-tools, incident	q-it-analyst-technician.md	IT
+IT-03	NET	What is DNS and what does it do?	IT Support Technician	Arden University (UK)	unknown	2024-07	glassdoor	snippet	net-dns	q-it-analyst-technician.md	IT
+IT-08	NET	How do you troubleshoot a PC with no internet connection?	Desktop Support	not shown	unknown	est. 2024 (page entries late 2024)	glassdoor	snippet	net-tools, net-dhcp, ts-method	q-it-analyst-technician.md	IT
+IT-11	NET	How would you troubleshoot a Cisco firewall problem?	System Administrator	not shown	technical	2024-12	glassdoor	snippet	net-vpn-firewall, ts-method	q-it-analyst-technician.md	IT
+IT-16	NET	Second round: in-depth Workday questions, such as how you configure security roles.	HRIS Analyst	Fortune Brands Innovations	technical	2025-08	glassdoor	snippet	product, security, other:hris	q-it-analyst-technician.md	IT
+IT-18	NET	How would you handle an internet outage or network problem in the office?	IT Systems Specialist	Dialpad (software company)	unknown	2025-08	glassdoor	snippet	net-tools, incident, ts-method	q-it-analyst-technician.md	IT
+IT-22	NET	What is ipconfig? (with a quiz on tech acronyms and STAR questions)	IT Technician	Fort Zumwalt School District, MO	unknown	est. 2025 to 2026 (page dated 2026)	glassdoor	snippet	net-tools, net-ip-subnet, beh-story	q-it-analyst-technician.md	IT
+IT-40	NET	On VPN the user reaches no internal subnets. How do you tell routing, DNS and split-tunnel problems apart? (2 of 134; follow-ups on VPN client settings and explaining a DNS-over-VPN failure to a non-technical user)	IT support	not shown	unknown	2026-09	vendor	page	net-vpn-firewall, net-dns, it-remote, cust-explain	q-it-analyst-technician.md	IT
+IT-41	NET	Only one user has no Wi-Fi. How do you troubleshoot it step by step? (2 of 134)	IT support	not shown	unknown	2026-08	vendor	page	net-wifi, ts-method	q-it-analyst-technician.md	IT
+IT-42	NET	Guide a Windows user with no internet. Follow-up: which command shows the full IP configuration, mask included? (3 of 134)	IT support	not shown	unknown	2026-10	vendor	page	net-tools, net-ip-subnet, it-remote	q-it-analyst-technician.md	IT
+IT-43	NET	How do you diagnose a DHCP problem, and what scope issues stop address assignment? Follow-up: how DHCP identifies a device.	IT support	not shown	unknown	2026-02	vendor	page	net-dhcp	q-it-analyst-technician.md	IT
+SRE-10	NET	You type a URL in a browser: drive the full path from DNS and system calls to interrupts and sockets.	SRE, systems track, L4	Google	technical	2025-12	vendor	browser	net-url, net-dns, linux-internals	q-sre.md	SRE
+SRE-44	NET	Two routers are connected to one switch. How do they talk to each other?	Network Production Engineer, new grad	Meta	technical	2025-03	leetcode	browser	net-ip-subnet, net-routing-nat	q-sre.md	SRE
+SRE-45	NET	Follow-up: how does ARP work, in depth?	Network Production Engineer, new grad	Meta	technical	2025-03	leetcode	browser	net-ip-subnet, net-osi	q-sre.md	SRE
+SRE-46	NET	Follow-up: how does a ping travel there and back?	Network Production Engineer, new grad	Meta	technical	2025-03	leetcode	browser	net-tools, net-ip-subnet	q-sre.md	SRE
+SRE-47	NET	Follow-up: how would you design the same setup with IPv6?	Network Production Engineer, new grad	Meta	technical	2025-03	leetcode	browser	net-ip-subnet	q-sre.md	SRE
+SRE-48	NET	A server is not working. After your checks, the cause is in TCP. How do you fix it?	Network Production Engineer, new grad	Meta	technical	2025-03	leetcode	browser	ts-method, net-tcp	q-sre.md	SRE
+SRE-49	NET	How does a switch deal with poor packet quality? The expected answer was a named protocol.	Network Production Engineer, new grad	Meta	technical	2025-03	leetcode	browser	net-osi	q-sre.md	SRE
+SRE-62	NET	Deep dive on TCP, TLS, HTTP and DNS: the path of a request to icloud.com.	SRE, ICT3 to ICT4	Apple	technical	2024-04	blind	browser	net-url, net-tcp, net-tls, net-dns	q-sre.md	SRE
+SRE-70	NET	TCP versus UDP at a high level, and DNS basics.	Senior SWE/SRE	Bloomberg	phone screen	2025-03	blog	page	net-tcp, net-dns	q-sre.md	SRE
+SRE-89	NET	Follow-up: put a transparent proxy between the client and the server.	SRE	Media.net	coding	2026-08	leetcode	browser	net-lb, code-script	q-sre.md	SRE
+SRE-90	NET	Follow-up: replace the server with several backends behind a load balancer you write.	SRE	Media.net	coding	2026-08	leetcode	browser	net-lb, code-script	q-sre.md	SRE
+SRE-91	NET	Defend your code; compare load balancing algorithms such as round robin, least connections, IP hash.	SRE	Media.net	technical	2026-08	leetcode	browser	net-lb	q-sre.md	SRE
+TAM-01	NET	Explain the different types of encryption.	TAM	Google	unknown	2025-12	glassdoor	snippet	security	q-tam.md	TAM
+TAM-02	NET	How do OAuth 2.0 and OpenID Connect relate to each other?	TAM	Okta	technical	2024-03	glassdoor	snippet	auth	q-tam.md	TAM
+TSEA-02	NET	Technical questions to check you know Cloudflare's products and the basics of how it works	Customer Solutions Engineer	Cloudflare	technical	2024-06	glassdoor	snippet	product, net-cdn	q-tse-api-devtools.md	TSE
+TSEA-03	NET	Explain TCP versus UDP	Technical Support Engineer	Cloudflare	technical	2025	glassdoor	snippet	net-tcp	q-tse-api-devtools.md	TSE
+TSEA-04	NET	DNS and IP address basics	Technical Support Engineer	Cloudflare	technical	2025	glassdoor	snippet	net-dns, net-ip-subnet	q-tse-api-devtools.md	TSE
+TSEA-05	NET	What is a DDoS attack?	Technical Support Engineer	Cloudflare	technical	2025	glassdoor	snippet	security	q-tse-api-devtools.md	TSE
+TSEA-06	NET	Walk through the OSI model	Technical Support Engineer	Cloudflare	technical	2025	glassdoor	snippet	net-osi	q-tse-api-devtools.md	TSE
+TSEA-08	NET	Tell me everything you know about HTTP	Solutions Engineer (adjacent role)	Cloudflare	technical	2026-04	glassdoor	snippet	net-http	q-tse-api-devtools.md	TSE
+TSEA-09	NET	Follow-up in the same screen: explain proxies	Solutions Engineer (adjacent role)	Cloudflare	technical	2026-04	glassdoor	snippet	net-lb	q-tse-api-devtools.md	TSE
+TSEA-11	NET	Technical questions on single sign-on (SSO)	Technical Support Engineer	Zendesk	technical	2024	glassdoor	snippet	auth	q-tse-api-devtools.md	TSE
+TSEA-12	NET	Technical questions on APIs	Technical Support Engineer	Zendesk	technical	2024	glassdoor	snippet	api	q-tse-api-devtools.md	TSE
+TSEA-26	NET	SOAP versus REST APIs	Technical Support Engineer	Salesforce	technical	2025 to 2026 (page level)	glassdoor	snippet	api	q-tse-api-devtools.md	TSE
+TSEA-27	NET	How do you make an HTTP callout from Apex?	Technical Support Engineer	Salesforce	technical	2025 to 2026 (page level)	glassdoor	snippet	api, product	q-tse-api-devtools.md	TSE
+TSEA-38	NET	What do you do first when an account breach is suspected?	Support Engineer	Atlassian	unknown	c. 2026-05	vendor	page	security, incident	q-tse-api-devtools.md	TSE
+TSEA-41	NET	How do you investigate and fix a customer's slow network?	Support Engineer	Atlassian	unknown	c. 2025-12	vendor	page	ts-method, net-tools	q-tse-api-devtools.md	TSE
+TSEA-42	NET	What source IP does a client use when asking for a DHCP lease, and what are the four DHCP messages?	Support Engineer	Atlassian	unknown	c. 2024-12	vendor	page	net-dhcp	q-tse-api-devtools.md	TSE
+TSEA-52	NET	How would you find the root cause of a user's slow internet?	Technical Support Engineer	Cloudflare	unknown	c. 2024-12	vendor	page	ts-method, net-tools	q-tse-api-devtools.md	TSE
+TSEC-02	NET	Scenario: work through a customer's networking issue	Technical Support Engineer	Microsoft	technical	2024-09 (interview 2024-08)	other	browser	ts-method, net-tools	q-tse-cloud-vendors.md	TSE
+TSEC-03	NET	General networking topic questions, after the scenario	Technical Support Engineer	Microsoft	technical	2024-09 (interview 2024-08)	other	browser	net-osi	q-tse-cloud-vendors.md	TSE
+TSEC-04	NET	Basic networking: DNS, DHCP, TCP and SSL	Technical Support Engineer	Microsoft	technical	2024-09	other	browser	net-dns, net-dhcp, net-tcp, net-tls	q-tse-cloud-vendors.md	TSE
+TSEC-05	NET	What do you know about DNS?	Technical Support Engineer	Microsoft	technical	2024-04	other	browser	net-dns	q-tse-cloud-vendors.md	TSE
+TSEC-18	NET	A device keeps dropping Wi-Fi at random: how do you fix it?	Support Engineer	Microsoft	unknown	2025 (approx)	vendor	page	net-wifi, ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-27	NET	When would a developer choose an SDK over an API, or the reverse?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	api	q-tse-cloud-vendors.md	TSE
+TSEC-33	NET	Explain what a proxy is	Support Engineer	Microsoft	unknown	2024-08	vendor	page	net-lb	q-tse-cloud-vendors.md	TSE
+TSEC-34	NET	A ticket reports an "internal server error": what do you do?	Support Engineer	Microsoft	technical	2024-08	vendor	page	net-http, ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-37	NET	Users in one city report latency: how do you find the root cause?	Google Cloud (TSE track per snippet, not confirmed)	Google	technical (network troubleshooting round)	2026-03	glassdoor	snippet	ts-method, net-tools	q-tse-cloud-vendors.md	TSE
+TSEC-59	NET	Two compute instances in the same VCN cannot talk to each other: what do you check?	Technical Support Engineer	Oracle (OCI)	unknown	2026-02 (interview before 2025-02)	other	browser	net-vpn-firewall, net-routing-nat, product	q-tse-cloud-vendors.md	TSE
+TSED-22	NET	TCP/IP questions	Senior Support Engineer	Snowflake	technical	2025-10	glassdoor	snippet	net-tcp	q-tse-data-observability.md	TSE
+TSED-27	NET	What happens when you open a site like google.com, and how does DNS resolution work?	Technical Support Engineer	Confluent	technical	2026-08	other	browser	net-url, net-dns	q-tse-data-observability.md	TSE
+TSED-28	NET	How do you check that a service is running on a given port?	Technical Support Engineer	Confluent	technical	2026-08	other	browser	net-tools, linux-cmd	q-tse-data-observability.md	TSE
+TSED-29	NET	Follow-up: which commands check reachability, such as ping and telnet?	Technical Support Engineer	Confluent	technical	2026-08	other	browser	net-tools	q-tse-data-observability.md	TSE
+TSED-31	NET	Explain how traceroute works	Technical Solutions Engineer 2	Databricks	technical	2024-06	other	browser	net-tools	q-tse-data-observability.md	TSE
+TSED-32	NET	Follow-up: what is ICMP, and how does traceroute use it?	Technical Solutions Engineer 2	Databricks	technical	2024-06	other	browser	net-tools, net-osi	q-tse-data-observability.md	TSE
+TSED-40	NET	Networking questions	Technical Support Engineer	Splunk	technical	2024-10	glassdoor	snippet	net-tcp	q-tse-data-observability.md	TSE
+TSED-52	NET	Discussion of WebNFS exposed on a public website, where the candidate disagreed with the interviewer	Technical Support Engineer, level 3	Redis	technical	2025-06	glassdoor	snippet	security	q-tse-data-observability.md	TSE

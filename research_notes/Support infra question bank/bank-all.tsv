@@ -1,0 +1,482 @@
+ID	Family	Question	Role	Employer	Round	Date	SourceType	ReadHow	Tags	File	RoleGroup
+ZH-01	LINUX	Coding: parse a log whose lines are timestamp, user, action, and count the sessions of each user.	SRE	Google	coding	2025 (est.)	1p3a	snippet	code-script	q-chinese-sources.md	SRE
+ZH-02	DB	Follow-up to ZH-01: how would you keep the session counts consistent when the work runs across many machines?	SRE	Google	coding	2025 (est.)	1p3a	snippet	db-dist, design	q-chinese-sources.md	SRE
+ZH-03	LINUX	Phone screen algorithm problem: LeetCode 2337, Move Pieces to Obtain a String, judged on many test cases.	SRE	Google	phone screen	2025 (est.)	1p3a	snippet	code-algo	q-chinese-sources.md	SRE
+ZH-04	LINUX	Coding: read dinosaur data files, compute each dinosaur's speed from the fields, and output the results. Reported in two threads.	Production engineer (SRE family)	Meta	phone screen	2025 to 2026 (est.)	1p3a	snippet	code-script	q-chinese-sources.md	SRE
+ZH-05	LINUX	Coding: the Battleship game task.	Production engineer (SRE family)	Meta	phone screen	2026 (est.)	1p3a	snippet	code-algo	q-chinese-sources.md	SRE
+ZH-06	LINUX	Second screen: debug a deployment version problem on a host, using Linux commands.	Production engineer (SRE family)	Meta	phone screen	2026 (est.)	1p3a	snippet	ts-method, linux-cmd, cicd	q-chinese-sources.md	SRE
+ZH-07	LINUX	Onsite systems round: questions on Linux signals.	Production engineer (SRE family)	Meta	technical	2026 (est.)	1p3a	snippet	linux-proc	q-chinese-sources.md	SRE
+ZH-08	LINUX	Onsite systems round: questions on kernel internals.	Production engineer (SRE family)	Meta	technical	2026 (est.)	1p3a	snippet	linux-internals	q-chinese-sources.md	SRE
+ZH-09	LINUX	Coding: Goat Latin string rewriting (LeetCode 824).	Production engineer (SRE family)	Meta	phone screen	2025 (est.)	1p3a	snippet	code-algo	q-chinese-sources.md	SRE
+ZH-10	SUP	Tech phone screen: after the coding part, an open-ended systems troubleshooting scenario.	Production engineer (SRE family)	Meta	phone screen	2026 (est.)	1p3a	snippet	ts-method	q-chinese-sources.md	SRE
+ZH-11	LINUX	Online assessment, topic only: about 20 multiple-choice questions on the Linux kernel, the command line and networking.	Production engineer, new grad	Meta	assessment	2024	1p3a	snippet	linux-internals, linux-cmd, other:net-basics	q-chinese-sources.md	SRE
+ZH-12	LINUX	A round on Linux system fundamentals and SRE practice. The candidate's main worry was the OS and Linux questions.	Production engineer, new grad	Meta	technical	2024 to 2025 (est.)	1p3a	snippet	linux-internals, ts-method	q-chinese-sources.md	SRE
+ZH-13	LINUX	Script-style coding round: a practical scripting task rather than an algorithm puzzle.	Production engineer, new grad	Meta	coding	2024 to 2025 (est.)	1p3a	snippet	code-script	q-chinese-sources.md	SRE
+ZH-14	LINUX	Phone screen: a LeetCode-style algorithm question.	SRE	Apple (IS&T)	phone screen	2025 (est.)	1p3a	snippet	code-algo	q-chinese-sources.md	SRE
+ZH-15	LINUX	Phone screen: questions on Linux commands.	SRE	Apple (IS&T)	phone screen	2025 (est.)	1p3a	snippet	linux-cmd	q-chinese-sources.md	SRE
+DEV-01	SUP	What do you do on your current project?	DevOps engineer	Not named	technical	2025-08	blog	page	beh-resume	q-devops-platform.md	DevOps-platform
+DEV-02	DEVOPS	What is VPC peering and how does it work?	DevOps engineer	Not named	technical	2025-08	blog	page	cloud-aws, net-routing-nat	q-devops-platform.md	DevOps-platform
+DEV-03	DEVOPS	Write Terraform that creates five EC2 instances, each with its own name and instance size.	DevOps engineer	Not named	technical	2025-08	blog	page	iac, cloud-aws	q-devops-platform.md	DevOps-platform
+DEV-04	LINUX	How do you see the last five users who logged in to a Linux machine?	DevOps engineer	Not named	technical	2025-08	blog	page	linux-cmd	q-devops-platform.md	DevOps-platform
+DEV-05	DEVOPS	What is a multi-stage Dockerfile? Follow-up: could the second stage serve as the first?	DevOps engineer	Not named	technical	2025-08	blog	page	docker	q-devops-platform.md	DevOps-platform
+DEV-06	NET	How does an application in a private network reach external networks?	DevOps engineer	Not named	technical	2025-08	blog	page	net-routing-nat, cloud-aws	q-devops-platform.md	DevOps-platform
+DEV-07	DEVOPS	A pod is in CrashLoopBackOff. How do you troubleshoot it?	DevOps engineer	Not named	technical	2025-08	blog	page	k8s, ts-method	q-devops-platform.md	DevOps-platform
+DEV-08	DEVOPS	What Kubernetes Service types exist, and what is a headless Service?	DevOps engineer	Not named	technical	2025-08	blog	page	k8s, net-lb	q-devops-platform.md	DevOps-platform
+DEV-09	DEVOPS	Write a Dockerfile for a React application.	DevOps engineer	Not named	technical	2025-08	blog	page	docker, code-script	q-devops-platform.md	DevOps-platform
+DEV-10	DEVOPS	One ReplicaSet in the cluster is not working. How do you debug it?	DevOps engineer	Not named	technical	2025-08	blog	page	k8s, ts-method	q-devops-platform.md	DevOps-platform
+DEV-11	LINUX	How do you check CPU usage on a Linux system?	DevOps engineer	Not named	technical	2025-08	blog	page	linux-perf	q-devops-platform.md	DevOps-platform
+DEV-12	DEVOPS	Write a pipeline that builds a Node.js image and pushes it to Docker Hub; name the stages of CI/CD.	DevOps engineer	Not named	technical	2025-08	blog	page	cicd, docker	q-devops-platform.md	DevOps-platform
+DEV-13	DEVOPS	Host a static and a dynamic site on AWS. Follow-ups: why they differ; can Route 53 point at one EC2 site, with which record?	DevOps engineer (junior)	Not named (two interviews)	technical	2025	blog	page	cloud-aws, net-dns	q-devops-platform.md	DevOps-platform
+DEV-14	DEVOPS	In a VPC with one public and two private subnets, do instances need an internet gateway to talk to each other?	DevOps engineer (junior)	Not named	technical	2025	blog	page	cloud-aws, net-ip-subnet, net-routing-nat	q-devops-platform.md	DevOps-platform
+DEV-15	DEVOPS	Instances in two VPCs: how do they talk? Follow-up: why peering or Transit Gateway, not an internet or NAT gateway?	DevOps engineer (junior)	Not named	technical	2025	blog	page	cloud-aws, net-routing-nat	q-devops-platform.md	DevOps-platform
+DEV-16	DEVOPS	Is an EC2 instance public by default? How does it reach the internet, and how do you reach it?	DevOps engineer (junior)	Not named	technical	2025	blog	page	cloud-aws, net-vpn-firewall	q-devops-platform.md	DevOps-platform
+DEV-17	DEVOPS	What is an IAM role and how do you use one?	DevOps engineer (junior)	Not named	technical	2025	blog	page	cloud-aws, security	q-devops-platform.md	DevOps-platform
+DEV-18	LINUX	Your app must handle millions of requests. How would you build for that?	DevOps engineer (junior)	Not named	technical	2025	blog	page	scale, design	q-devops-platform.md	DevOps-platform
+DEV-19	DEVOPS	If Docker exists, why use Kubernetes? Follow-up: what are Pods, Deployments and Services?	DevOps engineer (junior)	Not named	technical	2025	blog	page	k8s, docker	q-devops-platform.md	DevOps-platform
+DEV-20	DEVOPS	What is Docker Compose and how does it work?	DevOps engineer (junior)	Not named	technical	2025	blog	page	docker	q-devops-platform.md	DevOps-platform
+DEV-21	DEVOPS	Walk through your project's pipeline from git push to deployment. Follow-up: how does Jenkins differ from GitHub Actions?	DevOps engineer (junior)	Not named	technical	2025	blog	page	cicd, beh-resume	q-devops-platform.md	DevOps-platform
+DEV-22	LINUX	A service stopped. Write a script that restarts it, and say how you would schedule that script.	DevOps engineer (junior)	Not named	technical	2025	blog	page	code-script, linux-proc	q-devops-platform.md	DevOps-platform
+DEV-23	LINUX	Find the error lines in a log file, first with a shell script, then with Python.	DevOps engineer (junior)	Not named	technical	2025	blog	page	code-script, linux-logs	q-devops-platform.md	DevOps-platform
+DEV-24	LINUX	How would you automate AWS tasks with Python? When is shell better than Python?	DevOps engineer (junior)	Not named	technical	2025	blog	page	code-script, cloud-aws	q-devops-platform.md	DevOps-platform
+DEV-25	NET	A server has a public IP. Isn't that insecure?	DevOps engineer (junior)	Not named	technical	2025	blog	page	security, net-vpn-firewall	q-devops-platform.md	DevOps-platform
+DEV-26	LINUX	On a Linux server with high load, what do you check first? How do you find zombie processes?	DevOps engineer (junior)	Not named	technical	2025	blog	page	linux-perf, linux-proc	q-devops-platform.md	DevOps-platform
+DEV-27	DEVOPS	Kubernetes: liveness versus readiness probes; what happens if the control plane fails; why etcd?	DevOps engineer (junior)	Not named	technical	2025	blog	page	k8s	q-devops-platform.md	DevOps-platform
+DEV-28	DEVOPS	In CI/CD, how do you handle secrets, run a canary deployment, and roll back?	DevOps engineer (junior)	Not named	technical	2025	blog	page	cicd, security	q-devops-platform.md	DevOps-platform
+DEV-29	SUP	Why did you choose DevOps? What are your strengths and weaknesses?	DevOps engineer (junior)	Not named	recruiter	2025	blog	page	beh-why	q-devops-platform.md	DevOps-platform
+DEV-30	DEVOPS	Explain Kubernetes architecture and the job of each component.	DevOps engineer	IBM (Bengaluru)	technical	2025-10	medium	browser	k8s	q-devops-platform.md	DevOps-platform
+DEV-31	DEVOPS	What is a Kubernetes Service for, and how does it differ from a pod?	DevOps engineer	IBM (Bengaluru)	technical	2025-10	medium	browser	k8s, net-lb	q-devops-platform.md	DevOps-platform
+DEV-32	DEVOPS	How do you build and manage Docker images efficiently?	DevOps engineer	IBM (Bengaluru)	technical	2025-10	medium	browser	docker	q-devops-platform.md	DevOps-platform
+DEV-33	LINUX	Shell and Python scripting: automate a deployment, watch processes, troubleshoot from the command line.	DevOps engineer	IBM (Bengaluru)	technical	2025-10	medium	browser	code-script, linux-cmd	q-devops-platform.md	DevOps-platform
+DEV-34	DEVOPS	How would you design an Azure DevOps pipeline for a microservices application?	DevOps engineer	PwC (Bengaluru)	technical	2025-06	medium	browser	cicd, cloud-azure, design	q-devops-platform.md	DevOps-platform
+DEV-35	DEVOPS	How does Terraform state work, and how do you manage it in a team?	DevOps engineer	PwC (Bengaluru)	technical	2025-06	medium	browser	iac	q-devops-platform.md	DevOps-platform
+DEV-36	DEVOPS	How does Kubernetes handle service discovery and load balancing?	DevOps engineer	PwC (Bengaluru)	technical	2025-06	medium	browser	k8s, net-lb, net-dns	q-devops-platform.md	DevOps-platform
+DEV-37	DEVOPS	A container starts and exits at once. What steps do you take?	DevOps engineer	PwC (Bengaluru)	technical	2025-06	medium	browser	docker, ts-method	q-devops-platform.md	DevOps-platform
+DEV-38	SUP	Director round: project ownership, design decisions, and the business impact of your automation.	DevOps engineer	PwC (Bengaluru)	hiring manager	2025-06	medium	browser	beh-resume, beh-story	q-devops-platform.md	DevOps-platform
+DEV-39	DEVOPS	How does AWS fit into a DevOps workflow? What is an image registry?	DevOps engineer	Siemens	technical	2026-10	medium	browser	cloud-aws, docker	q-devops-platform.md	DevOps-platform
+DEV-40	DEVOPS	Walk through the lifecycle of a Docker container, and name Docker's core components.	DevOps engineer	Siemens	technical	2026-10	medium	browser	docker	q-devops-platform.md	DevOps-platform
+DEV-41	LINUX	What is LVM and why is it needed? What does load average mean?	DevOps engineer	Siemens	technical	2026-10	medium	browser	linux-disk, linux-perf	q-devops-platform.md	DevOps-platform
+DEV-42	DEVOPS	Git: how do you delete a branch, what does reflog do, and how do revert and reset differ?	DevOps engineer	Siemens	technical	2026-10	medium	browser	git	q-devops-platform.md	DevOps-platform
+DEV-43	DEVOPS	Docker CMD versus ENTRYPOINT.	DevOps engineer	Siemens	technical	2026-10	medium	browser	docker	q-devops-platform.md	DevOps-platform
+DEV-44	DEVOPS	How do you monitor a Kubernetes cluster, and how does Kubernetes load balancing work?	DevOps engineer	Siemens	technical	2026-10	medium	browser	k8s, obs, net-lb	q-devops-platform.md	DevOps-platform
+DEV-45	DEVOPS	Explain Jenkins architecture.	DevOps engineer	Siemens	technical	2026-10	medium	browser	cicd	q-devops-platform.md	DevOps-platform
+DEV-46	DEVOPS	What is continuous testing?	DevOps engineer	Siemens	technical	2026-10	medium	browser	cicd	q-devops-platform.md	DevOps-platform
+DEV-47	SUP	Tell me about yourself. Why do you want to join this company?	DevOps engineer	Siemens	behavioral	2026-10	medium	browser	beh-resume, beh-why	q-devops-platform.md	DevOps-platform
+DEV-48	DEVOPS	Kubernetes platform basics: OIDC and RBAC, workload identity on AWS, Terraform versus Helm, controller versus operator, Vault.	Platform engineer (10 years)	NVIDIA	technical	2026-10	leetcode	browser	k8s, auth, iac	q-devops-platform.md	DevOps-platform
+DEV-49	DEVOPS	Design a cluster platform: shared or dedicated clusters, tenants, quotas, NetworkPolicy, Terraform state. Follow-ups: why, what if it fails, how it scales.	Platform engineer (10 years)	NVIDIA	technical	2026-10	leetcode	browser	k8s, design, iac	q-devops-platform.md	DevOps-platform
+DEV-50	DEVOPS	Troubleshooting round: resource requests and limits, QoS classes, pod eviction, enforcing resource policies.	Platform engineer (10 years)	NVIDIA	hands-on	2026-10	leetcode	browser	k8s, ts-method	q-devops-platform.md	DevOps-platform
+DEV-51	DEVOPS	GitOps scenarios: many clusters under Argo CD or Flux, drift, Helm, developer self-service, platform standards.	Platform engineer (10 years)	NVIDIA	technical	2026-10	leetcode	browser	k8s, cicd, iac	q-devops-platform.md	DevOps-platform
+DEV-52	LINUX	Two coding questions about cloud tasks, in the Power Day coding round.	Senior DevOps engineer	Capital One	coding	2025-01	other	browser	code-script, cloud-aws	q-devops-platform.md	DevOps-platform
+DEV-53	SUP	Tell us about a time you had to navigate changing requirements.	Senior DevOps engineer	Capital One (McLean VA)	behavioral	2025-06	other	browser	beh-story	q-devops-platform.md	DevOps-platform
+DEV-54	SUP	What are RPO and RTO? (In a loop the candidate says leaned on SRE topics and past experience.)	Platform engineer	Capital One	hiring manager	2025-09	glassdoor	snippet	other:disaster-recovery, sre-slo	q-devops-platform.md	DevOps-platform
+DEV-55	LINUX	What is your experience with PowerShell scripting and with git?	DevOps engineer	Leidos	technical	2025-06	glassdoor	snippet	code-script, git	q-devops-platform.md	DevOps-platform
+DEV-56	SUP	What interests you most about cloud engineering?	Cloud engineer	Booz Allen Hamilton (Washington DC)	recruiter	2025-01	glassdoor	snippet	beh-why	q-devops-platform.md	DevOps-platform
+DEV-57	NET	Many networking questions, then read a piece of Terraform code and explain it; a second, deeper hour followed.	Senior cloud engineer	Optum (health)	technical	2025-10	glassdoor	snippet	net-ip-subnet, net-routing-nat, iac	q-devops-platform.md	DevOps-platform
+DEV-58	DEVOPS	How do you manage the lifecycle of a pipeline?	DevOps engineer	Optum (health)	technical	2026-01	glassdoor	snippet	cicd	q-devops-platform.md	DevOps-platform
+DEV-59	DEVOPS	Questions on .NET development and on Ansible.	SRE / DevOps engineer	GEICO	technical	2024-02	glassdoor	snippet	config-mgmt, other:dotnet	q-devops-platform.md	DevOps-platform
+DEV-60	SUP	Explain the tools on your current project; then scenario questions on Kubernetes, AWS, Python, Jenkins and CI/CD.	DevOps engineer	JPMorgan Chase (Bengaluru)	technical	2025 (early)	glassdoor	snippet	beh-resume, k8s, cicd, cloud-aws	q-devops-platform.md	DevOps-platform
+DEV-61	DEVOPS	Expert-level Docker questions, pressed hard.	DevOps engineer	Wells Fargo (Hyderabad)	technical	2026	glassdoor	snippet	docker	q-devops-platform.md	DevOps-platform
+DEV-62	DEVOPS	What does Terraform do in particular situations? Also observability, Docker image optimization and Kubernetes troubleshooting.	Platform engineer	dunnhumby	technical	2025-02	glassdoor	snippet	iac, obs, docker, k8s	q-devops-platform.md	DevOps-platform
+DEV-63	LINUX	A basic data structures and algorithms exercise and a system design round, beside Kubernetes, Terraform, CI/CD and monitoring questions.	Platform engineer	HelloFresh	technical	2025-12	glassdoor	snippet	code-algo, design, k8s, iac	q-devops-platform.md	DevOps-platform
+DEV-64	DEVOPS	Cloud infrastructure deep dive: best practices, Kubernetes, migrations, API gateway; then coding and git questions.	Senior platform engineer	Palo Alto Networks	technical	2025-12	glassdoor	snippet	k8s, api, git, code-algo	q-devops-platform.md	DevOps-platform
+DEV-65	DEVOPS	Kubernetes deep dive on the Cluster Autoscaler and CoreDNS.	Senior DevOps engineer	Palo Alto Networks (Bengaluru)	technical	2025	glassdoor	snippet	k8s, net-dns, scale	q-devops-platform.md	DevOps-platform
+DEV-66	DEVOPS	Kubernetes questions answered with kubectl, Docker questions, and an easy coding screen.	Platform engineer	Capgemini	phone screen	2024-05	glassdoor	snippet	k8s, docker, code-algo	q-devops-platform.md	DevOps-platform
+DEV-67	DEVOPS	Design a Kubernetes platform where users upload their application runtime and it scales to load by itself.	Engineer (platform)	CoreWeave	technical	2025-12	glassdoor	snippet	k8s, design, scale	q-devops-platform.md	DevOps-platform
+DEV-68	LINUX	Coding at LeetCode medium to hard (data structures) plus CI/CD pipeline questions, over three rounds.	Senior DevOps engineer	Meta	coding	2025-04	other	snippet	code-algo, cicd	q-devops-platform.md	DevOps-platform
+DEV-69	DEVOPS	How would you automate infrastructure? (Low confidence: the post reads like expectations.)	SRE / DevOps engineer	TikTok USDS (filed under Apple on Taro)	technical	2025-11	other	browser	iac, config-mgmt	q-devops-platform.md	DevOps-platform
+DEV-70	LINUX	Online test before the panel: three self-paced medium coding tasks (simulation style).	Network DevOps engineer	Verizon (Ashburn VA)	assessment	2025-03	other	browser	code-algo	q-devops-platform.md	DevOps-platform
+DEV-71	SUP	Why do you want to work for Veeva? (After a timed CodinGame test.)	DevOps engineer	Veeva Systems	recruiter	2025-08	other	browser	beh-why	q-devops-platform.md	DevOps-platform
+DEV-72	SUP	What is your biggest weakness?	DevOps engineer	NASA (government)	behavioral	2025-02	other	browser	other:weakness	q-devops-platform.md	DevOps-platform
+DEV-73	SUP	Please tell me about yourself.	DevOps engineer	Meta	recruiter	2025-06	other	browser	beh-resume	q-devops-platform.md	DevOps-platform
+DEV-74	SUP	First round: your experience, then Kubernetes, Docker and security questions.	DevOps engineer	Walmart	phone screen	2024	glassdoor	snippet	beh-resume, k8s, docker, security	q-devops-platform.md	DevOps-platform
+DEV-75	DEVOPS	General Kubernetes and Python questions plus a test; Scrum and your own contribution.	Platform engineer	Svitla Systems (client interviews)	technical	2025-12	glassdoor	snippet	k8s, code-script, beh-resume	q-devops-platform.md	DevOps-platform
+DEV-76	SUP	First technical round on your project experience, with in-depth follow-ups.	Senior DevOps engineer	Oracle	technical	2024-11	glassdoor	snippet	beh-resume	q-devops-platform.md	DevOps-platform
+DEV-77	DEVOPS	A pod is in CrashLoopBackOff. Follow-up: what if its logs show nothing?	DevOps engineer (guide)	Vendor guide	technical	2025	vendor	page	k8s, ts-method	q-devops-platform.md	DevOps-platform
+DEV-78	DEVOPS	A deployment succeeds but the service returns 500 errors. Triage it.	DevOps engineer (guide)	Vendor guide	technical	2025	vendor	page	k8s, net-http, ts-method	q-devops-platform.md	DevOps-platform
+DEV-79	DEVOPS	Traffic doubles overnight and pods will not scale. What do you check?	DevOps engineer (guide)	Vendor guide	technical	2025	vendor	page	k8s, scale, ts-method	q-devops-platform.md	DevOps-platform
+DEV-80	DEVOPS	A pipeline has become five times slower. How do you find out why?	DevOps engineer (guide)	Vendor guide	technical	2025	vendor	page	cicd, ts-method	q-devops-platform.md	DevOps-platform
+DEV-81	DEVOPS	A pod works on your machine but fails in the cluster. Why?	DevOps engineer (guide)	Vendor guide	technical	2025	vendor	page	k8s, docker, ts-method	q-devops-platform.md	DevOps-platform
+DEV-82	LINUX	A node's CPU is at 100 percent. Walk through it.	DevOps engineer (guide)	Vendor guide	technical	2025	vendor	page	linux-perf, k8s	q-devops-platform.md	DevOps-platform
+DEV-83	LINUX	Short scripts: count errors in logs, check a service and restart it on failure, find the largest files.	DevOps engineer (guide)	Vendor guide	coding	2025	vendor	page	code-script, linux-logs	q-devops-platform.md	DevOps-platform
+DEV-84	DEVOPS	Design alerting that does not drown the team in noise.	DevOps engineer (guide)	Vendor guide	technical	2025	vendor	page	obs	q-devops-platform.md	DevOps-platform
+DEV-85	DEVOPS	How would you structure Terraform for a large system?	DevOps engineer (guide)	Vendor guide	technical	2025	vendor	page	iac	q-devops-platform.md	DevOps-platform
+DEV-86	DEVOPS	CrashLoopBackOff chain: describe the pod, read last state and exit code (137 versus 1), then pull logs with --previous.	Kubernetes roles (guide)	Prep site	technical	2026-08	vendor	page	k8s, ts-method	q-devops-platform.md	DevOps-platform
+DEV-87	DEVOPS	A liveness probe with a short timeout causes a crash loop while app logs look clean. Why, and the fix?	Kubernetes roles (guide)	Prep site	technical	2026-08	vendor	page	k8s	q-devops-platform.md	DevOps-platform
+DEV-88	DEVOPS	A StatefulSet pod sits on a NotReady node. What happens to it?	Kubernetes roles (guide)	Prep site	technical	2026-08	vendor	page	k8s	q-devops-platform.md	DevOps-platform
+DEV-89	DEVOPS	How does traffic reach a pod through ClusterIP, NodePort and LoadBalancer? Follow-ups: how a Service name resolves in DNS; what Ingress adds.	Kubernetes roles (guide)	Prep site	technical	2026-08	vendor	page	k8s, net-dns, net-lb	q-devops-platform.md	DevOps-platform
+DEV-90	DEVOPS	What happens when a memory limit is exceeded versus a CPU limit? Which pods are evicted first under node pressure?	Kubernetes roles (guide)	Prep site	technical	2026-08	vendor	page	k8s	q-devops-platform.md	DevOps-platform
+DEV-91	DEVOPS	Design a Terraform repository for a multi-region data pipeline on AWS, modular and scalable.	DevOps engineer (guide)	Capital One (vendor guide)	technical	2026	vendor	snippet	iac, cloud-aws, design	q-devops-platform.md	DevOps-platform
+DEV-92	DEVOPS	When do you use a Kubernetes Deployment and when a StatefulSet?	DevOps engineer (guide)	Capital One (vendor guide)	technical	2026	vendor	snippet	k8s	q-devops-platform.md	DevOps-platform
+DEV-93	SUP	Tell me about persuading a team to adopt a DevOps tool or practice; how do you build security into CI/CD?	DevOps engineer (guide)	Fannie Mae (vendor guide)	behavioral	2026	vendor	snippet	beh-story, cicd, security	q-devops-platform.md	DevOps-platform
+IT-01	NET	During a network outage, what is the first thing you do?	IT role (county)	Charleston County Government, SC	panel	2024-10	glassdoor	snippet	ts-method, net-tools, incident	q-it-analyst-technician.md	IT
+IT-02	IT	How would you handle a computer that will not power on?	IT role (county)	Milwaukee County, WI	unknown	est. 2024 (from review number)	glassdoor	snippet	hw-pc, ts-method	q-it-analyst-technician.md	IT
+IT-03	NET	What is DNS and what does it do?	IT Support Technician	Arden University (UK)	unknown	2024-07	glassdoor	snippet	net-dns	q-it-analyst-technician.md	IT
+IT-04	SUP	Tell us how you handled a difficult customer situation.	IT Field Technician	Health First (hospital system, FL)	unknown	2024-08	glassdoor	snippet	cust-angry, beh-story	q-it-analyst-technician.md	IT
+IT-05	SUP	Describe a time you dealt with a troubled customer.	Desktop Support Technician	Northrop Grumman	unknown	2024-11	glassdoor	snippet	cust-angry, beh-story	q-it-analyst-technician.md	IT
+IT-06	SUP	How would you reach out to executives who need IT help? (reported answer: book time through their assistant)	Desktop Support	Robert Half (staffing, client role)	unknown	2024-11	glassdoor	snippet	cust-explain, other:vip-support	q-it-analyst-technician.md	IT
+IT-07	SUP	Walk through solving a technical problem; then, how did you work with a difficult colleague?	Desktop Support	Walker & Dunlop (finance company)	technical	2024-09	glassdoor	snippet	ts-method, beh-story	q-it-analyst-technician.md	IT
+IT-08	NET	How do you troubleshoot a PC with no internet connection?	Desktop Support	not shown	unknown	est. 2024 (page entries late 2024)	glassdoor	snippet	net-tools, net-dhcp, ts-method	q-it-analyst-technician.md	IT
+IT-09	IT	What is your experience with help desk ticketing software?	Desktop Support	New Carbon Company	unknown	est. 2024 (page entries late 2024)	glassdoor	snippet	itil-ticket	q-it-analyst-technician.md	IT
+IT-10	SUP	Describe your customer service experience.	IT Help Desk Technician	not shown	unknown	2025-01	glassdoor	snippet	beh-resume, cust-angry	q-it-analyst-technician.md	IT
+IT-11	NET	How would you troubleshoot a Cisco firewall problem?	System Administrator	not shown	technical	2024-12	glassdoor	snippet	net-vpn-firewall, ts-method	q-it-analyst-technician.md	IT
+IT-12	SUP	What do you think of the VMware market changes after the Broadcom purchase?	System Administrator	not shown	unknown	2024-10	glassdoor	snippet	beh-learn, other:virtualization	q-it-analyst-technician.md	IT
+IT-13	SUP	Tell us about a time you completed an assignment on your own.	Analyst	Allegheny County, PA	unknown	2025-04	glassdoor	snippet	beh-story	q-it-analyst-technician.md	IT
+IT-14	SUP	If you found part of the hospital's Epic configuration was not optimized, what steps would you take?	Epic Application Analyst	Baylor Scott & White Health	unknown	2025-09	glassdoor	snippet	product, other:change-mgmt	q-it-analyst-technician.md	IT
+IT-15	SUP	Why are you looking for a new job?	Epic Application Analyst	Baylor Scott & White Health	unknown	2025-06	glassdoor	snippet	beh-why	q-it-analyst-technician.md	IT
+IT-16	NET	Second round: in-depth Workday questions, such as how you configure security roles.	HRIS Analyst	Fortune Brands Innovations	technical	2025-08	glassdoor	snippet	product, security, other:hris	q-it-analyst-technician.md	IT
+IT-17	IT	Give an example of walking someone through a fix over the phone.	Information Technology Specialist	Turlock Unified School District, CA	unknown	2025-08	glassdoor	snippet	it-remote, cust-explain, beh-story	q-it-analyst-technician.md	IT
+IT-18	NET	How would you handle an internet outage or network problem in the office?	IT Systems Specialist	Dialpad (software company)	unknown	2025-08	glassdoor	snippet	net-tools, incident, ts-method	q-it-analyst-technician.md	IT
+IT-19	SUP	Tell us about your past help desk work.	IT Specialist	Unlock Health (healthcare marketing company)	unknown	2025-08	glassdoor	snippet	beh-resume	q-it-analyst-technician.md	IT
+IT-20	SUP	Describe your experience that fits this position.	Information Technology Specialist	State of California	panel	2025-02	glassdoor	snippet	beh-resume	q-it-analyst-technician.md	IT
+IT-21	IT	A computer has power but the screen stays black. How do you troubleshoot it?	IT Help Desk Technician	Dallas Independent School District, TX	panel (online, several IT supervisors)	est. 2025 (page dated 2025)	glassdoor	snippet	hw-pc, ts-method	q-it-analyst-technician.md	IT
+IT-22	NET	What is ipconfig? (with a quiz on tech acronyms and STAR questions)	IT Technician	Fort Zumwalt School District, MO	unknown	est. 2025 to 2026 (page dated 2026)	glassdoor	snippet	net-tools, net-ip-subnet, beh-story	q-it-analyst-technician.md	IT
+IT-23	SUP	Why did you apply, what are your skills, and how do you manage your time? (no technical questions)	Computer Technician	Allentown School District, PA	phone screen	2025-10	glassdoor	snippet	beh-why, beh-resume, cust-priority	q-it-analyst-technician.md	IT
+IT-24	SUP	How do you work with others on a shared project? (teamwork focus, few technical questions)	IT Analyst I	Chick-fil-A Corporate	behavioral	2024-07	glassdoor	snippet	beh-story	q-it-analyst-technician.md	IT
+IT-25	SUP	How do you handle feedback on your work?	IT Analyst	Chick-fil-A Corporate	behavioral	2024-05	glassdoor	snippet	beh-story, beh-learn	q-it-analyst-technician.md	IT
+IT-26	SUP	Why did you leave your previous job?	IT Service Desk Analyst	not shown	unknown	2025	glassdoor	snippet	beh-why	q-it-analyst-technician.md	IT
+IT-27	IT	Record video answers to IT knowledge questions, then remote into a PC and work through a set of support tickets.	IT Support Technician	Support Adventure (managed service provider)	hands-on	2025-05	glassdoor	snippet	it-remote, cust-roleplay, ts-method	q-it-analyst-technician.md	IT
+IT-28	SUP	Tell us about your customer service experience.	IT Service Desk Technician	Calyx	unknown	2025-01	glassdoor	snippet	beh-resume, cust-angry	q-it-analyst-technician.md	IT
+IT-29	SUP	What do you do when a client is upset?	IT Tech Support	University of Memphis	unknown	2025-04	glassdoor	snippet	cust-angry	q-it-analyst-technician.md	IT
+IT-30	SUP	A couple of questions about your current role (the candidate was unsure if the job was help desk or desktop support).	Help Desk or Desktop Support	Wisconsin Department of Revenue (state agency)	unknown	est. 2025 (page updated 2025-10-31)	glassdoor	snippet	beh-resume	q-it-analyst-technician.md	IT
+IT-31	SUP	Can you do the job, are you able to travel, and do you want onsite work?	IT Help Desk Technician	Dental Health Associates of Madison (healthcare)	unknown	2024-07	glassdoor	snippet	beh-onboard	q-it-analyst-technician.md	IT
+IT-32	IT	What would you do about a blue screen (BSOD)?	Sr. IT Specialist (senior title; the question fits junior roles)	Leidos	unknown	2025-10	glassdoor	snippet	win-os, ts-method	q-it-analyst-technician.md	IT
+IT-33	IT	How do you rank competing tickets by urgency, impact and resolution targets? (7 of 134 interviews; follow-ups on many requests at once and breaking ties)	IT support (mixed)	not shown (vendor removes employers)	unknown	2026-10 (last asked)	vendor	page	itil-ticket, cust-priority	q-it-analyst-technician.md	IT
+IT-34	SUP	A clinician is locked out while another user may be losing data. Which first, and what do you tell each? (5 of 134)	IT support (healthcare setting)	not shown	unknown	2026-08	vendor	page	cust-priority, win-ad, cust-explain	q-it-analyst-technician.md	IT
+IT-35	IT	An account keeps locking even with the correct password. How do you find the root cause? (2 of 134)	IT support	not shown	unknown	2026-11	vendor	page	win-ad, ts-method	q-it-analyst-technician.md	IT
+IT-36	IT	What shows an AD account is locked, and what are the steps to unlock it?	IT support	not shown	unknown	2026-05	vendor	page	win-ad	q-it-analyst-technician.md	IT
+IT-37	IT	A user gets Microsoft sign-in approval prompts they did not request. What do you check, and why is a password reset not enough?	IT support	not shown	unknown	2026-10	vendor	page	m365, it-security, auth	q-it-analyst-technician.md	IT
+IT-38	IT	A USB printer will not connect. What do you check first?	IT support	not shown	unknown	2026-06	vendor	page	hw-pc	q-it-analyst-technician.md	IT
+IT-39	IT	How do you recover an email deleted from Deleted Items? Follow-up: Outlook online versus offline mode.	IT support	not shown	unknown	2026-08	vendor	page	m365	q-it-analyst-technician.md	IT
+IT-40	NET	On VPN the user reaches no internal subnets. How do you tell routing, DNS and split-tunnel problems apart? (2 of 134; follow-ups on VPN client settings and explaining a DNS-over-VPN failure to a non-technical user)	IT support	not shown	unknown	2026-09	vendor	page	net-vpn-firewall, net-dns, it-remote, cust-explain	q-it-analyst-technician.md	IT
+IT-41	NET	Only one user has no Wi-Fi. How do you troubleshoot it step by step? (2 of 134)	IT support	not shown	unknown	2026-08	vendor	page	net-wifi, ts-method	q-it-analyst-technician.md	IT
+IT-42	NET	Guide a Windows user with no internet. Follow-up: which command shows the full IP configuration, mask included? (3 of 134)	IT support	not shown	unknown	2026-10	vendor	page	net-tools, net-ip-subnet, it-remote	q-it-analyst-technician.md	IT
+IT-43	NET	How do you diagnose a DHCP problem, and what scope issues stop address assignment? Follow-up: how DHCP identifies a device.	IT support	not shown	unknown	2026-02	vendor	page	net-dhcp	q-it-analyst-technician.md	IT
+IT-44	IT	How do you enroll a device in Intune? Follow-up: how configuration policies and Conditional Access work together.	IT support	not shown	unknown	2026-08	vendor	page	m365, auth	q-it-analyst-technician.md	IT
+IT-45	IT	What signs show an email is spam or phishing? (2 of 134)	IT support	not shown	unknown	2026-10	vendor	page	it-security	q-it-analyst-technician.md	IT
+IT-46	SUP	A VIP calls in a panic saying everything is down. How do you respond while still moving toward a fix?	IT Technician	not shown (prep list)	unknown	2025-12	vendor	snippet	cust-angry, cust-priority, incident	q-it-analyst-technician.md	IT
+IT-47	IT	A user says their computer is running slowly. What steps do you take?	IT Support Technician	not shown (prep list)	unknown	2025-04	vendor	snippet	win-os, ts-method	q-it-analyst-technician.md	IT
+SRE-01	LINUX	Merge two sorted lists into one sorted list; explain complexity and trade-offs between approaches.	SRE, mid-level	Google	phone screen	2026-05	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-02	LINUX	In a directed acyclic graph, find a node that two start nodes both reach in the same number of hops.	SRE, mid-level	Google	coding	2026-05	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-03	LINUX	Decide whether a string fits a pattern where ? matches any single character.	SRE, mid-level	Google	coding	2026-05	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-04	LINUX	Follow-up: generate every string the pattern can produce, with time and space complexity.	SRE, mid-level	Google	coding	2026-05	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-05	LINUX	Follow-up: what happens with 50 or more wildcards? Discuss the combinatorial explosion.	SRE, mid-level	Google	coding	2026-05	leetcode	browser	code-algo, scale	q-sre.md	SRE
+SRE-06	LINUX	Follow-up: can the generation be parallelized across machines to cope with the explosion at scale?	SRE, mid-level	Google	coding	2026-05	leetcode	browser	scale, design	q-sre.md	SRE
+SRE-07	SUP	Googleyness and Leadership: about 10 questions on conflict, ownership, ambiguity, hard decisions, cross-team work.	SRE, mid-level	Google	behavioral	2026-05	leetcode	browser	beh-story	q-sre.md	SRE
+SRE-08	SUP	Walk through your current role and duties, and say why you want Google SRE.	SRE, systems track, L4	Google	recruiter	2025-12	vendor	browser	beh-resume, beh-why	q-sre.md	SRE
+SRE-09	SUP	Software engineering or systems engineering SRE track? Linux or networking for the domain round?	SRE, systems track, L4	Google	recruiter	2025-12	vendor	browser	other:track-choice	q-sre.md	SRE
+SRE-10	NET	You type a URL in a browser: drive the full path from DNS and system calls to interrupts and sockets.	SRE, systems track, L4	Google	technical	2025-12	vendor	browser	net-url, net-dns, linux-internals	q-sre.md	SRE
+SRE-11	SUP	What are you most proud of in your career? Walk me through your last year of work.	SRE	Google	recruiter	2026-04	vendor	browser	beh-story, beh-resume	q-sre.md	SRE
+SRE-12	LINUX	Find the duplicate entries in a file.	SRE	Google	phone screen	2026-11	vendor	page	code-script	q-sre.md	SRE
+SRE-13	LINUX	Parse an input file and return a computed value; then handle empty files, huge inputs and lines that fail to parse.	SRE	Google	phone screen	2026-11	vendor	page	code-script	q-sre.md	SRE
+SRE-14	LINUX	How do interrupts and signal handlers work, and what does a signal mask do?	SRE	Google	technical	2026-11	vendor	page	linux-proc, linux-internals	q-sre.md	SRE
+SRE-15	LINUX	Hard link versus soft link, and what an inode holds.	SRE	Google	technical	2026-11	vendor	page	linux-disk, linux-internals	q-sre.md	SRE
+SRE-16	LINUX	What does the system load figure actually measure?	SRE	Google	technical	2026-11	vendor	page	linux-perf	q-sre.md	SRE
+SRE-17	LINUX	How do you find and clean up zombie processes?	SRE	Google	technical	2026-11	vendor	page	linux-proc	q-sre.md	SRE
+SRE-18	LINUX	What happens to a tmux session when the SSH connection drops?	SRE	Google	technical	2026-11	vendor	page	linux-proc, linux-ssh	q-sre.md	SRE
+SRE-19	DEVOPS	Errors started after a recent deployment: find the root cause, then give short-term and long-term fixes.	SRE	Google	technical	2026-11	vendor	page	ts-method, incident, cicd	q-sre.md	SRE
+SRE-20	LINUX	A cron job failed but its log shows no error. Investigate.	SRE	Google	technical	2026-11	vendor	page	ts-method, linux-logs	q-sre.md	SRE
+SRE-21	LINUX	The disk shows 100% used but du totals do not add up. Why, and what next?	SRE	Google	technical	2026-11	vendor	page	linux-disk	q-sre.md	SRE
+SRE-22	LINUX	A process is stuck in D state. What does that mean and what do you check?	SRE	Google	technical	2026-11	vendor	page	linux-proc, linux-perf	q-sre.md	SRE
+SRE-23	DEVOPS	A pod restarts every few minutes with exit code 137. Troubleshoot it.	SRE	Google	technical	2026-11	vendor	page	k8s, linux-perf	q-sre.md	SRE
+SRE-24	LINUX	NALSD: design real-time sentiment analysis over social media (other reported prompts: ad bidding, a multiplayer game).	SRE	Google	technical	2026-11	vendor	page	design, scale	q-sre.md	SRE
+SRE-25	LINUX	Read a dinosaur data CSV file, process it, and print specific results.	Production Engineer, E4	Meta	phone screen	2025-03	blog	page	code-script	q-sre.md	SRE
+SRE-26	LINUX	Goat Latin: rewrite each word of a sentence by simple rules (LeetCode easy).	Production Engineer, E4	Meta	phone screen	2025-03	blog	page	code-algo	q-sre.md	SRE
+SRE-27	LINUX	A small website is down; find out why while the interviewer changes the details. The cause was a full disk.	Production Engineer, E4	Meta	phone screen	2025-03	blog	page	ts-method, linux-disk	q-sre.md	SRE
+SRE-28	LINUX	Onsite file parsing problem with many follow-ups that optimize and extend the solution.	Production Engineer, E4	Meta	coding	2025-03	blog	page	code-script	q-sre.md	SRE
+SRE-29	LINUX	Linux round: memory management, processes, file systems, security basics, basic networking.	Production Engineer, E4	Meta	technical	2025-03	blog	page	linux-internals, linux-proc, linux-perms	q-sre.md	SRE
+SRE-30	SUP	Behavioral: collaboration, conflict resolution and technical leadership in past work.	Production Engineer, E4	Meta	behavioral	2025-03	blog	page	beh-story	q-sre.md	SRE
+SRE-31	LINUX	A hard variant of a Battleship board problem (grid search, BFS or DFS).	Production Engineer	Meta	phone screen	2025-09	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-32	LINUX	Read several files and print the words they share, with the files each word appears in.	Production Engineer	Meta	phone screen	2025-09	leetcode	browser	code-script	q-sre.md	SRE
+SRE-33	DEVOPS	A site goes down often. CPU, disk and I/O metrics are already given. What else do you collect from the system?	Production Engineer	Meta	phone screen	2025-09	leetcode	browser	ts-method, obs, linux-perf	q-sre.md	SRE
+SRE-34	LINUX	A version of Robot Room Cleaner with relaxed constraints.	Production Engineer, E5	Meta	phone screen	2025-05	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-35	LINUX	Valid Palindrome.	Production Engineer, E5	Meta	coding	2025-05	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-36	LINUX	Read two CSV files, calculate, and print a combined result (the dinosaur style task).	Production Engineer, E5	Meta	coding	2025-05	leetcode	browser	code-script	q-sre.md	SRE
+SRE-37	LINUX	Design a CI/CD pipeline that upgrades the kernel on thousands of machines across several data centers.	Production Engineer, E5	Meta	technical	2025-05	leetcode	browser	design, cicd, linux-boot	q-sre.md	SRE
+SRE-38	SUP	Tell me about convincing someone to change their mind, then finding out you were wrong.	Production Engineer, E5	Meta	behavioral	2025-05	leetcode	browser	beh-story	q-sre.md	SRE
+SRE-39	LINUX	OS round: memory management, process and thread management, the VFS; second half is troubleshooting.	Production Engineer, E5	Meta	technical	2025-05	leetcode	browser	linux-internals, linux-proc, ts-method	q-sre.md	SRE
+SRE-40	LINUX	Print the N most frequent words in a text file, taking the file name and N as arguments.	Production Engineer intern	Meta	coding	2024-12	leetcode	browser	code-script	q-sre.md	SRE
+SRE-41	LINUX	Follow-up: missing file, error handling, fewer unique words than N; sorting versus a heap.	Production Engineer intern	Meta	coding	2024-12	leetcode	browser	code-script	q-sre.md	SRE
+SRE-42	LINUX	Count friend requests in a group under age rules (a variant of Friends of Appropriate Ages).	Production Engineer intern	Meta	coding	2024-12	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-43	LINUX	Systems round drifted into system design down to a database schema; socket calls such as listen came up.	Production Engineer intern	Meta	technical	2025-01	leetcode	browser	design, linux-internals, net-tcp	q-sre.md	SRE
+SRE-44	NET	Two routers are connected to one switch. How do they talk to each other?	Network Production Engineer, new grad	Meta	technical	2025-03	leetcode	browser	net-ip-subnet, net-routing-nat	q-sre.md	SRE
+SRE-45	NET	Follow-up: how does ARP work, in depth?	Network Production Engineer, new grad	Meta	technical	2025-03	leetcode	browser	net-ip-subnet, net-osi	q-sre.md	SRE
+SRE-46	NET	Follow-up: how does a ping travel there and back?	Network Production Engineer, new grad	Meta	technical	2025-03	leetcode	browser	net-tools, net-ip-subnet	q-sre.md	SRE
+SRE-47	NET	Follow-up: how would you design the same setup with IPv6?	Network Production Engineer, new grad	Meta	technical	2025-03	leetcode	browser	net-ip-subnet	q-sre.md	SRE
+SRE-48	NET	A server is not working. After your checks, the cause is in TCP. How do you fix it?	Network Production Engineer, new grad	Meta	technical	2025-03	leetcode	browser	ts-method, net-tcp	q-sre.md	SRE
+SRE-49	NET	How does a switch deal with poor packet quality? The expected answer was a named protocol.	Network Production Engineer, new grad	Meta	technical	2025-03	leetcode	browser	net-osi	q-sre.md	SRE
+SRE-50	LINUX	A function returns stories with popularity scores, some repeated; return the top 5 above a cutoff.	Production Engineer	Meta	phone screen	2026-12	vendor	page	code-script	q-sre.md	SRE
+SRE-51	LINUX	What happens from power-on of a Linux machine until the login prompt?	Production Engineer	Meta	phone screen	2026-12	vendor	page	linux-boot	q-sre.md	SRE
+SRE-52	LINUX	In /tmp, you create a file and run it, and get Permission denied. Why? Then: how do Linux permissions work?	Production Engineer	Meta	phone screen	2026-12	vendor	page	linux-perms, linux-disk	q-sre.md	SRE
+SRE-53	LINUX	A program hangs in your shell: stop it; what kill -9 means; other signals; shield a process without changing its code.	Production Engineer	Meta	phone screen	2026-12	vendor	page	linux-proc	q-sre.md	SRE
+SRE-54	LINUX	Design a distributed message broker.	Production Engineer	Meta	technical	2026-12	vendor	page	design	q-sre.md	SRE
+SRE-55	LINUX	LeetCode easy two-pointer problem inside the hiring manager screen.	SRE, ICT3 to ICT4	Apple	hiring manager	2024-04	blind	browser	code-algo	q-sre.md	SRE
+SRE-56	LINUX	How does ls -l work at a low level?	SRE, ICT3 to ICT4	Apple	hiring manager	2024-04	blind	browser	linux-internals, linux-disk	q-sre.md	SRE
+SRE-57	LINUX	File descriptors and inodes.	SRE, ICT3 to ICT4	Apple	hiring manager	2024-04	blind	browser	linux-internals, linux-disk	q-sre.md	SRE
+SRE-58	LINUX	System calls: fork, the exec family, opendir and stat.	SRE, ICT3 to ICT4	Apple	hiring manager	2024-04	blind	browser	linux-internals, linux-proc	q-sre.md	SRE
+SRE-59	LINUX	Inter-process communication, virtual address space and memory isolation.	SRE, ICT3 to ICT4	Apple	hiring manager	2024-04	blind	browser	linux-internals	q-sre.md	SRE
+SRE-60	LINUX	SSH does not work but you have console access. Troubleshoot, choosing each next step yourself.	SRE, ICT3 to ICT4	Apple	technical	2024-04	blind	browser	linux-ssh, ts-method	q-sre.md	SRE
+SRE-61	LINUX	Follow-up: dig into /proc, memory management, and how the shell interprets a command.	SRE, ICT3 to ICT4	Apple	technical	2024-04	blind	browser	linux-internals, linux-perf	q-sre.md	SRE
+SRE-62	NET	Deep dive on TCP, TLS, HTTP and DNS: the path of a request to icloud.com.	SRE, ICT3 to ICT4	Apple	technical	2024-04	blind	browser	net-url, net-tcp, net-tls, net-dns	q-sre.md	SRE
+SRE-63	LINUX	Coding: a LeetCode easy plus a medium BFS or DFS problem.	SRE, ICT3 to ICT4	Apple	coding	2024-04	blind	browser	code-algo	q-sre.md	SRE
+SRE-64	LINUX	Design a GitHub clone, with focus on load balancing and observability.	SRE, ICT3 to ICT4	Apple	technical	2024-04	blind	browser	design, net-lb, obs	q-sre.md	SRE
+SRE-65	SUP	Senior manager call: your motivations and the team's challenges.	SRE, ICT3 to ICT4	Apple	hiring manager	2024-05	blind	browser	beh-why	q-sre.md	SRE
+SRE-66	SUP	Hiring manager: your incident management experience, working with little support, deep dive into past projects.	iCloud SRE	Apple	hiring manager	2025-05	blog	page	incident, beh-resume	q-sre.md	SRE
+SRE-67	LINUX	Compress strings or arrays by a given pattern; cover input types, edge cases and test cases you missed.	iCloud SRE	Apple	phone screen	2025-05	blog	page	code-algo	q-sre.md	SRE
+SRE-68	LINUX	Array problem like Valid Triangle Number: brute force first, then optimize.	Senior SWE/SRE	Bloomberg	phone screen	2025-03	blog	page	code-algo	q-sre.md	SRE
+SRE-69	LINUX	Follow-up on Python internals: list versus dict, the collections module, .pyc files, speed of each structure.	Senior SWE/SRE	Bloomberg	phone screen	2025-03	blog	page	code-script, other:python-internals	q-sre.md	SRE
+SRE-70	NET	TCP versus UDP at a high level, and DNS basics.	Senior SWE/SRE	Bloomberg	phone screen	2025-03	blog	page	net-tcp, net-dns	q-sre.md	SRE
+SRE-71	SUP	A website is down after a deployment, on a system you do not know. Troubleshoot.	Senior SWE/SRE	Bloomberg	technical	2025-03	blog	page	ts-method, incident	q-sre.md	SRE
+SRE-72	SUP	Follow-up: confirm it is down for everyone, not just you; inform stakeholders; alerting; who to bring in.	Senior SWE/SRE	Bloomberg	technical	2025-03	blog	page	incident, obs	q-sre.md	SRE
+SRE-73	LINUX	Design a store for IP addresses (a data structure problem).	Senior SWE/SRE	Bloomberg	coding	2025-03	blog	page	code-algo, net-ip-subnet	q-sre.md	SRE
+SRE-74	DEVOPS	Why do pods take a long time to start during high traffic?	Senior SWE/SRE	Bloomberg	technical	2025-03	blog	page	k8s, scale	q-sre.md	SRE
+SRE-75	SUP	Pick your favorite automation project and walk through how you built it.	Senior SWE/SRE	Bloomberg	technical	2025-03	blog	page	beh-resume	q-sre.md	SRE
+SRE-76	SUP	How do you explain technical ideas to others, and what is your working style?	Senior SWE/SRE	Bloomberg	behavioral	2025-03	blog	page	cust-explain, beh-onboard	q-sre.md	SRE
+SRE-77	SUP	Working in distributed teams, handling conflict, and how you collaborate.	Senior SWE/SRE	Bloomberg	hiring manager	2025-03	blog	page	beh-story	q-sre.md	SRE
+SRE-78	LINUX	Log parsing problem (the candidate used bash and Python).	SRE-2	Etsy	coding	2025-04	blog	page	code-script	q-sre.md	SRE
+SRE-79	LINUX	Design the platform for an existing app: database, logging, metrics and monitoring, deployment.	SRE-2	Etsy	technical	2025-04	blog	page	design, obs, cicd	q-sre.md	SRE
+SRE-80	SUP	Deep dive on a past project: key decisions, why you made them, what you would change.	SRE-2	Etsy	technical	2025-04	blog	page	beh-resume	q-sre.md	SRE
+SRE-81	SUP	Behavioral questions tied to the company's core values.	SRE-2	Etsy	behavioral	2025-04	blog	page	beh-story, beh-why	q-sre.md	SRE
+SRE-82	LINUX	Build a grep-like command line tool in 45 minutes, using only built-in modules.	Senior Production Engineer (SRE)	Cisco ThousandEyes	coding	2025-05	blog	page	code-script	q-sre.md	SRE
+SRE-83	SUP	Scenarios on service readiness checks, troubleshooting method, incident management and change management.	Senior Production Engineer (SRE)	Cisco ThousandEyes	technical	2025-05	blog	page	incident, ts-method, cicd	q-sre.md	SRE
+SRE-84	DEVOPS	SLI and SLO concepts, and how you would implement them.	Senior Production Engineer (SRE)	Cisco ThousandEyes	technical	2025-05	blog	page	sre-slo	q-sre.md	SRE
+SRE-85	DEVOPS	Live shell: debug and fix a pod in CrashLoopBackOff, then rapid-fire Kubernetes and Linux questions.	Senior Production Engineer (SRE)	Cisco ThousandEyes	hands-on	2025-05	blog	page	k8s, linux-cmd	q-sre.md	SRE
+SRE-86	LINUX	Design a service at scale (details behind a paywall).	Senior Production Engineer (SRE)	Cisco ThousandEyes	technical	2025-05	blog	page	design, scale	q-sre.md	SRE
+SRE-87	LINUX	Unix round: share your screen and fix Linux problems live (described by a commenter, not the asker).	Senior SRE	Cisco Meraki	hands-on	2025-05	blind	browser	ts-method, linux-cmd	q-sre.md	SRE
+SRE-88	LINUX	Build an in-memory TCP key-value server (SET, GET, DEL, errors for bad commands) with sockets.	SRE	Media.net	coding	2026-08	leetcode	browser	code-script, net-tcp	q-sre.md	SRE
+SRE-89	NET	Follow-up: put a transparent proxy between the client and the server.	SRE	Media.net	coding	2026-08	leetcode	browser	net-lb, code-script	q-sre.md	SRE
+SRE-90	NET	Follow-up: replace the server with several backends behind a load balancer you write.	SRE	Media.net	coding	2026-08	leetcode	browser	net-lb, code-script	q-sre.md	SRE
+SRE-91	NET	Defend your code; compare load balancing algorithms such as round robin, least connections, IP hash.	SRE	Media.net	technical	2026-08	leetcode	browser	net-lb	q-sre.md	SRE
+SRE-92	DB	Consistent hashing and the CAP theorem.	SRE	Media.net	technical	2026-08	leetcode	browser	db-dist, scale	q-sre.md	SRE
+SRE-93	LINUX	High-level design basics and low-level design patterns such as Factory.	SRE	Media.net	technical	2026-08	leetcode	browser	design	q-sre.md	SRE
+SRE-94	DEVOPS	Design a metrics ingestion and alerting system at scale.	Senior SRE	Datadog	technical	2026-08	vendor	page	obs, design	q-sre.md	SRE
+SRE-95	DEVOPS	Follow-up: how does the system tell a missing metric from one that arrived late over the network?	Senior SRE	Datadog	technical	2026-08	vendor	page	obs	q-sre.md	SRE
+SRE-96	SUP	On-call round: walk through a real past incident and name each decision point.	Senior SRE	Datadog	technical	2026-08	vendor	page	incident	q-sre.md	SRE
+SRE-97	SUP	Questions about a specific low-latency network card brand (Solarflare).	SRE	Citadel	technical	2025	blog	page	other:nic-hardware	q-sre.md	SRE
+SRE-98	DB	SQL challenges on optimizing complex queries.	SRE or DevOps	Quant and fintech firms (not named)	assessment	2025	blog	page	db-sql, db-trouble	q-sre.md	SRE
+SRE-99	LINUX	Coding that mixes algorithms with practical log parsing and financial data processing.	SRE or DevOps	Quant and fintech firms (not named)	coding	2025	blog	page	code-script, code-algo	q-sre.md	SRE
+SRE-100	LINUX	Graph traversal problems asked in SRE interviews.	SRE	Not named	coding	2025	blog	page	code-algo	q-sre.md	SRE
+SRE-101	LINUX	Implement an LRU cache.	SRE	Google	unknown	2026-10	vendor	browser	code-algo	q-sre.md	SRE
+TAM-01	NET	Explain the different types of encryption.	TAM	Google	unknown	2025-12	glassdoor	snippet	security	q-tam.md	TAM
+TAM-02	NET	How do OAuth 2.0 and OpenID Connect relate to each other?	TAM	Okta	technical	2024-03	glassdoor	snippet	auth	q-tam.md	TAM
+TAM-03	SUP	A customer is annoyed at the turnaround time on a new implementation or issue. How do you handle it?	TAM	New Relic	unknown	2025-07	glassdoor	snippet	cust-angry, tam-account	q-tam.md	TAM
+TAM-04	SUP	Pitch to a panel of sales and customer leaders who play the client, then answer their business questions.	TAM	New Relic	panel	2024-01	glassdoor	snippet	tam-present, cust-roleplay	q-tam.md	TAM
+TAM-05	DEVOPS	Why would you recommend particular New Relic services to particular customers and their pain points?	Technical services manager	New Relic	unknown	2025-06	glassdoor	snippet	product, tam-account	q-tam.md	TAM
+TAM-06	DEVOPS	Take-home: set up the New Relic agent in a demo project.	Customer-facing role (title not in snippet)	New Relic	take-home	2024-12	glassdoor	snippet	product, obs	q-tam.md	TAM
+TAM-07	DEVOPS	What is your experience with enterprise observability tools or the SIEM domain?	CSM	Splunk	unknown	2024-11	glassdoor	snippet	obs, security, beh-resume	q-tam.md	TAM
+TAM-08	SUP	How would you drive adoption and consumption for a customer who has gone quiet or disengaged?	CSAM	Microsoft	unknown	2024	glassdoor	snippet	tam-account	q-tam.md	TAM
+TAM-09	SUP	After basic questions, give a mock presentation built on stated assumptions.	CSM	Cloudflare	panel	2025-09	glassdoor	snippet	tam-present	q-tam.md	TAM
+TAM-10	SUP	How would you handle two or more critical incident bridges at the same time?	Support account manager	ServiceNow	unknown	2025	glassdoor	snippet	incident, cust-priority	q-tam.md	TAM
+TAM-11	DEVOPS	Observability concepts and the Datadog product (topic only; candidate said limited observability knowledge sank them).	TAM	Datadog	technical	2026	glassdoor	snippet	obs, product	q-tam.md	TAM
+TAM-12	SUP	How do you prioritize a set of customers and manage your time?	CSM	MongoDB	unknown	2024-26*	glassdoor	snippet	cust-priority, tam-account	q-tam.md	TAM
+TAM-13	SUP	How do you derisk churn in your accounts?	CSM	MongoDB	unknown	2024-26*	glassdoor	snippet	tam-account	q-tam.md	TAM
+TAM-14	SUP	Tell me about a joint account plan with your account team that drove a good customer outcome.	CSM	MongoDB	unknown	2024-26*	glassdoor	snippet	tam-account, beh-story	q-tam.md	TAM
+TAM-15	SUP	How do you handle a tough customer?	CSM	MongoDB	unknown	2024-26*	glassdoor	snippet	cust-angry	q-tam.md	TAM
+TAM-16	DB	How much do you know about MongoDB Atlas?	CSM	MongoDB	unknown	2024-26*	glassdoor	snippet	product	q-tam.md	TAM
+TAM-17	SUP	Why do you want to work in tech, and in databases in particular?	CSM	MongoDB	unknown	2024-26*	glassdoor	snippet	beh-why	q-tam.md	TAM
+TAM-18	DB	Generic SQL and NoSQL technology questions (topic only).	CSM	MongoDB	unknown	2024-26*	glassdoor	snippet	db-dist, db-sql	q-tam.md	TAM
+TAM-19	SUP	Hiring manager round on customer engagement, technical storytelling, problem solving and why MongoDB (topics).	Technical customer-facing role (title not in snippet)	MongoDB	hiring manager	2026	glassdoor	snippet	cust-explain, beh-story, beh-why	q-tam.md	TAM
+TAM-20	SUP	Why Microsoft, and why the CSAM role?	CSAM	Microsoft	unknown	2024-26?	glassdoor	snippet	beh-why	q-tam.md	TAM
+TAM-21	SUP	Tell me about a time you dealt with a difficult customer.	CSAM	Microsoft	unknown	2024-26?	glassdoor	snippet	beh-story, cust-angry	q-tam.md	TAM
+TAM-22	IT	A customer is rolling out Teams. How would you help make it a success?	CSAM	Microsoft	unknown	2024-26?	glassdoor	snippet	m365, tam-account	q-tam.md	TAM
+TAM-23	SUP	What would you do if you were not meeting your targets?	CSAM	Microsoft	unknown	2024-26?	glassdoor	snippet	beh-story	q-tam.md	TAM
+TAM-24	SUP	Describe how you would support a customer with critical issues, and how you handle stress and multitasking.	CSAM	Microsoft	unknown	2024-26?	glassdoor	snippet	incident, cust-priority	q-tam.md	TAM
+TAM-25	DEVOPS	What do you know about IoT, SaaS and on-premises Microsoft solutions?	CSAM	Microsoft	unknown	2024-26?	glassdoor	snippet	product, cloud-azure	q-tam.md	TAM
+TAM-26	SUP	Describe a successful project you managed and what you could have done better.	CSAM	Microsoft	unknown	2024-26?	glassdoor	snippet	beh-resume, beh-story	q-tam.md	TAM
+TAM-27	SUP	How would you approach a customer who reacted badly to support?	CSAM	Microsoft	unknown	2024-26?	glassdoor	snippet	cust-angry	q-tam.md	TAM
+TAM-28	SUP	Describe working with people outside your own team to resolve a critical issue.	CSAM	Microsoft	unknown	2024-26?	glassdoor	snippet	beh-story, incident	q-tam.md	TAM
+TAM-29	SUP	Role play: run a service review with a customer, then discuss it.	CSAM	Microsoft	panel	2024-26?	glassdoor	snippet	cust-roleplay, tam-account	q-tam.md	TAM
+TAM-30	SUP	Demo or present a Customer Success delivery review.	CSAM	Microsoft	panel	2024-26?	glassdoor	snippet	tam-present, tam-account	q-tam.md	TAM
+TAM-31	SUP	How do you work with a risk-averse customer? (topic only)	CSAM	Microsoft	unknown	2024-26?	glassdoor	snippet	tam-account	q-tam.md	TAM
+TAM-32	IT	A question on Power Platform (topic only).	Customer success (title not confirmed)	Microsoft	unknown	2024-26?	glassdoor	snippet	product, m365	q-tam.md	TAM
+TAM-33	DEVOPS	Technical DevOps and coding questions (topic only).	Customer success (title not confirmed)	Microsoft	unknown	2024-26?	glassdoor	snippet	cicd, code-script	q-tam.md	TAM
+TAM-34	SUP	What project management tools have you used?	TAM	Google	unknown	2026-12	vendor	page	beh-resume, other:pm-tools	q-tam.md	TAM
+TAM-35	SUP	How do you keep data intact and correct during a data migration?	TAM	Google	unknown	2026-09	vendor	page	other:data-migration	q-tam.md	TAM
+TAM-36	LINUX	How does scaling out, compared with scaling up, affect load balancing and redundancy?	TAM	Google	unknown	2026-04	vendor	page	scale, net-lb	q-tam.md	TAM
+TAM-37	SUP	Explain a Google product to a non-technical client.	TAM	Google	unknown	2026-04	vendor	page	cust-explain, product	q-tam.md	TAM
+TAM-38	SUP	During a system failure, how do you keep communication smooth between engineers and the client?	TAM	Google	unknown	2026-02	vendor	page	incident, cust-explain	q-tam.md	TAM
+TAM-39	SUP	How do you handle objections in the sales process?	TAM	Google	unknown	2025 (approx.)	vendor	page	tam-account	q-tam.md	TAM
+TAM-40	SUP	Give an example of a successful upsell or cross-sell.	TAM	Google	unknown	2025 (approx.)	vendor	page	tam-account, beh-story	q-tam.md	TAM
+TAM-41	DEVOPS	Walk through migrating a company's on-premises infrastructure to the cloud.	TAM	Google	unknown	2025 (approx.)	vendor	page	cloud-gcp, design	q-tam.md	TAM
+TAM-42	SUP	How do you keep revenue growing in key accounts over the long term?	TAM	Google	unknown	2025 (approx.)	vendor	page	tam-account	q-tam.md	TAM
+TAM-43	SUP	Tell me about a time you persuaded a client to change their view.	TAM	Google	unknown	2024 (approx.)	vendor	page	beh-story	q-tam.md	TAM
+TAM-44	DB	How does Elastic's partner network add to its competitive advantage?	TAM	Elastic	unknown	2026-02	vendor	page	product, other:partners	q-tam.md	TAM
+TAM-45	SUP	Why are you interested in this position at Elastic?	TAM	Elastic	unknown	2024 (approx.)	vendor	page	beh-why	q-tam.md	TAM
+TAM-46	SUP	How do you handle a client who resists change?	TAM	Elastic	unknown	2024 (approx.)	vendor	page	tam-account, beh-story	q-tam.md	TAM
+TAM-47	SUP	How do you see customer expectations changing over the next few years?	TAM	Elastic	unknown	2024 (approx.)	vendor	page	other:industry-trends	q-tam.md	TAM
+TAM-48	DB	Explain the difference between SQL and NoSQL databases.	TAM	Elastic	unknown	2024 (approx.)	vendor	page	db-dist	q-tam.md	TAM
+TSEA-01	SUP	Describe difficult cases or difficult customers you have handled before	Technical Support Engineer	Cloudflare	unknown	2024-01	glassdoor	snippet	beh-story, cust-angry	q-tse-api-devtools.md	TSE
+TSEA-02	NET	Technical questions to check you know Cloudflare's products and the basics of how it works	Customer Solutions Engineer	Cloudflare	technical	2024-06	glassdoor	snippet	product, net-cdn	q-tse-api-devtools.md	TSE
+TSEA-03	NET	Explain TCP versus UDP	Technical Support Engineer	Cloudflare	technical	2025	glassdoor	snippet	net-tcp	q-tse-api-devtools.md	TSE
+TSEA-04	NET	DNS and IP address basics	Technical Support Engineer	Cloudflare	technical	2025	glassdoor	snippet	net-dns, net-ip-subnet	q-tse-api-devtools.md	TSE
+TSEA-05	NET	What is a DDoS attack?	Technical Support Engineer	Cloudflare	technical	2025	glassdoor	snippet	security	q-tse-api-devtools.md	TSE
+TSEA-06	NET	Walk through the OSI model	Technical Support Engineer	Cloudflare	technical	2025	glassdoor	snippet	net-osi	q-tse-api-devtools.md	TSE
+TSEA-07	SUP	Take-home or skills test sent before the screening interview (content not recorded)	Technical Support Engineer	Cloudflare	assessment	2025	glassdoor	snippet	other:assessment	q-tse-api-devtools.md	TSE
+TSEA-08	NET	Tell me everything you know about HTTP	Solutions Engineer (adjacent role)	Cloudflare	technical	2026-04	glassdoor	snippet	net-http	q-tse-api-devtools.md	TSE
+TSEA-09	NET	Follow-up in the same screen: explain proxies	Solutions Engineer (adjacent role)	Cloudflare	technical	2026-04	glassdoor	snippet	net-lb	q-tse-api-devtools.md	TSE
+TSEA-10	SUP	Introduce yourself in under one minute	Solutions Engineer (adjacent role)	Cloudflare	unknown	2026-04	glassdoor	snippet	beh-resume	q-tse-api-devtools.md	TSE
+TSEA-11	NET	Technical questions on single sign-on (SSO)	Technical Support Engineer	Zendesk	technical	2024	glassdoor	snippet	auth	q-tse-api-devtools.md	TSE
+TSEA-12	NET	Technical questions on APIs	Technical Support Engineer	Zendesk	technical	2024	glassdoor	snippet	api	q-tse-api-devtools.md	TSE
+TSEA-13	SUP	Take-home technical tests between the video interviews (content not recorded)	Technical Support Engineer	Zendesk	take-home	2024	glassdoor	snippet	other:assessment	q-tse-api-devtools.md	TSE
+TSEA-14	SUP	Technical knowledge assessment built on troubleshooting scenarios	Technical Support Engineer	Zendesk	assessment	2025	glassdoor	snippet	ts-method	q-tse-api-devtools.md	TSE
+TSEA-15	SUP	Explain your method for finding the cause of a bug	Principal Technical Support Engineer	Zendesk	unknown	2025-05	glassdoor	snippet	ts-method	q-tse-api-devtools.md	TSE
+TSEA-16	SUP	Follow-up: how you get it fixed while keeping internal teams and the customer informed	Principal Technical Support Engineer	Zendesk	unknown	2025-05	glassdoor	snippet	cust-priority	q-tse-api-devtools.md	TSE
+TSEA-17	SUP	Situational: how would you help your team?	Premier Support Engineer	Zendesk	unknown	2025-11	glassdoor	snippet	beh-onboard	q-tse-api-devtools.md	TSE
+TSEA-18	DB	How strong is your SQL? The screen probed SQL skill and warned weak SQL would make the technical screen hard	Support Engineer	Supabase	phone screen	2025-08	glassdoor	snippet	db-sql	q-tse-api-devtools.md	TSE
+TSEA-19	DB	Explain Postgres row-level security	Support Engineer	Supabase	phone screen	2025-08	glassdoor	snippet	db-sql, security, product	q-tse-api-devtools.md	TSE
+TSEA-20	SUP	Explain a technical issue to someone with little technical knowledge	Technical Support (related role)	Twilio	unknown	2025	glassdoor	snippet	cust-explain	q-tse-api-devtools.md	TSE
+TSEA-21	LINUX	Technical coding challenge after the recruiter screen (content not recorded)	Technical Support Engineer	Twilio	coding	2025	glassdoor	snippet	code-script	q-tse-api-devtools.md	TSE
+TSEA-22	SUP	Scenario-based support questions	Technical Support Engineer	ServiceNow	unknown	2025	glassdoor	snippet	ts-method	q-tse-api-devtools.md	TSE
+TSEA-23	SUP	Explain inheritance and polymorphism	Technical Support Engineer	Salesforce	technical	2025 to 2026 (page level)	glassdoor	snippet	other:oop	q-tse-api-devtools.md	TSE
+TSEA-24	SUP	Overloading versus overriding	Technical Support Engineer	Salesforce	technical	2025 to 2026 (page level)	glassdoor	snippet	other:oop	q-tse-api-devtools.md	TSE
+TSEA-25	DB	Basic SQL concept questions	Technical Support Engineer	Salesforce	technical	2025 to 2026 (page level)	glassdoor	snippet	db-sql	q-tse-api-devtools.md	TSE
+TSEA-26	NET	SOAP versus REST APIs	Technical Support Engineer	Salesforce	technical	2025 to 2026 (page level)	glassdoor	snippet	api	q-tse-api-devtools.md	TSE
+TSEA-27	NET	How do you make an HTTP callout from Apex?	Technical Support Engineer	Salesforce	technical	2025 to 2026 (page level)	glassdoor	snippet	api, product	q-tse-api-devtools.md	TSE
+TSEA-28	SUP	Lightning Web Components lifecycle hooks	Technical Support Engineer	Salesforce	technical	2025 to 2026 (page level)	glassdoor	snippet	product	q-tse-api-devtools.md	TSE
+TSEA-29	SUP	Apex triggers: what they are and how they run	Technical Support Engineer	Salesforce	technical	2025 to 2026 (page level)	glassdoor	snippet	product	q-tse-api-devtools.md	TSE
+TSEA-30	SUP	How do you handle pressure and competing priorities?	Technical Support Engineer	Salesforce	behavioral	2025 to 2026 (page level)	glassdoor	snippet	cust-priority	q-tse-api-devtools.md	TSE
+TSEA-31	SUP	How do you handle a difficult customer?	Technical Support Engineer	Salesforce	behavioral	2025 to 2026 (page level)	glassdoor	snippet	cust-angry	q-tse-api-devtools.md	TSE
+TSEA-32	SUP	Written assessment: answer customer scenarios and technical questions; written English is checked too	Support Engineer	GitLab	assessment	2026-12 (page read)	employer	snippet	cust-roleplay, ts-method	q-tse-api-devtools.md	TSE
+TSEA-33	LINUX	Live break-fix: repair a broken GitLab instance you reach over SSH from your own Bash terminal	Support Engineer	GitLab	hands-on	2026-12 (page read)	employer	page	product, linux-ssh, ts-method	q-tse-api-devtools.md	TSE
+TSEA-34	LINUX	Live bug-fix scenario in the same 90-minute interview	Support Engineer	GitLab	hands-on	2026-12 (page read)	employer	page	product, code-script	q-tse-api-devtools.md	TSE
+TSEA-35	SUP	Customer scenario inside the technical interview	Support Engineer	GitLab	hands-on	2026-12 (page read)	employer	page	cust-roleplay	q-tse-api-devtools.md	TSE
+TSEA-36	SUP	How do you decide which of several tasks needs attention first?	Support Engineer	Atlassian	unknown	c. 2026-09	vendor	page	cust-priority	q-tse-api-devtools.md	TSE
+TSEA-37	SUP	How do you calm a frustrated customer while still working their issue?	Support Engineer	Atlassian	unknown	c. 2026-06	vendor	page	cust-angry	q-tse-api-devtools.md	TSE
+TSEA-38	NET	What do you do first when an account breach is suspected?	Support Engineer	Atlassian	unknown	c. 2026-05	vendor	page	security, incident	q-tse-api-devtools.md	TSE
+TSEA-39	SUP	What tools or resources do you use when you meet an unfamiliar technical problem?	Support Engineer	Atlassian	unknown	c. 2025-12	vendor	page	cust-unknown, beh-learn	q-tse-api-devtools.md	TSE
+TSEA-40	DB	How would you speed up a query that joins several tables?	Support Engineer	Atlassian	unknown	c. 2025-12	vendor	page	db-trouble	q-tse-api-devtools.md	TSE
+TSEA-41	NET	How do you investigate and fix a customer's slow network?	Support Engineer	Atlassian	unknown	c. 2025-12	vendor	page	ts-method, net-tools	q-tse-api-devtools.md	TSE
+TSEA-42	NET	What source IP does a client use when asking for a DHCP lease, and what are the four DHCP messages?	Support Engineer	Atlassian	unknown	c. 2024-12	vendor	page	net-dhcp	q-tse-api-devtools.md	TSE
+TSEA-43	SUP	What does a support engineer's typical day look like?	Support Engineer	Atlassian	unknown	c. 2024-12	vendor	page	beh-onboard	q-tse-api-devtools.md	TSE
+TSEA-44	SUP	Server-side versus client-side rendering: the differences and when to use each	Support Engineer	Atlassian	unknown	c. 2024-12	vendor	page	other:web-rendering	q-tse-api-devtools.md	TSE
+TSEA-45	LINUX	How can you free space in an LVM setup when no new disks are available?	Support Engineer	Atlassian	unknown	c. 2024-12	vendor	page	linux-disk	q-tse-api-devtools.md	TSE
+TSEA-46	SUP	What is virtualization, and what are its main types?	Technical Support Engineer	Cloudflare	unknown	c. 2026-10	vendor	page	other:virtualization	q-tse-api-devtools.md	TSE
+TSEA-47	SUP	When should a highly technical customer issue be escalated?	Technical Support Engineer	Cloudflare	unknown	c. 2026-03	vendor	page	cust-priority	q-tse-api-devtools.md	TSE
+TSEA-48	LINUX	How does UEFI improve boot security over BIOS?	Technical Support Engineer	Cloudflare	unknown	c. 2025-12	vendor	page	linux-boot, security	q-tse-api-devtools.md	TSE
+TSEA-49	SUP	What steps help an upset customer feel heard?	Technical Support Engineer	Cloudflare	unknown	c. 2025-12	vendor	page	cust-angry	q-tse-api-devtools.md	TSE
+TSEA-50	SUP	How do you reassure a customer whose fix is taking longer than expected?	Technical Support Engineer	Cloudflare	unknown	c. 2025-12	vendor	page	cust-angry, cust-explain	q-tse-api-devtools.md	TSE
+TSEA-51	LINUX	An app keeps closing at startup: what causes would you check?	Technical Support Engineer	Cloudflare	unknown	c. 2025-12	vendor	page	ts-method, linux-logs	q-tse-api-devtools.md	TSE
+TSEA-52	NET	How would you find the root cause of a user's slow internet?	Technical Support Engineer	Cloudflare	unknown	c. 2024-12	vendor	page	ts-method, net-tools	q-tse-api-devtools.md	TSE
+TSEC-01	DEVOPS	What is a managed identity (in Azure)?	Technical Support Engineer	Microsoft	technical	2024-09 (interview 2024-08)	other	browser	cloud-azure, auth	q-tse-cloud-vendors.md	TSE
+TSEC-02	NET	Scenario: work through a customer's networking issue	Technical Support Engineer	Microsoft	technical	2024-09 (interview 2024-08)	other	browser	ts-method, net-tools	q-tse-cloud-vendors.md	TSE
+TSEC-03	NET	General networking topic questions, after the scenario	Technical Support Engineer	Microsoft	technical	2024-09 (interview 2024-08)	other	browser	net-osi	q-tse-cloud-vendors.md	TSE
+TSEC-04	NET	Basic networking: DNS, DHCP, TCP and SSL	Technical Support Engineer	Microsoft	technical	2024-09	other	browser	net-dns, net-dhcp, net-tcp, net-tls	q-tse-cloud-vendors.md	TSE
+TSEC-05	NET	What do you know about DNS?	Technical Support Engineer	Microsoft	technical	2024-04	other	browser	net-dns	q-tse-cloud-vendors.md	TSE
+TSEC-06	DEVOPS	How would you deploy a virtual machine?	Technical Support Engineer	Microsoft	technical	2024-04	other	browser	cloud-azure	q-tse-cloud-vendors.md	TSE
+TSEC-07	DEVOPS	Troubleshoot a VM you cannot reach over RDP (reported as a "non-RDP scenario")	Technical Support Engineer	Microsoft	technical	2024-04	other	browser	cloud-azure, win-os, net-vpn-firewall, ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-08	SUP	What are your strengths and weaknesses?	Technical Support Engineer	Microsoft	behavioral (HR round)	2024-04	other	browser	beh-resume	q-tse-cloud-vendors.md	TSE
+TSEC-09	SUP	Describe a challenge you faced and how you overcame it	Technical Support Engineer	Microsoft	behavioral (HR round)	2024-04	other	browser	beh-story	q-tse-cloud-vendors.md	TSE
+TSEC-10	SUP	What are your day-to-day activities in your current job?	Technical Support Engineer	Microsoft	technical	2024-08	other	browser	beh-resume	q-tse-cloud-vendors.md	TSE
+TSEC-11	SUP	Tell me about yourself	Technical Support Engineer	Microsoft	technical	2024-08	other	browser	beh-resume	q-tse-cloud-vendors.md	TSE
+TSEC-12	IT	What is free/busy in Outlook (calendar availability)?	Technical Support Engineer (Exchange)	Microsoft	technical	2024-11 (interview before 2023-11)	other	browser	m365	q-tse-cloud-vendors.md	TSE
+TSEC-13	IT	What is Autodiscover?	Technical Support Engineer (Exchange)	Microsoft	technical	2024-11 (interview before 2023-11)	other	browser	m365	q-tse-cloud-vendors.md	TSE
+TSEC-14	SUP	What types of backup strategy are there?	Support Engineer	Microsoft	technical	2024-05 (interview before 2023-05)	other	browser	other:backup	q-tse-cloud-vendors.md	TSE
+TSEC-15	SUP	Follow-up: explain incremental, differential, synthetic full and active full backups	Support Engineer	Microsoft	technical	2024-05 (interview before 2023-05)	other	browser	other:backup	q-tse-cloud-vendors.md	TSE
+TSEC-16	SUP	Introduce yourself and walk through your resume, then technical questions, then HR questions	AI and ML Support Engineer (Sydney)	Microsoft	panel	2024-01	glassdoor	snippet	beh-resume	q-tse-cloud-vendors.md	TSE
+TSEC-17	SUP	Common causes of slow macOS performance, and how to fix them	Support Engineer	Microsoft	unknown	2026-12	vendor	page	other:macos, ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-18	NET	A device keeps dropping Wi-Fi at random: how do you fix it?	Support Engineer	Microsoft	unknown	2025 (approx)	vendor	page	net-wifi, ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-19	SUP	A time when standard troubleshooting failed and you had to be inventive	Support Engineer	Microsoft	unknown	2025 (approx)	vendor	page	beh-story, ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-20	IT	Why has UEFI replaced BIOS in modern computers?	Support Engineer	Microsoft	unknown	2025 (approx)	vendor	page	hw-pc	q-tse-cloud-vendors.md	TSE
+TSEC-21	SUP	Where do you start on an issue you know nothing about?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	cust-unknown, ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-22	IT	A customer's application keeps crashing: how do you debug it?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	ts-method, win-os	q-tse-cloud-vendors.md	TSE
+TSEC-23	LINUX	Which scripting language would you use to automate a daily task, and why?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	code-script	q-tse-cloud-vendors.md	TSE
+TSEC-24	SUP	What information do you collect for an intermittent issue?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-25	LINUX	How do you stop high CPU use from slowing a server over time?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	linux-perf	q-tse-cloud-vendors.md	TSE
+TSEC-26	SUP	Several problems at once: which do you fix first?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	cust-priority	q-tse-cloud-vendors.md	TSE
+TSEC-27	NET	When would a developer choose an SDK over an API, or the reverse?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	api	q-tse-cloud-vendors.md	TSE
+TSEC-28	IT	What software conflicts can make an application crash at launch?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	win-os, ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-29	LINUX	How do Windows and Linux differ in managing processes?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	linux-proc, win-os	q-tse-cloud-vendors.md	TSE
+TSEC-30	SUP	How do you handle a customer question you cannot answer?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	cust-unknown	q-tse-cloud-vendors.md	TSE
+TSEC-31	IT	A user forgot their password and is locked out of AD: how do you restore access?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	win-ad	q-tse-cloud-vendors.md	TSE
+TSEC-32	IT	How would you use Event Viewer or dump files to analyze a BSOD?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	win-os	q-tse-cloud-vendors.md	TSE
+TSEC-33	NET	Explain what a proxy is	Support Engineer	Microsoft	unknown	2024-08	vendor	page	net-lb	q-tse-cloud-vendors.md	TSE
+TSEC-34	NET	A ticket reports an "internal server error": what do you do?	Support Engineer	Microsoft	technical	2024-08	vendor	page	net-http, ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-35	SUP	A customer calls in 5 minutes about a technology you do not know: what do you do?	Support Engineer	Microsoft	technical (problem-solving round)	2024-08	vendor	page	cust-unknown	q-tse-cloud-vendors.md	TSE
+TSEC-36	SUP	In a hard situation, do you put the customer or the product first?	Support Engineer	Microsoft	unknown	2024-08	vendor	page	cust-priority	q-tse-cloud-vendors.md	TSE
+TSEC-37	NET	Users in one city report latency: how do you find the root cause?	Google Cloud (TSE track per snippet, not confirmed)	Google	technical (network troubleshooting round)	2026-03	glassdoor	snippet	ts-method, net-tools	q-tse-cloud-vendors.md	TSE
+TSEC-38	SUP	Customer handling questions	Google Cloud (as above)	Google	unknown	2026-03	glassdoor	snippet	other:customer-handling	q-tse-cloud-vendors.md	TSE
+TSEC-39	DB	SQL coding	Google Cloud (as above)	Google	coding	2026-03	glassdoor	snippet	db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-40	LINUX	Read and debug Python code (coding and debugging round)	Google Cloud (as above)	Google	coding	2026-03	glassdoor	snippet	code-script	q-tse-cloud-vendors.md	TSE
+TSEC-41	LINUX	Basic Linux questions and support scenarios	Google Cloud support role (per snippet)	Google	technical	2025-02	glassdoor	snippet	linux-cmd, ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-42	LINUX	Online test covering basic coding, DSA, networking, web technology and big data (topics only)	Technical Solutions Engineer	Google	assessment	2024-10 (interview before 2023-10)	other	browser	code-algo, net-osi, net-http, other:big-data	q-tse-cloud-vendors.md	TSE
+TSEC-43	LINUX	Coding test: LeetCode basics and time complexity	Technical Solutions Engineer	Google	coding	2024-10 (interview before 2023-10)	other	browser	code-algo	q-tse-cloud-vendors.md	TSE
+TSEC-44	SUP	What is Java?	Technical Support Engineer	Google	unknown	2026-10 (interview 2026-04)	other	browser	other:programming-basics	q-tse-cloud-vendors.md	TSE
+TSEC-45	DB	What is SQL and what is it mainly used for?	Technical Support Engineer	Google	unknown	2026-10 (interview 2026-04)	other	browser	db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-46	DB	What types of SQL join are there?	Technical Solutions Consultant (adjacent)	Google	phone screen	2025-03	medium	browser	db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-47	DB	Write two SQL queries; then rewrite a nested subquery using CASE	TSC (adjacent)	Google	phone screen	2025-03	medium	browser	db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-48	DB	Questions on SQL window functions	TSC (adjacent)	Google	phone screen	2025-03	medium	browser	db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-49	LINUX	Pandas: process a log file and calculate values from it	TSC (adjacent)	Google	technical	2025-03	medium	browser	code-script	q-tse-cloud-vendors.md	TSE
+TSEC-50	LINUX	A coding problem like Product of Array Except Self	TSC (adjacent)	Google	technical	2025-03	medium	browser	code-algo	q-tse-cloud-vendors.md	TSE
+TSEC-51	LINUX	Can a string be rearranged into a palindrome?	TSC (adjacent)	Google	technical	2025-03	medium	browser	code-algo	q-tse-cloud-vendors.md	TSE
+TSEC-52	DB	A troubleshooting scenario (database context)	TSC (adjacent)	Google	technical	2025-03	medium	browser	ts-method, db-trouble	q-tse-cloud-vendors.md	TSE
+TSEC-53	DB	Follow-ups on database indexing and query optimization, based on the candidate's own answers	TSC (adjacent)	Google	technical	2025-03	medium	browser	db-trouble	q-tse-cloud-vendors.md	TSE
+TSEC-54	DB	SQL with DENSE_RANK and RANK, then a two-part medium to hard query	TSC (adjacent)	Google	technical	2025-03	medium	browser	db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-55	LINUX	Design the database for a parking valet system	TSC (adjacent)	Google	technical	2025-03	medium	browser	design, db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-56	SUP	AI and ML theory, basic to medium, then an NLP question	TSC (adjacent)	Google	technical	2025-03	medium	browser	ai	q-tse-cloud-vendors.md	TSE
+TSEC-57	LINUX	Operating system, network, storage and cloud questions (topic level)	Cloud Support Engineer	Oracle	technical	2024-07	other	browser	linux-cmd, net-osi, other:storage, product	q-tse-cloud-vendors.md	TSE
+TSEC-58	LINUX	An application on a Linux VM in OCI stopped responding: how do you troubleshoot?	Technical Support Engineer	Oracle (OCI)	unknown	2026-02 (interview before 2025-02)	other	browser	ts-method, linux-perf, product	q-tse-cloud-vendors.md	TSE
+TSEC-59	NET	Two compute instances in the same VCN cannot talk to each other: what do you check?	Technical Support Engineer	Oracle (OCI)	unknown	2026-02 (interview before 2025-02)	other	browser	net-vpn-firewall, net-routing-nat, product	q-tse-cloud-vendors.md	TSE
+TSEC-60	SUP	Questions on the CX sales process	Technical Support Engineer (Oracle CX, not OCI)	Oracle	technical	2024-02 (interview 2024-01)	other	browser	product	q-tse-cloud-vendors.md	TSE
+TSEC-61	SUP	A round that checks communication skills	Cloud Support Engineer	IBM	recruiter (HR round)	2024-03 (interview 2024-02)	other	browser	other:communication	q-tse-cloud-vendors.md	TSE
+TSEC-62	SUP	Tell me about your projects and college life	Cloud Support Engineer	IBM	recruiter (HR round)	2024-03 (interview 2024-02)	other	browser	beh-resume	q-tse-cloud-vendors.md	TSE
+TSEC-63	SUP	Introduce yourself	Technical Support Engineer	Akamai	unknown	2025-11 (interview 2025-05)	other	browser	beh-resume	q-tse-cloud-vendors.md	TSE
+TSEC-64	SUP	What are your skills?	Technical Support Engineer	Akamai	unknown	2025-11 (interview 2025-05)	other	browser	beh-resume	q-tse-cloud-vendors.md	TSE
+TSEC-65	SUP	What can you contribute to the company?	Technical Support Engineer	Akamai	unknown	2025-11 (interview 2025-05)	other	browser	beh-why	q-tse-cloud-vendors.md	TSE
+TSED-01	DB	Online test task: write an SQL query and a Bash script (topics only)	Technical Support Engineer II (Paris)	Datadog	assessment	2025-03	glassdoor	snippet	db-sql, code-script	q-tse-data-observability.md	TSE
+TSED-02	DEVOPS	Online test task: install Docker and the Datadog Agent on a VM, then do configuration tasks from the docs	Technical Support Engineer II (Paris)	Datadog	assessment	2025-03	glassdoor	snippet	product, docker	q-tse-data-observability.md	TSE
+TSED-03	DEVOPS	Pair troubleshooting: fix a broken Agent integration (one case used the PostgreSQL integration), five problems in all	Technical Support Engineer (New York)	Datadog	hands-on	2024-09	glassdoor	snippet	product, ts-method, obs	q-tse-data-observability.md	TSE
+TSED-04	SUP	Live role play: interviewer acts as a customer with a problem now; ask questions and use the docs provided	Technical Support Engineer (Seoul)	Datadog	hands-on	2026-02	glassdoor	snippet	cust-roleplay, ts-method, product	q-tse-data-observability.md	TSE
+TSED-05	SUP	How would you write a reply to a support ticket?	Technical Support Engineer (Seoul)	Datadog	unknown	2026-02	glassdoor	snippet	cust-roleplay	q-tse-data-observability.md	TSE
+TSED-06	SUP	Tell me about a hard project you got through with little support	Technical Support Engineer	Datadog	behavioral	2024-11	glassdoor	snippet	beh-story	q-tse-data-observability.md	TSE
+TSED-07	SUP	How would you handle a frustrated customer on a live call?	Technical Support Engineer (New York)	Datadog	behavioral	2024-06	glassdoor	snippet	cust-angry	q-tse-data-observability.md	TSE
+TSED-08	SUP	How do you troubleshoot? Describe your method	Technical Support Engineer	Datadog	unknown	2025-04	other	browser	ts-method	q-tse-data-observability.md	TSE
+TSED-09	SUP	Tell me about your project	Technical Support Engineer	Datadog	unknown	2025-04	other	browser	beh-resume	q-tse-data-observability.md	TSE
+TSED-10	DB	How would you optimize a slow database?	Technical Services Engineer (Sydney)	MongoDB	technical	2025-03	glassdoor	snippet	db-trouble	q-tse-data-observability.md	TSE
+TSED-11	SUP	Walk through your Linux and Oracle DBA experience	Technical Services Engineer (Sydney)	MongoDB	technical	2025-03	glassdoor	snippet	beh-resume, linux-cmd	q-tse-data-observability.md	TSE
+TSED-12	SUP	Questions on your troubleshooting method	Technical Services Engineer (Sydney)	MongoDB	technical	2025-03	glassdoor	snippet	ts-method	q-tse-data-observability.md	TSE
+TSED-13	DB	Questions on indexing	Technical Services Engineer (Sydney)	MongoDB	technical	2025-03	glassdoor	snippet	db-trouble, product	q-tse-data-observability.md	TSE
+TSED-14	DEVOPS	What is the difference between a Kubernetes pod and a VM?	Support Engineer	Elastic	unknown	2024-07	glassdoor	snippet	k8s	q-tse-data-observability.md	TSE
+TSED-15	SUP	Describe a difficult moment in your last support job and how you handled it	Support Engineer (Bucharest)	Elastic	unknown	2026-03	glassdoor	snippet	beh-story	q-tse-data-observability.md	TSE
+TSED-16	DB	Medium to hard SQL problems in the style of LeetCode and HackerRank	Cloud Support Engineer (Dublin, CA)	Snowflake	technical	2024	glassdoor	snippet	db-sql	q-tse-data-observability.md	TSE
+TSED-17	SUP	OLAP versus OLTP	Cloud Support Engineer	Snowflake	technical	2024	glassdoor	snippet	other:olap-oltp	q-tse-data-observability.md	TSE
+TSED-18	DB	Questions on the Snowflake platform and its database	Cloud Support Engineer	Snowflake	technical	2024	glassdoor	snippet	product	q-tse-data-observability.md	TSE
+TSED-19	SUP	Snowflake ETL and ELT processes, and how strong your SQL is	Cloud Support Engineer	Snowflake	technical	2024	glassdoor	snippet	other:etl, product	q-tse-data-observability.md	TSE
+TSED-20	DB	HackerRank round with medium SQL questions	Support Engineer (Dublin)	Snowflake	assessment	2025-05	glassdoor	snippet	db-sql	q-tse-data-observability.md	TSE
+TSED-21	SUP	Hiring manager questions drawn from your resume	Support Engineer (Dublin)	Snowflake	hiring manager	2025-05	glassdoor	snippet	beh-resume	q-tse-data-observability.md	TSE
+TSED-22	NET	TCP/IP questions	Senior Support Engineer	Snowflake	technical	2025-10	glassdoor	snippet	net-tcp	q-tse-data-observability.md	TSE
+TSED-23	SUP	Cloud services questions	Senior Support Engineer	Snowflake	technical	2025-10	glassdoor	snippet	other:cloud-basics	q-tse-data-observability.md	TSE
+TSED-24	SUP	Explain a difficult situation or issue you handled at a past job	Senior Cloud Support Engineer	Snowflake	unknown	2025-03	other	browser	beh-story	q-tse-data-observability.md	TSE
+TSED-25	SUP	Customer advocacy: how you speak up for the customer	Senior Cloud Support Engineer	Snowflake	unknown	2025-03	other	browser	other:cust-advocacy	q-tse-data-observability.md	TSE
+TSED-26	SUP	Technical knowledge and troubleshooting skills tied to the job description	Senior Cloud Support Engineer	Snowflake	unknown	2025-03	other	browser	ts-method, beh-resume	q-tse-data-observability.md	TSE
+TSED-27	NET	What happens when you open a site like google.com, and how does DNS resolution work?	Technical Support Engineer	Confluent	technical	2026-08	other	browser	net-url, net-dns	q-tse-data-observability.md	TSE
+TSED-28	NET	How do you check that a service is running on a given port?	Technical Support Engineer	Confluent	technical	2026-08	other	browser	net-tools, linux-cmd	q-tse-data-observability.md	TSE
+TSED-29	NET	Follow-up: which commands check reachability, such as ping and telnet?	Technical Support Engineer	Confluent	technical	2026-08	other	browser	net-tools	q-tse-data-observability.md	TSE
+TSED-30	DEVOPS	Shared-screen session with many Ansible questions	Technical Support Engineer	Confluent	hands-on	2026-06	glassdoor	snippet	config-mgmt	q-tse-data-observability.md	TSE
+TSED-31	NET	Explain how traceroute works	Technical Solutions Engineer 2	Databricks	technical	2024-06	other	browser	net-tools	q-tse-data-observability.md	TSE
+TSED-32	NET	Follow-up: what is ICMP, and how does traceroute use it?	Technical Solutions Engineer 2	Databricks	technical	2024-06	other	browser	net-tools, net-osi	q-tse-data-observability.md	TSE
+TSED-33	DB	Spark and Hive partitioning	Technical Solutions Engineer (Bengaluru)	Databricks	technical	2025-01	glassdoor	snippet	product, scale	q-tse-data-observability.md	TSE
+TSED-34	DB	Spark architecture and performance tuning	Technical Solutions Engineer (Bengaluru)	Databricks	technical	2025-01	glassdoor	snippet	product, scale	q-tse-data-observability.md	TSE
+TSED-35	DEVOPS	Take-home: set up the New Relic agent in a demo project (topic only)	Technical Support Engineer (Bengaluru)	New Relic	take-home	2024	glassdoor	snippet	product, obs	q-tse-data-observability.md	TSE
+TSED-36	DEVOPS	Tell me what Docker does	Technical Support Engineer	New Relic	technical	2025-04	glassdoor	snippet	docker	q-tse-data-observability.md	TSE
+TSED-37	SUP	Basic features of the JavaScript language	Technical Support Engineer	New Relic	technical	2025-04	glassdoor	snippet	other:javascript	q-tse-data-observability.md	TSE
+TSED-38	SUP	How do you handle a difficult customer?	Technical Support Engineer	New Relic	behavioral	2025	glassdoor	snippet	cust-angry	q-tse-data-observability.md	TSE
+TSED-39	DEVOPS	Why would the contents of a file not be ingested?	Senior Technical Support Engineer	Splunk	technical	2024-07	glassdoor	snippet	product, linux-logs, ts-method	q-tse-data-observability.md	TSE
+TSED-40	NET	Networking questions	Technical Support Engineer	Splunk	technical	2024-10	glassdoor	snippet	net-tcp	q-tse-data-observability.md	TSE
+TSED-41	LINUX	Linux commands	Technical Support Engineer	Splunk	technical	2024-10	glassdoor	snippet	linux-cmd	q-tse-data-observability.md	TSE
+TSED-42	SUP	Scenario-based troubleshooting questions	Technical Support Engineer	Splunk	technical	2024-10	glassdoor	snippet	ts-method	q-tse-data-observability.md	TSE
+TSED-43	LINUX	Exercise: SSH into a test server and work with Linux commands	Technical Support Engineer	PagerDuty	hands-on	2025	glassdoor	snippet	linux-ssh, linux-cmd	q-tse-data-observability.md	TSE
+TSED-44	DB	How does AOF persistence (backup) work?	Technical Support Engineer	Redis	final	2025-04	glassdoor	snippet	product	q-tse-data-observability.md	TSE
+TSED-45	DB	How does high availability work in Redis?	Technical Support Engineer	Redis	final	2025-04	glassdoor	snippet	product, db-dist	q-tse-data-observability.md	TSE
+TSED-46	DB	How does Redis clustering work?	Technical Support Engineer	Redis	final	2025-04	glassdoor	snippet	product, db-dist	q-tse-data-observability.md	TSE
+TSED-47	DB	Why is one data type better than another for a case? Interviewer keeps digging deeper	Technical Support Engineer	Redis	final	2025-04	glassdoor	snippet	product	q-tse-data-observability.md	TSE
+TSED-48	DB	Lab task: set up a lab and share the results (topic only)	Technical Support Engineer	Redis	take-home	2024-10	other	browser	product	q-tse-data-observability.md	TSE
+TSED-49	SUP	Questions on your projects and role	Technical Support Engineer	Redis	technical	2024-10	other	browser	beh-resume	q-tse-data-observability.md	TSE
+TSED-50	SUP	Basic DevOps questions, asked in two rounds	Technical Support Engineer	Redis	technical	2024-10	other	browser	other:devops-basics	q-tse-data-observability.md	TSE
+TSED-51	LINUX	Time complexity questions	Technical Support Engineer	Redis	technical	2024-10	other	browser	code-algo	q-tse-data-observability.md	TSE
+TSED-52	NET	Discussion of WebNFS exposed on a public website, where the candidate disagreed with the interviewer	Technical Support Engineer, level 3	Redis	technical	2025-06	glassdoor	snippet	security	q-tse-data-observability.md	TSE
+TSED-53	DEVOPS	Three technical rounds on cloud, Docker and Kubernetes	Technical Support Engineer (Bengaluru)	Couchbase	technical	2024	glassdoor	snippet	docker, k8s	q-tse-data-observability.md	TSE
+TSED-54	SUP	Questions based on your resume	Technical Support Engineer	Couchbase	technical	2024-11	other	browser	beh-resume	q-tse-data-observability.md	TSE
+TSED-55	LINUX	Linux networking performance	Technical Support Engineer	Couchbase	technical	2024-11	other	browser	linux-perf, net-tcp	q-tse-data-observability.md	TSE
+TSED-56	DB	Database basics and core concepts	Technical Support Engineer	Couchbase	technical	2024-10	other	browser	db-sql	q-tse-data-observability.md	TSE
+TSED-57	LINUX	Linux and networking concepts	Technical Support Engineer	Couchbase	technical	2024-10	other	browser	linux-cmd, net-tcp	q-tse-data-observability.md	TSE
+TSED-58	SUP	Describe a complex technical issue you resolved and how you approached it	Support Engineer	Snowflake	behavioral	2025-12	vendor	snippet	beh-story	q-tse-data-observability.md	TSE
+TSED-59	DB	SQL query analysis and optimization	Support Engineer	Snowflake	technical	2025-12	vendor	snippet	db-trouble, db-sql	q-tse-data-observability.md	TSE
+TSED-60	SUP	Live troubleshooting: an engineer plays the client while another scores your questions, debugging and calming the client	Customer Success Engineer	Datadog	final	2026	vendor	snippet	cust-roleplay, ts-method	q-tse-data-observability.md	TSE

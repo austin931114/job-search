@@ -88,3 +88,150 @@ How to read the table:
 | DE-072 | Explain clustering in Snowflake | How you would make a query faster; role of indexes | Data engineer (Snowflake) | Not stated | Not named in the extract | https://www.glassdoor.com/Interview/data-engineer-snowflake-interview-questions-SRCH_KO0,23.htm | Reports on the page span 2021 to 2025 (left out of year counts) | search extract (Glassdoor) | de-snowflake |
 | DE-073 | Snowflake basics round: architecture, tasks, streams, cloning, time travel, data sharing, COPY and Snowpipe | None in the extract | Snowflake developer or consultant (US and New York lists) | Technical | Not named in the extract | https://www.glassdoor.com/Interview/united-states-snowflake-consultant-interview-questions-SRCH_IL.0,13_KO14,34.htm | Not shown (left out of year counts) | search extract (Glassdoor) | de-snowflake |
 | DE-074 | Model riders, drivers, vehicles and trips with the right key relationships (a second report of the DE-022 prompt) | None reported | Data engineer, L6 | Onsite, data modeling | Uber | https://datadriven.io/companies/uber/interview | 2025 (page updated 2026-09-23) | prep vendor, claims asked | de-modeling-product |
+
+## Summary counts (74 rows)
+
+Counts are of rows, not of interviews. One report can give several rows (DE-048 to DE-050), and one vendor (DataDriven) gives 30 of the 74, so read the order more than the numbers.
+
+**By topic tag**
+
+| Tag | Rows | Row IDs |
+|---|---|---|
+| de-modeling-product | 13 | DE-002, 009, 016, 020, 021, 022, 031, 032, 033, 036, 042, 064, 074 |
+| de-system-design | 6 | DE-005, 023, 026, 044, 045, 047 |
+| de-pipeline-design | 6 | DE-008, 019, 024, 040, 053, 065 |
+| de-takehome | 6 | DE-034, 059, 060, 061, 062, 063 |
+| de-warehouse-vs-lake | 5 | DE-003, 007, 010, 015, 041 |
+| de-modeling-star | 5 | DE-029, 030, 058, 066, 068 |
+| new:de-product-sense | 4 | DE-001, 038, 039, 067 |
+| de-snowflake | 4 | DE-006, 055, 072, 073 |
+| de-spark | 4 | DE-014, 027, 028, 048 |
+| de-scd | 3 | DE-004, 017, 049 |
+| de-kafka-streaming | 3 | DE-025, 037, 051 |
+| de-dbt | 3 | DE-054, 056, 057 |
+| de-orchestration-airflow | 2 | DE-012, 052 |
+| de-monitoring | 2 | DE-013, 069 |
+| de-idempotency-backfill | 2 | DE-046, 050 |
+| de-late-data | 2 | DE-070, 071 |
+| de-file-formats | 1 | DE-011 |
+| de-cloud-aws | 1 | DE-018 |
+| de-incremental-cdc | 1 | DE-035 |
+| de-grain | 1 | DE-043 |
+| de-quality-tests | 0 | (data checks appear only as follow-ups: DE-051, DE-069) |
+| de-cost | 0 | (cost appears only inside DE-023 and DE-047) |
+
+Mentions anywhere in the question or its follow-ups (a row can count in several): streaming or real time 13, scale or volume 10, metrics or dashboards 8, Spark 7, star or snowflake schema 6, change data capture or sync 6, SCD or history 5, keys 5, partitioning or bucketing 5, orchestration 5, idempotency 4, late or early arriving data 3, data quality or validation 3, dbt 3, grain 2, cost 2, normalization 2, schema change 2, monitoring 2, backfill 1.
+
+**By source type**: prep vendor, claims asked 43 (DataDriven 30, Exponent's question list 9, PracHub 4); search extract 21 (Glassdoor 18, LeetCode 3); candidate report read directly 8 (Exponent experiences 7, PracHub 1); official 2 (Amazon).
+
+**By role as reported**: data engineer at any level 66; analytics engineer or analyst 2 (DE-057, DE-064); BI engineer or BI report developer 2 (DE-041, DE-058); Snowflake developer or consultant 2 (DE-055, DE-073); data platform engineer 1 (DE-069); role not shown 1 (DE-056). No row is for an associate data engineer title or a database analyst title. Levels where given: L4 5, mid level 4, L5 14, senior 2, L6 9, L7 3; level not stated 37.
+
+**By round**: onsite or final loop 29; technical round, stage not given 6; phone or first technical screen 4; online assessment 2; take-home 6; round not stated 27.
+
+**By year of the report**: 2024 7, 2025 24, 2026 12. Another 17 rows have only a page date (Exponent's list updated in 2026, or Glassdoor pages labeled 2025 or 2026), and 14 are undated or official pages with no date. Undated rows are kept in the table so the question can be checked against the site, but they are left out of the year counts.
+
+## Which data modeling questions come up most?
+
+### Takeaway
+"Design the data model for this product" is the single most reported question type (13 product rows plus 5 star schema rows), and the products repeat: ride sharing (Meta twice, Uber twice), e-commerce or retail supply chain (Amazon three times), subscriptions or streaming (Netflix twice), bookings (Airbnb), fitness apps (DoorDash, Databricks), grocery and delivery marketplaces (Meta, Instacart). The follow-ups move from keys and relationships to partitioning at scale, then to history (SCD) and then to SQL written on the candidate's own model.
+
+### Cited Findings
+- Meta's loop opens each technical hour with product sense and builds the data model on that answer; cases named were a photo sharing app, ride sharing and e-commerce (DE-001, DE-002) — [Exponent experience](https://www.aced.io/experiences/meta-facebook-data-engineer-interview-6679f7)
+- A Meta L5 candidate in April 2026 designed a ride sharing schema and was pushed to defend bucketing and hash partitioning past 1 TB (DE-036) — [Exponent experiences](https://www.aced.io/guides/meta-data-engineer-interview/experiences)
+- Ride sharing schemas are also reported at Meta L6 with one to many and many to many follow-ups and normalization (DE-020) and twice at Uber L6 (DE-022, DE-074) — [DataDriven Meta](https://datadriven.io/companies/meta/interview), [DataDriven Uber](https://datadriven.io/companies/uber/interview)
+- Amazon: vendor to warehouse to customer model at L6 with grain, surrogate keys and split shipments (DE-016); a type 2 customer dimension at L5 (DE-017); a medallion model for retail at Staff level in May 2026 (DE-003) — [DataDriven Amazon](https://datadriven.io/companies/amazon/interview), [Exponent Amazon](https://www.aced.io/guides/amazon-data-engineer-interview/experiences)
+- Star schema prompts: Netflix subscriptions (two separate reports, one dated December 2025) in an online assessment, with SQL on the schema afterwards (DE-029, DE-030) — [DataDriven Netflix](https://datadriven.io/companies/netflix/interview); a star schema for near real time transactions at Meta (DE-068) — [PracHub Meta](https://prachub.com/companies/meta/positions/data-engineer)
+- Grain: an Instacart analytics engineer (March 2026) modeled a delivery marketplace and advised stating each table's grain first (DE-064) — [PracHub experience](https://prachub.com/interview-experiences/instacart-analytics-engineer-interview-experience-seven-sql-questions-in-an-hour-then-a-three-interview-final-loop); a DoorDash L5 had to build tables for a vague metric (DE-043) — [DataDriven DoorDash](https://datadriven.io/companies/doordash/interview)
+- SCD: type 2 dimension at Amazon (DE-017), a cumulative history table at Snowflake (DE-004), SCD types in an Amazon 2026 ETL round (DE-049), SCD for prices as an Airbnb follow-up (DE-032) — [DataDriven Amazon](https://datadriven.io/companies/amazon/interview), [DataDriven Snowflake](https://datadriven.io/companies/snowflake/interview), [LeetCode extract](https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/), [DataDriven Airbnb](https://datadriven.io/companies/airbnb/interview)
+- Star versus snowflake schema and OLTP versus OLAP as plain questions: Amazon 2026 (DE-049), a BI report developer (DE-058), Amazon in Exponent's list (DE-015) — [LeetCode extract](https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/), [Glassdoor extract](https://www.glassdoor.com/Interview/MATRIX-Resources-Interview-Questions-E260750.htm), [Exponent list](https://www.aced.io/blog/top-data-engineering-interview-questions)
+
+### Inferences
+- Normalization comes up only as a follow-up inside product modeling (DE-020, DE-032), not as its own question. "One big table" was not named in any row found.
+- The usual depth ladder is: entities and keys, then cardinality, then scaling (partitioning, bucketing), then history (SCD), then SQL on your own model. L5 and up get the scaling step; the L4 report stopped at the model plus case SQL.
+
+### Gaps
+- No row comes from an associate data engineer, BI developer or database analyst candidate report that names a modeling prompt; the BI row (DE-058) is a definitions question.
+- Follow-ups on most vendor rows are the vendor's own list, not the candidate's.
+
+## Which pipeline questions come up?
+
+### Takeaway
+Pipeline questions are mostly open design prompts ("raw events to dashboards", "daily raw files to clean data", "scale with volume on AWS"). Idempotency, backfills, late data, schema changes and retries show up as follow-ups far more often than as opening questions, and plain data quality checks were reported only twice, both as monitoring questions.
+
+### Cited Findings
+- Open pipeline prompts: Meta grocery events to dashboards (DE-065) — [PracHub Meta](https://prachub.com/companies/meta/positions/data-engineer); Uber daily city files with missing files and schema drift as follow-ups (DE-024) — [DataDriven Uber](https://datadriven.io/companies/uber/interview); Amazon open ETL and big volume (DE-019) and AWS scaling with a throughput estimate (DE-018) — [DataDriven Amazon](https://datadriven.io/companies/amazon/interview); a Snowflake, Airflow and Python streaming transactions design via a staffing firm (DE-053) — [Glassdoor extract](https://www.glassdoor.com/Interview/Adecco-Interview-Questions-E1089_P3.htm)
+- Idempotency and CDC asked directly in an Amazon 2026 ETL round (DE-050) — [LeetCode extract](https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/); a billion row backfill with no downtime at DoorDash L6 (DE-046) — [DataDriven DoorDash](https://datadriven.io/companies/doordash/interview); syncing two changing databases at Databricks L6 (DE-035) — [DataDriven Databricks](https://datadriven.io/companies/databricks/interview)
+- Late and early arriving data: a Google real time ad click design with batch versus streaming, idempotency and late data (DE-070) — [Glassdoor extract](https://www.glassdoor.com/Interview/Google-Data-Engineer-Interview-Questions-EI_IE9079.0,6_KO7,20.htm); early arriving facts at Amazon (DE-071) — [Glassdoor extract](https://www.glassdoor.com/Interview/Interview-Questions-1-Data-Modeling-Design-data-model-in-order-to-track-product-from-Vendor-Amazon-warehouse-Custo-QTN_1925705.htm)
+- Orchestration: two dependent nightly jobs, and a nightly task failing 10% of runs, at Databricks (DE-012, DE-013) — [Exponent list](https://www.aced.io/blog/top-data-engineering-interview-questions); external API failures with retry logic in Airflow callbacks and alerts at Capital One (DE-052) — [Glassdoor extract](https://www.glassdoor.com/Interview/Capital-One-Data-Engineer-Interview-Questions-EI_IE3736.0,11_KO12,25.htm)
+- Monitoring and checks: monitoring and alerting with a Great Expectations follow-up (DE-069) — [Glassdoor extract](https://www.glassdoor.com/Interview/How-would-you-take-care-of-monitoring-and-alerting-of-the-pipeline-Asked-about-great-expectations-usage-QTN_8696490.htm); validation with Great Expectations inside a Kafka project walkthrough (DE-051) — [Glassdoor extract](https://www.glassdoor.com/Interview/They-asked-me-to-break-down-how-I-built-a-real-time-streaming-pipeline-using-Kafka-and-Spark-Streaming-including-schema-han-QTN_8226809.htm)
+- Employer pages: Amazon lists ETL, several ways to ingest, process and store data, and distributed storage and compute for data engineers (DE-040), and ETL, automated pipelines and warehouses for BI engineers (DE-041) — [Amazon data roles](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/data), [Amazon BIE prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer)
+
+### Inferences
+- A study item that only asks "what is idempotency" undershoots: the reports put it inside a design ("design X; now it reruns; now data arrives late").
+- Cost is reported only inside two designs (DE-023 two year retention, DE-047 refresh cadence); no row asks a pure cost question.
+
+### Gaps
+- No US candidate report found for Airflow catchup or backfill commands, sensors, or retries settings; the one backfill-in-Airflow question seen was from a company in Germany and was left out.
+- No report of a "write data quality tests for this table" question for any US data engineer or analytics engineer.
+
+## Which Snowflake, dbt, Spark and Kafka questions?
+
+### Takeaway
+Tool questions are the thinnest part of the evidence. Spark shows up as concept checks at L4 (broadcast joins, narrow versus wide, skew, join strategies). Snowflake shows up as feature lists (clustering, time travel, streams, tasks, cloning, Snowpipe) and as "queries got slow as the table grew". dbt shows up as incremental models ("what is it", "your experience") and tool experience talk. Kafka shows up inside streaming designs and project walkthroughs, not as consumer group or exactly once questions.
+
+### Cited Findings
+- Spark: broadcast joins and narrow versus wide transformations at a Netflix L4 phone screen (DE-028) — [DataDriven Netflix](https://datadriven.io/companies/netflix/interview); skew and partitioning at an Uber L4 preliminary round (DE-027) — [DataDriven Uber](https://datadriven.io/companies/uber/interview); hash and broadcast nested loop joins at Amazon 2026 (DE-048) — [LeetCode extract](https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/); Hadoop versus PySpark at Google (DE-014) — [Exponent list](https://www.aced.io/blog/top-data-engineering-interview-questions)
+- Snowflake: a slowing query as tables grew from 10 GB to 2 TB and a Snowflake pipeline merging real time sales with history, both L5 at Snowflake in 2024 (DE-005, DE-006) — [DataDriven Snowflake](https://datadriven.io/companies/snowflake/interview); a query using time travel, a stream and a task (DE-055) — [Glassdoor extract](https://www.glassdoor.com/Interview/Accenture-Snowflake-Developer-Interview-Questions-EI_IE4138.0,9_KO10,29.htm); clustering (DE-072) and a features round on tasks, streams, cloning, time travel, sharing, COPY and Snowpipe (DE-073) — [Glassdoor extract](https://www.glassdoor.com/Interview/data-engineer-snowflake-interview-questions-SRCH_KO0,23.htm), [Glassdoor extract](https://www.glassdoor.com/Interview/united-states-snowflake-consultant-interview-questions-SRCH_IL.0,13_KO14,34.htm)
+- dbt: what an incremental model is (DE-056), experience with incremental models (DE-057), problems hit with Azure Data Factory, Snowflake and dbt at a consultancy (DE-054) — [Glassdoor extract](https://www.glassdoor.com/Interview/Paperless-Post-New-York-City-Interview-Questions-EI_IE555019.0,14_IL.15,28_IM615.htm), [Glassdoor extract](https://www.glassdoor.com/Interview/Tala-Interview-Questions-E1264165.htm), [Glassdoor extract](https://www.glassdoor.com/Interview/DAS42-Interview-Questions-E2075769.htm)
+- Kafka and streaming: windowed counts of ride requests at Meta L5 (DE-037) — [Exponent experiences](https://www.aced.io/guides/meta-data-engineer-interview/experiences); 600 million Kafka events a day kept for two years at Uber L7 (DE-023) and near real time trending dishes (DE-025) — [DataDriven Uber](https://datadriven.io/companies/uber/interview); a Kafka plus Spark Streaming project walkthrough with schema handling (DE-051) — [Glassdoor extract](https://www.glassdoor.com/Interview/They-asked-me-to-break-down-how-I-built-a-real-time-streaming-pipeline-using-Kafka-and-Spark-Streaming-including-schema-han-QTN_8226809.htm)
+- Lakehouse: lakehouse versus warehouse, medallion layers and Delta Lake at Databricks (DE-007, DE-010, DE-011) — [Exponent list](https://www.aced.io/blog/top-data-engineering-interview-questions); a medallion model at Amazon Staff level (DE-003) — [Exponent Amazon](https://www.aced.io/guides/amazon-data-engineer-interview/experiences)
+
+### Inferences
+- For a Snowflake data engineer job, the reported questions are feature definitions plus one performance diagnosis; warehouse sizing and credits were not reported in any row, although guides list them (see coverage-ae-de.md section 1).
+- dbt questions in the evidence stop at incremental models. Snapshots, sources, tests and materializations were not reported at question level for a US role in this search.
+
+### Gaps
+- No US candidate report found for Snowflake micro-partitions (the one seen was an India-based consultancy and was left out), warehouse credits, or Snowpipe as its own question.
+- No US report found for Kafka consumer groups, partitions and ordering, or exactly once as a question.
+- No question-level dbt report from dbt Labs dated 2024 to 2026 (the Glassdoor page found is old).
+
+## What do data system design rounds and data take-homes ask?
+
+### Takeaway
+Data system design prompts are product-shaped and volume-shaped: clickstream at a stated daily volume, active users at several refresh windows, near real time rankings, a platform with per-source config, and a data view of a URL shortener. Take-homes are small pipelines (CSV to a database, a PySpark pipeline, flattening nested JSON with analysis questions) followed by a review call, and candidates report being judged on scale and on code quality, documentation and tests.
+
+### Cited Findings
+- Design prompts: 600 million Kafka events a day for two years (DE-023), top 10 titles by category and window (DE-026) — [DataDriven Uber](https://datadriven.io/companies/uber/interview); hourly, daily and weekly active users refreshed hourly (DE-047) — [DataDriven Stripe](https://datadriven.io/companies/stripe/interview); a Databricks-like platform with YAML per source, where the semantic layer was the weak spot, and a URL shortener seen as data (DE-044, DE-045) — [DataDriven DoorDash](https://datadriven.io/companies/doordash/interview); a document processing pipeline (DE-008) — [Exponent list](https://www.aced.io/blog/top-data-engineering-interview-questions)
+- Follow-ups reported in design rounds: throughput estimates (DE-018), missing files and schema drift (DE-024), questions on each component (DE-044), batch versus streaming, idempotency and late data (DE-070) — sources as in the rows
+- Take-homes: nested JSON with PySpark plus analysis questions at Databricks (DE-034) — [DataDriven Databricks](https://datadriven.io/companies/databricks/interview); CSV to a database at Hinge Health (DE-059), a PySpark pipeline then a call to present and change it at Uplight (DE-060), real project quality with docs and unit tests at Datadog (DE-061), a 48 hour build judged not to scale at Machina Labs (DE-062), about a week with a 3 page brief at Torqata (DE-063) — Glassdoor extracts linked in the rows
+
+### Inferences
+- The take-home grade drivers candidates mention (scale, tests, documentation, a live change in the review call) match what guides say reviewers check (coverage-ae-de.md section 2), so practice a small pipeline that can be rerun, has a few tests and a README, and can be changed live.
+
+### Gaps
+- No employer-published grading rubric for a data engineer take-home was found.
+- Most design rows have no candidate-reported follow-ups; the vendor fills them with its own lists.
+
+## The 10 most frequent topics, usual follow-up chain, and depth per role
+
+| Rank | Topic (rows, plus mentions) | Usual chain seen in the rows | Depth by role |
+|---|---|---|---|
+| 1 | Product data model (13 product + 5 star rows) | Design tables for product X, then keys and one to many or many to many, then partitioning or bucketing at scale, then SQL on your model (DE-020, DE-036, DE-032, DE-029) | L4: model plus case SQL (DE-002). L5 and L6: scaling and SCD follow-ups (DE-036, DE-032). Analytics engineer: state grain first (DE-064). |
+| 2 | Pipeline or data system design (12 rows) | Design the flow for X, then volume or throughput, then failure cases (missing file, schema drift), then batch versus streaming and late data (DE-018, DE-024, DE-070) | L5: bounded designs (DE-024, DE-047). L6 and L7: platform scale, retention and cost (DE-023, DE-044). |
+| 3 | Streaming and Kafka (3 rows, 13 mentions) | Real time view of X, then windowing, then delivery and schema handling (DE-037, DE-025, DE-051) | Shows up from L4 (DE-026) to L7 (DE-023); tool internals not asked in any row. |
+| 4 | Product sense before modeling (4 rows) | A metric dropped, then is the metric still trustworthy, then model the product (DE-001, DE-038, DE-067) | Meta data engineers at all levels; not seen elsewhere. |
+| 5 | Take-home (6 rows) | Build a small pipeline, then present it, then change it live (DE-060) | Data engineer, mostly mid-size US firms. |
+| 6 | Warehouse versus lake, medallion, OLTP versus OLAP (5 rows) | Define, then when to pick which, then build a medallion model (DE-007, DE-010, DE-003) | Definitions for entry and BI roles (DE-015, DE-058); a full model at Staff level (DE-003). |
+| 7 | Spark (4 rows, 7 mentions) | Broadcast join and narrow versus wide, then skew and partitioning, then tuning (DE-028, DE-027) | Concept checks at L4 screens; join strategies at Amazon (DE-048). |
+| 8 | SCD and history (3 rows, 5 mentions) | SCD types, then build a type 2 dimension, then late arriving rows and surrogate keys in facts (DE-049, DE-017) | Definitions for mid level (DE-049); build it at L5 (DE-017, DE-004). |
+| 9 | Snowflake features (4 rows) | Explain clustering or time travel, then make a slow query fast, then write a stream and task query (DE-072, DE-006, DE-055) | Snowflake developer and consultant titles get feature lists; L5 at Snowflake gets diagnosis and design (DE-005, DE-006). |
+| 10 | Idempotency, backfill and CDC (4 rows, 6 CDC mentions) | Make loads idempotent, then explain CDC, then backfill or sync without downtime (DE-050, DE-046, DE-035) | Asked directly at mid level (DE-050); as design problems at L6 (DE-035, DE-046). |
+
+Next after these: dbt incremental models (3 rows, analytics roles and consultancies), orchestration and retries (3 rows), monitoring and alerting (2 rows).
+
+### Gaps across the whole bank
+- Left out because the report was outside the US: Dojo, Checkout.com, Monzo, Kraken, Muse Group, Coolblue, Deel (no US location), Cognizant, Jio, ITC Infotech, Perfios, parcelLab, Swiss Re, a Meta L3 report from the United Kingdom, and a LeetCode thread on Europe 2025.
+- Left out as too old or wrong role: Blind Meta threads of 2020 and 2022, a 2022 Meta warehouse report, an IBM schema question (2022), a Netflix data modeling question for a software engineer title (2025), and an Uber software engineer report of the trending dishes prompt.
+- Prepfully's Amazon page lists sample questions without saying they were asked, so it was not used. Exponent's 2026 list gives the employer but not when each question was asked.
+- Medium, LeetCode, Glassdoor and Taro refused automated reading (403 or 429); their rows are search extracts only. Reddit and 1point3acres were not reached.
+- No question-level evidence for associate data engineer or database analyst titles, and almost none for BI developer or Snowflake data engineer titles; these roles need their own search, perhaps through staffing firm and consultancy reports.

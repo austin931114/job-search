@@ -1,0 +1,116 @@
+ID	Family	Question	Role	Employer	Round	Date	SourceType	ReadHow	Tags	File	RoleGroup
+ZH-01	LINUX	Coding: parse a log whose lines are timestamp, user, action, and count the sessions of each user.	SRE	Google	coding	2025 (est.)	1p3a	snippet	code-script	q-chinese-sources.md	SRE
+ZH-03	LINUX	Phone screen algorithm problem: LeetCode 2337, Move Pieces to Obtain a String, judged on many test cases.	SRE	Google	phone screen	2025 (est.)	1p3a	snippet	code-algo	q-chinese-sources.md	SRE
+ZH-04	LINUX	Coding: read dinosaur data files, compute each dinosaur's speed from the fields, and output the results. Reported in two threads.	Production engineer (SRE family)	Meta	phone screen	2025 to 2026 (est.)	1p3a	snippet	code-script	q-chinese-sources.md	SRE
+ZH-05	LINUX	Coding: the Battleship game task.	Production engineer (SRE family)	Meta	phone screen	2026 (est.)	1p3a	snippet	code-algo	q-chinese-sources.md	SRE
+ZH-06	LINUX	Second screen: debug a deployment version problem on a host, using Linux commands.	Production engineer (SRE family)	Meta	phone screen	2026 (est.)	1p3a	snippet	ts-method, linux-cmd, cicd	q-chinese-sources.md	SRE
+ZH-07	LINUX	Onsite systems round: questions on Linux signals.	Production engineer (SRE family)	Meta	technical	2026 (est.)	1p3a	snippet	linux-proc	q-chinese-sources.md	SRE
+ZH-08	LINUX	Onsite systems round: questions on kernel internals.	Production engineer (SRE family)	Meta	technical	2026 (est.)	1p3a	snippet	linux-internals	q-chinese-sources.md	SRE
+ZH-09	LINUX	Coding: Goat Latin string rewriting (LeetCode 824).	Production engineer (SRE family)	Meta	phone screen	2025 (est.)	1p3a	snippet	code-algo	q-chinese-sources.md	SRE
+ZH-11	LINUX	Online assessment, topic only: about 20 multiple-choice questions on the Linux kernel, the command line and networking.	Production engineer, new grad	Meta	assessment	2024	1p3a	snippet	linux-internals, linux-cmd, other:net-basics	q-chinese-sources.md	SRE
+ZH-12	LINUX	A round on Linux system fundamentals and SRE practice. The candidate's main worry was the OS and Linux questions.	Production engineer, new grad	Meta	technical	2024 to 2025 (est.)	1p3a	snippet	linux-internals, ts-method	q-chinese-sources.md	SRE
+ZH-13	LINUX	Script-style coding round: a practical scripting task rather than an algorithm puzzle.	Production engineer, new grad	Meta	coding	2024 to 2025 (est.)	1p3a	snippet	code-script	q-chinese-sources.md	SRE
+ZH-14	LINUX	Phone screen: a LeetCode-style algorithm question.	SRE	Apple (IS&T)	phone screen	2025 (est.)	1p3a	snippet	code-algo	q-chinese-sources.md	SRE
+ZH-15	LINUX	Phone screen: questions on Linux commands.	SRE	Apple (IS&T)	phone screen	2025 (est.)	1p3a	snippet	linux-cmd	q-chinese-sources.md	SRE
+DEV-04	LINUX	How do you see the last five users who logged in to a Linux machine?	DevOps engineer	Not named	technical	2025-08	blog	page	linux-cmd	q-devops-platform.md	DevOps-platform
+DEV-11	LINUX	How do you check CPU usage on a Linux system?	DevOps engineer	Not named	technical	2025-08	blog	page	linux-perf	q-devops-platform.md	DevOps-platform
+DEV-18	LINUX	Your app must handle millions of requests. How would you build for that?	DevOps engineer (junior)	Not named	technical	2025	blog	page	scale, design	q-devops-platform.md	DevOps-platform
+DEV-22	LINUX	A service stopped. Write a script that restarts it, and say how you would schedule that script.	DevOps engineer (junior)	Not named	technical	2025	blog	page	code-script, linux-proc	q-devops-platform.md	DevOps-platform
+DEV-23	LINUX	Find the error lines in a log file, first with a shell script, then with Python.	DevOps engineer (junior)	Not named	technical	2025	blog	page	code-script, linux-logs	q-devops-platform.md	DevOps-platform
+DEV-24	LINUX	How would you automate AWS tasks with Python? When is shell better than Python?	DevOps engineer (junior)	Not named	technical	2025	blog	page	code-script, cloud-aws	q-devops-platform.md	DevOps-platform
+DEV-26	LINUX	On a Linux server with high load, what do you check first? How do you find zombie processes?	DevOps engineer (junior)	Not named	technical	2025	blog	page	linux-perf, linux-proc	q-devops-platform.md	DevOps-platform
+DEV-33	LINUX	Shell and Python scripting: automate a deployment, watch processes, troubleshoot from the command line.	DevOps engineer	IBM (Bengaluru)	technical	2025-10	medium	browser	code-script, linux-cmd	q-devops-platform.md	DevOps-platform
+DEV-41	LINUX	What is LVM and why is it needed? What does load average mean?	DevOps engineer	Siemens	technical	2026-10	medium	browser	linux-disk, linux-perf	q-devops-platform.md	DevOps-platform
+DEV-52	LINUX	Two coding questions about cloud tasks, in the Power Day coding round.	Senior DevOps engineer	Capital One	coding	2025-01	other	browser	code-script, cloud-aws	q-devops-platform.md	DevOps-platform
+DEV-55	LINUX	What is your experience with PowerShell scripting and with git?	DevOps engineer	Leidos	technical	2025-06	glassdoor	snippet	code-script, git	q-devops-platform.md	DevOps-platform
+DEV-63	LINUX	A basic data structures and algorithms exercise and a system design round, beside Kubernetes, Terraform, CI/CD and monitoring questions.	Platform engineer	HelloFresh	technical	2025-12	glassdoor	snippet	code-algo, design, k8s, iac	q-devops-platform.md	DevOps-platform
+DEV-68	LINUX	Coding at LeetCode medium to hard (data structures) plus CI/CD pipeline questions, over three rounds.	Senior DevOps engineer	Meta	coding	2025-04	other	snippet	code-algo, cicd	q-devops-platform.md	DevOps-platform
+DEV-70	LINUX	Online test before the panel: three self-paced medium coding tasks (simulation style).	Network DevOps engineer	Verizon (Ashburn VA)	assessment	2025-03	other	browser	code-algo	q-devops-platform.md	DevOps-platform
+DEV-82	LINUX	A node's CPU is at 100 percent. Walk through it.	DevOps engineer (guide)	Vendor guide	technical	2025	vendor	page	linux-perf, k8s	q-devops-platform.md	DevOps-platform
+DEV-83	LINUX	Short scripts: count errors in logs, check a service and restart it on failure, find the largest files.	DevOps engineer (guide)	Vendor guide	coding	2025	vendor	page	code-script, linux-logs	q-devops-platform.md	DevOps-platform
+SRE-01	LINUX	Merge two sorted lists into one sorted list; explain complexity and trade-offs between approaches.	SRE, mid-level	Google	phone screen	2026-05	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-02	LINUX	In a directed acyclic graph, find a node that two start nodes both reach in the same number of hops.	SRE, mid-level	Google	coding	2026-05	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-03	LINUX	Decide whether a string fits a pattern where ? matches any single character.	SRE, mid-level	Google	coding	2026-05	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-04	LINUX	Follow-up: generate every string the pattern can produce, with time and space complexity.	SRE, mid-level	Google	coding	2026-05	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-05	LINUX	Follow-up: what happens with 50 or more wildcards? Discuss the combinatorial explosion.	SRE, mid-level	Google	coding	2026-05	leetcode	browser	code-algo, scale	q-sre.md	SRE
+SRE-06	LINUX	Follow-up: can the generation be parallelized across machines to cope with the explosion at scale?	SRE, mid-level	Google	coding	2026-05	leetcode	browser	scale, design	q-sre.md	SRE
+SRE-12	LINUX	Find the duplicate entries in a file.	SRE	Google	phone screen	2026-11	vendor	page	code-script	q-sre.md	SRE
+SRE-13	LINUX	Parse an input file and return a computed value; then handle empty files, huge inputs and lines that fail to parse.	SRE	Google	phone screen	2026-11	vendor	page	code-script	q-sre.md	SRE
+SRE-14	LINUX	How do interrupts and signal handlers work, and what does a signal mask do?	SRE	Google	technical	2026-11	vendor	page	linux-proc, linux-internals	q-sre.md	SRE
+SRE-15	LINUX	Hard link versus soft link, and what an inode holds.	SRE	Google	technical	2026-11	vendor	page	linux-disk, linux-internals	q-sre.md	SRE
+SRE-16	LINUX	What does the system load figure actually measure?	SRE	Google	technical	2026-11	vendor	page	linux-perf	q-sre.md	SRE
+SRE-17	LINUX	How do you find and clean up zombie processes?	SRE	Google	technical	2026-11	vendor	page	linux-proc	q-sre.md	SRE
+SRE-18	LINUX	What happens to a tmux session when the SSH connection drops?	SRE	Google	technical	2026-11	vendor	page	linux-proc, linux-ssh	q-sre.md	SRE
+SRE-20	LINUX	A cron job failed but its log shows no error. Investigate.	SRE	Google	technical	2026-11	vendor	page	ts-method, linux-logs	q-sre.md	SRE
+SRE-21	LINUX	The disk shows 100% used but du totals do not add up. Why, and what next?	SRE	Google	technical	2026-11	vendor	page	linux-disk	q-sre.md	SRE
+SRE-22	LINUX	A process is stuck in D state. What does that mean and what do you check?	SRE	Google	technical	2026-11	vendor	page	linux-proc, linux-perf	q-sre.md	SRE
+SRE-24	LINUX	NALSD: design real-time sentiment analysis over social media (other reported prompts: ad bidding, a multiplayer game).	SRE	Google	technical	2026-11	vendor	page	design, scale	q-sre.md	SRE
+SRE-25	LINUX	Read a dinosaur data CSV file, process it, and print specific results.	Production Engineer, E4	Meta	phone screen	2025-03	blog	page	code-script	q-sre.md	SRE
+SRE-26	LINUX	Goat Latin: rewrite each word of a sentence by simple rules (LeetCode easy).	Production Engineer, E4	Meta	phone screen	2025-03	blog	page	code-algo	q-sre.md	SRE
+SRE-27	LINUX	A small website is down; find out why while the interviewer changes the details. The cause was a full disk.	Production Engineer, E4	Meta	phone screen	2025-03	blog	page	ts-method, linux-disk	q-sre.md	SRE
+SRE-28	LINUX	Onsite file parsing problem with many follow-ups that optimize and extend the solution.	Production Engineer, E4	Meta	coding	2025-03	blog	page	code-script	q-sre.md	SRE
+SRE-29	LINUX	Linux round: memory management, processes, file systems, security basics, basic networking.	Production Engineer, E4	Meta	technical	2025-03	blog	page	linux-internals, linux-proc, linux-perms	q-sre.md	SRE
+SRE-31	LINUX	A hard variant of a Battleship board problem (grid search, BFS or DFS).	Production Engineer	Meta	phone screen	2025-09	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-32	LINUX	Read several files and print the words they share, with the files each word appears in.	Production Engineer	Meta	phone screen	2025-09	leetcode	browser	code-script	q-sre.md	SRE
+SRE-34	LINUX	A version of Robot Room Cleaner with relaxed constraints.	Production Engineer, E5	Meta	phone screen	2025-05	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-35	LINUX	Valid Palindrome.	Production Engineer, E5	Meta	coding	2025-05	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-36	LINUX	Read two CSV files, calculate, and print a combined result (the dinosaur style task).	Production Engineer, E5	Meta	coding	2025-05	leetcode	browser	code-script	q-sre.md	SRE
+SRE-37	LINUX	Design a CI/CD pipeline that upgrades the kernel on thousands of machines across several data centers.	Production Engineer, E5	Meta	technical	2025-05	leetcode	browser	design, cicd, linux-boot	q-sre.md	SRE
+SRE-39	LINUX	OS round: memory management, process and thread management, the VFS; second half is troubleshooting.	Production Engineer, E5	Meta	technical	2025-05	leetcode	browser	linux-internals, linux-proc, ts-method	q-sre.md	SRE
+SRE-40	LINUX	Print the N most frequent words in a text file, taking the file name and N as arguments.	Production Engineer intern	Meta	coding	2024-12	leetcode	browser	code-script	q-sre.md	SRE
+SRE-41	LINUX	Follow-up: missing file, error handling, fewer unique words than N; sorting versus a heap.	Production Engineer intern	Meta	coding	2024-12	leetcode	browser	code-script	q-sre.md	SRE
+SRE-42	LINUX	Count friend requests in a group under age rules (a variant of Friends of Appropriate Ages).	Production Engineer intern	Meta	coding	2024-12	leetcode	browser	code-algo	q-sre.md	SRE
+SRE-43	LINUX	Systems round drifted into system design down to a database schema; socket calls such as listen came up.	Production Engineer intern	Meta	technical	2025-01	leetcode	browser	design, linux-internals, net-tcp	q-sre.md	SRE
+SRE-50	LINUX	A function returns stories with popularity scores, some repeated; return the top 5 above a cutoff.	Production Engineer	Meta	phone screen	2026-12	vendor	page	code-script	q-sre.md	SRE
+SRE-51	LINUX	What happens from power-on of a Linux machine until the login prompt?	Production Engineer	Meta	phone screen	2026-12	vendor	page	linux-boot	q-sre.md	SRE
+SRE-52	LINUX	In /tmp, you create a file and run it, and get Permission denied. Why? Then: how do Linux permissions work?	Production Engineer	Meta	phone screen	2026-12	vendor	page	linux-perms, linux-disk	q-sre.md	SRE
+SRE-53	LINUX	A program hangs in your shell: stop it; what kill -9 means; other signals; shield a process without changing its code.	Production Engineer	Meta	phone screen	2026-12	vendor	page	linux-proc	q-sre.md	SRE
+SRE-54	LINUX	Design a distributed message broker.	Production Engineer	Meta	technical	2026-12	vendor	page	design	q-sre.md	SRE
+SRE-55	LINUX	LeetCode easy two-pointer problem inside the hiring manager screen.	SRE, ICT3 to ICT4	Apple	hiring manager	2024-04	blind	browser	code-algo	q-sre.md	SRE
+SRE-56	LINUX	How does ls -l work at a low level?	SRE, ICT3 to ICT4	Apple	hiring manager	2024-04	blind	browser	linux-internals, linux-disk	q-sre.md	SRE
+SRE-57	LINUX	File descriptors and inodes.	SRE, ICT3 to ICT4	Apple	hiring manager	2024-04	blind	browser	linux-internals, linux-disk	q-sre.md	SRE
+SRE-58	LINUX	System calls: fork, the exec family, opendir and stat.	SRE, ICT3 to ICT4	Apple	hiring manager	2024-04	blind	browser	linux-internals, linux-proc	q-sre.md	SRE
+SRE-59	LINUX	Inter-process communication, virtual address space and memory isolation.	SRE, ICT3 to ICT4	Apple	hiring manager	2024-04	blind	browser	linux-internals	q-sre.md	SRE
+SRE-60	LINUX	SSH does not work but you have console access. Troubleshoot, choosing each next step yourself.	SRE, ICT3 to ICT4	Apple	technical	2024-04	blind	browser	linux-ssh, ts-method	q-sre.md	SRE
+SRE-61	LINUX	Follow-up: dig into /proc, memory management, and how the shell interprets a command.	SRE, ICT3 to ICT4	Apple	technical	2024-04	blind	browser	linux-internals, linux-perf	q-sre.md	SRE
+SRE-63	LINUX	Coding: a LeetCode easy plus a medium BFS or DFS problem.	SRE, ICT3 to ICT4	Apple	coding	2024-04	blind	browser	code-algo	q-sre.md	SRE
+SRE-64	LINUX	Design a GitHub clone, with focus on load balancing and observability.	SRE, ICT3 to ICT4	Apple	technical	2024-04	blind	browser	design, net-lb, obs	q-sre.md	SRE
+SRE-67	LINUX	Compress strings or arrays by a given pattern; cover input types, edge cases and test cases you missed.	iCloud SRE	Apple	phone screen	2025-05	blog	page	code-algo	q-sre.md	SRE
+SRE-68	LINUX	Array problem like Valid Triangle Number: brute force first, then optimize.	Senior SWE/SRE	Bloomberg	phone screen	2025-03	blog	page	code-algo	q-sre.md	SRE
+SRE-69	LINUX	Follow-up on Python internals: list versus dict, the collections module, .pyc files, speed of each structure.	Senior SWE/SRE	Bloomberg	phone screen	2025-03	blog	page	code-script, other:python-internals	q-sre.md	SRE
+SRE-73	LINUX	Design a store for IP addresses (a data structure problem).	Senior SWE/SRE	Bloomberg	coding	2025-03	blog	page	code-algo, net-ip-subnet	q-sre.md	SRE
+SRE-78	LINUX	Log parsing problem (the candidate used bash and Python).	SRE-2	Etsy	coding	2025-04	blog	page	code-script	q-sre.md	SRE
+SRE-79	LINUX	Design the platform for an existing app: database, logging, metrics and monitoring, deployment.	SRE-2	Etsy	technical	2025-04	blog	page	design, obs, cicd	q-sre.md	SRE
+SRE-82	LINUX	Build a grep-like command line tool in 45 minutes, using only built-in modules.	Senior Production Engineer (SRE)	Cisco ThousandEyes	coding	2025-05	blog	page	code-script	q-sre.md	SRE
+SRE-86	LINUX	Design a service at scale (details behind a paywall).	Senior Production Engineer (SRE)	Cisco ThousandEyes	technical	2025-05	blog	page	design, scale	q-sre.md	SRE
+SRE-87	LINUX	Unix round: share your screen and fix Linux problems live (described by a commenter, not the asker).	Senior SRE	Cisco Meraki	hands-on	2025-05	blind	browser	ts-method, linux-cmd	q-sre.md	SRE
+SRE-88	LINUX	Build an in-memory TCP key-value server (SET, GET, DEL, errors for bad commands) with sockets.	SRE	Media.net	coding	2026-08	leetcode	browser	code-script, net-tcp	q-sre.md	SRE
+SRE-93	LINUX	High-level design basics and low-level design patterns such as Factory.	SRE	Media.net	technical	2026-08	leetcode	browser	design	q-sre.md	SRE
+SRE-99	LINUX	Coding that mixes algorithms with practical log parsing and financial data processing.	SRE or DevOps	Quant and fintech firms (not named)	coding	2025	blog	page	code-script, code-algo	q-sre.md	SRE
+SRE-100	LINUX	Graph traversal problems asked in SRE interviews.	SRE	Not named	coding	2025	blog	page	code-algo	q-sre.md	SRE
+SRE-101	LINUX	Implement an LRU cache.	SRE	Google	unknown	2026-10	vendor	browser	code-algo	q-sre.md	SRE
+TAM-36	LINUX	How does scaling out, compared with scaling up, affect load balancing and redundancy?	TAM	Google	unknown	2026-04	vendor	page	scale, net-lb	q-tam.md	TAM
+TSEA-21	LINUX	Technical coding challenge after the recruiter screen (content not recorded)	Technical Support Engineer	Twilio	coding	2025	glassdoor	snippet	code-script	q-tse-api-devtools.md	TSE
+TSEA-33	LINUX	Live break-fix: repair a broken GitLab instance you reach over SSH from your own Bash terminal	Support Engineer	GitLab	hands-on	2026-12 (page read)	employer	page	product, linux-ssh, ts-method	q-tse-api-devtools.md	TSE
+TSEA-34	LINUX	Live bug-fix scenario in the same 90-minute interview	Support Engineer	GitLab	hands-on	2026-12 (page read)	employer	page	product, code-script	q-tse-api-devtools.md	TSE
+TSEA-45	LINUX	How can you free space in an LVM setup when no new disks are available?	Support Engineer	Atlassian	unknown	c. 2024-12	vendor	page	linux-disk	q-tse-api-devtools.md	TSE
+TSEA-48	LINUX	How does UEFI improve boot security over BIOS?	Technical Support Engineer	Cloudflare	unknown	c. 2025-12	vendor	page	linux-boot, security	q-tse-api-devtools.md	TSE
+TSEA-51	LINUX	An app keeps closing at startup: what causes would you check?	Technical Support Engineer	Cloudflare	unknown	c. 2025-12	vendor	page	ts-method, linux-logs	q-tse-api-devtools.md	TSE
+TSEC-23	LINUX	Which scripting language would you use to automate a daily task, and why?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	code-script	q-tse-cloud-vendors.md	TSE
+TSEC-25	LINUX	How do you stop high CPU use from slowing a server over time?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	linux-perf	q-tse-cloud-vendors.md	TSE
+TSEC-29	LINUX	How do Windows and Linux differ in managing processes?	Support Engineer	Microsoft	unknown	2024 (approx)	vendor	page	linux-proc, win-os	q-tse-cloud-vendors.md	TSE
+TSEC-40	LINUX	Read and debug Python code (coding and debugging round)	Google Cloud (as above)	Google	coding	2026-03	glassdoor	snippet	code-script	q-tse-cloud-vendors.md	TSE
+TSEC-41	LINUX	Basic Linux questions and support scenarios	Google Cloud support role (per snippet)	Google	technical	2025-02	glassdoor	snippet	linux-cmd, ts-method	q-tse-cloud-vendors.md	TSE
+TSEC-42	LINUX	Online test covering basic coding, DSA, networking, web technology and big data (topics only)	Technical Solutions Engineer	Google	assessment	2024-10 (interview before 2023-10)	other	browser	code-algo, net-osi, net-http, other:big-data	q-tse-cloud-vendors.md	TSE
+TSEC-43	LINUX	Coding test: LeetCode basics and time complexity	Technical Solutions Engineer	Google	coding	2024-10 (interview before 2023-10)	other	browser	code-algo	q-tse-cloud-vendors.md	TSE
+TSEC-49	LINUX	Pandas: process a log file and calculate values from it	TSC (adjacent)	Google	technical	2025-03	medium	browser	code-script	q-tse-cloud-vendors.md	TSE
+TSEC-50	LINUX	A coding problem like Product of Array Except Self	TSC (adjacent)	Google	technical	2025-03	medium	browser	code-algo	q-tse-cloud-vendors.md	TSE
+TSEC-51	LINUX	Can a string be rearranged into a palindrome?	TSC (adjacent)	Google	technical	2025-03	medium	browser	code-algo	q-tse-cloud-vendors.md	TSE
+TSEC-55	LINUX	Design the database for a parking valet system	TSC (adjacent)	Google	technical	2025-03	medium	browser	design, db-sql	q-tse-cloud-vendors.md	TSE
+TSEC-57	LINUX	Operating system, network, storage and cloud questions (topic level)	Cloud Support Engineer	Oracle	technical	2024-07	other	browser	linux-cmd, net-osi, other:storage, product	q-tse-cloud-vendors.md	TSE
+TSEC-58	LINUX	An application on a Linux VM in OCI stopped responding: how do you troubleshoot?	Technical Support Engineer	Oracle (OCI)	unknown	2026-02 (interview before 2025-02)	other	browser	ts-method, linux-perf, product	q-tse-cloud-vendors.md	TSE
+TSED-41	LINUX	Linux commands	Technical Support Engineer	Splunk	technical	2024-10	glassdoor	snippet	linux-cmd	q-tse-data-observability.md	TSE
+TSED-43	LINUX	Exercise: SSH into a test server and work with Linux commands	Technical Support Engineer	PagerDuty	hands-on	2025	glassdoor	snippet	linux-ssh, linux-cmd	q-tse-data-observability.md	TSE
+TSED-51	LINUX	Time complexity questions	Technical Support Engineer	Redis	technical	2024-10	other	browser	code-algo	q-tse-data-observability.md	TSE
+TSED-55	LINUX	Linux networking performance	Technical Support Engineer	Couchbase	technical	2024-11	other	browser	linux-perf, net-tcp	q-tse-data-observability.md	TSE
+TSED-57	LINUX	Linux and networking concepts	Technical Support Engineer	Couchbase	technical	2024-10	other	browser	linux-cmd, net-tcp	q-tse-data-observability.md	TSE
