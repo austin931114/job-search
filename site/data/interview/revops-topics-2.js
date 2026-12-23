@@ -516,7 +516,8 @@
       why: "SQL is named in 2 of 3 postings: a strong plus at Clipboard, and basic SQL is on Kin's list of what you'll bring. [[clip_job kin_job]] An older Clipboard posting asked for joins, CTEs and window functions. [[count]] Only 1 of 21 descriptions has a timed SQL or Excel test, so expect SQL inside a case more than as a test.",
       more: [
         "**SOQL** is Salesforce's own query language. It has no JOIN: a query starts from one object and reaches related records through their relationships. [[sf_soql]] Clipboard names it as a nice-to-have. [[clip_job]]",
-        "**Count after merges with the survivor map.** If activity rows still point to merged-away accounts, map each to its survivor first, then count distinct survivors."
+        "**Count after merges with the survivor map.** If activity rows still point to merged-away accounts, map each to its survivor first, then count distinct survivors.",
+        "**Rating yourself.** In our later bank of 51 GTM and operations questions, only 1 is about SQL, and it asks how much you have done (HubSpot, 2024). [[qb4_bank qb4_g_hubspot]] Give an honest level and one real example, then offer to write a query. Excel comes up more often, in 3 of the 51, so read the topic The live spreadsheet test too."
       ],
       breaks: [
         "Joining deals to contacts and summing amounts, so each deal counts once per contact.",
