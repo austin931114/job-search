@@ -16,7 +16,7 @@
       table: { head: ["Part", "What it tests", "Examples"],
         rows: [
           ["Recruiter call", "Do you talk clearly, and do the hours fit?", "At Crest Data, the first talk was about communication and time zones. [[c_crest]]"],
-          ["Multiple-choice test", "Networking, operating systems, Linux, sometimes SQL", "9 of 15, nearly all college hiring. [[c_nx21 c_nx24 c_gt20]]"],
+          ["Multiple-choice test", "Networking, operating systems, Linux, sometimes SQL", "9 of 15, nearly all college hiring. [[c_nx21 c_nx24]]"],
           ["Technical talk", "How deep your basics go, and what you do when they end", "30 to 40 minutes at Cisco, 45 planned at Microsoft, about 2 hours at NetApp. [[c_cisco c_az c_netapp]]"],
           ["Scenario or hands-on round", "How you search for a fault while someone watches", "90 minutes at GitLab. 45 at PostHog, with no live coding. [[e_gl e_ph]]"],
           ["Writing exercise", "Can a customer act on what you write?", "GitLab gives you 6 calendar days. [[e_gl]]"],
@@ -44,7 +44,6 @@
         "GitLab, as published: the written take-home comes first (6 calendar days), then a 40-minute recruiter call, the 90-minute technical interview, a 60-minute panel with two support managers, 60 minutes with a senior manager or director, and three references. [[e_gl]]",
         "PostHog, as published: a first talk, 45 minutes of support scenarios with the team lead, 30 minutes with an executive, then a paid day of work. [[e_ph]]",
         "One support manager's five steps: a first call, a broken Linux machine with a written reply, a critique of old tickets, a talk with the manager, and a small cloud project shown to the team. [[i_process]]",
-        "Google, one account from 2020: a test, a coding round, a round on systems, a round of support scenarios, a talk about behavior, and four weeks later one more hour of debugging. [[c_gt20]]",
         "Google, a candidate with 4 years of experience, 2020: the first round was mostly Unix and networking, with a couple of questions on databases. There was code to read and debug, and none to write. What came in the later rounds isn't known. [[c_gtx]]",
         "Microsoft, support for Azure Linux, Europe, 2022: one technical round and one about behavior. [[c_msel]]",
         "AWS's order is in the other guides on this site. It is a phone interview first, then a loop. Amazon's own guide gives four to six interviews of 45 to 60 minutes, and support candidates mostly report four. [[a_guide]] Reports from 2025 about AWS cloud support are in the guide \"Containers and pipelines\", in its topic \"What people report about these interviews\"."
@@ -122,7 +121,7 @@
         "You skip the first step. A third of one interviewer's candidates get stuck on the very first fault: the name doesn't exist in DNS. [[i_hn]]",
         "You suspect your own laptop for too long. One lookup against a public resolver rules it out. [[i_hn]]",
         "You run commands that aren't needed, or one that does harm. Both are on a published scoring list. [[i_exercises]]",
-        "You can't say why you chose this check and not another. An AWS support engineer who sees many candidates gives an example: somebody wanted to test a website's port 80 with `ping`. That can't work, because `ping` doesn't use ports. [[i_eason]]",
+        "You can't say why you chose this check and not another. For example, `ping` can't test a website's port 80: it sends ICMP echo messages, and ICMP has no ports.",
         "You look at the application's log last. A candidate who wasn't hired names that as one of their mistakes. [[c_gsre]]",
         "You fix what hurts and stop. They also want the cause, and how to keep it from coming back. [[i_sre]]",
         "You type in silence."
@@ -253,7 +252,7 @@
       basis: "frame" },
 
     { id: "r-code", group: "rounds", imp: "less", title: "A small script or a few SQL queries",
-      what: "Support interviews test code lightly, if at all. Of the 15 accounts, 4 had a coding task. The other 11 mention none, and 2 of those say outright that there was none. 6 had questions about databases or SQL. [[c_sfj c_sfi c_cisco c_nx24]] Google was the hardest: one full round of easy to medium coding problems for a graduate. [[c_gt20]] In the same year, a candidate with 4 years of experience had only code to read and debug in the first round there. What came later isn't known. [[c_gtx]] Hands-on tasks are often about text: read a log, count, filter. [[c_beops c_amz]] A senior role at ThousandEyes asked for a small command-line tool in 45 minutes. [[c_te]]",
+      what: "Support interviews test code lightly, if at all. Of the 15 accounts, 4 had a coding task. The other 11 mention none, and 2 of those say outright that there was none. 6 had questions about databases or SQL. [[c_sfj c_sfi c_cisco c_nx24]] At Google in 2020, a candidate with 4 years of experience had only code to read and debug in the first round. What came later isn't known. [[c_gtx]] Hands-on tasks are often about text: read a log, count, filter. [[c_beops c_amz]] A senior role at ThousandEyes asked for a small command-line tool in 45 minutes. [[c_te]]",
       ex: { label: "Which hour had the most errors? Eight lines of Python",
         code: "from collections import Counter\n\nerrors = Counter()\nwith open(\"app.log\") as log:\n    for line in log:                      # one line at a time, so a huge file is fine\n        parts = line.split()              # date, time, level, message...\n        if len(parts) > 2 and parts[2] == \"ERROR\":\n            errors[parts[1][:2]] += 1     # \"14:03:11\" -> \"14\"\nfor hour, count in errors.most_common(3):\n    print(hour, count)",
         note: "For lines such as `2026-12-22 14:03:11 ERROR payment timed out`." },

@@ -21,7 +21,17 @@
 
   // ------------------------------------------------------------ what a kind covers
   // The rounds of a job family that one kind covers, as study sheets.
-  function sheets(fam, k) { return split((PL().rounds[fam] || {})[k]).map(function (r) { return SM().sheet(fam, r); }).filter(Boolean); }
+  // The study sheets of a kind of round. A round that plans.js does not list (a new round in paths.js, or every round of a
+  // new job family) counts as a technical round and as part of the final loop, unless it is listed as left out.
+  function sheets(fam, k) {
+    var R = PL().rounds[fam] || {}, ids = split(R[k]);
+    if (split(PL().otherKinds).indexOf(k) >= 0) {
+      var listed = {}, J = SM().job(fam);
+      PL().kinds.concat([{ id: 'left' }]).forEach(function (x) { split(R[x.id]).forEach(function (r) { listed[r] = true; }); });
+      ((J && J.rounds) || []).forEach(function (r) { if (!listed[r.id]) ids.push(r.id); });
+    }
+    return ids.map(function (r) { return SM().sheet(fam, r); }).filter(Boolean);
+  }
   // The subjects of a kind with their tags. Round by round in turn, the first round giving two for each one of the others.
   // A family without an online test round uses the general online test subjects (anyTest).
   var POOL = {};
