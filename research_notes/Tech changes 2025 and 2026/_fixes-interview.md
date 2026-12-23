@@ -166,9 +166,8 @@ The private versions of the guides were not searched: on this computer `private/
 
 ## check-data result
 
-`node check-data.js` from the repository, last run at 13:35 on 2026-12-23: 13 problems, none in a file I edited. All are new work of other sessions that was still in progress:
+`node check-data.js` from the repository, last run at 13:38 on 2026-12-23: 10 problems, none in a file I edited. All are new files of other sessions that were still being written, and the fix belongs in `data/files.js`:
 
-- Not listed in `data/files.js`, so no page loads them: `data/guide/changes.js`, `data/interview/aieng-review.js`, `aieng-sources.js`, `aieng-topics-1.js`, `analytics-review.js`, `analytics-sources.js`, `analytics-topics-1.js`, `dataeng-sources.js`.
-- Belong to no subject: `sup-ch-hadoop`, `sup-ch-spark`, `sup-ch-dw`, `sup-ch-db`, `sup-ch-ml`.
+- Not listed in `data/files.js`, so no page loads them: `data/guide/changes.js`, `data/interview/aieng-review.js`, `aieng-sources.js`, `aieng-topics-1.js`, `analytics-review.js`, `analytics-sources.js`, `analytics-topics-1.js`, `analytics-topics-2.js`, `dataeng-review.js`, `dataeng-sources.js`.
 
-Earlier runs during this work showed other in-progress problems from other sessions (unused sources in the linux, network and devops guides, `linux-topics-3.js` and `devops-topics-5.js` not listed, `linux#sc-gitlab` and `linux#sc-oldver` with no subject). Those were gone by 13:31. At no point did check-data report a missing or unused source key, a long answer, an open backtick or a dash in the fields I changed.
+Earlier runs during this work showed other in-progress problems from other sessions (unused sources in the linux, network and devops guides; `linux-topics-3.js` and `devops-topics-5.js` not listed; `linux#sc-gitlab`, `linux#sc-oldver` and five `sup-ch-*` items with no subject). Those were gone by 13:38. At no point did check-data report a missing or unused source key, a long answer, an open backtick or a dash in the fields I changed.

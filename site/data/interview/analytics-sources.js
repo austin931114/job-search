@@ -49,6 +49,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       "psu-binom": { g: STAT, t: "Penn State STAT 414, Lesson 10: the binomial distribution, mean np and variance np(1-p)", u: PSU + "stat414/Lesson10" },
       "psu-clt": { g: STAT, t: "Penn State STAT 414, Lesson 27: the central limit theorem", u: PSU + "stat414/Lesson27" },
       "psu-emp": { g: STAT, t: "Penn State STAT 500, Lesson 3: the empirical rule (68, 95 and 99.7%)", u: PSU + "stat500/Lesson03" },
+      "psu-ci": { g: STAT, t: "Penn State STAT 500, Lesson 5: confidence intervals and what 95% means", u: PSU + "stat500/Lesson05" },
       "psu-se": { g: STAT, t: "Penn State STAT 500, Lesson 4: sampling distributions and the standard error", u: PSU + "stat500/Lesson04" },
       "psu-test": { g: STAT, t: "Penn State STAT 500, Lesson 6: hypothesis tests, p-values, Type I and Type II errors, the one-mean t-test", u: PSU + "stat500/Lesson06" },
       "psu-twoprop": { g: STAT, t: "Penn State STAT 500, Lesson 7: comparing two proportions and two means", u: PSU + "stat500/Lesson07" },

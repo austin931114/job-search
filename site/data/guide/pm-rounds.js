@@ -1,0 +1,2023 @@
+// Study guide sections for program, TPM, project controls, implementation and capital projects rounds,
+// written 2026-12-23 from research_notes/Program and supply question bank/ (coverage-pm-controls.md gaps G1, G2, G3, G9, G10;
+// coverage-pm-implementation.md gaps 1, 4 and 6). They link to pm.js sections by title instead of repeating them.
+// The change log is research_notes/Program and supply question bank/applied-pm-rounds.md.
+window.GUIDE = (window.GUIDE || []).concat([
+  {
+    "id": "pm-sysdesign",
+    "title": "TPM system design: five worked prompts",
+    "roles": [
+      "pm"
+    ],
+    "topics": [
+      "planning",
+      "design"
+    ],
+    "order": 16,
+    "from": "research_notes/Program and supply question bank/coverage-pm-controls.md#G1",
+    "sub": "For TPM loops at Google, Meta, Microsoft and others: design a product's backend, then answer what fails, how fast it is and how you roll back.",
+    "summary": [
+      "TPM design rounds give a product prompt, then push on three things: what fails, how fast it is, and how you roll back.",
+      "Five kinds of prompt cover most reports: count events once, sell a scarce item once, a feed, alerts that lead to action, and control logic with priorities.",
+      "Use the same frame each time: ask, size it, draw the main path, break it, choose, then ship it as a program.",
+      "The building blocks (queues, idempotency, caches, go-live) are explained in the design round guide; this section applies them to the reported prompts.",
+      "More important for TPM jobs. Can skip for capital projects and controls jobs unless the posting asks for system design."
+    ],
+    "blocks": [
+      {
+        "h": "Who gets this round",
+        "tier": "more",
+        "p": "Sixteen dated reports from 2024 to 2026 ask TPMs to design a product system, at Google, Meta, Microsoft, Netflix, Capital One and Snowflake among others. Interviewers want structure and trade-offs, not code: one Netflix TPM screen asked for trade-off reasoning instead of pseudocode. Learn this for TPM jobs. For capital projects, controls and IT project manager jobs it can be skipped unless the posting asks for system design."
+      },
+      {
+        "h": "The frame for every prompt",
+        "tier": "more",
+        "ol": [
+          "**Ask.** Who uses it, how many, what must never go wrong, and how fresh the data must be. Four or five questions, then start. The design round guide's topic Questions that change the design: ask eight, then start has the full list.",
+          "**Size it.** One line of numbers: users, events per second at peak, data per day. See Numbers: size, load, cost and value in the same guide.",
+          "**Draw the main path.** Client, API, a queue or a database, the workers, and the store that answers reads.",
+          "**Break it.** Pick the two places where it fails worst and say what the user sees.",
+          "**Choose.** Name the trade-off you made and the one you turned down.",
+          "**Ship it as a TPM.** Phases, the number you watch at launch, the way back, and who owns what. Engineers often skip this part; TPMs are graded on it."
+        ]
+      },
+      {
+        "h": "Prompt 1: count each event once",
+        "tier": "more",
+        "p": "Reported prompts: count a listen once a user passes 30 seconds of audio (Google), and a streaming pipeline for viewing metrics that loses no data during traffic spikes (Google)."
+      },
+      {
+        "code": "phone app     sends progress events, each with an event id and the time it happened\ningest API    checks the request, writes it to a durable log, answers 'received'\ndurable log   (for example Kafka or Kinesis) keeps every event for days\nstream job    drops repeats by event id, applies the 30-second rule, counts by event time\ncounts table  what dashboards and royalty reports read\nnightly batch recounts from the raw log and compares with the stream's counts"
+      },
+      {
+        "ul": [
+          "**Why a log in the middle.** A spike fills the log, not the database, and the workers catch up later. Nothing stored in the log is lost.",
+          "**Once, not twice.** Phones retry when the network drops, so the same event can arrive twice. Each event carries an id, and the job counts an id once. The design round guide explains this in Idempotency: twice has the same effect as once.",
+          "**Event time, not arrival time.** A phone offline on a plane sends its events hours later. Count them by when they happened. A watermark is the job's marker that event time has reached a point, so it can close a window; events that arrive later go to a correction step.",
+          "**Where the rule lives.** The server decides that a listen passed 30 seconds, from the progress events. A rule inside the app can be broken by a bad app version, and old versions stay in use for months."
+        ]
+      },
+      {
+        "h": "Follow-ups on prompt 1",
+        "tier": "more",
+        "table": {
+          "head": [
+            "They ask",
+            "A short answer"
+          ],
+          "rows": [
+            [
+              "A worker crashes. Do you lose counts?",
+              "No. It restarts from the last position it saved in the log, and repeats are dropped by event id."
+            ],
+            [
+              "How fast is the count?",
+              "The live number is seconds behind and close. The official number, the one used for payments, comes from the nightly recount. Say which number each user sees."
+            ],
+            [
+              "You change the 30-second rule. How do you roll back?",
+              "Run the new rule beside the old one on the same events for a week, compare, then switch. Keep the raw events, so either rule can be recomputed."
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Prompt 2: sell a scarce item once",
+        "tier": "more",
+        "p": "Reported prompts: an airline booking system (Google phone screen), a travel website (Meta onsite) and a shopping platform (Capital One). The core problem is the same: two people want the last seat or the last item."
+      },
+      {
+        "ol": [
+          "**Search** reads a copy, from a cache or a read replica. It may be a few seconds old, which is fine for browsing.",
+          "**Hold.** When a user picks a seat, one database transaction marks it held, with an end time, only if it is still free: `UPDATE seats SET status = 'held', held_until = now() + interval '15 minutes' WHERE id = 42 AND status = 'free'`. If no row changed, someone else got it. A row lock (`SELECT ... FOR UPDATE`) does the same job: other transactions that try to change that row wait until this one ends.",
+          "**Pay** with an idempotency key, so a retry after a timeout cannot charge twice.",
+          "**Confirm.** Mark the seat sold and send the ticket. If the hold ran out during payment, check the seat again before charging.",
+          "**Clean up.** A small job frees holds that ran out."
+        ]
+      },
+      {
+        "h": "Follow-ups on prompt 2",
+        "tier": "more",
+        "table": {
+          "head": [
+            "They ask",
+            "A short answer"
+          ],
+          "rows": [
+            [
+              "The payment went through but the confirm step failed.",
+              "The idempotency key lets the client retry safely. A reconciliation job compares payments with bookings every few minutes and finishes or refunds the half-done ones."
+            ],
+            [
+              "The airline's own system is slow or down.",
+              "Show the booking as pending, retry with the same key, and confirm by email when it answers. Do not tell the user it is booked before it is."
+            ],
+            [
+              "Search is slow at peak.",
+              "Serve search from the cache and keep the booking path on the main database. Stale search is fine; a stale booking is not."
+            ],
+            [
+              "How do you roll out a new booking flow?",
+              "Behind a feature flag, to 1 percent of users first, watching failed bookings and payment errors. The flag is the way back."
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Prompt 3: a feed or recommendations",
+        "tier": "more",
+        "p": "Reported prompts: a recommendation based news feed (Microsoft), a recommendation system judged on trade-offs (Netflix), and Instagram (Meta, undated)."
+      },
+      {
+        "ul": [
+          "**Write path.** A new post is stored once. Then either copy its id into each follower's feed list now (fan-out on write: fast reads, heavy writes), or build the feed when the user opens the app (fan-out on read: light writes, slower reads). Most designs mix them: copy for most accounts, and pull at read time for accounts with millions of followers.",
+          "**Ranking in stages.** Gather a few thousand candidates, score them with a model, filter (blocked accounts, already seen, policy), then show the top 50. Each stage has a time budget.",
+          "**Cache** the first page of each active user's feed, and decide how old it may be. See Caches: keep a copy, and decide how old it may be in the design round guide.",
+          "**Measure** more than clicks: hides, reports, time spent and the variety of sources. A model tuned only for clicks drifts toward bait."
+        ]
+      },
+      {
+        "h": "Follow-ups on prompt 3",
+        "tier": "more",
+        "table": {
+          "head": [
+            "They ask",
+            "A short answer"
+          ],
+          "rows": [
+            [
+              "The ranking service is down.",
+              "Fall back to recent posts from followed accounts, sorted by time. The feed is worse, but it loads."
+            ],
+            [
+              "The feed is slow.",
+              "Prepare candidates in the background, cache the first page, and cut the number of candidates if the model is the slow stage."
+            ],
+            [
+              "How do you launch a new ranking model?",
+              "An A/B test with a holdback group, guardrail numbers such as hides and reports, and a switch back to the old model."
+            ],
+            [
+              "Freshness or cost?",
+              "Ask how fresh it must be. A sports score must be fresh; a weekly digest can be built once a night."
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Prompt 4: alert on unusual metrics or a failing part, then act",
+        "tier": "more",
+        "p": "Reported prompts: detect anomalies in system metrics in real time (Google), an anomaly detection solution (Microsoft), monitor hardware health and trigger a physical replacement when a part fails (Microsoft), and replace faulty parts in a data center (Meta, undated)."
+      },
+      {
+        "ol": [
+          "**Collect.** Agents on each machine and the server's management controller send health readings: disk errors, memory error counts, fan speed, power supply state, temperature.",
+          "**Detect.** Use fixed limits where the limit is known, such as a disk that reports failures. Use a learned band where the normal value moves with the hour and the weekday. AWS CloudWatch, for example, trains on up to two weeks of a metric's history and alarms when the value leaves the band. Leave deploy days out of the training data.",
+          "**Decide.** A rule turns signals into one action: watch, drain or replace. Require a signal to last, for example 5 of the last 10 minutes, so one spike does not page anyone.",
+          "**Act.** Move the work off the machine first. Then open a ticket with the part number, the rack and slot, and the spare to use. A technician replaces it, the machine is tested, and it goes back into service.",
+          "**Close the loop.** Track time from detection to repair, spares used against stock, and vendor return (RMA) rates by part model."
+        ]
+      },
+      {
+        "h": "Follow-ups on prompt 4",
+        "tier": "more",
+        "table": {
+          "head": [
+            "They ask",
+            "A short answer"
+          ],
+          "rows": [
+            [
+              "Too many false alarms.",
+              "Page on what users feel, such as errors and slow responses, and send machine-level signals to a ticket queue. Tune each rule against past incidents."
+            ],
+            [
+              "The detector itself stops.",
+              "Alert on missing data: no readings from a rack for 10 minutes is an alert in itself."
+            ],
+            [
+              "A bad batch of disks fails at once.",
+              "Cap how many machines may be drained at the same time, so the repair does not take out capacity, and take the failure data to the vendor."
+            ],
+            [
+              "How do you roll out new detection rules?",
+              "In shadow mode first: for two weeks they only log what they would have done. Compare with real incidents, then turn them on."
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Prompt 5: control logic with priorities, such as elevators",
+        "tier": "more",
+        "p": "Reported prompts: elevator control software for a 100-story building, then how a hospital differs from a luxury condo (Meta); design an elevator (Microsoft onsite); and, with three idle cars in 15 floors, where should they wait (Microsoft, date not confirmed)."
+      },
+      {
+        "ul": [
+          "**Ask first.** How many cars, how many people at the morning peak, which floors are busy, and what must never happen.",
+          "**Two layers.** Each car's own controller keeps it safe: doors, speed, brakes. The dispatcher only decides which car answers which call. If the dispatcher fails, the cars still run in a simple mode.",
+          "**Dispatch.** For each hall call, pick the car with the shortest estimated time to arrive, counting its distance, its direction and the stops it already has.",
+          "**Big buildings.** In 100 stories, split the cars into zones: some serve the low floors, others run express to a sky lobby. Destination dispatch asks riders for their floor in the lobby and groups them by destination, so each car makes fewer stops.",
+          "**Priorities.** A priority call jumps the queue: fire service, a hospital emergency, a service car run with a key."
+        ]
+      },
+      {
+        "h": "Worked example: where three idle cars should wait",
+        "tier": "less",
+        "code": "Building: 15 floors, 3 cars, calls spread evenly over the floors.\nSplit the floors into three zones of 5: floors 1-5, 6-10 and 11-15.\nPark each car in the middle of its zone: floors 3, 8 and 13.\nThe farthest any call is from the nearest idle car: 2 floors.\n\nMorning, when most calls start at the lobby:\npark two cars at floor 1 and one at floor 8.\nThe best floors change with the hour, so learn them from the call history."
+      },
+      {
+        "h": "Hospital or luxury condo",
+        "tier": "more",
+        "table": {
+          "head": [
+            "",
+            "Hospital",
+            "Luxury condo"
+          ],
+          "rows": [
+            [
+              "What matters most",
+              "Patients and staff get there fast, and a bed fits in the car",
+              "A short wait and privacy"
+            ],
+            [
+              "Priorities",
+              "Emergency and service-key calls jump the queue; some cars are kept for staff and beds",
+              "Few beyond fire service"
+            ],
+            [
+              "Access",
+              "Badges for clinical floors; visitors kept to public floors",
+              "A key card sends a resident only to their own floor"
+            ],
+            [
+              "When power fails",
+              "Keep a bed-sized car on backup power",
+              "Keep one car on backup power and tell residents"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Follow-ups on prompt 5",
+        "tier": "more",
+        "table": {
+          "head": [
+            "They ask",
+            "A short answer"
+          ],
+          "rows": [
+            [
+              "One car breaks down.",
+              "The dispatcher drops it from the plan and spreads calls over the rest. Waits get longer; no call is lost."
+            ],
+            [
+              "How fast must the dispatcher decide?",
+              "Well under a second per call, so it runs in the building, not in a far data center."
+            ],
+            [
+              "How do you ship a new dispatch algorithm?",
+              "Test it in a simulator on recorded call traffic, then on one bank of cars at a quiet hour, with a switch back to the old one."
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Follow-up chain: a global software deployment system",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Design a system that deploys software to servers in every region. **You say:** A build is stored once, then copied to each region. It goes out in waves: a few servers, one region, then the rest, with a health check and a wait between waves. A failed check stops the rollout on its own.",
+          "**Then:** What are the failure cases? **You say:** A bad build, a wave that half finishes, a region the system cannot reach, and the deploy system itself going down. For each, I say what the servers do: keep the old version, stop the wave, or allow a manual path for an urgent fix.",
+          "**Then:** What about latency? **You say:** Two kinds. Copying the build across oceans is slow, so each region keeps its own copy. And the waits between waves make a global rollout take hours, which is the price of safety. An urgent fix can use shorter waits, with a person approving.",
+          "**Then:** How do rollbacks work? **You say:** Keep the last good version ready and roll back by deploying it, the same way as a release. Database changes go in two steps, add the new column first and remove the old one in a later release, so the old version still works after a rollback."
+        ]
+      },
+      {
+        "h": "Follow-up chain: elevators, a hospital and idle cars",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Design control software for the elevators in a 100-story building. **You say:** I'd ask about cars, peak traffic and what must never happen, then split it in two: a safety controller in each car and a dispatcher that assigns calls. For 100 floors I'd use zones and a sky lobby.",
+          "**Then:** How would a hospital's routing differ from a luxury condo's? **You say:** The hospital adds priorities: emergency calls, bed-sized cars and staff-only access. The condo cares about short waits and privacy, so key cards send residents only to their own floor.",
+          "**Then:** With three idle cars in a 15-floor building, where should they wait? **You say:** Spread out so no call is far from a car: floors 3, 8 and 13 if calls are even. In the morning, two at the lobby. Then learn the best floors from the call history."
+        ]
+      },
+      {
+        "h": "Follow-up chain: one system you built, end to end",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Walk me through the architecture of something you worked on, end to end. **You say:** One system only: who uses it, the path a request takes, where the data lives, and the one number that says it is healthy.",
+          "**Then:** Tell me about an outage in it. **You say:** What users saw, how we found out, the cause, the fix, and what we changed so it cannot happen the same way again.",
+          "**Then:** Where does the time go when it is slow? **You say:** I'd follow one request through each step with its timing, and name the slowest step and what we did about it.",
+          "**Then:** How would you debug a failure end to end? **You say:** Start from one failed request: who, since when, what changed. Then follow its id through the logs of each part until the step where it went wrong."
+        ]
+      },
+      {
+        "p": "The design round guide goes deeper in Your own project as a design answer and in Find the fault in a design: who, since when, what changed, one record. Keep the story to work you may talk about in public."
+      },
+      {
+        "h": "Shortest paths and arrival times",
+        "tier": "less",
+        "ul": [
+          "Reported once (Microsoft, 2026): the graph methods and live data behind an accurate arrival time.",
+          "**The graph.** Road segments are edges, and each edge's weight is its travel time now. Dijkstra's algorithm finds the fastest route when no weight is negative, and travel times never are.",
+          "**Live data.** Phones and vehicles send positions. Each position is matched to a road segment, and segment speeds are updated every minute or so.",
+          "**The estimate.** Add up the segment times along the route. For a segment you will reach in 40 minutes, use the usual speed for that hour and weekday, not the speed right now.",
+          "**Keep it right.** Recompute during the trip, and compare each estimate with the real arrival to measure the error."
+        ]
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tier": "more",
+        "tip": "**How do you approach a system design question as a TPM?** I start by asking who uses it, how many, and what must never go wrong, then I put rough numbers on the load. I draw the main path: client, API, a queue or database, and the store that answers reads. Then I break it on purpose: where does it fail, and what does the user see? I name the trade-off I chose, for example a few seconds of stale search in exchange for speed, while bookings always go to the main database. Last, I treat it as a program: ship it behind a flag to a small share first, watch one number, keep a way back, and say who owns each part."
+      },
+      {
+        "h": "Key terms",
+        "tier": "more",
+        "ul": [
+          "**Idempotency key**: an id sent with a request, so a repeat of the same request has no extra effect.",
+          "**Durable log**: a store such as Kafka that keeps events in order for days, so workers can read them again.",
+          "**Event time**: when an event happened, as opposed to when it arrived.",
+          "**Watermark**: a marker in a stream that event time has reached a point, so a time window can close.",
+          "**Hold**: a reservation with an end time, released if payment does not follow.",
+          "**Row lock**: a lock that makes other transactions wait before they change the same row.",
+          "**Fan-out on write, fan-out on read**: copy a post into followers' feeds when it is written, or build the feed when it is read.",
+          "**Shadow mode**: new logic runs on real data and logs what it would do, without acting.",
+          "**Canary**: a release to a small share first, compared with the rest before it goes wider.",
+          "**Destination dispatch**: elevator riders enter their floor before boarding, and the system groups them by destination."
+        ]
+      }
+    ],
+    "check": [
+      {
+        "q": "Why put a durable log between the ingest API and the counting job?",
+        "a": "So a traffic spike fills the log instead of overloading the database, and workers can catch up, or replay after a crash, without losing events."
+      },
+      {
+        "q": "Two users try to book the last seat at the same moment. What stops a double sale?",
+        "a": "One database transaction that marks the seat held only if it is still free, by a conditional update or a row lock. The second user's update changes no row, so they are told the seat is gone."
+      },
+      {
+        "q": "How would you roll out new anomaly detection rules?",
+        "a": "In shadow mode: they log what they would do for a couple of weeks, you compare with real incidents and tune them, and only then let them page people."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Google SRE workbook: canary releases",
+        "url": "https://sre.google/workbook/canarying-releases/",
+        "why": "Releasing to a small share first and comparing it with the rest, behind the deployment chain."
+      },
+      {
+        "title": "Stripe: idempotent requests",
+        "url": "https://docs.stripe.com/api/idempotent_requests",
+        "why": "How an idempotency key makes a retried payment safe."
+      },
+      {
+        "title": "PostgreSQL documentation: explicit locking",
+        "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+        "why": "SELECT FOR UPDATE locks the rows it returns, so other transactions that try to change them wait until it ends."
+      },
+      {
+        "title": "Apache Flink documentation: timely stream processing",
+        "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/",
+        "why": "Event time against processing time, watermarks, and late elements."
+      },
+      {
+        "title": "Amazon CloudWatch User Guide: using anomaly detection",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html",
+        "why": "A band of expected values learned from up to two weeks of history, hourly, daily and weekly patterns, and leaving unusual periods out of training."
+      },
+      {
+        "title": "Google SRE book: monitoring distributed systems",
+        "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+        "why": "Alert on symptoms users feel, and keep pages rare and worth acting on."
+      },
+      {
+        "title": "Amazon Builders' Library: caching challenges and strategies",
+        "url": "https://aws.amazon.com/builders-library/caching-challenges-and-strategies/",
+        "why": "Serving reads from a cache and deciding how stale they may be."
+      },
+      {
+        "title": "MIT OpenCourseWare 6.006, Spring 2020, lecture 13: Dijkstra",
+        "url": "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-13-dijkstra",
+        "why": "Dijkstra's single-source shortest paths with non-negative edge weights."
+      }
+    ]
+  },
+  {
+    "id": "pm-forecast",
+    "title": "Cost forecasting, billing and month-end",
+    "roles": [
+      "pm"
+    ],
+    "topics": [
+      "cost"
+    ],
+    "order": 17,
+    "from": "research_notes/Program and supply question bank/coverage-pm-controls.md#G2",
+    "sub": "For project controls and cost roles: turn an estimate into a budget, forecast the final cost bottom-up, check cash flow and billing, price a delay and close the month.",
+    "summary": [
+      "A budget is the approved plan; a forecast, the estimate at completion (EAC), is today's best estimate of the final cost. Report both and explain the gap.",
+      "A bottom-up EAC adds actual cost, open commitments, uncommitted work, escalation, pending change work and the expected cost of the risks left. Check it against the earned value forecasts.",
+      "Over and under billing compare what you billed with the revenue earned by percent complete. Both need an explanation.",
+      "Delay costs split into time-related costs, paid per week, and one-time costs. Price the extra weeks with the people actually on site then.",
+      "More important for project controls and cost jobs; Less important for program manager jobs."
+    ],
+    "blocks": [
+      {
+        "h": "Who gets these questions",
+        "tier": "more",
+        "p": "Eleven dated reports from candidates and recruiter guides for project controls, cost and data center construction roles ask how you forecast, bill and close the month. The earned value formulas and the reserve terms are in Budget, earned value and KPIs, and the cost report columns in Change orders and cost reports. This section is the method that uses them. More important for project controls, cost engineer and cost manager jobs; Less important for program manager jobs."
+      },
+      {
+        "h": "Budget or forecast",
+        "tier": "more",
+        "table": {
+          "head": [
+            "",
+            "Budget",
+            "Forecast (EAC)"
+          ],
+          "rows": [
+            [
+              "What it is",
+              "The approved plan for what the work should cost",
+              "Today's best estimate of what the work will cost"
+            ],
+            [
+              "When it changes",
+              "Only through approved changes or a new baseline",
+              "Every month, as you learn more"
+            ],
+            [
+              "Who owns it",
+              "The sponsor or owner approves it",
+              "The project team prepares it and stands behind it"
+            ],
+            [
+              "What it answers",
+              "What did we agree to spend?",
+              "Where will we end up?"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Worked example: build a budget from the estimate",
+        "tier": "more",
+        "code": "Direct cost from the estimate, by trade\n  Sitework                         $600,000\n  Concrete                       $1,200,000\n  Structural steel                 $900,000\n  Electrical                     $2,400,000\n  Mechanical                     $2,100,000\n  Finishes                       $1,200,000\n  Direct cost                    $8,400,000\n\nGeneral conditions: 14 months x $60,000    = $840,000\nEscalation: 3% x $8,400,000                = $252,000\nSubtotal: 8,400,000 + 840,000 + 252,000    = $9,492,000\nContingency: 5% x $9,492,000               = $474,600\nBudget: 9,492,000 + 474,600                = $9,966,600"
+      },
+      {
+        "p": "Then load it into the cost system by cost code, so that every line of the estimate has a code for actual costs and commitments to post to. Write down the assumptions (rates, quantities, dates, the escalation index), because every later forecast is checked against them. Keep contingency on its own line, not spread into the trades."
+      },
+      {
+        "h": "Worked example: a bottom-up EAC at 70 percent complete",
+        "tier": "more",
+        "code": "Budget side\n  Original budget, without contingency       $9,500,000\n  Approved changes                            +$400,000\n  Revised budget                             $9,900,000\n  Pending changes, likely to be approved      +$250,000\n  Projected budget                          $10,150,000\n  Contingency left                             $300,000\n\nCost side\n  Actual cost to date                        $7,000,000\n  Open commitments (signed, not yet billed)  $1,600,000\n  Uncommitted work, priced today             $1,100,000\n  Escalation on uncommitted work, 4%            $44,000\n  Pending change work                          $250,000\n  EAC before risk                            $9,994,000\n\nRisk left (expected cost)\n  Retests and rework in commissioning          $180,000\n  Late switchgear: 50% x 4 weeks x $30,000      $60,000\n  Risk left                                    $240,000\n\nEAC with risk: 9,994,000 + 240,000           = $10,234,000\nVariance: 10,150,000 - 10,234,000            = -$84,000\nContingency after the overrun: 300,000 - 84,000 = $216,000"
+      },
+      {
+        "p": "Read it in this order. The budget side says what you may spend: the original budget, the approved changes, and the pending changes shown apart. The cost side says what it will cost: what is spent, what is signed, and what is not yet bought, priced today plus escalation because it will be bought later, plus the change work. Then add the risk left as an expected cost, not a worst case. The retest line is a 30 percent chance that the integrated test fails and needs a $400,000 retest (0.30 x 400,000 = $120,000), plus $60,000 of rework already found. The $30,000 a week is the time-related cost in Time-related costs of a delay. If the risk left were larger than the contingency left, you would report the gap and the options."
+      },
+      {
+        "h": "Which EAC method, and why",
+        "tier": "more",
+        "code": "Earned value check on the same project\n  BAC = revised budget             $9,900,000\n  EV  = 70% x 9,900,000            $6,930,000\n  AC                               $7,000,000\n  CPI = 6,930,000 / 7,000,000      0.99\n  SPI                              0.95 (from the schedule)\n\n  EAC = BAC / CPI = 9,900,000 / 0.99            = $10,000,000\n  EAC = AC + (BAC - EV) / (CPI x SPI)\n      = 7,000,000 + 2,970,000 / 0.9405          = about $10,158,000\n  Bottom-up EAC with risk                         $10,234,000"
+      },
+      {
+        "ul": [
+          "**The CPI forecast is a floor here.** GAO's cost guide says the cumulative CPI forecast tends to be a best case. At 70 percent, most of what is left is testing, commissioning and closeout, which the cost efficiency of the build does not predict.",
+          "**CPI x SPI** gives a higher number when the project is behind schedule, because late work tends to cost more. Use it as the middle of the range.",
+          "**Report the bottom-up number** and show the other two as a check. If your bottom-up number is below the CPI forecast, explain why the rest will go better, or raise it.",
+          "**Say the range in one line**: $10.0 million on the trend, $10.16 million on cost and schedule, $10.23 million bottom-up with the risks; we report $10.23 million."
+        ]
+      },
+      {
+        "h": "Check the cash flow against the schedule and the commitments",
+        "tier": "more",
+        "ul": [
+          "**Total.** The cash flow must add up to the EAC. If it adds up to the budget, it is out of date.",
+          "**Timing.** Each large commitment pays on its own terms. Line each payment up with the schedule date it depends on.",
+          "**Retainage** is paid at the end, so the last months carry it.",
+          "**Slips.** When a schedule date moves, the payments that hang on it move too."
+        ]
+      },
+      {
+        "h": "Worked example: one late delivery",
+        "tier": "less",
+        "code": "Switchgear purchase order: $1,200,000\nPayment terms: 10% at order, 80% on delivery, 10% after startup\n\nPaid at order, month 1: 10% x 1,200,000 = $120,000\nDelivery moves from month 5 to month 7 in the schedule:\n  80% x 1,200,000 = $960,000 moves from month 5 to month 7\nStartup moves from month 6 to month 8:\n  10% x 1,200,000 = $120,000 moves from month 6 to month 8\n\nA cash flow that still shows $960,000 in month 5 is wrong by\n$960,000 in that month, even though its total is right."
+      },
+      {
+        "h": "Worked example: over and under billing",
+        "tier": "more",
+        "code": "Contract price                     $2,000,000\nEstimated total cost               $1,600,000\nCost to date                       $1,000,000\nPercent complete (cost to cost)    1,000,000 / 1,600,000 = 62.5%\nRevenue earned                     62.5% x 2,000,000     = $1,250,000\n\nBilled to date $1,400,000: overbilled  by 1,400,000 - 1,250,000 = $150,000\nBilled to date $1,100,000: underbilled by 1,250,000 - 1,100,000 = $150,000\n\nNext month the estimated total cost rises to $1,700,000, cost to date the same:\nPercent complete                   1,000,000 / 1,700,000 = about 58.8%\nRevenue earned                     58.8% x 2,000,000     = about $1,176,500\nExpected profit falls from $400,000 (20%) to $300,000 (15%): a fade"
+      },
+      {
+        "ul": [
+          "**Cost to cost** measures progress as cost to date over estimated total cost. US tax law uses the same comparison for long-term contracts.",
+          "**Overbilling** means the owner has paid ahead of the work. The cash is in the bank, but it is owed as work. It is common, and it should match work coming soon.",
+          "**Underbilling** means work is done but not billed. It is less common and a warning: billing is behind, or a cost overrun is not yet in the estimate.",
+          "**Fade** is a falling expected profit; **gain** is the reverse. Review both every month on the work-in-progress (WIP) schedule.",
+          "The plain definitions are in Change orders and cost reports, under Cash flow, billing and retainage."
+        ]
+      },
+      {
+        "h": "Close the month: calendar and accrual cut-off",
+        "tier": "more",
+        "table": {
+          "head": [
+            "When",
+            "What happens"
+          ],
+          "rows": [
+            [
+              "3 days before month end",
+              "Remind subcontractors and suppliers of the cut-off for pay applications and invoices"
+            ],
+            [
+              "Month end",
+              "Cut-off: a cost belongs to the month in which the work was done"
+            ],
+            [
+              "Working days 1 to 3",
+              "Collect timesheets, delivery receipts, field quantities and pay applications"
+            ],
+            [
+              "Working days 2 to 4",
+              "Accrue work done but not yet invoiced"
+            ],
+            [
+              "Working days 4 to 6",
+              "Project managers update cost to complete; controls updates the EAC and the cash flow"
+            ],
+            [
+              "Working days 6 to 8",
+              "Review each variance above the threshold with its project manager"
+            ],
+            [
+              "Working days 8 to 10",
+              "Issue the cost report and the forecast to leadership or the owner"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "This is a typical calendar, not a rule; ask for the employer's. The accrual is the part people miss. Example: a subcontractor finishes $85,000 of work in March, and the invoice arrives on April 10. Accrue $85,000 in March, then reverse it when the invoice posts in April. Without the accrual, March is $85,000 too low and April $85,000 too high, and the CPI swings for no real reason."
+      },
+      {
+        "h": "Time-related costs of a delay",
+        "tier": "more",
+        "code": "Time-related costs near the end of the job, per week\n  Project manager and superintendent        $9,000\n  Two field engineers                       $6,000\n  Scheduler, half time                      $1,500\n  Trailers, temporary power, utilities      $4,500\n  Security and site services                $3,000\n  Standing equipment rental                 $6,000\n  Total per week                           $30,000\n\nNot time-related: mobilization, setting up the trailers, permits.\nThey are paid once, however long the job runs.\n\nA 4-week delay, priced two ways\n  Average: $2,400,000 time-related budget / 120 weeks = $20,000 a week\n           4 x 20,000 = $80,000\n  The people on site at the time: 4 x 30,000 = $120,000"
+      },
+      {
+        "ul": [
+          "**Split the costs.** Time-related costs grow with each extra week on site; one-time costs do not.",
+          "**The average can be wrong.** Site staff are larger in the middle and at the end of a job, so an average daily rate can pay too little or too much. Price the weeks with the people who were actually on site then.",
+          "**Who pays.** A delay the owner caused is compensable: time and money, through a change. An excusable delay, such as extreme weather, usually gives time but no money. An inexcusable delay, the contractor's own, gives neither. The contract decides.",
+          "**Into the forecast.** Add the time-related cost, escalation on work pushed later, and any expediting to the EAC. If the delay is the project's own risk, it draws contingency; if the owner caused it, it is a change request, not contingency."
+        ]
+      },
+      {
+        "h": "Contingency drawdown from exposure",
+        "tier": "more",
+        "code": "Project B: contingency at the start          $500,000\nAt 40% complete\n  Contingency used                           $320,000  (64% used at 40% complete)\n  Contingency left                           $180,000\n  Risk left (expected cost of open risks)    $400,000\n  Gap: 180,000 - 400,000                   = -$220,000"
+      },
+      {
+        "ul": [
+          "**Track two lines every month**: contingency left and risk left, against percent complete, on one chart.",
+          "**Spending faster than progress is a warning.** GAO gives the example of a program that has used 80 percent of its reserve with 40 percent of the work done. The testing late in a job still needs reserve.",
+          "**Draw only for a named risk**, with an approver and a log entry. GAO adds that management reserve cannot be used to offset cost variances already incurred.",
+          "**Release what is no longer needed** as risks close, so it is not spent on something else.",
+          "**Project B's next step**: report the $220,000 gap now, with options: reduce the risks, find savings, or ask for more money. Do not wait until the contingency runs out.",
+          "PMI and GAO use the words contingency and management reserve the other way round. The table is in Budget, earned value and KPIs."
+        ]
+      },
+      {
+        "h": "Forecast trend and early warning",
+        "tier": "less",
+        "table": {
+          "head": [
+            "Month",
+            "EAC",
+            "Change"
+          ],
+          "rows": [
+            [
+              "January",
+              "$10,000,000",
+              ""
+            ],
+            [
+              "February",
+              "$10,050,000",
+              "+$50,000"
+            ],
+            [
+              "March",
+              "$10,120,000",
+              "+$70,000"
+            ],
+            [
+              "April",
+              "$10,200,000",
+              "+$80,000"
+            ]
+          ]
+        }
+      },
+      {
+        "ul": [
+          "An EAC that rises three months running is a trend, even if each step is small: here $200,000 in three months, and growing.",
+          "**A trend log** records a possible cost change as soon as someone sees it, with a rough price, before it becomes a change order or a variance.",
+          "**Early signs to watch**: CPI falling three months running; commitments on a cost code above its budget; contingency used faster than progress; float on the critical path shrinking; pending changes getting old; and a TCPI more than 0.05 above the CPI, which GAO reads as an EAC that is too optimistic.",
+          "Report a trend in the month it crosses the agreed threshold, not at the end of the quarter."
+        ]
+      },
+      {
+        "h": "Job cost systems",
+        "tier": "less",
+        "ul": [
+          "**Cost codes** follow the estimate, often by kind of work, such as the CSI MasterFormat divisions. **Cost types** split each code into labor, material, equipment, subcontract and other.",
+          "**Commitments** are subcontracts and purchase orders, entered against a code before any invoice comes in.",
+          "**Two systems** are common: a project tool such as Procore for budgets, commitments and change orders, and an accounting system for invoices and payments. They are linked so that each cost posts once.",
+          "In an interview, say which systems you used, how the cost codes were set up, and how you checked at month end that the project tool and accounting agreed. Procore's side is in Procore administration, under The link to accounting."
+        ]
+      },
+      {
+        "h": "Integrated Baseline Review",
+        "tier": "less",
+        "ul": [
+          "On government programs that use earned value, the government and the contractor review the baseline together, before or soon after award, and again after major changes. GAO's guide says to start no later than 6 months after award.",
+          "**What it checks**: that all the work in the statement of work is in the baseline, that staff and materials are enough, and that the tasks sit in one schedule. The team samples control accounts and interviews their managers about how work is authorized, its technical content and how they use the schedule.",
+          "**What comes out**: risks sorted by type (cost, management process, resource, schedule, technical), action items with owners, and a plan to close them.",
+          "In the interview, ask whether the program has had its review and what it found."
+        ]
+      },
+      {
+        "h": "Follow-up chain: forecast the final cost at 70 percent",
+        "tier": "more",
+        "ol": [
+          "**They ask:** The project is 70 percent complete. How do you forecast the final cost? **You say:** Bottom-up: actual cost, plus open commitments, plus the uncommitted work priced today with escalation, plus pending change work, plus the expected cost of the risks left. Then I check it against the earned value forecasts.",
+          "**Then:** Which EAC method do you use, and why? **You say:** The bottom-up one, because what is left is mostly testing and closeout, which past cost efficiency does not predict. The CPI forecast tends to be a best case, so I show it, and CPI x SPI, as the range.",
+          "**Then:** How does it reconcile budget, changes, commitments, actuals, escalation, contingency and risk? **You say:** Budget side: original budget plus approved changes, with pending changes apart. Cost side: actuals, commitments, uncommitted work, escalation, change work and risk. The gap is the variance, and I compare it with the contingency left.",
+          "**Then:** How does it cover unfinished testing, rework and retests? **You say:** Each is a priced risk: the chance a test fails times the cost of a retest, including the extra weeks on site, plus the rework already known. Those lines come out of the forecast when the tests pass."
+        ]
+      },
+      {
+        "h": "Follow-up chain: from estimating to a cost sheet",
+        "tier": "more",
+        "ol": [
+          "**They ask:** How do you build an estimate? **You say:** From quantities and rates by trade, plus general conditions, escalation and contingency, with the assumptions written down.",
+          "**Then:** How do you report cost each month? **You say:** By cost code: revised budget, committed, actual, cost to complete, EAC and variance, with pending changes apart.",
+          "**Then:** How do you benchmark it? **You say:** Against past jobs in cost per unit, such as cost per square foot or per megawatt, and I explain any line that is far off.",
+          "**Then:** How do you build the cash flow? **You say:** Spread the remaining cost over the schedule, put large commitments on their payment terms, and hold retainage to the end. It must add up to the EAC.",
+          "**Then:** How do you forecast from it? **You say:** Each month the project managers re-price the work left on each code, and I compare the new EAC with last month's and with the earned value trend.",
+          "**Then:** Build me a cost sheet in Excel. **You say:** One row per cost code with those columns in that order, EAC as actual plus cost to complete, and a check cell that the total equals actual plus commitments plus uncommitted work. The exercise Build a three-line cost sheet practices it."
+        ]
+      },
+      {
+        "h": "Follow-up chain: a delay, from progress to the forecast",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Tell me how verified progress led you to take corrective action. **You say:** Use your own story. Its shape: the schedule update showed a critical activity behind, I checked it in the field, and we added a shift or changed the sequence, with a date for the recovery.",
+          "**Then:** What assumptions, data gaps and trade-offs sat behind your report? **You say:** Name them: for example, the supplier's new date was not confirmed in writing, so I showed the forecast with and without it, and we weighed overtime cost against the finish date.",
+          "**Then:** How did the delay change the EAC and the contingency? **You say:** I priced the extra weeks at the time-related cost of the people on site then, added escalation and expediting, and drew contingency if it was our risk, or raised a change if the owner caused it."
+        ]
+      },
+      {
+        "h": "Follow-up chain: budget or forecast",
+        "tier": "more",
+        "ol": [
+          "**They ask:** What is the difference between a budget and a forecast? **You say:** The budget is the approved plan and moves only through approved changes. The forecast is today's estimate of the final cost and changes every month.",
+          "**Then:** How would you build a budget? **You say:** From the estimate: direct cost by trade, then general conditions, escalation and a contingency line, loaded into the cost system by cost code, with the assumptions written down."
+        ]
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tier": "more",
+        "tip": "**How do you forecast the final cost of a project?** I build it bottom-up every month. I take the actual cost to date, add the open commitments, then price the work we have not bought yet at today's rates plus escalation. I add the pending change work and the expected cost of the risks left, such as retests. I compare that with the budget plus approved changes, with pending changes shown apart, and check the gap against the contingency left. Then I test my number against the earned value forecasts, CPI and CPI x SPI. If mine is lower, I explain why the rest will go better. If the risk left is larger than the contingency, I report it that month, with options."
+      },
+      {
+        "h": "Key terms",
+        "tier": "more",
+        "ul": [
+          "**Budget**: the approved plan; it moves only through approved changes.",
+          "**Forecast, EAC (estimate at completion)**: today's best estimate of the final cost.",
+          "**Open commitment**: the part of a signed subcontract or purchase order not yet billed.",
+          "**Uncommitted work**: work not yet bought, priced from the estimate or from quotes.",
+          "**Escalation**: the expected rise in prices between today and when the work is bought.",
+          "**Cost to cost**: percent complete measured as cost to date over estimated total cost.",
+          "**Overbilling, underbilling**: billed more, or less, than the revenue earned by percent complete.",
+          "**WIP schedule**: the monthly report of each job's earned revenue, billing and expected profit.",
+          "**Fade, gain**: expected profit falling, or rising, from one month to the next.",
+          "**Accrual**: a cost recorded in the month the work was done, before the invoice arrives.",
+          "**Cut-off**: the date after which costs belong to the next month.",
+          "**Time-related cost**: a cost that grows with each week on site, such as site staff and trailers.",
+          "**Compensable delay**: a delay that entitles the contractor to both time and money.",
+          "**Trend log**: a list of possible cost changes, logged with a rough price as soon as they are seen.",
+          "**Integrated Baseline Review (IBR)**: a joint government and contractor review that the baseline holds all the work and is realistic."
+        ]
+      }
+    ],
+    "check": [
+      {
+        "q": "At 70 percent complete, why is the cumulative CPI forecast often too low?",
+        "a": "It assumes the rest goes at today's cost efficiency, but what is left is mostly testing, commissioning and closeout, with retest and delay risk. GAO says it tends to be a best case."
+      },
+      {
+        "q": "Contract $2,000,000, estimated total cost $1,600,000, cost to date $1,000,000, billed $1,400,000. Over or under billed, and by how much?",
+        "a": "62.5 percent complete, so $1,250,000 earned. Billed $1,400,000, so overbilled by $150,000."
+      },
+      {
+        "q": "Contingency is 64 percent used at 40 percent complete, and the risk left is larger than the contingency left. What do you do?",
+        "a": "Report the gap now with options (reduce the risks, find savings, ask for funds), draw only for named risks with an approver, and release reserve as risks close."
+      }
+    ],
+    "sources": [
+      {
+        "title": "GAO Cost Estimating and Assessment Guide (GAO-20-195G)",
+        "url": "https://www.gao.gov/assets/gao-20-195g.pdf",
+        "why": "The bottom-up EAC, the cumulative CPI forecast as a best case, the TCPI warning, management reserve burn (80 percent used at 40 percent done) and the Integrated Baseline Review."
+      },
+      {
+        "title": "26 U.S. Code 460, special rules for long-term contracts (Cornell LII)",
+        "url": "https://www.law.cornell.edu/uscode/text/26/460",
+        "why": "Percentage of completion by comparing costs incurred with estimated total contract costs."
+      },
+      {
+        "title": "How to analyze WIP schedules (Marcum LLP, published by CMAA)",
+        "url": "https://www.cmaanet.org/sites/default/files/resource/WIP%20Schedules.pdf",
+        "why": "Over and under billing against earned revenue, why underbilling is a concern, and monthly gain and fade review."
+      },
+      {
+        "title": "Pricing contractor delay costs (Navigant Construction Forum, published by CMAA)",
+        "url": "https://www.cmaanet.org/sites/default/files/resource/Pricing%20Contractor%20Delay%20Costs.pdf",
+        "why": "Time-related against one-time field costs, the average daily rate method and its limits, and excusable, compensable and inexcusable delay."
+      },
+      {
+        "title": "Project controls manager jobs: data center cost and schedule (iRecruit)",
+        "url": "https://www.irecruit.co/insights/project-controls-manager-jobs-data-center-cost-schedule",
+        "why": "A recruiter guide that tests how verified progress led to corrective action and how a delay changed the EAC and contingency (advice to employers, not a candidate report)."
+      }
+    ]
+  },
+  {
+    "id": "pm-commissioning",
+    "title": "Commissioning: test scripts, failed tests and turnover",
+    "roles": [
+      "pm"
+    ],
+    "topics": [
+      "datacenter",
+      "planning"
+    ],
+    "order": 18,
+    "from": "research_notes/Program and supply question bank/coverage-pm-controls.md#G3",
+    "sub": "For data center program, construction and commissioning roles: from the owner's requirements to a test script, a failed test, the issues log, and handover with work still open.",
+    "summary": [
+      "Commissioning proves the building does what the owner asked for. It starts from the owner's project requirements (OPR) and the designer's basis of design (BOD).",
+      "Each test is written from the approved sequence of operations: every requirement becomes a step with a condition, an action and an expected response.",
+      "A failed test needs two answers: did each system do its own job, and did they work together? Then an issue, a fix and a verified retest.",
+      "At handover, list what must close before acceptance and what may follow, each with an owner, a date and money held back.",
+      "Less important for most program manager jobs; More important for data center program, construction and commissioning roles."
+    ],
+    "blocks": [
+      {
+        "h": "Who gets these questions",
+        "tier": "more",
+        "p": "Two recruiter guides for data center construction and commissioning hiring (8 rows) ask about test procedures, failed tests, deficiency lists and disputes over tests. Less important for most program manager jobs; More important for data center program, construction and commissioning roles. The five commissioning levels, and how to put the tests into the schedule, are in Data center construction programs. This section starts where that one stops."
+      },
+      {
+        "h": "From the owner's requirements to the commissioning plan",
+        "tier": "more",
+        "ul": [
+          "**Owner's project requirements (OPR)**: what the owner needs, in plain words: uptime, temperatures, how it will be run and maintained. GSA's guide calls it the basis for every design, construction, acceptance and operating decision.",
+          "**Basis of design (BOD)**: the designer's technical answer to the OPR, written early in design.",
+          "**Commissioning plan**: the team and their roles, how they communicate, which systems are commissioned, the schedule, and appendices such as the issues log, the checklists, the test procedures and the training plan.",
+          "**The specification** must say who writes, directs, runs and records each test, the test conditions, the pass criteria, and what happens after a failure, including who pays for retests. Settle that early; it is where most later fights start."
+        ]
+      },
+      {
+        "h": "Review access and test points early",
+        "tier": "less",
+        "p": "A recruiter guide asks how you review the design and the submittals so that the tests can be run at all. GSA has the commissioning provider review the design at concept, at about 50 percent and at about 95 percent, for maintenance access and for the control sequences. Look for:"
+      },
+      {
+        "ul": [
+          "Room to reach, test and replace each piece of equipment.",
+          "Connection points for temporary load banks, so power and cooling can be tested at load without IT equipment.",
+          "Isolation valves, test ports and meters where the tests will read flows, pressures and power.",
+          "A point in the building management system for every value the sequence uses, so the test can be trended.",
+          "Submittals that match the BOD: a different chiller or switchgear model can change the sequence, and with it the test."
+        ]
+      },
+      {
+        "h": "From a sequence of operations to a test script",
+        "tier": "more",
+        "p": "The sequence of operations says how the controls should behave. A recruiter guide asks how you turn an approved sequence into a test procedure. Take each sentence of the sequence and make it a step:"
+      },
+      {
+        "table": {
+          "head": [
+            "Part of the step",
+            "Example from a made-up sequence"
+          ],
+          "rows": [
+            [
+              "Requirement",
+              "On loss of utility power, the generators start and take the load"
+            ],
+            [
+              "Starting conditions",
+              "Utility on, all chillers running, load banks at 50 percent of design load, trending on"
+            ],
+            [
+              "Action",
+              "Open the utility breaker"
+            ],
+            [
+              "Expected response, with a limit",
+              "Generators carry the load within the time the design states; supply air stays inside the OPR range"
+            ],
+            [
+              "Record",
+              "Measured times and temperatures from the trend, pass or fail, issue numbers raised"
+            ],
+            [
+              "Sign-off",
+              "Names and dated signatures of who ran it and who witnessed it"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "GSA lists what a test record holds: the test reference, the date and time, whether it is a first test or a retest, the systems tested, the conditions, the expected and the observed performance, the issues raised, and dated signatures. Trace each requirement in the sequence to a step, so you can show that nothing went untested."
+      },
+      {
+        "h": "Startup, pre-functional, functional and integrated tests told apart",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Stage",
+            "Who does it",
+            "What it proves"
+          ],
+          "rows": [
+            [
+              "Startup",
+              "The manufacturer's technician, with the installer",
+              "The equipment runs as the factory intends, set up to its procedure"
+            ],
+            [
+              "Pre-functional checks (construction checklists)",
+              "The installers, on checklists from the commissioning provider",
+              "It was delivered, installed, connected and balanced correctly"
+            ],
+            [
+              "Functional performance test",
+              "Usually the contractor runs it and the commissioning provider directs and witnesses; the specification decides",
+              "Each system meets its design and its sequence in every mode"
+            ],
+            [
+              "Integrated systems test (IST)",
+              "The whole team, with the owner's operators",
+              "All systems work together, including when power fails"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "GSA puts the line simply: functional testing takes over where the construction checklists end. Each stage needs the one before it finished and signed. In the five levels in Data center construction programs, these are levels 3, 4 and 5."
+      },
+      {
+        "h": "Go or no-go: energization and the integrated test",
+        "tier": "more",
+        "ul": [
+          "**Write the criteria before the day**, and name one person who decides on them. A recruiter guide puts it as readiness resting on documented prerequisites, not on pressure to keep a test date.",
+          "**Typical criteria**: every functional test on the systems in scope passed, or its open items accepted as not affecting the test; no open top-priority issues on those systems; the procedure approved; load banks, vendor technicians and witnesses booked; the operators trained on the emergency procedures; trending running; and the stop criteria and the way back to a safe state written into the script.",
+          "**For energization**, add the site's electrical safety steps: who may switch, lockout and tagout, and the switching order.",
+          "**The readiness tracker** has one row per system: checklists done, functional test passed, open issues by priority, documents approved, resources booked, and the sign-off. The go or no-go meeting reads it line by line."
+        ]
+      },
+      {
+        "h": "A failed test: one system or the integration?",
+        "tier": "more",
+        "p": "A recruiter guide's scenario: in a utility-loss test, cooling does not recover as expected. What next?"
+      },
+      {
+        "ol": [
+          "**Make it safe.** Follow the stop criteria in the script: protect the load, restore normal power if needed, and note the time.",
+          "**Keep the evidence.** Save the trends before anyone changes a setting.",
+          "**Check each system on its own.** Did the generators start in time, did the transfer switches transfer, did the chillers restart, did the pumps and air handler fans keep running? Compare each with its own functional test.",
+          "**Then the handoffs between them.** If every part did its job but the whole failed, it is an integration failure: a control signal never sent, two timers that do not fit together, or a part left without backup power.",
+          "**Log it, fix it, retest it.** An issue with a cause, an owner and a fix, then a retest of the failed scenario and the steps around it."
+        ]
+      },
+      {
+        "p": "A common cause in this exact test: after a power loss of more than a fraction of a second, a chiller has to restart. Schneider Electric's white paper puts that at typically 10 to 15 minutes, or 4 to 5 for newer quick-start chillers. If the pumps and air handler fans are not on UPS, or no chilled water storage covers the gap, temperatures climb even though each machine works."
+      },
+      {
+        "h": "The issues log, from discovery to verified closure",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Step",
+            "What it needs"
+          ],
+          "rows": [
+            [
+              "Found",
+              "Description, system, location, who found it, date, photos or trend"
+            ],
+            [
+              "Logged",
+              "Priority, the cause if known, a recommendation, the cost and schedule effect"
+            ],
+            [
+              "Assigned",
+              "One owner and a due date"
+            ],
+            [
+              "Fixed",
+              "The contractor's note of what they did"
+            ],
+            [
+              "Verified",
+              "The commissioning provider checks it: a retest, an inspection or the trend data"
+            ],
+            [
+              "Closed",
+              "Final resolution recorded, with the evidence and who verified it"
+            ]
+          ]
+        }
+      },
+      {
+        "ul": [
+          "GSA's minimum fields are description, cause, recommendation, cost and schedule effect, priority, actions taken and final resolution. The log becomes part of the final commissioning record.",
+          "**Do not close on the contractor's word.** A reported fix is the fourth step, not the last.",
+          "**Ageing**: each week, overdue and top-priority items go to the people who can decide: the owner, the general contractor's project manager, the designer."
+        ]
+      },
+      {
+        "h": "A contractor disputes a failed test",
+        "tier": "more",
+        "ol": [
+          "**Separate the facts from the contract.** First agree on the facts: the approved procedure, the pass criteria, the conditions on the day, and the data.",
+          "**Check the test itself.** Was it run as written, were the conditions right, were the instruments calibrated? If the test was wrong, say so and run it again.",
+          "**If the criterion is in question**, the designer of record says what the design intends, and the owner decides in writing whether to accept a deviation.",
+          "**Retest cost** follows the specification. GSA's guide says retests, and the delays they cause, should be the contractor's cost, and that this is a common point of contention, so write it into the specification.",
+          "**Keep the job moving.** Run the other tests, record the open decision with an owner and a date, and do not argue it on the floor."
+        ]
+      },
+      {
+        "h": "Turnover with testing and training behind",
+        "tier": "more",
+        "ul": [
+          "**Split the open items** into two lists: what must close before the owner accepts (safety, the systems that carry the load, the tests that prove them), and what may follow (seasonal tests, minor finishes).",
+          "**Training readiness**: a plan per system, sign-in sheets, sessions recorded on video, and each operator showing the key tasks, such as switching to generator and back. GSA expects most training before substantial completion.",
+          "**Documents**: operations and maintenance manuals, as-built drawings, test records, warranties and spare parts, where the operators can reach them.",
+          "**If the owner accepts with work open**: each item gets an owner, a due date and a closing test; money is held back for it; deferred and seasonal tests are tracked in the issues log; and the warranty start date is agreed in writing.",
+          "**After handover**, GSA has a warranty review at month 10 of a 12-month warranty, while the contractor still owes repairs."
+        ]
+      },
+      {
+        "h": "Follow-up chain: energization and the integrated test",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Walk me through how you get a data hall to energization and the integrated systems test. **You say:** Each system goes through startup, checklists and its functional test, each stage signed before the next. Then a go or no-go on written criteria, and the integrated test with load banks and the operators.",
+          "**Then:** Tell startup, pre-functional, functional and integrated testing apart. **You say:** Startup: the vendor makes the equipment run. Pre-functional: it is installed right. Functional: each system meets its design in every mode. Integrated: all of them together, including a power failure.",
+          "**Then:** What were your go or no-go criteria? **You say:** Functional tests passed on every system in scope, no top-priority issues open on them, the procedure approved, resources and witnesses booked, operators trained, and stop criteria in the script. One named person decides.",
+          "**Then:** A test fails. What do you do? **You say:** Make it safe, save the trends, check each system against its own test, then the handoffs between them. Log the issue with an owner, and retest the failed scenario.",
+          "**Then:** What did the readiness tracker hold? **You say:** One row per system: checklists, functional test, open issues by priority, approved documents, booked resources and the sign-off."
+        ]
+      },
+      {
+        "h": "Follow-up chain: cooling does not recover",
+        "tier": "more",
+        "ol": [
+          "**They ask:** In a utility-loss test, cooling does not recover as expected. What do you do next? **You say:** Follow the stop criteria to protect the load, save the trends, and record what happened when.",
+          "**Then:** How do you tell a single-system fault from an integration failure? **You say:** I compare each system with its own functional test: generators, transfer, chillers, pumps, fans. If one did not do its job, it is that system. If each did and the whole still failed, it is a handoff, such as a chiller restart that takes longer than the cooling can ride through."
+        ]
+      },
+      {
+        "h": "Follow-up chain: handover in two weeks",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Handover is two weeks away, testing is incomplete and operations training is behind. What is your plan? **You say:** Split the open work into what must close before acceptance and what may follow, put the critical tests and training first, and tell the owner now which items will still be open.",
+          "**Then:** How do you check training readiness? **You say:** Not by attendance alone: a plan per system, sign-in sheets, recordings, and each operator showing the key tasks. Manuals and as-builts must be where they can reach them.",
+          "**Then:** The owner accepts with work still open. How do you record and track each item? **You say:** An open items list with an owner, a due date and a closing test for each, money held back, deferred tests in the issues log, and the warranty start date in writing."
+        ]
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tier": "more",
+        "tip": "**How do you run commissioning so the integrated test passes?** It starts in design: the owner's requirements say what success is, and I review the design and submittals for access and test points. I write each test from the approved sequence of operations, one step per requirement, with conditions, action, expected response and sign-off. Each system goes through startup, checklists and its own functional test before the integrated test, and the go or no-go uses written criteria and one decider. When a test fails, I make it safe, save the data, and find whether one system or a handoff failed. Every issue has an owner, and closes only after a verified retest."
+      },
+      {
+        "h": "Key terms",
+        "tier": "more",
+        "ul": [
+          "**OPR (owner's project requirements)**: what the owner needs the building to do, in plain words.",
+          "**BOD (basis of design)**: the designer's technical answer to the OPR.",
+          "**Commissioning provider (CxP) or agent (CxA)**: the party that plans, directs and records commissioning for the owner.",
+          "**Sequence of operations**: the written description of how the controls behave in each mode.",
+          "**Construction checklist, or pre-functional check**: the installers' checklist that equipment is delivered, installed and started correctly.",
+          "**Functional performance test (FPT)**: a test of one system against its design in every mode.",
+          "**Integrated systems test (IST)**: all systems tested together, including failures such as a utility outage.",
+          "**Load bank**: a machine that draws power and gives off heat, so systems can be tested at load without IT equipment.",
+          "**Issues log**: the list of every problem found, from discovery to verified closure.",
+          "**Retest**: a repeat of a failed test after the fix.",
+          "**Deferred or seasonal test**: a test run later, for example cooling at summer peak, tracked in the issues log.",
+          "**Conditional acceptance**: the owner accepts with listed open items, usually with money held back."
+        ]
+      }
+    ],
+    "check": [
+      {
+        "q": "Where does functional performance testing start?",
+        "a": "Where the construction checklists end: the equipment must be installed, started and balanced, with its checklists signed, before the system's functional test."
+      },
+      {
+        "q": "Every system passed its own functional test, but in the utility-loss test cooling did not recover. What kind of failure is it likely to be?",
+        "a": "An integration failure: a handoff between systems, such as a chiller restart that is longer than the cooling can ride through, or pumps and fans without backup power."
+      },
+      {
+        "q": "The contractor says an issue is fixed. Can you close it?",
+        "a": "Not yet. Close it only after the commissioning provider verifies it with a retest, an inspection or the trend data, and records the evidence."
+      }
+    ],
+    "sources": [
+      {
+        "title": "GSA Commissioning Guide, September 2020 (on WBDG)",
+        "url": "https://www.wbdg.org/FFC/GSA/gsa_commissioning_guide_2020.pdf",
+        "why": "The OPR and BOD, the commissioning plan, design reviews, the issues log's minimum fields, test records, retest cost, training and the 10-month warranty review."
+      },
+      {
+        "title": "Data center temperature rise during a cooling system outage (Schneider Electric White Paper 179, copy hosted by Sustainability Matters)",
+        "url": "https://www.sustainabilitymatters.net.au/content/sustainability/white-paper/data-centre-temperature-rise-during-a-cooling-system-outage-303657868/download",
+        "why": "Chiller restart times after a power loss, and why pumps and fans on UPS and chilled water storage limit the temperature rise."
+      },
+      {
+        "title": "Commissioning manager interview questions: a hiring scorecard (iRecruit)",
+        "url": "https://www.irecruit.co/insights/commissioning-manager-interview-questions-hiring-scorecard",
+        "why": "The recruiter questions on test procedures, a failed utility-loss test, the deficiency log, test disputes and handover (advice to employers, not a candidate report)."
+      }
+    ]
+  },
+  {
+    "id": "pm-techbasics",
+    "title": "Technical basics TPM interviews ask",
+    "roles": [
+      "pm"
+    ],
+    "topics": [
+      "delivery"
+    ],
+    "order": 19,
+    "from": "research_notes/Program and supply question bank/coverage-pm-controls.md#G9",
+    "sub": "Short answers for the technical questions some TPM loops add: circuits, master data, data governance, stored procedures, cloud service models and threat modeling.",
+    "summary": [
+      "Some TPM loops add a few technical questions in the team's own area: circuits for device teams, data management for data teams, security for platform teams.",
+      "Know the formula, then the reasoning: V = I x R and P = V x I, and for alternating current, V = I x Z.",
+      "Master data management keeps one trusted record per customer or product; data governance keeps the rules from slipping as sources are added.",
+      "IaaS, PaaS and SaaS differ in what you manage; threat modeling asks four questions about a drawing of the system.",
+      "Less important; More important for Google and Meta TPM jobs whose posting names the area."
+    ],
+    "blocks": [
+      {
+        "h": "Who gets these questions",
+        "tier": "less",
+        "p": "Three dated reports in four rows: a Google device-side senior TPM was asked the impedance formula, then power, then how to debug a circuit board; a Google data team TPM was asked about master data management and to write stored procedures, plus a palindrome check; and a Meta list asks how to keep data governance rules from slipping. Undated Microsoft and Capital One items add cloud service models and threat modeling. Learn the block for your team's area. The coding part is in the subject Algorithm puzzles and small functions."
+      },
+      {
+        "h": "Ohm's law, power and impedance",
+        "tier": "less",
+        "code": "Direct current\n  V = I x R          volts = amps x ohms\n  P = V x I          watts = volts x amps\n  so P = I x I x R, and P = V x V / R\n\n  12 V across 4 ohms: I = 12 / 4 = 3 A, P = 12 x 3 = 36 W\n\nAlternating current\n  Impedance Z, in ohms, combines resistance R and reactance X\n  Z = square root of (R x R + X x X)\n  V = I x Z\n\n  R = 30 ohms, X = 40 ohms: Z = square root of (900 + 1,600) = 50 ohms\n  At 120 V: I = 120 / 50 = 2.4 A\n  Apparent power: 120 x 2.4 = 288 VA\n  Real power: I x I x R = 2.4 x 2.4 x 30 = 172.8 W\n  Power factor: 172.8 / 288 = 0.6, which is also R / Z = 30 / 50"
+      },
+      {
+        "ul": [
+          "**Reactance** comes from inductors and capacitors. An inductor's reactance grows with frequency and a capacitor's falls. In series they work against each other, so X is the difference between the two.",
+          "**Why a TPM cares**: the gap between VA and W is why data center equipment is rated in both kVA and kW. See Units that trip people up in Data center and colocation basics."
+        ]
+      },
+      {
+        "h": "Troubleshoot a circuit board",
+        "tier": "less",
+        "ol": [
+          "**Ask** what it should do, what it does now, and what changed: a new batch of parts, new firmware, a drop.",
+          "**Look** before powering it: burnt parts, swollen capacitors, cracked or poor solder joints, a part fitted the wrong way round.",
+          "**Power off, measure** the resistance between each supply rail and ground. Near zero means a short.",
+          "**Power on with a current limit.** Check each supply voltage against the design, and the current drawn. Too much current points to a short or a failed part.",
+          "**Then the basics a chip needs**: its clock and its reset. Then follow the signal path with an oscilloscope, one section at a time.",
+          "**Compare with a good board**, change one thing at a time, and write down each result. Then say how you would stop it happening again: a factory test, a fix at the supplier."
+        ]
+      },
+      {
+        "h": "Master data management",
+        "tier": "less",
+        "ul": [
+          "**Master data** is the core data many systems share: customers, products, suppliers, locations, employees.",
+          "**The problem**: each system keeps its own copy, so one customer appears five times with different spellings and addresses.",
+          "**MDM** matches the duplicates, merges them into one trusted record, the golden record, with rules for which source wins each field, gives it one id, and sends it back to the systems that use it.",
+          "**Tools**: CluedIn, Profisee, Reltio and Semarchy are among the MDM products that Microsoft's data catalog connects to.",
+          "**A TPM answer** covers who owns each data domain, the matching rules and how unsure matches are reviewed, which system is the source for each field, and how you measure it: the duplicate rate and the share of matches that are right."
+        ]
+      },
+      {
+        "h": "Keep data governance from slipping as sources are added",
+        "tier": "less",
+        "ul": [
+          "**Make it a gate, not a reminder.** A new source cannot reach production without a catalog entry, an owner, a sensitivity label and quality checks.",
+          "**Checks as code**: row counts, empty fields, freshness and allowed values, run in the pipeline on every load, with an alert to the owner.",
+          "**Find personal data automatically**: scan new tables for fields that look like names, emails or account numbers, and apply access rules by role.",
+          "**Lineage**: record where each table comes from, so a broken source shows what it breaks downstream.",
+          "**Report the gaps** every month: datasets without an owner, failing checks, access not reviewed."
+        ]
+      },
+      {
+        "h": "Stored procedures",
+        "tier": "less",
+        "code": "CREATE PROCEDURE move_stock(p_item int, p_from int, p_to int, p_qty int)\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  -- in real use, first check that site p_from has p_qty in stock\n  UPDATE stock SET qty = qty - p_qty WHERE item = p_item AND site = p_from;\n  UPDATE stock SET qty = qty + p_qty WHERE item = p_item AND site = p_to;\n  COMMIT;\nEND;\n$$;\n\nCALL move_stock(7, 1, 2, 50);"
+      },
+      {
+        "ul": [
+          "A **stored procedure** is code kept in the database and run with `CALL`. In PostgreSQL it returns no value (output parameters can hand data back), and it may commit or roll back inside, as long as the `CALL` is not inside an outer transaction block.",
+          "A **function** runs inside a query and returns a value.",
+          "**Why use one**: several steps that must run together, close to the data, with one permission to run it instead of access to the tables.",
+          "**Why not**: logic in the database is harder to test and to version, so many teams keep it small."
+        ]
+      },
+      {
+        "h": "IaaS, PaaS and SaaS",
+        "tier": "less",
+        "table": {
+          "head": [
+            "Model",
+            "You manage",
+            "The provider manages",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "IaaS (infrastructure)",
+              "Operating systems, storage, your applications, some network settings such as host firewalls",
+              "The hardware, the data center and the layer that runs virtual machines",
+              "Amazon EC2, Google Compute Engine, Azure Virtual Machines"
+            ],
+            [
+              "PaaS (platform)",
+              "Your application and its settings",
+              "Also the operating system and the runtime",
+              "Google App Engine, AWS Elastic Beanstalk, Azure App Service"
+            ],
+            [
+              "SaaS (software)",
+              "Users and a few settings",
+              "Everything else",
+              "Gmail, Workday, Salesforce"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "These follow NIST's definitions, in short. A common follow-up is which one you would pick: SaaS when the business process is standard, PaaS when you write the code but do not want to run servers, IaaS when you need control of the operating system."
+      },
+      {
+        "h": "Threat modeling",
+        "tier": "less",
+        "ul": [
+          "**Four questions**: what are we building, what can go wrong, what will we do about it, and did we do a good enough job?",
+          "**Draw it**: a data flow diagram with trust boundaries, the lines where data crosses from one level of trust to another, such as from the internet to your API.",
+          "**Find threats with STRIDE** at each element: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.",
+          "**Rank and respond**: fix it, reduce it, accept it with an owner, or transfer it. Check the model again when the system changes.",
+          "**Scale it without more people**, as a Microsoft question asks: a short template that teams fill in themselves, a security reviewer only for high-risk changes, automated scanning in the build pipeline, and one trained contact in each team."
+        ]
+      },
+      {
+        "h": "Follow-up chain: impedance, power, a circuit board",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Do you know the impedance formula? **You say:** Impedance is the AC version of resistance: Z is the square root of R squared plus X squared, where X is the reactance from inductors and capacitors, and V = I x Z.",
+          "**Then:** And the basic power relationships? **You say:** P = V x I, so P = I squared x R. In AC, volts times amps gives VA, and the real watts are VA times the power factor.",
+          "**Then:** How would you troubleshoot a circuit board? **You say:** Ask what changed, look for damage, check the rails for shorts with power off, then power on with a current limit and measure each supply. Then clock and reset, then follow the signal, comparing with a good board."
+        ]
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tier": "more",
+        "tip": "**What is master data management?** Master data is the core data many systems share, like customers and products. Each system keeps its own copy, so the same customer shows up several times with different details. MDM matches those duplicates, merges them into one trusted golden record with rules for which source wins each field, gives it one id, and sends it back to the systems. As a TPM, I'd settle who owns each domain and how unsure matches are reviewed, and I'd track the duplicate rate and the share of right matches over time."
+      },
+      {
+        "h": "Key terms",
+        "tier": "more",
+        "ul": [
+          "**Impedance (Z)**: opposition to alternating current, in ohms: resistance and reactance together.",
+          "**Reactance (X)**: the part of impedance that comes from inductors and capacitors; it depends on frequency.",
+          "**Power factor**: real power in watts divided by apparent power in VA.",
+          "**Master data**: core shared records such as customers and products.",
+          "**Golden record**: the single trusted version of one master record.",
+          "**Data steward**: the person who owns the rules and quality of one data domain.",
+          "**Lineage**: where each table's data comes from and where it goes.",
+          "**Stored procedure**: code kept in the database and run with CALL.",
+          "**IaaS, PaaS, SaaS**: cloud models in which you manage less at each step.",
+          "**Trust boundary**: a line where data passes between levels of trust.",
+          "**STRIDE**: a checklist of six kinds of threat."
+        ]
+      }
+    ],
+    "check": [
+      {
+        "q": "A 120 V AC load has R = 30 ohms and X = 40 ohms. What current flows?",
+        "a": "Z = square root of (900 + 1,600) = 50 ohms, so I = 120 / 50 = 2.4 A."
+      },
+      {
+        "q": "How does a stored procedure differ from a function in PostgreSQL?",
+        "a": "A procedure runs on its own with CALL, returns no value, and may commit inside; a function runs inside a query and returns a value."
+      },
+      {
+        "q": "In PaaS, what do you manage?",
+        "a": "Your application and its settings; the provider runs the servers, the operating system and the runtime."
+      }
+    ],
+    "sources": [
+      {
+        "title": "HyperPhysics: AC impedance (Georgia State University)",
+        "url": "https://hyperphysics.gsu.edu/hbase/electric/imped.html",
+        "why": "Impedance Z, and Ohm's law in its AC form, V = I x Z."
+      },
+      {
+        "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+        "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+        "why": "What the consumer manages and controls in SaaS, PaaS and IaaS."
+      },
+      {
+        "title": "OWASP Threat Modeling Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+        "why": "The four questions, STRIDE, and modeling the system with data flows and trust boundaries."
+      },
+      {
+        "title": "PostgreSQL documentation: user-defined procedures",
+        "url": "https://www.postgresql.org/docs/current/xproc.html",
+        "why": "Procedures run with CALL, return no value, and may commit or roll back inside."
+      },
+      {
+        "title": "Microsoft Learn: master data management in Microsoft Purview",
+        "url": "https://learn.microsoft.com/en-us/purview/master-data-management",
+        "why": "MDM as a deduplicated source of truth, golden records, and the partner MDM products."
+      }
+    ]
+  },
+  {
+    "id": "pm-sense",
+    "title": "Program sense: plan a program from a vague brief",
+    "roles": [
+      "pm"
+    ],
+    "topics": [
+      "planning"
+    ],
+    "order": 20,
+    "from": "research_notes/Program and supply question bank/coverage-pm-controls.md#G10",
+    "sub": "For TPM program sense rounds: turn a one-line brief into goals, workstreams, phases, metrics and risks, keep the roadmap when goals change, and take hardware from concept to production.",
+    "summary": [
+      "A program sense round gives a vague brief, such as repairing a city's roads, and watches how you give it shape.",
+      "Clarify the goal and how it is measured, then the workstreams, phases, metrics, risks and who decides.",
+      "When goals shift, score the roadmap again against the new goal, show what drops, and decide with the sponsor.",
+      "For hardware, know the build stages EVT, DVT, PVT and ramp, and what suppliers must be ready for at each.",
+      "More important for TPM jobs; Less important for construction and controls jobs."
+    ],
+    "blocks": [
+      {
+        "h": "What the round tests",
+        "tier": "more",
+        "p": "Three dated reports and one older one. A Google list asks how you would plan a program to repair a city's roads. A Google senior TPM loop asked how you take a product from concept to production and make the rollout succeed, then how you work with suppliers. A Meta onsite program sense round asked how you build roadmaps, manage budgets and resources, and handle shifting goals. An older Meta round asked about phases, workstreams, stakeholders and maturity. They test structure and judgment; there is no single right plan."
+      },
+      {
+        "h": "Plan a program from a vague brief",
+        "tier": "more",
+        "ol": [
+          "**Clarify the goal and its measure.** What does success look like, measured how, by when? Ask two or three questions, then say your assumptions out loud.",
+          "**Know the starting point.** What data exists, what was tried before, and what is fixed: money, people, dates, rules.",
+          "**Name the stakeholders**: who pays, who decides, who does the work, who is affected.",
+          "**Split it into workstreams**, each with an owner and an outcome.",
+          "**Phase it**: assess, pilot, scale, sustain, with a decision at the end of each phase.",
+          "**Pick metrics**: one outcome metric, two or three leading ones you can see early, and a guardrail that must not get worse.",
+          "**Name the top risks**, each with a response, and the governance: a weekly working meeting, a monthly steering meeting, and who decides what."
+        ]
+      },
+      {
+        "h": "Worked example: repair a city's roads",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Part",
+            "Answer"
+          ],
+          "rows": [
+            [
+              "Goal",
+              "Assume: more of the road network in good condition within three years, inside the budget"
+            ],
+            [
+              "Outcome metric",
+              "Share of lane-miles rated good on the city's condition survey"
+            ],
+            [
+              "Leading metrics",
+              "Potholes fixed within the target days; lane-miles resurfaced each month against plan; cost per lane-mile"
+            ],
+            [
+              "Guardrail",
+              "Resident complaints about traffic during the works"
+            ],
+            [
+              "Workstreams",
+              "Condition survey and data; a ranking model (condition x traffic x cost); contracts and crews; utility coordination, so a new road is not dug up next year; traffic and resident communication; funding and reporting"
+            ],
+            [
+              "Phases",
+              "Assess the network (3 months); pilot one district (one season); scale city-wide; sustain with a yearly survey"
+            ],
+            [
+              "Top risks",
+              "Weather limits the paving season; utility work clashes; contractor capacity; a budget cut mid-year"
+            ],
+            [
+              "Governance",
+              "Weekly with the workstream owners; monthly with the sponsor; the ranking model sets the order, and exceptions need the sponsor"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "Keep the roadmap when goals shift",
+        "tier": "more",
+        "ul": [
+          "**Tie every roadmap item to a goal**, so that when a goal changes you can see which items lose their reason.",
+          "**Score the items again** against the new goal, and show the sponsor what moves up, what drops, and what it costs to stop work already started.",
+          "**Protect what was promised**: commitments to customers or other teams stay unless the sponsor drops them knowingly.",
+          "**Keep a now, next and later view**: now is committed, next is planned, later is ideas. Only now carries dates.",
+          "**Budget and people**: plan capacity by team, keep a buffer, and when a new goal arrives, say what it takes from the current plan before saying yes."
+        ]
+      },
+      {
+        "h": "Concept to production for hardware: EVT, DVT, PVT and ramp",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Stage",
+            "What it proves",
+            "Typical build",
+            "Exit, in short"
+          ],
+          "rows": [
+            [
+              "Proof of concept and prototype",
+              "The idea works and people want it",
+              "A handful of units",
+              "A concept worth engineering"
+            ],
+            [
+              "EVT (engineering validation test)",
+              "The design works: power, heat, electrical interference",
+              "About 20 to 50 units",
+              "Confidence that the design will function"
+            ],
+            [
+              "DVT (design validation test)",
+              "The near-final design meets its specifications and passes certification and reliability tests",
+              "Typically 50 to 200, more on large programs",
+              "Hard tooling in place; the design shown to be buildable at scale"
+            ],
+            [
+              "PVT (production validation test)",
+              "The factory line builds it to quality at speed; no more design or tooling changes",
+              "Hundreds, or a share of the first run",
+              "The line meets its key measures"
+            ],
+            [
+              "Mass production and ramp",
+              "Volume, yield and cost",
+              "Thousands and up",
+              "Steady quality while volume rises"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "The unit counts come from one manufacturer's guide; companies differ, and some say verification instead of validation. Know the order and what each stage proves."
+      },
+      {
+        "h": "Work with suppliers through it",
+        "tier": "more",
+        "ul": [
+          "**Before EVT**: choose suppliers for long-lead and single-source parts early, and qualify a second source where you can.",
+          "**At DVT**: confirm the supplier's capacity for the ramp, the tooling lead times, and the quality agreement: what is inspected, by whom, and what happens to a bad lot.",
+          "**At PVT**: first article inspection of parts from the production tools, the line's test fixtures checked, and yield targets agreed.",
+          "**At ramp**: a weekly supply and yield review with each key supplier, a forecast they can plan to, and an escalation path for shortages.",
+          "**Make the rollout succeed**: launch in stages, watch field failure and return rates, keep support ready, and have a plan to stop shipping if a defect shows up."
+        ]
+      },
+      {
+        "h": "Phases, workstreams, stakeholders and maturity",
+        "tier": "less",
+        "ul": [
+          "An older Meta round asked for these four on a data center program. **Phases**: site selection, design, procurement, construction, commissioning, operations.",
+          "**Workstreams**: power, cooling, network, fire protection and life safety, physical security, IT fit-out.",
+          "**Stakeholders**: the utility, the local permitting authority, the design firm, the general contractor, the equipment vendors, and the operations team that will run it.",
+          "**Maturity** is how repeatable the program is: the first site is custom; by the tenth there are standard designs, playbooks and metrics to compare sites. Say where the program is and what would move it up.",
+          "The schedule drivers are in Data center construction programs, and the tests in Commissioning: test scripts, failed tests and turnover."
+        ]
+      },
+      {
+        "h": "Follow-up chain: concept to production",
+        "tier": "more",
+        "ol": [
+          "**They ask:** How would you take a product from concept to production and make sure the rollout succeeds? **You say:** In stages, each with exit criteria: prototype, EVT, DVT, PVT, then the ramp. I'd keep one schedule across hardware, firmware and software, and launch in stages while watching field failure rates.",
+          "**Then:** How would you work with suppliers through that process? **You say:** Choose and qualify long-lead and single-source parts early, agree capacity and quality terms at DVT, inspect first articles at PVT, and hold a weekly supply and yield review during the ramp."
+        ]
+      },
+      {
+        "h": "Follow-up chain: roadmaps, budgets and shifting goals",
+        "tier": "more",
+        "ol": [
+          "**They ask:** How do you build a roadmap? **You say:** From the goals: each item tied to one goal, sized, and ordered by value against effort and risk, in now, next and later, with dates only on now.",
+          "**Then:** How do you manage the budget and the people across it? **You say:** Capacity by team, a buffer, and a monthly check of spend and staffing against the plan.",
+          "**Then:** Leadership changes a goal halfway through. What do you do? **You say:** Score the roadmap again against the new goal, show what drops and what stopping costs, protect the dates already promised, and get the sponsor's decision in writing."
+        ]
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tier": "more",
+        "tip": "**How would you plan a program from a one-line brief?** I'd ask what success means and how it is measured, and say my assumptions. Then who is involved, what is fixed, and what data exists. I split the work into workstreams with owners and phase it: assess, pilot, scale, sustain, with a decision at the end of each phase. I pick one outcome metric, a few leading ones I can see early, and a guardrail. Then the top three risks, each with a response, and who decides what. For city roads, the outcome is the share of roads in good condition, and the pilot is one district for one season."
+      },
+      {
+        "h": "Key terms",
+        "tier": "more",
+        "ul": [
+          "**Workstream**: a part of the program with its own owner and outcome.",
+          "**Leading metric**: an early number that predicts the outcome.",
+          "**Guardrail metric**: a number that must not get worse while you chase the goal.",
+          "**Now, next, later**: a roadmap view in which only the near-term items carry dates.",
+          "**EVT, DVT, PVT**: the engineering, design and production validation builds of a hardware product.",
+          "**Ramp**: raising production volume after PVT.",
+          "**First article inspection**: a full check of the first parts made on the production tools.",
+          "**Single source**: a part that only one supplier makes."
+        ]
+      }
+    ],
+    "check": [
+      {
+        "q": "Which phases would you use for a vague program brief?",
+        "a": "Assess, pilot, scale, sustain, with a decision at the end of each phase."
+      },
+      {
+        "q": "What does PVT prove that DVT does not?",
+        "a": "That the production line builds the product to quality at speed, with the design and tooling frozen."
+      },
+      {
+        "q": "A goal changes halfway through. What do you show the sponsor?",
+        "a": "What moves up, what drops, and the cost of stopping work already started, then you ask for a decision."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Validation testing in product development: from POC to EVT, DVT, PVT and mass production (Formlabs)",
+        "url": "https://formlabs.com/global/blog/validation-testing-product-development-poc-evt-dvt-pvt-mp/",
+        "why": "What each hardware build stage proves, typical unit counts, the tests and the exit criteria."
+      }
+    ]
+  },
+  {
+    "id": "pm-implement",
+    "title": "Implementation delivery: test, go live, hand over",
+    "roles": [
+      "pm"
+    ],
+    "topics": [
+      "planning",
+      "delivery"
+    ],
+    "order": 21,
+    "from": "research_notes/Program and supply question bank/coverage-pm-implementation.md#gaps 1 and 4",
+    "sub": "For IT project manager and implementation roles: test plans and UAT, go or no-go and rollback, a key person leaving, hypercare, an onboarding plan, and users who resist.",
+    "summary": [
+      "A test strategy is the standing approach; a test plan covers one release or test cycle, with entry and exit criteria.",
+      "When UAT is due and defects are open, sort them by severity against the entry criteria, and give the sponsor options with dates.",
+      "Go or no-go uses criteria written in advance, a rehearsed cutover, a tested rollback and one decider.",
+      "Hypercare is a short period of extra support after go-live, with ticket categories, a daily review and agreed exit criteria.",
+      "More important for IT project manager and implementation jobs."
+    ],
+    "blocks": [
+      {
+        "h": "Who gets these questions",
+        "tier": "more",
+        "p": "Hiring-team and vendor guides for IT project managers (2026), and candidate reports from consultants and onboarding specialists (2024 and 2025), ask about test plans, UAT with open defects, go-live readiness, hypercare and onboarding plans. The solutions guide topic Implementation and onboarding covers the first week, data checks and the case rounds. This section covers testing, go-live and handover for project manager readers."
+      },
+      {
+        "h": "Test plan or test strategy",
+        "tier": "more",
+        "table": {
+          "head": [
+            "",
+            "Test strategy",
+            "Test plan"
+          ],
+          "rows": [
+            [
+              "Covers",
+              "The whole program, across releases",
+              "One release or one test cycle"
+            ],
+            [
+              "Says",
+              "Which kinds of testing, in what order, with which tools and environments, and who signs off",
+              "The cycle's goals and scope, test cases and scripts, roles, environments, entry and exit criteria, schedule, risks and reporting"
+            ],
+            [
+              "Changes",
+              "Rarely",
+              "For each cycle"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "Microsoft's implementation guide, for example, puts the test plans inside the strategy, one per test cycle. Teams use the two words differently, so ask how the employer uses them, and answer in their words."
+      },
+      {
+        "h": "Kinds of testing in an implementation",
+        "tier": "less",
+        "ul": [
+          "**Unit**: one piece, such as a form, a field rule or a workflow.",
+          "**Integration**: the connections between systems: files, APIs, data flows.",
+          "**System**: the whole solution, including performance.",
+          "**User acceptance testing (UAT)**: business users run their real processes and decide whether it is fit to run the business.",
+          "**Regression**: tests run again after a fix or change, to catch what it broke.",
+          "**Parallel run**: the old and new systems run on the same period, and the outputs are compared.",
+          "**Mock cutover**: a rehearsal of the go-live steps in a test environment, with the same data, tools and people."
+        ]
+      },
+      {
+        "h": "UAT starts Monday and many defects are open",
+        "tier": "more",
+        "code": "Open defects on Friday: 64\n  Severity 1 (blocks a process, no workaround)    3   all in payroll and invoicing\n  Severity 2 (blocks, but a workaround exists)   12\n  Severity 3 and 4 (minor)                       49\n\nUAT entry criteria agreed earlier\n  No open severity 1 in the processes being tested\n  Severity 2 only with a written workaround\n  Scripts, test data and trained testers ready"
+      },
+      {
+        "ol": [
+          "**Sort, do not panic.** Count by severity and by business process. Here the blockers sit in two processes.",
+          "**Check the criteria.** Order entry and reporting meet them; payroll and invoicing do not.",
+          "**Options for the sponsor**: A) start UAT on Monday for order entry and reporting, and on Thursday for payroll and invoicing if the vendor fixes the 3 blockers in two days; B) add fix capacity and a daily defect review, and keep the full start date at risk; C) move UAT by a week, and go-live with it.",
+          "**Recommend one**, here A, with the date it puts at risk and what you will report each day.",
+          "**Ask why** so many defects reached UAT, and fix that for the next cycle: earlier system testing, stricter exit criteria."
+        ]
+      },
+      {
+        "h": "Parallel runs and data checks running late",
+        "tier": "less",
+        "ul": [
+          "**A parallel run** compares old and new outputs for the same period. For payroll: gross pay, deductions and net pay for each employee, and totals by pay code. Agree the tolerance and who signs before you start.",
+          "**Data checks** compare counts, the total of one amount, and a sample of records opened by hand. The steps are in Implementation and onboarding in the solutions guide.",
+          "**The client is behind**: give them a short checklist, sit with them for the first one, check first what day one needs, and show what each week of delay does to the go-live date."
+        ]
+      },
+      {
+        "h": "Go or no-go, and a rollback that works",
+        "tier": "more",
+        "ul": [
+          "**Criteria written before the day**: the last test cycle's exit criteria met; open defects within the agreed limits; data moved and reconciled; the cutover rehearsed, more than once if a rehearsal failed; users trained; the support team ready.",
+          "**One decider.** The sponsor decides at the go or no-go meeting, on the advice of each workstream lead.",
+          "**A rollback plan** with its own steps and owners, rehearsed in the mock cutover.",
+          "**The point of no return**: once users start entering real work in the new system, going back means losing or re-keying that work. Say when that point comes, and decide before it.",
+          "**Each cutover task** has an owner and a backup owner, a time slot and a check that it worked.",
+          "The design round guide covers the same ground for software in Go live: small steps, a number to watch, a way back, a handover, and in Replace an old system: move, check, switch, and a way back."
+        ]
+      },
+      {
+        "h": "The key engineer resigns two weeks before go-live",
+        "tier": "more",
+        "ol": [
+          "**Use the notice period**: recorded walk-throughs, the runbook written or checked, and a named person pairing with them every day.",
+          "**Backfill now**: another engineer or the vendor, shadowing from the first day, not after the person leaves.",
+          "**Check the go-live criteria again**: does every cutover task still have an owner and a backup? Is the vendor on call for the weekend?",
+          "**Tell the sponsor** this week, with options: go as planned with the vendor on call, or move by two weeks.",
+          "**The lesson**: a key-person risk belongs in the RAID log from the start, with a backup named."
+        ]
+      },
+      {
+        "h": "Hypercare: the service desk is flooded",
+        "tier": "more",
+        "ul": [
+          "**Hypercare** is a short period after go-live with extra people and attention, so the business keeps running while early problems are fixed.",
+          "**A named team**: project, support and vendor people in one room or channel, with one lead.",
+          "**Ticket categories**: how-to questions, access, data, defects, change requests. Most early tickets are how-to and access.",
+          "**A daily review** of the top five causes, and a fix at the root: a short guide, a training session, a setting, a defect fix.",
+          "**Tell users** each day about known issues and workarounds, so the same ticket is not raised 200 times.",
+          "**Exit criteria**, agreed before go-live: for example no critical issues open, key processes running, service levels met, and the support team solving most tickets without the project team. Set an end date with a plan to meet them."
+        ]
+      },
+      {
+        "code": "Tickets in week 1: 420\n  How-to                180   (43%)\n  Access                110   (26%)\n  Data                   70   (17%)\n  Defects                45   (11%)\n  Change requests        15    (4%)\n\nFirst fixes: a one-page guide to the top 5 how-to questions,\none bulk access fix, and a data correction script."
+      },
+      {
+        "h": "An onboarding plan for a role-play",
+        "tier": "more",
+        "p": "A HubSpot onboarding specialist candidate was asked to present an onboarding plan while the interviewer played the customer, and asking discovery questions first was rewarded. Ask about the goals, the data, the people and the date that cannot move. Then present a plan like this one, for a made-up company of 200 people:"
+      },
+      {
+        "table": {
+          "head": [
+            "Week",
+            "Phase",
+            "Who does what",
+            "How we know it worked"
+          ],
+          "rows": [
+            [
+              "1",
+              "Kickoff",
+              "Both sides name owners; we share the plan; they name an admin and testers",
+              "Plan and owners agreed in writing"
+            ],
+            [
+              "1 to 2",
+              "Discovery and design",
+              "We run workshops; they send a data sample and approve the design",
+              "Design signed off"
+            ],
+            [
+              "2 to 4",
+              "Set-up and data",
+              "We configure; they export the data by week 2 and give access",
+              "Test load matches the counts and totals"
+            ],
+            [
+              "5 to 6",
+              "Testing",
+              "Their testers run real tasks",
+              "UAT exit criteria met"
+            ],
+            [
+              "6 to 7",
+              "Training",
+              "Train the trainers, then all users on their own tasks",
+              "Users finish their key tasks unaided"
+            ],
+            [
+              "8",
+              "Go-live and hypercare",
+              "Both teams on call for two weeks",
+              "Exit criteria met, handed to support"
+            ]
+          ]
+        }
+      },
+      {
+        "ul": [
+          "**Rhythm**: a weekly 30-minute status call, a monthly check-in with their sponsor, and one shared plan with owners on both sides.",
+          "**Escalation**: a customer task missed for two weeks goes to their sponsor, with what it does to the date.",
+          "**Why eight weeks?** Tie it to their tasks: the data export, the admin access, the design sign-off and the testers' time. If those come sooner, it is shorter."
+        ]
+      },
+      {
+        "h": "Users resist the new system",
+        "tier": "more",
+        "ol": [
+          "**Find out why**: more work, fear of mistakes, a missing feature, or nobody asked them. Ask a few of them directly.",
+          "**Involve a few early**: one respected user per team as a champion, in design and in testing.",
+          "**Train on their real tasks**, not on the menus.",
+          "**Measure use**: sign-ins, transactions done in the new system, and work still done the old way. Microsoft's guide adds surveys and interviews.",
+          "**Fix the first complaints fast** and say so openly, so people see that their feedback lands.",
+          "**Have the sponsor say why** the change matters, and retire the old way on a set date."
+        ]
+      },
+      {
+        "h": "Follow-up chain: from UAT to hypercare",
+        "tier": "more",
+        "ol": [
+          "**They ask:** UAT starts Monday and many defects are still open. What now? **You say:** Sort them by severity and by process against the UAT entry criteria, start where the criteria are met, and give the sponsor two or three options with dates and a recommendation.",
+          "**Then:** What goes into your test plan, and when would you choose a test strategy instead? **You say:** The plan covers one cycle: scope, cases and scripts, roles, environments, entry and exit criteria, schedule, risks and reporting. The strategy is the standing approach across releases. I'd check how your team uses the two words.",
+          "**Then:** What are your go or no-go criteria, and how do you know the rollback works? **You say:** Criteria written in advance, one person who decides, and a rollback rehearsed in the mock cutover. I also name the point after which going back loses real work.",
+          "**Then:** After go-live the service desk is flooded. What is your hypercare? **You say:** A named team, tickets sorted by category, a daily review of the top causes with a fix at the root, daily notes on known issues, and exit criteria agreed before go-live."
+        ]
+      },
+      {
+        "h": "Follow-up chain: the onboarding role-play",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Present an onboarding plan for this company; I'll play the customer. **You say:** Before the plan, a few questions: what must work on day one, who will use it, where the data is, and which date cannot move.",
+          "**Then:** Now walk through the plan. **You say:** Phases with dates, an owner on each side for each task, one test per phase, the top risks, the meeting rhythm, and when I escalate.",
+          "**Then:** Why does it take eight weeks, and what do you need from my team? **You say:** The dates hang on your tasks: the data export by week 2, admin access, the design sign-off, and testers in weeks 5 and 6. If those come sooner, it is shorter.",
+          "**Then:** Your users resist the new system. How do you win them over? **You say:** Find out why, bring in a champion from each team early, train on their real tasks, measure use, and fix the first complaints fast."
+        ]
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tier": "more",
+        "tip": "**How do you get an implementation through go-live?** I agree the test exit criteria and the go-live criteria early, and write them down. Testing runs in cycles, with UAT by real users on real processes, and a mock cutover that rehearses every step with owners and backups. At the go or no-go meeting the sponsor decides on those criteria, and we know the rollback works because we rehearsed it. After go-live, a named hypercare team sorts tickets by category and fixes the top causes every day, and we hand over to support when the exit criteria are met, not on a date alone."
+      },
+      {
+        "h": "Key terms",
+        "tier": "more",
+        "ul": [
+          "**Test strategy**: the standing approach to testing across releases.",
+          "**Test plan**: the plan for one release or test cycle.",
+          "**Entry and exit criteria**: the conditions to start and to finish a test cycle.",
+          "**UAT (user acceptance testing)**: business users confirm the solution is fit to run the business.",
+          "**Severity**: how badly a defect blocks work; severity 1 blocks with no workaround.",
+          "**Parallel run**: old and new systems run on the same period, and the outputs are compared.",
+          "**Mock cutover**: a rehearsal of the go-live steps.",
+          "**Go or no-go**: the decision meeting before cutover, on written criteria.",
+          "**Point of no return**: the moment after which going back loses real work.",
+          "**Hypercare**: a short period of extra support after go-live, ended by exit criteria.",
+          "**Champion**: a respected user who helps their team take up the system."
+        ]
+      }
+    ],
+    "check": [
+      {
+        "q": "What is the difference between a test plan and a test strategy?",
+        "a": "The strategy is the standing approach across releases; the plan covers one release or cycle, with its cases, roles, environments, entry and exit criteria and schedule. Ask how the employer uses the words."
+      },
+      {
+        "q": "Name three hypercare exit criteria.",
+        "a": "No critical issues open; key processes running and service levels met; the support team solving most tickets without the project team."
+      },
+      {
+        "q": "Two weeks before go-live, the key integration engineer resigns. What are your first moves?",
+        "a": "Use the notice period for recorded knowledge transfer with a named person pairing daily, get a backfill shadowing now, check every cutover task still has an owner and a backup, and tell the sponsor the options."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Microsoft Learn: test your Dynamics 365 solution before deployment",
+        "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/testing-strategy",
+        "why": "A test strategy with a test plan per cycle, the plan's contents, entry and exit criteria, kinds of testing, and business sign-off."
+      },
+      {
+        "title": "Microsoft Learn: transition to new solutions with the cutover process",
+        "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/prepare-go-live-cutover-strategy",
+        "why": "The cutover plan with owners and backup owners, a rollback plan, mock cutovers, entrance criteria and the go or no-go decision."
+      },
+      {
+        "title": "Microsoft Learn: plan your support operations",
+        "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/transition-to-support-operations",
+        "why": "Hypercare as a short period of extra support, with exit criteria, an end date and the support team ready to take over."
+      },
+      {
+        "title": "Microsoft Learn: manage changes during transition and handover",
+        "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/implementation-guide/change-management-transition-handover",
+        "why": "Measuring adoption by sign-ins, transactions, surveys and interviews, and rewards and corrective actions for resistance."
+      }
+    ]
+  },
+  {
+    "id": "pm-capital",
+    "title": "The owner's side of capital projects",
+    "roles": [
+      "pm"
+    ],
+    "topics": [
+      "cost",
+      "vendors"
+    ],
+    "order": 22,
+    "from": "research_notes/Program and supply question bank/coverage-pm-implementation.md#gap 6",
+    "sub": "For owner's representative, real estate and capital projects jobs: who is on the project and what each signs, MEP basics, work in an operating building, and closeout through final payment.",
+    "summary": [
+      "On a capital project the owner pays and decides; the owner's representative speaks for the owner and checks the money, the schedule and the changes.",
+      "MEP is mechanical, electrical and plumbing, often with fire protection and controls: the long-lead equipment, the ceiling coordination and many of the inspections.",
+      "In an operating hotel or hospital, plan the work around the guests or patients: phasing, quiet hours, dust control and planned shutdowns.",
+      "Closeout starts months before the end: punch list, documents, training, final lien waivers, then retainage and final payment.",
+      "More important for owner's side and capital projects jobs. Change orders and budget changes are in Change orders and cost reports and in Budget, earned value and KPIs."
+    ],
+    "blocks": [
+      {
+        "h": "Who gets these questions",
+        "tier": "more",
+        "p": "Candidate reports from Colliers (owner's representative) and Cushman and Wakefield (project manager) in 2025 ask whether you have worked with owner's representatives and what you know about MEP systems. A hotel operator's question list adds a pause for a guest event, a phase that fails brand standards, and telling the General Manager the project is late. A recruiting firm's 2026 guide asks how you run closeout. Change orders, entitlement and budget changes are in Change orders and cost reports and in Budget, earned value and KPIs."
+      },
+      {
+        "h": "Who is on the project, and what each signs",
+        "tier": "more",
+        "table": {
+          "head": [
+            "Party",
+            "Role",
+            "Signs or approves"
+          ],
+          "rows": [
+            [
+              "Owner",
+              "Pays and makes the final decisions",
+              "The contracts, change orders, payments and acceptance"
+            ],
+            [
+              "Owner's representative",
+              "Speaks for the owner day to day: runs the owner, architect and contractor (OAC) meeting, checks pay applications, change orders and the schedule",
+              "Only what the owner allows in writing; often recommends while the owner signs"
+            ],
+            [
+              "Architect and engineers of record",
+              "Design it, answer RFIs, review submittals, visit the site",
+              "On AIA contracts, the architect certifies that each payment is due"
+            ],
+            [
+              "General contractor, or construction manager at risk",
+              "Builds it and holds the subcontracts",
+              "Pay applications, change order requests, the schedule"
+            ],
+            [
+              "Commissioning provider",
+              "Plans and witnesses the tests for the owner",
+              "Test records and the commissioning report"
+            ],
+            [
+              "Authority having jurisdiction",
+              "The local building and fire officials",
+              "Permits, inspections, the certificate of occupancy"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "CMAA describes construction management as a professional service that gives the owner effective management of schedule, cost, quality, safety, scope and function, and the construction manager as the one who represents the owner's interest. Titles vary: owner's representative, owner's project manager, construction manager as advisor. Ask what the role may approve without the owner."
+      },
+      {
+        "h": "What the owner's side checks every month",
+        "tier": "more",
+        "ul": [
+          "**The pay application**: walk the site and compare the percent billed on each line of the schedule of values with the work in place; check the retainage and the stored materials.",
+          "**Lien waivers** from the contractor and the main subcontractors for the last payment, so nobody can claim the property for unpaid work.",
+          "**Changes**: pending change orders and their age, and the forecast with them in it.",
+          "**The schedule update**: the critical path, the float used, and how the contractor plans to recover.",
+          "**Contingency**: what is left against the risk left. The method is in Cost forecasting, billing and month-end.",
+          "**Permits, inspections and safety** incidents."
+        ]
+      },
+      {
+        "h": "MEP in one page",
+        "tier": "more",
+        "table": {
+          "head": [
+            "System",
+            "What it includes",
+            "Why a project manager cares"
+          ],
+          "rows": [
+            [
+              "Mechanical (HVAC)",
+              "Chillers, boilers, air handlers, ductwork, exhaust",
+              "Long-lead equipment; it fills the ceiling; it is tested and balanced"
+            ],
+            [
+              "Electrical",
+              "Utility service, switchgear, transformers, panels, generator, lighting",
+              "Switchgear and generators are often the longest lead items; the utility's dates drive energization"
+            ],
+            [
+              "Plumbing",
+              "Domestic water, sanitary and storm drains, gas",
+              "Inspected before the walls close"
+            ],
+            [
+              "Fire protection",
+              "Sprinklers, fire pump, fire alarm",
+              "The fire official must accept it before people move in"
+            ],
+            [
+              "Controls",
+              "The building management system that runs and monitors the rest",
+              "Every sequence is tested in commissioning"
+            ]
+          ]
+        }
+      },
+      {
+        "ul": [
+          "**MEP coordination**: the trades model their pipes, ducts and conduit in one 3D model, find the clashes, and agree routes before anyone fabricates. Track the open clashes each week.",
+          "**Inspections**: rough-in inspections happen before walls and ceilings close, so a late inspection holds up the finishes.",
+          "**Data centers** are mostly MEP: the power chain and the cooling in Data center and colocation basics are the same systems at a larger scale, and the tests are in Commissioning: test scripts, failed tests and turnover."
+        ]
+      },
+      {
+        "h": "Work in an operating building",
+        "tier": "less",
+        "p": "Less important in general; More important before a hotel or hospital capital projects interview."
+      },
+      {
+        "ul": [
+          "**Phase around the occupants**: take rooms or floors out of service in blocks agreed with the General Manager or the facility, and give each block back on a date.",
+          "**Put quiet hours and no-work windows** for events into the schedule, not as surprises. A pause still costs money: crews standing by, or leaving and coming back, and extra weeks of site overhead.",
+          "**Keep life safety working**: the fire alarm, sprinklers and exits stay in service, or a fire watch covers the gap.",
+          "**Plan every shutdown** of power, water or air with the operator: a written method, a date, a time limit and a way back.",
+          "**Hospitals**: an infection control risk assessment (ICRA) before the work starts. ASHE describes a team of clinical, facilities, infection prevention and construction people who rate the type of work against the patients nearby, then set precautions such as dust control, negative air pressure and HEPA filtration. Put those requirements into the contract documents.",
+          "**Hotels**: the brand's standards set the finishes and layouts. When a phase fails a brand inspection, list the gaps, agree the fix and its cost, and protect the reopening date, for example by finishing the room types in a different order."
+        ]
+      },
+      {
+        "h": "Closeout, from punch list to final payment",
+        "tier": "more",
+        "ol": [
+          "**Start months before the end** with a closeout log: every document, test and training session owed, each with an owner and a date.",
+          "**Substantial completion**: the owner can use the building. Walk it and write the punch list of items still to fix.",
+          "**Commissioning and training** finish, with sign-in sheets and recorded sessions.",
+          "**Documents**: operations and maintenance manuals, warranties, as-built drawings, spare parts and extra stock, test records.",
+          "**Final inspections** and the certificate of occupancy.",
+          "**Final lien waivers** from the contractor and the subcontractors.",
+          "**Retainage and final payment.** Under the federal construction payment clause, after substantial completion the government keeps only what it needs to protect itself, and pays the final amount after completion and acceptance of all work and a release of claims. Private contracts set their own terms, so read them."
+        ]
+      },
+      {
+        "h": "Worked example: what late closeout costs",
+        "tier": "less",
+        "code": "Subcontract: $4,000,000 with 5% retainage\nRetainage held at the end: 5% x 4,000,000 = $200,000\nThe closeout documents arrive 3 months late.\nCost of the money held, at 7% a year: 200,000 x 0.07 x 3 / 12 = $3,500\nPlus the project manager's time chasing it, and the subcontractor's goodwill."
+      },
+      {
+        "h": "Follow-up chain: owner's representatives and MEP",
+        "tier": "more",
+        "ol": [
+          "**They ask:** Have you dealt with owner's representatives on your projects? **You say:** Yes, or the nearest role you have worked with. The owner's representative speaks for the owner, runs the OAC meeting and checks pay applications, change orders and the schedule. Then give one example of working with one.",
+          "**Then:** What do you know about MEP systems? **You say:** Mechanical, electrical and plumbing, plus fire protection and controls. They carry the long-lead equipment, fill the ceilings so they need coordination, and drive inspections and commissioning. Data center power and cooling are a clear example.",
+          "**Then:** How do you review a contractor's bid? **You say:** Level the bids to one scope, list each exclusion and price it, then compare total cost, schedule and risk. A bid far below the others has usually missed scope.",
+          "**Then:** How do you keep the contingency from being spent too early? **You say:** Track contingency left against risk left and percent complete, release it only for named risks with an approver, and report the drawdown every month."
+        ]
+      },
+      {
+        "h": "Follow-up chain: closeout",
+        "tier": "more",
+        "ol": [
+          "**They ask:** How do you run closeout so the last month is not a fire drill? **You say:** It starts months before the end with a closeout log: every document, test and training session owed, each with an owner and a date, reviewed in the weekly meeting.",
+          "**Then:** When does closeout start on your jobs, and how is the release of retention tied to it? **You say:** Three or more months before substantial completion. Retention is released when the closeout items are in: punch list closed, documents and warranties handed over, final lien waivers received.",
+          "**Then:** Tell me about a project where closeout slipped. What did it cost? **You say:** Use your own story. Its shape: which items held it up, how much retention sat unpaid and for how long, and what you now start earlier.",
+          "**Then:** Show me a closeout checklist. **You say:** One row per item: the item, the owner, the due date, received or not, and who accepted it, grouped by trade."
+        ]
+      },
+      {
+        "h": "Say it in 60 seconds",
+        "tier": "more",
+        "tip": "**What does the owner's side do on a capital project?** The owner pays and decides; the owner's representative speaks for the owner day to day. That means running the owner, architect and contractor meeting, checking each pay application against the work in place, reviewing change orders and the schedule, and keeping the forecast and the contingency honest. The MEP systems need close attention, because they carry the long-lead equipment, the coordination and the tests. In an operating building, the work is planned around the occupants. At the end, closeout runs from a log that started months before, so retainage and final payment go out on time."
+      },
+      {
+        "h": "Key terms",
+        "tier": "more",
+        "ul": [
+          "**Owner's representative**: the person or firm that speaks for the owner day to day, within the authority the owner grants.",
+          "**OAC meeting**: the regular owner, architect and contractor meeting.",
+          "**Authority having jurisdiction (AHJ)**: the officials who issue permits and accept the work.",
+          "**MEP**: mechanical, electrical and plumbing systems; often fire protection and controls too.",
+          "**Clash detection**: finding where the trades' 3D models collide, before fabrication.",
+          "**Schedule of values**: the contract price split into billable lines.",
+          "**Lien waiver**: a signed release of the right to claim the property for unpaid work, up to an amount or a date.",
+          "**Substantial completion**: the point at which the owner can use the work for its purpose.",
+          "**Punch list**: the items still to fix at substantial completion.",
+          "**As-built drawings**: drawings that show what was actually built.",
+          "**Retainage**: part of each payment held back until the work is finished.",
+          "**ICRA**: an infection control risk assessment for construction in a health care building.",
+          "**Brand standards**: a hotel brand's required finishes, layouts and fittings."
+        ]
+      }
+    ],
+    "check": [
+      {
+        "q": "Who certifies a pay application on an AIA contract?",
+        "a": "The contractor applies on G702 and G703, the architect certifies that payment is due, and the owner pays."
+      },
+      {
+        "q": "Under the federal construction payment clause, what must come before final payment?",
+        "a": "Completion and acceptance of all work, a properly executed invoice, and a release of claims, apart from claims the contractor lists."
+      },
+      {
+        "q": "What does an ICRA decide?",
+        "a": "Which precautions the construction needs, by rating the type of work against the patients nearby: for example dust control, negative air pressure and HEPA filtration."
+      }
+    ],
+    "sources": [
+      {
+        "title": "What is construction management? (CMAA)",
+        "url": "https://www.cmaanet.org/what-construction-management",
+        "why": "Construction management as a service that manages schedule, cost, quality, safety, scope and function for the owner."
+      },
+      {
+        "title": "AIA Contract Documents: instructions for G703, continuation sheet",
+        "url": "https://help.aiacontracts.com/hc/en-us/articles/1500009308302",
+        "why": "The contractor applies for payment on G702 and G703, the architect certifies that payment is due, and retainage and stored materials are shown."
+      },
+      {
+        "title": "FAR 52.232-5, payments under fixed-price construction contracts",
+        "url": "https://www.acquisition.gov/far/52.232-5",
+        "why": "Retainage, its release after substantial completion, and final payment after completion, acceptance and a release of claims."
+      },
+      {
+        "title": "ASHE quick guide: infection control risk assessments",
+        "url": "https://www.ashe.org/sites/default/files/ashe/QuickGuideInfectionPreventionRiskAssessments.pdf",
+        "why": "The ICRA team, its five steps, the precautions matrix, and putting ICRA requirements into the contract documents."
+      },
+      {
+        "title": "GSA Commissioning Guide, September 2020 (on WBDG)",
+        "url": "https://www.wbdg.org/FFC/GSA/gsa_commissioning_guide_2020.pdf",
+        "why": "Training before substantial completion, the documents handed over, and deferred tests at turnover."
+      }
+    ]
+  }
+]);
