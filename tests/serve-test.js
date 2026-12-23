@@ -36,6 +36,10 @@ const entry = (n, extra) => Object.assign({ v: 1, uid: uid(n), at: '2026-12-16T1
   try {
     // Files served and refused.
     for (const p of ['/', '/index.html', '/site/index.html', '/site/data/files.js', '/aws-support-prep/index.html']) check('GET ' + p + ' is 200', (await req(port, 'GET', p)).status === 200);
+    // The short plans: the page with a plan in its address, the code, the plan data, the list of cards and the text of one card.
+    for (const p of ['/site/prepare.html?job=aws-support&kind=tech&time=1h', '/site/plan.js', '/site/data/plans.js', '/site/data/cards.js']) check('GET ' + p + ' is 200', (await req(port, 'GET', p)).status === 200);
+    const cardId = (/"id":"([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, 'site', 'data', 'cards.js'), 'utf8')) || [])[1], card = await req(port, 'GET', '/site/data/card/' + cardId + '.js');
+    check('GET the text of one employer card is 200 and sets window.CARD', card.status === 200 && card.body.indexOf('window.CARD[') >= 0, card.status);
     for (const p of ['/.git/HEAD', '/.git/config', '/serve.js', '/README.md', '/research/16-one-site-design.md', '/private/answers.jsonl', '/.gitignore',
       '/check-data.js', '/tests/serve-test.js', '/site/../serve.js', '/%2e%2e/serve.js', '/aws-support-prep/data/sim.js']) {
       const r = await req(port, 'GET', p); check('GET ' + p + ' is 404', r.status === 404, r.status);

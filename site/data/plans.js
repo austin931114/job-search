@@ -8,7 +8,8 @@
 // set     the time model, in minutes. A plan assumes that you say each answer out loud first and open the details only
 //         when you missed. A block is a few subjects: learn them, take a quiz on them, then say the follow-ups out loud.
 // rounds  for each job family, the rounds of data/paths.js that each kind covers, the most weighted first. An empty test
-//         means the family has no online test: the plan then uses the general online test subjects (anyTest).
+//         means the family has no online test: the plan then uses the general online test subjects (anyTest). left names
+//         the rounds that no plan covers on purpose, such as the Mandarin check, which only some employers hold.
 // rank    the subjects that interviews ask most, most asked first, for each job family and kind, from research notes 42 to 48
 //         (research/49-short-plans-2026-12-23.md gives the evidence for each). _any is for a family without its own list.
 // The order of a plan: the card's "Study first" subjects and its More important list (in the card's order), then rank, then
@@ -78,7 +79,7 @@ window.PLANS = {
     'logistics': { recruiter: 'recruiter', test: 'test', tech: 'tech', final: 'final tech' },
     'ie': { recruiter: 'recruiter', test: 'test', tech: 'tech', final: 'final manager tech' },
     'dc-capacity': { recruiter: 'recruiter', test: '', tech: 'tech case', final: 'final tech case' },
-    'calls': { recruiter: 'recruiter agency after', test: '', tech: 'manager', final: 'manager offer checks after' }
+    'calls': { recruiter: 'recruiter agency after', test: '', tech: 'manager', final: 'manager offer checks after', left: 'mandarin' }
   },
   rank: {
     'aws-support': { recruiter: 'deploy open project', test: 'linux-short net-short warehouse stream db-connect ml method', tech: 'terraform cfn pipeline release compute docker ecs-eks k8s lambda messages apigw api-fault iam open tcp vpc hybrid boot process linux-inside project stories deploy patterns deploy-cases', final: 'stories project terraform cfn pipeline release compute docker ecs-eks k8s lambda messages apigw api-fault iam open tcp vpc hybrid boot process linux-inside deploy patterns deploy-cases' },

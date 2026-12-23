@@ -373,7 +373,7 @@ PT.jobs.forEach((j) => {
   const r = (PL.rounds || {})[j.id], w = 'data/plans.js rounds ' + j.id;
   if (!r) return bad(w, 'missing: every job family needs its rounds sorted into the kinds');
   Object.keys(r).forEach((k) => {
-    if (kindIds.indexOf(k) < 0) bad(w, 'no kind ' + k);
+    if (k !== 'left' && kindIds.indexOf(k) < 0) bad(w, 'no kind ' + k);
     SP.split(r[k]).forEach((id) => { if (!j.rounds.some((x) => x.id === id)) bad(w + ' ' + k, 'no round ' + id); });
   });
   const named = new Set([].concat(...Object.keys(r).map((k) => SP.split(r[k]))));

@@ -40,6 +40,16 @@ ok('status and due follow the rules of study.html', () => {
   assert.strictEqual(st([e('a', now - 3 * D, true), e('a', now - D, true)]).status, 'mastered');
   assert.strictEqual(st([e('a', now - H, false), e('a', now - H + MIN, true, { repeat: true })]).status, 'missed', 'a repeat in the same session does not count');
 });
+ok('the older counts of the quiz page fill in only where the log has no answer, as on study.html', () => {
+  const log = [e('a', '2026-12-22T10:00', true), e('c', '2026-12-22T10:00', true, { repeat: true })];
+  const st = Learn.states(log, { ids: ['a', 'b', 'c', 'd'], now, qstats: { a: { last: 0 }, b: { last: 0, t: 1 }, c: { last: 1 }, e: { last: 0 } } });
+  assert.strictEqual(st.a.status, 'learning'); assert.ok(!st.a.old, 'the log wins over the counts');
+  assert.strictEqual(st.b.status, 'missed'); assert.ok(st.b.old);
+  assert.strictEqual(st.c.status, 'learning'); assert.ok(st.c.old, 'a repeat alone is no answer');
+  assert.ok(!st.e, 'only the ids asked for');
+  const L = Learn.lists(st, ['a', 'b', 'c', 'd']);
+  assert.deepStrictEqual([L.missed, L.unseen, L.due.indexOf('b')], [['b'], ['d'], -1]);
+});
 ok('short schedule: 10 minutes, 1 hour, 4 hours, then done after 3 right', () => {
   const at = now + 20 * H, t0 = now - 30 * MIN, sh = (es, t) => Learn.state(es, { now: t, interviewAt: at }).short;
   assert.strictEqual(sh([e('a', t0, false)], t0 + 5 * MIN).due, false);

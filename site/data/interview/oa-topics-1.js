@@ -35,7 +35,7 @@
       more: [
         "**Lumen.** After the assessment, Lumen describes a recruiter pre-screen and then hiring manager interviews by video [[lumen_int]]. The topic \"Vervoe: a skills test that mixes video, writing and code\" has Vervoe's rules on timers, pausing and AI tools.",
         "**Twilio.** Its policy bans AI that writes or feeds you answers in live interviews, and asks you to disclose AI that significantly shaped work you hand in, such as code; a short note is enough [[twilio_ai]]. The topic \"HackerRank: credit per hidden test case\" covers the platform, and the subject Algorithm puzzles and small functions covers the problems.",
-        "**Sovos.** A December 2026 report mentions setting up a webcam and a phone for the test, one candidate was asked to retake the logic test on a video call while sharing the screen, and older engineering loops added a coding test (candidate reports) [[sovos_card]]. So take it alone in a quiet room, and keep a coding warm-up going.",
+        "**Sovos.** One candidate was asked to retake the logic test on a video call while sharing the screen (year not shown), and older engineering loops added a coding test (candidate reports) [[sovos_card]]. So take it alone in a quiet room, and keep a coding warm-up going.",
         "**Keeper.** The vendor is not confirmed, and one report is thin evidence. Ask the recruiter which test follows the HR screen and how long it is. The topic \"PI Cognitive Assessment: 50 items in 12 minutes\" covers PI."
       ],
       breaks: [
@@ -167,7 +167,7 @@
       },
       why: "A setup problem costs more than a hard question: the clock runs on, a second monitor can end a proctored test, and an attempt may be gone.",
       breaks: [
-        "A second monitor still plugged in, or a phone on the desk.",
+        "A second monitor still plugged in, or a phone on the desk that the test didn't ask for.",
         "Mail, chat or an AI app open in the background, which can look like a second window.",
         "A VPN or a browser extension that blocks the camera or the test page.",
         "Starting a new attempt after a dropped connection, on a platform that limits attempts."
@@ -186,6 +186,42 @@
       a: "First I reconnect and go back in the way the platform says, not through a new attempt. On CodeSignal I refresh the page, on HireVue I reopen the same link, and on a Criteria test I open ondemandassessment.com and enter my Event ID. Alex lets you restart a paused interview. On CodeSignal and Codility the clock keeps running, so every minute counts. I don't start a fresh attempt on a platform that limits attempts, because CodeSignal allows only 1 to 3 tries in 180 days. Once I'm back in, I submit what I have before I go on, so that nothing is lost if it happens again. If I can't get back in, I take screenshots of the error and the time, and I email the recruiter at once, and on CodeSignal its support team too, since an attempt that it rules a technical problem doesn't count. Otherwise retakes are the employer's decision, so I ask politely. Next time I'd use a wired connection.",
       basis: "know",
       s: "cs_interrupt cs_cooldown hv_faq alex_faq ccat_faq cs_faq"
+    },
+    {
+      id: "phonecam",
+      group: "start",
+      imp: "more",
+      title: "A phone as a second camera",
+      terms: ["second-camera", "proctoring"],
+      what: "Some proctored tests ask for your phone as a second camera. It goes on a stand or a shelf, often off to one side, and films you, your keyboard and your screen, which the webcam can't see. It runs in the phone's browser with no app to install, and you pair it by scanning a QR code, the square barcode on the test screen, or by opening the same test link on the phone [[talview_2cam mettl_dual testlify_2cam]]. BJAK's candidates describe a phone camera on the keyboard and monitor while they share their screen (candidate reports, date not shown) [[bjak_card]]. TestGorilla, which those reports name, describes only webcam snapshots in its guide for candidates [[tg_equip]], so look for the phone steps in BJAK's invitation.",
+      table: {
+        head: ["Vendor", "Pairing", "Where the phone goes", "If it fails"],
+        rows: [
+          ["Talview", "Scan the QR code, then type the 8-digit code that the phone shows into the computer. The latest Chrome or Safari on the phone [[talview_2cam]]", "On a stand or a shelf, diagonally from the desk and no more than 2 to 2.5 feet away, turned sideways, a little above eye level. It shows your face, upper body, screen, keyboard and desk. Never in your hand [[talview_2cam]]", "Starting without a required second camera may end the session or disqualify you. Stuck on connecting: put both devices on the same Wi-Fi and restart the phone [[talview_2cam talview_2fail]]"],
+          ["Mercer Mettl", "An email invites you to a setup check before the test. Scan its QR code, allow the camera and the microphone, and pick the front or back camera [[mettl_dual]]", "About 3 meters (10 feet) away, matched to a reference picture. The page is about 3 years old [[mettl_dual]]", "Not stated on its page"],
+          ["Testlify", "Open the same test link on the phone and allow the camera. The test won't start until the phone is connected [[testlify_2cam]]", "Where the setup screen says. Don't move it, cover it, lock it or switch to another app [[testlify_2cam]]", "Don't go on while it's disconnected: pair it again first. Blocked, or need a new attempt: ask the employer who invited you [[testlify_2cam]]"]
+        ]
+      },
+      why: "BJAK's first step is the test, its card reads that step as the one that decides most outcomes, and its candidates describe this setup [[bjak_card]]. A test that needs the phone can refuse to start without it, or end the session, so the setup is part of passing [[testlify_2cam talview_2cam]]. No other employer card in your tracker mentions one, so it is More important for the AI engineer jobs at BJAK and worth a read before any proctored test.",
+      breaks: [
+        "Holding the phone, or moving it once the test has started. [[talview_2cam testlify_2cam]]",
+        "The phone locking its screen, a call or a notification taking over, or the battery running out. [[talview_2cam testlify_2cam]]",
+        "Switching networks during the test, or the phone on mobile data while the computer is on Wi-Fi. [[talview_2fail testlify_2cam]]",
+        "A charging cable across the camera's view. [[testlify_2cam]]"
+      ],
+      checks: [
+        "Read the invitation for the words second camera, dual camera or mobile camera. If the vendor offers a setup check, as Mettl does by email, run it a day ahead [[mettl_dual]].",
+        "Have a phone stand, a shelf or a stack of books, a charging cable that reaches, and the latest Chrome or Safari on the phone [[talview_2cam]].",
+        "Turn off auto-lock, turn on Do Not Disturb, close other apps that use the camera, such as Zoom, Teams or WhatsApp, and put both devices on the same Wi-Fi [[talview_2cam talview_2fail]].",
+        "No phone that works? Tell the employer before you start, and wait for an answer [[talview_2cam testlify_2cam]]."
+      ],
+      next: [
+        { q: "And when the test doesn't ask for the phone?", a: "Then it stays out of reach and out of the webcam's view. HackerRank can flag a phone or tablet that the webcam sees, for a person to review [[hr_jan26]]. TestGorilla flags one in use, though not one that only lies on the desk [[tg_snap]], and Criteria's AI proctoring looks for phones and tablets too [[crit_proctor]]." }
+      ],
+      q: "Your invitation asks for your phone as a second camera. Walk me through your setup, from the day before to the end of the test.",
+      a: "The day before, I read the invitation to see which vendor runs the camera, and if it offers a setup check, I run it with the Mac and the phone together. I update Chrome or Safari on the phone, since the second camera runs in its browser, and I find a stand and a charging cable that reaches. On the day, I put both devices on the same Wi-Fi, turn off auto-lock, turn on Do Not Disturb, and close Zoom, Teams and any other app that uses the camera. I pair the phone by scanning the QR code or opening the test link, allow the camera and the microphone, and place it where the setup screen says, often off to one side, so that it shows me, the keyboard and the screen. Talview, for one, says no more than 2 to 2.5 feet away and never in your hand. Then I leave it alone until the end. If its video drops, I stop and pair it again before I go on, because Testlify says not to continue while it's disconnected. And if I had no phone that works, I'd tell the employer before starting, not after.",
+      basis: "know",
+      s: "talview_2cam talview_2fail testlify_2cam mettl_dual"
     },
     {
       id: "pace",
@@ -241,7 +277,7 @@
           ["Clipboard, Sales Operations Analyst (invited)", "The posting: a made-up company with a mock website and a CRM, AI tools encouraged, then a 30-minute walkthrough with a small live change, then a 30-minute manager interview, and for some an executive talk [[clip_job]]. The invitation you received sets its own window and walkthrough, and it wins over the posting", "About 2 hours, within 48 hours, in the posting"],
           ["Carrot, BI Analytics Engineer", "A performance task after the recruiter, manager and panel rounds [[carrot_job]]", "60 minutes"],
           ["Hologram, Solutions Engineer I", "A take-home technical assessment, then a 60-minute technical interview with a peer [[hologram_job]]", "45 to 60 minutes"],
-          ["BJAK, Applied AI Engineer", "An online assessment or a practical task. Candidates who finish fast are moved up [[bjak_job]]. Candidate reports name TestGorilla [[cards]]", "Not stated by BJAK. 30 minutes to about 3 hours in reports"],
+          ["BJAK, Applied AI Engineer", "An online assessment or a practical task. Candidates who finish fast are moved up [[bjak_job]]. Candidate reports name TestGorilla and describe a phone as a second camera [[bjak_card]]","Not stated by BJAK. 30 minutes to about 3 hours in reports"],
           ["Capital One, Associate Data Scientist", "A take-home Data Science Challenge before the Power Day, the final round [[c1_expect]]. Its FAQ also names a Virtual Job Tryout, an online assessment that takes 20 to 45 minutes on average, depending on the role [[c1_faq]]", "Not stated. One October 2025 report gave about 9 days [[cards]]"],
           ["Recidiviz, Impact Analytics Data Analyst", "Live SQL and pandas interviews [[recid_post]], and a 45-minute technical interview or a take-home [[recid_job]]", "45 minutes, or a take-home"],
           ["Honeycomb, Forward Deployed Engineer", "Its VP of Engineering describes a coding challenge with a time window, sent back as a zip file or a pull request in a private repository, then a debrief with two team members (2025) [[honeycomb_yeka]]", "No length given. A prep site says 1 to 3 hours, within 48 hours [[honeycomb_tp]]"]

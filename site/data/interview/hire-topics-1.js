@@ -21,7 +21,7 @@
       title: "The recruiter screen: what it checks, and what ends it",
       terms: ["recruiter-screen", "knockout-question"],
       see: "se#t-recruiter",
-      what: "A first call of 15 to 30 minutes, often with someone who is not an engineer. It checks the hard limits (pay, place, work authorization, start date) and whether you can explain your work clearly. In Ashby's data from 54 million applications, only about 35% of candidates pass it, so it is a real filter and not a formality. [[ashby]]",
+      what: "A first call, often with someone who is not an engineer. Career guides put it at 15 to 30 minutes, and some employers book 45. It checks the hard limits (pay, place, work authorization, start date) and whether you can explain your work clearly. In Ashby's data from 54 million applications, only about 35% of candidates pass it, so it is a real filter and not a formality. [[ashby]]",
       table: {
         head: ["They check", "What makes it a no", "Give them"],
         rows: [

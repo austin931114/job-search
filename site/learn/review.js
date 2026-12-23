@@ -17,7 +17,10 @@
 // between sessions of roughly a tenth to a fifth of the time left before the test.
 //
 // In a page: <script src="learn/review.js"></script>, then
-//   Prep.answers(function (log) { var st = Learn.states(log, { ids: byId, interviewAt: when }); ... });
+//   Prep.answers(function (log) {
+//     var st = Learn.states(log, { ids: byId, qstats: Prep.load().qstats, interviewAt: when });
+//     var L = Learn.lists(st, ids);  // L.missed, L.due, L.unseen ...; Learn.redo(st, ids, { interviewAt: when, max: 10 })
+//   });
 // In Node: const Learn = require('<repo>/site/learn/review.js').
 (function (root, make) {
   var api = make();
@@ -123,10 +126,20 @@
   }
 
   // states(log, opt): { id: state } for every question with an answer. opt.ids limits it to known questions.
+  // opt.qstats: the quiz page's older counts in this browser's storage ({ id: { n, r, last, t } }). A question with no
+  // answer in the log, repeats aside, but a count there is missed or learning by its last result, never due and never
+  // mastered (old: true), as on study.html.
   function states(log, opt) {
     opt = opt || {};
-    var by = group(log, opt.ids), out = {};
+    var by = group(log, opt.ids), out = {}, known = toSet(opt.ids), qs = opt.qstats || {};
     Object.keys(by).forEach(function (id) { out[id] = state(by[id], opt); });
+    Object.keys(qs).forEach(function (id) {
+      var o = qs[id], had = out[id];
+      if (!o || (had && had.n) || (known && !known[id])) return;
+      out[id] = { n: 0, old: true, right: 0, rightDays: 0, last: null, lastAt: o.t || 0, lastRightDay: 0,
+        status: o.last === 0 ? 'missed' : 'learning', due: false, nextDue: 0, sureWrong: false };
+      if (had && had.short) out[id].short = had.short;
+    });
     return out;
   }
 
@@ -136,7 +149,7 @@
     var out = { missed: [], learning: [], mastered: [], unseen: [], due: [], short: [] };
     (ids || Object.keys(st)).forEach(function (id) {
       var s = st[id];
-      if (!s || !s.n) { if (!(s && s.short && s.short.due)) { out.unseen.push(id); return; } }
+      if (!s || !(s.n || s.old)) { if (!(s && s.short && s.short.due)) { out.unseen.push(id); return; } }
       else out[s.status].push(id);
       if (s && s.due) out.due.push(id);
       if (s && s.short && s.short.due) out.short.push(id);

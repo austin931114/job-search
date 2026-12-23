@@ -319,7 +319,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       hilton_gd: { g: CAND, t: "Glassdoor: Hilton analytics program interview reports", u: "https://www.glassdoor.co.in/Interview/Hilton-LAUNCH-Program-Analytics-Previous-Rotational-Analyst-Interview-Questions-EI_IE330.0,6_KO7,59.htm" },
       snow_gd: { g: CAND, t: "Glassdoor: a Snowflake cloud support report of a HackerRank SQL test", u: "https://www.glassdoor.com/Interview/Snowflake-Interview-RVW87694935.htm" },
       ms_blind: { g: CAND, t: "Blind: Microsoft's Codility test for software engineers", u: "https://www.teamblind.com/post/microsoft-codility-test-for-senior-swe-gejqpvoc" },
-      sovos_gd: { g: CAND, t: "Glassdoor: a Sovos analytics engineer applicant on the timed test and the video step (posted 2026-04-23)", u: "https://www.glassdoor.com/Interview/Sovos-Interview-E972182-RVW103695226.htm" },
+      sovos_gd: { g: CAND, t: "Glassdoor: a Sovos analytics engineer applicant on the timed test and the video step (April 2026)", u: "https://www.glassdoor.com/Interview/Sovos-Interview-E972182-RVW103695226.htm" },
       sovos_card: { g: CAND, t: "Our note: the Sovos employer card, with its 2026 candidate reports (2026-12-23)", u: REPO + "career-data/interview-prep/sovos-ai-growth-engineer.md" },
       bjak_card: { g: CAND, t: "Our note: the BJAK employer card for the Applied AI Engineer job, with its candidate reports (2026-12-23)", u: REPO + "career-data/interview-prep/bjak-applied-ai-engineer.md" },
       cards: { g: CAND, t: "Our notes: the employer interview cards, one for each application, with their sources (2026-12-23)", u: "https://github.com/austin931114/job-search/tree/main/career-data/interview-prep" },
