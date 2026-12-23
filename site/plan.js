@@ -108,6 +108,15 @@
     b.subjects = list.map(function (p) { return p.id; }).filter(function (id, i, a) { return a.indexOf(id) === i; });
     return b;
   }
+  // A block cut to fit in room minutes: less to say, then fewer quiz questions, down to 3 of each. Learning is never cut.
+  function shrink(b, room) {
+    var S = PL().set, over = b.minutes - room, say = Math.min(Math.max(0, over), Math.max(0, b.sayM - 3));
+    b.sayM -= say; over -= say;
+    var q = Math.min(Math.max(0, Math.ceil(over / S.quiz)), Math.max(0, b.quizN - 3));
+    b.quizN -= q;
+    b.minutes = b.learnM + b.quizN * S.quiz + b.sayM;
+    return b;
+  }
   // Pieces in order, packed into blocks of at most set.block minutes. The packing never looks at the time left.
   function pack(list) {
     var out = [], cur = null;
@@ -152,13 +161,14 @@
         if (n && pause) { list.push({ type: 'break', key: '', minutes: pause }); room -= pause; }
         room -= takeBlock(list).minutes; n++;
       }
-      // Time left, but not enough for the next block: the first subjects of that block that fit, as a smaller block.
+      // Time left, but not enough for the next block: the first subjects of that block that fit, as a smaller block, with a
+      // shorter quiz and less to say if need be (at least 3 questions and 3 minutes).
       var gap = room - (n ? pause : 0), cut = [];
-      if (n && next < learn.length && gap >= S.fill) learn[next].pieces.some(function (p) { if (size(cut.concat(p)).minutes > gap) return true; cut.push(p); return false; });
+      if (n && next < learn.length && gap >= S.fill) learn[next].pieces.some(function (p) { if (shrink(size(cut.concat(p)), gap).minutes > gap) return true; cut.push(p); return false; });
       if (cut.length) {
         if (pause) list.push({ type: 'break', key: '', minutes: pause });
         cut.forEach(function (p) { taken[pieceKey(p)] = true; });
-        list.push(size(cut));
+        list.push(shrink(size(cut), gap));
       }
       if (T.id === '1h' && !n && learn.length) takeBlock(list); // never a plan without one block, even if it runs over
       days.push({ n: 1, blocks: list.concat(end) });

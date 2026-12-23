@@ -231,7 +231,7 @@ The study map ([research/34][r34] explains it):
 - **`paths.js`:** new review lists link the guides from the rounds of 6 job families: analytics-eng, data-analyst, data-eng, data-sci, ai-eng and swe. New evidence lines were added for data-eng, data-sci and ai-eng.
 - **`roles/analyst.js`:** a new tier, "Python and pandas for analysts". It is Less important and takes about 20 minutes, because Python is required in only 3 of 13 analyst postings.
 
-`node check-data.js` ended with "No problems found" after the last pass of this work. A rerun at about 15:45 found 1 problem: `site/data/picks.js` is out of date. Another session was editing `guide/analyst.js` at that moment, so the fix (`node tools/subject-picks.js`) is left to that session.
+`node check-data.js` ended with "No problems found" after the last pass of this work. A rerun at about 15:45 found 1 problem: `site/data/picks.js` is out of date. Another session was editing `guide/analyst.js` at that moment, so the fix (`node tools/subject-picks.js`) is left to that session. (Review 2026-12-23: the review ran `node tools/subject-picks.js` again after its changes, and `node check-data.js` ended with "No problems found" at 17:47.)
 
 ## 6. Tag changes
 
@@ -485,7 +485,7 @@ A second session checked this work the same day and tried to prove each claim wr
 - PY-080's "AI allowed" tag could not be confirmed. Without it, 35 rows are AI-assisted.
 - Watch the Federal Register for the date the EEOC change takes effect.
 
-**For other sessions** (not changed here): the online tests guide still gives the four-fifths rule without the EEOC vote (`t/oatests.js` bias audit card, `oa-topics-2.js`, `oa-practice.js` and its research note); the words that open the wrong term card are listed at the end of the findings; and `check-data.js` reports problems only in files outside this work (employer card files not yet in `data/files.js`, and unused sources in the hire guide).
+**For other sessions** (not changed here): the online tests guide still gives the four-fifths rule without the EEOC vote (`t/oatests.js` bias audit card, `oa-topics-2.js`, `oa-practice.js` and its research note); the words that open the wrong term card are listed at the end of the findings; and the subject `db-server` is still on no study sheet. `node check-data.js` ended with "No problems found" at 17:47, and `node tests/serve-test.js` passed 42 of 42.
 
 [review]: ../research_notes/Data%20and%20AI%20question%20bank%20review/findings.md
 [counts]: ../research_notes/Data%20AI%20interview%20question%20bank/counts-and-top-topics.md
