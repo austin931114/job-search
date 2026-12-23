@@ -31,7 +31,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "This VLOOKUP returns column 2 (B), not C, and TRUE asks for an approximate match, which can return the wrong cabinet on unsorted data.",
       "COUNTIF counts matches; it does not return the kW."
     ],
-    "s": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+    "s": "https://support.microsoft.com/en-us/excel/functions/xlookup-function",
     "from": [
       "datacenter-ops-prep:an-01"
     ]
@@ -69,7 +69,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The first argument must be the range to add (E), not the site names.",
       "This multiplies the total of all sites by a count; the result is meaningless."
     ],
-    "s": "https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b",
+    "s": "https://support.microsoft.com/en-us/excel/functions/sumifs-function",
     "from": [
       "datacenter-ops-prep:an-02",
       "analyst-prep:ex-03"
@@ -104,7 +104,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Conditional formatting highlights cells; it does not summarize.",
       "A chart needs summarized data to be readable; a PivotChart is built on a PivotTable."
     ],
-    "s": "https://support.microsoft.com/en-us/office/overview-of-pivottables-and-pivotcharts-527c8fa3-02c0-445a-a2db-7794676bce96",
+    "s": "https://support.microsoft.com/en-us/excel/overview-of-pivottables-and-pivotcharts",
     "from": [
       "datacenter-ops-prep:an-04"
     ]
@@ -138,7 +138,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "TODAY returns the current date.",
       "CONCAT joins text."
     ],
-    "s": "https://support.microsoft.com/en-us/office/forecast-ets-function-15389b8b-677e-4fbd-bd95-21d464333f41",
+    "s": "https://support.microsoft.com/en-us/excel/functions/forecast-ets-function",
     "from": [
       "datacenter-ops-prep:an-05"
     ]
@@ -243,7 +243,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Deleting rows loses data.",
       "White text hides the error from the reader, but it is still in the data and in any total."
     ],
-    "s": "https://support.microsoft.com/en-us/office/iferror-function-c526fd07-caeb-47b8-8bb6-63f3e417f611",
+    "s": "https://support.microsoft.com/en-us/excel/functions/iferror-function",
     "from": [
       "datacenter-ops-prep:an-10"
     ]

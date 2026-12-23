@@ -381,6 +381,23 @@ window.SUBJECTS = [
       read: 'pm-fab', all: 'fab' }
   ] },
 
+  { id: 'buying', name: 'Buying, logistics and industrial engineering', list: [
+    { id: 'negotiate', name: 'Negotiating with suppliers', can: 'Name your target, your walk-away point and your alternative before the talk, and trade instead of giving in.',
+      read: 'dcc-negotiate', q: 'pr-14 pr-15' },
+    { id: 'bids', name: 'Construction bids and subcontracts', can: 'Run a bid from the requisition to the award, and level the bids before you compare them.',
+      read: 'dcc-bids', q: 'pr-16 pr-17 pr-04 pr-06' },
+    { id: 'qmsr', name: 'Supplier controls in regulated buying', can: 'Say why a change of supplier is a quality decision in a regulated company, and what FDA can now inspect.',
+      read: 'dcc-qmsr', q: 'pr-18 pr-19' },
+    { id: 'mrp', name: 'MRP, shortages and expediting', can: 'Work out a net requirement and an order date, and say what you do when a part runs short.',
+      read: 'dcc-mrp', q: 'su-14 su-15' },
+    { id: 'freight', name: 'Freight cost analysis', can: 'Find savings in a year of freight bills, and say what each saving costs in service.',
+      read: 'dcc-freight', q: 'su-16 su-17 su-09 su-10' },
+    { id: 'dc-forecast', name: 'Delivery and capacity forecasts', can: 'Keep a rolling delivery forecast, sort its gaps, and learn from each miss.',
+      read: 'dcc-forecast', q: 'su-18 su-19' },
+    { id: 'ie', name: 'Industrial engineering: bottlenecks, dispatching, lean and SPC', can: 'Work out how many tools a step needs, pick the next lot by critical ratio, and read a control chart.',
+      read: 'dcc-ie', q: 'fab-09 fab-10 fab-11 fab-03 fab-04 fab-05 fab-06' }
+  ] },
+
   { id: 'biz', name: 'Business knowledge', list: [
     { id: 'salesops', name: 'Pipeline and forecast numbers', can: 'Work out win rate, stage conversion, coverage and forecast error, and say what each one leaves out.',
       read: 'revops#funnel revops#winrate revops#coverage revops#forecast', deeper: 'ana-sales', rest: 'salesops' },

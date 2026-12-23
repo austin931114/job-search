@@ -106,7 +106,7 @@ Prep.ready(function (R) {
   // ------------------------------------------------------------ labels
   // A tier tag in the labels of the given role; the old analyst page showed the employer for non-core topics.
   function tierTag(tier, r, t) {
-    if (!r || !tier || tier === 'skip') return '';
+    if (!r || !tier) return '';
     var label = (tier !== 'more' && t && t.who) ? t.who : (r.tiers || {})[tier];
     return label ? '<span class="tier tier-' + tier + '">' + P.esc(label) + '</span>' : '';
   }

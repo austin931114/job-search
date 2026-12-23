@@ -156,3 +156,9 @@ Every one is cited at least once.
 - Topics not listed above, such as `screen` and `aicoding`, still keep "Why this tag" inside `more`. Moving them into `why` would be a mechanical change.
 - The model answer in `leaveout` reads a little like a plan by time; it could be rewritten as a list of what to skip.
 - `paths.js` already sends enablement, integration and delivery titles to the new topics; another helper changed it today. No family links to Partner solutions architect or to Associate or junior solutions engineer by name.
+
+**Done later the same day, after this log was written:**
+- "A pilot needs an end" in `se-review.js` is now Less important, like its topic.
+- The model answer in `leaveout` is now an order of priority, not a plan by days.
+- The solutions engineer sheet in `paths.js` now points partner solutions architect titles at the topic "Partner solutions architect", on the `rounds-similar` item of the recruiter round. Associate titles reach "Associate or junior solutions engineer" through `rounds-solutions`.
+- Still open: the pilot items in `se-patterns.js` and `se-scenarios.js`, and moving "Why this tag" out of `more` in the other topics.

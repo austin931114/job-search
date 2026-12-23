@@ -62,7 +62,7 @@ Prep.ready(function (R) {
 
   // The tier label of a topic for a role: an employer name where the old analyst page showed one.
   function tierLabel(t, r) {
-    if (!r || t.tier === 'skip') return '';
+    if (!r || !t.tier) return '';
     var T = r.tiers || P.tiers();
     var label = (t.tier !== 'more' && t.who) ? t.who : T[t.tier];
     return label ? '<span class="tier tier-' + t.tier + '">' + P.esc(label) + '</span>' : '';
