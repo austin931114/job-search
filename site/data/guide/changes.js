@@ -1354,15 +1354,15 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Older material still says",
+        "trap": "Copilot in Power BI needs F64. It now needs F2 or larger, but free viewing still needs F64."
+      },
+      {
         "h": "Good to know",
         "ul": [
           "TMDL view (the model as editable text, September 2025), visual calculations (May 2026) and DAX user-defined functions (June 2026) became generally available; PBIP is in \"Power BI service, Power Query and Excel\"."
         ],
         "tier": "less"
-      },
-      {
-        "h": "Older material still says",
-        "trap": "Copilot in Power BI needs F64. It now needs F2 or larger, but free viewing still needs F64."
       }
     ],
     "check": [

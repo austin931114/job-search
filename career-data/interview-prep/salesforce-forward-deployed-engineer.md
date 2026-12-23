@@ -29,13 +29,13 @@ Salesforce prints no FDE-specific process. The posting's Job Category is Sales (
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Resume screen | An automated tool helps recruiters assess resumes; opt-out form; humans make every selection | Recruiter | Fit to the posting | [1] [2] employer pages |
-| 2 | Recruiter call | Google Meet, camera on; 20 to 30 minutes (engineering roadmap) or 15 to 30 (sales roadmap) | Recruiter | Background, fit, interest in customer work, why Salesforce | [2] [3] [4]; [22] prep site |
-| 3 | Hiring manager | 30 to 45 minutes in both roadmaps | FDE hiring manager | One AI delivery end to end; your AI experience and its problems | [3] [4] [22]; [14] [candidate reports only] |
-| 4 | HackerRank | Asynchronous and timed; length not given; one August 2026 report: four parts (easy coding, a customer email, multiple-choice system design, AI-assisted coding); 2025 and 2026 reports call it easy | None | Coding, writing, design basics | [3]; [13] [15] [candidate reports only] |
-| 5 | Technical round or rounds | About one hour (2025 report); in 2026, a lead FDE reviewed the test's code, then asked STAR questions | Engineers, a lead FDE | Your RAG or agent work, AI and Salesforce concepts | [15] [13] [candidate reports only] |
-| 6 | Final round | 2025: requirements and clarifying questions; 2026: the final interviewer wanted Salesforce experience | Not reported; prep guides say a panel | Requirements gathering, talking with the business, platform fit | [13] [candidate reports only]; [22] |
-| 7 | On-site at a Salesforce office | Required before any offer; for engineers a half-day final with live coding or whiteboarding, travel paid by Salesforce; one December 2026 FDE review: final round on site with a demo and a project | Not stated for FDE | Not stated for FDE | [2] [3]; [13] [candidate reports only] |
+| 1 | Resume screen | An automated tool helps recruiters; opt-out form; humans decide | Recruiter | Fit to the posting | [1] [2] |
+| 2 | Recruiter call | Google Meet, camera on; 15 to 30 minutes | Recruiter | Background, interest in customer work, why Salesforce | [2] [3] [4] [22] |
+| 3 | Hiring manager | 30 to 45 minutes | FDE hiring manager | One AI delivery end to end | [3] [4] [22]; [14] [candidate reports only] |
+| 4 | HackerRank | Asynchronous, timed; length not given; four parts in a 2026 report | None | Coding, a customer email, design basics, AI-assisted coding | [3]; [13] [15] [candidate reports only] |
+| 5 | Technical round or rounds | About one hour; a lead FDE in 2026 | Engineers, a lead FDE | Your RAG or agent work, AI and Salesforce concepts | [13] [15] [candidate reports only] |
+| 6 | Final round | Not reported; prep guides say a panel | Not reported | Requirements (2025); Salesforce experience (2026) | [13] [candidate reports only]; [22] |
+| 7 | On-site at a Salesforce office, possibly the same step as 6 | Required before any offer; half a day for engineers, travel paid | Not stated for FDE | A demo and a project in one December 2026 report | [2] [3]; [13] [candidate reports only] |
 
 Typical: 4 to 5 rounds. Glassdoor FDE reports list 4 rounds (a test and 2 interviews) and 5 rounds including HackerRank, and a nearby software engineer loop had HackerRank, then a four-round final [candidate reports only] (as of 2026-03-03 and 2026-03-25; [13] [21]); two prep guides give 4 stages (as of 2026-08-29 and 2026-10-28; [22] [23]). Time to offer: Glassdoor's FDE page averages 29 days across 8 reviews, against 35 for Salesforce overall; candidates report 4 weeks to 2 months [candidate reports only] (read 2026-12-23; [13]); engineering decisions come 1 to 2 weeks after the loop ([3]).
 

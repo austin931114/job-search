@@ -3,11 +3,14 @@
 **URL:** https://job-boards.greenhouse.io/backblaze/jobs/5456407008
 **Legitimacy:** High Confidence (evaluation report, Block G): a fresh posting on the employer's own Greenhouse board, with posted pay and a printed interview loop; the twin req 370 reads as a second seat or level, not a concern ([23]).
 **Report:** [008](../reports/008-backblaze-2026-12-16.md)
-**Tracker:** #8, score 4.3/5, status Applied (applied 2026-12-16 to req 342; as of 2026-12-23)
+**Tracker:** #8, score 4.3/5, status Applied (as of 2026-12-23); applied 2026-12-16 to req 342
 **Researched:** 2026-12-23
 **Sources:** about 8 Glassdoor reviews across two searches (read as search summaries, none read in full; mostly software engineering, none for an SE or sales role; one, from April 2023, gives a question), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found, and these sites refuse direct reads), 0 other candidate reports, 12 employer pages (including 5 Backblaze blog posts, 2 of them seen only as search summaries), 15 news and other (4 investor relations releases, 9 news, research and legal pages, 1 employee review, 1 Comparably statistics page), plus the local evaluation report and research note (about 8 candidate reports in all, none for an SE role, none dated 2025 or 2026; most are undated)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Medium: the employer prints the four conversations and what they ask, and both reqs still did on 2026-12-23, but no candidate report exists for any Backblaze solutions, sales engineering, account or customer success role, in English or Mandarin.
+**Process in one line:** employer posting: four conversations, a recruiter screen, the hiring manager, the principal solutions architect, then a member of the Solutions Engineering team, built around a proof of concept you ran; no coding round, demo, panel or take-home is named; time to offer not published (2 weeks to 2 months across all roles on Glassdoor [candidate reports only]).
+**Study first:** [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories), [Discovery: what does the customer need?](../../site/subject.html?id=discovery)
+**Biggest risk:** your CV shows no vendor proof of concept, so a vague answer to the PoC walkthrough and its unwelcome result can sink the hiring manager round; tell the extraction fix as a PoC with its success test and numbers, and name a bad result only if it really happened.
 
 ## The 15-minute version (More important)
 

@@ -135,6 +135,7 @@ In order of importance:
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it uses CircleCI's price in credits a minute as its example of usage pricing; the posting names no pricing, and there are no reports either way.
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the AI-tools round is reported for engineers only ([24]); no reports either way for support, so ask for each round's AI rule in writing.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no support reports either way; the posting names no algorithms; a 2025 Senior Software Engineer screen had an easy one ([18]), and a 2026 prep site says CircleCI asks fewer of them than many companies ([24]).
+- Less important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: a 2025 Senior Software Engineer's first screen ran on Karat ([18]); no reports either way for support. Added on 2026-12-23 (review).
 
 Missing from the site (checked again on 2026-12-23 against site/data, including the 22 subjects and the 9 industry subjects added that day):
 - Supporting a customer's self-hosted install: what a support bundle collects, and how to read it for a CircleCI server install that fails on Kubernetes: no subject; no match for support bundle. `boot` has one case on a self-managed GitLab server, but on one Linux server, not Kubernetes, and `k8s` covers running a cluster, not a vendor's self-hosted install.
@@ -148,7 +149,7 @@ Missing from the site (checked again on 2026-12-23 against site/data, including 
 - SSO, OAuth and identity providers (high, partial; [2]): "My OAuth work was loading JSON from OAuth REST APIs into Azure at Stampin' Up!. I have not troubleshot SAML or an identity provider. I would compare a working sign-in and a failing one step by step."
 - Self-hosted installs and support bundles (high, partial; [2]): "I ran Kubernetes clusters and Helm-deployed microservices with logging and metrics at Volvo Cars, but on our own systems, not a customer's install."
 - Networking and security basics (high, partial; [2]): "Networking is not on my CV. The security half is my CrowdStrike work: a threat classifier and a database of normalized CVE data." Then show the DNS, TLS and proxy checks you know.
-- Mountain or Central time (high, partial; [2]): your form answer was Eastern time, willing to work Central or Mountain hours ([21]); confirm in the first call that this works.
+- Mountain or Central time (high, partial; [2]): the header asks for Mountain or Central time. If asked where you are or which hours you can work, give the same answer you gave on the form (see the tracker note; [21]), and confirm in the first call that it works. Corrected on 2026-12-23 (review): the form answer is no longer written here.
 - Handoffs across time zones (high, partial; [2]): use one true example only; your CV does not state one.
 - No support title and no on-call on the CV ([2]): "My support work was building the tools: a support chatbot, and a classifier that cut support processing time 90%."
 
