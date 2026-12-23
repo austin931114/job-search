@@ -201,6 +201,9 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 90,
       "guide": "sup-db",
+      "guides": [
+        "sup-ch-db"
+      ],
       "interview": "db"
     },
     {
@@ -215,6 +218,11 @@ window.ROLES.push({
       "name": "Web and mobile apps on AWS",
       "tier": "more",
       "minutes": 40,
+      "guides": [
+        "sup-ch-apifault",
+        "sup-ch-iam-app",
+        "sup-ch-code"
+      ],
       "interview": "web"
     },
     {
@@ -226,7 +234,8 @@ window.ROLES.push({
       "guides": [
         "sup-web-browser",
         "sup-web-path",
-        "sup-web-cases"
+        "sup-web-cases",
+        "sup-ch-web-basics"
       ]
     },
     {
@@ -236,7 +245,8 @@ window.ROLES.push({
       "minutes": 80,
       "guide": "sup-api",
       "guides": [
-        "sup-auth"
+        "sup-auth",
+        "sup-ch-signin"
       ]
     },
     {
@@ -244,14 +254,20 @@ window.ROLES.push({
       "name": "Spark",
       "tier": "more",
       "minutes": 60,
-      "guide": "sup-spark"
+      "guide": "sup-spark",
+      "guides": [
+        "sup-ch-spark"
+      ]
     },
     {
       "id": "hadoop",
       "name": "Hadoop, YARN, Hive and HBase",
       "tier": "more",
       "minutes": 30,
-      "guide": "sup-hadoop"
+      "guide": "sup-hadoop",
+      "guides": [
+        "sup-ch-hadoop"
+      ]
     },
     {
       "id": "networking",
@@ -265,7 +281,10 @@ window.ROLES.push({
       "name": "Linux",
       "tier": "more",
       "minutes": 45,
-      "guide": "sup-linux"
+      "guide": "sup-linux",
+      "guides": [
+        "sup-ch-ec2"
+      ]
     },
     {
       "id": "bigdata",
@@ -289,14 +308,20 @@ window.ROLES.push({
       "name": "Analytics",
       "tier": "less",
       "minutes": 40,
-      "guide": "sup-an"
+      "guide": "sup-an",
+      "guides": [
+        "sup-ch-dw"
+      ]
     },
     {
       "id": "aiml",
       "name": "AI and machine learning",
       "tier": "less",
       "minutes": 30,
-      "guide": "sup-ml"
+      "guide": "sup-ml",
+      "guides": [
+        "sup-ch-ml"
+      ]
     },
     {
       "id": "aws-core",
