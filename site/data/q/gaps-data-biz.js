@@ -396,6 +396,430 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    ]
   },
   {
+   "id": "gdb-worktools-01",
+   "t": "pmtools",
+   "topics": [
+    "pmtools"
+   ],
+   "roles": [
+    "pm",
+    "solutions"
+   ],
+   "imp": {
+    "pm": "more",
+    "solutions": "less"
+   },
+   "q": "A program has work in two Jira spaces, PLAT and WEB, and the company is on Jira's Standard plan. The director wants one page with every open item of both teams, counted by status. What do you build?",
+   "o": [
+    "A plan in Jira Plans that pulls in both spaces and shows them on one timeline",
+    "The timeline of the WEB space, with blocks links added from the PLAT items",
+    "A saved filter across both spaces, shown on a dashboard with filter gadgets",
+    "A new shared space for both teams, with every open item moved into it"
+   ],
+   "a": [
+    2
+   ],
+   "e": "A saved filter such as `project in (PLAT, WEB) AND statusCategory != Done` works on any plan, and dashboard gadgets show its list and its counts by status. Jira Plans would also do it, but it needs Premium or Enterprise. A space's own timeline shows one space only.",
+   "w": [
+    "Jira Plans needs the Premium or Enterprise plan, and this company is on Standard.",
+    "A space's timeline shows only the work items of that one space, so the PLAT items stay out of view.",
+    "",
+    "Moving the items breaks each team's board and workflow, and a filter gives the same view without moving anything."
+   ],
+   "s": "https://support.atlassian.com/jira-software-cloud/docs/what-is-advanced-roadmaps/",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-worktools-01"
+   ]
+  },
+  {
+   "id": "gdb-worktools-02",
+   "t": "pmtools",
+   "topics": [
+    "pmtools"
+   ],
+   "roles": [
+    "pm"
+   ],
+   "imp": {
+    "pm": "less"
+   },
+   "q": "In a new plan in Jira Plans, dozens of dependencies appear between work items that the teams only linked with \"relates to\". What is the likely cause?",
+   "o": [
+    "The teams chose the wrong kind of space, so Jira turned their links into blocks links",
+    "By default a plan counts every link type as a dependency, until an admin picks the types",
+    "A relates to link always means a dependency in Jira, in plans and on space timelines",
+    "The plan copied links from Confluence pages that mention the same work items"
+   ],
+   "a": [
+    1
+   ],
+   "e": "Plans treat every work item link type as a blocks dependency by default. An admin can choose which link types count, and the setting applies to every plan on the Jira site. Fix it before the program review, or the plan shows waits that do not exist.",
+   "w": [
+    "The kind of space does not change link types; the plans' dependency setting does.",
+    "",
+    "A space's timeline shows only blocks links, so relates to links are not dependencies there.",
+    "Confluence pages do not create links in a plan; the plan reads the work items' own links."
+   ],
+   "s": "https://support.atlassian.com/jira-software-cloud/docs/configure-dependencies-in-jira-for-advanced-roadmaps/",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-worktools-02"
+   ]
+  },
+  {
+   "id": "gdb-worktools-03",
+   "t": "pmtools",
+   "topics": [
+    "pmtools"
+   ],
+   "roles": [
+    "pm"
+   ],
+   "imp": {
+    "pm": "more"
+   },
+   "q": "In MS Project you typed durations and predecessors for eight new tasks. Then you lengthen task 3 from 10 to 13 days, and none of the tasks after it move. What do you check first?",
+   "o": [
+    "Whether a baseline was set, because a baseline freezes the dates",
+    "Whether the links should be start to start instead of finish to start",
+    "Whether the status date falls before the start of task 3",
+    "Whether the tasks are manually scheduled, the default for new tasks"
+   ],
+   "a": [
+    3
+   ],
+   "e": "New tasks in MS Project are manually scheduled by default, and Project never moves the dates of a manually scheduled task. Switch them to Auto Schedule, and the links and durations drive the dates. A baseline only stores a copy of the plan for comparison.",
+   "w": [
+    "A baseline is a stored copy for comparison; it does not stop Project from rescheduling.",
+    "With start to start links, a longer task 3 would not move the tasks after it at all, so the link type neither explains nor fixes this.",
+    "The status date marks how far progress is recorded; it does not stop later tasks from moving.",
+    ""
+   ],
+   "s": "https://support.microsoft.com/en-us/project/task-mode-task-field",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-worktools-03"
+   ]
+  },
+  {
+   "id": "gdb-worktools-04",
+   "t": "pmtools",
+   "topics": [
+    "pmtools"
+   ],
+   "roles": [
+    "pm"
+   ],
+   "imp": {
+    "pm": "more"
+   },
+   "q": "Task 7 may start 2 days after task 4 starts. What do you type in task 7's Predecessors field in MS Project?",
+   "o": [
+    "`4SS+2d`",
+    "`4FS+2d`",
+    "`4SS-2d`",
+    "`4FF+2d`"
+   ],
+   "a": [
+    0
+   ],
+   "e": "The entry is the predecessor's ID, then the link type, then the lag. Start to start (SS) ties task 7's start to task 4's start, and +2d adds 2 days of lag. A negative number would be a lead.",
+   "w": [
+    "",
+    "Finish to start waits until task 4 finishes, then 2 days more.",
+    "A negative lag is a lead: task 7 could start 2 days before task 4 starts.",
+    "Finish to finish ties the two finish dates, not the starts."
+   ],
+   "s": "https://support.microsoft.com/en-us/office/predecessors-task-field-5a5ea9c2-14e6-4be7-9a3d-d8b6cba10cab",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-worktools-04"
+   ]
+  },
+  {
+   "id": "gdb-worktools-05",
+   "t": "pmtools",
+   "topics": [
+    "pmtools"
+   ],
+   "roles": [
+    "data-ai"
+   ],
+   "imp": {
+    "data-ai": "more"
+   },
+   "q": "In an Airtable base, each funding agreement pays for trees in several projects, and each project draws on several agreements. Where do you store how many trees each agreement funds in each project?",
+   "o": [
+    "In a number field on Agreements, with one field for each project",
+    "In a lookup field on Projects that reads each agreement's total",
+    "In a join table with one record per agreement and project, linked to both",
+    "In a long text field on Projects that lists each funder and its trees"
+   ],
+   "a": [
+    2
+   ],
+   "e": "The number belongs to the pair, so it needs one record per pair: a join table linked to one agreement and one project. Rollup fields then add up the trees on both sides. Airtable's modeling guide says a combination with its own numbers becomes its own table.",
+   "w": [
+    "A field per project grows the table sideways, so every new project means a new field. Growth belongs in records.",
+    "A lookup only shows values from linked records; it cannot hold a number for each pair.",
+    "",
+    "Text cannot be added up or checked, so totals would be typed by hand and drift."
+   ],
+   "s": "https://support.airtable.com/articles/6341452677-choosing-how-to-model-your-data-in-airtable",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-worktools-05"
+   ]
+  },
+  {
+   "id": "gdb-worktools-06",
+   "t": "pmtools",
+   "topics": [
+    "pmtools"
+   ],
+   "roles": [
+    "analyst",
+    "solutions"
+   ],
+   "imp": {
+    "analyst": "more",
+    "solutions": "less"
+   },
+   "q": "Requests arrive through an Asana form into an Intake project. You want each request routed to the right team, and unclear ones held for a person. Which design fits best?",
+   "o": [
+    "A portfolio that groups the requests by team and sends each team its own",
+    "An automation that routes by Request type, and an AI step that flags unclear ones",
+    "An AI Teammate that reads, approves and assigns every request on its own",
+    "A weekly meeting where an analyst reads every request and assigns it by hand"
+   ],
+   "a": [
+    1
+   ],
+   "e": "An automation on a field decides the routine cases the same way every time. The AI step handles what needs reading free text, and a person reviews what it flags, so a human still checks the exceptions. A portfolio groups projects, not incoming tasks.",
+   "w": [
+    "Portfolios group projects to show their status; they do not route tasks.",
+    "",
+    "With no person in the loop, mistakes go straight to the teams, and nobody measures how often the AI is right.",
+    "It works, but it is slow, and it spends a person's time on sorting that an automation does at once."
+   ],
+   "s": "https://asana.com/product/ai/ai-studio",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-worktools-06"
+   ]
+  },
+  {
+   "id": "gdb-intake-01",
+   "t": "intake",
+   "topics": [
+    "intake"
+   ],
+   "roles": [
+    "pm",
+    "analyst"
+   ],
+   "imp": {
+    "pm": "more",
+    "analyst": "more"
+   },
+   "q": "Request A reaches 2,000 users a quarter, with impact 0.5, confidence 80% and effort 2 person-months. Request B reaches 300 users a quarter, with impact 3, confidence 100% and effort 1 person-month. What are their RICE scores?",
+   "o": [
+    "A 800 and B 900, so B goes first by a little",
+    "A 400 and B 900, so B goes first",
+    "A 1,000 and B 900, so A goes first",
+    "A 400 and B 300, so A goes first"
+   ],
+   "a": [
+    1
+   ],
+   "e": "A is 2,000 x 0.5 x 0.8 / 2 = 400. B is 300 x 3 x 1 / 1 = 900. B reaches far fewer users but helps each one much more, for half the effort.",
+   "w": [
+    "800 forgets to divide A by its effort of 2 person-months.",
+    "",
+    "1,000 leaves out both A's confidence of 80% and its effort.",
+    "300 leaves out B's impact of 3."
+   ],
+   "s": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-intake-01"
+   ]
+  },
+  {
+   "id": "gdb-intake-02",
+   "t": "intake",
+   "topics": [
+    "intake"
+   ],
+   "roles": [
+    "pm",
+    "analyst"
+   ],
+   "imp": {
+    "pm": "more",
+    "analyst": "more"
+   },
+   "q": "A sales leader is sure that a new feature will win deals, but there is no data yet. Reach and impact look high. What confidence do you give it in RICE?",
+   "o": [
+    "100%, because the sales leader knows the market best",
+    "80%, the middle value, since nobody can know for sure",
+    "None: leave confidence out until there is data",
+    "50% or less, and plan a quick test to raise or lower it"
+   ],
+   "a": [
+    3
+   ],
+   "e": "Confidence says how well the reach and impact numbers are backed. With no data it is low: 50% at most, and below that Intercom calls the idea a moonshot. A quick test, such as calls with five customers or a prototype, is the cheapest way to change the number.",
+   "w": [
+    "Certainty from one person is not evidence; 100% is for numbers backed by data.",
+    "80% is for ideas with some data behind them; picking the middle hides that this is a guess.",
+    "Without confidence, RICE treats the guess like a measured fact and scores it too high.",
+    ""
+   ],
+   "s": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-intake-02"
+   ]
+  },
+  {
+   "id": "gdb-intake-03",
+   "t": "intake",
+   "topics": [
+    "intake"
+   ],
+   "roles": [
+    "pm",
+    "analyst"
+   ],
+   "imp": {
+    "pm": "more",
+    "analyst": "more"
+   },
+   "q": "A change that a new state rule requires by 2027-03-01 reaches few users, and RICE ranks it last of ten requests. What do you do?",
+   "o": [
+    "Schedule it by the deadline as must-do work outside the RICE order, and write down why",
+    "Keep it last, because the score already weighs how many users gain from it",
+    "Raise its impact to 3, so that it scores high enough to make the cut",
+    "Ask the team that raised it to find more users, so that its reach grows"
+   ],
+   "a": [
+    0
+   ],
+   "e": "RICE has no term for deadlines, so must-do work sits outside the score. Intercom says a lower score may go first for reasons like this. Changing the inputs to force a result spoils the scores of everything else.",
+   "w": [
+    "",
+    "Missing a legal deadline costs far more than the score shows; the score has no term for dates.",
+    "Bending an input to get the answer you want makes every other score less trustworthy.",
+    "Reach is how many people it touches; more users do not change a legal duty."
+   ],
+   "s": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-intake-03"
+   ]
+  },
+  {
+   "id": "gdb-intake-04",
+   "t": "intake",
+   "topics": [
+    "intake"
+   ],
+   "roles": [
+    "pm"
+   ],
+   "imp": {
+    "pm": "more"
+   },
+   "q": "Last quarter, urgent unplanned work took 30% of the team's hours, but the plan held back only 10% for it. What makes next quarter's plan believable?",
+   "o": [
+    "Keep 10%, and ask the team to say no to more of the urgent work",
+    "Drop all requests for the quarter, to protect the planned work",
+    "Hold back about 30% now, and work on the causes of urgent work",
+    "Hold back nothing, and move planned work whenever urgent work comes"
+   ],
+   "a": [
+    2
+   ],
+   "e": "A budget that ignores what really happened fails in the first month. Set the slice from the actuals, then cut the causes of urgent work, such as repeat failures, and lower the slice as they shrink. Google's SRE book plans its 50% limit on operational work in the same way: on purpose, not by hope.",
+   "w": [
+    "The urgent work still comes; a 10% slice only means the plan slips every month.",
+    "Requests are part of the team's job; stopping them all pushes people to go around the process.",
+    "",
+    "With nothing held back, every surprise moves the plan, and no date can be trusted."
+   ],
+   "s": "https://sre.google/sre-book/eliminating-toil/",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-intake-04"
+   ]
+  },
+  {
+   "id": "gdb-intake-05",
+   "t": "intake",
+   "topics": [
+    "intake"
+   ],
+   "roles": [
+    "pm",
+    "analyst",
+    "data-ai"
+   ],
+   "imp": {
+    "pm": "more",
+    "analyst": "more",
+    "data-ai": "less"
+   },
+   "q": "What should a shared team of specialists promise when a request comes in?",
+   "o": [
+    "A finish date for every request, on the day it arrives",
+    "A first answer by a set time: accepted, needs information, declined or urgent",
+    "Nothing until the work is scheduled, to avoid broken promises",
+    "First come, first served, so that the order is always fair"
+   ],
+   "a": [
+    1
+   ],
+   "e": "At intake nobody has sized the work, so a finish date would be a guess. A first answer by a set time can be kept every time, and it tells the requester what happens next. Once a request is accepted, give a start window, and a finish date when the work is sized.",
+   "w": [
+    "Without sizing, a finish date is a guess that will break.",
+    "",
+    "Silence makes people go around the process, and a short promise costs almost nothing.",
+    "Arrival order ignores cost of delay and size; an urgent request would wait behind small ones."
+   ],
+   "s": "https://support.atlassian.com/jira-service-management-cloud/docs/create-service-level-agreements-slas/",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-intake-05"
+   ]
+  },
+  {
+   "id": "gdb-intake-06",
+   "t": "intake",
+   "topics": [
+    "intake"
+   ],
+   "roles": [
+    "pm",
+    "analyst"
+   ],
+   "imp": {
+    "pm": "more",
+    "analyst": "more"
+   },
+   "q": "Which number best shows what is stuck in the team's queue right now?",
+   "o": [
+    "The average cycle time of the items finished last month",
+    "The number of requests that arrived this week",
+    "The share of hours spent on planned work",
+    "The age of each open item, oldest first"
+   ],
+   "a": [
+    3
+   ],
+   "e": "Cycle time counts only finished items, so a request stuck for 40 days does not show in it until it ends. The age of open items, which the Kanban Guide calls work item age, shows it today. Review the oldest items at every triage.",
+   "w": [
+    "Cycle time counts only finished items; an item stuck today is not in it yet.",
+    "Arrivals show demand, not what is stuck.",
+    "The share of planned work shows where the hours go, not which item waits.",
+    ""
+   ],
+   "s": "https://kanbanguides.org/english/",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-intake-06"
+   ]
+  },
+  {
    "id": "gdb-training-01",
    "t": "training",
    "topics": [
@@ -742,6 +1166,278 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "s": "https://jobs.lever.co/lwolf/fea7dc03-ad94-4b84-91f7-8e2f93b50ace",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-renewals-05"
+   ]
+  },
+  {
+   "id": "gdb-hrdata-01",
+   "t": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "q": "A requisition was opened on 2026-09-01 and first posted on 2026-09-10. The offer was accepted on 2026-10-06, and the requisition was filled on 2026-10-13. Using Oracle's definition, what is its time to fill?",
+   "o": [
+    "33 days",
+    "35 days",
+    "42 days",
+    "26 days"
+   ],
+   "a": [
+    2
+   ],
+   "e": "Oracle's time to fill counts the days between the requisition opening and its being filled: 2026-09-01 to 2026-10-13 is 42 days. The posting date and the acceptance date are milestones inside that clock, not its ends.",
+   "w": [
+    "33 days starts at the posting date, 9 days after the requisition opened.",
+    "35 days stops at the offer acceptance, before the requisition was filled.",
+    "",
+    "26 days runs from the posting to the acceptance, so both ends are wrong."
+   ],
+   "s": "https://docs.oracle.com/en/cloud/saas/analytics/26r2/fahia/hcm-talent-acquisition-do-not-remove-from-pub-metrics.html",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-hrdata-01"
+   ]
+  },
+  {
+   "id": "gdb-hrdata-02",
+   "t": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "q": "This quarter a team extended 25 offers: 18 were accepted, 4 declined and 3 are still pending. Using offers accepted as a share of offers extended, what do you report?",
+   "o": [
+    "72%, with the 3 pending offers named next to it",
+    "81.8%, the share of offers already decided",
+    "18 of the team's applicants, as a count",
+    "84%, assuming the 3 pending offers accept"
+   ],
+   "a": [
+    0
+   ],
+   "e": "Oracle's offer acceptance rate is offers accepted as a percentage of offers extended: 18 of 25 is 72%. Pending offers stay in the denominator, so name them, because the rate rises if they accept. If your team prefers decided offers only (18 of 22, 81.8%), write that definition down and use it every time.",
+   "w": [
+    "",
+    "That is a different definition, fine only if it is written down and used every time.",
+    "Applicants are not the denominator of offer acceptance, and a count is not a rate.",
+    "You cannot count offers as accepted before they are."
+   ],
+   "s": "https://docs.oracle.com/en/cloud/saas/analytics/26r2/fahia/hcm-talent-acquisition-do-not-remove-from-pub-metrics.html",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-hrdata-02"
+   ]
+  },
+  {
+   "id": "gdb-hrdata-03",
+   "t": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "q": "On 2026-12-01: R1 has been open since 2026-09-21. R2 opened on 2026-11-09 and was cancelled. R3 has been open since 2026-10-19. R4 opened on 2026-11-02 and was filled on 2026-11-30. What is the average age of the open requisitions?",
+   "o": [
+    "45.3 days",
+    "41.3 days",
+    "57 days",
+    "47.7 days"
+   ],
+   "a": [
+    2
+   ],
+   "e": "Aging counts requisitions still open: not filled, cancelled or deleted. Only R1 (71 days) and R3 (43 days) qualify, so the average is 57 days. A cancelled requisition no longer waits for anyone, and a filled one is done.",
+   "w": [
+    "45.3 days includes the cancelled R2.",
+    "41.3 days includes both the cancelled R2 and the filled R4.",
+    "",
+    "47.7 days includes the filled R4."
+   ],
+   "s": "https://docs.oracle.com/en/cloud/saas/analytics/26r2/fahia/hcm-talent-acquisition-do-not-remove-from-pub-metrics.html",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-hrdata-03"
+   ]
+  },
+  {
+   "id": "gdb-hrdata-04",
+   "t": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "q": "A monthly turnover dashboard shows each team. The Legal team has 4 people, and one left in November. What do you do?",
+   "o": [
+    "Show 25% with a note that the team is small",
+    "Merge Legal into a larger group and check the totals",
+    "Show the count of 1 instead of the rate",
+    "Round the rate to the nearest 10% before showing it"
+   ],
+   "a": [
+    1
+   ],
+   "e": "With 4 people, one exit names the person. Set a minimum group size, often 5, and merge or hide any team below it; then check that the department total minus the visible teams does not give the hidden number back.",
+   "w": [
+    "A note does not protect the person; everyone on the team knows who left.",
+    "",
+    "The count names the person just as clearly as the rate.",
+    "25% rounds to 30%, which still points at one person."
+   ],
+   "s": "https://learn.microsoft.com/en-us/viva/insights/advanced/setup-maint/privacy-settings",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-hrdata-04"
+   ]
+  },
+  {
+   "id": "gdb-hrdata-05",
+   "t": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "q": "The plan for December 31 is 120 people, and 112 are on the payroll. 5 people have accepted offers starting January 5, 2 requisitions have no offer yet, and 1 person who left has no requisition. What is the best summary?",
+   "o": [
+    "3 under plan, because the 5 accepted offers count as filled",
+    "8 under plan, all of it hiring behind schedule",
+    "13 under plan once the open requisitions are added",
+    "8 under plan: 5 start in January, 2 roles are open, 1 exit has no requisition"
+   ],
+   "a": [
+    3
+   ],
+   "e": "Variance is actual minus plan: 112 - 120 = -8. Splitting it shows that 5 are timing, 2 are hiring behind plan and 1 exit has no requisition yet, which is the line to act on.",
+   "w": [
+    "Accepted offers are not on the payroll yet; actual counts people employed on the day.",
+    "The 5 accepted offers are timing, not slow hiring.",
+    "The open requisitions are part of the same 8, not extra.",
+    ""
+   ],
+   "s": "https://www.bls.gov/news.release/jolts.tn.htm",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-hrdata-05"
+   ]
+  },
+  {
+   "id": "gdb-hrdata-06",
+   "t": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "more"
+   },
+   "q": "An employer's last eligibility file lists 1,500 people, and 300 are enrolled. Since that file, 60 eligible people were hired and 40 left; none of the 40 had enrolled. What is the enrollment rate on today's eligible population?",
+   "o": [
+    "20.0%",
+    "20.5%",
+    "19.7%",
+    "18.8%"
+   ],
+   "a": [
+    2
+   ],
+   "e": "Today's eligible population is 1,500 + 60 - 40 = 1,520, and 300 / 1,520 = 19.7%. The old file gives 20.0%. Ask for a weekly full file so that the denominator stays current.",
+   "w": [
+    "20.0% uses the old file, which misses 60 hires and still lists 40 leavers.",
+    "20.5% removes the leavers but forgets the 60 new hires.",
+    "",
+    "18.8% adds the 40 leavers instead of removing them."
+   ],
+   "s": "https://info.mavenclinic.com/hubfs/Maven%20Access%20%26%20Utilization%20FAQ.pdf",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-hrdata-06"
+   ]
+  },
+  {
+   "id": "gdb-hrdata-07",
+   "t": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "more"
+   },
+   "q": "Why does a benefits vendor such as Maven work closely with benefits brokers and consultants?",
+   "o": [
+    "They process the employer's medical claims for the plan",
+    "Federal law requires every employer to buy through one",
+    "They send the weekly eligibility files to each vendor",
+    "They advise employers on which benefits to buy and renew"
+   ],
+   "a": [
+    3
+   ],
+   "e": "Brokers and consultants advise employers when they choose or renew benefits, and they are paid by the employer, by commissions, or both. That is why Maven keeps a page for consultants. Since 2021 they must disclose their pay to ERISA group health plans when it reaches $1,000.",
+   "w": [
+    "Claims are processed by a health plan or a claims administrator, not by the adviser.",
+    "No law requires an adviser; the law requires advisers to disclose their pay.",
+    "The employer or its HR system sends eligibility files, often over SFTP.",
+    ""
+   ],
+   "s": "https://www.dol.gov/agencies/ebsa/employers-and-advisers/guidance/field-assistance-bulletins/2021-03",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-hrdata-07"
+   ]
+  },
+  {
+   "id": "gdb-hrdata-08",
+   "t": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "more"
+   },
+   "q": "A client added a new hire to its eligibility file 3 days ago, and she can't register with Maven. What do you check first?",
+   "o": [
+    "Whether the file with her row is processed and her details match it",
+    "Whether she enrolled in the benefit during open enrollment",
+    "Whether her manager has approved her benefits request",
+    "Whether her health plan has sent Maven an 834 transaction"
+   ],
+   "a": [
+    0
+   ],
+   "e": "Registration matches name, work email and date of birth against the latest processed file, and Maven's FAQ says new additions can take up to a week to appear. So check the file's processing date and her row before anything else.",
+   "w": [
+    "",
+    "Maven's eligibility comes from the employer's file, not from an open enrollment choice.",
+    "Eligibility is set by the employer's rules in the file, not by a manager's approval.",
+    "When the benefit comes through the employer, eligibility comes from the employer's file, not a health plan's 834."
+   ],
+   "s": "https://info.mavenclinic.com/hubfs/Client%20Success/Digital%20CS-%20Employer%20Resource%20Hub/Employer%20Hub%202.0%20FAQs_AccessEligibility.pdf",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-hrdata-08"
    ]
   },
   {

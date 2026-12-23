@@ -168,6 +168,286 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ]
   },
   {
+   "topic": "pmtools",
+   "topics": [
+    "pmtools"
+   ],
+   "roles": [
+    "pm"
+   ],
+   "imp": {
+    "pm": "more"
+   },
+   "id": "jira-plans",
+   "term": "Jira Plans",
+   "full": "plans in Jira Premium and Enterprise, old name Advanced Roadmaps",
+   "match": [
+    "Jira Plans",
+    "Advanced Roadmaps"
+   ],
+   "short": "Jira's planning view on the Premium and Enterprise plans: it pulls work from several boards, spaces and filters onto one timeline.",
+   "more": "It can add levels above epic, such as initiatives, show dependencies across spaces, plan by team capacity, and keep changes in the plan until you save them to Jira. One plan holds up to 10,000 work items from up to 200 spaces.",
+   "ex": "A program plan pulls in the PLAT and WEB spaces and shows that PLAT-3 blocks WEB-4 on one timeline.",
+   "vs": "A space's own timeline shows one space and only Blocks links. A dashboard shows lists and counts from a saved filter, on any plan.",
+   "test": "Asked for one view across teams: a filter on a dashboard on any plan, or a plan in Jira Plans on Premium. Know that a plan counts every link type as a dependency until an admin picks the types.",
+   "see": [
+    "raid-log"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:jira-plans"
+   ]
+  },
+  {
+   "topic": "pmtools",
+   "topics": [
+    "pmtools"
+   ],
+   "roles": [
+    "data-ai"
+   ],
+   "imp": {
+    "data-ai": "more"
+   },
+   "id": "linked-record",
+   "term": "Linked record field (Airtable)",
+   "full": "",
+   "match": [
+    "linked record",
+    "link to another record"
+   ],
+   "short": "An Airtable field that links one record to records in another table, like a foreign key that both tables can see.",
+   "more": "Creating it adds a matching field to the other table, so the link shows on both sides. A setting decides whether one record or several can be linked.",
+   "ex": "Each Allocations record links to one agreement and one project.",
+   "vs": "A text field with a project's name is only text: rename the project and nothing follows. A linked record follows the record itself.",
+   "test": "For many to many with a number per pair, such as trees per agreement per project, add a join table with two link fields.",
+   "see": [
+    "bridge-table",
+    "airtable-rollup"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:linked-record"
+   ]
+  },
+  {
+   "topic": "pmtools",
+   "topics": [
+    "pmtools"
+   ],
+   "roles": [
+    "data-ai"
+   ],
+   "imp": {
+    "data-ai": "more"
+   },
+   "id": "airtable-rollup",
+   "term": "Lookup and rollup fields (Airtable)",
+   "full": "",
+   "match": [
+    "rollup field",
+    "lookup field"
+   ],
+   "short": "Fields that read through a linked record field: a lookup shows each linked value, and a rollup combines them into one result.",
+   "more": "Both need a link first. A rollup uses a formula such as `SUM(values)` or `COUNTALL(values)`, and it can count only the linked records that meet a condition.",
+   "ex": "On Agreements, a rollup `SUM(values)` of Trees in the linked Allocations gives the total trees for each agreement.",
+   "vs": "XLOOKUP in Excel searches a range for a key. An Airtable lookup follows a link that already exists.",
+   "test": "Keep the numbers on the join table's records and roll them up; never type a total by hand.",
+   "see": [
+    "linked-record",
+    "xlookup"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:airtable-rollup"
+   ]
+  },
+  {
+   "topic": "pmtools",
+   "topics": [
+    "pmtools"
+   ],
+   "roles": [
+    "pm"
+   ],
+   "imp": {
+    "pm": "more"
+   },
+   "id": "manually-scheduled",
+   "term": "Manually scheduled task (MS Project)",
+   "full": "",
+   "match": [
+    "manually scheduled",
+    "manual scheduling"
+   ],
+   "short": "A task whose dates MS Project never moves. New tasks start this way by default.",
+   "more": "Links and longer durations do not push a manually scheduled task. Set Task Mode to Auto Schedule on the Task tab, and the links, durations and calendars drive the dates.",
+   "ex": "You lengthen Build the API from 10 to 13 days and Connect the screens does not move: it is still manually scheduled.",
+   "vs": "An auto scheduled task is placed by its links, its duration, the calendar and any constraint.",
+   "test": "If the dates do not move after you link tasks, check Task Mode first.",
+   "see": [
+    "critical-path",
+    "summary-task"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:manually-scheduled"
+   ]
+  },
+  {
+   "topic": "pmtools",
+   "topics": [
+    "pmtools"
+   ],
+   "roles": [
+    "pm"
+   ],
+   "imp": {
+    "pm": "more"
+   },
+   "id": "summary-task",
+   "term": "Summary task (MS Project)",
+   "full": "",
+   "match": [
+    "summary task"
+   ],
+   "short": "A row that groups the tasks indented under it. Its start, finish and duration come from those subtasks.",
+   "more": "You do not type its dates; change the subtasks instead. Link the work tasks under it rather than the summary row, so each link stands for one real dependency (common scheduling advice).",
+   "ex": "Web team (summary task) runs from day 0 to day 22, because its last subtask, Test end to end, finishes on day 22.",
+   "vs": "Smartsheet calls the same idea a parent row; in Jira, an epic groups the work items under it.",
+   "test": "Asked how you structure a plan: summary tasks for phases or teams, linked work tasks under them, and milestones at the gates.",
+   "see": [
+    "wbs",
+    "milestone",
+    "manually-scheduled"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:summary-task"
+   ]
+  },
+  {
+   "topic": "pmtools",
+   "topics": [
+    "pmtools"
+   ],
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "id": "asana-ai-studio",
+   "term": "Asana AI Studio",
+   "full": "",
+   "match": [
+    "Asana AI Studio"
+   ],
+   "short": "Asana's no-code builder for AI steps in a workflow: on a trigger, such as a form submission, an AI step follows plain-language instructions.",
+   "more": "It can sort and route requests, check that they are complete and flag likely duplicates. An admin turns it on, and it spends monthly credits by plan. AI Teammates are Asana's separate, ready-made AI agents for larger work.",
+   "ex": "A new request arrives; an AI step reads the description, suggests a request type, and marks Needs review when the deadline is missing.",
+   "vs": "A plain automation (a rule, before 2026-09-21) does exactly what it is told every time. Use AI only for steps that need reading free text.",
+   "test": "Say where a person reviews the AI's output, and what you measure before and after.",
+   "see": [
+    "triage"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:asana-ai-studio"
+   ]
+  },
+  {
+   "topic": "intake",
+   "topics": [
+    "intake"
+   ],
+   "roles": [
+    "pm",
+    "analyst"
+   ],
+   "imp": {
+    "pm": "more",
+    "analyst": "more"
+   },
+   "id": "rice",
+   "term": "RICE score",
+   "full": "reach, impact, confidence, effort",
+   "match": [
+    "RICE score",
+    "RICE scoring",
+    "RICE"
+   ],
+   "short": "A score for comparing ideas: reach times impact times confidence, divided by effort.",
+   "more": "Intercom published it in 2018. Reach is people or events per period, impact runs from 3 (massive) to 0.25 (minimal), confidence is 100%, 80% or 50%, and effort is person-months.",
+   "ex": "Reach 1,200 users a quarter, impact 1, confidence 100%, effort 2 person-months: 1,200 x 1 x 1 / 2 = 600.",
+   "vs": "WSJF divides cost of delay by job size, so a deadline raises its score. RICE has no term for timing.",
+   "test": "Say that the score starts the discussion: deadlines, dependencies and must-do work can go first, with the reason written down.",
+   "see": [
+    "wsjf",
+    "moscow"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:rice"
+   ]
+  },
+  {
+   "topic": "intake",
+   "topics": [
+    "intake"
+   ],
+   "roles": [
+    "pm",
+    "analyst"
+   ],
+   "imp": {
+    "pm": "more",
+    "analyst": "more"
+   },
+   "id": "wsjf",
+   "term": "WSJF",
+   "full": "Weighted Shortest Job First",
+   "match": [
+    "WSJF",
+    "Weighted Shortest Job First"
+   ],
+   "short": "A way to order work by cost of delay divided by job size, so small urgent jobs go first.",
+   "more": "In SAFe, cost of delay adds up three relative scores: user and business value, time criticality, and risk reduction or opportunity enablement. Others use money lost per week of waiting, divided by weeks of work, which is called CD3.",
+   "ex": "Two requests each lose about 6,000 dollars a week while they wait. One takes 1 week and the other 3, so WSJF puts the 1-week job first: it stops a loss sooner.",
+   "vs": "RICE weighs how many people gain per month of effort and ignores timing. MoSCoW sorts the scope of one release and gives no order inside a group.",
+   "test": "Ask what happens if the work waits two weeks; the answer is its cost of delay.",
+   "see": [
+    "rice",
+    "moscow"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:wsjf"
+   ]
+  },
+  {
+   "topic": "intake",
+   "topics": [
+    "intake"
+   ],
+   "roles": [
+    "pm"
+   ],
+   "imp": {
+    "pm": "less"
+   },
+   "id": "service-level-expectation",
+   "term": "Service level expectation (SLE)",
+   "full": "",
+   "match": [
+    "service level expectation"
+   ],
+   "short": "The Kanban Guide's forecast of how long an item should take from start to finish, given with a probability.",
+   "more": "It comes from the team's past cycle times and is shown with the team's definition of its workflow. It is a forecast for planning, not a contract.",
+   "ex": "In past data, 85% of data requests finished within 8 working days of the start, so the team's SLE is 8 days at 85%.",
+   "vs": "An SLA is a promise in a contract, often with penalties. A first-answer target covers only the wait for a reply, not the work.",
+   "test": "Quote it with its probability, and say which clock it uses: from start to finish, not from the request.",
+   "see": [
+    "cycle-time",
+    "service-level-agreement"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:service-level-expectation"
+   ]
+  },
+  {
    "topic": "training",
    "topics": [
     "training"
@@ -523,6 +803,300 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ],
    "from": [
     "gaps-data-biz-2026-12-23:mutual-action-plan"
+   ]
+  },
+  {
+   "topic": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "id": "job-requisition",
+   "term": "Job requisition",
+   "match": [
+    "job requisition",
+    "job requisitions"
+   ],
+   "short": "An approved request to hire for a job, with a number of openings.",
+   "more": "Recruiting metrics hang on it: time to fill starts when it opens, and aging counts the days it stays open. Oracle Recruiting blocks offers beyond its openings unless a user has the privilege to ignore the limit.",
+   "ex": "One requisition for 3 customer service agents has 3 openings.",
+   "vs": "A purchase requisition asks to buy something; a job requisition asks to hire someone.",
+   "test": "Leave cancelled and pipeline requisitions out of fill and aging numbers.",
+   "see": [
+    "time-to-fill",
+    "requisition-aging"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:job-requisition"
+   ]
+  },
+  {
+   "topic": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "id": "time-to-fill",
+   "term": "Time to fill",
+   "match": [
+    "time to fill",
+    "time-to-fill"
+   ],
+   "short": "Days from a requisition opening to its being filled.",
+   "more": "Oracle's analytics also offer a version that subtracts the time a requisition was suspended. Some teams start the clock at the posting date instead, so write down which you use.",
+   "ex": "Opened 2026-09-01 and filled 2026-10-13: 42 days.",
+   "vs": "Time to hire often starts at the application, or stops at a different step; it measures the candidate's wait, not the requisition's.",
+   "test": "Name both ends of the clock.",
+   "see": [
+    "time-to-hire",
+    "job-requisition"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:time-to-fill"
+   ]
+  },
+  {
+   "topic": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "id": "time-to-hire",
+   "term": "Time to hire",
+   "match": [
+    "time to hire",
+    "time-to-hire"
+   ],
+   "short": "Days to a hire, with no single standard for where the clock starts.",
+   "more": "Oracle's analytics count from the requisition opening to the latest move into the HR step, and offer an applicant version from the application to the HR step. OPM's federal standard is 80 calendar days from a validated hiring need to the first day at work.",
+   "ex": "Applied 2026-09-20 and moved to HR 2026-10-13: 23 days of applicant time to hire.",
+   "vs": "Time to fill is the requisition's clock; applicant time to hire is the candidate's.",
+   "test": "Always say where your clock starts and stops.",
+   "see": [
+    "time-to-fill"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:time-to-hire"
+   ]
+  },
+  {
+   "topic": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "id": "offer-acceptance-rate",
+   "term": "Offer acceptance rate",
+   "match": [
+    "offer acceptance rate",
+    "offer acceptance rates"
+   ],
+   "short": "Offers accepted divided by offers extended.",
+   "more": "Pending offers sit in the denominator until they are decided, so show them next to the rate.",
+   "ex": "18 accepted of 25 extended: 72%, with 3 still pending.",
+   "vs": "A hire rate divides hires by applicants; offer acceptance starts at the offer.",
+   "test": "The denominator is offers extended, not applicants.",
+   "see": [
+    "job-requisition"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:offer-acceptance-rate"
+   ]
+  },
+  {
+   "topic": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "id": "requisition-aging",
+   "term": "Requisition aging",
+   "full": "requisition open since (days)",
+   "match": [
+    "requisition aging"
+   ],
+   "short": "How many days each open requisition has been waiting.",
+   "more": "Oracle's analytics count it for requisitions not filled, deleted or cancelled. Old requisitions point at hard roles, slow approvals or roles nobody needs any more.",
+   "ex": "Opened 2026-09-21 and still open on 2026-12-01: 71 days.",
+   "vs": "Time to fill measures finished requisitions; aging measures the ones still open.",
+   "test": "Leave cancelled requisitions out.",
+   "see": [
+    "time-to-fill"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:requisition-aging"
+   ]
+  },
+  {
+   "topic": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "id": "minimum-group-size",
+   "term": "Minimum group size",
+   "match": [
+    "minimum group size"
+   ],
+   "short": "The smallest number of people a report may show as a group.",
+   "more": "Groups below it are merged or hidden so that no one can be picked out. Microsoft's Viva Insights requires at least 5.",
+   "ex": "A team of 4 is shown inside its department, not on its own.",
+   "vs": "Small cell suppression in public data does the same for counts; in HR the risk is a coworker recognizing a colleague.",
+   "test": "Check that totals do not give a hidden number back.",
+   "see": [
+    "small-cell",
+    "complementary-suppression"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:minimum-group-size"
+   ]
+  },
+  {
+   "topic": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "more"
+   },
+   "id": "eligibility-file",
+   "term": "Eligibility file",
+   "match": [
+    "eligibility file",
+    "eligibility files"
+   ],
+   "short": "The employer's list of people allowed to use a benefit, sent to the vendor.",
+   "more": "Maven asks for a weekly CSV file over SFTP that holds the full eligible population, one row per employee, and removes leavers on their last day. Registration matches name, work email and date of birth against it.",
+   "ex": "A new hire can't register until the file with her row has been processed.",
+   "vs": "The X12 834 transaction tells a health plan who is covered; an eligibility file tells a vendor who may sign up.",
+   "test": "A stale file breaks the enrollment rate's denominator.",
+   "see": [
+    "enrollment-rate"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:eligibility-file"
+   ]
+  },
+  {
+   "topic": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "more"
+   },
+   "id": "enrollment-rate",
+   "term": "Enrollment rate",
+   "match": [
+    "enrollment rate",
+    "enrollment rates"
+   ],
+   "short": "Members enrolled divided by eligible employees.",
+   "more": "Use the eligible population from a current eligibility file, not all employees. Engagement is a separate rate: members who did a named activity in a period, divided by enrolled members.",
+   "ex": "300 enrolled of 1,520 eligible: 19.7%.",
+   "vs": "Engagement divides by enrolled members, not by eligible employees.",
+   "test": "Ask which denominator the client uses before you compare numbers.",
+   "see": [
+    "eligibility-file"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:enrollment-rate"
+   ]
+  },
+  {
+   "topic": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "more"
+   },
+   "id": "open-enrollment",
+   "term": "Open enrollment",
+   "match": [
+    "open enrollment"
+   ],
+   "short": "The yearly window when employees choose benefits for the next plan year.",
+   "more": "Outside it, a change needs a qualifying life event: for a group health plan, special enrollment must allow at least 30 days to ask after a marriage, a birth, an adoption or the loss of other coverage.",
+   "ex": "A November window for a plan year that starts on January 1.",
+   "vs": "Special enrollment is the exception for life events during the year.",
+   "test": "Eligibility files change most around it, so ask for weekly files.",
+   "see": [
+    "eligibility-file"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:open-enrollment"
+   ]
+  },
+  {
+   "topic": "hrdata",
+   "topics": [
+    "hrdata"
+   ],
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "less"
+   },
+   "id": "benefits-broker",
+   "term": "Benefits broker",
+   "full": "benefits broker or consultant",
+   "match": [
+    "benefits broker",
+    "benefits brokers",
+    "benefits consultant",
+    "benefits consultants"
+   ],
+   "short": "An adviser who helps an employer choose and renew its benefits.",
+   "more": "Paid by the employer, by commissions from vendors and insurers, or both. Since the Consolidated Appropriations Act, 2021, one who expects $1,000 or more from an ERISA group health plan must disclose that pay.",
+   "ex": "A consultant runs the request for proposals when an employer adds a family health benefit.",
+   "vs": "A channel partner offers a vendor's product to its own customers; a broker advises the buyer.",
+   "test": "Advisers shape the shortlist at renewal, so vendors work with them.",
+   "see": [
+    "open-enrollment"
+   ],
+   "from": [
+    "gaps-data-biz-2026-12-23:benefits-broker"
    ]
   },
   {

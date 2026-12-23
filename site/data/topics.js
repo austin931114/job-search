@@ -479,5 +479,17 @@ window.TOPIC_LIST = [
   {
     "id": "mkt-recidiviz",
     "name": "Employer market: Recidiviz"
+  },
+  {
+    "id": "pmtools",
+    "name": "Project and work tracking tools"
+  },
+  {
+    "id": "intake",
+    "name": "Prioritization and intake"
+  },
+  {
+    "id": "hrdata",
+    "name": "HR and benefits data"
   }
 ];

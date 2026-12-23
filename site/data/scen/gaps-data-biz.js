@@ -48,6 +48,154 @@ window.SCEN = (window.SCEN || []).concat([
    ]
   },
   {
+   "id": "gdb-worktools-x1",
+   "type": "mc",
+   "roles": [
+    "pm"
+   ],
+   "imp": {
+    "pm": "more"
+   },
+   "topics": [
+    "pmtools"
+   ],
+   "title": "The security review grows by 2 days",
+   "scenario": "A made-up portal schedule, in working days: Design the API 5, then Build the API 10, then Security review 3. Design the screens 4, then Build the screens 8. Connect the screens 4, after both the screens build and the API build. Test end to end 3, after both connecting and the security review. Then Launch. Launch is on day 22. Now the security team needs 5 days instead of 3. When is launch?",
+   "options": [
+    {
+     "t": "Day 22. The security review is not on the critical path, so it cannot move launch.",
+     "why": "It has only 1 day of float. A 2-day slip uses that day, and the second day reaches launch."
+    },
+    {
+     "t": "Day 23. The review had 1 day of float, so launch moves by 1 day.",
+     "why": "Right. The review now ends on day 20, so Test end to end starts on day 20 instead of 19, and launch is day 23. The review is now on the critical path, and connecting the screens has 1 day of float."
+    },
+    {
+     "t": "Day 24. The review is 2 days longer, so launch is 2 days later.",
+     "why": "That ignores float. The test had to wait for connecting until day 19 anyway, so only 1 of the 2 days reaches launch."
+    },
+    {
+     "t": "Day 25. The review and the test both move, so their slips add up.",
+     "why": "The test does not get longer; it only starts later. Count the delay once."
+    }
+   ],
+   "a": 1,
+   "e": "Before you report a slip, take off the float of the task that slipped. Then check the new critical path: here the review joins it, so the next day lost there costs a day at launch.",
+   "basis": "original",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-worktools-x1"
+   ]
+  },
+  {
+   "id": "gdb-intake-x1",
+   "type": "calc",
+   "roles": [
+    "pm",
+    "analyst"
+   ],
+   "imp": {
+    "pm": "more",
+    "analyst": "more"
+   },
+   "topics": [
+    "intake"
+   ],
+   "title": "Score four requests with RICE",
+   "scenario": "You run product operations at a made-up clinic software company. Score four requests with RICE. Reach is users per quarter, and effort is person-months.\n\n- Text reminders for appointments: reach 6,000, impact 1, confidence 80%, effort 3.\n- Fix for claim export errors: reach 900, impact 2, confidence 100%, effort 1.\n- New referral dashboard: reach 1,500, impact 0.5, confidence 50%, effort 2.\n- Patient portal redesign: reach 10,000, impact 2, confidence 50%, effort 10.\n\nThen a two-week test with customers raises the portal redesign's confidence to 100%.",
+   "parts": [
+    {
+     "label": "Score of the text reminders",
+     "unit": "points",
+     "answer": 1600,
+     "show": "1,600",
+     "tol": 0.5,
+     "why": "6,000 x 1 x 0.8 / 3"
+    },
+    {
+     "label": "Score of the claim export fix",
+     "unit": "points",
+     "answer": 1800,
+     "show": "1,800",
+     "tol": 0.5,
+     "why": "900 x 2 x 1 / 1"
+    },
+    {
+     "label": "Score of the referral dashboard",
+     "unit": "points",
+     "answer": 187.5,
+     "show": "187.5",
+     "tol": 0.5,
+     "why": "1,500 x 0.5 x 0.5 / 2"
+    },
+    {
+     "label": "Score of the portal redesign before the test",
+     "unit": "points",
+     "answer": 1000,
+     "show": "1,000",
+     "tol": 0.5,
+     "why": "10,000 x 2 x 0.5 / 10"
+    },
+    {
+     "label": "Score of the portal redesign after the test",
+     "unit": "points",
+     "answer": 2000,
+     "show": "2,000",
+     "tol": 0.5,
+     "why": "10,000 x 2 x 1 / 10. It moves from third to first."
+    }
+   ],
+   "work": "Before the test: claim export fix 1,800, text reminders 1,600, portal redesign 1,000, referral dashboard 187.5.\nAfter the test: portal redesign 2,000, claim export fix 1,800, text reminders 1,600, referral dashboard 187.5.\n\nSay it like this: \"After the test the redesign scores 2,000, just above the claim fix at 1,800. The fix is one person-month and the redesign ten, so I'd do the fix now and start the redesign right after it: the fix is done long before the redesign could ship. The scores are close, so the order is a judgment call, and I'd write the reason down.\"",
+   "basis": "original",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-intake-x1"
+   ]
+  },
+  {
+   "id": "gdb-intake-x2",
+   "type": "judge",
+   "roles": [
+    "pm",
+    "analyst"
+   ],
+   "imp": {
+    "pm": "more",
+    "analyst": "less"
+   },
+   "topics": [
+    "intake"
+   ],
+   "title": "Two teams, one electrical architect, the same week",
+   "scenario": "You run intake for a pooled team of six data center design architects at a made-up cloud company. On Monday, two build teams ask for the only electrical architect who is free next week. Team North needs its one-line diagram (the drawing of the electrical system from the utility feed down to the racks) signed off for a utility filing due in 8 days; a late filing pushes the utility's review back by about a month. Team South wants a design change for a hall that goes live in 6 weeks, and its director says it is the company's top priority. What do you do?",
+   "options": [
+    {
+     "t": "Ask both teams what a week's wait would cost them. Propose North this week and South next week, with the reason, to the person who owns the priorities; once they agree, confirm the plan and the dates to both teams in writing.",
+     "why": "Best. North has a fixed date and loses a month if it misses; South has 6 weeks of room. You decide on cost of delay, the owner of the priorities makes the call, and South gets a firm date instead of a vague later."
+    },
+    {
+     "t": "Give the architect to South, because its director is more senior and called it the company's top priority.",
+     "why": "Worst. Rank and volume are not cost of delay. North misses a fixed filing date and loses about a month, while South had weeks to spare."
+    },
+    {
+     "t": "Split the architect's week in half between the two teams, so that neither team is left out.",
+     "why": "It sounds fair, but switching between two designs wastes time, and North may still miss its filing. Split only when both halves still meet their dates."
+    },
+    {
+     "t": "Ask the architect to choose, because they know both designs best.",
+     "why": "It hands a priority call to the one person both teams will blame. Ask the architect how long each job takes, but the decision belongs to the owner of the priorities."
+    },
+    {
+     "t": "Send both requests to the vice president at once, without a recommendation.",
+     "why": "Escalating is right when two directors cannot agree, but without the facts and a recommendation you turn a 10-minute decision into a meeting."
+    }
+   ],
+   "best": 0,
+   "worst": 1,
+   "basis": "original",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-intake-x2"
+   ]
+  },
+  {
    "id": "gdb-training-x1",
    "type": "write",
    "roles": [
@@ -216,6 +364,61 @@ window.SCEN = (window.SCEN || []).concat([
    "basis": "original",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-renewals-x2"
+   ]
+  },
+  {
+   "id": "gdb-hrdata-x1",
+   "type": "sql",
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "title": "Time to fill, offer acceptance and aging by team",
+   "scenario": "A made-up company's recruiting data, read on 2026-12-01. Return one row per team with: the average days to fill (filled requisitions only), offers extended, offers accepted, offers pending, offer acceptance as offers accepted divided by offers extended (a percent with one decimal), open requisitions, and their average age in days on 2026-12-01. Leave cancelled requisitions out of the aging. Before you write, say what one row is in each table.",
+   "exhibit": "requisitions: one row per job requisition (made up)\nreq_id | team    | opened_on  | status    | filled_on\nR1     | Revenue | 2026-08-03 | filled    | 2026-09-14\nR2     | Revenue | 2026-08-17 | filled    | 2026-10-19\nR3     | Revenue | 2026-09-21 | open      |\nR4     | Finance | 2026-07-06 | filled    | 2026-08-31\nR5     | Finance | 2026-10-05 | cancelled |\nR6     | Finance | 2026-10-19 | open      |\nR7     | Finance | 2026-11-02 | open      |\n\noffers: one row per offer extended\noffer_id | req_id | extended_on | outcome\nO1       | R1     | 2026-09-01  | accepted\nO2       | R2     | 2026-09-28  | declined\nO3       | R2     | 2026-10-09  | accepted\nO4       | R4     | 2026-08-14  | accepted\nO5       | R6     | 2026-11-24  | pending\nO6       | R3     | 2026-11-10  | declined\nO7       | R7     | 2026-11-20  | declined\n\nAn empty filled_on is NULL.",
+   "hint": "R2 has two offers. What happens to its 63 days if you join offers before you average time to fill?",
+   "checks": [
+    {
+     "label": "Measures time to fill from the opening date to the filled date",
+     "re": "julianday\\s*\\(\\s*(\\w+\\.)?filled_on\\s*\\)\\s*-\\s*julianday\\s*\\(\\s*(\\w+\\.)?opened_on"
+    },
+    {
+     "label": "Uses only filled requisitions for time to fill",
+     "re": "status\\s*=\\s*'filled'|filled_on\\s+is\\s+not\\s+null"
+    },
+    {
+     "label": "Ages only open requisitions, so cancelled ones stay out",
+     "re": "status\\s*=\\s*'open'|status\\s*(<>|!=)\\s*'cancelled'|status\\s+not\\s+in"
+    },
+    {
+     "label": "Ages requisitions to the report date, not to today",
+     "re": "2026-12-01"
+    },
+    {
+     "label": "Divides accepted offers by offers extended, as a decimal",
+     "re": "100\\.0|1\\.0|cast\\s*\\("
+    },
+    {
+     "label": "Keeps every team, even one with no offers or no open requisitions",
+     "re": "left\\s+(outer\\s+)?join"
+    }
+   ],
+   "model": "WITH teams AS (\n  SELECT DISTINCT team FROM requisitions\n),\nfill AS (\n  SELECT team,\n         ROUND(AVG(julianday(filled_on) - julianday(opened_on)), 1) AS avg_days_to_fill\n  FROM requisitions\n  WHERE status = 'filled'\n  GROUP BY team\n),\noffer_counts AS (\n  SELECT r.team,\n         COUNT(*)                     AS extended,\n         SUM(o.outcome = 'accepted')  AS accepted,\n         SUM(o.outcome = 'pending')   AS pending\n  FROM offers o\n  JOIN requisitions r ON r.req_id = o.req_id\n  GROUP BY r.team\n),\naging AS (\n  SELECT team,\n         COUNT(*) AS open_reqs,\n         ROUND(AVG(julianday('2026-12-01') - julianday(opened_on)), 1) AS avg_days_open\n  FROM requisitions\n  WHERE status = 'open'\n  GROUP BY team\n)\nSELECT t.team,\n       f.avg_days_to_fill,\n       o.extended,\n       o.accepted,\n       o.pending,\n       ROUND(100.0 * o.accepted / o.extended, 1) AS acceptance_pct,\n       a.open_reqs,\n       a.avg_days_open\nFROM teams t\nLEFT JOIN fill f         ON f.team = t.team\nLEFT JOIN offer_counts o ON o.team = t.team\nLEFT JOIN aging a        ON a.team = t.team\nORDER BY t.team;",
+   "result": "team | avg_days_to_fill | extended | accepted | pending | acceptance_pct | open_reqs | avg_days_open\nFinance | 56.0 | 3 | 1 | 1 | 33.3 | 2 | 36.0\nRevenue | 52.5 | 4 | 2 | 0 | 50.0 | 1 | 71.0",
+   "e": "Aggregate each table at its own grain before you join. Join offers first and R2, with two offers, counts its 63 days twice, so Revenue's time to fill reads 56.0 instead of 52.5. Finance's acceptance is 1 of 3, 33.3%, because the pending offer stays in the denominator; say so, since it becomes 66.7% if that candidate accepts. Filtering the aging on an empty filled_on pulls in the cancelled R5 and gives Finance 43.0 days instead of 36.0.",
+   "rubric": [
+    "Did you say what one row is in each table before you wrote?",
+    "Did you check Revenue's 52.5 days by hand: 42 for R1 and 63 for R2?",
+    "Did you show the pending offer next to the acceptance rate?"
+   ],
+   "basis": "original",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-hrdata-x1"
+   ],
+   "topics": [
+    "hrdata"
    ]
   },
   {

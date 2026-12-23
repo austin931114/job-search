@@ -13,14 +13,16 @@
 <script src="common.js"></script>
 <script src="map.js"></script>
 <script src="plan.js"></script>
+<script src="learn/review.js"></script>
 <script>
 // One interview. ?job=devops lists its rounds. ?job=devops&round=code is the study sheet for one round: the subjects in
 // the order to learn them, each with its reading time, its quiz and its cases. The jobs are in data/paths.js.
 // ?job=devops&kind=tech&time=1d (or ?card=<card id>&kind=..&time=..) is a short plan (plan.js): timed blocks to do in order,
-// for an interview 1 hour to 2 days away, each with a tick.
+// for an interview 1 hour to 2 days away, each with a tick. ?mix=<name>&time=.. is a mix: a plan whose subjects you chose.
 Prep.ready(function (R) {
   var P = Prep, M = StudyMap, SP = StudyPlan, esc = P.esc, main = document.getElementById('main'), pl = SP.here();
-  if (pl) { drawPlan(pl); return; }
+  if (pl) { SP.prepare(pl, function () { drawPlan(pl); }); return; }
+  if (P.params.get('mix')) { P.nav('prepare.html'); main.innerHTML = '<h1>This mix is not in this browser</h1><p>A mix is kept in the browser that made it. Make it again here, or open it on that device.</p><p><a class="btn primary" href="index.html">Go to the start page</a></p>'; return; }
   var j = M.job(P.params.get('job')), r = j && M.sheet(j.id, P.params.get('round')), at = r ? { job: j.id, round: r.id } : null;
   if (!j) { P.nav('prepare.html'); main.innerHTML = '<h1>Pick the interview first</h1><p><a class="btn primary" href="index.html">Go to the start page</a></p>'; return; }
   P.setHome(M.sheetHref(j.id, r && r.id), r ? r.short : j.short, { job: j.id, round: r ? r.id : '' });
@@ -109,13 +111,14 @@ Prep.ready(function (R) {
   // ------------------------------------------------------------ a short plan
   function drawPlan(o) {
     var plan = SP.build(o), fmt = P.fmt;
-    if (!plan || (o.card && !plan.text)) { P.nav('prepare.html'); main.innerHTML = '<h1>This plan could not be made</h1><p>' + (o.card ? 'The card for this job did not load. Keep the whole <code>site</code> folder together.' : '') + '</p><p><a class="btn primary" href="index.html">Go to the start page</a></p>'; return; }
-    var J = plan.job, c = plan.card, text = plan.text, K = plan.kind, T = plan.time, S = window.PLANS.set;
+    if (!plan || (plan.card && !plan.text)) { P.nav('prepare.html'); main.innerHTML = '<h1>This plan could not be made</h1><p>' + (plan && plan.card ? 'The card for this job did not load. Keep the whole <code>site</code> folder together.' : '') + '</p><p><a class="btn primary" href="index.html">Go to the start page</a></p>'; return; }
+    var J = plan.job, c = plan.card, text = plan.text, K = plan.kind, T = plan.time, S = window.PLANS.set, X = plan.mix;
+    var label = X ? X.name : c ? c.employer : J.short;
     SP.remember(o);
-    P.setHome(SP.href(o), 'Your plan: ' + (c ? c.employer : J.short), { job: J.id });
+    P.setHome(SP.href(o), 'Your plan: ' + label, { job: J ? J.id : '' });
     P.nav('prepare.html');
-    document.title = 'Plan: ' + (c ? c.employer : J.short);
-    function other(over) { var x = { card: o.card, job: o.job, kind: o.kind, time: o.time, role: o.role }; Object.keys(over).forEach(function (k) { x[k] = over[k]; }); return x; }
+    document.title = 'Plan: ' + label;
+    function other(over) { var x = { mix: o.mix, card: o.card, job: o.job, kind: o.kind, time: o.time, role: o.role }; Object.keys(over).forEach(function (k) { x[k] = over[k]; }); return x; }
     function chips(list, cur, field) {
       return '<div class="chips">' + list.map(function (x) { var t = {}; t[field] = x.id; return '<a href="' + esc(SP.href(other(t))) + '"' + (x.id === cur ? ' class="here" aria-current="true"' : '') + '>' + esc(x.name) + '</a>'; }).join('') + '</div>';
     }
@@ -138,15 +141,23 @@ Prep.ready(function (R) {
         (rows.length ? '<details><summary>The steps, in order</summary>' + (st.lead ? '<p class="small">' + fmt(st.lead) + '</p>' : '') + '<div class="tw"><table class="stack"><thead><tr>' +
           st.head.map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
           rows.map(function (r) { return '<tr>' + r.map(function (x, i) { return '<td data-l="' + esc(st.head[i] || '') + '">' + fmt(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (st.notes.length ? list(st.notes) : '') + '</details>' : '') +
-        (text.ask.length ? '<details id="ask"' + (K.id === 'recruiter' ? ' open' : '') + '><summary>Questions to ask them</summary>' + list(text.ask) + '</details>' : '') +
+        (text.ask.length ? '<details id="ask"' + (K && K.id === 'recruiter' ? ' open' : '') + '><summary>Questions to ask them</summary>' + list(text.ask) + '</details>' : '') +
         (text.missing.length ? '<p class="small muted"><b>Not on this site yet:</b> ' + fmt(text.missing.join(' ')) + '</p>' : '') + '</details>';
     }
-    var first = SP.sheets(J.id, K.id)[0];
+    var first = J && K ? SP.sheets(J.id, K.id)[0] : null;
     // The questions to ask them: the card's, else those of the round, else the subject about questions to ask.
     var askHref = (text && text.ask.length) || (!text && first && first.ask.length) ? '#ask' : M.subjectHref('questions');
     function introBody() {
       return first ? '<p>' + esc(first.what) + '</p>' + (first.time ? '<p class="small muted">' + esc(first.time.charAt(0).toUpperCase() + first.time.slice(1)) + '.</p>' : '') + (first.ask.length ? '<h4 id="ask">Ask the recruiter</h4>' + list(first.ask) : '')
         : '<p>An online test before the interviews. Ask which platform it is, how long it takes, and what its rules on AI tools are.</p>';
+    }
+    // Quick review or deep dive for each subject of a block, one tap to change it.
+    function modeList(b) {
+      return '<ul class="mode-list">' + b.subjects.map(function (id) {
+        var m = plan.modes[id], st = SP.stateIn(o, id);
+        return '<li><span class="state state-' + (st === 'missed' ? 'learning' : st) + '">' + SP.STATE[st] + '</span><span class="nm">' + esc(name(id)) + '</span><span class="small muted">' + (m === 'deep' ? 'deep dive' : 'quick review') + '</span>' +
+          '<button type="button" data-set-mode="' + esc(id) + '" data-m="' + (m === 'deep' ? 'quick' : 'deep') + '">' + (m === 'deep' ? 'Quick review instead' : 'Deep dive instead') + '</button></li>';
+      }).join('') + '</ul>';
     }
     function learn(b) {
       var say = b.pieces.filter(function (p) { return p.say; });
@@ -154,16 +165,18 @@ Prep.ready(function (R) {
         (b.quizN ? link(SP.quizHref(o, b, b.subjects, b.quizN), 'Quiz: ' + M.plural(b.quizN, 'question')) : '') +
         say.map(function (p) { return link(SP.stepHref(o, b, p, p.follow || p.story ? '#say' : '#drill'), say.length > 1 ? 'Say: ' + name(p.id) : 'Say it out loud'); }).join('');
       return li(b, b.subjects.slice(0, 3).map(name).join('; ') + (b.subjects.length > 3 ? '; and ' + (b.subjects.length - 3) + ' more' : ''),
-        'Learn for ' + P.mins(b.learnM) + (b.quizN ? ', then a quiz of ' + M.plural(b.quizN, 'question') : '') + (b.sayM ? ', then say it out loud for ' + P.mins(b.sayM) : '') + '.', links);
+        'Learn for ' + P.mins(b.learnM) + (b.quizN ? ', then a quiz of ' + M.plural(b.quizN, 'question') : '') + (b.sayM ? ', then say it out loud for ' + P.mins(b.sayM) : '') + '.', links, modeList(b));
     }
-    // Reviews: the missed questions are counted from the answer log once the page is drawn (data-missed).
+    // Reviews: the missed questions are counted from the answer log once the page is drawn (data-missed), and the answers
+    // you rated Partly or Missed when you said them come back too (data-said).
     function review(b) {
-      var title = { review: b.short ? 'Redo what you missed' : 'The end of the day: redo what you missed', again: 'Test yourself on everything so far', second: 'Test yourself on day 1', morning: 'The morning of the interview' }[b.type];
+      var title = { review: b.short ? 'Redo what you missed' : 'The end of the day: redo what you missed', again: 'Test yourself on everything so far', second: 'Test yourself on day ' + ((b.dayN || 2) - 1), morning: 'The morning of the interview' }[b.type];
       var what = { review: 'Redo the questions you missed' + (b.short ? '' : ' today') + ', then say again the answers you were unsure of. Nothing new.', again: 'A mixed quiz on everything so far, then say the follow-ups of one block again.',
-        second: 'Before anything new: a quiz on day 1. Testing it again a day later is what makes it stay.', morning: 'Redo your missed questions, at most 10, and read the card again. Nothing new.' }[b.type];
+        second: 'Before anything new: a quiz on the day before. Testing it again a day later is what makes it stay.', morning: 'Redo your missed questions, at most 10, and read the card again. Nothing new.' }[b.type];
       var links = b.type === 'again' || b.type === 'second' ? link(SP.quizHref(o, b, b.subjects, 20), 'Quiz: 20 questions', true) : '<span class="small muted" data-missed="' + b.num + '">Counting your missed questions.</span>';
-      if (b.type === 'morning') links += link('#b-1', text ? 'Read the card again' : 'How the round goes') + link(askHref, 'Your questions to ask');
-      return li(b, title, what, links);
+      if (b.type === 'morning') links += (text || first ? link('#b-1', text ? 'Read the card again' : 'How the round goes') : '') + link(askHref, 'Your questions to ask');
+      var again = b.type === 'review' || b.type === 'morning' ? SP.saidMissed(b.subjects) : [];
+      return li(b, title, what, links + again.map(function (id) { return link(SP.stepHref(o, b, { id: id, of: 1 }), 'Say again: ' + name(id)); }).join(''));
     }
     function block(b) {
       if (b.type === 'break') return '<li class="pause">' + (b.long ? 'Long break, ' + b.minutes + ' minutes. Eat, walk, and stay away from screens.' : 'Break, ' + b.minutes + ' minutes. Stand up and drink some water.') + '</li>';
@@ -174,30 +187,69 @@ Prep.ready(function (R) {
         link(askHref, 'Your questions to ask') + link(P.href('behavioral.html', '', o.role), 'Your stories'));
       return review(b);
     }
-    function dayName(d) { return d.morning ? 'The morning of the interview' : T.days > 1 ? 'Day ' + d.n : T.days === 1 ? 'Today' : 'Now'; }
+    plan.days.forEach(function (d) { d.blocks.forEach(function (b) { b.dayN = d.n; }); });
+    function dayName(d) { return d.morning ? 'The morning of the interview' : T.days > 1 || T.all ? 'Day ' + d.n : T.days === 1 ? 'Today' : 'Now'; }
+
+    // ---------------- the subjects of a mix: take out, add, rename, delete
+    var inPlan = plan.more.concat(plan.usedLess || []), base = X ? (c ? c.employer + ', ' + c.title : J ? J.name : '') + (K ? ': ' + K.name.toLowerCase() : '') : '';
+    function mixCard() {
+      var dropped = (X.drop || []).filter(function (id) { return M.subject(id) && inPlan.indexOf(id) < 0; });
+      return '<div class="card mix-edit" id="mix"><h2>Your mix: ' + esc(X.name) + '</h2>' +
+        '<p class="small muted">' + (base ? 'It started from ' + esc(base) + '. ' : 'It started empty. ') + 'It is kept in this browser.</p>' +
+        (inPlan.length ? '<h3>In it now: ' + M.plural(inPlan.length, 'subject') + '</h3><p class="small muted">Tap a subject to take it out. The plan and its minutes change at once.</p>' +
+          '<div class="chips">' + inPlan.map(function (id) { return '<button type="button" data-drop="' + esc(id) + '" aria-label="Take out: ' + esc(name(id)) + '">' + esc(name(id)) + '<span class="x" aria-hidden="true">×</span></button>'; }).join('') + '</div>' : '') +
+        '<h3>Add subjects</h3><label class="sr-only" for="mixFind">Search subjects and guide topics</label><input type="search" id="mixFind" placeholder="A subject or guide topic, such as DNS or STAR" autocomplete="off" autocapitalize="off" spellcheck="false"><ul class="found" id="mixFound"></ul>' +
+        '<details' + (inPlan.length ? '' : ' open') + '><summary>Add a whole group</summary><div class="chips">' + window.SUBJECTS.map(function (g) {
+          var n = g.list.filter(function (x) { return inPlan.indexOf(x.id) < 0; }).length;
+          return n ? '<button type="button" data-add-group="' + esc(g.id) + '">' + esc(g.name) + ' <small>+' + n + '</small></button>' : '';
+        }).join('') + '</div></details>' +
+        (dropped.length ? '<details><summary>Taken out (' + dropped.length + ')</summary><div class="chips">' + dropped.map(function (id) { return '<button type="button" data-add="' + esc(id) + '">' + esc(name(id)) + ' <small>put back</small></button>'; }).join('') + '</div></details>' : '') +
+        '<h3>Name</h3><div class="row"><label class="sr-only" for="mixName">Name of this mix</label><input type="text" id="mixName" value="' + esc(X.name) + '" maxlength="60"><button type="button" data-rename>Rename</button></div>' +
+        '<div class="row"><button type="button" data-delete-mix>Delete this mix</button></div></div>';
+    }
+    var makeMix = X ? '' : '<div class="card mix-edit" id="mix"><h2>Make this plan your own</h2><p>Take subjects out, add others from any job or role, and keep it under a name. The start page lists it with the jobs.</p>' +
+      '<div class="row"><button type="button" class="btn" data-make-mix>Change the subjects</button></div></div>';
+    var head = '<p class="crumb">' + (J ? '<a href="' + esc(M.sheetHref(J.id)) + '">' + esc(J.name) + ': all rounds</a>' : '<a href="index.html">The start page</a>') + '</p>' +
+      '<h1>' + esc(X ? X.name : c ? c.employer : J.name) + '</h1>' + (c ? '<p class="muted when">' + esc(c.title) + '</p>' : '') +
+      '<p class="lead">' + (X ? 'Your mix' + (K ? ', for the ' + esc(K.name.toLowerCase()) : '') : 'Your plan for the ' + esc(K.name.toLowerCase())) + (T.all ? ', with no time limit.' : ', with ' + esc(T.name) + ' left.') + '</p>' +
+      '<div class="card plan-pick">' + (X ? '' : '<span class="eyebrow">The round</span>' + chips(window.PLANS.kinds, K.id, 'kind')) + '<span class="eyebrow">Time left</span>' + chips(window.PLANS.times, T.id, 'time') + '</div>';
+    if (!inPlan.length) {
+      main.innerHTML = head + '<div class="card goal"><span class="eyebrow">Start here</span><p class="what">Add the subjects you want to prepare. Search for one, or add a whole group. The plan appears as soon as there is one.</p></div>' + (X ? mixCard() : makeMix);
+      wireMix();
+      return;
+    }
+
     var days = plan.days.map(function (d) {
       var from = ((d.blocks.filter(function (b) { return b.num; })[0] || {}).num || 1) - 1, m = d.blocks.reduce(function (a, b) { return a + b.minutes; }, 0);
       return '<h3 class="plan-day">' + esc(dayName(d)) + ' <span class="small muted">' + P.mins(m) + '</span></h3><ol class="prio-steps plan" style="--from:' + from + '">' + d.blocks.map(block).join('') + '</ol>' +
-        (T.days && !d.morning ? '<p class="small muted">Then sleep a full night. Sleep keeps what you learned.</p>' : '');
+        ((T.days || T.all) && !d.morning ? '<p class="small muted">Then sleep a full night. Sleep keeps what you learned.</p>' : '');
     }).join('');
-    var summary = 'About ' + P.mins(plan.study) + ' of study' + (plan.breaks ? ' and ' + P.mins(plan.breaks) + ' of breaks' : '') + '. It covers ' + plan.used.length + ' of ' + plan.more.length + ' important subjects' +
-      (plan.part.length ? ' (' + plan.part.length + ' of them in part)' : '') + ', the most asked first.' + (plan.left.length ? ' ' + M.plural(plan.left.length, 'subject') + ' did not fit: they are listed at the end.' : '');
+    var summary = 'About ' + P.mins(plan.study) + ' of study' + (plan.breaks ? ' and ' + P.mins(plan.breaks) + ' of breaks' : '') + '. ' +
+      (T.all ? 'It covers every important subject' + (plan.usedLess.length ? ', then ' + M.plural(plan.usedLess.length, 'less important one') : '') + ', the most asked first.'
+        : 'It covers ' + plan.used.length + ' of ' + plan.more.length + ' important subjects' + (plan.part.length ? ' (' + plan.part.length + ' of them in part)' : '') + ', the most asked first.' + (plan.left.length ? ' ' + M.plural(plan.left.length, 'subject') + ' did not fit: they are listed at the end.' : ''));
+    // Quick review or deep dive for all subjects at once, or by the answers.
+    var over = (P.load().planMode || {})[SP.key(o)] || {}, nOver = inPlan.filter(function (id) { return over[id]; }).length;
+    var allQ = nOver === inPlan.length && inPlan.every(function (id) { return over[id] === 'quick'; }), allD = nOver === inPlan.length && inPlan.every(function (id) { return over[id] === 'deep'; });
+    var nDeep = inPlan.filter(function (id) { return plan.modes[id] === 'deep'; }).length;
+    var modesBox = '<div class="mode-all" role="group" aria-label="Quick review or deep dive"><button type="button" data-all="quick" aria-pressed="' + allQ + '">All quick review</button><button type="button" data-all="deep" aria-pressed="' + allD + '">All deep dive</button>' +
+      '<button type="button" data-all="" aria-pressed="' + !nOver + '">By my answers</button></div><p class="small muted">' + (nDeep ? M.plural(nDeep, 'subject') + ' of ' + inPlan.length + ' get a deep dive, the others a quick review. ' : 'Every subject gets a quick review. ') +
+      (T.days || T.all ? 'By your answers: a subject you got right gets a quick review, and one that is new to you or that you missed gets a deep dive. Your answers were read when you first opened this plan. <button type="button" class="linkish" data-refresh>Read them again</button>'
+        : 'With ' + esc(T.name) + ' left there is no time for deep dives, so they are left to you: one tap on a subject changes it.') + '</p>';
     var chipsOf = function (ids, rest) { return '<div class="chips">' + ids.map(function (id) { return '<a href="' + esc(M.subjectHref(id)) + '">' + esc(name(id)) + (rest && rest.indexOf(id) >= 0 ? ' (the rest)' : '') + '</a>'; }).join('') + '</div>'; };
-    main.innerHTML = '<p class="crumb"><a href="' + esc(M.sheetHref(J.id)) + '">' + esc(J.name) + ': all rounds</a></p>' +
-      '<h1>' + esc(c ? c.employer : J.name) + '</h1>' + (c ? '<p class="muted when">' + esc(c.title) + '</p>' : '') +
-      '<p class="lead">Your plan for the ' + esc(K.name.toLowerCase()) + ', with ' + esc(T.name) + ' left.</p>' +
-      '<div class="card plan-pick"><span class="eyebrow">The round</span>' + chips(window.PLANS.kinds, K.id, 'kind') + '<span class="eyebrow">Time left</span>' + chips(window.PLANS.times, T.id, 'time') + '</div>' +
+    main.innerHTML = head +
       '<section class="card prio" id="plan"><div class="spread"><h2>Your plan</h2><span class="small muted" id="count"></span></div>' +
       '<div class="bar" id="bar" role="progressbar" aria-label="Blocks done" aria-valuemin="0"><span style="width:0"></span></div>' +
-      '<p>' + esc(summary) + '</p><div class="row go"><span id="next"></span></div>' + days + '</section>' +
+      '<p>' + esc(summary) + '</p>' + modesBox + '<div class="row go"><span id="next"></span></div>' + days + '</section>' +
       (plan.left.length || plan.part.length ? '<div class="card" id="left"><h2>Left out: no time</h2><p>These important subjects did not fit' + (T.id !== '2d' ? '. With more time left, they come next, in this order' : '') + '.</p>' + chipsOf(plan.part.concat(plan.left), plan.part) + '</div>' : '') +
       (plan.less.length ? '<div class="card"><h2>If you finish early</h2><p>Less important for this round.</p>' + chipsOf(plan.less) + '</div>' : '') +
+      (X ? mixCard() : makeMix) +
       '<div class="card"><h2>How this plan works</h2><ul>' +
       '<li><b>Do the blocks in order.</b> The first ones hold what this interview asks most' + (c ? ', starting with the card for this job' : '') + '.</li>' +
-      '<li><b>Say it first.</b> Read the question, answer out loud, then check the short answer. Open the details only when you missed. The times assume this.</li>' +
+      '<li><b>Say it first.</b> Read the question, answer out loud, then open the answer and say how you did. The times assume this.</li>' +
+      '<li><b>Quick review or deep dive.</b> A quick review is the question, the short answer, the follow-ups and the traps. A deep dive teaches the subject first: what it is, why it is asked, how it works, then the test.</li>' +
       '<li><b>Test yourself right away.</b> Each block ends with a quiz, then the follow-ups said out loud.</li>' +
       '<li><b>More time only adds blocks at the end.</b> The first hour is the same for any time left, and your ticks stay when you change it.</li>' +
-      '<li><b>The times are design choices,</b> not research results: ' + S.topic + ' min a topic, ' + S.section + ' min a section, ' + S.quiz + ' min a quiz question, at most ' + S.block + ' min a block. They are in <code>site/data/plans.js</code>.</li></ul>' +
+      '<li><b>The times are design choices,</b> not research results: ' + S.topic + ' min a topic, ' + S.section + ' min a section, ' + S.quiz + ' min a quiz question, at most ' + S.block + ' min a block. A deep dive takes the full reading time of the subject. They are in <code>site/data/plans.js</code>.</li></ul>' +
       (plan.empty.length ? '<p class="small muted">Nothing to learn on this site yet for: ' + esc(plan.empty.map(name).join(', ')) + '.</p>' : '') + '</div>';
     P.roleLinks(main);
 
@@ -230,11 +282,63 @@ Prep.ready(function (R) {
           : b.subjects.length ? link(SP.quizHref(o, b, b.subjects, n), (answered ? 'Nothing missed. ' : '') + 'Quiz: ' + n + ' questions', true) : '';
       });
     });
+    wireMix();
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+
+    // ---------------- taps that change the plan: a mode, all modes, the subjects of a mix
+    function redraw() {
+      var y = window.scrollY, fresh = main.cloneNode(false);
+      main.parentNode.replaceChild(fresh, main); main = fresh;
+      drawPlan(o);
+      window.scrollTo(0, y);
+    }
+    function change(fn) { var m = SP.mixOf(o.mix); m.add = m.add || []; m.drop = m.drop || []; fn(m); SP.saveMix(m); redraw(); }
+    function wireMix() {
+      main.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b || !main.contains(b)) return;
+        var id;
+        if ((id = b.getAttribute('data-set-mode'))) { SP.setMode(o, id, b.getAttribute('data-m')); redraw(); }
+        else if (b.hasAttribute('data-all')) { SP.setModes(o, b.getAttribute('data-all'), inPlan); redraw(); }
+        else if (b.hasAttribute('data-refresh')) SP.refresh(o, redraw);
+        else if ((id = b.getAttribute('data-drop'))) change(function (m) { m.add = m.add.filter(function (x) { return x !== id; }); if (m.drop.indexOf(id) < 0) m.drop.push(id); });
+        else if ((id = b.getAttribute('data-add'))) change(function (m) { m.drop = m.drop.filter(function (x) { return x !== id; }); if (m.add.indexOf(id) < 0) m.add.push(id); });
+        else if ((id = b.getAttribute('data-add-group'))) change(function (m) {
+          var g = window.SUBJECTS.filter(function (x) { return x.id === id; })[0];
+          (g ? g.list : []).forEach(function (x) { m.drop = m.drop.filter(function (y) { return y !== x.id; }); if (inPlan.indexOf(x.id) < 0 && m.add.indexOf(x.id) < 0) m.add.push(x.id); });
+        });
+        else if (b.hasAttribute('data-rename')) {
+          var nn = (document.getElementById('mixName').value || '').trim();
+          if (!nn || nn === X.name) return;
+          if (SP.mixes()[nn]) { alert('You already have a mix with this name.'); return; }
+          var copy = SP.mixOf(o.mix); copy.name = nn; SP.saveMix(copy, o.mix);
+          location.href = SP.href(other({ mix: nn }), '#mix');
+        } else if (b.hasAttribute('data-delete-mix')) {
+          if (!confirm('Delete the mix "' + X.name + '"? Its ticks go with it.')) return;
+          SP.dropMix(o.mix); location.href = P.href('index.html');
+        } else if (b.hasAttribute('data-make-mix')) {
+          var n = SP.freeName((c ? c.employer : J.short) + ', ' + K.name.toLowerCase()), k0 = SP.key(o);
+          SP.saveMix({ name: n, card: o.card || '', job: o.card ? '' : o.job, kind: o.kind, add: [], drop: [] });
+          // The ticks, the modes and the answers read for this plan go with it.
+          P.update(function (s) { ['planDone', 'planMode', 'planState'].forEach(function (f) { if (s[f] && s[f][k0]) s[f]['mix:' + n] = JSON.parse(JSON.stringify(s[f][k0])); }); });
+          location.href = SP.href({ mix: n, time: o.time, role: o.role }, '#mix');
+        }
+      });
+      var find = document.getElementById('mixFind'), found = document.getElementById('mixFound');
+      if (!find) return;
+      find.addEventListener('input', function () {
+        var t = find.value.trim(), hits = t.length < 2 ? [] : M.findSubjects(t).slice(0, 12);
+        found.innerHTML = hits.map(function (x) {
+          var on = inPlan.indexOf(x.s.id) >= 0;
+          return '<li><button type="button"' + (on ? ' disabled' : ' data-add="' + esc(x.s.id) + '"') + '><span>' + esc(x.s.name) + '</span><small>' + esc(on ? 'in your mix' : x.at ? 'has: ' + x.at : x.s.can) + '</small></button></li>';
+        }).join('') || (t.length < 2 ? '' : '<li class="small muted">No subject or guide topic has this name. Try a shorter word.</li>');
+      });
+      if (location.hash === '#mix' && !inPlan.length) find.focus();
+    }
   }
 }, { need: ['map', 'plan'], more: function () {
-  var c = Prep.params.get('kind') && Prep.params.get('card');
-  return c && window.StudyPlan.cardFile(c) ? [window.StudyPlan.cardFile(c)] : [];
+  var SP = window.StudyPlan, x = Prep.params.get('mix'), m = x && SP.mixOf(x), c = (Prep.params.get('kind') && Prep.params.get('card')) || (m && m.card);
+  return c && SP.cardFile(c) ? [SP.cardFile(c)] : [];
 } });
 </script>
 </body>
