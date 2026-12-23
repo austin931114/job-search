@@ -24,18 +24,18 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 5 rounds; one candidate took 4 weeks (2024), another 2 months with "1-2 weeks of no communication between rounds" (undated). Shift5 publishes no steps, and no report covers a business role (as of 2026-12-23; [4] [15] [16]) [candidate reports only].
+Typical: 3 to 5 rounds. A marketing hire had an offer about a week after a 15-minute screen (interviewed 2020-11), a field engineer took 4 weeks (2024-06), and a software engineer 2 months with gaps of 1 to 2 weeks (2025-02-14); Glassdoor's average over its 10 reports is 21 days. Shift5 publishes no steps, and no report covers sales or revenue operations (as of 2026-12-23; [4] [15]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application | Greenhouse; cover letter required; the form asks work authorization and sponsorship | Nobody | Fit on paper, how you frame the gaps | [1] [2] |
-| 2 | Recruiter screen | Phone; length not reported | A recruiter | Background, logistics | [15] [16] [candidate reports only] |
-| 3 | Hiring manager | Length not reported | Probably from Growth, which this role partners with | Long-term fit, expectations | [16] [candidate reports only]; [inferred from JD] |
-| 4 | Team or technical panel, often with a take-home | Several people; the engineering take-home was a small build | The team | Practical work | [15] [candidate reports only] |
-| 5 | Final | Length not reported | The CEO (2024) or an engineering executive | Mission fit | [15] [16] [candidate reports only] |
+| 2 | Recruiter or HR screen | Phone; about 15 minutes with the head of people in one 2020 report | A recruiter or the people team | Background, fit, logistics | [15] [candidate reports only] |
+| 3 | Hiring manager | Behavioral, mostly fit, with time for your questions (Data Analyst, 2025) | Probably from Growth, which this role partners with | Fit, expectations | [15] [16] [candidate reports only]; [inferred from JD] |
+| 4 | Case study or take-home, presented to the team | Data Analyst (2025): a case on materials Shift5 provided, presented to the team with a deliverable; Field Engineer (2024): homework, then a panel of several people | The team | Practical work, presenting | [15] [candidate reports only] |
+| 5 | Final | Length not reported | The CEO (2020, 2024) or an engineering executive (2025) | Mission fit | [15] [16] [candidate reports only] |
 
-- One candidate got a Codility test after applying; role, date and content not given (as of 2026-12-23; [15]) [candidate reports only].
-- One candidate was declined after the final because Shift5 wanted someone more senior (undated; [15]) [candidate reports only]. The posting went up 2026-11-16, five weeks before you applied, so the loop may be far along (as of 2026-12-23; [2]).
+- Engineering applicants got a Codility test (software engineer, interviewed 2020-02) or a coding challenge (embedded software engineer, 2021-04) before the interviews; no business role reports a test (as of 2026-12-23; [15]) [candidate reports only].
+- A software engineer was turned down after the final because Shift5 wanted someone more senior (2025-02-14; [15]) [candidate reports only]. The posting went up 2026-11-16, five weeks before you applied, so the loop may be far along (as of 2026-12-23; [2]).
 
 ## What each round tests, and how to prepare (More important)
 

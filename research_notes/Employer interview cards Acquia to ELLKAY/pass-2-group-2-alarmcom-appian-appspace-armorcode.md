@@ -280,6 +280,11 @@ All candidate items are [candidate reports only] and were read as search summari
 - The 2026 date of the "who are our clients" report is uncertain.
 - Dataford's content is gated and may be generated.
 
+### Review 2026-12-23
+- Final round date: the 30-minute video round with two hiring managers from two customer success teams is a Customer Success Manager report dated March 2022, with the offer the next day (Glassdoor, https://www.glassdoor.ca/Interview/Appspace-Interview-E1202196-RVW70897070.htm and nearby reviews, search summaries only, 2026-12-23). Other loops ended differently: the US Director of Customer Success after two US customer success managers (New York, June 2022 or 2023 by different summaries), senior managers then someone in sales, or the CTO for a developer. So the card's claim that every reported loop ends with a final round of this kind was wrong; the card now keeps the round More important because every loop that describes its end has a final decision round with a more senior person or a second team, and one candidate was turned down there.
+- "Who are our clients?": a later summary tied it to Customer Success Manager reports, one dated February 2022; the 2026 date stays unconfirmed.
+- Time: a February 2022 customer success loop (recruiter, then a 30-minute video interview with two people from two customer success teams) took about two weeks (search summaries only, 2026-12-23).
+
 ## 4. ArmorCode: Forward Deployed Engineer (US) (row 140)
 
 ### Takeaway

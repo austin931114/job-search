@@ -24,14 +24,14 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 4 rounds. Glassdoor's RainFocus average is 21 days from 60 interviews, 40% positive; stages: one on one 24%, phone 22%, group panel 13%, presentation 12%, skills test 10%, background check 7%, drug test 7% (as of 2026-10-22; [13]) [candidate reports only]. Solutions Consultants average 26 days ([15]); a 2026 hire took 2 months ([16]), and a 2025 candidate never heard back after progressing ([17]) [candidate reports only].
+Typical: 3 to 4 rounds. Glassdoor's RainFocus average is 21 days from 60 interviews, 40% positive; stages: one on one 24%, phone 22%, group panel 13%, presentation 12%, skills test 10%, background check 7%, drug test 7% (as of 2026-10-22; [13]) [candidate reports only]. Solutions Consultants average 26 days ([15]); a 2026 hire took 2 months ([16]), and a 2025 candidate never heard back after progressing ([17]) [candidate reports only]. A Product Manager loop, outside Client Success, was a recruiter screen, the hiring manager, then a panel presentation that took several hours to prepare, over 2 weeks (as of 2026-10-22; [13]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter screen | Phone; length not reported | Recruiter | Background, SaaS experience, pay, shifts | [16], [18], [20] [candidate reports only] |
 | 2 | Hiring manager | Not reported | Likely a Client Care manager | Troubleshooting, case ownership, writing | [inferred from JD] |
 | 3 | Panel or one-on-ones | Several rounds (2026) | Peers, the direct manager, a department leader, sometimes the head of HR | Background fit, SaaS and event experience | [16], [18] [candidate reports only] |
-| 4 | Work exercise (possible) | Solutions Consultants: a work product (2026); an assignment presented to a director (2024) | A director | Decision making, clear presentation | [16] [candidate reports only]; no reports either way for this job |
+| 4 | Work exercise (possible) | Solutions Consultants: a work product (2026); an assignment presented to a director (2024); a Product Manager: a panel presentation (2026) | A director, or a panel | Decision making, clear presentation | [13], [16] [candidate reports only]; no reports either way for this job |
 | 5 | Background check, maybe a drug test | After the offer | None | Checks | [13] |
 
 - RainFocus prints no interview process on its careers page or postings (as of 2026-12-23; [5], [6]).
@@ -57,7 +57,7 @@ Typical: 3 to 4 rounds. Glassdoor's RainFocus average is 21 days from 60 intervi
 - Likely [inferred from JD]: a knowledge base article others used; staying calm in an interrupt-driven day; ownership when engineering joins.
 
 ### Possible work exercise (Less important)
-- No reports either way for this job. Solutions Consultants were judged on decision making, content and how systematically they presented ([16]) [candidate reports only]. Here the likely form is a written customer update or a ticket triage [inferred from JD].
+- No reports either way for this job. Solutions Consultants were judged on decision making, content and how systematically they presented ([16]), and a 2026 Product Manager said the panel presentation gave a clear read of strengths and gaps ([13]) [candidate reports only]. Here the likely form is a written customer update or a ticket triage [inferred from JD].
 
 ## Values and the behavioral round (Less important)
 

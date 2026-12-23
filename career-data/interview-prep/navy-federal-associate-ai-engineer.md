@@ -22,7 +22,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: a recruiter screen and one to three interviews; the interview stage "can typically take about 2-3 weeks" (as of 2026-12-23; [2]); reports run from a few weeks to about 3 months (as of 2025; [11]) [candidate reports only, 2 of 8].
+Typical: a recruiter screen, then one or two interviews (as of 2025; [11] [12]) [candidate reports only, 4 of 8]; the employer says the interview stage "can typically take about 2-3 weeks" and may have several rounds (as of 2026-12-23; [2]); reports run from a few weeks to about 3 months (as of 2025; [11]) [candidate reports only, 2 of 8].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
