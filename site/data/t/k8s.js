@@ -897,7 +897,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "kube proxy"
     ],
     "short": "The program on each node that makes a Service's cluster IP work, by sending traffic for it to one of the Pods behind it.",
-    "more": "It watches Services and EndpointSlices and writes rules on the node, with iptables by default, or ipvs or nftables. The cluster IP isn't on any machine: the rules catch traffic to it and pick a Pod at random. A headless Service has no cluster IP, so kube-proxy leaves it alone.",
+    "more": "It watches Services and EndpointSlices and writes rules on the node, with iptables by default, or nftables, which is planned to become the default later. The third mode, ipvs, has been deprecated since 1.35: as of December 2026 it is to be off by default from 1.40 and removed in 1.43. The cluster IP isn't on any machine: the rules catch traffic to it and pick a Pod at random. A headless Service has no cluster IP, so kube-proxy leaves it alone.",
     "ex": "A Service has the cluster IP 10.96.0.15. A request to 10.96.0.15:80 from any node goes to one of its three Pods.",
     "vs": "CoreDNS turns the Service's name into the cluster IP. kube-proxy gets the traffic from that IP to a Pod.",
     "test": "The Service resolves, but nothing answers, and its EndpointSlice is empty: kube-proxy has no Pod to send to, so look at the selector and readiness.",

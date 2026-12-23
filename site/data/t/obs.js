@@ -830,7 +830,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The program that runs on a host or as a container, collects metrics, logs and traces, and sends them to Datadog with the account's API key.",
     "more": "Its main settings file on Linux is /etc/datadog-agent/datadog.yaml, with the API key, the Datadog site and switches such as logs_enabled. Each integration, such as PostgreSQL, has its own conf.yaml under conf.d. After a change to a yaml file, restart the Agent.",
     "ex": "`sudo datadog-agent status` lists the running checks, and `sudo datadog-agent check postgres` runs one check once.",
-    "vs": "An API key lets the Agent send data. An application key, used together with an API key, lets a script read or change things through Datadog's API.",
+    "vs": "An API key lets the Agent send data. An application key, used together with an API key, lets a script read or change things through Datadog's API. For new scripts, Datadog now suggests an access token instead, which needs no API key.",
     "test": "Name the first three checks when nothing arrives from a host: outbound access or the proxy, the API key, and the site.",
     "see": [
       "dogstatsd",

@@ -20,7 +20,7 @@
 - Level and pay: the title says Mid/Senior; the requisition asks for "3+ years (6-10 years for Senior levels)", and one base band covers both, $88,970 to $287,910 ($97,860 to $316,750 in the DC metro), most of it above $150,000 (as of 2026-12-23; [1]). A 2025 FDE candidate says the offer started one level below their current one, with no room to negotiate (as of 2025-10-21; [13]) [candidate reports only]. Ask the recruiter which level they have in mind and which part of the band applies in Virginia.
 - The one exercise to practice: a requirements walk-through for a vague customer ask (your first five questions, how you confirm the success metric, how you write it back), plus the reported scenario of a client who insists on a different large language model than the one you proposed (as of 2025-10-21; [13]) [candidate reports only].
 - Biggest gap and the answer: you have not built on Salesforce, and in two 2026 reports the final interviewer wanted prior Salesforce experience (as of 2026-08-27 and 2026-12-16; [13]) [candidate reports only]. Say so, then map its building blocks (Agentforce topics, instructions and actions, Agent Script, Apex and Flow, Data 360) to agent work you have shipped: tools, approval steps, evaluation [inferred from JD].
-- Best "why us" fact: Salesforce started its FDE team in April 2025 with a goal of 1,000 FDEs, in pods of one Deployment Strategist and two FDEs that stay about three months with a client (as of 2025-11-19; [7]), and in September 2026 it named FDE one of four "hot" AI roles it is hiring for (as of 2026-09-18; [32]).
+- Best "why us" fact: Salesforce started its FDE team in April 2025 with a goal of 1,000 FDEs, in pods of one Deployment Strategist and two FDEs that stay about three months with a client (as of 2025-11-19; [7]); in September 2026 it named FDE one of four "hot" AI roles (as of 2026-09-18; [32]).
 - Limits to check: the posting is open until 2027-03-31; travel is about 25%, your limit; "Office - Flexible" means about three office days a week under Salesforce's hybrid guidelines (as of 2026-12-23 and 2024-07-09; [1] [34]). Ask how the travel is spread and what that means for Virginia - Remote.
 
 ## Interview steps, in order (More important)
@@ -57,14 +57,13 @@ Typical: 4 to 5 rounds; Glassdoor FDE reports list 4 rounds (a test and 2 interv
 ### Technical rounds: your AI work, agentic AI and the platform (More important)
 - What they probe (5 reports; follow-ups not reported): a one-hour round; replies said to prepare a RAG system you built, Agentforce and vector databases, and the poster expected live coding (as of 2025-12-11; [15]). In 2026: AI and Salesforce concepts plus hands-on knowledge (as of 2026-03-03); the generative AI landscape and LangChain (as of 2026-03-25); the tools, use case and outcome of your AI work, and any Salesforce apps you used (as of 2026-08-27); a lead FDE who reviewed your test code, then asked STAR questions (as of 2026-12-16) [candidate reports only] ([13]).
 - Reported (1 report, 2025-10-21): the client insists on a different large language model than the one you proposed; what do you do? [candidate reports only] ([13]). A likely chain: why your model; cost, speed and quality if you switch; how you prove it on the customer's own test set; what the data rules allow [inferred from JD].
-- Platform topics from a prep guide: permissions, Apex and Flow, governor limits (Salesforce's per-transaction caps), integration and guardrails (as of 2026-10-28; [22]); nearby platform roles in 2025 got governor limit questions [candidate reports only] ([19] [20]).
-- Likely: design an agent that takes real actions in a customer's system (tool calls, what must stay deterministic); check AI output before a customer depends on it; load data into Data 360, Snowflake or Databricks and validate it [inferred from JD] ([1]).
+- Likely: Apex, Flow and governor limits (Salesforce's per-transaction caps) from a prep guide (as of 2026-10-28; [22]), which nearby platform roles were asked in 2025 [candidate reports only] ([19] [20]); an agent that takes real actions in a customer's system; checking AI output before a customer depends on it; loading data into Data 360, Snowflake or Databricks [inferred from JD] ([1]).
 - Your angle: the engineering roadmap expects LLMs, MCP (a standard way to connect tools to a model), RAG and prompting ([3]), your strongest ground; for data, the Proptimal extraction fix ([Data Accuracy]: rows read went from 40 to all 301).
 
 ### Final round: requirements and the customer (More important)
 - What they probe (4 FDE reports): how you collect requirements, ask clarifying questions and talk with the business (as of 2025-10-21); prior Salesforce experience, with rejection feedback on too little shipped work and no formal leadership (as of 2026-08-27 and 2026-12-16); a demo and a project, on site (as of 2026-12-11) [candidate reports only] ([13]). Prep guides add a deployment that went wrong (as of 2026-10-28; [22]). A nearby Deployment Strategist final was in person in New York, on qualifying accounts and adoption (as of 2025-12-21; [16]) [candidate reports only].
 - Likely: a seller promised something the platform cannot do yet, since FDEs report platform gaps to product [inferred from JD] ([1]).
-- Your angle: practice the five questions, the metric check, a one-paragraph summary back to the business and a short demo of one agent you built; use the Volvo Cars support story ([Efficiency]: processing time cut 90%) as the customer problem you solved.
+- Your angle: rehearse the requirements walk-through and a short demo of one agent you built; use the Volvo Cars support story ([Efficiency]: processing time cut 90%) as the customer problem.
 
 ## Values and the behavioral round (More important)
 
@@ -87,7 +86,7 @@ Stories to have ready: Trust, the approval step you kept on an AI action before 
 2. "For someone in Northern Virginia, is the 25% travel on-site weeks at one customer, or a few days a month? What does Office - Flexible mean for Virginia - Remote?" ([1] [34])
 3. "How much of a typical build is in Agentforce Builder and Agent Script, and how much is Apex, Flow or outside code?" ([24])
 4. "How do you judge an engagement a success: the customer's own KPI, Agentic Work Units, or agents in production?" ([11] [1])
-5. "What does onboarding look like now, Ready in Six or something newer, and what separates a mid-level FDE from a senior one at review time?" ([7] [8] [1])
+5. "Is onboarding still Ready in Six, and what separates a mid-level FDE from a senior one at review time?" ([7] [8] [1])
 
 ## Site topics to study for this job (More important)
 
@@ -99,7 +98,7 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery` and [Break down a vague problem](../../site/subject.html?id=vague) `vague`: the final round on requirements.
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`, [Online tests](../../site/subject.html?id=tests) `tests` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the HackerRank step; confirm the test with the recruiter first.
 - More important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the 2026 test had an AI-assisted coding part, and a 2025 candidate got written AI rules ([13]); ask for them in writing.
-- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integration code; the design topic holds the site's notes on Salesforce API limits.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integration code and Salesforce API limits.
 - More important: [Salesforce platform basics for consultants and forward deployed engineers](../../site/interview.html?guide=se#t-sfdc), a topic in the solutions interview guide (Apex, governor limits, sharing, Platform Events, MuleSoft, Agentforce's parts): two 2026 reports say the final interviewer wanted Salesforce experience ([13]).
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a reported prep tip, and the STAR rounds.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Salesforce's agent prices, its latest quarter and the Braze deal, for "What do you know about our industry?".
@@ -116,9 +115,9 @@ Where the site differs: `rounds-fde` cites one report for Salesforce's timed cod
 
 ## Gaps and how to answer them (Less important)
 
-- No Salesforce platform work (report 017, section B; [35]): "I have not built on Salesforce yet. Agentforce actions are tools with permissions, which is what I built at Proptimal; here is how I would map it."
-- The senior bar, and a 2026 rejection that cited no formal leadership ([1] [13]): name components you owned and the 4 engineers you led at Proptimal, and ask for the mid level by name.
-- Snowflake and Databricks not used: tie them to your warehouse work at Yatta Ops ([Performance]: 20% faster) [inferred from JD].
+- No Salesforce platform work (report 017; [35]): "I have not built on Salesforce yet. Agentforce actions are tools with permissions, which is what I built at Proptimal."
+- The senior bar and a 2026 rejection for no formal leadership ([1] [13]): name the 4 engineers you led at Proptimal, and ask for the mid level by name.
+- No Snowflake or Databricks: tie them to your warehouse work at Yatta Ops ([Performance]: 20% faster).
 
 ## Sources (Can skip)
 

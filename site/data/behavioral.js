@@ -3179,7 +3179,6 @@ window.BEHAVIORAL = {
    "roles": [
     "analyst",
     "bi-ae",
-    "data-ai",
     "dc-capacity",
     "dc-tech",
     "devops",
@@ -3193,7 +3192,7 @@ window.BEHAVIORAL = {
    "theme": "Why this kind of job",
    "emp": [],
    "values": [],
-   "tip": "**More important.** In candidate reports, Google, Microsoft and Apple asked program and product manager candidates why they want that kind of job, and it often comes in the first minutes. Answer in about a minute, in four parts. 1. One real moment when the planning, coordinating or analysis part of a project was the part you liked best, and what you did in it. 2. How that part is most of this job. 3. What you did to check that you want this work: a course, a project, or talks with people who do it. 4. One thing you know you will give up, said plainly. If the job is close to your past work, say what is new in it for you instead. For a startup, add one line on pace and ownership; for a government-facing job, one line on the public mission. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**More important.** In candidate reports, Google, Microsoft and Apple asked program manager candidates why they want that kind of job, often in the first screen. Answer in about a minute, in four parts. 1. One real moment when the planning, coordinating or analysis part of a project was the part you liked best, and what you did in it. 2. How that part is most of this job. 3. What you did to check that you want this work: a course, a project, or talks with people who do it. 4. One thing you know you will give up, said plainly. If the job is close to your past work, say what is new in it for you instead. For a startup, add one line on pace and ownership; for a government-facing job, one line on the public mission. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
    "look": [
     "One real moment when the planning, coordinating or analysis part of past work was the part you liked best.",
     "What you did in that moment, with one result.",

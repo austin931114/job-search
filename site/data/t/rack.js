@@ -35,6 +35,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "blanking",
     "term": "Blanking panel",
     "topic": "rack",
+    "local": true,
     "match": [
       "blanking panel",
       "blanking panels",
@@ -52,7 +53,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "zh": "盲板",
     "py": "mángbǎn",
     "topics": [
-      "rack"
+      "rack",
+      "hardware"
     ],
     "roles": [
       "dc-tech"

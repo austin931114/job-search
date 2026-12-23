@@ -39,6 +39,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "degraded",
     "term": "Degraded array",
     "topic": "storage",
+    "local": true,
     "match": [
       "degraded"
     ],
@@ -54,7 +55,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "zh": "降级",
     "py": "jiàngjí",
     "topics": [
-      "storage"
+      "storage",
+      "safety"
     ],
     "roles": [
       "dc-tech"
@@ -67,6 +69,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "rebuild",
     "term": "Rebuild",
     "topic": "storage",
+    "local": true,
     "match": [
       "rebuild",
       "rebuilding",

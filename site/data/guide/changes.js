@@ -51,10 +51,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       }
     ],
     "sources": [
-      { "title": "AWS Lambda document history", "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html", "why": "Dates of Managed Instances, durable functions, MicroVMs, Web Functions and the Event Functions name." },
+      { "title": "AWS Lambda document history", "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html", "why": "Dates of Managed Instances, Web Functions and the Event Functions name." },
+      { "title": "AWS What's New: Lambda durable functions", "url": "https://aws.amazon.com/about-aws/whats-new/2025/12/lambda-durable-multi-step-applications-ai-workflows/", "why": "Durable functions, December 2, 2025." },
+      { "title": "AWS What's New: Lambda MicroVMs", "url": "https://aws.amazon.com/about-aws/whats-new/2026/06/aws-lambda-microvms/", "why": "MicroVMs, June 22, 2026." },
+      { "title": "AWS What's New: 1 MB asynchronous payloads", "url": "https://aws.amazon.com/about-aws/whats-new/2025/10/aws-lambda-payload-size-256-kb-1-mb-invocations/", "why": "From 256 KB to 1 MB, and how the larger payloads are billed." },
+      { "title": "AWS What's New: 200 MB streamed responses", "url": "https://aws.amazon.com/about-aws/whats-new/2025/07/aws-lambda-response-streaming-200-mb-payloads/", "why": "From 20 MB to 200 MB, and the runtimes that stream." },
       { "title": "AWS What's New: 30-minute on-demand Event Functions", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-lambda-30-minute-ondemand-event-functions/", "why": "The 30-minute limit, and the limits for Managed Instances." },
-      { "title": "Lambda runtimes", "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html", "why": "Current and deprecated runtimes, with the dates when create and update are blocked." },
-      { "title": "Lambda runtime deprecation policy", "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html", "why": "The notice period and the rules after a deprecation." },
+      { "title": "Lambda runtimes", "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html", "why": "Supported runtimes, and when create and update will be blocked on them." },
+      { "title": "Lambda runtime deprecation policy", "url": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html", "why": "The notice period, the rules after a deprecation, and the deprecated runtimes with their block dates." },
       { "title": "Lambda quotas", "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html", "why": "Payload sizes, concurrency and Web Function limits." },
       { "title": "Lambda SnapStart", "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html", "why": "Supported runtimes and container images." }
     ]
@@ -676,7 +680,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "CI builds fail with a pull rate limit error every afternoon. What do you suggest?",
-        "a": "The runners pull without logging in, so they count against the 100 pulls per 6 hours that anonymous pulls get, counted per IP address, so runners behind one NAT gateway share them. Log in to Docker Hub with an account, or copy the base images into your own registry, such as ECR, and pull from there."
+        "a": "The runners pull without logging in, so they count against the 100 pulls per 6 hours that anonymous pulls get. That limit counts per IP address, so runners behind one NAT gateway share it. Log in to Docker Hub with an account, or copy the base images into your own registry, such as ECR, and pull from there."
       }
     ],
     "sources": [
