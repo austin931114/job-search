@@ -104,7 +104,7 @@ Missing from the site:
 - Account-based marketing (ABM) and buying signals: job changes and website visits. The site defines intent signals (`gtm-build`) and the roles in a buying group (`discovery`), not these.
 - Mutual action plans: named in the posting.
 - Salesforce for a CSM: renewal opportunities and the views a CSM works from. "Leads, contacts, accounts and opportunities" (`crm-data`) defines Salesforce's records, but not a CSM's use of them.
-- Renewal and expansion talks against a net retention target, as the owner of the number. `ind-saas` now gives NRR and GRR medians, and its practice questions include a renewal where the customer cuts seats by 30%; planning a book of accounts against the target and leading the upsell talk are not covered.
+- Renewal and expansion talks against a net retention target, as the owner of the number. `ind-saas` now gives NRR and GRR medians, and the industry guide's practice questions include a renewal where the customer cuts seats by 30%; planning a book of accounts against the target and leading the upsell talk are not covered.
 
 ## Gaps and how to answer them (Less important)
 

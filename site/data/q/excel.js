@@ -917,7 +917,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "COUNTIF(range, criteria) counts the cells in a range that meet one condition. In `$A$2:A2` the start is locked and the end moves down as you fill, so each row counts its ID in the rows above it and itself. The first 101 gives 1 (FALSE), and each later copy gives 2 or more (TRUE). So TRUE marks only the extra copies: filter on TRUE to remove them and keep the first. To mark every copy, the first one included, lock both ends: `$A$2:$A$6`.",
+    "e": "COUNTIF(range, criteria) counts the cells in a range that meet one condition. In `$A$2:A2` the $ signs keep the start fixed, and the end moves down as you fill, so each row counts its ID in the rows above it and itself. The first 101 gives 1 (FALSE), and each later copy gives 2 or more (TRUE). So TRUE marks only the extra copies: filter on TRUE to remove them and keep the first. To mark every copy, the first one included, fix both ends: `$A$2:$A$6`.",
     "w": [
       "",
       "That is what `=COUNTIF($A$2:$A$6, A2)>1` gives. It counts the whole list, so the first 101 is marked too.",

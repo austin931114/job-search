@@ -110,7 +110,7 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 
 Missing from the site (site search, 2026-12-23; [25]):
 - Telecom and CPaaS basics: SIP (the protocol that sets up internet phone calls), phone numbers, A2P texting registration such as 10DLC (the US registration for business texts from 10-digit numbers), caller ID attestation. A bonus point in the posting, and SIP came up in Telnyx support interviews; the site has no SIP or 10DLC text, only the case "A third of the texts never arrive (Twilio)" (`mobile`), where US texts from a number not registered for a campaign are blocked.
-- Voice AI basics: the call loop of speech-to-text, the model and text-to-speech, turn-taking, and warm transfer to a person. The agents run on Telnyx voice AI. The site has pieces only: a practice question on streaming speech-to-text and its delays in the Applied AI engineering guide, and the EU AI Act duty to tell callers they are talking to an AI (`ind-saas`).
+- Voice AI basics: the call loop of speech-to-text, the model and text-to-speech, its latency, turn-taking, and warm transfer to a person. The agents run on Telnyx voice AI. The site has pieces only: a practice question on streaming speech-to-text and its delays in the Applied AI engineering guide, and the EU AI Act duty to tell callers they are talking to an AI (`ind-saas`).
 - Developer buying signals and product-led growth data (sign-ups, API usage, docs visits): named in the posting; `gtm-build` covers outside intent signals and lead scoring, but nothing covers scoring developers on how they use the product.
 
 ## Gaps and how to answer them (Less important)

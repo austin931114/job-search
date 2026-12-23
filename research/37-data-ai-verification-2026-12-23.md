@@ -213,4 +213,136 @@ Grouped by kind. "Where" names each item.
 
 Three more items keep their links and now mark "(our advice)" on the part their page does not back: q/aidata.js ae-aid-03 and ae-aid-08, and t/aidata.js verified-query.
 
+## Coverage by role type
+
+The counts below are of reports, accounts or postings, as the three coverage notes gathered them on 2026-12-23. Glassdoor, Reddit, LeetCode and 1point3acres refused automated reading, so most candidate accounts were read as search summaries or reposts, and small counts are hints, not rates. "How sure" uses the coverage notes' labels: High, Medium or Low. The owner is weak at algorithm puzzles, so the practical coding rounds (SQL, pandas, debugging and small take-homes) get their own lines in each group.
+
+### Data analyst jobs
+
+Data Analyst (RVO Health, Recidiviz), Senior or Risk Data Analyst (Capital One, Affirm, Freddie Mac), Statistical and Data Specialist (Fairfax County), Technology Product Analyst (Navy Federal) and AI Business Analyst (ELLKAY), plus workforce analytics (Hilton) and a BI analyst job (Onebrief), which the same check covered. Most of these titles open the data analyst study sheet; the AI Business Analyst title opens the business operations sheet, and the BI Analyst title the analytics engineer sheet ([coverage-analyst.md](../research_notes/Data%20and%20AI%20interview%20verification/coverage-analyst.md)).
+
+**What interviews test.** SQL, a business case and behavioral questions are the common core; what differs is the gate in front of them.
+
+- **Data Analyst.** Recidiviz prints a 30-minute intro call, then a 45-minute technical interview or a take-home with a follow-up, then 3 to 4 experience interviews, and its application form says the technical rounds are live SQL and Python with pandas ([Recidiviz careers](https://www.recidiviz.org/careers); High). RVO Health: 1 report (Low); its posting names LTV, retention, churn and experiments (High).
+- **Senior or Risk Data Analyst.** Capital One prints a Virtual Job Tryout of 20 to 45 minutes ([FAQ](https://www.capitalonecareers.com/faq)) and, for business analysts, a mini case and then a Power Day with two or three more cases (High for business analysts, Medium for data analyst titles). Candidate accounts name an online test 5 times, a take-home data challenge 5 or more times (Python, about 10 days), a Power Day of 4 rounds (2 cases, 1 behavioral, 1 data challenge) 4 times, and say the cases weigh most 2 to 3 times (Medium). The test matches CodeSignal's Data Analytics Assessment framework: 1 SQL task and 14 quiz tasks on data files in 70 minutes, with no need to finish ([CodeSignal framework (PDF)](https://discover.codesignal.com/rs/659-AFH-023/images/Data-Analytics-Skills-Evaluation-Framework-CodeSignal-Skills-Evaluation-Lab-Short.pdf), 2021; High for the format, Medium that Capital One uses this version). Affirm: 9 accounts, only 3 from 2024 or 2025: a case 4, a take-home or timed exercise 4, Python 4, SQL 3, slides 2 (Low to Medium); its Risk and Analytics posting names tiered cutoffs on fraud models. Freddie Mac prints a screen and then interviews with technical, example and behavioral questions ([Freddie Mac](https://careers.freddiemac.com/us/en/blogarticle/understanding-freddie-macs-recruitment-process); High); 3 reports from 2025 are for nearby roles (Low).
+- **Statistical and Data Specialist.** Fairfax County prints a screening in 10 business days, a Referred List of usually 10 to 15 applications, a panel of three or more, and in some processes an exercise, written test or performance test ([Fairfax hiring overview](https://www.fairfaxcounty.gov/hr/hiring-process-overview); High). Its posting says "Panel Interview and may include exercise". Accounts for other county jobs: a timed writing exercise 1, a written part and a data entry test 1, questions handed out before the interview 2 (Low to Medium).
+- **Technology Product Analyst.** Navy Federal's [FAQ](https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/faqs) and [interview guidance](https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/pages/interview-guidance), read directly: any assessment is named in the posting, the hiring team picks the panel, several rounds are possible, the questions are opinion, hypothetical and behavioral, STAR and an elevator pitch are advised, and candidates should avoid AI tools (High). A related posting names user stories and acceptance criteria.
+- **AI Business Analyst.** No ELLKAY report was found. A hiring platform's guide to business analyst interviews ([OfferZen, 2026-03-20](https://docs.offerzen.com/en/articles/14133944-interview-guide-for-business-analysts); Medium) lists a screen, technical skills (user stories, acceptance criteria, BPMN, swimlanes, AS-IS and TO-BE maps, Scrum, Kanban), a case or role play, and a final round.
+- **Hilton and Onebrief.** Hilton's posting requires Excel with pivot tables and VLOOKUP, and 3 of about 7 older accounts describe a one-way recorded video (Low). Onebrief's posting asks for a metrics catalog, complex SQL, and AI-written SQL that you check (High for the posting).
+- **Topics.** In one count of 30 SQL questions from 11 analyst interviews ([LearnSQL](https://learnsql.com/blog/sql-metrics-real-interviews); Bay Area tech; Medium), 12 split a metric by a dimension, 7 divided one total by another, 4 asked for a single KPI, 4 ranked, and 1 each asked for a running total, a moving average and a percent change. In the assessment framework, 4 of 14 quiz tasks are merges or joins, 2 conditional totals and 2 basic inference (High). Statistics is named in 38% of 2,585 data analyst ads and A/B testing in 7% (research note 32).
+- **How sure:** Low to Medium. There are 1 to 9 accounts per employer, and no report was found for the exact Hilton, ELLKAY, Onebrief, Navy Federal, Fairfax or 2025 Freddie Mac data analyst jobs.
+
+**Practical coding rounds.**
+
+- SQL: live or timed in every process except the public sector and Hilton. The depth asked is correct totals at the right grain, not puzzle speed; a "LeetCode medium" SQL round appears once at Affirm and once at Capital One.
+- pandas and Python: live at Recidiviz, the tool of Capital One's take-home, and named in 4 of 9 Affirm accounts.
+- Small take-homes: Capital One's data challenge (5 or more accounts), Affirm (4 of 9) and Recidiviz (the alternative to the live round), each followed by a discussion or a presentation.
+- Timed Excel: only Capital One's test is both timed and open to spreadsheets; Fairfax "may include" a performance test.
+
+**What the site had.** Strong SQL (39 quiz questions and 16 exercises) and case arithmetic. Statistics had 13 questions, cases 12, Excel 9, business analysis 4 (3 of them on NCUA rules) and public sector data 4. No Python exercise was tagged for analysts. "Funnel" appeared once (a sales funnel), and BPMN, swimlanes, process maps, one-way video and SQL medians appeared nowhere. Analyst tags were set on only 18 quiz questions (12 More important, 6 Less important), and the study sheet said "No count of reports".
+
+**What was added.** 45 quiz questions, 2 calculation exercises and 25 term cards; 3 pandas exercises tagged More important for analysts (pd-14 to pd-16); new guide parts Joins and grain, How to work a live SQL question, Designing a test, Model and measures, Fintech fraud and credit cutoffs, Requirements in practice, and The Fairfax panel and exercise; a rewritten ana-hiring section with Rules that differ by employer (AI tools, cases, panels, recorded video); the public sector panel round on the data analyst sheet; the metrics topic on the role page; and Navy Federal's process read directly.
+
+**What was cut or tagged Can skip.** Payment network economics (q/payments.js and t/payments.js, and both ana-pay parts): no current target job asks about it. NCUA interest rate risk (ba-04 to ba-06, nev, alm): Can skip unless the job is in asset liability management. Mortgage credit risk transfer and capital rules (cr-04, cr-07 to cr-13, crt, model-risk): asked nowhere. The posting details part of ana-sales.
+
+### BI and analytics engineer jobs
+
+Carrot (BI analytics engineer), BaubleBar and Elastic (analytics engineer), Coinbase (data analytics engineer) and Woolpert (BI developer) ([coverage-ae-de.md](../research_notes/Data%20and%20AI%20interview%20verification/coverage-ae-de.md)).
+
+**What interviews test.**
+
+- Of 26 candidate reports in research note 32: SQL 11, Python or coding 7 (3 of them puzzle-like or hard), data modeling 7, a business case or KPI work 6, a timed test 3, a take-home 1 (Medium). SQL is in 43 of 46 postings, dbt in 16 of 21 analytics engineer postings, and Python in 81% of analytics engineer and 48% of BI postings (High).
+- Carrot prints its steps: recruiter 30 minutes, hiring manager 45, panel interviews 45, and a 60-minute performance task ([Carrot posting](https://job-boards.greenhouse.io/carrotfertility/jobs/6144245004); High). BaubleBar's posting calls SQL the most important skill and names grain, cardinality, duplication and nulls ([BaubleBar posting](https://boards.greenhouse.io/baublebar/jobs/8303479); High).
+- Coinbase's 2024 page prints a 30-minute cognitive and culture test ([Coinbase](https://www.coinbase.com/blog/how-to-interview-at-coinbase); High for 2024); a senior analytics engineer account from July 2026 had 4 SQL and 2 Python questions in the technical screen (Medium).
+- Woolpert's posting asks for Power BI models, DAX, Power Query, row-level security, SQL and reconciling (High).
+- How sure: Medium. Most report rows are single reports, and no report was found for Carrot, BaubleBar, Elastic or Woolpert themselves.
+
+**Practical coding rounds.**
+
+- SQL: the first technical round. Four task patterns recur: join and aggregate at the right grain, window functions (top N, LAG, running totals), the latest row per key, and reconciling two numbers, with query speed as a follow-up.
+- Python: plain dictionaries and loops come first; a manager in research note 32 saw 29 of more than 35 people reach for pandas on a basic task and get stuck. pandas is named in 0 of the 8 saved postings.
+- Debugging: named in 6 of 8 saved postings.
+- Timed task or take-home: Carrot's 60-minute task, 3 timed tests and 1 take-home in 26 reports.
+
+**What the site had.** 227 quiz questions for the role, all tagged (119 More important, 103 Less important, 5 Can skip). Pandas appeared in only two quiz questions (py-13, py-14), and the analytics engineer sheet had no test round.
+
+**What was added.** 6 SQL exercises (ae-sql-s01 to s06: an SCD type 2 lookup on the change day, a MERGE change feed, a signup funnel, gaps and islands, a date spine, a fan-out), 3 SQL quiz questions, 9 Snowflake questions and 5 Snowflake cards; the 16 pandas exercises and 8 pandas cards of the data and AI worker; the round "Timed test or performance task" on the analytics engineer sheet; code-data raised to More important in its SQL round for analytics engineer titles.
+
+**What was cut or tagged Can skip.** No bi-ae tag changed. The vendor's benchmark numbers in the ae-aid section are Can skip.
+
+### Data engineer jobs
+
+FreeWheel (data engineer 2), EverHealth, Elliott Davis (associate data engineer) and Bold Orange (Snowflake data engineer) ([coverage-ae-de.md](../research_notes/Data%20and%20AI%20interview%20verification/coverage-ae-de.md)).
+
+**What interviews test.**
+
+- Over 11 data engineer sources, most read as summaries (Low): live SQL 6, a Python data task or live coding 6, behavioral or project talk 6 or more, data modeling 3, pipeline or system design 3, an online test 3 (Comcast on HackerRank, FreeWheel in 2017 on HackerRank, Capital One on CodeSignal with mostly algorithm questions), a take-home 3, Spark 1 or 2, and a separate debugging round 0.
+- Amazon's prep page for data roles says there are no brain teasers and asks for SQL, ETL, data modeling and one scripting language ([Amazon](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/data)). Meta's data engineer screen is described as 5 SQL and 5 Python questions in CoderPad (Low to Medium).
+- What the 8 saved postings name: SQL 8, data modeling 8, data quality 8, Python 7, debugging 6, optimizing 6, dbt 6, Snowflake 6, window functions 3, Airflow 3, streaming 3, JSON 3, reconciling 2, pandas 0, Hadoop 0 (High for what the postings say).
+- Snowflake data engineer: Bold Orange's posting asks for Snowpipe, Streams and Tasks, RBAC, cost tuning and SnowPro Core (or earning it within 90 days), and bans AI in its interviews ([posting](https://jobs.lever.co/bold-orange/187d856b-a86c-4cb9-9763-cefe867dc87c); High). Prep guides agree on streams and tasks, clustering cost, warehouse cost, Snowpipe against COPY, dynamic tables and the Query Profile (Medium); the SnowPro Core COF-C03 domain weights were mostly not read (Low).
+- AI rules on the coding sites: CoderPad and HackerRank let the employer switch an AI helper on and keep the log ([CoderPad](https://coderpad.io/resources/docs/interview/pads/interview-ai-assist/), [HackerRank](https://www.hackerrank.com/release/jan-2026); High), and CodeSignal has sold AI-assisted assessments since 2025-05-28 (Medium). Coinbase's engineering loop runs repo-based debugging and an AI-assisted assessment ([Coinbase, 2026-07-13](https://www.coinbase.com/blog/interviewing-engineers-in-the-ai-era-lessons-from-a-year-of-rebuilding), read through summaries; Medium).
+- How sure: Low for the round counts, High for the postings.
+
+**Practical coding rounds.**
+
+- SQL: first in 6 of 11, and in Amazon's page.
+- Python: 6 of 11; Meta's Python is plain data structures; no source names pandas directly, but CoderPad preloads pandas and HackerRank runs data questions in notebooks.
+- Debugging: 6 of 8 postings name it; no data engineer report has a separate debugging round, while Coinbase runs one for engineering titles.
+- Online tests with algorithm puzzles: 3 of 11; this is the one place in data engineer loops where a little puzzle practice pays.
+- Take-homes: 3 of 11 (Hugging Face, Tuva Health, Capital One's data challenge).
+
+**What the site had.** 139 quiz questions for role data-ai, none tagged; 1 script exercise (ae-s01); no data engineer test round.
+
+**What was added.** 16 pandas exercises (pd-01 to pd-16, in the new file scen/pandas.js), 6 Python quiz questions and 8 pandas cards; the round "Online test" on the data engineer sheet; data-ai tags on 228 BI-owned items and 117 items of the data and AI files; 9 Snowflake questions and 5 cards; the reconcile topic on the data-ai role page; dbt, pipes and code-read raised in their rounds.
+
+**What was cut or tagged Can skip.** Hadoop stays out of role data-ai (0 of 8 postings). Can skip for data-ai: Airflow 3 version details (pipe-03, pipe-09, airflow-timetable, airflow-deadline-alert; Airflow is in 3 of 8 postings), OpenLineage (pipe-openlineage, 0 of 122 saved postings), ADLS (cloud-16, adls-hierarchical-namespace), junk dimensions and bridges on history (mod-08, mod-13, junk-dimension), dbt microbatch, hard deletes and secret variables (dbt-04, dbt-14, dbt-microbatch, dbt-hard-deletes), recursive CTEs (dai-sql-15, sql-recursive-cte), NTILE (sql-ntile), Kafka and Flink operations (kraft, kafka-transactions, kafka-log-compaction, flink-savepoint), Azure networking and reliability cards (network-security-group, azure-private-endpoint, azure-service-endpoint, azure-resource-health, dai-availability-zone, azure-budget), glue-crawler and iterator-age, and py-04. Streaming in the technical round moved from More important to Less important (3 of 8 postings name it; More important if the posting names Kafka, Spark or streaming).
+
+### AI engineer jobs
+
+Applied AI Engineer (BJAK), Associate AI Engineer (Navy Federal, Optum, and Micron's AI Product Engineer), AI Growth Engineer (Sovos), Enterprise AI Enablement Engineer (QTS, Crane) and People Engineer as an AI engineer for HR (vCluster Labs) ([coverage-ai-eng.md](../research_notes/Data%20and%20AI%20interview%20verification/coverage-ai-eng.md)).
+
+**What interviews test.**
+
+- 30 AI engineer reports, 29 filed in 2026 (9 from aced.io, 21 from PracHub, 18 of those reposts): project deep dive 17, behavioral or hiring manager 16, recruiter 15, AI system design 13, practical coding 10, puzzle 8 (3 of them at big tech), classic ML 7, online test 6, take-home 6, evals 6, debugging 4, ML coding 1; AI tools allowed in 8 (Medium).
+- By employer type: AI startups (8 reports) gave a take-home in 5 and allowed AI tools in 5; banks, health care and enterprise employers (17) gave an online test in 5 and a take-home in 1.
+- Topics: agents and tool calling in 14 reports (and in 9 of the 13 AI design rounds), RAG 7, evals 6; in the 11 target postings, RAG 8, agents 8, evals 6, SQL 5, guardrails 4, data structures and algorithms 3, MCP 3, cost 2. Transformer internals came up in 6 reports and in 0 postings.
+- Employers' own pages (High): BJAK prints "Online assessment or practical task", a technical interview and a final round ([BJAK posting](https://jobs.ashbyhq.com/bjakcareer/a88550fb-d5ce-4ecf-ba8a-9583629a02d7)); Sovos prints a pre-employment assessment, a video interview, a recruiter and live interviews ([Sovos posting](https://recruit.hirebridge.com/v3/Jobs/JobDetails.aspx?cid=6875&jid=613322&locvalue=1170); the test is probably an aptitude test, an inference); vCluster prints six steps, including a 45-minute deep dive and "The Challenge", a work sample, presentation or technical assessment ([vCluster careers](https://www.vcluster.com/careers)); Navy Federal's posting says an assessment may be required and the interview stage usually takes 2 to 3 weeks ([job 34618](https://jobs.navyfederal.org/hcmUI/CandidateExperience/en/sites/nfcu/job/34618)); UnitedHealth Group says some positions require an online assessment and recorded answers are reviewed by a person ([UHG hiring process](https://www.unitedhealthgroup.com/careers/en/hiring-process.html)). Micron and NICE print no stages, and no interview report was found for the enablement titles.
+- How sure: Medium for the round counts; none of the 11 target employers is in the sample of 30.
+
+**Practical coding rounds.**
+
+- Practical coding or a take-home: 15 of 30. The tasks: API or async integration 5, an agent or LLM app build 3, extending or fixing existing code 4, cleaning, matching or analyzing data 3, an ML model 2, chunking and ranking documents 1.
+- Debugging existing code or logs: 4 of 30.
+- Puzzles: 8 of 30, 3 of them at big tech.
+- Take-homes: 6 of 30, 5 at AI startups; 2 of the 6 were agent builds.
+
+**What the site had.** Role data-ai showed only the llm and python items of the AI and coding sets: evals, AI tools, live coding and the AI design questions were in other roles. No item had a data-ai tag, the llm topic was Less important, the role had no script exercise, the ai-eng sheet had no online test or project round, and the People Engineer title opened no study sheet.
+
+**What was added.** 7 Python script exercises (dai-code-s01 to s07, in the new file scen/code.js: an eval harness, retries with an idempotency key, async calls under a limit, pagination, an AI-written patch, a webhook review, a chat token budget); 15 quiz questions and 10 cards on evals, agent safety, MCP and two classic algorithms; 5 LLM quiz questions and 6 LLM cards; the guide section ai-rnd and the subject rounds-ai; the rounds "Online test or practical task" and "Deep dive into your own project" on the ai-eng sheet; four Less important topics (AI system design, evals, live coding, AI tools) and the llm topic at More important on the data-ai role page; the evals, AI tools and AI design items brought into role data-ai with 42 tags; the People Engineer title now opens the ai-eng sheet.
+
+**What was cut or tagged Can skip.** Transformer internals (6 reports, 0 postings) got no subject. SageMaker and Bedrock details in q/aiml.js are Can skip for data-ai (0 of 11 postings name Bedrock). Foundry project and deployment details and prompt shields are Can skip. The cost topic moved from More important to Less important in the technical round (More important for BJAK).
+
+### Software engineer II or L2 jobs
+
+Twilio (L2), Lumen (Software Engineer II) and Appian (Software Engineer II) ([coverage-ai-eng.md](../research_notes/Data%20and%20AI%20interview%20verification/coverage-ai-eng.md)).
+
+**What interviews test.**
+
+- 30 reports for Software Engineer II, L2 or plain Software Engineer at mid-level US employers, 27 from 2026: behavioral or values 20, practical coding 17, a puzzle 14 (level stated in 7: easy 2, easy to medium 1, medium 3, medium to hard 1, hard 0), an online test 13 (HackerRank 4, CodeSignal 2), recruiter 11, system design 11, hiring manager 10, debugging existing code 9, code review 3, take-home 1; AI tools allowed in 12, all from May 2026 or later, and banned in 3 (Medium).
+- Employers' own pages: Twilio prints six steps, says "Tests and live interviews may use HackerRank" and recommends STAR ([Twilio](https://www.twilio.com/en-us/careers/candidate-resources)); Lumen uses a Vervoe skills assessment for some roles ([Lumen FAQ](https://jobs.lumen.com/global/en/faq)); Appian's 2024 blog prints a recruiter call, interviews with a technical assessment depending on the role, and a values interview ([Appian](https://careers.appian.com/blog/talent-acquisition/experienced-hire-interviewing-at-appian-what-to-expect-and-how-to-succeed)). (High; Appian's page is older.)
+- How sure: Medium. Only 3 reports are for Twilio, 1 for Lumen and none for Appian. Lumen's AI-native Software Engineer II title opens the ai-eng sheet; Appian's Cloud Operations title opens the devops sheet.
+
+**Practical coding rounds.**
+
+- Practical coding: 17 of 30, as small features, API integration from documentation (3) and object-oriented design while requirements change (4); an AI assistant was in 7 of them.
+- Debugging existing code: 9 of 30 (failing tests in an existing project), with an AI assistant in 4; code review 3.
+- Puzzles: 14 of 30, at medium level where stated, never hard alone. This is the one job type where algorithm puzzles are More important.
+- Take-homes: 1 of 30 (7 days, AI allowed).
+
+**What the site had.** No online test round and no round on existing code on the swe sheet; algorithm practice only in q/livecoding.js, outside role data-ai.
+
+**What was added.** The rounds "Online test" and "Debug or review code that exists" on the swe sheet; the guide part Software engineer II loops in ai-rnd; two algorithm quiz questions (lc-20 on a heap, lc-21 on breadth-first search) and a heap card; code-read as a More important subject of the new round; the AI patch and webhook review exercises (dai-code-s05, dai-code-s06).
+
+**What was cut or tagged Can skip.** Nothing was tagged Can skip for this sheet. The take-home round now says "Rare at this level: 1 of 30 reports".
+
 <!-- NEXT -->

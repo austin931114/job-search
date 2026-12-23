@@ -144,11 +144,11 @@ Left without a note:
 
 ## 4. Checks
 
-- `mdcheck.js` (a scratch script) on note 36 after all edits: "36-solutions-gtm-verification-2026-12-23.md: 352 lines, 12 tables, 166 table rows after headers, 0 code blocks, 13 relative links checked, 0 problems." Every table row has its header's cell count, every relative link points to a file that exists, the link reference definitions at the end are unchanged and still used, and there is no em or en dash. As asked, the link to the report that is still being written, `../reports/Solutions%20and%20GTM%20prep%20second%20review.md`, was not checked.
-- A line by line comparison with the copies made before the first edit and before the notes: 29 lines changed by steps 1 to 6 and the later request (63, 100, 109, 114, 127, 139, 160, 171, 172, 174, 175, 176, 177, 178, 181, 192, 208, 231, 250, 255, 270, 281, 316, 317, 321, 322, 329, 331, 332), 13 lines by the notes (66, 113, 127, 131, 139, 191, 209, 233, 244, 249, 256, 258, 266). No other line changed.
+- `mdcheck.js` (a scratch script) on note 36 after all edits: "36-solutions-gtm-verification-2026-12-23.md: 393 lines, 13 tables, 177 table rows after headers, 0 code blocks, 19 relative links checked, 0 problems." Every table row has its header's cell count, every relative link points to a file that exists, the link reference definitions at the end are unchanged and still used, and there is no em or en dash. As asked, the link to the report that is still being written, `../reports/Solutions%20and%20GTM%20prep%20second%20review.md`, was not checked.
+- A line by line comparison with the copies made before the first edit and before the notes: 29 lines changed by steps 1 to 6 and the later request (63, 100, 109, 114, 127, 139, 160, 171, 172, 174, 175, 176, 177, 178, 181, 192, 208, 231, 250, 255, 270, 281, 316, 317, 321, 322, 329, 331, 332), 13 lines by the notes (66, 113, 127, 131, 139, 191, 209, 233, 244, 249, 256, 258, 266), and lines 339 to 379 were added at the end (section 7). No other line changed.
 - At the end, every replacement and every new text in sections 1 and 2 was still in note 36, with no Current text left outside it (51 rows have a text; the other 8 are checks of copies, whose note says what was found). RC-23's Replacement is the site's text, with its source keys, so it is not in note 36; RG-33 put the same words on line 192.
 - Links that a fix adds, opened on 2026-12-23: the HubSpot page that RF-13 names (HTTP 200) and the Gmail Help page that RA-22 names (HTTP 200). In the corrections file, the two links in the corrected texts of RE-49 and RE-51 also open: the Amazon posting (HTTP 200, after a redirect) and the archived Honeycomb blog (HTTP 200). The notes add no link.
-- `mdcheck.js` on [count_note_corrections.md](count_note_corrections.md): "count_note_corrections.md: 795 lines, 1 tables, 8 table rows after headers, 77 code blocks, 55 relative links checked, 0 problems." On this log: "fixes_applied_note36.md: 175 lines, 3 tables, 70 table rows after headers, 8 code blocks, 3 relative links checked, 1 problems."
+- `mdcheck.js` on [count_note_corrections.md](count_note_corrections.md): "count_note_corrections.md: 795 lines, 1 tables, 8 table rows after headers, 77 code blocks, 55 relative links checked, 0 problems." On this log: "fixes_applied_note36.md: 222 lines, 3 tables, 70 table rows after headers, 9 code blocks, 4 relative links checked, 0 problems."
 - The corrections file says that the site already uses the corrected counts. A script searched the site files for the old wording (for example "4 of 4" Leidos panels, "usually first", Veeva's 22, ProServe coding in 4 of 9, "required at Kin", tests for commission analysts, the old growth operations counts, "partner manager on sell-to", the dead Honeycomb, LeadDev and Amazon links, "50% to 71%" and the old GTM counts of 20 employers) and found none of it. It found the new counts: Veeva's 19, ProServe's 3 of 9, Kin's list, 7 of 8, 30 GTM engineer postings, 8 of 11 enablement postings with training, the archived Honeycomb link, and three of the four Leidos reports with panels.
 - The "about 30%" figure for Python or SQL: no site text uses it. The site cites GTME Pulse once, in topic `gtmmeasure` of `site/data/interview/revops-topics-1.js`, for the point that not tying the work to revenue is a common reason for a no.
 - Items held: none.
@@ -172,3 +172,50 @@ The closing placeholder line that the task first asked for was replaced, at the 
 | Copies of facts corrected elsewhere | 0 | 3 | 9 | 0 | 12 |
 | Notes on lines that keep the first pass's record | 13 | 0 | 0 | 0 | 13 |
 | All rows of section 1 | 41 | 4 | 14 | 0 | 59 |
+
+## 7. The section added at the end of note 36
+
+At the coordinator's last request, the section "Second review, 2026-12-23" was added at the end of note 36, right before the link reference definitions, which keep their text. It is lines 339 to 379 (41 lines, the last of them blank). A script inserted it: right before writing it read the note again, checked that the first definition line occurred exactly once and that the heading was not there yet, and after writing it checked that every other line was unchanged. Its numbers come from [fixes_applied_summary.md](fixes_applied_summary.md), which a script computed from the notes and logs in this folder, and its facts from the fixes it names. As asked, its link to the report, which was still being written, was not checked. Its exact text:
+
+```text
+## Second review, 2026-12-23
+
+On 2026-12-23 a second review checked the changes that this note describes, and this note itself. Seven review notes went row by row through the claims, counts, tags and links of the revops guide and its term cards, practice and quiz questions, the solutions guide, the earlier fixes, and the study sheets with this note, against their sources, and two gap checks recounted the GTM engineer postings and read the enablement postings open that day. Each fix names its Current text and its Replacement; the fixers applied them with scripts that wrote only when the Current text occurred exactly once, and lines here that record the first pass keep their words; where the second review changed a fact, a short "Second review" note follows it.
+
+| Total | Number |
+|---|---|
+| Rows checked in the seven reviews | 958: Correct 751, Partly right 157, Wrong 13, Outdated 11, Cannot verify 26 |
+| Rows checked in the enablement check | 6: Correct 2, Partly right 1, Cannot verify 3 |
+| GTM engineer postings recounted | 30 |
+| Fix entries in the nine notes | 256 |
+| Applied | 206: 175 in site files, 31 in research notes |
+| Adapted to text that had changed | 3 |
+| Already done | 6 |
+| Held | 2 (RF-5 and RG-21) |
+| No change needed, as the entry itself says | 5 |
+| Recorded in count_note_corrections.md, because the count notes are not edited | 34 |
+
+Main errors found and fixed:
+
+- **Founders in GTM engineer loops:** 6 of 8 include a founder or the CEO, not 6 of 8 a founder (RA-12, RA-19; RG-25 in this note).
+- **Win rate:** won divided by won plus lost, counted from the same stage as the pipeline, as HubSpot does it. Salesforce's page divides won deals by all qualified opportunities, so say which base you use (RA-16, RC-1).
+- **Pipeline coverage:** open pipeline divided by the target for the period, as HubSpot defines it. Partway through the period you can divide by what is left of the target, if you say so (RA-17, RC-2, RC-3).
+- **Growth operations counts:** posting G7, read in full, raises pipeline reporting to 7 of 8, PWin or competitive intelligence to 3 of 8, federal market research to 4 of 8 and executive reporting to 3 of 8 (RB-1, RB-3, RB-7, RB-8, and their copies in this note).
+- **Leidos panels:** three of the four Leidos reports describe panels, not all four, and a panel is two or more people, not two to four (RA-3, RA-15; RG-39 in this note).
+- **AWS Professional Services coding:** some coding in 3 of 9 reports, not 4, and 4 of the 9 say there was no LeetCode or no coding question (RE-19; RG-34 in this note).
+- **Veeva:** a personality test in every presales consultant posting that prints its steps, 19 of its 32 on 2026-12-23, not "all 22" (RE-31, RE-32).
+- **Amazon's AI assistant:** in January 2026 Amazon said that its technical assessments for software development engineers now let candidates work with an AI assistant, not that its online coding test has come with one since then (RF-8, RF-9; RF-11 in this note).
+- **Cisco's posting:** it names software licensing, building quotes and tracking orders, so "not quoting" was wrong (RF-6, RF-7; RF-12 in this note).
+- **Salesforce merges and sandboxes:** the main record's values win in an Apex merge, but on the merge screen you choose the values to keep (RC-8 to RC-10). Follow MasterRecordId again when a survivor was itself merged away later, and read merged-away records while the Recycle Bin keeps them, up to 15 days (RD-3). A Full sandbox copies all the data, and a Partial Copy sandbox a sample of it (RC-14).
+- **Tags on questions:** 28 tag fixes on the revops practice questions (4) and the sales operations quiz (24): 9 tags changed or completed, and 19 added where a question had none (RD-13 to RD-40).
+- **Study sheets:** round times now follow the evidence, for example 30 to 90 minutes for the demo round and 45 minutes to 2 hours for the forward deployed case (RG-2, RG-5, RG-6, RG-11, RG-12). GTM Systems Engineer now lands first on the GTM sheet instead of devops, and Integrations Engineer and Sales Strategy and Operations Analyst, which reached no sheet, now reach theirs (RG-19, RG-20, RG-22).
+- **GTM engineer counts:** the counts of 20 employers, which no file lists, so nobody could rerun them, were replaced by a recount of 30 postings (RX1-1 to RX1-9).
+
+**GTM engineer recount.** 30 postings, read on 2026-12-23: enrichment in 20 of 30 and SQL in 18 of 30, lower than the old 18 of 20 and 16 of 20. All three tags hold: topic enrich (More important), topic gtmmeasure (More important) and key idea 17 in revops-review.js, deliverability (Less important). Details in [gtm_postings_recount.md](../research_notes/Solutions%20and%20GTM%20prep%20second%20review/gtm_postings_recount.md).
+
+**Enablement roles.** None of the 11 enablement postings open on 2026-12-23 prints its interview steps, and 8 of them include training other people, so the topic "Product enablement engineer" stays More important. The 15-minute length of the teaching session is now given as one candidate's report (RX2-1 to RX2-7). Details in [enablement_roles_check.md](../research_notes/Solutions%20and%20GTM%20prep%20second%20review/enablement_roles_check.md).
+
+**Still open.** 29 rows stay Cannot verify: 9 rest on Glassdoor or Reddit, which refuse automated reads; 8 on links that refuse automated reads, most of them on developer.salesforce.com (where a fact was at stake, it was read in Salesforce's official PDF guides instead); 5 on postings that are closed, gone, refused or not listed; 2 on interview prep sites that refused reads; and for 5 no source was found. RG-21, a title pattern in another session's job family, is held and handed over, and RF-5 is held because RD-6 and RD-7 replaced it. Copies of old wording in other sessions' files are listed in section 6 of the summary. Lines 208 and 232 keep "cloud basics in 6 of 9", on which two review rows differ (N-23 and V-72).
+
+Records: [the second review's notes](../research_notes/Solutions%20and%20GTM%20prep%20second%20review/), [count_note_corrections.md](../research_notes/Solutions%20and%20GTM%20prep%20second%20review/count_note_corrections.md), [fixes_applied_summary.md](../research_notes/Solutions%20and%20GTM%20prep%20second%20review/fixes_applied_summary.md), and the report, [Solutions and GTM prep second review](../reports/Solutions%20and%20GTM%20prep%20second%20review.md).
+```
