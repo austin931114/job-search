@@ -95,7 +95,7 @@
     { level: "hard", imp: "more", q: "Your agent runs inside a web request, and the user closes the tab halfway. What breaks, and how do you redesign it?",
       a: "The run dies with the request and can leave an action half done. Run agents as background jobs that save their state after every step, as a LangGraph checkpointer does [[lg_persist]], so they resume or report. Make every action safe to repeat." },
     { level: "hard", imp: "more", q: "A legal assistant searches 2,000 contracts, and top-5 retrieval misses many clauses. Name three changes and how you would measure them.",
-      a: "Add keyword search merged with RRF; add a line of context to each chunk before embedding, which Anthropic reported cut failed retrievals by 49%, and by 67% with reranking [[a_retr]]; and retrieve more, then rerank to the best 20. Measure recall at 20 on 100 labeled questions, before and after each change." },
+      a: "Add keyword search merged with RRF; add a line of context to each chunk before embedding and keyword indexing, which Anthropic reported cut failed retrievals by 49%, and by 67% with reranking [[a_retr]]; and retrieve more, then rerank to the best 20. Measure recall at 20 on 100 labeled questions, before and after each change." },
     { level: "hard", imp: "more", q: "Design an eval for an agent that books meeting rooms.",
       a: "Tasks with a known end state in a test calendar. Grade the outcome, the right room booked and no double booking, not the steps [[a_evals]]. Add full rooms and vague requests, run each task 3 times and report pass^3, and use a judge only for the reply text." },
     { level: "hard", imp: "more", q: "Plan the rate limits for 50 app servers that share one provider limit of 2,000,000 input tokens a minute.",

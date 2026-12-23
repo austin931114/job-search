@@ -308,6 +308,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       coverage_fde: { g: CAND, t: "Our note: the count of ProServe and solutions candidate reports (2026-12-23)", u: REPO + "research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_fde_implementation.md" },
 
       // Prep sites and the press
+      keeper_dataford: { g: PREP, t: "Dataford: Keeper Security interview guide, naming Predictive Index assessments (read as a search summary)", u: "https://dataford.io/interview-guides/keeper-security/marketing-analytics-specialist" },
       cb_prepfully: { g: PREP, t: "Prepfully: the Coinbase software engineer interview guide", u: "https://prepfully.com/interview-guides/coinbase-software-engineer.md" },
       eleven_aced: { g: PREP, t: "Aced: the ElevenLabs forward deployed engineer interview", u: "https://www.aced.io/guides/elevenlabs-forward-deployed-engineer-interview" },
       sf_scaler: { g: PREP, t: "Scaler: Salesforce forward deployed engineer interview questions (October 2026)", u: "https://www.scaler.com/topics/salesforce-forward-deployed-engineer-interview-questions/" },

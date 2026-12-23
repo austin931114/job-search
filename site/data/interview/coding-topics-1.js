@@ -245,7 +245,9 @@
         { q: "Return every project tied for the most employees.",
           a: "Count per project, then keep the counts equal to the largest count, or `DENSE_RANK() OVER (ORDER BY n DESC) = 1`. `ORDER BY n DESC LIMIT 1` is wrong because it drops the tie; on the example it must return both p1 and p2 (tested)." },
         { q: "Do it without a window function and without LIMIT.",
-          a: "The correlated count: keep the salary with exactly N minus 1 distinct salaries above it. It runs once per row, so say it is slow on a big table." }
+          a: "The correlated count: keep the salary with exactly N minus 1 distinct salaries above it. It runs once per row, so say it is slow on a big table." },
+        { q: "One salary is NULL. Does your answer change?",
+          a: "It can. PostgreSQL puts NULLs first in a descending sort, so `DENSE_RANK` and the `OFFSET` method returned 90 as the third highest; SQLite and DuckDB put them last and returned 80 (tested). [[pg-select]] The correlated count gave 80 in all three. Add `WHERE salary IS NOT NULL`, and say why." }
       ],
       q: "Find the third highest salary.",
       a: "First I ask whether ties count once. If two people earn 90, is 80 the third highest or the fourth? Usually the question means distinct salaries, so I use DENSE_RANK, which gives tied values the same rank and leaves no gap. ROW_NUMBER would wrongly return 90 here, and RANK would skip rank 3 altogether. Then I keep rank 3. If there are fewer than three distinct salaries, a plain filter returns no rows, and most graders want NULL, so I wrap it: SELECT MAX of the salary from the ranked rows where the rank is 3. MAX over no rows returns NULL. Without window functions, SELECT DISTINCT salary ordered from high to low with LIMIT 1 OFFSET 2 works, inside a scalar subquery so it also gives NULL. A third way is a correlated count: keep the salary with exactly two distinct salaries above it. On my sample all three return 80.",
@@ -254,7 +256,7 @@
       terms: ["dense-rank", "sql-rank"],
       see: "db#t-window",
       deep: [
-        "**Top N per group with ties.** `DENSE_RANK() <= 3` can return more than 3 rows per group. `ROW_NUMBER() <= 3` returns exactly 3 but drops a tie at random unless you add a tie-breaker. Say which one you chose and why."
+        "**Top N per group with ties.** `DENSE_RANK() <= 3` can return more than 3 rows per group. `ROW_NUMBER() <= 3` returns at most 3, and when a tie crosses the cut, which tied row stays is not fixed unless you add a tie-breaker. Say which one you chose and why."
       ] },
     { id: "latest", group: "sql", imp: "more", title: "The latest row per key, and a cheap upsert",
       why: "Deduplication and the latest row are 7 of 87 SQL questions (our count): each customer's most recent loan (SQL-084, Remitly, prep site) [[p-remitly]], current follows from a log of follow and unfollow events (SQL-038, Meta, prep site) [[p-prachub-de3]], returning duplicate rows (SQL-063) and deduplicating early with `ROW_NUMBER` (SQL-062, Coinbase, prep site). [[p-iq-coinbase]] Updating a cumulative history table cheaply (SQL-065, Snowflake) is the one upsert question, from a search extract only.",

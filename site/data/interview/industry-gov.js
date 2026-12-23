@@ -60,9 +60,9 @@
   });
 
   G.ideas.push(
-    { imp: "more", t: "Public sector: money follows two calendars, July 1 and October 1", d: "Virginia counties budget from July 1, the federal government from October 1. After the record 43-day shutdown (October 1 to November 12, 2025) and a Homeland Security lapse (February 14 to April 30, 2026), most federal agencies now run on a continuing resolution through March 19, 2027. A continuing resolution keeps last year's level and usually blocks new programs, so new awards wait. [[gov_ffx gov_crfb26 gov_crfb27]]" },
-    { imp: "more", t: "Public sector: Northern Virginia's counties are under budget pressure", d: "Northern Virginia lost 12,400 federal jobs from December 2024 to December 2025. Fairfax gets 64.6% of its General Fund revenue from real estate taxes and cut 105 positions in its FY2027 budget. Loudoun leans on data center taxes, $794.8 million of computer equipment tax alone in its FY2026 proposal, and paused votes on new data centers on November 17, 2026. [[gov_ffx gov_ldnrev gov_ldnpause]]" },
-    { imp: "less", t: "Public sector: rule deadlines that touch data work", d: "Fairfax and Loudoun must make web pages, dashboards and PDFs meet WCAG 2.1 AA by April 26, 2027. FedRAMP's consolidated rules become mandatory on January 1, 2027, CMMC third-party assessments have been paused since July 13, 2026, and federal agencies must apply minimum safeguards to high-impact AI. No saved posting names any of these rules, so know each in one sentence. [[gov_ada gov_cr26 gov_hunton gov_m2521 count]]" }
+    { imp: "more", t: "Public sector: money follows two calendars, July 1 and October 1", d: "Virginia counties budget from July 1, the federal government from October 1. After the record 43-day shutdown (October 1 to November 12, 2025) and a Homeland Security lapse (February 14 to April 30, 2026), most federal agencies now run on a continuing resolution through March 19, 2027. A continuing resolution keeps last year's level and usually blocks new programs, so new awards wait. [[gov_ffx gov_crfb26 gov_crfb27 gov_hr1520 gov_crs_cr]]" },
+    { imp: "more", t: "Public sector: Northern Virginia's counties are under budget pressure", d: "Northern Virginia lost 12,400 federal jobs from December 2024 to December 2025. Fairfax gets 64.6% of its General Fund revenue from real estate taxes and cut 105 positions in its FY2027 budget. Loudoun leans on data center taxes, $879.1 million of computer equipment tax alone in its FY2027 budget and about $1.3 billion with their real property tax, and paused votes on new data centers on November 17, 2026. [[gov_ffx gov_ldn27 gov_ldnpause]]" },
+    { imp: "less", t: "Public sector: rule deadlines that touch data work", d: "Fairfax and Loudoun must make web pages, dashboards and PDFs meet WCAG 2.1 AA by April 26, 2027. FedRAMP's consolidated rules become mandatory on January 1, 2027, the CMMC requirement for third-party assessments has been paused since July 13, 2026, and federal agencies must apply minimum safeguards to high-impact AI. No saved posting names any of these rules, so know each in one sentence. [[gov_ada gov_cr26 gov_hunton gov_crs_cmmc gov_m2521 count]]" }
   );
 
   G.topics.push(
@@ -79,9 +79,10 @@
         head: ["Metric", "Formula or meaning", "A real number with its date"],
         rows: [
           ["Real estate tax share", "Real estate tax / General Fund revenue", "Fairfax: 64.6%, FY2027 [[gov_ffx]]"],
-          ["Data center tax share", "Data center taxes / General Fund revenue. Name the base", "Loudoun: $794.8 million of $3.0 billion (26.5%) from computer equipment tax alone, FY2026 proposal [[gov_ldnrev]]"],
+          ["Data center tax share", "Data center taxes / General Fund revenue. Name the base", "Loudoun, FY2027 adopted: $879.1 million of $3.22 billion (27.3%) from computer equipment tax alone; about $1.3 billion (40%) with data centers' real property tax [[gov_ldn27]]"],
           ["Backlog and funded backlog", "Signed work not yet delivered. Funded: the customer has committed money to it", "Leidos: $49.6 billion, $11.1 billion funded, November 3, 2026 [[gov_leidos]]"],
-          ["Book-to-bill", "Net bookings / revenue in the same period. Above 1.0, backlog grows", "Leidos, Q3 2026: $5.5 billion / $4.63 billion = 1.2 [[gov_leidos]]"]
+          ["Book-to-bill", "Net bookings / revenue in the same period. Above 1.0, backlog grows", "Leidos, Q3 2026: $5.5 billion / $4.63 billion = 1.2 [[gov_leidos]]"],
+          ["Revenue by contract type", "Revenue from one contract type / all revenue. Under fixed price the contractor carries any overrun", "Leidos, nine months to October 2, 2026: 45% cost-reimbursement or incentive fee, 40% firm fixed price, 14% time and materials [[gov_leidos10q]]"]
         ]
       },
       more: [

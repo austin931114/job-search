@@ -297,7 +297,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Windows 11 needs a compatible 64-bit processor of 1 GHz or more with 2 or more cores, 4 GB of memory, 64 GB of storage, UEFI firmware with Secure Boot, TPM 2.0, a DirectX 12 graphics card with a WDDM 2.0 driver, and a 720p display larger than 9 inches. Windows 10 support ended on October 14, 2025.",
+    "e": "Windows 11 needs a compatible 64-bit processor of 1 GHz or more with 2 or more cores, 4 GB of memory, 64 GB of storage, UEFI firmware that is Secure Boot capable, TPM 2.0, a DirectX 12 graphics card with a WDDM 2.0 driver, and a 720p display of 9 inches or more. Windows 10 support ended on October 14, 2025.",
     "w": [
       "",
       "The minimum is 4 GB.",
@@ -1011,7 +1011,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "MBR disks hold only four partition entries; on GPT disks Windows allows up to 128 partitions, and 64-bit Windows starts from GPT only on UEFI. With Secure Boot, the firmware checks the signature of the boot software, including the operating system, so a tampered boot loader does not run. Windows 11 needs both.",
+    "e": "MBR disks hold only four partition entries; on GPT disks Windows allows up to 128 partitions, and 64-bit Windows starts from GPT only on UEFI. With Secure Boot, the firmware checks the signature of the boot software, including the operating system, so a tampered boot loader does not run. Windows 11 needs UEFI firmware that is Secure Boot capable.",
     "w": [
       "",
       "Firmware does not change the processor's speed.",
@@ -1079,7 +1079,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Generalizing strips the details that belong to one computer. A common run is `sysprep.exe /generalize /shutdown /oobe`, and DISM then captures the image. Store app updates installed after setup can make Sysprep fail, and its logs are in `%WINDIR%\\System32\\Sysprep\\Panther`.",
+    "e": "Generalizing strips the details that belong to one computer. A common run is `sysprep.exe /generalize /shutdown /oobe`, and DISM then captures the image. Installing or updating Microsoft Store apps before you generalize makes Sysprep fail, and its logs are in `%WINDIR%\\System32\\Sysprep\\Panther`.",
     "w": [
       "",
       "Updates come from Windows Update or the management tool.",

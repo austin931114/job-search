@@ -218,7 +218,7 @@
         { q: "What's the difference between the ID token and the access token?",
           a: "The ID token tells the app who signed in. The access token is for the API, and says what's allowed. [[j_oidc]]" },
         { q: "What is today's best practice for OAuth?",
-          a: "RFC 9700, from January 2025. Don't use the implicit grant, the old flow that put the token in the address bar. Never use the password grant, where the app asks for the user's password itself. Use PKCE in every public client, meaning an app that can't keep a secret, such as a phone or browser app. OAuth 2.1, which gathers these rules, is still an IETF draft (draft 18, December 11, 2026). [[rfc9700 oauth21]]" }
+          a: "RFC 9700, from January 2025. Don't use the implicit grant, the old flow that put the token in the address bar. Never use the password grant, where the app asks for the user's password itself. Use PKCE in every public client, meaning an app that can't keep a secret, such as a phone or browser app, and it's recommended for server apps too. OAuth 2.1, which gathers these rules, is still an IETF draft (draft 18, December 11, 2026). [[rfc9700 oauth21]]" }
       ] },
     { id: "web-cors", group: "web", imp: "more", title: "CORS, and why it fails",
       terms: ["origin-web", "cors", "preflight", "curl", "http-401"],

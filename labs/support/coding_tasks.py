@@ -6,7 +6,7 @@
     python3 coding_tasks.py --answers   tests the model answers in coding_answers.py
 
 Work on one task at a time, out loud, as in the interview: say the task back, write two lines of input and the answer you
-expect, say the simple plan, write it, run the tests, then say what it costs in time and memory. Give each one 25 minutes.
+expect, say the simple plan, write it, run the tests, then say what it costs in time and memory. Give each one 10 to 25 minutes.
 The topics "File tasks that grow" and "Ten puzzles for SRE screens" in the DevOps guide explain the follow-up questions.
 """
 import io, sys
@@ -50,7 +50,8 @@ def mini_grep(pattern, files, ignore_case=False, invert=False, count=False):
 def van_speeds(vans_csv, trips_csv):
     """5. Two CSV files, given as open text files. vans.csv: van,capacity_kg. trips.csv: van,km,minutes,kind.
     For the vans that are in vans.csv, the average speed in km per hour over their trips of kind 'road' (total km / total
-    hours), fastest first, then by name. Skip trip rows for unknown vans or with numbers that can't be read, and count them.
+    hours), fastest first, then by name. Ignore spaces around a field. Skip trip rows for unknown vans, with numbers that
+    can't be read, or with 0 minutes or less, and count them. A van with no road trips left is not listed.
     Return ([(van, km per hour rounded to 1 place)], skipped rows)."""
     raise NotImplementedError
 
@@ -92,7 +93,7 @@ def count_ships(grid):
 
 
 def compress(text):
-    """11. 'aaabcc' -> 'a3b1c2'. If the result is not shorter than the text, return the text itself."""
+    """11. 'aaabcccc' -> 'a3b1c4'. If the result is not shorter than the text, return the text itself."""
     raise NotImplementedError
 
 
@@ -189,7 +190,7 @@ def tests(m):
         c.put("c", 3)                  # drops b
         return (c.get("a"), c.get("b"), c.get("c"))
 
-    big = ["#." * 500, ".#" * 500] * 500
+    big = ["#" * 1000] * 1000                     # one ship: a recursive search would go a million calls deep
     made = {}
 
     def owner(addr):
@@ -241,7 +242,7 @@ def tests(m):
              ("an L shape is one ship", lambda: m.count_ships(["#..", "#..", "###"]) == 1),
              ("diagonals don't touch", lambda: m.count_ships(["#.", ".#"]) == 2),
              ("empty grid", lambda: m.count_ships([]) == 0),
-             ("1,000 x 1,000 cells without RecursionError", lambda: m.count_ships(big) == 500000)],
+             ("one ship of 1,000 x 1,000 cells, without RecursionError", lambda: m.count_ships(big) == 1)],
         11: [("runs", lambda: m.compress("aaabcccc") == "a3b1c4"),
              ("not shorter: keep the text", lambda: m.compress("abc") == "abc"),
              ("empty", lambda: m.compress("") == "")],

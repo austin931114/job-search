@@ -115,9 +115,9 @@ In order of importance:
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: resume questions in the panel.
 - More important: [Sales, revenue and growth operations interviews, round by round](../../site/subject.html?id=rounds-revops) `rounds-revops`.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: WinIT is a named duty you have not used; Power Automate, a preferred skill, is in its SharePoint and Power Platform part.
-- More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: a 2025 Leidos panel asked what you know of the industry; Leidos is in its table.
-- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the same 2025 panel question, answered in about a minute.
-- Less important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: one report had a group case.
+- More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: a 2025 Leidos UK interview asked what you know of the industry; Leidos is in its table.
+- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the same 2025 interview question, answered in about a minute.
+- Less important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: 4 Reston financial analyst reports had a group case; none for this kind of job.
 - Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi` and [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: preferred, not required.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [Data quality](../../site/subject.html?id=quality) `quality`, [SQL](../../site/subject.html?id=sql) `sql`.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
@@ -135,16 +135,18 @@ Missing from the site: WinIT and Deltek Vantagepoint CRM basics, because the pos
 
 ## Sources (Can skip)
 
-1. Leidos, "Growth Operations Analyst" (R-00199234), https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824, posted 2026-12-16, read 2026-12-23 (saved copy in career-data/jds/053). employer page
+1. Leidos, "Growth Operations Analyst" (R-00199234), https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824, posted 2026-12-16, read 2026-12-23 (saved copy in career-data/jds/053, which records the earlier "Remote, United States" header; on 2026-12-23 the page shows "Location: Reston, VA"). employer page
 2. Leidos, "Frequently Asked Career Questions", https://www.leidos.com/careers/faqs, no date shown, read 2026-12-23. employer page
-3. Leidos Careers, FAQ page with a fraud notice (no page title of its own), https://careers.leidos.com/pages/faq, no date shown, read 2026-12-23. employer page
-4. Leidos, "Who We Are" (mission, vision and values), https://www.leidos.com/company/mission-vision-and-values, no date shown, read 2026-12-23. employer page
+3. Leidos Careers, "Fraud and Scam Awareness" notice, https://careers.leidos.com/pages/faq (this address now forwards to the careers home page, which carries the notice), no date shown, read 2026-12-23. employer page
+4. Leidos, "Who We Are" (mission, vision and values), https://www.leidos.com/company/mission-vision-and-values (now forwards to https://www.leidos.com/company/who-we-are), no date shown, read 2026-12-23. employer page
 5. Leidos, "Company", https://www.leidos.com/company, no date shown, read 2026-12-23. employer page
 6. Leidos, "Leidos Delivers Strong Third Quarter and Enhances Full-Year Guidance" (results release, via Finviz), https://finviz.com/news/413958/leidos-delivers-strong-third-quarter-and-enhances-full-year-guidance, 2026-11-03, read 2026-12-23. employer page
 7. The Motley Fool, "Leidos (LDOS) Q4 2025 Earnings Call Transcript", https://www.fool.com/earnings/call-transcripts/2026/02/17/leidos-ldos-q4-2025-earnings-call-transcript/, 2026-02-17, read 2026-12-23. news
-8. Washington Technology, "Leidos sheds security screening unit in agreement with Analogic", https://washingtontechnology.com/companies/2026/04/leidos-sheds-security-screening-unit-agreement-analogic/412868/, 2026-04, read as a search summary 2026-12-23. news
-9. Pulse 2.0, "Leidos And Altaris Complete Analogic Security Screening Joint Venture", https://pulse2.com/leidos-and-altaris-complete-analogic-security-screening-joint-venture/, 2026-10, read as a search summary 2026-12-23. news
-10. GovConWire, article on the TSA award of the SEDS II checkpoint equipment deployment contract to Leidos (title not seen; the site refused automated reads), https://www.govconwire.com/articles/tsa-leidos-672m-seds-ii-checkpoint-equipment-deployment-contract, 2026, read as a search summary 2026-12-23. news
-11. Glassdoor, "Leidos Interview Questions", https://www.glassdoor.com/Interview/Leidos-Interview-Questions-E730545.htm, 8 reports used (2021 to 2025, some undated), read as search summaries 2026-12-23 (the page itself was not opened). candidate report
+8. Washington Technology, "Leidos sheds security screening unit in agreement with Analogic", https://washingtontechnology.com/companies/2026/04/leidos-sheds-security-screening-unit-agreement-analogic/412868/, 2026-04, read 2026-12-23. news
+9. Pulse 2.0, "Leidos And Altaris Complete Analogic Security Screening Joint Venture", https://pulse2.com/leidos-and-altaris-complete-analogic-security-screening-joint-venture/, 2026-10-09, read 2026-12-23. news
+10. GovConWire, article on the TSA award of the SEDS II checkpoint equipment deployment contract to Leidos (title not seen; the site refused automated reads), https://www.govconwire.com/articles/tsa-leidos-672m-seds-ii-checkpoint-equipment-deployment-contract, 2026, read as a search summary 2026-12-23 (still refused on 2026-12-23; [14] confirms the award). news
+11. Glassdoor, "Leidos Interview Questions", https://www.glassdoor.com/Interview/Leidos-Interview-Questions-E730545.htm, 11 reports used (2021 to March 2026, some undated; the 2025 capture manager report is from Leidos UK in Glasgow), read as search summaries 2026-12-23 (the page itself was not opened). candidate report
 12. This repository, study sheet "Business, sales or revenue operations", ../../site/prepare.html?job=bizops (4 earlier Leidos reports for other jobs, mostly from before 2024, research note 36; they may overlap with [11]), read 2026-12-23. other
 13. This repository, evaluation report 053, ../reports/053-leidos-growth-operations-analyst-2026-12-18.md, 2026-12-18, read 2026-12-23. other
+14. Washington Technology, "Leidos wins $672M airport security equipment recompete", https://www.washingtontechnology.com/contracts/2026/10/leidos-wins-672m-airport-security-equipment-recompete/416363/, 2026-10, read 2026-12-23. news
+15. Leidos on Workday, the job data behind the Growth Operations Analyst page (R-00199234), https://leidos.wd5.myworkdayjobs.com/wday/cxs/leidos/External/job/Reston-VA/Growth-Operations-Analyst_R-00199234, start date 2026-12-16, read 2026-12-23. employer page

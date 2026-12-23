@@ -8,6 +8,9 @@
 **Sources:** 5 Glassdoor reviews (Palantir and Palantir partner firms, not Ethicrithm; read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (one search for Palantir strategist posts and 2 for Ethicrithm on 2026-12-23, none found), 3 other candidate reports (Palantir, not Ethicrithm), 5 employer pages, 6 news and other (0 candidate reports for Ethicrithm; 8 for nearby Palantir and partner roles, 3 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech (all inferred; nothing is reported for Ethicrithm)
 **Evidence strength:** Weak: Ethicrithm (21 people, founded 2025) publishes no hiring steps and no candidate has reported its interviews; everything below about rounds comes from Palantir, not Ethicrithm, and is labeled so. Mandarin sources searched 2026-12-23, none found.
+**Process in one line:** not known for Ethicrithm; Palantir's own strategist loop, which this job copies, runs recruiter calls, a strategist screen, sometimes an SQL or technical screen, a decomposition case, a learning round and hiring manager calls, over weeks to months [Palantir, not Ethicrithm; candidate reports and prep guides].
+**Study first:** [Break down a vague problem](../../site/subject.html?id=vague), [SQL](../../site/subject.html?id=sql), [Discovery: what does the customer need?](../../site/subject.html?id=discovery)
+**Biggest risk:** the posting prefers Foundry or AIP experience, which is new to you, and nothing is known about Ethicrithm's own interviews (report 098).
 
 ## The 15-minute version (More important)
 
@@ -38,10 +41,10 @@ A Palantir option, not reported at Ethicrithm: a short recorded demo of a Foundr
 - Ethicrithm: not reported. Likely: why a Palantir partner, your Foundry experience (the form asked), client stories, travel of about 5% in the US and Canada (as of 2026-12-22; [1]) [inferred from JD].
 - Palantir, not Ethicrithm, questions reported: why Palantir and what you believe in (as of 2025; [8]); behavioral and "why" questions in an entry-level screen (as of 2025; [10]) [candidate reports only].
 - Follow-up depth: not reported.
-- A strong answer: a 1-minute Foundry line said plainly, then two client delivery stories (the Aden solution engineer work, the UC Berkeley Haas consulting) with outcomes. Pay: the form's pay field was left blank (see the tracker note); ask for their range first.
+- A strong answer: a 1-minute Foundry line said plainly, then two client delivery stories (the Aden solution engineer work, the UC Berkeley Haas consulting) with outcomes. Pay: answer as you did on the form (see the tracker note); ask for their range first.
 
 ### Decomposition case (More important)
-- Palantir, not Ethicrithm, topics candidates report, paraphrased: transit planning, hospital wait times, disease spread, merging data across finance and retail (as of 2026-08; [7]) [candidate reports only, quoted by a prep guide].
+- Palantir, not Ethicrithm, topics candidates report, paraphrased: transit planning (the New York subway), misuse of the postal system, hospital wait times, disease spread (as of 2026-08; [7]) [candidate reports only, quoted by a prep guide]. The guide's own practice prompts add merging two companies' data (as of 2026-08; [7]).
 - Follow-up depth: from the problem statement to success metrics and side effects, to root causes, to choosing and defending a solution, to datasets and joins, to a query that tests the explanation, to a pilot design (as of 2025; [8]) [candidate reports only, 1 of 1 detailed].
 - A strong answer: treat it as a data problem, not a consulting case; say which decision the client wants to improve, then which data would show it; stay calm when corrected (as of 2025; [8]). Palantir's own advice: weigh options, reach a concrete approach, deliver a working idea first, then expand (as of 2026-12-23; [13]). Ethicrithm's posting asks for the same habit: form hypotheses, test assumptions, iterate (as of 2026-12-22; [1]).
 
@@ -80,7 +83,7 @@ A Palantir option, not reported at Ethicrithm: a short recorded demo of a Foundr
 - Size and place (More important): headquarters in Calgary, 21 employees, founded 2025 (as of 2026-12-23; [3]).
 - The team (More important): the Delivery department, where strategists work alongside forward deployed engineers; 4 open jobs, all in Delivery, including a Forward Deployed Engineer USA role that requires recent Foundry experience (as of 2026-12-23; [2]).
 - Recent news: none found; no leaders named in any source found (as of 2026-12-23).
-- Pay (Less important): not posted; one aggregator lists $150,000 to $185,000, unverified (as of 2026-12-23; [12]). Palantir's own strategist posting lists $110,000 to $170,000 (as of 2026-12-23; [6]).
+- Pay (Less important): not posted, so treat it as unknown. One aggregator listed $150,000 to $185,000, but the figure could not be tied to this job: a search summary showed $90,000 for the same page, and on review the page returned 404 or a bot check (as of 2026-12-23; [12]). Palantir's own strategist posting lists $110,000 to $170,000 (as of 2026-12-23; [6]).
 
 ## Five questions to ask (More important)
 
@@ -109,6 +112,8 @@ In order of importance:
 - Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how Palantir-style loops run.
 - Less important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: one strategist owns a client's delivery end to end; no reports either way.
 - Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: the site files Ethicrithm here and gives it one sentence; the rest is public sector money.
+- Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: some Palantir loops send an online test with SQL, API and data structure questions; ask whether Ethicrithm has one.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, so ask for their range first.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
 Missing from the site: Palantir Foundry and AIP basics (how data, logic and apps fit together in Foundry). The site names them only in passing, in [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde); its other "Foundry" pages are about Microsoft Foundry, a different product. Now on the site: the learning round (learn an unfamiliar query language during the interview) in [Explain it in plain words](../../site/subject.html?id=explain), with the exercise "A query language you have never seen".
@@ -133,6 +138,6 @@ Missing from the site: Palantir Foundry and AIP basics (how data, logic and apps
 9. Aced, "Palantir Forward Deployed Engineer interview guide" (learning round), https://www.aced.io/guides/palantir-forward-deployed-engineer-interview, 2026, read 2026-12-23. other (prep guide; Palantir, not Ethicrithm)
 10. Aced, Palantir deployment strategist experiences 19071e and 7af2ed, https://www.aced.io/experiences/palantir-deployment-strategist-interview-19071e and https://www.aced.io/experiences/palantir-deployment-strategist-interview-7af2ed, about 2025, read through the repo's table research_notes/se-fde-interviews-2026-12-22/reports.tsv, 2026-12-23. candidate report (Palantir, not Ethicrithm)
 11. Palantir Learn, FAQ (free courses, Developer Tier, paid certification exams), https://learn.palantir.com/page/faqs, read 2026-12-23. employer page (Palantir)
-12. Remote Rocketship, Ethicrithm Deployment Strategist, United States, https://www.remoterocketship.com/company/ethicrithm-inc/jobs/deployment-strategist-united-states-remote/, read 2026-12-23. other (aggregator)
+12. Remote Rocketship, Ethicrithm Deployment Strategist, United States, https://www.remoterocketship.com/company/ethicrithm-inc/jobs/deployment-strategist-united-states-remote/, read 2026-12-23; on review the same day it returned 404 or a bot check, and a search summary showed a different figure. other (aggregator)
 13. Palantir, "Navigating open-ended questions", https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/, read 2026-12-23. employer page (Palantir, not Ethicrithm)
 14. fdeprep.dev, "The decomposition interview" (Palantir's timeline names learning and decomposition interviews), https://fdeprep.dev/decomposition-interview, read 2026-12-23. other (prep site)

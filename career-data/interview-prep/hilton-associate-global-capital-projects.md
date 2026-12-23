@@ -117,6 +117,7 @@ In order of importance:
 - Less important: [Construction and engineering](../../site/subject.html?id=ind-build) `ind-build`: it has a sentence for this team's office projects; contract types and lead times.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no facilities, real estate, construction or procurement work yet.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way: no report describes a technical round for this team or any Hilton real estate job, and the posting asks for no coding, so a puzzle is unlikely but not ruled out.
+- Can skip: none.
 
 Missing from the site: office occupancy and utilization analysis (seats, peak and average use, desk ratios), a named duty; move management (move readiness, handoff to Workplace Services), named in the posting; how corporate real estate, workplace services and capital projects teams split the work. Now on the site: closeout and the punch list in [The owner's side of capital projects](../../site/subject.html?id=pm-capital).
 

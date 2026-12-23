@@ -50,43 +50,82 @@
       s: "ccat_prep"
     },
     {
+      id: "picog",
+      group: "speed",
+      imp: "more",
+      title: "PI Cognitive Assessment: 50 items in 12 minutes",
+      terms: ["cognitive-aptitude-test", "percentile-score"],
+      what: "The Predictive Index (PI) Cognitive Assessment gives 50 multiple-choice items in 12 minutes, about 14 seconds each, mixing verbal, numerical and abstract reasoning [[pi_cog]]. Only right answers count, so a blank always loses to a guess [[pi_score]].",
+      table: {
+        head: ["Part", "What PI says"],
+        rows: [
+          ["Items and time", "50 in 12 minutes. With extra time as an accommodation, the employer can give time and a half or double time, 18 or 24 minutes [[pi_cog pi_score pi_send]]"],
+          ["Scoring", "Only right answers count, on a scale of 100 to 450 [[pi_score]]. Since May 2026 employers can show your fit to the job as a number out of 10 and filter by a minimum [[pi_may26]]"],
+          ["Attempts", "One by default. The employer can send it again, up to 2 more times. An invitation left unstarted until it expires, or started and not finished, uses an attempt [[pi_attempts]]"],
+          ["Moving around", "The official sample and PI's 2019 guide for employers show five items a page with Previous and Next buttons, so you can go back. PI's current pages don't say [[pi_sample pi_admin2019]]"],
+          ["Official practice", "A 20-item sample in 4 minutes 48 seconds, the real pace, in one sitting and with no score to compare [[pi_sample]]"]
+        ]
+      },
+      why: "Keeper makes this More important. A March 2025 candidate report, 1 of 6 Keeper reports, describes an adjective list and then a timed test of about 50 questions right after the HR screen. The candidate finished about half, and says a fail removes you from every Keeper opening [[keeper_gd]]. A prep site says Keeper uses PI [[keeper_dataford]], and Keeper's posting mentions assessment providers without naming one [[keeper_job]]. So PI is likely but not confirmed.",
+      more: [
+        "**The adjective list is PI too.** PI's Behavioral Assessment shows the same 86 adjectives twice and is untimed. The topic \"Personality questionnaires: answer the same way each time\" covers it. [[pi_beh]]",
+        "**Ask first.** Ask the recruiter which test follows the HR screen, how long it is, and whether a fail affects other openings. One report is thin evidence."
+      ],
+      breaks: [
+        "Leaving items blank at the end. Only right answers count, so a guess can only help.",
+        "Opening the link to look and closing it. That uses your attempt.",
+        "Spending 40 seconds on one hard item while easy ones wait.",
+        "Skipping the official sample, which shows the real pace and the page layout."
+      ],
+      checks: [
+        "Take PI's 20-item sample first, on the computer you'll use. [[pi_sample]]",
+        "Drill mixed sets of 50 items in 12 minutes: verbal, number and pattern items.",
+        "Skip an item that takes more than about 20 seconds, and come back to it if time allows.",
+        "In the last 30 seconds, put an answer on every item you haven't reached.",
+        "Start only when you have 15 quiet minutes and a steady connection."
+      ],
+      q: "You're 9 minutes into a PI Cognitive Assessment and have just reached item 30, with two hard items skipped. How do you spend the last 3 minutes?",
+      a: "Three minutes for 20 items is 9 seconds each, so I won't solve them all, and I change the goal from finishing to banking the most right answers. Only right answers count and a wrong one costs nothing, so a blank is the only real loss. First I move through the remaining items and answer the quick ones: word meanings, simple number patterns and short sums. Anything that needs more than about 15 seconds gets my best guess, and I move on rather than leave it blank. With about 30 seconds left I stop solving and make sure every item has an answer, including the two I skipped, using Previous and Next if the test shows them. I don't spend the last minute on one hard item, because the same minute answers three or four easy ones. And I don't count on a retake: PI gives one attempt unless the employer sends another.",
+      basis: "know",
+      s: "pi_score pi_attempts"
+    },
+    {
       id: "wonderlic",
       group: "speed",
       imp: "less",
-      title: "Wonderlic Select and PI Cognitive: 50 items in 12 minutes",
+      title: "Wonderlic Select: 50 items in 12 minutes, then a long survey",
       terms: ["cognitive-aptitude-test", "percentile-score"],
-      what: "Both give 50 items in 12 minutes, about 14 seconds each. They differ in how they treat a guess. PI counts only right answers. Wonderlic weighs each item by its difficulty and by the effect of guessing, so a quick informed guess helps and random clicking doesn't.",
+      what: "Wonderlic Select starts with a cognitive part of 50 items in 12 minutes, about 14 seconds each, that gets harder as you go. Untimed motivation and personality parts follow. Wonderlic weighs each item by its difficulty and by the effect of guessing, and advises making your best guess and moving on.",
       table: {
-        head: ["Part", "Wonderlic Select", "PI Cognitive"],
+        head: ["Part", "What Wonderlic says"],
         rows: [
-          ["Items and time", "Cognitive part: 50 in 12 minutes. Then untimed motivation (58 items) and personality (150 items) parts, about 35 minutes in all [[wl_faq]]", "50 in 12 minutes, or 18 or 24 with approved extra time [[pi_cog]]"],
-          ["Scoring", "No pass mark. Difficulty rises as you go. Each item is weighed by difficulty and the effect of guessing [[wl_cog]]", "Only right answers count, on a scale of 100 to 450 [[pi_score]]"],
-          ["Attempts", "A link stays active for up to 14 days [[wl_faq]]", "Up to 3 attempts, and an expired or abandoned attempt uses one [[pi_score]]"],
-          ["Official practice", "5 free questions in 72 seconds", "A sample test [[pi_sample]]"]
+          ["Items and time", "Cognitive part: 50 in 12 minutes. Then untimed motivation (58 items) and personality (150 items) parts, about 35 minutes in all [[wl_faq]]"],
+          ["Scoring", "No pass mark. Difficulty rises as you go. Each item is weighed by difficulty and the effect of guessing [[wl_cog]]"],
+          ["The link", "Active for up to 14 days, and the employer can turn it off sooner [[wl_faq]]"],
+          ["Official practice", "5 free questions in 72 seconds [[wl_takers]]"]
         ]
       },
-      why: "Keeper reports describe an adjective list and a cognitive test, which fits PI, but that is an inference [[keeper_gd]]. No employer in your tracker names Wonderlic. The habits are the ones in the topic \"Criteria CCAT and its shorter forms\", so practice there covers most of this.",
+      why: "No employer in your tracker names Wonderlic. The habits are the ones in the topics \"Criteria CCAT and its shorter forms\" and \"PI Cognitive Assessment: 50 items in 12 minutes\", so practice there covers most of this.",
       more: [
-        "**Wonderlic.** Make quick, informed guesses rather than clicking at random at the end, and don't skip an item planning to come back, which Wonderlic advises against [[wl_cog wl_faq]]. The first items are the easiest, so bank them fast. The classic Wonderlic average is about 20 right [[wl_takers]].",
-        "**PI.** Only right answers count, so in the last 30 seconds put an answer on every item you haven't reached. [[pi_score]]"
+        "**Guess, don't skip.** Wonderlic advises a best guess and moving on, and advises against skipping an item to come back to it [[wl_cog wl_faq]]. It publishes no rule on random guessing, so avoiding blind clicks at the end is this guide's inference from its scoring, which weighs the effect of guessing [[wl_cog]].",
+        "**Bank the early items.** The first items are the easiest, so answer them fast. The classic Wonderlic average is about 20 right [[wl_takers]]."
       ],
       breaks: [
-        "Letting a Wonderlic link lapse after 14 days.",
-        "Opening a PI attempt and leaving it, which uses one of the 3.",
-        "Skipping Wonderlic items to come back to later.",
-        "Clicking at random in the last seconds of a Wonderlic test."
+        "Letting the link lapse. It stays active for up to 14 days, or less if the employer turns it off.",
+        "Skipping items to come back to later.",
+        "Lingering on the early, easy items.",
+        "Racing through the survey parts, which are untimed."
       ],
       checks: [
         "Ask which test it is: Wonderlic, PI or a Criteria test.",
         "Take the official sample on the same computer.",
         "Drill sets of 50 items in 12 minutes.",
-        "Move fast through the early Wonderlic items.",
-        "On PI, fill every blank before time runs out."
+        "Move fast through the early items, and give a best guess on any item you can't solve in about 20 seconds."
       ],
-      q: "A train travels 150 miles in 2.5 hours. At the same speed, how far does it go in 4 hours? Say the fast method and how long it should take.",
-      a: "240 miles. The fast way is to find the speed in one step: 150 divided by 2.5 is 60 miles an hour, because 2.5 times 60 is 150. Then 4 hours at 60 is 240. Another quick way is to scale: 4 hours is 1.6 times 2.5 hours, and 150 times 1.6 is 240. Either way it should take about 10 to 12 seconds, in my head, since these tests allow no calculator. I also check the size of the answer: it must be more than 150 and less than double it, so a result like 24 or 2,400 tells me at once that I slipped a decimal. If two options are close, I multiply back to check the one I picked, which takes two seconds.",
+      q: "A backup job copies 18 gigabytes in 4 minutes. At the same rate, how many minutes does it take to copy 45 gigabytes? Say the fast method and how long it should take.",
+      a: "10 minutes. The fast way is to compare the sizes instead of finding the rate: 45 is 2.5 times 18, because twice 18 is 36, half of 18 is 9, and 36 plus 9 is 45. So the time is 2.5 times 4 minutes, which is 10. The other way is the rate: 18 divided by 4 is 4.5 gigabytes a minute, and 45 divided by 4.5 is 10. Either takes about 10 to 12 seconds in my head, since these tests allow no calculator. I also check the size of the answer: 45 is between twice and three times 18, so the time must be between 8 and 12 minutes, and a result like 1 or 100 tells me at once that I slipped a decimal. If two options are close, I multiply back to check the one I picked, which takes two seconds.",
       basis: "know",
-      s: "wl_cog pi_score"
+      s: "wl_cog wl_faq"
     },
     {
       id: "shl",

@@ -677,7 +677,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Recover Deleted Items"
     ],
     "short": "A hidden folder in each Exchange mailbox that keeps mail deleted from Deleted Items for a time.",
-    "more": "Exchange Online keeps it there for 14 days by default, and up to 30 if an admin sets it. Users restore it with Recover Deleted Items in Outlook or Outlook on the web. After they purge it, only an admin can find it, with eDiscovery, if single item recovery or a hold is on.",
+    "more": "Exchange Online keeps it there for 14 days by default, and up to 30 if an admin sets it. Users restore it with Recover Deleted Items in Outlook or Outlook on the web. After they purge it, only an admin can find it, with eDiscovery, if single item recovery or a hold is on. Exchange Online turns single item recovery on for each new mailbox.",
     "ex": "A user emptied Deleted Items on Monday and restores the message on Thursday without calling IT.",
     "test": "Know the 14-day default and what the user can do alone.",
     "see": [
@@ -727,7 +727,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Autodiscover"
     ],
     "short": "The Exchange service that tells Outlook where the mailbox is and how to connect, from only the email address and password.",
-    "more": "Domain-joined computers find it through a service connection point in Active Directory; from outside, through DNS, usually a CNAME record for autodiscover. It also gives Outlook the addresses for free/busy, the offline address book and Out of Office. The Microsoft Remote Connectivity Analyzer tests it.",
+    "more": "With Exchange Server, domain-joined computers find it through a service connection point in Active Directory; from outside, through DNS, usually a CNAME record for autodiscover. For Exchange Online, that CNAME points to autodiscover.outlook.com. It also gives Outlook the addresses for free/busy, the offline address book and Out of Office. The Microsoft Remote Connectivity Analyzer tests it.",
     "ex": "After a mailbox moves, Outlook asks Autodiscover again and updates its profile by itself.",
     "test": "Know what breaks without the DNS record.",
     "see": [
@@ -966,7 +966,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The Windows tool that prepares an installation to be copied to many PCs, by removing what ties it to one computer.",
     "more": "`/generalize` removes details that belong to one computer, such as the security identifier (SID) and installed drivers. One image can be generalized up to 1001 times. The logs are in `%WINDIR%\\System32\\Sysprep\\Panther`.",
     "ex": "`sysprep.exe /generalize /shutdown /oobe`, then capture the image with DISM.",
-    "test": "Sysprep fails on a reference PC: look for Store app updates installed after setup, and read the Panther logs.",
+    "test": "Sysprep fails on a reference PC: look for Microsoft Store apps installed or updated before it was generalized, and read the Panther logs.",
     "topics": [
       "itsupport"
     ],

@@ -46,7 +46,7 @@ def top_words(lines, n):
 
 def top_words_cli(argv, out=sys.stdout, err=sys.stderr):
     """Task 2b. `top_words.py FILE N`. Returns the exit code: 0 done, 1 file problem, 2 wrong arguments."""
-    if len(argv) != 2 or not argv[1].isdigit() or int(argv[1]) < 1:
+    if len(argv) != 2 or not argv[1].isdecimal() or int(argv[1]) < 1:   # isdigit() also accepts a superscript 2, which int() rejects
         print("usage: top_words.py FILE N   (N is a whole number of 1 or more)", file=err)
         return 2
     try:
@@ -191,7 +191,7 @@ def count_ships(grid):
 
 
 def compress(text):
-    """Task 11. 'aaabcc' -> 'a3b1c2'. If that is not shorter than the text, return the text. One pass: O(n)."""
+    """Task 11. 'aaabcccc' -> 'a3b1c4'. If that is not shorter than the text, return the text. One pass: O(n)."""
     parts = [f"{ch}{len(list(group))}" for ch, group in itertools.groupby(text)]
     packed = "".join(parts)
     return packed if len(packed) < len(text) else text

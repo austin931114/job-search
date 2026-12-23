@@ -97,12 +97,14 @@ In order of importance:
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: unfamiliar scenarios and the code base the posting says you will navigate.
 - More important: [CPU, memory and load](../../site/subject.html?id=load) `load`, [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`, [Disks, mounts and full disks](../../site/subject.html?id=disk) `disk` and [Network commands](../../site/subject.html?id=net-tools) `net-tools`: memory pressure, large logs, system I/O, throughput (iperf3), all hands-on.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: take-homes in the 2017, 2018, 2019 and 2023 support loops, and script tasks in 2017 and 2018; the posting asks for Python, Bash or Go.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why support after engineering titles, against the posting's 4+ years.
 - More important: [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`: the base for row and column storage.
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names SingleStore among software for developers and data, where pricing follows use and the job is value without surprise charges, with NRR and GRR medians to set beside SingleStore's 114% and 95% (added to the site 2026-12-23).
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`, [Replicas, failover and backups](../../site/subject.html?id=db-copies) `db-copies` (aggregator failover), [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change` (9.0 to 9.1 to 10), [Database products: Redis and MongoDB](../../site/subject.html?id=db-products) `db-products` (the site's only shard key material is MongoDB's), `db-locks`, `db-connect`.
 - Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` and [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: the posting's solid Kubernetes ask.
-- Less important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts` (the 2017 log script), [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream` (Kafka pipelines), `process`, `linux-net`, `linux-inside`.
-- Less important: `incident`, `reply`, `angry`, `explain`, `aws-core`, `survive`, `design-cloud`, `design-blocks`, `recruiter`, `why`, `stories`, `questions`, `offer`, `limit`.
+- Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream` (Kafka pipelines), `process`, `linux-net`, `linux-inside`.
+- Less important: `incident`, `reply`, `angry`, `explain`, `aws-core`, `survive`, `design-cloud`, `design-blocks`, `recruiter`, `hire-manager` (the hiring manager calls of 2017 to 2023), `why`, `stories`, `questions`, `offer`, `limit`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for support since 2023; one light session.
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
@@ -124,32 +126,36 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-All read 2026-12-23 unless stated; Glassdoor and LeetCode pages were read as search summaries.
+All read 2026-12-23 unless stated. Glassdoor reviews were read on the pages; the LeetCode posts were read, with their dates, through LeetCode's own data interface.
 
 1. SingleStore (Greenhouse API), Support Engineer, job 8230462, https://boards-api.greenhouse.io/v1/boards/singlestore/jobs/8230462, first published 2026-09-24. employer page
 2. SingleStore, Careers, https://www.singlestore.com/careers/. employer page
 3. Repository file: career-data/reports/011-singlestore-2026-12-16.md (evaluation report, 2026-12-16). other
 4. Built In, copy of SingleStore "Support Engineer, West Coast", https://builtin.com/job/support-engineer-west-coast/8722576, removed 2026-04-09. employer page
 5. Greenhouse, SingleStore "Cloud Database Support Engineer", https://job-boards.greenhouse.io/singlestore/jobs/6866449, date not shown. employer page
-6. Glassdoor, SingleStore Support Engineer interviews (2017 to 2023), https://www.glassdoor.ca/Interview/SingleStore-Support-Engineer-Interview-Questions-EI_IE633058.0,11_KO12,28.htm. candidate report
-7. Glassdoor, SingleStore Technical Support Engineer interviews (2023), https://www.glassdoor.com.hk/Interview/SingleStore-Technical-Support-Engineer-Interview-Questions-EI_IE633058.0,11_KO12,38.htm. candidate report
-8. Glassdoor Italy, SingleStore interview review (undated), https://www.glassdoor.it/Colloquio/SingleStore-Colloquio-E633058-RVW30289951.htm. candidate report
-9. Glassdoor, SingleStore interviews, all roles (2025 engineering reports; company averages), https://www.glassdoor.co.uk/Interview/SingleStore-Interview-Questions-E633058.htm. candidate report
-10. LeetCode Discuss, 4 SingleStore software engineer posts (dates not read): https://leetcode.com/discuss/interview-experience/6482969/SingleStore-oror-Software-Engineer-oror-Remote/, https://leetcode.com/discuss/post/6643412/software-engineer-singlestore-interview-jf6so/, https://leetcode.com/discuss/post/8312878/sde-1-singlestore-interview-experience-1-8b87/, https://leetcode.com/discuss/interview-experience/5932802. candidate report
+6. Glassdoor, SingleStore Support Engineer interviews (6 interviews, page updated 2023-09-19; reviews dated 2017-08-23, 2017-09-25, 2021-02-22 for a November 2020 interview, and 2023-09-19), https://www.glassdoor.ca/Interview/SingleStore-Support-Engineer-Interview-Questions-EI_IE633058.0,11_KO12,28.htm. candidate report
+7. Glassdoor, SingleStore Technical Support Engineer interviews (reviews dated 2019-05-04 and 2023-08-30), https://www.glassdoor.com.hk/Interview/SingleStore-Technical-Support-Engineer-Interview-Questions-EI_IE633058.0,11_KO12,38.htm. candidate report
+8. Glassdoor Italy, SingleStore Support Engineer review, 2019-11-09 (written in English), https://www.glassdoor.it/Colloquio/SingleStore-Colloquio-E633058-RVW30289951.htm. candidate report
+9. Glassdoor, SingleStore interviews, all roles (140 interviews, average 23 days, page updated 2026-11-07; 2026 engineering reports), https://www.glassdoor.co.uk/Interview/SingleStore-Interview-Questions-E633058.htm. candidate report
+10. LeetCode Discuss, 4 SingleStore software engineer posts (posted 2025-03-01, 2025-04-12, 2026-06-04 and 2024-10-18, in this order): https://leetcode.com/discuss/interview-experience/6482969/SingleStore-oror-Software-Engineer-oror-Remote/, https://leetcode.com/discuss/post/6643412/software-engineer-singlestore-interview-jf6so/, https://leetcode.com/discuss/post/8312878/sde-1-singlestore-interview-experience-1-8b87/, https://leetcode.com/discuss/interview-experience/5932802. candidate report
 11. SingleStore, release on Q2 of fiscal 2026, https://www.singlestore.com/media-hub/releases/singlestore-delivers-record-performance-in-the-second-quarter-of-fiscal-year-2026/, 2025-09-04. employer page
-12. Business Wire, SingleStore growth buyout led by Vector Capital, https://www.businesswire.com/news/home/20250910856970/en/SingleStore-Announces-Growth-Buyout-Led-by-Vector-Capital, 2025-09-10. news
+12. Business Wire, SingleStore growth buyout led by Vector Capital, https://www.businesswire.com/news/home/20250910856970/en/SingleStore-Announces-Growth-Buyout-Led-by-Vector-Capital, 2025-09-10 (blocked on 2026-12-23; search summary). news
 13. SingleStore blog, CEO post on closing the buyout, https://www.singlestore.com/blog/a-new-chapter-for-singlestore-accelerating-our-growth-with-vector-capital/, 2025-10-16. employer page
 14. SingleStore blog, new leaders, https://www.singlestore.com/blog/welcoming-new-leaders-to-help-shape-singlestores-next-chapter/, 2025-12-17. employer page
 15. SingleStore, Raj Verma profile, https://singlestore.com/company/raj-verma. employer page
 16. SingleStore, release on three AI upgrades, https://www.singlestore.com/media-hub/releases/singlestore-drops-three-major-upgrades-to-power-the-next-decade-of-ai-applications/, 2025-10-01. employer page
 17. SingleStore, press releases list, https://www.singlestore.com/media-hub/releases. employer page
-18. SingleStore forum, 9.0 is available, https://www.singlestore.com/forum/t/singlestore-9-0-is-available-now/8275, 2025-10-15. employer page
-19. SingleStore docs, Cluster Components (v9.1), https://docs.singlestore.com/db/v9.1/introduction/distributed-architecture/cluster-components/. other
+18. SingleStore forum, 9.0 is available, https://www.singlestore.com/forum/t/singlestore-9-0-is-available-now/8275, thread started 2025-06-17 for the release candidate; a 2025-11-08 post gives general availability on 2025-10-15. employer page
+19. SingleStore docs, Cluster Components (v9.1 address; it now opens the version 10 docs), https://docs.singlestore.com/db/v9.1/introduction/distributed-architecture/cluster-components/. other
 20. SingleStore docs, Shard Keys, https://docs.singlestore.com/cloud/create-a-database/optimizing-table-data-structures/shard-keys. other
 21. SingleStore docs, Choosing a Table Storage Type, https://docs.singlestore.com/cloud/create-a-database/choosing-a-table-storage-type. other
 22. SingleStore docs, CREATE PIPELINE, https://docs.singlestore.com/cloud/reference/sql-reference/pipelines-commands/create-pipeline/. other
-23. SingleStore docs, Kubernetes (v9.1), https://docs.singlestore.com/db/v9.1/deploy/kubernetes/. other
-24. TrueUp, SingleStore, https://trueup.io/co/singlestore. other
+23. SingleStore docs, Kubernetes (v9.1 address; it now opens the version 10 docs), https://docs.singlestore.com/db/v9.1/deploy/kubernetes/. other
+24. TrueUp, SingleStore, https://trueup.io/co/singlestore, search summary (the page blocks automated reading). other
 25. Wikipedia, SingleStore, https://en.wikipedia.org/wiki/SingleStore, search summary. other
+26. SingleStore (Greenhouse API), job list, https://boards-api.greenhouse.io/v1/boards/singlestore/jobs (35 jobs; COG00073 not listed). employer page
+27. TechTarget, SingleStore raises $80M for distributed SQL database (with the CEO's account of his start), https://www.techtarget.com/searchdatamanagement/news/252493336/SingleStore-raises-80M-for-distributed-SQL-database, 2020-12-08. news
+28. Glassdoor, SingleStore Customer Support Engineer interview (one review, 2018-08-07, for an April 2018 interview), https://www.glassdoor.ca/Interview/SingleStore-Customer-Support-Engineer-Interview-Questions-EI_IE633058.0,11_KO12,37.htm. candidate report
+29. SingleStore forum, the Helios Fall 2026 release and Self-Hosted Version 10, https://www.singlestore.com/forum/t/the-singlestore-helios-fall-2026-release-and-self-hosted-version-10-are-here/8778, 2026-10-27. employer page
 
 Searches with no result (2026-12-23): 1point3acres "SingleStore MemSQL 面经" and "MemSQL 面经 一亩三分地"; Glassdoor support reports from 2024 to 2026, India included; Blind (35 reviews, no interview post). Counted but not cited: 3 customer success reports (2015 to 2018), a Senior SRE and a 2024 Solution Engineer report (research notes singlestore.md and singlestore-followup.md).

@@ -44,7 +44,7 @@ Typical: about 3 to 4 rounds over 2 weeks to 2 months; Glassdoor's average acros
 
 ### Technical assessment (More important until the recruiter rules it out)
 - Reported (engineering roles only; [10]) [candidate reports only]: online multiple choice plus 4 LeetCode-style problems (Software Engineer 1, as of 2025-02-25); a coding round with the team (Systems Engineer I, as of 2026-12-04); a Python exercise on an interviewer's laptop (as of 2025-08-11); a 4-hour loop of behavioral, system design, managerial and coding rounds (as of 2025-09-21). The IT Specialist reported no test (as of 2025-03-28). Follow-ups: not recorded.
-- For this role: no reports either way. Python and SQL data tasks seem more likely for an IT integration role than C++ puzzles, but that is unconfirmed [inferred].
+- For this role: no reports either way; Python and SQL data tasks seem likelier than C++ puzzles [inferred].
 - Prepare: a Python script that reads a paged REST API with retries and writes to a table; SQL joins and duplicate removal; one medium algorithm problem as a risk check.
 
 ### Hiring manager and technical interview (More important)

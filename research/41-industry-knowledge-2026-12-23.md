@@ -58,7 +58,7 @@ These are the Quick review ideas of each industry on the site, word for word wit
 
 - **A small slice of huge volume, or a spread, minus losses** (More important). Payments firms keep a small share of a very large flow: Affirm kept 4.3% of its $14.4 billion of quarterly volume as revenue less transaction costs. Lenders earn a spread: Capital One's net interest margin was 8.41% in Q3 2026, against 3.39% for all US banks. The price is losses: card loans were charged off at 3.84% a year in the first nine months of 2026, against 0.55% for all bank loans in Q3 2026.
 - **Identity fraud leads, and it is moving to existing accounts** (More important). FinCEN reported on December 18, 2026 that about 46% of the roughly 5 million suspicious activity reports filed in 2025, worth about $319 billion, involved identity. Account takeover, a criminal getting into a real customer's account, grew fastest: up 425% in value since 2019, to $25.14 billion in 2025. Card fraud lines got tighter too: since April 1, 2026, Visa flags a merchant whose fraud reports and disputes reach 1.5% of its online card sales (and at least 1,500 in a month), down from 2.2%.
-- **The rules were rewritten in 2025 and 2026, not removed** (More important). On April 17, 2026 the bank regulators replaced their 2011 model risk guidance (SR 11-7) with SR 26-2, which keeps validation before first use but leaves generative and agentic AI to each bank's own governance. The 2026 Regulation B rule left adverse action notices, the letters that tell a declined applicant why, unchanged. The GENIUS Act's stablecoin rules, with 1 to 1 reserves and no interest paid to holders, take effect on January 18, 2027.
+- **The rules were rewritten in 2025 and 2026, not removed** (More important). On April 17, 2026 the bank regulators replaced their 2011 model risk guidance (SR 11-7) with SR 26-2, which keeps validation, generally before first use, but leaves generative and agentic AI to each bank's own governance. The 2026 Regulation B rule left adverse action notices, the letters that tell a declined applicant why, unchanged. The GENIUS Act's stablecoin rules, with 1 to 1 reserves and no interest paid to holders, take effect on January 18, 2027.
 
 **Cloud, data centers and chips**
 
@@ -138,7 +138,7 @@ Older sources: 21 are dated before 2025. Each backs a fact that has not changed,
 
 One more source, `count`, is this note: the site cites it for every count of employers, applications and posting words.
 
-### Fintech: payments, lending, identity and insurance (78 sources)
+### Fintech: payments, lending, identity and insurance (89 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research notes `research_notes/Industry knowledge for interviews/fintech-payments.md` and `research_notes/Industry knowledge for interviews/fintech-lending-identity.md` give what each source supports.
 
@@ -169,6 +169,8 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `fin_1071` | [Federal Register, 91 FR 23530: Section 1071 small business lending final rule, May 1, 2026](https://www.govinfo.gov/content/pkg/FR-2026-05-01/pdf/2026-08494.pdf) | May 1, 2026 |
 | `fin_sec_coin` | [SEC: Release 2025-47 on dismissing the civil case against Coinbase, February 27, 2025](https://www.sec.gov/newsroom/press-releases/2025-47) | February 27, 2025 |
 | `fin_nfcu_order` | [CFPB: Order terminating the Navy Federal Credit Union consent order, filed July 1, 2025](https://files.consumerfinance.gov/f/documents/cfpb_navy-federal-credit-union_termination-of-consent-order_2025-07.pdf) | July 1, 2025 |
+| `fin_nfha` | [US District Court for the District of Columbia: complaint in National Fair Housing Alliance v. CFPB, No. 1:26-cv-01820, filed May 27, 2026 (copy on NFHA's site)](https://nationalfairhousing.org/wp-content/uploads/2026/05/1-NFHA-et-al-v.-CFPB-et-al.pdf) | May 27, 2026 |
+| `fin_oliver` | [US Court of Appeals for the Fourth Circuit: Oliver v. Navy Federal Credit Union, No. 24-1656, decided February 9, 2026](https://www.ca4.uscourts.gov/opinions/241656.P.pdf) | February 9, 2026 |
 | `fin_affirm_q1` | [Affirm: Fiscal Q1 2027 shareholder letter (quarter to September 30, 2026), November 5, 2026](https://www.sec.gov/Archives/edgar/data/1820953/000162828026071005/affirmfq127shareholderle.htm) | November 5, 2026 |
 | `fin_affirm_10k` | [Affirm: Form 10-K for fiscal 2026 (year to June 30, 2026)](https://www.sec.gov/Archives/edgar/data/1820953/000162828026059279/afrm-20260630.htm) | June 30, 2026 |
 | `fin_cof_q3` | [Capital One: Form 10-Q for the quarter to September 30, 2026](https://www.sec.gov/Archives/edgar/data/927628/000092762826000152/cof-20260930.htm) | September 30, 2026 |
@@ -193,6 +195,12 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `fin_socure_effectiv` | [Socure on PR Newswire: Socure to acquire Effectiv for $136 million, October 24, 2024](https://www.prnewswire.com/news-releases/socure-to-acquire-effectiv-for-136m-302286089.html) | October 24, 2024 |
 | `fin_sentilink` | [SentiLink: Synthetic Fraud Score product page](https://www.sentilink.com/product/synthetic) | no date on the page |
 | `fin_lendistry` | [Lendistry: About Lendistry](https://lendistry.com/about/) | no date on the page |
+| `fin_socure_q3` | [Socure: Q3 2026 results, October 15, 2026](https://www.socure.com/resources/news-and-press/q3-2026-results) | October 15, 2026 |
+| `fin_socure_ins` | [Socure: Insurance identity verification, the carrier's defense against application fraud (blog), June 25, 2026](https://www.socure.com/blog/insurance-identity-verification-the-carriers-defense-against-application-fraud) | June 25, 2026 |
+| `fin_sentilink_fpf` | [SentiLink: First-party fraud, what is it and how do you stop it? (blog), September 14, 2026](https://www.sentilink.com/resources/blog/first-party-fraud-what-is-it-and-how-do-you-stop-it) | September 14, 2026 |
+| `fin_kin_q3` | [Kin Insurance: Q3 2026 results, record policy sales, November 10, 2026](https://www.kin.com/news/kin-q3-2026-record-policy-sales/) | November 10, 2026 |
+| `fin_kin_webmcp` | [Kin Insurance: Kin becomes the first US home insurer to enable WebMCP for AI shopping, October 23, 2026](https://www.kin.com/news/kin-enables-webmcp-ai-shopping/) | October 23, 2026 |
+| `fin_sardine` | [Sardine: Home page](https://www.sardine.ai/) | no date on the page |
 | `fin_job_cof` | [Capital One: Associate Data Scientist, US Card posting (McLean, Virginia), saved December 18, 2026](https://www.capitalonecareers.com/job/mclean/associate-data-scientist-us-card/1732/103214378112) | December 18, 2026 |
 | `fin_job_coin_dae` | [Coinbase: Data Analytics Engineer posting (remote, US), saved December 18, 2026](https://www.coinbase.com/careers/positions/8447396?gh_jid=8447396) | December 18, 2026 |
 | `fin_job_spreedly` | [Spreedly: Support Engineer posting, job board copy, saved December 21, 2026](https://ats.rippling.com/spreedly/jobs/8c5c8e73-8b1e-4777-ac0a-087540911861) | December 21, 2026 |
@@ -217,11 +225,14 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `fin_mlnk_close` | [Thoma Bravo, the seller: Centerbridge Partners completes acquisition of MeridianLink, October 24, 2025](https://www.thomabravo.com/press-releases/centerbridge-partners-completes-acquisition-of-meridianlink) | October 24, 2025 |
 | `fin_siliconangle` | [SiliconANGLE: Socure raises $156M at a $5.2B valuation and acquires AI startup Fravity, August 27, 2026](https://siliconangle.com/2026/08/27/socure-raises-156m-at-5-2b-valuation-and-acquires-ai-startup-fravity/) | August 27, 2026 |
 | `fin_ib_kin` | [Insurance Business: Kin posts profitable Q2 growth, August 13, 2026](https://www.insurancebusinessmag.com/us/news/breaking-news/kin-posts-profitable-q2-growth-while-insurtech-peers-still-chase-breakeven-586122.aspx) | August 13, 2026 |
-| `fin_ib_kinai` | [Insurance Business: Kin Insurance opens its quoting to ChatGPT agents, October 2026](https://www.insurancebusinessmag.com/us/news/property/kin-insurance-opens-its-quoting-to-chatgpt-agents-594836.aspx) | October 2026 |
+| `fin_ib_kinai` | [Insurance Business: Kin Insurance opens its quoting to ChatGPT agents, October 25, 2026](https://www.insurancebusinessmag.com/us/news/property/kin-insurance-opens-its-quoting-to-chatgpt-agents-594836.aspx) | October 2026 |
 | `fin_ib_reins` | [Insurance Business: Property catastrophe rates fall up to 25% as reinsurance capital hits a record high, June 26, 2026](https://www.insurancebusinessmag.com/reinsurance/news/breaking-news/propertycat-rates-fall-up-to-25-as-reinsurance-capital-hits-record-high-580411.aspx) | June 26, 2026 |
 | `fin_goodwin` | [Goodwin: Colorado enacts a law that repeals and replaces its AI Act, June 2026](https://www.goodwinlaw.com/en/insights/publications/2026/06/alerts-technology-fs-colorado-enacts-law-repealing-replacing-landmark-ai-act) | June 2026 |
 | `fin_bs_johnson` | [Ballard Spahr, Consumer Finance Monitor: Senate confirms Brian Johnson as CFPB Director, December 21, 2026](https://www.consumerfinancemonitor.com/2026/12/21/senate-confirms-brian-johnson-as-cfpb-director-in-en-bloc-vote-with-102-other-nominees-what-happens-next/) | December 21, 2026 |
 | `fin_hns` | [Help Net Security: TransUnion report on synthetic identity fraud risks, October 26, 2026](https://www.helpnetsecurity.com/2026/10/26/transunion-synthetic-identity-fraud-risks-report/) | October 26, 2026 |
+| `fin_ab_fincen` | [ABA Banking Journal: FinCEN identifies $319B in identity-related suspicious activity in 2025, December 18, 2026](https://bankingjournal.aba.com/2026/12/fincen-identifies-in-319b-identity-related-suspicious-activity-in-2025/) | December 18, 2026 |
+| `fin_ab_johnson` | [ABA Banking Journal: Johnson confirmed as CFPB director, December 20, 2026](https://bankingjournal.aba.com/2026/12/johnson-confirmed-as-cfpb-director/) | December 20, 2026 |
+| `fin_ab_regb` | [ABA Banking Journal: ABA files amicus brief supporting CFPB's ECOA final rule on disparate impact, December 1, 2026](https://bankingjournal.aba.com/2026/12/aba-files-amicus-brief-supporting-cfpbs-ecoa-final-rule-on-disparate-impact/) | December 1, 2026 |
 
 ### Cloud, data centers and chips (63 sources)
 

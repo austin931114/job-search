@@ -628,7 +628,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Amazon Linux 2 support ended on June 30, 2026, so it no longer gets standard security updates, and Amazon Linux 2023 is supported until June 2029. Amazon Linux 2027 has been a preview since September 2026, with SELinux enforcing, as \"SELinux and AppArmor (basics)\" explains.",
-          "Ubuntu 26.04 LTS (April 2026) brought sudo-rs, Rust coreutils (with `cp`, `mv` and `rm` still from GNU), chrony with NTS on new installs, Dracut and APT 3.1 without apt-key; \"Amazon Linux or Ubuntu: what matters\" compares the two.",
+          "Ubuntu 26.04 LTS (April 2026) brought sudo-rs, Rust coreutils (with `cp`, `mv` and `rm` still from GNU), chrony with NTS on new installs, Dracut and APT 3 without apt-key; \"Amazon Linux or Ubuntu: what matters\" compares the two.",
           "systemd 259 (December 2025) keeps the journal on disk by default; Amazon Linux 2023 has systemd 252, so the older rule in \"Logs: journalctl, /var/log and app logs\" still applies there."
         ],
         "tier": "more"

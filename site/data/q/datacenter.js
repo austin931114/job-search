@@ -462,6 +462,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "On a data center build, when may the functional performance test of a cooling system start?",
     "o": [
       "As soon as the equipment is set in place and wired up on site",
@@ -493,6 +496,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "A contractor reports that an issue on a chilled water pump is fixed. What closes the item in the issues log?",
     "o": [
       "The contractor's written note that the fix is done",
@@ -524,6 +530,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "Every system passed its own functional test. In the utility-loss test, the generators started and transferred on time, but cooling did not recover and room temperatures kept rising. What do you check first?",
     "o": [
       "Whether the generators are big enough for the whole facility load",
@@ -555,6 +564,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "A functional test fails because of a contractor's installation error. Who should pay for the retest and the delay it causes?",
     "o": [
       "The owner, since testing is always part of the owner's own cost",

@@ -513,6 +513,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "A job has a contract price of $3,000,000 and an estimated total cost of $2,400,000. Cost to date is $1,200,000 and billing to date is $1,350,000. What does the WIP schedule show?",
     "o": [
       "Overbilled by $150,000",
@@ -544,6 +547,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "A project is 70 percent complete. What is left is mostly commissioning, testing and closeout. The cumulative CPI is 0.99. Which forecast should you report?",
     "o": [
       "BAC / CPI, since 0.99 shows costs are on track",
@@ -575,6 +581,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "A data center job is delayed four weeks near the end. Which of these costs grows with the length of the delay?",
     "o": [
       "Mobilization of the site team",
@@ -585,7 +594,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Time-related costs, such as site staff, trailer rental, temporary utilities and standing equipment, grow with each week on site; one-time costs do not. Price the extra weeks at the rate of the people actually on site then, which near the end of a job is often above the job's average.",
+    "e": "Time-related costs, such as site staff, trailer rental, temporary utilities and standing equipment, grow with each week on site; one-time costs do not. Price the extra weeks at the rate of the people actually on site then, which can differ from the job's average.",
     "w": [
       "Mobilization is paid once, however long the job runs.",
       "",
@@ -606,6 +615,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "Contingency was $600,000. At 30 percent complete, $390,000 of it is used, and the expected cost of the open risks is $350,000. What is the best first step?",
     "o": [
       "Wait until month end to see whether the trend holds",
@@ -637,6 +649,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "On a government program that uses earned value, what is the main purpose of an Integrated Baseline Review?",
     "o": [
       "To approve the contractor's final invoice and release the retainage held",
@@ -668,6 +683,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "Which statement about a project's budget and its forecast is right?",
     "o": [
       "The budget changes only by approved change; the forecast monthly",
@@ -699,6 +717,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "A subcontractor finishes $85,000 of work in March. The invoice arrives on April 10, and the March cost report closes on April 6. What should March show?",
     "o": [
       "Nothing, since no invoice arrived in March",
@@ -716,7 +737,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It is agreed work, already done, not a change.",
       "Splitting it has no basis; all the work was done in March."
     ],
-    "s": "https://www.cmaanet.org/sites/default/files/resource/WIP%20Schedules.pdf",
+    "s": "https://www.irs.gov/publications/p538",
     "from": [
       "pm-rounds-2026-12-23:cost-23"
     ]

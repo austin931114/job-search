@@ -35,7 +35,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       // Employers' own pages
       canva: { g: EMP, t: "Canva Engineering: Yes, you can use AI in our interviews (June 11, 2025)", u: "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews" },
       elicit: { g: EMP, t: "Elicit: How we hire AI engineers (June 22, 2024)", u: "https://elicit.com/blog/how-to-hire-ai-engineers" },
-      angellist: { g: EMP, t: "AngelList: The interview that ships to production (read by an earlier session, not reread here)", u: "https://blog.angellist.com/the-interview-that-ships-to-production" },
+      "elicit-ai": { g: EMP, t: "Elicit: Coding assistants in technical interviews: our stance (January 11, 2024)", u: "https://elicit.com/blog/coding-assistants-and-interviews" },
+      angellist: { g: EMP, t: "AngelList: The interview that ships to production (May 15, 2026)", u: "https://blog.angellist.com/the-interview-that-ships-to-production" },
       // Candidate reports, one person each
       "c-amzn-bie-a": { g: CAND, t: "PracHub: Amazon business intelligence engineer final round, SQL and case studies", u: "https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-final-round-interview-experience-sql-analytics-case-studies-and-two-straight-rounds-of-behavioral-questions" },
       "c-amzn-bie-b": { g: CAND, t: "PracHub: Amazon business intelligence engineer phone screen, leadership follow-ups and SQL (Aug 2026)", u: "https://prachub.com/interview-experiences/amazon-business-intelligence-engineer-interview-experience-deep-leadership-follow-ups-sql-and-data-visualization" },

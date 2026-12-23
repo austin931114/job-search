@@ -105,3 +105,14 @@ Add the build round (a working service in 90 to 120 minutes on your own machine)
 
 ### Gaps
 - None beyond those above.
+
+## Review, 2026-12-23
+
+Read in full on 2026-12-23: the posting (still open, applications "intended to be accepted until December 26, 2026, but may change based on business needs", same pay tiers and excluded states; [Greenhouse](https://job-boards.greenhouse.io/twilio/jobs/8476924)), the candidate resources and values pages, the AI policy PDF, and these Glassdoor reviews. Newer reports seen on the Glassdoor review pages [candidate reports only]:
+- Software Engineer, San Jose, posted 2026-10-20: a Karat interview with React and Node.js questions, an interviewer watching the screen, and Claude and a coding assistant provided as part of the interview; the second question was Node.js with no choice of language ([RVW98379308 page](https://www.glassdoor.com/Interview/Twilio-Interview-E410790-RVW98379308.htm)).
+- Software Engineer, posted 2026-04-20: a large take-home, then a rejection (same page).
+- Software Engineer, Dublin, posted 2026-10-30: a recruiter screen, then the hiring manager on the trade-offs of using several databases, the CV and past challenges (same page).
+- Software Engineer II, Phoenix, interviewed September 2026: several stages up to a final technical round, no decision yet (same page).
+- The 2025-06-30 Software Engineer review on that page ("simple real life scenario questions", not LeetCode style) matches the Jointaro June 2025 entry, so they are one report.
+- Older L2 test lengths: 90 minutes with 2 questions (Bangalore, August 2021), 120 minutes (Bengaluru, March 2022), 90 minutes with "2 lc medium. 1 lc hard" in the replies (Blind, 2022-07-25), 3 questions in 115 minutes (full stack, September 2022), about 90 minutes with 2 easy to medium problems (remote, May 2024), from LeetCode Discuss and Blind (search summaries except the Blind post).
+- The PracHub guide is a prep site, not a candidate report; the card no longer counts it.
