@@ -30,7 +30,7 @@
         "Naming tools without saying what they are for.",
         "Claiming an area, and then failing the second question about it.",
         "A guess that sounds like a fact.",
-        "The wrong balance between technical depth and selling. It is one of the two reasons for a no that candidates name most. [[tally_se]] One Google customer engineer did well on the technical questions and poorly on the sales ones. [[c_gce19]] Another was too technical in the role-related round: the panel wanted a short message for executives, and depth only when it asked. [[c_gce20]]"
+        "The wrong balance between technical depth and selling. With a missing experience, it is one of the two reasons for a no that come up most in our second count, though every count there is small. [[tally_se]] One Google customer engineer did well on the technical questions and poorly on the sales ones. [[c_gce19]] Another was too technical in the role-related round: the panel wanted a short message for executives, and depth only when it asked. [[c_gce20]]"
       ],
       checks: [
         "Say the same point twice, once for an engineer and once for an executive. Then practice switching when a listener changes.",
@@ -100,6 +100,7 @@
       terms: ["big-o", "sliding-window", "binary-search", "breadth-first-search", "stack-and-queue", "set-lookup"],
       see: "web#t-code-cs",
       what: "Some forward deployed loops have a classic problem: a list, a text or a small network, and 30 to 45 minutes. They want to hear how you get from a slow idea to a better one. A few patterns solve many of these problems.",
+      why: "14 forward deployed reports have code, and 4 of them describe a puzzle. It was easy at OpenAI, medium at Cresta and hard at Scale AI. At Palantir it was the first technical screen. [[tally c_openai c_cresta c_scale c_palinf]] The person at Cresta did not get through, and says that more practice was needed. A page that collects reports has one person with two hard ones at Databricks. [[fastprep]] A list of sources by fdeprep has a medium one at Google in July 2026. [[fdeprep]] Outside forward deployed jobs we found almost none: 0 of the 20 solutions engineer loops that print their steps, 0 of the 24 solutions architect reports and 0 of the 8 GTM engineer loops. [[tally_se]] GrowthBook's posting promises a technical screen without algorithm puzzles. [[growthbook]] No implementation or integration report names one either. [[tally_fde]] So it stays Less important for forward deployed jobs, and you can skip it for the others.",
       table: {
         head: ["What the task says", "What to try first", "In Python"],
         rows: [
@@ -114,7 +115,6 @@
         ]
       },
       more: [
-        "**Why this tag.** 14 forward deployed reports have code, and 4 of them describe a puzzle. It was easy at OpenAI, medium at Cresta and hard at Scale AI. At Palantir it was the first technical screen. [[tally c_openai c_cresta c_scale c_palinf]] The person at Cresta did not get through, and says that more practice was needed. A page that collects reports has one person with two hard ones at Databricks. [[fastprep]] A list of sources by fdeprep has a medium one at Google in July 2026. [[fdeprep]] For solutions engineers and architects we found almost none.",
         "**How much is enough.** Two or three problems for each row of this table, and each one again a few days later from an empty page. That is about 20 problems, not 300."
       ],
       breaks: [
@@ -164,7 +164,8 @@
           ["Welcome", "WorkOS [[workos]]. Sierra, for software engineers [[sierra]]. Algolia, if you understand every setting [[algolia]]. Clicks Health, if you say how you used them [[clicks]]"]
         ]
       },
-      more: ["**Why this tag.** Three of the 76 reports mention AI tools, and in one of them the use was judged. [[tally c_stripe]] Published exercises go further. Several allow AI or expect it, and some ask for a record of how you used it. [[cassi matic coframe polar]]"],
+      more: ["**Why this tag.** Three of the 76 reports mention AI tools, and in one of them the use was judged. [[tally c_stripe]] Published exercises go further. Several allow AI or expect it, and some ask for a record of how you used it. [[cassi matic coframe polar]]",
+        "**Recorded interviews and AI notetakers: Less important.** Some employers record the interview themselves. Talkdesk's application form asks if you agree that it records and transcribes interviews with a tool called BrightHire, and says that saying no will not affect your candidacy. [[talkdesk_job]] Others forbid your own tools. Lumana asks you to answer on your own, without real-time AI help, transcription or answer prompts, unless it has allowed them first. [[lumana]] So do not run a notetaker of your own unless the employer has said yes."],
       breaks: [
         "Keeping code that you cannot explain.",
         "One huge request for the whole program.",
