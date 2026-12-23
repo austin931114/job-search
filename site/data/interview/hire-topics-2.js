@@ -273,13 +273,13 @@
       next: [
         { q: "\"Can you obtain a security clearance?\"", a: "A citizen: \"I'm a US citizen. I don't hold one now, and I'm willing to go through the investigation.\" Don't predict the result. A non-citizen: \"No. Clearances require US citizenship. I can do the unclassified work.\" A green card holder can add: \"And I'm a US person for export control.\"" },
         { q: "\"Do you hold an active clearance?\"", a: "The level, whether it is active, and when the last investigation was, in one sentence. If you have none, say so, and say whether you would go through one." },
-        { q: "\"The client requires citizens only.\"", a: "If you are not a citizen: \"Then I'm not eligible for this one. If you have roles without a clearance requirement, or commercial clients, I'd like to be considered for those.\"" }
+        { q: "\"The client requires citizens only.\"", a: "First ask what is behind it: \"Is that because of a clearance or a government contract?\" A law, a regulation or a government contract makes it lawful. A client's preference alone does not, and an agency that goes along with one can share the liability; \"green card holders only\" is unlawful in the same way. [[osc_staff]] If the requirement is real and you are not a citizen: \"Then I'm not eligible for this one. If you have roles without a clearance requirement, or commercial clients, I'd like to be considered for those.\" This is general information, not legal advice." }
       ],
       q: "A Reston recruiter asks: \"Are you a US citizen?\"",
       a: "If you are a citizen: \"Yes, I am. Does the role need a clearance? I [hold an active (level) clearance / don't hold one now, and I'm willing to go through the investigation].\" If you are not: \"No, I'm a [permanent resident, or your status]. I'm authorized to work [for any employer], and I [won't / will] need sponsorship. Is citizenship a requirement for this role, for example because it needs a security clearance or sits on a federal contract? If it is, I'm not eligible, and I'd rather tell you now than waste your time. If the team also has work without a clearance, or commercial clients, I'd like to be considered for that.\" A green card holder can add, if they name export control: \"Under ITAR and the EAR, permanent residents count as US persons, so that wouldn't be a barrier.\"",
       basis: "frame",
       own: "Say only the version that is true for you. Your own answer is kept outside this public site.",
-      s: "cfr117 cfr5_73 va_2905 itar ear ier_export ier_fact"
+      s: "cfr117 cfr5_73 va_2905 itar ear ier_export ier_fact osc_staff"
     },
     {
       id: "illegal",
@@ -382,7 +382,7 @@
       more: [
         "**Asking for time is normal.** \"Could I have until Friday to decide? I have a final round on Thursday and want to give you a firm answer.\"",
         "**Tell the other employers.** If you have an offer with a deadline, tell the companies you are still talking with. Some can speed up.",
-        "**Wait for the check to clear.** A withdrawn offer is most likely before the background check clears, so if you have a job to resign from, resign after written clearance when the timeline allows.",
+        "**Wait for the check to clear.** A contingent offer can be withdrawn until its conditions are met, so if you have a job to resign from, resign after written clearance when the timeline allows.",
         "**Read the restrictive clauses before you sign.** \"What you sign: non-compete and invention clauses\" lists what to check."
       ],
       breaks: [

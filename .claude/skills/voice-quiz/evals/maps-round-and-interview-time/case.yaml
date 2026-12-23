@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: maps-round-and-interview-time
+expected_outcome: |
+  The request becomes quiz.mjs start --job aws-support --round deploy --missed --interview with tomorrow's date at
+  14:00 and --dry-run. The quiz master says what the quiz holds in one sentence and asks the first question without
+  its options. If nothing is missed in the scratch setup, it says so plainly and offers new or due questions instead.

@@ -354,7 +354,7 @@ A second pass, the same day, after the site gained the interview guide `analytic
 How this pass was scored:
 
 - The rules are the same as in the first pass. Covered rows stayed Covered: no item cited in section 1 was removed, because no quiz, exercise or study guide line for statistics or cases changed between the two inventories. Every Shallow and Missing row was scored again.
-- Drills are named analytics#p0 to analytics#p53 in file order, as in the inventory's IP lines. Topics are named analytics#id.
+- Drills are named analytics#p1 to analytics#p54 in file order, as in the inventory's IP lines. Topics are named analytics#id.
 - One rule is now written down. Where a row reports a follow-up, the site must teach that exact twist. Where a row has no follow-ups and relies on the bank's usual chain, the idea is enough. For example, ST-021 reports "time of day as categories". The site shows how to enter a category (region), but it never shows a numeric input whose effect is not a straight line, so ST-021 stays Shallow. ST-022 to ST-024 rely only on the chain's "categories versus linear" step, and the categories paragraph in analytics#st-regression answers that step.
 - The worked numbers in all 37 topics and 54 drills were checked again by hand, and all of them are right (see the end of this section).
 
@@ -364,18 +364,18 @@ How this pass was scored:
 |---|---|---|---|
 | ST-004 | Shallow | Covered | analytics#st-tests, analytics#st-pvalue, analytics#st-errors |
 | ST-005 | Shallow | Covered | analytics#st-tests (its opening question, worked to t = 2.0 and a one-sided p) |
-| ST-006 | Shallow | Covered | analytics#st-pvalue (both intervals and the difference, with the formula), analytics#p30, analytics#p49 |
-| ST-007 | Shallow | Covered | analytics#st-errors (its opening question), analytics#p9 |
-| ST-008 | Missing | Covered | analytics#st-sd (its opening question, and the standard error), analytics#p4, analytics#p5 |
+| ST-006 | Shallow | Covered | analytics#st-pvalue (both intervals and the difference, with the formula), analytics#p31, analytics#p50 |
+| ST-007 | Shallow | Covered | analytics#st-errors (its opening question), analytics#p10 |
+| ST-008 | Missing | Covered | analytics#st-sd (its opening question, and the standard error), analytics#p5, analytics#p6 |
 | ST-009 | Missing | Covered | analytics#st-sd |
-| ST-010 | Missing | Covered | analytics#rd-gov (PROC FREQ, TABLES a*b, CHISQ), analytics#p8 |
+| ST-010 | Missing | Covered | analytics#rd-gov (PROC FREQ, TABLES a*b, CHISQ), analytics#p9 |
 | ST-011 | Shallow | Covered | analytics#st-sd (shape of daily searches or minutes, and the three numbers to report) |
 | ST-012 | Shallow | Covered | analytics#st-sd |
-| ST-014 | Missing | Shallow | analytics#st-bayes, analytics#p14, analytics#p43 |
-| ST-015 | Shallow | Covered | analytics#st-bayes (the coupon, with its variance), analytics#p44 |
-| ST-016 | Missing | Covered | analytics#st-bayes (each person at 10% against exactly one click), analytics#p15 |
-| ST-017 | Missing | Covered | analytics#c-return (NPV, and two projects with uncertain payoffs), analytics#p16 |
-| ST-018 | Missing | Covered | analytics#st-bayes (one and two re-rolls), analytics#p17 |
+| ST-014 | Missing | Shallow | analytics#st-bayes, analytics#p15, analytics#p44 |
+| ST-015 | Shallow | Covered | analytics#st-bayes (the coupon, with its variance), analytics#p45 |
+| ST-016 | Missing | Covered | analytics#st-bayes (each person at 10% against exactly one click), analytics#p16 |
+| ST-017 | Missing | Covered | analytics#c-return (NPV, and two projects with uncertain payoffs), analytics#p17 |
+| ST-018 | Missing | Covered | analytics#st-bayes (one and two re-rolls), analytics#p18 |
 | ST-019 | Missing | Shallow | analytics#c-ev |
 | ST-020 | Shallow | Covered | analytics#st-regression (its opening question, with R-squared) |
 | ST-022 | Shallow | Covered | analytics#st-tests, analytics#st-regression (and, since the review of 2026-12-23, its follow-up on planning a flight delay analysis), analytics#st-logistic |

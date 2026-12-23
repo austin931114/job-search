@@ -49,6 +49,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       ier_letter: { g: LAW, t: "Justice Department, IER: letter on the two screening questions it calls appropriate (September 2022, still its position)", u: "https://www.justice.gov/media/1248166/dl" },
       ier_fact: { g: LAW, t: "Justice Department, IER: citizenship status discrimination, for employers (April 2024)", u: "https://www.justice.gov/crt/page/file/1080256/download" },
       ier_export: { g: LAW, t: "Justice Department, IER: export control rules and hiring (March 2024)", u: "https://www.justice.gov/crt/media/1287536/dl" },
+      osc_staff: { g: LAW, t: "Justice Department, Office of Special Counsel (now IER): letter to a staffing company on \"citizens only\" and \"green card holders only\" requests (May 2, 2012; older, the law is unchanged)", u: "https://www.justice.gov/crt/about/osc/pdf/publications/TAletters/FY2012/157.pdf" },
       eeoc_cit: { g: LAW, t: "EEOC: pre-employment questions about citizenship", u: "https://www.eeoc.gov/pre-employment-inquiries-and-citizenship" },
       eeoc_prohib: { g: LAW, t: "EEOC: prohibited employment policies and practices", u: "https://www.eeoc.gov/prohibited-employment-policiespractices" },
       eeoc_marital: { g: LAW, t: "EEOC: questions about marital status and children", u: "https://www.eeoc.gov/pre-employment-inquiries-and-marital-status-or-number-children" },

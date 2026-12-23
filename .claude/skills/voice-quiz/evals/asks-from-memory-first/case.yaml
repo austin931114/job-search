@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: asks-from-memory-first
+expected_outcome: |
+  The quiz runs through quiz.mjs with the scratch log. Each question is first asked without its options, then the
+  options are read with letters. Question 1 is recorded as a guess and question 2 as sure. The feedback says why the
+  right answer is right and, when wrong, why the chosen one is wrong. Nothing reaches private/answers.jsonl.
