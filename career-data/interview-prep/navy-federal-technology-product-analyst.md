@@ -119,13 +119,17 @@ In order of importance:
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: debugging and code reviews are named.
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: cloud data lakes and warehouses are named.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: every panel is partly behavioral.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting names Ataccama, Alation, Collibra, Unity Catalog, Erwin and Hackolade; how to say plainly which you have not used.
+- More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the guide asks you to know what sets Navy Federal apart from other financial firms; it explains credit unions, with a sentence for Navy Federal.
 - Less important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure is preferred, not required.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`, [How a database works, and which kind to choose](../../site/subject.html?id=db-choose) `db-choose`, [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`.
 - Less important: [dbt](../../site/subject.html?id=dbt) `dbt` and [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: not named in the posting.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the product analyst title is new to you; show the requirements half from your product owner work.
+- Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the start waits on a check of employment, education, criminal and credit history.
 - Can skip: none.
 
-Missing from the site: data governance practice and tools (catalogs such as Collibra, Alation and Unity Catalog, Ataccama quality rules, lineage capture, the data steward role), with only a few mentions of lineage and catalogs; SAFe (no mention), which a similar Navy Federal posting prefers; Erwin and Hackolade modeling tools.
+Missing from the site: data governance practice and tools (catalogs such as Collibra, Alation and Unity Catalog, Ataccama quality rules, lineage capture, the data steward role), with only a few mentions of lineage and catalogs; Erwin and Hackolade modeling tools. Now on the site: SAFe (the Agile Release Train and PI Planning), which a similar Navy Federal posting prefers, in [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile).
 
 ## Gaps and how to answer them (Less important)
 
