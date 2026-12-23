@@ -42,10 +42,12 @@ window.INTERVIEW = window.INTERVIEW || {};
       c1_expect: { g: OWN, t: "Capital One: what to expect during your interview, including the Data Science Challenge", u: "https://www.capitalonecareers.com/en/what-to-expect-during-your-capital-one-interview-students-101" },
       c1_aiml: { g: OWN, t: "Capital One: tips for AI and machine learning interviews, with its CodeSignal test", u: "https://www.capitalonecareers.com/en/insider-tips-for-ai-and-machine-learning-interviews-tech-101-cdev" },
       recid_job: { g: OWN, t: "Recidiviz: careers page, with its interview steps", u: "https://www.recidiviz.org/careers" },
+      recid_post: { g: OWN, t: "Recidiviz: Impact Analytics Data Analyst posting, whose form asks about live SQL and pandas", u: "https://job-boards.greenhouse.io/recidiviz/jobs/4713473006" },
       shopify_job: { g: OWN, t: "Shopify: Partner Solutions Architect posting, with its online and craft assessments", u: "https://www.shopify.com/careers/partner-solutions-architect_f02c8627-ec22-4151-bc8c-6edb6b886539" },
       kin_job: { g: OWN, t: "Kin Insurance: Revenue Operations Analyst posting, with its skills assessment", u: "https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc" },
       vcluster: { g: OWN, t: "vCluster Labs: careers page, with its step called The Challenge", u: "https://www.vcluster.com/careers" },
-      talkdesk: { g: OWN, t: "Talkdesk: hiring process, with its challenge or panel and BrightHire recording", u: "https://careers.talkdesk.com/hiring-process" },
+      talkdesk: { g: OWN, t: "Talkdesk: hiring process, with its challenge or panel", u: "https://careers.talkdesk.com/hiring-process" },
+      talkdesk_job: { g: OWN, t: "Talkdesk: a posting with its notice on BrightHire recording and the consent question", u: "https://job-boards.greenhouse.io/talkdesk2/jobs/8249947" },
       ovh_faq: { g: OWN, t: "OVHcloud: careers FAQ, with its practical assessment", u: "https://careers.ovhcloud.com/en-ie/faq/" },
       twilio_res: { g: OWN, t: "Twilio: candidate resources, naming HackerRank", u: "https://www.twilio.com/en-us/careers/candidate-resources" },
       twilio_ai: { g: OWN, t: "Twilio: Candidate AI Responsible Use Policy (PDF)", u: "https://www.twilio.com/content/dam/twilio-com/global/en/company/jobs/candidate-assets/candidate-ai-responsible-use-policy.pdf" },
@@ -74,7 +76,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       gitlab: { g: OWN, t: "GitLab: using AI in the interview process", u: "https://about.gitlab.com/jobs/ai-interview-process/" },
       datadog: { g: OWN, t: "Datadog: interviewing at Datadog, AI guidelines", u: "https://careers.datadoghq.com/candidate-experience/interviewing-at-datadog-ai-guidelines/" },
       canva: { g: OWN, t: "Canva engineering blog: yes, you can use AI in our interviews (2025-06-11)", u: "https://canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews" },
-      oddball: { g: OWN, t: "Oddball: careers page, on AI in application review", u: "https://www.oddball.io/careers" },
+      oddball: { g: OWN, t: "Oddball: a posting with its notice on AI in application review", u: "https://job-boards.greenhouse.io/oddball/jobs/8213812003" },
       circleci: { g: OWN, t: "CircleCI: posting with its notice on AI scoring and the opt-out", u: "https://job-boards.greenhouse.io/circleci/jobs/8950379002" },
 
       // Laws and government hiring rules

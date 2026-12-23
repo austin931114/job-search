@@ -3,15 +3,18 @@
 **URL:** https://jobs.ashbyhq.com/adaption/86d5de09-a990-4bbf-90df-ae8243d650a3
 **Legitimacy:** High Confidence
 **Report:** [093](../reports/093-adaption-2026-12-22.md)
-**Tracker:** #93, score 3.5/5, status Applied, applied 2026-12-22 (as of 2026-12-23; [2] [15])
-**Researched:** 2026-12-23 (two searches the same day)
-**Sources:** 0 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports, 3 employer pages, 10 news and other (0 candidate reports in all, 0 of them from 2025 or 2026). Two searches on 2026-12-23, of Glassdoor, Blind and Reddit and then of Glassdoor, Reddit and Mandarin sites, found only other companies with similar names, and all 10 postings on Adaption's Ashby board, read in full, describe no interview steps. Of the news and other items, 7 were read as search summaries and 3 in full. Also 2 local files: the evaluation report and the tracker.
+**Tracker:** #93, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-22, in the owner-approved no-cap batch 2 of that day; low odds, and the owner chose to apply ([2] [15])
+**Researched:** 2026-12-23 (two searches and a review the same day)
+**Sources:** 0 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports, 4 employer pages, 10 news and other (0 candidate reports in all, 0 of them from 2025 or 2026). Two searches on 2026-12-23, of Glassdoor, Blind and Reddit and then of Glassdoor, Reddit and Mandarin sites, found only other companies with similar names, and every posting on Adaption's Ashby board (10 that morning, 9 when the review read the board again later that day), read in full, describes no interview steps. Of the news and other items, 4 were read as search summaries and 6 in full; one of the 4, a job listing, is now gone. The review added Adaption's own blog. Also 2 local files: the evaluation report and the tracker.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: there are no candidate reports at all, in English or Mandarin, and none of the 10 postings lists interview steps, so every step and question below is inferred from the posting.
+**Evidence strength:** Weak: there are no candidate reports at all, in English or Mandarin, and no posting on the board lists interview steps, so every step and question below is inferred from the posting.
+**Process in one line:** Not reported; a likely loop is an intro call, a deep dive on what you built, a practical GTM build or design, then team and values talks, perhaps with a founder and an SF visit (inferred); time to offer unknown.
+**Study first:** [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build), [Tools in the posting that you have not used](../../site/subject.html?id=worktools), [Walk me through your project](../../site/subject.html?id=project)
+**Biggest risk:** the job is judged on meetings booked and pipeline created and you have no GTM, Clay or CRM work, so build a small enrichment and scoring demo on public data before the first call and be ready to walk through it.
 
 ## The 15-minute version (More important)
 
-- The evidence is the thinnest in this set: no candidate report exists for Adaption on Glassdoor, Blind, Reddit or Mandarin sites, and none of the 10 postings on its Ashby board describes interview steps, a take-home, a trial, references or an assessment (two searches and a full read of the board, 2026-12-23; [3] [16] [17]). Every round below is inferred from the posting [inferred from JD].
+- The evidence is the thinnest in this set: no candidate report exists for Adaption on Glassdoor, Blind, Reddit or Mandarin sites, and no posting on its Ashby board (10 on the morning of 2026-12-23, 9 later that day) describes interview steps, a take-home, a trial, references or an assessment (two searches and two full reads of the board, 2026-12-23; [3] [16] [17]). Every round below is inferred from the posting [inferred from JD].
 - What decides it: proof that you build and ship. The postings say Adaption looks past the usual signs of experience and cares most about what you have built and the impact it had (as of 2026-12-23; [1] [3]). Bring one data pipeline and one agent that you can explain down to the tables and the checks.
 - The case to practice: score accounts from first-party signals (trial sign-ups, dataset uploads, AutoScientist runs) and third-party signals (funding, hiring of ML staff), route the best ones to a next step, and say how you would know within a week that the play works [inferred from JD].
 - The biggest gap: no GTM (go-to-market: how a company finds and wins customers), RevOps, Clay or CRM work, and no sales numbers, while the job is measured in meetings booked, pipeline created and hours saved (as of 2026-12-22; [1] [2]). Honest answer: say so, show that the engineering half is strong (Python, SQL, PostgreSQL, REST APIs, a tool-calling agent with human approval, an MCP server, Claude Code), and try Clay's free tier before any interview ([2]).
@@ -19,7 +22,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: not reported. No source gives the number of rounds, a take-home, a paid trial or the time to offer; none of the 10 postings on the Ashby board, read in full on 2026-12-23, describes steps, a take-home, a trial, references or an assessment, and the GTM Engineer posting was still listed that day ([3]). The application was an Ashby form with six basic fields and no essays (applied 2026-12-22; [2]).
+Typical: not reported. No source gives the number of rounds, a take-home, a paid trial or the time to offer; no posting on the Ashby board, read in full twice on 2026-12-23 (10 postings, then 9), describes steps, a take-home, a trial, references or an assessment, and the GTM Engineer posting was still listed at the second read ([3]). The application was an Ashby form with six basic fields and no essays (applied 2026-12-22; [2]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -30,7 +33,7 @@ Typical: not reported. No source gives the number of rounds, a take-home, a paid
 | 5 | Team and values talks, possibly an SF visit | not reported | The team; a founding hire at a small startup often meets the CEO | The How We Work values | none; [inferred from JD] |
 | 6 | References | not reported | not reported | not reported | none; [inferred from JD] |
 
-A model from another company, not Adaption: a GTM engineering posting at Ashby, the hiring software company, lists a 30-minute recruiter screen, a 60-minute hiring manager interview, a 45-minute GTM Challenge interview and a 75-minute virtual onsite (date not seen; search summary; [13]). It is a reasonable model for the practical round [inferred].
+A model from another company, not Adaption: a GTM engineering posting at Ashby, the hiring software company, lists a 30-minute recruiter screen, a 60-minute hiring manager interview, a 45-minute GTM Challenge interview and a 75-minute virtual onsite (posted more than 6 months before 2026-12-23 and now closed; read in full 2026-12-23; [13]). It is a reasonable model for the practical round [inferred].
 
 ## What each round tests, and how to prepare (More important)
 

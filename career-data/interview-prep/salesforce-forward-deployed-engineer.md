@@ -75,11 +75,11 @@ Stories to have ready: Trust, the approval step you kept on an AI action before 
 
 ## Company facts (Less important; the first three bullets More important)
 
-- The FDE team: in a pod, the Deployment Strategist finds the use case and the two FDEs build and deploy the agent; onboarding is "Ready in Six", six weeks ending in a two-week on-site course (as of 2025-11-19; [7] [9]); the growth path runs to pod thought leader, then FDE leadership (as of 2025-11-14; [8]).
-- The product: Dreamforce in October 2025 launched Agentforce 360, renamed Data Cloud to Data 360, and introduced Agentforce Builder with Agent Script, a way to control an agent in code (search summaries, as of 2025-10; [24] [25]).
-- Latest numbers: Marc Benioff is Chair and CEO. In the quarter to 2026-10-31, revenue was $11.6 billion, up 13%, including $470 million from Informatica (bought 2025-11-18; [12]); Salesforce counted 15.2 billion Agentic Work Units to date (its measure of tasks done by agents) and gave no Agentforce ARR figure, after passing $500 million a year earlier (as of 2026-12-02 and 2025-12-03; [11] [33] [10]).
-- Jobs: Benioff said support headcount fell from about 9,000 to about 5,000 as AI agents took on work (as of 2025-09-02; [26] [27]). About 1,000 cuts were reported in February 2026, some on the Agentforce AI team, and 86 in June 2026, found in a California filing rather than announced (as of 2026-02-10 and 2026-06-10; [28] [29] [30] [31]).
-- This team: from one large strategic customer to several accounts at once, across 35 US locations including Virginia - Remote; Salesforce asks for at most 3 applications in 12 months, and this was your first (as of 2026-12-23; [1] [36]).
+- Leader and results: Marc Benioff is Chair and CEO. In the quarter to 2026-10-31, revenue was $11.6 billion, up 13%, including $470 million from Informatica (bought 2025-11-18; [12]); Salesforce counted 15.2 billion Agentic Work Units to date (its measure of tasks done by agents) and, unlike a year earlier ($500 million), gave no Agentforce ARR figure (as of 2026-12-02 and 2025-12-03; [11] [33] [10]).
+- Jobs: Benioff said support headcount fell from about 9,000 to about 5,000 as AI agents took on work (as of 2025-09-02; [26] [27]); about 1,000 cuts were reported in February 2026, some on the Agentforce AI team, and 86 in June 2026, found in a California filing (as of 2026-02-10 and 2026-06-10; [28] [29] [30] [31]).
+- The FDE team: in a pod the Deployment Strategist finds the use case and two FDEs build the agent; onboarding is "Ready in Six", six weeks ending in a two-week on-site course (as of 2025-11-19; [7] [9]); the path runs to pod thought leader, then FDE leadership (as of 2025-11-14; [8]).
+- The product: Dreamforce in October 2025 launched Agentforce 360, renamed Data Cloud to Data 360, and added Agentforce Builder with Agent Script, for controlling an agent in code (search summaries, as of 2025-10; [24] [25]).
+- This team: one large customer or several accounts at once, across 35 US locations including Virginia - Remote; Salesforce asks for at most 3 applications in 12 months, and this was your first (as of 2026-12-23; [1] [36]).
 
 ## Five questions to ask (More important)
 

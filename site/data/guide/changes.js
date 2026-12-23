@@ -185,9 +185,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "The root user of every account type (standalone, management and member) must register MFA within 14 days of the first console sign-in attempt (as of December 2026). AWS recommends passkeys or security keys.",
-          "`aws login` (AWS CLI 2.32.0 or later) turns a console sign-in into temporary CLI credentials, refreshed every 15 minutes, for a session of up to 12 hours (as of December 2026). IAM Identity Center users still run `aws sso login`, and neither needs long-lived access keys on a laptop.",
-          "Since June 2025, trust policies for shared OIDC providers such as GitHub Actions must check specific token claims, and since May 2026 `job_workflow_ref` is accepted in place of `sub`. OIDC (OpenID Connect) lets a pipeline trade its own token for AWS credentials, and the provider is shared by everyone on GitHub, so a policy must name the repository.",
-          "Inside one AWS Organization, S3 Access Denied (403) messages have named the policy type and the reason since June 2025, and in more cases the policy itself since August 2026; \"AccessDenied in an app (IAM)\" shows how to read them."
+          "`aws login` (November 2025, AWS CLI 2.32.0 or later) turns a console sign-in into temporary CLI credentials, refreshed every 15 minutes, for a session of up to 12 hours (as of December 2026). An IAM user or role needs the `SignInLocalDevelopmentAccess` managed policy for it. IAM Identity Center users still run `aws sso login`, and neither needs long-lived access keys on a laptop.",
+          "Since June 2025, trust policies for shared OIDC providers such as GitHub Actions must check specific token claims, and since May 2026 GitHub Actions roles may check `job_workflow_ref` in place of `sub`. OIDC (OpenID Connect) lets a pipeline trade its own token for AWS credentials, and the provider is shared by everyone on GitHub, so a policy must name the repository. Creating or editing a role whose trust policy lacks those checks fails with MalformedPolicyDocument; roles that already existed keep working until someone edits them.",
+          "S3 Access Denied (403) messages name the policy type and the reason for requests from the same account (since 2024) and from the same AWS Organization (since June 2025). Since August 2026, for an explicit deny they also give the ARN of the policy: a service or resource control policy, an identity-based or session policy, or a permissions boundary. \"AccessDenied in an app (IAM)\" shows how to read them."
         ],
         "tier": "more"
       },
@@ -1572,7 +1572,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "MCP 2025-11-25 changelog", "url": "https://modelcontextprotocol.io/specification/2025-11-25/changelog", "why": "URL elicitation and tasks." },
       { "title": "Linux Foundation: Agentic AI Foundation", "url": "https://linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation", "why": "MCP, goose and AGENTS.md, December 2025." },
       { "title": "OpenAI: migrate to the Responses API", "url": "https://developers.openai.com/api/docs/guides/migrate-to-responses", "why": "The end of the Assistants API." },
-      { "title": "LangChain and LangGraph 1.0", "url": "https://blog.langchain.com/langchain-langgraph-1dot0", "why": "The 1.0 releases, October 2025." }
+      { "title": "LangChain and LangGraph 1.0", "url": "https://www.langchain.com/blog/langchain-langgraph-1dot0", "why": "The 1.0 releases, October 2025." },
+      { "title": "OpenAI deprecations", "url": "https://developers.openai.com/api/docs/deprecations", "why": "Assistants API and Agent Builder shutdown dates and replacements." },
+      { "title": "Microsoft Agent Framework 1.0", "url": "https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/", "why": "Version 1.0, April 2026, after Semantic Kernel and AutoGen." },
+      { "title": "A2A release v1.0.0", "url": "https://github.com/a2aproject/A2A/releases/tag/v1.0.0", "why": "A2A 1.0, March 12, 2026." }
     ]
   },
   {

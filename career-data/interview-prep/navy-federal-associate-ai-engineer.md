@@ -37,13 +37,13 @@ Take-home: not reported. Interviews are never by text message or chat app (as of
 ## What each round tests, and how to prepare (More important)
 
 ### Online assessment (Less important)
-- Every Navy Federal posting carries the line that an assessment "may be required" (as of 2026-12-23; [4]). The FAQ says the link comes after you submit and must be done before the application is complete (as of 2026-12-23; [2]). The online assessments in reports are for branch and contact-center jobs (math, personality items, a call simulation, recorded answers) [11] [candidate reports only].
+- Every Navy Federal posting carries the line that an assessment "may be required" (as of 2026-12-23; [4]). The FAQ says the link comes after you submit and must be done before the application is complete (as of 2026-12-23; [2]). The online assessments in reports are for branch and contact-center jobs (math, personality items, a call simulation, recorded answers) (as of 2016 to 2024; [11]) [candidate reports only].
 - Check your email and the candidate portal. If no link came after you applied on 2026-12-17, this step is most likely not part of your loop [inferred from the FAQ].
 - Follow-up depth: not reported.
 
 ### Recruiter screen (More important)
 - The guide asks you to prepare an elevator pitch about yourself, your goals and how you will contribute, and to know the history, mission and values (as of 2026-12-23; [1]).
-- Expect: why Navy Federal; why an associate title (report 013 flags this); the hybrid schedule in Vienna, Monday to Friday 8:00 to 4:30 (as of 2026-12-23; [4]). If asked about pay, give the same number you gave on the form (see the tracker note).
+- Expect: why Navy Federal; why an associate title (report 013 flags this); the hybrid schedule in Vienna, Monday to Friday 8:00 to 4:30 (as of 2026-12-23; [4]). The posting gives no number of office days. If asked about pay, give the same number you gave on the form (see report 013, section D).
 - Follow-up depth: not reported.
 
 ### Technical and project interviews (More important)
