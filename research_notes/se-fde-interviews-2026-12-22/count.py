@@ -38,3 +38,8 @@ topics = collections.Counter(t for p in P for t in p["topics"].split("; ") if t)
 for t, _ in topics.most_common():
     a = {g: [p for p in P if p["group"] == g and t in p["topics"].split("; ")] for g in ("SE", "FDE")}
     print(f"{t:48} " + "   ".join(f"{g} {100*len(a[g])/n[g]:3.0f}% ({len({p['employer'] for p in a[g]})} employers)" for g in a))
+BIG = ("databricks", "mongodb", "snowflake")
+rest = [p for p in P if p["group"] == "SE" and p["employer"] not in BIG]
+print(f"\nSOLUTIONS POSTINGS WITHOUT {', '.join(BIG)}: {len(rest)} at {len({p['employer'] for p in rest})} employers. These three wrote the other {n['SE'] - len(rest)}.")
+for t, _ in topics.most_common():
+    k = sum(t in p["topics"].split("; ") for p in rest); print(f"{t:48} {100*k/len(rest):3.0f}%")

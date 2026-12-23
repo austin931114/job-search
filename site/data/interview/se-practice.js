@@ -84,7 +84,7 @@
       level: "easy",
       imp: "more",
       q: "The last talk is with the founder, for 30 minutes. What two things do you bring?",
-      a: "One opinion about the product, from an hour of using it. And one question that only a founder can answer, such as which customers they turn down. 34 of 54 jobs that print their steps have a talk like this. [[tally]]"
+      a: "One opinion about the product, from an hour of using it. And one question that only a founder can answer, such as which customers they turn down. 34 of 54 jobs that print their steps name a founder, an executive or another senior leader. Mostly it is one of the last talks, but it can be the very first. [[tally]]"
     },
     {
       level: "easy",
@@ -174,7 +174,7 @@
       level: "medium",
       imp: "less",
       q: "A startup invites you to a trial day. What do you ask before you say yes?",
-      a: "What you will work on, with whom, and how they will judge it. If it is paid, if you may use AI tools, and who owns what you build. 8 of the 25 forward deployed jobs that print their steps have a trial. [[tally]]"
+      a: "What you will work on, with whom, whose data you will see, and how they will judge it. If it is paid, if you may use AI tools, and who owns what you build. 8 of the 25 forward deployed jobs that print their steps have a trial. [[tally]]"
     },
     {
       level: "medium",
@@ -240,7 +240,7 @@
       level: "hard",
       imp: "more",
       q: "A radio station keeps 40 years of recordings on disks in its cellar. The house will be sold in eight months. They ask you for \"the cloud\". Which five questions come before any drawing?",
-      a: "How much is it, and how much comes in each month? Who needs which recordings, how often, and how fast? Which ones exist only once? Who holds the rights, and may a copy leave the country? What do you pay today, and who looks after it later? Then plan backwards from the date, and move a small part first."
+      a: "How much is it, and how much comes in each month? How fast is the line out of the house, and can all the disks still be read? Who needs which recordings, how fast, and how do they find them today? Which ones exist only once, who holds the rights, and may a copy leave the country? What do you pay today, and who looks after it later? Then plan backwards from the date, and move a small part first."
     },
     {
       level: "hard",

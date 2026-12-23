@@ -81,6 +81,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       agave: { g: OWN, t: "Agave: customer solutions engineer posting that prints its steps", u: "https://www.ycombinator.com/companies/agave/jobs/CU8TDs5-customer-solutions-engineer" },
       clickhouse: { g: OWN, t: "ClickHouse: forward deployed posting that prints its steps (April 2026)", u: "https://jobs.ashbyhq.com/clickhouse/c3a55a5b-479c-409c-b5c5-8e0eec6b25f2" },
       provectus: { g: OWN, t: "Provectus: forward deployed posting that prints its steps (December 2026)", u: "https://jobs.lever.co/provectus/5c0f91d1-9a44-49db-a3a8-248bb0522074" },
+      ms_csa: { g: OWN, t: "Microsoft: a cloud solution architect posting in its customer success organization (December 2026)", u: "https://careers.microsoft.com/v2/global/en/locations/dc-metro.html" },
       mistral: { g: OWN, t: "Mistral: deployment strategist posting that prints its steps (December 2026)", u: "https://jobs.ashbyhq.com/mistral.ai/196d6d6c-94fc-4bea-af95-0f410da90ff7" },
       zymbly: { g: OWN, t: "Zymbly: forward deployed posting that prints its steps", u: "https://www.ycombinator.com/companies/zymbly/jobs/ueWPYCh-forward-deployed-engineer" },
       turing: { g: OWN, t: "Turing Labs: forward deployed posting that prints its steps", u: "https://www.ycombinator.com/companies/turing-labs-inc/jobs/TrS7dJW-forward-deployed-engineer" },

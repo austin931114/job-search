@@ -130,7 +130,7 @@
    "ignore case": true
   },
   "executives in the audience": {
-   "pattern": "c-?level|c-?suite|executive (stakeholders?|audiences?|presence|leaders?|level|buyers?|sponsors?)|executives",
+   "pattern": "c-?level|c-?suite|executive (stakeholders?|audiences?|presence|leaders?|level|buyers?|sponsors?)|(?<!account )(?<!sales )(?<!customer )(?<!client )executives",
    "ignore case": true
   },
   "variable pay, quota or OTE": {

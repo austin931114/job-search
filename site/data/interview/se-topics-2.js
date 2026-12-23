@@ -21,7 +21,7 @@
         ]
       },
       more: [
-        "**Where the numbers come from.** Each one is a percentage of 552 solutions engineer postings. Sentences in which a company only describes itself are left out. Almost half of the postings are from Databricks, MongoDB and Snowflake, so look at the number of employers, too. SQL, for example, is named by only 9 of them. [[tally]]",
+        "**Where the numbers come from.** Each one is a percentage of 552 solutions engineer postings. Sentences in which a company only describes itself are left out. Almost half of the postings are from Databricks, MongoDB and Snowflake, so look at the number of employers, too. At the other 29 employers, SQL is in 5% of the postings, Python in 43% and a big cloud in 27%. So learn SQL first only if the company sells a database or a data platform. [[tally]]",
         "**Why this tag.** 46 of the 76 reports have a round called technical interview. In at least 13 of them people wrote code, so ask which kind yours is. [[tally]] GitLab's has three parts: its field and AI, its values, and working from home. [[gl_peer]] Databricks' guide from 2025 lists storing data, pipelines, making systems larger and ready for real use, the cloud, and working with customers. [[dbx_pdf]]"
       ],
       breaks: [
@@ -63,7 +63,7 @@
       breaks: [
         "Typing before asking. A Cresta candidate was finished in 30 minutes with working code, and was turned down because the task called for questions and a comparison of options first. [[cresta]]",
         "Code that works only for clean rows.",
-        "Practicing only the demo. A Cresta recruiter says that solutions engineers often fail here, because demos do not need much code. [[cresta]]",
+        "Practicing only the demo. A Cresta recruiter says that solutions engineers who apply for forward deployed jobs often fail here, because demos do not need much code. [[cresta]]",
         "Silence. Nobody can score what you do not say.",
         "A clever half-finished solution. Get a simple one running first."
       ],
@@ -548,7 +548,7 @@
       group: "fde",
       imp: "less",
       title: "The trial day",
-      what: "Some startups want to work with you before they decide. It can be half a day, a full day or two days, in their office or at a customer. You get a real task, or one that is close to it. It is often paid.",
+      what: "Some startups want to work with you before they decide. It can be half a day, a full day or two days, in their office or at a customer. You get a real task, or one that is close to it. 4 of the 10 postings with a trial say that it is paid. If yours does not say, ask.",
       table: {
         head: ["When", "What you do", "What you say"],
         rows: [
@@ -560,17 +560,18 @@
       },
       more: [
         "**This plan is ours, for one day.**",
-        "**Why this tag.** 8 of the 25 forward deployed jobs that print their steps have a trial, and 1 of 22 solutions jobs. All of them are small companies. [[tally]] Zymbly's is paid and takes place at a customer, where you speak to the users. [[zymbly]] Arini's is two days on one project. [[arini]] The Prompting Company pays for a short real task. [[prompting]] PostHog has a paid day for customer success jobs. [[posthog]]"
+        "**Why this tag.** 8 of the 25 forward deployed jobs that print their steps have a trial, and 1 of 22 solutions jobs. All of them are small companies. [[tally]] Zymbly's is paid and takes place at a customer, where you speak to the users. [[zymbly]] Arini's is two days on one project. [[arini]] The Prompting Company pays for a short real task. [[prompting]] PostHog has a paid day for its sales and customer success jobs. In customer success you do not work with real customers that day, because it calls that risky. [[posthog]]"
       ],
       breaks: [
         "Working in silence all day, and showing everything at five o'clock.",
         "Starting three things and finishing none.",
         "Asking nobody, so as not to disturb. They want to see how you work with them.",
+        "Copying a customer's file to your own laptop, or into an AI tool, without asking.",
         "Forgetting that you are choosing as well. You see their real day, so look at it."
       ],
       checks: [
-        "Ask before you say yes: how long is it, is it paid, who will I work with, may I use AI tools, and who owns what I build?",
-        "If you have a job, read your contract first. Some do not allow paid work for others.",
+        "Ask before you say yes: how long is it, is it paid, who will I work with, whose data will I see, may I use AI tools, and who owns what I build?",
+        "If you have a job, read your contract first. Some do not allow paid work for others. A work visa can forbid it, too.",
         "Practice one full day at home: a small tool for a friend, from the first question to the last demo.",
         "Bring a working setup: your editor, a small project that you can copy from, and a way to show your screen.",
         "Write down three things that you want to find out about them, such as how they talk about a customer who is not in the room."
@@ -580,7 +581,7 @@
         { q: "You are stuck at two o'clock.", a: "Say so. \"I've lost an hour on the login. Can somebody show me, or shall I use a test user and go on?\"" }
       ],
       q: "It is nine o'clock on your trial day. They give you a customer's messy export and say, \"Help them with this.\" What do you do first?",
-      a: "I don't open the file yet. I ask two questions. \"Who sent this, and what are they trying to do this week?\" And, \"What would make you say at five o'clock that it was a good day?\" Say a customer wants to see which orders arrive late, and the export has 12 columns that nobody explained. Now I look at the file for 15 minutes. How many rows, which dates, what is empty, what comes twice? I write down three things that I don't understand, and I ask them all at once, so I don't disturb you ten times. By eleven I want something ugly that runs: read the file, clean two columns, print the late orders. I show it to you right away, and to the customer if I may. \"Is this list right? Which of these would you have known already?\" The answer decides my afternoon. I fix the one thing that matters most to them, and I leave the rest on a list. At four I stop building. I write down how to run it, what it gets wrong, and what I'd do next week. Then I show it, and I ask what you would have done differently.",
+      a: "I don't open the file yet. I ask three questions. \"Who sent this, and what are they trying to do this week?\" \"Are there real names in it, where may I open it, and may it go into an AI tool?\" And, \"What would make you say at five o'clock that it was a good day?\" Say a customer wants to see which orders arrive late, and the export has 12 columns that nobody explained. Now I look at the file for 15 minutes. How many rows, which dates, what is empty, what comes twice? I write down three things that I don't understand, and I ask them all at once, so I don't disturb you ten times. By eleven I want something ugly that runs: read the file, clean two columns, print the late orders. I show it to you right away, and to the customer if I may. \"Is this list right? Which of these would you have known already?\" The answer decides my afternoon. I fix the one thing that matters most to them, and I leave the rest on a list. At four I stop building. I write down how to run it, what it gets wrong, and what I'd do next week. Then I show it, and I ask what you would have done differently.",
       basis: "know",
       s: "tally zymbly arini prompting posthog"
     },
@@ -589,7 +590,7 @@
       group: "similar",
       imp: "more",
       title: "Solutions architect",
-      what: "This is the closest relative. At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At the big clouds it is a pre-sales job as well, with more design and more breadth.",
+      what: "This is the closest relative. At GitLab and Databricks it is a pre-sales job, much like a solutions engineer. At AWS and Google Cloud it is a pre-sales job as well, with more design and more breadth. Microsoft's cloud solution architect works mostly after the sale. [[ms_csa]]",
       table: {
         head: ["In 24 reports", "At least"],
         rows: [
@@ -611,7 +612,7 @@
         "Showing a design to executives as if they were engineers."
       ],
       checks: [
-        "Read the posting for the words demo, prospects and account executive. They tell you if it is a solutions engineer job.",
+        "Read the posting for the words demo, prospects and account executive. They tell you if it is a solutions engineer job. If you read adoption and customer success instead, bring stories about getting people to use something.",
         "For AWS, expect a test, a phone round that goes wide, and four to six interviews at the end. Many teams also ask for a presentation or a written work sample. Build it around the customer's problem, not around the services. [[ac_aws raj]]",
         "For Google, practice drawing on camera while you talk. One person with an offer wished they had. Another found the topics of the Professional Cloud Architect exam useful. [[aced_sa]]"
       ],

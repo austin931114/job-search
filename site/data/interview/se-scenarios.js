@@ -483,17 +483,17 @@
       sim: true,
       title: "The finance chief and the buyer, and your salesperson is ill",
       says: "I have a hard stop in twenty minutes. Why should we spend this money at all?",
-      ex: { label: "Your brief", code: "You sell a tool that plans the shifts of technicians.\nThe customer repairs heating systems. 60 technicians.\nOn the call: the finance chief, and the person who negotiates contracts.\nYour account executive is ill. You lead the call alone." },
+      ex: { label: "Your brief", code: "You sell a tool that plans the jobs and the routes of technicians.\nIt costs 36,000 dollars a year, paid in one sum.\nThe customer repairs heating systems. 60 technicians.\nOn the call: the finance chief, and the person who negotiates contracts.\nYour account executive is ill. You lead the call alone." },
       steps: [
-        { do: "\"Fair question. Your planners told us that each technician drives about 40 minutes a day more than needed. For 60 people that is 40 hours a day. Does that match what you see?\"", tells: "\"I've never seen that number. Where is it from?\" One minute, no product name, and one number that they can check." },
-        { do: "\"From two weeks of your own trips, in October. I can send you the list. How would you put a price on such an hour?\"", tells: "\"We'd save it only if they do more repairs in it.\" Good. Finance has just told you what counts: more repairs, not less driving." },
-        { do: "\"How many repairs do you turn away in a cold week?\"", tells: "\"Maybe thirty.\" Now the value has their unit and comes from them. Write it down where they can see it." },
-        { do: "The other person asks: \"What discount can you give us today?\" Say: \"I don't decide prices, and I won't guess. My colleague will call you tomorrow by noon. Is it the total that is too high, or the payment in one sum?\"", tells: "\"The one sum. Our budget is monthly.\" You gave nothing away, and you found out what the real problem is." },
+        { do: "\"Fair question. With your planners we went through two weeks of your trips. Each technician drives about 40 minutes a day more than needed. For 60 people that is 40 hours a day. Does that match what you see?\"", tells: "\"I've never seen that number. Where is it from?\" One minute, no product name, and one number that they can check." },
+        { do: "\"From your own trips in October. I can send you the list. How would you put a price on such an hour?\"", tells: "\"We'd save it only if they do more repairs in it.\" Good. Finance has just told you what counts: more repairs, not less driving." },
+        { do: "\"How many repairs do you turn away in a cold week? And what is left from one, after wages and parts?\"", tells: "\"Maybe thirty. About 100 dollars.\" That is 3,000 dollars in a cold week, so twelve cold weeks pay for a year. Check the time as well: thirty repairs of two hours are 60 hours, and there are up to 200 a week to win back. Write it down where they can see it, and say that it is their estimate." },
+        { do: "The other person asks: \"What discount can you give us today?\" Say: \"I don't decide prices, and I won't guess. The person who does will call you. By noon tomorrow I'll write to you when. What should they know before they call?\"", tells: "\"We can't pay it in one sum. Our budget is monthly.\" You promised only what you can do yourself, and you found out what the real problem is." },
         { do: "They ask again: \"Surely you know if there is room?\" Say the same sentence, friendly and shorter.", tells: "\"All right. Tomorrow, then.\" The second no must sound like the first one. If it moves, they will ask a third time." },
-        { do: "\"We have five minutes. What would you need to see to say yes in January?\"", tells: "\"Proof that it works in one region.\" That is your next step: one region, four weeks, repairs per day." }
+        { do: "\"We have five minutes. What would you need to see to say yes in January?\"", tells: "\"Proof that it works in one region.\" Ask on: \"Which number would convince you?\" \"Two more repairs a day.\" That is your next step: one region, four weeks, two more repairs a day." }
       ],
-      fix: "You answered money with their numbers, and the price with a name and a time. Write to your account executive right after the call: the thirty repairs, the monthly budget, the question about a discount, and what you promised.",
-      tell: "So here's what I take with me. The number that counts for you is repairs per day, in cold weeks. You'd like to see it in one region first. My colleague calls you tomorrow by noon about the monthly payment. Did I miss anything?",
+      fix: "You answered money with their numbers, and you passed the price on, with a time that you can keep. Right after the call, write to your account executive and to their manager, because one of them has to make that call: the thirty repairs, the monthly budget, the question about a discount, and what you promised. Don't tell the customer that a colleague is ill. \"Can't be here today\" is enough.",
+      tell: "So here's what I take with me. What counts for you is repairs in cold weeks. Thirty more a week would pay for the tool in twelve cold weeks. You'd like to see it in one region first: two more repairs a day, for four weeks. And by noon tomorrow I'll write to you when somebody calls about the price and your monthly budget. Did I miss anything?",
       s: "quotain kore1"
     },
     {
@@ -512,8 +512,8 @@
         { do: "\"What should happen if somebody types 19.90, or nothing at all?\"", tells: "\"Oh. I'd better write a test for that.\" Now it is their idea, and it stays fixed." },
         { do: "They run it with 1990, and it works. Say: \"What would have saved you this morning?\"", tells: "\"If the error had said 'send cents, without a comma'.\" Take exactly this sentence to your own team." }
       ],
-      fix: "The developer typed, and you asked. That feels slower, and it is what the interviewer watches: do you take the keyboard, or do you help somebody to find it? The error message is a fault on your side, so say that too.",
-      tell: "It works now, and you'll catch the next one with your test. Our error message should have told you to send cents, so part of this morning is on us. I'll ask our team to change that sentence, and I'll write to you when it's done.",
+      fix: "The developer typed, and you asked. That feels slower, but next time they find it without you. So don't take the keyboard. Help them to find it. The error message is a fault on your side, and you should say that too.",
+      tell: "The request works now. What is left is the form: it has to turn \"19,90\" into 1990, and your test will show if it does. Our error message should have told you to send cents, so part of this morning is on us. I'll ask our team to change that sentence, and by Friday I'll tell you what they say.",
       s: "aced_fde ac_stripe"
     },
     {
@@ -526,12 +526,13 @@
         "Before the talk, ask your contact who doubts it, and why. Call that person the day before.",
         "First slide: the question of the pilot, the test that you agreed on, and the result. One of each.",
         "Say what did not work before they ask. One thing, what it means, and what you'd do about it.",
+        "Say who took part, and why. If they were volunteers, say so.",
         "Show how many people used it in the last week, not how many tried it once.",
         "Give one recommendation with a limit: \"Two more teams until March. Not everyone.\"",
         "Say what would make you stop. Then ask for the decision, and be quiet."
       ],
       fix: "Doubtful leaders have heard \"everybody loves it\" before. A result with its limits, a small next step and a way to stop are easier to agree to than a big promise.",
-      tell: "In four weeks, 34 of 40 people used it every day, and a quote now takes them 25 minutes and no longer 45. It did not help with special orders, and I wouldn't use it there. My advice is two more teams until March. If they don't save ten minutes for each quote, stop it. Can we decide on those two teams today?",
+      tell: "We agreed on one test: a quote must take ten minutes less. It takes 25 minutes and no longer 45. In the last week, 34 of 40 people used the tool. Together they write about 300 quotes a week, so that is 100 hours a week. They were volunteers, so I expect less from the next teams. It did not help with special orders, and I wouldn't use it there. My advice is two more teams until March. If they don't save ten minutes for each quote, stop it. Can we decide on those two teams today?",
       s: "ac_cursor gl_pov"
     },
     {
@@ -542,16 +543,16 @@
       says: "Here is your list of customers. Which ones do you call first, and why?",
       ex: { label: "The list (made up)", code: "account  pays a year  renews in  use in 30 days  open problem\nA            180,000   11 months      up 20%  none\nB             40,000    1 month     down 60%  none reported\nC            120,000    2 months     down 15%  one, for 9 days\nD             15,000    3 weeks         even  wants a discount\nE            220,000    8 months     down 45%  their admin has left\nF             60,000    5 months      up 5%   asks for training" },
       steps: [
-        "Say your rule before you read the list. For example: money at risk, times how soon, times whether a call today can change it.",
+        "Say your rule before you read the list. For example: how much money is at risk, how fast it is getting worse, and whether a call today can change it.",
         "C and E come first. C renews in two months and has waited nine days for an answer. E pays the most, use fell by almost half, and nobody there runs it any more.",
         "B is third. One month is short, and a fall of 60% without a word is a bad sign. It may already be lost, so one honest call will tell you.",
         "D gets a short message today, and goes to the person who may talk about prices.",
         "F gets a date for the training. A is doing well, so ask it next week what made its use grow. That helps the others.",
-        "Say what you don't know. Is a fall normal in December? Does E's use hang on one person?"
+        "Say what you don't know. What is the last day to cancel? For B it can be this week, and then B comes before E. Is a fall normal in December? Does E's use hang on one person?"
       ],
-      fix: "Another order can be right, with B before C for example. They listen for a rule, for the reason behind each choice, and for what you do with the ones that have to wait. Nobody on the list hears nothing.",
+      fix: "Another order can be right, with B before C for example. They listen for a rule, for the reason behind each choice, and for what you do with the ones that have to wait. Everybody on the list hears from you.",
       tell: "I'd call C and E today. C, because we owe them an answer, and they decide in two months. E, because they pay the most, and the person who ran it has left. B gets my first call tomorrow, and D and F get a message with a date before I start.",
-      s: "mongo_cs posthog_csm"
+      s: "mongo_cs posthog"
     }
   ];
 })();

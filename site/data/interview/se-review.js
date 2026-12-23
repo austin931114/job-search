@@ -4,12 +4,12 @@
 
   G.ideas = [
     { imp: "more", t: "Ask before you show", d: "Start a demo, a case or a design with a question. One candidate had working code after 30 minutes and still got a no, because the task called for questions first. [[cresta]]" },
-    { imp: "more", t: "Rehearse the round you act out", d: "About 81% of 103 pre-sales managers used a demo exercise. [[survey]] At Eightfold, people who had interviewed flawlessly often failed it. [[pslc]] So speak out loud more than you read." },
+    { imp: "more", t: "Rehearse the round you act out", d: "About 71% of 103 pre-sales managers call a demo exercise a strong or a good sign. [[survey]] At Eightfold, people who had interviewed flawlessly often failed it. [[pslc]] So speak out loud more than you read." },
     { imp: "more", t: "Two jobs, one family", d: "A solutions engineer wins the customer's technical yes before the sale. A forward deployed engineer builds with the customer, mostly after it, so those interviews often add code and a vague problem. [[tally firstround]]" },
     { imp: "more", t: "Get the rounds in writing", d: "Rounds differ between teams at one company, as OpenAI says itself. [[openai]] Ask for the length, the people, what to prepare, and the rule on AI tools." },
     { imp: "more", t: "Put the answer first", d: "Say the recommendation or the result in the first sentence. Then the reason. Then stop, and let them ask." },
     { imp: "more", t: "Bring a number", d: "AWS asks for metrics or data in answers. [[aws_hire]] Give each story one number, and say how it was measured." },
-    { imp: "more", t: "Raise your gap yourself", d: "When people say why they got a no, a missing experience comes first: 7 of 17. [[tally]] Find your gap in the posting. Name it early, with the closest thing you have done." },
+    { imp: "more", t: "Raise your gap yourself", d: "When people say why they got a no, a missing experience comes first: 6 of 16. [[tally]] Find your gap in the posting. Name it early, with the closest thing you have done." },
     { imp: "more", t: "\"I don't know\" has a second half", d: "What you know, what you think and how sure you are, who you will ask, and when they will hear back. Bluffing is worse than a gap. [[kore1]]" },
     { imp: "more", t: "Show that you can take advice", d: "Take every practice run they offer. At Eightfold, saying no is a warning sign. [[pslc]] One hiring scorecard calls this the best single predictor of a good hire. [[scorecard]]" },
     { imp: "more", t: "Say \"I\" for what you did", d: "They can only credit you with what you did yourself. Before each interview, write down three decisions that were yours." },
@@ -19,7 +19,7 @@
     { imp: "more", t: "Behavioral questions are everywhere", d: "A former AWS architect counts three of five rounds as behavioral. [[raj]] At Palantir they sit inside the technical rounds. [[ac_pal]] Have six real stories ready." },
     { imp: "more", t: "A pilot needs an end", d: "Two to four weeks, three or four written tests, one named judge, and a date for the decision. [[kore1]] Without them it is a free trial that never ends." },
     { imp: "more", t: "Rules on AI tools differ", d: "Google allows none. [[google]] Anthropic and Snowflake allow none live or at home, unless they say so. [[anth_ai snow_ai]] Sierra wants its software engineers to use them. [[sierra]] Ask every time." },
-    { imp: "more", t: "Somebody senior will want to meet you", d: "34 of 54 jobs that print their steps have a talk with a founder or a leader. [[tally]] Bring one opinion about their product and one good question." },
+    { imp: "more", t: "Somebody senior will want to meet you", d: "34 of 54 jobs that print their steps name a founder or a leader, sometimes for the first call. [[tally]] Bring one opinion about their product and one good question." },
     { imp: "less", t: "Working beats clever", d: "In code or a take-home, get the simplest version running first. Then improve one thing at a time." },
     { imp: "less", t: "Ask what the pay rests on", d: "Ask for the split between base and variable pay, what the variable part is tied to, and how many people reached it last year. [[psc_pay]]" }
   ];

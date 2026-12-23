@@ -69,7 +69,7 @@
           ["Founder or senior leader", "18", "Not counted", "Whether they would let you work alone at a customer"],
           ["Take-home project", "6", "12", "Build something small, then defend it"],
           ["Values and motivation", "3", "13", "Real stories, and why this company"],
-          ["A trial day with the team", "8", "Not counted", "A real task, often paid"],
+          ["A trial day with the team", "8", "Not counted", "A real task. Ask if it is paid"],
           ["Talk or demo", "6", "8", "Present a project or the take-home"],
           ["Your past work", "2", "8", "What you did yourself, sometimes about one project"],
           ["System or AI design", "4", "5", "Draw it, then change it"],
@@ -85,7 +85,7 @@
       ],
       breaks: [
         "They practice puzzles and forget the customer. One person with a Databricks offer called the vague problem the most important round. The people, the scope and the number to move came before any architecture. [[c_dbx]]",
-        "They practice the customer talk and forget the code. In 4 of the 17 rejections where the writer says what went badly, it was the code or the time for it. [[tally]]",
+        "They practice the customer talk and forget the code. In 4 of the 16 rejections where the writer says what went badly, it was the code or the time for it. [[tally]]",
         "They bring one company's rules on AI tools to the next company."
       ],
       checks: [
@@ -168,7 +168,7 @@
       },
       more: [
         "**Why this tag.** About 95% of the managers in the survey used this interview, and about 88% rated it a strong or good way to judge people. [[survey]] In 11 of the 76 reports the writer's own past work is a clear part, but few of them describe a whole round on one project. [[tally]]",
-        "**For solutions jobs, bring deals as well.** Databricks asks for examples of deals, won and lost. [[dbx_pdf]] Two hiring guides suggest asking about a deal that you lost for a technical reason, and about one that you told your salesperson to walk away from. [[quota kore1]] No deals yet? Take a project that you stopped, or one that a customer turned down."
+        "**For solutions jobs, bring deals as well.** An older Databricks guide, from April 2025, names deals that you won and lost. [[dbx_pdf]] Two hiring guides suggest asking about a deal that you lost for a technical reason, and about one that you told your salesperson to walk away from. [[quota kore1]] No deals yet? Take a project that you stopped, or one that a customer turned down."
       ],
       breaks: [
         "They pick the project with the best technology. Ashby asks its software engineers for one that they led, with decisions they can explain, and that people used after release. [[ashby]]",
@@ -291,7 +291,7 @@
       group: "process",
       imp: "more",
       title: "The talk with a founder, a senior leader or a salesperson",
-      what: "Near the end you often meet somebody who will not be your manager: a founder, a vice president, or the salesperson you would work with. There is little technology in it. They ask themselves one thing: would I send this person to our best customer?",
+      what: "You often meet somebody who will not be your manager: a founder, a vice president, or the salesperson you would work with. Mostly it is one of the last talks. At a small company it can be the very first one. There is little technology in it. They ask themselves one thing: would I send this person to our best customer?",
       table: {
         head: ["Who", "What they want to know", "What to give them"],
         rows: [
@@ -302,8 +302,9 @@
         ]
       },
       more: [
-        "**Why this tag.** 34 of the 54 jobs that print their steps name a founder, an executive or another senior leader: 10 of 22 solutions jobs and 18 of 25 forward deployed ones. [[tally]] In the survey, about 89% of pre-sales managers used a senior manager besides the hiring manager. That is more than used a demo. Only about 17% said that it counts a lot, so it seldom saves you, but it can stop you. [[survey]]",
-        "**Salespeople count, too.** One hiring guide wants the account executive you would work with in the room for 40 minutes. [[kore1]] The survey's author says that their yes helps a lot. [[psc_inside]] Grafana Labs adds a talk with somebody from another team for sales and senior jobs. [[grafana]]"
+        "**Why this tag.** 34 of the 54 jobs that print their steps name a founder, an executive or another senior leader: 10 of 22 solutions jobs, 18 of 25 forward deployed ones and 6 of 7 in customer success. In 23 of them it is one of the last steps. In the others it is the first call or a round in the middle, so prepare it early. [[tally]] In the survey, about 89% of pre-sales managers used a senior manager besides the hiring manager. About 17% call that a strong sign, and another 56% a good one. Together that is as much as for the demo. [[survey]]",
+        "**Salespeople count, too.** One hiring guide wants the account executive you would work with in the room for 40 minutes. [[kore1]] The survey's author says that their yes helps a lot. [[psc_inside]] Grafana Labs adds a talk with somebody from another team for sales and senior jobs. [[grafana]]",
+        "**The table is our own reading.** No employer prints it."
       ],
       breaks: [
         "Treating it as a formality, because the technical rounds are done.",
@@ -325,9 +326,9 @@
         { q: "\"What do you want to do in three years?\"", a: "Something that this company could give you. A founder also wants to hear that you will finish what you start." }
       ],
       q: "The founder has half an hour and starts with: \"So, why you, and why here?\"",
-      a: "\"Because of [one customer problem that this company solves], and because I've stood on the other side of it. At [a former company], [who had the problem] lost [what it cost them] every week. Nobody had asked me to look at it. I [what you did in one sentence], and [the number] went from [before] to [after]. That taught me what I'm good at: I find out what is really in the way, and I stay until people use the thing. As for here, I tried your product this week. [One thing] was better than I expected. [One thing] stopped me for ten minutes, and I think it would stop [a kind of customer] as well. I'd like to work on problems like that, close to the people who have them. What I don't have yet is [your gap]. I'd close it by [how]. May I ask you something, too? When a customer asks for something that doesn't fit your plan, how do you decide?\" Then I'd stop. The whole answer takes about a minute and a half, and it leaves them something to pick up.",
+      a: "\"Because of [one customer problem that this company solves], and because [where you met this problem yourself]. At [a former company], [who had the problem] lost [what it cost them]. [Only if it is true: Nobody had asked me to look at it.] I [what you did in one sentence], and [the number] went from [before] to [after]. That taught me what I'm good at: I find out what is really in the way, and I stay until people use the thing. As for here, I tried your product this week. [One thing] was better than I expected. [One thing] stopped me for ten minutes, and I think it would stop [a kind of customer] as well. I'd like to work on problems like that, close to the people who have them. What I don't have yet is [your gap]. I'd close it by [how]. May I ask you something, too? When a customer asks for something that doesn't fit your plan, how do you decide?\" Then I'd stop. The whole answer takes about a minute and a half, and it leaves them something to pick up.",
       basis: "frame",
-      own: "Write down the opinion first, because it is the hardest blank. Use the product for an hour, and note the first place where you had to stop and think.",
+      own: "Write down the opinion first, because it is the hardest blank. Use the product for an hour, and note the first place where you had to stop and think. If they don't let strangers in, watch a recorded demo or read the documentation, and say that this is what you did.",
       s: "tally survey kore1 psc_inside"
     },
     {
@@ -399,7 +400,7 @@
       },
       more: [
         "**This plan is ours, for 30 minutes.** GitLab's panel has 10 to 15 minutes of discovery, 20 to 30 of demo and 15 to 20 of discussion. [[gl_panel]] Sourcegraph puts discovery and demo into 20 to 30 minutes, with notes from the sales team to start from. [[sourcegraph]] An article on Salesforce's blog describes the usual round as 30 to 45 minutes with slides and a demo, and the sales leader plays the customer. [[sf_what]]",
-        "**Why this tag.** About 81% of managers in the survey used a demo exercise. [[survey]] A demo or a presentation is in 15 of the 22 solutions jobs that print their steps. Demos are named in 59% of solutions engineer postings, by 29 of 32 employers, and in 20% of forward deployed ones. [[tally]]"
+        "**Why this tag.** About 81% of managers in the survey used a demo exercise, and about 71% call it a strong or a good sign. [[survey]] A demo or a presentation is in 15 of the 22 solutions jobs that print their steps. Demos are named in 59% of solutions engineer postings, by 29 of 32 employers, and in 20% of forward deployed ones. [[tally]]"
       ],
       breaks: [
         "A tour of features. PostHog says it does not care about the content of the demo. It wants to see how you deal with the customer. [[posthog]]",
