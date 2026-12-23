@@ -1,6 +1,6 @@
 # Review of the interview cards, ElevenLabs to Oddball (2026-12-23)
 
-Reviewed on 2026-12-23, from about 15:30 to 17:45 Eastern, by a coordinator and eight reviewers (A to H), each with one group of cards. The review covered the 42 cards in `career-data/interview-prep/`, their research notes in `research_notes/Employer cards ElevenLabs to Oddball/` and the index `career-data/interview-prep/index-elevenlabs-to-oddball.md`. Each claim was checked against the source it cites, and each reviewer tried to prove a claim wrong before accepting it. The other checks were the public repository rules, the practice site and the tracker.
+Reviewed on 2026-12-23, from about 15:30 to 17:05 Eastern, by a coordinator and eight reviewers (A to H), each with one group of cards. The review covered the 42 cards in `career-data/interview-prep/`, their research notes in `research_notes/Employer cards ElevenLabs to Oddball/` and the index `career-data/interview-prep/index-elevenlabs-to-oddball.md`. Each claim was checked against the source it cites, and each reviewer tried to prove a claim wrong before accepting it. The other checks were the public repository rules, the practice site and the tracker.
 
 Every change was a small edit in place, and the sync hook committed them. Git history was not changed.
 
@@ -110,7 +110,7 @@ Every change was a small edit in place, and the sync hook committed them. Git hi
   - Lumen: the FAQ wording.
   - NICE: no signed Actimize sale.
   - Site: the terms the reviewers cited (Bicep, Azure Pipelines, AKS node pools, managed Prometheus and Grafana in `azure`; drains and PodDisruptionBudgets in `k8s`; golden records and lineage in `pm-techbasics`; OpenLineage in `pipes`; Unity Catalog in `warehouse`; small-count suppression in `gov`; the Procore change event in `changes`; the card reader paragraph in `it-desk`; no Dynatrace anywhere).
-- Tracker coverage (rechecked about 17:30):
+- Tracker coverage (rechecked about 16:55):
   - 68 tracker rows have an employer that sorts from ElevenLabs to Oddball.
   - All 42 Applied rows have a card, and each card's tracker number matches its index row. None of the rows is Assessment or Interview.
   - The other 26 rows (6 SKIP, 20 Evaluated) match the index list.

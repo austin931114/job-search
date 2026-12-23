@@ -327,7 +327,7 @@
       next: [
         { q: "How do you handle a brand-new user or product?", a: "That is the cold-start problem: a collaborative model has no vector for an item it never saw in training [[g_recs_cf]]. New products get a vector from their text and images. New users start with popular items in the category they came in through, and get personal results after a few clicks." },
         { q: "Where would an LLM help, and where not?", a: "It helps to clean up product text before embedding, to explain a pick, or to read a free-text request such as a gift for a 10-year-old. It is too slow and costly to score millions of products per page view, so the ranking model stays an ordinary ML model." },
-        { q: "What would you watch after launch?", a: "The online metric and its guardrails, the latency of each stage, the share of the catalog that ever gets shown, and how the model does on items added since the last training run." }
+        { q: "What would you watch after launch?", a: "The online metric and its guardrail metrics, the latency of each stage, the share of the catalog that ever gets shown, and how the model does on items added since the last training run." }
       ],
       s: "g_recs g_recs_cand g_recs_cf yt_recs sk_ndcg point72"
     },

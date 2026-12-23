@@ -271,4 +271,4 @@ A second pass on 2026-12-23 checked every card against its sources, the public r
   - Fairfax County (#20): a place on the Referred List does not guarantee an interview, and pay normally starts at the range minimum, below $80,000.
   - Holder (#16): more than 90% of Holder's work, not of its clients, comes from repeat clients, and the posting's 2026-12-02 refresh is shared by most of Holder's board.
   - Leidos (#53): the page now gives "Location: Reston, VA"; the earlier remote header came from a page rule that was removed.
-- Tracker: all 42 Applied rows in this range have a card (rechecked about 17:30). The tracker, report and site problems this review found but did not edit are listed in the findings for you to decide.
+- Tracker: all 42 Applied rows in this range have a card (rechecked about 16:55). The tracker, report and site problems this review found but did not edit are listed in the findings for you to decide.

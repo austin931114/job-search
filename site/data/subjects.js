@@ -50,7 +50,7 @@ window.SUBJECTS = [
     { id: 'rounds-devops', name: 'DevOps and platform interviews, round by round', can: 'Know which rounds people met, and ask the recruiter about the coding round.',
       read: 'devops#rounds devops#sre-code' },
     { id: 'rounds-solutions', name: 'Solutions engineer interviews, round by round', can: 'Know the usual order, and what each round is judged on.',
-      read: 'se#loopse se#junior', deeper: 'sol-loop se#leaveout', all: 'seloop' },
+      read: 'se#loopse se#junior se#design', deeper: 'sol-loop se#leaveout', all: 'seloop' },
     { id: 'rounds-fde', name: 'Forward deployed interviews, round by round', can: 'Know how the job differs from a solutions engineer, and prepare the case and the code.',
       read: 'se#loopfde se#strategist', topics: 'seloop', find: 'forward deployed|strategist|trial', q: 'sel-17' },
     { id: 'rounds-similar', name: 'Architect, partner, account manager, implementation, integration, delivery and enablement interviews', can: 'Know what changes when the title is solutions architect, partner solutions architect, technical account manager, implementation engineer, integration engineer, delivery consultant or product enablement engineer.',

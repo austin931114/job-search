@@ -14,7 +14,7 @@
 
 ## The 15-minute version (More important)
 
-- **Where the intel comes from.** Everything about this role comes from vCluster's own pages. The only public candidate report is a 2022 senior software engineer interview under the old Loft Labs name, posted on 2025-01-15 ([13]) [candidate reports only]. Loft Labs became vCluster Labs in a post by CEO Lukas Gentele on 2025-08-15 (as of 2025-08-15; [12]).
+- **Where the intel comes from.** Everything about this role comes from vCluster's own pages. The only public candidate report is a 2022 senior software engineer interview under the old Loft Labs name, posted in January 2025 ([13]) [candidate reports only]. Loft Labs became vCluster Labs in a post by CEO Lukas Gentele on 2025-08-15 (as of 2025-08-15; [12]).
 - **Six published steps:** Application Review ("prior work examples"); Talent Screening with a Talent Partner; Department Screening, "a 45-minute deep dive" with the hiring manager; Panel Interview, 1:1s with standardized questions, one area of expertise each; The Challenge, "a work sample, presentation or technical assessment" depending on the role; Executive Interview & Offer (as of 2026-12-23; [1]).
 - **The one exercise:** The Challenge. Prepare a 10-minute demo of something you shipped, best the Proptimal agent with human approval, plus a one-page design for the HR answer bot the posting describes: grounded in the handbook, handing off to a ticket, never showing someone else's pay or leave (as of 2026-12-17; [3]) [inferred from JD]. No AI rule is published, so ask whether AI tools are allowed in it ([1]).
 - **What decides it:** shipped work. The posting cares "more about what you have shipped than the title you held" (as of 2026-12-17; [3]), and vCluster's engineering postings say its structured interviews look for "High Agency" people who find problems and solve them on their own (as of 2026-12-23; [2]).
@@ -33,7 +33,7 @@
 | 5 | The Challenge | "a work sample, presentation or technical assessment", by role; length not published | Not stated | "your skills in action" | [1] |
 | 6 | Executive Interview & Offer | A conversation, then a debrief and an offer from the Talent Partner | A member of the executive team | Fit and judgment | [1] |
 
-Typical: 5 conversations plus The Challenge; "decisions made in days, not months" (as of 2026-12-23; [1]). Older Loft Labs pages described a shorter process, a 20-minute first interview and then one deep interview with a senior staff member; the current page replaced it (undated; [11]). Time to offer: no report gives a number.
+Typical: at least 5 conversations (the panel is a series of 1:1s) plus The Challenge; "decisions made in days, not months" (as of 2026-12-23; [1]). Older Loft Labs pages described a shorter process, a 20-minute first interview and then one deep interview with a senior staff member; the current page replaced it (undated; [11]). Time to offer: no report gives a number.
 
 ## What each round tests, and how to prepare (More important)
 
@@ -41,7 +41,7 @@ Typical: 5 conversations plus The Challenge; "decisions made in days, not months
 - "We review your resume, track record, and prior work examples" (as of 2026-12-23; [1]). Your application is in; keep a link or a short write-up of one shipped tool ready for the next steps.
 
 ### Talent screening (More important)
-- Background, reasons for a move, and the company's culture and mission (as of 2026-12-23; [1]). The recruiters keep Ashby scorecards "so hiring decisions rest on evidence" (as of 2026-12-23; [2]).
+- Background, reasons for a move, and the company's culture and mission (as of 2026-12-23; [1]). vCluster's recruiter postings ask for scorecards and clean Ashby data "so hiring decisions rest on evidence" (as of 2026-12-23; [2]).
 - Expect [inferred from JD]: why HR tools; working across time zones in a team spread over more than 20 countries; why you left your last role. Pay: ask for the range at the recruiter screen and give a number inside the posted $90K to $130K, plus equity and bonus (as of 2026-12-17; [3]; see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`).
 - Ask: The Challenge's format and length for this role, and whether AI tools are allowed in it. Follow-up depth: no reports either way.
 
@@ -70,7 +70,7 @@ Typical: 5 conversations plus The Challenge; "decisions made in days, not months
 ## Company facts (Less important; the first three bullets More important)
 
 - (More important) What it sells: software that gives AI cloud providers and AI factories "a hyperscaler-like experience on their own GPU infrastructure", from bare metal provisioning up through managed Kubernetes, Slurm, Ray and inference clusters (as of 2026-12-17; [3]). Customers it names include Nebius, Groq, Deutsche Telekom, Corvex, Adobe, Samsung and Deloitte (as of 2026-11-19; [8]).
-- (More important) 2026: vCluster Free and vind (January 29); vMetal for bare metal AI at NVIDIA GTC (March 17; [7]); Stacks (October 8); NVIDIA Run:ai as a managed cluster product (October 13); Deutsche Telekom's Industrial AI Cloud (October 21); the first long-term support release, supported to 2028-04-15; Platform v5.0 (November 19) (as of 2026-12-18; [9]). Its blog covers agent traffic through agentgateway (2026-08-17) and a safe place for AI agents to run code (2026-12-17) ([10]).
+- (More important) 2026: vCluster Free and vind (January 29); vMetal for bare metal AI at NVIDIA GTC (March 17; [7]); Stacks (October 8); NVIDIA Run:ai as a managed cluster product, with Platform v4.12 (October); Deutsche Telekom's Industrial AI Cloud (October 21); the first long-term support release, supported to 2028-04-15; Platform v5.0 (November 19) (as of 2026-12-18; [9]). Its blog covers agent traffic through agentgateway (2026-08-17) and a safe place for AI agents to run code (2026-12-17) ([10]).
 - (More important) The team: People & Talent, in the "Administration" department, a new function built "from the ground up" for a company "scaling quickly across more than 20 countries" (as of 2026-12-17; [3]). Of 43 open jobs, 3 are in People & Talent, and a CISO and a Head of Security were posted on 2026-12-11 (as of 2026-12-23; [2]).
 - Leadership and money: CEO Lukas Gentele ([12]). A $4.6 million seed in 2021 and a $24 million Series A led by Khosla Ventures on 2024-04-16 are the latest rounds listed; the posting says "over $28M" (older sources, still the latest rounds listed; [5] [6] [3]). Headquarters in San Francisco, remote-first ([3]).
 - Open source: vCluster has "11,000+ GitHub stars and 40M+ tenant clusters created since 2021" ([3]); the About page counts 30K+ stars across its projects ([4]).
@@ -80,7 +80,7 @@ Typical: 5 conversations plus The Challenge; "decisions made in days, not months
 1. "Of the six areas in the posting, which should be working in the first 90 days: the HR answer bot, onboarding, candidate pages or dashboards?" [inferred from JD]
 2. "What do the candidate pages on Cloudflare Workers do today, and what breaks or takes manual work most often?" ([3])
 3. "Who decides what an agent or an MCP connection may read, such as pay, equity in Carta or performance notes, and will the new security team review these tools?" ([2] [3])
-4. "With people in more than 20 countries, some through employer-of-record providers, how should the HR bot answer questions whose answer depends on the country?" ([3])
+4. "With people in more than 20 countries, perhaps some through employer-of-record providers, how should the HR bot answer questions whose answer depends on the country?" ([3])
 5. "With 40+ open roles, which hiring numbers does leadership watch each week, and how much do you trust the Ashby data today?" ([2])
 
 ## Site topics to study for this job (More important)
@@ -89,7 +89,7 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: review checks prior work, and the hiring manager runs a 45-minute deep dive.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: The Challenge; its work task topic lists vCluster's Challenge.
-- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`, [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: the HR answer agent "grounded in our handbook", and knowing where LLM workflows break.
+- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`, [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: the HR answer agent, grounded "in our handbook and policies", and knowing where LLM workflows break.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: Ashby, Rippling and Slack integrations and webhook triggers.
 - More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`, [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: access controls and privacy for pay, performance and personal data.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`, [Data quality](../../site/subject.html?id=quality) `quality`: "one clean, reliable data layer".
@@ -133,5 +133,5 @@ Missing from the site:
 10. vCluster Labs blog, https://www.vcluster.com/blog, read 2026-12-23.
 11. Older Loft Labs careers pages, https://loft.sh/jobs and https://wellfound.com/company/loft-labs, undated, search summaries.
 12. vCluster Labs blog, "We're Now vCluster Labs", https://www.vcluster.com/blog/loftlabs-is-now-vcluster-labs, 2025-08-15.
-13. Glassdoor, vCluster Labs interview review (Senior Software Engineer, interview May 2022), https://www.glassdoor.ie/Interview/vCluster-Labs-Interview-E10748613-RVW94340623.htm, posted 2025-01-15, search summaries.
+13. Glassdoor, vCluster Labs interview review (Senior Software Engineer, interview May 2022), https://www.glassdoor.ie/Interview/vCluster-Labs-Interview-E10748613-RVW94340623.htm, posted January 2025, search summaries (the May 2022 interview date confirmed by a search summary on 2026-12-23).
 14. This repository, evaluation report 064, [064](../reports/064-vcluster-labs-2026-12-21.md), 2026-12-21.
