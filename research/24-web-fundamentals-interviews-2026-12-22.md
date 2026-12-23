@@ -286,7 +286,7 @@ A client shouldn't retry a non-idempotent request automatically unless it knows 
 - **Error caching.** A 429 must not be stored by a cache ([RFC 6585][rfc6585]). A 404 can be cached with no cache headers at all ([RFC 9110][rfc9110]). Cloudflare keeps a cacheable 404 for 3 minutes by default ([Cloudflare][cf-cache-default]). So an old 404 can outlive the fix.
 - **502 and 504 aren't exact.** An AWS load balancer returns 502 when a Lambda function runs past its own timeout ([AWS][alb-trouble]).
 - **Redirects and POST.** With `curl -L`, a POST became a GET after 301, 302 and 303, and stayed a POST after 307 and 308 (tested).
-- **499** appears only in nginx logs. It means the client hung up first ([nginx source][nginx-src]).
+- **499** is nginx's own code, which proxies built on nginx use too. It means the client hung up first, so it shows up in the log and never reaches the client ([nginx source][nginx-src]).
 - **QUERY** is a new method from June 2026: a safe, repeatable request with a body ([RFC 10008][rfc10008]). Can skip.
 
 ### Key terms
