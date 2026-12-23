@@ -298,6 +298,18 @@
       ],
       fix: "Explain to the customer that this lock is on purpose: all servers get the same, tested versions. [[al-determ]]" },
 
+    { id: "sc-gitlab", group: "service", imp: "less", title: "A self-managed GitLab shows 502",
+      says: "Our own GitLab server shows a 502 page since this morning. Git over SSH still works.",
+      steps: [
+        { do: "Which parts run?", cmd: "sudo gitlab-ctl status", tells: "Each part shows `run:`, its PID and how long it has run. A part with a very short time keeps restarting. [[gl-maint]]" },
+        { do: "Read the web server's error log.", cmd: "sudo gitlab-ctl tail nginx/gitlab_error.log", tells: "A 502 means that nginx got no good answer from Puma, the server of the Rails app behind it. [[gl-logs gl-puma]]" },
+        { do: "Read Puma's logs.", cmd: "sudo gitlab-ctl tail puma", tells: "Errors at start, or workers that restart again and again. GitLab restarts a Puma worker whose memory passes its limit, 1500 MB by default. Errors go to `/var/log/gitlab/puma/puma_stderr.log`. [[gl-puma gl-adminlogs]]" },
+        { do: "Check the server itself.", cmd: "df -h; free -h; sudo journalctl -k | grep -i 'killed process'", tells: "A full disk or a lack of memory breaks GitLab in many ways. GitLab asks for 8 vCPU and 16 GB of memory for one server. [[gl-req m-free y-oomkill]]" },
+        { do: "Was a setting changed?", cmd: "sudo gitlab-ctl reconfigure", tells: "Settings live in `/etc/gitlab/gitlab.rb` and take effect only after `reconfigure`. Ask what changed before you run it. [[gl-config]]" },
+        { do: "Run GitLab's own checks.", cmd: "sudo gitlab-rake gitlab:check SANITIZE=true", tells: "It checks the setup and says what is wrong. `SANITIZE=true` leaves out project names, so the output can go into a ticket. [[gl-rake]]" }
+      ],
+      fix: "Fix the cause (space, memory or a setting), restart the broken part, for example `sudo gitlab-ctl restart puma`, and check that the web page and a push work. GitLab's support interview has a live break-fix round on a Linux server over SSH, so practice these commands on a test install. [[gl-maint gl-job]]" },
+
     // ------------------------------------------------------------ network
     { id: "sc-db", group: "net", imp: "more", title: "The app can't reach the database",
       says: "After the deployment the app shows: could not connect to server.",
@@ -408,6 +420,18 @@
         { do: "The types are the same? Look at the start script.", cmd: "head -n 1 start.sh", tells: "A missing first line such as `#!/bin/sh` gives the same error. [[m-execve]]" }
       ],
       fix: "Build for the right type: `docker buildx build --platform linux/amd64 -t NAME .` for a normal server, and `linux/arm64` for Graviton. [[d-multiplat]]" },
+
+    { id: "sc-oldver", group: "box", imp: "less", title: "After a deploy, one server still runs the old version",
+      says: "We deployed version 2.4 an hour ago. One of our servers still answers with 2.3.",
+      steps: [
+        { do: "Which server is old?", cmd: "curl -s http://SERVER_IP:8080/version", tells: "Ask each server directly, not through the load balancer, so you know which one answers with the old version. [[m-curl]]" },
+        { do: "Is the new release on its disk?", cmd: "readlink -f /opt/app/current", tells: "Many deploys switch a symbolic link to a new release folder. Check that it points to the new one. [[n-readlink]]" },
+        { do: "When did the running process start?", cmd: "ps -o pid,lstart,cmd -p PID", tells: "Started before the deploy: it was never restarted and still runs the old code. [[m-ps]]" },
+        { do: "Does it run a file that was replaced?", cmd: "sudo ls -l /proc/PID/exe /proc/PID/cwd", tells: "`(deleted)` after the program's path: the file was removed or replaced, and the old code is still in memory. For an app in a script language, `cwd` shows the release folder it started in. [[n-procexe n-proccwd]]" },
+        { do: "Did the deploy restart the service?", cmd: "systemctl status NAME", tells: "The line `Active` shows since when it runs. A deploy that only copies files does not restart anything. [[m-systemctl]]" },
+        { do: "In a container, which image runs?", cmd: "docker inspect -f '{{.Config.Image}} {{.Image}}' NAME", tells: "The tag and the image ID. A tag such as `latest` can point to an old image on this host. [[d-inspect]]" }
+      ],
+      fix: "Restart the service on the old server and check its version. Then make the deploy restart each server and check its version, so the next old server is caught at once." },
 
     { id: "sim-502", group: "sim", imp: "more", sim: true, title: "Simulation 1: the shop shows 502 Bad Gateway",
       says: "Our shop shows 502 Bad Gateway since this morning. Nobody deployed anything.",

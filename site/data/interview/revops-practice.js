@@ -51,7 +51,7 @@
     { level: "medium", imp: "less", q: "Three sellers get leads with weights 1, 1 and 0.5. What share does each get?",
       a: "Weight divided by the sum of weights, 2.5: 40%, 40% and 20%." },
     { level: "medium", imp: "less", q: "One facility exists 7 times in Salesforce. How many merges does it take? And in HubSpot?",
-      a: "Salesforce merges a main record with up to two others, so 3 merges. HubSpot merges two at a time, so 6." },
+      a: "Salesforce merges a main record with up to two others, so 3 merges. HubSpot merges two at a time (as of December 2026), so 6." },
     { level: "medium", imp: "more", q: "Your nightly upsert on an External ID returns status 300 for one record. What does it mean?",
       a: "Several records share that External ID, so the upsert wrote nothing. Find the duplicates, merge them or fix the ID, then rerun." },
     { level: "medium", imp: "more", q: "A duplicate rule is set to allow the save with an alert. Your API script inserts a record that matches. What happens?",

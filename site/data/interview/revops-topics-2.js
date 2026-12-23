@@ -370,7 +370,7 @@
       imp: "less",
       title: "Territories and fair account distribution",
       terms: ["territory", "account-hierarchy"],
-      what: "A **territory** is a set of accounts, defined by rules such as region, industry or company size, plus the sellers who work them. Good territories are balanced: each has about the same chance of reaching its quota. In Salesforce the feature is now called Sales Territories, formerly Enterprise Territory Management. [[sf_terr]]",
+      what: "A **territory** is a set of accounts, defined by rules such as region, industry or company size, plus the sellers who work them. Good territories are balanced: each has about the same chance of reaching its quota. In Salesforce the feature is called Sales Territories (as of December 2026), formerly Enterprise Territory Management. [[sf_terr]]",
       table: {
         head: ["Split by", "Example rule", "Risk"],
         rows: [

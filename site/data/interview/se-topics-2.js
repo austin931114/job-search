@@ -1017,7 +1017,7 @@
       more: [
         "**Keep the teaching topic small.** In one report of a 15-minute session on a topic that you choose, the advice was to keep the topic small. [[tally_fde]] For explaining one idea at three levels, see Teach me something in three minutes.",
         "**Low-code** means building by connecting ready-made blocks, with little code. Make, n8n and Zapier are examples. A first flow might read a form, ask a model to sort it, and send it to the right team.",
-        "**Copilot Studio.** One AI enablement posting names Microsoft's Copilot Studio, and governing how it is used. No report tests it, so learn it only if your posting names it. [[tally_fde]]"
+        "**Copilot Studio.** One AI enablement posting names Microsoft's Copilot Studio, and governing how it is used (product name as of December 2026; Microsoft's AI names and bundles changed often in 2025 and 2026). No report tests it, so learn it only if your posting names it. [[tally_fde]]"
       ],
       breaks: [
         "A teaching session that tries to cover the whole product in 15 minutes.",
