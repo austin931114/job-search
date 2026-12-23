@@ -1512,7 +1512,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "customer gateway",
       "customer gateway device"
     ],
-    "short": "The entry in AWS that describes the VPN device in the customer's office: its public IP address and, for BGP, its AS number (the number that names its network).",
+    "short": "The entry in AWS that describes the VPN device in the customer's office: the fixed IP address of its outside interface and, for BGP, its AS number (the number that names its network).",
     "more": "It only describes the device and changes nothing on it. The customer sets up the device itself, with the settings that AWS gives for the VPN connection.",
     "ex": "The customer gateway names `198.51.100.7`, the outside address of the office firewall. If the firewall sits behind NAT, it names the address of the NAT device.",
     "vs": "The virtual private gateway or the transit gateway is the AWS end of the tunnels. The customer gateway stands for the office end.",
@@ -1548,7 +1548,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "AWS makes a hidden private hosted zone for it, so code that calls the normal name needs no change. It works only when both DNS settings of the VPC are on: DNS support and DNS hostnames.",
     "ex": "With private DNS on, `dig +short sqs.us-east-1.amazonaws.com` inside the VPC prints `10.0.3.45`, the endpoint. Outside the VPC the same name gives a public address.",
     "vs": "A gateway endpoint for S3 or DynamoDB changes routes, not DNS.",
-    "test": "Somebody made an endpoint for API Gateway with private DNS on. Now public APIs fail from that VPC under their normal names, because those names lead to the endpoint.",
+    "test": "Somebody made an endpoint for API Gateway with private DNS on. Now public APIs in API Gateway can't be reached from that VPC at their default `execute-api` names, because those names lead to the endpoint.",
     "see": [
       "vpc-endpoint",
       "privatelink",

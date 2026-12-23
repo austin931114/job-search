@@ -60,14 +60,14 @@ window.ROLES.push({
       "tier": "more",
       "minutes": 40,
       "guide": "ana-case",
-      "who": "Capital One, Affirm, and most product and fintech analyst roles"
+      "who": "Capital One, Affirm"
     },
     {
       "id": "payments",
       "name": "Payment networks",
-      "tier": "skip",
+      "tier": "less",
       "guide": "ana-pay",
-      "who": "Only for a job at a card network or a card issuer's payments team"
+      "who": "Card network jobs only"
     },
     {
       "id": "credit",
@@ -75,7 +75,7 @@ window.ROLES.push({
       "tier": "less",
       "minutes": 60,
       "guide": "ana-credit",
-      "who": "Freddie Mac; fintech fraud and credit teams such as Affirm"
+      "who": "Freddie Mac, Affirm"
     },
     {
       "id": "salesops",
@@ -83,7 +83,7 @@ window.ROLES.push({
       "tier": "less",
       "minutes": 25,
       "guide": "ana-sales",
-      "who": "Cisco, and other sales or revenue operations titles"
+      "who": "Cisco, sales operations"
     },
     {
       "id": "ba",
@@ -91,7 +91,7 @@ window.ROLES.push({
       "tier": "less",
       "minutes": 35,
       "guide": "ana-ba",
-      "who": "Business analyst titles and Navy Federal"
+      "who": "Navy Federal, business analysts"
     },
     {
       "id": "govdata",
@@ -99,7 +99,7 @@ window.ROLES.push({
       "tier": "less",
       "minutes": 30,
       "guide": "ana-gov",
-      "who": "Fairfax County and other public sector jobs"
+      "who": "Fairfax County, public sector"
     }
   ],
   "related": [
@@ -221,7 +221,7 @@ window.ROLES.push({
       "tier": "less",
       "minutes": 85,
       "name": "Capital One: cases and payment networks",
-      "why": "Capital One says business analyst candidates face a mini case and then 2 to 3 more cases on Power Day, with \"a good deal of math\". Do the case scenarios out loud.",
+      "why": "Capital One says business analyst candidates face a mini case and then 2 to 3 more cases on Power Day, with \"a good deal of math\". Do the case scenarios out loud. Payment networks: Can skip unless the job is at a card network.",
       "links": [
         [
           "Guide",
@@ -308,7 +308,7 @@ window.ROLES.push({
       "tier": "less",
       "minutes": 25,
       "name": "Navy Federal: requirements and ALM",
-      "why": "User stories, acceptance criteria, Scrum roles, UAT, and NCUA interest rate risk. The posting says an assessment may be required.",
+      "why": "User stories, acceptance criteria, process maps, Scrum roles and UAT. NCUA interest rate risk: Can skip unless the job is in asset liability management. Navy Federal names any assessment in the posting.",
       "links": [
         [
           "Terms",

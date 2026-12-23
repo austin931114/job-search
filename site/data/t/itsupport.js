@@ -272,10 +272,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "active-directory"
     ],
     "topics": [
-      "itsupport"
+      "itsupport",
+      "osbasics"
     ],
     "roles": [
-      "support"
+      "support",
+      "dc-tech"
     ],
     "from": [
       "dc-it-2026-12-23:account-lockout"

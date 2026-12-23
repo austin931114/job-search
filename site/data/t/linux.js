@@ -3652,7 +3652,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "resolvectl"
     ],
     "short": "A local service on many Linux systems, such as Ubuntu, that answers the DNS questions of programs and passes them on to the real DNS servers.",
-    "more": "It listens on `127.0.0.53`. In the setup that its manual recommends, `/etc/resolv.conf` is a link to a file that the service keeps, and that file names only this local address. `resolvectl status` shows the DNS settings in use for each network interface.",
+    "more": "It listens on `127.0.0.53`. In the setup that its manual recommends, `/etc/resolv.conf` is a link to a file that the service keeps, and that file names only this local address. `resolvectl status` shows the DNS servers in use, for the whole machine and for each network interface.",
     "ex": "`resolvectl query db.example.com` asks through the service. `dig @169.254.169.253 db.example.com` asks the VPC's DNS server directly, without the service.",
     "vs": "`/etc/resolv.conf` is only the file that programs read. When the service keeps it, change the DNS settings of the network, not the file.",
     "test": "`/etc/resolv.conf` shows only `127.0.0.53`, so it does not tell you the real DNS server: run `resolvectl status`.",
@@ -3690,7 +3690,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "A process inherits its groups from the process that started it, and the list is read when the user logs in. So after `usermod -aG`, a session that is already open keeps the old list.",
     "ex": "`id alice` shows the new group, but `id` in the open session of that user does not. A new login, or `newgrp devs` in that shell, gives the new group.",
     "vs": "The primary group is the one in `/etc/passwd`. The other groups of a user are called supplementary groups.",
-    "test": "`usermod -G` without `-a` takes the user out of every group that is not in the list. Use `usermod -aG GROUP USER`.",
+    "test": "A user was added to one group and lost the rights of the others: `usermod -G` without `-a` takes the user out of every group that is not in the list. Use `usermod -aG GROUP USER`.",
     "see": [
       "file-permissions",
       "etc-passwd",
