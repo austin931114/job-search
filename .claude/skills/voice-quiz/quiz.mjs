@@ -240,7 +240,11 @@ async function start() {
   if (D.problems.length) console.log('Note: some data files did not load: ' + D.problems.join('; '));
   let role = opt.role && opt.role !== true ? String(opt.role) : '';
   const pool = [], seen = {}, subjectFor = {};
-  function add(id, sid) { if (D.byId[id] && !seen[id]) { seen[id] = true; pool.push(id); if (sid) subjectFor[id] = sid; } }
+  // grp: which choice brought the question (the job, the card, the subjects, the topics or the ids). With more than one
+  // choice, the count is shared out between them, so two interviews get a fair half each.
+  let grp = 'all';
+  const groupOf = {};
+  function add(id, sid) { if (D.byId[id] && !seen[id]) { seen[id] = true; pool.push(id); groupOf[id] = grp; if (sid) subjectFor[id] = sid; } }
   const ids = list(opt.ids), sids = list(opt.subjects), tids = list(opt.topics);
   let label = [];
   if (opt.job) {
@@ -250,6 +254,7 @@ async function start() {
     let rounds = roundsOf(D, job);
     if (opt.round) { rounds = rounds.filter((r) => r.id === opt.round); if (!rounds.length) fail('No round "' + opt.round + '" in ' + job.id + '. Rounds: ' + roundsOf(D, job).map((r) => r.id).join(', ')); }
     // More important subjects of every chosen round first, then the Less important ones.
+    grp = 'job';
     rounds.forEach((r) => (r.more || []).forEach((x) => subjectQuestions(D, itemId(x)).forEach((id) => add(id, itemId(x)))));
     rounds.forEach((r) => (r.less || []).forEach((x) => subjectQuestions(D, itemId(x)).forEach((id) => add(id, itemId(x)))));
     label.push(job.name + (opt.round ? ': ' + rounds[0].name : ''));
@@ -259,11 +264,15 @@ async function start() {
     const cardRole = (C.job && C.job.role) || 'all';
     // Two interviews of different roles in one quiz: no single role's tags fit every question.
     role = opt.role && opt.role !== true ? role : !role ? cardRole : role === cardRole ? role : 'all';
+    grp = 'card';
     C.ids.forEach((sid) => subjectQuestions(D, sid).forEach((id) => add(id, sid)));
     label.push(C.label);
   }
+  grp = 'subjects';
   sids.forEach((sid) => { if (!D.picks[sid]) fail('No subject "' + sid + '". Run: find ' + sid); subjectQuestions(D, sid).forEach((id) => add(id, sid)); label.push(D.subjects[sid] ? D.subjects[sid].name : sid); });
+  grp = 'topics';
   if (tids.length) { D.Q.forEach((q) => { if ((q.topics || [q.t]).some((t) => tids.indexOf(t) >= 0)) add(q.id); }); label.push('topics ' + tids.join(', ')); }
+  grp = 'ids';
   ids.forEach((id) => add(id));
   if (!pool.length && !ids.length && !sids.length && !tids.length && !opt.job && !opt.card) {
     D.Q.forEach((q) => { if (!role || role === 'all' || (q.roles || []).indexOf(role) >= 0) add(q.id); });
@@ -301,7 +310,8 @@ async function start() {
     chosen = redo.concat(fresh, shuffle(rest)).filter((id, i, a) => a.indexOf(id) === i && chosen.indexOf(id) >= 0);
   }
   const count = opt.count === 'all' ? chosen.length : Math.max(1, parseInt(opt.count, 10) || 10);
-  chosen = chosen.slice(0, count);
+  // Take turns between the choices, each in its own order (missed and due first), then cut to the count.
+  chosen = Learn.interleave(chosen, (id) => groupOf[id] || 'all').slice(0, count);
   if (!chosen.length) fail('Nothing to ask: ' + (opt.missed || opt.due ? 'no missed or due questions in that choice.' : 'every question was filtered out.'));
   // Mix the subjects, so that each answer starts with telling which subject it belongs to.
   chosen = Learn.interleave(chosen, (id) => subjectFor[id] || D.byId[id].t);
