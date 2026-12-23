@@ -130,6 +130,10 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Older material still says",
+        "trap": "The largest S3 object is 5 TB, and a prefix serves 5,500 reads a second. Now an object can hold 50 TB (one GET still returns at most 5 TB), and a prefix serves at least 11,000 reads a second. Some AWS Knowledge Center pages still give 5,500."
+      },
+      {
         "h": "Good to know",
         "ul": [
           "S3 Object Lambda has taken no new customers since November 2025, and S3 Select and S3 Glacier Select closed to new customers in 2024.",
@@ -137,10 +141,6 @@ window.GUIDE = (window.GUIDE || []).concat([
           "From Node.js 27 there is one new release line a year, and every line becomes LTS (long-term support)."
         ],
         "tier": "less"
-      },
-      {
-        "h": "Older material still says",
-        "trap": "The largest S3 object is 5 TB, and a prefix serves 5,500 reads a second. Now an object can hold 50 TB (one GET still returns at most 5 TB), and a prefix serves at least 11,000 reads a second. Some AWS Knowledge Center pages still give 5,500."
       }
     ],
     "check": [
@@ -272,16 +272,16 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more"
       },
       {
+        "h": "Older material still says",
+        "trap": "After you change a volume, you must wait hours before the next change. Since January 2026 the next change can start as soon as the last one completes, up to four times in 24 hours."
+      },
+      {
         "h": "Good to know",
         "ul": [
           "Recycle Bin can hold deleted volumes (November 2025), and EBS added instant volume copies (October 2025).",
           "Adaptive Volumes (gp3a and io2a, November 2026) bill for the storage actually used."
         ],
         "tier": "less"
-      },
-      {
-        "h": "Older material still says",
-        "trap": "After you change a volume, you must wait hours before the next change. Since January 2026 the next change can start as soon as the last one completes, up to four times in 24 hours."
       }
     ],
     "check": [

@@ -37,9 +37,9 @@ Typical [inferred from JD]: about 4 to 5 rounds; time to offer for business role
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter call (More important)
-- Reported (2 engineering reports, 2025 or 2026): the role and pay expectations; your experience with testing; follow-ups: not reported (as of 2026-12-23; [7] [9]) [candidate reports only].
+- Reported (2 engineering reports, 2025 or 2026): the role and pay expectations; your experience with testing; follow-ups: not reported (2025 or 2026; [7] [9]) [candidate reports only].
 - Likely [inferred from JD]: Why defense software? An active clearance? Which SQL dialects and BI tools? How do you check AI-written SQL?
-- Your angle: pay is posted ($126,000 to $154,000 plus equity) and the form asks no salary question (as of 2026-12-23; [1] [18]); stay inside the range. For "testing", talk about data tests: row counts, uniqueness, totals tied to finance. If asked about clearance, use the 15-minute line, then ask: "Does any part of this job need classified access?"
+- Your angle: pay is posted ($126,000 to $154,000 plus equity) and the form asks no salary question (as of 2026-12-23; [1] [18]); stay inside the range. For "testing", talk about data tests: row counts, uniqueness, totals tied to finance. If clearance comes up, ask: "Does any part of this job need classified access?" ([Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth` has the rest).
 
 ### Fit or situational round (Less important)
 - Reported: a first round that mostly checked personality fit, and situational questions with no feedback; follow-ups: not reported (years not visible; [8] [9]) [candidate reports only]. Have a two-minute "why Onebrief" and two values stories ready.
