@@ -789,7 +789,7 @@
       terms: ["deployment-strategist", "problem-statement", "work-and-waiting-time"],
       see: "design#t-kinds design#t-agents",
       what: "You find out where a customer should use the product, prove that it pays, and get people to use it. There is less code than in a forward deployed job, and more presenting to leaders.",
-      why: "The job is newer and rarer. Mistral prints its steps. [[mistral_jobs]] Palantir prints none for its deployment strategists, only a timeline for students and new graduates, so most of what we know rests on candidate reports and prep sites. [[pal_students tally_fde]] The rounds are close to those for forward deployed engineers: a vague problem, a talk and a customer. If you apply to Palantir or to one of its partner firms, treat it as More important.",
+      why: "The job is newer and rarer. Mistral prints its steps. [[mistral_jobs]] Palantir prints none for its deployment strategists, only an engineering timeline for students and new graduates, so most of what we know rests on candidate reports and prep sites. [[pal_students tally_fde]] The rounds are close to those for forward deployed engineers: a vague problem, a talk and a customer. If you apply to Palantir or to one of its partner firms, treat it as More important.",
       table: {
         head: ["Employer", "What is printed or reported"],
         rows: [
