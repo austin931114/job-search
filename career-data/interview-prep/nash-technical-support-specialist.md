@@ -20,7 +20,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: not reported for this role. No candidate report for a Nash support role was found (as of 2026-12-23; [10], [11]). One 1point3acres post for a backend engineer names video interviews with a coding problem, a system design discussion and a take-home project, but its round details need a sign-in (interview October to December 2025, listed 2025-12-22; [11]) [candidate reports only, 1 of 1]. The careers page lists no steps (as of 2026-12-23; [3]). The rows show the usual support steps, all unconfirmed for Nash.
+Typical: not reported for this role. No candidate report for a Nash support role was found (as of 2026-12-23; [10], [11]). One 1point3acres post for a backend engineer at "Nash AI" (probably this Nash) names video interviews with a coding problem, a system design discussion and a take-home project, but its round details need a sign-in (interview October to December 2025, listed 2025-12-22; [11]) [candidate reports only, 1 of 1]. The careers page lists no steps (as of 2026-12-23; [3]). The rows show the usual support steps, all unconfirmed for Nash.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -45,7 +45,7 @@ Typical: not reported for this role. No candidate report for a Nash support role
   - What is the difference between a 401, a 403 and a 404 from our API?
   - Webhooks show "delivered" but the merchant's system never updated. What next?
   - A Datadog alert fires at 6 AM on Saturday: errors are up for one delivery provider. What do you do first?
-- Reported at Nash for another role: a backend engineer's video interviews had a coding problem on a game grid, a system design discussion about scale, and a take-home project on transportation management; the candidate did not pass (interview October to December 2025, listed 2025-12-22; [11]) [candidate reports only, 1 of 1]. The rest of the post needs a sign-in and was not read. It shows Nash gives engineers a take-home; no reports either way for support.
+- Reported at Nash for another role (the post says "Nash AI"; probably this Nash, see [11]): a backend engineer's video interviews had a coding problem on a game grid, a system design discussion about scale, and a take-home project on transportation management; the candidate did not pass (interview October to December 2025, listed 2025-12-22; [11]) [candidate reports only, 1 of 1]. The rest of the post needs a sign-in and was not read. It shows Nash gives engineers a take-home; no reports either way for support.
 - Follow-up depth: not reported; the backend engineer's post keeps its round details behind a sign-in ([11]). Expect "what if that check is fine?" until you reach the escalation.
 - What a strong answer shows:
   - A method: compare a call that works with one that fails, use the RequestID, reproduce in the sandbox (api.sandbox.usenash.com) (as of 2026-12-23, date read; [6]).

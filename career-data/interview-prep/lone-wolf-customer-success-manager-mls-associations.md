@@ -24,10 +24,10 @@ Typical: Lone Wolf publishes no steps (as of 2026-12-23; [1], [3]). Reports for 
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | HR or recruiter screen | Phone or video; length not reported | HR | Background, motivation, pay, travel | [21], [23] candidate reports |
+| 1 | HR or recruiter screen | Phone or video; length not reported | HR | Background, motivation, pay, travel | [21], [23] candidate reports (2025, 2017) |
 | 2 | Hiring manager interview | Zoom; the 2025 report had the hiring manager and another manager together | Hiring manager and a second manager | Customer success judgment, portfolio work, fit | [21] candidate report |
-| 3 | Presentation or success plan (possible) | Not reported | Not reported | Board-level presentation, success planning | No reports either way; [1] names both skills |
-| 4 | Final round | Not reported | Not reported (2017: onsite with the hiring manager) | Fit and judgment | [21], [23] candidate reports |
+| 3 | Presentation or success plan (possible) | Not reported | Not reported | Board-level presentation, success planning | No reports either way; [1] names both skills (as of 2026-11-11) |
+| 4 | Final round | Not reported | Not reported (2017: onsite with the hiring manager) | Fit and judgment | [21], [23] candidate reports (2025, 2017) |
 | 5 | Offer | By email a day after the final step in 2017 | HR | | [23] candidate report |
 
 ## What each round tests, and how to prepare (More important)

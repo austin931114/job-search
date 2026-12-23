@@ -26,8 +26,8 @@ Typical: no steps printed for this role (as of 2026-12-23; [1], [2]). A 2026 eng
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter screen | Phone or video; length not reported | Recruiter | Background, contract terms, SaaS experience | [20], [26] candidate reports |
-| 2 | Hiring manager | Video; length not reported | Probably a revenue operations leader [inferred] | GTM knowledge, roadmap thinking, building | [1] employer page |
+| 1 | Recruiter screen | Phone or video; length not reported | Recruiter | Background, contract terms, SaaS experience | [20], [26] candidate reports (2025, 2026) |
+| 2 | Hiring manager | Video; length not reported | Probably a revenue operations leader [inferred] | GTM knowledge, roadmap thinking, building | [1] employer page (as of 2026-12-23) |
 | 3 | Take-home or build (possible) | 2026 engineering loop: a take-home build | Not reported | Hands-on building | [26] candidate report |
 | 4 | Panel or onsite | 2026 engineering loop: about 5 hours | Partners such as RevOps, Finance, Data and GTM leaders [inferred from JD] | Stakeholders, data, delivery | [26] candidate report; [1] |
 | 5 | Values | A values interview in 2017; values on interviewer scorecards in 2021 | Not reported | Fit with the four values | [27] candidate report; [4] employer page |
