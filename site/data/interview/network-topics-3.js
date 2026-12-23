@@ -806,6 +806,11 @@
         "You tell the same story in every interview. A candidate who was hired in 2025 was told to prepare 12 to 16 different ones."
       ],
       checks: ["Take every line of your resume. Can you explain it for two minutes, with one exact detail?"],
+      next: [
+        { q: "\"What would you do differently today?\"", a: "Name one concrete thing, not \"communicate better\". Say why it would have helped, for example that a test before the change would have caught the problem an hour earlier. Then say what you have done since then to make it a habit." },
+        { q: "\"How many users were affected?\" You do not remember the exact number.", a: "Give the range you are sure of and say how you knew it, for example from the ticket count or the log. Say plainly that it is a range. A made-up exact number is worse, because the next question may test it." },
+        { q: "\"What did you do, and what did your team do?\"", a: "Split it clearly, in a form such as: \"The team owned the firewall. I found the rule, wrote the change and tested it.\" Use \"I\" for your own steps and name the others' part in one sentence. The interviewer is judging your part, so make it easy to see." }
+      ],
       q: "You said in your example that you changed a network rule. Which rule was it exactly, and how did you know that it was the right one?",
       a: "I answer in the same order every time, so that I do not lose the details. First the symptom: who saw what, and the exact error message. Then the rule: its name, the direction, the port and the address range, before the change and after it. Then the proof. I say which test failed before and worked afterwards, and that I ran the same test both times. Then what I checked in addition: that everything that has to stay blocked is still blocked. If I no longer know one detail, I say so. For example: I do not remember the exact range, but it was the network of the VPN users. I do not guess, because the next question would show it. At the end I say what I learned. Before an interview I write these details down for each of my stories, because after a year nobody remembers a port number. My own examples come from VPN, sign-in and network problems of more than 1,000 platform users at Volvo Cars, and from a site behind Cloudflare that I work on at Proptimal.",
       basis: "frame",
