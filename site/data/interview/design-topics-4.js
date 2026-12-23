@@ -43,7 +43,9 @@
       next: [
         { q: "How many servers do you need?", a: "I test one. If it handles 100 requests a second, I plan with 65, because a full server gets slow. For a peak of 1,250 that is twenty, and twenty more in the other zone, so that I can lose one." },
         { q: "Why not serverless?", a: "It fits well when the load comes and goes and each piece of work is short. Here I would look at the start-up time and at the number of database connections." },
-        { q: "What do you leave out for 200 users?", a: "The second region, the cache and the separate services. I keep the backup, the standby if an hour of downtime hurts, and an alert." }
+        { q: "What do you leave out for 200 users?", a: "The second region, the cache and the separate services. I keep the backup, the standby if an hour of downtime hurts, and an alert." },
+        { q: "Traffic doubled, and so did the bill. Is that normal?", a: "Only if the cost per user stayed flat, so I check that first. Then I look for what grows faster than the users: servers sized for the peak all day, logs nobody reads, data copied between zones, and model calls that could come from a cache." },
+        { q: "Which of those can you fix this week without risk?", a: "Scaling servers down at night, shorter log retention, and a budget alert. Longer commitments for a lower price come after a month of steady use, when you know what you really need." }
       ],
       q: "Draw a web app that stays up when something fails.",
       a: "I start with a user and follow one request. The browser gets pictures and static pages from a CDN, which is close to the user. Everything else goes to a load balancer. Behind it run at least two copies of the app, in two zones, so that one can fail and most users notice nothing. The app keeps nothing in its own memory. Sessions and data go to a managed database, which has a standby in the second zone. Files go to object storage. Slow work, such as sending emails, goes on a queue, so the user does not wait. If one server fails, the load balancer stops sending to it. If the database fails, the standby takes over, usually in a minute or two, and the app connects again. I watch errors, response time and the queue. For 200 users I would make this much smaller, so I would first ask about the numbers, and about what an hour of downtime costs.",
@@ -66,7 +68,7 @@
       group: "cloud",
       imp: "less",
       title: "One picture, three clouds: the names at AWS, Azure and Google",
-      why: "23% of the 269 postings name AWS, Azure or Google Cloud, and almost all of those name more than one [[postings]]. We found no report that asks for a list of names. The names are from Google's own comparison page [[gcp_map]].",
+      why: "23% of the 269 postings name AWS, Azure or Google Cloud, and almost all of those name more than one [[postings]]. We found no report that asks for a list of names. The names are from Google's own comparison page [[gcp_map]]. In the question bank of 2026-12-23, a Microsoft cloud solution architect was asked to pick one Microsoft service and say how to use it, and chose Microsoft Fabric, in one report seen only in a search summary [[qb3_ms_csa]]. Databricks' prep guide for field engineers lists questions on cloud and platform architecture [[qb3_dbx_prep]].",
       what: "The parts are the same, and the names are not. Learn one column well. For the other two, know enough to follow the conversation.",
       terms: ["secrets-manager", "cognito-pools", "cdn"],
       table: {
@@ -102,7 +104,9 @@
       ],
       next: [
         { q: "Which cloud would you choose for us?", a: "The one your team already runs, unless something is missing there. Your people, your contracts and your security rules are worth more than small differences." },
-        { q: "Should we use two clouds, to be safe?", a: "Rarely. You pay in skills and in data that moves between them. First I would use two zones, and a tested backup in a second region." }
+        { q: "Should we use two clouds, to be safe?", a: "Rarely. You pay in skills and in data that moves between them. First I would use two zones, and a tested backup in a second region." },
+        { q: "A data platform says that it runs in your cloud account. What runs where?", a: "Usually two parts. The control plane, with the web app and the vendor's backend services, runs in the vendor's account. The machines that read your data run in your account, or in the vendor's for serverless, and the data stays in your own storage. I ask which part can see the data [[qb3_dbxarch]]." },
+        { q: "Pick one Microsoft service and say how you would use it.", a: "Microsoft Fabric, for a customer with data in many places. One storage layer, OneLake, sits under all of it, with pipelines that have many connectors, Spark, a warehouse and Power BI on top. Shortcuts read data in S3 without copying it. I would show one report built end to end [[qb3_fabric]]." }
       ],
       q: "We are on a cloud that you have not used much. Is that a problem?",
       a: "Less than it looks, if I am careful. The boxes in this design are the same everywhere: something that spreads the requests, containers for the app, a queue for slow work, a SQL database for the orders and a store for files. So I draw it with those words first, and then I write your product names under them. What I know well is one cloud, where I have run systems like this. What I do not know by heart on yours is the limits: how long a message can wait, how large it can be, and how a worker keeps it while it is busy. I would look those up today, because two of them can change the design. I would also ask your team two things: which of these services do you already run, and is there one that you had trouble with? I would not suggest a move to another cloud. Your people know this one, and that is worth more than any small difference between the products.",
@@ -202,7 +206,8 @@
       ],
       next: [
         { q: "How do you replace it piece by piece?", a: "I put a small layer in front of it. It sends one kind of request to the new system and the rest to the old one. When a piece works, the next one moves. That works only if we can change the old system, and both need the same data while they run together." },
-        { q: "What do you compare?", a: "Counts, sums for each month, and some records field by field. Then the team does one normal day in the new system." }
+        { q: "What do you compare?", a: "Counts, sums for each month, and some records field by field. Then the team does one normal day in the new system." },
+        { q: "Forty applications must leave the data center this year. Which go first?", a: "A few small ones that we understand well and that few others call, often moved as they are. They teach us the network, the access and the monitoring at low risk. The big, linked ones go later. First comes a map of which application calls which [[aws_7r]]." }
       ],
       q: "We want to replace our old system. How would you do it?",
       a: "First I would ask what hurts today, and which date is fixed. Then I look at the data early, because old data is always worse than people think. I load a sample in the first week and count what does not fit. For the switch itself I would not move everything in one night, if we can avoid it. Closed orders hardly change, so I copy them in the weeks before. New and changed ones follow every few minutes. Then I run both systems side by side and compare: the number of orders, the sum for each month, and fifty orders by hand. We rehearse the real weekend twice. On the day itself, one named person decides go or no-go, from a list we agreed on before. And I always know the way back: until when can we return to the old system, and what would we lose? After the switch, people can only read in the old system. A job copies new orders and changes into it for two weeks, so that we can still go back.",
