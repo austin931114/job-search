@@ -328,7 +328,7 @@
       q: "Build a small service: submit a slow job and get an id at once, then ask for its status: pending, running, done or failed.",
       a: "I separate taking the job from doing it. Submit makes an id, stores a record with the status pending, puts the id on a queue and returns the id at once, so the client never waits on the slow call. A few worker tasks take ids from the queue, set the status to running, call the model with a time limit, and write done with the result, or failed with the error. Status is a lookup in the dict of records, and an unknown id gives not found. For cancel, I keep each running job's task, so I can cancel that one task; a pending job is only marked cancelled, and the worker skips it. I test it with a fake model call that sleeps, including one that times out and one that raises. Then I say what is not ready for production: everything sits in one process's memory, so the records belong in a database, the queue in a broker, and the workers in separate processes.",
       basis: "know",
-      s: "c-openai c-further p-scale-stream canva elicit py-asyncio-queue py-asyncio-task mdn-sse fa-custom st-requests py-httpserver",
+      s: "c-openai c-further p-scale-stream canva elicit py-asyncio-queue py-asyncio-task mdn-sse fa-custom fa-sse st-requests py-httpserver",
       terms: ["event-loop", "message-queue", "idempotent"],
       see: "design#t-queue design#t-retries" },
     { id: "apibuild", group: "practical", imp: "more", title: "Change a small app safely: new fields, idempotent payments, docs you have not seen",

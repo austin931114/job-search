@@ -687,7 +687,6 @@ Local files (paths from the repository root)
 [S22]: https://boomi.com/company/careers/
 [S23]: https://boomi.com/resources/resources-library/boomi-market-momentum-enterprises-standardize-ai-activation-platform/
 [S24]: https://boomi.com/resources/resources-library/lunar-dev-boomi/
-[S25]: https://boomi.com/resources/resources-library/boomi-cfo-mike-hickman/
 [S26]: https://www.constellationr.com/insights/news/boomi-acquires-elementary-data-adds-data-observability-quality-governance-layer
 [S27]: https://en.wikipedia.org/wiki/Boomi,_LP
 [S28]: https://careers.franciscopartners.com/companies/boomi/jobs/66477935-sr-data-engineer
@@ -730,7 +729,6 @@ Local files (paths from the repository root)
 [S65]: https://appfire.com/careers
 [S66]: https://appfire.com/culture
 [S67]: https://www.themuse.com/profiles/appfire
-[S68]: https://www.prnewswire.com/news-releases/appfire-appoints-marc-gemassmer-as-chief-revenue-officer-302730817.html
 [S69]: https://appfire.com/newsroom/appfire-founder-randall-ward-and-board-of-directors-appoint-matt-dircks-as-ceo-to-lead-the-company-into-its-next-growth-chapter
 [S70]: https://www.glassdoor.com/Interview/Appfire-Technologies-Interview-Questions-E912880.htm
 [S71]: https://dataford.io/interview-guides/appfire-technologies

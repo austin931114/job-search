@@ -125,10 +125,10 @@
       s: "sec_alarm sec_evolv sec_alarm_pm_job sec_fedramp15 sec_recap sec_cso sec_hunton",
       deep: [
         "Thoma Bravo took Ping private in 2022 at $28.50 a share. Reports of the total price differ, so quote only the price per share. [[sec_pymnts]]",
-        "Verisign's renewal rate, names renewed divided by names due to renew, was 74.3% for Q3 2026, a preliminary figure, reported by Verisign, not checked. [[sec_vrsn]]",
+        "Verisign's renewal rate is names renewed divided by names due to renew. The final rate for Q2 2026 was 75.2% [[sec_vrsn]]. The preliminary rate for Q3 2026 was 74.3%, down from 75.4% a year earlier, as webhosting.today reported from the earnings call; the written release does not give it. [[sec_wht]]",
         "Verisign had 13.1 million new .com and .net registrations in Q3 2026, the most on record, and raised its 2026 growth guidance for the name base to 6.5% to 7.0%. [[sec_dnw]]",
         "Alarm.com's 2026 guidance: $756.1 million to $756.3 million of SaaS and license revenue, out of $1.1011 billion to $1.1113 billion in total. [[sec_alarm]]",
-        "Evolv leases the hardware with a \"security-as-a-service subscription\", or sells it with a subscription; most agreements are non-cancelable multi-year commitments. It defines ARR as \"annualized recurring subscription and related service revenue\". [[sec_evolv]]",
+        "Evolv leases the hardware with a \"security-as-a-service subscription\", or sells it with a subscription; most agreements are non-cancelable multi-year commitments. It defines ARR as \"annualized recurring subscription and related service revenue\". Its revenue was $145.9 million in 2025, up from $103.9 million in 2024. [[sec_evolv]]",
         "Exiger's customers include 150 of the largest US companies (Fortune's list) and 80+ government and defense industrial customers, per its posting. [[sec_exiger_job]]"
       ]
     },
