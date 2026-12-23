@@ -5,65 +5,63 @@
 **Report:** [156](../reports/156-telnyx-2026-12-23.md)
 **Tracker:** #156, score 4.2/5, status Applied (as of 2026-12-23); applied 2026-12-23 ([2] [3])
 **Researched:** 2026-12-23
-**Sources:** about 14 Glassdoor reviews (read only as search summaries, because Glassdoor blocked direct reading), 0 Blind posts (searched, none found), 0 Reddit threads (searched, none found), 0 LeetCode Discuss posts (not searched), 0 1point3acres or other Mandarin posts ("Telnyx 面经" searched on 1point3acres, Nowcoder, Zhihu and Maimai; none found), 1 other candidate report (Jointaro, 2018), 9 employer pages, 7 news and other (about 15 candidate reports in all, 4 of them from 2025 or 2026; none for a forward deployed, GTM or RevOps role). Not searched: LeetCode Discuss, Indeed, Levels.fyi, Xiaohongshu. Also 4 local files and checks.
+**Sources:** about 14 Glassdoor reviews (read only as search summaries; Glassdoor blocked direct reading), 0 Blind posts and 0 Reddit threads (searched, none found), 0 LeetCode Discuss posts (not searched), 0 1point3acres or other Mandarin posts ("Telnyx 面经" searched; none found), 1 other candidate report (Jointaro, 2018), 9 employer pages, 7 news and other (about 15 candidate reports in all, 4 of them from 2025 or 2026; none for a forward deployed, GTM or RevOps role). Not searched: LeetCode Discuss, Indeed, Levels.fyi, Xiaohongshu. Also 4 local files and checks.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: about 15 Telnyx candidate reports exist, 4 from 2025 or 2026, but none covers a forward deployed, GTM or RevOps role, and Telnyx publishes no process, so the loop below is built from engineering and support reports plus the posting.
-**Process in one line:** not published; reports for other Telnyx roles show a recruiter call, one or two technical steps (a take-home of about a week, live coding, or a long system design round) and a team or manager talk, about 3 to 4 steps over 4 weeks or a little more [candidate reports only]; expect the same shape here [inferred from JD].
+**Evidence strength:** Weak: about 15 Telnyx candidate reports exist, 4 from 2025 or 2026, but none covers a forward deployed, GTM or RevOps role and Telnyx publishes no process, so the loop is built from engineering and support reports plus the posting.
+**Process in one line:** not published; other Telnyx roles report a recruiter call, one or two practical technical steps (a week-long take-home, live coding, a long system design round) and a team or manager talk, about 3 to 4 steps over 4 weeks or more [candidate reports only].
 **Study first:** [Agents that act, and their limits](../../site/subject.html?id=agents), [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api), [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks), [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde)
 **Biggest risk:** the posting text never says remote: US remote rests only on the Greenhouse office tag "United States - Remote" and a Built In listing, and Telnyx's US offices are in Chicago, Denver and San Francisco, so confirm remote US on the first call; an office-only answer ends it (as of 2026-12-23; [1] [2] [5]).
 
 ## The 15-minute version (More important)
 
-- Confirm remote first. The posting lists "United States; Brazil; London, United Kingdom; Canada; Dublin, Ireland" and never says remote; US remote rests only on the Greenhouse office tag "United States - Remote" and a Built In listing ("In-Office or Remote") (as of 2026-12-23; [1] [2] [4]). Ask on the first call. Pay is not posted either: ask for the band, because if it sits mostly above $150,000 your ceiling rule applies ([2]).
-- What decides it: proof that you ship agents that act safely. The posting asks for production multi-step agents "that call tools and manage state", third-party APIs with "auth, rate limits, retries, data normalization", Docker, Kubernetes and CI/CD for your own services, and an engineer who deploys their own code, investigates their own incidents and ties the work to revenue (as of 2026-12-21; [1]).
+- Confirm remote first. The posting lists "United States; Brazil; London, United Kingdom; Canada; Dublin, Ireland" and never says remote; US remote rests only on the Greenhouse office tag "United States - Remote" and a Built In listing ("In-Office or Remote") (as of 2026-12-23; [1] [2] [4]). Ask on the first call. Pay is not posted: ask for the band, because if it sits mostly above $150,000 your ceiling rule applies ([2]).
+- What decides it: proof that you ship agents that act safely. The posting asks for production multi-step agents "that call tools and manage state", third-party APIs with "auth, rate limits, retries, data normalization", Docker, Kubernetes and CI/CD for your own services, and an engineer who owns incidents and ties the work to revenue (as of 2026-12-21; [1]).
 - How Telnyx tests: no report covers this role, but its engineering and support reports show practical work, not puzzles: a take-home on a real Telnyx problem with about a week to submit, live coding followed by API design and monitoring, and a system design round that was the longest of a May 2026 loop (as of 2026-12-23; [11] [13] [14]) [candidate reports only]. No report mentions a timed algorithm test ([11] [24]).
-- The one exercise to practice: a small FastAPI service with one agent loop. It reads a lead, calls an enrichment API with backoff that honors Retry-After, writes to a mock CRM with an upsert keyed on an external ID (so a retry updates the record instead of making a second one), drafts an email that is sent only after a person approves, logs every step, and is scored on a test set of 10 to 20 leads [inferred from JD].
-- Biggest gap: no Salesforce, HubSpot, Apollo or Lusha, no RevOps tooling, no telecom, and no pipeline or revenue numbers (as of 2026-12-23; [2]). All of these are bonus points, not requirements ([1]). Say: "I have not run a CRM. I build what sits around one: Spark pipelines from OAuth REST APIs, a tool-calling agent with human approval, an MCP server. I would learn the Salesforce objects and API limits in my first week."
+- The one exercise to practice: a small FastAPI service with one agent loop. It reads a lead, calls an enrichment API with backoff that honors Retry-After, upserts into a mock CRM keyed on an external ID (so a retry updates the record instead of making a second one), drafts an email that is sent only after a person approves, logs every step, and is scored on a test set of 10 to 20 leads [inferred from JD].
+- Biggest gap: no Salesforce, HubSpot, Apollo or Lusha, no RevOps tooling, no telecom, and no pipeline or revenue numbers (as of 2026-12-23; [2]); all are bonus points, not requirements ([1]). Say: "I have not run a CRM. I build what sits around one: Spark pipelines from OAuth REST APIs, a tool-calling agent with human approval, an MCP server. I would learn the Salesforce objects and API limits in my first week."
 - Why Telnyx: the GTM agents "run on Telnyx's own voice, messaging, and AI APIs" ([1]), so you would be an internal customer of what Telnyx shipped this month, such as an open-source Telnyx Agent CLI for Claude Code, Codex and Cursor (2026-12-11) and Agent Skills on the Telnyx MCP server (2026-12-16) (as of 2026-12-23; [8]).
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 4 steps over about 4 weeks (Dublin, 2024) to more than a month (Chicago, undated), from reports on other Telnyx roles; Telnyx publishes no steps, and no report covers this role (as of 2026-12-23; [5] [11] [15]) [candidate reports only].
+Typical: 3 to 4 steps over about 4 weeks (Dublin, 2024) to more than a month (Chicago, undated), from reports on other Telnyx roles; Telnyx publishes no steps (as of 2026-12-23; [5] [11] [15]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application | Greenhouse form: salary expectations with currency, primary work location, work authorization, sponsorship, an OFAC sanctioned-country question | Nobody | Fit on paper | [1] [2] |
-| 2 | Recruiter call | Not reported for this role; one 2024 Dublin candidate went straight to a technical interview | A recruiter | Background and logistics | [11] [candidate reports only] |
+| 2 | Recruiter call | Not reported for this role; one 2024 candidate went straight to a technical interview | A recruiter | Background, logistics | [11] [candidate reports only] |
 | 3 | Technical step | A take-home of about a week on a real Telnyx problem, or live coding with API design and monitoring | Engineers | Practical code, APIs, operations | [13] [14] [candidate reports only] |
 | 4 | System design | The longest round of a May 2026 software engineer loop | Engineers | Design | [11] [candidate reports only] |
 | 5 | Team and manager talk | A team interview, then a brief talk with the team's manager (2025) | Team, manager | Past work, plans, work ethic | [11] [12] [candidate reports only] |
 
-- For this seat the manager is likely from RevOps or GTM engineering, and the technical step is more likely a build than a slide case, because the posting promises prototypes "in days" [inferred from JD].
-- Several reviews mention slow or missing feedback after interviews (as of 2026-12-23; [11]) [candidate reports only].
+For this seat the manager is likely from RevOps or GTM engineering, and the technical step is more likely a build than a slide case, because the posting promises prototypes "in days" [inferred from JD]. Several reviews mention slow or missing feedback ([11]) [candidate reports only].
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter call (More important)
-- What they probe: background and logistics ([11]) [candidate reports only]. For this job also where you will work, pay in USD and work authorization; your green card answers the authorization and sponsorship questions, and the OFAC question does not affect you (as of 2026-12-23; [1] [2]).
+- What they probe: background and logistics ([11]) [candidate reports only]; for this job also your work location, pay in USD and authorization. Your green card answers the authorization and sponsorship questions, and the OFAC question does not affect you (as of 2026-12-23; [1] [2]).
 - Reported questions: none for this role; follow-up depth not reported. Likely [inferred from JD]: why a GTM role after data and AI engineering; which agent you shipped that acts on its own; your pay range.
 - Your angle: confirm US remote and any travel; ask the steps, whether the technical step is a take-home or live, and whether AI tools are allowed. Give the same pay range as on the form ([3]).
 
 ### Hiring manager (More important)
 - What they probe: one report describes a manager "digging into my past experiences, future plans" (undated; [11]) [candidate reports only]. Follow-up depth: not reported.
-- Likely question [inferred from JD]: "Walk me through an agent you shipped that acts, not just suggests." Likely follow-ups: what state it keeps and where; what happens on a tool error halfway; how a person approves risky actions; what you log for an audit.
-- Likely question [inferred from JD]: "Which GTM workflow would you automate first, and how would you prove it moved pipeline?"
-- Your angle: the Proptimal tool-calling agent (SSE streaming, human-in-the-loop approval, a deterministic engine that computes every number) and the multi-agent LangGraph chatbot at Volvo Cars. Say plainly that Proptimal is pre-launch, so "production" rests mostly on the Volvo work (as of 2026-12-23; [2]).
+- Likely question [inferred from JD]: "Walk me through an agent you shipped that acts, not just suggests." Likely follow-ups: what state it keeps and where; what happens on a tool error halfway; how a person approves risky actions; what you log for an audit. Also: "Which GTM workflow would you automate first, and how would you prove it moved pipeline?"
+- Your angle: the Proptimal tool-calling agent (SSE streaming, human-in-the-loop approval, a deterministic engine that computes every number) and the multi-agent LangGraph chatbot at Volvo Cars. Proptimal is pre-launch, so "production" rests mostly on the Volvo work (as of 2026-12-23; [2]).
 
 ### Technical: practical build or live coding (More important)
 - Reported (Python developer, undated): a coding challenge built on a real problem Telnyx had faced, with about a week to submit ([13]) [candidate reports only].
-- Reported (Backend API Engineer, undated): live coding of a simple GenServer (a server process in the Elixir language), then API design, then monitoring; another candidate used their own open-source code as the exercise and got design questions mostly about APIs. The chain ran from code to design to operations; depth inside each step was not reported ([14]) [candidate reports only].
+- Reported (Backend API Engineer, undated): live coding of a simple GenServer (a server process in the Elixir language), then API design, then monitoring; another candidate used their own open-source code and got design questions mostly about APIs. The chain ran from code to design to operations; depth inside each step was not reported ([14]) [candidate reports only].
 - Reported (Technical Product Support Engineer, 2025-03): find the fault in a call from a packet capture, then write the customer email with the fix ([12]) [candidate reports only]. Telnyx tasks tend to end in a written explanation.
 - Likely question [inferred from JD]: "A CRM or enrichment API returns 429 errors during a bulk run. What do you do?" Likely chain: backoff with jitter that honors Retry-After; then "how do you stop a retry from sending the same email twice?" (an idempotency key, an outbox table, dedupe on a message key); then "how do you alert on it?"
 - Your angle: build the agent exercise and explain every line, including any an AI tool wrote.
 
 ### Technical: system design (More important)
-- Reported (Software Engineer, Dublin, 2026-05): three rounds, "first is recruiter, then technical, then team fit"; the system design round was the longest; follow-up depth not described ([11]) [candidate reports only].
-- Likely prompt [inferred from JD]: design the internal signal engine that agents query for developer buying signals. Likely chain: which sources (sign-ups, API usage spikes, docs visits, third-party platforms); how to score and route them; how to prove a signal predicts pipeline; then how to evaluate a non-deterministic agent before and after launch (a labeled test set, graders, A/B tests, cost and latency per model).
-- Your angle: draw the flow, mark where a person approves outreach or spend, and give cost per agent turn: prompt caching cut uncached prompt tokens 69% (as of 2026-12-23; [2]). The sister posting names "model-agnostic abstraction layers" across Claude, GPT and open models, plus token budgets and cost targets (as of 2026-09-10; [9]).
+- Reported (Software Engineer, Dublin, 2026-05): three rounds, "first is recruiter, then technical, then team fit"; system design was the longest; follow-up depth not described ([11]) [candidate reports only].
+- Likely prompt [inferred from JD]: design the internal signal engine that agents query for developer buying signals. Likely chain: sources (sign-ups, API usage spikes, docs visits, third-party platforms); scoring and routing; proof that a signal predicts pipeline; then evaluating a non-deterministic agent before and after launch (a labeled test set, graders, A/B tests, cost and latency per model).
+- Your angle: mark where a person approves outreach or spend, and give cost per turn: prompt caching cut uncached prompt tokens 69% ([2]). The sister posting names "model-agnostic abstraction layers" across Claude, GPT and open models, and token budgets (as of 2026-09-10; [9]).
 
 ### Team and manager fit (Less important)
 - Reported: "Describe in detail a production environment [problem] you have solved" (support or ops role, undated); one reviewer said the interview "focused a lot about work ethic and problem solving" (undated); follow-ups not reported ([11]) [candidate reports only].
-- Your angle: one incident you owned: how you found it, the fix, what you changed so it cannot recur, and how you told the users [inferred from JD].
+- Your angle: one incident you owned: how you found it, the fix, what you changed so it cannot recur, how you told the users [inferred from JD].
 
 ## Values and the behavioral round (Less important)
 
@@ -73,20 +71,20 @@ Typical: 3 to 4 steps over about 4 weeks (Dublin, 2024) to more than a month (Ch
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: "voice, messaging, numbers, and AI infrastructure to developers" ([1]). The home page groups AI and Compute (inference, GPUs, speech-to-text, text-to-speech, AgentSDK, Edge Compute), Voice and Messaging (Voice API, SIP trunking, messaging, Voice AI agents, numbers) and Wireless and IoT. Telnyx calls itself a licensed carrier that owns its network, edge compute and GPUs, licensed in 39 countries with numbers in 180; named customers include Cisco, OpenAI, Microsoft, IBM, ServiceNow and Zillow (as of 2026-12-23; [7]). The posting calls Telnyx "financially stable and profitable" ([1]).
-- (More important) The team: RevOps, filed under Business Operations, embeds with Sales, Marketing and Customer Success and builds on existing agents that qualify leads, detect developer buying signals, enrich contacts, route meetings and run outbound (as of 2026-12-21; [1]). A closed sister posting says "The RevOps team runs the systems behind Telnyx's sales and growth work": it ran Salesforce, marketing automation, enrichment vendors, routing and reporting, and now serves both people and bots; its stack names Salesforce, Python with FastAPI or Flask, Kubernetes, Docker, CI/CD with ArgoCD, and structured logging, tracing and alerting (as of 2026-09-10; [9]).
+- (More important) What it sells: "voice, messaging, numbers, and AI infrastructure to developers" ([1]): AI and compute (inference, GPUs, speech-to-text, text-to-speech, Edge Compute), voice and messaging (Voice API, SIP trunking, Voice AI agents, numbers) and wireless IoT. Telnyx calls itself a licensed carrier that owns its network, edge compute and GPUs, licensed in 39 countries; named customers include Cisco, OpenAI, Microsoft, IBM, ServiceNow and Zillow (as of 2026-12-23; [7]). The posting calls it "financially stable and profitable" ([1]).
+- (More important) The team: RevOps, filed under Business Operations, embeds with Sales, Marketing and Customer Success and builds on existing agents that qualify leads, detect developer buying signals, enrich contacts, route meetings and run outbound (as of 2026-12-21; [1]). A closed sister posting says "The RevOps team runs the systems behind Telnyx's sales and growth work": Salesforce, marketing automation, enrichment vendors, routing and reporting, now serving both people and bots, on Python with FastAPI or Flask, Kubernetes, Docker and ArgoCD (as of 2026-09-10; [9]).
 - (More important) Leaders: founded in 2009 by David Casem, co-founder and CEO, and Ian Reither; headquarters listed in Chicago (third-party profiles, as of 2026-12-23; [17] [18] [19]).
-- 2026 news: a Telarus deal to distribute Voice AI Agents and SIP trunking across North America (2026-02-10; [20]); "LiveKit on Telnyx" for hosting voice AI agents (2026-04-06; [21]); WhatsApp Business Calling (2026-04-30; [22]); Edge Compute, so a whole real-time voice agent runs on Telnyx hardware (2026-08-03; [23]). December release notes add speaker diarization (12-09), the Telnyx Agent CLI (12-11) and Agent Skills on the Telnyx MCP server (12-16) (as of 2026-12-23; [8]).
+- 2026 news: a Telarus deal to distribute Voice AI Agents and SIP trunking across North America (2026-02-10; [20]); "LiveKit on Telnyx" for hosting voice AI agents (2026-04-06; [21]); WhatsApp Business Calling (2026-04-30; [22]); Edge Compute, so a whole real-time voice agent runs on Telnyx hardware (2026-08-03; [23]); in December, speaker diarization, the Agent CLI and Agent Skills on the MCP server ([8]).
 - Hiring: 14 Forward Deployed Engineer postings worldwide, and a Technical Product Manager for Developer Experience and Product-Led Growth (as of 2026-12-23; [4]). Telnyx sells the same pattern to customers, in Voice AI templates such as a "High-Intent Lead Screener" ([10]).
 - Not found: a 2025 or 2026 funding round, acquisition or layoff (searched 2026-12-23). Size estimates conflict; Built In Chicago lists 304 employees ([18]).
 
 ## Five questions to ask (More important)
 
-1. For the recruiter: is this role fully remote in the US, and is there travel to Chicago, Denver or San Francisco? [the posting text is silent on remote; [1] [2] [5]]
+1. For the recruiter: is this role fully remote in the US, and is there travel to Chicago, Denver or San Francisco? [the posting text is silent; [1] [2] [5]]
 2. Which GTM workflow is the most manual today, and what would you want shipped in my first 30 days? [the posting's "prototype in days"; [1]]
 3. Which agent actions need a person's approval today, and how are outbound volume, spend and audit logs controlled? [agents act "on real customers and real money"; [1]]
-4. How do you measure an agent's impact on pipeline, and who owns attribution in Salesforce? [the posting and the sister posting; [1] [9]]
-5. What is the agent stack now: framework, model routing across Claude, GPT and open models, Telnyx Inference, and the evaluation harness? [the sister posting and the release notes; [9] [8]]
+4. How do you measure an agent's impact on pipeline, and who owns attribution in Salesforce? [[1] [9]]
+5. What is the agent stack now: framework, model routing across Claude, GPT and open models, Telnyx Inference, and the evaluation harness? [[9] [8]]
 - Spare: how does the team split Salesforce administration from the bot-facing services, and who is on call when an agent misbehaves? [[9] [1]]
 
 ## Site topics to study for this job (More important)
@@ -94,14 +92,12 @@ Typical: 3 to 4 steps over about 4 weeks (Dublin, 2024) to more than a month (Ch
 Study sheet for the job family: [Forward deployed engineer](../../site/prepare.html?job=fde) (also useful: [GTM engineer](../../site/prepare.html?job=gtm))
 
 - More important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: the likely shape of the loop.
-- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: the agents are "trusted to act, not just suggest".
-- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: auth, rate limits, retries and normalization are required.
-- More important: [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`: what makes a repeated send harmless.
-- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its CRM topic covers an integration user with OAuth, writes by external ID, Salesforce's daily API limit, Bulk API 2.0 above 2,000 records, and batch calls that answer 200 while single records fail.
+- More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents "trusted to act, not just suggest".
+- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Queues, retries, limits and caches](../../site/subject.html?id=design-blocks) `design-blocks`: rate limits, retries, and sends that are safe to repeat.
+- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its CRM topic covers an OAuth integration user, writes by external ID, Salesforce's daily API limit, Bulk API 2.0, and batch calls that answer 200 while single records fail.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: evaluation, A/B tests and model comparisons.
 - More important: [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build) `gtm-build`: the workflows the agents run.
-- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: week-long take-homes and live coding are reported.
-- More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the manager digs into past work.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [Walk me through your project](../../site/subject.html?id=project) `project`: practical take-homes, live coding, and a manager who digs into past work.
 - Less important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing` and [SQL](../../site/subject.html?id=sql) `sql`: the agents write to Salesforce and route meetings, and "strong SQL" is required.
 - Less important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`, [Docker](../../site/subject.html?id=docker) `docker`, [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`, [Lead an incident](../../site/subject.html?id=incident) `incident` and [After the incident](../../site/subject.html?id=postmortem) `postmortem`: you deploy, run and debug your own services.
 - Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin` and [Queues, events and workflows](../../site/subject.html?id=messages) `messages`: token budgets, API auth and async work.
@@ -112,7 +108,7 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 
 Missing from the site (site search, 2026-12-23; [25]):
 - Telecom and CPaaS basics: SIP (the protocol that sets up internet phone calls), phone numbers, A2P texting registration such as 10DLC (the US registration for business texts from 10-digit numbers), caller ID attestation. A bonus point in the posting, and SIP came up in Telnyx support interviews; the site has no SIP or 10DLC text.
-- Voice AI basics: speech-to-text, the model, text-to-speech, latency, turn-taking, and warm transfer to a person. The GTM agents run on Telnyx voice AI; the site has no voice AI text.
+- Voice AI basics: speech-to-text, the model, text-to-speech, latency, turn-taking, and warm transfer to a person. The agents run on Telnyx voice AI; the site has no voice AI text.
 - Developer buying signals and product-led growth data (sign-ups, API usage, docs visits): named in the posting; `gtm-build` covers outside intent signals and lead scoring, but nothing covers scoring developers on how they use the product.
 
 ## Gaps and how to answer them (Less important)
@@ -144,10 +140,10 @@ Missing from the site (site search, 2026-12-23; [25]):
 17. Wellfound, Telnyx company profile, https://wellfound.com/company/telnyx, read 2026-12-23. other (third-party profile)
 18. Built In Chicago, Telnyx company profile, https://builtinchicago.org/company/telnyx, read 2026-12-23. other (third-party profile)
 19. TechTarget, David Casem contributor page, https://www.techtarget.com/contributor/David-Casem, read 2026-12-23. other
-20. GlobeNewswire release copy, "Telnyx and Telarus partner to accelerate AI-driven communications across North America", https://business.mammothtimes.com/mammothtimes/article/gnwcq-2026-2-10-telnyx-and-telarus-partner-to-accelerate-ai-driven-communications-across-north-america, 2026-02-10, read 2026-12-23. news
+20. GlobeNewswire release copy, Telnyx and Telarus partnership, https://business.mammothtimes.com/mammothtimes/article/gnwcq-2026-2-10-telnyx-and-telarus-partner-to-accelerate-ai-driven-communications-across-north-america, 2026-02-10, read 2026-12-23. news
 21. GlobeNewswire release copy, "LiveKit on Telnyx", https://lite.aol.com/pf/story/0022/20260406/9684654.htm, 2026-04-06, read 2026-12-23. news
 22. GlobeNewswire release copy via AAP, Telnyx WhatsApp Business Calling, https://www.aap.com.au/aapreleases/globenewswire9710384/, 2026-04-30, read 2026-12-23. news
-23. GlobeNewswire release copy via StreetInsider, "Telnyx Launches Edge Compute to Complete the Real-Time AI Stack", https://www.streetinsider.com/Globe+Newswire/Telnyx+Launches+Edge+Compute+to+Complete+the+Real-Time+AI+Stack/26856231.html, 2026-08-03, read 2026-12-23. news
+23. GlobeNewswire release copy via StreetInsider, Telnyx Edge Compute, https://www.streetinsider.com/Globe+Newswire/Telnyx+Launches+Edge+Compute+to+Complete+the+Real-Time+AI+Stack/26856231.html, 2026-08-03, read 2026-12-23. news
 24. Repository note on online tests, research_notes/Online assessments and screening tests/employers-p-to-z.md, read 2026-12-23; it found no Telnyx test. local file
 25. Search of the study site's data files (site/data/) for SIP, 10DLC, voice AI and product-led growth, 2026-12-23. local check
 
