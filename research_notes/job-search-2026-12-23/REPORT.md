@@ -119,7 +119,7 @@ These were moved to Processed in `pipeline.md`:
   - ISC 185: its form asks the applicant to certify that it was filled out without AI and without another person's input, so only the owner can fill it, or skip it.
 - From batch 6 (section 6), waiting on the owner:
   - Wambi 205 is filled in its Chrome tab with the CV attached. The form shows an "I'm not a robot" box, so the owner ticks it and presses Submit Application.
-  - Mindray 206 is filled in its Chrome tab with the CV attached. Each work history entry needs the employer's phone number, which is not in the CV, and step 2 has a screening question with no standard answer, so the owner finishes it.
+  - Mindray 206 is filled in its Chrome tab with the CV attached. Each work history entry needs the employer's phone number, which is not in the CV, the street address must be picked from the form's suggestion list, and a later step has a screening question with no standard answer, so the owner finishes it.
 - Held: Vultr 190. Vultr's form allows 2 applications in any 30 days, and 026 and 100 already count. Earliest retry about 2027-01-18.
 - Skipped: NOVEC 181 (owner, in the batch 5 approval).
 

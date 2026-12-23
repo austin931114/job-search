@@ -315,7 +315,7 @@ Prep.ready(function (R) {
           location.href = SP.href(other({ mix: nn }), '#mix');
         } else if (b.hasAttribute('data-delete-mix')) {
           if (!confirm('Delete the mix "' + X.name + '"? Its ticks go with it.')) return;
-          SP.dropMix(o.mix); location.href = P.href('index.html');
+          SP.dropMix(o.mix); location.href = 'index.html';
         } else if (b.hasAttribute('data-make-mix')) {
           var n = SP.freeName((c ? c.employer : J.short) + ', ' + K.name.toLowerCase()), k0 = SP.key(o);
           SP.saveMix({ name: n, card: o.card || '', job: o.card ? '' : o.job, kind: o.kind, add: [], drop: [] });
