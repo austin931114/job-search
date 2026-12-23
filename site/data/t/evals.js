@@ -245,5 +245,210 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "imp": {
       "data-ai": "less"
     }
+  },
+  {
+    "id": "error-analysis",
+    "term": "Error analysis",
+    "full": "",
+    "topic": "evals",
+    "local": true,
+    "match": [
+      "error analysis"
+    ],
+    "short": "Reading real traces of your AI system, writing down what went wrong in each, and counting the kinds of failure, before you decide what to measure.",
+    "more": "A trace is the full record of one run: the input, every step and the answer. Hamel Husain's evals FAQ calls error analysis the most important activity in evals, and suggests about 100 varied traces to start. The biggest kinds of failure get checks first.",
+    "ex": "Of 100 support chats, 14 give an old refund window and 9 hand over to a person too late. Those two kinds get checks first.",
+    "vs": "A ready-made score, such as helpfulness, measures something general. Error analysis finds the failures that your product really has.",
+    "test": "Before you name a metric in an interview, say how you would find the failures first.",
+    "see": [
+      "eval-set",
+      "grader",
+      "llm-as-judge"
+    ],
+    "topics": [
+      "evals"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "from": [
+      "ai-eng-2026-12-23:error-analysis"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "solutions": "less"
+    }
+  },
+  {
+    "id": "tpr-tnr",
+    "term": "True positive rate and true negative rate",
+    "full": "of a judge that looks for failures",
+    "topic": "evals",
+    "local": true,
+    "match": [
+      "true positive rate",
+      "true negative rate"
+    ],
+    "short": "For a judge that looks for failures: the share of real failures that it catches, and the share of good answers that it lets pass.",
+    "more": "Measure both against answers that people labeled. When few answers fail, plain agreement looks high even if the judge misses many failures. Tune the judge on one part of the labels, and check it once on another part that you kept aside.",
+    "ex": "20 failures, 10 caught: a true positive rate of 50 percent. 80 good answers, 80 passed: a true negative rate of 100 percent. Agreement is still 90 percent.",
+    "vs": "Agreement counts all answers together. These two rates count the failures and the good answers apart.",
+    "test": "When someone gives you a judge's agreement, ask how many of the failures it catches.",
+    "see": [
+      "llm-as-judge",
+      "grader",
+      "error-analysis"
+    ],
+    "topics": [
+      "evals"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "from": [
+      "ai-eng-2026-12-23:tpr-tnr"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "solutions": "less"
+    }
+  },
+  {
+    "id": "judge-bias",
+    "term": "Judge bias",
+    "full": "position, verbosity and self-enhancement bias",
+    "topic": "evals",
+    "local": true,
+    "match": [
+      "position bias",
+      "verbosity bias",
+      "self-enhancement bias"
+    ],
+    "short": "Ways in which an LLM judge leans for reasons other than quality: where an answer stands, how long it is, or whether its own model wrote it.",
+    "more": "Zheng and others described all three in 2023. For position bias, ask in both orders and count a win only when both verdicts agree. For length, reward correct and complete answers in the rubric, not long ones. For all three, check the judge against answers that people labeled.",
+    "ex": "The judge picks answer A when A comes first, and answer B when B comes first.",
+    "vs": "The random mistakes of a judge tend to cancel out over many answers. A bias doesn't: it always leans the same way.",
+    "test": "Name the three biases, and say how you would find position bias in your own judge.",
+    "see": [
+      "llm-as-judge",
+      "tpr-tnr",
+      "rubric"
+    ],
+    "topics": [
+      "evals"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "from": [
+      "ai-eng-2026-12-23:judge-bias"
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
+  },
+  {
+    "id": "recall-at-k",
+    "term": "Recall at k",
+    "full": "for a search that feeds a model",
+    "topic": "evals",
+    "local": true,
+    "match": [
+      "recall at k",
+      "recall at 5",
+      "recall@k",
+      "recall@5"
+    ],
+    "short": "Of the passages that answer a question, the share that your search puts in its first k results. You average it over your test questions.",
+    "more": "Build a set of your own questions, each paired with the passages that answer it. With one right passage per question, a question scores 1 if its passage is in the top k and 0 if it isn't. Pick k to match the number of passages that you send to the model.",
+    "ex": "For 8 of 10 questions, the right passage is in the first 5 results: recall at 5 is 0.8.",
+    "vs": "Mean reciprocal rank also asks how high the right passage came. Recall at k only asks whether it is in the top k.",
+    "test": "Work it out by hand from a list of ranks, and count a question whose passage was never found as 0.",
+    "see": [
+      "mean-reciprocal-rank",
+      "rrf"
+    ],
+    "topics": [
+      "evals",
+      "llm"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "from": [
+      "ai-eng-2026-12-23:recall-at-k"
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
+  },
+  {
+    "id": "mean-reciprocal-rank",
+    "term": "Mean reciprocal rank",
+    "full": "",
+    "topic": "evals",
+    "local": true,
+    "match": [
+      "mean reciprocal rank"
+    ],
+    "short": "The average, over your test questions, of 1 divided by the rank of the first passage that answers each question. A question with no right passage in the results scores 0.",
+    "more": "Rank 1 gives 1, rank 2 gives 0.5 and rank 4 gives 0.25. It rewards a right passage near the top, which matters when only the first few passages go to the model.",
+    "ex": "Ranks 1, 4 and not found: (1 + 0.25 + 0) / 3, about 0.42.",
+    "vs": "Reciprocal Rank Fusion has a similar name, but it merges the result lists of two searches into one list.",
+    "test": "Divide by all the questions, also the ones whose passage was never found.",
+    "see": [
+      "recall-at-k",
+      "rrf"
+    ],
+    "topics": [
+      "evals",
+      "llm"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "from": [
+      "ai-eng-2026-12-23:mean-reciprocal-rank"
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
+  },
+  {
+    "id": "eval-harness",
+    "term": "Eval harness",
+    "full": "the script that runs your evals",
+    "topic": "evals",
+    "local": true,
+    "match": [
+      "eval harness",
+      "evaluation harness"
+    ],
+    "short": "A script that sends each test case through your AI system, grades every answer and reports the pass rate of each check.",
+    "more": "Grade with code first, such as a phrase that must appear or a field that must be valid, and use an LLM judge only where meaning matters. Print the failures, not only the rates, so that you can read them. Run it on every change, and compare two versions on the same cases.",
+    "ex": "30 cases, 3 checks each. Version A: 24 of 30 cite a source. Version B: 29 of 30.",
+    "vs": "The eval set is the list of cases. The harness is the program that runs them and counts.",
+    "test": "Write a small one in an interview: cases, a model function, checks, and a pass rate for each check.",
+    "see": [
+      "eval-set",
+      "grader",
+      "regression-set"
+    ],
+    "topics": [
+      "evals"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "from": [
+      "ai-eng-2026-12-23:eval-harness"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "solutions": "less"
+    }
   }
 ]);

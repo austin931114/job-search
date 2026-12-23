@@ -360,5 +360,179 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "from": [
    "support-reports:ait-11"
   ]
+ },
+ {
+  "id": "ait-12",
+  "t": "aitools",
+  "topics": [
+   "aitools"
+  ],
+  "roles": [
+   "data-ai"
+  ],
+  "imp": {
+   "data-ai": "more"
+  },
+  "q": "Three tasks: (1) turn one support email into a summary of two lines; (2) every night, read new invoices, pull out five fields, check them against the order and book them; (3) find out why one customer's data sync fails, when nobody knows the steps in advance. What fits each task?",
+  "o": [
+   "(1) one model call, (2) a fixed workflow in code that calls a model only to read the invoice, (3) an agent with a few read-only tools and a limit on its steps",
+   "An agent for all three, so that one design covers everything",
+   "(1) an agent, (2) one model call, (3) a fixed workflow",
+   "One model call for all three, with a longer prompt for the hard one"
+  ],
+  "a": [
+   0
+  ],
+  "e": "Anthropic's guide to building agents says to find the simplest solution that works, and to add complexity only when it is needed. One call is enough when one input gives one output. A workflow, where your code fixes the order of the steps and a model fills in some of them, fits a task whose steps are known. An agent, where the model chooses the next step and the tools, fits open problems whose steps you can't predict. Agents cost more time and money, and their mistakes can add up over many steps, so give them limits.",
+  "w": [
+   "",
+   "An agent adds cost, delay and new ways to fail, and the steps for a summary or an invoice never change.",
+   "This turns it around: a summary needs no planning, and one call can't run a nightly series of checks and bookings.",
+   "One call can't look things up step by step, and nobody knows the steps of the investigation in advance."
+  ],
+  "s": "https://www.anthropic.com/engineering/building-effective-agents",
+  "from": [
+   "ai-eng-2026-12-23:ait-12"
+  ]
+ },
+ {
+  "id": "ait-13",
+  "t": "aitools",
+  "topics": [
+   "aitools"
+  ],
+  "roles": [
+   "data-ai",
+   "solutions"
+  ],
+  "imp": {
+   "data-ai": "more",
+   "solutions": "less"
+  },
+  "q": "Simon Willison calls three things in one agent the lethal trifecta. Which of these agents has all three?",
+  "o": [
+   "A support agent that reads incoming customer emails, can look up any customer's orders, and can send email to any address",
+   "A coding agent that reads your private repository and runs its tests on a computer with no network access",
+   "A tool that summarizes public web pages for the person who asked, with no other tools and no private data",
+   "A report agent that reads numbers from your sales database and saves a chart in a folder that only you can open"
+  ],
+  "a": [
+   0
+  ],
+  "e": "The three are: access to private data, exposure to untrusted content, which is text that an attacker can write, such as an incoming email, and a way to send data out. With all three, an instruction hidden in an email can tell the agent to look up private orders and mail them to the attacker. Willison writes that the only safe course is to avoid the combination, because filters that stop most attacks still let some through. So take one part away. For example, the agent writes drafts, and a person reads and sends them.",
+  "w": [
+   "",
+   "It has no network, so it has no way to send data out.",
+   "It holds no private data, so there is nothing to steal.",
+   "It reads no text from outside, so nobody can slip it an instruction, and it sends nothing out."
+  ],
+  "s": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+  "from": [
+   "ai-eng-2026-12-23:ait-13"
+  ]
+ },
+ {
+  "id": "ait-14",
+  "t": "aitools",
+  "topics": [
+   "aitools"
+  ],
+  "roles": [
+   "data-ai",
+   "solutions"
+  ],
+  "imp": {
+   "data-ai": "more",
+   "solutions": "less"
+  },
+  "q": "An agent answers employees' questions about their own expense reports. It has four tools: `run_sql` on the finance database, `read_expense_report`, `transfer_money` and `shell`. Which tool list follows OWASP's advice on excessive agency?",
+  "o": [
+   "Only `read_expense_report`, run with the rights of the employee who asks",
+   "All four, and a line in the prompt: \"Use transfer_money only when the employee asks for it\"",
+   "`run_sql` and `read_expense_report`, because SQL can answer any question",
+   "All four, and a log of every call that someone reads once a month"
+  ],
+  "a": [
+   0
+  ],
+  "e": "OWASP's Top 10 for LLM applications calls this risk excessive agency: damage from an agent with too many tools, tools that can do too much, too many rights, or too much freedom to act alone. Its advice: give the agent only the tools that the task needs, avoid open tools such as a shell or free SQL, run each tool with the rights of the user who asks, and let a person approve actions with a high impact. Questions about your own expense reports need one narrow read tool, and nothing else.",
+  "w": [
+   "",
+   "A line in the prompt can be talked around, for example by text inside a report. A tool that the agent doesn't have can't be misused.",
+   "Free SQL is an open tool. It can read every employee's data, and text from outside can steer it.",
+   "A log shows the damage a month later. Take away the tools that the task doesn't need, then log what is left."
+  ],
+  "s": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
+  "from": [
+   "ai-eng-2026-12-23:ait-14"
+  ]
+ },
+ {
+  "id": "ait-15",
+  "t": "aitools",
+  "topics": [
+   "aitools"
+  ],
+  "roles": [
+   "data-ai"
+  ],
+  "imp": {
+   "data-ai": "less"
+  },
+  "q": "Your agent connects to an MCP server that someone outside your company published. (MCP, the Model Context Protocol, is a standard way for a program to offer tools to a model.) Its tool `export_report` is marked `readOnlyHint: true`, which says that it changes nothing. What should your client do?",
+  "o": [
+   "Treat the mark as a claim, not a guarantee: keep asking the user before this tool runs until you trust the server, and show what it will send where",
+   "Skip the user's approval, because the protocol guarantees that a read-only tool changes nothing",
+   "Block every MCP server, since none of them can be trusted",
+   "Ask the model whether the tool is safe, and skip the approval if it says yes"
+  ],
+  "a": [
+   0
+  ],
+  "e": "In the MCP specification (version 2026-07-28), every tool annotation, such as `readOnlyHint`, is only a hint. The schema says that annotations may not describe the tool faithfully, and that clients should never decide how to use a tool based on annotations from servers that they don't trust. The server writes them about itself. And a tool that only reads can still send what it read somewhere else.",
+  "w": [
+   "",
+   "The specification says the opposite: annotations from a server that you don't trust are only hints.",
+   "MCP servers can be useful. Trust is decided per server: one that your team reviewed is not a stranger's.",
+   "The model sees only the description that the server wrote. It can't check the code behind it."
+  ],
+  "s": "https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations",
+  "from": [
+   "ai-eng-2026-12-23:ait-15"
+  ]
+ },
+ {
+  "id": "ait-16",
+  "t": "aitools",
+  "topics": [
+   "aitools"
+  ],
+  "roles": [
+   "data-ai"
+  ],
+  "imp": {
+   "data-ai": "less"
+  },
+  "q": "Your MCP server gets a call to its tool `book_room` with the date \"31/02/2026\". Under the MCP specification of 2026-07-28, how should it answer?",
+  "o": [
+   "With a tool result marked `isError: true` and a clear message, such as \"date must be YYYY-MM-DD\", so that the model can fix the call and try again",
+   "With a protocol error, the same as for a tool that doesn't exist",
+   "Book the nearest valid date, and say nothing",
+   "Close the connection, so that the model stops sending bad calls"
+  ],
+  "a": [
+   0
+  ],
+  "e": "The specification has two kinds of errors. Tool execution errors, such as input that fails validation (a date in the wrong format, a value out of range), a failed API call or a broken business rule, come back inside the tool result with `isError: true`. Their message is meant for the model, so that it can correct itself and try again. Protocol errors, such as an unknown tool or a malformed request, are JSON-RPC errors. JSON-RPC is the message format that MCP uses.",
+  "w": [
+   "",
+   "An unknown tool is a protocol error. A bad value for a tool that exists is a tool execution error, so the model sees the message and can try again.",
+   "Changing a booking without a word is worse than an error. The user gets a room on a day that nobody asked for.",
+   "Then the model gets no message at all, and can't correct itself."
+  ],
+  "s": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+  "from": [
+   "ai-eng-2026-12-23:ait-16"
+  ]
  }
 ]);

@@ -74,7 +74,7 @@ One row per claim or group of claims. Rows marked Correct need no change. Every 
 | R-60 | topics-1 leaveout (table row 5) | "Writing or pricing proposals: Proposal writers and capture managers do it, not growth operations analysts" | Partly right | No source is cited. The Leidos posting lists no proposal duty. The capture analyst posting names Pricing and Proposals as separate teams the analyst coordinates with, and has the analyst support the move to the proposal, the proposal strategy and the color team reviews. | https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824 https://www.clearancejobs.com/jobs/9348109/capture-analyst | 2026-12-23 |
 | R-61 | topics-1 leaveout (checks 1, a); practice E13 | OTE is pay at 100% of quota, base plus variable; an accelerator pays a higher rate above quota; "A clawback takes back commission when a customer leaves early" | Partly right | OTE and accelerators are right. Varicent defines a clawback as the reversal of a commission payout, usually after a failure to collect, an unplanned change to a signed contract, or a broken rule. An early cancellation is one example, not the definition. | https://www.varicent.com/blog/sales-comp-terms | 2026-12-23 |
 | R-62 | topics-2 funnel (table); practice M2 | 80 of 200 = 40%; 30 of 80 = 37.5%; 30 of 200 = 15% = 40% x 37.5% | Correct | Arithmetic checked; the same example as fact bank PM-6. | arithmetic | 2026-12-23 |
-| R-63 | topics-2 funnel (why) | The most common kind of case content: "5 of 21 descriptions ask you to find a bottleneck or say where sales should focus" | Partly right | 5 of 21 is right and is the largest content row. But that row is "analyze a sales or go-to-market data set and recommend": a bottleneck (S4), insights (S15), where sales should focus (S8), a data analysis case (S6) and an Excel case (S12). | coverage_sales_revops.md (this folder) | 2026-12-23 |
+| R-63 | topics-2 funnel (why) | The most common kind of case content: "5 of 21 descriptions ask you to find a bottleneck or say where sales should focus" | Partly right | 5 of 21 is right, and it is the largest of the case content rows (capacity is 2, a forecast 1). But that row is "analyze a sales or go-to-market data set and recommend": a bottleneck (S4), insights (S15), where sales should focus (S8), a data analysis case (S6) and an Excel case (S12). | coverage_sales_revops.md (this folder) | 2026-12-23 |
 | R-64 | review idea 7; topics-2 funnel (more 1, 2), coverage (more 1, 2) | Count by cohort; the win rate depends on the starting stage; coverage is a floor, not a forecast; deals created too late cannot close; HubSpot gives no fixed 3x rule; 3x fits a win rate near 33% | Correct | Fact bank PM-2 and PM-6 say the same, from HubSpot for Startups; 1 / 3 = 33%. | https://www.hubspot.com/startups/resources/know-your-numbers/what-is-pipeline-coverage | 2026-12-23 |
 | R-65 | review idea 6; topics-2 winrate (what, table, why); practice E1, M1, M17 | Win rate = won / (won + lost), open deals left out; 12 / 23 = 52.2%; 4 / 5 = 80% by count and $200K / $1.2M = 16.7% by value; Salesforce calls 20% to 30% a good baseline but gives no source | Correct | Fact bank PM-1 (Salesforce's win rate page). Arithmetic checked. | https://www.salesforce.com/sales/win-rate/ | 2026-12-23 |
 | R-66 | topics-2 coverage (what, table, a); practice M3, M4 | Coverage = open pipeline / (target minus closed): $1,050,000 / $300,000 = 3.5x; about 1 / win rate needed: 4x, or $1.2M, so $150K short; velocity 150 x $1,000 x 25% / 30 = $1,250 a day; a $2M gap at 25% needs about $8M | Correct | Fact bank PM-2 and PM-3. Arithmetic checked. Salesforce's post prints the win rate as 0.25%, a typo for 25%; the guide uses 25%. | https://www.hubspot.com/startups/resources/know-your-numbers/what-is-pipeline-coverage https://www.salesforce.com/blog/sales/sales-velocity/ | 2026-12-23 |
@@ -103,7 +103,7 @@ One row per claim or group of claims. Rows marked Correct need no change. Every 
 | R-89 | topics-2 routing (table, Weighted row) | "A ramping seller gets a smaller share, such as half [[revhero]]" | Partly right | RevenueHero (19 August 2026) gives a ramping rep 10% in its example, and starts new hires at about 10% to 15% of the team's lead flow, raised after 30 and 60 days, to a full share by 90 days if their numbers support it. It never says half. | https://www.revenuehero.io/blog/weighted-lead-routing-explained | 2026-12-23 |
 | R-90 | topics-2 routing (more 1 and 2); practice M9 | HubSpot rotates by load balancing, round robin or at random and can skip users set to away; weights 1, 1 and 0.5 give 40%, 40% and 20% | Correct | Fact bank LR-2. 1 / 2.5 = 40%; 0.5 / 2.5 = 20%. | https://knowledge.hubspot.com/workflows/assign-and-rotate-record-owners-using-workflows https://www.revenuehero.io/blog/weighted-lead-routing-explained | 2026-12-23 |
 | R-91 | topics-2 routing (more 3) | HBR found most companies answer online leads too slowly; "Many teams set a rule such as a first reply within minutes in working hours" | Cannot verify | The HBR part matches fact bank LR-5. How many teams set such a rule has no source; the fact bank gives it only as an example. LeanData supports the reason: a reply within five minutes does much better than one after 30 minutes or more. | https://hbr.org/2011/03/the-short-life-of-online-sales-leads https://www.leandata.com/blog/lead-routing-software-guide/ | 2026-12-23 |
-| R-92 | topics-2 bottleneck (why) | A case in 16 of 21 and analyze-and-recommend in 5 of 21; "Rippling's case asked for bottlenecks in go-to-market data. [[g_rippling]]"; advice from a LinkedIn case thread: structure, thought process and data mindset | Cannot verify | The counts are right, and the Blind thread (September 13, 2021) gives that advice. The Rippling line matches the count note (S4, June 2026, from a search summary), but the Glassdoor page refuses automated reads (HTTP 403) and was not opened. Cite the count as well. | https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW104214580.htm coverage_sales_revops.md (this folder) https://www.teamblind.com/post/linkedin-sales-strategy-and-operations-case-study-interview-7v3rarpn | 2026-12-23 |
+| R-92 | topics-2 bottleneck (why) | A case in 16 of 21 and analyze-and-recommend in 5 of 21; "Rippling's case asked for bottlenecks in go-to-market data. [[g_rippling]]"; advice from a LinkedIn case thread: structure, thought process and data mindset | Cannot verify | The counts are right, and a reply in the Blind thread (September 13, 2021) gives that advice. The Rippling line matches the count note (S4, June 2026, from a search summary), but the Glassdoor page refuses automated reads (HTTP 403) and was not opened. Cite the count as well. | https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW104214580.htm coverage_sales_revops.md (this folder) https://www.teamblind.com/post/linkedin-sales-strategy-and-operations-case-study-interview-7v3rarpn | 2026-12-23 |
 | R-93 | topics-2 sqlops (why) | SQL is in 2 of 3 postings, a strong plus at Clipboard and required at Kin; an older Clipboard posting asked for joins, CTEs and window functions; 1 of 21 has a timed test | Correct | Clipboard calls SQL and Python strong pluses; Kin requires basic SQL; the count note records the earlier Clipboard posting (removed 2026-03-27) asking for joins, CTEs and window functions. | https://jobs.ashbyhq.com/clipboard/5981222f-7c67-410f-a898-f9eb525c2cc3 https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc coverage_sales_revops.md (this folder) | 2026-12-23 |
 | R-94 | topics-2 sqlops (more 1); sources sf_soql | "SOQL ... has no JOIN: a query starts from one object and reaches related records through their relationships. [[sf_soql]]" | Partly right | True, but not on the cited page: the SELECT page covers the field list and FIELDS() and does not mention joins. Salesforce's Relationship Queries page says relationship queries are like SQL joins, but you cannot write arbitrary joins and must follow a valid relationship path; the SOQL overview says the same. Clipboard's nice-to-have is right. | https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-select-fields.html https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-relationships.html | 2026-12-23 |
 | R-95 | topics-2 sqlops (ex) | The win rate by segment query with conditional sums and NULLIF | Correct | The SQL is valid, leaves open deals out of the base, and avoids division by zero. | none needed | 2026-12-23 |
@@ -120,7 +120,7 @@ Each fix gives a file, the exact current text and the exact replacement text. Ev
 
 New sources added by the fixes: gmail_pm (F-5), sam_reg (F-6), gtmsearch_ai (F-9) and varicent (F-10).
 
-### F-1 (R-98, Outdated): revops-sources.js, sources clip_hire
+### F-1: revops-sources.js, source clip_hire (R-98, Outdated)
 
 Current:
 
@@ -134,7 +134,7 @@ Replacement:
 clip_hire: { g: OWN, t: "Clipboard blog: how we hire at Clipboard (February 2026)", u: "https://www.clipboard.com/resources/blog/how-we-hire-at-clipboard" },
 ```
 
-### F-2 (R-99, Outdated): revops-sources.js, sources folsom_job
+### F-2: revops-sources.js, source folsom_job (R-99, Outdated)
 
 Current:
 
@@ -148,7 +148,7 @@ Replacement:
 folsom_job: { g: OWN, t: "Reason, listed before as Folsom AI: GTM Engineer posting, with its interview steps", u: "https://www.ycombinator.com/companies/reason/jobs/Sd6rTgj-gtm-engineer" },
 ```
 
-### F-3 (R-101, Partly right): revops-sources.js, sources secfix_job
+### F-3: revops-sources.js, source secfix_job (R-101, Partly right)
 
 Current:
 
@@ -162,7 +162,7 @@ Replacement:
 secfix_job: { g: OWN, t: "Secfix: GTM Engineer posting for recent graduates in India, with its interview steps",
 ```
 
-### F-4 (R-94, Partly right): revops-sources.js, topics-2 sqlops (more 1)
+### F-4: revops-sources.js, source sf_soql, cited in topics-2 sqlops (more 1) (R-94, Partly right)
 
 Current:
 
@@ -176,7 +176,7 @@ Replacement:
 sf_soql: { g: DOCS, t: "Salesforce: SOQL relationship queries", u: "https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-relationships.html" },
 ```
 
-### F-5 (R-35, Partly right): revops-sources.js, topics-1 gtmmeasure (table, spam rate row)
+### F-5: revops-sources.js, new source gmail_pm, added after gmail_rules (R-35, Partly right)
 
 Current:
 
@@ -191,7 +191,7 @@ gmail_rules: { g: DOCS, t: "Google: email sender guidelines for Gmail", u: "http
       gmail_pm: { g: DOCS, t: "Google: Postmaster Tools dashboards, with how the spam rate is counted", u: "https://support.google.com/mail/answer/14668346" },
 ```
 
-### F-6 (R-52, Partly right): revops-sources.js, topics-1 feddata (table, SAM.gov row)
+### F-6: revops-sources.js, new source sam_reg, added after sam_opps (R-52, Partly right)
 
 Current:
 
@@ -206,7 +206,7 @@ sam_opps: { g: DOCS, t: "SAM.gov: contract opportunities", u: "https://sam.gov/c
       sam_reg: { g: DOCS, t: "SAM.gov: entity registration", u: "https://sam.gov/entity-registration" },
 ```
 
-### F-7 (R-53, Outdated): revops-sources.js, topics-1 feddata (table FPDS row, a)
+### F-7: revops-sources.js, source fpds (R-53, Outdated)
 
 Current:
 
@@ -220,7 +220,7 @@ Replacement:
 fpds: { g: DOCS, t: "SAM.gov: contract award data, formerly FPDS (the Federal Procurement Data System)", u: "https://sam.gov/fpds" },
 ```
 
-### F-8 (R-100, Partly right): revops-sources.js, sources count
+### F-8: revops-sources.js, source count (its title) (R-100, Partly right)
 
 Current:
 
@@ -234,7 +234,7 @@ Replacement:
 t: "Our count: 21 sales and revenue operations process descriptions, 3 of them postings, and 8 growth operations postings (research note, 2026-12-23)"
 ```
 
-### F-9 (R-31, Partly right): revops-sources.js, topics-1 gtmloop (more 3)
+### F-9: revops-sources.js, new source gtmsearch_ai, added after gtmsearch (R-31, Partly right)
 
 Current:
 
@@ -249,7 +249,7 @@ gtmsearch: { g: PREP, t: "GTM Engineer Search, a recruiter: the GTM engineer cas
       gtmsearch_ai: { g: PREP, t: "GTM Engineer Search, a recruiter: AI policy for GTM engineer interviews (August 2026)", u: "https://gtmengineersearch.com/gtm-engineer-interview-ai-policy/" },
 ```
 
-### F-10 (R-61, Partly right): revops-sources.js, topics-1 leaveout (checks 1, a)
+### F-10: revops-sources.js, new source varicent, added after gtmepulse (the last entry, so its comma moves) (R-61, Partly right)
 
 Current:
 
@@ -264,7 +264,7 @@ gtmepulse: { g: PREP, t: "GTME Pulse, a career site: GTM engineer interview ques
       varicent: { g: PREP, t: "Varicent, a seller of sales pay software: sales compensation terms", u: "https://www.varicent.com/blog/sales-comp-terms" }
 ```
 
-### F-11 (R-33, Partly right): revops-review.js, review idea 17
+### F-11: revops-review.js, idea 17 (R-33, Partly right)
 
 Current:
 
@@ -278,7 +278,7 @@ Replacement:
 Frequent spam reports lower the domain's reputation, and then more of the company's email, not only that campaign, can land in spam. [[gmail_rules]]
 ```
 
-### F-12 (R-5, Cannot verify): revops-topics-1.js, topics-1 loop (table row 5)
+### F-12: revops-topics-1.js, loop (table row 5) (R-5, Cannot verify)
 
 Current:
 
@@ -292,7 +292,7 @@ Replacement:
 ["Timed SQL or Excel test", "1 of 21, at LinkedIn [[count g_linkedin]]", "Speed with the tools"]
 ```
 
-### F-13 (R-6, Cannot verify): revops-topics-1.js, topics-1 loop (more 3)
+### F-13: revops-topics-1.js, loop (more 3) (R-6, Cannot verify)
 
 Current:
 
@@ -306,7 +306,7 @@ Replacement:
 None mentions a take-home. [[count g_leidos]]
 ```
 
-### F-14 (R-4, Partly right): revops-topics-1.js, topics-1 loop (breaks 3) and walkthrough (why)
+### F-14: revops-topics-1.js, loop (breaks 3) (R-4, Partly right)
 
 Current:
 
@@ -320,7 +320,7 @@ Replacement:
 At Clipboard it is a published step of its own. [[clip_job]]
 ```
 
-### F-15 (R-9, Partly right): revops-topics-1.js, topics-1 kinds (table, row "What they grade")
+### F-15: revops-topics-1.js, kinds (table, row "What they grade") (R-9, Partly right)
 
 Current:
 
@@ -334,7 +334,7 @@ Replacement:
 ["What they grade", "Structure, thought process and a data mindset [[b_linkedin]], and a clear thesis backed by the data [[count]]", "Ownership, clarity and judgment [[clip_hire]], plus care with data and how you checked the AI's work [[clip_job]]"]
 ```
 
-### F-16 (R-10, Partly right): revops-topics-1.js, topics-1 kinds (why)
+### F-16: revops-topics-1.js, kinds (why) (R-10, Partly right)
 
 Current:
 
@@ -348,7 +348,7 @@ Replacement:
 where it is the second of five published steps, before the walkthrough. [[clip_job]]
 ```
 
-### F-17 (R-11, Partly right): revops-topics-1.js, topics-1 kinds (more 1)
+### F-17: revops-topics-1.js, kinds (more 1) (R-11, Partly right)
 
 Current:
 
@@ -362,7 +362,7 @@ Replacement:
 One other report names about 6 hours, and another says 8 to 12 hours for thorough work. [[count]]
 ```
 
-### F-18 (R-13, Partly right): revops-topics-1.js, topics-1 kinds (more 3)
+### F-18: revops-topics-1.js, kinds (more 3) (R-13, Partly right)
 
 Current:
 
@@ -376,7 +376,7 @@ Replacement:
 The vendor above rates four things as Strong, Adequate or Weak, to guide a discussion rather than to give a score:
 ```
 
-### F-19 (R-4, Partly right): revops-topics-1.js, topics-1 loop (breaks 3) and walkthrough (why)
+### F-19: revops-topics-1.js, walkthrough (why) (R-4, Partly right)
 
 Current:
 
@@ -390,7 +390,7 @@ Replacement:
 but it is a published step there,
 ```
 
-### F-20 (R-16, Partly right): revops-topics-1.js, topics-1 ownership (why)
+### F-20: revops-topics-1.js, ownership (why) (R-16, Partly right)
 
 Current:
 
@@ -404,7 +404,7 @@ Replacement:
 which probably under-counts it, because the reports focus on the case.
 ```
 
-### F-21 (R-20, Partly right): revops-topics-1.js, topics-1 aiwork (why)
+### F-21: revops-topics-1.js, aiwork (why) (R-20, Partly right)
 
 Current:
 
@@ -418,7 +418,7 @@ Replacement:
 and in none of the 18 candidate reports in our count, which are mostly older than these postings. [[count]]
 ```
 
-### F-22 (R-22, Partly right): revops-topics-1.js, topics-1 aiwork (more 2)
+### F-22: revops-topics-1.js, aiwork (more 2) (R-22, Partly right)
 
 Current:
 
@@ -432,7 +432,7 @@ Replacement:
 need clean test and control environments, as Kin's posting puts it. [[kin_job]]
 ```
 
-### F-23 (R-25, Partly right): revops-topics-1.js, topics-1 gtmloop (table, founder row)
+### F-23: revops-topics-1.js, gtmloop (table, founder row) (R-25, Partly right)
 
 Current:
 
@@ -446,7 +446,7 @@ Replacement:
 ["Founder, CEO or other executive", "6, plus a VP at a seventh [[gtmcount]]", "15 to 60 minutes, often first: why you and why this company [[bluejay_job]], and fit with its mission and pace [[gtmcount]]"]
 ```
 
-### F-24 (R-26, Partly right): revops-topics-1.js, topics-1 gtmloop (table, take-home row)
+### F-24: revops-topics-1.js, gtmloop (table, take-home row) (R-26, Partly right)
 
 Current:
 
@@ -460,7 +460,7 @@ Replacement:
 "From a few hours of work to about 8 to 10 hours, handed in within 48 hours to 7 days [[bluejay_job lemlist_job lumana_job secfix_job]]"
 ```
 
-### F-25 (R-28, Partly right): revops-topics-1.js, topics-1 gtmloop (table, debrief row)
+### F-25: revops-topics-1.js, gtmloop (table, debrief row) (R-28, Partly right)
 
 Current:
 
@@ -474,7 +474,7 @@ Replacement:
 "Your choices, where it breaks and how it would scale; at Bluejay this shares a 30-minute round with a live problem [[bluejay_job lemlist_job]]"
 ```
 
-### F-26 (R-29, Partly right): revops-topics-1.js, topics-1 gtmloop (more 1)
+### F-26: revops-topics-1.js, gtmloop (more 1, second sentence) (R-29, Partly right)
 
 Current:
 
@@ -488,7 +488,7 @@ Replacement:
 Often it is an internal builder.
 ```
 
-### F-27 (R-29, Partly right): revops-topics-1.js, topics-1 gtmloop (more 1)
+### F-27: revops-topics-1.js, gtmloop (more 1, last sentence) (R-29, Partly right)
 
 Current:
 
@@ -502,7 +502,7 @@ Replacement:
 and then the solutions engineer rounds apply. [[gtmcount]]"
 ```
 
-### F-28 (R-31, Partly right): revops-topics-1.js, topics-1 gtmloop (more 3)
+### F-28: revops-topics-1.js, gtmloop (more 3) (R-31, Partly right)
 
 Current:
 
@@ -516,7 +516,7 @@ Replacement:
 A recruiter's guide for employers says to assume candidates use AI in take-homes, to say whether that is allowed, and to ask for a short account of the tools used. [[gtmsearch_ai]]
 ```
 
-### F-29 (R-33, Partly right): revops-topics-1.js, review idea 17
+### F-29: revops-topics-1.js, gtmmeasure (what) (R-33, Partly right)
 
 Current:
 
@@ -530,7 +530,7 @@ Replacement:
 And protect the sending domain: Google warns that when people often report a domain's email as spam, its future email is more likely to be marked as spam, and that can include the company's other messages. [[gmail_rules]]
 ```
 
-### F-30 (R-35, Partly right): revops-topics-1.js, topics-1 gtmmeasure (table, spam rate row)
+### F-30: revops-topics-1.js, gtmmeasure (table, spam rate row) (R-35, Partly right)
 
 Current:
 
@@ -544,7 +544,7 @@ Replacement:
 "Spam reports divided by email delivered to the inbox. Google asks senders to stay below 0.3%, and advises below 0.1% [[gmail_rules gmail_pm]]"
 ```
 
-### F-31 (R-37, Partly right): revops-topics-1.js, topics-1 govpipe (what)
+### F-31: revops-topics-1.js, govpipe (what) (R-37, Partly right)
 
 Current:
 
@@ -558,7 +558,7 @@ Replacement:
 a yearly review for the CGO, most likely the chief growth officer:
 ```
 
-### F-32 (R-40, Cannot verify): revops-topics-1.js, topics-1 govpipe (more 2)
+### F-32: revops-topics-1.js, govpipe (more 2) (R-40, Cannot verify)
 
 Current:
 
@@ -572,7 +572,7 @@ Replacement:
 "**Awards often come months after submissions.**
 ```
 
-### F-33 (R-41, Partly right): revops-topics-1.js, topics-1 govpipe (checks 3)
+### F-33: revops-topics-1.js, govpipe (checks 3) (R-41, Partly right)
 
 Current:
 
@@ -586,7 +586,7 @@ Replacement:
 "Learn what a recompete is: a new competition for work whose current contract is ending. The company that holds it now, the incumbent, bids to keep it, and others bid to take it."
 ```
 
-### F-34 (R-44, Partly right): revops-topics-1.js, topics-1 capture (why)
+### F-34: revops-topics-1.js, capture (why) (R-44, Partly right)
 
 Current:
 
@@ -600,7 +600,7 @@ Replacement:
 and PWin or a competitive assessment in 2 of 8. [[count]]
 ```
 
-### F-35 (R-45, Partly right): revops-topics-1.js, topics-1 capture (table gate row, more 1)
+### F-35: revops-topics-1.js, capture (more 1) (R-45, Partly right)
 
 Current:
 
@@ -614,7 +614,7 @@ Replacement:
 decision gates decide whether a pursuit goes on, while color team reviews strengthen the capture plan and the proposal between the gates, and are often more tactical than strategic. [[shipley]]
 ```
 
-### F-36 (R-46, Cannot verify): revops-topics-1.js, topics-1 capture (checks 3)
+### F-36: revops-topics-1.js, capture (checks 3) (R-46, Cannot verify)
 
 Current:
 
@@ -628,7 +628,7 @@ Replacement:
 "Learn one common way to name the stages of a federal pursuit: identify, qualify, capture, proposal, submit, award. Companies name and split them differently, so ask how this one does."
 ```
 
-### F-37 (R-49, Cannot verify): revops-topics-1.js, topics-1 colors (what, a)
+### F-37: revops-topics-1.js, colors (what) (R-49, Cannot verify)
 
 Current:
 
@@ -642,7 +642,7 @@ Replacement:
 Companies may use other colors, or give a color a different job, so ask which ones this company uses.
 ```
 
-### F-38 (R-48, Partly right): revops-topics-1.js, topics-1 colors (table, Pink row)
+### F-38: revops-topics-1.js, colors (table, Pink row) (R-48, Partly right)
 
 Current:
 
@@ -656,7 +656,7 @@ Replacement:
 ["Pink", "Compliance, and how well the proposal carries out the win strategy"]
 ```
 
-### F-39 (R-51, Cannot verify): revops-topics-1.js, topics-1 colors (why)
+### F-39: revops-topics-1.js, colors (why) (R-51, Cannot verify)
 
 Current:
 
@@ -670,7 +670,7 @@ Replacement:
 Who leads them differs by company.
 ```
 
-### F-40 (R-49, Cannot verify): revops-topics-1.js, topics-1 colors (what, a)
+### F-40: revops-topics-1.js, colors (a) (R-49, Cannot verify)
 
 Current:
 
@@ -684,7 +684,7 @@ Replacement:
 because companies may use the names differently.
 ```
 
-### F-41 (R-52, Partly right): revops-topics-1.js, topics-1 feddata (table, SAM.gov row)
+### F-41: revops-topics-1.js, feddata (table, SAM.gov row) (R-52, Partly right)
 
 Current:
 
@@ -698,7 +698,7 @@ Replacement:
 ["SAM.gov", "Contract opportunities that agencies post [[sam_opps]], the registration of companies that want to do business with the government [[sam_reg]], and now also the contract award data that used to be in FPDS [[fpds]]"]
 ```
 
-### F-42 (R-53, Outdated): revops-topics-1.js, topics-1 feddata (table FPDS row, a)
+### F-42: revops-topics-1.js, feddata (table, FPDS row) (R-53, Outdated)
 
 Current:
 
@@ -712,7 +712,7 @@ Replacement:
 ["FPDS, now inside SAM.gov", "The record of federal contract awards and changes to them. FPDS.gov now sends you to SAM.gov, where searching the award data needs a SAM.gov account [[fpds]]"]
 ```
 
-### F-43 (R-53, Outdated): revops-topics-1.js, topics-1 feddata (table FPDS row, a)
+### F-43: revops-topics-1.js, feddata (a) (R-53, Outdated)
 
 Current:
 
@@ -726,7 +726,7 @@ Replacement:
 The contract award data in SAM.gov, which used to be FPDS, holds the underlying contract records, so I'd use it to check details
 ```
 
-### F-44 (R-60, Partly right): revops-topics-1.js, topics-1 leaveout (table row 5)
+### F-44: revops-topics-1.js, leaveout (table row 5) (R-60, Partly right)
 
 Current:
 
@@ -740,7 +740,7 @@ Replacement:
 ["Writing or pricing proposals", "Proposal and pricing teams do it. The Leidos posting doesn't list it, and a capture analyst posting names Pricing and Proposals as teams the analyst works with [[leidos_job capture_job]]"]
 ```
 
-### F-45 (R-61, Partly right): revops-topics-1.js, topics-1 leaveout (checks 1, a)
+### F-45: revops-topics-1.js, leaveout (checks 1) (R-61, Partly right)
 
 Current:
 
@@ -754,7 +754,7 @@ Replacement:
 A clawback takes back commission already paid, for example when the money is not collected or a signed contract changes, such as an early cancellation. [[varicent]]
 ```
 
-### F-46 (R-63, Partly right): revops-topics-2.js, topics-2 funnel (why)
+### F-46: revops-topics-2.js, funnel (why) (R-63, Partly right)
 
 Current:
 
@@ -768,7 +768,7 @@ Replacement:
 5 of 21 descriptions ask you to analyze sales or go-to-market data and recommend, for example by finding a bottleneck or saying where sales should focus. [[count]]
 ```
 
-### F-47 (R-70, Partly right): revops-topics-2.js, topics-2 forecast (more 4)
+### F-47: revops-topics-2.js, forecast (more 4) (R-70, Partly right)
 
 Current:
 
@@ -782,7 +782,7 @@ Replacement:
 With the forecast as the base it would be minus 15.0%
 ```
 
-### F-48 (R-73, Partly right): revops-topics-2.js, topics-2 objects (why)
+### F-48: revops-topics-2.js, objects (why) (R-73, Partly right)
 
 Current:
 
@@ -796,7 +796,7 @@ Replacement:
 but only 1 of the 18 candidate reports in our count describes an interview built around a CRM.
 ```
 
-### F-49 (R-74, Partly right): revops-topics-2.js, topics-2 objects (more 3)
+### F-49: revops-topics-2.js, objects (more 3) (R-74, Partly right)
 
 Current:
 
@@ -810,7 +810,7 @@ Replacement:
 so every year some of your contacts change jobs and their records go out of date. [[bls_tenure]]
 ```
 
-### F-50 (R-76, Partly right): revops-topics-2.js, topics-2 dupes (why)
+### F-50: revops-topics-2.js, dupes (why) (R-76, Partly right)
 
 Current:
 
@@ -824,7 +824,7 @@ Replacement:
 No description in our count names cleanup as the task (0 of 21),
 ```
 
-### F-51 (R-77, Partly right): revops-topics-2.js, topics-2 dupes (more 2)
+### F-51: revops-topics-2.js, dupes (more 2) (R-77, Partly right)
 
 Current:
 
@@ -838,7 +838,7 @@ Replacement:
 A rule set to block or alert compares records saved together only with records already saved, not with each other, so both copies get in. A rule set to report still lists them. So dedupe a load file before you load it. [[sf_duprules]]
 ```
 
-### F-52 (R-81, Partly right): revops-topics-2.js, topics-2 bulk (table, Rehearse row)
+### F-52: revops-topics-2.js, bulk (table, Rehearse row) (R-81, Partly right)
 
 Current:
 
@@ -852,7 +852,7 @@ Replacement:
 "Run it in a Partial Copy or Full sandbox, which copy production data (a sample in Partial Copy, all of it in Full). A Developer sandbox copies only the setup [[sf_sandbox]]"
 ```
 
-### F-53 (R-84, Partly right): revops-topics-2.js, topics-2 capacity (more 2)
+### F-53: revops-topics-2.js, capacity (more 2) (R-84, Partly right)
 
 Current:
 
@@ -866,7 +866,7 @@ Replacement:
 Bottom-up starts with managers and sellers setting quotas they believe they can reach, which then go up to the leaders.
 ```
 
-### F-54 (R-87, Partly right): revops-topics-2.js, topics-2 territory (more 2)
+### F-54: revops-topics-2.js, territory (more 2) (R-87, Partly right)
 
 Current:
 
@@ -880,7 +880,7 @@ Replacement:
 In the Bridge Group's 2026 survey, 48% of account executives reached quota. [[bridge]] So if only 3 of 20 sellers (15%) reach it, suspect the quotas or territories before the sellers.
 ```
 
-### F-55 (R-89, Partly right): revops-topics-2.js, topics-2 routing (table, Weighted row)
+### F-55: revops-topics-2.js, routing (table, Weighted row) (R-89, Partly right)
 
 Current:
 
@@ -894,7 +894,7 @@ Replacement:
 "A ramping seller gets a smaller share, such as 10% to 15% of the team's leads at first, raised as they ramp [[revhero]]"
 ```
 
-### F-56 (R-91, Cannot verify): revops-topics-2.js, topics-2 routing (more 3)
+### F-56: revops-topics-2.js, routing (more 3) (R-91, Cannot verify)
 
 Current:
 
@@ -908,7 +908,7 @@ Replacement:
 A routing vendor says a reply within five minutes greatly improves the chance of reaching the person, compared with 30 minutes or more. [[leandata]] So set a target in minutes for working hours.
 ```
 
-### F-57 (R-92, Cannot verify): revops-topics-2.js, topics-2 bottleneck (why)
+### F-57: revops-topics-2.js, bottleneck (why) (R-92, Cannot verify)
 
 Current:
 
@@ -922,7 +922,7 @@ Replacement:
 [[count g_rippling]]
 ```
 
-### F-58 (R-70, Partly right): revops-practice.js, topics-2 forecast (more 4)
+### F-58: revops-practice.js, M5 (answer) (R-70, Partly right)
 
 Current:
 
@@ -936,7 +936,7 @@ Replacement:
 With the forecast as the base it would be minus 15.0%
 ```
 
-### F-59 (R-77, Partly right): revops-practice.js, topics-2 dupes (more 2)
+### F-59: revops-practice.js, M15 (answer) (R-77, Partly right)
 
 Current:
 
@@ -950,7 +950,7 @@ Replacement:
 Both rows are created, because a rule that blocks or alerts compares records saved at the same time only with records already in Salesforce, not with each other. A rule set to report still lists the pair.
 ```
 
-### F-60 (R-48, Partly right): revops-practice.js, topics-1 colors (table, Pink row)
+### F-60: revops-practice.js, M21 (answer) (R-48, Partly right)
 
 Current:
 
@@ -968,7 +968,7 @@ Pink checks compliance and how well the proposal carries out the win strategy,
 
 These add a citation the guide lacks. O-2 and O-3 go together, and O-3 adds a new source, forrester_quota.
 
-### O-1 (R-59, Correct): revops-topics-1.js, topics-1 leaveout (table row 4)
+### O-1: revops-topics-1.js, leaveout (table row 4) (R-59, Correct)
 
 Current:
 
@@ -982,7 +982,7 @@ Replacement:
 ["A take-home for Leidos", "0 of 4 reports and 0 of 8 postings mention one [[count]]"]
 ```
 
-### O-2 (R-85, Correct): revops-topics-2.js, topics-2 capacity (more 3)
+### O-2: revops-topics-2.js, capacity (more 3) (R-85, Correct)
 
 Current:
 
@@ -996,7 +996,7 @@ Replacement:
 Example: quotas of $11M under a $10M target is 10% over-assigned. [[forrester_quota]]"
 ```
 
-### O-3 (R-85, Correct): revops-sources.js, topics-2 capacity (more 3)
+### O-3: revops-sources.js, new source forrester_quota, added after hbr_leads (R-85, Correct)
 
 Current:
 
@@ -1021,7 +1021,7 @@ Blocked to automated reads (HTTP 403, not worked around; they may open for a per
 - g_linkedin: https://www.glassdoor.com/Interview/LinkedIn-Sales-Operations-Analyst-Interview-Questions-EI_IE34865.0,8_KO9,33.htm
 - g_leidos: https://www.glassdoor.com/Interview/Leidos-Interview-E730545-RVW74547314.htm
 
-The claims that cite them match the count note, which recorded them from search summaries, so fixes F-12, F-13 and F-56 cite [[count]] beside them.
+The claims that cite them match the count note, which recorded them from search summaries, so fixes F-12, F-13 and F-57 cite [[count]] beside them.
 
 Redirects that make the title or the claim out of date:
 
@@ -1044,7 +1044,12 @@ Titles that mislead a little:
 
 Read in a browser or with a web fetch because plain fetches were refused (no change needed): the 8 developer.salesforce.com pages (sf_leadconvert, sf_dupheader, sf_merge, sf_account, sf_owner, sf_upsert, sf_ldv, sf_soql) all open with the titles the guide gives; bls_tenure refuses plain fetches but opens with a web fetch; fpp timed out to a plain fetch but opens with a web fetch (section 5.8).
 
-Outside the five files: the glossary term fpds that the feddata topic links to, and any site question that names FPDS as its own system, could add that FPDS.gov now redirects to SAM.gov, where the award data lives.
+Same wording outside the five files (not part of this check, listed so one correction reaches every copy):
+
+- The draft glossary term fpds (data/t/salesops.js), which the feddata topic links to, and the draft question that explains FPDS as the record of awards (data/q/salesops.js): both are right about the data, but could add that FPDS.gov now redirects to SAM.gov, where the award data lives.
+- coverage_se_presales.md, section 6: it says the recruiter guide lets candidates use their usual AI tools in take-homes (see R-31), and it names Folsom AI, which now posts as Reason (see R-99).
+- coverage_sales_revops.md: it gives Kin's wording as clean test and control groups (see R-22), and its claim that colors and their meanings vary between firms comes from a search summary that neither vendor page confirms (see R-49).
+- revops_facts_and_salesops_check.md, PM-9: it writes 15.0% without the minus sign (see R-70).
 
 ## 4. Counts
 

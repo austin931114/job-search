@@ -40,7 +40,7 @@ window.PATHS = {
     { name: 'Support and operations', jobs: ['aws-support', 'it-gov', 'support', 'devops', 'dc-tech'] },
     { name: 'Customers and solutions', jobs: ['solutions', 'fde', 'implementation', 'gtm'] },
     { name: 'Data, AI and software', jobs: ['analytics-eng', 'data-analyst', 'data-eng', 'data-sci', 'ai-eng', 'swe'] },
-    { name: 'Business and projects', jobs: ['bizops', 'controls', 'pm', 'dc-capacity'] }
+    { name: 'Business and projects', jobs: ['bizops', 'controls', 'pm', 'procure', 'logistics', 'ie', 'dc-capacity'] }
   ],
 
   jobs: [
@@ -371,16 +371,75 @@ window.PATHS = {
         { id: 'final', kind: 'final', less: ['pm-people'] }
       ] },
 
-    { id: 'dc-capacity', name: 'Procurement, supply chain and data center capacity', short: 'Procurement and capacity', role: 'dc-capacity',
-      match: 'procure|buyer|purchas|supply|logistic|sourcing|capacity|contracts? administrat|warehous|industrial engineer|inventory|\\bofci\\b',
-      also: ['Data Center Capacity Analyst', 'Procurement Buyer', 'Supply Chain Specialist', 'Logistics Analyst'],
-      about: 'You make sure that space, power and equipment are there before somebody needs them.',
-      sure: 'From the postings of eight employers. None of them publishes a test, so the topics come from what the postings ask for. (Research note 14)',
+    // ------------------------------------------------------------ buying, logistics, industrial engineering, capacity (role dc-capacity)
+    { id: 'procure', name: 'Procurement and buying', short: 'Procurement', role: 'dc-capacity',
+      match: 'procure|buyer|purchas|sourcing|contracts? administrat|subcontract|supply chain (specialist|analyst|coordinator|manager|associate)|category manager',
+      also: ['Procurement Buyer', 'Procurement Agent', 'Site Procurement Manager', 'Supply Chain Specialist'],
+      about: 'You find suppliers, compare their bids, agree the terms, and see that each order arrives as agreed.',
+      sure: 'From the buying postings of seven employers and about 60 candidate reports across this family, most for similar titles at other employers: an Excel test or hands-on Excel task in about 11 reports (medium); a negotiation in 1 report and in one report site\'s list of common buyer questions (medium); MRP and the shortage report in 4 reports for buyers at manufacturers (weak); the bid cycle in three construction postings, with few reports (weak). Microsoft and Agilent publish their stages. (Research note 14; supply family check, 2026-12-23)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'] },
-        { id: 'tech', name: 'Interviews with the team', short: 'Team interviews', time: 'up to an hour each', what: 'Microsoft names two to four talks of up to an hour. Expect the words of the trade, a plan for a shortage, and how you deal with suppliers.', more: [['vendors', 'First, if the job is about buying.'], ['dc-supply', 'Lead times, stock and freight.'], ['dc-capacity', 'First, if the job is about a data center.'], 'dc-power', 'dc-basics'], less: ['excel', 'plan', 'pm-risk', 'sql'] },
-        { id: 'case', name: 'A case with numbers', short: 'Case', what: 'No employer on our list publishes one. The exercises are what the job does: a circuit, a run-out date, a reorder point, two bids.', more: ['dc-capacity', 'dc-supply', 'vendors', 'excel'], less: ['dc-power', 'pm-budget', 'reconcile'] },
+        { id: 'tech', name: 'Interviews with the buying team', short: 'Team interviews', time: 'up to an hour each',
+          what: 'Microsoft names two to four talks of up to an hour. Agilent names a recruiter call, then at least one interview with behavioral questions. Expect the buying cycle, a supplier that let you down, and a negotiation.',
+          more: ['vendors', ['negotiate', 'One large report site lists a difficult negotiation as the most common buyer question.'], ['bids', 'First, if the job buys for construction projects.']],
+          less: [['mrp', 'First, if the job buys parts for a factory.'], 'dc-supply', ['qmsr', 'First, if the employer makes medical devices or lab products.'], 'excel'],
+          skip: [['dc-power', 'Buyers of power equipment need only the names of the gear.']] },
+        { id: 'test', name: 'Excel test or hands-on task', short: 'Excel test',
+          what: 'About 11 candidate reports at other employers describe an Excel test or an Excel task during the interview, the most reported technical item for these roles. No employer here publishes one, so ask the recruiter.',
+          more: ['excel'], less: ['reconcile', 'tests'] },
         { id: 'final', kind: 'final', less: ['vendors'] }
+      ] },
+
+    { id: 'logistics', name: 'Logistics and supply planning', short: 'Logistics', role: 'dc-capacity',
+      match: 'logistic|warehous|inventory|freight|transportation|supply (chain )?(planner|planning)|demand planner|materials? (planner|coordinator)',
+      also: ['Logistics Analyst', 'Logistics Planning Specialist', 'Supply Planner', 'Inventory Analyst'],
+      about: 'You plan and track how goods move and where stock sits, and find out what it costs.',
+      sure: 'From the logistics postings of Legrand and Nebius and from candidate reports for similar titles at other employers: an Excel test or a data set to analyze in several reports (medium); freight cost and carrier topics in one posting with few reports (weak); the rolling delivery forecast in one posting with no reports (weak). Nebius publishes interview steps for its engineers only. (Research note 14; supply family check, 2026-12-23)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'] },
+        { id: 'tech', name: 'Interviews with the team', short: 'Team interviews', time: 'up to an hour each',
+          what: 'Expect how goods move and what that costs: freight, carriers, lead times and stock, and a plan for a late shipment. Some reports at other employers describe a case with a data set, presented on the day.',
+          more: ['dc-supply', ['freight', 'First, for a logistics analyst.'], ['dc-forecast', 'First, for a logistics or supply planner.']],
+          less: ['vendors', 'reconcile', ['mrp', 'If the job plans parts for a factory.'], ['dc-capacity', 'If the job plans data center capacity.']],
+          skip: ['dc-power'] },
+        { id: 'test', name: 'Excel test or a data set', short: 'Excel test',
+          what: 'Several candidate reports for logistics and supply chain analysts at other employers describe an Excel test, an Excel task during the interview, or a data set to analyze and present. No employer here publishes one, so ask the recruiter.',
+          more: ['excel'], less: ['reconcile', 'sql', 'tests'] },
+        { id: 'final', kind: 'final' }
+      ] },
+
+    { id: 'ie', name: 'Industrial engineering', short: 'Industrial engineer', role: 'dc-capacity',
+      match: 'industrial engineer|manufacturing engineer|continuous improvement|\\blean\\b',
+      also: ['Industrial Engineer', 'Manufacturing Engineer', 'Continuous Improvement Engineer'],
+      about: 'You find what limits a production line, such as a busy tool or a long queue, and change the line so that more good parts come out.',
+      sure: 'From one fab scheduling posting and candidate reports for industrial engineers at chip makers: capacity planning, a bottleneck, lean and SPC each in 1 or 2 reports (weak); an online assessment at Micron in 2 reports (weak). Micron\'s page for students and new graduates names behavioral questions and, depending on the role, technical assessments. (Supply family check, 2026-12-23)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'] },
+        { id: 'test', name: 'Online assessment', short: 'Online test',
+          what: 'Two candidate reports at Micron name an online assessment, one of them on analytical skills, lean principles and process improvement. Ask the recruiter what it covers.',
+          more: ['tests', 'ie'], less: ['excel', 'sql'] },
+        { id: 'tech', name: 'Technical interviews', short: 'Technical',
+          what: 'Expect how you would find a bottleneck, plan capacity, check your data and improve a process, often as what-would-you-do questions. A fab scheduling posting names throughput, cycle time, equipment utilization, dispatching and queue time, and asks for SQL.',
+          more: ['ie', 'fab', 'sql'], less: ['excel', ['pm-budget', 'Only its part on utilization and waiting.']],
+          skip: ['dc-power'] },
+        { id: 'manager', kind: 'manager' },
+        { id: 'final', kind: 'final' }
+      ] },
+
+    { id: 'dc-capacity', name: 'Data center capacity', short: 'DC capacity', role: 'dc-capacity',
+      match: 'capacity|\\bofci\\b|colocation',
+      also: ['Data Center Capacity Analyst', 'Capacity Planner', 'Colocation Capacity Manager'],
+      about: 'You make sure that space, power and cooling are there before somebody needs them.',
+      sure: 'From the CoreSite and Hines postings and one candidate report: space and power inventory, drawings and dashboards. No employer here publishes a test. Microsoft and Google publish how they interview. (Research note 14; supply family check, 2026-12-23)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'] },
+        { id: 'tech', name: 'Interviews with the team', short: 'Team interviews', time: 'up to an hour each',
+          what: 'Microsoft names two to four talks of up to an hour. Expect the words of the trade, how a hall runs out of power or cooling, and a plan for late equipment.',
+          more: ['dc-capacity', 'dc-power'], less: ['dc-basics', 'dc-supply', 'vendors', 'sql'] },
+        { id: 'case', name: 'A case with numbers', short: 'Case',
+          what: 'No employer on our list publishes one. The exercises are what the job does: a circuit, sellable power, a run-out date, and PUE in dollars.',
+          more: ['dc-capacity', 'excel', 'dc-power'], less: ['pm-budget', 'reconcile'] },
+        { id: 'final', kind: 'final' }
       ] }
   ]
 };

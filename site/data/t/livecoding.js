@@ -373,5 +373,42 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "se-fde:stack-and-queue"
     ]
+  },
+  {
+    "id": "heap",
+    "term": "Heap",
+    "full": "a priority queue; heapq in Python",
+    "topic": "livecoding",
+    "local": true,
+    "match": [
+      "heapq",
+      "min-heap",
+      "priority queue"
+    ],
+    "short": "A list kept in an order where the smallest item is always first, at index 0. Adding an item, or taking the smallest one out, takes about log n steps.",
+    "more": "Python's heapq module works on a plain list. To keep the k largest items of a long stream, keep a heap of k items, and replace its smallest item whenever a larger one comes in. That costs about n log k steps and memory for k items.",
+    "ex": "`heapq.heappush(h, 5)`, then `heapq.heappush(h, 2)`: now `h[0]` is 2.",
+    "vs": "Sorting puts everything in order once. A heap keeps only the smallest item at hand, which is cheaper when you need a few items, or when new items keep coming.",
+    "test": "Write the loop for the k largest items from memory, and say what it costs.",
+    "see": [
+      "stack-and-queue",
+      "breadth-first-search",
+      "big-o"
+    ],
+    "topics": [
+      "livecoding",
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "from": [
+      "ai-eng-2026-12-23:heap"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "solutions": "less"
+    }
   }
 ]);

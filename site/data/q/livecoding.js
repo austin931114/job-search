@@ -707,5 +707,81 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "se-fde:lc-19"
     ]
+  },
+  {
+    "id": "lc-20",
+    "t": "livecoding",
+    "topics": [
+      "livecoding",
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "solutions": "less"
+    },
+    "q": "A log has n = 10 million requests, and you need the k = 100 slowest. This function keeps a heap of at most k items. In big-O terms, which say how the work grows with the input, what does it cost?",
+    "x": "import heapq\n\ndef slowest(requests, k):\n    heap = []  # the k slowest so far; heap[0] is the fastest of them\n    for ms, path in requests:\n        if len(heap) < k:\n            heapq.heappush(heap, (ms, path))\n        elif ms > heap[0][0]:\n            heapq.heapreplace(heap, (ms, path))\n    return sorted(heap, reverse=True)",
+    "o": [
+      "O(n log k) time and O(k) memory",
+      "O(n log n) time and O(n) memory, the same as sorting all the requests",
+      "O(n k) time, because each request is compared with all k items",
+      "O(1) time, because heap[0] is always at hand"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A heap is a list kept in an order where the smallest item is always at index 0. Python's heapq docs say so, and describe heapreplace as a pop and a push in one step. Each push or replace takes about log k steps (log2 of 100 is under 7), and the loop runs once per request: about n log k steps in all. Only k items are ever kept. For a small k, `heapq.nlargest(k, requests)` does the same in one line. Puzzle rounds ask for this pattern more at big tech than at AI startups, so it is Less important for AI engineer roles. It matters more where the employer points to puzzles: Lumen's posting asks for data structures and algorithms, and Twilio says that its tests and live interviews may use HackerRank.",
+    "w": [
+      "",
+      "Sorting keeps and orders all n requests. The heap never holds more than k, and it never orders the ones that it drops.",
+      "A new request is compared with heap[0] first. A push or a replace then takes about log k steps, not k.",
+      "Reading heap[0] is instant, but the loop still runs once per request, and each push or replace takes about log k steps."
+    ],
+    "s": "https://docs.python.org/3/library/heapq.html",
+    "from": [
+      "ai-eng-2026-12-23:lc-20"
+    ]
+  },
+  {
+    "id": "lc-21",
+    "t": "livecoding",
+    "topics": [
+      "livecoding",
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "solutions": "less"
+    },
+    "q": "This breadth-first search returns the fewest steps from start to goal on a grid of open cells (\".\") and walls (\"#\"). Why is the first path that reaches the goal the shortest, and what does it cost on a grid of R rows and C columns?",
+    "x": "from collections import deque\n\ndef fewest_steps(grid, start, goal):\n    rows, cols = len(grid), len(grid[0])\n    queue = deque([(start, 0)])\n    seen = {start}\n    while queue:\n        (r, c), steps = queue.popleft()\n        if (r, c) == goal:\n            return steps\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == \".\" and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                queue.append(((nr, nc), steps + 1))\n    return -1",
+    "o": [
+      "The queue hands out cells in order of distance: all cells 1 step away, then all cells 2 steps away, and so on. Each cell enters the queue once, so it takes O(R x C) time and memory",
+      "It tries every path and keeps the shortest, so its time grows exponentially with the size of the grid",
+      "It always moves toward the goal first, so the first path that it finds is the shortest. It takes O(R + C) time",
+      "The `seen` set keeps the cells sorted by distance. It takes O(R x C x log(R x C)) time"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The queue is first in, first out, so cells come out in the order in which they went in: every cell at distance 1 before any cell at distance 2. MIT's 6.006 notes describe breadth-first search as exploring the graph in increasing order of distance, and show that it runs in time linear in the number of vertices plus edges. On a grid, each cell is a vertex with at most four edges, so that is O(R x C). Marking a cell as seen when it goes into the queue, not when it comes out, keeps it from going in twice. All of this needs every step to cost the same. Puzzle rounds ask for this pattern more at big tech than at AI startups. It matters more where the employer points to puzzles: Lumen's posting asks for data structures and algorithms, and Twilio says that its tests and live interviews may use HackerRank.",
+    "w": [
+      "",
+      "It never follows a second path to a cell that it has seen. That is what keeps the work linear.",
+      "It doesn't know where the goal is. It spreads out in every direction, one ring of distance at a time.",
+      "A set has no order. The order comes from the queue."
+    ],
+    "s": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec9/",
+    "from": [
+      "ai-eng-2026-12-23:lc-21"
+    ]
   }
 ]);

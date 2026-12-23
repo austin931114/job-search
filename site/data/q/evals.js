@@ -397,5 +397,289 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "se-fde:ev-11"
     ]
+  },
+  {
+    "id": "ev-12",
+    "t": "evals",
+    "topics": [
+      "evals"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "solutions": "less"
+    },
+    "q": "You labeled 100 answers of your assistant by hand: 20 fail and 80 pass. An LLM judge, a model that grades answers, agrees with your labels on 90 of them. It passes all 80 good answers and flags 10 of the 20 bad ones. Is it ready to grade your tests?",
+    "o": [
+      "Yes. 90 percent agreement is high, and two people often agree less than that",
+      "No. It catches only 10 of the 20 failures. Improve its prompt, then measure it again on labels that you kept aside",
+      "Yes. It never fails a good answer, and that is the mistake that matters most",
+      "No. A judge must agree with you on all 100 answers before you can use it"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Agreement mixes two numbers. When only 20 of 100 answers fail, a judge that passed everything would still agree on 80. So count the two kinds of answers apart. The true positive rate is the share of real failures that the judge catches: 10 of 20, or 50 percent. The true negative rate is the share of good answers that it passes: 80 of 80. Hamel Husain's evals FAQ, which counts a failure as the positive case, says to measure both against labels from people. It also says to tune the judge on one part of your labels and to keep another part aside for the final check, so that you don't fool yourself.",
+    "w": [
+      "A judge that passed every answer would agree on 80 here. Agreement hides which kind of mistake it makes.",
+      "",
+      "It lets half of the bad answers through, so your pass rate looks better than it is.",
+      "No grader is perfect, people included. You need both rates, and they must be good enough for what you decide with them."
+    ],
+    "s": "https://hamel.dev/blog/posts/evals-faq/",
+    "from": [
+      "ai-eng-2026-12-23:ev-12"
+    ]
+  },
+  {
+    "id": "ev-13",
+    "t": "evals",
+    "topics": [
+      "evals"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "solutions": "less"
+    },
+    "q": "Your team built a support chatbot. A colleague wants to add ready-made scores for helpfulness, tone and coherence before anyone has read what the bot says. What do you do first?",
+    "o": [
+      "Add all three. More scores show more problems",
+      "Read about 100 real conversations, note what went wrong in each, group the notes into kinds of failure, and build checks for the biggest kinds",
+      "Ask a model for a list of the usual failures of chatbots, and test for those",
+      "Wait for complaints from customers, and add a score for each one"
+    ],
+    "a": [
+      1
+    ],
+    "e": "This is error analysis. You read traces, write down each problem in your own words, and count the kinds. A trace is the full record of one conversation or run: the input, every step and the answer. Hamel Husain's evals FAQ calls error analysis the most important activity in evals, and warns that generic scores waste time and give false confidence. The checks that you build afterwards then measure the failures that your product really has, such as a wrong refund window.",
+    "w": [
+      "A generic score can go up while the real failure, such as a wrong refund rule, stays.",
+      "",
+      "A model's list is generic too. Your failures depend on your data and your users.",
+      "Then your customers find the failures for you. A sample of traces shows them in an afternoon."
+    ],
+    "s": "https://hamel.dev/blog/posts/evals-faq/",
+    "from": [
+      "ai-eng-2026-12-23:ev-13"
+    ]
+  },
+  {
+    "id": "ev-14",
+    "t": "evals",
+    "topics": [
+      "evals"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "solutions": "less"
+    },
+    "q": "Your judge scores each answer from 1 to 5. Last week the average was 3.6, and this week it is 3.7. Your manager asks if the bot got better. What do you change in the grading?",
+    "o": [
+      "Nothing. 3.7 is more than 3.6, so the bot got better",
+      "Grade pass or fail against one clear rule for each kind of failure, and report how many answers fail each rule",
+      "Use a scale from 1 to 10, so that small changes show better",
+      "Ask three judges, and report the average of their scores"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Nobody can say what 3.6 means, or where a 3 ends and a 4 begins. Hamel Husain's evals FAQ prefers binary labels, pass or fail: they force a clear rule, people label them more consistently, and people who grade on a scale tend to pick the middle. A count per rule, such as \"6 of 50 answers give an old refund window\", tells you what to fix and whether the fix worked.",
+    "w": [
+      "A change of 0.1 on a vague scale can be noise, and it doesn't say what changed.",
+      "",
+      "More points make the steps between them even harder to tell apart.",
+      "The average of three vague scores is still vague."
+    ],
+    "s": "https://hamel.dev/blog/posts/evals-faq/",
+    "from": [
+      "ai-eng-2026-12-23:ev-14"
+    ]
+  },
+  {
+    "id": "ev-15",
+    "t": "evals",
+    "topics": [
+      "evals"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "solutions": "less"
+    },
+    "q": "A user found that your assistant gives a refund window of 60 days. The policy says 30. You fixed the prompt. What makes sure that this mistake can't come back without anyone noticing?",
+    "o": [
+      "A line in the prompt: \"Never say 60 days\"",
+      "A test case with that question, and a code check that the answer says 30 days, run on every change before a release",
+      "A reminder to read a few answers about refunds every week",
+      "A larger model, which makes fewer mistakes of this kind"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Each fixed failure becomes a case in your regression set: the cases that already work, which you run before every release. Hamel Husain's evals FAQ says that the evals for CI, the checks that run on every change, are small and built from known failures, and that code checks are better than an LLM judge wherever they work. Anthropic's guide to agent evals adds that such a set should pass nearly 100 percent of the time.",
+    "w": [
+      "A line in the prompt is not a test. The next change to the prompt or the model can bring the mistake back.",
+      "",
+      "Reading by hand finds it late, if at all. A check on every change finds it before your users do.",
+      "A larger model makes other mistakes, and you still can't tell whether this one is gone."
+    ],
+    "s": "https://hamel.dev/blog/posts/evals-faq/",
+    "from": [
+      "ai-eng-2026-12-23:ev-15"
+    ]
+  },
+  {
+    "id": "ev-16",
+    "t": "evals",
+    "topics": [
+      "evals"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "more"
+    },
+    "q": "Your LLM judge compares two answers and picks the better one. You show each of 100 pairs twice, once in each order. In 30 pairs, it picks whichever answer comes first, so its verdict flips with the order. What is this, and what do you do?",
+    "o": [
+      "Position bias. Judge every pair in both orders, and count a win only when both verdicts agree. Count the rest as a tie",
+      "Verbosity bias. Cut both answers to the same length",
+      "A broken judge. A larger model won't have the problem",
+      "Nothing. Over many pairs, the mistakes cancel out"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Zheng and others studied LLM judges in 2023 and named three biases: position bias (favoring an answer because of where it stands), verbosity bias (favoring the longer answer) and self-enhancement bias (favoring answers from the judge's own model). One remedy that they tried for position bias is to ask in both orders and to count a win only when the two verdicts agree. They also found that a strong judge agreed with people more than 80 percent of the time, about as often as people agree with each other.",
+    "w": [
+      "",
+      "Length didn't change here. Only the order changed, and the verdict changed with it.",
+      "The paper found position bias in strong models too. Asking in both orders is cheaper than hoping.",
+      "They don't cancel when one version of your system is always shown first. Then it wins because of its place."
+    ],
+    "s": "https://arxiv.org/abs/2306.05685",
+    "from": [
+      "ai-eng-2026-12-23:ev-16"
+    ]
+  },
+  {
+    "id": "ev-17",
+    "t": "evals",
+    "topics": [
+      "evals"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "less"
+    },
+    "q": "Your judge comes from the same model family as your assistant. It rates long answers higher, and it prefers your assistant's answers to a competitor's answers that your support team likes better. Which two biases may be at work?",
+    "o": [
+      "Verbosity bias and self-enhancement bias",
+      "Position bias and overfitting",
+      "Hallucination and prompt injection",
+      "Survivorship bias and recall bias"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Verbosity bias is a judge's preference for longer answers, even when the extra text adds nothing. Self-enhancement bias is its preference for answers written by itself or by a model like it. Zheng and others reported signs of both in 2023. Check the judge against answers that people labeled, and write the rubric so that it rewards correct and complete answers, not long ones.",
+    "w": [
+      "",
+      "Position bias is about the order in which answers are shown, and nothing says that the order changed. Overfitting means that a model learned its training data too closely.",
+      "Those are mistakes of the assistant, or attacks on it. They aren't ways in which a judge leans.",
+      "Those are biases in which cases you look at and in what people remember. They aren't about how a model grades."
+    ],
+    "s": "https://arxiv.org/abs/2306.05685",
+    "from": [
+      "ai-eng-2026-12-23:ev-17"
+    ]
+  },
+  {
+    "id": "ev-18",
+    "t": "evals",
+    "topics": [
+      "evals",
+      "llm"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "more"
+    },
+    "q": "Your search returns 10 passages for each of 10 test questions. Each question has one passage that answers it, and the table shows where that passage came. What is recall at 5?",
+    "x": "question  rank of the passage that answers it\nq1        1\nq2        3\nq3        not in the 10 results\nq4        2\nq5        1\nq6        not in the 10 results\nq7        5\nq8        1\nq9        4\nq10       2",
+    "o": [
+      "0.8",
+      "0.6",
+      "0.3",
+      "1.0"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Recall at k asks: of the passages that answer a question, how many are in the first k results? With one right passage per question, a question scores 1 if its passage is in the top 5 and 0 if it isn't. Eight questions score 1 (ranks 1, 3, 2, 1, 5, 1, 4 and 2), and q3 and q6 score 0, so recall at 5 is 8 / 10 = 0.8. Hamel Husain's evals FAQ treats retrieval as a search problem, and suggests recall at k on your own questions, each paired with the passages that answer it.",
+    "w": [
+      "",
+      "That is recall at 3. It leaves out q7 (rank 5) and q9 (rank 4).",
+      "That counts only first places, which is recall at 1.",
+      "q3 and q6 have no right passage in the list. They count as 0. You don't leave them out."
+    ],
+    "s": "https://hamel.dev/blog/posts/evals-faq/",
+    "from": [
+      "ai-eng-2026-12-23:ev-18"
+    ]
+  },
+  {
+    "id": "ev-19",
+    "t": "evals",
+    "topics": [
+      "evals",
+      "llm"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "more"
+    },
+    "q": "Your search returns 10 passages for each of 10 test questions. Each question has one passage that answers it, and the table shows where that passage came. What is the mean reciprocal rank?",
+    "x": "question  rank of the passage that answers it\nq1        1\nq2        3\nq3        not in the 10 results\nq4        2\nq5        1\nq6        not in the 10 results\nq7        5\nq8        1\nq9        4\nq10       2",
+    "o": [
+      "About 0.48",
+      "About 0.60",
+      "About 0.42",
+      "0.80"
+    ],
+    "a": [
+      0
+    ],
+    "e": "For each question, take 1 divided by the rank of the first passage that answers it. Rank 1 gives 1, rank 2 gives 0.5, rank 5 gives 0.2, and a question with no right passage in the list gives 0. Then average over all 10 questions: (1 + 0.33 + 0 + 0.5 + 1 + 0 + 0.2 + 1 + 0.25 + 0.5) / 10 = 4.78 / 10, about 0.48. It rewards a right passage near the top, which matters when only the first few passages go to the model. Hamel Husain's evals FAQ describes it as how high up the first relevant document is.",
+    "w": [
+      "",
+      "That divides by 8 and leaves out q3 and q6. A question whose passage was never found counts as 0.",
+      "That is 1 divided by the average rank of the 8 passages that were found. Take 1 divided by each rank first, then average, and count the misses as 0.",
+      "That is recall at 5. It asks whether the passage is in the top 5, not how high it is."
+    ],
+    "s": "https://hamel.dev/blog/posts/evals-faq/",
+    "from": [
+      "ai-eng-2026-12-23:ev-19"
+    ]
   }
 ]);
