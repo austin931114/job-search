@@ -1196,7 +1196,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "e": "HireVue's 2025 statement says Rev.ai turns your speech into text, and a model scores that transcript on 5-level rating scales. Face, body, background and tone are left out, short or unclear answers go to a person, and you can opt out of AI scoring and be rated by people on the same scales. So tricks aimed at the AI's view of your face or voice are not worth your time, but ordinary presence still counts wherever a person watches.",
   "w": [
    "HireVue leaves face, body, background and tone out of the score.",
-   "The model reads meaning, so stuffing keywords does not work.",
+   "HireVue says its model reads the meaning of your answer, which makes keyword stuffing harder to game.",
    "",
    "Short or unclear answers go to a person, and you can opt out of AI scoring."
   ],
@@ -1243,14 +1243,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "Answers without enough content are not AI scored at all; short or unclear ones go to a person instead. In HireVue's own study, candidates used about 1 minute 45 seconds of a 3-minute limit, so aim for 90 seconds to 2 minutes: the situation, your task, what you did, and the result with a number. Use the preparation time, at least a minute if you can, to outline the answer, not to write a script.",
+  "e": "HireVue's 2025 statement says answers without enough content are not AI scored at all; short or unclear ones go to a person instead. In a study by HireVue researchers, candidates used about 1 minute 45 seconds of a 3-minute limit, so aim for 90 seconds to 2 minutes: the situation, your task, what you did, and the result with a number. Use the preparation time, at least a minute if you can, to outline the answer, not to write a script.",
   "w": [
    "Answers without enough content are not AI scored at all.",
    "",
-   "Filling every second invites rambling and long silences. A typical answer in HireVue's study used about 1 minute 45 seconds.",
+   "Filling every second invites rambling and long silences. A typical answer in the HireVue researchers' study used about 1 minute 45 seconds.",
    "Reading a script is a common mistake, and 1 minute is short of a full answer."
   ],
-  "s": "https://www.hirevue.com/wp-content/uploads/2025/10/HV_2025_AI-Explainability-Statement.pdf",
+  "s": "https://www.fisherphillips.com/a/web/5pa7UFPYmcygooLJEwwDgW/88Pn9s/psychometric-properties-of-automated-video-interview-competency-assessments.pdf",
   "from": [
    "oa-2026-12-23:oat-25"
   ]
@@ -1298,7 +1298,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "",
    "The AI leaves the background out. It matters only where a person watches.",
    "The AI leaves face and body out of the score, eye contact included.",
-   "The model reads meaning, not word count, and rushed speech risks more transcription errors."
+   "HireVue says its model reads meaning, which makes extra words harder to game, and rushed speech risks more transcription errors."
   ],
   "s": "https://www.hirevue.com/wp-content/uploads/2025/10/HV_2025_AI-Explainability-Statement.pdf",
   "from": [
@@ -1343,7 +1343,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "In 2026 the AI rule is set per round, not per company: an employer announces the AI-allowed round and keeps the others AI-free, and a round nobody described as an AI round is not one. Appian, for one, restricts AI in live interviews and assessments unless it says otherwise, and announces ahead the assessments that include AI by design. If you are unsure, ask the recruiter in writing before the round.",
+  "e": "In 2026 the AI rule is set per round, not per company: employers announce the rounds where AI is allowed, and a round nobody described as an AI round is not one. Appian, for one, says in a posting for 2027 graduates that it restricts AI in live interviews and assessments unless it says otherwise, and that it announces ahead the assessments that include AI by design. If you are unsure, ask the recruiter in writing before the round.",
   "w": [
    "Rules change round by round inside one employer. Allowed in the take-home does not mean allowed live.",
    "",
@@ -1443,7 +1443,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "HackerRank turns on paste and tab tracking and a code similarity check by default, and employers can add an AI plagiarism model claimed at 85% precision. Webcam images and screenshots come with Proctor Mode, which the employer adds. HackerRank warns that its detector may flag a legitimate fast coder, so work in a way that looks normal: type your code in the editor, and stay in the test tab.",
+  "e": "HackerRank turns on paste and tab tracking and a code similarity check by default. Employers can also switch on, test by test, an AI plagiarism model for coding questions, which needs your consent; HackerRank claims 85% precision, meaning about 85 of every 100 answers it flags really were copied. Webcam images and screenshots come with Proctor Mode, which the employer adds. A HackerRank marketing article grants that its detector may flag a legitimate fast coder, so work in a way that looks normal: type your code in the editor, and stay in the test tab.",
   "w": [
    "Paste and tab tracking and the similarity check are on by default.",
    "",

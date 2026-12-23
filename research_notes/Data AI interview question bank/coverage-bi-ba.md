@@ -377,11 +377,11 @@ Rows: BI-121, 123, 158, 159.
 - **Follow-up 2:** How do velocity and capacity decide what goes into a sprint?
   - **Answer:** velocity is the average of points finished in the last three or more sprints. Adjust it for this sprint's capacity (holidays, on-call) and pull that much from the top of the ordered backlog. It plans the team's own work. It is not a target, and not a way to compare teams.
 - **Follow-up 3:** What does a business analyst do in SAFe, and in each Scrum event?
-  - **Answer:** in SAFe, the analyst supports the Product Owner and does not replace them. They write and refine features and stories with acceptance criteria, and bring features that are ready, with dependencies known, to PI Planning. PI Planning is the event, usually two days, where all teams in the release train plan the next Program Increment, typically 8 to 12 weeks. In Scrum:
+  - **Answer:** in SAFe, the analyst supports the Product Owner and does not replace them. They write and refine features and stories with acceptance criteria, and bring features that are ready, with dependencies known, to PI Planning. PI Planning is the event, usually two days, where all teams in the release train plan the next Planning Interval (PI), typically 8 to 12 weeks. SAFe called it a Program Increment before SAFe 6.0. In Scrum:
 
-    | Event | The analyst's part |
+    | Event or activity | The analyst's part |
     |---|---|
-    | Refinement | Writes and splits stories, adds acceptance criteria |
+    | Refinement (an ongoing activity, not an event, in the 2020 Scrum Guide) | Writes and splits stories, adds acceptance criteria |
     | Sprint Planning | Answers questions on the criteria |
     | Daily Scrum | Clears blockers |
     | Sprint Review | Shows the work against the criteria and records feedback |

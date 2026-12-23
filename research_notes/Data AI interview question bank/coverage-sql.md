@@ -523,7 +523,7 @@ Suggested order of work, by what each row is worth:
 ### 5.5 Noticed while checking
 
 - **coding#debug, Hive note.** It says dynamic partition columns must come last in the SELECT, in the PARTITION() order, and that "Hive 3.0 and later relax this". The Hive manual says the partition columns must come last. From Hive 3.0.0 (HIVE-19083) you may leave out the PARTITION() clause, and Hive builds the partition spec itself. The column order rule is not dropped. Better wording: "From Hive 3.0 you may leave out the PARTITION() clause; the partition columns still come last." Source: [Hive Language Manual, DML](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DML).
-- **Section 4, items 1 to 3, still stand.** The evidence line in guide:dai-sql, the Less important tag on window functions in guide:ana-sql, and the alias sentence in guide:ana-sql were not changed since the first pass.
+- **Section 4, items 1 to 3, still stood when this section was written.** The evidence line in guide:dai-sql, the Less important tag on window functions in guide:ana-sql, and the alias sentence in guide:ana-sql were not changed since the first pass. Later the same day all three were changed: guide:dai-sql now gives the question-level count (14 of 87), guide:ana-sql tags window functions More important, and its alias sentence says "in PostgreSQL".
 
 ## 6. Final, after the second pass (2026-12-23)
 
