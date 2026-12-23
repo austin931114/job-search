@@ -649,5 +649,77 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "devops:k8s-18"
     ]
+  },
+  {
+    "id": "k8s-19",
+    "t": "k8s",
+    "topics": [
+      "k8s"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "less",
+      "devops": "more"
+    },
+    "q": "A self-managed cluster lost two of its three etcd members for good. What do the apps see?",
+    "o": [
+      "Running Pods keep running, but nothing can change and no new Pods are scheduled",
+      "Every Pod stops at once, because etcd holds the containers",
+      "Nothing changes, because the API server keeps its own copy of the state",
+      "Only the Pods on the two nodes that ran etcd stop"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With most etcd members gone, the cluster is considered failed: Kubernetes can't change its state, and no new Pods can be scheduled, though Pods already scheduled may keep running. To recover, stop the API servers, restore etcd from a snapshot, and start them again.",
+    "w": [
+      "",
+      "etcd stores the cluster's state. The containers run on the nodes, under the kubelet.",
+      "The API server reads and writes its state in etcd. It has no copy of its own to work from.",
+      "etcd doesn't run the apps. Losing it stops changes everywhere, not Pods on some nodes."
+    ],
+    "s": "https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/",
+    "from": [
+      "devops:k8s-19"
+    ]
+  },
+  {
+    "id": "k8s-20",
+    "t": "k8s",
+    "topics": [
+      "k8s"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "less",
+      "devops": "more"
+    },
+    "q": "A Service has `clusterIP: None`. What does a DNS lookup of its name return?",
+    "o": [
+      "The IP addresses of the ready Pods behind it",
+      "One virtual IP that kube-proxy sends on to a Pod",
+      "A CNAME to a name outside the cluster",
+      "Nothing, because a Service without a cluster IP has no DNS name"
+    ],
+    "a": [
+      0
+    ],
+    "e": "That's a headless Service. It gets no cluster IP, kube-proxy doesn't handle it, and DNS answers with the Pods' own addresses. StatefulSets use it so that each Pod has its own name, such as db-0.",
+    "w": [
+      "",
+      "That's a normal ClusterIP Service. A headless one has no virtual IP.",
+      "That's an ExternalName Service.",
+      "It has a DNS name. The name returns Pod addresses instead of one cluster IP."
+    ],
+    "s": "https://kubernetes.io/docs/concepts/services-networking/service/",
+    "from": [
+      "devops:k8s-20"
+    ]
   }
 ]);

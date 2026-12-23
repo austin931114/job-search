@@ -2102,7 +2102,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Spilling happens while the query runs, not in the result cache.",
       "Time in the queue is a different number in the profile.",
-      "Snowflake records primary keys but does not use them to speed up queries."
+      "Spilling is about the memory a step needs, not about keys."
     ],
     "s": "https://docs.snowflake.com/en/user-guide/performance-query-warehouse-memory",
     "from": [

@@ -5,7 +5,7 @@
 **Report:** [022](../reports/022-circleci-2026-12-17.md)
 **Tracker:** #22, score 4.2/5, status Applied, applied 2026-12-17 (as of 2026-12-23; [2] [21])
 **Researched:** 2026-12-23
-**Sources:** 11 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 1 other candidate report (a CircleCI support engineer's blog post), 8 employer pages, 5 news and other (12 candidate reports in all, 4 of them from 2025 or 2026, and none of those 4 is for support). Glassdoor refused every direct read, so all 11 Glassdoor reviews were read as search summaries; the blog post is the only report read in full. Reddit could not be searched. Also 3 local sources: the evaluation report, earlier local research and the tracker.
+**Sources:** 11 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 1 other candidate report (a CircleCI support engineer's blog post), 8 employer pages, 5 news and other (12 candidate reports in all, 4 of them from 2025 or 2026, and none of those 4 is for support). Glassdoor refused every direct read, so all 11 Glassdoor reviews were read as search summaries; the blog post is the only report read in full. Reddit could not be searched. Also 3 local sources: the evaluation report, earlier local research and the tracker.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: CircleCI publishes only a guide to how it interviews engineers (updated 2023), and the newest support reports are Glassdoor search summaries from 2021 or earlier; no 2025 or 2026 support report exists in the research.
 
@@ -39,22 +39,26 @@ Typical: about 4 to 6 steps after the application, and about 1 to 3 weeks from a
 ### Recruiter and hiring manager screens (More important)
 - Reported, round not stated: describe your customer-facing support experience, and have you worked remotely before (2 Support Engineer reports; one rated the difficulty 2 of 5) ([15]) [candidate reports only] [2021 source]. A CircleCI support engineer's blog mentions being asked where you see yourself in three years ([19]) [candidate reports only] [2023 source].
 - Likely [inferred from JD]: why support after engineering work; the Mountain or Central time header; on-call; the posted base of $68,000 to $92,250 ([1]). On pay, give the same number you gave on the form (see the tracker note; [21]).
+- Follow-up depth: not reported.
 - A strong answer: lead with the support chatbot and the 90% cut in support processing time at Volvo Cars, and say plainly that your resume has no support title (report 022's red-flag list; [2]).
 
 ### Practical exercise: a broken build or install (More important)
 - What they probe: your troubleshooting method, step by step, and then your explanation of each step ([16] [17]) [candidate reports only] [2021 source]. The Docker take-home in these reports belonged to a solutions engineer, not support ([20]).
 - The engineer guide says CircleCI tests real skills and opposes whiteboard interviews ([5]) [2023 source]. So a puzzle round looks unlikely, and a script to reproduce a problem looks likely [inferred from JD].
 - Likely cases [inferred from JD]: a CircleCI server install on Kubernetes with Helm, read through a support bundle (for example pods in CrashLoopBackOff); an iOS build that fails at signing; an SSO or OAuth sign-in failure; a build that fails on DNS, a proxy or a certificate ([1] [2]).
+- Follow-up depth: after the take-home, a solutions engineer walked the interviewers through each troubleshooting step, and a customer engineer gave a demo and did a live challenge with the team lead ([16] [17]) [candidate reports only] [2021 source]. How hard they pushed is not reported.
 - A strong answer: say your plan, change one thing at a time, and walk the kubectl describe, logs and events path ([2]). Tie it to [Capacity] Platform capacity at Volvo Cars (Kubernetes clusters and Helm with logging and metrics).
 
 ### The AI agent half of the job (More important)
 - No source reports an AI agent exercise, but the posting makes it half the job: write agent instructions, workflows and sources, test answers for accuracy and clarity, fix errors, and keep help articles current (as of 2026-12-17; [1]).
 - Likely tasks [inferred from JD]: grade a set of agent answers and fix the source or instruction behind a wrong one; write a help article that an agent can use; decide when the agent should hand a ticket to a person.
 - Context: in a February 2025 beta, an AI answer appeared on the ticket form in about 10 to 15 seconds; the customer could use it or go on, and the ticket then went to Customer Success and Support Engineering (as of 2025-02-21; [9]).
+- Follow-up depth: not reported.
 - A strong answer: [Agentic] Human-in-the-loop LLM agent at Proptimal (the model proposes edits, a calculation engine computes every number, and a person approves) and [Cost] Prompt caching at Proptimal (69% fewer uncached prompt tokens per agent turn), plus a small test set and the result that would stop a launch ([2]).
 
 ### Presentation and team interviews (Less important)
 - Older reports describe a presentation or demo, and team interviews about fit and how you would adapt ([5] [15] [17]) [candidate reports only] [2021 source] [2023 source].
+- Follow-up depth: not reported.
 - Prepare a 10-minute walkthrough of one real debug that ends with the customer update and the help article [inferred from JD].
 - The posting asks you to describe what the product can and cannot do, without overselling ([1]). When it is true, say "it cannot do that today" and offer what it can do.
 
@@ -114,6 +118,8 @@ In order of importance:
 - Less important: [Git](../../site/subject.html?id=git) `git`: code hosting and checkouts.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: on-call and incident updates.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why support" after engineering work.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a gap is that your CV has no support title, and the posted band is below your usual target (report 022).
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the gaps name iOS signing tools (Xcode, Fastlane) and identity providers you have not used.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no support reports either way; the posting names no algorithms, and only a 2025 Senior Software Engineer screen had one ([18]).
 
 Missing from the site:

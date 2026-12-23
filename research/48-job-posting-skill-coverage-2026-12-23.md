@@ -285,6 +285,6 @@ To add a skill, add one line to `SKILLS` in the tool: its name, a pattern for th
 ## Open items
 
 - Google Sheets (11 postings) is still Shallow. The research calls the spreadsheet task the best documented practical test for analyst jobs, so it is worth practicing with the Excel material (Lookups and conditional sums, A timed Excel test) as well as the new Sheets topic.
-- MCP (Model Context Protocol) is named in 9 postings, more than any agent framework. It is Covered by the tool's rule, but the research found no interview evidence on it yet.
+- MCP and tool calling (12 postings, more than any agent framework) is Covered by the tool's rule, but the research found no interview evidence on MCP itself yet.
 - No interview source was found for Copilot Studio, Sigma, Domo, Confluence, or CMMS questions in project controls. Those topics rest on product documentation.
 - The 60-second answers have slots such as "[your example: ...]". The owner fills them with true stories; uncleared work stories go in `private/`, not in these tracked files.
