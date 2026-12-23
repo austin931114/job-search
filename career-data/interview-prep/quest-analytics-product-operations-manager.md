@@ -67,21 +67,21 @@ Typical: six printed steps. Reports for other Quest roles run 14 days (Software 
 
 ## Values and the behavioral round (Less important)
 
-- "WHAT IS A QUESTER?" (careers page modified 2026-11-16; [4]):
-  - Client Focused: "Our goal is to help our clients succeed."
-  - Innovative: "We have the courage to challenge the status quo and reinvent the wheel."
-  - Collaborative: "We are one unified team and promote collaboration to achieve success."
-  - Exacting: "We strive for excellence in all that we do".
-  - Driven: "Ideas are valuable, but in the end, it's all about execution."
-  - Empowering: "We trust each other. We empower everyone to take a lead, make mistakes and learn."
+- What a Quester is, by the careers page (modified 2026-11-16; [4]):
+  - Client Focused: help clients succeed.
+  - Innovative: the courage to challenge the status quo.
+  - Collaborative: one unified team.
+  - Exacting: excellence in everything.
+  - Driven: "in the end, it's all about execution."
+  - Empowering: trust, and room to lead, make mistakes and learn.
 - The posting's eight success traits: continuous improvement mindset; creative and lateral thinking; self-starter mentality; critical thinking; operational discipline; collaborative influence; business and customer focus; growth mindset (as of 2026-12-11; [1]). No report describes a values rubric ([16]).
 - Stories to have ready (story bank): [Leadership] Technical lead and product owner at Proptimal (collaborative influence); [Automation] Validation automation at Stampin' Up! (continuous improvement); [Community] Guiding the Aden/Hive open-source project (influence without authority); [Efficiency] Support processing time at Volvo Cars (customer focus, measured); [Agentic] Human-in-the-loop LLM agent at Proptimal (AI in a team's work).
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: provider network software for health plans and regulators: Quest Enterprise Services (QES), QES for Regulators, BetterDoctor, Network Compliance ("The industry standard for network adequacy assessment") and Data Integrity, among others; "over 400 organizations" and "more than 30 state regulatory departments" (about page modified 2026-11-23; [5]). "For more than 20 years" ([1]). Since 2007 Quest has supported CMS's Medicare Advantage network reviews; it manages 7K+ provider networks and processes 150B+ provider records a month (as of 2025-12-02; [8]).
+- (More important) What it sells: provider network software for health plans and regulators: Quest Enterprise Services (QES), QES for Regulators, BetterDoctor, Network Compliance ("The industry standard for network adequacy assessment") and Data Integrity, among others; over 400 organizations and more than 30 state regulatory departments (about page modified 2026-11-23; [5]). In business for more than 20 years ([1]). Since 2007 Quest has supported CMS's Medicare Advantage network reviews; it manages 7K+ provider networks and processes 150B+ provider records a month (as of 2025-12-02; [8]).
 - (More important) Network adequacy, the rule its software measures: Medicare Advantage standards are in 42 CFR 422.116, which now lists 29 provider and 14 facility specialty types (outpatient behavioral health was added after the 2023 guidance), each with a maximum travel time and distance and a minimum count by county type (as of 2026-12-23; [22]). Plans upload Health Service Delivery (HSD) tables, and CMS reviews at application, every three years and after events such as a big contract ending (as of 2023-12; [13]). A 2024 Medicaid rule adds wait-time limits (15 business days for routine primary care and OB/GYN, 10 for outpatient mental health and substance use care) from rating periods starting on or after 2027-07-09, and secret shopper surveys from 2028-07-10 (as of 2024; [14] [15]).
-- (More important) Leaders and team: CEO Steve Levin ([5]); this role reports to the Chief Product Officer, appointed 2026-05-12 with a mandate covering the product portfolio and AI-powered solutions for health plans ([1] [9]). The careers page says "300+ PEOPLE, 1 SHARED MISSION" (as of 2026-12-23; [4]). No founders are named on Quest's pages.
+- (More important) Leaders and team: CEO Steve Levin ([5]); this role reports to the Chief Product Officer, appointed 2026-05-12 with a mandate covering the product portfolio and AI-powered solutions for health plans ([1] [9]). The careers page claims 300+ people (as of 2026-12-23; [4]). No founders are named on Quest's pages.
 - Ownership: Vestar Capital Partners completed the sale of Quest on 2025-11-10, without naming the buyer ([10]); a database names UFS Technology, but UFS bought a different Quest Analytics, a bank software company, so treat the buyer as unknown (as of 2026-12-23; [11]).
 - Products: QES Affiliation Insights, a view of provider affiliations (2025-06-17; [7]); an aggregator lists a conversational assistant named "Quinn" for QES data in May 2026 (unverified; [12]).
 - Hiring: 6 jobs on the Lever board, including a SaaS Product Designer and a Cloud DBA for Snowflake and Databricks (as of 2026-12-23; [6]).
@@ -94,7 +94,7 @@ Typical: six printed steps. Reports for other Quest roles run 14 days (Software 
 2. What did the new Chief Product Officer change first, and what is the product team's biggest operating problem today? [[1] [9]]
 3. How does the PDLC run now, from discovery to commercialization, and where does it break? [[1]]
 4. How are CMS and state regulatory deadlines built into product planning? [[8]]
-5. Which exploratory initiative would I own first, and how will success be judged? [the posting's "product ownership for assigned initiatives"; [1]]
+5. Which exploratory initiative would I own first, and how will success be judged? [the posting gives this role product ownership of assigned initiatives; [1]]
 - Spare: how does the product team use AI today, and where do you want automation in its own work? [[1] [12]]
 
 ## Site topics to study for this job (More important)
@@ -104,13 +104,14 @@ Study sheet for the job family: [Program or project manager](../../site/prepare.
 - More important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: the closest loop on the site.
 - More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`, [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk` and [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: planning, risks, influence and status reports.
 - More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: the PDLC and requirements; it holds the MoSCoW term ([19]).
-- More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: "bringing structure to ambiguity".
+- More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: the posting asks you to bring structure to ambiguity.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: business cases are required, and `bizcase` now shows the topic "A required return, payback and NPV".
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` and [Improve a dashboard](../../site/subject.html?id=dash) `dash`: operating metrics.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: healthcare is required; the subject covers HIPAA and data standards.
-- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: the money of the health plans that buy Quest's tools (the medical loss ratio, Medicare Advantage and its 2027 rates, Medicaid work rules) and the NPI provider ID, for the healthcare markets the posting names; nothing on network adequacy (added to the site 2026-12-23).
+- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: how the health plans that buy Quest's tools earn and spend money (medical loss ratio, PMPM) and what changes on 2027-01-01; nothing on network adequacy.
+- More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, and the form already asked for a figure.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a case or presentation is in the printed process.
-- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: "agentic AI" is required, and you would rank AI uses for the product team by value and risk.
+- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI is required, and you would rank AI uses for the product team by value and risk.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`: the CPO, the executive final and the repeated behavioral questions.
 - Less important: [Pay, references and the offer](../../site/subject.html?id=offer) `offer` and [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: SkillSurvey references come before the final.
 - Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise` and [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: client requests feed the roadmap.

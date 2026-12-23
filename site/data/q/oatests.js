@@ -1093,7 +1093,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "Three reports of the same error from one region in 15 minutes point to one shared cause, not three separate problems. Keep the customers informed with what you know and when they will hear next, and raise it to the team that can fix it, so nobody works it three times alone. The Leadership Principles behind Amazon's simulation start with Customer Obsession, and the pattern only shows if you read every message before you act.",
+  "e": "Three reports of the same error from one region in 15 minutes point to one shared cause, not three separate problems. Keep the customers informed with what you know and when they will hear next, and raise it to the team that can fix it, so nobody works it three times alone. Amazon's Leadership Principles, which its simulation may draw on, start with Customer Obsession, and the pattern only shows if you read every message before you act.",
   "w": [
    "Working them one by one hides the pattern and delays the fix for all three.",
    "",
@@ -1143,9 +1143,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "Personality questionnaires read response patterns. Blanket extreme answers are the faking signature that spread among about 32,000 retail manager applicants after a coaching rumor, and answering similar items differently is a common mistake. Items are scored only in groups, so decoding single items does not help. Answer for how you behave at work, and give the same answer each time a theme returns.",
+  "e": "Personality questionnaires read response patterns. Blanket extreme answers are a known faking pattern: in a study of about 32,000 applicants for retail manager jobs, extreme answering rose among internal applicants after a coaching rumor. Answering similar items differently is a common mistake. Items are scored only in groups, so decoding single items does not help. Answer for how you behave at work, and give the same answer each time a theme returns.",
   "w": [
-   "Extreme answers on every item are the known faking signature.",
+   "Extreme answers on every item are a known faking pattern.",
    "Answering similar items differently is a common mistake, and it shows in your response pattern.",
    "Items are scored only in groups, so decoding one item at a time does not help.",
    ""
