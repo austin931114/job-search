@@ -46,7 +46,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "semantic models"
     ],
     "short": "A place where metrics and joins are defined once and reused by every tool.",
-    "more": "Looker has LookML, Power BI has semantic models (and, in preview since November 2026, semantic views), dbt has MetricFlow, Snowflake has semantic views, Databricks has metric views and Tableau has Tableau Semantics (2025).",
+    "more": "Looker has LookML, Power BI has semantic models (and, in preview since November 2026, semantic views), dbt has MetricFlow, Snowflake has semantic views, Databricks has metric views and Tableau has Tableau Semantics (2025). A Power BI semantic model, called a dataset until 2023, holds the tables, relationships and DAX measures that its reports read.",
     "ex": "Every dashboard asks for `revenue` by name. None of them writes its own sum.",
     "vs": "A data mart holds tables. A semantic layer holds the rules for using them.",
     "test": "Say that the tool is the easy part. Getting people to agree is the hard part.",
