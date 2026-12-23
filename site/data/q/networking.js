@@ -769,7 +769,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "less"
     },
     "q": "Users reach a website from the internet, yet the web server's access log shows every request coming from `10.0.3.17`. Which explanation fits?",
     "o": [
@@ -804,7 +805,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "more"
+      "devops": "more",
+      "support": "more"
     },
     "q": "A database's security group allows inbound TCP 3306 from `10.0.1.0/24`. An application server at `10.0.1.20` connects to the MySQL database, but one at `10.0.2.15` times out. Why?",
     "o": [
