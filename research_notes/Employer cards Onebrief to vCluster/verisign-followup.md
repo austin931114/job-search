@@ -27,14 +27,16 @@ Still no SRE, DevOps, platform or operations interview report anywhere that coul
 ## 2. New reports counted, by site and year
 
 ### Takeaway
-About 4 new reports, all software or intern roles, none from 2025 or 2026, none for SRE. Round one's total of 20 becomes about 24.
+4 to 5 new reports, all software or intern roles, none from 2025 or 2026, none for SRE. Round one's total of 20 becomes about 24 or 25.
 
 ### Cited Findings
-- Glassdoor, intern, 2017 (older source): a phone screen and a technical interview on project architecture, AJAX requests, JavaScript and HTML5 [candidate reports only] (search summary of the Mandarin search, 2026-12-23). [Glassdoor review RVW12785632](https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW12785632.htm) (page mapping not confirmed)
-- Glassdoor, software, Pittsburgh, 2015 (older source): when would you use a HashSet over an ArrayList [candidate reports only] (search summary). [Glassdoor review RVW16301531](https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW16301531.htm) (page mapping not confirmed)
-- Glassdoor, software, undated: a first phone interview with a senior engineer, then a coding interview, then a technical and attitude interview, then a motivation interview with the hiring manager [candidate reports only] (search summary, 2026-12-23). [Glassdoor, SRE search results](https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW23606117.htm) (page mapping not confirmed)
-- Glassdoor, software, undated: questions on React's useState and useEffect hooks, and how to delete from a linked list [candidate reports only] (search summary). [Glassdoor review RVW7618115](https://www.glassdoor.co.uk/Interview/Verisign-Interview-E7492-RVW7618115.htm) (page mapping not confirmed)
-- Not counted, because they likely repeat round-one reports: May 2024 Reston (easy coding plus resume review, then a harder round), July 2024 Herndon (walk through a past project), a 2025 Herndon talk with an engineer then "a low-key coding problem", a 2018 intern (phone screens with the team manager and then a mentor), and the 2014 senior review that drilled into the candidate's most complex system (search summaries, 2026-12-23).
+All five come from Glassdoor search summaries (2026-12-23). Their result sets listed Verisign review pages such as [RVW12785632](https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW12785632.htm), [RVW16301531](https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW16301531.htm), [RVW7618115](https://www.glassdoor.co.uk/Interview/Verisign-Interview-E7492-RVW7618115.htm) and [RVW23606117](https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW23606117.htm); which page holds which report is not confirmed.
+- Intern, 2017 (older source): a phone screen, then a technical interview on project architecture, AJAX requests, JavaScript and HTML5 [candidate reports only].
+- Intern, 2017 or 2018 (summaries disagree; older source): system design questions, basic Python questions and the resume [candidate reports only]. It may be the same review as the line above.
+- Software, Pittsburgh, 2015 (older source): when would you use a HashSet over an ArrayList [candidate reports only].
+- Software, undated: a phone interview with a senior engineer, then a coding interview, then a technical and attitude interview, then a motivation interview with the hiring manager [candidate reports only].
+- Software, undated: React's useState and useEffect hooks, and how to delete from a linked list [candidate reports only].
+- Not counted, because they likely repeat round-one reports: May 2024 Reston (easy coding plus resume review, then a harder round), July 2024 Herndon (walk through a past project), a 2025 Herndon talk with an engineer then "a low-key coding problem", a 2018 intern (phone screens with the team manager and then a mentor), and the 2014 senior review that drilled into the candidate's most complex system.
 
 ### Inferences
 - None of the new reports changes the picture: experienced-hire loops are 3 to 5 conversations, coding is light, and the deep questions come from the candidate's own past systems.
@@ -62,10 +64,10 @@ Round one's two follow-up chains still stand: DNS basics pushed into zone transf
 ## 4. Open items from round one
 
 ### Takeaway
-Open item: any SRE or operations interview report. None found. The live postings add one fact: Verisign's Kubernetes platform team now hires in Reston and in Villars-sur-Glane, Switzerland, and both SRE Kubernetes postings carry a 24x7 rotation. This AI Platform posting still has no rotation wording.
+Open item: any SRE or operations interview report. None found. The live postings add one fact: Verisign's Kubernetes platform team now hires in Reston and in Villars-sur-Glâne, Switzerland, and both SRE Kubernetes postings carry a 24x7 rotation. This AI Platform posting still has no rotation wording.
 
 ### Cited Findings
-- Live list: 19 Verisign jobs. Site Reliability Engineer - Kubernetes appears twice: Reston (8215249003, updated 2026-12-09) and Villars-sur-Glane, Switzerland (8235764003, updated 2026-12-16). Both say "Own platform incident response as a primary on-call engineer" and "Participate in a 24x7 on call rotation for tier 2/3 support" (read 2026-12-23). [Greenhouse, job 8235764003](https://job-boards.greenhouse.io/verisign/jobs/8235764003); [Greenhouse, job 8215249003](https://job-boards.greenhouse.io/verisign/jobs/8215249003)
+- Live list: 19 Verisign jobs. Site Reliability Engineer - Kubernetes appears twice: Reston (8215249003, updated 2026-12-09) and Villars-sur-Glâne, Switzerland (8235764003, updated 2026-12-16). Both say "Own platform incident response as a primary on-call engineer" and "Participate in a 24x7 on call rotation for tier 2/3 support" (read 2026-12-23). [Greenhouse, job 8235764003](https://job-boards.greenhouse.io/verisign/jobs/8235764003); [Greenhouse, job 8215249003](https://job-boards.greenhouse.io/verisign/jobs/8215249003)
 - This job (8010830003, updated 2026-11-30) says "Assist with monitoring, alert response, problem isolation, and resolution in collaboration with infrastructure, security, and engineering teams", with no on-call or rotation wording (read 2026-12-23). [Greenhouse, job 8010830003](https://job-boards.greenhouse.io/verisign/jobs/8010830003)
 - Older ops postings that came up in search, such as Production Operations Engineer (Linux) (7692642003), Systems Engineer - Kubernetes Platform (7589683003), Platform Engineer III (7453657003) and Site Reliability Engineer - Big Data (6551729003), are not in the live list (2026-12-23). Search summaries of them mention Kubernetes operators, infrastructure and configuration as code, Prometheus, Grafana and Splunk, a mostly Kanban workflow, and Jenkins, Ansible, Artifactory and Terraform (search summaries; postings closed). [Platform SRE on Built In](https://builtin.com/job/platform-sre/7057768)
 
@@ -85,7 +87,7 @@ No change to the steps or questions. Add the Switzerland SRE Kubernetes posting,
 - Round one cited only the Reston SRE Kubernetes and network management postings for on-call (2026-12-23). [verisign.md](verisign.md)
 
 ### Inferences
-- Card Sources line: Glassdoor about 21 (search summaries, 2012 to 2026; 4 from 2025 or 2026, none SRE), Blind 2 (2021), Taro 1 (2015), 1point3acres 0 (two searches, none found), LeetCode Discuss 0, Indeed 0, Reddit 0 (not reachable).
+- Card Sources line: Glassdoor 21 to 22 (search summaries, 2012 to 2026; 4 from 2025 or 2026, none SRE), Blind 2 (2021), Taro 1 (2015), 1point3acres 0 (two searches, none found), LeetCode Discuss 0, Indeed 0, Reddit 0 (not reachable).
 - The on-call question for the recruiter can now cite both Kubernetes postings: "Both SRE Kubernetes postings, in Reston and Switzerland, name a 24x7 tier 2/3 rotation. Will this role join it?"
 
 ### Gaps
