@@ -21,7 +21,7 @@ Site items are written `guide#topic`. For example, `coding#fanout` is the topic 
 **What this changes from [research/37][r37].** That check worked from the top down: it tested about 1,500 claims in the existing data and AI material and set tags by counted evidence. Its first 10 topics were SQL, practical code on messy data, your own project, business cases, data modeling, numbers that disagree, statistics, agents, evals and RAG. This check worked from the bottom up, counting what interviews asked, and it changes 3 things:
 1. **AI-assisted coding is the second most asked topic** (39 rows). research/37 listed reading and repairing code only as a runner-up.
 2. **Business cases outrank SQL by rows**, because Capital One reports dominate: Capital One is 48 of 128 rows in the statistics bank and 26 in the BI bank.
-3. **Depth was the gap, not the topic list.** Most of the 307 Shallow rows named topics the site had, but not the follow-ups. The four new guides answer each topic with a model answer and a chain of 2 to 4 follow-ups.
+3. **Depth was the gap, not the topic list.** Most of the 307 Shallow rows named topics the site had, but not the follow-ups. The four new guides answer each topic with a model answer and a chain of 2 to 4 follow-ups (2 to 5 since the review of 2026-12-23, in [section 11](#11-review-2026-12-23)).
 
 ## 2. Question counts
 
