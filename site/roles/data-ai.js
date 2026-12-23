@@ -51,6 +51,13 @@ window.ROLES.push({
       "guide": "dai-pipe"
     },
     {
+      "id": "reconcile",
+      "name": "When two numbers disagree",
+      "tier": "more",
+      "minutes": 30,
+      "guide": "ae-rec"
+    },
+    {
       "id": "dbt",
       "name": "dbt",
       "tier": "less",
@@ -74,7 +81,7 @@ window.ROLES.push({
     {
       "id": "llm",
       "name": "LLM applications",
-      "tier": "less",
+      "tier": "more",
       "minutes": 40,
       "guide": "dai-llm"
     },
@@ -92,8 +99,7 @@ window.ROLES.push({
     "analytics",
     "aiml",
     "stats",
-    "excel",
-    "dsml"
+    "excel"
   ],
   "planTitle": "Study plan",
   "planIntro": "Work down the list. For each topic: skim its terms (about 5 minutes), take its quiz and tap any underlined word you do not remember, then read the guide only for what you missed. Times assume about a minute per question plus reading for misses.",
