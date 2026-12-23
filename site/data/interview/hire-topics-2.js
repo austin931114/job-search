@@ -537,7 +537,7 @@
       table: {
         head: ["Step", "What happens"],
         rows: [
-          ["Section 1", "Tick the box that fits you: citizen, noncitizen national, permanent resident, or noncitizen authorized to work. A permanent resident writes the USCIS or A-number. Leaving it blank is now a fined error for the employer [[foley_i9]]"],
+          ["Section 1", "Tick the box that fits you: citizen, noncitizen national, permanent resident, or noncitizen authorized to work. A permanent resident writes the USCIS or A-number. Leaving it blank is a substantive error, which ICE can fine the employer for [[ice_i9 foley_i9]]"],
           ["Section 2", "The employer looks at your documents, in person or, for an E-Verify employer, on a live video call [[i9_remote]]"],
           ["E-Verify", "A case by the third business day. A US passport, a green card or a work permit card triggers photo matching [[everify_overview everify_photo]]"],
           ["A document expires later", "A green card or a US passport: no reverification for that job. A work permit or another time-limited permission: the employer reverifies before it expires [[m274]]"]

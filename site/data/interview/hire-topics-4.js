@@ -18,7 +18,7 @@
           ["Start date, notice period", "Clients want start dates fast", "The true date"],
           ["Interview slots this week", "The manager blocks time", "Two or three real slots"],
           ["Onsite days, commute", "Location fields in the VMS", "A clear yes or no"],
-          ["Authorized to work? Sponsorship?", "The two questions IER allows [[ier_letter]]", "Yes, and no"],
+          ["Authorized to work? Sponsorship?", "The two questions IER calls appropriate [[ier_letter]]", "The true answer to each. A citizen or a green card holder: yes, then no. Someone on a temporary or employer-tied status: usually yes, then yes"],
           ["Applied there before?", "Duplicates can sink you", "The truth, with dates"]
         ]
       },
@@ -230,8 +230,8 @@
       },
       more: [
         "**Red flags of a fake recruiter.** An email domain that isn't the agency's, or a lookalike; a move to WhatsApp, Telegram or text; an offer without a real interview; any fee, equipment purchase or check to deposit; a request for your SSN, bank data or ID copies by email, text or chat, or before an offer anywhere but the agency's own secure portal; a recruiter who can't describe the role; pressure to act today. The FTC adds high pay for little work, an offer you never applied for, and any job reshipping packages. [[ftc_scam ftc_text ftc_jobs kforce_fraud]]",
-        "**Why clients check faces now.** The FBI has warned about North Korean IT workers using stolen identities to get remote jobs, so camera-on interviews and identity checks are increasingly normal. [[ic3_nk]]",
-        "**A copy of your green card, passport or other ID before an offer.** An agency should not ask for one. Say: \"I'm authorized to work in the US. I'll complete Form I-9 with my choice of documents after I accept an offer.\" [[ier_letter]] A request to email or text an image of your ID before an offer is a warning sign twice over: it is not how Form I-9 works, and it is what scammers ask for."
+        "**Why clients check faces now.** The FBI has warned that North Korean IT workers use stolen identities, face-swapping in video interviews and paid stand-ins to get remote jobs, so camera-on interviews and identity checks are increasingly normal. [[ic3_nk ic3_nk26]]",
+        "**A copy of your green card, passport or other ID before an offer.** An agency should not ask for one. Say: \"I'm authorized to work in the US. I'll complete Form I-9 with my choice of documents after I accept an offer.\" Federal law bars running Form I-9 or E-Verify before an offer is accepted, and you choose the documents. [[eeoc_cit]] A request to email or text an image of your ID before an offer is a warning sign twice over: it is not how Form I-9 works, and it is what scammers ask for."
       ],
       breaks: [
         "Sending a photo of your green card, passport or driver's license by email.",
@@ -249,7 +249,7 @@
       q: "A recruiter on WhatsApp says you got the job without an interview, and asks for your bank details to buy equipment. What do you do?",
       a: "I'd stop there and not send anything. A real agency interviews you before an offer, never asks you to buy equipment or send money, and collects bank details only after you accept a written offer, through its own secure portal. Moving the conversation to WhatsApp is another warning sign. I'd look up the agency's official website myself, not through the link in the message, and contact its fraud or security address to ask whether the recruiter is real. If it's a scam, I'd report it to the FBI's internet crime center and to the FTC, and block the number. If I had already shared anything, I'd freeze my credit.",
       basis: "sample",
-      s: "jpmc ic3_2025 beeline_dup kforce_fraud ftc_scam ftc_text ftc_jobs ic3_nk ier_letter"
+      s: "jpmc ic3_2025 beeline_dup kforce_fraud ftc_scam ftc_text ftc_jobs ic3_nk ic3_nk26 eeoc_cit"
     }
   ]);
 })();

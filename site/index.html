@@ -14,8 +14,11 @@
 <script src="data/files.js"></script>
 <script src="common.js"></script>
 <script src="map.js"></script>
+<script src="plan.js"></script>
 <script>
-// Home. Without ?role it asks which interview is coming up, and leads to its study sheets (data/paths.js, prepare.html).
+// Home. Without ?role it asks which interview is coming up: the job (one you applied to, from its employer card, or a job
+// family), the round and the time left. That opens a short plan (plan.js, prepare.html). The job families also lead to
+// their study sheets (data/paths.js, prepare.html).
 // With ?role=<id> it is the full study plan of that role: every topic in order with live progress, the practice pages,
 // related items from other roles, and the background. Only this one needs the big data files.
 var PLAN = (function (q) { return q.has('role') && q.get('role') !== 'all' && q.get('pick') !== '1'; })(new URLSearchParams(location.search));
@@ -42,12 +45,39 @@ Prep.ready(function (R) {
   if (picking) {
     document.title = 'Interview practice';
     var home = s.home || null, sheet = home && home.job && home.round ? M.sheet(home.job, home.round) : null, cont = '';
+    // The plan picker. It starts on the last plan opened (else the job of the last study sheet, else the Amazon support job),
+    // so one tap on "Open my plan" is enough.
+    var SP = window.StudyPlan, PLS = window.PLANS, lp = SP.last();
+    var CARDS = (window.CARDS || []).slice().sort(function (a, b) { return a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title); });
+    var pick = { src: lp && lp.card && SP.card(lp.card) ? 'card:' + lp.card : lp && M.job(lp.job) ? 'job:' + lp.job : 'job:' + (home && M.job(home.job) ? home.job : 'aws-support'),
+      kind: lp && SP.kind(lp.kind) ? lp.kind : 'tech', time: lp && SP.time(lp.time) ? lp.time : '1d' };
+    function planO(p) {
+      var x = p.src.split(':'), o = { kind: p.kind, time: p.time };
+      if (x[0] === 'card') { o.card = x[1]; o.job = SP.card(x[1]).job; } else o.job = x[1];
+      o.role = M.job(o.job).role;
+      return o;
+    }
+    function buttons(list, field) {
+      return '<div class="chips" role="group" data-pick="' + field + '">' + list.map(function (x) { return '<button type="button" data-v="' + esc(x.id) + '" aria-pressed="' + (pick[field] === x.id) + '">' + esc(x.name) + '</button>'; }).join('') + '</div>';
+    }
+    var picker = '<section class="card plan-pick" id="pick" aria-labelledby="pickTitle"><h2 id="pickTitle">Get a plan</h2>' +
+      '<label class="eyebrow" for="pjob">The job</label><select id="pjob">' +
+      '<optgroup label="Jobs you applied to">' + CARDS.map(function (c) { return '<option value="card:' + esc(c.id) + '">' + esc(c.employer + ': ' + c.title) + '</option>'; }).join('') + '</optgroup>' +
+      '<optgroup label="Job families">' + window.PATHS.groups.map(function (g) { return g.jobs.map(function (id) { return '<option value="job:' + esc(id) + '">' + esc(M.job(id).name) + '</option>'; }).join(''); }).join('') + '</optgroup></select>' +
+      '<span class="eyebrow">The round</span>' + buttons(PLS.kinds, 'kind') + '<span class="eyebrow">Time left</span>' + buttons(PLS.times, 'time') +
+      '<div class="row go"><a class="btn primary" id="popen" href="#">Open my plan <span class="arrow" aria-hidden="true">→</span></a></div></section>';
+    if (lp && (lp.card ? SP.card(lp.card) : M.job(lp.job))) {
+      var lo = planO({ src: lp.card ? 'card:' + lp.card : 'job:' + lp.job, kind: lp.kind, time: lp.time }), nd = Object.keys((s.planDone || {})[SP.key(lo)] || {}).length;
+      cont = '<div class="card goal"><span class="eyebrow">Go on with your plan</span><p class="what"><b>' + esc(SP.name(lo)) + '</b>. ' + (nd ? M.plural(nd, 'block') + ' done.' : 'Not started yet.') + '</p>' +
+        '<div class="row"><a class="btn primary" href="' + esc(SP.href(lo)) + '">Go on <span class="arrow" aria-hidden="true">→</span></a></div></div>';
+      if (home && home.href && /kind=/.test(home.href)) home = null;
+    }
     if (sheet) {
       var more = sheet.items.filter(function (x) { return x.tier === 'more'; }), left = sheet.items.filter(function (x) { return !M.done(x.id); });
-      cont = '<div class="card goal"><span class="eyebrow">Go on where you were</span><p class="what"><b>' + esc(sheet.name) + '</b>, ' + esc(sheet.job.name) + '. ' + more.filter(function (x) { return M.done(x.id); }).length + ' of ' + more.length + ' important subjects done.</p><div class="row">' +
+      cont += '<div class="card goal"><span class="eyebrow">Go on with your study sheet</span><p class="what"><b>' + esc(sheet.name) + '</b>, ' + esc(sheet.job.name) + '. ' + more.filter(function (x) { return M.done(x.id); }).length + ' of ' + more.length + ' important subjects done.</p><div class="row">' +
         (left.length ? '<a class="btn primary" href="' + esc(M.subjectHref(left[0].id, { job: home.job, round: home.round })) + '">Next: ' + esc(M.subject(left[0].id).name) + '</a>' : '') +
         '<a class="btn" href="' + esc(M.sheetHref(home.job, home.round)) + '">Study sheet</a><a class="btn" href="' + esc(M.sheetHref(home.job)) + '">All rounds</a></div></div>';
-    } else if (home && home.href) cont = '<div class="card goal"><span class="eyebrow">Go on where you were</span><p><a class="btn primary" href="' + esc(home.href) + '">' + esc(home.text) + '</a></p></div>';
+    } else if (home && home.href) cont += '<div class="card goal"><span class="eyebrow">Go on where you were</span><p><a class="btn primary" href="' + esc(home.href) + '">' + esc(home.text) + '</a></p></div>';
     var job = function (j) {
       return '<div class="card job-card"><h3><a class="over" href="' + esc(M.sheetHref(j.id)) + '">' + esc(j.name) + '</a></h3><p>' + esc(j.about) + '</p><p class="small muted">' + esc(j.also.join(', ')) + '</p></div>';
     };

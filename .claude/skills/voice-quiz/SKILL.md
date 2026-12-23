@@ -1,6 +1,6 @@
 ---
 name: voice-quiz
-description: Quiz the owner out loud, or in chat, from this practice site's question bank, and record every answer in the site's answer log so the missed, due and mastered lists on study.html update. Use it whenever the owner asks in this repository to be quizzed, drilled or tested on a subject, topic, job family, interview round, or their missed or due questions, for example "quiz me on DNS", "drill my missed Deployment questions", "ask me 10 questions for the ElevenLabs case round", or "test me before my interview tomorrow at 2". Not for writing, checking or fixing questions, and not for changing the site.
+description: Quiz the owner out loud, or in chat, from this practice site's question bank and interview guides, and record every quiz answer in the site's answer log so the missed, due and mastered lists on study.html update. Use it whenever the owner asks in this repository to be quizzed, drilled or tested on a subject, topic, job family, interview round, or their missed or due questions, for example "quiz me on DNS", "drill my missed Deployment questions", "ask me 10 questions for the ElevenLabs case round", or "test me before my interview tomorrow at 2". Not for writing, checking or fixing questions, and not for changing the site.
 ---
 
 # Voice quiz
@@ -49,6 +49,23 @@ the options is the part that makes it stick, and it is how an interviewer asks, 
 7. Run `quiz.mjs next`. It records the answer and prints the next question.
 
 Every five questions, or when asked, run `quiz.mjs status` and give the score in one sentence.
+
+## Spoken answers (talk)
+
+Interviews are spoken, so practice saying whole answers, not only picking options. When they ask to practice
+answers out loud, follow-ups or "what an interviewer would ask", run
+`quiz.mjs talk --subjects dns`, `--job aws-support --round deploy` or `--guide network` (with `--imp more` and
+`--count 5`, the default, as above). It takes a topic's main question from the interview guides, then up to two of
+the follow-ups an interviewer asks next.
+
+1. Ask the question and let them answer out loud in full. Do not help while they speak.
+2. Run `quiz.mjs model`. Compare their answer with the key points: say first what they had, then the one or two
+   points that mattered most and were missing. Quote a missing point in plain words, short enough to repeat.
+3. Run `quiz.mjs rate got`, `rate partly` or `rate missed`. Partly or missed comes back at the end, to say again.
+   Ask them to say the missing point once more right away; saying it is what makes it stay.
+4. Run `quiz.mjs next`, and at the end `quiz.mjs end`, which lists what to say again later that day.
+
+Spoken answers are not written to the answer log yet, because serve.js has no kind for them. Say so if they ask.
 
 ## Talking by voice
 

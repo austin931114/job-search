@@ -968,3 +968,24 @@ details.longer h2.sec-title { display: none; }
 .hits li:first-child { border-top: 0; }
 .hits li a { font-weight: 600; text-decoration: none; }
 .hits mark { background: var(--warn-soft); color: inherit; border-radius: 3px; padding: 0 0.1em; }
+
+/* Short plans (plan.js): the picker on the start page, and the timed blocks on prepare.html. Tap targets are at least 44 px. */
+.plan-pick .eyebrow { margin: 0.9rem 0 0.4rem; }
+.plan-pick h2 + .eyebrow, .plan-pick p + .eyebrow { margin-top: 0.4rem; }
+.plan-pick .chips a, .plan-pick .chips button { min-height: 2.75rem; padding: 0.3rem 1.1rem; }
+.chips button { display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid var(--hair-strong); background: var(--card); color: var(--text); font-size: 0.9375rem; font-weight: 500; line-height: 1.25; box-shadow: none; }
+.chips button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.plan-pick select { display: block; width: 100%; max-width: 36rem; min-height: 2.75rem; font-size: 1rem; }
+.plan-pick .go { margin-top: 1.1rem; }
+.plan-pick .go .btn { min-height: 3rem; padding: 0 1.4rem; font-size: 1.0625rem; }
+.prio-steps.plan label.tickbox { grid-column: 1; grid-row: 1 / 3; display: flex; align-items: flex-start; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; margin: -0.55rem 0 0 -0.55rem; padding-top: 0.55rem; cursor: pointer; }
+.prio-steps.plan label.tickbox input { width: 1.45rem; height: 1.45rem; margin: 0; }
+.prio-steps.plan .st { cursor: default; }
+.prio-steps.plan .links a { min-height: 2.75rem; font-size: 0.9375rem; padding: 0 1rem; }
+.prio-steps.plan .links a.go { background: var(--accent); color: var(--on-accent); }
+.prio-steps.plan .body { grid-column: 2 / 4; grid-row: 3; max-width: 46rem; }
+.prio-steps.plan .body summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.prio-steps.plan .body h4 { margin: 0.9rem 0 0.3rem; }
+.prio-steps.plan li.pause { counter-increment: none; display: block; padding: 0.55rem 0 0.55rem 3rem; color: var(--muted); font-size: 0.875rem; }
+.prio-steps.plan li.done .links, .prio-steps.plan li.done .body { opacity: 0.55; }
+.plan-day { margin: 1.6rem 0 0.2rem; }

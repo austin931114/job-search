@@ -108,6 +108,16 @@ ok('with no server it writes to ANSWERS_FILE, and a dry run writes nothing', () 
   quiz(['answer', 'C'], dry); quiz(['end'], dry);
   assert.strictEqual(lines(file).length, 1, 'the dry run added nothing');
 });
+ok('talk asks a guide question, shows the model answer only on request, and brings back a partly', () => {
+  const env = { QUIZ_SESSION: path.join(TMP, 's4.json') };
+  const first = quiz(['talk', '--subjects', 'dns', '--count', '1'], env);
+  assert.match(first, /ASK, AND LET THEM ANSWER OUT LOUD/);
+  assert.doesNotMatch(first, /MODEL ANSWER/);
+  assert.match(quiz(['next'], env), /Rate the spoken answer first/);
+  assert.match(quiz(['model'], env), /MODEL ANSWER/);
+  assert.match(quiz(['rate', 'partly'], env), /comes back at the end/);
+  assert.match(quiz(['end'], env), /Say these again later today/);
+});
 ok('find maps words to subject and job ids', () => {
   const out = quiz(['find', 'forward', 'deployed'], {});
   assert.match(out, /Job families \(--job, --round\): fde /);

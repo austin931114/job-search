@@ -6,25 +6,6 @@
 <title>Study sheet</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:,">
-<style>
-  /* The short plan: blocks in the rows of a study sheet, with larger ticks and links for a finger. */
-  .plan-pick .eyebrow { margin: 0.2rem 0 0.4rem; }
-  .plan-pick .chips + .eyebrow { margin-top: 0.9rem; }
-  .plan-pick .chips a { min-height: 2.75rem; padding: 0.3rem 1.1rem; }
-  .prio-steps.plan li { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .prio-steps.plan label.tickbox { grid-column: 1; grid-row: 1 / 3; display: flex; align-items: flex-start; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; margin: -0.55rem 0 0 -0.55rem; padding-top: 0.55rem; cursor: pointer; }
-  .prio-steps.plan label.tickbox input { width: 1.45rem; height: 1.45rem; margin: 0; }
-  .prio-steps.plan .st { cursor: default; }
-  .prio-steps.plan .links a { min-height: 2.75rem; font-size: 0.9375rem; padding: 0 1rem; }
-  .prio-steps.plan .links a.go { background: var(--accent); color: var(--on-accent); }
-  .prio-steps.plan .body { grid-column: 2 / 4; grid-row: 3; max-width: 46rem; }
-  .prio-steps.plan .body summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
-  .prio-steps.plan .body h4 { margin: 0.9rem 0 0.3rem; }
-  .prio-steps.plan li.pause { counter-increment: none; display: block; padding: 0.55rem 0 0.55rem 3rem; color: var(--muted); font-size: 0.875rem; }
-  .prio-steps.plan li.done .links, .prio-steps.plan li.done .body { opacity: 0.55; }
-  .plan-day { margin-top: 1.6rem; }
-  .plan-day:first-of-type { margin-top: 0.6rem; }
-</style>
 </head>
 <body>
 <main id="main"><p class="muted">Loading.</p></main>

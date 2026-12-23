@@ -12,8 +12,11 @@
 //   node quiz.mjs next                         record the last answer and show the next question
 //   node quiz.mjs skip                         go on without an answer
 //   node quiz.mjs status | end                 the score so far | record, then the summary and what comes back when
+//   node quiz.mjs talk [choice]                spoken answers: interview guide questions with model answers
+//   node quiz.mjs model                        the model answer and its key points, after the learner has spoken
+//   node quiz.mjs rate got|partly|missed       how the spoken answer compared; then next, skip or end as above
 //
-// Choice: --subjects dns,tls  --topics networking  --job aws-support [--round deploy]  --ids a,b
+// Choice: --subjects dns,tls  --topics networking  --job aws-support [--round deploy]  --ids a,b  (talk: --guide network)
 //         --missed  --due  --new  --imp more  --count 10 (or all)  --no-exhibits
 // Options: --role support  --interview 2026-12-25T14:00 (short schedule)  --server http://localhost:8080
 //          --log FILE  --dry-run (record nothing)  --session FILE
@@ -250,6 +253,7 @@ function parseLetters(words, n) {
 }
 async function answer() {
   const s = load(); if (!s) fail('No quiz is running. Run: start');
+  if (s.kind === 'talk') fail('This is a spoken-answer drill: run model, then rate.');
   const D = loadData(), item = s.queue[s.idx];
   if (!item) fail('No question is waiting. Run: end');
   if (item.answered) fail('This question is already answered. Run: next');
@@ -298,6 +302,11 @@ async function recallMissed() {
 }
 async function next() {
   const s = load(); if (!s) fail('No quiz is running. Run: start');
+  if (s.kind === 'talk') {
+    const it = s.queue[s.idx];
+    if (it && !it.rated) fail('Rate the spoken answer first: rate got, rate partly or rate missed (or skip).');
+    s.idx++; save(s); console.log(''); return showTalk(s);
+  }
   const item = s.queue[s.idx];
   if (item && !item.answered) fail('This question has no answer yet. Run answer with a letter, or skip.');
   const how = await flush(s);
@@ -309,6 +318,7 @@ async function next() {
 }
 async function skip() {
   const s = load(); if (!s) fail('No quiz is running. Run: start');
+  if (s.kind === 'talk') { s.idx++; save(s); console.log('Skipped.'); console.log(''); return showTalk(s); }
   const how = await flush(s);
   if (how) console.log('Last answer ' + how + '.');
   if (s.idx < s.queue.length) { s.idx++; save(s); }
@@ -321,11 +331,13 @@ function score(s) {
 }
 async function status() {
   const s = load(); if (!s) { console.log('No quiz is running.'); return; }
+  if (s.kind === 'talk') { const f = s.results.filter((r) => !r.again); console.log(f.length + ' spoken, ' + f.filter((r) => r.rated === 'got').length + ' fully, ' + Math.max(0, s.queue.length - s.idx) + ' still to ask.'); return; }
   const c = score(s);
   console.log('Quiz: ' + s.label + '. ' + c.n + ' answered, ' + c.right + ' right without guessing, ' + Math.max(0, s.queue.length - s.idx) + ' still to ask.' + (s.staged ? ' One answer waits to be recorded.' : ''));
 }
 async function end() {
   const s = load(); if (!s) { console.log('No quiz is running.'); return; }
+  if (s.kind === 'talk') return endTalk(s);
   const how = await flush(s);
   if (how) console.log('Last answer ' + how + '.');
   const D = loadData(), c = score(s);
@@ -348,6 +360,105 @@ async function end() {
   fs.rmSync(SESSION, { force: true });
 }
 
+// ------------------------------------------------------------------ talk: spoken answers from the interview guides
+// A topic's main question (q) with its model answer (a), then up to two of the follow-ups an interviewer asks next
+// (next), the way a round goes. --with practice adds the guide's short practice questions. Spoken answers are not
+// written to the answer log: serve.js has no kind for them yet, so the summary lists what to say again.
+function loadGuides() {
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  const files = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(SITE, 'data', 'files.js'), 'utf8'), files);
+  for (const f of files.window.DATA_FILES.interview || []) {
+    try { vm.runInContext(fs.readFileSync(path.join(SITE, f), 'utf8'), ctx, { filename: f }); } catch (e) { /* a file in the middle of an edit */ }
+  }
+  return ctx.window.INTERVIEW || {};
+}
+function spoken(t) { return plain(String(t || '').replace(/\s*\[\[[^\]]*\]\]/g, '')); }
+function sourcesOf(G, t) {
+  const keys = [];
+  String(t || '').replace(/\[\[([^\]]*)\]\]/g, (m, k) => { k.split(/\s+/).forEach((x) => { if (x && keys.indexOf(x) < 0) keys.push(x); }); return m; });
+  return keys.map((k) => (G.sources || {})[k]).filter(Boolean).map((x) => x.u);
+}
+async function talk() {
+  const D = loadData(), I = loadGuides(), want = {}, guides = list(opt.guide);
+  function addTopic(g, tid) { if (I[g] && (I[g].topics || []).some((t) => t.id === tid)) want[g + '#' + tid] = true; }
+  function addSubject(sid) {
+    const sub = D.subjects[sid]; if (!sub) fail('No subject "' + sid + '". Run: find ' + sid);
+    String(sub.read || '').concat(' ', sub.also || '').split(/\s+/).filter((r) => r.indexOf('#') > 0).forEach((r) => { const [g, tid] = r.split('#'); addTopic(g, tid); });
+  }
+  list(opt.subjects).forEach(addSubject);
+  if (opt.job) {
+    const job = D.paths.jobs.find((j) => j.id === opt.job);
+    if (!job) fail('No job family "' + opt.job + '". Run: find ' + opt.job);
+    let rounds = roundsOf(D, job);
+    if (opt.round) rounds = rounds.filter((r) => r.id === opt.round);
+    rounds.forEach((r) => { (r.more || []).concat(r.less || []).forEach((x) => { if (D.subjects[itemId(x)]) addSubject(itemId(x)); }); (r.review || []).forEach((g) => { if (I[g]) guides.push(g); }); });
+  }
+  guides.forEach((g) => { if (!I[g]) fail('No interview guide "' + g + '". Guides: ' + Object.keys(I).join(', ')); (I[g].topics || []).forEach((t) => addTopic(g, t.id)); });
+  if (!Object.keys(want).length) fail('No interview questions for that choice. Name a guide with --guide (' + Object.keys(I).join(', ') + ').');
+  const imp = opt.imp && opt.imp !== true ? String(opt.imp) : '';
+  let topics = Object.keys(want).map((k) => { const [g, tid] = k.split('#'); return { g, t: I[g].topics.find((x) => x.id === tid) }; })
+    .filter((x) => x.t && x.t.q && x.t.a && (!imp || x.t.imp === imp));
+  const rank = (x) => (x.t.imp === 'more' ? 0 : x.t.imp === 'less' ? 1 : 2);
+  topics = topics.sort((a, b) => rank(a) - rank(b));
+  const count = opt.count === 'all' ? 1e9 : Math.max(1, parseInt(opt.count, 10) || 5);
+  const queue = [];
+  topics.slice(0, count).forEach((x) => {
+    queue.push({ g: x.g, id: x.t.id, kind: 'topic', title: x.t.title, imp: x.t.imp, q: x.t.q, a: x.t.a });
+    (x.t.next || []).slice(0, 2).forEach((n, i) => queue.push({ g: x.g, id: x.t.id + ':next' + (i + 1), kind: 'follow-up', title: x.t.title, imp: x.t.imp, q: n.q, a: n.a }));
+  });
+  if (opt.with === 'practice') {
+    const gs = Object.keys(want).map((k) => k.split('#')[0]).filter((g, i, a) => a.indexOf(g) === i);
+    gs.forEach((g) => (I[g].practice || []).filter((p) => !imp || p.imp === imp).slice(0, count).forEach((p, i) => queue.push({ g, id: 'practice' + i, kind: 'practice', title: 'Practice, ' + (p.level || ''), imp: p.imp, q: p.q, a: p.a })));
+  }
+  const s = { kind: 'talk', root: ROOT, label: topics.slice(0, count).map((x) => x.t.title).slice(0, 4).join(', ') + (topics.length > 4 ? ' and more' : ''), idx: 0, queue, results: [], startedAt: Date.now() };
+  save(s);
+  console.log('Spoken answers: ' + queue.length + ' questions on ' + s.label + '. Nothing goes to the answer log; the summary lists what to say again.');
+  console.log('');
+  showTalk(s);
+}
+function showTalk(s) {
+  const it = s.queue[s.idx];
+  if (!it) { console.log('No more questions. Run: end'); return; }
+  console.log((it.kind === 'topic' ? 'Question ' : it.kind === 'follow-up' ? 'Follow-up ' : 'Practice ') + (s.idx + 1) + ' of ' + s.queue.length + ' [' + it.g + ', ' + it.title + (it.imp === 'more' ? ', More important' : '') + '].');
+  console.log('ASK, AND LET THEM ANSWER OUT LOUD BEFORE ANYTHING ELSE:');
+  console.log(spoken(it.q));
+  it.shownAt = Date.now(); save(s);
+}
+function model() {
+  const s = load(); if (!s || s.kind !== 'talk') fail('No spoken-answer drill is running. Run: talk');
+  const it = s.queue[s.idx]; if (!it) fail('No question is waiting. Run: end');
+  const I = loadGuides(), G = I[it.g] || {};
+  const text = spoken(it.a), points = text.split(/(?<=[.!?])\s+(?=[A-Z0-9"`(])/).filter((x) => x.length > 2);
+  console.log('MODEL ANSWER (compare, then say what was there and what was missing):');
+  console.log(text);
+  if (points.length > 2) { console.log(''); console.log('KEY POINTS:'); points.slice(0, 8).forEach((p, i) => console.log((i + 1) + '. ' + p)); }
+  const src = sourcesOf(G, it.a);
+  if (src.length) console.log('Sources: ' + src.join(' '));
+  console.log('Then run: rate got | rate partly | rate missed');
+}
+function rate() {
+  const s = load(); if (!s || s.kind !== 'talk') fail('No spoken-answer drill is running. Run: talk');
+  const it = s.queue[s.idx]; if (!it) fail('No question is waiting. Run: end');
+  const r = String(opt._[0] || '').toLowerCase();
+  if (['got', 'partly', 'missed'].indexOf(r) < 0) fail('Rate it: got, partly or missed.');
+  it.rated = r;
+  if (r !== 'got' && !it.again) s.queue.push(Object.assign({}, it, { again: true, rated: undefined }));
+  s.results.push({ id: it.g + '#' + it.id, title: it.title, q: it.q, rated: r, again: !!it.again });
+  save(s);
+  console.log(r === 'got' ? 'Got it.' : 'It comes back at the end, to say again.');
+}
+function endTalk(s) {
+  const firsts = s.results.filter((r) => !r.again), weak = firsts.filter((r) => r.rated !== 'got');
+  console.log('Done: ' + firsts.filter((r) => r.rated === 'got').length + ' of ' + firsts.length + ' said fully.');
+  if (weak.length) {
+    console.log('Say these again later today:');
+    weak.forEach((r) => console.log('- ' + spoken(r.q) + ' (' + r.rated + '; site/interview.html?guide=' + r.id.split('#')[0] + '#t-' + r.id.split('#')[1].split(':')[0] + ')'));
+  }
+  fs.rmSync(SESSION, { force: true });
+}
+
 // ------------------------------------------------------------------ find ids by words
 function find() {
   const D = loadData(), words = opt._.join(' ').toLowerCase().split(/\s+/).filter(Boolean);
@@ -361,9 +472,9 @@ function find() {
   console.log('Topics (--topics): ' + (tops.length ? tops.map((t) => t + ' (' + D.topics[t] + ')').join('; ') : 'none'));
 }
 
-const COMMANDS = { start, answer, 'recall-missed': recallMissed, next, skip, status, end, find };
+const COMMANDS = { start, answer, 'recall-missed': recallMissed, next, skip, status, end, find, talk, model, rate };
 if (!COMMANDS[cmd]) {
-  console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 20).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+  console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 24).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
 } else {
   Promise.resolve(COMMANDS[cmd]()).catch((e) => fail(e.stack || e.message));
 }
