@@ -289,7 +289,7 @@ Gaps outside my files, for other owners:
 
 The other 16 belong to other sessions' files (devops-topics-5.js and linux-topics-3.js not listed in files.js, and linux, network, support and db topics with no subject). The devops guide now reports 52 topics, 79 model answers, 47 scenarios, 52 practice questions and 479 sources, all used. `node tools/subject-picks.js --check` says picks.js is out of date; I did not run subject-picks itself.
 
-After the second pass (run again later on 2026-12-23): 3 problems, none in my files. The coordinator's shared changes are in, so the 4 devops items above have a subject now. What's left belongs to other sessions: `data/interview/aieng-review.js` and `data/interview/aieng-sources.js` are not listed in data/files.js, and `interview db: source pg_versions is not used`. The devops guide reports 63 topics (devops-topics-5.js is now loaded), 90 model answers and 506 sources, all used. Every More important topic in it has follow-up rows.
+After the second pass (run again later on 2026-12-23): 4 problems, none in my files. The coordinator's shared changes are in, so the 4 devops items above have a subject now. What's left belongs to other sessions: `data/interview/aieng-review.js` and `data/interview/aieng-sources.js` are not listed in data/files.js, `interview network: source codedeploy-agent-config is not used`, and `interview db: source pg_versions is not used`. The devops guide reports 63 topics (devops-topics-5.js is now loaded), 90 model answers and 506 sources, all used. Every More important topic in it has follow-up rows.
 
 Open items:
 
