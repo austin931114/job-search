@@ -371,7 +371,7 @@ Two items have changed since the coverage files were written. The `ana-sql` part
 
 ## 9. Still open
 
-**8 scored rows are still open, all Shallow and all lab only.** A review on 2026-12-23 closed two other groups: the single BI rows BI-102, BI-107 and BI-140, with a follow-up on `bi#tableau` and the quiz items `dai-ex-13` and `dai-ex-14`; and the single coding rows PY-002 and PY-079, with a drawing step in a `coding#apibuild` follow-up and the trie drill `coding#p87`.
+**8 scored rows are still open, all Shallow and all lab only.** A review on 2026-12-23 closed two other groups: the single BI rows BI-102, BI-107 and BI-140, with a follow-up on `bi#tableau` and the quiz items `dai-ex-13` and `dai-ex-14`; and the single coding rows PY-002 and PY-079, with a drawing step in a `coding#apibuild` follow-up and the trie drill `coding#p88`.
 
 | Group | Rows | What is asked | Why it is still open | What would close it |
 |---|---|---|---|---|

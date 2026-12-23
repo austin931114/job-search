@@ -119,7 +119,135 @@ Prep.ready(function (R) {
   }
   M.wire(main, paint);
   paint();
-}, { need: ['map'] });
+
+  // ------------------------------------------------------------ a short plan
+  function drawPlan(o) {
+    var plan = SP.build(o), fmt = P.fmt;
+    P.nav('prepare.html');
+    if (!plan || (o.card && !plan.text)) { main.innerHTML = '<h1>This plan could not be made</h1><p>' + (o.card ? 'The card for this job did not load. Keep the whole <code>site</code> folder together.' : '') + '</p><p><a class="btn primary" href="index.html">Go to the start page</a></p>'; return; }
+    var J = plan.job, c = plan.card, text = plan.text, K = plan.kind, T = plan.time, S = window.PLANS.set;
+    SP.remember(o);
+    P.setHome(SP.href(o), 'Your plan: ' + (c ? c.employer : J.short), { job: J.id });
+    document.title = 'Plan: ' + (c ? c.employer : J.short);
+    function other(over) { var x = { card: o.card, job: o.job, kind: o.kind, time: o.time, role: o.role }; Object.keys(over).forEach(function (k) { x[k] = over[k]; }); return x; }
+    function chips(list, cur, field) {
+      return '<div class="chips">' + list.map(function (x) { var t = {}; t[field] = x.id; return '<a href="' + esc(SP.href(other(t))) + '"' + (x.id === cur ? ' class="here" aria-current="true"' : '') + '>' + esc(x.name) + '</a>'; }).join('') + '</div>';
+    }
+    function link(href, label, go) { return '<a' + (go ? ' class="go"' : '') + ' href="' + esc(href) + '">' + esc(label) + '</a>'; }
+    function name(id) { return M.subject(id).name; }
+    function list(xs) { return '<ul>' + xs.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>'; }
+    // One block: its tick, its title and what to do, its minutes, its links, and what it shows on this page.
+    function li(b, title, what, links, body) {
+      var k = esc(b.key);
+      return '<li id="b-' + b.num + '" data-key="' + k + '"><label class="tickbox"><input type="checkbox" data-key="' + k + '" aria-label="Block ' + b.num + ' done"></label>' +
+        '<div class="st"><span>' + esc(title) + '</span><small>' + esc(what) + '</small></div><span class="time">' + P.mins(b.minutes) + '</span>' +
+        (links ? '<span class="links">' + links + '</span>' : '') + (body ? '<div class="body">' + body + '</div>' : '') + '</li>';
+    }
+    // The employer card: its process, risk, 15-minute version, steps and questions. For a job family: the first round of the kind.
+    function cardBody() {
+      var st = text.steps || {}, rows = st.rows || [];
+      return '<details' + (SP.done(o, 'card') ? '' : ' open') + '><summary>The card</summary>' +
+        (text.line ? '<p><b>The process:</b> ' + fmt(text.line) + '</p>' : '') + (text.risk ? '<p><b>The biggest risk:</b> ' + fmt(text.risk) + '</p>' : '') +
+        (text.short.length ? '<h4>The 15-minute version</h4>' + list(text.short) : '') +
+        (rows.length ? '<details><summary>The steps, in order</summary>' + (st.lead ? '<p class="small">' + fmt(st.lead) + '</p>' : '') + '<div class="tw"><table class="stack"><thead><tr>' +
+          st.head.map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+          rows.map(function (r) { return '<tr>' + r.map(function (x, i) { return '<td data-l="' + esc(st.head[i] || '') + '">' + fmt(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' + (st.notes.length ? list(st.notes) : '') + '</details>' : '') +
+        (text.ask.length ? '<details id="ask"' + (K.id === 'recruiter' ? ' open' : '') + '><summary>Questions to ask them</summary>' + list(text.ask) + '</details>' : '') +
+        (text.missing.length ? '<p class="small muted"><b>Not on this site yet:</b> ' + fmt(text.missing.join(' ')) + '</p>' : '') + '</details>';
+    }
+    var first = SP.sheets(J.id, K.id)[0];
+    function introBody() {
+      return first ? '<p>' + esc(first.what) + '</p>' + (first.time ? '<p class="small muted">' + esc(first.time.charAt(0).toUpperCase() + first.time.slice(1)) + '.</p>' : '') + (first.ask.length ? '<h4 id="ask">Ask the recruiter</h4>' + list(first.ask) : '')
+        : '<p>An online test before the interviews. Ask which platform it is, how long it takes, and what its rules on AI tools are.</p>';
+    }
+    function learn(b) {
+      var say = b.pieces.filter(function (p) { return p.say; });
+      var links = b.pieces.map(function (p, i) { return link(SP.stepHref(o, b, p), 'Learn: ' + name(p.id) + (p.of > 1 ? ', part ' + p.part + ' of ' + p.of : ''), i === 0); }).join('') +
+        (b.quizN ? link(SP.quizHref(o, b, b.subjects, b.quizN), 'Quiz: ' + M.plural(b.quizN, 'question')) : '') +
+        say.map(function (p) { return link(SP.stepHref(o, b, p, p.follow || p.story ? '#say' : '#drill'), say.length > 1 ? 'Say: ' + name(p.id) : 'Say it out loud'); }).join('');
+      return li(b, b.subjects.slice(0, 3).map(name).join('; ') + (b.subjects.length > 3 ? '; and ' + (b.subjects.length - 3) + ' more' : ''),
+        'Learn for ' + P.mins(b.learnM) + (b.quizN ? ', then a quiz of ' + M.plural(b.quizN, 'question') : '') + (b.sayM ? ', then say it out loud for ' + P.mins(b.sayM) : '') + '.', links);
+    }
+    // Reviews: the missed questions are counted from the answer log once the page is drawn (data-missed).
+    function review(b) {
+      var title = { review: b.short ? 'Redo what you missed' : 'The end of the day: redo what you missed', again: 'Test yourself on everything so far', second: 'Test yourself on day 1', morning: 'The morning of the interview' }[b.type];
+      var what = { review: 'Redo the questions you missed' + (b.short ? '' : ' today') + ', then say again the answers you were unsure of. Nothing new.', again: 'A mixed quiz on everything so far, then say the follow-ups of one block again.',
+        second: 'Before anything new: a quiz on day 1. Testing it again a day later is what makes it stay.', morning: 'Redo your missed questions, at most 10, and read the card again. Nothing new.' }[b.type];
+      var links = b.type === 'again' || b.type === 'second' ? link(SP.quizHref(o, b, b.subjects, 20), 'Quiz: 20 questions', true) : '<span class="small muted" data-missed="' + b.num + '">Counting your missed questions.</span>';
+      if (b.type === 'morning') links += link('#b-1', text ? 'Read the card again' : 'How the round goes') + link('#ask', 'Your questions to ask');
+      return li(b, title, what, links);
+    }
+    function block(b) {
+      if (b.type === 'break') return '<li class="pause">' + (b.long ? 'Long break, ' + b.minutes + ' minutes. Eat, walk, and stay away from screens.' : 'Break, ' + b.minutes + ' minutes. Stand up and drink some water.') + '</li>';
+      if (b.type === 'card') return li(b, 'The job in 15 minutes', 'The process, the biggest risk and the 15-minute version. Pick two questions to ask.', '', cardBody());
+      if (b.type === 'intro') return li(b, 'How this round goes', 'What the round is, how long it takes, and what to ask.', '', introBody());
+      if (b.type === 'learn') return learn(b);
+      if (b.type === 'before') return li(b, 'Right before the call', 'Say your one-minute introduction and your answer to the biggest risk. Pick two questions to ask.',
+        link('#ask', 'Your questions to ask') + link(P.href('behavioral.html', '', o.role), 'Your stories'));
+      return review(b);
+    }
+    function dayName(d) { return d.morning ? 'The morning of the interview' : T.days > 1 ? 'Day ' + d.n : T.days === 1 ? 'Today' : 'Now'; }
+    var days = plan.days.map(function (d) {
+      var from = ((d.blocks.filter(function (b) { return b.num; })[0] || {}).num || 1) - 1, m = d.blocks.reduce(function (a, b) { return a + b.minutes; }, 0);
+      return '<h3 class="plan-day">' + esc(dayName(d)) + ' <span class="small muted">' + P.mins(m) + '</span></h3><ol class="prio-steps plan" style="--from:' + from + '">' + d.blocks.map(block).join('') + '</ol>' +
+        (T.days && !d.morning ? '<p class="small muted">Then sleep a full night. Sleep keeps what you learned.</p>' : '');
+    }).join('');
+    var summary = 'About ' + P.mins(plan.study) + ' of study' + (plan.breaks ? ' and ' + P.mins(plan.breaks) + ' of breaks' : '') + '. It covers ' + plan.used.length + ' of ' + plan.more.length + ' important subjects' +
+      (plan.part.length ? ' (' + plan.part.length + ' of them in part)' : '') + ', the most asked first.' + (plan.left.length ? ' ' + M.plural(plan.left.length, 'subject') + ' did not fit: they are listed at the end.' : '');
+    var chipsOf = function (ids, rest) { return '<div class="chips">' + ids.map(function (id) { return '<a href="' + esc(M.subjectHref(id)) + '">' + esc(name(id)) + (rest && rest.indexOf(id) >= 0 ? ' (the rest)' : '') + '</a>'; }).join('') + '</div>'; };
+    main.innerHTML = '<p class="crumb"><a href="' + esc(M.sheetHref(J.id)) + '">' + esc(J.name) + ': all rounds</a></p>' +
+      '<h1>' + esc(c ? c.employer : J.name) + '</h1>' + (c ? '<p class="muted when">' + esc(c.title) + '</p>' : '') +
+      '<p class="lead">Your plan for the ' + esc(K.name.toLowerCase()) + ', with ' + esc(T.name) + ' left.</p>' +
+      '<div class="card plan-pick"><span class="eyebrow">The round</span>' + chips(window.PLANS.kinds, K.id, 'kind') + '<span class="eyebrow">Time left</span>' + chips(window.PLANS.times, T.id, 'time') + '</div>' +
+      '<section class="card prio" id="plan"><div class="spread"><h2>Your plan</h2><span class="small muted" id="count"></span></div>' +
+      '<div class="bar" id="bar" role="progressbar" aria-label="Blocks done" aria-valuemin="0"><span style="width:0"></span></div>' +
+      '<p>' + esc(summary) + '</p><div class="row go"><span id="next"></span></div>' + days + '</section>' +
+      (plan.left.length || plan.part.length ? '<div class="card" id="left"><h2>Left out: no time</h2><p>These important subjects did not fit' + (T.id !== '2d' ? '. With more time left, they come next, in this order' : '') + '.</p>' + chipsOf(plan.part.concat(plan.left), plan.part) + '</div>' : '') +
+      (plan.less.length ? '<div class="card"><h2>If you finish early</h2><p>Less important for this round.</p>' + chipsOf(plan.less) + '</div>' : '') +
+      '<div class="card"><h2>How this plan works</h2><ul>' +
+      '<li><b>Do the blocks in order.</b> The first ones hold what this interview asks most' + (c ? ', starting with the card for this job' : '') + '.</li>' +
+      '<li><b>Say it first.</b> Read the question, answer out loud, then check the short answer. Open the details only when you missed. The times assume this.</li>' +
+      '<li><b>Test yourself right away.</b> Each block ends with a quiz, then the follow-ups said out loud.</li>' +
+      '<li><b>More time only adds blocks at the end.</b> The first hour is the same for any time left, and your ticks stay when you change it.</li>' +
+      '<li><b>The times are design choices,</b> not research results: ' + S.topic + ' min a topic, ' + S.section + ' min a section, ' + S.quiz + ' min a quiz question, at most ' + S.block + ' min a block. They are in <code>site/data/plans.js</code>.</li></ul>' +
+      (plan.empty.length ? '<p class="small muted">Nothing to learn on this site yet for: ' + esc(plan.empty.map(name).join(', ')) + '.</p>' : '') + '</div>';
+    P.roleLinks(main);
+
+    var ticks = plan.blocks.filter(function (b) { return b.key; });
+    function paintPlan() {
+      var n = 0, next = null;
+      ticks.forEach(function (b) {
+        var on = !!SP.done(o, b.key), row = document.getElementById('b-' + b.num);
+        if (on) n++; else if (!next) next = b;
+        row.classList.toggle('done', on); row.querySelector('input').checked = on;
+      });
+      var bar = document.getElementById('bar');
+      bar.setAttribute('aria-valuemax', ticks.length); bar.setAttribute('aria-valuenow', n); bar.firstChild.style.width = Math.round(100 * n / (ticks.length || 1)) + '%';
+      document.getElementById('count').textContent = n + ' of ' + ticks.length + ' done';
+      document.getElementById('next').innerHTML = next ? '<a class="btn primary" href="' + esc(next.type === 'learn' ? SP.stepHref(o, next, next.pieces[0]) : '#b-' + next.num) + '">' + (n ? 'Next' : 'Start') + ': block ' + next.num + ' <span class="arrow" aria-hidden="true">→</span></a>'
+        : '<b>Every block is done. Rest, then go to the interview.</b>';
+    }
+    main.addEventListener('change', function (e) {
+      var k = e.target.getAttribute('data-key');
+      if (!k || e.target.type !== 'checkbox') return;
+      SP.tick(o, k, e.target.checked);
+      paintPlan();
+    });
+    paintPlan();
+    plan.blocks.filter(function (b) { return b.type === 'review' || b.type === 'morning'; }).forEach(function (b) {
+      SP.missed(b.subjects, function (ids, answered) {
+        var span = main.querySelector('[data-missed="' + b.num + '"]'), most = b.type === 'morning' ? 10 : 20, n = b.type === 'morning' ? 10 : 15;
+        if (!span) return;
+        span.outerHTML = ids.length ? link(SP.redoHref(o, b, ids.slice(0, most)), 'Redo ' + M.plural(Math.min(ids.length, most), 'missed question'), true)
+          : b.subjects.length ? link(SP.quizHref(o, b, b.subjects, n), (answered ? 'Nothing missed. ' : '') + 'Quiz: ' + n + ' questions', true) : '';
+      });
+    });
+    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+  }
+}, { need: ['map', 'plan'], more: function () {
+  var c = Prep.params.get('kind') && Prep.params.get('card');
+  return c && window.StudyPlan.cardFile(c) ? [window.StudyPlan.cardFile(c)] : [];
+} });
 </script>
 </body>
 </html>
