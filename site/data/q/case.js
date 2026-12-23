@@ -34,6 +34,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:cs-01"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "less"
     }
   },
@@ -63,10 +64,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Naming frameworks is not a recommendation. The interviewer wants your reasoning applied to this business.",
       ""
     ],
-    "s": "https://www.capitalonecareers.com/7-tips-to-ace-your-case-interview-101",
+    "s": "https://www.capitalonecareers.com/4-tips-to-ace-your-capital-one-case-interview-101-students",
     "from": [
       "analyst-prep:cs-02"
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   },
   {
     "id": "cs-03",
@@ -100,6 +104,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:cs-03"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -132,7 +137,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.capitalonecareers.com/en/cracking-the-business-analyst-interview-students-101-cdev",
     "from": [
       "analyst-prep:cs-04"
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   },
   {
     "id": "cs-05",
@@ -166,6 +174,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:cs-05"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -201,6 +210,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:cs-06"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -236,6 +246,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:cs-07"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -268,7 +279,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://www.capitalonecareers.com/what-to-expect-during-your-capital-one-interview-students-101",
     "from": [
       "analyst-prep:cs-08"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "ae-case-01",
@@ -278,7 +292,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "q": "Revenue fell from $36,000 to $30,940 in a month. Which part explains it?",
     "x": "                      October   November\nactive drivers          1,000      1,000\nsessions per driver       4.0        3.4\nrevenue per session     $9.00      $9.10\nrevenue               $36,000    $30,940",
@@ -291,18 +306,19 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "Split a total into parts that multiply: drivers x sessions per driver x revenue per session. Only sessions per driver fell, by 15%. The next question is where and when: all stations or a few, from which day, and what changed then.",
+    "e": "Split a total into parts that multiply: drivers x sessions per driver x revenue per session. Only sessions per driver fell, by 15%. The next question is where and when: all stations or a few, from which day, and what changed then. Capital One tells case candidates to expect a good deal of math and to stay organized while thinking out loud; a split like this keeps the numbers in order.",
     "w": [
       "The number of drivers did not change.",
       "It went up a little, so it made the drop smaller.",
       "",
       "Stations are the next split. This table already shows which part moved."
     ],
-    "s": "https://www.aced.io/blog/data-analyst-case-study-interview",
+    "s": "https://www.capitalonecareers.com/en/cracking-the-business-analyst-interview-students-101-cdev",
     "from": [
       "bi-ae:ae-case-01"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -349,7 +365,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "metrics"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "q": "The app gets a new \"reserve a charger\" button. Which main number says whether it works?",
     "o": [
@@ -361,7 +378,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "Tie the main number to the goal: drivers find a free charger. Add two numbers that explain it, such as the share of reservations used. Add one that would show harm, such as minutes a charger sits reserved but empty. incident.io's interview includes a question of this kind: how to measure a new feature.",
+    "e": "Tie the main number to the goal: drivers find a free charger. Add two numbers that explain it, such as the share of reservations used. Add one that would show harm, such as minutes a charger sits reserved but empty. incident.io's interview includes a question of this kind: how to measure a new feature. In experiment terms, the main number is the Overall Evaluation Criterion (OEC), and the number that would show harm is a guardrail metric.",
     "w": [
       "People can tap and still find the charger busy.",
       "Many other things move downloads.",
@@ -373,6 +390,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-case-03"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "more"
     }
   },
@@ -385,7 +403,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "q": "An interviewer says, \"Sessions fell 14% last week. Why?\" What is your first question?",
     "o": [
@@ -404,12 +423,220 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That is a cure before you know the illness.",
       "It may matter later. It does not tell you what happened."
     ],
-    "s": "https://docs.getdbt.com/reference/resource-properties/freshness",
+    "s": "https://docs.getdbt.com/reference/resource-configs/freshness",
     "from": [
       "bi-ae:ae-case-04"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "ana-cs-01",
+    "t": "case",
+    "topics": [
+      "case",
+      "metrics"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Approvals fell from 1,500 to 1,224 in a week. Which step of the funnel broke?",
+    "x": "step              last week   this week\nvisited page         20,000      20,400\nstarted form          6,000       6,120\nsubmitted form        3,000       2,448\napproved              1,500       1,224",
+    "o": [
+      "Visits, because fewer people came",
+      "Form completion: the share of starters who submitted fell from 50% to 40%",
+      "Approval: the share of submitted forms that were approved fell",
+      "Every step fell by about the same share"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Divide each step by the step before it. Visit to start: 30% in both weeks. Start to submit: 50%, then 40%. Submit to approval: 50% in both weeks. Overall, approvals per visit fell from 7.5% to 6.0%, and all of that drop sits at the submit step. Next, check the data (did the form's tracking change that week?), then ask what changed on the form.",
+    "w": [
+      "Visits rose 2%, from 20,000 to 20,400.",
+      "",
+      "1,224 / 2,448 = 50%, the same as last week's 1,500 / 3,000. Approvals fell only because fewer forms arrived.",
+      "Only the submit step changed. The other step rates stayed the same."
+    ],
+    "s": "https://support.google.com/analytics/answer/9327974",
+    "from": [
+      "analyst-interview:ana-cs-01"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "ana-cs-02",
+    "t": "case",
+    "topics": [
+      "case"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Submitted forms fell 20% on Tuesday, all of it in the mobile app, starting the hour a new app version shipped. Web submissions did not change. What do you check first?",
+    "o": [
+      "Whether a competitor launched a promotion",
+      "Whether the new app version still sends the form-submitted event, by comparing the event count with the applications recorded in the back-end database",
+      "Whether marketing spend fell that week",
+      "Whether the approval model needs to be rebuilt"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A drop that starts at a release, on one platform only, points first at the data: the app may have stopped sending the event while real applications kept coming. Compare the event count with a second source, such as the applications table. If both fell, the form itself broke in the new version. If only the events fell, fix the tracking and correct the report. Microsoft's experimentation team checks data quality before it reads any result, because tracking gaps and bugs in a new feature are not uncommon.",
+    "w": [
+      "A competitor would affect web and app alike, and would not start at the hour of a release.",
+      "",
+      "Marketing spend would not hit one platform at the exact hour of a release.",
+      "The approval model acts after a form is submitted. Here the forms themselves are missing."
+    ],
+    "s": "https://www.microsoft.com/en-us/research/uploads/prod/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf",
+    "from": [
+      "analyst-interview:ana-cs-02"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "ana-cs-03",
+    "t": "case",
+    "topics": [
+      "case"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "You estimate yearly use of a new card alert. Assume 2,000,000 cardholders, 15% of them turn the alert on, and each user gets 4 alerts a month. What do you answer?",
+    "o": [
+      "About 1.2 million alerts a year",
+      "About 96 million alerts a year",
+      "About 14.4 million alerts a year, and the 15% sign-up share is the assumption that moves the answer most, so say how you would check it",
+      "About 14.4 million alerts a year, and nothing more, since the number is the answer"
+    ],
+    "a": [
+      2
+    ],
+    "e": "2,000,000 x 15% = 300,000 users. 300,000 x 4 alerts x 12 months = 14.4 million alerts a year. State each assumption with its number before you multiply, so the interviewer can follow and correct it. Then name the assumption that matters most: at 10% or 20% sign-up, the answer moves by a third either way. Capital One says it is just as interested in how you get to your answer as in the answer.",
+    "w": [
+      "That is one month: 2,000,000 x 15% x 4 = 1.2 million. Multiply by 12.",
+      "That assumes every cardholder turns the alert on.",
+      "",
+      "The number is right, but the interviewer also wants your reasoning and the weakest assumption."
+    ],
+    "s": "https://www.capitalonecareers.com/4-tips-to-ace-your-capital-one-case-interview-101-students",
+    "from": [
+      "analyst-interview:ana-cs-03"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-cs-04",
+    "t": "case",
+    "topics": [
+      "case"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A new fraud rule would block 1,000 fraudulent orders a month, saving $150,000. It would also block 4,000 good orders, each with $30 of margin. What do you recommend?",
+    "o": [
+      "Launch it: it stops $150,000 of fraud a month",
+      "Reject it: it blocks four times more good orders than fraud",
+      "Launch it with the trade-off stated: it saves about $30,000 a month net, and propose sending borderline orders to review instead of blocking them, to win back some good orders",
+      "Wait for a rule that blocks no good orders"
+    ],
+    "a": [
+      2
+    ],
+    "e": "A case answer is a recommendation with reasons. Count both sides in the same unit: fraud saved, $150,000; margin lost, 4,000 x $30 = $120,000; net, $30,000 a month. Then name what the numbers leave out, such as good customers who stop buying after a decline, and a way to soften it, such as a review queue for orders near the cutoff. Capital One says your answer should be a recommendation about what steps the business owner should take, and why.",
+    "w": [
+      "That ignores the $120,000 of margin lost on good orders each month.",
+      "The count is not the decision; the dollars are. The rule still saves about $30,000 a month before any loss of goodwill.",
+      "",
+      "No rule is perfect. The choice is where to set the trade-off."
+    ],
+    "s": "https://www.capitalonecareers.com/4-tips-to-ace-your-capital-one-case-interview-101-students",
+    "from": [
+      "analyst-interview:ana-cs-04"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "ana-cs-05",
+    "t": "case",
+    "topics": [
+      "case",
+      "metrics"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A lender asks for three numbers that show whether its buy now, pay later loans (short installment loans offered at checkout) are healthy. Which set is best?",
+    "o": [
+      "App downloads, page views and social media followers",
+      "Loan volume growth against last year, the share of loans 30 or more days late compared by vintage, and revenue minus losses and funding cost per loan",
+      "Total loans ever made, total customers ever and total revenue ever",
+      "Number of employees, office space and marketing spend"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Cover growth, credit quality and profit, each with a clear definition. Growth: volume this period against the same period last year. Quality: delinquency by vintage, meaning loans made in the same month compared at the same age, so a flood of new loans does not dilute the rate. Profit: revenue per loan minus losses and the cost of funding it. The OCC calls vintage tables and charts the most fundamental tools for managing a loan portfolio.",
+    "w": [
+      "These measure attention, not whether loans are repaid or make money.",
+      "",
+      "Running totals only go up, so they hide a recent decline.",
+      "These are inputs. They do not show results."
+    ],
+    "s": "https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/credit-card-lending/pub-ch-credit-card.pdf",
+    "from": [
+      "analyst-interview:ana-cs-05"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-cs-06",
+    "t": "case",
+    "topics": [
+      "case"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Branch A approved 90 of 100 applications (90%). Branch B approved 100 of 400 (25%). What is the overall approval rate for the two branches together?",
+    "o": [
+      "57.5%",
+      "38%",
+      "25%",
+      "90%"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Add the counts first, then divide: (90 + 100) / (100 + 400) = 190 / 500 = 38%. The simple average of the two rates, 57.5%, counts a branch with 100 applications the same as one with 400. A proportion compares a part with the whole it comes from, so the numerator (approvals) must be a subset of the denominator (applications).",
+    "w": [
+      "That is the average of 90% and 25%. It weights a small branch the same as a large one.",
+      "",
+      "That is Branch B's rate alone.",
+      "That is Branch A's rate alone."
+    ],
+    "s": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section1.html",
+    "from": [
+      "analyst-interview:ana-cs-06"
+    ],
+    "imp": {
+      "analyst": "more"
     }
   }
 ]);

@@ -210,7 +210,7 @@ What stands out:
 | 2026 features that change what you check (15 rows) | `guide.html#sup-dep-compare`, Less important |
 | How to phrase checks in a customer case: ask the customer to run it, because support does not log in | `guide.html#sup-dep-map` and the "How to use this" box of `guide.html#sup-dep-scenarios` |
 
-After the second pass, the Deployment guide has 23 sections, 46 customer scenarios, 32 pattern questions and 69 practice questions, with 79 quiz questions (62 More important) and 115 term cards (84 More important) in its 7 topics. It cites 394 distinct pages, 252 of them on docs.aws.amazon.com. Before each push: `node check-data.js` on a clean copy found no problems, `node tests/serve-test.js` passed 41 of 41, every link into an interview guide resolved to its anchor (49 in the section file), and the page was drawn in headless Chrome at iPad width.
+After the second pass, the Deployment guide has 23 sections, 46 customer scenarios (48 after the check of 2026-12-23), 32 pattern questions and 69 practice questions, with 79 quiz questions (62 More important) and 115 term cards (84 More important) in its 7 topics. It cites 394 distinct pages, 252 of them on docs.aws.amazon.com. Before each push: `node check-data.js` on a clean copy found no problems, `node tests/serve-test.js` passed 41 of 41, every link into an interview guide resolved to its anchor (49 in the section file), and the page was drawn in headless Chrome at iPad width.
 
 ### Facts that changed since the first pass
 

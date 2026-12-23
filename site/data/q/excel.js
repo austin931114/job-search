@@ -325,7 +325,212 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-ex-02"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-ex-01",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Commission tiers start at 0, 10,000 and 50,000 in A2:A4, with rates of 2%, 3% and 4% in B2:B4. Sales of 23,500 are in D2. Which formula returns the right rate, 3%?",
+    "o": [
+      "`=XLOOKUP(D2, A2:A4, B2:B4)`",
+      "`=XLOOKUP(D2, A2:A4, B2:B4, , -1)`",
+      "`=XLOOKUP(D2, A2:A4, B2:B4, , 1)`",
+      "`=XLOOKUP(D2, B2:B4, A2:A4, , -1)`"
+    ],
+    "a": [
+      1
+    ],
+    "e": "XLOOKUP's fifth argument, match_mode, decides what happens when there is no exact match. The default, 0, is exact match only, so 23,500 returns #N/A. Match mode -1 returns the exact match or, if there is none, the next smaller item: 10,000, so 3%. Match mode 1 takes the next larger item instead. Microsoft's own tax rate example uses 1 because its table lists each bracket by its top income. This table lists each tier by its starting amount, so -1 fits.",
+    "w": [
+      "The default match mode is exact match, so 23,500 finds nothing and returns #N/A.",
+      "",
+      "Match mode 1 takes the next larger item, 50,000, which gives 4%.",
+      "The arrays are swapped: this looks for 23,500 among the rates."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/functions/xlookup-function",
+    "from": [
+      "analyst-interview:ana-ex-01"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-ex-02",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Sales amounts are in C2:C500, regions in B2:B500 and dates in A2:A500. Which formula totals East sales on or after the date in F1?",
+    "o": [
+      "`=SUMIFS(C2:C500, B2:B500, \"East\", A2:A500, \">=F1\")`",
+      "`=SUMIFS(C2:C500, B2:B500, \"East\", A2:A500, \">=\"&F1)`",
+      "`=SUMIF(B2:B500, \"East\", C2:C500, A2:A500, \">=\"&F1)`",
+      "`=SUMIFS(A2:A500, B2:B500, \"East\", C2:C500, \">=\"&F1)`"
+    ],
+    "a": [
+      1
+    ],
+    "e": "SUMIFS takes the range to add first, then pairs of a range to test and its condition. A condition with a comparison sign goes in double quotation marks. To compare with the value in a cell, join the sign and the cell with &, as Microsoft's SUMIF example does with `\">\" & C2`. Inside the quotation marks, F1 is only text.",
+    "w": [
+      "Inside the quotation marks, F1 is the text \"F1\", not the date in cell F1. Join the sign to the cell with &.",
+      "",
+      "SUMIF takes one condition, and its range to add comes last. Use SUMIFS for two conditions.",
+      "The first range must be the one to add (C), and the date condition must test the dates (A)."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/functions/sumif-function",
+    "from": [
+      "analyst-interview:ana-ex-02"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "ana-ex-03",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Rates run across row 1 (B1:F1), and amounts run down column A (A2:A20). You write one formula in B2, amount times rate, and fill it right and down. Which formula works in every cell?",
+    "o": [
+      "`=A2*B1`",
+      "`=$A$2*$B$1`",
+      "`=$A2*B$1`",
+      "`=A$2*$B1`"
+    ],
+    "a": [
+      2
+    ],
+    "e": "A dollar sign fixes the part it stands in front of. $A2 keeps column A as you fill right, and lets the row change as you fill down. B$1 keeps row 1 as you fill down, and lets the column change as you fill right. Microsoft's table shows the same: copied two rows down and two columns right, A$1 becomes C$1 and $A1 becomes $A3. In Excel for Windows, pressing F4 while the reference is selected cycles through the four forms.",
+    "w": [
+      "Both references move: filled right, A2 becomes B2, and filled down, B1 becomes B2.",
+      "Fully fixed, so every cell shows the same product, A2 times B1.",
+      "",
+      "This locks the wrong parts: the row of the amount and the column of the rate."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/switch-between-relative-absolute-and-mixed-references",
+    "from": [
+      "analyst-interview:ana-ex-03"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-ex-04",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Your PivotTable's source is the range A1:F500. This week you pasted 60 new rows below it, in rows 501 to 560, and clicked Refresh. The totals did not change. Why?",
+    "o": [
+      "Refresh does not read pasted data",
+      "PivotTables update only when you reopen the file",
+      "The source range still ends at row 500. Turn the data into an Excel table, or change the source, so new rows are included when you refresh",
+      "The new rows must be sorted first"
+    ],
+    "a": [
+      2
+    ],
+    "e": "A PivotTable reads the source range it was built on, so rows pasted below that range are left out, even after Refresh. Microsoft advises formatting the data as a table: rows added to a table are included automatically when you refresh. In most Excel versions you still have to refresh after any change. Newer Microsoft 365 builds, only in the Insider program as of December 2026, add Auto Refresh for data in the same workbook.",
+    "w": [
+      "Refresh reads whatever is in the source range, pasted or typed. The new rows are outside it.",
+      "Refresh updates the PivotTable at once. Refresh on open is an option, not the only way.",
+      "",
+      "Order does not matter to a PivotTable."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
+    "from": [
+      "analyst-interview:ana-ex-04"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "ana-ex-05",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A SUM of an imported amount column gives a total far below what you expected. Many of the cells are left-aligned and show a small green triangle. What is the likely cause, and the fix?",
+    "o": [
+      "The column is formatted as Currency; change it to General",
+      "The amounts are numbers stored as text, which SUM skips; convert them with Convert to Number or VALUE",
+      "Some rows are hidden, and SUM skips hidden rows",
+      "SUM cannot add more than 255 numbers"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Left alignment and the green triangle are Excel's signs of numbers stored as text. SUM ignores text inside a range, so those rows drop out of the total without any error. Select the cells and choose Convert to Number from the error indicator, or use VALUE in a helper column and paste the results back as values. To check, compare `=COUNT(C2:C500)`, which counts only real numbers, with `=COUNTA(C2:C500)`, which counts every filled cell.",
+    "w": [
+      "A format changes how a number looks, not whether SUM adds it.",
+      "",
+      "SUM adds hidden rows too. SUBTOTAL and AGGREGATE are the functions that can skip them.",
+      "SUM takes up to 255 arguments, but one range argument can hold many more cells."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/convert-numbers-stored-as-text-to-numbers-in-excel",
+    "from": [
+      "analyst-interview:ana-ex-05"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "ana-ex-06",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "You must combine 24 monthly CSV exports of 150,000 rows each, then refresh the result every month. What is the best approach in Excel?",
+    "o": [
+      "Paste all of them into one worksheet",
+      "Split them across four worksheets and add formulas that total across the sheets",
+      "Append them with Power Query and load the result into the Data Model, or use a database, because 3.6 million rows do not fit on one worksheet",
+      "Ask for the data as one PDF report instead"
+    ],
+    "a": [
+      2
+    ],
+    "e": "A worksheet holds at most 1,048,576 rows by 16,384 columns, and 24 x 150,000 = 3.6 million rows. Power Query can append tables that share the same columns, and it records each step, so the next refresh repeats them. In 64-bit Excel the Data Model has no fixed size limit beyond your computer's memory, and you can build a PivotTable on it. When the data keeps growing, or several people need it, a database queried with SQL is the better home.",
+    "w": [
+      "A worksheet holds at most 1,048,576 rows. 24 x 150,000 = 3.6 million.",
+      "It would fit, but every monthly refresh means pasting and checking by hand, and totals across sheets are easy to break.",
+      "",
+      "A PDF cannot be analyzed or refreshed."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/excel-specifications-and-limits",
+    "from": [
+      "analyst-interview:ana-ex-06"
+    ],
+    "imp": {
+      "analyst": "less"
     }
   }
 ]);
