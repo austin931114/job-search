@@ -130,7 +130,7 @@
 
   D['linux-perms'] = {
     title: 'Why a key file needs chmod 400',
-    caption: 'The three digits are the owner, the group, and everyone else, and each is read (4) plus write (2) plus execute (1). chmod 400 lets only the owner read the key. SSH refuses a private key that others can read, with "UNPROTECTED PRIVATE KEY FILE". On the server, ~/.ssh needs 700 and authorized_keys needs 600.',
+    caption: 'The three digits are the owner, the group, and everyone else, and each is read (4) plus write (2) plus execute (1). chmod 400 lets only the owner read the key. SSH refuses a private key that others can read, with "UNPROTECTED PRIVATE KEY FILE". On the server, sshd ignores ~/.ssh and authorized_keys when other users can write to them, so use 700 and 600.',
     w: 560, h: 190, narrow: true,
     qs: ['lin-25', 'lin-07'],
     body: function () {
@@ -482,7 +482,7 @@
 
   D['lp-star'] = {
     title: 'A STAR answer, with time where it counts',
-    caption: 'Amazon calls STAR one way to structure an answer, not a rule. The widths are a rule of thumb, not Amazon guidance: keep the setup short, spend most of the time on what you did, and end with a result you can measure.',
+    caption: 'Amazon\'s interview guide calls STAR the cornerstone of its behavioral interviews, with answers of 2 to 3 minutes. The widths are a rule of thumb, not Amazon guidance: keep the setup short, spend most of the time on what you did, and end with a result you can measure.',
     w: 760, h: 140,
     qs: [],
     body: function () {

@@ -1904,7 +1904,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The green, yellow, or red status of an OpenSearch domain, based on whether its primary and replica shards are assigned to nodes.",
     "more": "Green: all shards assigned. Yellow: all primaries assigned, at least one replica not. Red: at least one primary shard unassigned, so part of the data is unavailable. `GET _cluster/allocation/explain` says why a shard is unassigned.",
-    "ex": "A single-node domain is always yellow, because there is no second node to hold the replicas. Adding a node, or setting replicas to 0, turns it green.",
+    "ex": "A single-node domain stays yellow while its indexes ask for replicas, because a replica can't sit on the same node as its primary. Adding a node, or setting replicas to 0, turns it green.",
     "test": "Red is urgent: data is missing and automated snapshots fail. Yellow means less redundancy, but all data is searchable. Common causes: failed nodes, low disk space, high JVM memory pressure.",
     "see": [
       "opensearch",

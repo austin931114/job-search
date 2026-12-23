@@ -710,7 +710,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "LAST_VALUE returns the value at the last row of the window frame, not of the partition. With ORDER BY, the default frame runs from the partition start through the last peer of the current row, so the last row of the frame is the current row. Extend the frame to UNBOUNDED FOLLOWING, or use FIRST_VALUE with ORDER BY d DESC. Snowflake is different: its documentation says that LAST_VALUE covers the whole window when you name no frame.",
+    "e": "LAST_VALUE returns the value at the last row of the window frame, not of the partition. With ORDER BY, the default frame runs from the partition start through the last peer of the current row, so the last row of the frame is the current row. Extend the frame to UNBOUNDED FOLLOWING, or use FIRST_VALUE with ORDER BY d DESC. Snowflake is different: its LAST_VALUE reference page says the function covers the whole window when you name no frame.",
     "w": [
       "There are no NULLs here; IGNORE NULLS changes how NULL values are handled, not the frame.",
       "PARTITION BY only separates SKUs; removing it would mix SKUs and keep the same frame problem.",
@@ -1352,7 +1352,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "It returns every ID that appears more than once, so an empty result is the proof. dbt's `unique` test works the same way: it fails when it finds rows.",
+    "e": "It returns every ID that appears more than once, so an empty result is the proof. dbt's `unique` test works the same way: dbt's data tests page says a test fails when its query returns rows, and this one returns the repeated values.",
     "w": [
       "One number alone proves nothing. You would have to compare it with the number of rows.",
       "It hides repeats instead of finding them.",

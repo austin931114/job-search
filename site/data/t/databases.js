@@ -1531,7 +1531,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Performance Insights",
       "database load"
     ],
-    "short": "The CloudWatch tool that breaks database load down by SQL statement, wait event, host and user, and that replaced Performance Insights, which ended on July 31, 2026.",
+    "short": "The CloudWatch tool that breaks database load down by SQL statement, wait event, host and user, and that replaced the Performance Insights dashboard in mid-2026. The Performance Insights API still works.",
     "more": "Database load counts average active sessions: how many sessions are running or waiting at each moment. Standard mode is the default; Advanced mode adds execution plans, lock analysis and per-query statistics.",
     "ex": "CPU on RDS for PostgreSQL sits at 100 percent. Database Insights shows one `SELECT` causing most of the load, mostly on CPU, and `EXPLAIN` on that statement shows a sequential scan.",
     "test": "Which SQL causes the load: Database Insights. Operating system detail per process: Enhanced Monitoring. Who changed the instance: CloudTrail. Configuration history: AWS Config.",

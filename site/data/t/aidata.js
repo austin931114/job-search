@@ -108,7 +108,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "When someone asks something similar, the tool can copy a pattern that you checked.",
     "ex": "\"Revenue by city last month,\" stored with the query that finance approved.",
     "vs": "A test question checks the tool. A verified query teaches it.",
-    "test": "Start with the questions that people ask most.",
+    "test": "Start with the questions that people ask most (our advice).",
     "see": [
       "ai-test-questions",
       "text-to-sql"

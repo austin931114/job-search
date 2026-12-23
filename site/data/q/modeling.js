@@ -65,7 +65,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Joining a header row to many line rows repeats the header value once per line, which recreates the same double count."
     ],
-    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/allocated-fact",
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/allocated-fact/",
     "from": [
       "data-ai-prep:mod-02"
     ],
@@ -101,7 +101,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "One row per account per day is the correct periodic snapshot grain; the sum across time is what breaks.",
       "A transaction table stores movements such as deposits; summing movements is valid, but summing balances is still wrong in any table."
     ],
-    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact",
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/additive-semi-additive-non-additive-fact/",
     "from": [
       "data-ai-prep:mod-03"
     ],
@@ -171,7 +171,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A periodic snapshot summarizes a period, so it shows levels over time, not each claim's milestone dates.",
       "A factless table has no numeric measures, but the request needs lag durations."
     ],
-    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/accumulating-snapshot-fact-table",
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/accumulating-snapshot-fact-table/",
     "from": [
       "data-ai-prep:mod-05"
     ],
@@ -206,7 +206,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A product row is not per store or per day, so it cannot record where and when the product was on promotion.",
       "A promotion dimension describes promotions; nothing in it records which products in which stores on which days were covered."
     ],
-    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/factless-fact-table",
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/factless-fact-table/",
     "from": [
       "data-ai-prep:mod-06"
     ],
@@ -277,7 +277,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Users filter and group by these values, so dropping them removes analysis the business needs."
     ],
-    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/junk-dimension",
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/junk-dimension/",
     "from": [
       "data-ai-prep:mod-08"
     ],
@@ -312,7 +312,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Each fact row can match two date rows, so amounts can double and the two roles blur together.",
       ""
     ],
-    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/role-playing-dimension",
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/role-playing-dimension/",
     "from": [
       "data-ai-prep:mod-09"
     ],
@@ -382,7 +382,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Type 0 never changes the attribute, so the current region view is lost."
     ],
-    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-6",
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/type-6/",
     "from": [
       "data-ai-prep:mod-11"
     ],
@@ -418,7 +418,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The natural key matches both versions, so the sale would be counted twice and the version in effect is lost.",
       "The dimension history is already correct; the fact is late, not the dimension."
     ],
-    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/late-arriving-fact",
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/late-arriving-fact/",
     "from": [
       "data-ai-prep:mod-12"
     ],
@@ -453,7 +453,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Deleting ended links fixes 2026 reports but makes reports for earlier years lose real joint ownership.",
       ""
     ],
-    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/multivalued-dimension-bridge-table",
+    "s": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/multivalued-dimension-bridge-table/",
     "from": [
       "data-ai-prep:mod-13"
     ],

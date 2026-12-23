@@ -429,7 +429,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Age is measured from the newest `_etl_loaded_at` value, not from midnight."
     ],
-    "s": "https://docs.getdbt.com/reference/resource-properties/freshness",
+    "s": "https://docs.getdbt.com/reference/resource-configs/freshness",
     "from": [
       "data-ai-prep:pipe-13"
     ],
@@ -495,7 +495,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The check happens when the constraint is added, not at OPTIMIZE.",
       ""
     ],
-    "s": "https://docs.delta.io/latest/delta-constraints.html",
+    "s": "https://docs.delta.io/delta-constraints/",
     "from": [
       "data-ai-prep:pipe-15"
     ]

@@ -42,7 +42,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "task execution role"
     ],
     "short": "The IAM role ECS uses, not your code, to start a task: fetch secrets and, on Fargate, pull the image and send logs.",
-    "more": "Image pulls denied, or failures fetching secrets at start, point here. On EC2 instances, the instance's role pulls the image.",
+    "more": "Image pulls denied, or failures fetching secrets at start, point here. On EC2 instances that you run, the instance's role pulls the image by default. On ECS Managed Instances, as on Fargate, the execution role does.",
     "ex": "It needs permission to get an ECR login token and to read the image.",
     "vs": "The task role is for the app's own calls to AWS.",
     "test": "Fails at start: execution role. App call fails while running: task role.",

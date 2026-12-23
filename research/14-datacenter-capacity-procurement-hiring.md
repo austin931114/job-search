@@ -1,6 +1,6 @@
 # Data center capacity, procurement, and supply chain roles: what hiring tests, research 2026-12-16
 
-None of the eight target employers publishes an Excel test, a case round, or a technical assessment for these roles. The knowledge they ask for has to be read from their postings: data center power and cooling vocabulary, capacity arithmetic, the sourcing and purchase-to-pay cycle, lead times and freight, and Excel. Only Microsoft and Google publish how they interview. Both use structured interviews, and Microsoft recommends the STAR(R) answer format. CoreSite, Vantage, Aligned, and Legrand publish values with names, which the behavioral drill uses. The practice track built from this research is `datacenter-ops-prep/`.
+None of the eight target employers publishes an Excel test, a case round, or a technical assessment for these roles. The knowledge they ask for has to be read from their postings: data center power and cooling vocabulary, capacity arithmetic, the sourcing and purchase-to-pay cycle, lead times and freight, and Excel. Only Microsoft and Google publish how they interview for roles like these. Nebius publishes interview steps for its engineering roles only. Microsoft and Google both use structured interviews, and Microsoft recommends the STAR(R) answer format. CoreSite, Vantage, Aligned, and Legrand publish values with names, which the behavioral drill uses. The practice track built from this research is `datacenter-ops-prep/`.
 
 ## How the pages use this
 
@@ -26,7 +26,7 @@ Marking used below: **[posting]** the employer's own job posting; **[employer]**
 |---|---|---|---|---|
 | CoreSite, Data Center Capacity Analyst, Reston (ReqId 1997) | Space and power inventory, floor plans, electrical and mechanical drawings, capacity dashboards for product, sales engineering, and management; 3 to 5 years | AutoCAD, Revit, Tableau or Power BI | $96,000 to $113,200 | [posting] |
 | Hines, Infrastructure Analyst II, Ashburn (2026-16735) | Install requests, power-down and single-sided events, root cause reports on power issues, "Assist with rack level capacity management and MOA monitoring", 24/7 phone on-call; 2+ years of data center experience | Advanced Microsoft Office | Not stated | [posting] |
-| Microsoft, Site Procurement Manager, Dulles (200066498) | Construction material management in CO+I Global Supply Chain: RFI and RFP, pricing and negotiation, purchase and change orders, supplier audits, scorecards and business reviews; Microsoft Cloud background check | None named | IC4 $97,600 to $188,400; IC5 $116,900 to $203,600 | [posting]; listing removed by 2026-10-31 |
+| Microsoft, Site Procurement Manager, Dulles (200066498) | Construction material management in CO+I Global Supply Chain: RFI and RFP, pricing and negotiation, purchase and change orders, supplier audits, scorecards and business reviews; Microsoft Cloud background check | None named | IC4 $97,600 to $188,400; IC5 $116,900 to $203,600 | [posting]; live on 2026-12-23: created 2026-11-09, updated 2026-12-04, same pay ranges, many US locations with Dulles and Boydton among them |
 | Vantage, Senior Procurement Analyst, Ashburn | OFCI package: switchgear, transformers, skids, CRAHs, chillers, generators, UPSs; RFIs and RFQs; quotes, change orders, back charges; 3+ years; 3 days on site | None named | Not stated | [posting], read on a Built In copy; R24371 and R25496 could not be opened |
 | Aligned, Associate Procurement Manager (JR101129) | Critical power and cooling equipment: RFPs, bid leveling, POs and change orders, lead times and capacity constraints, cost models, factory visits; 1 to 3 years | "Strong Excel skills" | Not stated | [posting] |
 | Legrand, Logistics Analyst (1695), remote | Freight spend, accessorials, carrier performance, transportation RFQs and RFPs, KPI scorecards; up to 25% travel | Advanced Excel required; Power BI, Tableau, SQL, or Access preferred; TMS, ERP, freight audit systems | Not stated | [posting] |
@@ -43,14 +43,15 @@ Oracle 351461 (Senior Data Engineer) and 343266 (Program Manager 3) belong to ot
 - **Google** [employer]: the re:Work guide (updated March 2026) describes structured interviewing with the same questions and grading scale for each candidate, behavioral and hypothetical questions, and rubrics that often describe poor, borderline, solid, and outstanding answers. It names role-related knowledge, problem solving, and leadership. It does not name STAR.
 - **CoreSite** [posting]: no stages. Offers depend on a background check and a 5-panel drug test where the law permits. AI tools may help review applications; humans make the decisions. No visa sponsorship.
 - **Oracle** [candidate report]: search snippets of Oracle's own hiring blog list application, recruiter screen, technical screen, hiring team, offer, then background and drug check. The blog pages refused automated reads, so this is unverified.
-- **Hines, Vantage, Aligned, Legrand, Nebius**: no stages published.
+- **Hines, Vantage, Aligned, Legrand**: no stages published (Hines not re-checked on 2026-12-23).
+- **Nebius** [employer]: interview pages for backend, frontend and SRE engineers only: a reply within three business days, a recruiter call, interviews of one hour each, a final meeting, all on Zoom. None for logistics roles.
 
 ## Values and how answers are scored
 
 | Employer | Published values | Scoring method published |
 |---|---|---|
 | CoreSite | Commitment to Excellence, Build Connections, Own It, Do the Right Thing, Have Fun, Win as a Team [employer] | No |
-| Microsoft | Respect, integrity, accountability, growth mindset; customer obsession and One Microsoft on the interview tips page [employer] | Structured interviews; STAR(R) recommended |
+| Microsoft | Respect, integrity, accountability, growth mindset. The interview tips page lists the culture traits it interviews for: growth mindset, diverse and inclusive, One Microsoft, customer obsession, the values, and manager expectations [employer] | Structured interviews; STAR(R) recommended |
 | Google | Not values: role-related knowledge, problem solving, leadership [employer] | Rubrics per question |
 | Vantage | Trust, accountability, respect, agility, each defined; a posting adds "No Ego and No Arrogance" [employer] | No |
 | Aligned | "The Aligned DNA": Safety First, Always; Integrity in Every Action; Inspiring Innovation; Pursuing Excellence; Lead With Humility; Invest in Shared Wins; Making an Impact [employer] | No. The posting lists competencies such as Analytical, Business Acumen, Cost Consciousness, Ethics, Planning/Organizing |
@@ -64,15 +65,15 @@ Each line gives the fact and its primary source. Full links are in the sources l
 
 ### Power
 - Power path: utility, MV switchgear, transformer, LV switchgear with the generator transfer, UPS, PDU, RPP or busway, rack PDU [vendor: Schneider Electric WP75; Vertiv].
-- kW = V × A × power factor; three-phase uses √3; 208 V × 24 A × 1.732 = 8.6 kVA [vendor: Vertiv].
-- Continuous load runs 3 hours or more; the device is sized at 125% of it, so it runs at 80% [IAEI Magazine, citing the 2014 NEC]. The 2026 NEC 120.5(E) removes the 125% factor from load calculations only [NFPA blog, 2026-01-29]. Name the edition when quoting.
+- Single phase: kW = V × A × power factor ÷ 1,000. Three phase: kVA = line-to-line V × A × 1.732 ÷ 1,000, so 208 V × 24 A × 1.732 ÷ 1,000 = 8.6 kVA, and kW = kVA × power factor [vendor: Vertiv].
+- Continuous load runs 3 hours or more; the device is sized at 125% of it, so it runs at 80% [IAEI Magazine, citing the 2014 NEC]. The 2026 NEC 120.5(E) removes the 125% factor from load calculations only [NFPA blog, 2026-01-29; the blog did not load on 2026-12-23, and EC&M's article on 2026 NEC load calculations says the same]. Breaker sizing at 125% stays (210.20(A)). Name the edition when quoting.
 - Redundancy designs: capacity (N), isolated redundant, parallel redundant (N+1), distributed redundant, system plus system (2N, 2N+1) [vendor: WP75].
 - Tiers I to IV: basic capacity, redundant capacity, concurrently maintainable, fault tolerant; uptime percentages were removed from the standard in 2009 [Uptime Institute Journal]. Verified 3 of 3.
 
 ### Cooling
 - ASHRAE recommended 18 to 27 °C for A1 to A4; allowable A1 15 to 32, A2 10 to 35, A3 5 to 40, A4 5 to 45; H1 recommended 18 to 22, allowable 15 to 25; liquid classes W17 to W+ [standard: ASHRAE TC 9.9 reference card]. Verified 3 of 3.
 - CRAC is DX; CRAH uses chilled water; aisle separation prevents mixing; hybrid liquid cooling removes most but not all heat by liquid [standard: DOE best practices guide, July 2024].
-- PUE = total facility energy ÷ IT energy, over a full year or at least a typical month [vendor: The Green Grid WP49]. WUE in L/kWh, CUE in kg CO2e per kWh [The Green Grid WP35, WP32].
+- PUE = total facility energy ÷ IT energy, over a full year or at least a typical month [industry consortium: The Green Grid WP49]; standardized as ISO/IEC 30134-2, second edition 2026-01-16. Industry average 1.52 in 2026 [Uptime Institute survey 2026]. WUE in L/kWh, CUE in kg CO2e per kWh [The Green Grid WP35, WP32].
 
 ### Capacity and colocation
 - Stranded, spare, idle, and safety margin capacity; five capacities that can strand the rest; margins of 10% to 20%, 30% or more with weak change control [vendor: Schneider Electric WP150].
@@ -92,7 +93,7 @@ Each line gives the fact and its primary source. Full links are in the sources l
 - UCC 2-319 FOB shipping point and destination [standard: Cornell LII].
 - Reorder point and safety stock [NC State SCRC]; EOQ with a worked example [eCampusOntario open textbook].
 - NMFC class 50 to 500 from density, handling, stowability, liability [industry body: NMFTA]; LTL usually 1 to 6 pallets [NMFTA].
-- Accessorials [vendor: Old Dominion Freight Line]; demurrage and detention [standard: FMC, 46 CFR 545.5]; HTS 10-digit codes [standard: ITA]; bill of lading contents [standard: 49 CFR 373.101].
+- Accessorials [vendor: Old Dominion Freight Line]; demurrage and detention, which FMC rules treat together as charges for the use of marine terminal space or shipping containers, not including freight [standard: FMC, 46 CFR 545.5 and 541.3]; HTS 10-digit codes [standard: ITA]; bill of lading contents [standard: 49 CFR 373.101].
 
 ### Excel and SQL
 - XLOOKUP, VLOOKUP defaults, SUMIFS, PivotTables, FORECAST.ETS, IFERROR [vendor: Microsoft Support].
@@ -122,26 +123,31 @@ Postings and employer pages
 - CoreSite, Data Center Capacity Analyst: https://jobs.jobvite.com/coresite-careers/job/oLZEAfwI
 - CoreSite careers and values: https://www.coresite.com/about/careers
 - Hines, Infrastructure Analyst II: https://careers-hines.icims.com/jobs/16735/infrastructure-analyst-ii/job
+- Microsoft, Site Procurement Manager (200066498), live again on 2026-12-23: https://apply.careers.microsoft.com/careers/job/1970393557070157
 - Microsoft interview tips: https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips
 - Google re:Work, structured interviewing: https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices
 - Vantage careers and values: https://vantage-dc.com/company/careers
 - Vantage Senior Procurement Analyst (Built In copy): https://builtin.com/job/senior-procurement-analyst-na/8936185
 - Aligned postings: https://aligneddc.wd12.myworkdayjobs.com/aligneddc
-- Aligned values: https://www.aligneddc.com/about/
+- Aligned values: https://aligneddc.com/about-aligned/
 - Legrand Logistics Analyst: https://iadugs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/1695
 - Legrand values: https://legrand.us/about-us/our-story
 - Nebius posting: https://careers.nebius.com/?gh_jid=5032834101
+- Nebius, interview steps for backend engineers (read 2026-12-23): https://nebius.com/careers/interviews/backend
 
 Power and cooling
 - Schneider Electric WP75, UPS configurations: https://www.se.com/us/en/download/document/SPD_SADE-5TPL8X_EN/
 - Vertiv, power definitions: https://www.vertiv.com/en-us/support/faqs/power-distribution/power-definitions-and-terms/
 - IAEI Magazine, 100% vs 80%: https://iaeimagazine.org/magazine/2016/07/19/100-vs-80-choosing-the-right-ocpd-solution/
 - NFPA, 2026 NEC changes: https://www.nfpa.org/news-blogs-and-articles/blogs/2026/01/29/2026-nec-key-changes
+- EC&M, NEC load calculations (read 2026-12-23): https://www.ecmweb.com/national-electrical-code/article/55384556/nec-general-requirements-for-branch-circuit-feeder-and-service-load-calculations
 - Uptime Institute Journal, tiers: https://journal.uptimeinstitute.com/explaining-uptime-institutes-tier-classification-system/
 - ASHRAE TC 9.9 reference card: https://www.ashrae.org/file%20library/technical%20resources/bookstore/supplemental%20files/therm-gdlns-5th-r-e-refcard.pdf
 - ASHRAE power white paper: https://www.ashrae.org/File%20Library/Technical%20Resources/Bookstore/ASHRAE_TC0909_Power_White_Paper_22_June_2016_REVISED.pdf
 - DOE best practices guide for data center design (2024): https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf
 - The Green Grid WP49, PUE: https://www.thegreengrid.org/system/files/store/WP49-PUE%20A%20Comprehensive%20Examination%20of%20the%20Metric_v6.pdf
+- IEC webstore, ISO/IEC 30134-2:2026 (read 2026-12-23): https://webstore.iec.ch/en/publication/111538
+- Uptime Institute Global Data Center Survey 2026 (read 2026-12-23): https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2026
 - ENERGY STAR, 16 more ways: https://www.energystar.gov/products/data_center_equipment/16-more-ways-cut-energy-waste-data-center
 
 Capacity and market
@@ -169,6 +175,7 @@ Supply and logistics
 - NMFTA, LTL vs FTL: https://nmfta.org/ltl-vs-full-truckload-shipping-whats-the-difference/
 - Old Dominion, accessorial charges: https://odfl.com/us/en/resources/freight-knowledge/odfl-blog/what-your-accessorial-charges-mean.html
 - FMC, detention and demurrage: https://www.fmc.gov/detention-and-demurrage/
+- Cornell LII, 46 CFR 545.5 and 541.3: https://www.law.cornell.edu/cfr/text/46/545.5 and https://www.law.cornell.edu/cfr/text/46/541.3
 - eCFR, 49 CFR 373.101: https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-373/subpart-A/section-373.101
 
 Excel and SQL

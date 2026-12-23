@@ -90,7 +90,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "Say the unit, what is included, what is left out, and which date applies. A new analyst needs the same four facts. If a person would misread the table, so will the tool.",
+    "e": "Snowflake advises describing every table and column. Which facts go in is our advice: say the unit, what is included, what is left out, and which date applies. A new analyst needs the same four facts. If a person would misread the table, so will the tool.",
     "w": [
       "It repeats the name and adds nothing.",
       "A warning without a rule.",
@@ -261,7 +261,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "When someone asks a similar question, the assistant can follow the example instead of inventing a join. Start with the questions people ask most.",
+    "e": "When someone asks a similar question, the assistant can follow the example instead of inventing a join. Start with the questions people ask most (our advice).",
     "w": [
       "Age does not make a query right.",
       "",
