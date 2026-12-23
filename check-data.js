@@ -186,6 +186,7 @@ GD.forEach((s) => {
   if (!isStr(s.title)) bad(w, 'no title');
   if (!isStr(s.html) && !Array.isArray(s.blocks)) bad(w, 'no html and no blocks');
   const body = s.html || JSON.stringify(s.blocks || []);
+  (s.blocks || []).forEach((b, i) => { if (b.tier != null && ['more', 'less', 'skip'].indexOf(b.tier) < 0) bad(w, 'block ' + i + ' tier must be more, less or skip'); });
   (body.match(/href=\\?"([^"\\]*)/g) || []).forEach((m) => checkLink(m.replace(/^href=\\?"/, ''), w));
   (body.match(/data-diagram=\\?"([^"\\]*)/g) || []).forEach((m) => { const k = m.replace(/^data-diagram=\\?"/, ''); if (!DIAG[k]) bad(w, 'missing diagram ' + k); });
   (body.match(/data-media=\\?"([^"\\]*)/g) || []).forEach((m) => { const k = m.replace(/^data-media=\\?"/, ''); if (!MEDIA[k]) bad(w, 'missing media list ' + k); });

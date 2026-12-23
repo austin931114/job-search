@@ -46,7 +46,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Terraform backend"
     ],
     "short": "Where Terraform stores its state, such as an S3 bucket.",
-    "more": "A remote backend lets a team share one state. The S3 backend can lock the state with a lock file next to it (`use_lockfile`).",
+    "more": "A remote backend lets a team share one state. The S3 backend can lock the state with a lock file next to it (`use_lockfile`, Terraform 1.10 and later). Locking with a DynamoDB table still works but is deprecated since Terraform 1.11.",
     "ex": "A backend block naming the bucket, the key `prod/app.tfstate`, and `use_lockfile = true`.",
     "vs": "A workspace is a separate state inside one backend.",
     "test": "If CI plans to create everything, it is probably reading a different backend key or workspace.",
@@ -437,7 +437,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "UpdateReplacePolicy"
     ],
     "short": "A template setting that keeps or snapshots a resource when CloudFormation deletes or replaces it.",
-    "more": "Retain keeps the resource. Snapshot takes a final snapshot and then deletes the resource, for types that support snapshots. UpdateReplacePolicy does the same when an update replaces the resource.",
+    "more": "Retain keeps the resource. Snapshot takes a final snapshot and then deletes the resource, for types that support snapshots. UpdateReplacePolicy does the same when an update replaces the resource. With no DeletionPolicy, the default is Delete, except for RDS clusters and RDS instances outside a cluster, which default to Snapshot.",
     "ex": "`DeletionPolicy: Snapshot` on a database.",
     "vs": "Termination protection stops the whole stack from being deleted.",
     "test": "To delete a stack but keep its database, set Retain first.",
@@ -548,7 +548,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "devops"
     ],
     "imp": {
-      "support": "more",
+      "support": "less",
       "devops": "less"
     },
     "from": [

@@ -5,7 +5,8 @@
   'use strict';
   var P = window.Prep;
   function block(b) {
-    var h = b.h ? '<h3>' + P.esc(b.h) + '</h3>' : '';
+    // tier: more, less or skip, shown as a tag after the heading.
+    var h = b.h ? '<h3>' + P.esc(b.h) + (b.tier ? ' ' + P.tierTag(b.tier) : '') + '</h3>' : '';
     if (b.p != null) return h + '<p>' + P.fmt(b.p) + '</p>';
     if (b.ul) return h + '<ul>' + b.ul.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ul>';
     if (b.ol) return h + '<ol>' + b.ol.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ol>';

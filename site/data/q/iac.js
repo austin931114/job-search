@@ -466,5 +466,41 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-deploy:iac-13"
     ]
+  },
+  {
+    "id": "iac-14",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "more",
+      "devops": "less"
+    },
+    "q": "Deleting a stack ends in `DELETE_FAILED`. The events show that its S3 bucket is not empty. Which are the ways out?",
+    "o": [
+      "Empty the bucket and delete again, or delete again and retain the bucket",
+      "Run `continue-update-rollback`, then delete the stack again",
+      "Wait: CloudFormation empties the bucket and retries by itself",
+      "Update the stack with a template that has no bucket in it"
+    ],
+    "a": [
+      0
+    ],
+    "e": "CloudFormation deletes a bucket only when it is empty. Empty it, if the data can go, and retry the delete. Or delete again with the bucket in the resources to retain, or use force delete (deletion mode FORCE_DELETE_STACK): the stack goes, and the kept bucket shows DELETE_SKIPPED and stays in the account, with its data and its cost.",
+    "w": [
+      "",
+      "That is for UPDATE_ROLLBACK_FAILED, not for a failed delete.",
+      "CloudFormation does not empty a bucket for you, and it does not retry.",
+      "A stack in DELETE_FAILED can only be deleted again."
+    ],
+    "s": "https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_DeleteStack.html",
+    "from": [
+      "support-deploy:iac-14"
+    ]
   }
 ]);

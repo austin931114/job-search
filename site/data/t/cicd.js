@@ -404,7 +404,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "enhanced health"
     ],
     "short": "Beanstalk's health reporting, which rates the environment and each instance and says why.",
-    "more": "Statuses include Ok, Warning, Degraded and Severe, with causes such as the share of requests failing with 5xx errors.",
+    "more": "Statuses include OK, Warning, Degraded and Severe, plus Info, Pending, Unknown and Suspended, with causes such as the share of requests failing with 5xx errors. Suspended means Beanstalk stopped watching, for example because it can't use its service role.",
     "ex": "Severe: 30 percent of requests are failing with 5xx errors.",
     "vs": "Basic health uses fewer signals and gives less detail.",
     "test": "Read the causes it lists before the logs.",
@@ -423,6 +423,67 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     },
     "from": [
       "support-deploy:enhanced-health"
+    ]
+  },
+  {
+    "id": "pipeline-type",
+    "term": "Pipeline type (V1 and V2)",
+    "topic": "cicd",
+    "match": [
+      "pipeline type",
+      "V2 pipeline",
+      "V1 pipeline",
+      "pipelineType"
+    ],
+    "short": "Each CodePipeline pipeline is type V1 or V2. Only V2 has trigger filters, pipeline-level variables, the QUEUED and PARALLEL modes and stage rollback.",
+    "more": "Trigger filters start a V2 pipeline only for chosen branches, Git tags, pull requests or file paths, with a source that uses a connection. V2 is billed by action-execution minutes. A V1 pipeline can be moved to V2.",
+    "ex": "`aws codepipeline get-pipeline --name NAME` shows `pipelineType: V1`.",
+    "vs": "The execution mode (SUPERSEDED, QUEUED or PARALLEL) decides how runs wait for each other. The type decides which features exist.",
+    "test": "A customer wants a feature that their pipeline doesn't offer: check the type first.",
+    "see": [
+      "codepipeline"
+    ],
+    "topics": [
+      "cicd"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:pipeline-type"
+    ]
+  },
+  {
+    "id": "platform-branch",
+    "term": "Platform branch (Elastic Beanstalk)",
+    "topic": "cicd",
+    "match": [
+      "platform branch",
+      "platform branches",
+      "retired platform"
+    ],
+    "short": "A line of Beanstalk platform versions for one language version on one operating system, such as Node.js 22 on Amazon Linux 2023.",
+    "more": "When a part of it reaches its end of life, Beanstalk retires the branch: no more updates or support, and no new environments. Existing environments keep running, and the CLI and API still show the branch.",
+    "ex": "The last Amazon Linux 2 branches retired on August 6, 2026.",
+    "vs": "A platform version is one release within a branch. Managed platform updates move an environment to newer versions of the same branch, not to another branch.",
+    "test": "Move off a retired branch with a cloned environment and a blue/green URL swap.",
+    "see": [
+      "beanstalk"
+    ],
+    "topics": [
+      "cicd"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-deploy:platform-branch"
     ]
   }
 ]);

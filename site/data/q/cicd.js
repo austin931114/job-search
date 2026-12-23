@@ -306,5 +306,107 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-deploy:cicd-09"
     ]
+  },
+  {
+    "id": "cicd-10",
+    "t": "cicd",
+    "topics": [
+      "cicd"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "q": "A pipeline with a GitHub source, through a connection, runs on every push. The customer wants it to run only when files under `app/` change. `get-pipeline` shows `pipelineType: V1`. What do you suggest?",
+    "o": [
+      "Move the pipeline to the V2 type, then add a push trigger that filters on the file path `app/**`",
+      "Set the source action's BranchName to `app`, so that only that folder starts the pipeline",
+      "Add a manual approval as the first stage, and reject the executions that do not touch `app/`",
+      "Change the execution mode to QUEUED, so that pushes outside `app/` are skipped"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Triggers that filter on branches, Git tags, pull requests or file paths work only in V2 pipelines, with a source that uses a connection. V2 is also billed differently, by action-execution minutes, so AWS offers a script that estimates the cost of the move. Once triggers filter branches, the source action's BranchName is used only when someone starts the pipeline by hand.",
+    "w": [
+      "",
+      "BranchName names a Git branch, not a folder.",
+      "That still starts the pipeline on every push, and leaves a person to reject the extra runs.",
+      "QUEUED changes how executions wait for each other. It skips nothing, and it also needs V2."
+    ],
+    "s": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipeline-types-planning.html",
+    "from": [
+      "support-deploy:cicd-10"
+    ]
+  },
+  {
+    "id": "cicd-11",
+    "t": "cicd",
+    "topics": [
+      "cicd"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A CodeBuild variable `STAGE` is set in the buildspec, in the project, and again in a `start-build` call. Which value does the build see?",
+    "o": [
+      "The value from the `start-build` call",
+      "The value in the project",
+      "The value in the buildspec",
+      "None of them: the build fails because the name is set twice"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The start-build call has the highest precedence, then the project, then the buildspec. So a variable that looks wrong in the build may come from an override in whatever started it, such as a pipeline action. Names that start with CODEBUILD_ are reserved for CodeBuild's own variables.",
+    "w": [
+      "",
+      "The project's value is overridden by the start-build call.",
+      "The buildspec has the lowest precedence of the three.",
+      "Setting a name in several places is allowed. One value wins."
+    ],
+    "s": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html",
+    "from": [
+      "support-deploy:cicd-11"
+    ]
+  },
+  {
+    "id": "cicd-12",
+    "t": "cicd",
+    "topics": [
+      "cicd"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A customer's Elastic Beanstalk environment runs on a platform branch that was retired a month ago. What is true?",
+    "o": [
+      "It keeps running, but it gets no more security updates, and the branch is no longer offered for new environments",
+      "Beanstalk stopped the environment on the retirement date",
+      "Beanstalk moved the environment to the newest platform branch by itself",
+      "Nothing changes until the next major version of the platform"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A retired branch gets no updates or technical support, and the console no longer offers it. Existing environments keep running. AWS gives their owners a grace period of 90 days from the retirement date, and even after it Beanstalk does not delete anything. The CLI, EB CLI and API still show the branch. Suggest moving to a supported branch, tested in a cloned environment, with a blue/green URL swap.",
+    "w": [
+      "",
+      "Beanstalk does not stop or delete environments on a retired branch.",
+      "The customer has to move the environment. Beanstalk does not change the branch by itself.",
+      "Retirement takes effect on its date: no more updates from then on."
+    ],
+    "s": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-support-policy.html",
+    "from": [
+      "support-deploy:cicd-12"
+    ]
   }
 ]);

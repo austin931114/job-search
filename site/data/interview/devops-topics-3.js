@@ -298,7 +298,7 @@
 
     { id: "windows", group: "cloud", imp: "less", title: "Windows Server and PowerShell, for a Linux person",
       terms: ["event-viewer", "test-netconnection", "active-directory", "rdp"],
-      why: "Less important for most DevOps jobs: the reports of real interviews in this guide don't ask about Windows. But 3 of the 10 DevOps-type postings saved for this search name Windows or PowerShell, mostly cloud operations jobs. If a posting names Windows Server, IIS or Active Directory, make this More important.",
+      why: "Less important for most DevOps jobs: the reports of real interviews in this guide don't ask about Windows. But 3 of the 10 DevOps-type postings saved for this search name Windows or PowerShell, mostly cloud operations jobs. If a posting names Windows Server, IIS (Microsoft's web server) or Active Directory, make this More important.",
       what: "The questions are the same as on Linux: is the service running, what do the logs say, and can this machine reach that port? Only the commands differ. PowerShell passes objects from one command to the next, not lines of text, so you pick a field by its name instead of cutting columns. [[ps-pipe]]",
       table: { head: ["On Linux", "In PowerShell", "Note"], rows: [
         ["`systemctl status NAME`", "`Get-Service NAME` [[ps-getsvc]]", "Shows running and stopped services [[ps-getsvc]]"],

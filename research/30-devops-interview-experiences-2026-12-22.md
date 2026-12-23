@@ -133,6 +133,13 @@ Reddit, Glassdoor, Taro, Blind, PracHub, Medium, LinkedIn and LeetCode refuse au
 
 No leaked questions were looked for or used. The site's questions and tasks are new.
 
+## Verification, 2026-12-23
+
+- **No new full accounts.** A search for interview reports from the employers behind the DevOps, SRE, platform and cloud operations postings saved for this search found few or none for these jobs. The few that search results showed describe a recruiter screen, a talk with the hiring manager and a panel, with technical questions at a high level. Glassdoor was read only through search results, as before.
+- **Short self-reports.** Posts by candidates on LinkedIn, read through search results, list the same basics as the accounts above: Pods, Deployments, ReplicaSets and Services, a ConfigMap compared with a Secret, a Deployment compared with a StatefulSet, CrashLoopBackOff, recovering Terraform state, and Linux permissions, links and a slow server. They are short and unnamed, so they add no counts.
+- **The counts above stand.** 12 accounts from people with experience, 7 from people early in their careers. All 12 had coding, 11 a round about behavior, 8 Linux, 7 design, 7 troubleshooting.
+- **"A second cloud isn't covered" no longer holds.** Since 2026-12-23 the guide has a topic on Azure (More important, because 31% of DevOps postings and 39% in Northern Virginia name it) and one on Windows Server and PowerShell (Less important). The accounts here don't ask about either, so the tags come from postings, not from interviews.
+
 [te]: https://reliabilitywhisperer.substack.com/p/05-2025cisco-thousandeyes-production
 [etsy]: https://reliabilitywhisperer.substack.com/p/2025etsy-sre-2-interview-experience
 [bb]: https://reliabilitywhisperer.substack.com/p/2025-bloomberg-senior-swesre-interview
