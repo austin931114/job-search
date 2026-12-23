@@ -14,7 +14,7 @@
 - What decides this loop: whether you can bring stadium and arena security teams from contract to confident daily use, run value reviews from their dashboards, and keep renewals safe. It is a customer success job, not a technical one (as of 2026-12-18; [1]).
 - The one thing to practice: a 10-minute mock QBR for a stadium, built on visitor scans, alerts, detections and training completion. Use only the venue's own measured numbers. The 2024 FTC order bars unsupported claims about detection and false alarm rates (as of 2024-11-26; [6]) [inferred from JD].
 - Biggest gap: no account portfolio, CRM or renewal history. Honest answer: say so plainly, then show the parts you have done: dashboards that leaders used to track KPIs, support tooling that cut processing time, and turning stakeholder needs into delivered work as a technical lead.
-- Know the history before any round. CEO fired in October 2024 after an internal review of sales accounting; FTC order in December 2024; new CEO John Kedzierski since December 2024; a $15.0M investor settlement approved in 2026; a $3.5M SEC settlement in principle disclosed in November 2026, still subject to SEC approval ([6], [7], [10], [13]). If asked, be brief and factual, and move to what the company has done since.
+- Know the history before any round. CEO fired in October 2024 during an internal review of sales accounting; FTC order in December 2024; new CEO John Kedzierski since December 2024; a $15.0M investor settlement approved in 2026; a $3.5M SEC settlement in principle disclosed in November 2026, still subject to SEC approval ([6], [7], [10], [13]). If asked, be brief and factual, and move to what the company has done since.
 - Why us: 2026 renewals with upgrades at large venues (Bank of America Stadium in March, Hollywood Park and SoFi Stadium in November) and ARR up 20% in Q3 2026. Keeping and growing those renewals is this team's work ([8], [21], [22]).
 - Confirm at the first call: travel of 25 to 30 percent, with some nights, weekends and holidays (as of 2026-12-18; [1]).
 
@@ -25,7 +25,7 @@ Typical: not known for this title. The one report, for a Senior Account Executiv
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter screen | Call; length not reported | Recruiter | Fit, location, travel, pay range for your location | [1] employer page; [4] candidate report |
-| 2 | Hiring manager interview | Not reported | Hiring manager | Customer success experience and judgment | [4] candidate report (sales role, 2023) |
+| 2 | Hiring manager interview | Not reported | Hiring manager | Not reported | [4] candidate report (sales role, 2023) |
 | 3 | Two further interviews | Not reported | Not reported | Not reported | [4] candidate report (sales role, 2023) |
 | 4 | Online test | Not reported | | | No source |
 | 5 | Presentation, mock QBR or take-home | Not reported | | | No source |

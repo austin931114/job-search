@@ -11,7 +11,7 @@
 
 ## The 15-minute version (More important)
 
-- The evidence is thin. No candidate report covers a finance role at Acquia, so the steps below come from customer-facing and engineering reports and from the posting. Expect about 3 to 4 short rounds that are very behavioral and scenario based (reports dated about 2018 to 2025; [12] [13]) [candidate reports only].
+- The evidence is thin. No candidate report covers a finance role at Acquia, so the steps below come from customer-facing and engineering reports and from the posting. Expect about 3 to 4 short rounds; a 2025 report called its rounds very behavioral and scenario based (reports dated about 2018 to 2025; [12] [13]) [candidate reports only].
 - What decides it: can you explain why the cloud bill moved and turn that into a recommendation. The posting names three tenets: diligence (accurate, on-time numbers traceable to one source of truth), curiosity (follow a cost through the architecture to its cause) and synthesis (a clear recommendation for executives) (as of 2026-12-21; [1]).
 - The case to practice: the AWS bill rose 20 percent this month; find out why. Split the change by service, account, tag and usage type, find the part that moved, size it, and recommend one action [inferred from JD] ([1] [2]).
 - The biggest gap: no GAAP accrual work (GAAP: the US accounting rules) or other finance work, and no CloudZero, Domo or AWS Cost Explorer (as of 2026-12-22; [2]). Honest answer: say so, explain an accrual in one sentence (book the cost in the month the usage happened, before the bill arrives), and lead with the cloud side you know: Azure architecture, Kubernetes autoscaling, and a 69 percent cut in uncached LLM prompt tokens ([2]).
@@ -23,9 +23,9 @@ Typical: 3 to 4 rounds after the application; about 1 to 4 weeks from applicatio
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter or HR screen | About 30 minutes; platform not reported | Recruiter or HR | Your background, why FinOps, the pay band, timing | [13] other roles [candidate reports only] |
+| 1 | Recruiter or HR screen | About 30 minutes; platform not reported | Recruiter or HR | Past experience; likely also why FinOps, the pay band and timing [inferred from JD] | [13] other roles [candidate reports only] |
 | 2 | Online test | Not reported for any non-engineering role; engineering reports mention one (one said 50 questions in 15 minutes, platform not named) | not reported | Unlikely for this finance role [inferred from JD] | [13] engineering reports [candidate reports only] |
-| 3 | Hiring manager | About 30 minutes; platform not reported | The Senior Director, FP&A, the manager named in the posting | Accruals, allocation, forecast, variance, one source of truth | [1] for the manager; [13] for the step [candidate reports only] |
+| 3 | Hiring manager | About 30 minutes; platform not reported | The Senior Director, FP&A, the manager named in the posting | Accruals, allocation, forecast, variance, one source of truth [inferred from JD] | [1] for the manager; [13] for the step [candidate reports only] |
 | 4 | VP, scenario or peer round | About 30 minutes; reports differ: a VP (2025), a scenario interview, or peer interviews; one candidate met a panel with a role play | A VP, peers, or partners such as the Financial Strategy Product Manager, Accounting or Engineering | Explain a bill movement, split shared costs, judge commitments | [13] [candidate reports only]; partners [inferred from JD] |
 | 5 | Presentation or modeling exercise | Not reported for finance; a customer success candidate gave a final presentation to a group | not reported | A short recommendation from a cost table | [13] [candidate reports only]; content [inferred from JD] |
 | 6 | Identity check | CLEAR ID identity verification may be used; the application form asked for consent | none | Identity only | [2] form seen 2026-12-23; timing [inferred from the form] |
