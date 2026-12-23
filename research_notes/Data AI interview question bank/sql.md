@@ -15,7 +15,7 @@ Location: most question-level sources do not say where the candidate interviewed
 
 ### Takeaway
 
-Across 87 reported questions, the most common types are aggregation at the right grain (often with a HAVING or a rate), joins (including how keys, NULLs and duplicates change row counts), ranking and top N per group, and date filters or rolling windows. Streaks and sessions (gaps and islands), LAG or LEAD between rows, deduplication or the latest row, and query speed come next. Retention, funnels, pivots and MERGE are rare at the question level, and no row in this period is about Snowflake-only syntax (QUALIFY, FLATTEN, MERGE).
+Across 87 reported questions, the most common types are aggregation at the right grain (often with a HAVING or a rate, 24 rows), joins (including how keys, NULLs and duplicates change row counts, 17), date filters or rolling windows (15), and ranking or top N per group (14). NULL handling (9), deduplication or the latest row (7), query speed (7), CTEs and subqueries (6) and streaks or sessions (gaps and islands, 5) come next. Retention, funnels, pivots and MERGE are rare at the question level, and no row in this period is about Snowflake-only syntax (QUALIFY, FLATTEN, MERGE).
 
 ### Cited Findings
 
@@ -136,13 +136,47 @@ Round-level evidence (SQL format reported, but no question given, so not counted
 
 #### Counts
 
-TAG_COUNTS_PLACEHOLDER
+All counts are of the 87 rows above, made with a script over the table. A row can carry several tags, so tag counts add up to more than 87.
+
+By topic tag (rows carrying the tag):
+
+| Tag | Rows | Tag | Rows |
+|---|---|---|---|
+| sql-aggregation-having | 24 | sql-fanout | 3 |
+| sql-joins | 17 | sql-explain-order | 3 |
+| sql-dates-rolling | 15 | new:sql-debug (find and fix a broken query) | 3 |
+| sql-window-rank | 14 | sql-pivot (CASE inside SUM or COUNT) | 2 |
+| sql-nulls | 9 | sql-retention-cohort | 2 |
+| sql-dedup-latest | 7 | new:sql-strings (string parsing) | 2 |
+| sql-optimization | 7 | new:sql-reconcile (match two sources) | 2 |
+| sql-cte-subquery | 6 | sql-merge-upsert | 1 |
+| sql-gaps-islands | 5 | sql-funnel | 1 |
+| sql-window-lag | 4 | new:sql-scd-history | 1 |
+| sql-self-join | 4 | new:sql-date-spine (fill missing periods) | 1 |
+| sql-running-total | 4 | new:sql-semi-join | 1 |
+| new:sql-set-logic (UNION, both or only one set) | 4 | new:sql-procedural | 1 |
+| new:sql-anti-join (rows with no match) | 4 | new:sql-security-grants, new:sql-share-of-total, new:sql-data-validation | 1 each |
+| sql-snowflake, sql-testing | 0 | | |
+
+By source type: prep vendor, claims asked 52; candidate report read directly 32; search extract 3; official 0.
+
+By role as reported: data engineer (including senior and big data engineer) 55; business intelligence engineer 15 (one of them an intern in India); data analyst, senior data analyst and business analyst 12; product analyst 3; analytics engineer 2; statistical and data specialist 0.
+
+By round: online assessment or timed test 5; screen (phone, technical or HR) 16; onsite or later technical rounds 28 (SQL-044 counted here as "screen and loop"); round not stated 38.
+
+By year (report or listing date): 2026: 43; 2025: 33; 2024: 0; undated items on pages updated in 2026: 11 (SQL-021 to SQL-028, SQL-061, SQL-063, SQL-076). Without the undated rows the bank has 76 dated rows.
+
+By location: US stated 1 (SQL-014, Seattle); outside the US 1 (SQL-020, India); not stated 85, all at US-based employers.
+
+By employer: Meta 25, Amazon 20, Visa 6, Capital One 5, Airbnb 4, TikTok 3, Remitly 3, Bloomberg 2, Stripe 2, Coinbase 2, Rippling 2, and 1 each for Affirm, Hinge, Nuro, Otter.ai, ClickHouse, Comcast, Snowflake (the company), eBay, Home Depot, Pinterest, The New York Times, Waymo and DoorDash.
+
+Follow-ups: 18 rows record a real follow-up or an added constraint (SQL-003 to SQL-006, SQL-013, SQL-020, SQL-034, SQL-044, SQL-046 to SQL-049, SQL-060, SQL-062, SQL-064, SQL-065, SQL-068, SQL-080).
 
 ### Inferences
 
 - The core of every role is "aggregate at the right grain, joined correctly". That pairing (sql-aggregation-having plus sql-joins) is in more rows than any other, which fits the earlier LearnSQL count where breakdowns and ratios were 19 of 30 analyst questions (coverage-analyst.md).
 - Window functions are routine, not advanced: ranking, LAG and LEAD and running totals appear across all roles, and the follow-ups go to ties and NULLs rather than to syntax.
-- Gaps and islands (streaks, sessions, merged intervals) is a data engineer favorite: 7 of its 7 rows are data engineer rows.
+- Gaps and islands (streaks, sessions, merged intervals) is a data engineer favorite: all 5 of its rows are data engineer rows (Amazon, Meta twice, Airbnb, Nuro).
 - Debugging and explaining a query (row loss after joins, a broken Hive query, "which rows does this return", logical query order) is now a common task type in its own right, for analysts as well as data engineers.
 - Snowflake-specific SQL is not tested at the question level in any report found. For a Snowflake job, the Snowflake parts are more likely to come up as spoken questions on loading, cost and history tables than as QUALIFY or FLATTEN puzzles.
 

@@ -670,5 +670,285 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "data-ai-prep:py-gil"
     ]
+  },
+  {
+    "id": "pandas-merge-indicator",
+    "term": "merge indicator (pandas)",
+    "full": "",
+    "topic": "python",
+    "code": true,
+    "local": true,
+    "match": [
+      "indicator=True",
+      "_merge",
+      "left_only",
+      "right_only"
+    ],
+    "short": "An option of `merge` that adds a column `_merge` saying where each row was found: `left_only`, `right_only` or `both`.",
+    "more": "With `how=\"outer\"`, one merge shows the rows of each table that found no match. Rows whose key is empty on both sides match each other in pandas, unlike SQL, where NULL never equals NULL, so drop or fill empty keys before you merge.",
+    "ex": "`orders.merge(customers, on=\"customer_id\", how=\"outer\", indicator=True)[\"_merge\"].value_counts()`",
+    "vs": "`validate` checks that keys are unique; `indicator` shows which rows found a match. A check before a load often uses both.",
+    "test": "Count the orders without a customer and the customers without an order in one merge.",
+    "see": [
+      "pandas-merge-validate",
+      "pandas-groupby-agg"
+    ],
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "data-ai-verify:pandas-merge-indicator"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "pandas-min-count",
+    "term": "min_count (pandas)",
+    "full": "",
+    "topic": "python",
+    "code": true,
+    "local": true,
+    "match": [
+      "min_count"
+    ],
+    "short": "An option of `sum` that sets how many real values a result needs. With fewer, the result is missing instead of 0.",
+    "more": "The default is `min_count=0`, so the sum of an empty or all-missing column is 0, the same as for no rows at all. With `min_count=1`, such a column gives NaN, so a store whose files never arrived shows as missing data instead of as zero sales.",
+    "ex": "`pd.Series([np.nan]).sum()` is 0.0; `pd.Series([np.nan]).sum(min_count=1)` is nan.",
+    "vs": "`skipna=False` makes a result missing when any value is missing; `min_count=1` only when every value is.",
+    "test": "Explain why a column with no data adds up to 0, and change the call so that it shows as missing.",
+    "see": [
+      "pandas-groupby-agg",
+      "pandas-nullable-int"
+    ],
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "data-ai-verify:pandas-min-count"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "pandas-pivot-table",
+    "term": "pivot_table (pandas)",
+    "full": "",
+    "topic": "python",
+    "code": true,
+    "local": true,
+    "match": [
+      "pivot_table",
+      "aggfunc"
+    ],
+    "short": "Builds a table with one row per value of `index` and one column per value of `columns`, and combines the rows behind each cell with `aggfunc`.",
+    "more": "The default `aggfunc` is `\"mean\"`, so two orders in one cell show their average, not their total. Name the function every time, for example `aggfunc=\"sum\"`. `fill_value` fills the cells that have no rows, and `margins=True` adds a row and a column of totals.",
+    "ex": "`sales.pivot_table(index=\"month\", columns=\"region\", values=\"revenue\", aggfunc=\"sum\")`",
+    "vs": "`pivot` only reshapes, and raises `ValueError` when two rows share a cell; `pivot_table` combines them.",
+    "test": "Say what a cell holds when two rows share it, with and without `aggfunc`.",
+    "see": [
+      "pandas-groupby-agg",
+      "pandas-min-count"
+    ],
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "data-ai-verify:pandas-pivot-table"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "pandas-na-values",
+    "term": "na_values and keep_default_na (pandas)",
+    "full": "",
+    "topic": "python",
+    "code": true,
+    "local": true,
+    "match": [
+      "na_values",
+      "keep_default_na",
+      "na_filter"
+    ],
+    "short": "Options of `read_csv` that decide which strings in a file become missing values.",
+    "more": "By default 19 strings are read as missing, among them the empty string, `NA`, `N/A`, `NULL`, `NaN` and `None`. `na_values` adds strings to that list. `keep_default_na=False` drops the list, so only your `na_values` count. `na_filter=False` switches missing values off completely. A `dtype` doesn't change which strings are read as missing.",
+    "ex": "`pd.read_csv(\"countries.csv\", keep_default_na=False, na_values=[\"\"])` keeps `NA`, the code of Namibia, as text and still reads empty cells as missing.",
+    "vs": "`fillna` and `replace` work after the read. Once `N/A` has become NaN, nothing tells it apart from an empty cell.",
+    "test": "Read a file where `N/A` is a real answer, and still count the empty cells as missing.",
+    "see": [
+      "pandas-nullable-int",
+      "pandas-min-count"
+    ],
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "data-ai-verify:pandas-na-values"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "pandas-explode",
+    "term": "explode (pandas)",
+    "full": "",
+    "topic": "python",
+    "code": true,
+    "local": true,
+    "match": [
+      "explode"
+    ],
+    "short": "Gives each element of a list in a column a row of its own, and repeats the other columns.",
+    "more": "An empty list doesn't disappear: it becomes one row whose value is NaN, so count items on the rows where the value isn't missing. A value that isn't a list stays as it is. The new rows repeat the index, the row labels, unless you pass `ignore_index=True`.",
+    "ex": "`orders.explode(\"items\", ignore_index=True).dropna(subset=[\"items\"])`",
+    "vs": "Snowflake's `FLATTEN` leaves out a row with an empty array unless you set `OUTER => TRUE`; pandas `explode` keeps it as a missing value.",
+    "test": "Count the items and the orders in a table where some orders have an empty list.",
+    "see": [
+      "pandas-groupby-agg",
+      "pandas-merge-indicator"
+    ],
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "data-ai-verify:pandas-explode"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "pandas-merge-asof",
+    "term": "merge_asof (pandas)",
+    "full": "",
+    "topic": "python",
+    "code": true,
+    "local": true,
+    "match": [
+      "merge_asof"
+    ],
+    "short": "A left merge that matches each row with the nearest key, by default the last key at or before it, instead of an equal key.",
+    "more": "Both tables must be sorted by the key. `by` first matches exact columns, such as a driver id, and `allow_exact_matches=True`, the default, lets a row match a key with the same time. Use it to find the price, plan or status that was in force at each event.",
+    "ex": "`pd.merge_asof(charges.sort_values(\"charged_at\"), plans.sort_values(\"changed_at\"), left_on=\"charged_at\", right_on=\"changed_at\", by=\"driver_id\")`",
+    "vs": "In SQL, the same lookup joins on `valid_from <= ts AND ts < valid_to`, with a `valid_to` for each row.",
+    "test": "Find the plan of each charge, and say what happens to a charge at the exact minute of a change.",
+    "see": [
+      "pandas-merge-validate",
+      "pandas-merge-indicator"
+    ],
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "data-ai-verify:pandas-merge-asof"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "more"
+    }
+  },
+  {
+    "id": "pandas-datetime-unit",
+    "term": "datetime resolution (pandas 3)",
+    "full": "",
+    "topic": "python",
+    "code": true,
+    "local": true,
+    "match": [
+      "as_unit",
+      "datetime64[us]",
+      "datetime64[ns]"
+    ],
+    "short": "The smallest step of time that a datetime column stores, written in its dtype: `datetime64[ns]` for nanoseconds, `datetime64[us]` for microseconds.",
+    "more": "Since pandas 3.0, times parsed from text get microseconds, unless the text itself holds nanoseconds; pandas 2 always used nanoseconds. The times are the same, but `astype(\"int64\")` counts in the unit of the column, so the numbers are 1,000 times smaller. Set the unit with `as_unit()` before you turn times into integers.",
+    "ex": "`pd.to_datetime(s).dt.as_unit(\"ns\").astype(\"int64\")` gives the same numbers as pandas 2.",
+    "vs": "The time zone says where a time is read; the resolution says how fine its steps are.",
+    "test": "Explain why keys made from times are 1,000 times smaller after an upgrade to pandas 3.",
+    "see": [
+      "pandas-copy-on-write",
+      "pandas-nullable-int"
+    ],
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "data-ai-verify:pandas-datetime-unit"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "bi-ae": "less"
+    }
+  },
+  {
+    "id": "pandas-drop-duplicates",
+    "term": "drop_duplicates (pandas)",
+    "full": "",
+    "topic": "python",
+    "code": true,
+    "local": true,
+    "match": [
+      "drop_duplicates"
+    ],
+    "short": "Removes repeated rows, or rows that repeat the columns in `subset`, and keeps one of each.",
+    "more": "By default it keeps the first row of each repeat, `keep=\"first\"`. `keep=\"last\"` keeps the last, and `keep=False` drops every repeated row. To keep the newest row of each key, sort by time with `kind=\"stable\"` and pass `keep=\"last\"`: the default sort, quicksort, doesn't promise to keep equal times in the order of the file.",
+    "ex": "`changes.sort_values(\"updated_at\", kind=\"stable\").drop_duplicates(\"customer_id\", keep=\"last\")`",
+    "vs": "After a merge, `drop_duplicates` hides repeated keys; `validate` on the merge finds them.",
+    "test": "Keep the newest row of each customer, and say which row wins when two have the same time.",
+    "see": [
+      "pandas-merge-validate",
+      "pandas-groupby-agg"
+    ],
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "from": [
+      "data-ai-verify:pandas-drop-duplicates"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "more"
+    }
   }
 ]);

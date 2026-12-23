@@ -83,9 +83,9 @@ Method, tags and table format: `00-method.md` in this folder. ID prefix DEV-. Ev
 | DEV-10 | One ReplicaSet in the cluster is not working. How do you debug it? | DevOps engineer | Not named | technical | 2025-08 | blog | S1 | page | k8s, ts-method |
 | DEV-11 | How do you check CPU usage on a Linux system? | DevOps engineer | Not named | technical | 2025-08 | blog | S1 | page | linux-perf |
 | DEV-12 | Write a pipeline that builds a Node.js image and pushes it to Docker Hub; name the stages of CI/CD. | DevOps engineer | Not named | technical | 2025-08 | blog | S1 | page | cicd, docker |
-| DEV-13 | How would you host a static site and a dynamic site on AWS? Follow-ups: why they differ; could one EC2 site use S3 or Route 53, and which DNS record points at it? | DevOps engineer (junior) | Not named (two interviews) | technical | 2025 | blog | S2 | page | cloud-aws, net-dns |
+| DEV-13 | Host a static and a dynamic site on AWS. Follow-ups: why they differ; can Route 53 point at one EC2 site, with which record? | DevOps engineer (junior) | Not named (two interviews) | technical | 2025 | blog | S2 | page | cloud-aws, net-dns |
 | DEV-14 | In a VPC with one public and two private subnets, do instances need an internet gateway to talk to each other? | DevOps engineer (junior) | Not named | technical | 2025 | blog | S2 | page | cloud-aws, net-ip-subnet, net-routing-nat |
-| DEV-15 | Instances sit in two different VPCs. How do they talk? Follow-up: why peering or Transit Gateway rather than an internet or NAT gateway? | DevOps engineer (junior) | Not named | technical | 2025 | blog | S2 | page | cloud-aws, net-routing-nat |
+| DEV-15 | Instances in two VPCs: how do they talk? Follow-up: why peering or Transit Gateway, not an internet or NAT gateway? | DevOps engineer (junior) | Not named | technical | 2025 | blog | S2 | page | cloud-aws, net-routing-nat |
 | DEV-16 | Is an EC2 instance public by default? How does it reach the internet, and how do you reach it? | DevOps engineer (junior) | Not named | technical | 2025 | blog | S2 | page | cloud-aws, net-vpn-firewall |
 | DEV-17 | What is an IAM role and how do you use one? | DevOps engineer (junior) | Not named | technical | 2025 | blog | S2 | page | cloud-aws, security |
 | DEV-18 | Your app must handle millions of requests. How would you build for that? | DevOps engineer (junior) | Not named | technical | 2025 | blog | S2 | page | scale, design |
@@ -119,7 +119,7 @@ Method, tags and table format: `00-method.md` in this folder. ID prefix DEV-. Ev
 | DEV-46 | What is continuous testing? | DevOps engineer | Siemens | technical | 2026-10 | medium | S5 | browser | cicd |
 | DEV-47 | Tell me about yourself. Why do you want to join this company? | DevOps engineer | Siemens | behavioral | 2026-10 | medium | S5 | browser | beh-resume, beh-why |
 | DEV-48 | Kubernetes platform basics: OIDC and RBAC, workload identity on AWS, Terraform versus Helm, controller versus operator, Vault. | Platform engineer (10 years) | NVIDIA | technical | 2026-10 | leetcode | S6 | browser | k8s, auth, iac |
-| DEV-49 | Design a cluster platform: shared versus dedicated clusters, multi-tenancy, quotas, NetworkPolicy, upgrades, Terraform state. Follow-ups: why this design, what if it fails, how does it scale? | Platform engineer (10 years) | NVIDIA | technical | 2026-10 | leetcode | S6 | browser | k8s, design, iac |
+| DEV-49 | Design a cluster platform: shared or dedicated clusters, tenants, quotas, NetworkPolicy, Terraform state. Follow-ups: why, what if it fails, how it scales. | Platform engineer (10 years) | NVIDIA | technical | 2026-10 | leetcode | S6 | browser | k8s, design, iac |
 | DEV-50 | Troubleshooting round: resource requests and limits, QoS classes, pod eviction, enforcing resource policies. | Platform engineer (10 years) | NVIDIA | hands-on | 2026-10 | leetcode | S6 | browser | k8s, ts-method |
 | DEV-51 | GitOps scenarios: many clusters under Argo CD or Flux, drift, Helm, developer self-service, platform standards. | Platform engineer (10 years) | NVIDIA | technical | 2026-10 | leetcode | S6 | browser | k8s, cicd, iac |
 | DEV-52 | Two coding questions about cloud tasks, in the Power Day coding round. | Senior DevOps engineer | Capital One | coding | 2025-01 | other | S7 | browser | code-script, cloud-aws |
@@ -184,7 +184,7 @@ Method, tags and table format: `00-method.md` in this folder. ID prefix DEV-. Ev
 | U-05 | How do you shrink a Docker image? RDS versus S3, and when to use each. Explain CI/CD and Kubernetes. | DevOps engineer | Optum (health) | technical | not shown (2024 to 2026 per search) | glassdoor | S11 | snippet | docker, cloud-aws, cicd, k8s |
 | U-06 | Your experience with Azure DevOps Boards, and how familiar you are with SAFe. | Engineer (role not shown) | Navy Federal Credit Union (Pensacola FL) | panel | not shown | glassdoor | S33 | snippet | cloud-azure, other:agile |
 | U-07 | Explain how you would troubleshoot a pod stuck in CrashLoopBackOff. | DevOps engineer | Not shown | technical | not shown | glassdoor | S14 | snippet | k8s, ts-method |
-| U-08 | Secondhand, lead level: Terraform remote state backend times out; HPA will not scale with CPU above 80 percent; NAT cost jumps with no change; 504s while the load balancer looks healthy. | DevOps lead | Netflix (retold, not first-hand) | technical | posted 2025-09 | medium | S29 | browser | iac, k8s, cloud-cost, net-http |
+| U-08 | Secondhand, lead level: Terraform remote state times out; HPA will not scale at high CPU; NAT cost jumps; 504s behind a healthy load balancer. | DevOps lead | Netflix (retold, not first-hand) | technical | posted 2025-09 | medium | S29 | browser | iac, k8s, cloud-cost, net-http |
 
 ## 4. Counts (main table, DEV-01 to DEV-93)
 

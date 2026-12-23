@@ -44,7 +44,7 @@ Micron reports for IE and planning roles ask about projects, lean versus theory 
 - Earlier repository research for IE proxies (Intel capacity planning step by step and data checks; Texas Instruments bottleneck and IE coursework; GlobalFoundries IE tools, Excel, VBA, simulation and SPC; Samsung Austin troubleshooting, safety and overtime) is in research_notes/Program and behavioral prep check/supply-family-coverage.md, section 1h, with its Glassdoor links.
 - Microsoft: interviewers ask about past experiences related to the role, how you would approach tasks in the role, and how your skills translate; candidates should ask clarifying questions, state assumptions and talk through their approach and tools; Microsoft aims to assess "fundamental knowledge, capability, and learning potential" [employer] ([How we hire](https://careers.microsoft.com/v2/global/en/hiring-tips.html), [Interview tips](https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips.html)).
 - Microsoft supply chain reports: "a time you implemented a new supply chain process"; "how would you handle this" sourcing scenarios and "describe a time" questions (2021 sourcing manager); 2018 Bellevue: mostly behavioral and situational, STAR "critical" [candidate, search summary] (Glassdoor Microsoft pages above).
-- Mandarin, Micron: 1point3acres has a 2021 machine learning PhD intern phone interview and a 2019 memory architecture intern post, both mostly behind a points wall; one visible comment says Micron interviews are fairly easy overall [Mandarin, search summary] ([thread 809688](https://www.1point3acres.com/bbs/thread-809688-1-1.html), [thread 482375](https://www.1point3acres.com/bbs/thread-482375-1-1.html)). Taiwan sites list a Micron Taiwan IE engineering online interview (September 2025, hired, content hidden) and an IE engineer video interview (May 2026, not hired, one visible question on econometrics) [Mandarin, search summary] ([GoodJob Micron Taiwan](https://www.goodjob.life/companies/台灣美光(台灣美光晶圓%2F台灣美光記憶體%2F美光亞太)%20MICRON/interview-experiences?p=6), [interview.tw](https://interview.tw/c/xrbe)).
+- Mandarin, Micron: 1point3acres has a 2021 machine learning PhD intern phone interview and a 2019 memory architecture intern post, both mostly behind a points wall; one visible comment says Micron interviews are fairly easy overall [Mandarin, search summary] ([thread 809688](https://www.1point3acres.com/bbs/thread-809688-1-1.html), [thread 482375](https://www.1point3acres.com/bbs/thread-482375-1-1.html)). Taiwan sites list a Micron Taiwan IE engineering online interview (September 2025, hired, content hidden) and an IE engineer video interview (May 2026, not hired, one visible question on econometrics) [Mandarin, search summary]. GoodJob also shows a Micron Taiwan AI engineer interview (Taichung, interviewed December 2025, posted 2026-02-05, not hired): two stages, the first online with a senior department manager and a junior manager, covering a self-introduction and work projects; the rest is hidden [Mandarin, visible part read with curl 2026-12-23] ([GoodJob Micron Taiwan](https://www.goodjob.life/companies/台灣美光(台灣美光晶圓%2F台灣美光記憶體%2F美光亞太)%20MICRON/interview-experiences?p=6), [interview.tw](https://interview.tw/c/xrbe)).
 - Mandarin, Microsoft: no post found for supply chain or procurement roles; 1point3acres and Zhihu posts found are for PM and SDE roles from 2019 to 2021 (behavioral, product design, project deep dives) [Mandarin, search summary] ([1point3acres PM](https://www.1point3acres.com/bbs/thread-567307-1-1.html), [Zhihu PM II](https://zhuanlan.zhihu.com/p/393850612)).
 
 ### Inferences
@@ -165,7 +165,7 @@ Micron lists six values; Microsoft lists four values plus six culture traits and
 ## 8. Company facts and recent news (2025 and 2026)
 
 ### Takeaway
-Micron is in a record AI memory cycle and is expanding Manassas (Apple commitment, December 2026). Microsoft is spending heavily on datacenters while cutting jobs elsewhere.
+Micron is in a record AI memory cycle and is expanding Manassas (Apple commitment, December 2026). Microsoft is spending heavily on datacenters while cutting jobs elsewhere. Lumen sold its consumer fiber business to AT&T and is now enterprise only, with two rounds of commercial job cuts in 2026. NiCE grows AI revenue through Cognigy while cutting about 5% of jobs (announced November 2026).
 
 ### Cited Findings
 - Micron Q1 FY2027 (quarter ended 2026-12-03, released 2026-12-17): revenue $63.61 billion versus $13.64 billion a year earlier; GAAP net income $47.21 billion; Q2 guidance $68.0 billion plus or minus $1.5 billion [employer] ([press release](https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/)).
@@ -202,9 +202,11 @@ Build each question on a fact above.
 - Micron AI: AI payback measured at over 10 times in fiscal 2026 ([prepared remarks](https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf)); Snowflake data products in IT Enterprise AI ([Built In](https://builtin.com/job/manager-supply-chain-planning-intelligence/9694619)).
 - Micron IE: LPDDR5X for Apple from 2028 at Manassas; 600,000 sensors with agentic AI and factory simulation ([prepared remarks](https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf)).
 - Microsoft: capex timing affected by delayed third-party capacity deliveries ([Redmond](https://redmondmag.com/articles/2026/10/30/microsoft-revenue-jumps-as-azure-and-ai-demand--fuel-growth.aspx)); partners named in the posting ([Built In Boston](https://www.builtinboston.com/job/site-procurement-manager/10589551)).
+- Lumen: the 50% product development cycle-time goal, Copilot with a choice of models, and the internal agent dashboard ([Fortune, 2026-03-18](https://www.fortune.com/2026/03/18/how-lumen-technologies-is-using-ai-to-help-cut-1-billion-in-network-costs)); one business case template with KPIs for every AI initiative ([Fortune, 2026-06-09](https://www.fortune.com/2026/06/09/lumens-maniacal-focus-kpis-measurable-ai-impact-across-use-cases-and-company/)).
+- NiCE: reusable skills, personas, decision tracing and speech-to-speech in next-generation Cognigy ([CMSWire](https://www.cmswire.com/contact-center/nice-launches-next-generation-cognigy-with-reusable-skills-and-decision-tracing/)); Cognigy agents connect to Amazon Connect, Avaya and Genesys; a telecom customer story cites 95% AI containment ([NiCE home page](https://www.nice.com/)).
 
 ### Inferences
-- See the cards for the final wording.
+- The final wording is in the cards.
 
 ### Gaps
 - None.
@@ -212,13 +214,27 @@ Build each question on a fact above.
 ## 10. Site subjects per job, and what the site lacks
 
 ### Takeaway
-To be finalized in the cards. Draft: Micron AI: project, rag, agents, aieval, pm-agile, aidata, sql, code-data. Micron IE: ie, fab, sql, tests, excel, stats. Microsoft: vendors, negotiate, bids, changes, stories, dc-build, dc-supply, excel.
+Final picks, in order of importance (ids from _site-subject-ids.txt):
+- Micron AI Product Engineer, sheet ai-eng. More important: project, agents, aieval, discovery, pm-agile, sql, code-data, rag. Less important: aidata, metrics, pipes, quality, api, fab, aicost.
+- Micron New College Grad IE, sheet ie. More important: ie, tests, sql, fab, stats, code-data, dash, powerbi, pipes. Less important: excel, agents, quality, scripts, project.
+- Microsoft Site Procurement Manager, sheet procure. More important: stories, vendors, negotiate, changes, bids, dc-build, pm-risk, delay. Less important: dc-supply, excel, pm-people, capex, mrp.
+- Lumen Software Engineer II, sheet swe (ai-eng as second). More important: tests, ai-tools, code-puzzle, code-data, project, api, agents, rag. Less important: git, takehome, design-how, code-read, aws-core, azure.
+- NiCE AI Interactions Engineer, sheet ai-eng (implementation as second). More important: agents, aieval, discovery, demo, rag, onboarding, explain, project. Less important: writing, roleplay, pilot, ml, api, aicost.
+- Can skip: none for any card. No source shows a round that leaves one of these topics out.
 
 ### Cited Findings
-- Subject ids and their "can" lines: research_notes/Employer cards ElevenLabs to Oddball/_site-subject-ids.txt; job family sheets ai-eng, swe, procure and ie in site/data/paths.js (read 2026-12-23).
+- Subject ids and their "can" lines: research_notes/Employer cards ElevenLabs to Oddball/_site-subject-ids.txt; job family sheets ai-eng, swe, procure, ie and implementation in site/data/paths.js (read 2026-12-23). A keyword check of site/data/subjects.js on 2026-12-23 found no mention of Vervoe, HireVue, IVR, contact center, React, DRAM, adoption, change management or owner-furnished equipment, and no subject on queue-time limits or building a simulation.
 
 ### Inferences
-- Missing from the site, draft: semiconductor memory basics (DRAM, NAND, HBM, a fab's front end), product owner discovery and adoption metrics for an internal AI tool, discrete-event simulation of a fab tool group, construction procurement under a general contractor with owner-furnished equipment.
+- Missing from the site:
+  - semiconductor memory basics: DRAM, NAND, HBM and the front end of a fab;
+  - product owner adoption work for an internal AI tool: training, change management and adoption metrics;
+  - discrete-event simulation of a fab tool group, and queue-time limits;
+  - construction procurement with owner-furnished and contractor-furnished equipment;
+  - recorded video answers for Vervoe or HireVue;
+  - frontend basics for a full-stack prototype;
+  - conversation design for voice and chat (intents, slots, reprompts, personas, handover to a person);
+  - contact center basics: CCaaS, ACD, IVR and containment.
 
 ### Gaps
-- To be finished with Lumen and NICE.
+- None.
