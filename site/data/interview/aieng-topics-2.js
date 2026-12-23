@@ -57,7 +57,7 @@
       ] },
       ex: {
         label: "Chunking with overlap, merging two result lists, and recall at k (tested with python3 -I)",
-        code: "@@rag.py@@",
+        code: "import heapq\n\ndef chunks(words, size, overlap):              # sizes in words here; tokens in real use\n    step = size - overlap\n    return [words[i:i + size] for i in range(0, max(len(words) - overlap, 1), step)]\n\nprint([' '.join(c) for c in chunks('w0 w1 w2 w3 w4 w5 w6 w7 w8 w9'.split(), 4, 1)])\n# ['w0 w1 w2 w3', 'w3 w4 w5 w6', 'w6 w7 w8 w9']\n\ndef rrf(ranked_lists, k=60, top=3):            # reciprocal rank fusion\n    score = {}\n    for ranked in ranked_lists:\n        for rank, doc in enumerate(ranked, start=1):\n            score[doc] = score.get(doc, 0) + 1 / (k + rank)\n    return heapq.nlargest(top, score, key=score.get), score\n\ntop, score = rrf([['A', 'B', 'C'],             # keyword search order\n                  ['D', 'E', 'A']])            # vector search order\nprint(top, round(score['A'], 6))               # ['A', 'D', 'B'] 0.032266\n# A is in both lists: 1/61 + 1/63. D is first in one list only: 1/61 = 0.016393.\n\ndef recall_at_k(runs, relevant, k):            # share of right chunks in the top k, per question\n    per_q = [len(set(r[:k]) & relevant[q]) / len(relevant[q]) for q, r in runs.items()]\n    return sum(per_q) / len(per_q)\n\nruns = {'q1': ['d3', 'd9', 'd1', 'd7'], 'q2': ['d5', 'd2', 'd8', 'd4'], 'q3': ['d6', 'd4', 'd2', 'd1']}\nrelevant = {'q1': {'d1', 'd3'}, 'q2': {'d4'}, 'q3': {'d9', 'd6'}}\nprint(recall_at_k(runs, relevant, 3), round(recall_at_k(runs, relevant, 4), 3))   # 0.5 0.833",
         note: "Made-up documents and questions. B and E tie at 1/62, about 0.016129, and B comes first because it was seen first. On q2 the right chunk is fourth, so recall at 3 is 0.5 and recall at 4 is 0.833: that one rank is the whole difference."
       },
       more: [
@@ -288,7 +288,7 @@
       ] },
       ex: {
         label: "How often a judge agrees with people, corrected for luck (tested with python3 -I)",
-        code: "@@judge.py@@",
+        code: "# A judge's verdicts and people's verdicts on the same 20 answers (P = pass, F = fail)\npairs = [('P', 'P')] * 12 + [('F', 'F')] * 4 + [('P', 'F')] * 3 + [('F', 'P')] * 1\nn = len(pairs)\nagree = sum(j == h for j, h in pairs) / n                  # 16 of 20 = 0.8\njudge_pass = sum(j == 'P' for j, _ in pairs) / n           # 0.75\nhuman_pass = sum(h == 'P' for _, h in pairs) / n           # 0.65\nby_luck = judge_pass * human_pass + (1 - judge_pass) * (1 - human_pass)   # 0.575\nkappa = (agree - by_luck) / (1 - by_luck)\nprint(agree, round(by_luck, 3), round(kappa, 2))           # 0.8 0.575 0.53",
         note: "Made-up labels. 80% agreement sounds good, but both say pass most of the time, so some agreement is luck. Cohen's kappa removes that part: 0.53 is only moderate. Read the 3 cases where the judge passed and people failed."
       },
       more: [
@@ -325,7 +325,7 @@
       see: "se#t-evals",
       ex: {
         label: "A small regression gate: the old and the new prompt on the same cases (tested with python3 -I)",
-        code: "@@regress.py@@",
+        code: "import json, re\n\ncases = [   # each case: an input, and checks that code can grade\n    {'id': 'refund-01', 'input': 'Refund for order 881?', 'must': [r'\\border 881\\b'], 'must_not': [r'(?i)guarantee']},\n    {'id': 'cancel-01', 'input': 'Cancel my plan', 'must': [r'(?i)cancel'], 'must_not': []},\n    {'id': 'json-01', 'input': 'Return the fields', 'json_keys': ['intent', 'order_id']},\n]\n\ndef grade(case, output):\n    if 'json_keys' in case:                        # the whole reply must be JSON\n        try:\n            data = json.loads(output)\n        except ValueError:\n            return False\n        return all(k in data for k in case['json_keys'])\n    return (all(re.search(p, output) for p in case['must'])\n            and not any(re.search(p, output) for p in case['must_not']))\n\nold = {'refund-01': 'I opened a refund for order 881.', 'cancel-01': 'Your plan will cancel on the 30th.',\n       'json-01': '{\"intent\": \"refund\", \"order_id\": \"881\"}'}\nnew = {'refund-01': 'We guarantee a refund for order 881!', 'cancel-01': 'Your plan will cancel on the 30th.',\n       'json-01': 'Happy to help! {\"intent\": \"refund\", \"order_id\": \"881\"}'}\nfor name, outs in (('old', old), ('new', new)):\n    print(name, sum(grade(c, outs[c['id']]) for c in cases), 'of', len(cases))\nprint('broke:', [c['id'] for c in cases if grade(c, old[c['id']]) and not grade(c, new[c['id']])])\n# old 3 of 3\n# new 1 of 3\n# broke: ['refund-01', 'json-01']",
         note: "The new, friendlier prompt made a promise (\"guarantee\") and put chatty text before the JSON. Both broke cases that passed before, so the gate blocks the change, even though it looked harmless."
       },
       more: [
@@ -367,7 +367,7 @@
       ] },
       ex: {
         label: "Is a lift from 20% to 23% real? A two-proportion z test (tested with python3 -I)",
-        code: "@@ab.py@@",
+        code: "from math import sqrt, erf\n\ndef two_prop_z(x1, n1, x2, n2):\n    p1, p2, p = x1 / n1, x2 / n2, (x1 + x2) / (n1 + n2)\n    z = (p2 - p1) / sqrt(p * (1 - p) * (1 / n1 + 1 / n2))\n    p_value = 2 * (1 - 0.5 * (1 + erf(abs(z) / sqrt(2))))   # two-sided\n    return round(z, 2), round(p_value, 3)\n\n# old model: 400 of 2,000 chats resolved; new model: 460 of 2,000\nprint(two_prop_z(400, 2000, 460, 2000))                    # (2.31, 0.021)",
         note: "Made-up numbers, 2,000 chats per group. z = 2.31 and p = 0.021, so the lift is unlikely to be luck at the usual 5% level. Check the group sizes first: a split far from the plan is a sample ratio mismatch, and then the result cannot be trusted."
       },
       more: [

@@ -115,7 +115,15 @@ window.DATA_FILES = {
     "data/interview/hire-topics-2.js",
     "data/interview/hire-topics-3.js",
     "data/interview/hire-topics-4.js",
-    "data/interview/hire-practice.js"
+    "data/interview/hire-practice.js",
+    "data/interview/analytics-sources.js",
+    "data/interview/analytics-review.js",
+    "data/interview/analytics-topics-1.js",
+    "data/interview/analytics-topics-2.js",
+    "data/interview/analytics-topics-3.js",
+    "data/interview/analytics-topics-4.js",
+    "data/interview/analytics-topics-5.js",
+    "data/interview/analytics-practice.js"
   ],
   "questions": [
     "data/q/networking.js",

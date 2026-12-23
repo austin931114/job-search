@@ -96,7 +96,7 @@
       ] },
       ex: {
         label: "Compaction: summarize the older turns past a budget, keep the last ones (tested with python3 -I)",
-        code: "@@compact.py@@",
+        code: "def count(msg):                          # a rough token count (words), for the test only\n    return len(msg['content'].split())\n\ndef compact(history, budget, keep_last, summarize):\n    \"\"\"Return (summary, turns). The summary goes into the system prompt.\"\"\"\n    if sum(map(count, history)) <= budget:\n        return '', history\n    old, recent = history[:-keep_last], history[-keep_last:]\n    return 'Earlier in this chat: ' + summarize(old), recent\n\nhistory = [{'role': r, 'content': c} for r, c in [\n    ('user', 'My order 5512 arrived broken'), ('assistant', 'Sorry about that. Which item is broken?'),\n    ('user', 'The lamp base is cracked'), ('assistant', 'I can send a new base or refund 40 dollars'),\n    ('user', 'Send a new base please'), ('assistant', 'Done. It ships Monday')]]\nfake_summary = lambda old: 'order 5512, cracked lamp base, customer chose a replacement'\n\nsummary, turns = compact(history, budget=30, keep_last=2, summarize=fake_summary)\nprint(sum(map(count, history)), [m['role'] for m in turns])   # 36 ['user', 'assistant']\nprint(summary)        # Earlier in this chat: order 5512, cracked lamp base, customer chose a replacement\nprint(compact(history, budget=100, keep_last=2, summarize=fake_summary)[1] is history)   # True",
         note: "The summarizer is faked so the logic can be tested without a model. In real use it is a model call told to keep ids, amounts and decisions. The summary goes into the system prompt, labeled, so the model does not think the user wrote it."
       },
       more: [
@@ -171,7 +171,7 @@
       see: "design#t-modelcost design#t-cache",
       ex: {
         label: "What caching saves, and what running checks side by side saves (tested with python3 -I)",
-        code: "@@cost.py@@",
+        code: "# Made-up traffic. Claude Sonnet 5.6 list prices, per million tokens, read 2026-12-23:\n# input $2, 5-minute cache write $2.50, cache hit $0.10, output $10.\nIN, WRITE, HIT, OUT, M = 2.00, 2.50, 0.10, 10.00, 1_000_000\nrequests, fixed, per_user, answer = 50_000, 6_000, 1_000, 300      # tokens per request\n\nno_cache = requests * (fixed + per_user) / M * IN + requests * answer / M * OUT\nwrites = 24 * 60 // 5                     # worst case: the cache is rewritten every 5 minutes\ncached = (requests * fixed / M * HIT + requests * per_user / M * IN\n          + requests * answer / M * OUT + writes * fixed / M * WRITE)\nprint(round(no_cache, 2), round(cached, 2))   # 850.0 284.32  (dollars a day)\n\n# Time to first token, in milliseconds (made up): checks in a row, then in parallel\nauth, retrieve, input_check, model_first_token = 50, 250, 300, 700\nprint(auth + retrieve + input_check + model_first_token)        # 1300\nprint(auth + max(retrieve, input_check) + model_first_token)    # 1050",
         note: "Made-up traffic with real list prices. Caching the 6,000 fixed tokens cuts the daily bill from $850 to about $284, even if the cache is rewritten every 5 minutes. Running the input check at the same time as retrieval cuts 250 ms from the time to first token."
       },
       more: [
@@ -360,7 +360,7 @@
       ] },
       ex: {
         label: "Self-attention in plain Python, with an optional causal mask (tested with python3 -I)",
-        code: "@@attn.py@@",
+        code: "from math import exp, sqrt\n\ndef softmax(xs):\n    m = max(xs)\n    e = [exp(x - m) for x in xs]\n    return [v / sum(e) for v in e]\n\ndef attention(Q, K, V, causal=False):\n    d, out = len(K[0]), []\n    for i, q in enumerate(Q):\n        scores = [sum(a * b for a, b in zip(q, k)) / sqrt(d) for k in K]   # compare, then scale\n        if causal:                                    # a token may not look at later tokens\n            scores = [s if j <= i else float('-inf') for j, s in enumerate(scores)]\n        w = softmax(scores)                           # weights that add up to 1\n        out.append([sum(w[j] * V[j][c] for j in range(len(V))) for c in range(len(V[0]))])\n    return out\n\nQ = K = [[1, 0], [0, 1], [1, 1]]                      # three tokens, two numbers each\nV = [[1, 0], [0, 1], [2, 2]]\nprint([[round(x, 3) for x in row] for row in attention(Q, K, V)])\n# [[1.203, 1.0], [1.0, 1.203], [1.255, 1.255]]\nprint([[round(x, 3) for x in row] for row in attention(Q, K, V, causal=True)])\n# [[1.0, 0.0], [0.33, 0.67], [1.255, 1.255]]",
         note: "Three made-up tokens. With the causal mask, the first token can see only itself, so its output is its own value, [1.0, 0.0]. The second token sees two tokens and weights them 0.33 and 0.67."
       },
       more: [
