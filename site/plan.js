@@ -145,11 +145,20 @@
       return list;
     }
     if (T.id === '1h' || T.id === '4h') {
-      var list = [head], end = T.id === '1h' ? [{ type: 'before', key: 'before', minutes: S.before }] : [{ type: 'break', key: '', minutes: S.breakShort }, { type: 'review', key: 'review:1', minutes: S.reviewShort, short: true }, { type: 'before', key: 'before', minutes: S.before }];
+      // An hour has no break inside it. 4 hours have a short one between blocks.
+      var list = [head], pause = T.id === '1h' ? 0 : S.breakShort, end = T.id === '1h' ? [{ type: 'before', key: 'before', minutes: S.before }] : [{ type: 'break', key: '', minutes: S.breakShort }, { type: 'review', key: 'review:1', minutes: S.reviewShort, short: true }, { type: 'before', key: 'before', minutes: S.before }];
       var room = T.study - head.minutes - end.reduce(function (a, b) { return a + b.minutes; }, 0), n = 0;
-      while (blockFits(room - (n ? S.breakShort : 0))) {
-        if (n) { list.push({ type: 'break', key: '', minutes: S.breakShort }); room -= S.breakShort; }
+      while (blockFits(room - (n ? pause : 0))) {
+        if (n && pause) { list.push({ type: 'break', key: '', minutes: pause }); room -= pause; }
         room -= takeBlock(list).minutes; n++;
+      }
+      // Time left, but not enough for the next block: the first subjects of that block that fit, as a smaller block.
+      var gap = room - (n ? pause : 0), cut = [];
+      if (n && next < learn.length && gap >= S.fill) learn[next].pieces.some(function (p) { if (size(cut.concat(p)).minutes > gap) return true; cut.push(p); return false; });
+      if (cut.length) {
+        if (pause) list.push({ type: 'break', key: '', minutes: pause });
+        cut.forEach(function (p) { taken[pieceKey(p)] = true; });
+        list.push(size(cut));
       }
       if (T.id === '1h' && !n && learn.length) takeBlock(list); // never a plan without one block, even if it runs over
       days.push({ n: 1, blocks: list.concat(end) });

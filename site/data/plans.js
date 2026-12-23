@@ -41,7 +41,8 @@ window.PLANS = {
     card: 15,           // the employer card: the 15-minute version, the steps and the questions to ask
     intro: 5,           // a job family without a card: how the round goes and what to ask
     before: 5,          // right before the call: your opening, your questions, your answer to the biggest risk
-    breakShort: 10,     // after each block
+    breakShort: 10,     // after each block, except in a 1-hour plan
+    fill: 10,           // in a 1-hour or 4-hour plan, time left that is at least this gets the first subjects of the next block
     breakLong: 30,      // after every third block in a day plan
     day: 360,           // study minutes in one day, breaks not counted
     review: 30,         // the end of a day: redo what you missed
