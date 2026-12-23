@@ -220,7 +220,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 |---|---|---|---|---|---|
 | 156 | Telnyx | Forward Deployed Engineer, GTM (RevOps) | 4.2 | Greenhouse | Applied |
 | 157 | PointClickCare | Database Analyst, Data Operations (SQL Server) | 4.0 | Lever | Prepared |
-| 158 | Deepgram | People AI Operations Specialist | 4.2 | Ashby | Prepared |
+| 158 | Deepgram | People AI Operations Specialist | 4.2 | Ashby | Applied |
 | 159 | Boomi | Data Engineer I | 3.9 | Greenhouse | Prepared |
 | 160 | Infinitive | Consultant, Data Engineer | 4.0 | JazzHR | Prepared |
 | 161 | Databento | Technical Support Engineer (L1) | 4.0 | Greenhouse | Prepared |
