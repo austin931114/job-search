@@ -223,3 +223,48 @@ Each one is recorded in the tracker (`career-data/data/applications.md`, status 
 Still waiting for checks before applying (see section 1 of the 2026-12-21 report): PenFed (site down), Oddball, SOSi, Xentity, Northramp, Evolv, TEKsystems, Agilent, Machinify, Zillow, M.C. Dean, Coinbase Custody, the new-graduate programs. The rest of the Apply and Consider lists are not yet prepared.
 
 Running total: 20 on 2026-12-18, 10 on 2026-12-21/22 (054 to 064), 12 here (065 to 079) = 42 applications.
+
+## 8. Applications sent today, batch 2 (another session)
+
+The owner said "Yes, keep going" to a second no-cap batch: jobs 080 to 100 from section 3 of this report. The owner picked the jobs and gave every answer that was not a standing answer in chat. The owner signed in, entered the email codes and solved the CAPTCHAs. Each application went in through Chrome.
+
+### 8.1 Applications submitted (19)
+
+| # | Company | Role | Score | Where | Pay | New answers the owner approved |
+|---|---|---|---|---|---|---|
+| 080 | Exiger | Technical Account Manager | 4.3 | McLean, hybrid | not posted | Salary $100K-$125K (standing answer) |
+| 082 | Sovos | AI Growth Engineer | 4.3 | Remote US | not posted | none |
+| 085 | Nash | Technical Support Specialist, US East Coast | 4.2 | Remote US Eastern | $75K-$95K + equity | Friday to Tuesday 8 to 5 ET shift, weekends included |
+| 081 | Productsup | Delivery Consultant | 4.0 | Remote US East Coast | not posted | Salary $100,000; the form's consent box |
+| 083 | Torc Robotics | Application Integration Engineer 1 | 4.0 | Remote US | $89.6K-$107.5K | Salary $100,000 |
+| 086 | Navy Federal Credit Union | Technology Product Analyst | 4.0 | Vienna, 3 days on site | $97.1K-$143.2K | 3 days on site; $110,000 noted (the form had no salary question) |
+| 088 | American Forests | Data Systems Administrator | 3.8 | Remote US | $85K-$95K | $90,000 noted (the form had no salary question); databases answer taken from the CV |
+| 091 | TherapyNotes | Cloud Systems Engineer - Infrastructure | 3.8 | Remote (Virginia allowed) | $110K-$130K | Salary $115,000; on-call |
+| 096 | Lumen Technologies | Software Engineer II - AI-Native Development | 3.8 | Remote US | $73K-$97.4K (Virginia band) | Base $95,000 |
+| 087 | Affirm | Analyst (Risk & Analytics) | 3.6 | Remote US | not posted | Pronouns: prefer not to say |
+| 089 | ECRS | Implementation Database Specialist | 3.6 | Remote US | not posted | Salary "$80,000 to $90,000"; essays from the drafts; AI resume review left on |
+| 084 | Bold Orange | Snowflake Data Engineer | 3.5 | Remote US | $95K-$130K | Applied despite the Snowflake and dbt gap |
+| 092 | Hilton | Associate, Global Capital Projects | 3.5 | McLean, on site | $57.5K-$80K + bonus | Privacy and e-signature terms; screeners (office Yes, PM and budgeting Yes, on site Yes, corporate real estate No, PM certification No, vendor contracts No); tax-credit question declined; minimum salary $80,000 |
+| 093 | Adaption | GTM Engineer | 3.5 | Remote US | not posted | Applied despite low odds |
+| 095 | Tevora | Project Manager | 3.5 | Fairfax, hybrid | $72.4K-$85K | Salary $85,000; 1 year of PM; 4 projects at once |
+| 099 | Microsoft | Site Procurement Manager | 3.5 | On site, Dulles campus | $97.6K-$188.4K | Dulles only (no Manassas option); required demographics "I prefer not to answer"; three acknowledgment boxes |
+| 100 | Vultr | Forward Deployed Engineer | 3.5 | Remote US | $135K-$160K | Fixed 24/7 shifts, weekends included; $135,000 |
+| 097 | Nebius | Logistics Planning Specialist | 3.2 | United States | $30-$40/hr | Consider tier; owner chose to apply |
+| 098 | Ethicrithm | Foundry Deployment Strategist - USA | 3.2 | Remote US, about 5% travel | not posted | Consider tier; desired pay left blank; no Foundry experience, said plainly |
+
+Each one is recorded in the tracker (`career-data/data/applications.md`, status Applied, note "2026-12-22 no-cap batch 2"), the first line of its draft, and the Status line of its report.
+
+### 8.2 Not applied (2)
+
+- 094 Fieldwire (Hilti), Deployment Specialist (3.3): the owner did not pick it.
+- 090 GuideWell (Florida Blue), Data Scientist: fails the location rule (no Northern Virginia office, not fully remote). No files written.
+
+### 8.3 What may come next
+
+- Sovos: the next steps are a Criteria assessment and a one-way video interview.
+- Torc is closed from December 24 to January 3, so expect no reply before then.
+- Navy Federal shows "Application Being Reviewed"; the posting closes 2027-01-06.
+- Vultr and Nash work in fixed shifts that include weekends. Ask about the shift pattern in the first call.
+- Microsoft, Lumen and other Eightfold sites end the session after about an hour, so the owner should answer those forms quickly.
+
+Running total: 42 before this batch + 19 = 61 applications.
