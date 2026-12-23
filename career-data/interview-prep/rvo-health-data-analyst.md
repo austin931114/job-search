@@ -5,7 +5,7 @@
 **Report:** [050](../reports/050-rvo-health-2026-12-18.md)
 **Tracker:** #50, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-18 ([20])
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (interview reports, read as search summaries) plus 2 Glassdoor reports from other health employers used for shape only, 0 Blind posts (not searched), 0 Reddit threads (searched; none returned), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched with "面经"), 0 other candidate reports, 6 employer pages, 8 news and other (6 candidate reports in all, 1 of them from 2025 or 2026); plus 2 repository files. Blind and Indeed were not searched.
+**Sources:** 4 Glassdoor reviews (interview reports, read as search summaries) plus 2 Glassdoor reports from other health employers used for shape only, 0 Blind posts (not searched), 0 Reddit threads (searched; none returned), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched with "面经"), 0 other candidate reports, 7 employer pages, 8 news and other (6 candidate reports in all, 1 of them from 2025 or 2026); plus 2 repository files. Blind and Indeed were not searched.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: one April 2026 analyst report gives the steps but no questions; the other reports are for other roles or undated.
 **Process in one line:** recruiter call, hiring manager, team interview, a technical interview rated average, then an executive interview, about 5 rounds (1 analyst report, April 2026); a marketing candidate's 4 rounds took over a month; one round may be in person in Charlotte, NC.
@@ -15,10 +15,10 @@
 ## The 15-minute version (More important)
 
 - What decides it: the posting says "you won't be a ticket-taker". The Optum Perks analyst builds single-source-of-truth reporting and models in dbt or a semantic layer, and also designs decision engines, reviews on-site tests and experiments, and owns LTV, retention and churn (as of 2026-12-18; [1]). Show both halves: trusted data, then decisions made with it.
-- The steps: recruiter, hiring manager, team, a technical interview the candidate rated average, then an executive (as of 2026-04; [4]) [candidate reports only]. The form asked whether you can come to an office in Charlotte, NC to interview (as of 2026-12-18; [2]). Ask early whether that trip is required and paid.
+- The steps: recruiter, hiring manager, team, a technical interview the candidate rated average, then an executive (as of 2026-04; [4]) [candidate reports only]. The form says the process may include an in-person interview and asks whether you can come to an office in Charlotte, NC (as of 2026-12-23; [1] [2]). Ask early whether that trip is required and paid.
 - The one exercise: SQL for monthly cohort retention of Optum Perks users. Define "retained" first (a second fill, a return visit), build cohorts by first-use month, and check that cohort sizes add up to the total. Then read an A/B test of a coupon page and say ship or not, with reasons [inferred from JD].
 - Biggest gap and answer: experiments and unit economics (as of 2026-12-18; [2]). Say: "I have not run product experiments. I have built and checked the data that decisions rest on. To read a test, I fix one main metric in advance, size the sample from the smallest change worth acting on, watch guardrail metrics, and do not stop early because the result looks good."
-- How Optum Perks earns money: the card is free to users, and each time a discount card is used, the pharmacy pays the company that arranged the discount (as of 2026; [16]); the card draws on the buying power of Optum Rx (as of 2026; [17]). So LTV here rests on repeat fills, not subscriptions [inferred].
+- How Optum Perks earns money: the card is free to users, and each time a discount card is used, the pharmacy pays the company that arranged the discount (as of 2026-12-23; [16]); the card draws on the price negotiations of Optum Rx, a pharmacy benefit manager (as of 2026-12-23; [17]). So LTV here rests on repeat fills, not subscriptions [inferred].
 - Values: use the exact names: "Ask why first.", "Pave new roads.", "No one's an island.", "Act with conviction." and "Tend the soil." (as of 2026-12-23; [3]). Have one story for each.
 - Why RVO Health: consumer health at scale (Healthline Media, Healthgrades, Optum Perks; nearly 63 million people a month) and a push into AI, such as the Healthline AI agent launched on 2026-06-04 (as of 2026-06-04; [12]).
 
@@ -79,9 +79,9 @@ The posting adds its own picture: the best analysts are entrepreneurial, are han
 ## Company facts (Less important; the first three bullets More important)
 
 - (More important) What it is: a joint venture of Red Ventures and UnitedHealth Group's Optum, formed in July 2022 (older source, 2022, still true as history; [15]), based in Charlotte, NC. Brands: Healthline Media (Healthline, Medical News Today, Psych Central, Greatist, Bezzy), Healthgrades, Optum Perks, Wellos and virtual coaching (as of 2026-12-23; [3]). RVO's pages give different monthly audience figures; the newest, from June 2026, is nearly 63 million people a month (as of 2026-06-04; [12]).
-- (More important) The team: an embedded analyst inside the Optum Perks business unit, between engineering and executive business leaders, setting up tracking upstream and using AI tools to work faster (as of 2026-12-18; [1]). Optum Perks offers prescription savings and virtual care for over 45 health needs (as of 2026-12-23; [3]).
+- (More important) The team: an embedded analyst inside the Optum Perks business unit, between engineering and executive business leaders, setting up tracking upstream and using AI tools to work faster (as of 2026-12-18; [1]). Optum Perks offers prescription savings and virtual care for over 45 health needs (as of 2026-12-23; [3]); its site says about 18.6 million people have used the discount card, saving over $1.7 billion (as of 2026-12-23; [21]).
 - (More important) Leaders and direction: the CEO is Jeff Hallock according to business directories (CB Insights, ZoomInfo); no RVO Health page read names him (as of 2026-12-23; [18]). RVO launched a Digital Health Services division for drug makers and other health organizations (as of 2025-08-07; [11]). Its B2B platform, Fullspan Health, partnered with Ada Health on clinical AI (as of 2025-10-21; [13]) and launched Healthline AI, a health-specific AI agent (as of 2026-06-04; [12]). RVO bought Vincere Health, whose engagement and incentive tools support its tobacco and weight programs (release undated; [14]).
-- Stability: no news of RVO layoffs was found (as of 2026-12-18; [2]). Employee reviews from September 2025 and 2026 describe repeated quiet layoffs (as of 2026; [8]) [employee reviews only]. Revelio estimates 928 staff in 2025, down 10.8% from 2024 (as of 2025; [19]); other headcount figures conflict.
+- Stability: no news of RVO layoffs was found (as of 2026-12-18; [2]), and a new search on 2026-12-23 found none either. Employee reviews from September 2025 and 2026 describe repeated quiet layoffs (as of 2026; [8]) [employee reviews only]. Revelio estimates 928 staff in 2025, down 10.8% from 2024 (as of 2025; [19]); other headcount figures conflict.
 
 ## Five questions to ask (More important)
 
@@ -121,7 +121,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-1. RVO Health on Greenhouse, "Data Analyst", https://job-boards.greenhouse.io/rvohealth/jobs/4765429005, read 2026-12-18 ([saved copy](../jds/050-2026-12-18_rvo-health_data-analyst.md)). employer page
+1. RVO Health on Greenhouse, "Data Analyst", https://job-boards.greenhouse.io/rvohealth/jobs/4765429005, read 2026-12-18, and again 2026-12-23 through Greenhouse's public API: still open, text, pay and form unchanged ([saved copy](../jds/050-2026-12-18_rvo-health_data-analyst.md)). employer page
 2. Evaluation report 050, [../reports/050-rvo-health-2026-12-18.md](../reports/050-rvo-health-2026-12-18.md), 2026-12-18 (form questions, CV match, news search). repository file
 3. RVO Health, Company, https://www.rvohealth.com/company, accessed 2026-12-23. employer page
 4. Glassdoor, review RVW103531738 (analyst, April 2026), https://www.glassdoor.com/Interview/RVO-Health-Interview-E7975232-RVW103531738.htm, search summary, 2026-12-23. candidate report
@@ -136,8 +136,9 @@ Missing from the site:
 13. Ada Health, partnership with Fullspan Health, https://about.ada.com/?p=13649, 2025-10-21, search summary. news
 14. RVO Health press, RVO Health acquires Vincere Health, https://rvohealth.com/press/rvo-health-acquires-vincere-health, undated. employer page
 15. Axios Pro, UnitedHealth Group, Optum and Red Ventures form RVO Health, https://www.axios.com/pro/health-tech-deals/2022/07/11/uhg-optum-red-ventures-rvo-joint-venture-healthline-healthgrades, 2022-07-11, older source. news
-16. Optum Perks blog, discount cards and pharmacies, https://perks.optum.com/blog/drug/discount-card-pharmacy, 2026, search summary. employer page
-17. Optum Perks help, how to use, https://perks.optum.com/help/how-to-use, 2026, search summary. employer page
+16. Optum Perks blog, how prescription discount cards work, https://perks.optum.com/blog/how-do-prescription-discount-cards-work, 2026, accessed 2026-12-23. employer page
+17. Optum Perks help, how to use, https://perks.optum.com/help/how-to-use, accessed 2026-12-23. employer page
 18. CB Insights, RVO Health people, https://www.cbinsights.com/company/rvo-health/people, and ZoomInfo, RVO Health leadership, https://www.zoominfo.com/executives/rvo-health/566158356, search summaries, 2026-12-23. other
 19. Revelio Labs, RVO Health employees, https://www.reveliolabs.com/companies/rvo-health/employees, search summary. other
 20. Tracker row #50, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
+21. Optum Perks blog, discount cards and pharmacies, https://perks.optum.com/blog/drug/discount-card-pharmacy, accessed 2026-12-23. employer page

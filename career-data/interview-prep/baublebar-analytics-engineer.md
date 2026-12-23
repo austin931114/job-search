@@ -10,7 +10,7 @@
 **Evidence strength:** Weak: no candidate report exists for an analytics or data role at BaubleBar in English or Mandarin, the posting prints no steps, BaubleBar publishes no hiring page, and the three reports seen are summaries for other roles.
 **Process in one line:** not published (the posting prints no steps); company-wide reports suggest an HR or recruiter phone screen, then one-on-one interviews [candidate reports only]; a hiring manager round with analytics leadership and some SQL test are likely (inferred); about a week to 25 days across all roles on Indeed and Glassdoor [candidate reports only].
 **Study first:** [SQL](../../site/subject.html?id=sql), [Data modeling](../../site/subject.html?id=model), [When two numbers disagree](../../site/subject.html?id=reconcile)
-**Biggest risk:** the posting has been open since 2026-10-20, so the seat may fill before a loop starts, and a live SQL test on grain and duplicates is likely; at the first call ask where the process stands and whether there is a SQL test, and practice timed window-function and deduplication queries now.
+**Biggest risk:** the posting has been open since 2026-10-20, so the seat may fill before a loop starts, and it puts SQL first, so a SQL test on grain and duplicates is likely [inferred from JD]; at the first call ask where the process stands and whether there is a SQL test, and practice timed window-function and deduplication queries now.
 
 ## The 15-minute version (More important)
 

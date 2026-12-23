@@ -175,7 +175,7 @@
       imp: "more",
       title: "Amazon's work style survey and work simulation",
       terms: ["work-style-assessment", "work-sample-simulation"],
-      what: "AWS says its online assessments include a Work Style Assessment of 10 to 20 minutes and a work sample simulation of 20 to 60 minutes, both built on its 16 Leadership Principles. Some roles add a multiple-choice technical test on profiles that you choose. [[aws_hire amazon_lp]]",
+      what: "AWS says its online assessments can include a Work Style Assessment of 10 to 20 minutes and a work sample simulation of 20 to 60 minutes, which may include decisions based on its 16 Leadership Principles. How many you get depends on the role [[aws_hire amazon_lp]]. The Support Engineer II test added a multiple-choice technical test on profiles that you choose [[aws_test]].",
       table: {
         head: ["Part", "What it is", "How to handle it"],
         rows: [
@@ -258,16 +258,16 @@
       table: {
         head: ["Vendor", "What it is"],
         rows: [
-          ["Harver, which absorbed pymetrics", "11 core games covering 14 traits, and 4 cognitive games on quantitative reasoning and numerical agility, in a browser with no app [[harver_games]]"],
-          ["Harver's results", "Tiers from do-not-recommend to highly recommend, with the 50th percentile as the line, in a 2025 audit summary [[harver_audit]]"],
+          ["Harver, which absorbed pymetrics", "15 games in two sets: 11 core games covering 14 traits, and 4 cognitive games on quantitative reasoning and numerical agility, in a browser with no app [[harver_games]]"],
+          ["Harver's results", "Tiers from do-not-recommend to highly recommend, with the 50th percentile as the line by default, in a 2025 audit summary. Employers can change the bands [[harver_audit]]"],
           ["HireVue games", "Adaptive, under 20 minutes each [[hv_games]]"]
         ]
       },
       why: "No employer in your tracker is known to use game tests. Read this if an invitation names one.",
       more: [
-        "**Bias is still being measured.** A May 2026 study of 1,746 positions found adverse impact on Black applicants in 10.62% of them, and found that 4% of people were rejected by all 10 positions they applied to. [[fortune_harver]]",
-        "**The first attempt is the one that counts.** Prep sites report a wait of about 330 days before a pymetrics retake [[mcc_pymetrics]]. HireVue says its games can't be tried in advance, so read the directions instead [[hv_prep]].",
-        "**Accommodated versions exist.** Harver offers versions for color blindness, dyslexia and ADHD. Ask before you start. [[harver_accom]]"
+        "**Bias is still being measured.** A May 2026 study of 1,746 positions found adverse impact on Black applicants in 10.62% of them. Of the applicants who applied to 10 positions, the tool recommended rejecting 4% at every one. [[pym_paper fortune_harver]]",
+        "**The first attempt is the one that counts.** Prep sites report a wait of about 330 days before a pymetrics retake [[mcc_pymetrics]]. HireVue says its games can't be tried in advance, so read the directions instead [[hv_games_blog]].",
+        "**Accommodated versions exist.** Harver offers versions for color blindness, dyslexia and ADHD, and you choose one yourself, without disclosing a disability. For other needs, such as blindness, ask the recruiter before you start. [[harver_accom]]"
       ],
       breaks: [
         "Playing a trait game to look a certain way.",
@@ -280,10 +280,10 @@
         "Play the trait games as you naturally would.",
         "Use a laptop with a mouse and a stable connection.",
         "Rest between games, not during one.",
-        "Ask for an accommodated version if you need one."
+        "Choose an accommodated version if you need one, and ask the recruiter for any other need."
       ],
       q: "A risk game pays a few cents for each pump of a balloon, and the balloon may pop and lose that round's money. What is it measuring, and how do you play it?",
-      a: "It's measuring how I take risks and learn from feedback, not whether I win the most money, so there's no single right way to play. I play the way I actually make decisions at work: a few careful pumps at first to learn how the game behaves, an adjustment after a pop, and a steady approach instead of switching at random. Trying to look bold or careful usually backfires, because these games read patterns across many rounds, and a forced style tends to look inconsistent. What I can control is the setup: I read the instructions, use the practice round, play on a laptop with a mouse and a stable connection, and rest between games rather than during one. And because a retake may be about a year away, I treat the first attempt as the real one.",
+      a: "It's measuring how I take risks and learn from feedback, not whether I win the most money, so there's no single right way to play. I play the way I actually make decisions at work: a few careful pumps at first to learn how the game behaves, an adjustment after a pop, and a steady approach instead of switching at random. Trying to look bold or careful usually backfires, because these games read patterns across many rounds, and a forced style tends to look inconsistent. What I can control is the setup: I read the instructions, use the practice round, play on a laptop with a mouse and a stable connection, and rest between games rather than during one. And because prep sites report that a retake may be about a year away, I treat the first attempt as the real one.",
       basis: "know",
       s: "harver_games mcc_pymetrics"
     },

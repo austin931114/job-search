@@ -138,7 +138,7 @@ In order of importance:
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- AWS cost work: rightsizing, Savings Plans and storage tiers. The posting names cost efficiency, and no site text mentions rightsizing or Savings Plans.
+- AWS cost work: rightsizing and Savings Plans. The posting names cost efficiency, and no site text mentions rightsizing or Savings Plans (keyword check, 2026-12-23). Now on the site: S3 storage classes, their minimum storage times and Intelligent-Tiering, in [AWS core services](../../site/subject.html?id=aws-core).
 
 ## Gaps and how to answer them (Less important)
 

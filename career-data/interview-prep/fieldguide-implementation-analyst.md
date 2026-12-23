@@ -8,14 +8,17 @@
 **Sources:** 4 Glassdoor reviews (read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 1 1point3acres post (in English; visible summary only, the rest needs a sign-in), 0 other candidate reports, 9 employer pages, 8 news and other (5 candidate reports in all, 4 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: Fieldguide publishes no interview steps; 4 Glassdoor reports read as search summaries and 1 1point3acres post read as its visible summary, all for engineering, recruiting or forward deployed roles, none for implementation. Zhihu and Xiaohongshu searched 2026-12-23, none found.
+**Process in one line:** not known for this title; for this job expect a first screen, a hiring manager or team interview on the Director of Implementation's team, and perhaps a SQL or Excel test, about 3 rounds [inferred from JD and other employers]; engineering reports add a coding round and once a CTO call [candidate reports only, 2024 to 2026], and one engineer's process took about 1 week.
+**Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [Data quality](../../site/subject.html?id=quality), [When two numbers disagree](../../site/subject.html?id=reconcile)
+**Biggest risk:** the posting came down by 2026-12-23 (HTTP 404), so the role may be closed, and if it is open, no implementation title and no financial audit work are the gaps the form already asked about.
 
-**Posting status (read first):** the posting is no longer listed. On 2026-12-23 it is missing from Fieldguide's Ashby job list of 30 jobs, and its page returns HTTP 404 while other Fieldguide job pages load (as of 2026-12-23; [1], [2]). The application sent on 2026-12-18 may still be in review. The same title was also posted in April 2026 ([4]), so it may come back.
+**Posting status (read first):** the posting is no longer listed. On 2026-12-23 it is missing from Fieldguide's Ashby job list of 30 jobs, and its page returns HTTP 404 while other Fieldguide job pages load (as of 2026-12-23; [1], [2]). When it was listed, it was remote in the US (San Francisco or Remote (USA), with Salt Lake City also named), asked for 2+ years, and paid $84K to $99K plus equity; it was published 2026-12-11 (as of 2026-12-18; [1]; pay from report 037). The application sent on 2026-12-18 may still be in review. The same title was also posted in April 2026 ([4]), so it may come back.
 
 ## The 15-minute version (More important)
 
 - If Fieldguide calls, first confirm the opening is still active. Related open roles on 2026-12-23: Implementation Consultant, Audit, which asks for 3+ years leading financial statement audits including SOX testing, and Product Support Representative, posted 2026-12-22 (as of 2026-12-23; [2]).
 - What decides this loop [inferred from JD]: careful setup and data migration. Engagement templates, user roles and permissions; importing trial balances and control matrices; mapping fields; QA before anything reaches the customer; building AI coding agents for repetitive setup (as of 2026-12-18; [1]).
-- The one thing to practice: talk through a trial balance import. Fieldguide's help pages say the file's header row must match the template exactly, account numbers must be unique, Fieldguide AI maps the client's accounts to the firm's chart of accounts, and a replaced trial balance keeps existing mappings (as of 2026-12-23, date read; [7], [8]). Add your own checks: row counts, duplicates, totals that tie out.
+- The one thing to practice: talk through a trial balance import. Fieldguide's help pages say the column headings must use the template's names (case does not matter, and a heading that does not match is a common import error), each account number must be unique, Fieldguide AI suggests a group from the firm's chart of accounts for each account for you to review, and a replaced trial balance keeps the mappings of accounts that are in both files (as of 2026-12-23, date read; [7], [8]). Add your own checks: row counts, duplicates, totals that tie out.
 - Biggest gap: no implementation title and no financial audit work; the form asked about audit experience (report 037). Honest answer: say both plainly, then show data migration and validation you have done, and what you learned about SOC 2 and financial audits for this interview.
 - Why us: a $75M Series C in February 2026 and a fast run of AI agent launches in 2026 (Field Orchestrator, Field Financials, Fieldguide MCP, Field Auditor for SOX). Implementation analysts are the people who put those into firms' daily work ([12], [15], [16], [18]).
 
@@ -39,7 +42,7 @@ Typical: not known for this title. A senior software engineer's process took abo
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - A plain "no" on audit experience, followed by what you learned: what a trial balance and a control matrix are, and how a SOC 2 or SOX engagement runs.
-  - If pay comes up, give the same number you gave on the form (see the tracker note).
+  - The form asked no salary question. Before any call, read the salary note in [the application draft](../application-drafts/037-fieldguide-2026-12-18.md); the posted range was $84K to $99K plus equity (as of 2026-12-18; report 037).
 
 ### Hiring manager or implementation team (More important)
 - What they probe [inferred from JD]: configuring engagement templates, user roles and permissions; data migration and validation; translating documented requirements into configuration; QA; testing cycles and issue write-ups for Support, Product and Engineering; go-live prep; customer calls; AI "vibe coding" agents (as of 2026-12-18; [1]).
@@ -81,7 +84,7 @@ Typical: not known for this title. A senior software engineer's process took abo
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells: an AI platform for audit and advisory firms in cybersecurity, privacy and financial audit. More than half of the top 100 CPA firms are customers, including several Big 4 firms (as of 2026-12-23; [3]); clients reportedly include Baker Tilly, BDO, CBIZ, Forvis Mazars, Grant Thornton, KPMG and RSM (as of 2026-02-02; [12], [13]). Remote-first, based in San Francisco, 14 locations listed (as of 2026-12-23; [3]).
+- (More important) What it sells: an AI platform for audit and advisory firms in cybersecurity, privacy and financial audit. More than half of the top 100 CPA firms are customers, including several Big 4 firms (as of 2026-12-23; [3]); clients reportedly include Baker Tilly, BDO, CBIZ, Forvis Mazars, Grant Thornton, KPMG and RSM (as of 2026-02-02; [12], [13]). Remote-friendly and globally distributed by its careers page (the posting says remote-first), headquartered in San Francisco, 14 locations listed (as of 2026-12-23; [3]; as of 2026-12-18; [1]).
 - (More important) The team: go-to-market. The analyst reports to the Director of Implementation, works beside Implementation Consultants, and is meant to grow into an Implementation Consultant (as of 2026-12-18; [1]). Onboarding runs through Fieldguide Accelerator: a kick-off call, then launch team workshops, with one person on the firm's side managing the project (as of 2026-12-23, date read; [5]); Fieldguide says a first engagement can launch in as little as two weeks, a vendor claim (as of 2026-12-23, date read; [6]).
 - (More important) Funding: a $75M Series C led by Growth Equity at Goldman Sachs Alternatives, at a $700M valuation, $125M raised in all (2026-02-02; [12], [13]).
 - Launches in 2026: AIUC-1 certification for Field Agents, audited by Schellman (2026-05; [14]); Field Orchestrator, a long-horizon agent for audit testing (2026-06; [15]); Field Financials and Fieldguide MCP, rolling out since July (2026-08; [16]); a MindBridge partnership (2026-08; [17]); Field Auditor for SOX and Fieldguide for Tax in beta, with a phased rollout from 2027 (2026-12-08; [18]). No layoffs found.
@@ -119,7 +122,7 @@ In order of importance:
 
 Missing from the site:
 - Audit data basics: trial balance, chart of accounts mapping, control matrix, and how SOC 2 and SOX engagements are organized. No subject mentions trial balances or control matrices.
-- Setting up a customer's account in a SaaS product: engagement templates and role-based permissions for a firm's own staff (`design-access` covers keeping customers apart, not this).
+- Setting up a customer's account in a SaaS product: engagement templates and role-based permissions for a firm's own staff (`design-access` covers keeping customers apart, not this). Now on the site: a short glossary entry on role-based access (rights belong to a role, taken from the customer's sign-in groups) in [How to answer a design question](../../site/subject.html?id=design-how); engagement templates are still missing.
 
 ## Gaps and how to answer them (Less important)
 
@@ -136,8 +139,8 @@ Missing from the site:
 4. 8VC job board, Fieldguide "Implementation Analyst" (April 2026 posting), https://jobs.8vc.com/companies/fieldguide/jobs/73821294-implementation-analyst, read as a search summary 2026-12-23. employer page
 5. Fieldguide, "Fieldguide Accelerator" (PDF), https://info.fieldguide.io/hubfs/Fieldguide/Files/618281072788ef2d8242e326_fieldguide-accelerator.pdf, undated, read as a search summary 2026-12-23. employer page
 6. Fieldguide, "Introducing Fieldguide Accelerator", https://www.fieldguide.io/blog/introducing-fieldguide-accelerator, undated, read as a search summary 2026-12-23. employer page
-7. Fieldguide Help Center, "Set up a trial balance sheet", https://help.fieldguide.io/en/articles/9648336-set-up-a-trial-balance-sheet, read as a search summary 2026-12-23. employer page
-8. Fieldguide Help Center, "Replace a trial balance", https://help.fieldguide.io/en/articles/9893814-replace-a-trial-balance, read as a search summary 2026-12-23. employer page
+7. Fieldguide Help Center, "Set up a trial balance sheet", https://help.fieldguide.io/en/articles/9648336-set-up-a-trial-balance-sheet, read as a search summary 2026-12-23, then read directly 2026-12-23 (page shows only "updated over 3 weeks ago"). employer page
+8. Fieldguide Help Center, "Replace a trial balance", https://help.fieldguide.io/en/articles/9893814-replace-a-trial-balance, page dated 2026-11-20, read as a search summary 2026-12-23, then read directly 2026-12-23. employer page
 9. Glassdoor, Fieldguide interview review (forward deployed engineer, San Francisco), https://www.glassdoor.com/Interview/Fieldguide-Interview-E7738290-RVW104453383.htm, 2026-06, read as a search summary 2026-12-23. candidate report
 10. Glassdoor, Fieldguide interview review (senior software engineer), https://www.glassdoor.fr/Entretien/Fieldguide-Entretien-E7738290-RVW103402874.htm, late 2025, read as a search summary 2026-12-23 (the summary did not confirm which review sits at this address). candidate report
 11. Glassdoor, Fieldguide interview review (senior engineer, CTO reference call), https://www.glassdoor.ca/Interview/Fieldguide-Interview-E7738290-RVW83880476.htm, 2024-06, read as a search summary 2026-12-23 (same caveat). A fourth report, a senior technical recruiter in March 2026 who called the process fairly standard, appeared in the same summaries without its address. candidate report

@@ -42,7 +42,7 @@ Typical: 4 to 5 rounds; Glassdoor FDE reports list 4 rounds (a test and 2 interv
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter call (More important)
-- What they probe: background, fit, interest in customer work and why Salesforce (as of 2026-10-28 and 2026-12-23; [22] [4]); no reported FDE questions. Likely: technical delivery you did in front of a customer, a hard requirement in the posting [inferred from JD] ([1]).
+- What they probe: background, fit, interest in customer work and why Salesforce (as of 2026-10-28 and 2026-12-23; [22] [4]); no FDE questions reported. Likely: technical delivery you did in front of a customer, a hard requirement in the posting [inferred from JD] ([1]).
 - Your angle: get five answers: the level, the test, the written AI rules, which office hosts the on-site (the posting lists Herndon and Mclean), and the travel pattern; then ask which part of the pay band fits your level and give a narrow range inside it.
 
 ### Hiring manager (More important)
@@ -63,7 +63,7 @@ Typical: 4 to 5 rounds; Glassdoor FDE reports list 4 rounds (a test and 2 interv
 ### Final round: requirements and the customer (More important)
 - What they probe (4 FDE reports): how you collect requirements, ask clarifying questions and talk with the business (as of 2025-10-21); prior Salesforce experience, with rejection feedback on too little shipped work and no formal leadership (as of 2026-08-27 and 2026-12-16); a demo and a project, on site (as of 2026-12-11) [candidate reports only] ([13]). Prep guides add a deployment that went wrong (as of 2026-10-28; [22]). A nearby Deployment Strategist had an in-person final in New York (as of 2025-12-21; [16]) [candidate reports only].
 - Likely: a seller promised something the platform cannot do yet, since FDEs report platform gaps to product [inferred from JD] ([1]).
-- Your angle: rehearse the requirements walk-through and a short demo of one agent you built; use the Volvo Cars support story ([Efficiency]: processing time cut 90%) as the customer problem.
+- Your angle: rehearse the requirements walk-through and a short demo of one agent you built; use the Volvo Cars story ([Efficiency]: support processing time cut 90%) as the customer problem.
 
 ## Values and the behavioral round (More important)
 
@@ -117,7 +117,7 @@ Where the site differs: `rounds-fde` cites one report for Salesforce's timed tes
 
 - No Salesforce platform work (report 017; [35]): "I have not built on Salesforce yet. Agentforce actions are tools with permissions, which is what I built at Proptimal."
 - The senior bar and a 2026 rejection for no formal leadership ([1] [13]): name the 4 engineers you led at Proptimal, and ask for the mid level by name.
-- No Snowflake or Databricks: tie them to your warehouse work at Yatta Ops ([Performance]: 20% faster).
+- No Snowflake or Databricks: tie them to warehouse work at Yatta Ops ([Performance]: 20% faster).
 
 ## Sources (Can skip)
 

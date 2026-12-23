@@ -811,7 +811,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "About 3 minutes",
     "summary": [
       "Pin each GitHub Action to a full commit SHA; the March 2025 tj-actions attack is the reason.",
-      "Since December 2, 2026, `pull_request_target` is blocked by default in public repositories.",
+      "Since December 2, 2026, `pull_request_target` is blocked by default in public repositories on GitHub.com.",
       "OIDC subjects for repositories created or renamed after July 15, 2026 contain IDs."
     ],
     "blocks": [
@@ -820,7 +820,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "A popular action, tj-actions/changed-files, was compromised in March 2025 (CVE-2025-30066). It is the standard reason to pin each action to a full commit SHA instead of a tag, and since August 2025 admins can require that by policy.",
           "The block on `pull_request_target` in public repositories (December 2026) is in \"Secrets in a pipeline, and OIDC\"; since v7 (June 2026, backported in July 2026), `actions/checkout` also refuses a fork's code under that trigger.",
-          "For repositories created, renamed or transferred after July 15, 2026, the OIDC `sub` claim includes IDs. An AWS trust policy written for the old `repo:owner/name` pattern then stops matching, and the deploy fails with AccessDenied."
+          "For repositories created, renamed or transferred after July 15, 2026, the OIDC `sub` claim includes IDs; older repositories keep the old form unless an owner opts in. An AWS trust policy written for the old `repo:owner/name` pattern then stops matching, and the deploy fails with AccessDenied."
         ],
         "tier": "more"
       },
@@ -828,6 +828,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "Since November 2026, `ubuntu-latest` means Ubuntu 26.04, and actions run on Node 24 because Node 20 was removed from runners in September 2026.",
+          "Since December 8, 2025, a `pull_request_target` run always takes its workflow file and commit from the default branch, so an old workflow left on another branch can't run with the secrets.",
           "Jenkins needs Java 21 or 25 from LTS 2.555.1 (April 2026).",
           "CodeCommit has taken new customers again since November 2025, as \"Comparisons people confuse\" notes, while CodeCatalyst has taken none since November 2025."
         ],
@@ -837,7 +838,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Why pin an action to a SHA when a tag like v4 is easier to read?",
-        "a": "A tag can be moved to other code, as in the tj-actions attack of March 2025, and every workflow that uses it then runs that code with its secrets. A full commit SHA can't change, and a comment with the version number keeps it readable."
+        "a": "A tag can be moved to other code, as in the tj-actions attack of March 2025, and every workflow that uses it then runs that code with its secrets. A full commit SHA can't change, and a comment with the version number keeps it readable. A workflow lockfile, `.github/workflows/actions.lock` made with the `gh actions-lock` extension, fixes every action the same way, and GitHub calls it the better option (as of December 2026)."
       }
     ],
     "sources": [
@@ -846,7 +847,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "GitHub: pull_request_target blocked by default", "url": "https://blog.github.com/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/", "why": "The block from December 2, 2026." },
       { "title": "GitHub: immutable subject claims for OIDC tokens", "url": "https://github.blog/changelog/2026-04-23-immutable-subject-claims-for-github-actions-oidc-tokens", "why": "The new `sub` format after July 15, 2026." },
       { "title": "GitHub: Ubuntu 26.04 and the ubuntu-latest move", "url": "https://blog.github.com/changelog/2026-09-17-ubuntu-26-generally-available-and-latest-migration/", "why": "What `ubuntu-latest` means now." },
-      { "title": "Jenkins Java support policy", "url": "https://www.jenkins.io/doc/book/platform-information/support-policy-java/", "why": "Java 21 or 25 from LTS 2.555.1." }
+      { "title": "Jenkins Java support policy", "url": "https://www.jenkins.io/doc/book/platform-information/support-policy-java/", "why": "Which Java versions Jenkins supports." },
+      { "title": "Jenkins upgrade guide: 2.555", "url": "https://www.jenkins.io/doc/upgrade-guide/2.555/", "why": "Java 21 or 25 required from LTS 2.555.1." },
+      { "title": "GitHub: pull_request_target uses the default branch", "url": "https://blog.github.com/changelog/2025-11-07-actions-pull_request_target-and-environment-branch-protections-changes/", "why": "The change of December 8, 2025." },
+      { "title": "GitHub: workflow dependency lockfiles", "url": "https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles", "why": "The lockfile as the other way to pin actions." },
+      { "title": "CodeCommit document history", "url": "https://docs.aws.amazon.com/codecommit/latest/userguide/history.html", "why": "Open to new customers again on November 25, 2025." },
+      { "title": "Amazon CodeCatalyst", "url": "https://aws.amazon.com/codecatalyst/", "why": "Closed to new customers from November 7, 2025." }
     ]
   },
   {
@@ -957,14 +963,16 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "About 3 minutes",
     "summary": [
       "Since December 2025 the paid plans are Business Support+, Enterprise Support and Unified Operations.",
-      "The response clock starts when the case is submitted, even if the customer talks to the AI assistant first."
+      "The response clock starts when the case is submitted, even if the customer talks to the AI assistant first.",
+      "A Business-critical system down case gets a first answer in under 30, under 15 or 5 minutes, by plan."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
-          "The plan lineup since December 2025, and the end of Developer, Business and Enterprise On-Ramp on January 1, 2027, are in \"Support practice and incident handling\".",
-          "The critical targets of 30, 15 and 5 minutes are in \"How bad is it? Set the severity\".",
+          "Since December 2, 2025 the paid plans are Business Support+, Enterprise Support and Unified Operations. Developer Support and Business Support took no new customers after that day, and they end on January 1, 2027 together with Enterprise On-Ramp, except in AWS GovCloud (US). Developer and Business Support customers must opt in to Business Support+ before then, and a Developer Support account that doesn't choose drops to Basic Support; Enterprise On-Ramp accounts move to Enterprise Support during 2026 (as of December 2026). \"Support practice and incident handling\" has the whole picture.",
+          "First-response targets on every paid plan: General guidance 24 hours, System impaired 12 hours, Production system impaired 4 hours, Production system down 1 hour. Business-critical system down gets under 30 minutes on Business Support+, under 15 on Enterprise Support and 5 on Unified Operations; before December 2025 it was 1 hour on Business Support and 30 minutes on Enterprise On-Ramp (as of December 2026). They are targets for the first answer, not for the fix; \"How bad is it? Set the severity\" explains how to choose one.",
+          "Only Enterprise Support and Unified Operations customers can change a case's severity after opening it. On Basic and Business Support+ the case keeps the severity it was opened with, so the customer tells the support agent when things change (as of December 2026).",
           "On Business Support+ a case starts with an AI assistant, which the customer can skip to open a case directly. The response clock starts when the case is submitted, not at the AI chat (as of December 2026).",
           "On Unified Operations, the 5-minute response comes from a technical case with the service Incident Detection and Response, the category Active Incident and the severity Business-critical system down (as of December 2026)."
         ],
@@ -973,7 +981,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "Support plans include monthly AWS Ops Agent credits worth 30% (Business Support+), 75% (Enterprise Support) or 100% (Unified Operations) of the support charge (as of December 2026)."
+          "Support plans include monthly AWS Ops Agent credits worth 30% (Business Support+), 75% (Enterprise Support) or 100% (Unified Operations) of the support charge (as of December 2026).",
+          "Prices start at $29 a month per account on Business Support+, $5,000 on Enterprise Support (down from $15,000) and $50,000 on Unified Operations (as of December 2026)."
         ],
         "tier": "less"
       }
@@ -982,6 +991,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A Business Support+ customer says the AI chat used up ten minutes of their response time. Is that right?",
         "a": "No. The target counts from when the case is submitted, not from the AI chat, and they can skip the assistant and open a case directly. I'd say so, then make sure the case has the right severity."
+      },
+      {
+        "q": "A Business Support+ customer opened a case as System impaired. Now their production system is down. Can they raise the severity?",
+        "a": "Not by themselves: on Business Support+ a case keeps the severity it was opened with. They tell the support agent in the case that production is now down. On Enterprise Support or Unified Operations they could change it themselves, and the case is routed again by the new severity."
       }
     ],
     "sources": [

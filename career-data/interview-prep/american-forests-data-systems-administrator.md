@@ -3,11 +3,14 @@
 **URL:** https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=f4cdd59b-bdcf-4e58-9e68-112518aa9a0a&ccId=19000101_000003&lang=en_US&jobId=9205323087549_45
 **Legitimacy:** High Confidence
 **Report:** [088](../reports/088-american-forests-2026-12-22.md)
-**Tracker:** #88, score 3.8/5, status Applied, applied 2026-12-22 (as of 2026-12-23; [2] [16])
-**Researched:** 2026-12-23 (two searches the same day)
-**Sources:** about 4 to 5 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports, 8 employer pages, 6 news and other (about 4 to 5 candidate reports in all, 3 of them from 2025 or 2026). Every candidate report was read as search summaries, because Glassdoor refused automated reads; a second Glassdoor search on 2026-12-23 found the same reports with better dates; the Glassdoor company page added figures from 7 ratings; Indeed was searched in the first search and had none; Blind, Reddit and LeetCode Discuss were not searched; none covers a data or technology role. The careers page was read in full in the second search ([10]); its Career Resources page is a general careers guide ([17]); the Mandarin searches are recorded in [18]. Also 2 local files: the evaluation report and the tracker.
+**Tracker:** #88, score 3.8/5, status Applied (as of 2026-12-23); applied 2026-12-22, in the owner-approved no-cap batch 2 of that day ([2] [16])
+**Researched:** 2026-12-23 (two searches and a review the same day)
+**Sources:** about 4 to 5 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports, 10 employer pages, 6 news and other (about 4 to 5 candidate reports in all, 3 of them from 2025 or 2026). Every candidate report was read as search summaries, because Glassdoor refused automated reads; a second Glassdoor search on 2026-12-23 found the same reports with better dates; the Glassdoor company page added figures from 7 ratings; Indeed was searched in the first search and had none; Blind, Reddit and LeetCode Discuss were not searched; none covers a data or technology role. The careers page was read in full in the second search ([10]); its Career Resources page is a general careers guide ([17]); the Mandarin searches are recorded in [18]. A review the same day reread the posting's ADP data ([19]) and the staff page ([20]) and read the news and Form 990 sources in full where they allowed it; the Glassdoor pages still refused reads, and no new search for candidate reports could be run. Also 2 local files: the evaluation report and the tracker.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Glassdoor holds only 7 interview ratings for American Forests, read as search summaries; three reports are from 2025, but none is for a data or technology role, and the careers page lists no steps.
+**Process in one line:** A screen of about 30 minutes with a recruiter or HR, then about a week later an interview with the hiring manager and a colleague [candidate reports only]; a practical exercise and a final talk with leadership may follow (inferred); time to offer not reported.
+**Study first:** [Data modeling](../../site/subject.html?id=model), [Why this job, and why them?](../../site/subject.html?id=why), [Tell me about yourself](../../site/subject.html?id=hire-intro)
+**Biggest risk:** Airtable, the main tool, is not on your CV and 263 people had applied by 2026-12-23, so do a short Airtable tutorial now and bring a sketch of a base for agreements and tree allocations to the first call.
 
 ## The 15-minute version (More important)
 
@@ -19,7 +22,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 2 to 4 rounds [inferred from JD and source 12]; the time to offer is not reported. The careers page lists no steps: American Forests says it will contact candidates when it sees a match, and you can ask for an accommodation or another way to apply; the page gives the address (read in full 2026-12-23; [10]). ADP showed 191 applicants a day after posting (as of 2026-12-22; [1]), so the first screen may be brief and the scheduling slow [inferred from JD and source 12].
+Typical: about 2 to 4 rounds [inferred from JD and source 12]; the time to offer is not reported. The careers page lists no steps: American Forests says it will contact candidates when it sees a match, and you can ask for an accommodation or another way to apply; the page gives the address (read in full 2026-12-23; [10]). ADP showed 191 applicants a day after posting (as of 2026-12-22; [1]) and 263 two days after (as of 2026-12-23; [19]), so the first screen may be brief and the scheduling slow [inferred from JD and source 12].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -36,7 +39,7 @@ Changed on 2026-12-23: the second search dates the carbon projects report July 2
 ## What each round tests, and how to prepare (More important)
 
 ### Application (Can skip)
-- Already done: the ADP Workforce Now form, with the optional AI resume review left on (applied 2026-12-22; [2] [16]).
+- Already done: the ADP Workforce Now form, which offered an optional AI resume review (applied 2026-12-22; [2] [16]).
 - Follow-up depth: not applicable; no interviewer takes part in this step.
 
 ### Recruiter or HR screen (More important)
@@ -69,8 +72,9 @@ Changed on 2026-12-23: the second search dates the carbon projects report July 2
 
 ## Values and the behavioral round (More important)
 
-- American Forests states its values in prose, not as a named list. Under Our Values, the About page says it embraces diverse perspectives, focuses on the most pressing issues, and takes on work whose results future generations may see. Its mission is healthy, resilient forests from cities to large natural landscapes; its vision is forest benefits fully realized and equitably available to all (read 2026-12-23; [3]).
-- The careers pages call diversity, equity, inclusion and accessibility (DEIA) its shared values, and a separate page calls DEIA a core value (search summaries; [10] [11]). The posting lists commitment to environmental justice, equity, forest restoration and the mission as a qualification (as of 2026-12-21; [1]).
+- American Forests states its values in prose, not as a named list. Under Our Values, the About page says it embraces diverse perspectives, focuses on the most pressing issues, empowers others, and takes on work whose results future generations may see. Its mission is healthy, resilient forests from cities to large natural landscapes; its vision is forest benefits fully realized and equitably available to all (read 2026-12-23; [3]).
+- The careers page calls diversity, equity, inclusion and accessibility (DEIA) its shared values (read in full 2026-12-23; [10]).
+- Corrected on 2026-12-23 (review): this card also cited a separate DEIA page that a search summary said calls DEIA a core value; that page returned 404 (not found) on 2026-12-23, so the claim rests on the careers page alone ([11]). The posting lists commitment to environmental justice, equity, forest restoration and the mission as a qualification (as of 2026-12-21; [1]).
 - Reported questions: what excites you about trees; what DEI means to you ([12]) [candidate reports only].
 - Expect stories about explaining a data system to non-technical colleagues, choosing a simple tool over a clever one, and protecting accuracy when others wanted speed [inferred from JD]. Have ready:
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: accuracy before speed.

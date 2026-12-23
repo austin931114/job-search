@@ -5,7 +5,7 @@
 **Report:** [013](../reports/013-navy-federal-2026-12-16.md)
 **Tracker:** #13, score 4.1/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 8 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 8 employer pages, 6 news and other (8 candidate reports in all, 4 of them from 2025 or 2026; older reports on branch and contact-center tests not counted)
+**Sources:** 8 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 9 employer pages, 6 news and other (8 candidate reports in all, 4 of them from 2025 or 2026; older reports on branch and contact-center tests not counted)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Navy Federal publishes its hiring steps and an interview guide; 8 candidate reports read as search summaries, 4 from 2025, none for this exact title (the nearest are other Vienna technical jobs, a data scientist and an AI engineer intern).
 **Process in one line:** Navy Federal's own steps: apply (a test only if a link came after you applied), a recruiter screen, interviews with the hiring manager and team (several rounds possible; the stage takes about 2 to 3 weeks), then a verbal offer, a letter and a background check. 2025 reports for Vienna technical jobs describe a recruiter call, sometimes a video call with one team member, then a panel of three or four mixing technical and behavioral questions: 2 to 3 rounds in all, a few weeks to about 3 months to an answer (candidate reports only; none for this title).
@@ -117,11 +117,15 @@ In order of importance:
 - More important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: round patterns across employers.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the guide asks you to know what sets Navy Federal apart; it has a sentence for Navy Federal and SR 26-2, the 2026 model risk guidance.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting names AI governance and Responsible AI (report 013); fairness tests and when to delay a launch.
+- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the guide asks for an elevator pitch about you, your goals and how you will contribute.
+- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the guide's top tip is to know what sets Navy Federal apart from other financial firms; this gives the one-minute shape, `ind-fin` the facts.
 - Less important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend`, [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`.
 - Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: one 2025 data scientist report asked about classic models.
 - Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`, [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`, [Azure operations](../../site/subject.html?id=azure) `azure`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way.
-- Less important: [Online tests](../../site/subject.html?id=tests) `tests`: only if a test link came.
+- Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: only if a test link came; the FAQ says it must be done before the application counts.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the posting gives the range; give the same number as on the form.
+- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the guide asks for a thank-you email to the recruiter the next day.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the recruiter may ask why an associate title (report 013).
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: a verbal offer, a letter, then a check of employment, education, criminal and credit history.
 - Can skip: none.

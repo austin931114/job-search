@@ -311,6 +311,12 @@ Already on the card: a recruiter screen, then the hiring manager, then a directo
 ### Gaps
 - No business analyst report. The written test's topics are unknown. The InterviewQuery business analyst guide could not be read. Blind, Reddit and Indeed were not searched.
 
+### Review 2026-12-23
+- Written test: wrong. In the review's search summaries (2026-12-23), the Data Migration Engineer (Dec 2021, employee referral, about 4 weeks) had a round on prior work and the job's basics, then "a technical round with technical query questions"; none calls it a written test (https://www.glassdoor.com.au/Interview/ELLKAY-Data-Migration-Engineer-Interview-Questions-EI_IE280682.0,6_KO7,30.htm). So the takeaway, the follow-up depth line and the inference above overstate it; no written or online test is reported at ELLKAY in the reports found.
+- Scenario and data volume questions: they come from ELLKAY's SQL Developer interview page, date not shown (https://www.glassdoor.co.in/Interview/ELLKAY-SQL-Developer-Interview-Questions-EI_IE280682.0,6_KO7,20.htm, search summary, 2026-12-23), not from the Data Migration Engineer report.
+- January 2026 method question: not seen again in the review search; the January 2026 Project Manager review with an accepted offer was seen without its questions, so the question stays unverified. The September 2024 method question was seen again.
+- New, old: a June 2021 online applicant had a basic interview that opened with questions on willingness to work extra hours, and heard nothing after (search summary, 2026-12-23).
+
 ## Sources
 
 Web sources. All were seen on 2026-12-23. "Search summary" means only the search tool's summary was seen; "read" means the page itself was read.

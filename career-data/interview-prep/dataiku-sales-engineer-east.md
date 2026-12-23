@@ -89,7 +89,7 @@ Typical: 4 or 5 steps over a few weeks; summaries range from about one day to fi
   - Business value in one number: "[Efficiency] Support processing time at Volvo Cars".
   - Dedicated to learning: a time you learned a new domain fast; no story-bank entry is written for this yet, so pick one true example.
   - Credibility with senior stakeholders (reported for a Solutions Consultant): "[Leadership] Technical lead and product owner at Proptimal", told around presenting to executives [2].
-  - A misalignment of expectations (reported, role not shown): a true case in which a client or teammate expected something other than what was agreed; no story-bank heading names one yet, so pick one true example.
+  - A misalignment of expectations (reported, role not shown): a true case in which a client or teammate expected something other than what was agreed; no story-bank heading names one yet, so pick one true example. The story bank's list of stories still needed describes the nearest kinds of event (items 5 and 10: an unhappy stakeholder or customer, and a requirement that changed halfway).
 
 ## Company facts (Less important)
 
@@ -121,7 +121,7 @@ In order of importance:
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: proving an AI result in the POCs and evaluations the posting names.
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: leading the agreed course of action in a POC, which the posting names, and a customer request beyond it.
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting asks for industry-specific use cases and the business value each delivers; this ranks use cases by value and risk and names the reviews a risky use needs.
-- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: the classic ML lifecycle; its longer texts are the site's Dataiku platform section (Flow, recipes, LLM Mesh, deployment) and PyTorch basics.
+- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: the classic ML lifecycle; its longer texts are the site's Dataiku platform section (Flow, recipes, LLM Mesh, deployment, and a table of feature engineering steps) and PyTorch basics.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic orchestration with a person in control, Dataiku's 2026 message; its longer text covers LangChain, LangGraph and LlamaIndex, which the posting names.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: RAG pipelines are named in the posting.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for AWS Bedrock, Azure Foundry, GCP Vertex AI, TensorFlow and Hugging Face, named in the posting and not in your CV, and for the reported question on your experience with Dataiku.
@@ -142,9 +142,10 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting names ML and agent frameworks but no coding round.
 
 Missing from the site:
-- Feature engineering, the first step of the classic ML lifecycle the posting names: encoding categories, scaling, and building features from dates and history. No subject explains it as a whole: `stats` shows a category as indicator columns in a regression, the site names feature engineering only as one topic of another employer's online test, and Machine learning basics covers splits, overfitting, and precision and recall.
 - TensorFlow and Hugging Face by name: what each is for, in a sentence or two. LangChain, LangGraph and LlamaIndex are now in the longer text of Agents that act, and their limits, and PyTorch in Machine learning basics, but that PyTorch section says TensorFlow was not researched, and Hugging Face appears only in passing (as a model provider in the LLM Mesh term and in cited docs).
 - AI use cases for Life Sciences and Manufacturing (for example equipment and quality data in a plant, or lab data), to pick a demo story for those two verticals. Credit and fraud risk and `ind-fin` give Financial Services material, and AI at work: use cases, value and rules gives the general method for ranking use cases, but nothing gives examples for the other two verticals. Checked on 2026-12-23: none of the new industry subjects covers them; Healthcare: who pays whom, health data and the 2027 deadlines (`ind-health`) is about payers, providers and health data, not drug makers or research labs.
+
+Removed on 2026-12-23 (review): feature engineering is no longer missing. The site's Dataiku platform section, one of the longer texts of Machine learning basics, has a table of the feature steps: scaling, categories, many categories, missing values, dates and times, and leakage.
 
 ## Gaps and how to answer them (Less important)
 
