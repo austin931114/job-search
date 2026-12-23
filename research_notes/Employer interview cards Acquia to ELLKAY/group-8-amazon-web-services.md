@@ -49,7 +49,7 @@ Other reads, all on 2026-12-23: amazon.jobs public search data for this job and 
 - The investor relations copy of the Q3 2026 release refused reads (403); the About Amazon copy [16] was read.
 - Mandarin sources: 2 searches (8, 16) found no Mandarin post about ProServe interviews. LeetCode Discuss: 1 search (17) found nothing for ProServe.
 - amazon.jobs pages under /content/en/ now open as Amazon A to Z pages (atoz.amazon); their text was read from the page data. Amazon's old solutions architect prep page (amazon.jobs/content/en/how-we-hire/solutions-architect-interview-prep) now opens the general jobs page, and no prep page for consultants or ProServe was found.
-- Nothing here copies an online test question. No recruiter, interviewer or staff member below the CEO is named. Related postings that carry legal status lines are cited only for other facts.
+- Nothing here copies an online test question. No recruiter, interviewer or staff member below the CEO is named. Related postings are cited only for the facts given here.
 
 ## Amazon Web Services: Associate Delivery Consultant, AI/ML, A2C ProServe Shared Delivery, Arlington, VA (row 118, score 4.2, applied 2026-12-22)
 

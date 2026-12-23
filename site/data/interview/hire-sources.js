@@ -96,6 +96,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       md_faq: { g: LAW, t: "Maryland Department of Labor: wage range transparency FAQ", u: "https://labor.maryland.gov/labor/wages/esswagerangefaq.shtml" },
       dc_oag: { g: LAW, t: "DC Attorney General: advisory on wage transparency (July 23, 2025)", u: "https://oag.dc.gov/release/attorney-general-schwalb-issues-business-advisory" },
       ny_dol: { g: LAW, t: "New York Department of Labor: pay transparency", u: "https://dol.ny.gov/pay-transparency" },
+      ny_194b: { g: LAW, t: "New York Labor Law 194-b: pay ranges in postings, including jobs outside the state that report to a New York office", u: "https://www.nysenate.gov/legislation/laws/LAB/194-B" },
       doli_aww: { g: LAW, t: "Virginia Department of Labor and Industry: the average weekly wage for 2026", u: "https://doli.virginia.gov/?p=23825188" },
       vita_sa: { g: LAW, t: "Virginia IT Agency: staff augmentation user guide, with the right to represent form (August 2024)", u: "https://www.vita.virginia.gov/media/vitavirginiagov/supply-chain/pdf/VA-SA-Users-Guide.pdf" },
       vita_rate: { g: LAW, t: "Virginia IT Agency: rate card for contract VA-210625-CAI (in force June 26, 2026)", u: "https://www.vita.virginia.gov/media/vitavirginiagov/supply-chain/pdf/RATE-CARD-FOR-EXHIBIT-B-VA-210625-CAI.pdf" },

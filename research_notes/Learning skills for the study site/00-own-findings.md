@@ -22,7 +22,8 @@ What follows from it:
 
 Fix: `site/learn/review.js` works out missed, due and mastered from the log alone, with the rules of study.html, so
 the pages can share one answer. A test on 4,000 made-up answers gives the same status and due flag as study.html for
-all 300 questions in it (`scratchpad` test, rerun in the checks).
+all 300 questions in it. `node .claude/skills/voice-quiz/test.mjs` now holds that check with 11 others; it starts
+serve.js on a free port with a temporary log, so it never touches the real one.
 
 ## 2. A short schedule for an interview within 2 days
 
@@ -73,3 +74,17 @@ letter, gives the "why" and "why yours is wrong", asks for a confidence (sure, n
 answer to `POST /api/answers` with `mode: 'voice'`, or to the log file when no server runs. Tested against a scratch
 server on port 8449: the entries were stored, and the two questions missed by voice appeared in study.html's redo
 links.
+
+Added after the first test run:
+
+- `talk`: spoken answers. It takes a topic's main question from the interview guides (through the subjects' `read`
+  and `also` entries, a job round's subjects and its `review` guides, or `--guide`), then up to two of its follow-ups.
+  The model answer and its key points are shown only after the learner has spoken; a "partly" or "missed" comes back
+  at the end. These answers are not logged, because serve.js has no kind for them.
+- Where answers go: a log file named by `--log` or `ANSWERS_FILE` wins over the default server, so a test run never
+  reaches the owner's running site. Otherwise the running serve.js, otherwise `private/answers.jsonl`.
+- From a test run by a separate agent (DNS, 2 questions, temporary log): the count now says that misses come back,
+  the progress line counts new questions and repeats apart, a sure wrong answer is named at the end with the right
+  option, the end gives full links for this computer and the iPad, one path style is used, importance tags follow the
+  role (with no role, only where every role agrees), and SKILL.md no longer disagrees with itself on "I don't know"
+  and on links in voice. The transcript is in the session's scratchpad, not in the repository.

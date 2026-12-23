@@ -25,6 +25,7 @@
 <script src="data/files.js"></script>
 <script src="common.js"></script>
 <script src="map.js"></script>
+<script src="plan.js"></script>
 <script>
 // Rule-based study advice. Every number below is a design choice, not a research result
 // (research note 07 on practice tools found no source that fixes them). Change them here.
@@ -143,6 +144,21 @@ Prep.ready(function (R) {
     // ---------------------------------------------------------- the study sheet opened last, if there is one
     // Its questions can belong to any role, so their state comes from all answers.
     var M = StudyMap, home = s.home || {}, sheet = home.job && home.round ? M.sheet(home.job, home.round) : null, h = '';
+    // ---------------------------------------------------------- the short plan opened last (plan.js), if there is one
+    var SP = window.StudyPlan, lp = SP && SP.last(), po = lp && (lp.card ? SP.card(lp.card) : M.job(lp.job)) ? { card: lp.card || '', job: lp.card ? SP.card(lp.card).job : lp.job, kind: lp.kind, time: lp.time } : null;
+    var plan = po && SP.build(po);
+    if (plan && (!po.card || plan.text)) {
+      po.role = plan.job.role;
+      var ticks = plan.blocks.filter(function (b) { return b.key; }), nb = ticks.filter(function (b) { return !SP.done(po, b.key); })[0];
+      var seen = {}, learned = ticks.filter(function (b) { return b.type === 'learn' && SP.done(po, b.key); }).reduce(function (a, b) { return a.concat(b.subjects); }, []);
+      learned.forEach(function (id) { M.split(M.picks(id).q).forEach(function (q) { if (byId[q]) seen[q] = true; }); });
+      var miss = Object.keys(seen).map(function (q) { return stateIn(byId[q], quizLog); }).filter(function (st) { return st.status === 'missed'; });
+      h += '<section class="card next"><p class="small muted">Your plan</p><h2>' + esc(SP.name(po)) + '</h2><p>' + (ticks.length - (nb ? ticks.filter(function (b) { return !SP.done(po, b.key); }).length : 0)) + ' of ' + ticks.length + ' blocks done.' +
+        (miss.length ? ' ' + M.plural(miss.length, 'question') + ' of the blocks you did ' + (miss.length === 1 ? 'is' : 'are') + ' missed.' : '') + '</p><div class="row">' +
+        (nb ? '<a class="btn primary" href="' + esc(SP.href(po, '#b-' + nb.num)) + '">Next: block ' + nb.num + '</a>' : '') +
+        (miss.length ? '<a class="btn" href="' + esc(quizLink(miss.slice(0, SETTINGS.setSize), SP.ctx(po))) + '">Redo ' + Math.min(miss.length, SETTINGS.setSize) + ' missed</a>' : '') +
+        '<a class="btn" href="' + esc(SP.href(po)) + '">The plan</a></div></section>';
+    }
     if (sheet) {
       var at = { job: home.job, round: home.round }, ids = {}, imp = sheet.items.filter(function (x) { return x.tier === 'more'; }), open = sheet.items.filter(function (x) { return !M.done(x.id); })[0];
       sheet.items.forEach(function (x) { if (x.tier !== 'skip') M.split(M.picks(x.id).q).forEach(function (q) { if (byId[q]) ids[q] = true; }); });
@@ -207,7 +223,10 @@ Prep.ready(function (R) {
       Object.keys(SETTINGS).map(function (k) { return '<dt>' + esc(LABELS[k]) + '</dt><dd>' + esc(Array.isArray(SETTINGS[k]) ? SETTINGS[k].join(', ') + ' days' : SETTINGS[k]) + ' <code>' + k + '</code></dd>'; }).join('') + '</dl>';
     out.innerHTML = h;
   });
-}, { need: ['map', 'questions', 'scenarios'] });
+}, { need: ['map', 'questions', 'scenarios', 'plan'], more: function () {
+  var l = window.StudyPlan && window.StudyPlan.last();
+  return l && l.card && window.StudyPlan.card(l.card) ? [window.StudyPlan.cardFile(l.card)] : [];
+} });
 </script>
 </body>
 </html>

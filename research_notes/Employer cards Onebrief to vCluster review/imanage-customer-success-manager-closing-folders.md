@@ -43,5 +43,5 @@ Added, not counted as checks: a new Vice President of Customer Success named in 
 
 Public repository fixes: in the notes, removed the owner's own answer to the form's Pacific question and a sentence that judged the owner against the posting's no-sponsorship rule; kept the form question and the posting's rule and pointed to the tracker note. The card had no owner answers or status. New source [24] is cited without its link, because the address carries a staff member's name; no staff names were added.
 Study list fixes: added [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth` (Less important) with the posting's authorization facts only. All subject links match the site's names; the sheet `implementation` is valid.
-Length: 2,911 words before Sources (was 2,699); 15-minute version 401 words (was 352).
+Length: 2,911 words before Sources (was 2,699); 15-minute version 399 words (was 352).
 Left open: no Glassdoor page may be read by any tool, so [6] to [11] could not be re-read (the first round's facts stay, marked not re-read: blocked); Comparably [12] gave HTTP 403. Search summaries of 2026-12-23 support [11] and [12].
