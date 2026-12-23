@@ -12,7 +12,7 @@
 window.INTERVIEW = window.INTERVIEW || {};
 (function () {
   var STAT = "Statistics courses and handbooks", RES = "Research papers and methods pages",
-    FIN = "Finance and government pages", AGILE = "Agile and requirements references",
+    FIN = "Finance and government pages", AGILE = "Agile, requirements and tool references",
     OWN = "Employers' own pages", BANK = "Where the questions were reported (candidate reports and prep sites)";
   var PSU = "https://online.stat.psu.edu/";
   window.INTERVIEW.analytics = { id: "analytics", roles: ["analyst", "data-ai"], topic: "stats", name: "Statistics, tests and cases",

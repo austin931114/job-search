@@ -33,7 +33,7 @@ Typical: 2 or 3 rounds; about 2 weeks in one 2021 report, and about 4 weeks for 
 | 6 | Checks | Timing not reported | HR | The application asked for an attestation covering background verification, credit and criminal records included, and consent to a monthly healthcare sanctions check | [2] |
 
 - A project manager review dated 2026-01-28 reported a positive experience, an accepted offer and average difficulty; a 2021 applicant reported about 2 weeks, no offer and a negative experience ([10] [candidate reports only, 2 of about 6]).
-- Likely steps for this role [inferred from JD]: a recruiter screen; the Senior Director, ePMO; possibly a working session or case on an Asana workflow or a dashboard; possibly a meeting with the enterprise AI or engineering team the role partners with [1].
+- Likely steps for this role [inferred from JD]: a recruiter screen; the Senior Director, ePMO; possibly a written exercise, as a 2021 data role had [16], or a working session or case on an Asana workflow or a dashboard; possibly a meeting with the enterprise AI or engineering team the role partners with [1].
 
 ## What each round tests, and how to prepare (More important)
 

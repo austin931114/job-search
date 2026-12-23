@@ -134,6 +134,10 @@
     { level: "hard", imp: "less", q: "A new sandwich costs $4 in ingredients and adds $6,000 a month of fixed cost. You expect to sell 3,000 a month. What price gives a 50% margin on full cost?",
       a: "Full cost is 4 + 6,000 / 3,000 = $6. A 50% margin on the price needs 6 / (1 - 0.5) = $12. If a $12 price sells fewer than 3,000, the full cost rises, so check the volume again (checked in python3)." },
     { level: "medium", imp: "less", q: "A park has 20,000 season pass holders who visit 10 times each, and 300,000 single visits. A pass costs $120 and a ticket $60. How many visit days, and how much ticket and pass revenue?",
-      a: "20,000 x 10 + 300,000 = 500,000 visit days. Revenue: 20,000 x 120 + 300,000 x 60 = $20.4M (checked in python3)." }
+      a: "20,000 x 10 + 300,000 = 500,000 visit days. Revenue: 20,000 x 120 + 300,000 x 60 = $20.4M (checked in python3)." },
+    { level: "medium", imp: "less", q: "Request A loses $3,000 a week while it waits and takes 3 weeks. Request B loses $2,000 a week and takes 1 week. Which goes first by cost of delay divided by duration, and what does each order cost?",
+      a: "A scores 3,000 / 3 = 1,000 and B scores 2,000 / 1 = 2,000, so B first. B then A costs 2,000 x 1 + 3,000 x 4 = $14,000; A then B costs 3,000 x 3 + 2,000 x 4 = $17,000 (checked in python3). [[wiki-cod]]" },
+    { level: "easy", imp: "less", q: "A permit request needs 2 hours of work, but takes 15 working days of 8 hours from start to end. What share of the time is work, and where do you look first?",
+      a: "2 / 120 is about 1.7%. Look at the waits between steps, starting with the longest one (checked in python3)." }
   ];
 })();

@@ -15,7 +15,7 @@ window.INTERVIEW = window.INTERVIEW || {};
   window.INTERVIEW.coding = {
     id: "coding", roles: ["analyst", "bi-ae", "data-ai"], topic: "livecoding", name: "SQL and Python rounds",
     title: "SQL and Python rounds for data and AI roles",
-    lead: "The live SQL and Python rounds for analyst, BI, analytics engineer, data engineer, AI engineer and software engineer II jobs. It covers the follow-up twists that come after the first SQL answer, Python data tasks, eleven algorithm patterns taught by their cue words, and the newer formats: staged builds, buggy repos and rounds with an AI assistant. Every example was run.",
+    lead: "The live SQL and Python rounds for analyst, BI, analytics engineer, data engineer, AI engineer and software engineer II jobs. It covers the follow-up twists that come after the first SQL answer, Python data tasks, eleven algorithm patterns taught by their cue words, and the newer formats: staged builds, small services, changes to an existing app, buggy repos, and rounds with an AI assistant and the tasks they use. Every example was run, except a few FastAPI lines marked as checked against the docs.",
     checked: "2026-12-23", answerFirst: true,
     sourceGroups: [EMP, CAND, PREP, DOC],
     labels: { quickSub: "Twenty things to learn first. Read them before you start, and again right before the call.",
