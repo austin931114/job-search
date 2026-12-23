@@ -945,7 +945,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "order": 4,
     "from": "pm-prep/data/guide-*.js#fab",
-    "sub": "Can skip for most program jobs; only fab program roles, such as Micron's, need it. The front-end process at outline level, the cleanroom, tool qualification, cycle time, equipment states, yield and new product readiness.",
+    "sub": "For jobs at a chip fab, such as Micron's program and industrial engineering jobs; other program jobs can skip it. The front-end process at outline level, the cleanroom, tool qualification, cycle time, equipment states, yield and new product readiness.",
     "summary": [
       "Chips are built layer by layer: deposit a film, coat photoresist, expose the pattern, etch, and repeat, with implant and CMP where needed.",
       "An operation with only one qualified tool is single-path. A second qualified tool roughly halves cycle time on a heavily loaded operation.",
@@ -969,7 +969,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Next layer"
         ],
         "cap": "Each chip goes through this kind of loop many times; modern devices have dozens of layers.",
-        "tier": "skip"
+        "tier": "less"
       },
       {
         "h": "What each step does",
@@ -1013,27 +1013,27 @@ window.GUIDE = (window.GUIDE || []).concat([
             ]
           ]
         },
-        "tier": "skip"
+        "tier": "less"
       },
       {
         "h": "The cleanroom",
         "p": "Tiny particles can ruin a die, so fabs run in cleanrooms. Cleanrooms are classified under ISO 14644-1 by the number of particles of a given size per volume of air. ISO Class 5 allows at most 3,520 particles of 0.5 micrometers or larger per cubic meter, close to the old US Class 100 (at most 100 per cubic foot), whose standard, FED-STD-209E, was cancelled in 2001. Typical urban outdoor air has around 1 million per cubic foot. Air is recirculated through HEPA filters from the ceiling to the floor, the room is held at positive pressure so unfiltered air cannot leak in, and staff enter through airlocks in full gowns. Lithography areas use amber light so stray light does not expose the photoresist.",
-        "tier": "skip"
+        "tier": "less"
       },
       {
         "h": "Tool qualification and single-path operations",
         "p": "A tool must be qualified for each recipe before it runs product. A single-path operation is one that can run on only one specific tool, often because only one tool is qualified. A new recipe is commonly qualified on one tool first, so new products create single-path operations. If that tool goes down for a long maintenance, the operation has no path at all, and lots wait. Identical hardware does not help unless the other tools are qualified for the recipe.",
-        "tier": "skip"
+        "tier": "more"
       },
       {
         "h": "Cycle time and x-factor",
         "p": "Cycle time is how long a lot takes from start to finish, at one operation or through the fab. X-factor is actual cycle time divided by theoretical cycle time, the time with no waiting. An x-factor of 10 means a lot spends 10 times its processing time at the step, mostly in queue. Three drivers push it up: utilization, which raises queue time steeply as it nears 100% (one tool: x-factor 5.0 at 80%, 10.0 at 90%); variability; and too few qualified tools per recipe.",
-        "tier": "skip"
+        "tier": "more"
       },
       {
         "h": "Effect of a second qualified tool",
         "code": "X-factor from a queueing model (INFICON/FabTime)\nUtilization   1 tool   2 tools   3 tools\n70%           3.33     1.99      1.58\n80%           5.00     2.81      2.11\n90%          10.00     5.29      3.75\n\nAt 90% utilization, theoretical time 2 h per lot:\n  1 tool:  10.00 x 2 = 20.0 h at the operation\n  2 tools:  5.29 x 2 = 10.6 h  (47% less)\n  3 tools:  3.75 x 2 =  7.5 h  (63% less)",
-        "tier": "skip"
+        "tier": "more"
       },
       {
         "trap": "Reading \"four identical etchers\" as four paths. If the new recipe is qualified on one of them, the operation is single-path, and a 36-hour PM on that tool stops your lots. Ask \"how many tools are qualified for this recipe\", not \"how many tools are in the group\"."
@@ -1079,7 +1079,7 @@ window.GUIDE = (window.GUIDE || []).concat([
             ]
           ]
         },
-        "tier": "skip"
+        "tier": "more"
       },
       {
         "code": "Week of 168 h: productive 110, standby 20, engineering 8,\nscheduled down 18, unscheduled down 12\n\nTotal uptime %       = (110 + 20 + 8) / 168 = 82.1%\nManufacturing view % = (110 + 20) / 168     = 77.4%\nProductive share     = 110 / 168            = 65.5%"
@@ -1090,7 +1090,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Yield basics",
         "p": "Yield is the share of product that passes a step. Wafer yield is the percentage of wafers that reach final probing. Functional die yield is the percentage of chips that pass a yes or no functional test. Parametric yield is the percentage that also meet performance specifications such as speed. With 500 die, 430 functional and 410 in spec, functional yield is 86% and parametric yield is 82%. Defects such as particles cause opens, shorts or failed function, which is why cleanroom discipline and inspection matter.",
-        "tier": "skip"
+        "tier": "less"
       },
       {
         "h": "What a new product or tool readiness KPI could measure",
@@ -1101,7 +1101,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "X-factor at the new product's bottleneck operations.",
           "Yield at the first test steps, trended lot by lot."
         ],
-        "tier": "skip"
+        "tier": "less"
       },
       {
         "tip": "In an interview, link each KPI to a decision: which tool to qualify next, which PM to split, which risk to escalate. A KPI that changes no decision is noise."

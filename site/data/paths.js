@@ -423,7 +423,7 @@ window.PATHS = {
           more: ['tests', 'ie'], less: ['excel', 'sql'] },
         { id: 'tech', name: 'Technical interviews', short: 'Technical',
           what: 'Expect how you would find a bottleneck, plan capacity, check your data and improve a process, often as what-would-you-do questions. A fab scheduling posting names throughput, cycle time, equipment utilization, dispatching and queue time, and asks for SQL.',
-          more: ['ie', ['fab', 'Its blocks say Can skip, because they were written for program jobs. Here, read Cycle time and x-factor, Effect of a second qualified tool and Equipment states (SEMI E10) as More important: the posting names cycle time and equipment utilization. "Only More important" hides them, so leave it off on this page.'], 'sql'], less: ['excel', ['pm-budget', 'Only its part on utilization and waiting.'], ['sc-case', 'If the panel gives a warehouse or capacity case.']],
+          more: ['ie', ['fab', 'Read its More important parts first: Tool qualification and single-path operations, Cycle time and x-factor, Effect of a second qualified tool, and Equipment states (SEMI E10). The posting names cycle time, equipment utilization and dispatching.'], 'sql'], less: ['excel', ['pm-budget', 'Only its part on utilization and waiting.'], ['sc-case', 'If the panel gives a warehouse or capacity case.']],
           skip: ['dc-power'] },
         { id: 'manager', kind: 'manager', less: [['ind-dc', 'For a chip maker: memory demand and prices in 2026.']] },
         { id: 'final', kind: 'final' }

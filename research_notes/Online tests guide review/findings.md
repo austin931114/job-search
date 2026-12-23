@@ -14,6 +14,7 @@ Verdicts: **OK** (the source says it), **Wrong**, **Outdated**, **Unsupported**,
 - Section 1: 8 lines that tied the guide to the owner's own status, all removed.
 - Section 11: 25 practice items and quiz questions checked for copying. 2 were close paraphrases of Wonderlic items and 1 was borderline; all 3 were replaced.
 - Section 13, added after the review: 14 checks for the new topic "A phone as a second camera". 12 were right. 2 led to changes: the guide's Sovos phone line lost its source when the Sovos card dropped the report, so it was removed, and a source title gave a day that the card no longer supports. The research-note helper's doubt about Lumen's 3 days was checked, and the guide was right.
+- Section 14, added after the review: 7 checks on the four-fifths rule and a Vervoe link, passed on from other reviews. 4 were right. 2 were outdated and fixed: the rule appeared in 5 places without the EEOC vote of 2026-12-08, and 2 raw notes now carry a correction. The dead Vervoe page had already been removed, and nothing cited it.
 
 ## 1. The owner's details in public files
 
@@ -762,3 +763,19 @@ The session that started this review passed on a gap from the card review of Acq
 | N12 | A Sovos source title gave the report's day, "posted 2026-04-23" | `oa-sources.js` sovos_gd | The Sovos card now says "April 2026", from a search summary | Too precise | The title now says April 2026 |
 | N13 | Lumen's Vervoe test is due within 3 days of applying, and only those who finish are considered (the research-note helper doubted "of applying") | guide, note 39, report | Lumen's FAQ, opened in the browser: "at latest within 3 days of your application date"; "only candidates who complete the Vervoe process will be considered" | Right | No change |
 | N14 | No other employer card mentions a phone camera | new topic, why | A search of every card for a phone near the words camera, webcam, proctor, assessment or test | Right on 2026-12-23 | Used |
+
+## 14. Added after the review: the four-fifths rule's federal status, and a dead Vervoe link
+
+The session that started this review passed on two fixes found by other reviews. Both were checked on the agencies' and the vendor's own pages on 2026-12-23.
+
+| # | Claim (short) | File | Source checked | Verdict | Fix |
+|---|---|---|---|---|---|
+| F1 | HireVue's models must pass the four-fifths rule, given with no word on the federal rule behind it | `oa-topics-2.js`, HireVue table, Fairness row; `oa-practice.js`, the medium question on the four-fifths rule; `t/oatests.js`, bias audit card; `research/39`, HireVue row; the report's HireVue table | EEOC press release, 2026-12-08 | Outdated (the vote was missing) | Each place now says the rule comes from the federal Uniform Guidelines of 1978, that the EEOC voted on 2026-12-08 to rescind their selection standards, and that the change starts 30 days after it appears in the Federal Register. HireVue's claim stays as HireVue's. |
+| F2 | The vote: 2-1, to rescind the selection standards of the Uniform Guidelines (29 C.F.R. Part 1607), keeping their recordkeeping provisions and certain related definitions | new source `eeoc_ugesp` | Same release | Right | Used as written. The release names the four-fifths rule among what the Guidelines adopted, and gives as a reason that the Civil Rights Act of 1991 does not take it in. The final text, which will list the sections kept, was not yet published. |
+| F3 | The change starts 30 days after it appears in the Federal Register, and it had not appeared by 2026-12-23 | new source `fr_eeoc`; bias audit card; practice answer | Federal Register search and its API: 6 EEOC documents since 2026-12-01 (the end of the EEO-1 to EEO-6 reports, part 1602, effective 2027-02-09; federal sector EEO, part 1614; meeting notices), none on part 1607; the public inspection list had no EEOC document | Right on 2026-12-23 | So the rule still stood in December 2026. Check the Federal Register again before relying on it in 2027. |
+| F4 | Disparate-impact liability under Title VII stays | bias audit card | Same release: the rule "does not eliminate disparate-impact liability under Title VII" | Right | Added to the card, with what it means for a test: the employer can still be asked to show that the test fits the job. |
+| F5 | OPM had already removed its references to the Guidelines from federal personnel rules | `research/39`, the new federal row in "Laws on AI in hiring" | Federal Register document 2026-15586, published and effective 2026-07-31 | Right | In the research note only. |
+| F6 | The raw notes on HireVue's four-fifths test, and the terms line that calls the rule federal guidance with no status | `personality-and-game-tests.md:21`, `video-and-ai-interviewers.md:43` | Same sources | Outdated | Each file's corrections list at the top has a new bullet with the vote and its status. The dated lines stay as written. |
+| F7 | A dead Vervoe FAQ link in `oa-sources.js` | source `vervoe_tech`, "Vervoe: technical hiring FAQs", https://vervoe.com/technical-hiring-faqs | The page returns 404 on 2026-12-23 | Gone | Already removed from `oa-sources.js` during this review (commit 991b62fd, 16:49), and nothing cited it, so no page replaces it. The 8 Vervoe help pages that the guide and quiz cite all open with the titles their sources give, and Lumen's FAQ on its Vervoe test opens too. |
+
+Left alone: the AI engineering guide (`aieng-*.js`) has its own lines on the four-fifths rule and its own EEOC source. It belongs to another review.
