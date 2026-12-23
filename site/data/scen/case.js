@@ -56,10 +56,13 @@ window.SCEN = (window.SCEN || []).concat([
       "Did you say every number with its unit as you went?",
       "Did you name the assumption that matters most and how to test it?"
     ],
-    "src": "https://www.capitalonecareers.com/7-tips-to-ace-your-case-interview-101",
+    "src": "https://www.capitalonecareers.com/4-tips-to-ace-your-capital-one-case-interview-101-students",
     "from": [
       "analyst-prep:c01"
-    ]
+    ],
+    "imp": {
+      "analyst": "more"
+    }
   },
   {
     "id": "ana-c02",
@@ -109,7 +112,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://www.capitalonecareers.com/en/cracking-the-business-analyst-interview-students-101-cdev",
     "from": [
       "analyst-prep:c02"
-    ]
+    ],
+    "imp": {
+      "analyst": "skip"
+    }
   },
   {
     "id": "ana-c03",
@@ -168,7 +174,10 @@ window.SCEN = (window.SCEN || []).concat([
     "src": "https://capitalmarkets.freddiemac.com/crt/docs/pdfs/single-family-crt-handbook.pdf",
     "from": [
       "analyst-prep:c03"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   },
   {
     "id": "ana-c04",
@@ -218,9 +227,12 @@ window.SCEN = (window.SCEN || []).concat([
       "Did you adjust for the new reps before dividing?",
       "Did you explain where the 4x coverage comes from?"
     ],
-    "src": "https://www.hubspot.com/startups/resources/know-your-numbers/what-is-pipeline-coverage",
+    "basis": "original",
     "from": [
       "analyst-prep:c04"
-    ]
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   }
 ]);
