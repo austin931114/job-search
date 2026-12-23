@@ -89,7 +89,7 @@ No survey counts how often each screening question is asked, so the tags are a j
 - DC's pay transparency rule started on June 30, 2024.
 - Apex Systems' parent ASGN renamed itself Everforth on April 24, 2026 (NYSE: EFOR); it is based in Glen Allen, Virginia, and on December 22, 2026 it said it will retire its old brand names. TEKsystems' own contact page gives its address in Hanover, Maryland (confirmed in the review of 2026-12-23); its parent, Allegis Group, is private and files nothing with the SEC. Kelly Services agreed to buy Motion Recruitment on May 2, 2024, closed on May 31, 2024, and plans to move it to the Kelly Technology name in 2027.
 - The Labor Department's final rule of November 19, 2026 rescinds the 2024 independent contractor rule, in force January 22, 2027.
-- A permanent resident counts as a US person under the Justice Department's Data Security Program: 28 CFR 202.256 names lawful permanent residents (checked on 2026-12-23). The guide first cited the December 2026 Focus Taiwan report for TSMC's answer to the 2024 class action; that report is about a separate suit, so the guide now says so.
+- Under the Justice Department's Data Security Program, anyone in the United States counts as a US person, and 28 CFR 202.256 also names citizens, nationals, lawful permanent residents, refugees and people granted asylum (checked on 2026-12-23). The guide first cited the December 2026 Focus Taiwan report for TSMC's answer to the 2024 class action; that report is about a separate suit, so the guide now says so.
 
 ## Gaps
 

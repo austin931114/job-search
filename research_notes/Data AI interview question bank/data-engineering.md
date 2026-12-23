@@ -122,7 +122,7 @@ Counts are of rows, not of interviews. One report can give several rows (DE-048 
 
 Mentions anywhere in the question or its follow-ups (a row can count in several): streaming or real time 13, scale or volume 10, metrics or dashboards 8, Spark 7, star or snowflake schema 6, change data capture or sync 6, SCD or history 5, keys 5, partitioning or bucketing 5, orchestration 5, idempotency 4, late or early arriving data 3, data quality or validation 3, dbt 3, grain 2, cost 2, normalization 2, schema change 2, monitoring 2, backfill 1.
 
-**By source type**: prep vendor, claims asked 43 (DataDriven 30, Aced's question list 9, PracHub 4); search extract 21 (Glassdoor 18, LeetCode 3); candidate report read directly 8 (Aced experiences 7, PracHub 1); official 2 (Amazon).
+**By source type**: prep vendor, claims asked 43 (DataDriven 30, Aced's question list 9, PracHub 4; Aced was formerly called Exponent); search extract 21 (Glassdoor 18, LeetCode 3); candidate report read directly 8 (Aced experiences 7, PracHub 1); official 2 (Amazon).
 
 **By role as reported**: data engineer at any level 66; analytics engineer or analyst 2 (DE-057, DE-064); BI engineer or BI report developer 2 (DE-041, DE-058); Snowflake developer or consultant 2 (DE-055, DE-073); data platform engineer 1 (DE-069); role not shown 1 (DE-056). No row is for an associate data engineer title or a database analyst title. Levels where given: L4 5, mid level 4, L5 14, senior 2, L6 9, L7 3; level not stated 37.
 
