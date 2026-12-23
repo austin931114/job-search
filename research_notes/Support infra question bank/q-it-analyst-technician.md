@@ -56,6 +56,8 @@ Blocked: Glassdoor review pages return HTTP 403 to WebFetch.
 | IT-O6 | Questions on the software development life cycle, SQL and database management. | IT Specialist I | California Department of Justice | unknown | 2023 | glassdoor | [G13](https://www.glassdoor.com/Interview/information-technology-specialist-interview-questions-SRCH_KO0,33_SDRD.htm) | snippet | db-sql, other:sdlc |
 | IT-O7 | What remote deployment tools have you used? | Service Desk Analyst | C&D Zodiac | unknown | 2015-06 | glassdoor | [G15](https://www.glassdoor.com/Interview/boardman-service-desk-analyst-interview-questions-SRCH_IL.0,8_IC1151557_KO9,29.htm) | snippet | it-remote, other:imaging |
 | IT-O8 | How would you handle a question you cannot answer right away? | Service Desk Analyst | C&D Zodiac | unknown | 2015 | glassdoor | [G15](https://www.glassdoor.com/Interview/boardman-service-desk-analyst-interview-questions-SRCH_IL.0,8_IC1151557_KO9,29.htm) | snippet | cust-unknown |
+| IT-O9 | How would you troubleshoot a customer's login problem in Okta? | Technical Support Engineer | Okta | technical | about 2022 to 2023 (page age about 449 days at time of index) | glassdoor | [G20](https://www.glassdoor.com/Interview/Okta-Technical-Support-Engineer-Interview-Questions-EI_IE444756.0,4_KO5,31.htm) | snippet | auth, product, ts-method |
+| IT-O10 | Questions on Linux and Windows troubleshooting, DNS, DHCP, SAML and OAuth, MFA and Active Directory. | Technical Support Engineer | Okta | technical | about 2022 to 2023 | glassdoor | [G20](https://www.glassdoor.com/Interview/Okta-Technical-Support-Engineer-Interview-Questions-EI_IE444756.0,4_KO5,31.htm) | snippet | net-dns, net-dhcp, auth, win-ad |
 
 ## 4. Counts
 
