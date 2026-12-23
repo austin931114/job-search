@@ -597,7 +597,7 @@ By topic tag, ordered by the Shallow and Missing rows left after:
 9. **AI-096, design a model playground (Shallow).**
    - Already there: the streaming chat path is in `aieng#d-stream`.
    - Left: the parts of the playground itself.
-     - A settings panel built from what each model accepts. Some current models reject temperature, as `aieng#b-sampling` says.
+     - A settings panel built from what each model accepts. Current Claude models take no temperature on the newest API version and only the default on the older one, as `aieng#b-sampling` says.
      - Saved prompts with versions and share links, and runs side by side on two models.
      - Tokens and cost shown for each run.
      - API keys kept on the server and scoped to a project, with rate limits per user.

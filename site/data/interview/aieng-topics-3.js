@@ -368,7 +368,7 @@
     {
       id: "b-sampling", group: "basics", imp: "more",
       title: "Temperature, top-p, top-k, greedy and beam search",
-      why: "Asked at Tridiagonal (how temperature changes the output), as greedy and beam decoding in a question tagged Cresta, and as making output more creative, credited to Google and Apple (AI-073, AI-087, AI-108). A Turing report on top-k and top-p is undated and left out of our count (AI-074) [[tridiagonal]] [[ph_llm]] [[aced_pm]]. Tagged More important as a common screen question, with a twist: some current models no longer accept these settings.",
+      why: "Asked at Tridiagonal (how temperature changes the output), as greedy and beam decoding in a question tagged Cresta, and as making output more creative, credited to Google and Apple (AI-073, AI-087, AI-108). A Turing report on top-k and top-p is undated and left out of our count (AI-074) [[tridiagonal]] [[ph_llm]] [[aced_pm]]. Tagged More important as a common screen question, with a twist: current Claude models no longer let you change these settings [[c_sampling]].",
       what: "At each step the model gives a probability to every possible next token. Greedy decoding takes the most likely one. Sampling picks at random by those probabilities. Temperature sharpens or flattens them, and top-p or top-k cut off the unlikely tail first.",
       terms: ["temperature", "top-p"],
       table: { head: ["Setting", "What it does", "Use it for"], rows: [

@@ -137,17 +137,17 @@ Typical: 4 to 6 steps after the application: an online test and a recruiter call
 Study sheet for the job family: [Data scientist](../../site/prepare.html?job=data-sci)
 
 In order of importance:
-- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the statistics role play: a regression table, its p-value and R-squared read aloud, and multicollinearity.
-- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: every 2025 and 2026 case has arithmetic; its deeper guide has mental math practice.
-- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: overfitting, precision and recall, data splits and leakage (one reason a model that tested well fails after launch), plus two or more follow-ups on any model you name.
-- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the 90-minute pandas notebook test, and live Python data wrangling.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the 90-minute pandas notebook test, the first gate in four 2026 reports, and live Python data wrangling.
+- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the statistics role play: a regression table, its p-value and R-squared read aloud, an A/B test, and multicollinearity.
+- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: every 2025 and 2026 report that describes its case has arithmetic; its deeper guide has mental math practice.
+- More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: overfitting, precision and recall, data splits and leakage (one reason a model that tested well fails after launch), plus two or more follow-ups on any model you name; its deeper guide now covers encoders, imputers and scalers fitted on the training rows only, and gradient boosting.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: live SQL with window functions and joins in a March 2026 round, and SQL items in the 2026 question bank.
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: the reported test is CodeSignal, and the site's CodeSignal section covers Capital One's data science test.
 - More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: the credit case: profit as revenue minus losses minus operating cost, and what a score cutoff trades away.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: the posting's card lifecycle of acquisitions, underwriting and fraud: how a card bank earns interest, fees and network revenue and loses on charge-offs, with Capital One's own numbers; decline reasons under Regulation B; and SR 26-2, the model risk guidance that replaced SR 11-7 in April 2026.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the code review: a Python class, a transformer and its tests.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a model's flaw, or a drop after launch, explained to a business partner.
-- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the Data Science Challenge, which Capital One still puts before Power Day.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the Data Science Challenge, which Capital One still puts before Power Day, though none of the 2026 data science reports read in full had one.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the challenge defense, with a "why" for each choice, and one full model story.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: failure, conflict and ambiguity stories in job fit, about one follow-up each.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: the posting asks for a command-line interface, and code review reports include shell scripts.
@@ -155,15 +155,15 @@ In order of importance:
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: find out which test applies, then practice that kind.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Databricks is in the posting's stack: how to answer "have you used Databricks?" and tie it to your Spark work.
 - More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: PySpark is in the posting's stack, and an undated Zhihu summary says a newer technical round may touch basic Spark.
+- More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: the posting asks for experience working with AWS; no reported round asks about it, so one sentence per service is enough, and your AWS deployment story covers the rest. Changed on 2026-12-23 (review): moved up from Less important, since the posting names it.
+- Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: Capital One's page names a 30-minute phone interview with the hiring manager, and a May 2026 intern's covered experience and recent projects ([5], [28]).
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: "why Associate?" and "why data science, after engineering titles?", both likely questions in the report.
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: who earns what on a card payment, for the network move.
-- Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: AWS is in the posting, but no reported round asks about it; your AWS deployment story covers it.
 - Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: Capital One's analyst process, the nearest family on the site; one report here is an analyst loop by its author's account, and another may be.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: older reports, mostly before 2024, mention easy algorithm-style coding, and the nearby AI and machine learning track has 30 minutes of live coding; the 2025 and 2026 data science reports show pandas and SQL instead.
 
 Missing from the site:
-- Ordinal encoding, and fitting an encoder, an imputer or a scaler on the training data only (fit versus transform): a reported test topic ([25]) and a question bank topic ([39]); `stats` now shows category indicator columns in a regression, and `ml` covers splits and leakage, but no subject covers encoding in a pipeline or fit versus transform.
-- Tree ensembles: bagging (random forest) against boosting (XGBoost), how XGBoost handles missing values, and how to keep boosted trees from overfitting: reported follow-ups ([37]) and pooled Glassdoor snippets ([43]); `ml` covers overfitting in general, but no subject explains tree ensembles.
+- Tree ensembles beyond gradient boosting: bagging and random forests against boosting, and XGBoost by name, with how it handles missing values: reported follow-ups ([37]) and pooled Glassdoor snippets ([43]). `ml`'s deeper guide now covers gradient boosting, its handling of gaps, a low learning rate and early stopping, and links scikit-learn's guide to ensembles, but no text explains bagging or random forests. Changed on 2026-12-23 (review): ordinal encoding and fit versus transform left this list, since `ml`'s deeper guide now covers OrdinalEncoder, TargetEncoder leakage, SimpleImputer and a scaler fitted on the training rows only.
 
 ## Gaps and how to answer them (Less important)
 

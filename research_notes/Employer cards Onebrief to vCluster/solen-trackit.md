@@ -12,7 +12,7 @@ Solen publishes a six-step hiring process: application review (CV, a questionnai
 ### Cited Findings
 - Solen's careers page lists the steps: application review (CV, questionnaire and skills assessments), a recruiter conversation, a functional interview, a case study, a deep-dive session on your career history, and an offer. It says: "We want to understand who you are before we ask you to meet us," and that it moves quickly at the offer stage if you match. No timeline, and nothing on AI use in hiring (as of 2026-12-23; [Solen careers](https://www.solensoftwaregroup.com/careers))
 - The posting says only candidates selected for an interview will be contacted, and that official mail comes only from an @solensoftwaregroup.com address; Solen never asks for payment or banking details during hiring (as of 2026-12-22; [posting](https://solen-software-group.breezy.hr/p/3e0823d67f0b-customer-success-representative))
-- The Breezy form had optional salary and phone fields; the owner left both blank (as of 2026-12-23; [evaluation report](../../career-data/reports/134-solen-trackit-2026-12-22.md))
+- The Breezy form had optional salary and phone fields (as of 2026-12-23; [evaluation report](../../career-data/reports/134-solen-trackit-2026-12-22.md))
 - Solen's hiring board lists 26 open roles, mostly holding-company and portfolio roles, all full time; this CSR job is listed for the US and Canada and does not name Trackit on the board page (as of 2026-12-23; [Solen Breezy board](https://solen-software-group.breezy.hr/))
 
 ### Inferences
@@ -149,10 +149,11 @@ Not on the site yet:
 ## 8. Risks for this candidate
 
 ### Takeaway
-No clearance or citizenship wording. The risks are pay (not posted, possibly under $80,000), a less technical role than the candidate's target, a case study and a career deep dive, and occasional travel.
+No clearance or citizenship wording. The risks are pay (not posted; "possibly under $80,000" is the evaluation report's guess, not a sourced figure), a less technical role than the candidate's target, a case study and a career deep dive, and occasional travel.
 
 ### Cited Findings
 - Pay not posted; Customer Success Representative titles at small SaaS firms often pay under $80,000 (an estimate in the evaluation report, not a sourced figure) (as of 2026-12-22; [evaluation report](../../career-data/reports/134-solen-trackit-2026-12-22.md))
+- No pay for this job or for Trackit was found in a search on 2026-12-23. Two other postings on Solen's board list pay: Software Developer (posted 2026-11-18, US or Canada) and Software Subscription Renewals, Collections & Accounting Specialist (posted 2026-10-29, US), both $65,000 to $85,000 a year; senior and leadership roles list $100,000 and up (as of 2026-12-23; [Solen Breezy board](https://solen-software-group.breezy.hr/)). The posting was still open on 2026-12-23, with no pay; its listing names the United States and Canada, "Fully remote, within chosen location(s)", while its text says "Location: United States, Remote" (as of 2026-12-23; [posting](https://solen-software-group.breezy.hr/p/3e0823d67f0b-customer-success-representative))
 - Occasional travel to customer sites and industry conferences (as of 2026-12-22; [posting](https://solen-software-group.breezy.hr/p/3e0823d67f0b-customer-success-representative))
 - No citizenship or clearance line; location US or Canada, remote (as of 2026-12-22; posting and evaluation report)
 - Solen's process includes a case study and a career-history deep dive (as of 2026-12-23; [Solen careers](https://www.solensoftwaregroup.com/careers))
@@ -167,7 +168,7 @@ No clearance or citizenship wording. The risks are pay (not posted, possibly und
 ## 9. Coverage
 
 ### Takeaway
-This is the thinnest of the five: zero candidate reports, one employer hiring page, and three company pages.
+This is the thinnest of the five: zero candidate reports, one employer hiring page, and three company pages. (Correction, 2026-12-23 review pass: the follow-up round found 3 Glassdoor reports for Solen's own jobs, dated 2025 and 2026; see `solen-trackit-followup.md`.)
 
 ### Cited Findings
 - Candidate reports counted: 0 (Glassdoor 0, Blind 0, Reddit 0, Indeed 0, LeetCode Discuss 0, 1point3acres 0). These sources were not searched for Solen or Trackit because the shared web search budget ran out; a rerun should try "Solen Software Group interview", "Trackit Transit interview", "Solen Software Group 面经" and "Solen Software Group 面试". Employer's own interview prep page: 1 (Solen's six-step hiring process).

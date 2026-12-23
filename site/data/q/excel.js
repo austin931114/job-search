@@ -1219,7 +1219,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842",
     "from": [
-      "data-ai-qbank-2026-12-23:BI-107"
+      "data-ai-qbank-2026-12-23:BI-107-blanks"
     ],
     "imp": {
       "analyst": "more",
@@ -1256,7 +1256,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://support.microsoft.com/en-us/office/use-formulas-to-apply-conditional-formatting-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f",
     "from": [
-      "data-ai-qbank-2026-12-23:BI-140"
+      "data-ai-qbank-2026-12-23:BI-140-anomalies"
     ],
     "imp": {
       "analyst": "less",

@@ -7037,7 +7037,7 @@ window.BEHAVIORAL = {
    "themeKey": "simple",
    "emp": [],
    "values": [],
-   "tip": "**More important.** For industrial engineering roles: reported at Micron, where interviewers were checking lean and process improvement. Name the process, the output gap with a number, and the step that limited it, in two sentences. Then say how you knew it was the bottleneck, what you did, and where the limit moved next. The study guide section Industrial engineering: bottlenecks, dispatching, lean and SPC has the method and a story template. Use only real events; a process outside a factory counts too, such as a data pipeline or an approval queue.",
+   "tip": "**More important** for industrial engineering roles. **Less important** for the others. Reported at Micron, where interviewers were checking lean and process improvement. Name the process, the output gap with a number, and the step that limited it, in two sentences. Then say how you knew it was the bottleneck, what you did, and where the limit moved next. The study guide section Industrial engineering: bottlenecks, dispatching, lean and SPC has the method and a story template. Use only real events; a process outside a factory counts too, such as a data pipeline or an approval queue.",
    "look": [
     "The process, the output gap with a number, and the step that limited it.",
     "How you knew it was the bottleneck: work piled up in front of it, the next step waited, and it had the highest utilization.",
@@ -7057,7 +7057,7 @@ window.BEHAVIORAL = {
     "The result: 'Output went from [a] to [b] over [period]. To keep the gain I [wrote standard work, added a check].'",
     "What came next: 'The limit moved to [step], and I [what you did next].'"
    ],
-   "why": "**More important.** The process, the gap with a number and the limiting step, how you knew, what you did first, the measured gain, and where the limit moved.",
+   "why": "**More important** for industrial engineering roles. **Less important** for the others. The process, the gap with a number and the limiting step, how you knew, what you did first, the measured gain, and where the limit moved.",
    "follow": [
     {
      "q": "How did you know it was the bottleneck and not just a slow step?",

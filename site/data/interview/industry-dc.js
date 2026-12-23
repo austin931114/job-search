@@ -214,12 +214,12 @@
           ["November 17, 2026", "Loudoun paused votes on data center and substation applications for up to 12 months [[dc_lcpause]]", "Few new approvals before summer 2027"],
           ["December 17, 2026", "Micron: $63.61 billion of quarterly revenue, up 366%, and HBM sold out for 2027 [[dc_mu dc_murem]]", "Memory stays scarce and costly"],
           ["December 22, 2026", "PJM's 2029/2030 auction cleared at the cap, 16,313 MW short [[dc_pjm2930]]", "Power for new sites stays scarce"],
-          ["December 23, 2026", "The Supreme Court of Virginia upheld Dominion's GS-5 rate, which starts January 1, 2027 [[dc_gs5]]", "Unused reserved power costs money"]
+          ["December 23, 2026", "The Supreme Court of Virginia upheld the SCC order that set Dominion's GS-5 rate, which starts January 1, 2027 (the court's own opinion; no news report found yet) [[dc_gs5]]", "Unused reserved power costs money"]
         ]
       },
       more: [
         "**Why memory got scarce (More important).** Each HBM3E bit takes about 3 times the wafer area of a standard DRAM bit, so HBM squeezes ordinary memory [[dc_murem]], and long-term agreements with price ceilings cover nearly half of DRAM purchases [[dc_tfdram]].",
-        "**Dates to watch in 2027:** GS-5 bills start January 1 [[dc_gs5]]; the State Corporation Commission's final order on the proposed NextEra and Dominion merger is due January 11 [[dc_sccmerger]]; PJM's backstop results are due May 10 [[dc_pjmamend]]; Loudoun's new standards are expected in the summer [[dc_lcpause]]."
+        "**Dates to watch in 2027:** GS-5 bills start January 1 [[dc_sccgs5]]; the State Corporation Commission's final order on the proposed NextEra and Dominion merger is due January 11 [[dc_sccmerger]]; PJM's backstop results are due May 10 [[dc_pjmamend]]; Loudoun's new standards are expected in the summer [[dc_lcpause]]."
       ],
       breaks: [
         "Reading Microsoft's lower estimate as weak demand: it named delays in leased capacity, and Azure grew 48% that quarter [[dc_msft]].",
@@ -235,7 +235,7 @@
         { q: "\"Which tariffs touch our equipment?\"", a: "Mainly the Section 232 tariffs on steel, aluminum and copper [[dc_p11021]]. \"Steel racks\" were listed on June 8, 2026, but whether that means server racks could not be checked, so check the list before you quote [[dc_p11032]]." }
       ],
       q: "\"What changed in our industry this year?\"",
-      a: "Three things stand out to me. First, AI spending kept climbing. Amazon expects about 220 billion dollars of capital spending in 2026 and Microsoft about 170 billion, and Microsoft said its estimate came in lower because capacity leased from others was delayed. Second, memory became a bottleneck. Micron's revenue for the quarter that ended in early December was 63.6 billion dollars, more than four times a year earlier, and its HBM is sold out for 2027. Third, power became the hard limit in Northern Virginia. PJM's latest capacity auction, posted on December 22, 2026, came up about 16 gigawatts short, Loudoun paused its votes on new data centers in November, and on December 23, 2026 the Supreme Court of Virginia upheld Dominion's GS-5 rate, so from January 2027 large customers pay for most of the power they reserve. So I'd like to ask: how have those limits changed the way your team plans capacity?",
+      a: "Three things stand out to me. First, AI spending kept climbing. Amazon expects about 220 billion dollars of capital spending in 2026 and Microsoft about 170 billion, and Microsoft said its estimate came in lower because capacity leased from others was delayed. Second, memory became a bottleneck. Micron's revenue for the quarter that ended in early December was 63.6 billion dollars, more than four times a year earlier, and its HBM is sold out for 2027. Third, power became the hard limit in Northern Virginia. PJM's latest capacity auction, posted on December 22, 2026, came up about 16 gigawatts short, Loudoun paused its votes on new data centers in November, and in an opinion dated December 23, 2026 the Supreme Court of Virginia upheld Dominion's GS-5 rate, so from January 2027 large customers pay for most of the power they reserve. So I'd like to ask: how have those limits changed the way your team plans capacity?",
       basis: "sample",
       s: "dc_amzn dc_msft dc_mu dc_murem dc_pjm2930 dc_lcpause dc_gs5",
       deep: [

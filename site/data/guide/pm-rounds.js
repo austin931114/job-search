@@ -1736,8 +1736,32 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "h": "Deliverables change sharply after launch: keep pace and morale",
+        "tier": "less",
+        "ul": [
+          "**Explain the why first**: the data or the customer feedback behind the change, so the team sees a reason, not churn.",
+          "**Re-plan in the open**: what stops, what stays and what is new. Bring stopped work to a clean point, write down what it taught, and close it, so it does not linger.",
+          "**Restart with a short, visible win** on the new goal, and keep the definition of done, the checks every item must pass: quality cut to look fast comes back as bugs.",
+          "**Watch the pace instead of demanding it**: throughput often dips for a sprint or two. Track it with the bug backlog, and remove blockers rather than add pressure.",
+          "**Credit the stopped work in public**, so effort on a plan that changed is not seen as wasted."
+        ]
+      },
+      {
+        "h": "Worked example: a business case, then one input changes",
+        "tier": "less",
+        "code": "A web form replaces phone calls for a common request (all numbers assumed)\n  build cost, once        $600,000\n  running cost            $20,000 a month\n  saving per call moved   $8 (a $9 phone call becomes a $1 web case)\n  calls moved             10,000 a month\n\nBreak-even volume   20,000 / 8 = 2,500 calls a month just to pay the running cost\nNet saving          10,000 x 8 - 20,000 = $60,000 a month\nPayback             600,000 / 60,000 = 10 months after launch\n\nThe interviewer: \"Say only 6,000 calls move.\"\nNet saving          6,000 x 8 - 20,000 = $28,000 a month\nPayback             600,000 / 28,000 = about 21 months\n40 percent fewer calls, more than twice the payback, because the running cost stays."
+      },
+      {
+        "ul": [
+          "**Say it as you go.** Read the inputs back, say the plan (saving per call, then net per month, then payback), then work the numbers. When one input changes, read that line back and redo only what depends on it.",
+          "**Rank options on the same terms.** A simpler form costs $150,000, runs at $5,000 a month and moves 4,000 calls: 4,000 x 8 - 5,000 = $27,000 a month, payback in under 6 months. Over two years it nets 24 x 27,000 - 150,000 = $498,000, against 24 x 28,000 - 600,000 = $72,000 for the full form at 6,000 calls. The full form wins over two years only above about 8,200 calls a month.",
+          "**Then the timeline, with a number at each step**: design, build, a pilot with 10 percent of callers, then everyone. Watch calls moved each month, the share of forms finished, cost per case, and complaints as the guardrail. Payback counts from launch, not from the start of the build.",
+          "The method, with more practice read aloud, is in Break-even and profit, with the numbers read aloud and in A required return, payback and NPV, in the interview guide Statistics, tests, metrics and cases."
+        ]
+      },
+      {
         "h": "Concept to production for hardware: EVT, DVT, PVT and ramp",
-        "tier": "more",
+        "tier": "less",
         "table": {
           "head": [
             "Stage",
