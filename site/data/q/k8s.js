@@ -18,10 +18,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A Pod stays `Pending` with this event, but the dashboard shows that the nodes use only 20% of their CPU. How can that be?",
     "x": "0/5 nodes are available: 5 Insufficient cpu.",
     "o": [
-      "The scheduler counts what Pods have requested, and not what they use",
-      "The dashboard is broken, so restart metrics-server",
-      "The Pod's CPU limit is too low",
-      "The image is too large for the nodes"
+      "The scheduler counts what Pods request, not what they use",
+      "The limits of the running Pods add up to more than the nodes have",
+      "The dashboard is wrong, so metrics-server needs a restart",
+      "The nodes have a taint that keeps this Pod away"
     ],
     "a": [
       0
@@ -29,9 +29,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "For the scheduler, a node is full when the requests add up to its size. Lower requests that are far too high, or add nodes. `kubectl describe node` shows the sum under `Allocated resources`.",
     "w": [
       "",
+      "Limits may add up to more than a node has. The scheduler looks at requests.",
       "Both can be right at the same time: requested isn't used.",
-      "The scheduler looks at requests. The limit plays no part here.",
-      "An image problem shows up after the Pod has a node."
+      "Then the event would name the taint."
     ],
     "s": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
     "from": [
@@ -54,10 +54,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A new Pod shows `ImagePullBackOff`. The old Pods of the same Deployment run fine with the same image. What do you suspect first?",
     "o": [
-      "The access to the registry. The other nodes already have a copy of the image",
-      "The image is damaged",
-      "The readiness probe is wrong",
-      "The Deployment has too few copies"
+      "The login to the registry, or the way to it",
+      "The image itself, which must have been damaged",
+      "The readiness probe, which checks the wrong port",
+      "The memory of the node, which is used up"
     ],
     "a": [
       0
@@ -67,7 +67,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "The old Pods run with it.",
       "A probe starts after the image is there.",
-      "The number of copies has nothing to do with pulling."
+      "Too little memory has other names: `Pending`, `Evicted` or `OOMKilled`."
     ],
     "s": "https://kubernetes.io/docs/concepts/containers/images/",
     "from": [
@@ -90,10 +90,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Two Pods are in `CrashLoopBackOff`. One shows exit code 1. The other shows 137 with the reason `OOMKilled`. What's the difference?",
     "o": [
-      "The first ended with an error of its own, so read its log. The second was killed for using too much memory",
-      "Both ran out of memory",
+      "The first gave up by itself. The second was killed for its memory",
       "The first was killed by Kubernetes. The second has a typo in its command",
-      "There's none. Both codes mean a failed health check"
+      "Both ran out of memory, but the second one took longer to do so",
+      "There's none. Both codes mean that the health check failed"
     ],
     "a": [
       0
@@ -101,8 +101,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "An app picks a code such as 1 when it gives up, and the log usually says why. Code 137 comes from a kill, and the reason tells you which one. A killed app often has nothing in its log.",
     "w": [
       "",
-      "Only the second one did.",
       "It's the other way round for the kill, and a wrong command gives 127 or 128.",
+      "Only the second one did.",
       "A failed liveness probe often ends in 137 or 143, and the events say so."
     ],
     "s": "https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/",
@@ -163,9 +163,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An app needs up to 2 minutes to load its data. Kubernetes keeps restarting it before it's done. What's the right fix?",
     "o": [
       "A startup probe that allows more than 2 minutes",
-      "No probes at all",
+      "No probes at all, because this app is slow",
       "A liveness probe that runs only every 10 minutes",
-      "A higher CPU limit"
+      "A higher CPU limit, so that it loads faster"
     ],
     "a": [
       0
@@ -198,7 +198,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "All Pods of an app are `Running`, but they show `0/1`, and nobody gets an answer through the Service. There are no restarts. What does that tell you?",
     "o": [
-      "The readiness probe fails, so the Service leaves the Pods out",
+      "The readiness probe fails",
       "The liveness probe fails",
       "The image is still being fetched",
       "The Service has the wrong type"
@@ -206,7 +206,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Running means that the container was started. Ready means that its readiness probe passes. A Service sends traffic only to ready Pods. The events of the Pod show why the probe fails.",
+    "e": "Running means that the container was started. Ready means that its readiness probe passes. A Service sends traffic only to ready Pods, so it leaves these out. The events of the Pod show why the probe fails.",
     "w": [
       "",
       "Then you'd see restarts.",
@@ -234,20 +234,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "You changed a value in a ConfigMap. The app reads it as an environment variable and still shows the old value after an hour. What do you do?",
     "o": [
-      "Restart the Deployment with `kubectl rollout restart`",
-      "Wait until the cache has run out",
-      "Delete the ConfigMap and make it again",
-      "Set `immutable: true`"
+      "Restart the Deployment, so that it gets new Pods",
+      "Wait until the cache of the ConfigMap has run out",
+      "Delete the ConfigMap, and make it again with the new value",
+      "Set `immutable: true`, so that the new value is fixed"
     ],
     "a": [
       0
     ],
-    "e": "Variables are set once, when the container starts. A ConfigMap that's mounted as a file does update by itself, but the app also has to read the file again.",
+    "e": "Variables are set once, when the container starts. `kubectl rollout restart` makes new Pods, step by step. A ConfigMap that's mounted as a file does update by itself, but the app also has to read the file again.",
     "w": [
       "",
       "That helps for mounted files, and never for variables.",
       "The running container keeps its old variables.",
-      "That stops all later changes."
+      "That stops all later changes to the ConfigMap. The container keeps its old variables."
     ],
     "s": "https://kubernetes.io/docs/concepts/configuration/configmap/",
     "from": [
@@ -270,9 +270,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A Deployment with 4 copies uses `maxUnavailable: 0` and `maxSurge: 1`. The new version never becomes ready. What happens?",
     "o": [
-      "The 4 old Pods keep serving, and the rollout waits until somebody acts",
-      "A quarter of the requests fail",
-      "All requests fail until somebody goes back",
+      "The 4 old Pods keep serving, and the rollout waits",
+      "A quarter of the requests fail until the new Pod is ready",
+      "All requests fail until somebody goes back to the old version",
       "Kubernetes goes back to the old version after 10 minutes"
     ],
     "a": [
@@ -281,7 +281,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "One new Pod is started and gets no traffic. After 10 minutes, by default, the rollout is marked as failed. Kubernetes doesn't go back by itself. `kubectl rollout undo` does that.",
     "w": [
       "",
-      "No old Pod is stopped before a new one is ready.",
+      "The new Pod gets no traffic before it's ready, and no old one is stopped.",
       "The old Pods are all still there.",
       "It only marks the rollout. Going back is up to you or your pipeline."
     ],
@@ -306,15 +306,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A colleague says that passwords in a Kubernetes Secret are safe, because they're encrypted. What's right?",
     "o": [
-      "They're only encoded with base64. You have to limit who may read them, and turn on encryption at rest",
-      "They're encrypted, and only the Pod has the key",
-      "They're hashed, so nobody can turn them back",
-      "They're safe as long as they aren't in a log"
+      "They're only encoded. Anyone who may read the Secret gets them",
+      "They're encrypted, but every node in the cluster has the key",
+      "They're hashed, so not even an administrator can read them",
+      "They're safe, as long as the app never writes them into its log"
     ],
     "a": [
       0
     ],
-    "e": "Anyone who may read the Secret can decode it in a second. So limit access with RBAC, and encrypt the store. Some managed clusters do the second part by default, such as newer ones on EKS.",
+    "e": "Base64 can be turned back in a second. So limit with RBAC who may read Secrets, and turn on encryption at rest. Some managed clusters do the second part by default, such as newer ones on EKS.",
     "w": [
       "",
       "By default, there's no key at all.",
@@ -343,9 +343,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "What happens to a container that reaches its CPU limit, and to one that goes over its memory limit?",
     "o": [
       "The first is slowed down. The second is killed",
-      "Both are killed",
-      "Both are slowed down",
-      "Both are moved to another node"
+      "The first is killed. The second is slowed down",
+      "Both are killed, and Kubernetes starts them again",
+      "Both are moved to a node that has more room"
     ],
     "a": [
       0
@@ -353,8 +353,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "CPU can be shared out again in the next moment, so the container just waits. Memory can't be taken back, so the kernel kills the process, and you see `OOMKilled`.",
     "w": [
       "",
+      "It's the other way round. For memory, Kubernetes doesn't slow a container down unless somebody switches that on.",
       "Reaching the CPU limit never kills a container.",
-      "That's true for CPU. For memory, Kubernetes doesn't slow a container down unless somebody switches that on.",
       "Kubernetes doesn't move a running Pod because of its own limit."
     ],
     "s": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/",
@@ -414,10 +414,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "What does Helm add to a plain `kubectl apply`?",
     "o": [
-      "Templates with values for each environment, and a history of releases that you can go back to",
-      "A scheduler of its own",
+      "Templates with values, and releases you can go back to",
       "A program in the cluster that undoes changes made by hand",
-      "Encryption for Secrets"
+      "Encryption, so that Secrets can be kept in Git",
+      "A scheduler that puts the Pods on the right nodes"
     ],
     "a": [
       0
@@ -425,9 +425,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "A chart is a set of templates, and a release is one installed copy with its own history. Helm works from your computer or your pipeline. A tool that keeps the cluster equal to Git is Argo CD or Flux.",
     "w": [
       "",
-      "The scheduler belongs to Kubernetes.",
       "That's GitOps, with a tool such as Argo CD.",
-      "Helm writes Secrets as they are."
+      "Helm writes Secrets as they are. Other tools encrypt them.",
+      "The scheduler belongs to Kubernetes."
     ],
     "s": "https://helm.sh/docs/intro/using_helm/",
     "from": [
@@ -451,9 +451,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An autoscaler shows `<unknown>/60%` and never adds Pods. `kubectl top pods` works. What's the most likely cause?",
     "o": [
       "A container in the Pods has no CPU request",
-      "metrics-server isn't installed",
-      "The nodes are full",
-      "The app uses too little CPU"
+      "metrics-server isn't installed in the cluster",
+      "The nodes are full, so no Pod can be added",
+      "The app uses too little CPU to be measured"
     ],
     "a": [
       0
@@ -522,10 +522,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A training job asks for a GPU. Two GPU nodes are idle, and the event says `2 node(s) had untolerated taint(s)`. What's missing?",
     "o": [
-      "A toleration in the Pod for the taint of those nodes",
-      "A label on the Pod",
-      "A larger GPU limit",
-      "A Service for the job"
+      "A toleration in the Pod, for the taint of these nodes",
+      "A label on the Pod with the type of the GPU",
+      "A node selector for the two GPU nodes",
+      "A higher number of GPUs in its limits"
     ],
     "a": [
       0
@@ -534,8 +534,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "Taints look at tolerations, and not at labels.",
-      "It already asks for a GPU. The taint stops it before that.",
-      "A Service is for traffic to Pods that run."
+      "It points the Pod to these nodes, but it doesn't get the Pod past a taint.",
+      "It already asks for a GPU. The taint keeps it away with any number."
     ],
     "s": "https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/",
     "from": [
@@ -558,10 +558,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Five Pods serve gRPC calls behind a Service. One of them does most of the work. Why?",
     "o": [
-      "The Service picks a Pod for each connection, and gRPC keeps one connection open for many calls",
-      "The Service always takes the first Pod in the list",
-      "The other four aren't ready",
-      "The Pod has the highest CPU limit"
+      "gRPC keeps one connection open, and a Pod is picked per connection",
+      "The Service always takes the first Pod in its list of addresses",
+      "The other four aren't ready, so the Service leaves them out",
+      "It has the highest CPU limit, and the Service looks at the limits first"
     ],
     "a": [
       0
@@ -594,15 +594,15 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "`helm upgrade` stops with `another operation (install/upgrade/rollback) is in progress`. Nobody else is working on it. What happened?",
     "o": [
-      "An earlier run was cut off and left its mark. Go back to the last good revision",
-      "Two people have the same version of Helm",
-      "The chart has a mistake in its YAML",
-      "The cluster is being upgraded"
+      "An earlier run was cut off and left its mark",
+      "Two people use different versions of Helm",
+      "The chart has a mistake in one of its templates",
+      "The cluster itself is being upgraded right now"
     ],
     "a": [
       0
     ],
-    "e": "A pipeline that's stopped halfway leaves the release in a waiting state. Check `helm history`, make sure that nothing is running, then use `helm rollback`.",
+    "e": "A pipeline that's stopped halfway leaves the release in a waiting state. Check `helm history`, make sure that nothing is running, then go back to the last good revision with `helm rollback`.",
     "w": [
       "",
       "The version of Helm doesn't matter here.",
@@ -630,20 +630,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Three nights a week an export job dies. Its Pod says `Evicted`, and its memory looks normal. What do you check?",
     "o": [
-      "The message on the Pod. Often the node ran low on disk, because the job writes large files",
-      "The exit code of the app",
-      "The image tag",
-      "The Service in front of the job"
+      "The message on the Pod, and how full the disk of the node is",
+      "The exit code of the app, and the end of its log",
+      "The image tag, because the image may have changed",
+      "The liveness probe, because the job is busy then"
     ],
     "a": [
       0
     ],
-    "e": "Kubernetes evicts Pods when a node runs low on memory or disk. Files that a container writes into its own folder count as well. Use a volume or object storage, and set a request for `ephemeral-storage`.",
+    "e": "Kubernetes evicts Pods when a node runs low on memory or disk, and the message says which one. Files that a container writes into its own folder count as well. Use a volume or object storage, and set a request for `ephemeral-storage`.",
     "w": [
       "",
       "The app did nothing wrong. It was sent away.",
       "The image was fine for hours.",
-      "Traffic has nothing to do with it."
+      "A failed probe restarts the container. It doesn't evict the Pod."
     ],
     "s": "https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/",
     "from": [

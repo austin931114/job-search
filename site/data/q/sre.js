@@ -17,10 +17,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Your target is 99.9% over 30 days. This month the service was down for everybody for 20 minutes. How much of the error budget is gone?",
     "o": [
-      "About half. The budget is about 43 minutes",
+      "About half",
       "All of it",
       "About a tenth",
-      "None, because it was under 30 minutes"
+      "None of it"
     ],
     "a": [
       0
@@ -53,10 +53,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Which of these is a good SLI (service level indicator) for a checkout?",
     "o": [
-      "The share of checkout requests that succeed in under one second",
-      "The CPU use of the checkout servers",
-      "The number of checkout servers",
-      "The number of releases per week"
+      "The share of checkouts that succeed within one second",
+      "The average CPU use of the checkout servers per hour",
+      "The number of checkout servers that are running now",
+      "The number of complaints about the checkout each week"
     ],
     "a": [
       0
@@ -66,7 +66,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Users don't feel the CPU. They feel slow or failed payments.",
       "It says nothing about how well they work.",
-      "That's a number about the team, and not about the service."
+      "Most users don't complain, and a number per week comes too late."
     ],
     "s": "https://sre.google/workbook/implementing-slos/",
     "from": [
@@ -89,20 +89,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "The error budget for this month is used up, and a new feature is ready. What does a normal policy say?",
     "o": [
-      "New features wait until the service is back within its target. Urgent fixes still go out",
-      "Release it quickly, before more is lost",
-      "Change the target to 99.99%",
-      "Turn the alerts off until the month is over"
+      "It waits until the service is within its target again",
+      "It goes out quickly, before the next month starts",
+      "It goes out, and the target is set lower for this month",
+      "It goes out at night, when fewer people can notice"
     ],
     "a": [
       0
     ],
-    "e": "The budget turns the argument into a rule that both sides agreed on earlier. The team works on what broke the service first. If somebody wants an exception, a person with that right decides it openly.",
+    "e": "The budget turns the argument into a rule that both sides agreed on earlier. The team works on what broke the service first, and urgent fixes still go out. If somebody wants an exception, a person with that right decides it openly.",
     "w": [
       "",
       "Each release is a risk, and there's no room left for one.",
-      "A harder target makes the gap bigger.",
-      "Then the users become the alarm."
+      "A target that moves when you miss it says nothing.",
+      "The users at night count as well, and there's no room left for a risk."
     ],
     "s": "https://sre.google/workbook/error-budget-policy/",
     "from": [
@@ -126,9 +126,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Your target is 99.9% over 30 days. For the last hour, 1% of requests have failed. How fast is the budget burning?",
     "o": [
       "10 times too fast. It's gone in about 3 days",
-      "At normal speed",
       "100 times too fast. It's gone in about 7 hours",
-      "1% of it is gone each day"
+      "3 times too fast. It's gone in about 10 days",
+      "At normal speed. It lasts for the 30 days"
     ],
     "a": [
       0
@@ -136,9 +136,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "1% divided by the 0.1% that's allowed is a burn rate of 10. So 30 days shrink to 3. The usual rules wake somebody at 14.4 over one hour, or at 6 over six hours.",
     "w": [
       "",
-      "Normal speed would be 0.1% of failed requests.",
       "That would be 10% of failed requests.",
-      "At a burn rate of 10, it's a third of the budget each day."
+      "That would be 0.3% of failed requests.",
+      "Normal speed would be 0.1% of failed requests."
     ],
     "s": "https://sre.google/workbook/alerting-on-slos/",
     "from": [
@@ -162,9 +162,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "You measure latency, traffic and errors of an API. Which golden signal is missing, and what's an example?",
     "o": [
       "Saturation, such as how full the connection pool is",
-      "Uptime, such as the percentage for last month",
-      "Cost, such as the price per request",
-      "Security, such as failed logins"
+      "Uptime, such as the percentage for the whole last month",
+      "Cost, such as the price for a thousand requests",
+      "Security, such as the number of failed logins"
     ],
     "a": [
       0
@@ -197,10 +197,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "The average response time is 200 ms, but some customers say that the page takes forever. What do you look at?",
     "o": [
-      "The 99th percentile, split by page and customer",
-      "The average over a longer time",
-      "The CPU of the servers",
-      "The number of requests"
+      "The 99th percentile, split by page",
+      "The average over a longer time, such as a week",
+      "The CPU use of the servers in the same hour",
+      "The number of requests per second"
     ],
     "a": [
       0
@@ -233,10 +233,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An alert says `http_errors_total > 100`. It rings all day, although errors are rare. What's wrong?",
     "o": [
-      "It's a counter, and it only goes up. Use its rate",
-      "100 is a bit too high",
-      "Prometheus counts every error twice",
-      "The name is too long"
+      "It's a counter, so it only goes up until the app starts again",
+      "The limit is too low for a service with many users",
+      "Prometheus counts an error again at each scrape",
+      "The alert needs `for: 5m`, so that it waits a little"
     ],
     "a": [
       0
@@ -245,8 +245,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "With a higher number it rings a bit later, and then forever.",
-      "It counts each one once.",
-      "The name plays no part."
+      "The app counts each error once. Prometheus only reads the number.",
+      "Then it starts five minutes later. The number still never goes down."
     ],
     "s": "https://prometheus.io/docs/concepts/metric_types/",
     "from": [
@@ -270,18 +270,18 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Every night a backup pushes the CPU over 90%, and somebody is woken up. Users notice nothing. What's the best change?",
     "o": [
       "Alert on what users feel, such as errors and slow answers",
-      "Raise the limit to 95%",
-      "Mute all alerts at night",
-      "Run the backup at noon"
+      "Raise the limit to 95%, and look at it again next month",
+      "Mute all alerts for the two hours that the backup takes",
+      "Move the backup to noon, when somebody is at work anyway"
     ],
     "a": [
       0
     ],
-    "e": "Wake people up for symptoms that need a person now. High CPU during a backup is normal. Keep the graph for finding causes, and delete the alert.",
+    "e": "Wake people up for symptoms that need a person now, such as errors and slow answers. High CPU during a backup is normal. Keep the graph for finding causes, and delete the alert.",
     "w": [
       "",
       "Tomorrow's backup may reach 96%.",
-      "Then a real outage stays silent too.",
+      "Then a real outage in that time stays silent too.",
       "Then it hits the users, and the alert still says nothing useful."
     ],
     "s": "https://prometheus.io/docs/practices/alerting/",
@@ -306,9 +306,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A developer adds the user ID as a label to a metric. A day later Prometheus runs out of memory. Why?",
     "o": [
       "Each new value of a label makes a new time series",
-      "User IDs are encrypted",
-      "Labels can't hold numbers",
-      "Prometheus keeps each label for a year"
+      "Prometheus keeps the values of each label for a year",
+      "Labels are made for text, and numbers take more room",
+      "User IDs are encrypted first, and that takes memory"
     ],
     "a": [
       0
@@ -316,9 +316,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "A million users means a million series, for each metric that has the label. Put IDs into logs or traces, and keep labels for small sets such as the status code.",
     "w": [
       "",
-      "They're plain text here.",
-      "They can. The number of different values is the problem.",
-      "How long it keeps data is one setting for everything."
+      "How long it keeps data is one setting for everything.",
+      "Every label value is text. The number of different values is the problem.",
+      "Prometheus doesn't encrypt labels."
     ],
     "s": "https://prometheus.io/docs/practices/naming/",
     "from": [
@@ -341,10 +341,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "You keep 5% of all traces, chosen at the start of each request. A rare error is never among them. What helps?",
     "o": [
-      "Choose at the end, so that all traces with an error are kept",
-      "Keep 10%",
-      "Add more log lines",
-      "Take fewer metrics"
+      "Choose at the end, and keep all with an error",
+      "Keep 10%, so that twice as many errors are in it",
+      "Add more log lines to the service that fails",
+      "Choose at the start, but by user and not by chance"
     ],
     "a": [
       0
@@ -354,7 +354,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "You'd still miss most of the rare ones.",
       "Logs help, but they don't show the path of the request.",
-      "Metrics and traces don't share a budget."
+      "At the start, nobody knows yet which request will fail."
     ],
     "s": "https://opentelemetry.io/docs/concepts/sampling/",
     "from": [
@@ -414,9 +414,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Which of these is toil?",
     "o": [
       "Restarting the same service by hand every morning",
-      "Writing the design for a new service",
-      "A meeting about next year's plan",
-      "Finding the cause of a new kind of outage"
+      "Writing down the design for a new internal service",
+      "A long meeting about the budget for the next year",
+      "Finding the cause of an outage that nobody has seen before"
     ],
     "a": [
       0
@@ -449,10 +449,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Each of four servers reports its own 99th percentile. May you take the average of the four numbers?",
     "o": [
-      "No. Add up the histograms of all four, and calculate the percentile from that",
-      "Yes, if the servers are the same size",
-      "Yes, if there are at least three servers",
-      "No. Take the smallest of the four"
+      "No. Calculate it from the histograms of all four",
+      "Yes, if the four servers are the same size",
+      "Yes, if each one had at least 100 requests",
+      "No. Take the highest of the four, which is exact"
     ],
     "a": [
       0
@@ -461,8 +461,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "The size doesn't matter. The number and mix of requests do.",
-      "The mistake stays, with any number of servers.",
-      "That hides the slowest server."
+      "More requests make each number better, but the average of them is still wrong.",
+      "The real value can't be higher than that, but it's often lower."
     ],
     "s": "https://prometheus.io/docs/practices/histograms/",
     "from": [

@@ -17,10 +17,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A Dockerfile copies the whole project first and installs the packages after that. Every small change in the code makes the build take 8 minutes. What fixes it?",
     "o": [
-      "Copy the package list and install the packages first, then copy the code",
-      "Build with `--no-cache`",
-      "Put the copy and the install into one `RUN`",
-      "Use a faster build machine"
+      "Copy the package list first, install the packages, and copy the code after that",
+      "Build with `--no-cache`, so that old layers can't get in the way",
+      "Put the copy and the install into one step, to save a layer",
+      "Use a multi-stage build, and leave the order as it is"
     ],
     "a": [
       0
@@ -30,7 +30,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "That runs every step again, so each build is slow.",
       "Then every change in the code runs the install too.",
-      "The same work is still done for every change."
+      "The image gets smaller, but every change in the code still runs the install."
     ],
     "s": "https://docs.docker.com/build/cache/optimize/",
     "from": [
@@ -53,10 +53,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A Dockerfile copies in a 400 MB archive, unpacks it, and deletes it in the next step. The image is still 400 MB too big. Why?",
     "o": [
-      "The archive is still in the earlier layer. The delete only hides it",
-      "Docker keeps deleted files for a day",
-      "An image can't be smaller than its base image",
-      "The delete failed, because the build runs as root"
+      "The delete only hides it. The earlier layer still has it",
+      "The delete ran as root, so the file went to root's trash folder",
+      "Docker frees the space only after `docker system prune`",
+      "The base image already has that size, so nothing can be saved"
     ],
     "a": [
       0
@@ -64,9 +64,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Each step makes a layer, and a later layer can't take anything out of an earlier one. Fetch, unpack and delete in the same step, or use a multi-stage build and copy only the result.",
     "w": [
       "",
-      "There's no such waiting time.",
-      "The base image isn't the problem. The 400 MB came later.",
-      "Root may delete files. The file is gone from view, but its layer is still there."
+      "There's no trash folder. The file is gone from view, but its layer is still there.",
+      "Prune removes images and layers that nobody uses. This layer is part of your image.",
+      "The 400 MB came later, with your own step."
     ],
     "s": "https://docs.docker.com/engine/storage/drivers/overlayfs-driver/",
     "from": [
@@ -89,10 +89,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A container stops with exit code 137, and `docker inspect` shows `OOMKilled: false`. What's the most likely reason?",
     "o": [
-      "Something sent it SIGKILL, for example `docker stop` when the waiting time was over",
-      "The app finished its work without an error",
-      "The start command isn't in the image",
-      "It ran out of memory, and Docker shows the wrong value"
+      "It didn't stop in time after `docker stop`, so it got SIGKILL",
+      "The app finished its work and closed itself without an error",
+      "The start command isn't in the image, or its path is wrong",
+      "It reached its own memory limit, and Docker shows the wrong value"
     ],
     "a": [
       0
@@ -102,7 +102,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "That's exit code 0.",
       "That's exit code 127.",
-      "Trust the field first, and look for who sent the signal."
+      "When the container's own limit is the cause, the field says `true`. Look for who sent the signal."
     ],
     "s": "https://docs.docker.com/reference/cli/docker/container/stop/",
     "from": [
@@ -125,10 +125,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An image built on a new Mac runs there. On the Linux server, the container stops at once with `exec format error`. What's the most likely cause?",
     "o": [
-      "The image was built for another type of CPU",
-      "The start script has no right to run",
-      "The server has too little memory",
-      "The image is too old"
+      "The image was built for another type of CPU, such as ARM",
+      "The start script has no right to be executed",
+      "The server has too little memory for the image",
+      "The version of Docker on the server is too old"
     ],
     "a": [
       0
@@ -138,7 +138,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "That message is `permission denied`.",
       "Then the kernel would kill it, with exit code 137.",
-      "Age doesn't matter. The type of CPU does."
+      "This message comes from the kernel, which can't run the file. Docker's version plays no part."
     ],
     "s": "https://docs.docker.com/build/building/multi-platform/",
     "from": [
@@ -161,9 +161,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A Postgres container was started without any volume option. Somebody removed it and started a new one, and all tables are gone. Where could the data still be?",
     "o": [
-      "In a volume with a random name. The Postgres image asks for one by itself",
-      "In another folder of the new container",
-      "In the image",
+      "In a volume with a random name that Docker made",
+      "In the image, because Postgres wrote into its layers",
+      "In another folder of the container that runs now",
       "Nowhere. Without a volume option, nothing can be left"
     ],
     "a": [
@@ -172,8 +172,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "The image declares a volume for its data folder, so Docker makes one with a random name, and it stays when the container is removed. `docker volume ls` shows it. It's gone if somebody used `--rm` or `docker rm -v`, or cleaned up. Next time, give the volume a name.",
     "w": [
       "",
-      "The new container starts from the image and never saw the old data.",
       "An image doesn't change when a container writes.",
+      "The new container starts from the image and never saw the old data.",
       "True for many images. This one declares a volume."
     ],
     "s": "https://github.com/docker-library/docs/blob/master/postgres/content.md",
@@ -197,10 +197,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Two containers run on one machine, both started with a plain `docker run`. The app can't find the other one under its name, `db`. What's the usual fix?",
     "o": [
-      "Put both on a network that you made with `docker network create`",
-      "Publish the port of `db` with `-p 5432:5432`",
-      "Restart Docker",
-      "Write the IP address of `db` into the app"
+      "Start both on a network that you created yourself",
+      "Publish the port of `db` with `-p 5432:5432`, so that the app sees it",
+      "Write the IP address of `db` into the settings of the app",
+      "Give the other container its name with `--hostname db`"
     ],
     "a": [
       0
@@ -209,8 +209,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "That opens a port on the machine. The name is still unknown.",
-      "The default network does the same after a restart.",
-      "It works until the container gets another address."
+      "It works until the container gets another address.",
+      "Only that container itself knows this name."
     ],
     "s": "https://docs.docker.com/engine/network/drivers/bridge/",
     "from": [
@@ -269,10 +269,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "You start a container with `-p 8080:8000`. Its log says `listening on 127.0.0.1:8000`, and the browser gets no answer. What do you change?",
     "o": [
-      "The address that the app listens on, to `0.0.0.0`",
-      "The ports, to `-p 8000:8080`",
-      "The firewall of the machine",
-      "The restart policy"
+      "The address the app listens on, to `0.0.0.0`",
+      "The order of the ports, to `-p 8000:8080`",
+      "The firewall, so that it lets port 8000 through",
+      "The network, to the one with the name `bridge`"
     ],
     "a": [
       0
@@ -282,7 +282,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "The order is right: port of the machine first, then port of the container.",
       "The connection gets as far as the container. There, nobody listens on that address.",
-      "The container runs. It isn't restarting."
+      "That's the one it uses by default. The app still wouldn't listen there."
     ],
     "s": "https://man7.org/linux/man-pages/man7/network_namespaces.7.html",
     "from": [
@@ -305,20 +305,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Which two features of the Linux kernel turn a normal process into a container?",
     "o": [
-      "Namespaces, which limit what it sees, and cgroups, which limit what it can use",
-      "A hypervisor and a small guest system",
-      "`sudo` and a second root user",
-      "A firewall and a swap file"
+      "Namespaces and cgroups",
+      "A hypervisor and a guest system",
+      "`chroot` and a second root user",
+      "Kernel modules and swap space"
     ],
     "a": [
       0
     ],
-    "e": "A container uses the kernel of its machine. Namespaces give it its own view of process IDs, network and files. Cgroups limit its CPU and memory. That's why it starts faster than a virtual machine.",
+    "e": "A container uses the kernel of its machine. Namespaces limit what it can see: they give it its own view of process IDs, network and files. Cgroups limit what it can use, such as CPU and memory. That's why it starts faster than a virtual machine.",
     "w": [
       "",
       "Those belong to virtual machines.",
-      "They change who you are, and not what a process can see.",
-      "A container needs neither of them."
+      "`chroot` only changes the top folder. The process still sees all other processes, and nothing limits it.",
+      "Neither of them separates one process from the others."
     ],
     "s": "https://docs.docker.com/engine/security/",
     "from": [
@@ -341,20 +341,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A server with three containers runs out of disk every two weeks. `docker system df` shows small images, and `/var/lib/docker/containers` is huge. What's growing?",
     "o": [
-      "The log files of the containers. Set `max-size` and `max-file`",
-      "The build cache",
-      "Volumes that nobody uses",
-      "Old images"
+      "The log files, because nothing limits their size",
+      "The cache of images built on the server",
+      "Volumes that no container uses anymore",
+      "Files that the apps write into their containers"
     ],
     "a": [
       0
     ],
-    "e": "The default log driver writes a JSON file for each container and never cuts it. Set both options for each container, or in `/etc/docker/daemon.json` for all new ones.",
+    "e": "The default log driver writes a JSON file for each container and never cuts it. Set `max-size` and `max-file` for each container, or in `/etc/docker/daemon.json` for all new ones.",
     "w": [
       "",
       "`docker system df` would show it.",
       "They'd show up in `docker system df`, and they're in another folder.",
-      "They're small here."
+      "Those are kept in another folder, next to the image layers."
     ],
     "s": "https://docs.docker.com/engine/logging/drivers/json-file/",
     "from": [
@@ -413,20 +413,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A container on Alpine Linux stops with `exec /start.sh: no such file or directory`. The file is in the image, and it may be executed. What's missing?",
     "o": [
-      "The program named in its first line, such as `/bin/bash`",
-      "The `EXPOSE` line",
-      "A volume for the script",
-      "The network"
+      "The program that its first line names, such as `/bin/bash`",
+      "The right to execute it, set with `chmod +x`",
+      "The folder of the script in the variable `PATH`",
+      "A volume that brings the script into the container"
     ],
     "a": [
       0
     ],
-    "e": "The message is about the program that should run the script. Alpine has `/bin/sh`, but no Bash. Change the first line, or install Bash. Windows line endings in the script cause the same message.",
+    "e": "The message is about the program that should run the script, such as `/bin/bash`. Alpine has `/bin/sh`, but no Bash. Change the first line, or install Bash. Windows line endings in the script cause the same message.",
     "w": [
       "",
-      "`EXPOSE` is only a note about ports.",
-      "The script is in the image already.",
-      "Nothing has been called yet. The start itself failed."
+      "It may be executed. Without that right, the message is `permission denied`.",
+      "The full path is given, so `PATH` isn't used.",
+      "The script is in the image already."
     ],
     "s": "https://man7.org/linux/man-pages/man2/execve.2.html",
     "from": [

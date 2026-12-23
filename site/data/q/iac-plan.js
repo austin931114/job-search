@@ -18,10 +18,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A pull request changes one tag. For an environment that's a year old, the plan says `43 to add, 0 to change, 0 to destroy`. What happened?",
     "o": [
-      "Terraform opened an empty state, for example through a changed backend key or a wrong workspace",
-      "Somebody deleted all 43 resources",
-      "The provider was updated",
-      "The tag belongs to 43 resources"
+      "Terraform is looking at an empty or a wrong state",
+      "Somebody deleted all 43 resources in the console",
+      "The provider was updated and has lost its list of resources",
+      "The tag belongs to 43 resources, so all are made again"
     ],
     "a": [
       0
@@ -30,8 +30,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "Possible, but then the users would have told you. Look at the state first.",
-      "An update can show changes. It doesn't forget all resources.",
-      "Then it would say 43 to change."
+      "The list is in the state, and not in the provider.",
+      "A new tag is a change. The plan would say 43 to change."
     ],
     "s": "https://developer.hashicorp.com/terraform/cli/commands/workspace/new",
     "from": [
@@ -54,20 +54,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Security wants an existing RDS database encrypted. You set `storage_encrypted = true`, and the plan says `1 to add, 1 to destroy`. What do you do?",
     "o": [
-      "Stop, and plan a move: snapshot, encrypted copy, restore, switch over",
-      "Apply it. Terraform copies the data",
+      "Stop, and plan a move with an encrypted copy of a snapshot",
+      "Apply it at night. Terraform copies the data to the new one",
       "Apply it with `-target`, so that only the database changes",
-      "Run the plan again until it's clean"
+      "Add `create_before_destroy`, so that the data is never gone"
     ],
     "a": [
       0
     ],
-    "e": "RDS can't encrypt a database that already exists, so Terraform would delete it and create an empty one. Make an encrypted copy of a snapshot and restore from that. Protect the database with `prevent_destroy`.",
+    "e": "RDS can't encrypt a database that already exists, so Terraform would delete it and create an empty one. Make an encrypted copy of a snapshot, restore from that, and switch over. Protect the database with `prevent_destroy`.",
     "w": [
       "",
       "Terraform manages the database. It never touches the rows in it.",
       "That limits the change to the one thing you wanted to save.",
-      "The plan will say the same every time."
+      "Then the new database comes first, but it's still empty."
     ],
     "s": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html",
     "from": [
@@ -90,9 +90,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Three servers come from a list with `count`. You take the first name out of the list. What does the plan show?",
     "o": [
-      "Changes to the other servers too, because their numbers change",
+      "Changes to the other servers too, because they move up",
       "Only the first server is destroyed",
-      "No changes",
+      "No changes, until you run a refresh",
       "An error, because `count` can't get smaller"
     ],
     "a": [
@@ -102,7 +102,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "That's what `for_each` would do.",
-      "The list has changed, so there's something to do.",
+      "The list has changed, so there's something to do. Each plan refreshes by itself.",
       "It can. The last number is removed."
     ],
     "s": "https://developer.hashicorp.com/terraform/language/v1.10.x/meta-arguments/count",
@@ -127,9 +127,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "You rename a resource in the code from `web` to `frontend`. How do you keep Terraform from destroying it?",
     "o": [
       "Add a `moved` block from the old name to the new one",
-      "Apply with `-auto-approve`",
-      "Delete the state file first",
-      "Set `prevent_destroy`, and apply"
+      "Set `prevent_destroy` on the new name, and then apply",
+      "Delete the state file, so that Terraform starts again",
+      "Apply with `-refresh-only`, so that it learns the new name"
     ],
     "a": [
       0
@@ -137,9 +137,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "For Terraform, a new name is a new resource. The `moved` block says that both names mean the same thing. The plan should then show no destroy.",
     "w": [
       "",
-      "That only skips the question. The server would be destroyed.",
+      "The old name has no block anymore, so nothing protects it. The server is destroyed.",
       "Then Terraform forgets everything and wants to create it all.",
-      "The old name has no block any more, so its `prevent_destroy` is gone too. The server is destroyed."
+      "That updates the state from the real resources. It doesn't connect the new name with the old one."
     ],
     "s": "https://developer.hashicorp.com/terraform/language/block/moved",
     "from": [
@@ -163,9 +163,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "You mark a database password as `sensitive` in Terraform. Where can people still read it?",
     "o": [
       "In the state, in plain text",
-      "Nowhere",
-      "In the plan on the screen",
-      "In the lock file"
+      "In the plan that's shown on the screen",
+      "In the lock file, next to the versions",
+      "Nowhere, because `sensitive` encrypts it"
     ],
     "a": [
       0
@@ -173,9 +173,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "`sensitive` hides the value on the screen. The state still has it, so encrypt the bucket and limit who may read it. Better: let AWS make the password, or use a write-only argument, which never reaches the state.",
     "w": [
       "",
-      "The word only changes what Terraform prints.",
       "There it's hidden.",
-      "That file has only the versions of providers."
+      "That file has only the versions of providers and their checksums.",
+      "The word only changes what Terraform prints."
     ],
     "s": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data",
     "from": [
@@ -198,10 +198,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "Which job fits Ansible better than Terraform?",
     "o": [
-      "Setting up packages and settings on 40 servers that already exist",
-      "Creating a network with subnets",
-      "Creating a managed database",
-      "Knowing which cloud resources belong to a project"
+      "Setting up packages on 40 servers that already exist",
+      "Creating a network with four subnets and its routes",
+      "Creating a managed database with a standby copy",
+      "Knowing which cloud resources belong to which project"
     ],
     "a": [
       0
@@ -210,7 +210,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "Terraform does this well, and it remembers what it made.",
-      "Terraform again.",
+      "That's a cloud resource too, so it's work for Terraform.",
       "That's what Terraform's state is for."
     ],
     "s": "https://docs.ansible.com/projects/ansible/latest/getting_started/introduction.html",
@@ -234,10 +234,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An Ansible run reports `changed=1` every time, although nothing really changes. One task uses `shell`. Why?",
     "o": [
-      "Ansible can't know what a shell command did, so it reports a change",
-      "The server is restarted on every run",
-      "The playbook has a wrong name",
-      "SSH counts as a change"
+      "Ansible can't know if a shell command has changed anything",
+      "The server is restarted at the end of every run",
+      "The task has no name, so Ansible can't remember it",
+      "The SSH connection itself counts as a change"
     ],
     "a": [
       0
@@ -245,8 +245,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "Most modules look at the state first and do nothing if it's right. A plain command just runs. Use a real module, or tell Ansible when it counts as changed with `changed_when`.",
     "w": [
       "",
-      "Then users would notice.",
-      "The name doesn't matter.",
+      "Ansible restarts nothing by itself.",
+      "A name is only for people, and Ansible doesn't remember earlier runs.",
       "Connecting changes nothing."
     ],
     "s": "https://docs.ansible.com/projects/lint/rules/no-changed-when/",

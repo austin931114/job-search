@@ -31,7 +31,7 @@ What candidates and interviewers say about interviews for DevOps, platform and s
 | An algorithm puzzle | 7 | 6 | | |
 | A practical script or small tool, described | 4, and 3 more only say "scripting" | 0 | | |
 | A round about behavior, or with the manager | 11 | 4 | 14 | |
-| Linux or operating systems | 8 | 3 | 8 | 40% |
+| Linux or operating systems | 8 | 3 | 10 | 40% |
 | System design | 7 | 0 | | |
 | A troubleshooting problem | 7 | 2 | 8 | 61% |
 | Their own projects or resume | 5 | 4 | 10 | |
@@ -40,7 +40,7 @@ What candidates and interviewers say about interviews for DevOps, platform and s
 | Containers or Kubernetes | 4 | 3 | | 55% and 66% |
 | Releases, pipelines or Git | 4 | 3 | | 63% |
 | Cloud services | 2 | 4 | | 64% name AWS |
-| Databases or SQL | 1 | 4 | | 22% name SQL |
+| Databases or SQL | 1 | 4 | 6 | 22% name SQL |
 | Terraform or a similar tool | 2 | 1 | | 68% |
 
 The accounts from experienced people: [Cisco ThousandEyes][te], [Etsy][etsy], [Bloomberg][bb], Meta ([1][me1], [2][me2], [3][me3]), Apple ([1][ap1], [2][ap2], [3][ap3]), Google ([1][go1], [2][go2]) and [one person at about 25 companies][many]. Early career: [Inorg Global][inorg], [rtCamp][rt], [HashedIn][hashed], [Cvent][cvent], [Zoho][zoho], [Societe Generale][sg] and [Microsoft][ms].
@@ -51,7 +51,7 @@ Three people who talked to many companies disagree. One reliability engineer had
 
 | Who | What they do, or look for |
 |---|---|
-| [Honeycomb, reliability team, July 2026][honey] | No coding exercise any more. You review a pull request. What decides if a hire works out: what somebody does with a problem that isn't clear |
+| [Honeycomb, reliability team, July 2026][honey] | No coding exercise anymore. You review a pull request. What decides if a hire works out: what somebody does with a problem that isn't clear |
 | [Fabric, August 2026][duffy] | Shows Terraform that an AI wrote, with faults in it, and asks if it's ready for production |
 | [Cisco ThousandEyes, 2026][srecon] | Went to tasks at home in 2025, because AI tools had broken the coding rounds. So the live coding task in the account from May 2025 may be gone |
 | [A platform team lead, October 2026][kriti] | "Walk me through a decision": the limits, the options, what you gave up, what broke, and what you'd change |
