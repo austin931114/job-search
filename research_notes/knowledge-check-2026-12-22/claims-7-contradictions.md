@@ -285,7 +285,7 @@
 - **Debit card fee cap:** the opinion says that the ruling takes effect with the mandate, seven days after the 45 days for asking for a new hearing. Without such a request that was December 17, 2026. I found no public page that says if the mandate was sent. Section ana-pay and quiz pay-08 rightly tell the reader to check the status.
 - **Only compared inside the site:** candidate reports behind a membership, and paid standards and reports (ASHRAE books, NFPA 70E, TIA, CBRE, CRE Finance Council).
 - **Quiz stars:** I read all of them and compared them with the rest of the site. Not every one was checked with a source. 28 rows above say "source not opened": there the places agree.
-- **Seven sentences of the web guide that were corrected meanwhile** are not reported again. The quizzes, cards and sections on the same topics were compared with the AWS pages and hold.
+- **Seven sentences of the web guide that were corrected meanwhile** are not reported again. In the quizzes, cards and sections I looked for the same topics. "Task timed out" and the 404 of a Web Function behind CloudFront hold on the AWS pages. The words "Status: timeout" (quiz webaws-06, sections sup-dep, sup-dep-core and sup-dep-lambda) were not on the AWS pages that I opened, so please check them against the corrected web guide. Nothing outside the web guide speaks about CloudFront and the `Authorization` header.
 
 ## Parts not reached
 
@@ -298,3 +298,7 @@ The pair lists were made by scripts and sorted by similarity. I read them from t
 - Wrong quiz options next to similar statements: 1,580 pairs, read down to 0.66 (about 40%).
 - Sentences with "can't", "never", "no" or "only": all of them in the quizzes and cards, about half of the ones with "can't", "never" and "no" in the guides and sections, none of the ones with "only" there.
 - Practice cases (scenarios): searched by topic, not read one by one.
+
+## Settled after this check
+
+- "Status: timeout" at the end of the REPORT line (quiz webaws-06 and several texts) is on AWS's page about the runtime environment, in the examples of log lines: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html

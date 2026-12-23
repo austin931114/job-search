@@ -9,7 +9,7 @@ More than ten research sessions added material in a few days: 10 interview guide
 - **Start from the interview, not from the material.** Choose the job or type its title, then the round. You get one study sheet with the subjects in order of importance, the time for each one, and what to ask the recruiter. There are 16 job families and 97 sheets.
 - **Every subject has one page.** 153 subjects, such as DNS or window functions. Each page starts with what you should be able to do. Then it shows the best text, the cases, the quiz, the exercises and the terms, from all guides together.
 - **Nothing has to be read twice.** Where two guides explain the same thing, the page shows the better text and only links to the other one.
-- **The facts are in good shape.** Seven AI checkers compared 2,542 claims with the pages that own them. 70 texts needed a change. None of them was serious, 20 were medium and 50 were details. All are corrected, each one after I had read the source again.
+- **The facts are in good shape.** Seven AI checkers compared 2,541 claims with the pages that own them. 70 texts needed a change. None of them was serious, 20 were medium and 50 were details. All are corrected, each one after I had read the source again.
 - **The usual mistake was age or a missing condition,** not a wrong idea: a product with a new name, a default that changed in 2026, or a sentence that is true for PostgreSQL and was written as if it were true for every database.
 - **Some jobs have only a borrowed sheet.** There is no interview guide of its own for data engineers, data scientists, AI engineers and software engineers. Their sheets take the parts that fit from other guides, and say so.
 
@@ -58,8 +58,8 @@ Seven AI checkers each read one part from start to end. Their rules are in [rule
 | AWS deployment (study guide) | 374 | 23 | 7 | 16 | 0 |
 | Databases, BI and analytics engineering | 389 | 8 | 2 | 6 | 1 |
 | System design, solutions and forward deployed | 470 | 7 | 1 | 6 | 11 |
-| Contradictions between all guides, quizzes, cases and terms | 275 | 11 | 3 | 8 | 0 |
-| **Together** | **2,542** | **70** | **20** | **50** | **16** |
+| Contradictions between all guides, quizzes, cases and terms | 274 | 11 | 3 | 8 | 0 |
+| **Together** | **2,541** | **70** | **20** | **50** | **16** |
 
 **What kind of mistakes.** 34 sentences were too simple or true only in some cases, 21 were out of date, 7 said something else than another place on the site, 4 were wrong, and in 4 cases the named source did not say it.
 
