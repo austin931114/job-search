@@ -21,7 +21,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 4 conversations (as of 2026-11-18, unchanged on 2026-12-23; [1] [2] [5]). Time: about 25 days on average across all Backblaze roles on Glassdoor (as of 2026-10; [20]); 2 weeks to 2 months in Glassdoor reports, mostly for software engineers ([27]); about two rounds and a reply within a week on Comparably ([28]). The sources disagree, none is for an SE role, and all were seen in search snippets.
+Typical: 4 conversations (as of 2026-11-18, unchanged on 2026-12-23; [1] [2] [5]). Time: about 25 days on average across all Backblaze roles on Glassdoor (as of 2026-10; [20]); 2 weeks to 2 months in Glassdoor reports, mostly for software engineers [candidate reports only] ([27]); about two rounds and a reply within a week on Comparably ([28]). The sources disagree, none is for an SE role, and all were seen in search snippets.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|

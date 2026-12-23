@@ -95,7 +95,7 @@ No report covers a US Applied AI Engineer. The test and interview details come f
 
 ## Five questions to ask (More important)
 
-1. The first step is an online assessment or a practical task. Which one does this role use, how long is it, and may I use AI coding tools in it? [the printed steps, [1]; the test reports, [10] to [14]]
+1. The first step is an online assessment or a practical task. Which one does this role use, how long is it, and may I use AI coding tools in it? [the printed steps, [1]; the test reports, [10] to [14], [19] to [21]]
 2. Your US board lists an open CEO seat for AI Neobank. Who runs the final round for this role, and who would I report to day to day? [the open CEO seats, [3]]
 3. The posting names onboarding, KYC and risk review. For US users, which of these workflows is live today, and which would this hire take first? [the team's scope, [1]]
 4. How do you test an agent before it touches KYC or payments? Is there an evaluation set and a human review step today? [accuracy and hallucination risk named in the posting, [1]]
@@ -117,7 +117,7 @@ In order of importance:
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: evaluations are named in the posting and are your main gap.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: retrieval is named in the posting.
 - More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the posting asks you to design around accuracy, latency, cost and trust, and candidates describe a system design talk.
-- More important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`: the posting rules out candidates who treat AI as demos instead of working systems.
+- More important: [From a demo to real use](../../site/subject.html?id=design-live) `design-live`: the posting rules out people who see AI as demos rather than working systems.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the technical call may open your own code.
 - More important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: the posting names latency and cost; the study sheet marks it More important for BJAK.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: TypeScript and JavaScript are named in the posting, and cv.md lists Next.js and React but not the languages; answer at your true level.

@@ -847,5 +847,110 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "data-ai-verify:py-20"
     ]
+  },
+  {
+    "id": "ana-py-01",
+    "t": "python",
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "less"
+    },
+    "q": "A timed test gives you orders with a month and a channel. The report must show total sales for every month and channel, with 0 where a channel sold nothing that month. Which line gives that table?",
+    "x": "df = pd.DataFrame({\n    \"month\":   [\"2026-01\", \"2026-01\", \"2026-01\", \"2026-02\", \"2026-03\", \"2026-03\"],\n    \"channel\": [\"web\", \"web\", \"store\", \"web\", \"web\", \"store\"],\n    \"amount\":  [60, 40, 40, 70, 30, 20],\n})",
+    "o": [
+      "`df.groupby([\"month\", \"channel\"])[\"amount\"].sum()`",
+      "`pd.pivot_table(df, index=\"month\", columns=\"channel\", values=\"amount\", aggfunc=\"sum\", fill_value=0)`",
+      "`df.fillna(0).groupby([\"month\", \"channel\"])[\"amount\"].sum()`",
+      "`pd.pivot_table(df, index=\"month\", columns=\"channel\", values=\"amount\", aggfunc=\"mean\", fill_value=0)`"
+    ],
+    "a": [
+      1
+    ],
+    "e": "pivot_table adds up each month and channel, and fill_value=0 replaces the empty cells after the sums, so February store shows 0 and January web shows 100 (tested). A month with no orders at all would still be missing: to show it, reindex the rows with the full list of months.",
+    "w": [
+      "This gives one row for each month and channel that has orders, 5 rows here. February store has no row at all, so there is no 0 to show.",
+      "",
+      "There is nothing to fill. The February store sales are a missing row, not a missing value, and fillna cannot create a row.",
+      "mean gives the average order, so January web shows 50 instead of the total of 100."
+    ],
+    "s": "https://pandas.pydata.org/docs/reference/api/pandas.pivot_table.html",
+    "from": [
+      "data-ai-qbank-2026-12-23:PY-056"
+    ]
+  },
+  {
+    "id": "ana-py-02",
+    "t": "python",
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "less"
+    },
+    "q": "`ok` is True when a call succeeded. Which line gives the success rate of each group?",
+    "x": "t = pd.DataFrame({\n    \"group\": [\"A\", \"A\", \"A\", \"B\", \"B\"],\n    \"ok\":    [True, False, True, True, True],\n})",
+    "o": [
+      "`t.groupby(\"group\")[\"ok\"].sum() / len(t)`",
+      "`t.groupby(\"group\")[\"ok\"].count()`",
+      "`t.groupby(\"group\")[\"ok\"].mean()`",
+      "`t[\"ok\"].value_counts(normalize=True)`"
+    ],
+    "a": [
+      2
+    ],
+    "e": "True counts as 1 and False as 0, so the mean of a True and False column is the share that is True. Group A gets 2 of 3, about 0.67, and group B gets 2 of 2, which is 1.0 (tested).",
+    "w": [
+      "This divides each group's successes by all 5 rows, so A gets 0.4 instead of 0.67.",
+      "count gives the number of rows that are not missing in each group, 3 and 2, not the share that succeeded.",
+      "",
+      "This is the share of True and False over all rows, 0.8 and 0.2, with no split by group."
+    ],
+    "s": "https://pandas.pydata.org/docs/user_guide/groupby.html",
+    "from": [
+      "data-ai-qbank-2026-12-23:PY-057"
+    ]
+  },
+  {
+    "id": "ana-py-03",
+    "t": "python",
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "imp": {
+      "analyst": "less"
+    },
+    "q": "web and store each appear twice in this column. The question asks for the most common channel, and says to keep ties. Which line returns both?",
+    "x": "s = pd.Series([\"web\", \"store\", \"web\", \"app\", \"store\"])",
+    "o": [
+      "`s.value_counts().idxmax()`",
+      "`s.mode()`",
+      "`s.max()`",
+      "`s.value_counts().head(1)`"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Series.mode returns every value that appears most often, and always as a Series, even when there is only one. Here it returns store and web (tested). Say out loud how you treat a tie before you write the line.",
+    "w": [
+      "idxmax returns only the first label that has the highest count, so one of the two tied channels is lost.",
+      "",
+      "max compares the text itself and returns the last value in alphabetical order, web. It does not count anything.",
+      "head(1) keeps one row, so a tie is cut to one channel."
+    ],
+    "s": "https://pandas.pydata.org/docs/reference/api/pandas.Series.mode.html",
+    "from": [
+      "data-ai-qbank-2026-12-23:PY-057-ties"
+    ]
   }
 ]);
