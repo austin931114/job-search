@@ -109,17 +109,17 @@ Prep.ready(function (R) {
   // ------------------------------------------------------------ a short plan
   function drawPlan(o) {
     var plan = SP.build(o), fmt = P.fmt;
-    P.nav('prepare.html');
-    if (!plan || (o.card && !plan.text)) { main.innerHTML = '<h1>This plan could not be made</h1><p>' + (o.card ? 'The card for this job did not load. Keep the whole <code>site</code> folder together.' : '') + '</p><p><a class="btn primary" href="index.html">Go to the start page</a></p>'; return; }
+    if (!plan || (o.card && !plan.text)) { P.nav('prepare.html'); main.innerHTML = '<h1>This plan could not be made</h1><p>' + (o.card ? 'The card for this job did not load. Keep the whole <code>site</code> folder together.' : '') + '</p><p><a class="btn primary" href="index.html">Go to the start page</a></p>'; return; }
     var J = plan.job, c = plan.card, text = plan.text, K = plan.kind, T = plan.time, S = window.PLANS.set;
     SP.remember(o);
     P.setHome(SP.href(o), 'Your plan: ' + (c ? c.employer : J.short), { job: J.id });
+    P.nav('prepare.html');
     document.title = 'Plan: ' + (c ? c.employer : J.short);
     function other(over) { var x = { card: o.card, job: o.job, kind: o.kind, time: o.time, role: o.role }; Object.keys(over).forEach(function (k) { x[k] = over[k]; }); return x; }
     function chips(list, cur, field) {
       return '<div class="chips">' + list.map(function (x) { var t = {}; t[field] = x.id; return '<a href="' + esc(SP.href(other(t))) + '"' + (x.id === cur ? ' class="here" aria-current="true"' : '') + '>' + esc(x.name) + '</a>'; }).join('') + '</div>';
     }
-    function link(href, label, go) { return '<a' + (go ? ' class="go"' : '') + ' href="' + esc(href) + '">' + esc(label) + '</a>'; }
+    function link(href, label, go) { return '<a' + (go ? ' class="primary"' : '') + ' href="' + esc(href) + '">' + esc(label) + '</a>'; }
     function name(id) { return M.subject(id).name; }
     function list(xs) { return '<ul>' + xs.map(function (x) { return '<li>' + fmt(x) + '</li>'; }).join('') + '</ul>'; }
     // One block: its tick, its title and what to do, its minutes, its links, and what it shows on this page.

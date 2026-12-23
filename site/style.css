@@ -986,7 +986,10 @@ details.longer h2.sec-title { display: none; }
 .prio-steps.plan label.tickbox input { width: 1.45rem; height: 1.45rem; margin: 0; }
 .prio-steps.plan .st { cursor: default; }
 .prio-steps.plan .links a { min-height: 2.75rem; font-size: 0.9375rem; padding: 0 1rem; }
-.prio-steps.plan .links a.go { background: var(--accent); color: var(--on-accent); }
+.prio-steps.plan .links a.primary { background: var(--accent); color: var(--on-accent); }
+/* Lists inside a block (the card) are plain lists: not counted as blocks, not drawn as rows. */
+.prio-steps.plan .body li { display: list-item; counter-increment: none; padding: 0; border-top: 0; margin: 0.35rem 0; max-width: 44rem; }
+.prio-steps.plan .body ul { padding-left: 1.25rem; margin: 0.4rem 0 0.8rem; }
 .prio-steps.plan .body { grid-column: 2 / 4; grid-row: 3; max-width: 46rem; }
 .prio-steps.plan .body summary { padding-top: 0.7rem; padding-bottom: 0.7rem; }
 .prio-steps.plan .body h4 { margin: 0.9rem 0 0.3rem; }
