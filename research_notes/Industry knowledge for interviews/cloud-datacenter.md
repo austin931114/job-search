@@ -31,6 +31,7 @@ The 15 postings are CoreSite 1, Vantage 1, Vultr 3, Nebius 1, OVHcloud 2, Lumen 
 | Any named standard: Uptime or Tier, TIA-942, BICSI, ASHRAE, NFPA, NEC, OSHA, Open Compute, SOC 2, ISO 27001, PCI, PUE, WUE | 0 | none |
 | AI, ML, LLM or agents | 10 | Micron 2, Vultr 3, Lumen, Nebius, Amazon 2, CoreSite |
 | "data center" | 10 | Vantage, Vultr 3, OVHcloud 2, Microsoft, Amazon 2, CoreSite |
+| "network" or "networking", any sense (a few are company boilerplate, such as "AWS Partner Network") | 10 | OVHcloud 2, Lumen, Nebius, Microsoft, Vultr 2, Amazon 3 |
 | Python | 8 | Micron 2, Vantage, Lumen, Vultr 2, Amazon 2 |
 | Supply chain, logistics, procurement or suppliers | 6 | Micron, Vultr, Nebius, Microsoft, Amazon 2 |
 | SQL | 5 | Micron 2, Vantage, Amazon 2 |
@@ -951,7 +952,7 @@ Three things changed the industry in 2025 and 2026:
 
 Spoken answer, 168 words. Sources are in sections 2 to 4.
 
-> Here is how I see the industry. Demand for computing has shifted from cloud growth to AI, and the binding limit is now power, not land or chips. In Northern Virginia, where I live, Loudoun County's data centers draw at least 3 gigawatts, and since March 2025 new ones need a vote of the county board. PJM, the regional grid operator, cleared its last four capacity auctions at the price cap, and the latest came up about 16 gigawatts short of its reliability target. The spending is enormous: Amazon expects about 220 billion dollars of capital spending in 2026 and Microsoft about 170 billion. That money flows to campus builders, colocation providers, GPU clouds, fiber networks and memory makers. Memory is the tightest link: Micron's quarterly revenue more than quadrupled in a year, and its HBM is sold out for 2027. So the work that matters is forecasting capacity, buying long-lead equipment early, and billing and serving customers accurately. That is where my data and AI skills fit.
+> Here is how I see the industry. Demand for computing has shifted from cloud growth to AI, and the hardest limits now are power and memory, not land. In Northern Virginia, where I live, Loudoun County's data centers draw at least 3 gigawatts, and since March 2025 new ones need a vote of the county board. PJM, the regional grid operator, cleared its last four capacity auctions at the price cap, and the latest came up about 16 gigawatts short of its reliability target. The spending is enormous: Amazon expects about 220 billion dollars of capital spending in 2026 and Microsoft about 170 billion. That money flows to campus builders, colocation providers, GPU clouds, fiber networks and memory makers. Memory is the other tight link: Micron's quarterly revenue more than quadrupled in a year, and its HBM is sold out for 2027. So the work that matters is forecasting capacity, buying long-lead equipment early, and billing and serving customers accurately. That is where my data and AI skills fit.
 
 One sentence per employer, to swap in before the last two sentences:
 - **CoreSite:** "At CoreSite, the reason customers stay is interconnection, the cross connects and cloud on-ramps inside the building, and American Tower's data center revenue grew 17% in the third quarter of 2026."
@@ -961,7 +962,7 @@ One sentence per employer, to swap in before the last two sentences:
 - **OVHcloud:** "At OVHcloud, the pitch is predictable pricing on its own servers and data centers, and in 2026 it adjusted prices to pass on rising memory and storage costs."
 - **Lumen:** "At Lumen, after the sale of its consumer fiber business to AT&T, growth comes from high-capacity fiber routes for cloud and AI companies, with more than 13.5 billion dollars of those deals signed."
 - **Backblaze:** "At Backblaze, storage at 6.95 dollars per terabyte per month with free egress up to three times what you store is the wedge, and B2 revenue grew 47% in the third quarter of 2026."
-- **Micron:** "At Micron, memory has become the bottleneck for AI, and the Manassas fab is moving to 1-alpha DRAM for car, defense and industrial customers, so throughput and cycle time there matter."
+- **Micron:** "At Micron, memory has become a bottleneck for AI, and the Manassas fab is moving to 1-alpha DRAM for car, defense and industrial customers, so throughput and cycle time there matter."
 - **Legrand:** "At Legrand, data center sales grew close to 40% in the first nine months of 2026, so getting racks, power gear and power pods to customers on time is the job."
 - **Microsoft:** "At Microsoft, about 170 billion dollars of capital spending this year means every campus, including Dulles and Manassas, needs materials bought and delivered on the construction schedule."
 - **AWS:** "At AWS, revenue grew 39% in the third quarter of 2026 to 46 billion dollars, so support and delivery teams are scaling with customers' AI workloads."
@@ -996,7 +997,7 @@ One sentence per employer, to swap in before the last two sentences:
 2. **AI spending is enormous and contracted.**
    - In 2026, Amazon expects about $220 billion of capital spending, Microsoft about $170 billion and Meta $135 billion to $145 billion (sources in 4.1).
    - Neoclouds hold long contracts: Nebius has about $17.4 billion from Microsoft, and CoreWeave has a backlog of about $132.5 billion.
-3. **Memory is the tightest link.**
+3. **Memory is the other bottleneck.**
    - Micron's fiscal Q1 2027 revenue was $63.61 billion, up 366% in a year, at an 87% margin, and HBM is sold out for 2027 ([Micron](https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx)).
    - DRAM contract prices were forecast up another 10% to 15% in 4Q26 ([TrendForce](https://www.trendforce.com/presscenter/news/20261201-13333.html)).
    - OVHcloud and Backblaze both raised prices in 2026.
@@ -1162,4 +1163,4 @@ All sources were opened on 2026-12-23. "Undated" means the page shows no publica
 | 106 | Lumen, Completes Sale of Consumer Fiber-to-the-Home Business to AT&T | https://ir.lumen.com/news/news-details/2026/Lumen-Completes-Sale-of-Consumer-Fiber-to-the-Home-Business-to-ATT/default.aspx | 2026-02-02 | 2026-12-23 |
 | 107 | Lumen, New Phase of Transformation at 2026 Investor Day | https://ir.lumen.com/news/news-details/2026/Lumen-Marks-New-Phase-of-Transformation-at-2026-Investor-Day/default.aspx | 2026-02-25 | 2026-12-23 |
 | 108 | Lumen, press release list 2026 (titles) | https://ir.lumen.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=0&pressReleaseDateFilter=3&categoryId=1cb807d2-208f-4bc3-9133-6a9ad45ac3b0&pageSize=-1&pageNumber=0&tagList=&includeTags=true&year=2026&excludeSelection=1 | Live | 2026-12-23 |
-| 109 | Saved postings (local files, not web sources): `career-data/jds/` files for CoreSite (2026-12-15), Vantage (003), Vultr (026, 100, 190), OVHcloud (027, 028), Micron (002, 046), Lumen (096), Nebius (097), Microsoft (099), Amazon (118, 122, 126) | `/Users/zhangyongnan/Desktop/Tools/Job Finding/job-search/career-data/jds/` | Captured 2026-12-15 to 2026-12-23 | 2026-12-23 |
+| 109 | Saved postings (local files, not web sources): `career-data/jds/` files for CoreSite (2026-12-15), Vantage (003), Vultr (026, 100, 190), OVHcloud (027, 028), Micron (002, 046), Lumen (096), Nebius (097), Microsoft (099), Amazon (118, 122, 126) | `career-data/jds/` in this repository | Captured 2026-12-15 to 2026-12-23 | 2026-12-23 |

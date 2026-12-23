@@ -100,7 +100,7 @@ The role sits in Infrastructure Program Management, works "alongside the Directo
 Vultr names three values: passion, collaboration and education. No rubric is published. For a program role, expect "tell me about a time" questions on prioritization, stakeholders and process.
 
 ### Cited Findings
-- Values of passion, collaboration and education; a remote-first company (read in a browser on 2026-12-23; `employer-hiring-facts.md`, line 256; [Vultr careers](https://www.vultr.com/company/careers/)).
+- Values of passion, collaboration and education; a remote-first company (read in a browser on 2026-12-23; `research_notes/Program and behavioral prep check/employer-hiring-facts.md`, line 256, which rates its confidence medium; [Vultr careers](https://www.vultr.com/company/careers/)).
 - The site's program manager guide sorts interview questions into three kinds (behavioral, hypothetical or situational, and knowledge or functional) and notes that Amazon and Google, which publish the most about their process, both ask for real examples in the STAR form (`site/data/guide/pm.js`, "How these employers hire program managers"; Vultr is not among the employers it covers).
 
 ### Inferences

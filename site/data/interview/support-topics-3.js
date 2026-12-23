@@ -51,7 +51,9 @@
       a: "I let them finish, and I take notes, because there are usually facts inside the anger. I don't tell them to calm down. When there's a gap, I say back what I heard, with the damage in it: \"Your shop hasn't taken an order since six, and this is the second time this month.\" That's often the moment when the voice changes, because somebody finally understood. If part of it is our fault, I say so in one sentence, without a story around it. Then I give a next step they can hold me to: \"I'm staying on this. In twenty minutes I'll call you with what I know.\" And I call after twenty minutes, even if I know nothing new. If they're angry, that's fine. If they insult me, I say once that I want to help and can't do it like this. If it goes on, I bring in my manager.",
       next: [
         { q: "\"Do you even know what you're doing?\"", a: "\"I know this part well, and for the database I'm getting a colleague. Here's what I've found so far.\" Facts, not feelings." },
-        { q: "What if the customer is wrong?", a: "\"The fact may be wrong. The damage is still real. I deal with the damage first, and correct the fact after that.\"" }
+        { q: "What if the customer is wrong?", a: "\"The fact may be wrong. The damage is still real. I deal with the damage first, and correct the fact after that.\"" },
+        { q: "A VIP or an executive calls in a panic: \"Everything is down!\"", a: "Calm them and move the fix in the same minute: \"I'm on it. What can't you do right now?\" Often everything is one thing, such as email on one laptop. Fix or work around that first, and give them a time. To visit an executive, you might book the slot through their assistant, so that you don't break into a meeting. That was the answer one candidate reported from a 2024 desktop support interview. [[r_qit]]" },
+        { q: "Is the customer always right? Do you put the customer or the product first?", a: "\"About what hurts, yes. About the cause, not always.\" Take the damage as true, test the cause like any other idea, and show the evidence. When the request would break a rule or a safety check, say no to the request and yes to the need: what's the nearest safe thing you can do today? A Microsoft question in 2024 asked whether you'd put the customer or the product first. [[r_qtsec]]" }
       ],
       deep: [
         "What to pass on about an unhappy customer: what the original problem was, whether it's technical, since when they've been annoyed, and why it's still open. The account's owner takes the relationship, you keep the technical part. [[j_quiet]]",
@@ -78,7 +80,8 @@
       a: "First I find out what's true, before I write anything. I ask the product team one clear question: is somebody working on it, and when will you look at it next? If nobody answers within the hour, I call, or I ask their lead. Then I answer the customer the same day, even if the news is thin: \"There's no fix yet. Our engineers reproduced the error on Tuesday, so we know that it's real and that it's on our side. I don't have a date yet that I can promise. I'll write again on Thursday by noon. Until then, the export by hand still works. Is that still good enough for you?\" That last question matters, because the damage may have grown since we talked. If it has, I take the new numbers to the product team, and that can change the order. What I don't write is \"we're still looking into it\" for the third time.",
       next: [
         { q: "The other team doesn't answer. What now?", a: "\"I ask again with a time. Then I ask their lead. And I tell the customer the truth: who I'm waiting for, and when I'll write next.\"" },
-        { q: "Why didn't you solve it yourself?", a: "\"I got as far as this. The next step needs access that I don't have.\"" }
+        { q: "Why didn't you solve it yourself?", a: "\"I got as far as this. The next step needs access that I don't have.\"" },
+        { q: "How do you speak up for a customer inside the company?", a: "With evidence that adds up: how many customers, what it costs them, and a link to each ticket. Bring it to the team that decides, in the form they use, such as an issue with a clear title. Then tell the customer what you did, without promising the result. Snowflake asked about customer advocacy in a 2025 support loop. [[r_qtsed]]" }
       ],
       deep: [
         "Three kinds of handover to a new contact: none, a cool one with an introduction in the ticket, and a warm one with a short call. The warm one takes the most time and keeps the most trust. [[j_handoff]]",
@@ -86,7 +89,8 @@
       ],
       basis: "know" },
 
-    { id: "u-unsure", group: "customer", imp: "less", title: "When you don't know yet",
+    { id: "u-unsure", group: "customer", imp: "more", title: "When you don't know yet",
+      why: "More important since 2026-12-23. Atlassian and Microsoft questions from 2024 to 2026 ask what you do with a problem, a question or a product that you don't know. [[r_qtsea r_qtsec]]",
       what: "\"I don't know\" is fine. \"I don't know\" and nothing else isn't. Add what you do know, what you'll do next, and when they'll hear from you. The same three parts work in the interview when a question is too hard.",
       breaks: [
         "You guess, and the customer builds on it.",
@@ -102,7 +106,9 @@
       a: "Hi [name], your exports have been running again since 10:40. I don't know yet why they stopped, and I don't want to guess. Here's what's certain: they stopped at 08:15, for your account only. The number of rows is the same as before, so I see no sign of missing data. What's likely: it's connected to the change you made to the schedule at 08:10, because that's the only thing that changed. What's open: why that change would stop all exports and not just one. I've asked the team that owns this part, with the exact times. You'll hear from me by 16:00 your time today, with the cause or with where we are. You don't need to do anything until then. If an export fails again before that, please send me its name and the time.",
       next: [
         { q: "\"So you don't know?\"", a: "\"Not yet. I know A and B for certain. By four o'clock I'll know whether it's C.\"" },
-        { q: "\"Can you at least give me a guess?\"", a: "\"My best guess is C, and I'd call it a guess. Please don't change anything because of it yet.\"" }
+        { q: "\"Can you at least give me a guess?\"", a: "\"My best guess is C, and I'd call it a guess. Please don't change anything because of it yet.\"" },
+        { q: "A customer calls in five minutes about a product you've never used. What do you do?", a: "Use the five minutes for three things: read the ticket and its history, open the product's overview page for its main parts, and search for the error text. On the call, say it plainly: \"I'm new to this part, so I'll ask a few questions, and bring in a colleague if we need one.\" Then use the method: what's broken, since when, what changed. Microsoft asked this in a 2024 problem-solving round. [[r_qtsec]]" },
+        { q: "Where do you start on an issue you know nothing about?", a: "With what the user sees, not with the product's insides: the exact error, the steps, the time. Then look for the same error in the known issues and the docs, and find out who owns that part. Tell the customer what you know, what you're checking, and when you'll be back." }
       ],
       deep: [
         "Even \"we're still working on it\" is an update, as long as it comes when you said it would. [[j_ph]]",

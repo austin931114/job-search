@@ -97,7 +97,7 @@ Despite the title, this is not a software FDE job. It is a 24/7 shift group that
 Vultr's careers page names three values: passion, collaboration and education. No behavioral rubric is published.
 
 ### Cited Findings
-- Values of passion, collaboration and education; a remote-first company; no stages (read in a browser on 2026-12-23; `research_notes/Program and behavioral prep check/employer-hiring-facts.md`, line 256; [Vultr careers](https://www.vultr.com/company/careers/)).
+- Values of passion, collaboration and education; a remote-first company; no stages (read in a browser on 2026-12-23; `research_notes/Program and behavioral prep check/employer-hiring-facts.md`, line 256, which rates its confidence medium; [Vultr careers](https://www.vultr.com/company/careers/)).
 - The posting's own bar: "strong technical fundamentals, clear communication" and owning issues "rather than handing them to a queue" (as of 2026-12-23; posting).
 
 ### Inferences

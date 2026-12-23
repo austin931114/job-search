@@ -1448,6 +1448,8 @@ jobs:
 
 Sources: [workflow syntax][g-syntax], [OIDC with AWS][g-oidcaws], [concurrency][g-conc], [environments][g-env], [setup-python][setuppy], [AWS login action][awscreds]
 
+The action versions above (`actions/checkout@v7`, `actions/setup-python@v7`, `aws-actions/configure-aws-credentials@v6`) are the current ones as of December 2026. `ubuntu-latest` has meant Ubuntu 26.04 since November 2026, so write `ubuntu-24.04` or `ubuntu-26.04` to avoid a surprise move ([runner images](https://github.com/actions/runner-images), [GitHub changelog](https://blog.github.com/changelog/2026-09-17-ubuntu-26-generally-available-and-latest-migration/)).
+
 - **Which secret wins:** environment over repository over organization. An unset secret is an empty string, with no error. ([secrets reference][g-secrets], [using secrets][g-usesecrets])
 - **How the cache looks for a match:** the exact key, then caches that start with the key, then the `restore-keys` prefixes. It searches the current branch first and then the default branch. A pull request can also read the caches of its base branch. A cache is never changed after it is saved. ([dependency caching][g-cache])
 
