@@ -71,7 +71,7 @@ Dates are when AWS posted the change (the documentation history date where no Wh
 | EKS cluster version rollback, within 7 days of an in-place upgrade | 2026-07-01 | https://aws.amazon.com/about-aws/whats-new/2026/07/amazon-eks-version-rollback/ | More important |
 | Lambda MicroVMs, up to 8 hours per MicroVM | 2026-07-24 | https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html | More important |
 | Lambda provided.al2 runtime deprecated, and AL2023 versions of the Java 8, 11 and 17 runtimes added | 2026-07-31 | https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html | Less important |
-| ACM stops email validation (new certificates and later renewals must use DNS validation) | 2026-08-13 (announcement) | https://aws.amazon.com/blogs/security/aws-certificate-manager-will-discontinue-email-validation-to-prove-domain-validation-for-certificates/ | More important |
+| ACM is retiring email validation, so certificates must move to DNS validation. The site gives 2027-03-31 for the last new email-validated certificates and 2027-09-30 for the last renewals; this pass could not read those dates on the AWS post | Announced in 2026 (date not confirmed) | https://aws.amazon.com/blogs/security/aws-certificate-manager-will-discontinue-email-validation-to-prove-domain-validation-for-certificates/ | More important |
 | Lambda SnapStart for container images | 2026-09-02 | https://docs.aws.amazon.com/lambda/latest/dg/lambda-releases.html | Less important |
 | SNS messages up to 1 MiB, once the topic's MaximumMessageSize is raised | 2026-09-18 | https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-sns-1mib-support/ | More important |
 | EventBridge relaunched custom event buses; older buses are now "Custom event bus - classic" | 2026-09-24 | https://aws.amazon.com/about-aws/whats-new/2026/09/eventbridge-relaunches-custom-event-buses/ | More important |
@@ -177,7 +177,7 @@ These claims are correct today but are the kind that change. Add "as of December
 
 ### API Gateway
 
-- More important: REST APIs can stream a response for up to 15 minutes since 2025-11-19, which gets past the 10 MB and 29 second limits. Streaming needs a proxy integration, has an idle timeout of 5 minutes (30 seconds for edge-optimized APIs), and turns off caching and response mapping ([Source](https://docs.aws.amazon.com/apigateway/latest/developerguide/response-transfer-mode.html)).
+- More important: REST APIs can stream a response for up to 15 minutes since 2025-11-19, which gets past the 10 MB and 29 second limits. Streaming needs an HTTP_PROXY or AWS_PROXY integration, has an idle timeout of 5 minutes (30 seconds for edge-optimized APIs), and can't be combined with endpoint caching, content encoding or VTL response mapping. After the first 10 MB, a stream is limited to 2 MB per second ([Source](https://docs.aws.amazon.com/apigateway/latest/developerguide/response-transfer-mode.html)).
 - More important: REST APIs got JWT authorizers on 2026-11-17, which used to be an HTTP API feature ([Source](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html)).
 - More important: REST APIs can reach an Application Load Balancer through a private integration since 2025-11-21 ([Source](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html)).
 - Less important: routing rules (2025-06-03), dual-stack endpoints (2025-03-28), developer portals (2025-11-19) and API Portal (2026-11-23) ([Source](https://docs.aws.amazon.com/apigateway/latest/developerguide/history.html)).
@@ -193,7 +193,7 @@ These claims are correct today but are the kind that change. Add "as of December
 ### EBS and EC2 storage
 
 - More important: gp3 reaches 64 TiB, 80,000 IOPS and 2,000 MiB/s since 2025-09-26; gp2 still tops out at 16 TiB and 16,000 IOPS ([Source](https://docs.aws.amazon.com/ebs/latest/userguide/doc-history.html), [Source](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html)).
-- More important: since 2026-01-15 a volume can be changed again as soon as the last change completes, up to four times in 24 hours. Older EBS docs made you wait 6 hours between changes ([Source](https://docs.aws.amazon.com/ebs/latest/userguide/doc-history.html)).
+- More important: since 2026-01-15 a volume can be changed again as soon as the last change completes, up to four times in 24 hours ([Source](https://docs.aws.amazon.com/ebs/latest/userguide/doc-history.html)). The older rule, a wait of 6 hours between changes, comes from earlier EBS docs and was not re-checked in this pass.
 - Less important: Multi-AZ volumes (gp3 and io2) keep a synchronous copy in a second Availability Zone, and Adaptive Volumes (gp3a and io2a, 2026-11-30) bill only for the storage used ([Source](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html)).
 - Less important: Recycle Bin for volumes (2025-11-20) and instant volume copies (2025-10-14) ([Source](https://docs.aws.amazon.com/ebs/latest/userguide/doc-history.html)).
 
@@ -261,20 +261,20 @@ These claims are correct today but are the kind that change. Add "as of December
 - More important: the plans are Basic, Business Support+, Enterprise Support and Unified Operations. Developer, Business and Enterprise On-Ramp end on 2027-01-01 (they stay in GovCloud), and On-Ramp customers are moved to Enterprise Support during 2026 ([Source](https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html)).
 - More important: first response targets: under 24 hours for general guidance, 12 hours for system impaired, 4 hours for production impaired, 1 hour for production down, and for a business-critical system down 30 minutes (Business Support+), 15 minutes (Enterprise) or 5 minutes (Unified Operations) ([Source](https://aws.amazon.com/premiumsupport/plans/)).
 - Less important: minimum prices are $29, $5,000 and $50,000 a month ([Source](https://aws.amazon.com/premiumsupport/pricing/)).
-- More important: new accounts get credits instead of the old 12-month free tier, and a free-plan account closes after 6 months or when the credits run out ([Source](https://aws.amazon.com/free/)).
+- More important: new accounts get $100 in credits plus up to $100 more, and a free-plan account closes after 6 months or when the credits run out, unless it moves to a paid plan ([Source](https://aws.amazon.com/free/)).
 
 ## Counts
 
 - Claims checked: about 113. That is 37 claims behind the AWS What's New links the site cites (all 37 match their posts), plus about 76 numbers and dates checked against AWS documentation: Lambda (20), API Gateway (6), Step Functions (5), storage (8), databases and Kinesis (7), networking (8), service status (11), EKS (3), support plans (7) and CloudTrail (1).
 - Fixes needed: 4. Two are wrong or unsupported (sup-dep-incident, cloudtrail term), and two are out of date in a way that misleads (traffic-shifting and canary-deployment terms).
 - Optional additions: 4.
-- Claims that should get an as-of date: 19 places in the list above.
+- Claims that should get an as-of date: 24 items, in the 18 bullets of "Add an as-of date".
 
 ### Gaps and unconfirmed items
 
 - Web search ran out during this pass, so the work relied on AWS documentation history pages and the AWS pages the site already cites. Neither AWS's own recap of re:Invent 2025 nor of re:Invent 2026 could be read (one page returned only navigation, the other was not found).
 - re:Invent 2026 (said to be November 30 to December 4, 2026, in Las Vegas) launches known only from a secondary source, an AWS Builder Center community post of 2026-12-09: AWS Context generally available, an Amazon open-weight model called Ergo, AWS Greenlight (preview), Bedrock Gateway (preview), EC2 P7 instances, Aurora PostgreSQL database branching (preview), Athena powered by DuckDB, and IAM for agents (preview). Only the last matches an AWS page (IAM agent and workload identity, 2026-12-01). Treat the rest as unconfirmed.
-- Not confirmed on an AWS page: the Free Tier start date (believed 2025-07-15), the launch date of `aws login`, the dates of the root MFA rule, the S3 Vectors general availability date, the ECS Express Mode launch date (the ECS documentation history has no entry for it), the Proton shutdown on 2026-10-07 (seen only in a search snippet), the Lambda INIT billing change on 2025-08-01 (site's date), the end of Amazon Chime on 2026-02-20 (site's date), the support lineup change on 2025-12-02 (site's date) and the Beanstalk platform retirement dates in sup-dep-beanstalk.
+- Not confirmed on an AWS page: the Free Tier start date (believed 2025-07-15), the launch date of `aws login`, the dates of the root MFA rule, the S3 Vectors general availability date, the ECS Express Mode launch date (the ECS documentation history has no entry for it), the Proton shutdown on 2026-10-07 (seen only in a search snippet), the Lambda INIT billing change on 2025-08-01 (site's date), the end of Amazon Chime on 2026-02-20 (site's date), the support lineup change on 2025-12-02 (site's date), the ACM email validation end dates (site: 2027-03-31 for new certificates, 2027-09-30 for renewals; the AWS post would not load past its menus) and the Beanstalk platform retirement dates in sup-dep-beanstalk.
 - site/data/interview/network-scenarios.js line 279, nsc-15, says "After September 30, 2027, ACM will not renew these at all". The AWS migration page does not give the date, so the exact wording ("after" or "from") was not checked.
 - The AWS maintenance page mixes announcement dates and closure dates. Before quoting a closure date for any one service, open that service's own availability page.
 - The CloudFormation release history covered only part of the page (the first 100,000 characters). Express mode and its rollback default, stack aliases and the stacks quota rest on What's New posts, not on that page.
