@@ -92,7 +92,7 @@ Typical: 3 to 4 rounds of 30 to 60 minutes each, usually on Zoom or Google Meet,
 - (More important) The team: L1 is the first point of contact and escalates to L2/L3 support or engineering ([1]). Databento has three L1 postings: Remote US ($65,000 to $150,000), Europe ($65,000 to $150,000) and APAC ($45,000 to $115,000); the last two were published 2026-06-02 and cover their regions' business hours. It also posted a Lead Developer Advocate and a Content Engineer on 2026-12-16 (as of 2026-12-23; [2]); those roles may share the docs, tutorial and community work [inferred]. Support runs through live chat (Intercom), a Slack community, a support email address, the docs and a status page; no hours, response targets or support tiers are stated ([6]). On-call: no posting mentions it, and the one search summary that claimed it is unsupported ([2] [10]); ask about US hours.
 - (More important) News, 2025 and 2026:
   - December 2025: the CEO received the UBS Female Founder Award ([5]).
-  - July 2026: a $97 million Series B led by NEA; coverage says the round drew more than $300 million of interest (search summaries; [5] [11]).
+  - July 2026: a $97 million Series B led by NEA; coverage says the round drew more than $300 million of interest (SiliconANGLE, read in full 2026-12-23; [5] [11]).
   - 2026-11-12: a $100 million Series C at a $1.1 billion valuation, led by Fifth Down Capital, with Fitch Ventures as a strategic investor. Revenue more than doubled since the Series B, and the post announces buildouts at nine data centers, including ASX, HKEX, JPX, LSE and Equinix LD4, as a first phase of global expansion ([8]).
   - 2026-11-20: CTA and UTP SIP PCAPs; 2026-11-23: changes to support 23/5 US equities trading ([4] [5]).
   - Layoffs: none found.
@@ -104,7 +104,7 @@ Typical: 3 to 4 rounds of 30 to 60 minutes each, usually on Zoom or Google Meet,
 2. Which ticket types reach L1 most often: authentication, billing and credits, symbology, or missing or unexpected data? [[7] [1]]
 3. With 23/5 US equities trading and the new SIP PCAPs, which customer questions do you expect to grow in 2027? [[4]]
 4. How will L1, the new Lead Developer Advocate and the Content Engineer split the docs, the tutorials and the Slack community? [[2]]
-5. Your applicant FAQ dates from 2023. Does this role still follow it, with 3 to 4 rounds and a behavioral hour, and is there a written exercise? [[3]]
+5. Your applicant FAQ describes 3 to 4 rounds with a behavioral hour. Does this role follow it, is one round a live troubleshooting round, and is there a written exercise? [[3]]
 
 ## Site topics to study for this job (More important)
 
