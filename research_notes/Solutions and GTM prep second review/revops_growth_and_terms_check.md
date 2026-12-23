@@ -250,7 +250,7 @@ The guide's counts match the count note exactly, and every tag follows from its 
 
 ## Fixes needed
 
-Apply RB-1, RB-3, RB-6, RB-7 and RB-8 together with the count note fixes RB-16 to RB-26, so that the guide and the note keep the same counts. RB-2 needs the new source line given in it. Every Current block below was checked with a script to occur exactly once in its file, and the guide and card fixes were applied to copies of the files to check that they still load, that every [[key]] exists, and that tables keep their cell counts. No fix changes a model answer.
+Apply the guide fixes RB-1, RB-3, RB-6, RB-7, RB-8 and RB-9 together with the count note fixes RB-16 to RB-26, so that the guide and the note keep saying the same thing. RB-2 needs the new source line given in it. Every Current block below was checked with a script to occur exactly once in its file, and the guide and card fixes were applied to copies of the files to check that they still load, that every [[key]] exists, and that tables keep their cell counts. No fix changes a model answer.
 
 ### RB-1 (T-06, Partly right): site/data/interview/revops-topics-1.js, topic govpipe, field why
 

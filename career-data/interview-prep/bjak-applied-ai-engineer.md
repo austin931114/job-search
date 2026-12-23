@@ -106,7 +106,7 @@ In order of importance:
 - More important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: the posting names latency and cost; the study sheet marks it More important for BJAK.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
 - Less important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: candidates describe a system design talk in the technical interview.
-- Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML and PyTorch questions in one AI test report.
+- Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML and PyTorch questions in one AI test report. Its longer text "PyTorch basics for an LLM application engineer" covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23).
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: if the first step is a practical task.
 - Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: TypeScript and JavaScript are named and Node.js came up for one candidate, while cv.md lists Next.js and React but not the languages; answer at your true level.
 - Less important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: defend the design of your own agent.
@@ -119,7 +119,6 @@ In order of importance:
 Missing from the site:
 - KYC and AML basics for an agent (identity and document checks, sanctions screening, an audit trail, and which steps need a person): the posting names KYC and risk review, and no subject mentions KYC.
 - Shortest path on a weighted graph (Dijkstra with a heap): one AI Engineer test report had a shortest-path problem, and `code-puzzle` covers heaps and breadth-first search but not weighted paths.
-- PyTorch in code (tensors, autograd, a small training loop): one AI and ML report had two tests on ML and PyTorch, and `ml` covers ideas, not PyTorch code.
 - Proctored online tests (screen sharing, a phone camera on keyboard and monitor, what to close before you start): candidates describe this setup, and `tests` does not cover proctoring.
 
 ## Gaps and how to answer them (Less important)

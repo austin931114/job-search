@@ -108,7 +108,7 @@ In order of importance:
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and backend work, if the first step is a practical task.
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the agent connects to internal APIs and business systems.
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: payments are one of the named workflows.
-- Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML and PyTorch questions in one AI test report.
+- Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML and PyTorch questions in one AI test report. Its longer text "PyTorch basics for an LLM application engineer" covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23).
 - Less important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: defend the design of your own agent.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: for insurance and US finance questions beyond your experience.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: ask the rules before the test.
@@ -119,7 +119,6 @@ In order of importance:
 Missing from the site:
 - Insurance basics an agent touches (policy, premium, renewal and claim steps, and where a rule or a person must decide): the posting names claims and renewals, and no subject covers insurance workflows.
 - Shortest path on a weighted graph (Dijkstra with a heap): one AI Engineer test report had a shortest-path problem, and `code-puzzle` covers heaps and breadth-first search but not weighted paths.
-- PyTorch in code (tensors, autograd, a small training loop): one AI and ML report had two tests on ML and PyTorch, and `ml` covers ideas, not PyTorch code.
 - Proctored online tests (screen sharing, a phone camera on keyboard and monitor, what to close before you start): candidates describe this setup, and `tests` does not cover proctoring.
 
 ## Gaps and how to answer them (Less important)
