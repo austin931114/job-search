@@ -87,7 +87,7 @@ const SKILLS = [
   ['Runbooks and playbooks', /runbooks?|playbooks?|standard operating procedures|\bSOPs?\b/i, 'incident ready'],
   ['Log analysis', /\blogs?\b(?! in)|log (analysis|files)/i, 'linux-logs scripts'],
   ['Troubleshooting', /troubleshoot/i, 'method'],
-  ['Networking basics (TCP/IP)', /TCP\/IP|\bTCP\b|\bUDP\b|network(ing)? (fundamentals|protocols|concepts|troubleshooting)|OSI|subnet|routing and switching/i, 'tcp ip'],
+  ['Networking basics (TCP/IP)', /TCP\/IP|\bTCP\b|\bUDP\b|network(ing)? (fundamentals|protocols|concepts|troubleshooting)|\bOSI\b|subnet|routing and switching/i, 'tcp ip'],
   ['DNS', /\bDNS\b/, 'dns'],
   ['HTTP and TLS', /\bHTTPS?\b|\bTLS\b|\bSSL\b|certificates?\b/, 'http tls'],
   ['Load balancers and proxies', /load balanc|reverse prox|\bproxy\b|\bproxies\b|\bnginx\b|HAProxy/i, 'lb'],
@@ -110,7 +110,7 @@ const SKILLS = [
   ['Postman and API testing tools', /Postman|curl\b|API testing/i, 'api-fault'],
   ['Integrations between systems', /integrations?\b|connectors?\b|\biPaaS\b|MuleSoft|Boomi|Workato/i, 'design-connect'],
   ['File transfer and EDI (SFTP, CSV feeds)', /\bSFTP\b|\bFTP\b|\bEDI\b|flat files?|CSV/, ''],
-  ['Healthcare data standards (HL7, FHIR)', /\bHL7\b|\bFHIR\b|\bEHRs?\b|\bEMRs?\b(?! cluster)|DICOM|clinical data|claims data/, ''],
+  ['Healthcare data standards (HL7, FHIR)', /\bHL7\b|\bFHIR\b|\bEHRs?\b|electronic (health|medical) records?|DICOM|clinical data|claims data/, '', /HL7|FHIR|\bEHR\b|DICOM|clinical data|claims data/],
   ['Mobile apps (iOS, Android)', /\biOS\b|Android|mobile (app|SDK|development)/, 'mobile'],
   ['Browser developer tools', /DevTools|developer tools|browser|HAR file|Charles Proxy/i, 'browser'],
   // ------------------------------------------------ data
@@ -131,23 +131,23 @@ const SKILLS = [
   ['Oracle Database', /Oracle (Database|DB|SQL)|PL\/SQL|\bOracle\b(?! Cloud| Fusion| ERP| NetSuite)/, 'db-choose'],
   ['NoSQL databases (MongoDB, DynamoDB, Cassandra)', /NoSQL|MongoDB|DynamoDB|Cassandra|Redis|Cosmos ?DB/i, 'dynamo db-choose'],
   ['Relational databases', /relational databases?|\bRDBMS\b|database (administration|management|design|systems)/i, 'db-choose'],
-  ['Query tuning and indexes', /query (optimi[sz]ation|performance|tuning)|performance tuning|indexing|execution plans?|optimi[sz](e|ing) (queries|SQL)/i, 'db-slow'],
+  ['Query tuning and indexes', /query (optimi[sz]ation|performance|tuning)|performance tuning|indexing|execution plans?|optimi[sz](e|ing) (queries|SQL)/i, 'db-slow', /slow quer|execution plan|query plan|\bEXPLAIN\b|indexes|index scan|query tuning/i],
   ['Advanced SQL (window functions, CTEs, stored procedures)', /window functions?|\bCTEs?\b|stored procedures?|complex (SQL|queries)|advanced SQL/i, 'sql'],
   ['Data modeling', /data model|dimensional model|star schema|\bKimball\b|schema design|data vault/i, 'model'],
   ['Data quality and validation', /data quality|data validation|data integrity|validat(e|ing) data|data accuracy|data cleans|data hygiene/i, 'quality'],
   ['Data governance, lineage and catalogs', /data governance|lineage|data catalog|metadata|Collibra|Alation|master data/i, 'quality'],
-  ['Data migration and mapping', /data migration|data mapping|migrat(e|ing) data|data conversion/i, 'db-change'],
+  ['Data migration and mapping', /data migration|data mapping|migrat(e|ing) data|data conversion/i, 'db-change', /migrat|data mapping|cutover/i],
   ['Reconciliation and audits of numbers', /reconcil/i, 'reconcile'],
   ['Excel', /\bExcel\b|spreadsheets?|pivot tables?|VLOOKUP|XLOOKUP/, 'excel'],
   ['Excel automation (VBA, Power Query, macros)', /\bVBA\b|Power Query|macros?\b/i, 'excel'],
   ['Google Sheets and Workspace', /Google (Sheets|Workspace|Docs|Suite)|G Suite|Apps Script/i, 'excel'],
-  ['Dashboards and reporting', /dashboards?|reporting|reports?\b/i, 'dash'],
-  ['Data visualization', /data visuali[sz]|visuali[sz]ations?/i, 'dash'],
+  ['Dashboards and reporting', /dashboards?|reporting\b(?! (to|directly|line|relationship|structure))|build(ing)? reports|reports? (and dashboards|development|for)|ad[- ]hoc (reports|analys)/i, 'dash'],
+  ['Data visualization', /data visuali[sz]|visuali[sz]ations?/i, 'dash', /visuali[sz]|\bcharts?\b/i],
   ['Power BI', /Power ?BI|\bDAX\b/i, 'powerbi'],
   ['Tableau', /Tableau/i, 'looker'],
   ['Looker', /\bLooker\b|LookML/, 'looker'],
   ['Other BI tools (Sigma, Domo, Qlik, Metabase)', /\bSigma\b(?<!Six Sigma)|\bDomo\b|\bQlik|Metabase|ThoughtSpot|Mode Analytics|Hex\b/i, 'looker'],
-  ['Data analysis', /data analy|analy[sz]e data|analyz(e|ing) (trends|large)|analytical|insights?\b/i, 'bizcase'],
+  ['Data analysis', /data analy|analy[sz](e|ing) (data|trends|large|usage|results)|analytical skills|data-driven insights|derive insights/i, 'bizcase'],
   ['Statistics', /statistic|regression|hypothesis|probabilit|significance/i, 'stats'],
   ['A/B testing and experiments', /A\/B|experiment(s|ation|al design)?\b/i, 'stats'],
   ['Forecasting', /forecast/i, 'salesops dc-forecast'],
@@ -165,7 +165,7 @@ const SKILLS = [
   ['MCP and tool calling', /\bMCP\b|Model Context Protocol|tool[- ]calling|function[- ]calling|tool use/i, 'agents'],
   ['AI guardrails, safety and governance', /guardrails?|responsible AI|AI (governance|safety|ethics|risk)|model risk/i, 'agents aieval'],
   ['AI coding tools (Claude Code, Copilot, Cursor)', /Claude Code|Copilot|Cursor\b|Codex|AI[- ](coding|assisted (coding|development))|Windsurf/, 'ai-tools'],
-  ['AI tools at work', /AI tools|AI-(first|native|powered|enabled|driven)|ChatGPT|use of AI|leverag(e|ing) AI|AI (adoption|literacy|assistants?)/i, 'ai-tools'],
+  ['AI tools at work', /AI tools|AI-first|ChatGPT|use of AI|using AI|leverag(e|ing) AI|AI (adoption|literacy|fluency|assistants?|productivity)/i, 'ai-tools'],
   ['Machine learning', /machine learning|\bML\b|predictive model|classification|clustering|scikit|XGBoost/, 'ml'],
   ['Deep learning frameworks (PyTorch, TensorFlow)', /PyTorch|TensorFlow|Keras|Hugging ?Face|transformers\b/i, 'ml'],
   ['MLOps and model deployment', /MLOps|model (deployment|serving|monitoring)|MLflow|Kubeflow|feature store/i, 'ml aicost'],
@@ -192,11 +192,11 @@ const SKILLS = [
   ['Technical support and customer issue resolution', /technical support|customer support|support (tickets|cases|queue|engineer)|resolv(e|ing) (customer|technical|issues)|customer issues/i, 'reply rounds-support'],
   ['Escalation management', /escalat/i, 'reply incident'],
   ['SLAs and response times', /\bSLAs?\b|service level|response times?/i, 'reply'],
-  ['Customer communication', /customer(-| )(facing|communication)|client(-| )facing|communicat\w* with (customers|clients)|customer interactions?/i, 'reply roleplay'],
-  ['Customer onboarding and implementation', /onboard|implementation|go-?live|rollout|deploy(ment)? (for|of|at) (customers|clients)/i, 'onboarding'],
-  ['Customer success, retention and renewals', /customer success|client success|retention|renewals?|churn|customer health|adoption/i, 'onboarding'],
+  ['Customer communication', /customer(-| )(facing|communication)|client(-| )facing|communicat\w* with (customers|clients)|customer interactions?/i, 'reply roleplay', /customer (call|update|reply|message|email|facing)|first reply|talk(ing)? (to|with) (the |a )?customer|role play|client(-| )facing/i],
+  ['Customer onboarding and implementation', /customer onboarding|onboard(ing)? (new )?(customers|clients|partners|users|accounts)|go-?live|implementations?\b(?= (projects?|managers?|engineers?|specialists?|consultants?|process|services|plans?|lifecycle|teams?))|customer implementations?|software implementations?|rollouts?\b/i, 'onboarding'],
+  ['Customer success, retention and renewals', /customer success|client success|renewals?|churn|customer (health|retention|adoption|satisfaction)|product adoption|drive adoption|\bCSAT\b|\bNPS\b/i, 'onboarding'],
   ['Account management, upsell and QBRs', /account (management|manager|planning)|upsell|cross-sell|expansion|\bQBRs?\b|business reviews?/i, 'onboarding'],
-  ['Customer training and enablement', /training|enablement|workshops?|webinars?|teach/i, 'explain onboarding'],
+  ['Customer training and enablement', /customer training|train(ing)? (customers|clients|users|end[- ]users|partners|internal teams|teams)|enablement|workshops?|webinars?|training (sessions|materials|programs|content)/i, 'explain onboarding'],
   ['Product demos and presentations', /\bdemos?\b|demonstrat|presentations?|present(ing)? (to|findings)/i, 'demo'],
   ['Discovery and requirements gathering', /discovery|requirements? (gathering|elicitation|analysis)|gather(ing)? requirements|business requirements|user stories/i, 'discovery pm-agile'],
   ['Proofs of concept and pilots', /proofs? of (concept|value)|\bPOCs?\b|\bPOVs?\b|pilots?\b|prototyp/i, 'pilot'],
@@ -208,41 +208,41 @@ const SKILLS = [
   // ------------------------------------------------ communication and work habits
   ['Written and verbal communication', /communicat/i, 'explain writing', /communicat|plain words|explain/i],
   ['Technical writing and documentation', /documentation|document(ing)? (processes|procedures|solutions|findings|issues)|technical writ|knowledge base|help (center|articles)|\bFAQs?\b/i, 'writing'],
-  ['Explaining technical ideas to non-technical people', /non-?technical|technical concepts|translat(e|ing) (technical|complex)|complex (technical )?(concepts|ideas|topics)/i, 'explain'],
+  ['Explaining technical ideas to non-technical people', /non-?technical|technical concepts|translat(e|ing) (technical|complex)|complex (technical )?(concepts|ideas|topics)/i, 'explain', /plain (words|English|language)|non-?technical|without (the )?(jargon|technical detail)|layperson/i],
   ['Executive communication', /executives?|leadership (teams?|updates)|senior (leaders|stakeholders)|C-?(level|suite)/i, 'leader risk'],
   ['Stakeholder management', /stakeholders?/i, 'pm-people'],
-  ['Cross-functional collaboration', /cross-?functional|collaborat|partner(ing)? (with|closely)/i, 'pm-people stories', /cross-?functional|collaborat/i],
+  ['Cross-functional collaboration', /cross-?functional|collaborat|partner(ing)? (with|closely)/i, 'pm-people stories', /cross-?functional|collaborat|another team|other teams/i],
   ['Problem solving', /problem[- ]solv|solve (complex|problems)|analytical (thinking|skills)|critical thinking/i, 'method vague', /problem[- ]solv|critical thinking|break (it )?down/i],
   ['Attention to detail', /attention to detail|detail[- ]oriented|accuracy|meticulous/i, 'quality stories', /detail|accura/i],
   ['Prioritization and time management', /prioriti[sz]|time management|multi-?task|organi[sz]ation(al)? skills|manage (multiple|competing)|deadlines/i, 'stories pm-people', /prioriti|deadline|several tasks|multi-?task/i],
-  ['Working with ambiguity and fast pace', /ambigu|fast-?paced|startup|self-?starter|autonom|independent(ly)?/i, 'vague stories', /ambigu|startup|vague/i],
-  ['Ownership and initiative', /ownership|own(ing)? (the|outcomes|projects)|initiative|proactive|bias for action/i, 'stories', /ownership|initiative|bias for action/i],
+  ['Working with ambiguity and fast pace', /ambigu|fast-?paced|self-?starter|autonom|work(s|ing)? independently|start-?up (environment|experience|pace)/i, 'vague stories', /ambigu|startup|vague/i],
+  ['Ownership and initiative', /ownership|bias for action|proactive|tak(e|ing) (the )?initiative|show(s|ing)? initiative|\binitiative\b(?!s)/i, 'stories', /ownership|initiative|bias for action/i],
   ['Mentoring and coaching', /mentor|coach/i, 'stories'],
   ['Customer empathy and relationship building', /empath|relationships?\b|rapport|trust(ed)? (advisor|partner)/i, 'roleplay angry', /empath|relationship|rapport|trust/i],
   ['Facilitation and running meetings', /facilitat|run(ning)? meetings|workshops?/i, 'pm-people'],
   ['Negotiation and influence', /negotiat|influenc/i, 'negotiate objections'],
   // ------------------------------------------------ projects, programs and operations
-  ['Project management', /project management|manag(e|ing) projects|project (plans?|coordination|delivery|lifecycle)/i, 'plan'],
-  ['Program management', /program management|manag(e|ing) programs|programs? (delivery|governance)/i, 'plan pm-people'],
+  ['Project management', /project management|manag(e|ing) projects|project (plans?|coordination|delivery|lifecycle)/i, 'plan', /project (plan|manager|management|schedule|scope|charter)|work breakdown|\bWBS\b/i],
+  ['Program management', /program management|manag(e|ing) programs|programs? (delivery|governance)/i, 'plan pm-people', /program manag/i],
   ['Agile and Scrum', /Agile|Scrum|Kanban|sprints?\b/i, 'pm-agile'],
   ['Risk management', /risk (management|assessment|mitigation|register|identification)|manag(e|ing) risks?|mitigat/i, 'pm-risk'],
   ['Change management', /change management|change control|change requests?|organizational change/i, 'pm-risk changes'],
-  ['Scheduling and critical path', /schedul|critical path|\bCPM\b|milestones?|timelines?/i, 'plan p6'],
+  ['Scheduling and critical path', /critical path|\bCPM\b|project schedul|schedul(e|ing) (tools|software|management|development|updates|analysis)|master schedule|milestones?|Gantt|\bP6\b/i, 'plan p6'],
   ['Budget and cost tracking', /budgets?|cost (tracking|control|reports?|management|estimat)|earned value|\bEVM\b|capex|opex/i, 'pm-budget capex'],
-  ['Process improvement, Lean and Six Sigma', /process improvement|continuous improvement|Lean\b|Six Sigma|Kaizen|streamlin|optimi[sz](e|ing) (processes|workflows|operations)/i, 'ie'],
+  ['Process improvement, Lean and Six Sigma', /process improvement|continuous improvement|\bLean (Six Sigma|manufacturing|principles|methodolog)|Six Sigma|Kaizen|streamlin|(optimi[sz]|improv)(e|ing) (processes|workflows|operations|efficiency)/i, 'ie'],
   ['Business analysis and process mapping', /business analy|process (mapping|flows?|documentation|design)|workflow (design|analysis)|current[- ]state|future[- ]state|\bBPMN\b/i, 'pm-agile it-analyst'],
-  ['Vendor management and procurement', /vendors?|suppliers?|procure|purchas|sourcing|contracts?\b/i, 'vendors negotiate'],
+  ['Vendor management and procurement', /vendor (management|relationships?|performance|coordination|selection)|manag(e|ing) (third-party )?vendors|procure|purchas(e|ing) (orders?|agents?|requisitions?)|purchasing|sourcing|supplier (management|relationships?|performance|quality)|contract (management|negotiation|administration|compliance)/i, 'vendors negotiate'],
   ['Supply chain, inventory and logistics', /supply chain|inventory|logistics|freight|warehous(e|ing) operations|demand planning|\bMRP\b/i, 'mrp dc-supply freight'],
   ['Capacity planning', /capacity (planning|management|forecast)/i, 'dc-capacity'],
   ['PMP or project certifications', /\bPMP\b|\bCAPM\b|\bPMI\b|Certified Scrum|\bCSM\b|PMI-ACP|\bSAFe\b/, 'plan', /PMP|PMI|certif/],
   ['IT certifications (CompTIA, CCNA)', /CompTIA|\bA\+|Network\+|Security\+|\bCCNA\b|\bCCNP\b|\bMCSA\b|\bRHCSA\b|\bCKA\b|\bCISSP\b/, 'it-desk', /CompTIA|CCNA|certif/],
   // ------------------------------------------------ domains
   ['SaaS and B2B software', /\bSaaS\b|B2B software|enterprise software/i, 'metrics'],
-  ['Healthcare', /health ?care|clinical|patients?\b|hospital|medical|pharma|payer|provider/i, ''],
+  ['Healthcare', /health ?care (industry|data|technology|organi[sz]ations|clients|customers|providers|systems|IT|software|space)|healthcare\b(?! (benefits|coverage|plans?|insurance))|clinical|patients?\b|hospitals?|pharma|\bpayers?\b|life sciences/i, '', /health ?care|clinical|patients?\b|hospital|HIPAA/i],
   ['Financial services and banking', /financial services|banking|\bbanks?\b|fintech|lending|credit (cards?|risk)|mortgage|capital markets/i, 'credit payments'],
   ['Payments', /payments?\b|card network|acquir(er|ing)|issuer|\bPCI\b|checkout|billing/i, 'payments'],
   ['Advertising technology', /ad tech|adtech|programmatic|header bidding|\bDSP\b|\bSSP\b|ad (serving|server|exchange)|impressions/i, ''],
-  ['Government and public sector', /public sector|government|federal|county|state agenc|\bFOIA\b/i, 'gov rounds-it'],
+  ['Government and public sector', /public sector|government (agencies|customers|clients|contracts?|contracting|programs?|entities)|federal (agencies|government|customers|clients|contracts?|civilian)|state and local|\bFOIA\b|county (government|agencies|departments)|\bGovCon\b/i, 'gov rounds-it'],
   ['Construction and data center builds', /construction|commissioning|general contractor|subcontract|change orders?/i, 'dc-build bids changes'],
   ['Manufacturing and semiconductors', /manufactur|semiconductor|\bfab\b|wafer|yield/i, 'fab ie'],
   ['Ecommerce and retail', /e-?commerce|retail|Shopify|merchant/i, ''],
@@ -271,6 +271,9 @@ W.GLOSSARY.forEach((t) => add(t.term + ' ' + (t.full || ''), t));
 W.QUESTIONS.forEach((q) => add('', [q.q, q.o, q.e]));
 W.SCEN.forEach((s) => add(s.title, s));
 subjects.forEach((s) => add(s.name + '. ' + s.can, ''));
+const B = W.BEHAVIORAL || {};
+(B.clusters || []).forEach((c) => add(c.label, ''));
+(B.prompts || []).concat(B.choices || []).forEach((p) => add('', p));
 
 // ------------------------------------------------ the postings
 const weightOf = { Applied: 2, Assessment: 2, Interview: 2 };
@@ -281,13 +284,14 @@ fs.readFileSync(path.join(ROOT, 'career-data', 'data', 'applications.md'), 'utf8
 });
 const textOf = (f) => (f.endsWith('.pdf') ? execFileSync('pdftotext', ['-layout', path.join(JDS, f), '-'], { encoding: 'utf8' }) : fs.readFileSync(path.join(JDS, f), 'utf8'));
 const titleOf = (t, f) => (t.match(/^\W*Title:\**\s*(.+)$/m) || t.match(/^#\s*(.+?):\s/m) || [0, f.split('_')[2].replace(/-/g, ' ')])[1];
+const BOILER = /benefit|insurance|dental|vision|401\(?k|paid time|\bPTO\b|parental|wellness|equal (employment )?opportunity|\bEEO|disabilit|veteran|accommodation|background check|drug|e-?verify|sponsorship|salary|compensation|pay range/i;
 const HEAD = /^\W*(Source|URL|Apply|Retrieved|Fetched|Read|Posted|Pay|Salary|Location|Job ID|Conditions|Employer|Hiring organization)\b[^:]*:/i;
 const PREF = /prefer|nice[ -]to[ -]have|bonus|\ba plus\b|desired|ideal(ly)?|good to have|stand out|extra credit/i;
 const postings = fs.readdirSync(JDS).filter((f) => /\.(md|pdf)$/.test(f)).sort().map((f) => {
   const raw = textOf(f), row = tracker.get(Number(f.slice(0, 3))) || {};
   const title = row.role || titleOf(raw, f), fam = (families.find((x) => x.re.test(title)) || { id: 'other' }).id;
   let pref = false; // a line is preferred if it says so, or if the last short heading above it did
-  const lines = raw.split('\n').filter((l) => !HEAD.test(l)).map((l) => {
+  const lines = raw.split('\n').filter((l) => !HEAD.test(l) && !BOILER.test(l)).map((l) => {
     const t = l.trim(), heading = t && t.length < 80 && !/[.;,]$/.test(t);
     if (heading) pref = PREF.test(t);
     return { l, pref: pref || PREF.test(t) };

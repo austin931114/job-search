@@ -1057,5 +1057,212 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "data-ai-prep:keyless-auth"
     ]
+  },
+  {
+    "id": "message-batches",
+    "term": "Batch API",
+    "full": "Claude Message Batches API, OpenAI Batch API",
+    "topic": "llm",
+    "match": [
+      "batch API",
+      "Message Batches API",
+      "Message Batches"
+    ],
+    "short": "An API that takes many model requests as one job, runs them in the background, and returns the results later at half the normal price (checked 2026-12-23).",
+    "more": "Checked 2026-12-23. Claude Message Batches: most batches finish within 1 hour; requests not done after 24 hours expire and are not billed; a batch holds up to 100,000 requests or 256 MB; results stay available for 29 days. OpenAI Batch: a 24-hour window; up to 50,000 requests or 200 MB per batch; result files are kept 30 days by default. Results can come back in any order, so each request carries a `custom_id` that you use to match them. Batch traffic has its own limits and does not use up the normal per-minute rate limits. On Claude, the discount stacks with prompt caching, but cache hits inside a batch are best effort.",
+    "ex": "A nightly job sends the day's 8,000 closed tickets as one batch for summaries. A morning job reads the results and matches each one to its ticket by `custom_id`.",
+    "vs": "Normal API call: an answer in seconds, at full price. Batch API: results within 24 hours, at half price. Batch call: one request that carries many records, which is a different idea.",
+    "test": "Say which jobs fit a batch (evaluations, nightly summaries, classifying or embedding a large data set) and which do not (anything a person waits on).",
+    "see": [
+      "prompt-caching",
+      "llm-token",
+      "tpm-quota"
+    ],
+    "topics": [
+      "llm"
+    ],
+    "roles": [
+      "data-ai",
+      "solutions"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "solutions": "less"
+    },
+    "from": [
+      "data-ai-verify:message-batches"
+    ]
+  },
+  {
+    "id": "responses-api",
+    "term": "Responses API",
+    "full": "OpenAI Responses API",
+    "topic": "llm",
+    "match": [
+      "Responses API",
+      "Conversations API",
+      "previous_response_id"
+    ],
+    "short": "OpenAI's API for new projects. It works with items instead of a list of chat messages, and it can keep the conversation state for you.",
+    "more": "Checked 2026-12-23. Input and output are items, such as a message, a function call, a function call output or reasoning. Responses are stored by default (`store: true`); a follow-up can point at the last one with `previous_response_id`, or the Conversations API can hold a long conversation. Built-in tools include web search, file search, code interpreter, computer use and remote MCP servers. Structured output is set with `text.format` instead of `response_format`. The Assistants API was shut down on August 26, 2026; its replacements are the Responses API and the Conversations API.",
+    "ex": "A help bot built on Assistants threads moves its history into a conversation in the Conversations API, and each turn calls Responses with the file search tool.",
+    "vs": "Chat Completions: the older API that takes the list of chat messages on every call; still supported, so you can move one flow at a time. Assistants API: the older API with threads and runs, now shut down.",
+    "test": "Say what you would build a new app on, what happens to a working Chat Completions app, and what an Assistants app must do now.",
+    "see": [
+      "tool-use",
+      "structured-outputs",
+      "mcp"
+    ],
+    "topics": [
+      "llm"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "less"
+    },
+    "from": [
+      "data-ai-verify:responses-api"
+    ]
+  },
+  {
+    "id": "adaptive-thinking",
+    "term": "Adaptive thinking",
+    "full": "",
+    "topic": "llm",
+    "match": [
+      "adaptive thinking",
+      "extended thinking",
+      "budget_tokens",
+      "thinking budget",
+      "thinking tokens"
+    ],
+    "short": "A Claude setting, `\"thinking\": {\"type\": \"adaptive\"}`, in which Claude decides for each request whether to think before it answers, and for how long.",
+    "more": "You set no token budget. The effort level at `output_config.effort` (`low`, `medium`, `high`, `xhigh` or `max`) is the main control, and a lower level scales down the whole response, thinking included. `max_tokens` is a hard limit on thinking and text together. Thinking tokens are billed as output tokens whatever `display` shows, and a reply can have no thinking block at all. The older way, extended thinking (`\"type\": \"enabled\"` with `budget_tokens`), is deprecated. As of 2026-12-23 it returns a 400 error on Opus 4.7, Opus 4.8 and every model numbered 5 or higher, and still works on Opus 4.6 and Sonnet 4.6. In code, read `capabilities.thinking.types` from the Models API to see what a model accepts. A request with more than about 32,000 tokens of thinking can hit timeouts, so Anthropic suggests batch processing for it.",
+    "ex": "Replace `\"thinking\": {\"type\": \"enabled\", \"budget_tokens\": 8000}` with `\"thinking\": {\"type\": \"adaptive\"}` and `\"output_config\": {\"effort\": \"medium\"}`, then compare effort levels on your own test prompts.",
+    "vs": "Extended thinking: a fixed token budget for thinking, now deprecated. Effort: how much work goes into the whole response, not only the thinking.",
+    "test": "Explain why a move to a newer model breaks `budget_tokens`, and why you pick the effort level by testing instead of converting the old budget into a level.",
+    "see": [
+      "llm-token",
+      "prompt-caching",
+      "message-batches"
+    ],
+    "topics": [
+      "llm"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "less"
+    },
+    "from": [
+      "data-ai-verify:adaptive-thinking"
+    ]
+  },
+  {
+    "id": "hnsw",
+    "term": "HNSW",
+    "full": "Hierarchical Navigable Small World",
+    "topic": "llm",
+    "match": [
+      "HNSW",
+      "Hierarchical Navigable Small World",
+      "efConstruction",
+      "efSearch"
+    ],
+    "short": "An approximate nearest neighbor (ANN) index: a graph with several layers that links each vector to its near neighbors, so a search checks only a small part of the vectors.",
+    "more": "A query starts at the top layer and moves down level by level, keeping a list of the closest candidates. ANN methods give up a little accuracy for speed. In Azure AI Search (checked 2026-12-23), `m` sets how many neighbors each node links to (default 4, range 4 to 10), `efConstruction` how many candidates are weighed while building (default 400, range 100 to 1,000), and `efSearch` the length of the candidate list at query time (default 500, range 100 to 1,000). HNSW keeps all vectors in memory, so it uses the vector index size quota. The pgvector docs say HNSW has a better tradeoff between speed and recall, the share of the true nearest neighbors found, than IVFFlat, but builds more slowly, uses more memory, and needs no training step.",
+    "ex": "To check what the HNSW index misses, run 200 real queries again with `\"exhaustive\": true` and count how many of the exact top 10 also came back the first time.",
+    "vs": "Exhaustive KNN: exact, checks every vector, slow at scale. IVF index: groups the vectors into clusters and searches only the nearest clusters.",
+    "test": "Say why HNSW can miss a true neighbor, which settings trade recall for speed, and how you measure recall against an exact search.",
+    "see": [
+      "exhaustive-knn",
+      "ivf-index",
+      "hybrid-search",
+      "vector-database"
+    ],
+    "topics": [
+      "llm"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "less"
+    },
+    "from": [
+      "data-ai-verify:hnsw"
+    ]
+  },
+  {
+    "id": "ivf-index",
+    "term": "IVF index",
+    "full": "Inverted file index",
+    "topic": "llm",
+    "match": [
+      "IVF",
+      "IVF index",
+      "IVFFlat",
+      "inverted file index",
+      "nprobe",
+      "nlist"
+    ],
+    "short": "An approximate vector index that groups the vectors into clusters and, for each query, searches only the clusters nearest to it.",
+    "more": "A training step on sample vectors finds `nlist` cluster centers, called centroids, and each vector is filed under its nearest one. A query is compared with the centroids, then only the `nprobe` nearest clusters are searched (the FAISS default is 1). A small `nprobe` is fast but can miss a neighbor just across a cluster border; `nprobe` equal to `nlist` gives the same result as brute force, only slower. In pgvector, IVFFlat builds faster and uses less memory than HNSW but has a worse tradeoff between speed and recall, and you create it after the table has data. Azure AI Search offers HNSW and exhaustive KNN, not IVF (checked 2026-12-23).",
+    "ex": "`nlist` 4,096 and `nprobe` 8: each query checks 8 of 4,096 clusters, about 0.2 percent of the vectors if the clusters are even.",
+    "vs": "HNSW: a layered graph with no training step, using more memory. Exhaustive KNN: exact, checks every vector.",
+    "test": "Explain what `nprobe` trades, and why an IVF index needs training data before you build it.",
+    "see": [
+      "hnsw",
+      "exhaustive-knn",
+      "vector-database"
+    ],
+    "topics": [
+      "llm"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "less"
+    },
+    "from": [
+      "data-ai-verify:ivf-index"
+    ]
+  },
+  {
+    "id": "exhaustive-knn",
+    "term": "Exhaustive KNN",
+    "full": "Exhaustive k-nearest neighbors",
+    "topic": "llm",
+    "match": [
+      "exhaustive KNN",
+      "exhaustiveKnn",
+      "exact nearest neighbor search"
+    ],
+    "short": "Vector search that computes the distance from the query to every vector and returns the exact k nearest ones.",
+    "more": "It is exact but computationally intensive, so Microsoft suggests it for small to medium data sets, or when precision matters more than speed (Azure AI Search, checked 2026-12-23). It also builds the ground truth for measuring the recall of an approximate index. In Azure AI Search, a field indexed for HNSW also takes `\"exhaustive\": true` at query time, but a field indexed for exhaustive KNN cannot run HNSW queries, and exhaustive KNN does not use the vector index size quota. pgvector also searches exactly by default, until you add an index.",
+    "ex": "Run 200 real queries both ways. If the HNSW search returned 1,880 of the 2,000 exact top-10 results, it finds 94 percent of the true neighbors.",
+    "vs": "HNSW and IVF: approximate and much faster on large data, but they can miss neighbors.",
+    "test": "Say when an exact scan is good enough, and how you use it to check an approximate index.",
+    "see": [
+      "hnsw",
+      "ivf-index",
+      "vector-database"
+    ],
+    "topics": [
+      "llm"
+    ],
+    "roles": [
+      "data-ai"
+    ],
+    "imp": {
+      "data-ai": "less"
+    },
+    "from": [
+      "data-ai-verify:exhaustive-knn"
+    ]
   }
 ]);
