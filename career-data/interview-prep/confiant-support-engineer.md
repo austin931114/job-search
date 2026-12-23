@@ -4,14 +4,14 @@
 **Legitimacy:** High Confidence
 **Report:** [073](../reports/073-confiant-2026-12-22.md)
 **Tracker:** #73, score 3.7/5, status Applied, applied 2026-12-22 (as of 2026-12-23; [2] [12])
-**Researched:** 2026-12-23
-**Sources:** 3 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 8 employer pages, 0 news and other (3 candidate reports in all, 1 of them from 2025 or 2026). Glassdoor refused every direct read, so all 3 were read as search summaries; none was read in full, and all 3 are for engineering roles, not support. Reddit could not be searched, and the search budget ran out before a new search for support reports.
+**Researched:** 2026-12-23 (second pass the same day)
+**Sources:** 3 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (none found), 0 other candidate reports, 8 employer pages, 1 news and other (a prep site, not used) (3 candidate reports in all, 1 of them from 2025 or 2026). Glassdoor refused every direct read, so all 3 were read as search summaries, twice; none was read in full, and all 3 are for engineering roles, not support. A second search on 2026-12-23, in English and Mandarin, found the same 3 reviews and nothing else: 1point3acres has no Confiant page, and Zhihu and Xiaohongshu returned nothing. Reddit could not be searched, and Blind was not searched by name.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: no published process and no named values, and the only three candidate reports are Glassdoor snippets for engineering roles (2023 to 2025), none for support.
+**Evidence strength:** Weak: no published process and no named values, and the only three candidate reports are Glassdoor snippets for engineering roles (2023 to 2025), none for support; a second search in English and Mandarin on 2026-12-23 found nothing more.
 
 ## The 15-minute version (More important)
 
-- The evidence is thin. Confiant publishes no interview process and no list of values. The only three reports are Glassdoor snippets for engineering roles, all negative in tone, none for support ([10] [11]). Every step and question below is [inferred from JD].
+- The evidence is thin. Confiant publishes no interview process and no list of values. The only three reports are Glassdoor snippets for engineering roles, all negative in tone, none for support, and none of the three got an offer ([10] [11]). A second search in English and Mandarin found nothing more ([13] [14]). Every step and question below is [inferred from JD].
 - What decides it: the practical work the posting describes. Practice one written walkthrough of a redirect investigation: the ad markup, the network waterfall in a HAR file (a saved recording of every request a page made), the redirect chain, the root cause and the customer update [inferred from JD]. Report 073 says to practice reading a HAR file in Chrome DevTools before the interview ([2]).
 - The biggest gap: ad operations or ad tech (required, missing), with DevTools and HAR analysis also missing from your CV ([2]). Honest answer: "Ad tech is new to me. I know how a header-bidding auction runs: Prebid, the SSP, the DSP and the ad server." Say the second sentence only after you have studied it; report 073 advises saying plainly that ad tech is new and showing you can learn it fast ([2]).
 - For "why us": Confiant's own security research. With Citizen Lab it traced ads aimed at Al Jazeera staff that were meant to install Candiru spyware, which Confiant calls the first documented chain from an ad to on-device malware (2026-12-11; [7]). Tie it to your CrowdStrike work: a threat classifier and a database of normalized CVE data.
@@ -20,7 +20,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: not reported for support. Glassdoor snippets give six months (a Jr Engineer, May 2024) and about four weeks (role not shown, May 2025) (as of 2026-12-23; [10]) [candidate reports only, 2 of 3]. No report covers this title or any support role, so every step below is [inferred from JD].
+Typical: not reported for support. Glassdoor snippets give six months (a Jr Engineer, May 2024) and about four weeks (role not shown, May 2025); the third, a Detection Engineer (October 2023), applied online and rated the interview easy; none of the three got an offer (as of 2026-12-23; [10]) [candidate reports only]. No report covers this title or any support role, so every step below is [inferred from JD].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -117,8 +117,8 @@ In order of importance:
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: a likely way to test the escalation work; no reports either way.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: how support loops usually run, since Confiant publishes none.
 
-Missing from the site (`adtech` now covers the auction, header bidding with Prebid.js, Google Ad Manager line items, VAST, ads.txt, sellers.json and impression counts; checked in site/data/subjects.js and the guide files):
-- Malvertising and ad security: forced redirects, scareware, scam and prohibited creatives, cloaking, and reproducing a report across device, browser, location and network: no match for malvertising, cloaking, scareware or forced redirect (`websec` covers attacks on web apps).
+Missing from the site (`adtech` covers the auction, header bidding with Prebid.js, Google Ad Manager line items, VAST, ads.txt, sellers.json and impression counts; checked again on 2026-12-23 against site/data, including the 22 subjects and the industry guide added that day):
+- Malvertising and ad security: forced redirects, scareware, scam and prohibited creatives, cloaking, and reproducing a report across device, browser, location and network: no subject teaches it; no match for cloaking or scareware (`websec` covers attacks on web apps). Narrowed on 2026-12-23: the industry guide added that day (site/data/interview/industry-ad.js) gives Confiant's malvertising rate for 2025 and one practice answer on handling a forced redirect.
 - Reading ad markup: ad tags, iframes and creative JavaScript, and tracing a redirect chain through them: no match for iframe or ad markup (`browser` covers developer tools in general).
 - In-app ad SDK debugging, named as a nice to have: no match for in-app SDK.
 - Creative review as trust and safety work: blocking rules, false-positive and false-negative disputes with platforms, consistent decisions: no match (`ml` covers precision and recall only as model metrics).
@@ -144,6 +144,8 @@ Missing from the site (`adtech` now covers the auction, header bidding with Preb
 7. Confiant, "After Discover-Tech, an Existential Crisis for Online Advertising", https://www.confiant.com/news/an-existential-crisis-for-online-advertising, 2026-12-11, read 2026-12-23. employer page
 8. Confiant, "Not business as usual" (Discover-Tech briefing), https://www.confiant.com/not-business-as-usual, undated, read 2026-12-23. employer page
 9. Confiant, "Understanding SourTrade", https://www.confiant.com/news/understanding-sourtrade, 2026-07-28, read 2026-12-23. employer page
-10. Glassdoor, Confiant interview reviews (Detection Engineer, October 2023; Jr Engineer, May 2024; role not shown, May 2025), one search summary read 2026-12-23; addresses returned: https://www.glassdoor.com/Interview/Confiant-Interview-E2287138-RVW78850799.htm, https://www.glassdoor.co.uk/Interview/Confiant-Interview-E2287138-RVW80592379.htm, https://www.glassdoor.com/Interview/Confiant-Interview-E2287138-RVW87805023.htm and https://www.glassdoor.ca/Interview/Confiant-Interview-E2287138-RVW97659092.htm (the summary did not say which address is which role). candidate report
+10. Glassdoor, Confiant interview reviews (Detection Engineer, October 2023; Jr Engineer, May 2024; role not shown, May 2025), two search summaries read 2026-12-23 (the second adds that none of the three got an offer and that the 2023 reviewer applied online and rated the interview easy); addresses returned: https://www.glassdoor.com/Interview/Confiant-Interview-E2287138-RVW78850799.htm, https://www.glassdoor.co.uk/Interview/Confiant-Interview-E2287138-RVW80592379.htm (also https://www.glassdoor.co.in/Interview/Confiant-Interview-E2287138-RVW80592379.htm), https://www.glassdoor.com/Interview/Confiant-Interview-E2287138-RVW87805023.htm and https://www.glassdoor.ca/Interview/Confiant-Interview-E2287138-RVW97659092.htm (the summaries did not say which address is which role). candidate report
 11. Local research: ../../research/29-support-interview-experiences-2026-12-22.md and ../../research_notes/Support infra prep verification/web-api.md (2026-12-22 to 2026-12-23; they found 0 Confiant support reports), read 2026-12-23. local file
 12. Tracker, ../data/applications.md, row 73 (Notes column), read 2026-12-23. local file
+13. Scoutify, Confiant interview page, https://scoutify.com/companies/confiant/interview/, seen as a search summary 2026-12-23. Not used: the site says its questions are inferred from Confiant's open roles and company profile, not reported by candidates. news and other (prep site)
+14. 1point3acres, Confiant interview list, https://www.1point3acres.com/interview/company/confiant, checked 2026-12-23: no such page (HTTP 404). Searches of Zhihu and Xiaohongshu the same day returned nothing. checked, no source

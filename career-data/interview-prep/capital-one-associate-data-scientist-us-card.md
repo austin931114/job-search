@@ -153,7 +153,7 @@ In order of importance:
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: who earns what on a card payment, for the network move.
 - Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: AWS is in the posting, but no reported round asks about it; your AWS deployment story covers it.
 - Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: Capital One's analyst process, the nearest family on the site; one report here is an analyst loop by its author's account, and another may be.
-- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: older reports mention easy puzzle-style coding; the data science test reported in 2025 and 2026 is pandas.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: older reports, mostly before 2024, mention easy algorithm-style coding, and the nearby AI and machine learning track has 30 minutes of live coding; the 2025 and 2026 data science reports show pandas and SQL instead.
 
 Missing from the site:
 - Ordinal encoding, and fitting an encoder, an imputer or a scaler on the training data only (fit versus transform): a reported test topic ([25]) and a question bank topic ([39]); `stats` now shows category indicator columns in a regression, and `ml` covers splits and leakage, but no subject covers encoding in a pipeline or fit versus transform.
