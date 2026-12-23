@@ -44,7 +44,7 @@ window.PICKS = {
   "hire-offer": {"more":5,"less":7,"cases":0,"q":"","ex":"","term":"sign-on-clawback vesting-cliff strike-price","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-2","plan":"t2"},
   "hire-checks": {"more":7,"less":6,"cases":0,"q":"","ex":"","term":"form-i-9 e-verify contingent-offer exploding-offer adverse-action","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-2","plan":"t1 t2"},
   "hire-follow": {"more":4,"less":0,"cases":0,"q":"","ex":"","term":"","files":"interview/hire-sources interview/hire-topics-1","plan":"t2"},
-  "hire-mandarin": {"more":0,"less":12,"cases":0,"q":"","ex":"","term":"","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-3"},
+  "hire-mandarin": {"more":0,"less":14,"cases":0,"q":"","ex":"","term":"","files":"interview/hire-sources interview/hire-topics-1 interview/hire-topics-3"},
   "oa-start": {"more":15,"less":0,"cases":0,"q":"oat-30 oat-36 oat-42","ex":"","term":"online-assessment retake-cooldown accommodation-request second-camera","files":"interview/oa-sources interview/oa-topics-1","plan":"t1 t1 t1 t0"},
   "oa-code": {"more":15,"less":4,"cases":0,"q":"oat-11 oat-12 oat-13 oat-14 oat-15 oat-16 oat-17","ex":"","term":"suspicion-score hidden-test-case partial-credit","files":"interview/oa-sources interview/oa-topics-1","plan":"t2 t1 t1"},
   "oa-code-other": {"more":0,"less":12,"cases":0,"q":"oat-18 oat-19 oat-20","ex":"","term":"","files":"interview/oa-sources interview/oa-topics-1"},
