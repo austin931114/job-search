@@ -121,33 +121,37 @@ In order of importance:
 - More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: data migrations on a live database.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: taking over an existing codebase safely.
 - More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: staged rollouts with customer sign-off.
-- More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Helm-based Kubernetes releases.
+- More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: JavaScript, TypeScript and React basics, a must-have; your CV has React but no TypeScript project.
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: production incidents, and on-call from day 60.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: PAR and ERP integrations that must agree.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: requirements from hospital supply-chain and IT teams.
+- Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Helm-based releases; the posting asks for basic Kubernetes, one of your strengths.
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Django and Celery, which you have not used.
 - Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how FDE loops run elsewhere, since Chooch publishes none.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: ERP counts against Chooch's counts.
 - Less important: [After the incident](../../site/subject.html?id=postmortem) `postmortem`: the incident notes the posting asks for.
 - Less important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: GitHub Actions and preview builds.
 - Less important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: tenants, HIPAA and SOC 2.
+- Less important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA awareness, a nice-to-have; the product processes no patient data.
 - Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: daily rollups that can run twice without harm.
+- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: customer-requested features, and feedback turned into shipped changes.
 - Less important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: reorder points, the nearest idea to PAR levels.
 - Less important: [Azure operations](../../site/subject.html?id=azure) `azure`: Azure Container Registry and a dedicated Microsoft cloud.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a talk with the CEO of a small company.
 
 Missing from the site:
-- Django and Django REST Framework: models, serializers, views, the ORM and migration files. The backend is Django ([1]); no subject covers it, and `db-change` covers changing a big table, not Django's migrations.
+- Django and Django REST Framework: models, serializers, views, the ORM and migration files. The backend is Django ([1]); `worktools` covers only how to answer about a tool you have not used, and `db-change` covers changing a big table, not Django's migrations.
 - Celery: workers, a message broker, beat schedules, retries and tasks that are safe to run twice. Daily rollups run on Celery schedules ([1]); `pipes` covers a daily load, not Celery itself.
-- React and TypeScript with an OpenAPI contract and generated client types (drf-spectacular). The frontend and the typed API contract are in the posting ([1]); no subject covers frontend code or OpenAPI.
-- Hospital supply chain basics: PAR and min/max levels, the ERP and MMIS as the system of record, and how a replenishment order flows. The customer round will use these ([7], [11]); `dc-supply` covers reorder points and freight, not hospital supply rooms.
+- An OpenAPI contract with generated TypeScript client types (drf-spectacular). The typed API contract is in the posting ([1]); `langs` now covers JavaScript, TypeScript and React basics, but no subject covers API contracts or generated clients.
+- Hospital supply chain basics: PAR and min/max levels, the ERP and MMIS as the system of record, and how a replenishment order flows. The customer round will use these ([7], [11]); `dc-supply` covers reorder points and freight, and `health` covers patient data rules, not hospital supply rooms.
 - Computer vision in production: camera feeds, images taken on a schedule, model confidence, and why a camera count can disagree with a manual or ERP count. The product runs on this ([10]); no subject covers it.
 
 ## Gaps and how to answer them (Less important)
 
-- Django, DRF, Celery and TypeScript (not in your CV; [3]): "These are new to me. SQLAlchemy and Alembic gave me the ORM and migration habits, and I would learn Django on your codebase." Before the technical round, build a small Django and DRF app with one model, one serializer, one migration and one Celery scheduled task, and call it practice.
+- Django, DRF, Celery and TypeScript (not in your CV; [3]): "These are new to me. SQLAlchemy and Alembic gave me the ORM and migration habits, and I would learn Django on your codebase." Before the technical round, build a small Django and DRF app with one model, one serializer, one migration and one Celery scheduled task, and call it practice. `worktools` shows how to frame the answer.
 - 4+ years of production web apps (partial; [3]): backend APIs, a FastAPI agent with SSE streaming, and data pipelines; web apps are not your main line of work. Say so, then lead with release and platform work.
 - PostgreSQL query plans (partial; [3]): PostgreSQL and SQL Server, with warehouse performance up 20% at Yatta Ops; query plan work is not stated. Practice EXPLAIN ANALYZE on a slow query first.
-- React and TypeScript (partial; [3]): React and Next.js are in your skills, but there is no TypeScript project.
+- React and TypeScript (partial; [3]): React and Next.js are in your skills, but there is no TypeScript project. Study the TypeScript part of `langs`.
 - Travel (unknown; [3], [4]): ask on the first call; the limit is about 30%.
 - On-call from about day 60 (a risk in the report; [3]): decide whether you accept it before the first call, then ask what usually breaks.
 - Hospital supply chain, PAR and ERP (nice to have, missing; [3]): your IEOR degree is related background only. Learn the basics before the customer round.

@@ -115,9 +115,10 @@ In order of importance:
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: triage assistants and remediation workflows are named duties.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: judgment about AI limits and checking outputs is required.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keeping findings and Jira or ServiceNow tickets in step.
-- More important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how FDE loops run elsewhere, since ArmorCode has no FDE report.
+- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: choosing between custom code, configuration and a product change, and turning field builds into product features, are named duties.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a CEO round is reported in 2024 and 2026.
 - More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: executive readouts and presenting to CISOs.
+- Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how FDE loops run elsewhere, since ArmorCode has no FDE report.
 - Less important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: its DevSecOps topic covers SAST, DAST and dependency scanning in CI/CD.
 - Less important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: inspecting an API call in Chrome's developer tools was asked in a 2024 support loop.
 - Less important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: customer data separation and security reviews.
@@ -127,6 +128,8 @@ In order of importance:
 - Less important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: time to first value, CSAT or NPS and net revenue retention are the success measures.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is required.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting expects AI coding tools, with every line reviewed.
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Jira, ServiceNow and Jenkins are named and none is in your CV; it explains Jira issues, workflows and JQL, and how to answer about a tool you have not used.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted and the form did not ask; ask for the range first.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the 5H behavioral questions.
 
 Missing from the site:
