@@ -103,7 +103,7 @@ In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: SQL at about LeetCode-medium level is the most reported item; it includes a signup funnel query and approval rate by channel and month.
 - More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: covers this posting's tiered fraud cutoffs and what a cutoff trades away.
 - More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the posting's online experiments.
-- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the reported metric case, plus a loan application funnel and a drop in approvals to break down by step.
+- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: the reported metric case, plus a loan application funnel and a drop in approvals to break down by step and segment.
 - More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: precision and recall for fraud model cutoffs.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: fluent Python is required.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: take-homes of 24 to 48 hours are reported.
@@ -119,7 +119,7 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; about 8 short summaries for Affirm analyst roles describe SQL rounds and never mention a puzzle, which is too thin to rule one out ([12]) [candidate reports only], and the posting asks for fluent Python ([1]).
 
 Missing from the site:
-- Fraud and identity types at a lender: synthetic identity, account takeover, first-party fraud against credit loss, and step-up verification: credit covers cutoffs and losses, but no text covers fraud types; the site has no match for synthetic identity, first-party fraud or step-up checks.
+- Fraud and identity types at a lender: synthetic identity, account takeover, first-party fraud against credit loss, step-up verification, and the identity check as a step in the application funnel: credit covers cutoffs and losses, and bizcase covers the other funnel steps, but no text covers fraud types or the identity step; the site has no match for synthetic identity, first-party fraud or step-up checks.
 - How fraud loss is measured: chargebacks, disputes and confirmed fraud labels, and how long the labels take to arrive: products explains a dispute from the merchant's side, and two exercises mention chargebacks in passing, but nothing covers how fraud loss is counted or how late the labels come.
 
 ## Gaps and how to answer them (Less important)

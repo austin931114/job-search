@@ -8,6 +8,7 @@ Status: done. The before scores were written first (step 1), before any site edi
 - Before: Covered 39, Shallow 37, Missing 10.
 - After: Covered 80, Shallow 5, Missing 1.
 - Follow-up chains: 53 new follow-up rows (`next`) in 24 interview topics, 20 of them topics that already existed and 4 new ones. Every More important topic that a row asks now has an opening question with a model answer and 2 or more follow-ups in the order interviewers ask them.
+- Second pass, at the coordinator's request: 25 more follow-up rows for the 9 More important topics that still had none (dfail, pending, pull, oomk, failed, post, rounds, ticket, ai). Every More important topic in the devops guide now has follow-ups. In all: 78 new follow-up rows in 33 topics.
 - Topics added: 4 in the devops interview guide: `azvm` (Less important), `ddagent` (More important), `newrelic` (More important), `splunk` (Less important).
 - Quiz items added: 7 (k8s-19, k8s-20, dkr-13, iac-15, sre-14, obs-15, obs-16).
 - Terms added: 7 (kube-proxy, k8s-operator, datadog-agent, dogstatsd, unified-service-tagging, apm-agent, universal-forwarder).
@@ -214,6 +215,24 @@ The two obs.js items have roles support and devops only, as the prompt asks.
 - site/data/t/k8s.js: kube-proxy (support less, devops more), k8s-operator (less / less). The operator card matches only "Kubernetes operator" and "operator pattern", so the plain word "operator" elsewhere is not linked.
 - site/data/t/obs.js: datadog-agent (more / more), dogstatsd, unified-service-tagging, apm-agent, universal-forwarder (less / less each).
 
+### Second pass: follow-ups for the other More important topics (site/data/interview/devops-deep.js)
+
+The coordinator asked for 2 or 3 follow-ups on each More important topic that had none. 25 rows. For `pull` and `oomk`, the `add` call's empty `next` became a list. The other 7 topics got new `add` calls after the azure one. The `post` and `ai` topics have a model answer from the owner's own work (basis work). Their new follow-ups give a method only and tell no story about the owner.
+
+| Topic | Follow-ups added, in interviewer order | Source keys |
+|---|---|---|
+| dfail | `COPY` says not found, but the file is there. The build machine says `no space left on device`. | d-ctx, d-df, d-log |
+| pending | The event is about a volume claim. It's a taint: do you just add a toleration? Can a Pod be Pending after it has a node? | k-sc, k-pv, k-taint, k-life |
+| pull | How does a Pod get the login for a private registry? Which pull policy? Many new nodes hit the registry's limit. | k-images, a-ecrpull, d-hub |
+| oomk | A kill at the limit or a node out of memory? Should every container have a memory limit? Memory climbs for days: is it a leak? | k-mem, k-evict, k-res, k-qos |
+| failed | A test fails one run in ten. The job was killed with no message. How would you make a failed run explain itself? | dora-test, bash-exit, g-syntax, g-expr, g-artifacts |
+| post | One person's command caused it: how do you stay blameless? How do the actions get done? Who should read it? | s-post |
+| rounds | Preparing without knowing the format. Knowing the answer at once in a live round. A broken system with someone playing the customer. | e-gd-gl, e-gd-dd |
+| ticket | The customer is angry and wants a call. The cause was our bug. The workaround you sent doesn't work. | none (method only) |
+| ai | AI tools are allowed: how do you use them? A command that looks right, on production? What you never paste in. | e-hn-ai |
+
+Facts checked for this pass on 2026-12-23: the WaitForFirstConsumer binding mode (StorageClasses page), pull secrets limited to the Pod's namespace, pull secrets on a service account, and the three pull policies (Images page), the blameless definition, sharing and review of postmortems (SRE book, postmortem culture), `failure()` (GitHub expressions), and what the build context lets `COPY` see (Docker build context). I couldn't confirm the default job timeout in GitHub Actions on the page, so the text names `timeout-minutes` without a number.
+
 ### Not changed
 
 - Study guide site/data/guide/devops.js: no change. The gaps were follow-up questions and product primers, which fit interview topics better than a new guide h3.
@@ -269,6 +288,8 @@ Gaps outside my files, for other owners:
 ```
 
 The other 16 belong to other sessions' files (devops-topics-5.js and linux-topics-3.js not listed in files.js, and linux, network, support and db topics with no subject). The devops guide now reports 52 topics, 79 model answers, 47 scenarios, 52 practice questions and 479 sources, all used. `node tools/subject-picks.js --check` says picks.js is out of date; I did not run subject-picks itself.
+
+After the second pass (run again later on 2026-12-23): 3 problems, none in my files. The coordinator's shared changes are in, so the 4 devops items above have a subject now. What's left belongs to other sessions: `data/interview/aieng-review.js` and `data/interview/aieng-sources.js` are not listed in data/files.js, and `interview db: source pg_versions is not used`. The devops guide reports 63 topics (devops-topics-5.js is now loaded), 90 model answers and 506 sources, all used. Every More important topic in it has follow-up rows.
 
 Open items:
 

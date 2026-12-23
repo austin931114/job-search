@@ -1,0 +1,123 @@
+// Statistics, tests, metrics and cases, part 1: the title, the headings this guide uses, and every source it cites.
+// A guide for data analyst, product analyst, business analyst and data scientist interviews (roles analyst and data-ai):
+// business cases with numbers heard aloud, A/B tests, statistics explained out loud, product metrics, user stories and
+// agile, and the rounds that ask them. Load this file before the other analytics-*.js files. In the texts, [[key]] points
+// to one of these sources; g is its group on the page, from the strongest evidence to the weakest.
+// The research behind it is in research_notes/Data AI interview question bank/ (stats-cases.md, coverage-stats-cases.md,
+// the business analyst rows of bi-ba-employers.md and coverage-bi-ba.md, and job-postings-depth.md), and
+// research/46-question-bank-data-ai-2026-12-23.md says what was checked. Every question here is an original practice
+// question, written from the topics that candidates reported. None copies an online assessment, a take-home or a question
+// marked confidential. Every number in an example is made up and was checked by hand or with python3 (tested).
+// Pages were opened on 2026-12-23. A source in the last group is cited only as evidence that a topic was asked.
+window.INTERVIEW = window.INTERVIEW || {};
+(function () {
+  var STAT = "Statistics courses and handbooks", RES = "Research papers and methods pages",
+    FIN = "Finance and government pages", AGILE = "Agile and requirements references",
+    OWN = "Employers' own pages", BANK = "Where the questions were reported (candidate reports and prep sites)";
+  var PSU = "https://online.stat.psu.edu/";
+  window.INTERVIEW.analytics = { id: "analytics", roles: ["analyst", "data-ai"], topic: "stats", name: "Statistics, tests and cases",
+    title: "Statistics, tests, metrics and cases",
+    lead: "The follow-up questions that analyst and data scientist interviews ask after the first answer: business cases with numbers read aloud, A/B tests and what goes wrong in them, statistics explained to a business partner, product metrics, user stories and agile, and the rounds that ask them. Each topic has the opening question, an answer to say out loud, and the deeper questions in the order an interviewer asks them.",
+    checked: "2026-12-23",
+    sourceGroups: [OWN, STAT, RES, FIN, AGILE, BANK],
+    labels: {
+      answerSub: "Six steps for any case, metric or statistics question.",
+      topicsSub: "What each topic is, the wrong moves people make, how to prepare, the follow-up questions with short answers, and one likely opening question with an answer to say out loud.",
+      breaks: "Common wrong moves",
+      checks: "How to prepare",
+      next: "What they ask next",
+      steps: "Work through it",
+      practiceSub: "{n} quick questions, easy to hard, most of them with numbers. Work each one on paper or out loud before you open the answer.",
+      sourcesSub: "{n} sources. The employers' own pages and the statistics courses come first. The last group is where candidates reported the questions; it is cited only as evidence that a topic was asked. Each page was opened on 2026-12-23.",
+      sourcesTip: "Tap one to open the page.",
+      footer: "Unofficial study notes. Every company, name and number in an example or a sample answer is made up for practice. Not affiliated with any employer or site named here."
+    },
+    sources: {
+      // Employers' own pages
+      "cap-ba": { g: OWN, t: "Capital One: Cracking the business analyst interview (break-even, \"a good deal of math\", the Power Day)", u: "https://www.capitalonecareers.com/en/cracking-the-business-analyst-interview-students-101-cdev" },
+      "cap-expect": { g: OWN, t: "Capital One: What to expect during your interview (30-minute mini cases, the Data Science Challenge)", u: "https://www.capitalonecareers.com/what-to-expect-during-your-capital-one-interview-students-101" },
+      "cap-tips": { g: OWN, t: "Capital One: 4 tips to ace your case interview (a recommendation, and no single right answer)", u: "https://www.capitalonecareers.com/4-tips-to-ace-your-capital-one-case-interview-101-students" },
+      fairfax: { g: OWN, t: "Fairfax County: hiring process overview (panels of three or more, exercises, 6 to 8 weeks)", u: "https://www.fairfaxcounty.gov/hr/hiring-process-overview" },
+      opm: { g: OWN, t: "US Office of Personnel Management: structured interviews", u: "https://www.opm.gov/policy-data-oversight/assessment-and-selection/other-assessment-methods/structured-interviews/" },
+
+      // Statistics courses and handbooks
+      "psu-corr": { g: STAT, t: "Penn State STAT 501, Lesson 1: correlation, causation and R-squared", u: PSU + "stat501/Lesson01" },
+      "psu-dummy": { g: STAT, t: "Penn State STAT 501, Lesson 8: categorical predictors and indicator variables", u: PSU + "stat501/Lesson08" },
+      "psu-vif": { g: STAT, t: "Penn State STAT 501, Lesson 12: multicollinearity and the variance inflation factor", u: PSU + "stat501/Lesson12" },
+      "psu-logit": { g: STAT, t: "Penn State STAT 501, Lesson 13: logistic regression, odds and odds ratios", u: PSU + "stat501/Lesson13" },
+      "psu-bayes": { g: STAT, t: "Penn State STAT 414, Lesson 6: Bayes' theorem (the 1% disease example)", u: PSU + "stat414/Lesson06" },
+      "psu-binom": { g: STAT, t: "Penn State STAT 414, Lesson 10: the binomial distribution, mean np and variance np(1-p)", u: PSU + "stat414/Lesson10" },
+      "psu-clt": { g: STAT, t: "Penn State STAT 414, Lesson 27: the central limit theorem", u: PSU + "stat414/Lesson27" },
+      "psu-emp": { g: STAT, t: "Penn State STAT 500, Lesson 3: the empirical rule (68, 95 and 99.7%)", u: PSU + "stat500/Lesson03" },
+      "psu-se": { g: STAT, t: "Penn State STAT 500, Lesson 4: sampling distributions and the standard error", u: PSU + "stat500/Lesson04" },
+      "psu-test": { g: STAT, t: "Penn State STAT 500, Lesson 6: hypothesis tests, p-values, Type I and Type II errors, the one-mean t-test", u: PSU + "stat500/Lesson06" },
+      "psu-twoprop": { g: STAT, t: "Penn State STAT 500, Lesson 7: comparing two proportions and two means", u: PSU + "stat500/Lesson07" },
+      "psu-chisq": { g: STAT, t: "Penn State STAT 500, Lesson 8: the chi-square test for independence", u: PSU + "stat500/Lesson08" },
+      "psu-anova": { g: STAT, t: "Penn State STAT 500, Lesson 10: one-way ANOVA and Tukey comparisons", u: PSU + "stat500/Lesson10" },
+      "psu-size": { g: STAT, t: "Penn State STAT 509, Lesson 8: sample size and power, with unequal allocation", u: PSU + "stat509/Lesson08" },
+      "psu-bonf": { g: STAT, t: "Penn State STAT 200, Lesson 6: multiple testing and the Bonferroni method", u: PSU + "stat200/Lesson06" },
+      "nist-sd": { g: STAT, t: "NIST/SEMATECH e-Handbook 1.3.5.6: measures of scale (standard deviation)", u: "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm" },
+      "nist-arima": { g: STAT, t: "NIST/SEMATECH e-Handbook 6.4.4.5: Box-Jenkins (ARIMA) models", u: "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc445.htm" },
+      "sas-freq": { g: STAT, t: "SAS 9.4 documentation: PROC FREQ, the TABLES statement", u: "https://support.sas.com/documentation/cdl/en/procstat/66703/HTML/default/procstat_freq_syntax08.htm" },
+      "skl-rf": { g: STAT, t: "scikit-learn user guide 1.11: ensembles and random forests", u: "https://scikit-learn.org/stable/modules/ensemble.html" },
+      "google-auc": { g: STAT, t: "Google Machine Learning Crash Course: ROC and AUC", u: "https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc" },
+
+      // Research papers and methods pages
+      "asa-p": { g: RES, t: "American Statistical Association: statement on p-values (March 7, 2016)", u: "https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf" },
+      miller: { g: RES, t: "Evan Miller: How not to run an A/B test (peeking, and a sample size rule of thumb)", u: "https://www.evanmiller.org/how-not-to-run-an-ab-test.html" },
+      "ms-srm": { g: RES, t: "Microsoft Research: diagnosing sample ratio mismatch in A/B testing", u: "https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/" },
+      novelty: { g: RES, t: "Sadeghi and others (Microsoft): Novelty and primacy, a long-term estimator for online experiments (arXiv 2102.12893)", u: "https://arxiv.org/abs/2102.12893" },
+      switchback: { g: RES, t: "Bojinov, Simchi-Levi and Zhao: Design and analysis of switchback experiments (arXiv 2009.00148)", u: "https://arxiv.org/abs/2009.00148" },
+      "de-icc": { g: RES, t: "Rutterford, Copas and Eldridge: sample size methods for cluster randomized trials (Int J Epidemiol 2015)", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4521133" },
+      strat: { g: RES, t: "Kang, Ragan and Park: issues in outcomes research, randomization methods (J Athl Train 2008)", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2267325/" },
+      "did-cu": { g: RES, t: "Columbia Public Health: difference-in-difference estimation", u: "https://www.publichealth.columbia.edu/research/population-health-methods/difference-difference-estimation" },
+
+      // Finance and government pages
+      "sec-fs": { g: FIN, t: "US SEC: Beginners' guide to financial statements (the income statement)", u: "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements" },
+      cfpb: { g: FIN, t: "CFPB: The consumer credit card market report, October 2023 (revolvers, transactors, interchange, rewards)", u: "https://files.consumerfinance.gov/f/documents/cfpb_consumer-credit-card-market-report_2023.pdf" },
+      "psu-npv": { g: FIN, t: "Penn State EME 801: net present value", u: "https://courses.ems.psu.edu/eme801/node/557" },
+      "psu-crf": { g: FIN, t: "Penn State EME 460: the capital recovery factor", u: "https://www.e-education.psu.edu/eme460/node/652" },
+
+      // Agile and requirements references
+      scrum: { g: AGILE, t: "The Scrum Guide (2020)", u: "https://scrumguides.org/scrum-guide.html" },
+      "aa-story": { g: AGILE, t: "Agile Alliance glossary: user stories (Card, Conversation, Confirmation; not a use case)", u: "https://www.agilealliance.org/glossary/user-stories/" },
+      "aa-dor": { g: AGILE, t: "Agile Alliance glossary: Definition of Ready", u: "https://www.agilealliance.org/glossary/definition-of-ready/" },
+      "jira-levels": { g: AGILE, t: "Atlassian: configure the work type hierarchy in Jira (epic, story, subtask, and levels above)", u: "https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/" },
+      "jira-types": { g: AGILE, t: "Atlassian: what are work types in Jira (epic, story, task, bug, subtask)", u: "https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/" },
+      "safe-pi": { g: AGILE, t: "SAFe (Scaled Agile Framework): PI Planning", u: "https://framework.scaledagile.com/pi-planning" },
+      "uark-uat": { g: AGILE, t: "University of Arkansas IT knowledge base: UAT exit criteria", u: "https://uark.teamdynamix.com/TDClient/33/Portal/KB/PrintArticle?ID=674" },
+
+      // Where the questions were reported (cited only as evidence that a topic was asked)
+      "pc-cap-stat": { g: BANK, t: "PracHub: Capital One data scientist, statistics and math questions (candidate reports)", u: "https://prachub.com/companies/capital-one/positions/data-scientist/categories/statistics-and-math" },
+      "pc-cap-ab": { g: BANK, t: "PracHub: Capital One data scientist, analytics and experimentation questions (candidate reports)", u: "https://prachub.com/companies/capital-one/positions/data-scientist/categories/analytics-and-experimentation" },
+      "pc-cap-ba": { g: BANK, t: "PracHub: Capital One business analyst questions (candidate reports)", u: "https://prachub.com/companies/capital-one/positions/business-analyst" },
+      "pc-cap-da": { g: BANK, t: "PracHub: Capital One data analyst questions (candidate reports)", u: "https://prachub.com/companies/capital-one/positions/data-analyst" },
+      "aced-cap-ds": { g: BANK, t: "Aced: a Capital One data scientist interview (candidate report)", u: "https://www.aced.io/experiences/capital-one-data-scientist-interview-0056f8" },
+      "aced-cap-ba": { g: BANK, t: "Aced: a Capital One business analyst interview (candidate report)", u: "https://www.aced.io/experiences/capital-one-business-analyst-interview-5b94e9" },
+      "gd-cap-sda": { g: BANK, t: "Glassdoor: Capital One senior data analyst interviews in McLean (candidate reports)", u: "https://static.glassdoor.es/Interview/Capital-One-Senior-Data-Analyst-Interview-Questions-EI_IE3736.0,11_KO12,31_IP4.htm" },
+      "aced-st": { g: BANK, t: "Aced: statistics and experimentation questions, page 1 (prep vendor, says reported by candidates)", u: "https://www.aced.io/questions?type=statistics-and-experimentation" },
+      "aced-st2": { g: BANK, t: "Aced: statistics and experimentation questions, page 2 (prep vendor)", u: "https://www.aced.io/questions?type=statistics-and-experimentation&page=2" },
+      "gd-meta": { g: BANK, t: "Glassdoor: a Meta data scientist, product analytics interview (candidate report)", u: "https://www.glassdoor.com/Interview/Meta-Interview-E40772-RVW95061171.htm" },
+      "aced-meta": { g: BANK, t: "Aced: a Meta staff data analyst interview (candidate report)", u: "https://www.aced.io/experiences/meta-facebook-staff-data-analyst-interview-181203" },
+      "pc-meta-pa": { g: BANK, t: "PracHub: Meta product analyst questions (candidate reports)", u: "https://prachub.com/companies/meta/positions/product-analyst" },
+      "pc-meta-l5": { g: BANK, t: "PracHub: a Meta data scientist screen with SQL and an A/B test (candidate report)", u: "https://prachub.com/interview-experiences/meta-senior-data-scientist-interview-experience-45-minute-sql-and-a-b-test-screen-for-l5-product-analytics" },
+      "blind-meta": { g: BANK, t: "Blind: a Meta product data scientist interview, with the feedback (candidate thread)", u: "https://www.teamblind.com/post/need-meta-interview-feedback-after-a-rejection-xqy5lkvo" },
+      "pc-network": { g: BANK, t: "PracHub: a question on experiments under network interference (prep site)", u: "https://prachub.com/interview-questions/design-experiments-under-network-interference" },
+      "pc-search": { g: BANK, t: "PracHub: a question on a search change, power, peeking and novelty (prep site)", u: "https://prachub.com/interview-questions/a-b-testing-a-search-recommendation-change-power-peeking-mixed-metrics-novelty" },
+      "pc-chime": { g: BANK, t: "PracHub: Chime data scientist questions (candidate reports)", u: "https://prachub.com/companies/chime/positions/data-scientist" },
+      "pc-kikoff": { g: BANK, t: "PracHub: a Kikoff data scientist screen with a two-region email test (candidate report)", u: "https://prachub.com/interview-experiences/kikoff-data-scientist-interview-experience-sql-pandas-and-a-two-region-email-campaign" },
+      "pc-kikoff4": { g: BANK, t: "PracHub: a Kikoff data scientist loop on experiments and credit disputes (candidate report)", u: "https://prachub.com/interview-experiences/kikoff-data-scientist-interview-experience-four-rounds-on-feedback-experiments-and-credit-disputes" },
+      "pc-headway": { g: BANK, t: "PracHub: a Headway data scientist screen on a difference in differences notebook (candidate report)", u: "https://prachub.com/interview-experiences/headway-senior-data-scientist-interview-experience-technical-screen-on-a-diff-in-diff-notebook" },
+      "pc-nda": { g: BANK, t: "PracHub: a data scientist product case on subscription metrics and p-values (candidate report)", u: "https://prachub.com/interview-experiences/data-scientist-interview-experience-wrestling-with-product-case-questions-on-subscription-metrics-and-p-values" },
+      "pc-pa": { g: BANK, t: "PracHub: product analyst analytics and experimentation questions (candidate reports)", u: "https://prachub.com/positions/product-analyst/categories/analytics-and-experimentation" },
+      "pc-da": { g: BANK, t: "PracHub: data analyst analytics and experimentation questions (candidate reports)", u: "https://prachub.com/positions/data-analyst/categories/analytics-and-experimentation" },
+      "aced-google": { g: BANK, t: "Aced: a Google data analyst interview (candidate report)", u: "https://www.aced.io/experiences/google-data-analyst-interview-559812" },
+      "aced-hd": { g: BANK, t: "Aced: a Home Depot data analyst interview (candidate report)", u: "https://www.aced.io/experiences/home-depot-data-analyst-interview-ef653f" },
+      "aced-prosper": { g: BANK, t: "Aced: a Prosper data analyst interview (candidate report)", u: "https://www.aced.io/experiences/prosper-data-analyst-interview-40279d" },
+      "gd-census": { g: BANK, t: "Glassdoor: a US Census Bureau mathematical statistician interview (candidate report)", u: "https://www.glassdoor.co.uk/Interview/US-Census-Bureau-Interview-E33473-RVW88159206.htm" },
+      "gd-fairfax": { g: BANK, t: "Glassdoor: Fairfax County interviews (candidate reports)", u: "https://www.glassdoor.ca/Interview/Fairfax-County-Virginia-Interview-Questions-E253855.htm" },
+      "meet-ba": { g: BANK, t: "MeetAssist: business analyst interview questions (prep vendor, says reported in interviews)", u: "https://meetassist.io/interview-questions/business-analyst" },
+      "meet-agile": { g: BANK, t: "MeetAssist: agile and Scrum interview questions (prep vendor)", u: "https://meetassist.io/interview-questions/agile-scrum" }
+    }
+  };
+})();

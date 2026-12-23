@@ -262,6 +262,42 @@
     { q: "Design Azure Pipelines for an app made of many microservices.", a: "One pipeline per service, each with a path trigger, so a change under that service's folder runs only its pipeline. The shared steps live in templates in their own repository, referenced as `template: build.yml@templates` with the ref pinned. An extends template can make every pipeline use the approved steps, and environments with approvals guard production. [[az-trigger az-tmpl az-pipe]]" }
   ]);
 
+  // ---------------------------------------------------------------- follow-ups for the other More important topics (2026-12-23)
+  add('dfail', [
+    { q: "`COPY` says not found, but the file is right there.", a: "Then it isn't in the build context, the folder that's sent to the builder. `COPY` can only take files from that folder, so a path such as `../shared` fails, and a name in `.dockerignore` is removed before the build starts. Build from the parent folder and name the Dockerfile with `-f`, or move the file. [[d-ctx]]" },
+    { q: "The build machine says `no space left on device`.", a: "`docker system df` shows what uses the space: images, containers, local volumes and the build cache, and how much of each could be freed. Container logs are the other usual suspect, because the default log driver doesn't rotate them. Check what a volume holds before you remove it, because that's where data lives. [[d-df d-log]]" }
+  ]);
+  add('pending', [
+    { q: "The event is about a volume claim.", a: "`kubectl describe pvc NAME` shows why it isn't bound: no StorageClass that matches, or no disk that fits. A disk lives in one zone, so a Pod tied to a disk in another zone has no node to go to. A StorageClass with `volumeBindingMode: WaitForFirstConsumer` makes the disk only once a Pod uses the claim, in a place that fits that Pod. [[k-sc k-pv]]" },
+    { q: "It's a taint. Do you just add a toleration?", a: "Only if the Pod belongs on those nodes, such as nodes kept for GPUs or for one team. `kubectl describe node` shows the taints. A toleration only allows the Pod there, it doesn't send it there. To place it on those nodes, add a node selector or node affinity too. [[k-taint]]" },
+    { q: "Can a Pod be Pending after it has a node?", a: "Yes. Pending also covers the time after the scheduler picked a node, while the images are still downloading. Then `describe` shows the node and pulling events, and a slow or big image is the thing to look at, not the scheduler. [[k-life]]" }
+  ]);
+  add('failed', [
+    { q: "A test fails one run in ten. What do you do?", a: "Run it many times at the same commit to see how often it fails. Then look for what changes between runs: the time, the order of the tests, shared data, the network, two threads racing. Until it's fixed, mark it as flaky with an owner and a date rather than skip it quietly. DORA's advice is not to tolerate flaky tests, because people stop trusting a red build. [[dora-test]]" },
+    { q: "The job was killed, and there's no error message.", a: "Something outside the program ended it. Exit code 137 is 128 plus 9, a SIGKILL, often because the runner ran out of memory. A job that stops at the same minute each time hit its `timeout-minutes`. So I compare the memory and the run time with the last good build. [[bash-exit g-syntax]]" },
+    { q: "How would you make a failed run explain itself?", a: "Print the versions of the tools at the start, check needed variables early and stop with a clear message, and keep the test reports as artifacts. In GitHub Actions, a step with `if: failure()` runs only when an earlier step failed, so it can upload the logs exactly when you need them. [[g-expr g-artifacts]]" }
+  ]);
+  add('post', [
+    { q: "One person's command caused the outage. How do you keep it blameless?", a: "I write what that person knew and saw at the time, and ask why the system made that command so easy and its effect so hard to see. The fix goes into the tool or the process, such as a confirmation step or a dry run. Google's SRE book assumes everyone acted with good intentions on what they knew, and warns that where people are blamed, they stop bringing problems to light. [[s-post]]" },
+    { q: "How do you make sure the actions get done?", a: "Few actions, each with one owner, a date and a ticket, and the ones that lower the risk most come first. Somebody reviews the postmortem, including whether the action plan fits. Google's SRE book says that a postmortem nobody reviewed might as well not exist. [[s-post]]" },
+    { q: "Who should read it?", a: "More people than the team that was involved. The SRE book says to share it as widely as it would help, because another team may run the same thing and have the same failure waiting. Leave out customer data and secrets, so it can travel. [[s-post]]" }
+  ]);
+  add('rounds', [
+    { q: "You don't know the format of the next round. How do you prepare?", a: "I ask the recruiter, and I prepare the kinds of task that keep coming back in these reports: repair a broken system, explain how something works, review a file, write a small script. I practice each one out loud, with a clock, in a plain terminal." },
+    { q: "In a live round you know the answer at once. Do you say it?", a: "I say how I'd get there, then the answer. One GitLab candidate was turned down for rushing to answers they remembered from an earlier try, so the path counts as much as the result. [[e-gd-gl]]" },
+    { q: "They hand you a broken system and play the customer.", a: "Talk while you work, look before you change anything, change one thing at a time, and tell the customer what you found in plain words. Don't stop at the first fix: one Datadog report counts five faults in a single session. [[e-gd-dd]]" }
+  ]);
+  add('ticket', [
+    { q: "The customer is angry and wants a call now.", a: "I answer quickly and briefly, say that I understand what it costs them, and give the time they'll hear from me next. If a call would help, I offer one at a set time. In the call I first repeat their problem in their own words, and afterwards I write down in the ticket what we agreed." },
+    { q: "It turns out the cause was our bug. What do you write?", a: "Say it plainly: what happened, what it did to them, whether it's fixed or when it will be, and what changes so it doesn't happen again. No blame on a person, no internal names, and no date for a fix that isn't planned yet." },
+    { q: "The workaround you sent doesn't work.", a: "Correct it at once, in the same thread, before they find out alone: what was wrong, what to do instead, and when they'll hear from me next. A quick correction keeps more trust than a silent one." }
+  ]);
+  add('ai', [
+    { q: "The interviewer allows AI tools. How do you use them?", a: "I say when I use it and for what, and I keep the thinking out loud myself. I plan the steps, then ask the tool for a detail such as a flag or a syntax, and read what it gives before I run it. In one DevOps test that allowed ChatGPT, a candidate asked it everything, and the team learned next to nothing about them. [[e-hn-ai]]" },
+    { q: "The tool gives you a command that looks right. Do you run it on production?", a: "Not before I know what each part does. I check the flags in the manual, try it on a test system or as a dry run, and start with commands that only read. These tools can make up flags and names that look real." },
+    { q: "What would you never paste into an AI tool?", a: "Customer data, passwords, keys and tokens, internal host names and addresses, and anything the company's rules keep inside. I replace them with placeholders, or use the tool the company approved for that kind of data." }
+  ]);
+
   // ---------------------------------------------------------------- scripts
   add('script', [
     { q: "Now it's a CSV with three million rows, and some rows are broken. What changes?", a: "I'd use Python's `csv` module and read one row at a time, so the size doesn't matter. I check the header first, I skip the rows that have too many or too few fields, and I say at the end how many I skipped. [[py-csv]]" },

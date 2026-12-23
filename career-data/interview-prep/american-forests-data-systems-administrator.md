@@ -102,7 +102,7 @@ Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data
 In order of importance:
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: what one row means, and a bridge table for allocations across agreements and projects.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Airtable, Unanet, Raiser's Edge, Zapier and Make are named, and none is on your CV; it shows how to answer for a tool you have not used.
-- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keep Airtable, Unanet and Raiser's Edge in step and prove they agree; its deeper reading covers Zapier, Make and n8n: triggers, failed steps, and when to write code instead.
+- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keep Airtable, Unanet and Raiser's Edge in step and prove they agree; its deeper reading, No-code automation, covers Zapier, Make and n8n: triggers, failed steps and retries, and when to write code instead.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: agreements, funding and impact must match across programs, finance and development.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: scheduled checks so that Impact Hub numbers stay accurate.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: de-duplication, data entry standards and safe bulk changes.
@@ -123,7 +123,7 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; no test or coding round is reported, and the posting names none.
 
 Missing from the site:
-- Airtable itself: base design with linked records, lookups and rollups, views, interfaces, permissions, automations and synced tables: worktools shows how to answer for a tool you have not used, but no subject teaches Airtable: it appears on the site only in another employer's tool list, and nothing explains linked records or rollup fields.
+- Airtable itself, including its own sync: base design with linked records, lookups and rollups, views, interfaces, permissions, automations and synced tables: worktools shows how to answer for a tool you have not used, and design-connect's no-code text covers Zapier, Make and n8n, but no subject teaches Airtable or its sync; Airtable appears on the site only in another employer's tool list.
 - Nonprofit systems of record: Raiser's Edge for fundraising and Unanet for finance, and the keys that tie them to program data: no match for Raiser's Edge, Unanet, fundraising or nonprofit.
 - Tracking funding agreements, deliverables and deadlines, tree allocations split across funders, and impact numbers for a public page for funders: gov covers checking a grant report's numbers before it goes out, and metrics covers consistent definitions, but nothing covers agreement tracking or impact measurement.
 

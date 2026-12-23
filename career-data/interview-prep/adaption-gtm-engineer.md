@@ -133,7 +133,7 @@ In order of importance:
 
 Missing from the site:
 - Clay itself: building a table, adding enrichment columns, running a waterfall across providers and keeping the credit cost down: gtm-build teaches the waterfall idea and names Clay, and worktools shows how to answer for a tool you have not used, but no subject teaches Clay's tables, columns or credits.
-- A Claude Code skill, and an MCP server built to give sellers account research: ai-tools now explains how MCP works (servers that offer tools, resources and prompts), how a server should answer a bad tool call, and how to work with Claude Code, but no text shows how to write a skill or walks through building a server; the site has no match for Claude Code skills.
+- A Claude Code skill, and an MCP server built to give sellers account research: the main text of ai-tools, AI coding agents at work, covers how Claude Code works, how to check its code and the risks of outside MCP servers, and its MCP term and quiz questions cover what a server offers and how it answers a bad tool call, but nothing shows how to write a skill or build a server; the site has no match for Claude Code skills.
 - Scoring accounts on product use in a self-serve trial (dataset uploads, runs, sign-ups): gtm-build covers intent signals and lead scoring, and onboarding uses product use in a health score, but nothing scores trial accounts on product use; no match for product-led or product-qualified.
 
 ## Gaps and how to answer them (Less important)
