@@ -538,6 +538,8 @@
             "    return totals",
             "",
             "def tail(path, n, block=4096):",
+            "    if n <= 0:",
+            "        return []                                 # [-0:] would return every line",
             "    with open(path, 'rb') as f:                   # binary: seek from the end",
             "        f.seek(0, os.SEEK_END)",
             "        pos, data = f.tell(), b''",

@@ -41,10 +41,10 @@ Typical: six stages, the application review first and five after it (the last, t
 
 Changed on 2026-12-23, from new reports [candidate reports only]:
 - Rows 1 and 2 have no fixed order. A 2025 data analyst passed the assessments before the HR call ([20]), and a Singapore data scientist took the tests before the phone screen ([25]); Coinbase says the order varies by role ([4]).
-  - Corrected on 2026-12-23 (review): the data analyst's visible summary lists the assessments and the HR call without saying which came first ([20], read again), and the Singapore tests came before the technical phone screen, which is Coinbase's usual order. So the only source for a changed order is Coinbase's own "can vary depending on the role" ([4]); the 2026 Senior Analytics Engineer had the AI recruiter screen first, then the tests ([12]).
+  - Corrected on 2026-12-23 (review): the data analyst's visible summary lists the assessments and the HR call without saying which came first ([20], read again), and the Singapore tests came before the technical phone screen, which is Coinbase's usual order. So the only source for a changed order is Coinbase's own statement that the order can vary by role ([4]); the 2026 Senior Analytics Engineer had the AI recruiter screen first, then the tests ([12]).
 - Row 3 said no platform was named. A 2025 data scientist's SQL screen ran on CoderPad ([17]); no report names the platform for analytics engineering.
 - Row 4 gives Coinbase's own "often back to back". A late-2026 software engineer's four rounds were spread over more than one day, and Coinbase stopped after the first two ([23]) [engineering]. So the days can vary, and any round can end the loop.
-  - Corrected on 2026-12-23 (review): Coinbase's guide says the 1:1s "may also be scheduled in a block" where possible, not "often" ([4]). The software engineer's summary does not say the days outright: a recruiter's email the morning after the first two rounds canceled the other two ([23]).
+  - Corrected on 2026-12-23 (review): Coinbase's guide says the 1:1s may be scheduled back to back where possible, not that they often are ([4]). Row 4 also gains the Senior loop's Foundational round, which the post lists ([12]). The software engineer's summary does not say the days outright: a recruiter's email the morning after the first two rounds canceled the other two ([23]).
 
 ## What each round tests, and how to prepare (More important)
 

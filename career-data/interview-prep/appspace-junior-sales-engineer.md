@@ -83,8 +83,9 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
   - A calm recovery when something breaks: say what happened, switch to a backup, and move on.
 
 ### Panel or final round (More important)
-- Some specialty roles add an in-person "get to know you" lunch ([2]). Reports for other roles end with senior managers and someone in sales ([10]), or with the CTO for a developer ([14]) [candidate reports only].
-- Added 2026-12-23: a customer success final round was a 30-minute video interview with two hiring managers from two different customer success teams (date not shown; [10]) [candidate reports only]. That fits the Google Meet step on the careers page ([2]). Prepare for it with the hiring manager round above. It is More important because every reported loop ends with a final round of this kind.
+- Some specialty roles add an in-person "get to know you" lunch ([2]).
+- Reported final rounds, all for other roles and read as search summaries [candidate reports only]: a 30-minute video interview with two hiring managers from two different customer success teams, with the offer the next day (March 2022; [10]); the US Director of Customer Success, after the two US customer success managers (June 2022 by one summary, 2023 by another; [12]); senior managers, then someone in sales (date not shown; [10]); the CTO, for a developer (date not shown; [14]). The video rounds fit the Google Meet step on the careers page ([2]). Prepare for it with the hiring manager round above.
+- Corrected on 2026-12-23 (review): this section said every reported loop ends with a final round like the 30-minute customer success call, and gave that call no date. The loops end with different people, as listed above, and the call is dated March 2022. The round stays More important for another reason: every loop that describes its end has a final decision round with a more senior person or a second team, and one Customer Success Manager was turned down there for wanting more experience ([12]).
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
