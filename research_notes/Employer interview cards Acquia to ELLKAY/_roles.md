@@ -1,4 +1,4 @@
-# Roles in this set (from career-data/data/applications.md, read 2026-12-23)
+# Roles in this set (from career-data/data/applications.md, read 2026-12-23; group 7 added in the second turn)
 
 Card file names are fixed here; write each card to career-data/interview-prep/{card}.md.
 
@@ -35,3 +35,9 @@ Card file names are fixed here; write each card to career-data/interview-prep/{c
 | 6 | 59 | 2026-12-21 | Dune | Solutions Engineer | 4.2/5 | Applied | career-data/reports/059-dune-2026-12-21.md | High Confidence | dune-solutions-engineer | https://jobs.ashbyhq.com/dune/bdbaa819-db6e-46d7-9aab-cb2c824dacb5 |
 | 6 | 89 | 2026-12-22 | ECRS | Implementation Database Specialist | 3.6/5 | Applied | career-data/reports/089-ecrs-2026-12-22.md | High Confidence | ecrs-implementation-database-specialist | https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=cf3e7f5e-75e2-425c-b471-16a0b1f61090&ccId=19000101_000001&lang=en_US&jobId=9202758145264_37 |
 | 6 | 63 | 2026-12-21 | ELLKAY | ePMO - AI Business Analyst | 3.7/5 | Applied | career-data/reports/063-ellkay-2026-12-21.md | High Confidence (employer's ADP career center, requisition number, posted pay) | ellkay-epmo-ai-business-analyst | https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5154a6eb-14d1-4663-b31c-c91a4fc4a51a&ccId=19000101_000001&lang=en_US&jobId=9201884565329_123 |
+| 7 | 158 | 2026-12-23 | Deepgram | People AI Operations Specialist | 4.2/5 | Applied | career-data/reports/158-deepgram-2026-12-23.md | High Confidence | deepgram-people-ai-operations-specialist | https://jobs.ashbyhq.com/Deepgram/dbf72159-6a8f-4825-ae7c-124cfda76de4 |
+| 7 | 159 | 2026-12-23 | Boomi | Data Engineer I | 3.9/5 | Applied | career-data/reports/159-boomi-2026-12-23.md | High Confidence | boomi-data-engineer-i | https://job-boards.greenhouse.io/boomilp/jobs/6303431004 |
+| 7 | 161 | 2026-12-23 | Databento | Technical Support Engineer (L1/Frontline Support) | 4.0/5 | Applied | career-data/reports/161-databento-2026-12-23.md | High Confidence (an old listing; see G) | databento-technical-support-engineer-l1 | https://job-boards.greenhouse.io/databento/jobs/7676362 |
+| 7 | 174 | 2026-12-23 | Cordance | Customer Support Specialist | 3.1/5 | Applied | career-data/reports/174-cordance-2026-12-23.md | High Confidence | cordance-customer-support-specialist | https://job-boards.greenhouse.io/cordance/jobs/5513751008 |
+| 7 | 195 | 2026-12-23 | Cordance | Onboarding Specialist | 3.6/5 | Applied | career-data/reports/195-cordance-2026-12-23.md | High Confidence (employer's own board; the business it serves is not named) | cordance-onboarding-specialist | https://job-boards.greenhouse.io/cordance/jobs/5513675008 |
+| 7 | 202 | 2026-12-23 | Appfire | Customer Success Manager | 3.3/5 | Applied | career-data/reports/202-appfire-2026-12-23.md | High Confidence | appfire-customer-success-manager | https://job-boards.greenhouse.io/appfire/jobs/4766281005 |
