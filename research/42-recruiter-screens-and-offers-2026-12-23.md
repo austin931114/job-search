@@ -223,7 +223,7 @@ Each source below is cited by the guide. The research notes list about 300 more,
 - Hogan Lovells: Virginia's 2026 employment law overhaul (June 26, 2026). https://www.hlc.com/en/publications/virginias-2026-employment-law-overhaul-what-employers-need-to-know
 - Morgan Lewis: Virginia further limits non-competes (June 23, 2026). https://www.morganlewis.com/pubs/2026/06/virginia-further-limits-noncompete-covenants-while-court-addresses-nonsolicitation-covenants
 - Morgan Lewis: Virginia's Clean Slate law and background checks (June 30, 2026). https://www.morganlewis.com/pubs/2026/06/virginias-clean-slate-law-expands-requirements-for-employers-performing-criminal-background-checks
-- Proskauer: new California and New York limits on stay-or-pay terms (January 12, 2026). https://www.proskauer.com/blog/new-ca-and-ny-laws-target-stay-or-pay-arrangements
+- Proskauer: new California and New York limits on stay-or-pay terms (January 12, 2026). https://www.proskauer.com/blog/new-ca-and-ny-laws-target-stay-or-pay-arrangements (No longer cited on the site since the review of 2026-12-23: both laws changed after it.)
 - Foley and Lardner: more Form I-9 errors now fined without a chance to fix (September 8, 2026). https://www.foley.com/insights/publications/2026/09/dhs-expands-e-verify-status-change-report-and-substantive-i-9-violations/
 - DLA Piper: the $100,000 payment on new H-1B petitions (September 23, 2025). https://www.dlapiper.com/en-us/insights/publications/2025/09/white-house-proclamation-introduces-100000-h-1b-visa-fee
 - Mayer Brown: California's rules on AI in hiring, in force October 1, 2025 (August 2025). https://www.mayerbrown.com/en/insights/publications/2025/08/california-adopts-new-employment-ai-regulations-effective-october-1-2025
