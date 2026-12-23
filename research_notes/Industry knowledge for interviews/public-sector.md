@@ -38,18 +38,18 @@ None of the 9 saved postings names a single federal or state rule (FedRAMP, CMMC
 
 Across all 170 saved postings: FedRAMP appears in 1, CMMC and NIST 800-171 in 1, FOIA in 1 (Prince William County), Public Trust in 2. Source: grep of the local files, 2026-12-23.
 
-### Who can hold these jobs (green card holder, no clearance)
+### Which of these jobs need citizenship or a clearance
 
 | Employer and role | What the posting says | Reading |
 |---|---|---|
-| Fairfax, Statistical and Data Specialist II | Criminal background and Child Protective Services Registry checks; no citizenship line | Open to a permanent resident, as far as the posting shows |
+| Fairfax, Statistical and Data Specialist II | Criminal background and Child Protective Services Registry checks; no citizenship line | No citizenship line, as far as the posting shows |
 | Loudoun, Data Analyst (Mental Health, Substance Abuse and Developmental Services) | Fingerprints, credit, NCIC, driving record, TB test; Virginia or regional driver's license | Open, as far as the posting shows |
 | Loudoun, IT Technician (Parks, Recreation and Community Services) | Fingerprints, criminal, credit, driving record | Open, as far as the posting shows |
-| Recidiviz, Impact Analytics Data Analyst | No visa sponsorship; hires remotely in the US | Open: a green card needs no sponsorship |
-| Oddball, Integration Engineer (CMS team) | Must be authorized to work; "certain roles may" need US citizenship and a federal background investigation or clearance; this role says neither | Unclear: ask early whether the CMS contract needs a federal background investigation and whether permanent residents qualify |
-| Onebrief, BI Analyst | Clearance not required; eligibility preferred; the form asks about an active clearance | Open, but say plainly that you cannot hold a clearance and that the role is business operations, not classified work |
+| Recidiviz, Impact Analytics Data Analyst | No visa sponsorship; hires remotely in the US | Open to anyone already allowed to work in the US |
+| Oddball, Integration Engineer (CMS team) | Must be authorized to work; "certain roles may" need US citizenship and a federal background investigation or clearance; this role says neither | Unclear: ask early whether the CMS contract needs a federal background investigation and whether non-citizens qualify |
+| Onebrief, BI Analyst | Clearance not required; eligibility preferred; the form asks about an active clearance | Open; the role is business operations, not classified work |
 | Leidos, Growth Operations Analyst | "Clearance: None" | Open |
-| Ethicrithm, Foundry Deployment Strategist | About 5% travel in Canada and the US "without the need for Visas" or documents that take processing time | Check before applying further: whether your passport plus green card lets you enter Canada without a visa or electronic travel authorization (not checked in this session) |
+| Ethicrithm, Foundry Deployment Strategist | About 5% travel in Canada and the US "without the need for Visas" or documents that take processing time | Check before applying further: whether your travel documents let you enter Canada without a visa or electronic travel authorization (not checked in this session) |
 | American Forests, Data Systems Administrator | No citizenship or clearance wording | Open |
 
 ### What the existing site material covers, leaves out, or gets wrong
