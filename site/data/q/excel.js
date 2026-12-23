@@ -853,7 +853,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data",
     "from": [
-      "data-ai-qbank-2026-12-23:BI-104"
+      "data-ai-qbank-2026-12-23:BI-104-count"
     ],
     "imp": {
       "analyst": "more",

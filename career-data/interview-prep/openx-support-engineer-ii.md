@@ -49,7 +49,7 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
 - Stories: [Efficiency] Support processing time at Volvo Cars (90% less time); [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read to all 301); [Automation] Validation automation at Stampin' Up! (50% less validation time).
 
 ### Technical round (More important)
-- What they probe [inferred from JD]: SQL for reports and discrepancies; HTTP codes, JSON, web servers; developer tools, Charles, logs; reading and editing JavaScript, including the DOM; RTB, header bidding, deal IDs, ad quality (as of 2026-12-18; [1]). The closed 2025 buy-side Support Engineer II posting adds log-level data, BigQuery and strong Python (as of 2025-07-26, when removed; [6]).
+- What they probe [inferred from JD]: SQL for reports and discrepancies; HTTP codes, JSON, web servers; developer tools, Charles, logs; reading and editing JavaScript, including the DOM; RTB, header bidding, deal IDs, ad quality (as of 2026-12-18; [1]). The posting's nice-to-have list adds Google Cloud services such as BigQuery, Logs Explorer and Cloud Storage (as of 2026-12-18; [1]), and the closed 2025 buy-side Support Engineer II posting added log-level data and strong Python (as of 2025-07-26, when removed; [6]).
 - Likely questions with follow-ups [inferred from JD]:
   - "15% fewer impressions than the ad server": then the SQL, then "the time zones match", then "no ad server logs".
   - "Which join finds impressions with no matching bid?", then "what if the key repeats?", then "how would you spot a Cartesian product?" (mirrors the 2018 chain [24]).
@@ -96,7 +96,7 @@ Spares: what changes under the new CEO [8]; how this seat differs from the 2025 
 Study sheet for the job family: [Support engineer at a software company](../../site/prepare.html?job=support)
 
 In order of importance:
-- More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: the auction, OpenRTB fields, Prebid, the discrepancy case. The site tags its ads.txt, sellers.json and VAST part Can skip; keep it here, because this posting names VAST and CTV and OpenX's docs list ads.txt ([1], [14]).
+- More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: the auction, OpenRTB fields, Prebid, the discrepancy case. The site now tags its ads.txt, sellers.json and VAST part Less important (as of 2026-12-23); read it anyway, because this posting names VAST and CTV and OpenX's docs list ads.txt ([1], [14]).
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [SQL](../../site/subject.html?id=sql) `sql`: discrepancies and custom reports.
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`, [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: reproducing issues, response codes, timeouts.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.

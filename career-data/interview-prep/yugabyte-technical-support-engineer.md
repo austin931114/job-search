@@ -100,6 +100,7 @@ In order of importance:
 - More important: [Replicas, failover and backups](../../site/subject.html?id=db-copies) `db-copies`, [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`, [Connections: refused, timed out, too many](../../site/subject.html?id=db-connect) `db-connect` and [SQL](../../site/subject.html?id=sql) `sql`: replication lag, PostgreSQL plans (YSQL reuses PostgreSQL's query layer), connection tickets.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`, [Linux in short](../../site/subject.html?id=linux-short) `linux-short` and [TLS and certificates](../../site/subject.html?id=tls) `tls`: find, grep, large logs, expiring certificates.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`.
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names Yugabyte among software for developers and data, where pricing follows use and the job is value without surprise charges, with NRR and GRR medians for "What do you know about our industry?" (added to the site 2026-12-23).
 - Less important: [Locks and transactions](../../site/subject.html?id=db-locks) `db-locks` (isolation levels), [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change` (Voyager, PostgreSQL 11 to 15), [Database products: Redis and MongoDB](../../site/subject.html?id=db-products) `db-products` (the site's only shard key text is MongoDB's), `db-choose`, `db-server`, `disk`, `load`, `process`.
 - Less important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad` (crashing pods), [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive` (multi-region), `net-short`, `tcp`, `linux-net`, `firewalls` (port checks between nodes), `aws-core`.
 - Less important: `postmortem`, `angry`, `explain`, `roleplay`, `scripts`, `recruiter`, `limit`, `questions`, `offer`, `hire-pay`.
@@ -107,10 +108,10 @@ In order of importance:
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
 Missing from the site:
-- Raft and quorum: each tablet is copied to as many nodes as the replication factor; one leader serves consistent reads and writes; a write is complete once a majority has it ([15], [17]). Leaderless and under-replicated tablets show up in the pre-checks ([21]).
-- Sharding and tablets: hash sharding spreads rows over at most 64K tablets; range sharding keeps key order and splits as data grows ([16]).
+- Raft and quorum: each tablet is copied to as many nodes as the replication factor; one leader serves consistent reads and writes; a write is complete once a majority has it ([15], [17]). Leaderless and under-replicated tablets show up in the pre-checks ([21]). The site has quorums only in Cassandra's form ("Data on many machines: CAP, quorums and consistent hashing", `db-copies`), and Raft only as the base of Kafka's KRaft.
+- Sharding and tablets: hash sharding spreads rows over at most 64K tablets; range sharding keeps key order and splits as data grows ([16]). The site covers hashed and growing shard keys for MongoDB only (`db-choose`).
 - Time: hybrid logical clocks order transactions; clock skew can cause a read restart error; the three isolation levels match PostgreSQL's ([18]).
-- Cross-region replication: xCluster (asynchronous, one or two directions), read replicas and CDC ([17]).
+- Cross-region replication: xCluster (asynchronous, one or two directions), read replicas and CDC ([17]). Read replicas (`db-copies`) and CDC (`pipes`) are on the site only in general form.
 - Vendor support mechanics: severity levels (2021 agreement, older source, the only one found: Severity One is production down, a 1-hour response and round-the-clock effort; [8]); support bundles, an archive per universe with master and tablet server logs, `.out` and `.err` files, flags and metrics, kept ten days by default ([21]).
 
 ## Gaps and how to answer them (Less important)

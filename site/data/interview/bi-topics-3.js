@@ -68,7 +68,15 @@
         { q: "Why avoid two-way filters?",
           a: "They can slow the model and confuse people. If one measure needs it, use `CROSSFILTER` there. [[pbi-bidi]]" },
         { q: "Order date and ship date?",
-          a: "Only one link between two tables can be active. Use `USERELATIONSHIP` in a measure, or a second date table. [[pbi-rel]]" }
+          a: "Only one link between two tables can be active. Use `USERELATIONSHIP` in a measure, or a second date table. [[pbi-rel]]" },
+        { q: "Row context or filter context?",
+          a: "Row context is the current row, in a calculated column or an iterator such as `SUMX`. Filter context is the set of filters that visuals, slicers and `CALCULATE` apply. A percent of total divides a measure by the same measure with one filter removed: `DIVIDE([Sales], CALCULATE([Sales], REMOVEFILTERS('Product'[Category])))`. [[dax-over]] [[dax-calc]]" },
+        { q: "Write a month-to-date measure.",
+          a: "`Sales MTD = TOTALMTD([Sales], 'Date'[Date])`, or the same with `CALCULATE([Sales], DATESMTD('Date'[Date]))`. Both take the month so far for the dates in the current context, so point them at the date column of your date table. [[dax-mtd]] [[dax-datesmtd]]" },
+        { q: "Static or dynamic RLS?",
+          a: "Static RLS gives each role a fixed rule, such as `[Region] = \"West\"`. Dynamic RLS uses one role whose rule compares a mapping table with `USERPRINCIPALNAME()`, so a new manager needs a new row, not a new role. Microsoft calls dynamic RLS the most common approach. [[pbi-rls]]" },
+        { q: "Measure or PivotTable calculated field for a finance KPI?",
+          a: "A DAX measure. A calculated field works on the sums of its fields, so a formula such as price times quantity multiplies two totals instead of each row. A measure can work row by row with `SUMX`, and any PivotTable in the workbook can reuse it. [[xl-calcfield]] [[xl-measure]]" }
       ],
       q: "How do you build a Power BI model?",
       a: "I build a star schema first: facts in the middle, dimensions around them, one-to-many links, and filters flowing one way from dimension to fact. I add a proper date table. I do the cleanup upstream, in the warehouse or in Power Query, and use DAX for measures. A measure is worked out when someone looks at the report, using whatever filters are on at that moment. That is called filter context, and it is the main idea in DAX. CALCULATE changes those filters. So a share of total is the sales I can see, divided by the same sales with one filter removed. I use Import mode unless the data is too big or has to be close to live. I put row-level security on a dimension and test it with View As. If a page is slow, I open Performance Analyzer before I change anything.",
@@ -158,7 +166,15 @@
           a: "Check folding first, then remove columns, then load only recent data (**Power BI**)." },
         { q: "Two teams need the same measures.",
           a: "Build one shared model, and let both teams connect their reports to it." },
-        { q: "Who should be able to edit?", a: "As few people as possible. Everyone else gets the app." }
+        { q: "Who should be able to edit?", a: "As few people as possible. Everyone else gets the app." },
+        { q: "How do you set up a gateway?",
+          a: "Install the gateway in standard mode on a Windows computer that stays on and is wired, not a laptop, and keep its recovery key safe. In Manage connections and gateways, add a connection whose server and database names match the ones in Desktop exactly. Then pick that connection in the semantic model's settings and schedule the refresh. Add a second gateway to a cluster so one failure does not stop refreshes. [[pbi-gw-install]] [[pbi-gw-source]]" },
+        { q: "Personal or standard gateway?",
+          a: "Personal mode serves one person, can't be shared, and refreshes only that person's import models. Standard mode serves many users and also handles DirectQuery, live connections and clusters. [[pbi-gate]]" },
+        { q: "One old partition has wrong data.",
+          a: "Scheduled refresh reloads only the recent partitions in the policy. On Premium, Premium Per User or Embedded, refresh just that partition over the XMLA endpoint, in SSMS or Tabular Editor, or with the enhanced refresh API. Don't republish from Desktop: that removes the partitions and their data. [[pbi-incr-xmla]] [[pbi-incr]]" },
+        { q: "When is a composite model useful?",
+          a: "When a large fact table must stay in DirectQuery but its small dimension tables can be cached. Set those dimensions to Dual, so slicers answer from memory and the relationships stay regular. Relationships across source groups are always limited, and a query to one source can carry values from another, so check that this is allowed. [[pbi-storage]] [[pbi-composite]]" }
       ],
       q: "How do you get a report from your laptop to the whole company?",
       a: "I build the model and the report in Power BI Desktop and save it as a project, so the files can go in Git. I publish to a development workspace first. A deployment pipeline then moves it to test, and later to production. The data refreshes on a schedule. If the source sits inside our own network, the refresh goes through a gateway. I set row-level security in the model, and I give report readers the Viewer role, because people who can edit a workspace see every row. Before release, I test the security as a few real users. People open the report through an app, so they see a clean menu and not my work area. After a month I look at the usage numbers. If nobody opens a page, I ask why, and then I fix it or remove it.",
@@ -210,7 +226,15 @@
       next: [
         { q: "Live or extract?", a: "Extract for speed, [[tab-extract]] live when minutes matter." },
         { q: "How do you limit what each user sees?",
-          a: "Use a filter tied to a security field in the data. Tableau calls that more secure than mapping users by hand. [[tab-rls]]" }
+          a: "Use a filter tied to a security field in the data. Tableau calls that more secure than mapping users by hand. [[tab-rls]]" },
+        { q: "Do you work mainly in Tableau or Power BI?",
+          a: "Name your main tool first, then give its scale in one sentence each: the sources, the rows, the number of users and how often it refreshes (our advice). Then name one thing you built and who used it. If the job uses the other tool, say how your skills carry over, such as star schemas and checking totals against the source." },
+        { q: "Write the year-over-year growth calculation.",
+          a: "`(ZN(SUM([Sales])) - LOOKUP(ZN(SUM([Sales])), -1)) / LOOKUP(ZN(SUM([Sales])), -1)`, computed along the years. `LOOKUP` with -1 reads the previous row, and `ZN` turns a null into zero. The quick table calculation Year over Year Growth builds it for you. [[tab-pct]] [[tab-quick]]" },
+        { q: "A year filter blanks the growth.",
+          a: "Tableau applies a dimension filter before a table calculation, so with 2025 filtered out, 2026 has no previous year to compare with. Hide the 2025 column instead: Tableau's help says hiding keeps the calculation intact. [[tab-order]] [[tab-calctypes]]" },
+        { q: "Power BI or Tableau for data modeling?",
+          a: "Tableau relationships keep each table at its own level of detail and choose the join for each view, so totals don't double, and since 2024.2 they can link several fact tables. Power BI uses a star schema, with only one active filter path between two tables, and puts the logic in DAX measures. [[tab-rel]] [[pbi-rel]]" }
       ],
       q: "How do you work in Tableau?",
       a: "I start from the question the dashboard has to answer, then set up the data. I use relationships before joins, because Tableau then picks the join for each view and keeps each table at its own level. That avoids totals being counted twice. I use an extract when the data does not have to be live. For calculations, I ask what level the number belongs to. Normal totals follow the view. When I need a different level, like city revenue next to each station, I use a level of detail expression. The part people miss is filter order. FIXED is worked out before normal dimension filters, so a city filter will not change it unless I make that filter a context filter. Table calculations run near the end and use only what is in the view.",
@@ -333,7 +357,11 @@
         { q: "How do you know a dashboard is working?",
           a: "People open it when the decision comes up, and they stop asking for the number by email. Look at use by person, not total views. Retire pages nobody has opened in a quarter, after telling the owner. Power BI's own usage report covers only the last 30 days (as of December 2026), [[pbi-usage]] so write the numbers down every month." },
         { q: "You can make one change. Which?",
-          a: "The one that fixes a wrong or misleading number. If the numbers are right, add context to the main one." }
+          a: "The one that fixes a wrong or misleading number. If the numbers are right, add context to the main one." },
+        { q: "Two slicers make the totals disagree.",
+          a: "Each slicer filters every visual on its page by default, other slicers too. If one card must ignore a slicer, set that with Edit interactions and say so in the card's title. To keep a choice the same on several pages, use Sync slicers rather than separate copies that can drift apart. [[pbi-interact]] [[pbi-slicers]]" },
+        { q: "Build an executive dashboard in Excel.",
+          a: "Keep the raw data as a table on its own sheet and build PivotTables from it, so the model stays intact (our advice). Put the PivotTables, slicers and a timeline on one sheet, and connect each slicer to every PivotTable with Report Connections. Readers can double-click a total to see the rows behind it on a new sheet. [[xl-slicers]] [[xl-details]]" }
       ],
       q: "Here is a dashboard. What would you change?",
       a: "Before I talk about colors, I want to know three things: who uses this, what do they decide with it, and how often do they open it? Then I go in order. Is the number right, and does the page say what it means and when it was updated? Can I find the main answer in a few seconds, at the top left? Does each number have something to compare it with, like a target or last month? Does each chart fit its question: lines for time, bars for comparing? After that come the smaller things: too many charts, colors with no meaning, text that is hard to read. I would pick the two or three changes that help the decision most, try them with one real user, and check later whether people act on it.",

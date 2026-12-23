@@ -102,13 +102,14 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no customer success title.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`, [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`, [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`, [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it does not name iManage, but it explains seat prices, net revenue retention and why customers buy fewer seats as AI agents do part of the work, with a practice renewal where a customer cuts seats by 30% (added to the site 2026-12-23).
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`. Evidence: the posting asks for no technical skill beyond a passion for technology ([1]); Glassdoor's summary says iManage's non-engineering rounds focus on scenarios, experience and fit ([7]); even a 2025 engineering intern reported no coding problem ([10]) [candidate reports only].
 
 Missing from the site:
 - How a deal closes: closing checklist, conditions precedent, signature pages and packets, wet ink and e-signature, counterparts, closing books. A site search finds neither "closing checklist" nor "signature page" (2026-12-23).
 - How a law firm works and buys: partners, associates, paralegals, knowledge management and innovation teams, IT; billable hours and why adoption is hard.
 - Document management basics: workspaces and matters, versions, ethical walls.
-- Running a training or webinar: a plan, champions, train-the-trainer, measuring use afterward. `demo` covers a sales demo, not training.
+- Running a training or webinar: train-the-trainer and the webinar itself. "Rolling out an enterprise assistant: adoption, training and return on investment" (`ai-biz`) now has waves, short sessions on each team's own tasks, a champion per team and active-user counts, for an AI assistant; `demo` covers a sales demo, not training.
 
 ## Gaps and how to answer them (Less important)
 
