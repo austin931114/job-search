@@ -210,7 +210,11 @@
       basis: "know",
       next: [
         { q: "What is a race condition?",
-          a: "Two things run at the same time, and the result depends on who is first. It fails rarely and never in a test. The fix is a lock, a transaction with strict isolation, or a \"save only if unchanged\" rule." }
+          a: "Two things run at the same time, and the result depends on who is first. It fails rarely and never in a test. The fix is a lock, a transaction with strict isolation, or a \"save only if unchanged\" rule." },
+        { q: "Explain inheritance and polymorphism.",
+          a: "Inheritance: a subclass takes over the behavior of its parent class and can add to it or change it. In Oracle's Java tutorial, MountainBike and RoadBike are subclasses of Bicycle. Each one overrides printDescription(): it calls the parent's version with super.printDescription(), then prints its own line. Polymorphism: a variable declared as Bicycle can hold a MountainBike, and then the MountainBike version runs. The Java virtual machine picks the method by the object that the variable refers to, not by the variable's type. The tutorial calls this virtual method invocation. [[java_poly]]" },
+        { q: "Overloading or overriding?",
+          a: "Overriding: a subclass has an instance method with the same signature as one it inherits, meaning the same name and the same number and types of parameters, and the same return type or a subtype of it. For objects of the subclass, its version runs. Put @Override on it: if no superclass has that method, the compiler reports an error, which catches a typo in the name. Overloading: methods with the same name and different parameter lists, which Java tells apart by their signatures. A subclass can overload a method it inherits, and the new method neither overrides nor hides the old one. A static method with the same signature as a static method of the parent hides it instead, so which one runs depends on whether you call it from the parent class or from the subclass. [[java_override java_methods]]" }
       ] },
     { id: "code-write", group: "code", imp: "less", title: "Write a small function out loud",
       what: "Amazon's interview page for software developers tells you to practice code outside an IDE, the editor that checks and completes your code, because interviewers look at how you use what you know. [[amz_topics]] These five are small jobs from support work, so learn the shape and not every line.",

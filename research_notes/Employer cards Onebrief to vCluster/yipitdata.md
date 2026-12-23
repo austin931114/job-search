@@ -1,6 +1,6 @@
 # YipitData, Solutions Engineering Analyst: research notes for the interview card
 
-- **Tracker:** #60, score 4.4/5, status Applied (applied 2026-12-22 in the "Top 10 tonight" batch, per `career-data/data/applications.md` row 60). Form answers recorded in report 060's Status line: minimum salary $100,000; New York State tax withholding and reference calls acknowledged; authorized to work, no sponsorship. Keep the salary answer consistent in the recruiter screen.
+- **Tracker:** #60, score 4.4/5, status Applied (applied 2026-12-22 in the "Top 10 tonight" batch, per `career-data/data/applications.md` row 60). The form answers are recorded in report 060's Status line (check the tracker note); keep the salary answer consistent in the recruiter screen.
 - **Report:** `career-data/reports/060-yipitdata-2026-12-21.md`. **Legitimacy:** High Confidence (report 060, section G: employer's own Greenhouse board, requisition number, posted pay).
 - **Posting:** https://job-boards.greenhouse.io/yipitdata/jobs/8164264 (Greenhouse job 8164264, requisition REQ-78043156, "US Remote", first published 2026-10-05, updated 2026-11-24, base "anticipated to be $125K"). Still listed on 2026-12-23 in YipitData's public Greenhouse feed, department "MISC" ([Greenhouse job feed](https://boards-api.greenhouse.io/v1/boards/yipitdata/jobs/8164264)). JD file: `career-data/jds/060-2026-12-21_yipitdata_solutions-engineering-analyst.md`.
 - **Title note:** the title is Solutions Engineering Analyst, but the text calls the hire "a Data Validation Analyst (Junior Sales Engineer)" on the GTM Data Validation team in the Corporate practice (posting).
@@ -198,7 +198,7 @@ The new domain and the lack of sales history are the main risks; the take-home m
 - Take-homes in other roles were judged on following the expected method [candidate reports only] (section 2).
 - The form makes reference calls with former managers a final step (section 1).
 - Remote work outside YipitData's offices means income "may be subject to New York State tax withholding" (posting).
-- Sponsorship: the posting will not consider candidates who need visa sponsorship now or in the future (posting); the candidate needs none. No clearance or citizenship line (report 060, section A).
+- Sponsorship: the posting will not consider candidates who need visa sponsorship now or in the future (posting). No clearance or citizenship line (report 060, section A). Settle work authorization at the first call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`).
 - Pay: a single base figure, "anticipated to be $125K" (posting).
 
 ### Inferences

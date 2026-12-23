@@ -197,9 +197,9 @@ The full list is in [site-changes][changes]. Four new interview guides:
 |---|---|---|---|---|---|---|
 | analytics, "Statistics, tests and cases" | [guide=analytics](../site/interview.html?guide=analytics) | 41 | 64 | 89 | analyst, data-ai, bi-ae | cases, ab, stats, product, ba, rounds |
 | coding, "SQL and Python rounds" | [guide=coding](../site/interview.html?guide=coding) | 38 | 87 | 157 | analyst, bi-ae, data-ai | sql, pydata, patterns, practical |
-| dataeng, "Data engineering" | [guide=dataeng](../site/interview.html?guide=dataeng) | 34 | 55 | 140 | data-ai, bi-ae | model, pipes, tools, design, takehome |
+| dataeng, "Data engineering" | [guide=dataeng](../site/interview.html?guide=dataeng) | 34 | 56 | 145 | data-ai, bi-ae | model, pipes, tools, design, takehome |
 | aieng, "Applied AI engineering" | [guide=aieng](../site/interview.html?guide=aieng) | 39 | 52 | 138 | data-ai, analyst | agents, rag, evals, design, basics, product |
-| **Total** | | **152** | **257** | **522** | | |
+| **Total** | | **152** | **259** | **529** | | |
 
 - **Every topic** has an opening question, a spoken model answer of 75 to 225 words, and a chain of 2 to 5 follow-ups with short answers (most have 3 or 4).
 - **What was run.**
@@ -212,7 +212,7 @@ The full list is in [site-changes][changes]. Four new interview guides:
   - coding: `history`, `reconcile`, `service`, `apibuild` and `aitasks`.
   - dataeng: `docs`.
   - aieng: `d-live` and `d-recsys`.
-- **Added to dataeng in the review of 2026-12-23:** 7 sources (the Kafka 4.0 and 4.2 release announcements, Snowflake's page on version 4 of its Kafka connector, and four Databricks pages on Delta Lake, table history, job task dependencies and table update triggers) and 1 drill (`p54`, a 15 minute window count in plain Python), so it lists 140 sources and 55 drills (133 and 54 as first built).
+- **Added to dataeng in the review of 2026-12-23:** 12 sources (the Kafka 4.0 and 4.2 release announcements; Snowflake's pages on version 4 of its Kafka connector and on CREATE INDEX; four Databricks pages on Delta Lake, table history, job task dependencies and table update triggers; PostgreSQL's page on partial indexes; three Redshift pages on unsupported features, sort keys and distribution styles) and 2 drills (`p54`, a 15 minute window count in plain Python; `p55`, indexes for a type 2 dimension), so it lists 145 sources and 56 drills (133 and 54 as first built).
 
 Items added to shared files:
 
@@ -251,7 +251,7 @@ The study map ([research/34][r34] explains it):
 
 **Changed in the review of 2026-12-23 (analytics guide).** `ba-push` and `ba-leaders` moved from Less to More important, because the postings name them: 3 of the 13 analyst postings ask to manage multiple priorities (Affirm's among them, with row BI-033), and 8 of the 13 ask for presenting or explaining findings to leaders, stakeholders or partners; Navy Federal's business analyst posting names both. Rows: BI-120, BI-144, BI-091, BI-124, BI-125, BI-090 and BI-149. The analytics guide now has 21 More and 20 Less important topics, and its new drill `p63` (More) makes the drills 25 and 39. The table above keeps the tags as first set.
 
-**Checked in the review of 2026-12-23 (dataeng guide).** No dataeng tag changed. `spark` and `kafka` stay More important for data engineer interviews: Spark is named in 5 of the 8 saved data engineer postings and required in 3, Kafka, Kinesis or Flink in 4 and required in 2, and screens asked Spark basics directly (DE-027, DE-028, DE-048). Their `why` lines now add that neither is named in the 5 saved analytics engineer and BI postings, so both are Less important for those interviews. The new drill `p54` (More) makes the dataeng drills 42 and 13.
+**Checked in the review of 2026-12-23 (dataeng guide).** No dataeng tag changed. `spark` and `kafka` stay More important for data engineer interviews: Spark is named in 5 of the 8 saved data engineer postings and required in 3, Kafka, Kinesis or Flink in 4 and required in 2, and screens asked Spark basics directly (DE-027, DE-028, DE-048). Their `why` lines now add that neither is named in the 5 saved analytics engineer and BI postings, so both are Less important for those interviews. The new drills `p54` (More) and `p55` (Less) make the dataeng drills 42 and 14.
 
 Where the Less important topics sit:
 - **analytics:** `ab-defend`, `ab-did`, `ab-network`, `ab-strat`, every `ba` topic except `ba-story`, `ba-push` and `ba-leaders`, `c-capacity`, `c-churn`, `c-income`, `pr-north`, `pr-notest`, `rd-gov`, `rd-takehome`, `st-causal`, `st-errors`, `st-tests`.
@@ -443,9 +443,9 @@ Source sites ([counts][counts]):
 - OPM: [structured interviews][opm]
 - Freddie Mac: [values and competencies][fmac] (the competencies named here; its recruitment process article showed no text when checked on 2026-12-23)
 
-**Official documentation the four new guides cite.** The guides hold 522 sources. The main families:
+**Official documentation the four new guides cite.** The guides hold 529 sources. The main families:
 - **coding:** the Python docs (26 links), PostgreSQL (17), pandas (7), Spark, Snowflake, Apache Hive, MDN, NumPy, FastAPI, pytest, Oracle, SQLite, the RFC editor, Pydantic, Stripe's docs, dbt, Apache Arrow, Starlette, Google's API design guide and NIST.
-- **dataeng:** Snowflake (30), Spark (19, 2 of them its source code), Airflow (9), Kafka (8), dbt (7), the Kimball Group (7), Databricks (7), Temporal (4), AWS, Ruff, Microsoft Learn, Great Expectations, Confluent, Debezium, the Python docs, pytest, SQLite and USENIX.
+- **dataeng:** Snowflake (31), Spark (19, 2 of them its source code), Airflow (9), Kafka (8), dbt (7), the Kimball Group (7), Databricks (7), AWS (6), Temporal (4), Ruff, Microsoft Learn, Great Expectations, Confluent, Debezium, the Python docs, pytest, SQLite, PostgreSQL and USENIX.
 - **aieng:** Microsoft Learn (4), Google's developer docs (4), NIST, the Model Context Protocol docs, Hugging Face, the Python docs, scikit-learn, Google Research, Anthropic's platform docs and site, OpenAI's developer docs, the OWASP GenAI project, Ragas, LangChain, LlamaIndex, FastAPI, nginx, New York City's Local Law 144, Cornell's Legal Information Institute, AWS, MDN and arXiv papers.
 - **analytics:** Atlassian, Capital One's careers pages, NIST, Evan Miller's A/B test tools, the Agile Alliance, arXiv, PubMed Central, SAS, the Scrum Guide, SAFe, scikit-learn, Penn State's statistics courses, Columbia public health, OPM, Microsoft Learn, the CFPB, the SEC, Fairfax County, the American Statistical Association and Google's developer docs.
 - **The BI guide's new follow-ups:** Microsoft Learn (Power BI, Fabric and Power Query), Tableau's help pages and blog, and Microsoft Support (Excel).

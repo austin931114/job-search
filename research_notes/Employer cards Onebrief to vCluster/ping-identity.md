@@ -172,7 +172,7 @@ Not on the site yet:
 ## 8. Risks for this candidate
 
 ### Takeaway
-No clearance or citizenship wording. The real risks are the 4-year customer success requirement, missing Salesforce or Gainsight and identity experience, a possible timed cognitive test, after-hours coverage, pay at the low end, and a 2026 pattern of slow or abrupt hiring decisions.
+No clearance or citizenship wording. The real risks are the 4-year customer success requirement, missing SFDC, Gainsight or an equivalent CRM and identity experience, a possible timed cognitive test, after-hours coverage, pay at the low end, and a 2026 pattern of slow or abrupt hiring decisions.
 
 ### Cited Findings
 - No citizenship or clearance line; the form asks only about right to work and sponsorship (as of 2026-12-22; [evaluation report](../../career-data/reports/151-ping-identity-2026-12-22.md)).

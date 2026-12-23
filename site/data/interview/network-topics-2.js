@@ -66,6 +66,9 @@
         "The status must be \"active\". `aws ec2 describe-vpc-peering-connections`",
         "Then the route tables on both sides, the security groups and the network ACLs."
       ],
+      next: [
+        { q: "Two instances sit in two VPCs. Why peering or a transit gateway, and not an internet gateway or a NAT gateway?", a: "Because peering carries the traffic between their private IP addresses, as if the two VPCs were one network. Through an internet gateway, both instances would need public addresses, and the traffic would leave the VPCs. With peering, each side adds a route to the other VPC's range through the peering connection, and the security groups must allow the traffic. In the same Region, a rule can name the other VPC's security group. A peering connection doesn't share gateways either: an instance in VPC B can't use VPC A's internet gateway or NAT device. [[peer-what-is-vpc-peering peer-vpc-peering-basics]]" }
+      ],
       q: "VPC A is peered with B, and B is peered with C. Can A talk to C?",
       a: "No. Peering is not transitive. That means it does not pass traffic on. A and C need their own peering connection, with routes on both sides. The same rule explains more. A cannot use B's internet gateway, its NAT gateway, its VPN or its gateway endpoint for S3. Everything behind B stays behind B. With three VPCs, one more connection is fine. With thirty, it gets out of hand, because each pair needs its own link. Then I would suggest a transit gateway, a central router that all VPCs join once. So when a customer says \"peering is active, but it does not work\", I first ask where the traffic should end. If it should go one step further than the other VPC, the design is the problem, not a rule. I have not run peered VPCs. I would draw the picture with the customer and follow one packet.",
       basis: "bridge",

@@ -886,6 +886,9 @@
         "Console: VPC, Subnets, tab \"Route table\".",
         "`aws ec2 describe-route-tables --filters Name=association.subnet-id,Values=subnet-0abc`. If the list is empty, the subnet uses the main route table."
       ],
+      next: [
+        { q: "Is a new EC2 instance public by default?", a: "It depends on the subnet. In the default VPC, each default subnet is public, because the main route table sends internet traffic (0.0.0.0/0) to the internet gateway, and an instance launched there gets both a public and a private IPv4 address. An instance launched into a nondefault subnet, even in the default VPC, gets no public IPv4 address. Each subnet has a setting for this, and you can change it. If you remove the route to the internet gateway, a default subnet becomes private, and no instance in it can reach the internet. [[vpc-default-subnet]]" }
+      ],
       q: "What makes a subnet public?",
       a: "Only one thing: its route table has a route to an internet gateway. The name of the subnet does not matter, and there is no switch called \"public\". But the subnet alone is not enough. An instance also needs a public IP address, or it cannot talk to the internet through that gateway. And the security group and the network ACL must allow the traffic. So when a customer says \"my instance is in the public subnet, but I cannot reach it\", I check four things in this order. The route to the internet gateway. The public address. The security group. The network ACL. Then I look at the app itself. I have run a web service on an EC2 instance. There I would check the same things: address, open port, running service.",
       basis: "work",
@@ -995,6 +998,9 @@
         "It does not help an instance in a private subnet. The route is still missing."
       ],
       checks: ["`aws ec2 describe-addresses`"],
+      next: [
+        { q: "Can Route 53 point a domain name at that one EC2 server? With which record?", a: "Yes. In the domain's hosted zone I create an A record, which holds an IPv4 address, with the server's Elastic IP as its value. AWS recommends the Elastic IP, because then the server's address never changes. The console's default TTL is 300 seconds, and changes generally reach all Route 53 servers within 60 seconds. If I later release the Elastic IP, I delete the record too. Otherwise it is a dangling record, which someone else can take over. [[r53-routing-to-ec2-instance]]" }
+      ],
       q: "Somebody stopped and started a server at the weekend. Now nobody can reach it, and all settings look the same. What happened?",
       a: "Probably the public IP address changed. A normal public address is given back when the instance stops, and it gets a new one when it starts. The DNS record still points to the old address. So users go to an address that does not belong to us any more. I compare two things: the address that DNS gives, and the address that the instance has now. If they differ, I update the record so that users can come back. A simple reboot does not do this. Only stop and start does. For the long term, I use an Elastic IP, which stays the same. Even better is a load balancer with a DNS name, because then no single server address matters. I have run a web service on an EC2 instance, so I would check this first after every stop and start.",
       basis: "work",

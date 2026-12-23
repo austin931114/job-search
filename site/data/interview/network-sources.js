@@ -565,6 +565,7 @@ window.INTERVIEW.network = {
       u: "https://docs.aws.amazon.com/vpc/latest/peering/troubleshoot-vpc-peering-connections.html"
     },
     "peer-vpc-peering-basics": { t: "VPC peering: How VPC peering connections work", u: "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html" },
+    "peer-what-is-vpc-peering": { t: "VPC peering: What is VPC peering?", u: "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html" },
     "peer-vpc-peering-routing": {
       t: "VPC peering: Update your route tables for a VPC peering connection",
       u: "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-routing.html"
@@ -653,6 +654,7 @@ window.INTERVIEW.network = {
     "r53-routing-policy-multivalue": { t: "Route 53: Multivalue answer routing", u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-multivalue.html" },
     "r53-routing-policy-simple": { t: "Route 53: Simple routing", u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-simple.html" },
     "r53-routing-policy-weighted": { t: "Route 53: Weighted routing", u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html" },
+    "r53-routing-to-ec2-instance": { t: "Route 53: Routing traffic to an Amazon EC2 instance", u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-to-ec2-instance.html" },
     "r53-troubleshooting-domain-unavailable": {
       t: "Route 53: My domain is unavailable on the internet",
       u: "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/troubleshooting-domain-unavailable.html"
@@ -741,6 +743,7 @@ window.INTERVIEW.network = {
     "vpc-configure-subnets": { t: "VPC: Subnets for your VPC", u: "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html" },
     "vpc-custom-network-acl": { t: "VPC: Custom network ACLs for your VPC", u: "https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html" },
     "vpc-default-vpc": { t: "VPC: Default VPCs", u: "https://docs.aws.amazon.com/vpc/latest/userguide/default-vpc.html" },
+    "vpc-default-subnet": { t: "VPC: Default subnets", u: "https://docs.aws.amazon.com/vpc/latest/userguide/default-subnet.html" },
     "vpc-dhcpoptionset": { t: "VPC: Work with DHCP option sets", u: "https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSet.html" },
     "vpc-dhcpoptionsetconcepts": { t: "VPC: DHCP option set concepts", u: "https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSetConcepts.html" },
     "vpc-egress-only-internet-gateway": {

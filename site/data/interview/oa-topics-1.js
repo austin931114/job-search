@@ -68,14 +68,14 @@
       table: {
         head: ["Rank and test", "Employers behind it", "Practice first"],
         rows: [
-          ["1. A take-home or work task", "Clipboard has invited you [[clip_job]]. Carrot, Hologram, BJAK, Capital One, Recidiviz, Shopify, Kin, vCluster, Talkdesk and OVHcloud print one. Honeycomb and Dataiku by report", "A task of 1 to 2 hours with a README, tests and a note on AI use, then a walkthrough with a small live change. Where an invitation gives its own window or walkthrough, the invitation wins"],
-          ["2. HackerRank coding and SQL", "Twilio and Exiger name it [[twilio_res exiger_job]]. Comcast, Affirm, Salesforce and Micron by report", "SQL with exact output (joins, window functions, CTEs) at 15 to 30 minutes a question, and easy or medium Python with edge cases"],
-          ["3. A CodeSignal test", "Capital One names it [[c1_aiml]]. Coinbase named it in 2024 [[cb_blog]], but since March 2026 its engineering test is an AI-assisted coding test on a platform it doesn't name [[cb_blog_ai]]. ElevenLabs by one prep site", "For Capital One: pandas, feature engineering and a classifier judged by precision and recall, in 90 minutes. For others: the first two GCA tasks, done cleanly"],
-          ["4. A recorded video, mostly HireVue", "UnitedHealth Group describes it [[uhg_video]]. Hilton in about 6 reports. Sovos lists a video step", "Eight true stories of 90 seconds to 2 minutes, each tied to a must-have in the posting"],
-          ["5. A speed reasoning test, 12 to 15 minutes for the reasoning part", "Sovos names Criteria [[sovos_privacy]], and an April 2026 applicant describes about 30 minutes with a personality part [[sovos_gd]]. Keeper in one 2025 report [[keeper_gd]]. In 2024 Coinbase described a test of about 30 minutes on cognitive ability and culture fit, vendor not named [[cb_blog]]", "Timed mixed sets at about 18 seconds an item, verbal items first, and a guess on every blank"]
+          ["1. A take-home or work task", "Clipboard has invited you [[clip_job]]. Hologram, BJAK, Capital One, Shopify, Kin, vCluster, Talkdesk and OVHcloud print one, and Carrot a 60-minute performance task [[carrot_job]]. Honeycomb's VP of Engineering describes a coding challenge with a time window [[honeycomb_yeka]]. Your employer cards describe a task or a case at more than 20 others [[cards]]", "A task of 1 to 2 hours with a README, tests and a note on AI use, then a walkthrough with a small live change. Where an invitation gives its own window or walkthrough, the invitation wins"],
+          ["2. HackerRank coding and SQL", "Twilio names it, and an Exiger recruiting posting lists it [[twilio_res exiger_job]]. Salesforce's engineering roadmap has a timed HackerRank take-home [[sf_roadmap]]. Alarm.com and Yugabyte by report, Comcast in older reports, and Affirm and Micron by prep sites [[cards]]", "SQL with exact output (joins, window functions, CTEs) at 15 to 30 minutes a question, and easy or medium Python with edge cases"],
+          ["3. A CodeSignal test", "Capital One names it for AI and machine learning engineers [[c1_aiml]], and data science candidates report it [[c1_ds_report]]. Coinbase named it in 2024 [[cb_blog]], but since March 2026 its engineering test is an AI-assisted coding test on a platform it doesn't name [[cb_blog_ai]]. ElevenLabs by one prep guide [[eleven_aced]]", "For Capital One: pandas, feature engineering and a classifier judged by precision and recall, in 90 minutes. For others: the first two GCA tasks, done cleanly"],
+          ["4. A recorded video, mostly HireVue", "UnitedHealth Group describes it [[uhg_video]]. Hilton in 4 of 9 analyst reports, 3 of them naming HireVue [[hilton_gd hilton_gd2]]. Sovos lists a video step [[sovos_job]]", "Eight true stories of 90 seconds to 2 minutes, each tied to a must-have in the posting"],
+          ["5. A speed reasoning test, 12 to 15 minutes for the reasoning part", "Sovos names Criteria [[sovos_privacy]], and an April 2026 applicant describes about 30 minutes with a personality part [[sovos_gd]]. Keeper in one 2025 report [[keeper_gd]]. In 2024 Coinbase described a test of about 30 minutes on cognitive ability and culture fit, vendor not named [[cb_blog]]. Shopify candidates report a cognitive test, and test-prep sellers name the CCAT for Ping Identity [[cards]]", "Timed mixed sets at about 18 seconds an item, verbal items first, and a guess on every blank"]
         ]
       },
-      why: "The order counts employers, not reports, and it leans on what employers print. About 35 employers from A to E were never searched, because the shared search allowance ran out, so any of them may still send a test.",
+      why: "The order counts employers, not reports, and it leans on what employers print. The first count missed about 35 employers from A to E. Their employer cards, written later the same day, add tests at several of them: see the topic \"Test steps at your other employers, from their cards\". Any employer may still send a test that nobody reported.",
       more: [
         "**Just outside the five:** Amazon's work style survey and work simulation, if the delivery consultant application moves on [[aws_hire]]; the exercise that a county panel may add, at Fairfax, Loudoun and Prince William [[ffx_board]]; Karat, which Exiger names [[exiger_job]]; and at Navy Federal, any test that a posting names, with a link after you apply, which you must finish before the application counts as complete [[navy_faq]].",
         "**One skill runs through most of them: SQL with exact output, under time.** Capital One's analyst test, Affirm's SQL round, Recidiviz's live SQL [[recid_post]], a Snowflake support test and Coinbase's analytics screen all use it, and HackerRank scores a SQL answer all or nothing by default. [[hr_db]]",
@@ -98,7 +98,7 @@
         { q: "An employer is not in the table?", a: "Ask the recruiter which platform and which test it is. Then open that topic." }
       ],
       q: "In one minute, say which test you expect from Capital One, Twilio, Hilton and Fairfax County, and what you would practice for each.",
-      a: "Capital One: a CodeSignal test, because its own careers page names CodeSignal. For a data scientist, one report describes four tasks in 90 minutes on pandas, feature engineering and a model judged by precision and recall, so I would practice those in a notebook with a timer. Twilio: HackerRank, which its candidate page names. Candidate reports describe one to three medium algorithm problems in about 90 minutes, so I would practice two in 90 minutes in Python with edge cases, and I would work alone, because Twilio says an assigned assessment should be done independently. Hilton: a HireVue recorded interview first, in about six reports, so I would prepare eight true stories of under two minutes each. Fairfax County: no posting names a test vendor. The screen is the application form, where the supplemental answers are checked against my work history, and then a panel that may add a practical exercise. So I would write full duties for every job, and practice a short SQL and Excel exercise that I explain out loud.",
+      a: "Capital One: a CodeSignal test, because its careers page names CodeSignal for AI and machine learning engineers and data science candidates report it too. For a data scientist, one report describes four tasks in 90 minutes on pandas, feature engineering and a model judged by precision and recall, so I would practice those in a notebook with a timer. Twilio: HackerRank, which its candidate page names. Candidate reports describe one to three medium algorithm problems in about 90 minutes, so I would practice two in 90 minutes in Python with edge cases, and I would work alone, because Twilio says an assigned assessment should be done independently. Hilton: a HireVue recorded interview first, in 4 of 9 analyst reports, so I would prepare eight true stories of under two minutes each. Fairfax County: no posting names a test vendor. The screen is the application form, where the supplemental answers are checked against my work history, and then a panel that may add a practical exercise. So I would write full duties for every job, and practice a short SQL and Excel exercise that I explain out loud.",
       basis: "know",
       s: "c1_aiml c1_ds_report twilio_res twilio_ai hilton_gd ffx_board"
     },
@@ -241,13 +241,13 @@
           ["Clipboard, Sales Operations Analyst (invited)", "The posting: a made-up company with a mock website and a CRM, AI tools encouraged, then a 30-minute walkthrough with a small live change, then a 30-minute manager interview, and for some an executive talk [[clip_job]]. The invitation you received sets its own window and walkthrough, and it wins over the posting", "About 2 hours, within 48 hours, in the posting"],
           ["Carrot, BI Analytics Engineer", "A performance task after the recruiter, manager and panel rounds [[carrot_job]]", "60 minutes"],
           ["Hologram, Solutions Engineer I", "A take-home technical assessment, then a 60-minute technical interview with a peer [[hologram_job]]", "45 to 60 minutes"],
-          ["BJAK, Applied AI Engineer", "An online assessment or a practical task. Candidates who finish fast are moved up [[bjak_job]]", "Not stated"],
-          ["Capital One, Associate Data Scientist", "A take-home Data Science Challenge before the Power Day, the final round [[c1_expect]]", "Not stated"],
+          ["BJAK, Applied AI Engineer", "An online assessment or a practical task. Candidates who finish fast are moved up [[bjak_job]]. Candidate reports name TestGorilla [[cards]]", "Not stated by BJAK. 30 minutes to about 3 hours in reports"],
+          ["Capital One, Associate Data Scientist", "A take-home Data Science Challenge before the Power Day, the final round [[c1_expect]]. Its FAQ also names a Virtual Job Tryout, an online assessment that takes 20 to 45 minutes on average, depending on the role [[c1_faq]]", "Not stated. One October 2025 report gave about 9 days [[cards]]"],
           ["Recidiviz, Impact Analytics Data Analyst", "Live SQL and pandas interviews [[recid_post]], and a 45-minute technical interview or a take-home [[recid_job]]", "45 minutes, or a take-home"],
-          ["Honeycomb, Forward Deployed Engineer", "Reports of a take-home, then a live review with two engineers [[honeycomb_tp]]", "1 to 3 hours, within 48 hours"]
+          ["Honeycomb, Forward Deployed Engineer", "Its VP of Engineering describes a coding challenge with a time window, sent back as a zip file or a pull request in a private repository, then a debrief with two team members (2025) [[honeycomb_yeka]]", "No length given. A prep site says 1 to 3 hours, within 48 hours [[honeycomb_tp]]"]
         ]
       },
-      why: "About a dozen employers you applied to describe a work task in their own words, more than name any one test vendor.",
+      why: "More than 20 employers you applied to describe a work task or a case, on their own pages or in candidate reports, often only \"if applicable\". That is more than name any one test vendor. [[cards]]",
       more: [
         "**The others that print one:** Shopify's partner solutions architect process starts with a Life Story interview, then an online assessment and a craft assessment, then craft interviews [[shopify_job]]. Kin names a skills assessment where relevant [[kin_job]], vCluster a step called The Challenge [[vcluster]], Talkdesk a challenge or a panel [[talkdesk]], and OVHcloud a practical assessment if relevant [[ovh_faq]]. Dataiku reports describe a prepared role-play demo [[dataiku_df]].",
         "**The AI rule flips by employer.** Clipboard encourages AI tools in its take-home [[clip_job]]. Snowflake bans it in interviews, in take-homes and even in application answers [[snow_ai]]. Ask before you start.",
@@ -295,7 +295,7 @@
           ["Invitations", "Expire after 14 days by default, and the employer can reactivate an expired or declined one [[cs_invites]]"]
         ]
       },
-      why: "Capital One names CodeSignal on its own page, and about 7 candidate reports agree. Coinbase named it in 2024 for product, engineering and design [[cb_blog]], and ElevenLabs is reported by one prep site. [[c1_aiml cs_customers eleven_aced]]",
+      why: "Capital One names CodeSignal on its page for AI and machine learning engineers, and data science candidates report it too [[c1_aiml c1_ds_report]]. Coinbase named it in 2024 for product, engineering and design [[cb_blog]], and one prep guide names it for ElevenLabs. [[cs_customers eleven_aced]]",
       more: [
         "**The data tests fit you better.** The SQL Assessment gives 4 tasks in 60 minutes, from basic SELECT to aggregations, nested queries and complex joins [[cs_sql]]. The Data Science and Data Engineering assessments give 4 tasks in 90 minutes [[cs_ds cs_de]]. The Data Analytics Assessment gives 1 coding task and 14 quiz questions in 70 minutes on downloaded data files. You may explore the files in Excel, Sheets, R or Python, but you write the coding answer in CodeSignal's editor, and outside coding tools are not allowed [[cs_daa]].",
         "**AI-assisted versions have other formats.** The AI-assisted General Coding Assessment is 1 task in 1 hour, the AI-assisted Data Analytics and Data Science tests are 4 tasks in 90 minutes, and AI-assisted Data Engineering is 1 task in 1 hour [[cs_catalog]]. Since April 2026 agentic coding tests have you build with Claude Code, Cursor or Codex inside the test [[cs_agentic_ds]]. Ask which version the invitation is for.",
@@ -475,7 +475,7 @@
           ["Live pads", "AI Assist in Ask, Edit and Plan modes, and every prompt is saved in the playback [[cp_ai]]"]
         ]
       },
-      why: "No employer in your tracker is known to use it. Meta's AI-enabled coding round runs on CoderPad, but Meta is not on your list. [[meta_hi cp_meta]]",
+      why: "Candidate reports on your employer cards name it for Onebrief and Fieldguide engineers and for a Coinbase SQL screen, and a prep guide for ElevenLabs software engineers [[cards]]. Meta's AI-enabled coding round runs on CoderPad, but Meta is not on your list. [[meta_hi cp_meta]]",
       breaks: [
         "Leaving full screen for more than 10 seconds, when the test runs in full screen.",
         "Switching languages on a question that has a database attached, which can cut off the database.",
@@ -545,7 +545,7 @@
           ["Libraries", "Standard libraries only [[cod_libs]]"]
         ]
       },
-      why: "Blind threads, most of them old, name Codility for Microsoft software engineers: the 2022 thread cited here describes 2 problems in 70 minutes, and others 2 to 4 problems in 60 to 140 minutes. None is for procurement, which is your Microsoft role [[ms_blind]]. Optum has 1 report.",
+      why: "Blind threads, most of them old, name Codility for Microsoft software engineers: the 2022 thread cited here describes 2 problems in 70 minutes, and others 2 to 4 problems in 60 to 140 minutes. None is for procurement, which is your Microsoft role [[ms_blind]]. Your employer cards add a Codility test in an undated Inovalon internship report and in a 2020 Shift5 engineer report [[cards]].",
       breaks: [
         "Code that doesn't compile when time runs out.",
         "A second monitor during a proctored test.",
@@ -580,7 +580,7 @@
           ["Time and retakes", "An employer can add up to 90% extra time to a test, so ask before you start if you need it [[tg_settings]]. The link works once, and a retake happens only if the employer allows it. At time-out only submitted answers are kept [[tg_retake]]"]
         ]
       },
-      why: "No employer in your tracker is known to use it. Its tests are short and its rules are strict, so read this if an invitation names it. [[tg_library]]",
+      why: "BJAK is the one employer in your tracker where candidate reports name it, in at least 2 of its reports [[cards]]. Its tests are short and its rules are strict, so read this if an invitation names it. [[tg_library]]",
       breaks: [
         "Skipping a hard question, which scores as wrong and can't be revisited.",
         "Changing the function signature in a coding test, which gives 0%.",

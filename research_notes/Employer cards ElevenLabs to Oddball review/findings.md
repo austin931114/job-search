@@ -84,7 +84,7 @@ Every change was a small edit in place, and the sync hook committed them. Git hi
   - On 2026-10-23 Stagwell bought Publisher First, Inc., doing business as Freestar, for $50.0 million: $30.0 million in 3,442,043 Class A shares and $20.0 million in cash, subject to post-closing adjustments.
   - The sellers can earn up to $60.0 million more if earnings targets are met, plus a share of earnings above those targets, over periods that start on 2027-01-01.
   - The card's figures were right. The index table said 2026-10-26 (the announcement date); fixed to 2026-10-23.
-- Kin Insurance (#70): Kin's public Ashby board says "We will accept applications for this position until January 11, 2027". It is remote and full time, published 2026-12-18, at "$70K – $80K • Offers Equity" (that dash is Ashby's own text). Right as written.
+- Kin Insurance (#70): Kin's public Ashby board says "We will accept applications for this position until January 11, 2027". It is remote and full time, published 2026-12-18, and shows pay of $70K to $80K with "Offers Equity". Right as written.
 - Navy Federal, both open postings (Oracle job records, read 2026-12-23):
   - Associate AI Engineer (#13), job 34618: the record ends at 04:59 UTC on 2027-01-08, the same moment as 11:59 PM Eastern on 2027-01-07.
   - Technology Product Analyst (#86), job 33203: the record ends at 05:00 UTC on 2027-01-06, which is 12:00 AM Eastern, so the last day to apply is 2027-01-05. This confirms reviewer E's correction.
