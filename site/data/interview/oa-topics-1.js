@@ -274,6 +274,38 @@
       basis: "frame",
       s: "clip_job twilio_ai gitlab"
     },
+    {
+      id: "others",
+      group: "start",
+      imp: "less",
+      title: "Test steps at your other employers, from their cards",
+      terms: ["online-assessment", "take-home"],
+      what: "Your employer cards, one for each application, describe test steps at many employers that the topic \"The five tests most likely to reach you\" leaves out. Most rest on one or two candidate reports, often old or for another role, so treat each as a hint and confirm it with the recruiter. [[cards]]",
+      table: {
+        head: ["Kind of step", "Employers, as their cards report it", "Topic to read"],
+        rows: [
+          ["Timed coding test", "Salesforce's engineering roadmap has a timed HackerRank take-home [[sf_roadmap]]. In candidate reports: HackerRank at Alarm.com (90 minutes, 2025) and Yugabyte (India, 2025), Codility at Inovalon and Shift5, CoderPad for Onebrief and Fieldguide engineers, Karat at CircleCI (2025), and a coding test, CodePair or a case at Torc [[cards]]", "\"HackerRank: credit per hidden test case\", or the topic for the platform that the invitation names"],
+          ["SQL or Excel test", "SQL at Boomi (3 questions in 2024) and in older PointClickCare analyst reports, a mostly SQL online test at Affirm, an Excel question in a March 2026 Leidos financial analyst loop, and an Excel test in a Legrand report from Brazil [[cards]]", "\"SQL in a timed test: exact output\" and \"Excel tests: simulations and multiple choice\""],
+          ["Speed reasoning or personality test", "Shopify candidates report a cognitive and a personality test, one naming Criteria. Test-prep sellers name the CCAT for Ping Identity, whose older customer success reports mention a reasoning test. Freestar's application asked about the Culture Index Survey, NICE had an aptitude test in older reports, and a 2025 Testlio report for another role had personality tests [[cards]]", "\"Criteria CCAT and its shorter forms\" and \"Personality questionnaires: answer the same way each time\""],
+          ["Recorded video", "TherapyNotes: a one-way video and a timed test of about 1.5 hours, in one 2026 software engineer report. Hilton: the video due within 7 days, in one report [[cards]]", "\"HireVue: recorded answers scored from the transcript\""],
+          ["Take-home with a deadline", "About a week at CircleCI, Telnyx and YipitData and for a Launchmetrics case, 24 to 48 hours at Testlio and Affirm, a few days at Spreedly, about 3 days of work at SentiLink, 2 hours at Socure, a deadline at Sereact, and an older 10-day project at EverHealth [[cards]]", "\"Take-homes and work tasks at your employers\""],
+          ["Case, demo or role play", "Acquia, Appfire, Appspace, Dataiku, MeridianLink, Quest Analytics, Roo, SingleStore, Solen, Talkdesk, UserGems and Vantage, often only \"if applicable\" [[cards]]", "The employer's own card"]
+        ]
+      },
+      why: "When an invitation arrives, find the employer here, then read the topic for that kind of test. The cards were written on 2026-12-23 and are still being updated, so open the employer's card for the dates and the sources.",
+      breaks: [
+        "Treating one old report as the employer's rule.",
+        "Missing a deadline that starts when the link is sent: one Hilton report gave 7 days for the video."
+      ],
+      checks: [
+        "Open the employer's card in career-data/interview-prep for the dates and the sources behind each step.",
+        "Ask the recruiter which platform it is, how long it takes, and the rule on AI tools, as in the topic \"When the invitation arrives: what to ask\"."
+      ],
+      q: "A Boomi recruiter writes that a SQL test comes next. What do you do in the next hour?",
+      a: "First I ask the recruiter three things in writing: which platform it runs on, how long it is, and whether AI tools or documentation are allowed. Boomi's card has older reports of a SQL test with 3 questions in 30 to 45 minutes, but reports from 2023 and 2024 may not match today's test. Then I practice under a timer: three SQL questions in 40 minutes, with joins, a GROUP BY with HAVING, and one window function, checking the exact columns, the rounding and the row order that each task asks for, because a platform such as HackerRank scores a SQL answer all or nothing by default. Last, I plan the station for the day before the test: the Mac, the latest Chrome, and every other app closed.",
+      basis: "know",
+      s: "cards hr_db"
+    },
 
     // ------------------------------------------------------------ coding and SQL tests
     {
@@ -510,7 +542,7 @@
           ["Integrity and a redo", "Recorded. Flags don't change the score or stop the interview, you are not told of them, and the employer decides [[karat_integrity]]. Where the employer offers a Redo, an email after the interview gives you 24 hours to ask for one, and both results go to the employer [[karat_redo]]"]
         ]
       },
-      why: "Exiger's own recruiter posting names Karat for technical assessments, but not for which roles. [[exiger_job]] No other employer in your tracker is known to use it.",
+      why: "Exiger's own recruiter posting names Karat for technical assessments, but not for which roles [[exiger_job]]. Candidate reports describe a live Karat round at CircleCI in 2025 and at Twilio in October 2026 [[cards twilio_gd26]].",
       breaks: [
         "Spending ten minutes looking for a better approach before anything works.",
         "Saying \"done\" before checking edge cases.",

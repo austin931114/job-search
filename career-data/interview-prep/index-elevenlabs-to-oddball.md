@@ -247,5 +247,28 @@ These are the [tracker](../data/applications.md) rows (as of 2026-12-23) for emp
 - The owner's two rules (added 2026-12-23): a topic or round is tagged Can skip only with evidence that the round does not test it, because a lack of reports is not evidence (an earlier assessment study cut Spark, Hadoop and networking for lack of reports, and the real test asked about all three); and each card records the questions candidates actually reported, paraphrased and cited, with how deep the follow-ups went, flagged [candidate reports only], while online tests are described by topic and depth only.
 - Evidence: no card is rated Strong; 11 are Medium and 31 Weak. Each card's "Evidence strength" line gives its reason in one sentence. Read [candidate reports only] as one or a few people's experience.
 - Nash's documentation pages (webhooks and errors) and its home page held text aimed at AI tools; the researcher and the reviewer ignored it.
-- Refresh: late on 2026-12-23 the cards' study lists were refreshed to link 155 more subjects added to the site that day (industry, online test, hiring and role subjects), and the cards' "Missing from the site" lines were rewritten to match.
+- Refresh: late on 2026-12-23 the cards' study lists were refreshed to link the subjects added to the site that day (industry, online test, hiring and role subjects), and the cards' "Missing from the site" lines were rewritten to match. By 15:45 the cards had 233 links to 62 of the 72 subjects added that day, against 65 links to 29 of them at 13:52 (counted from the repository history in the review).
 - The site keeps changing. The cards' "Missing from the site" lines, and the lists above, rest on word searches of the site late on 2026-12-23. A subject added after that may cover an item still listed as missing, so search the site before studying an item from another source.
+
+## Review 2026-12-23 (Less important)
+
+A second pass on 2026-12-23 checked every card against its sources, the public repository rules, the practice site and the tracker. Eight reviewers took one group of cards each, and a coordinator checked their key claims again. The full record, with one row per card, is in [the review findings](../../research_notes/Employer%20cards%20ElevenLabs%20to%20Oddball%20review/findings.md).
+
+- Facts checked: 1,614 by the reviewers and about 45 more by the coordinator. Wrong: 280 in all, and 279 are fixed. The one left is the date of a Leidos panel report, marked unclear because the sources disagree.
+- No evidence rating changed: 0 Strong, 11 Medium and 31 Weak.
+- Every card now has Process in one line, Study first and Biggest risk under its title, as the Onebrief to vCluster cards do. Study first is always the card's first three More important subjects, and the table above matches each card.
+- Main corrections:
+  - Closing days:
+    - Navy Federal, Technology Product Analyst (#86): the last day to apply is 2027-01-05, not 2027-01-06.
+    - Both Hilton jobs end a day earlier in Eastern time than their record dates suggest: the last full days are 2027-01-21 (#92) and 2027-01-30 (#68).
+    - Loudoun County, IT Technician (#52): the posting closed on 2026-12-21; it had been listed as Continuous.
+  - Public repository rules:
+    - Names of staff below the CEO and founders removed from 20 cards and their notes.
+    - The owner's form answers removed from 3 cards and one note.
+    - Wording that implied the owner's status removed from the Oddball and Exiger cards.
+  - ElevenLabs (#79): the online test's pass rule was reversed. A prep site says partial scores have not been enough, and reports differ on the platform.
+  - Evio, Associate AI Software Engineer (#49): its one candidate report was for another company named EVIO, so the card now has none.
+  - Fairfax County (#20): a place on the Referred List does not guarantee an interview, and pay normally starts at the range minimum, below $80,000.
+  - Holder (#16): more than 90% of Holder's work, not of its clients, comes from repeat clients, and the posting's 2026-12-02 refresh is shared by most of Holder's board.
+  - Leidos (#53): the page now gives "Location: Reston, VA"; the earlier remote header came from a page rule that was removed.
+- Tracker: all 42 Applied rows in this range have a card (rechecked about 17:30). The tracker, report and site problems this review found but did not edit are listed in the findings for you to decide.

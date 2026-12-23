@@ -5,7 +5,7 @@
 **Report:** [023](../reports/023-talkdesk-2026-12-17.md)
 **Tracker:** #23, score 4.0/5, status Applied (as of 2026-12-23); applied 2026-12-17
 **Researched:** 2026-12-23
-**Sources:** 6 to 9 Glassdoor reviews (solutions engineering roles, read as search summaries because Glassdoor pages are blocked; which detail belongs to which review is partly uncertain), 0 Blind posts (searched: 3 posts and a referral thread with no interview detail), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched, none), 0 1point3acres or other Mandarin posts (searched, none), 0 other candidate reports, 6 employer pages, 9 news and other (6 to 9 candidate reports in all, 2 to 5 of them from 2025 or 2026; none for the associate title). Not searched: Reddit and Indeed (both blocked).
+**Sources:** 6 to 9 Glassdoor reviews (solutions engineering roles, read as search summaries because Glassdoor pages are blocked; which detail belongs to which review is partly uncertain), 0 Blind posts (searched: 3 posts and a referral thread with no interview detail; seen 2026-12-23, not re-read: blocked), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched, none), 0 1point3acres or other Mandarin posts (searched, none), 0 other candidate reports, 7 employer pages, 8 news and other (6 to 9 candidate reports in all, 2 to 5 of them from 2025 or 2026; none for the associate title). Not searched: Reddit and Indeed (both blocked).
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Medium: Talkdesk's own hiring page and several solutions engineering reports from 2023 to 2026 agree on the steps and on a demo built on a Talkdesk instance, but every report comes through Glassdoor search summaries, none is for this associate title, and no follow-up depth is recorded.
 **Process in one line:** recruiter, hiring manager and/or team (sometimes a director or VP), then the "Challenge/Panel": a demo you build on a Talkdesk instance for a made-up client and present to a panel, sometimes followed by a sales director; then a verbal and a written offer; 4 weeks to more than 2 months; no coding or online test reported.
@@ -20,7 +20,8 @@
 - Biggest gap and the answer: no sales demo or contact center work. Say so, then show the AI agent work you have built and the demo you built for them. The posting calls the job "a developmental role for high-potential early talent" (as of 2026-12-17; [1]), so coachability counts as much as what you know.
 - Recording: Talkdesk records and transcribes interviews with BrightHire, and its consent question on the form says "Declining will not affect your candidacy" (as of 2026-12-17; [21]). Do not run your own notetaker.
 - Best "why us" fact: Gartner named Talkdesk a Leader for contact center software (CCaaS) in 2025, its fifth time, and again in 2026 (as of 2025-09-10 and 2026-10-22; [5] [6]); in June 2026 it launched Agent Builder, which tests an agent before a human approves it for customers (as of 2026-06-23; [9]).
-- Region: the title says "(West)" and the posting says "Remote - United States" (as of 2026-12-17; [1]), and the form asked whether you live in the hiring region ([21]). Ask the recruiter what that region covers, decide before the call which hours you can cover for a Western territory, and say it plainly.
+- Region: the title says "(West)" and the posting says "Remote - United States" with no residence rule; the form asks whether you live in the hiring region or would relocate, and defines no region (as of 2026-12-23; [1] [21]). Ask the recruiter what that region covers, decide before the call which hours you can cover for a Western territory, and say it plainly.
+- Pay, test, travel and dates: OTE (on-target earnings, base plus commission or bonus) is $124,000 to $164,000 and the base is not posted; a common 70/30 to 80/20 split would put the base near $87,000 to $131,000, an estimate, not a Talkdesk figure (as of 2026-12-23; [1] [19]), so get the base before naming a number. No account from 2023 to 2026 mentions a coding or online test [candidate reports only] ([12] [13] [14]). Travel is as needed, with no percentage. There is no closing date: the posting went up in October 2026 and was still open on 2026-12-23 ([1]).
 
 ## Interview steps, in order (More important)
 
@@ -34,26 +35,26 @@
 | 6 | Offer | A verbal offer from the recruiter, then a written offer | Recruiter | Not a test | [2] |
 | - | Online test or coding | Not reported in any account from 2023 to 2026 | None | None | [12] [13] [14] [candidate reports only] |
 
-Typical: 4 to 5 conversations. Time to offer: 4 weeks in April 2023 ([12]) to more than 2 months in an undated account, which ended in a cancellation over headcount; another reviewer waited a long time after "hours of work" on a panel demo [candidate reports only] (search summaries, read 2026-12-23; [13]). Talkdesk's page gives no timelines (read 2026-12-23; [2]), and Blind holds no Talkdesk interview detail (read 2026-12-23; [15]).
+Typical: 4 to 5 conversations. Time to offer: 4 weeks in April 2023 ([12]) to more than 2 months in an undated account, which ended in a cancellation over headcount; another reviewer waited a long time after "hours of work" on a panel demo [candidate reports only] (search summaries, read 2026-12-23; [13]). Talkdesk's page gives no timelines (read 2026-12-23; [2]), and Blind holds no Talkdesk interview detail (seen 2026-12-23; not re-read: blocked; [15]).
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter (More important)
-- What they probe: "typical getting-to-know-you questions" (February 2025, Montreal; [13]) [candidate reports only]. An undated Singapore review: your personal goals, why Talkdesk, why this role [candidate reports only] ([13]). Follow-up depth: not reported.
-- Likely: why solutions engineering, why Talkdesk, and why an associate role with your years of experience; which hours you can cover for the West; travel "as needed" [inferred from JD] (as of 2026-12-17; [1]).
-- Your angle: pay is posted as OTE (on-target earnings, base plus commission or bonus) of $124,000 to $164,000, base not posted (as of 2026-12-17; [1]). Ask for the base and variable split and how often the target is met before naming a number, then give a narrow range inside what they say (site topic `hire-pay`).
+- What they probe: standard getting-to-know-you questions (February 2025, Montreal; [13]) [candidate reports only]. An undated Singapore review: your personal goals, why Talkdesk, why this role [candidate reports only] ([13]). Follow-up depth: not reported.
+- Likely: why solutions engineering, why Talkdesk, and why an associate role with your years of experience; which hours you can cover for the West; travel [inferred from JD] (as of 2026-12-17; [1]).
+- Your angle: ask for the base and variable split of the posted OTE, and how often the target is met, before naming a number; then give a narrow range inside what they say (site topic `hire-pay`).
 
 ### Hiring manager and team (More important)
 - What they probe: "What do you understand about CXA?" came up in the early rounds in February 2025 (rated difficult) and in a May 2026 Porto review [candidate reports only] ([13]). Follow-ups: not reported in either.
-- Likely: tell us about a time you learned a new technology fast; feedback that changed how you work; explain an AI agent, or a model's limits, to a contact center director who is not technical; what would you write down after a discovery call? [inferred from JD] (the posting asks associates to help "document customer requirements, business objectives, technical considerations, integration needs, risks, and next steps"; as of 2026-12-17; [1]).
+- Likely: tell us about a time you learned a new technology fast; feedback that changed how you work; explain an AI agent, or a model's limits, to a contact center director who is not technical; what would you write down after a discovery call? [inferred from JD] (the posting asks associates to help document requirements, objectives, integration needs, risks and next steps; as of 2026-12-17; [1]).
 - A likely follow-up chain for CXA, not reported: how an agent differs from a scripted bot or a phone menu; how guardrails and the hand-off to a human work; how you would show the result in reporting [inferred from JD].
 - Your angle: the human-in-the-loop LLM agent at Proptimal ([Agentic] in the story bank) is your hand-off story, and the Volvo Cars support story ([Efficiency]: processing time cut 90%) shows a contact-center-like result.
 
 ### Challenge/Panel: the demo (More important)
 - What they probe: set up a Talkdesk instance and present the product against a made-up client's pain points (2026, Porto); a demo presentation to a panel, possibly followed by a sales director (2026); a 90-minute case with a full presentation and a custom demo (Porto, 2025 or 2026); in April 2023 a current Solutions Engineer helped the candidate prepare for the panel [candidate reports only] ([12] [13] [14]).
-- Reported (1 report, 2026): the panel plays the buyer: "My current system already integrates with Salesforce. Why is yours better?" Follow-ups: not reported [candidate reports only] ([13]).
+- Reported (1 report, 2026): the panel, playing the buyer, said its current system already integrates with Salesforce and asked why Talkdesk is better. Follow-ups: not reported [candidate reports only] ([13]).
 - Reported (1 report, April 2023, Solutions Engineer title): describe a complex deal and how you went about it. Follow-ups: not reported [candidate reports only] ([12]).
-- The posting's bar: product demonstrations that show how Talkdesk can "drive measurable business outcomes", and technical ideas explained "in a clear, simple, and business-oriented way" (as of 2026-12-17; [1]).
+- The posting's bar: demos that tie Talkdesk to measurable business outcomes, and technical ideas explained simply in business terms (as of 2026-12-17; [1]).
 - Prepare: when the panel is offered, ask for the brief, the length, the audience and whether you get a trial instance; ask for a dry run with a Solutions Engineer, as the 2023 candidate had. For the Salesforce objection, ask what the current setup cannot do today, then show only the piece that fills that gap [inferred from JD]. No scoring rubric has been published.
 
 ### Director, VP or sales director (Less important)
@@ -63,8 +64,8 @@ Typical: 4 to 5 conversations. Time to offer: 4 weeks in April 2023 ([12]) to mo
 ## Values and the behavioral round (More important)
 
 - Talkdesk names five values: COURAGEOUS INNOVATION, CUSTOMER OBSESSED, DIVERSITY, EQUITY & INCLUSION, TRUST AND TRANSPARENCY, and COMMUNITY AND ENVIRONMENTAL GIVING (page published 2026-11-10; [3]).
-- The posting wants someone "curious, coachable, customer-focused, technically minded" and says a go-getter attitude "is a must" (as of 2026-12-17; [1]).
-- The hiring page calls interviews "a two-way street" and says "Come with questions." (read 2026-12-23; [2]).
+- The posting wants someone curious, coachable, customer-focused and technically minded, and calls a go-getter attitude a must (as of 2026-12-17; [1]).
+- The hiring page calls interviews a two-way conversation and asks you to bring questions (read 2026-12-23; [2]).
 - No behavioral rubric was found (read 2026-12-23; [2] [3]).
 
 Stories to have ready:

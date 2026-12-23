@@ -3,8 +3,8 @@
   var G = window.INTERVIEW.oa;
 
   G.ideas = [
-    { imp: "more", t: "\"Nothing found\" is not \"no test\"", d: "About 35 employers in your tracker were never searched, and a test that nobody reported can still arrive. Ask the recruiter which platform and which test it is." },
-    { imp: "more", t: "A work task is the most common screen", d: "About a dozen of your employers describe a take-home or a task in their own words. Clipboard's is in hand: about 2 hours, then a 30-minute walkthrough with a small live change. [[clip_job]]" },
+    { imp: "more", t: "\"Nothing found\" is not \"no test\"", d: "Your employer cards found tests that the first search missed, and a test that nobody reported can still arrive. Ask the recruiter which platform and which test it is. [[cards]]" },
+    { imp: "more", t: "A work task is the most common screen", d: "More than 20 of your employers describe a take-home, a task or a case, on their own pages or in candidate reports [[cards]]. Clipboard's is in hand: about 2 hours, then a 30-minute walkthrough with a small live change. [[clip_job]]" },
     { imp: "more", t: "Only submitted work scores", d: "CodeSignal drops code that you never submitted, HackerRank scores nothing for code never run or submitted at time-out, and TestGorilla gives 0% to code that throws an error or times out. Submit early and often. [[cs_gca_rules hr_timeout tg_coding]]" },
     { imp: "more", t: "SQL with exact output is the skill with the most payoff", d: "HackerRank scores a SQL answer all or nothing by default, and the columns, the row order when the task asks for one, and 9.0 versus 9 all count. Round, cast and sort as the task asks. [[hr_db]]" },
     { imp: "more", t: "Never leave a speed item blank", d: "The CCAT has no penalty for a wrong answer, and PI counts only right ones. Wonderlic weighs the effect of guessing and advises a best guess, so guess quickly and with thought. [[ccat_prep pi_score wl_cog]]" },

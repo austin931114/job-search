@@ -481,13 +481,13 @@ Topic ids below are written `coding#topic`; drills are `coding#pN`.
 | PY-047 | Missing | Covered | coding#greedy next0 (every account ends with $100) | |
 | PY-049 | Shallow | Covered | coding#p33 (a stack of iterators, order kept), coding#backtrack next2 (too deep), coding#tests (empty input, bad types: say the rule and test it) | |
 | PY-051 | Shallow | Covered | coding#hashmap next1 (two hops with a Counter, skipping the user and accounts already followed, a tie rule), coding#p4 and dai-sql-s01 (the SQL anti-join) | |
-| PY-052 | Shallow | Covered | coding#heap (this exact problem: one heap per category, `(rating, -id)` for the tie, O(n log k)), coding#p17 (the SQL version) | |
+| PY-052 | Shallow | Covered | coding#heap (this exact problem: one heap per category, `(rating, -id)` for the tie, O(n log k)), coding#nth next0 and coding#p17 (per-group DENSE_RANK and ROW_NUMBER in SQL) | |
 | PY-053 | Shallow | Covered | coding#etl (flatten nested fields, dedupe keeping the first ingest, replace the whole day, late events by event date, tests with `tmp_path` and two runs) | Writing Parquet with partitions (pyarrow or `to_parquet`) is not shown; the day-by-day replace is. |
 | PY-054 | Shallow | Covered | coding#etl (each line checked, bad lines kept with numbers, dedupe, event date), coding#bigfile next0, pd-11 and py-17 (NULL against zero), dai-mod (grain first, for the DDL), dai-dbg-s03 (skew) | No single worked chat-log design; every piece is taught. |
 | PY-056 | Shallow | Covered | coding#pandas (merge with `validate` and `indicator`, `fill_value` against `fillna`, missing months with `reindex` on a `period_range`), coding#p36, coding#p37 | Reading several CSV files into one frame is not shown (one `concat`). |
 | PY-062 | Shallow | Covered | coding#window (this exact problem: best starts at the first window, k checks), coding#tests (its test cases), coding#p27 | |
 | PY-066 | Shallow | Covered | coding#bigfile (a `tail` that seeks from the end in binary and reads backward in blocks, tested) | |
-| PY-067 | Shallow | Covered | coding#bfs next1 (components by BFS from each unseen node, or union-find), next0 (islands) | Union-find is named, not coded. |
+| PY-067 | Shallow | Covered | coding#bfs next1 (components by BFS from each unseen node, or union-find), next0 (islands) | Union-find is named here and coded in coding#aitasks (record matching). |
 | PY-068 | Missing | Covered | coding#lru (dict plus doubly linked list with dummy ends, dry run, time to live with a clock passed in, O(1)), coding#p31, coding#p42 | |
 | PY-069 | Shallow | Covered | coding#heap next0 and `least_time` (the formula, checked against a heap simulation, the frame drawn out), coding#p39 | |
 | PY-070 | Missing | Shallow | coding#greedy (net balances, two-heap greedy settlement, why it is not always the fewest, the 4 against 3 example), coding#p41 | Code for the true fewest transfers (a search over groups that sum to zero), which is what this problem asks for. |

@@ -444,7 +444,7 @@ How it was done:
 | AI-012 | ai-takehome | Shallow | Covered | `aieng#a-loop`, `aieng#d-store`, `aieng#a-state` | Nothing named |
 | AI-013 | agent-design | Shallow | Covered | `aieng#a-state` (a checkpoint per step in PostgreSQL, runs and steps tables in SQL, an append-only audit log), `aieng#a-design`, `aieng#a-frame` (production checkpointer) | Nothing named |
 | AI-016 | llm-system-design | Shallow | Covered | `aieng#d-stream` (the question itself), `aieng#d-lb` (proxy and load balancer), `aieng#d-store` (save each message when it happens), `aieng` p43, p44 | Nothing named |
-| AI-019 | llm-system-design | Shallow | Covered | `aieng#r-design` (version 1 and at scale, index split by tenant or business unit), `aieng#a-state`, `aieng#r-access` | Read replicas are not named |
+| AI-019 | llm-system-design | Shallow | Covered | `aieng#r-design` (version 1 and at scale, index split by tenant or business unit), `aieng#a-state`, `aieng#r-access` | Nothing named: the review of 2026-12-23 added replicas, partitions and a model change to `aieng#r-design` |
 | AI-020 | llm-embeddings | Shallow | Covered | `aieng#r-explain` (follow-up: inverted index against a nearest-neighbor index), `aieng#b-embed` (HNSW) | Nothing named |
 | AI-025 | llm-embeddings | Shallow | Covered | `aieng#b-embed` (the receipts and card transactions question itself: filters, cosine, a threshold set on labeled pairs, how to measure it) | No runnable notebook code |
 | AI-033 | new:frameworks | Shallow | Covered | `aieng#a-frame` (plain loop, LangGraph, LlamaIndex and MCP, each with when to pick it) | Nothing named |
@@ -458,14 +458,14 @@ How it was done:
 | AI-065 | llm-cost-latency | Shallow | Covered | `aieng#d-cost` (the question itself; checks run beside retrieval, tested timing), `aieng` p31, p43 | Nothing named |
 | AI-066 | agent-design | Shallow | Covered | `aieng#a-frame` (the question itself), `aieng#a-define` (ReAct), `aieng#a-state`, `aieng#a-design` (routing with a small model) | Nothing named |
 | AI-067 | rag-retrieval-rerank | Shallow | Covered | `aieng#r-defend` (the question and all three follow-ups: what vector-only search missed, chunk sizes tested on labeled questions, MTEB then your own set, RRF), `aieng` p23 | Nothing named |
-| AI-077 | rag-design | Shallow | Covered | `aieng#r-design` (the question itself: version 1, then sync per source, partitions, a cache, a smaller model), `aieng#r-access` | Read replicas are not named |
+| AI-077 | rag-design | Shallow | Covered | `aieng#r-design` (the question itself: version 1, then sync per source, partitions, a cache, a smaller model), `aieng#r-access` | Nothing named: the review of 2026-12-23 added replicas to `aieng#r-design` |
 | AI-080 | rag-design | Shallow | Covered | `aieng#d-monitor`, `aieng#e-online`, `aieng#e-offline`, `aieng#r-debug` | Nothing named |
 | AI-097 | rag-chunking | Shallow | Covered | `aieng#r-design` (a parser per file type, OCR, page numbers, a dead-letter queue), `aieng#r-fresh` (versions, near-duplicates), `aieng#d-docs` | Nothing named |
 | AI-101 | llm-system-design | Shallow | Covered | `aieng#d-docs` (the question itself: signed multipart upload, a job id, page limits, harmful files) | Nothing named |
 | AI-103 | ai-product-sense | Shallow | Covered | `aieng#ps-metrics`, `aieng` p49 | Nothing named |
 | AI-108 | llm-basics | Shallow | Covered | `aieng#b-sampling` (follow-up on creative output, and the prompt as the main lever) | Nothing named |
 | AI-109 | llm-finetune-vs-rag | Shallow | Covered | `aieng#b-choose` (follow-ups on synthetic data and on proving a fine-tune), `aieng#e-offline` | When synthetic data helps is one phrase |
-| AI-110 | llm-evals | Shallow | Covered | `aieng#ps-metrics` (follow-up on efficiency per successful task), `aieng#d-cost`, `aieng#e-offline` | Tokens per second and GPU use on your own servers |
+| AI-110 | llm-evals | Shallow | Covered | `aieng#ps-metrics` (follow-up on efficiency per successful task), `aieng#d-cost`, `aieng#e-offline` | GPU use on your own servers. The review of 2026-12-23 added time to first token, time between tokens and tokens per second to `aieng#d-cost` |
 | AI-112 | ai-product-sense | Shallow | Covered | `aieng#ps-metrics` (the question itself) | Nothing named |
 | AI-116 | ai-takehome | Shallow | Covered | `aieng#a-loop` (follow-up: add evals), `aieng#e-offline`, `aieng` p42 | Nothing named |
 | AI-117 | agent-design | Shallow | Covered | `aieng#a-design` (a prompt and output format per step, routing, checks in code), `aieng#a-fail`, `aieng#ps-prompt` | Nothing named |
