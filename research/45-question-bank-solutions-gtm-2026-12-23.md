@@ -398,7 +398,8 @@ The tags below were checked on 2026-12-23. These are suggestions, and no score d
 - `sel-12` (behavioral questions inside technical rounds): Less important. [scoring_fde.md][s-fd] suggests More important (FD-36, FD-94).
 - `support#t-y-product` "Homework on the product": Less important. [scoring_se_partner.md][s-se] suggests More important for the solutions roles: 7 of its rows ask about the employer's product (12 in the whole bank), and all 10 solutions postings name the product or domain, often as a gate.
 - `design#t-migrate` "Replace an old system: move, check, switch, and a way back": Less important. [scoring_impl_gtm.md][s-im] suggests More important on the implementation sheet, where postings call migrating data the core skill.
-- Subject `dash`: Less important on the bizops rounds and absent from the gtm take-home. [scoring_impl_gtm.md][s-im] suggests More important on the bizops interview round and Less important on the gtm take-home (GT-10, GT-42).
+- Subject `dash`: Less important on the bizops interview and business case rounds, and absent from the gtm take-home. [scoring_impl_gtm.md][s-im] suggests More important on the bizops interview round and Less important on the gtm take-home (GT-10, GT-42).
+- Not checked for this note: two more suggestions in part 5b of [scoring_impl_gtm.md][s-im], prompt `all-b11` (strengths) as More important for the solutions and revops roles (GT-18, GT-28), and a higher tag for the `ana-excel` heading "Cleaning imported data" for implementation analysts (IM-56).
 
 ### For other sessions' files
 
