@@ -10,7 +10,7 @@ Yes: after today's fixes, the prep for the support, cloud and infrastructure job
 |---|---|---|
 | Claims checked | about 1,016 | The nine checks' own numbers added up; three of them are round numbers. 89 were claims in a private file, 29 were lab and certificate answers checked by running them, 15 were checked only against the record of 2026-12-22. The two Key terms editors checked the facts of their 22 new cards, without a count |
 | Facts fixed | **64** | **43 in tracked site files** (7 of them also in a research note, 3 also in a private file). **1 only in a tracked research note. 20 only in private files.** The private files had 27 fixes of 23 facts, 3 of which were also fixed in the site |
-| Topics added | **34, plus 2 customer cases** | 23 for data center and county IT, 6 in the Deployment guide, 3 for DevOps, 1 for networking, 1 for Linux. Also added: 35 quiz questions, 1 practice question, 57 term cards, 8 review-sheet ideas, 3 recall cards, 1 study sheet with 3 rounds, 3 subjects |
+| Topics added | **34, plus 2 customer cases** | 23 for data center and county IT, 6 in the Deployment guide, 3 for DevOps, 1 for networking, 1 for Linux. Also added: 35 quiz questions, 1 practice question, 57 term cards, 8 review-sheet ideas, 3 recall questions, 1 study sheet with 3 rounds, 3 subjects |
 | Tags added | **379** | 376 by the checks, 3 by the coordinator |
 | Tags changed | **48** | 27 lowered and 21 raised. 44 by the checks, 4 applied by the coordinator in shared files from the checks' proposals |
 | 60-second answers added | **133** | "Say it in 60 seconds" callouts in study sections: 132 by the checks, 1 by the coordinator |
@@ -374,14 +374,14 @@ Candidate reports read as search summaries (Amazon, Microsoft, Google, Equinix),
 | 35 | Certifications: A+, Network+ and Server+ | `dct-hire` How hiring works | Less | [CompTIA A+][comptia-a], [CompTIA blog][comptia-blog] |
 | 36 | Spanning tree and TTL | `dct-cli` Linux and network commands | Less | 3 sources (Amazon, Google and Equinix reports) |
 
-Also new: the heading "Boot, step by step" in `sup-linux`, made from existing text and tagged More (boot in 10 of 16 AWS reports). Other additions: 35 quiz questions (`os-25` to `os-27`; `cicd-10` to `cicd-12` and `iac-14`; `hw-13`, `hw-14`, `dg-13`, `dg-14`, `sf-13`, `sf-14`, `st-13`, `st-14`, `rk-16`, `rk-17`; `its-01` to `its-18`), 1 practice question on business reviews in the incident guide, 57 term cards (1 Linux, 4 support rounds, 2 deployment, 28 data center and IT, 22 by the Key terms editors), 8 review-sheet ideas, 3 recall cards, and follow-ups and deep points in the support, incident and DevOps guides.
+Also new: the heading "Boot, step by step" in `sup-linux`, made from existing text and tagged More (boot in 10 of 16 AWS reports). Other additions: 35 quiz questions (`os-25` to `os-27`; `cicd-10` to `cicd-12` and `iac-14`; `hw-13`, `hw-14`, `dg-13`, `dg-14`, `sf-13`, `sf-14`, `st-13`, `st-14`, `rk-16`, `rk-17`; `its-01` to `its-18`), 1 practice question on business reviews in the incident guide, 57 term cards (1 Linux, 4 support rounds, 2 deployment, 28 data center and IT, 22 by the Key terms editors), 8 review-sheet ideas, 3 recall questions, and follow-ups and deep points in the support, incident and DevOps guides.
 
 ### Tags added, by area
 
 | Area | Tags added | Where |
 |---|---|---|
 | Networking | 34 | 27 Networking quiz items for support, which had none (17 More, 10 Less); 6 topics in `sup-net` (5 More, 1 Less); the new DNS company topic (Less) |
-| Linux, OS, logs and scripts | 36 | 28 on items that had none: 4 `sup-linux` headings and 3 recall cards (More), 11 data center quiz items (6 More, 5 Less), 4 data center terms (2 More, 2 Less), 6 terms for a second role (`dmesg` and `lsblk` More for dc-tech; `exit-status`, `set-lookup` and `big-o` Less and `edge-case` More for solutions). 8 on new items |
+| Linux, OS, logs and scripts | 36 | 28 on items that had none: 4 `sup-linux` headings and 3 recall questions (More), 11 data center quiz items (6 More, 5 Less), 4 data center terms (2 More, 2 Less), 6 terms for a second role (`dmesg` and `lsblk` More for dc-tech; `exit-status`, `set-lookup` and `big-o` Less and `edge-case` More for solutions). 8 on new items |
 | Web, HTTP, APIs and sign-in | 0 | every item already had one |
 | Support process, incidents and TAM | 20 | 7 headings in `sup-lp` and `sup-sup` (3 More, 4 Less), 4 term cards (2 More, 2 Less), 1 practice question (Less), 8 review-sheet ideas (More) |
 | AWS core and the data profiles | 112 | 22 guide topics (15 More, 5 Less, 2 Can skip, in `sup-core`, `sup-db`, `sup-bd`, `sup-an`, `sup-ml`) and 90 quiz items for support (64 More, 26 Less): aws-core 27, bigdata 16, analytics 20, aiml 24, and `llm-02`, `strm-18`, `cloud-13` |
