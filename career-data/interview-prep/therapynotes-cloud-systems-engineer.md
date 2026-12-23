@@ -5,7 +5,7 @@
 **Report:** [091](../reports/091-therapynotes-2026-12-22.md)
 **Tracker:** #91, score 3.8/5, status Applied (as of 2026-12-23); applied 2026-12-22
 **Researched:** 2026-12-23
-**Sources:** about 14 Glassdoor reviews (search summaries only), 0 Blind posts (not searched), 0 Reddit threads (Reddit refuses automated reading; searches found none), 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched, none found), 1 other candidate report (an Indeed page summarizing 15 interviews), 7 employer pages, 6 news and other (about 15 candidate reports in all, 3 of them from 2025 or 2026).
+**Sources:** about 14 Glassdoor reviews (search summaries only), 0 Blind posts (not searched), 0 Reddit threads (Reddit refuses automated reading; searches found none), 0 LeetCode Discuss posts (searched, none found), 0 1point3acres or other Mandarin posts (searched, none found), 1 other candidate report (an Indeed page summarizing 15 interviews), 7 employer pages, 6 news and other (about 15 candidate reports in all, 3 of them from 2025 or 2026).
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: TherapyNotes publishes no hiring process, only 3 reports are from 2025, and the one cloud report names no questions, so the steps come from developer loops.
 **Process in one line:** an automated application screen (knock-out questions and Tofu Technologies fraud checks), then, in engineering reports, an HR screen, a recorded behavioral video, a timed technical test of about 1.5 hours, and a manager or panel conversation; 3 days to 2 weeks.
@@ -14,26 +14,26 @@
 
 ## The 15-minute version (More important)
 
-- **Confirm remote first.** The posting says remote and allows Virginia, but cannot hire people whose main work location is in AK, CA, HI, MN, MT, ND, OK, PR, DC, WA or WY (as of 2026-12-22; [1]); Built In lists this job as "In-Office or Remote" (as of 2026-12-23; [10]). Ask the recruiter in the first minute.
+- **Confirm remote first.** The posting says remote (as of 2026-12-18; [1]), and the form says it cannot hire people whose primary work location is in AK, CA, HI, MN, MT, ND, OK, PR, DC, WA or WY, so Virginia is allowed (as of 2026-12-22; [14]). Built In lists this job as "In-Office or Remote" (as of 2026-12-23; [10]). Ask the recruiter in the first minute.
 - **No published process.** No hiring steps were found on the posting or the careers page (as of 2026-12-23; [1] [2]). Engineering reports describe an HR screen of about 30 minutes, a recorded video with behavioral questions, a timed technical test (C# and .NET multiple choice plus two coding problems, about 1.5 hours, for developers), then a final talk (year not visible; [7]); a March 2025 Cloud Engineer had an HR screen, then the department manager (as of 2025-03; [8]) [candidate reports only].
-- **Timed test flag.** Ask what the technical test covers for a cloud role and how long it is. If it follows the developer test, expect multiple choice plus small coding tasks; one reviewer said "you won't be inverting a binary tree on the spot" (year not visible; [7]) [candidate reports only]. Practice short timed sets on Azure, Linux, networking and small scripts.
-- **Automated screening.** The application required consent to "automated screening and fraud checks by Tofu Technologies", plus knock-out questions, one of them a short text on deploying and supporting Kubernetes with infrastructure as code (as of 2026-12-22; [14]). Be ready to expand on what you wrote, and expect identity checks (inference).
+- **Timed test flag.** Ask what the technical test covers for a cloud role and how long it is. If it follows the developer test, expect multiple choice plus two small coding problems in about 1.5 hours (year not visible; [7]) [candidate reports only]. Practice short timed sets on Azure, Linux, networking and small scripts.
+- **Automated screening.** The application required consent to "automated screening and fraud checks by Tofu Technologies", plus required questions, one of them a short text on deploying and supporting Kubernetes with infrastructure as code (as of 2026-12-22; [14]). Be ready to expand on what you wrote, and expect identity checks (inference).
 - **What decides it:** infrastructure as code with review and pipelines, Azure networking and private connectivity, backup and restore tests, patching Windows Server and RHEL, troubleshooting "across multiple layers of a technology stack", and on-call (as of 2026-12-18; [1]). Your Volvo platform work (Azure architecture, Terraform, Kubernetes, Helm, Crossplane) is the closest match ([16]).
 - **Biggest gap and the answer:** Windows Server, PowerShell, Packer, Ansible, Spacelift, Datadog and Azure Virtual WAN and Firewall are not in your CV, and you have no on-call history (as of 2026-12-22; [16]). Say so, name the nearest tools you used (Terraform, Helm, Crossplane, GitHub Actions, Kubernetes logging and metrics), and show a hub-and-spoke network and a patching plan you have practiced.
-- **Best "why us" fact:** a behavioral health EHR company founded in 2010 by a clinical psychologist and a web technologist (as of 2026-12-23; [10]) that earned a HITRUST AI security certification for the AI features in TherapyFuel in April 2026 (as of 2026-04-23; [5]). Audited controls mean your infrastructure work becomes audit evidence.
+- **Best "why us" fact:** a behavioral health EHR company founded in 2010 by a clinical psychologist and a web technologist (as of 2026-12-23; [10]) that earned a HITRUST AI security certification for the AI features in TherapyFuel in April 2026 (as of 2026-04-23; [5]). Audited controls likely mean your infrastructure work feeds audit evidence (inference).
 
 ## Interview steps, in order (More important)
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Application screen | Workable form: 3+ years, hands-on cloud, a Kubernetes and IaC text of at most 127 characters, work authorization, US residence; consent to Tofu Technologies screening and fraud checks | Nobody | Basics, fraud checks | [14] |
+| 1 | Application screen | Workable form: 3+ years, hands-on cloud, a Kubernetes and IaC text of at most 127 characters, work authorization, US residence, a primary work location outside the excluded list; consent to Tofu Technologies screening and fraud checks | Nobody | Basics, fraud checks | [14] |
 | 2 | HR screen | About 30 minutes | HR | Background; "why do you want to work here, what do you know about us" | [7] [9] [candidate reports only] |
 | 3 | Recorded video (developer reports) | One-way, behavioral questions, about 30 minutes | Nobody live | Behavior | [7] [candidate reports only] |
 | 4 | Timed technical test (developer reports) | Multiple choice plus two coding problems, about 1.5 hours; C# and .NET, or .NET or Python in 2022; cloud version not reported | Nobody | Technical basics | [7] [candidate reports only] |
-| 5 | Manager or panel | The Cloud Engineer met the department manager (2025); a 2022 developer met the development manager and 2 developers | Manager, engineers | Experience, situations | [7] [8] [candidate reports only] |
+| 5 | Manager or panel | The Cloud Engineer met the department manager (2025); a 2022 developer met the development manager and 2 developers; another report had a one-hour video call with two managers | Manager, engineers | Experience, situations | [7] [8] [candidate reports only] |
 | 6 | Final | A final conversation; the CTO in a 2022 offer | Leadership | Fit | [7] [candidate reports only] |
 
-Typical: about four rounds in developer and cloud reports (as of 2025-03; [7] [8]) [candidate reports only]. Process length: 3 days for a Lead Database Engineer (January 2025) and 2 weeks for a Software Engineer (September 2025) (as of 2025; [7]); Indeed's summary says about two weeks (as of 2026-12-23; [9]) [candidate reports only]. Time to offer: not published.
+Typical: four steps in engineering reports; one summary gives the March 2025 Cloud Engineer four rounds, but another gives that detail to a different reviewer (as of 2025-03; [7] [8]) [candidate reports only]. Process length: 3 days for a Lead Database Engineer (January 2025) and 2 weeks for a Software Engineer (September 2025) (as of 2025; [7]); Indeed's summary says about two weeks (as of 2026-12-23; [9]) [candidate reports only]. Time to offer: not published.
 
 ## What each round tests, and how to prepare (More important)
 
@@ -48,16 +48,16 @@ Typical: about four rounds in developer and cloud reports (as of 2025-03; [7] [8
 - Prepare four 90-second stories, one each for a manual change you replaced with code, a security default you set, an incident you learned from, and a decision you documented for another team.
 
 ### Timed technical test (More important)
-- Format only, no items: multiple choice plus two coding problems in about 1.5 hours (C# and .NET for developers); an online assessment in .NET or Python in 2022; a take-home coding test in one complaint (years not visible, and 2022; [7]) [candidate reports only]. Topics one developer listed: "System design, performance, SQL, CI/CD, Testing." ([7]). The cloud version: no reports either way.
+- Format only, no items: multiple choice plus two coding problems in about 1.5 hours (C# and .NET for developers; year not visible); an online assessment in .NET or Python (older source, 2022, kept because it shows Python was offered); a take-home coding test in one complaint (year not visible) ([7]) [candidate reports only]. Topics one developer listed: "System design, performance, SQL, CI/CD, Testing." ([7]). The cloud version: no reports either way.
 - Prepare: timed multiple-choice sets on Azure, Linux, networking and Kubernetes; two small scripts in 45 minutes in Python or PowerShell (for example, list machines missing a patch or a tag).
 
 ### Manager or panel (More important)
-- Reported for developers: SOLID principles, the time to search a hash table, past projects, the tech stack, and Agile work (years not visible; [7]); a Software Engineering Manager in 2023 had "Pure situational questions" (older source, 2023; [7]) [candidate reports only]. Follow-up depth: not reported.
+- Reported for developers: SOLID principles, the time to search a hash table, past projects, the tech stack, and Agile work; one reviewer of a one-hour video call with two managers said "you won't be inverting a binary tree on the spot" (years not visible; [7]). A Software Engineering Manager in 2023 had "Pure situational questions" (older source, 2023, kept because it is the only manager-level report; [7]) [candidate reports only]. Follow-up depth: not reported.
 - Likely questions for this seat, all [inferred from JD]: How do you structure Terraform modules, and how does a change reach production through Spacelift? Follow-ups: where state lives and how it is locked, who approves a plan, how drift is caught. Draw the Azure network: Virtual WAN hubs, Azure Firewall, spokes; how does an AKS workload reach a private database? Follow-ups: private endpoints and private DNS, forced routes through the firewall, debugging a timeout layer by layer. How do you patch Windows Server and RHEL without an outage? Follow-ups: images built with Packer versus patching in place, rolling order, rollback. How do you know backups work? Follow-ups: scheduled restore tests, recovery point and recovery time targets (RPO and RTO), retention for health data. An alert fires at night: first checks, who you tell, roll back or fix forward, what the review changes.
-- At other companies, interviewers for these jobs want reasons: why this tool, what it cost, what broke, what you would change (as of 2026-12-22; [15]).
+- At other employers (not TherapyNotes), 12 experienced DevOps and platform accounts all had coding of some kind (7 an algorithm puzzle, 4 a practical script), 11 a behavior or manager round, 8 Linux, 7 system design and 7 a troubleshooting problem; 9 of the 12 were at Apple, Meta, Google or Bloomberg, so puzzles may be rarer here (as of 2026-12-22; [15]) [candidate reports only].
 
 ### Final conversation (Less important)
-- A 2022 developer offer ended with the CTO (older source, 2022; [7]) [candidate reports only]. Prepare a two-minute "why TherapyNotes" and one question about where the platform is heading.
+- A 2022 developer offer ended with the CTO (older source, 2022, kept because no newer report names the last round; [7]) [candidate reports only]. Prepare a two-minute "why TherapyNotes" and one question about where the platform is heading.
 
 ## Values and the behavioral round (More important)
 
@@ -113,7 +113,7 @@ Missing from the site:
 - Windows Server and PowerShell: not in your CV ([16]). Write three small PowerShell scripts before the test (services, event logs, installed updates) and say they are practice.
 - Packer, Ansible, Spacelift, Datadog: none in your CV. Name the nearest tools you used, and explain what each one does in the TherapyNotes workflow.
 - Azure networking and backup: partly covered ([16]). Practice drawing the hub-and-spoke network and a restore-test plan with RPO and RTO in five minutes each.
-- On-call: no formal rotation. Say so, tell the lost-rows story ([Data Accuracy]) as your closest incident, and describe how you would hand over and review.
+- On-call: none in your CV ([16]). Say so, tell the lost-rows story ([Data Accuracy]) as your closest incident, and describe how you would hand over and review.
 
 ## Sources (Can skip)
 

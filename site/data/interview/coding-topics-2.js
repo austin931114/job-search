@@ -123,7 +123,7 @@
       terms: ["sql-recursive-cte", "left-join", "sql-exists"],
       see: "db#t-joins" },
     { id: "debug", group: "sql", imp: "less", title: "Find and fix a broken query, and a failing INSERT ... SELECT",
-      why: "Debugging is 3 of 87 SQL questions, and explaining the order a query runs in 3 more (our count): fix a Hive daily active users query and explain why a Hive `INSERT` from a `SELECT` fails (SQL-051, SQL-053, TikTok, prep site) [[p-prachub-de2]], and explain why a multi-table query returned far fewer rows than expected (SQL-080, Home Depot). [[c-homedepot]]",
+      why: "Debugging is 3 of 87 SQL questions, and explaining the order a query runs in 3 more (our count): fix a Hive daily active users query over a partitioned events table and explain why a Hive `INSERT` from a `SELECT` fails (SQL-051, SQL-053, TikTok, prep site) [[p-prachub-de2]], and explain why a multi-table query returned far fewer rows than expected (SQL-080, Home Depot). [[c-homedepot]]",
       what: "Read the query in the order the database runs it: FROM and joins, WHERE, GROUP BY and HAVING, SELECT, ORDER BY. Check the rows at each step. In INSERT ... SELECT, columns match by position, not by name.",
       more: [
         { title: "A broken daily active users query, and the fix, SQLite (tested)",
@@ -141,7 +141,15 @@
             "  AND user_id IS NOT NULL",
             "GROUP BY date(ts);"
           ].join("\n"),
-          note: "Three faults: `BETWEEN` with a date as the upper end stops at midnight, so all of 2 December was lost; `COUNT(*)` counts events, not users; and one event has no user (tested)." },
+          note: "Three faults: `BETWEEN` with a date as the upper end stops at midnight, so all of 2 December was lost; `COUNT(*)` counts events, not users; and one event has no user (tested). On a partitioned table there is a fourth, in the next table." },
+        { title: "The fourth fault: the filter misses the partition column, PostgreSQL 16 (tested with EXPLAIN)",
+          head: ["The WHERE clause", "Partitions read", "Why"],
+          rows: [
+            ["`ts >= '2026-12-01' AND ts < '2026-12-02'`", "All 3", "`ts` is not the partition column, so no partition can be ruled out"],
+            ["`CAST(dt AS text) = '2026-12-01'`", "All 3", "A function around the partition column hid it from the planner"],
+            ["`dt = DATE '2026-12-01'`", "1", "A plain condition on the partition column"],
+            ["`dt = DATE '2026-12-01' AND ts >= ... AND ts < ...`", "1", "Keep the time filter for exact edges, and add the partition filter"]
+          ] },
         { title: "The order a SELECT runs in",
           head: ["Step", "Clause", "What it means for bugs"],
           rows: [
@@ -167,14 +175,16 @@
           ].join("\n"),
           note: "Without a column list, the target is all the table's columns in their declared order, and values are matched left to right. Columns left out get their defaults. [[pg-insert]]" },
         [
-          "**Hive.** With dynamic partitions, the partition columns must come last in the `SELECT`, in the same order as in `PARTITION()`; Hive 3.0 and later relax this. `INSERT OVERWRITE` replaces the partition, `INSERT INTO` appends, so a rerun with `INTO` doubles the data. In strict mode, at least one partition column must be static. [[hive-dml]]",
+          "**Hive inserts.** The dynamic partition columns must come last in the `SELECT`, in the same order as in `PARTITION()`. From Hive 3.0.0 you may leave out the `PARTITION()` clause, and Hive builds the partition spec itself; the partition columns still come last. `INSERT OVERWRITE` replaces the partition, `INSERT INTO` appends, so a rerun with `INTO` doubles the data. In strict mode, at least one partition column must be static. [[hive-dml]]",
+          "**Hive reads.** Hive skips partitions only when the condition on the partition column is in the `WHERE` clause, or in the `ON` clause of a join. [[hive-select]] A filter on the event time alone reads every partition. `EXPLAIN DEPENDENCY` lists the partitions a query will read, so run it before and after the fix. [[hive-explain]] PostgreSQL behaved the same way in the table above, and its manual says the planner can prune only the partitions it can prove hold no matching rows. [[pg-partition]]",
           "The steps above follow PostgreSQL's description of `SELECT`. [[pg-select]]"
         ]
       ],
       breaks: [
         "**\"Columns match by name.\"** They match by position. When the types agree, a swap runs with no error: SQLite put 30 in `store_id` and 1 in `qty` (tested).",
         "**Fixing everything at once.** Fix one fault, rerun, compare.",
-        "**Using a `SELECT` alias in `WHERE`.** `WHERE` runs before `SELECT`."
+        "**Using a `SELECT` alias in `WHERE`.** `WHERE` runs before `SELECT`.",
+        "**Filtering a partitioned table on the event time only, or wrapping the partition column in a function.** The query is right but reads every partition. Filter on the partition column itself."
       ],
       checks: [
         "**Logical order:** the order in which the clauses of a query take effect, which is not the order they are written in.",
@@ -186,14 +196,14 @@
         { q: "How can a wrong INSERT run with no error?",
           a: "When the swapped columns have the same type. Compare a few loaded rows with the source after every new load." },
         { q: "The Hive INSERT fails on partitions.",
-          a: "Put the dynamic partition columns last, in the `PARTITION()` order, and in strict mode make one of them static. [[hive-dml]]" },
+          a: "Put the dynamic partition columns last in the `SELECT`, in the `PARTITION()` order; from Hive 3.0.0 the `PARTITION()` clause may be left out, but the columns still go last. In strict mode, make one partition column static. [[hive-dml]]" },
         { q: "The query lost rows after a join. Where do you look?",
           a: "Count the rows after each join. Then look for an inner join to a table missing some keys, a filter on a left-joined table in `WHERE`, and keys that differ in type, case or spaces." }
       ],
       q: "This daily active users query shows one day with 4 users, but the data has two days with 2 users each. What is wrong?",
-      a: "I read it in the order it runs. The WHERE says the timestamp is between 1 December and 2 December. The timestamps include times, and a date as the upper end means midnight at the start of the 2nd, so all of 2 December is cut off. I change it to greater than or equal to the 1st and less than the 3rd. Next, it uses COUNT of star, which counts events, not users, and user 1 has two events on the 1st. Active users means COUNT of DISTINCT user id. One row also has no user. COUNT of DISTINCT skips NULLs already, but I say it out loud and ask whether those events should be dropped or fixed upstream. After the fix, both days show 2. Then I explain each fault in one sentence, because they grade the explanation as well as the fix.",
+      a: "I read it in the order it runs. The WHERE says the timestamp is between 1 December and 2 December. The timestamps include times, and a date as the upper end means midnight at the start of the 2nd, so all of 2 December is cut off. I change it to greater than or equal to the 1st and less than the 3rd. Next, it uses COUNT of star, which counts events, not users, and user 1 has two events on the 1st. Active users means COUNT of DISTINCT user id. One row also has no user. COUNT of DISTINCT skips NULLs already, but I say it out loud and ask whether those events should be dropped or fixed upstream. After the fix, both days show 2. If the table is partitioned by day, I also filter on the partition column itself, because a filter on the timestamp alone reads every partition. Then I explain each fault in one sentence, because they grade the explanation as well as the fix.",
       basis: "know",
-      s: "p-prachub-de2 c-homedepot pg-select pg-insert hive-dml",
+      s: "p-prachub-de2 c-homedepot pg-select pg-insert hive-dml hive-select hive-explain pg-partition",
       terms: ["sql-logical-order", "sql-null"],
       see: "bi#t-reconcile" },
     { id: "strings", group: "sql", imp: "less", title: "Strings in SQL: split, regex and split to rows",
@@ -612,7 +622,7 @@
       why: "pandas questions are few but sit in analyst online tests (our count: 3 cleaning, 3 groupby, 1 merge): merge several CSV files, treat missing values as zero and roll up by month (PY-056, Capital One data analyst, prep site) [[p-c1-pandas]], success rates by group and the most common value with ties (PY-057) [[p-c1-groups]], and an unexpected pandas question in an Amazon data engineer screen (PY-063, a search extract). The site's pandas exercises cover the basics; this topic is the checks.",
       what: "Before a merge, check that the key is unique on the side that should be unique, and pass validate so pandas raises if it is not. Add indicator to see what did not match. Then group with named aggregations, and fill missing months with reindex.",
       more: [
-        { title: "Merge with checks, then roll up (tested with pandas 2.2)",
+        { title: "Merge with checks, then roll up (tested with pandas 2.2.2 on Python 3.12.4)",
           code: [
             "dups = customers['customer_id'].duplicated().sum()          # 1",
             "orders.merge(customers, on='customer_id', how='left', validate='m:1')",
@@ -638,7 +648,8 @@
           "`pivot_table`'s `fill_value` replaces missing values after the aggregation, and its default `aggfunc` is the mean, so name `sum`. In pandas 3.0, `observed` defaults to True. [[pd-pivot]]",
           "`Series.mode` returns every tied value, sorted: jam and tea on the example (tested). [[pd-mode]]",
           "`reindex` with `fill_value=0` adds the missing months. [[pd-reindex]]",
-          "Each order's share of its month: `m['amount'] / m.groupby('month')['amount'].transform('sum')` keeps one row per order (tested)."
+          "Each order's share of its month: `m['amount'] / m.groupby('month')['amount'].transform('sum')` keeps one row per order (tested).",
+          "**pandas 3.** pandas 3.0 (January 2026) stores text in a new string type by default, shown as `str` instead of `object`, and every indexing step now behaves as a copy (copy on write), so chained assignment such as `df[df.x > 0]['y'] = 1` stops working. [[pd-3]] This topic's examples were run again in pandas 2.2.2 with both behaviors switched on (the `future.infer_string` and `mode.copy_on_write` options): every number, row and error was the same; only the text columns changed type, from `object` to a string type. None of the examples uses chained assignment. They were not run in pandas 3 itself."
         ]
       ],
       breaks: [

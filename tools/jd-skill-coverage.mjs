@@ -331,6 +331,9 @@ if (opt('show')) {
   if (!sk) { console.log('No skill matches ' + opt('show')); process.exit(1); }
   const re = sk[3] || sk[1];
   console.log(sk[0] + ': ' + items.filter((x) => re.test(x.text)).length + ' site items. Headings:\n' + items.filter((x) => re.test(x.head)).map((x) => '  ' + x.head.trim().slice(0, 120)).join('\n'));
+  const hits = postings.map((p) => [p.f, p.lines.find((x) => sk[1].test(x.l))]).filter((x) => x[1]);
+  console.log('\nPostings that name it: ' + hits.length + ' (file, then the words around the first match)');
+  hits.forEach(([f, x]) => { const i = x.l.search(sk[1]); console.log('  ' + f.slice(0, 40) + '  ' + x.l.slice(Math.max(0, i - 40), i + 60).replace(/\s+/g, ' ').trim()); });
   process.exit(0);
 }
 if (flag('json')) { console.log(JSON.stringify(rows.slice(0, TOP), null, 1)); process.exit(0); }
