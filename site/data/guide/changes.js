@@ -540,12 +540,20 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "An embedded chat widget keeps users signed in on Chrome but not on Safari. Why, and what helps?",
         "a": "Safari blocks third-party cookies and Chrome still allows them. Since Safari 26.2 a cookie marked Partitioned works inside each site that embeds the widget, so the widget can keep a session per site. For one session across sites it needs the Storage Access API."
+      },
+      {
+        "q": "Since an autumn 2026 Chrome update, users see a warning before a customer's site opens, though the site still works after a click. What changed, and what is the fix?",
+        "a": "Chrome 154 asks before it opens a page over plain HTTP. The site, or one step of a redirect on the way to it, answers only over HTTP, for example an S3 website endpoint. Serve every step over HTTPS, for example with CloudFront and an ACM certificate in front of the bucket."
       }
     ],
     "sources": [
-      { "title": "Privacy Sandbox: update on plans", "url": "https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies", "why": "Retired APIs and what stays, October 2025." },
+      { "title": "Privacy Sandbox: next steps (April 2025)", "url": "https://privacysandbox.google.com/blog/privacy-sandbox-next-steps", "why": "Chrome keeps its current third-party cookie choice, with no new prompt." },
+      { "title": "Privacy Sandbox: update on plans", "url": "https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies", "why": "Retired APIs and what stays, October 2025; the banner says Chrome has removed them." },
       { "title": "WebKit: Safari 26.2 features", "url": "https://webkit.org/blog/17640/webkit-features-for-safari-26-2/", "why": "Partitioned cookies in Safari again." },
-      { "title": "IETF: rfc6265bis", "url": "https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/", "why": "The status of the new cookie standard." }
+      { "title": "IETF: rfc6265bis", "url": "https://datatracker.ietf.org/doc/draft-ietf-httpbis-rfc6265bis/", "why": "The status of the new cookie standard." },
+      { "title": "Chrome 154 release notes", "url": "https://developer.chrome.com/release-notes/154", "why": "Stable on September 22, 2026, with Ask before HTTP on by default." },
+      { "title": "Chromium: adapting your site to Ask-before-HTTP", "url": "https://chromium.googlesource.com/chromium/src/+show/main/docs/security/ask-before-http/ask-before-http-adoption-guide.md", "why": "When the warning shows, redirect steps, and the local addresses that are exempt." },
+      { "title": "Amazon S3: website endpoints", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteEndpoints.html", "why": "S3 website endpoints don't support HTTPS; use CloudFront or Amplify Hosting." }
     ]
   },
   {
@@ -984,7 +992,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "Support plans include monthly AWS Ops Agent credits worth 30% (Business Support+), 75% (Enterprise Support) or 100% (Unified Operations) of the support charge (as of December 2026).",
-          "Prices start at $29 a month per account on Business Support+, $5,000 on Enterprise Support (down from $15,000) and $50,000 on Unified Operations (as of December 2026)."
+          "Each plan costs a share of the monthly AWS bill, with a minimum of $29 a month per account on Business Support+, $5,000 a month on Enterprise Support (down from $15,000) and $50,000 a month on Unified Operations (as of December 2026)."
         ],
         "tier": "less"
       }

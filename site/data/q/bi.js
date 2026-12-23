@@ -1050,7 +1050,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Incremental refresh splits a table into partitions by date. The first refresh in the service creates them, and each scheduled refresh reloads only the recent ones. On Premium, Premium Per User or Embedded, you can refresh one older partition: in SSMS or Tabular Editor, which connect to the model through XMLA, or with the enhanced refresh REST API, naming the table and the partition. The policy filters on two date/time parameters, RangeStart and RangeEnd. That filter should fold, meaning Power Query turns it into a query the source runs; if it does not, the refresh may read every row.",
+    "e": "Incremental refresh splits a table into partitions by date. The first refresh in the service creates them, and each scheduled refresh reloads only the recent ones. On a Fabric or Premium capacity, Premium Per User or Embedded, you can refresh one older partition: in SSMS or Tabular Editor, which connect to the model through XMLA, or with the enhanced refresh REST API, naming the table and the partition. The policy filters on two date/time parameters, RangeStart and RangeEnd. That filter should fold, meaning Power Query turns it into a query the source runs; if it does not, the refresh may read every row.",
     "w": [
       "",
       "After the first refresh in the service, republishing from Desktop removes the partitions and the data in them.",

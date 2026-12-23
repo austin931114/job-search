@@ -172,7 +172,7 @@
         { q: "Personal or standard gateway?",
           a: "Personal mode serves one person, can't be shared, and refreshes only that person's import models. Standard mode serves many users and also handles DirectQuery, live connections and clusters. [[pbi-gate]]" },
         { q: "One old partition has wrong data.",
-          a: "Scheduled refresh reloads only the recent partitions in the policy. On Premium, Premium Per User or Embedded, refresh just that partition through XMLA, in SSMS or Tabular Editor, or with the enhanced refresh API. Don't republish from Desktop: that removes the partitions and their data. [[pbi-incr-xmla]] [[pbi-incr]]" },
+          a: "Scheduled refresh reloads only the recent partitions in the policy. On a Fabric or Premium capacity, Premium Per User or Embedded, refresh just that partition through XMLA, in SSMS or Tabular Editor, or with the enhanced refresh API. Don't republish from Desktop: that removes the partitions and their data. [[pbi-incr-xmla]] [[pbi-incr]]" },
         { q: "When is a composite model useful?",
           a: "When a large fact table must stay in DirectQuery but its small dimension tables can be cached. Set those dimensions to Dual, so slicers answer from memory and the relationships stay regular. Relationships across source groups are always limited, and a query to one source can carry values from another, so check that this is allowed. [[pbi-storage]] [[pbi-composite]]" }
       ],

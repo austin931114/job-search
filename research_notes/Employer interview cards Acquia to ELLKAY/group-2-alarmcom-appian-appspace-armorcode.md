@@ -169,6 +169,11 @@ No DevOps reports exist. The nearest family is a Build and Release Engineer repo
 - I could not confirm whether the DevOps loop includes a take-home.
 - The difference between the two requisitions (JR106154 and JR106244) is unknown beyond one line of text.
 
+### Review 2026-12-23
+- Postings: on 2026-12-23 Greenhouse's job API returned HTTP 200 for both openings, JR106244 (first published 2026-12-02; https://boards-api.greenhouse.io/v1/boards/alarmcom/jobs/8936184002) and JR106154 (first published 2026-10-19; https://boards-api.greenhouse.io/v1/boards/alarmcom/jobs/8828043002), with on-site work at the Tysons Corner headquarters 4 days a week and $90,000 to $135,000 unchanged. A closed AI-Driven Build & Release Engineer posting (Greenhouse 8455657002) returned HTTP 404.
+- Still no DevOps report. The Build and Release Engineer report (September 2024, Tysons, offer declined) still shows no content in search summaries.
+- New process reports, search summaries only, 2026-12-23, roles and dates mostly not shown: a 30-minute phone screen with a software engineering team lead after a HackerRank; an online test, an HR screen, a phone interview, then 3 in-person interviews back to back (software engineer); a Tysons onsite of 5 interviews of about 30 minutes each; a last round that was a video interview with a director on the resume and behavioral questions; a 3-hour virtual panel with the team and a director after a manager interview (https://www.glassdoor.ca/Interview/Alarm-com-Interview-E268820-RVW99488203.htm and https://www.glassdoor.co.uk/Interview/Alarm-com-Interview-E268820-RVW103457309.htm were among the result pages). The Software Engineer II loop ended with behavioral questions from "some of the company's directors", dated March 2024 in one place and May 2025 in another. One senior software engineer was asked about a time they disagreed with their team's direction on a project. The statistics corrections in section 1's review apply here too.
+
 ## 3. Appian: Software Engineer II, Customer Networking (Greenhouse 8473884; tracker row 154, score 3.7, applied 2026-12-23)
 
 ### Takeaway

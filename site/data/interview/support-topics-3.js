@@ -462,7 +462,7 @@
       basis: "know" },
 
     { id: "a-role", group: "account", imp: "more", title: "What a technical account manager does, and how the loops differ", terms: ["tam", "csm", "health-score", "churn"],
-      what: "A technical account manager (TAM) or customer success manager (CSM) owns a small set of customers for months or years. Support fixes one case. The TAM watches all of them, plans with the customer, and is measured on whether the customer stays and grows. At GitLab, CSMs are measured on net ARR, which means keeping and growing the yearly revenue of their accounts, and they write success plans and run executive business reviews. [[e_glcsm]] In the reports collected for this site, 48 TAM and customer success questions from 2024 to 2026 split into three kinds: the account (adoption, risk, priorities), a presentation or role play, and the same stories as support. [[r_qtam]]",
+      what: "A technical account manager (TAM) or customer success manager (CSM) owns a small set of customers for months or years. Support fixes one case. The TAM watches all of them, plans with the customer, and is measured on whether the customer stays and grows. At GitLab, CSMs are measured on net ARR, which means keeping and growing the yearly revenue of their accounts, and they write success plans and run executive business reviews. [[e_glcsm]] In the reports collected for this site, 48 TAM and customer success questions from 2024 to 2026 fall into four kinds: technical and product knowledge (18 of the 48), the account (adoption, risk, priorities), a presentation or role play, and the same stories as support. [[r_qtam]]",
       table: { head: ["Employer", "What the loop adds", "Source"], rows: [
         ["Microsoft (Customer Success Account Manager, CSAM)", "Candidates report a service review role play with the panel as the customer, and a demo of a delivery review. STAR(R) answers.", "Candidate reports [[r_qtam e_mstips]]"],
         ["Google (TAM)", "A prep vendor reports a case study or presentation for some roles, with the prompt sent ahead, such as cutting cloud cost or a data migration.", "Prep vendor [[v_pfgtam]]"],
@@ -474,7 +474,7 @@
       checks: [
         "Say in two sentences how the TAM job differs from support: the time span, and what it's measured on.",
         "For your target employer, find the row above and practice that exact round: a presentation, a role play, or a written exercise.",
-        "Learn four words and what they mean: adoption, health score, churn, renewal. The term cards on this page explain them.",
+        "Learn four words and what they mean: adoption (how much of what they bought the customer really uses), health score, churn (a customer who leaves) and renewal (the customer signs again when the contract ends). The key terms of this topic explain health score and churn.",
         "Prepare one support story and one account story. Many TAM loops ask both."
       ],
       q: "Why technical account management, and how is it different from support?",
@@ -513,7 +513,7 @@
         { q: "They had a bad outage and say that they're looking at a competitor.", a: "Don't argue. Send the written review of what happened and what changed, offer a call with the engineering owner, and agree on how they'll see that it doesn't happen again. Then go back to their goals. The guide Incidents has the topic \"Talk to leaders about risk and cost\" for that talk." }
       ],
       deep: [
-        "GitLab's handbook on customer success describes health scores with weighted signs and the stages of a customer's life with the product. The solutions guide covers that in its section on customer success. [[e_glcsm]]",
+        "GitLab's handbook page on customer health scoring builds the score from weighted measures, with product use worth half of it, and asks the CSM to read the score against where the customer is in its life with the product. The study guide for solutions roles covers that in its section \"Customer success and onboarding\". [[e_glhealth]]",
         "A strong answer names who does what: the TAM owns the plan, the account executive owns the commercial talk, support owns the cases."
       ],
       basis: "frame", see: "se#t-tam" },
@@ -542,7 +542,7 @@
       basis: "frame" },
 
     { id: "a-plan", group: "account", imp: "less", title: "A joint account plan with sales, and saying no", terms: ["account-executive", "success-plan", "executive-sponsor", "nrr"],
-      what: "A TAM plans each large account with the account executive (AE), who owns the deal. Interviews ask how you'd build that plan, how you'd find growth, and how you'd say no to a customer. In the bank this came from MongoDB and Google in 2024 to 2026: a joint account plan, objections, an upsell, and growing revenue over years. [[r_qtam]] At GitLab, the success plan sets out the customer's goals, and the TAM works on both keeping and growing the account. [[e_glcsm]]",
+      what: "A TAM plans each large account with the account executive (AE), who owns the deal. Interviews ask how you'd build that plan, how you'd find growth, and how you'd say no to a customer. In the bank this came from MongoDB and Google in 2024 to 2026: a joint account plan, objections, an upsell, and growing revenue over years. [[r_qtam]] At GitLab, the success plan is the roadmap to the customer's business goals, and the CSM is measured on both keeping and growing the account. [[e_glsp e_glcsm]]",
       breaks: [
         "You treat growth as selling more licenses, not as solving another team's problem.",
         "You and the account executive tell the customer different things.",
@@ -589,13 +589,13 @@
         { q: "The panel interrupts every two minutes.", a: "That's part of the test. A customer success hiring guide says that panels interrupt on purpose. [[b_csinsider]] Answer the question, then say where you were: \"Good question. In short, yes. Back to the plan for next quarter.\"" }
       ],
       deep: [
-        "GitLab's handbook describes executive business reviews and success plans in detail. [[e_glcsm]] For a review that comes after a bad incident, read the topic \"Talk to leaders about risk and cost\" in the guide Incidents.",
-        "A delivery review, reported at Microsoft, is the same idea for a support contract: what the customer used, the cases and how they went, and what to change. [[r_qtam]]"
+        "GitLab's handbook describes executive business reviews and success plans in detail. It starts to prepare a review at least three months ahead, and builds each review on the success plan. [[e_glebr e_glsp]] For a review that comes after a bad incident, read the topic \"Talk to leaders about risk and cost\" in the guide Incidents.",
+        "Microsoft candidates also report a demo of a Customer Success delivery review. [[r_qtam]] No public Microsoft page found for this site describes one. If you get that prompt, ask what it should cover, and build it like a review of the support work: what the customer used, the cases and how they went, and what to change."
       ],
       basis: "frame" },
 
     { id: "a-present", group: "account", imp: "more", title: "The presentation round: a mock review, onboarding or demo", terms: ["ebr", "role-play", "success-plan"],
-      what: "Many account loops end with a presentation. Elastic's hiring page lists a panel presentation of 45 to 90 minutes with role-playing scenarios and product demos. [[e_elhire]] MongoDB has asked for a mock onboarding meeting for a new Atlas customer, with slides, a basic script and demo instructions supplied, and a prep call for feedback. [[e_mdbcs22]] GitLab's panel includes a live demonstration. [[e_glcsm]] Reported formats are a mock business review, a strategy or success plan, \"teach me something\", and a product demo. One 30-minute example was 20 minutes of talk and 10 of questions. [[b_csinsider]]",
+      what: "Many account loops end with a presentation. Elastic's hiring page lists a panel presentation of 45 to 90 minutes with role-playing scenarios and product demos. [[e_elhire]] MongoDB has asked for a mock onboarding meeting for a new Atlas customer, with slides, a basic script and demo instructions supplied, and a prep call for feedback. [[e_mdbcs22]] GitLab's panel includes a live demonstration. [[e_glcsm]] A guide for customer success candidates lists the formats: a mock business review, a strategy presentation, \"teach me something\", and a product demo. For a 30-minute mock review, it advises about 20 minutes of talk and 10 for questions. [[b_csinsider]]",
       breaks: [
         "You run over time, and lose the questions, which are often what's scored.",
         "You present to the panel as interviewers, not as the customer they say they are.",
