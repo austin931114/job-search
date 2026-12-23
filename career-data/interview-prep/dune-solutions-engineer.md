@@ -39,15 +39,15 @@ Typical: not reported for this role. Of the two Dune reports with steps, the 202
 
 ### Intro call with the Solutions Engineering Lead (More important)
 - What the posting asks for (as of 2026-12-21; [1]): agency, owning a problem to the end without being asked; clear writing and calls with engineers and business people; working SQL, Python and APIs; blockchain data (transactions, logs, tokens, DEXs, stablecoins) or proof you learn it fast; fluent use of AI tools such as Claude, Cursor or Amp. Nice to have: cloud warehouses, dbt or pipelines, and work with financial institutions.
-- Likely questions [inferred from JD]: a problem you drove to the end without being asked; how you use AI tools and check what they produce; how you would learn onchain data in your first weeks.
-- Follow-up depth: not reported.
+- Likely questions [inferred from JD]: a problem you drove to the end without being asked; how you use AI tools and check what they produce; how you would learn onchain data in your first weeks. A prep site adds that the hiring manager probes how you handle ambiguity, because Dune runs small teams with little process ([18] [prep-site retelling; unverified]).
+- Follow-up depth: not reported (none found, as of 2026-12-23; [20]).
 - A strong answer: the Aden solution engineer work (a backend API and data pipelines), Spark ETL from OAuth REST APIs, and the crypto market data agent, each told with what you built and how you checked it (as of 2026-12-21; [2]).
 
 ### Practical exercise (More important)
 - The format is unknown. Plausible tasks [inferred from JD]: a DuneSQL query or dashboard on stablecoin volume or DEX trades; a coverage statement for a bank's use case; a mock call that onboards a bank to a BigQuery datashare, or debugs a missing-data complaint [1] [2]. The evaluation suggests writing one Dune query on stablecoin volume to show [2].
 - Delivery facts to use: customers get data through the API, datashares (Dune's tables delivered into Snowflake, BigQuery, Databricks or S3) and data feeds (as of 2026-12-21; [1]); the Databricks datashare uses Delta Sharing and refreshes every five minutes by default (as of Oct 2026; [9]); the dbt connector runs customers' dbt projects on Dune's warehouse (as of 2025-11-19; [8]).
 - More DuneSQL advice from the docs: put time filters in join conditions, use CTEs, avoid large sorts, use materialized views and incremental queries, and check EXPLAIN ANALYZE for full scans (read 2026-12-23; [11]). Query views and materialized views exist [10].
-- Follow-up depth: not reported; the 2024 engineering summary names its pair programming and system design rounds but not how far they pushed ([12] [candidate reports only]).
+- Follow-up depth: not reported. The 2024 engineering summary names its pair programming and system design rounds, and the French-language review "a couple of technical rounds", but neither says how far they pushed ([12] [16] [candidate reports only]).
 - A strong answer [inferred from JD]: say your plan, filter on time first, use a curated table, check the result against a second source, and end with what you would tell the customer.
 
 ### Talks with Account Executives, Customer Success, Engineering and Product (More important)
@@ -57,19 +57,21 @@ Typical: not reported for this role. Of the two Dune reports with steps, the 202
 - An earlier Dune solutions role (Solutions Architect, Sim IDX, removed 2025-07-21) listed technical discovery calls, quick prototypes, security and architecture reviews with customer engineers, and tracking engagements in HubSpot [14].
 - A strong answer: one piece of feedback you took to a product team, with the evidence behind it and what changed; the subject Consulting, scope, and feedback to the product team covers the method.
 
-### Founder call (Less important)
-- In the 2024 engineering loop, the last call was with the founders ([12] [candidate reports only]). Prepare a short "why onchain finance" answer tied to the institutional customers: banks, asset managers, regulators and government agencies (as of 2026-12-21; [1]).
-- Follow-up depth: not reported.
+### Founder call (More important)
+- Both Dune reports with steps end with leadership: the founders in the 2024 engineering loop [12], and the CEO or CTO in the French-language review [16] ([candidate reports only, 2 of 2]). Changed on 2026-12-23 from Less important, because a second report now shows this round. Prepare a short "why onchain finance" answer tied to the institutional customers: banks, asset managers, regulators and government agencies (as of 2026-12-21; [1]).
+- Follow-up depth: not reported; neither report shows a question from this round.
 
-### Recruiter screen, online test and take-home (Less important)
-- No reports either way: none is reported at Dune, and the 2024 engineering candidate met no recruiters or HR at any point ([12] [candidate reports only, 1 of 2]). The posting names none of them [1]. If a recruiter does call, ask which rounds come next and what the exercise is.
+### Screening call, online test and take-home (Less important)
+- Screening call: the French-language review starts with an initial screening, run by someone not named [16], while the 2024 engineering candidate met no recruiters or HR at any point [12] ([candidate reports only, 1 of 2 each]). Changed on 2026-12-23: this card said the one Dune report with steps had no recruiter screen; with a second report, that is not settled. If a screener calls, keep it short: why Dune, the same blockchain data line as your application answer, and which rounds come next.
+- Online test and take-home: no reports either way; none is reported at Dune, and the posting names neither [1]. Ask what the exercise is.
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (Less important)
 
 - Four values on the careers page: Create Customer Magic; Change The Game; One Team, One Dream; Sense of Urgency (as of 2026-12-23; [4]).
 - The posting adds being ambitious while staying humble and lighthearted, and asks for someone who drives problems to the end (as of 2026-12-21; [1]).
-- No scoring method is published (as of 2026-12-23; [4]). Stories to have ready [inferred from JD]:
+- No scoring method is published (as of 2026-12-23; [4] [20]). A 2023 Dune blog post defines each level by the competencies expected, with frameworks for Engineering, Product and People, and says they still had to be built into recruiting; it names no go-to-market framework, and whether recruiting uses it now is unknown (2023-02-07; [17]).
+- Stories to have ready [inferred from JD]:
   - Create Customer Magic, rescuing a customer's data problem: "[Data Accuracy] Lost rows in the Proptimal extraction pipeline".
   - Sense of Urgency, automating your own repetitive work: "[Automation] Validation automation at Stampin' Up!".
   - One Team, One Dream, helping people outside your own team: "[Community] Guiding the Aden/Hive open-source project".
