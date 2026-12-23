@@ -680,7 +680,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The Dataiku layer through which all LLM use goes, with admin-managed connections, permissions, cost control, guardrails, and auditing.",
     "more": "Admins create LLM connections to providers such as OpenAI, Anthropic, AWS Bedrock, Snowflake, Hugging Face models, or a custom gateway. Prompt Studios, the Prompt recipe, agents, and Python code all call LLMs through it. Cost control quotas can alert or block when a budget is spent.",
-    "ex": "Python: `llm = project.get_llm(\"openai:myopenai:gpt-4o\")`, then `llm.new_completion().with_message(\"Summarize this ticket\").execute()`.",
+    "ex": "Python: `llm = project.get_llm(\"openai:<connection>:<model>\")`, then `llm.new_completion().with_message(\"Summarize this ticket\").execute()`. Use a model id that your connection lists, because model names change often.",
     "vs": "Calling a provider SDK directly skips central permissions, cost tracking, and guardrails.",
     "test": "Position the LLM Mesh as the control point: one place to switch providers, cap spend, and log every query.",
     "see": [

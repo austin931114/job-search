@@ -34,6 +34,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:bi-01"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -69,6 +70,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:bi-02"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "more"
     }
   },
@@ -104,6 +106,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:bi-03"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -139,6 +142,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:bi-04"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "more"
     }
   },
@@ -174,6 +178,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:bi-05"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -209,6 +214,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:bi-06"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "more"
     }
   },
@@ -244,6 +250,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:bi-07"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -279,6 +286,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:bi-08"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "more"
     }
   },

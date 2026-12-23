@@ -1234,7 +1234,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "The model scores every possible next token. A low temperature sharpens the odds toward the most likely token; a high one flattens them, so less likely tokens get picked more often.",
     "ex": "A support bot that must quote policy exactly runs at a low temperature, such as 0 to 0.2. A slogan generator runs higher for variety.",
     "vs": "Top-p cuts the candidate list to the most likely tokens whose probabilities add up to p. Temperature reshapes the odds; top-p limits the choices.",
-    "test": "Temperature controls randomness, not output length, cost, retrieval or throttling. Lowering it makes output more consistent but does not fix hallucinations caused by missing facts.",
+    "test": "Temperature controls randomness, not output length, cost, retrieval or throttling. Lowering it makes output more consistent but does not fix hallucinations caused by missing facts. Some newer models accept only the default temperature and return a 400 error for other values. Checked 2026-12-23: Claude models from Opus 4.7 on take only the default, and Claude API version 2026-10-21 returns a 400 error if temperature is sent at all. Check the model's docs before you rely on it.",
     "see": [
       "top-p",
       "llm-token",
@@ -1260,7 +1260,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "term": "Temperature",
         "short": "A sampling parameter that controls how random the model's word choices are.",
         "more": "Higher values give more varied output; lower values stick to the most probable wording. Even at temperature 0, outputs are not fully deterministic, so identical inputs can give different outputs across calls.",
-        "ex": "An extraction job runs at temperature 0 but still checks every response against a schema, because 0 does not guarantee identical output.",
+        "ex": "An extraction job checks every response against a schema, because no sampling setting guarantees identical output, and some newer models do not accept a temperature at all.",
         "vs": "Structured Outputs: temperature changes randomness, Structured Outputs enforces a format.",
         "test": "State that temperature 0 is not deterministic, so tests must tolerate variation or grade meaning, not exact text."
       }
@@ -1720,7 +1720,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "tokens per day"
     ],
     "short": "Amazon Bedrock quotas, per account, Region and model, that cap how many tokens, and for some models how many requests, you can use per minute or per day.",
-    "more": "Input and output tokens both count. When a request starts, Bedrock reserves its input tokens plus `max_tokens`, then corrects to actual use, so a large `max_tokens` uses up the quota early. Cross-Region inference has separate quotas.",
+    "more": "Input and output tokens both count. When a request starts, Bedrock reserves its input tokens plus `max_tokens`. When it ends, Bedrock charges the input tokens, the cache write tokens, and the output tokens times the model's burndown rate (how many tokens of quota one output token uses). Some models, including Anthropic Claude models, count each output token as several tokens of quota, and their model cards list the rate (checked 2026-12-23). So a large `max_tokens` and long answers both use up the quota early. Cross-Region inference has separate quotas.",
     "ex": "An app sends 40 requests a minute, each with 2,000 input tokens and `max_tokens` set to 8,000. Bedrock reserves 400,000 tokens a minute and throttles if the quota is lower.",
     "test": "Exceeding tokens or requests per minute returns 429 `ThrottlingException`. Back off and retry, set `max_tokens` close to real output length, or request a quota increase.",
     "see": [
