@@ -385,3 +385,21 @@ This pass scored again the 44 rows that the tables above score Shallow or Missin
 | FD-92 | Covered | se#t-recruiter; hire#t-intro; se#t-why next (government agencies) | |
 | FD-93 | Covered | se#t-why next (what you look for in your next role, then "Why that?" two or three times) | Work setup shows only through the must-haves. |
 | FD-94 | Covered | sef-p14; se#sq-s10; se#sq-s11; se#t-leader next (your own time); sef-p05; sef-p06 | |
+
+## After the second fixes (2026-12-23)
+
+This pass scored again the 7 rows that the section above leaves Shallow: FD-13, FD-33, FD-34, FD-53, FD-65, FD-81 and FD-88. It used the same rules (`scoring_method.md`) and the site as it was from 15:40 to 15:43 EST. Every item named below was opened in `site/data` and read. The two logs of the second round (`fixes_round2_se.md` and `fixes_round2_design.md`) served only as pointers. No other row was checked again.
+
+- Counts for these 7 rows. Before: Covered 0, Shallow 7, Missing 0. After: Covered 6, Shallow 1, Missing 0.
+- The whole file, 94 rows of weight 1: Covered 93, Shallow 1, Missing 0. The 85 counted rows are 84 Covered and 1 Shallow, and all 9 format rows are Covered.
+- The new exercises are in the subject picks: sef-s21 with the puzzle exercises, sef-s22 with the practical code exercises, and sef-l02 next to sef-l01. The scratch loader's fingerprint of the 391 data files was 984e4056dbf4916b at the start and 49146e69038f2637 at the end. The files saved in between (`media.js`, `guide/data-ai.js`, `t/aiml.js`) hold none of the items below, and at the end every item below still held the passage that its score relies on.
+
+| ID | Score | Site items now | Note |
+|---|---|---|---|
+| FD-13 | Covered | sef-p15 (a habit in a coworker that you find hard, with the follow-up "Do you ever have that habit yourself?"); se#t-recruiter next (the big choices in your career) | |
+| FD-33 | Covered | sef-s21 (Hard: the slow way, then two pointers; its explanation gives the grid version with a heap of border squares); sef-s15; coding#t-bfs | The height matrix version is described in two sentences, without its own code. |
+| FD-34 | Covered | se#t-coding next (draw the class diagram first; is-a or has-a; why composition is the safer default); coding#t-classes; sef-s14 | |
+| FD-53 | Covered | se#t-learning more ("A research paper round") and next (the claim, the baseline, the ablation, the weak spots, a test on the customer's own cases); sef-l02 | |
+| FD-65 | Shallow | se#t-coding more ("Front-end tasks") and next ("Is setState synchronous?"); sef-s22; web#t-code-js | The setState question is answered. Still no React build practice, such as a chat page with components, useState and useEffect: sef-s22 is plain JavaScript. |
+| FD-81 | Covered | sef-s22 (data from an API with loading, error and empty states, then a filter); se#t-coding more ("Front-end tasks") and next (a small page); se#t-aicoding; coding#t-airound | |
+| FD-88 | Covered | design#t-guardrails why, next (unfair results, data in prompts and logs, misuse, a harmful request) and deep (the NIST frame, bias in numbers, where the prompt goes); se#t-why more and next (AI safety); all-b12 | Near scope. |
