@@ -58,7 +58,7 @@ Typical: 5 to 6 interviews (one undated report); 4 weeks with a referral and abo
 - Timed algorithm test: none reported for support through 2023; no reports either way since; engineering loops have data structures rounds ([10]).
 
 ### Customer role play (More important)
-- Reported: a role play in 2017, inside a technical round in 2020, and in an undated report ([6], [8]) [candidate reports only]. Follow-up depth: not reported.
+- Reported in 2017, inside a technical round in 2020, and undated ([6], [8]) [candidate reports only]. Follow-up depth: not reported.
 - What it tests [inferred from JD]: email and live support on critical outages: stay calm, collect facts, set the next update time, never guess (as of 2026-12-23; [1]).
 
 ### Hiring manager, maybe a vice president (Less important)

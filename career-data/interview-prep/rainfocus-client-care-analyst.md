@@ -54,7 +54,7 @@ Typical: 3 to 4 rounds. Glassdoor's RainFocus average is 21 days from 60 intervi
 
 ### Panel with analysts and a leader (More important)
 - Reported: "Describe a time when you had to work with a difficult customer" (role and date not shown; search summary only; [20]); past experience in the event industry (Project Manager, 2025; [18]) [candidate reports only]. Follow-up depth: not reported.
-- Likely [inferred from JD]: a knowledge base article or document others used; staying calm in an interrupt-driven day; ownership when engineering takes over.
+- Likely [inferred from JD]: a knowledge base article others used; staying calm in an interrupt-driven day; ownership when engineering joins.
 
 ### Possible work exercise (Less important)
 - No reports either way for this job. Solutions Consultants were judged on decision making, content and how systematically they presented ([16]) [candidate reports only]. Here the likely form is a written customer update or a ticket triage [inferred from JD].

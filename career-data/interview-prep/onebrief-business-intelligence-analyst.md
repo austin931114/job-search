@@ -54,7 +54,7 @@ Typical [inferred from JD]: about 4 to 5 rounds; time to offer for business role
 - If this step copies the engineering format, a small algorithm question is possible; no reports either way. Practice one easy string function out loud.
 
 ### Hiring manager, Business Operations (More important)
-- No reports. Likely [inferred from JD]: "How would you build our metrics catalog?" Follow-ups: who owns each definition, how lineage is recorded, how versions change, which checks run automatically and who gets the alert. "When did you tell a leader the data could not support a conclusion?" "Scope this vague question from Product."
+- No reports. Likely [inferred from JD]: "How would you build our metrics catalog?" Follow-ups: who owns each definition, how lineage is recorded, how versions change, which checks run automatically. "When did you tell a leader the data could not support a conclusion?" "Scope this vague question from Product."
 - Your angle: turn the six-month list ([1]) into a plan: the most requested metrics first, one definition and owner each, mapped to source tables, tested, then self-serve.
 
 ### Finance, Product or Sales talks (More important)
@@ -88,7 +88,7 @@ Spare: "How often does the company meet in person, and what travel does that mea
 
 ## Site topics to study for this job (More important)
 
-Study sheet for the job family: [Analytics engineer or BI engineer](../../site/prepare.html?job=analytics-eng) (the site files this title there); [Data analyst](../../site/prepare.html?job=data-analyst) is the second choice.
+Study sheet for the job family: [Analytics engineer or BI engineer](../../site/prepare.html?job=analytics-eng), where the site files this title; [Data analyst](../../site/prepare.html?job=data-analyst) is the second choice.
 
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: window functions, CTEs and other people's queries are required.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: ARR, retention and cohorts, the required gap.
@@ -99,18 +99,18 @@ Study sheet for the job family: [Analytics engineer or BI engineer](../../site/p
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: the AI rule to ask about, and the clearance question.
 - More important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`, [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`; [Tableau and Looker](../../site/subject.html?id=looker) `looker`, [Power BI](../../site/subject.html?id=powerbi) `powerbi` and [dbt](../../site/subject.html?id=dbt) `dbt` (examples or not named); [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`; [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`; [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`; [Growth operations at a government contractor](../../site/subject.html?id=growth-ops) `growth-ops` (what an IDIQ is); [Explain it in plain words](../../site/subject.html?id=explain) `explain`; [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`; [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` (no reports either way); [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` (engineering loops only so far); [Your questions to them](../../site/subject.html?id=questions) `questions`.
-- Can skip: none. No source shows a round that leaves out a topic this posting names.
+- Can skip: none; no source shows a round that leaves out a posting topic.
 
 Missing from the site:
-- Defense planning basics (staff planning, combatant commands, NGC2, the NIPR, SIPR and JWICS networks): the product and its customers.
+- Defense planning basics (staff planning, NGC2, the NIPR, SIPR and JWICS networks): the product and its users.
 - Metrics catalog and lineage design (versioned definitions, owners, source-to-report maps): the first six-month goal.
 - Pricing and packaging analytics (feature adoption, depth of use, cohort profit): a named duty.
-- Product event tracking (what to log, who owns the spec, how events are tested): closing tracking gaps is a named duty.
-- Government contracts as revenue (purchase orders, licenses and IDIQ orders into ARR and renewals): the site explains an IDIQ, not the revenue side.
+- Product event tracking (what to log, who owns the spec, how events are tested): a named duty.
+- Government contracts as revenue (orders and licenses into ARR and renewals): the site explains an IDIQ, not the revenue.
 
 ## Gaps and how to answer them (Less important)
 
-- SaaS metrics (required, partial): use the answer in the 15-minute version; learn ARR, gross and net revenue retention and cohorts on the Metric definitions page first.
+- SaaS metrics (required, partial): use the 15-minute answer; learn ARR, gross and net revenue retention and cohorts first.
 - Clearance (preferred, missing): "A green card holder is a U.S. person under the ITAR (22 CFR 120.62) and is not a foreign person under the EAR (15 CFR 772.1), so the deemed export rule does not apply (BIS FAQ A.6). Clearances are separate: the NISPOM keeps non-citizens out of classified work except for rare Limited Access Authorizations (32 CFR 117.10(k))" (as of 2026-12-23; [18] [19] [20] [21]). Work inside the classified deployments is closed to you; internal business data normally needs no clearance [inferred].
 - Defense domain (preferred, missing): "I have not worked in defense. I learn a domain by tracing one record from source to report; here, how a deployment becomes a license, a contract line and a usage count."
 - Level: the pay is above your usual target, so the bar may be higher (as of 2026-12-22; [2]). In live coding, say your plan, write the simple version first, and test it on a tiny example.
