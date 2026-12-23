@@ -368,7 +368,7 @@
       title: "From the verbal offer to your start date",
       terms: ["contingent-offer", "exploding-offer"],
       see: "se#t-close",
-      what: "An offer often comes first by phone, then in writing, and most are contingent on a background check, references and Form I-9. A verbal number can change: only the written offer shows the bonus terms, the level, the start date and the contingencies. No reliable 2025 or 2026 data shows how many days experienced hires get to decide. A few business days to a week is common, and a 24 to 48 hour deadline is a pressure tactic more than a rule.",
+      what: "An offer often comes first by phone, then in writing, and most are contingent on a background check, references and Form I-9. A verbal number can change: only the written offer shows the bonus terms, the level, the start date and the contingencies. No reliable 2025 or 2026 data shows how many days experienced hires get to decide. A few business days to a week seems common, though that is an estimate, and a 24 to 48 hour deadline is a pressure tactic more than a rule.",
       table: {
         head: ["Stage", "Do", "Don't"],
         rows: [
