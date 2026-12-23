@@ -90,6 +90,7 @@
       <p class="small muted" id="bVals"></p>
       <p class="small" id="bTip"></p>
       <details id="bLookBox"><summary id="bLookSum">What a strong answer shows</summary><ul id="bLook"></ul><p class="small" id="bAvoid"></p></details>
+      <div id="bFollow"></div>
       <div class="star" id="bStar"></div>
       <div class="muted small" id="bWc"></div>
       <div class="row" style="margin-top:12px">
@@ -111,6 +112,7 @@
       <div class="q-text" id="dQ"></div>
       <p class="label small"><b id="dLookLabel">What the interviewer is listening for</b></p>
       <ul class="bh-listen" id="dListen"></ul>
+      <div id="dFollow"></div>
       <textarea class="bh-draft" id="dDraft" placeholder="Notes for your answer: S, T, A, R. Your draft is saved in this browser."></textarea>
       <div class="muted small" id="dWc"></div>
       <details id="dModelBox"><summary id="dModelSum">Show an outline of a strong answer</summary><div id="dModel"></div></details>
@@ -253,6 +255,13 @@ Prep.ready(function (R) {
     return (urls || []).filter(Boolean).map(function (u) { return '<a href="' + P.esc(u) + '" target="_blank" rel="noopener">' + P.esc(label || P.sourceLabel(u)) + '</a>'; }).join(', ');
   }
   function fill(t, vars) { return String(t).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; }); }
+  function followList(p) {
+    // The optional "follow" field of a prompt: probes an interviewer may ask next, each with what a good answer says.
+    if (!p.follow || !p.follow.length) return '';
+    return '<details class="follow"><summary>Follow-ups to expect (' + p.follow.length + ')</summary><ul>' + p.follow.map(function (f) {
+      return '<li><b>' + P.fmt(f.q) + '</b> ' + P.fmt(f.a) + '</li>';
+    }).join('') + '</ul></details>';
+  }
   function show(id) {
     ['home', 'builder', 'draftView', 'run', 'runEnd', 'drill', 'drillEnd'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); });
     window.scrollTo(0, 0);
@@ -423,6 +432,7 @@ Prep.ready(function (R) {
     $('bLookSum').textContent = S.lookLabel || 'What a strong answer shows';
     $('bLook').innerHTML = p.look.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('');
     $('bAvoid').innerHTML = p.avoid.length ? '<b>' + P.esc(S.avoidLabel || 'Avoid') + ':</b> ' + p.avoid.map(P.fmt).join(' ') : '';
+    $('bFollow').innerHTML = followList(p);
     $('bStar').innerHTML = starOf(cur).map(function (x) {
       return '<label for="f' + x[0] + '">' + x[1] + ' <small>' + P.esc(x[2]) + '</small></label><textarea id="f' + x[0] + '"' + (x[0] === 'a' ? ' style="min-height:8rem"' : '') + '></textarea>';
     }).join('');
@@ -524,6 +534,7 @@ Prep.ready(function (R) {
     $('dQ').textContent = p.q;
     $('dLookLabel').textContent = S.lookLabel;
     $('dListen').innerHTML = p.look.map(function (l) { return '<li>' + P.fmt(l) + '</li>'; }).join('');
+    $('dFollow').innerHTML = followList(p);
     $('dModel').innerHTML = (p.model ? '<ol>' + p.model.map(function (m) { return '<li>' + P.fmt(m) + '</li>'; }).join('') + '</ol>' : '<p class="muted">No outline was written for this prompt.</p>') +
       (p.avoid.length ? '<p><b>Avoid:</b> ' + p.avoid.map(P.fmt).join(' ') + '</p>' : '') +
       (p.src ? '<p class="small">Why this theme: ' + links([p.src]) + '</p>' : '');
@@ -615,6 +626,7 @@ Prep.ready(function (R) {
     var h = '<h3>' + P.esc(S.lookLabel) + '</h3><div id="rRub">' + p.look.map(function (c, i) { return '<label class="check"><input type="checkbox" data-r="' + i + '"> <span>' + P.fmt(c) + '</span></label>'; }).join('') + '</div>';
     if (p.avoid.length) h += '<p class="small"><b>' + P.esc(S.avoidLabel) + ':</b></p><ul class="small">' + p.avoid.map(function (a) { return '<li>' + P.fmt(a) + '</li>'; }).join('') + '</ul>';
     if (p.why) h += '<p class="muted small">' + P.fmt(p.why) + '</p>';
+    h += followList(p);
     h += '<div class="row"><button id="rCopyOne">Copy for Claude feedback</button></div>';
     $('rFb').innerHTML = h; $('rNotes').readOnly = true;
     $('rDone').classList.add('hidden'); $('rNext').classList.remove('hidden');

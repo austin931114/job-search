@@ -5,7 +5,7 @@
 **Report:** [089](../reports/089-ecrs-2026-12-22.md)
 **Tracker:** #89, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-22, in the batch the owner approved in chat ("2026-12-22 no-cap batch 2")
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews read in full and 3 read as search summaries; 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched); 0 other candidate reports (Indeed: none found); 9 employer pages, the posting included; 1 news item; 2 local files (3 candidate reports in all, 1 of them from 2025 or 2026)
+**Sources:** 0 Glassdoor reviews read in full and 3 read as search summaries; 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched); 0 1point3acres or other Mandarin posts (not searched); 0 other candidate reports (Indeed: none found); 9 employer pages, the posting included; 1 news item; 2 local files (3 candidate reports in all, 1 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed (a final with a senior leader)
 **Evidence strength:** Weak: three Glassdoor reports, all read as search summaries, two of them from 2015 and 2011, and none for an implementation or database role; the rest comes from the posting.
 
@@ -25,7 +25,7 @@ Typical: 3 or 4 conversations over about 4 to 6 weeks (2025: about 6 weeks from 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | HR or phone screen | A phone interview (2015); in 2025 HR joined the first two rounds; length not reported | HR; in 2011 the EVP of HR | In 2025 the first two rounds asked about past sales experience and de-escalation | [11] candidate reports |
-| 2 | Department interview | In 2025 the customer care director joined the first two rounds, and the candidate shadowed an employee during round 1; in 2015 an in-person interview, loosely structured, with probing questions | The department director or manager; in 2011 the department manager | See step 1; the job itself [inferred from JD] | [11] candidate reports |
+| 2 | Department interview | In 2025 the customer care director joined the first two rounds, and the candidate shadowed an employee during round 1; in 2015 an in-person interview after the phone interview, in a process the report calls loosely structured, with probing questions | The department director or manager; in 2011 the department manager | See step 1; the job itself [inferred from JD] | [11] candidate reports |
 | 3 | Online test or exercise | Not reported | Not reported | Likely Excel and data handling [inferred from JD] | none found; [1] |
 | 4 | Take-home | Not reported | Not reported | Not reported | none found |
 | 5 | Lunch interview | In the 2015 report only, after the in-person interview | Not reported | Not reported | [11] candidate report (old) |
@@ -38,25 +38,30 @@ Typical: 3 or 4 conversations over about 4 to 6 weeks (2025: about 6 weeks from 
 ### HR or phone screen (More important)
 - Reported: in 2025 the first two rounds, with HR and the customer care director, asked about past sales experience and de-escalation ([11] [candidate reports only, 1 of 3]).
 - Likely questions [inferred from JD]: why this role, which the evaluation calls below your level; how you work with customers and suppliers by phone and email; whether you know CATAPULT or any point-of-sale system [1] [2].
-- A strong answer: one minute on data onboarding work: the PDF and spreadsheet extraction pipeline at Proptimal (rows read rose from 40 to all 301), the formula-driven Excel export (builds 35% faster), Spark ETL that loads JSON from OAuth REST APIs, and Great Expectations checks that cut validation time 50% [2]. Ask about pay here [2].
+- Follow-up depth: not reported for the screen itself. The 2015 Deployment Coordinator report calls its whole process (phone, in-person, lunch) loosely structured, with probing questions; it says no more ([11] [candidate reports only, 1 of 3]).
+- A strong answer: one minute on data onboarding work: the PDF and spreadsheet extraction pipeline at Proptimal (rows read rose from 40 to all 301), the formula-driven Excel export (builds 35% faster), Spark ETL that loads JSON from OAuth REST APIs, and Great Expectations checks that cut validation time 50% [2]. Ask about pay here [2]; The pay question, Virginia's pay law and market pay gives the method.
 
 ### Department interview with the implementation or database manager (More important)
 - What the job asks (as of 2026-12-21; [1]): interview customers about their database requirements; analyze, manipulate and import customer-approved data to build the customer's CATAPULT database; evaluate supplier data; keep the customer informed during the build and request data updates; give project managers regular status updates; help suppliers and existing retailers onto the Universal Product Database (UPD); gather feedback from customers, installers and trainers, and suppliers to improve onboarding.
 - Likely questions [inferred from JD]: how you would clean and import a supplier product file (UPCs, duplicates, units, price formats); how you keep a customer on schedule when their data is late; item data basics such as UPC, SKU, vendor item code and case pack [2].
+- Follow-up depth: expect probing questions; the 2015 report is the only source, and it says no more than loosely structured, with probing questions ([11] [candidate reports only, 1 of 3]).
 - Context for answers: the UPD is a free, ECRS-hosted cloud database of digital content for hundreds of thousands of products (images, health attributes, ingredients, nutrition facts, ordering data, barcodes and descriptors) that retailers and suppliers both keep up to date; ECRS says it cuts the labor of entering items (page undated, read 2026-12-23; [6]). Gateway EDI reached 100 supplier integrations (Dec 2024, search summary; [7]). EDI Fast Track for supplier integrations launched on 2026-01-28; POS Data Bridge, which helps move historical data into CATAPULT, on 2025-11-04; updated third-party integration and API guidance on 2026-03-12 ([4]).
 - Database: the posting names no SQL or database product, and which database CATAPULT runs on is not known (as of 2026-12-23; [1] [13]). Ask.
 - A strong answer: a plan in steps: profile the file (row count, blank fields, duplicate UPCs, unit and price formats); fix it with written rules and a change log; send the open questions to the customer in one message; import only what the customer approved; then compare counts and totals with the source. Tie it to "[Data Accuracy] Lost rows in the Proptimal extraction pipeline".
-- Less important: de-escalation, which the 2025 customer care rounds asked about ([11] [candidate reports only, 1 of 3]). A likely version here [inferred from JD]: a customer upset that the install date may slip because their supplier data is late. Show that you own your part, give the time of the next update, and tell the project manager early.
+- Less important: de-escalation. The 2025 customer care rounds asked about it, for a different job ([11] [candidate reports only, 1 of 3]); the posting names email and phone communication and keeping customers informed, but not upset customers [1]. A likely version here [inferred from JD]: a customer upset that the install date may slip because their supplier data is late. Show that you own your part, give the time of the next update, and tell the project manager early.
 
 ### Excel or data exercise (More important)
-- Not reported at ECRS. Plausible because advanced Excel and data set management via API are required (as of 2026-12-21; [1]) [inferred from JD].
+- No reports either way: no ECRS report mentions a test. Plausible because advanced Excel and data set management via API are required (as of 2026-12-21; [1]) [inferred from JD].
+- Follow-up depth: not reported.
 - Practice [inferred from JD]: XLOOKUP between a supplier file and a customer item list; duplicate codes found with COUNTIF; a pivot table of items per department; codes that Excel has damaged. A UPC typed into a number cell loses its leading zeros and can show in scientific notation, so keep codes as text and say why.
 
-### Lunch interview (Can skip)
-- Only the 2015 report mentions one ([11] [candidate reports only, 1 of 3]). For a remote role it may not happen [inferred from JD].
+### Lunch interview (Less important)
+- No reports either way for this role: only the 2015 Deployment Coordinator report mentions one, after the in-person interview ([11] [candidate reports only, 1 of 3]). The posting names none, and the job is remote US, so ask whether there is one [inferred from JD]. If there is, treat it as part of the interview.
+- Follow-up depth: not reported.
 
 ### Final with a senior leader (Less important)
 - Reported: in 2025, a final interview with the CEO ([11] [candidate reports only, 1 of 3]). Founder Pete Catoe is CEO, and Caroline Catoe has run day-to-day operations as President since February 2022 ([9] [10]).
+- Follow-up depth: not reported.
 - Prepare a short "why ECRS" answer tied to the values below and to clean item data feeding its AI features [inferred from JD].
 
 ## Values and the behavioral round (Less important)
@@ -95,12 +100,14 @@ Study sheet for the job family: [Implementation, technical account and customer 
 In order of importance:
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: advanced Excel is required, and an Excel task is the likeliest test.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: evaluating supplier data, and checking that an import is complete and its totals right.
-- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: reading a messy product file, joining it to another and counting it.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when the supplier's item count and the customer's do not match.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: bringing a new store and its suppliers to go-live.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: data set management via API is required.
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the email updates and data requests the job sends every day.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: expect "why this role", since it is below your level.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: expect "why this role", since the evaluation calls it below your level.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer about CATAPULT and point-of-sale systems, which you have not used.
+- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why ECRS, for the final.
+- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: reading a messy product file, joining it to another and counting it, if Python is allowed; the posting names Excel and APIs, not code.
 - Less important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the same skills on item records: duplicates, bad data at entry, bulk changes with a backup and a dry run.
 - Less important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: moving a store's history from its old system into CATAPULT, with a way back.
 - Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keeping supplier and retailer data in step; its text touches file exchange.
@@ -109,7 +116,8 @@ In order of importance:
 - Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: de-escalation was asked at ECRS in 2025.
 - Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: what implementation interviews ask at other employers.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`: if the recruiter names an Excel or data test.
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no coding round is reported.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted and may be low, so ask for the range first.
+- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: the short recap after each round, with 190 applicants in the first day.
 
 Missing from the site:
 - Retail point-of-sale item and price data: UPC and PLU codes, SKU and vendor item codes, case pack and unit of measure, and price batches. The only UPC on the site is a fiber connector, and PLU and case pack appear nowhere.
@@ -118,11 +126,11 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 From the evaluation report (as of 2026-12-22; [2]):
-- Retail inventory management or buyer experience (preferred, missing): "I have not worked in retail or on a point-of-sale system. I have cleaned and imported data from spreadsheets, PDFs and APIs, and I learn a new data domain fast." Learn the item data terms in the Missing list before the department interview.
+- Retail inventory management or buyer experience (preferred, missing): "I have not worked in retail or on a point-of-sale system. I have cleaned and imported data from spreadsheets, PDFs and APIs, and I learn a new data domain fast." Learn the item data terms in the Missing list before the department interview, and use Tools in the posting that you have not used for how to talk about CATAPULT.
 - Email and phone communication with customers and suppliers (required, partial): you present to executives and stakeholders, and you work as a solution engineer for Aden. Say plainly that daily phone work with customers and suppliers would be new.
-- Below your level: the evaluation calls this an entry-level data onboarding job. If asked why you want it, give a true reason: the evaluation files it under customer-facing technical work and data work, your first- and second-ranked directions.
-- Pay not posted and likely low: ask early; if asked for a number, give the same number you gave on the form (see the tracker note).
-- Competition: ADP showed 190 applicants on 2026-12-22, a day after posting [1]. A short recap after each round keeps you visible [inferred from JD].
+- Below your level: the evaluation calls this an entry-level data onboarding job. If asked why you want it, give a true reason: the evaluation files it under customer-facing technical work and data work, your first- and second-ranked directions. See A new kind of job, less pay, or "overqualified".
+- Pay not posted and likely low: ask early; if asked for a number, give the same number you gave on the form (see the tracker note). The method is in The pay question, Virginia's pay law and market pay.
+- Competition: ADP showed 190 applicants on 2026-12-22, a day after posting [1]. A short recap after each round keeps you visible [inferred from JD]; see Thank-you notes and follow-up.
 
 ## Sources (Can skip)
 

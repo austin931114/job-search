@@ -1,0 +1,170 @@
+# Interview Intel: Keeper Security, Technical Implementation Specialist
+
+**URL:** https://job-boards.greenhouse.io/keepersecurity/jobs/4566217009
+**Legitimacy:** High Confidence
+**Report:** [162](../reports/162-keeper-security-2026-12-23.md)
+**Tracker:** #162, score 3.6/5, status Applied (as of 2026-12-23)
+**Researched:** 2026-12-23
+**Sources:** 6 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 9 employer pages, 5 news and other (6 candidate reports in all, 4 of them from 2025 or 2026)
+**Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
+**Evidence strength:** Weak: Keeper's careers page gives only a general order of steps; 6 Glassdoor reports read as search summaries, 4 from 2025 or 2026, all for engineering or design, none for implementation, support or customer success.
+
+## The 15-minute version (More important)
+
+- What decides this loop: whether you can run an enterprise rollout of Keeper yourself: discovery, identity setup (SSO, SCIM, directory sync), configuration, troubleshooting with the command line, Docker and APIs, then training and a clean handoff (as of 2026-12-22; [1]).
+- Expect a gate early. A March 2025 report describes an HR screen, then a personality list of adjectives and a timed cognitive test of about 50 questions, and says failing it removes you from every Keeper opening [candidate reports only, 1 of 6]. Keeper's posting says it uses assessment providers (as of 2026-12-22; [1]). Practice a 50-question, 12-minute reasoning test ([18], [19]); see "Personality and cognitive tests" below.
+- The one case to practice: "A 2,000-person company on on-premises Active Directory wants Keeper with single sign-on." Say the plan: discovery, AD Bridge or SCIM for provisioning, SSO Connect Cloud for sign-in, roles and policies in the Admin Console, a pilot group, vault and browser extension rollout, Group Policy to switch off the browser's own password manager, then usage monitoring ([4], [5]) [inferred from JD].
+- Biggest gap: Active Directory, LDAP, PowerShell and a vendor-side implementation title (report 162). Honest answer: "I have not administered Active Directory. I have built and run enterprise integrations on Azure and AWS, I read Python every day, and I run and debug containers. I have already studied how Keeper provisions from AD and from Entra ID."
+- The form had a screening question on whether you personally led an enterprise SaaS implementation (report 162). Tell the same story you gave on the form (see the application draft).
+- Why Keeper: it passed $225 million in annual recurring revenue in July 2026, is profitable, and its newer privileged access product (KeeperPAM, launched February 2025) grew revenue 10x since launch ([9]). Implementations now reach past the password vault into infrastructure access.
+
+## Interview steps, in order (More important)
+
+Typical: a recruiter call, then the team or hiring manager, with some teams adding an assessment (as of 2026-12-23; [2]). Engineering reports describe 1 to 2 weeks in all [candidate reports only, 2 of 6]. No report covers this title; the steps below come from Keeper's careers page and from engineering and design reports.
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Application screener | Required question on the Greenhouse form about leading an enterprise SaaS implementation | No one (form) | A knockout on implementation experience | Report 162 |
+| 2 | Recruiter screen | Phone or video; length not reported | Recruiter (HR) | Background, motivation, pay, location | [2] employer page; [13] candidate report |
+| 3 | Personality and cognitive tests | Online: an adjective list, then a timed test of about 50 questions; vendor not confirmed | No live person | Reasoning speed; work style | [1] employer page (assessments); [13] candidate report; [17] prep site |
+| 4 | Team or hiring manager interview(s) | Video; length not reported | Hiring manager, team members | Technical depth and customer handling | [2] employer page |
+| 5 | Senior leader or panel | Engineering reports: developers, then "higher-ups" or the CTO | Not reported for this role | Fit and judgment | [2]; [16] candidate reports |
+| 6 | References and checks | References with your consent before the final offer; background check after the offer; E-Verify | | Verification | [1] employer page |
+
+A take-home or technical exercise is not reported for this role. The careers page names a creative assessment only for some teams such as design (as of 2026-12-23; [2]).
+
+## What each round tests, and how to prepare (More important)
+
+### Application screener and recruiter screen (More important)
+- What they probe: background and motivation; most candidates start with a recruiter (as of 2026-12-23; [2]). The form also asked for compensation expectations (report 162).
+- Questions reported: none for this role. Likely [inferred from JD]: tell me about your implementation experience; how many customer projects have you run at once; which identity providers have you worked with; why security software.
+- Follow-up depth: not reported.
+- What a strong answer shows:
+  - A one-minute story: client-facing solution engineering, enterprise data integrations on Azure and AWS, containers and APIs, and one fault you traced end to end.
+  - The same implementation story you gave on the form's screening question.
+  - On pay, give the same number you gave on the form (see the tracker note). Remote work from your state is allowed; Virginia is on the form's list of hiring states (report 162).
+
+### Personality and cognitive tests (More important)
+- Reported: after the HR screen, a personality survey that lists adjectives without definitions, and a cognitive test of about 50 questions with a short time limit; the candidate finished about half and says a fail removes you from all Keeper openings (Senior Software Engineer, March 2025; [13]) [candidate reports only, 1 of 6]. No report says whether implementation candidates take it; no reports either way for this title.
+- A prep site says Keeper uses the Predictive Index (PI) [17]. PI's own page describes its cognitive test as 50 multiple-choice questions (verbal, numerical and abstract reasoning) to answer in 12 minutes, and PI publishes an official 20-question sample ([18], [19]). This fits the 2025 report, but the vendor is not confirmed.
+- Follow-up depth: none (no live interviewer).
+- Prepare: take PI's official sample once under time; skip a hard item and come back; answer the personality list quickly and honestly. Ask the recruiter which test comes and whether it applies to this role [inferred from [1] and [13]].
+
+### Team or hiring manager interview (More important)
+- What they probe [inferred from JD]: technical discovery; configuring products, policies, roles and workflows; identity providers, directory services, authentication and provisioning; Bash and PowerShell on Linux, macOS and Windows; reading Python and navigating GitHub; Docker logs and configuration; API requests and responses, JSON and CSV; escalating defects with reproduction steps; training admins; Salesforce records (as of 2026-12-22; [1]).
+- Keeper's own rollout order, which a strong plan follows: enterprise trial and Admin Console onboarding; training; provisioning (manual, AD Bridge, SAML SSO with just-in-time provisioning, SCIM, email, or the Commander API and SDK); notify users; deploy the vault, browser extensions and desktop app; user training; monitor usage (Risk Management Dashboard, reports and alerts, webhooks to Slack or Teams, Commander reports); switch off the browser's built-in password manager by Group Policy; require Keeper by policy; then review KeeperPAM for infrastructure (page undated, read 2026-12-23; [4]).
+- Provisioning facts to know: for on-premises Active Directory, the AD Bridge provisions users and SSO Connect Cloud handles sign-in, with AD FS recommended; cloud directories use SAML 2.0 SSO with just-in-time provisioning, SCIM, or both, with guides for Entra ID, Okta, Google Workspace and JumpCloud; Keeper recommends SSO Connect Cloud over the older on-premises SSO Connect for new customers (read as search summaries 2026-12-23; [5], [6]). JumpCloud's guide advises turning just-in-time provisioning off when SCIM is used ([12]).
+- Questions reported: none for this role. A prep site lists "how do SAML and OIDC differ, and how do they relate to single sign-on" for a Keeper customer success engineer role ([17]); it is not a candidate report.
+- Likely questions [inferred from JD]:
+  - Walk me through discovery for a 2,000-user company moving from spreadsheets and browser passwords to Keeper.
+  - The customer runs on-premises Active Directory. How do you provision users and set up single sign-on?
+  - SCIM from Entra ID stopped creating new users in Keeper. What do you check first?
+  - A Keeper component in the customer's Docker container will not start. How do you find out why?
+  - Here is a Python script from a GitHub repository. What does it do, and where could it fail?
+  - An API call returns an error body in JSON. Read it, and tell me your next step.
+  - How do you hand a finished rollout to the customer's admins and to Keeper Support?
+- Follow-up depth: not reported. Expect "and then?" until you name a log line, a setting in the Admin Console, or a person to call.
+- What a strong answer shows:
+  - A method said out loud: reproduce, compare a working user with a failing one, change one thing, confirm.
+  - Identity basics without bluffing: sign-in (SAML) versus provisioning (SCIM or Bridge); where each one fails.
+  - Container and API fluency you already have: `docker logs`, environment variables, ports and volumes; status codes and error bodies.
+  - Stories that fit: [Capacity] Platform capacity at Volvo Cars (containers, Kubernetes and Terraform); [Data Accuracy] Lost rows in the Proptimal extraction pipeline (evidence before a fix).
+
+### Senior leader or panel (Less important)
+- Reported for engineering only: time with developers and then "higher-ups" (about a week in all), and a first talk with the CTO for engineers ([2], [16]) [candidate reports only, 2 of 6]. No reports either way for this title.
+- Likely [inferred from JD]: running several projects across time zones; tracking milestones, owners, risks and decisions; explaining a technical issue to a customer executive.
+- Follow-up depth: not reported.
+
+### References and checks (Less important)
+- References are taken with your consent before the final offer; a vendor runs a background check after the offer; Keeper uses E-Verify; Keeper says it makes no hiring decision by automated processing alone (as of 2026-12-22; [1]).
+- Follow-up depth: not applicable.
+
+## Values and the behavioral round (More important)
+
+- Stated values: Integrity, Innovation, Creativity, Boldness, Accountability, Collaboration (as of 2026-12-23; [2]). Keeper's About page says it hires people who are coachable, intuitive, persistent and team driven (read as a search summary 2026-12-23; [3]).
+- Style: not reported for any role. Expect STAR-style questions in the hiring manager round [inferred from JD].
+- Stories to have ready:
+  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: root cause proven with counts (Integrity, Accountability).
+  - [Community] Guiding the Aden/Hive open-source project: reading and reviewing code you did not write, and guiding people outside your team (Collaboration).
+  - [Standards] Normalized CVE database at CrowdStrike: your security background, for "why security software".
+  - [Efficiency] Support processing time at Volvo Cars: a fix that removed manual support work.
+  - Needed, not in the story bank: a time you trained admins or end users, and a time you ran several customer projects at once.
+
+## Company facts (Less important; first three bullets More important)
+
+- (More important) What it sells: zero-knowledge, zero-trust password, passkey, secrets, remote connection and privileged access management; core offering KeeperPAM; sold in 150+ countries (as of 2026-12-22; [1]). More than 100,000 enterprise customers and 5 million paid users; co-founders Darren Guccione (CEO) and Craig Lurey (CTO) (as of 2026-12-21; [8]). ARR above $225 million, profitable and debt free; the CEO spoke of an "optionality for a public offering" at $1 billion ARR, with no filing (as of 2026-07-09; [9]). Offices in Chicago (headquarters), El Dorado Hills, Cork and Tokyo (as of 2026-12-23; [2]).
+- (More important) The team: B2B Support (Greenhouse department "Enterprise Support"); the role works with Product, Support, Sales and Customer Success and keeps records in Salesforce (as of 2026-12-22; [1]). Keeper's docs name 1:1 admin training, end-user training, webinars and implementation support, and a Customer Success contact (read 2026-12-23; [4]).
+- (More important) Product direction in 2026: KeeperDB (a database client with a built-in AI agent), Self-Managed Keeper (on-premises for air-gapped sites), agentic AI governance in Endpoint Privilege Manager, KeeperPAM approval workflows, Universal Secrets Sync, controls in Slack, Teams and Google Chat, and ServiceNow, Freshservice and Jira apps (as of 2026-12-21; [8]). Commander gained a Service Mode API server and KeeperPAM commands (2025-04; [7]).
+- News: placed in Gartner's 2026 Magic Quadrant for privileged access management (2026-10) and named the second fastest-growing security software vendor in Gartner's 2025 market share analysis (2026-05) ([8]); a 2026 MSP partner program ([8]); new North America sales leaders for private and public sector (2026-09; [10]); Self-Managed Keeper launched (2026-11; [11]). No funding round, layoff or acquisition found for 2025 or 2026 (search 2026-12-23).
+- Customer counts differ by page and date (93,000 on the careers page, 95,000 in July 2026, 100,000 in December 2026; [2], [9], [8]). Quote the newest figure with its date.
+
+## Five questions to ask (More important)
+
+1. With Self-Managed Keeper for air-gapped sites, do implementation specialists also run on-premises rollouts now, or mostly cloud tenants? [Self-Managed Keeper, [8] [11]]
+2. For customers on on-premises Active Directory, how often do you use the AD Bridge versus SCIM from Entra ID or Okta, and which one causes more rollout issues? [provisioning guide, [5]]
+3. KeeperPAM revenue grew 10x since February 2025. What share of new implementations include PAM (gateway, secrets, sessions), and who on the team handles that part? [ARR post, [9]]
+4. Your rollout guide ends with monitoring usage and requiring Keeper by policy. How do you measure a successful implementation, and when is it handed to Customer Success? [implementation overview, [4]]
+5. Which code do you read most with customers: Commander, PowerCommander and the .NET SDK, or customer scripts? [posting, [1]; Commander, [7]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
+
+In order of importance:
+- More important: [Online tests](../../site/subject.html?id=tests) `tests`: the timed cognitive test reported in 2025.
+- More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: what changes in an implementation loop.
+- More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SAML SSO, SCIM and the SAML versus OIDC question.
+- More important: [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk) `it-desk`: Active Directory, Entra ID, Group Policy and device management.
+- More important: [Operating system basics](../../site/subject.html?id=os) `os`: Windows and PowerShell for a Linux person; macOS differences.
+- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: technical discovery is the first named duty.
+- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: from contract to daily use, and the handoff.
+- More important: [Docker](../../site/subject.html?id=docker) `docker`: run and troubleshoot containers and their logs.
+- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: inspect requests, responses and JSON.
+- More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the likely shape of the technical round.
+- More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: read Python on GitHub.
+- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Bash for diagnosis.
+- More important: [DNS](../../site/subject.html?id=dns) `dns` and [Security groups, network ACLs and flow logs](../../site/subject.html?id=firewalls) `firewalls`: DNS and firewalls are named requirements.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training admins and end users.
+- Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`, [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk` and [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: milestones, owners, risks and decisions; no reports either way.
+- Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: runbooks and handoff notes.
+- Less important: [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec` and [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: encryption and secrets ideas behind the product.
+- Less important: [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [TLS and certificates](../../site/subject.html?id=tls) `tls`, [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` and [Terraform](../../site/subject.html?id=terraform) `terraform` (preferred).
+- Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Can skip: none. No source shows a round that leaves one of these out.
+
+Missing from the site:
+- Password managers and privileged access management: zero-knowledge encryption, vaults and shared folders, just-in-time access, session recording, secrets rotation. No subject covers them (a word search of the site finds no "password manager" or "privileged access").
+- LDAP and directory sync: binds, organizational units and groups as a sync tool reads them; the site mentions LDAP once.
+- Rolling out an endpoint app at scale: browser extensions and desktop apps by Group Policy or device management, in waves with a pilot group.
+
+## Gaps and how to answer them (Less important)
+
+- 4+ years of SaaS implementation (partial): "My client-facing work is solution engineering and enterprise delivery rather than an implementation title. The core is the same: discovery, configuration, troubleshooting, training and a clean handoff."
+- Active Directory, LDAP and DNS (missing): "I have not run Active Directory. I know how Keeper provisions from it through the AD Bridge and how SCIM works from Entra ID, and I would set up a lab in my first weeks."
+- PowerShell and Windows or macOS administration (partial): "My scripting is Bash and Python; PowerShell follows the same idea of objects in a pipeline, and I can read and adapt scripts now."
+- Salesforce (partial): "I have kept project records in other tools; Salesforce records are a habit I can learn fast."
+- PAM or IAM implementation (partial): "My security work is the CrowdStrike threat classifier and CVE database; I have not implemented a PAM product."
+
+## Sources (Can skip)
+
+1. Keeper Security (Greenhouse), "Technical Implementation Specialist", https://job-boards.greenhouse.io/keepersecurity/jobs/4566217009, published 2026-12-22, read 2026-12-23 (saved copy in career-data/jds/). employer page
+2. Keeper Security, "Grow your career with Keeper", https://www.keepersecurity.com/careers, read 2026-12-23. employer page
+3. Keeper Security, "We Are Keeper Security", https://keepersecurity.com/about, read as a search summary 2026-12-23. employer page
+4. Keeper Docs, "Implementation overview", https://docs.keeper.io/enterprise-guide/implementation-overview, undated, read 2026-12-23. employer page
+5. Keeper Docs, "User and team provisioning", https://docs.keeper.io/enterprise-guide/user-and-team-provisioning, read as a search summary 2026-12-23. employer page
+6. Keeper Docs, "SSO Connect Cloud: end user login flow", https://docs.keeper.io/sso-connect-cloud/end-user-login-flow, and "SSO Connect On-Prem", https://docs.keeper.io/sso-connect-on-prem/readme, read as search summaries 2026-12-23. employer page
+7. Keeper Security, "What's new with Keeper, April 2025", https://www.keepersecurity.com/blog/2025/04/30/whats-new-with-keeper-april-2025/, 2025-04-30, read as a search summary 2026-12-23. employer page
+8. PR Newswire (Keeper release), "Keeper Security 2026 Retrospective: Identity Security in the Agentic Era", https://www.prnewswire.com/news-releases/keeper-security-2026-retrospective-identity-security-in-the-agentic-era-302972369.html, 2026-12-21, read 2026-12-23. employer page
+9. Keeper Security, "Keeper passes $225M in ARR as AI-native identity security takes off", https://www.keepersecurity.com/blog/2026/07/09/keeper-passes-225m-in-arr-as-ai-native-identity-security-takes-off/, 2026-07-09, read 2026-12-23. employer page
+10. Keeper Security, "Keeper names Jessica Krowel and Bill Grabner to lead North America private and public sector sales", https://www.keepersecurity.com/blog/2026/09/03/keeper-names-jessica-krowel-and-bill-grabner-to-lead-north-america-private-and-public-sector-sales/, 2026-09-03, read as a search summary 2026-12-23. employer page
+11. SecurityBrief UK, Keeper Security tag page (Self-Managed Keeper launch, November 2026), https://securitybrief.co.uk/tag/keeper-security, read as a search summary 2026-12-23. news
+12. JumpCloud, "Integrate with Keeper", https://jumpcloud.com/support/integrate-with-keeper, read as a search summary 2026-12-23. news and other
+13. Glassdoor, Keeper Security Senior Software Engineer interviews (report of March 2025: HR screen, personality list, cognitive test, 2 weeks), https://www.glassdoor.co.nz/Interview/Keeper-Security-Senior-Software-Engineer-Interview-Questions-EI_IE748901.0,15_KO16,40.htm, and the same review in French, https://www.glassdoor.fr/Entretien/Keeper-Security-Entretien-E748901-RVW80223482.htm, read as search summaries 2026-12-23. candidate report
+14. Glassdoor, Keeper Security interview reviews of 2026 (UX Designer, April 2026; Senior UI/UX Designer, Chicago, April 2026, with a presentation; Ann Arbor, February 2026), https://www.glassdoor.sg/Interview/Keeper-Security-Interview-E748901-RVW103781010.htm and https://www.glassdoor.co.nz/Interview/Keeper-Security-Interview-E748901-RVW103513759.htm (which page holds which report was not identifiable), read as search summaries 2026-12-23. candidate report (3 reports)
+15. Glassdoor, Keeper Security interview review, Chicago, 2022 (about 2 weeks), https://fr.glassdoor.ca/Entretien/Keeper-Security-Entretien-E748901-RVW66606352.htm, read as a search summary 2026-12-23. candidate report
+16. Glassdoor, Keeper Security senior software engineer review, undated (about a week: algorithm questions, developers, then higher-ups; questions on years of Java and a string task; a screen with five engineers), https://www.glassdoor.fr/Entretien/Keeper-Security-Entretien-E748901-RVW44242931.htm, read as a search summary 2026-12-23 (the Java and panel details may belong to this or another older review). candidate report
+17. Dataford, Keeper Security interview guides (marketing analytics specialist, naming Predictive Index assessments; customer success engineer, listing a SAML versus OIDC question), https://dataford.io/interview-guides/keeper-security/marketing-analytics-specialist and https://dataford.io/interview-guides/keeper-security/customer-success-engineer, prep site, read as search summaries 2026-12-23 (pages returned HTTP 429). news and other
+18. The Predictive Index, "The PI Cognitive Assessment", https://www.predictiveindex.com/cognitive, read as a search summary 2026-12-23. news and other (vendor)
+19. The Predictive Index, official cognitive sample, https://cogsample.predictiveindex.com/, read as a search summary 2026-12-23. news and other (vendor)
+
+Notes: the 6 Glassdoor reports are [13] (1), [14] (3), [15] (1) and [16] (1); the 2025 and 2026 reports are [13] and [14]. Searches for Reddit threads and Mandarin posts (面试, 面经) found none on Keeper interviews (2026-12-23).
