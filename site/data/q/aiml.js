@@ -9,10 +9,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "less"
     },
     "q": "A model scores 99% accuracy on training data and 70% on validation data. What is this called?",
     "o": [
@@ -43,10 +45,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "less"
     },
     "q": "A fraud model must catch as many fraud cases as possible, even with more false alarms. Which metric should it favor?",
     "o": [
@@ -77,10 +81,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "less"
     },
     "q": "A data set has 1% positive cases. A model predicts \"negative\" for every row. What is its accuracy, and what does that number hide?",
     "o": [
@@ -111,10 +117,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     },
     "q": "What is the purpose of a validation set, as distinct from a test set?",
     "o": [
@@ -145,10 +153,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     },
     "q": "Training loss jumps up and down and never settles. Which hyperparameter is the first suspect?",
     "o": [
@@ -179,10 +189,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "skip"
     },
     "q": "A SageMaker training job fails at start with an S3 `AccessDenied` error for its input data. The execution role has the `AmazonSageMakerFullAccess` managed policy. What should you check?",
     "o": [
@@ -213,10 +225,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "skip"
     },
     "q": "A request to create a SageMaker endpoint fails with `ResourceLimitExceeded` for `ml.g5.xlarge for endpoint usage`. What does the customer need?",
     "o": [
@@ -247,10 +261,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "skip"
     },
     "q": "A customer needs predictions for 50 million records once a night. No request needs an immediate answer. Which SageMaker option fits?",
     "o": [
@@ -281,10 +297,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "skip"
     },
     "q": "A new SageMaker real-time endpoint stays in `Creating` and then fails its health check. Which cause is common for a custom container?",
     "o": [
@@ -315,10 +333,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "skip"
     },
     "q": "An application gets `ThrottlingException` (HTTP 429) from Amazon Bedrock at peak hours. Which actions help? (Select 2)",
     "o": [
@@ -350,10 +370,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "skip"
     },
     "q": "A call to Amazon Bedrock `InvokeModel` returns `AccessDeniedException`. Which cause is most likely?",
     "o": [
@@ -384,10 +406,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "skip"
     },
     "q": "A Bedrock request fails with `ValidationException`, and retrying gives the same error. What kind of problem is this?",
     "o": [
@@ -418,10 +442,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     },
     "q": "A model states a false fact with full confidence. What is this called, and which step reduces it?",
     "o": [
@@ -452,10 +478,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "skip"
     },
     "q": "A SageMaker real-time endpoint returns errors under load and `CPUUtilization` is at its limit. Which fix matches the service design?",
     "o": [
@@ -486,10 +514,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     },
     "q": "A prompt and its documents exceed the model context window. What happens, and what is a standard fix?",
     "o": [
@@ -520,10 +550,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "aiml"
     ],
     "roles": [
-      "support"
+      "support",
+      "data-ai"
     ],
     "imp": {
-      "support": "less"
+      "support": "less",
+      "data-ai": "less"
     },
     "q": "In supervised learning, what is the difference between classification and regression?",
     "o": [

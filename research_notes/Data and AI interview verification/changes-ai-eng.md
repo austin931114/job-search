@@ -49,19 +49,19 @@ Type "script", fields and style of `site/data/scen/script.js`. Every exercise th
 
 | File | Id | Topic | Roles and imp | What you do | Source | Model answer run |
 |---|---|---|---|---|---|---|
-| site/data/scen/code.js | dai-code-s01 | evals, livecoding | data-ai more, solutions less | Write an eval harness: 6 cases, 3 code checks, a pass rate per check, the failed case ids, two prompt versions compared (v1 3/6, v2 5/6) | https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents | yes |
+| site/data/scen/code.js | dai-code-s01 | evals, livecoding | data-ai more, solutions less | Write an eval harness: 6 cases, 3 code checks, a pass rate per check, the failed case ids, two versions of the assistant compared (v1 3/6, v2 5/6) | https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents | yes |
 | site/data/scen/code.js | dai-code-s02 | livecoding, python | data-ai more, solutions less | Retry a payment call with a timeout, backoff and one idempotency key for all tries, against a fake server that charges once, then times out and answers 503 (1 charge in 3 requests; a new key per try would charge twice) | https://docs.stripe.com/api/idempotent_requests | yes |
 | site/data/scen/code.js | dai-code-s03 | livecoding, python | data-ai more, solutions less | 20 async calls to a fake model with at most 5 in flight (asyncio.Semaphore), a timeout per call, failures kept per call | https://docs.python.org/3/library/asyncio-task.html | yes |
 | site/data/scen/code.js | dai-code-s04 | livecoding, python | data-ai more, solutions less | Page through a fake list API (237 customers, has_more and starting_after) and stop with an error if the cursor does not move | https://docs.stripe.com/api/pagination | yes |
 | site/data/scen/code.js | dai-code-s05 | livecoding, aitools | data-ai more, solutions less | An AI tool's patch (math.ceil of float times 100) passes the one test for 19.99 but turns 1.10 into 111; fix it with Decimal from the string and add tests | https://docs.python.org/3/library/decimal.html | yes |
-| site/data/scen/code.js | dai-code-s06 | livecoding, python | data-ai less, solutions less | Five review comments on a webhook handler (plain == on the signature, no timestamp check, no duplicate check, errors hidden behind 200, slow work before the answer), then the fix | https://docs.stripe.com/webhooks | yes |
-| site/data/scen/code.js | dai-code-s07 | llm, python | data-ai less | Keep an agent's chat under a token budget: keep the system message and the newest turns, replace the oldest with a summary line | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents | yes |
+| site/data/scen/code.js | dai-code-s06 | livecoding, python | data-ai less, solutions less | Five review comments on a webhook handler (no signature or timestamp check, duplicate events, every error caught and answered with 200, slow work inside the request, no tests), then the fix with hmac.compare_digest, a 5-minute limit, handled event ids and a queue | https://docs.stripe.com/webhooks | yes |
+| site/data/scen/code.js | dai-code-s07 | llm, python | data-ai less | Keep an agent's chat under a token budget: keep the system message and the newest whole turns, fold the older ones into one short summary added to the system message, and count the summary too | https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents | yes |
 
 ### Study guide section and file lists
 
 | File | Id | Topic | Roles | What it is | Source | Model answer run |
 |---|---|---|---|---|---|---|
-| site/data/guide/ai-rounds.js (new) | ai-rnd | hiring | data-ai | "AI and software engineer interviews: the rounds and the rules on AI tools", order 10, tag Documented | 33 https links in the html (employer pages, the posts, the reports' hosts) | no (no code) |
+| site/data/guide/ai-rounds.js (new) | ai-rnd | hiring | data-ai | "AI and software engineer interviews: the rounds and the rules on AI tools", order 10, tag Documented | 24 https links in the html, 23 different (employer pages and posts, prep sites, test websites) | no (no code) |
 | site/data/files.js | | | | "data/scen/code.js" added at the end of the scenario list (after "data/scen/solution-design.js"), and "data/guide/ai-rounds.js" after "data/guide/bi-ae.js" | | |
 
 ## Tags changed
@@ -132,7 +132,7 @@ Two facts were checked again while writing it. UnitedHealth's hiring process pag
 
 - **Subject for ai-rnd:** done by the coordinator (subject rounds-ai in subjects.js reads ai-rnd). The final check is clean.
 - **design-53** (a take-home README) was left without data-ai. The task limited design.js to items about AI systems, and coverage section 4 proposes More. Decide whether to tag it.
-- **ait-10** (making sure an order agent only sees the customer's own orders) was copied as Less from support. For AI engineers this may be More: it is the excessive agency point of ait-14.
+- **ait-10** (making sure an order agent never shows one customer another one's orders) was copied as Less from support. For AI engineers this may be More: it is the excessive agency point of ait-14.
 - **Subject picks to consider:** ev-18 and ev-19 (retrieval metrics) and the cards recall-at-k and mean-reciprocal-rank are picked only by aieval; the subject rag could list them by id. The card heap is picked by code-data through its rest rule, because the find pattern of code-puzzle does not match "heap" or "priority queue"; listing term heap in code-puzzle would place it with lc-20.
 - **Other workers' files:** the support exercise sup-s15 ("Get all pages, and wait when the API asks you to", scen/script.js) fits AI engineers too and could get data-ai. A card for "context rot" would belong in t/llm.js; dai-code-s07 explains the idea in words without the term.
 - **Not re-checked:** Navy Federal's interview guidance page rendered only its title, so its quote ("Avoid using AI tools or other external assistance") comes from the coverage note. The coverage note's line on Micron (section 1, AI rules) could name the job postings as the place of the notice.
