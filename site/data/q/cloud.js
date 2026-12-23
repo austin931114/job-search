@@ -587,7 +587,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "The price depends on the data read, not on the hour.",
       "That helps next time. This run has already read the data."
     ],
-    "s": "https://cloud.google.com/bigquery/docs/best-practices-costs",
+    "s": "https://docs.cloud.google.com/bigquery/docs/best-practices-costs",
     "from": [
       "bi-ae:ae-cloud-02"
     ],

@@ -77,7 +77,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "Locking and tagging an energy source off so nobody turns it on while someone works.",
     "more": "OSHA 1910.147 sets the program: preparation, shutdown, isolation, apply locks or tags, release stored energy, verify. Only authorized employees apply locks.",
     "ex": "Facilities lock out a breaker before work on a PDU feed.",
-    "vs": "Unplugging a cord-and-plug server you control is covered by an exception, not full LOTO.",
+    "vs": "Unplugging a cord-and-plug server falls outside the standard when the plug stays under your exclusive control while you work.",
     "test": "Never remove or work around someone else's lock or tag.",
     "see": [
       "qualified"
@@ -156,10 +156,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "degaussing"
     ],
     "short": "Making data on a drive unrecoverable before it leaves control.",
-    "more": "NIST SP 800-88 Rev. 2 (Sept 2025): clear (logical overwrite), purge (lab recovery infeasible; degaussing, crypto erase) and destroy (purge plus the media cannot store data).",
+    "more": "NIST SP 800-88 Rev. 2 (Sept 2025): clear (logical overwrite), purge (lab recovery infeasible; degaussing, crypto erase) and destroy (purge plus the media cannot store data). Degaussing works only on magnetic media, never on an SSD. Rev. 2 also says multi-pass overwrites are not needed.",
     "ex": "A failed drive is tagged and locked in a cage until it is purged or shredded.",
     "vs": "Deleting files or formatting is not sanitization.",
-    "test": "Degaussing is purge, not destroy.",
+    "test": "Degaussing is purge, not destroy, and only for magnetic media.",
     "see": [
       "rma"
     ],

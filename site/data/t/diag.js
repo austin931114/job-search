@@ -211,5 +211,59 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "technician-prep:troubleshoot"
     ]
+  },
+  {
+    "id": "minimum-config",
+    "term": "Minimum configuration",
+    "topic": "diag",
+    "match": [
+      "minimum configuration",
+      "minimum config"
+    ],
+    "short": "The fewest parts a server needs to power on and finish POST, used to find a failing part.",
+    "more": "Remove everything else and see whether the server POSTs, then add parts back one at a time. The last part added before the fault returns is the suspect. Dell's manuals list it for each model, for example one processor in socket 1, one DIMM in slot A1, one power supply and the system board.",
+    "ex": "A server with eight new DIMMs will not POST. With one DIMM in A1 it POSTs, and it fails again when the fifth DIMM goes back in.",
+    "vs": "A swap test moves one suspect part to see whether the fault follows it; a minimum configuration starts from almost nothing.",
+    "test": "Read the SEL and the LEDs first. Strip the server down only when they do not name the part.",
+    "see": [
+      "post",
+      "troubleshoot"
+    ],
+    "topics": [
+      "diag"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "from": [
+      "dc-it-2026-12-23:minimum-config"
+    ]
+  },
+  {
+    "id": "beep-code",
+    "term": "Beep code and POST code",
+    "topic": "diag",
+    "match": [
+      "beep code",
+      "POST code"
+    ],
+    "short": "A pattern of beeps, or a code on the screen or on a small display on the board, that firmware gives when POST stops.",
+    "more": "The firmware vendor sets the codes, so they differ between vendors and between firmware generations. Write down the exact pattern or code and look it up in the manual for that server or board. Servers also report POST errors on LEDs, on an LCD panel or in the BMC log.",
+    "ex": "Supermicro publishes a guide to the AMI POST codes on its boards.",
+    "vs": "An entry in the SEL is stored and can be read later; a beep pattern is heard only while it plays.",
+    "test": "Never read a code from another vendor's chart.",
+    "see": [
+      "post",
+      "sel"
+    ],
+    "topics": [
+      "diag"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "from": [
+      "dc-it-2026-12-23:beep-code"
+    ]
   }
 ]);

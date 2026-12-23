@@ -190,7 +190,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "hard drives"
     ],
     "short": "A hard disk (HDD) or solid-state drive (SSD) in a carrier in a front bay.",
-    "more": "Interfaces: SATA, SAS, NVMe (U.2, U.3, E1.S). Leave no bay empty longer than the vendor allows; use a filler.",
+    "more": "Interfaces: SATA, SAS and NVMe. U.2, U.3 and E1.S are form factors, the shape and connector of a drive, not interfaces. Leave no bay empty longer than the vendor allows; use a filler.",
     "ex": "Match the serial on the carrier label to `lsblk -o NAME,SERIAL`.",
     "vs": "The carrier (tray) is the frame; the drive is inside it.",
     "test": "A failed drive is data-bearing media and stays in custody.",
@@ -210,6 +210,63 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "technician-prep:drive"
+    ]
+  },
+  {
+    "id": "nvme",
+    "term": "NVMe",
+    "full": "Non-Volatile Memory Express",
+    "topic": "storage",
+    "match": [
+      "NVMe"
+    ],
+    "short": "The protocol fast SSDs use over PCIe lanes, instead of the SAS or SATA protocols.",
+    "more": "Server NVMe drives come in several form factors: U.2 and U.3 (2.5-inch drives in front bays), E1.S (an EDSFF form factor made for 1U servers) and M.2 (small boot drives on the board or a riser). A U.3 bay with a tri-mode controller also takes SAS and SATA drives.",
+    "ex": "`nvme list` shows the NVMe drives with their serial numbers.",
+    "vs": "SAS and SATA drives talk to a SAS or SATA controller; NVMe drives use PCIe.",
+    "test": "U.2, E1.S and M.2 name the shape and the connector; NVMe names the protocol.",
+    "see": [
+      "drive",
+      "sas-sata"
+    ],
+    "topics": [
+      "storage"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "from": [
+      "dc-it-2026-12-23:nvme"
+    ]
+  },
+  {
+    "id": "sas-sata",
+    "term": "SAS and SATA",
+    "full": "Serial Attached SCSI and Serial ATA",
+    "topic": "storage",
+    "local": true,
+    "match": [
+      "SAS",
+      "SATA"
+    ],
+    "short": "The two older drive interfaces in servers. SAS is built for servers; SATA is cheaper and simpler.",
+    "more": "A SAS controller or backplane accepts SATA drives, but a SATA controller cannot run SAS drives. Whether one array may mix the two is set by the controller and the vendor, so replace a failed drive with one of the same interface, size and speed.",
+    "ex": "A SAS RAID controller runs two SATA boot drives and twelve SAS data drives.",
+    "vs": "NVMe drives use PCIe instead of either one.",
+    "test": "SAS accepts SATA, not the reverse.",
+    "see": [
+      "drive",
+      "nvme",
+      "raid-controller"
+    ],
+    "topics": [
+      "storage"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "from": [
+      "dc-it-2026-12-23:sas-sata"
     ]
   }
 ]);

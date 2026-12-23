@@ -417,5 +417,31 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "technician-prep:uid"
     ]
+  },
+  {
+    "id": "redfish",
+    "term": "Redfish",
+    "topic": "hardware",
+    "match": [
+      "Redfish"
+    ],
+    "short": "The DMTF's standard for managing servers through the BMC: HTTPS requests that return JSON.",
+    "more": "Redfish gives scripts and tools one interface for power control, sensors, logs, firmware and inventory across vendors. The DMTF describes it as a secure replacement for IPMI over the network. Current Dell, HPE and Lenovo BMCs support it.",
+    "ex": "`curl -k -u <user> https://<bmc-address>/redfish/v1/Systems` lists the systems that the BMC manages.",
+    "vs": "IPMI, used with ipmitool, is the older binary protocol; Redfish is a REST interface with JSON.",
+    "test": "Know what it is for. A technician interview does not ask you to write Redfish calls.",
+    "see": [
+      "bmc",
+      "ipmi"
+    ],
+    "topics": [
+      "hardware"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "from": [
+      "dc-it-2026-12-23:redfish"
+    ]
   }
 ]);

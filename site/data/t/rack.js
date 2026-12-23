@@ -187,5 +187,91 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "technician-prep:bend-radius"
     ]
+  },
+  {
+    "id": "iec-c13-c19",
+    "term": "C13 and C19 connectors",
+    "full": "IEC 60320 appliance couplers",
+    "topic": "rack",
+    "local": true,
+    "match": [
+      "C13",
+      "C14",
+      "C19",
+      "C20"
+    ],
+    "short": "The standard power connectors between servers and rack PDUs: C13 and C14 for most servers, C19 and C20 for high-power ones.",
+    "more": "C13 and C19 are the female ends; C14 and C20 are the male inlets they plug into. Under IEC ratings, C13 carries 10 A and C19 16 A. Under UL ratings in North America, C13 carries 15 A and C19 20 A. The two pairs are keyed differently and do not mate.",
+    "ex": "A jumper cord with a C14 plug at one end and a C13 at the other links a PDU's C13 outlet to a server's C14 inlet.",
+    "vs": "C19 and C20 are larger and carry more current, so a C13 cord will not fit a C20 inlet.",
+    "test": "C13 is 10 A or 15 A and C19 is 16 A or 20 A, depending on which standard rates them.",
+    "see": [
+      "ab-feed"
+    ],
+    "topics": [
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "from": [
+      "dc-it-2026-12-23:iec-c13-c19"
+    ]
+  },
+  {
+    "id": "cat6a",
+    "term": "Cat6 and Cat6A",
+    "full": "Category 6 and Category 6A twisted-pair copper cable",
+    "topic": "rack",
+    "match": [
+      "Cat6A",
+      "Cat6"
+    ],
+    "short": "Copper Ethernet cable categories. Cat6A carries 10GBASE-T over the full 100 m channel; Cat6 only about 55 m.",
+    "more": "A channel is at most 100 m: a 90 m permanent link plus patch cords. Cat6 carries 10 Gb/s for about 55 m, or 37 m in bundles with heavy alien crosstalk (noise picked up from neighboring cables). Wire both ends to the same scheme, T568A or T568B.",
+    "ex": "A 10GBASE-T run of 80 m through the cable tray needs Cat6A.",
+    "vs": "Fiber carries 10 Gb/s and more much farther, and electrical noise does not affect it.",
+    "test": "Know the 100 m channel limit, and that Cat6 falls short at 10 Gb/s.",
+    "see": [
+      "patch-cord",
+      "fiber"
+    ],
+    "topics": [
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "from": [
+      "dc-it-2026-12-23:cat6a"
+    ]
+  },
+  {
+    "id": "mpo",
+    "term": "MPO",
+    "full": "Multi-fiber push-on connector (MTP is a brand of MPO)",
+    "topic": "rack",
+    "match": [
+      "MPO",
+      "MTP"
+    ],
+    "short": "A fiber connector that holds 12 or 24 fibers in one connector, used for parallel optics and trunk cables.",
+    "more": "Parallel optics for 40G and 100G send and receive on several fibers at once through one MPO. Trunk cables between patch panels use it too. Polarity must line up each transmit fiber with a receive fiber at the far end. Inspect and clean the end face like any other fiber.",
+    "ex": "A 100G short-reach optic that uses parallel fibers takes one 12-fiber MPO instead of an LC pair.",
+    "vs": "An LC duplex connector carries two fibers, one for each direction.",
+    "test": "An MPO link that stays down after cleaning may have the wrong polarity, not a bad optic.",
+    "see": [
+      "fiber",
+      "optic"
+    ],
+    "topics": [
+      "rack"
+    ],
+    "roles": [
+      "dc-tech"
+    ],
+    "from": [
+      "dc-it-2026-12-23:mpo"
+    ]
   }
 ]);

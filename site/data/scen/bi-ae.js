@@ -438,7 +438,7 @@ window.SCEN = (window.SCEN || []).concat([
         "answer": 12.5,
         "show": "12.50",
         "tol": 0.01,
-        "why": "It reads all 2 TiB. The function around `event_date` stops BigQuery from skipping days, and `SELECT *` takes every column."
+        "why": "It reads all 2 TiB. `format_date` around `event_date` stops BigQuery from skipping days, because it is not on BigQuery's short list of functions that still let it skip partitions. `SELECT *` takes every column."
       },
       {
         "label": "Cost of 30 days today",
@@ -458,7 +458,7 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "work": "One run now:    2 x 6.25                     = $12.50\n30 days now:    12.50 x 900                  = $11,250\nOne run fixed:  2 x 4/40 x 7/365 x 6.25      = $0.024\n30 days fixed:  0.024 x 900                  = about $22\n\nThe fixed query names its columns, compares the plain date column with a constant, and counts in SQL:\n\nselect event_date, station_id,\n       count(*)          as failed_starts,\n       sum(minutes_lost) as minutes_lost\nfrom charger_events\nwhere event_date >= date_sub(current_date(), interval 7 day)\n  and event_date <  current_date()\n  and event_type = 'failed_start'\ngroup by event_date, station_id\n\nSay this too: \"I check the size with a dry run before and after.\" LIMIT 1000 does not help on a table that is not clustered.",
-    "src": "https://cloud.google.com/bigquery/docs/best-practices-costs",
+    "src": "https://docs.cloud.google.com/bigquery/docs/querying-partitioned-tables",
     "from": [
       "bi-ae:ae-cal-03"
     ],
@@ -892,7 +892,7 @@ window.SCEN = (window.SCEN || []).concat([
     "checks": [
       "1. Rename: staging, because it is light cleanup.",
       "2. Text to timestamp: staging, once for each source.",
-      "3. Repeated loads: staging, so that everything after it starts clean.",
+      "3. Repeated loads: staging, so that everything after it starts clean (our advice: dbt's staging guide does not list this step).",
       "4. Fees per session: intermediate, because it changes what one row is.",
       "5. Join and flag: mart, or intermediate if several marts need it.",
       "6. Wide table: mart, because people query it.",
@@ -900,7 +900,7 @@ window.SCEN = (window.SCEN || []).concat([
       "8. Dollar sign: BI tool, because it is only display.",
       "Says they would follow the pattern the project already has."
     ],
-    "model": "\"Clean each source once in staging. Reshape in intermediate, for example to one row per session. Put the finished table in a mart. Leave ratios to the semantic layer, and formats to the BI tool.\"\n\n1. Staging: light cleanup.\n2. Staging: fix the type once, for everyone.\n3. Staging: each staging model should be clean at the level of its source.\n4. Intermediate: it changes what one row is, and two marts need it.\n5. Mart, or intermediate if it is reused: this is a business rule about a session.\n6. Mart: this is what people query.\n7. Semantic layer: added up first, divided last, for any group.\n8. BI tool: display only.\n\nSay this too: \"I would follow the pattern your project already has. Being consistent matters more than being right about step 5.\"",
+    "model": "\"Clean each source once in staging. Reshape in intermediate, for example to one row per session. Put the finished table in a mart. Leave ratios to the semantic layer, and formats to the BI tool.\"\n\n1. Staging: light cleanup.\n2. Staging: fix the type once, for everyone.\n3. Staging: each staging model should be clean at the level of its source (our advice, not a rule in dbt's guide).\n4. Intermediate: it changes what one row is, and two marts need it.\n5. Mart, or intermediate if it is reused: this is a business rule about a session.\n6. Mart: this is what people query.\n7. Semantic layer: added up first, divided last, for any group.\n8. BI tool: display only.\n\nSay this too: \"I would follow the pattern your project already has. Being consistent matters more than being right about step 5.\"",
     "src": "https://docs.getdbt.com/best-practices/how-we-structure/2-staging",
     "from": [
       "bi-ae:ae-des-06"
