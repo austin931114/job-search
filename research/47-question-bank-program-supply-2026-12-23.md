@@ -201,23 +201,24 @@ Also at 4 dated rows each: why leaving (4 / 0 / 0, all-b01), strengths and self-
 |---|---|---|
 | New guide sections | 9 | 7 in the new `site/data/guide/pm-rounds.js`, 2 in `dc-capacity.js` |
 | New subjects | 9 | `pm-sysdesign`, `pm-forecast`, `pm-commissioning`, `pm-techbasics`, `program-sense`, `pm-implement`, `pm-capital`, `sc-case`, `demand` |
-| Subjects changed | 9 | `p6`, `changes`, `delay`, `dc-build` (quiz lists); `ie`, `negotiate`, `mrp`, `dc-supply`, `vendors` (quiz items or exercises) |
-| Existing sections deepened | 24 | 14 in `pm.js` (most in `pm-p6`, `pm-dcbuild`, `pm-planning`, `pm-delivery`), 10 in `dc-capacity.js`; `dcc-forecast` also got a link |
-| Follow-up chains | 70 | 28 in `pm.js`, 17 in `pm-rounds.js`, 25 in `dc-capacity.js`. Each is the opening question, then the follow-ups in the order reports give them |
-| Quiz items | 71 | 23 for the program guide, 11 for the rounds, 37 for supply and capacity |
+| Subjects changed | 10 | `p6`, `changes`, `delay`, `dc-build` (quiz lists); `ie`, `negotiate`, `mrp`, `dc-supply`, `vendors` (quiz items or exercises); `freight` (12 quiz items, 16 in all now). The new `pm-sysdesign` subject later gained six design guide links |
+| Existing sections deepened | 25 | 14 in `pm.js` (most in `pm-p6`, `pm-dcbuild`, `pm-planning`, `pm-delivery`), 11 in `dc-capacity.js` (with `dcc-freight`); `dcc-forecast` also got a link |
+| Follow-up chains | 78 | 28 in `pm.js`, 17 in `pm-rounds.js`, 33 in `dc-capacity.js`. Each is the opening question, then the follow-ups in the order reports give them. The four later design prompts also each have a follow-ups block |
+| Quiz items | 83 | 23 for the program guide, 11 for the rounds, 49 for supply and capacity (12 of them on freight) |
 | Exercises | 5 | pm-c01 (a cost sheet), dcc-c09, dcc-c10, dcc-c11 (calculations), dcc-m06 (a choice exercise with an exhibit) |
 | Behavioral prompts | 21 | all-b05 to all-b15 (shared), pm-s13 to pm-s21, dcc-b26 |
 | Prompts with follow-ups | 45 | the 21 new and 24 existing ones. The file had none before |
 | Study sheet placements | 19 | 11 for the rounds, 4 for the program guide, 4 for supply |
+| Worked design prompts | 9 | `pm-sysdesign` went from five to nine: an election ad filter with a model and reviewers, an ad exchange, live streaming, and an app store with its database choice. Each has follow-ups and a "Ship it as a TPM" block |
 
 ### 5.2 By file
 
 | File | What was added |
 |---|---|
 | `site/data/guide/pm.js` ([applied-pm][app-pm]) | 42 headed blocks (15 More important, 27 Less important), 28 chains (27 More, 1 Less), 15 added paragraphs, 9 check questions, 2 key terms (look-ahead, PPC), 4 tag changes, 45 sources and 4 source notes updated. A hands-on P6 practice block with expected results (no labs file). The file grew from 186,290 to 293,788 bytes |
-| `site/data/guide/pm-rounds.js` ([applied-pm-rounds][app-rounds]) | New file, registered in `files.js`. 7 sections, orders 16 to 22: `pm-sysdesign` (TPM system design), `pm-forecast` (cost forecasting), `pm-commissioning` (commissioning and turnover), `pm-techbasics` (technical basics for TPM), `pm-sense` (plan a program from a vague brief), `pm-implement` (implementation and go-live), `pm-capital` (capital projects, owner side). 17 chains; 82 blocks tagged More, 21 Less |
-| `site/data/guide/dc-capacity.js` ([applied-supply][app-sup]) | 2 sections: `dcc-case` (supply chain cases out loud) and `dcc-demand` (demand forecasting and S&OP). 10 deepened: `dcc-ie`, `dcc-analysis`, `dcc-supply`, `dcc-mrp`, `dcc-negotiate`, `dcc-interview`, `dcc-proc`, `dcc-power`, `dcc-cooling`, `dcc-capacity`. 55 tagged blocks with 25 chains, as the log counts them. The second request added a buyer ethics block (Less) in `dcc-proc`, and Amazon loop blocks and a chain (More) with an Amazon row in `dcc-interview`. The file now has 16 sections |
-| `site/data/q/*.js` | Program: planning 9, risk 3, stakeholders 3, delivery 5, vendors 3. Rounds: cost 7, data center 4. Supply: procurement 5, supply 15, capacity 3, power 3, cooling 3, fab and industrial engineering 8 (21 More, 16 Less). In the rounds and supply items, every wrong option has a reason and no right option is the longest |
+| `site/data/guide/pm-rounds.js` ([applied-pm-rounds][app-rounds]) | New file, registered in `files.js`. 7 sections, orders 16 to 22: `pm-sysdesign` (TPM system design), `pm-forecast` (cost forecasting), `pm-commissioning` (commissioning and turnover), `pm-techbasics` (technical basics for TPM), `pm-sense` (plan a program from a vague brief), `pm-implement` (implementation and go-live), `pm-capital` (capital projects, owner side). 17 chains; 82 blocks tagged More, 21 Less. A second pass added prompts 6 to 9 to `pm-sysdesign` (13 blocks, all Less important because each prompt was reported once), with a table of which store holds what, 11 key terms, 4 check questions and 8 sources, each opened. The file now has 82 More and 34 Less blocks |
+| `site/data/guide/dc-capacity.js` ([applied-supply][app-sup]) | 2 sections: `dcc-case` (supply chain cases out loud) and `dcc-demand` (demand forecasting and S&OP). 10 deepened: `dcc-ie`, `dcc-analysis`, `dcc-supply`, `dcc-mrp`, `dcc-negotiate`, `dcc-interview`, `dcc-proc`, `dcc-power`, `dcc-cooling`, `dcc-capacity`, and later `dcc-freight`. 74 tagged blocks with 33 chains across the three requests, as the log counts them. The second request added a buyer ethics block (Less) in `dcc-proc`, and Amazon loop blocks and a chain (More) with an Amazon row in `dcc-interview`. The third request deepened `dcc-freight` with 18 blocks: 8 More important blocks, each with its chain (spend analysis, modes, what drives a rate, comparing quotes, late deliveries, matching invoices, routing guides, landed cost), and 2 Less important ones (expediting, 3PL renewal), plus 13 sources and 4 recall checks. The section now says 80 minutes. The file has 16 sections |
+| `site/data/q/*.js` | Program: planning 9, risk 3, stakeholders 3, delivery 5, vendors 3. Rounds: cost 7, data center 4. Supply: procurement 5, supply 27 (su-20 to su-46, 12 of them on freight), capacity 3, power 3, cooling 3, fab and industrial engineering 8 (29 More, 20 Less). In the rounds and supply items, every wrong option has a reason and no right option is the longest |
 | `site/data/behavioral.js` ([applied-behavioral][app-beh]) | 5 clusters (conflict, leading a team, strengths, ethics, AI use). 21 new prompts (12 More, 9 Less), each with a tip, what to look for, what to avoid, a model answer, why it is asked, and follow-ups. 24 existing prompts got follow-ups. The file holds 162 prompts (136 before; 5 came from another session); 53 reach pm and 49 reach dc-capacity |
 | The `follow` field and its display | A prompt may now carry `follow`, a list of follow-up questions from the reports. `site/behavioral.html` draws it with `followList(p)` as a closed "Follow-ups to expect (n)" list in three places: the answer builder, the draft view and the review after a timed run. The reader opens it when ready for the next questions |
 | `site/data/paths.js` (study sheets) | Rounds: `pm-forecast` More on the controls technical round; `pm-sysdesign` and `program-sense` More on the pm technical round for TPM jobs; `pm-commissioning` Less on the controls, pm and dc-capacity technical rounds; `pm-techbasics` and `pm-forecast` Less on the pm technical round; `pm-implement` Less on the pm skills round and the implementation technical round; `pm-capital` Less on the pm skills round. Program guide: `changes` and `onboarding` Less on the pm skills round, `p6` and `delay` Less on the pm technical round. Supply: `sc-case` Less on the procure and ie technical rounds; `demand` and `sc-case` More on the logistics technical round |
@@ -226,15 +227,17 @@ Also at 4 dated rows each: why leaving (4 / 0 / 0, all-b01), strengths and self-
 
 ### 5.3 Checks the logs report
 
-Each fill ran `node tools/subject-picks.js`, `node check-data.js` and `node tests/serve-test.js` (42 passed, 0 failed every time). `check-data.js` reported problems each time, all in files other sessions were still writing, none in this work. The program and rounds passes opened their pages in a browser with a scratch answer log, and the supply pass checked its sections at tablet width (768 px). No console errors were reported. `behavioral.js` has no en dash or em dash.
+Each fill ran `node tools/subject-picks.js`, `node check-data.js` and `node tests/serve-test.js` (42 passed, 0 failed every time). `check-data.js` reported problems each time, all in files other sessions were still writing, none in this work. The program and rounds passes opened their pages in a browser with a scratch answer log, and the supply passes checked their sections at tablet width (768 px). No console errors were reported. After the later passes, `subject-picks.js` wrote 225 subjects, `check-data.js` reported 30 and 31 problems, none from these passes, and `serve-test.js` again passed 42 of 42. `behavioral.js` has no en dash or em dash.
 
 ### 5.4 Fact and arithmetic review
 
 [review-new-content.md][review] checked the new material after the fills:
 - **Read:** all 71 quiz items, the 5 exercises, the 70 chains, the new check questions (9 in `pm.js`, 21 in `pm-rounds.js`, about 30 of the 66 recall checks in `dc-capacity.js`), and the 20 new prompts with the 23 deepened follow-up lists. About 300 calculations were worked out again in Node.
 - **Fixed by the review: 12 items.** The Risk Management Framework steps (Prepare was missing; Rev. 2 has seven steps). Who must give an informal change order (the contracting officer). Two texts that disagreed on correcting overbilling. The order of commissioning tests, in two places. Closed-transition transfer switch wording, in three places (it needs both sources live, so it applies on the return to utility). One z value. The arithmetic of one quiz option (fab-13). Which employers publish how they interview. The source of a question named in the pm-s15 tip.
-- **Fixed after the review by the coordinating session: 3 items.** The `pm-forecast` EAC example and its chain compared a bottom-up figure that included pending change work with earned value forecasts that left it out; both now compare the same scope, and so does the section's "Say it in 60 seconds" answer. A worked example in `pm-changes` (an older block, not added today) now shows the CPI that gives its result.
+- **Fixed after the review by the coordinating session: 4 items.** The `pm-forecast` EAC example, its chain and its "Say it in 60 seconds" answer compared a bottom-up figure that included pending change work with earned value forecasts that left it out; all three now compare the same scope, and the answer explains or raises a bottom-up number below the CPI forecast. A worked example in `pm-changes` (an older block, not added today) now shows the CPI that gives its result.
+- **Fixed from another session's fact review: 2 facts, in 6 places.** First, GAO swaps only the known and unknown labels for management reserve and contingency: its management reserve also sits outside the baseline and is for known unknowns within the contract, while its contingency is government money for unknown unknowns (GAO-20-195G). Corrected in the `pm-cost` reserves line and check answer, and in the `pm-forecast` contingency note. Second, scheduling software, not GAO, marks activities with zero or negative total float as critical; GAO warns that with date constraints they can outnumber the activities that drive the finish, and prefers the longest path (GAO-16-89G, Best Practice 6). Corrected in the `pm-p6` critical path paragraph, the critical path term card in `site/data/t/planning.js`, research/38 and the construction note in `research_notes/Industry knowledge for interviews/`.
 - **Listed, not changed: 6 items.** A Microsoft Project default that its source page does not state; claims from a GitLab page that could not be read; a judgment call on an OSHA example; Microsoft Purview data governance, which Microsoft is retiring (maintenance mode until 12 November 2027) and which `pm-techbasics` still names; "invoice" where the FAR clause says "voucher"; and one quiz item's source that was not opened.
+- **Not reviewed:** the later design prompts and the freight pass came after the review; their logs say each number was recomputed and each source opened.
 - **Its checks:** `subject-picks.js` wrote 216 subjects; `check-data.js` reported 60 problems, none in the reviewed files; `serve-test.js` passed 42 of 42.
 
 ## 6. Tag changes by frequency, and the rule for Can skip
@@ -246,26 +249,28 @@ Tags on new items:
 | Where | More important | Less important | Can skip |
 |---|---|---|---|
 | `pm.js` blocks and chains | 42 | 28 | 0 |
-| `pm-rounds.js` blocks and chains | 82 | 21 | 0 |
+| `pm-rounds.js` blocks and chains, first pass | 82 | 21 | 0 |
+| `pm-rounds.js`, design prompts 6 to 9 | 0 | 13 | 0 |
 | `dc-capacity.js`, first pass | 46 | 7 | 0 |
 | `dc-capacity.js`, second request | Amazon loop blocks | buyer ethics | 0 |
-| Supply quiz items | 21 | 16 | 0 |
+| `dc-capacity.js`, freight | 16 (8 blocks, 8 chains) | 2 | 0 |
+| Supply quiz items | 29 | 20 | 0 |
 | Behavioral prompts | 12 | 9 | 0 |
 
 **The rule the gap lists followed** (the notes apply it case by case; they do not state it in one place):
 - **More important:** several dated reports, or a follow-up chain that recurs. Examples: TPM system design (16 reports), cost forecasting (11 reports).
-- **Less important:** 1 or 2 dated reports, vendor lists only with a saved posting that names the topic, or a topic that matters first for one kind of job. Example: "First, if the job is a data center build program."
+- **Less important:** 1 or 2 dated reports, vendor lists only with a saved posting that names the topic, or a topic that matters first for one kind of job. Examples: "First, if the job is a data center build program"; design prompts 6 to 9, each reported once.
+- **Tags by role inside one section:** freight comes only from vendor lists, but logistics analyst postings center on it, so `dcc-freight` says More important for logistics analysts and planners and Less important for the other roles in the family.
 - **Can skip:** no dated candidate report, at most one undated or vendor item, no saved posting naming it, or not needed by this owner. Examples: English level for a fluent speaker (Q12); Little's Law with WIP caps and simulation; exchange rate risk; whether to sell or hold excess stock; switching programs and deciding alone (vendor rows only, G17).
 
 **No new item was tagged Can skip.** The Can skip topics were left unbuilt. One exception was raised a step: the gap list suggested Can skip for Bernoulli under a raised floor, but a candidate report asked it, so the supply pass added it as Less important. The Can skip tags set in note 38 are unchanged.
 
 ## 7. Open items
 
-### 7.1 Dated rows still Shallow or Missing (40)
+### 7.1 Dated rows still Shallow or Missing (29)
 
 | Bank | Row | Topic | Score | Why still open |
 |---|---|---|---|---|
-| pm-tpm | 5, 26, 27, 81 | Design prompts: a classifier pipeline, an ad exchange, live streaming, an app store | Shallow | The design frame applies, but none of the four has a worked example |
 | pm-tpm | 80 | Break-even case whose inputs change mid-case | Shallow | No practice in redoing the numbers aloud when an input changes |
 | pm-tpm | 54 | Re-planning after launch, team morale | Shallow | Not addressed |
 | pm-tpm | 15, 30 | Product sense | Missing | Less important, Google and Meta TPM only. Not built; the new program sense section is a different round |
@@ -278,20 +283,18 @@ Tags on new items:
 | pm-implementation | P48, P49, P50, P55 | XML; Workday integration tools; HR and payroll setup with a parallel payroll run; fit-gap analysis | Shallow | Vendor lists. Not built |
 | pm-implementation | P64 | A practice case | Shallow | Not built |
 | pm-implementation | P81, P82 | Reading a contract for risk; notice to cure and backcharges | Shallow | Recruiting firm probes. Not built |
-| procurement-supply-ie | Q85, Q86, Q87, Q89, Q90, Q95 | Freight: late deliveries, matching invoices, comparing carrier quotes, routing guides, expediting, 3PL renewal | Shallow | Vendor lists. `dcc-freight` was not deepened |
-| procurement-supply-ie | Q81 | Landed cost across three quotes | Shallow | No sourced worked example |
 | procurement-supply-ie | Q23 | Supply chain automation | Shallow | Warehouse and planning system automation not mentioned |
 | procurement-supply-ie | Q56 | SQL on orders, shipments and stock | Shallow | SQL practice exists, but none on supply data |
 | procurement-supply-ie | Q69 | Manufacturing processes | Shallow | Fab basics at outline level only |
 | procurement-supply-ie | Q12 | English level | Missing | Can skip for a fluent speaker |
 
-Grouped: **13 behavioral rows** (9 of them now targeted by prompts that await a re-score), **12 vendor-list rows** on freight, landed cost, project tools and HR system work, **8 TPM rows** on design, product sense, a business case and re-planning after launch, and **7 single items**.
+Grouped: **13 behavioral rows** (9 of them now targeted by prompts that await a re-score), **5 vendor-list rows** on project tools and HR system work, **4 TPM rows** on product sense, a business case and re-planning after launch, and **7 single items**. The later passes closed 11 rows: the four design prompts (5, 26, 27, 81) and seven freight rows (Q81, Q85, Q86, Q87, Q89, Q90, Q95); Q88, already Covered, was deepened.
 
 ### 7.2 Undated rows still open, worth knowing
 
-- U51: a critical shipment held in customs or damaged. No freight claim or customs hold steps.
+- U51: a critical shipment held in customs or damaged. The 3PL block now gives the freight claim rule, but customs holds are still not covered.
 - U10: FOB and CIF from the seller's side. Left because no ICC page with the rule text was opened and checked.
-- U01, U02, U11, U15, U18: TPM design prompts without a worked example.
+- U01, U02, U11, U15, U18: undated TPM design prompts. The four new worked prompts may answer some of them, but they were not re-scored.
 - C51 (a 1.5-hour mock test), C57, R36 (Shallow) and C83 (Missing, behavioral; pm-s15 now targets it).
 
 ### 7.3 What needs the owner
@@ -336,18 +339,18 @@ Grouped: **13 behavioral rows** (9 of them now targeted by prompts that await a 
 - A write exercise for a short fit essay (`pm-w05`). It needs a subject.
 - Energized work permit details in `dct-safe` (the safety half of C92).
 - The CIF seller side (U10), checked against ICC text.
-- Freight deepening (gap 32): late-delivery splits, invoice matching, quote comparison, routing guides, expediting, 3PL terms. Also landed cost, SQL on supply data and supply chain automation.
+- SQL on supply data (orders, shipments, stock) and supply chain automation. Customs holds for U51.
 - Implementation tools: XML, Workday integration tools, HR and payroll setup, fit-gap analysis. Capital projects: contract risk review, notice to cure, backcharges.
-- Product sense for Google and Meta TPM jobs. The four open design prompts.
+- Product sense for Google and Meta TPM jobs. A re-score of the undated design rows against the nine worked prompts.
 - Prompts still unwritten: switching programs (Can skip), a WBS story prompt, and prompts for P40, P75, P80 and R36.
 - A re-score of the behavioral rows that new prompts now target: 103, 59, C82, C83, P12, P13, P21, P34, P41, P42. Also the strengths, ethics and AI use rows in the behavioral bank.
 - pm-s01 is unchanged; all-b06 now carries the project walkthrough for every role.
 - From note 38: in 54 data center and capacity quiz items the right option is still the longest one. That was not addressed here.
-- The review's 6 listed points (section 5.4). Also check the 60-second answer in `pm-forecast`: the review named it with the EAC scope mix, but the fix table names only the block and the chain.
+- The review's 6 listed points (section 5.4). A review of the later design prompts and the freight pass, which came after it.
 
 ### 7.6 Time estimates not updated
 
-`site/roles/dc-capacity.js` now lists `dcc-demand` and `dcc-case` in its supply topic, but that topic still says 55 minutes. The family totals still say about 4 hours 35 minutes for the More important path and 3 hours 30 minutes for the Less important path. Both need a new estimate.
+`site/roles/dc-capacity.js` now lists `dcc-demand` and `dcc-case` in its supply topic, and `dcc-freight` in that topic now says 80 minutes on its own, but the topic still says 55 minutes. The family totals still say about 4 hours 35 minutes for the More important path and 3 hours 30 minutes for the Less important path. Both need a new estimate.
 
 ## 8. Where the evidence is
 
@@ -367,10 +370,10 @@ All in `research_notes/Program and supply question bank/`:
 | [coverage-supply.md][cov-sup] | Before scores for procurement-supply-ie, with gap lists |
 | [coverage-behavioral.md][cov-beh] | Before scores for behavioral rows, the type ranking and the story map |
 | [applied-pm.md][app-pm] | Change log and re-scores for `pm.js` |
-| [applied-pm-rounds.md][app-rounds] | Change log and re-scores for `pm-rounds.js` |
-| [applied-supply.md][app-sup] | Change log and re-scores for `dc-capacity.js`, with the second request |
+| [applied-pm-rounds.md][app-rounds] | Change log and re-scores for `pm-rounds.js`, with the second pass on four more design prompts |
+| [applied-supply.md][app-sup] | Change log and re-scores for `dc-capacity.js`, with the second request (buyer ethics, Amazon loops) and the third (freight) |
 | [applied-behavioral.md][app-beh] | Change log, type verdicts and re-scores for `behavioral.js`, with the second pass |
-| [review-new-content.md][review] | The fact and arithmetic review of the new material, with the fixes made after it |
+| [review-new-content.md][review] | The fact and arithmetic review of the new material, the fixes made after it, and the fixes from another session's fact review |
 
 [q-pm]: <../research_notes/Program and supply question bank/pm-tpm-questions.md>
 [q-ctrl]: <../research_notes/Program and supply question bank/controls-dc-questions.md>
