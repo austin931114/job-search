@@ -3082,6 +3082,10 @@ window.BEHAVIORAL = {
     {
      "q": "Do you want a managerial or a technical track?",
      "a": "An honest answer and the reason, tied to work you have liked doing. If you do not know yet, say what would help you decide."
+    },
+    {
+     "q": "Please take five minutes to introduce yourself.",
+     "a": "The same three parts, with more in \"before\": two or three jobs or projects, each with one result, and one told in more depth. In a group round where candidates take turns, keep to your time and listen to the others."
     }
    ]
   },
@@ -3578,7 +3582,7 @@ window.BEHAVIORAL = {
    "theme": "Ethics: what would you do?",
    "emp": [],
    "values": [],
-   "tip": "**Less important.** A hypothetical, asked at Capital One, Google, Nvidia and Snowflake. Practice on the four cases that were reported: a plan to use AI to profile people coming into a bank branch; a customer who offers you free concert tickets as thanks; a customer auditing your site who might see a process problem; a salesperson who says something untrue on a customer call. For each, ask one clarifying question, give your decision, and name the rule behind it: the employer's code of conduct, the law, or honesty with the customer. Then say whether you have been in a situation like it. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**Less important.** A hypothetical, asked at Capital One, Google, Nvidia and Snowflake. Practice on the four cases that were reported: a plan to use AI to profile people coming into a bank branch; a customer who offers you free concert tickets as thanks; a customer auditing your site who might see a process problem; a salesperson who says something untrue on a customer call. Buyers report three more: a manager who asks you to skip the quotes for a favored supplier, a supplier who offers a gift or a dinner, and a vendor who suggests meeting off site. Most purchasing policies require competitive quotes above a set amount and a written reason for using a single source, and limit gifts from suppliers, so read the employer's own policy. For each, ask one clarifying question, give your decision, and name the rule behind it: the employer's code of conduct, the law, or honesty with the customer. Then say whether you have been in a situation like it. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
    "look": [
     "One clarifying question before the answer.",
     "A clear decision, said plainly.",
@@ -4376,7 +4380,8 @@ window.BEHAVIORAL = {
   {
    "id": "pm-s15",
    "roles": [
-    "pm"
+    "pm",
+    "dc-capacity"
    ],
    "from": [
     "coverage-pm-controls:G4"
@@ -6729,7 +6734,21 @@ window.BEHAVIORAL = {
     "Result: the order you fixed them and the outcome.",
     "In a data hall the order is usually: anything unsafe, then customer down, then degraded, then routine tickets, inside the priorities the ticket system sets."
    ],
-   "themeKey": "press"
+   "themeKey": "press",
+   "follow": [
+    {
+     "q": "How do you plan your own work and stay organized, day to day?",
+     "a": "Your real system: one list or tracker, a calendar for fixed dates, and a weekly review of what is late or at risk; then one time it caught something."
+    },
+    {
+     "q": "When do you bring in the right stakeholders?",
+     "a": "As soon as a choice changes someone else's date or cost: tell the people who will wait, and take a trade-off you cannot make alone to the person who owns both requests."
+    },
+    {
+     "q": "Why that order?",
+     "a": "The rule behind it, such as safety first, then customer impact, then the date, and what you would have done if two requests tied."
+    }
+   ]
   },
   {
    "id": "dcc-b16",
@@ -7002,6 +7021,56 @@ window.BEHAVIORAL = {
    "avoid": [
     "Claiming experience in the industry that you do not have.",
     "Facts you could not explain in a follow-up question."
+   ]
+  },
+  {
+   "id": "dcc-b26",
+   "roles": [
+    "dc-capacity"
+   ],
+   "from": [
+    "coverage-supply:Q62"
+   ],
+   "cluster": "simplify",
+   "q": "Tell me about a bottleneck you found in a process or a production line, and how you fixed it.",
+   "theme": "A bottleneck you found and fixed",
+   "themeKey": "simple",
+   "emp": [],
+   "values": [],
+   "tip": "**More important.** For industrial engineering roles: reported at Micron, where interviewers were checking lean and process improvement. Name the process, the output gap with a number, and the step that limited it, in two sentences. Then say how you knew it was the bottleneck, what you did, and where the limit moved next. The study guide section Industrial engineering: bottlenecks, dispatching, lean and SPC has the method and a story template. Use only real events; a process outside a factory counts too, such as a data pipeline or an approval queue.",
+   "look": [
+    "The process, the output gap with a number, and the step that limited it.",
+    "How you knew it was the bottleneck: work piled up in front of it, the next step waited, and it had the highest utilization.",
+    "What you did first: stop it losing time, then raise its capacity, before adding equipment or people.",
+    "The output before and after, measured.",
+    "Where the limit moved next, and what you did about it."
+   ],
+   "avoid": [
+    "Speeding up a step that was not the bottleneck and calling it a gain.",
+    "No number for the output before and after.",
+    "Buying equipment as the first move."
+   ],
+   "model": [
+    "The gap: '[Process] made [output] a [day or week]; we needed [target]. The limit was [step].'",
+    "How you knew: 'Work piled up before [step], [next step] waited, and [step] ran at [utilization].'",
+    "What you did: 'First I stopped [step] losing time by [action]. Then I raised its rate by [action].'",
+    "The result: 'Output went from [a] to [b] over [period]. To keep the gain I [wrote standard work, added a check].'",
+    "What came next: 'The limit moved to [step], and I [what you did next].'"
+   ],
+   "why": "**More important.** The process, the gap with a number and the limiting step, how you knew, what you did first, the measured gain, and where the limit moved.",
+   "follow": [
+    {
+     "q": "How did you know it was the bottleneck and not just a slow step?",
+     "a": "Work piled up in front of it, the step after it waited, and it had the highest utilization; speeding up other steps would not have raised output."
+    },
+    {
+     "q": "How did you address it?",
+     "a": "First stop it losing time, since an hour lost at the bottleneck is an hour lost for the whole line; then raise its capacity; only then add equipment or people."
+    },
+    {
+     "q": "What happened next?",
+     "a": "Where the limit moved, and how you checked the next step the same way so that the gain did not just move the queue."
+    }
    ]
   },
   {
@@ -8153,7 +8222,9 @@ window.BEHAVIORAL = {
   {
    "id": "sef-p07",
    "roles": [
-    "solutions"
+    "solutions",
+    "dc-capacity",
+    "pm"
    ],
    "from": [
     "se-fde:sef-p07"

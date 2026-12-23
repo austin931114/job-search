@@ -290,5 +290,103 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "pm-prep:vend-10"
     ]
+  },
+  {
+    "id": "vend-11",
+    "t": "vendors",
+    "topics": [
+      "vendors"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "On a federal construction job, the contractor hits rock that the soil report did not show. Under FAR 52.236-2, what must the contractor do first?",
+    "o": [
+      "Remove the rock, then bill the cost with the next invoice",
+      "Give written notice promptly, before the conditions are disturbed",
+      "Stop all work on the site until a change order is signed",
+      "Nothing for now, because claims for site conditions can be filed when the contract ends"
+    ],
+    "a": [
+      1
+    ],
+    "e": "FAR 52.236-2 requires prompt written notice before the conditions are disturbed. The contracting officer investigates, and if cost or time changes, the contract is adjusted. Without notice, no claim is allowed unless the contracting officer extends the time.",
+    "w": [
+      "Disturbing the condition before notice can lose the right to an adjustment.",
+      "",
+      "The clause asks for notice, not a site-wide stop. Other work can go on.",
+      "Waiting until the end can lose the claim: the clause needs prompt notice."
+    ],
+    "s": "https://www.acquisition.gov/far/52.236-2",
+    "from": [
+      "pm-applied-2026-12-23:vend-11",
+      "coverage-pm-implementation:rank-5"
+    ]
+  },
+  {
+    "id": "vend-12",
+    "t": "vendors",
+    "topics": [
+      "vendors",
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "On a federal construction job, the contractor's own slow progress has put it behind the approved schedule. Under FAR 52.236-15, what can the contracting officer require?",
+    "o": [
+      "A change order that pays for the overtime",
+      "More shifts, overtime or days of work, at no extra cost to the government",
+      "Nothing until the completion date has passed",
+      "Only a revised schedule, because how to staff the work is always the contractor's decision alone"
+    ],
+    "a": [
+      1
+    ],
+    "e": "FAR 52.236-15 says a contractor behind the approved schedule must take the steps needed to improve progress, without additional cost to the government. The contracting officer may require more shifts, overtime, days of work or plant, and a supplementary schedule showing how progress will be regained.",
+    "w": [
+      "The catch-up is at the contractor's cost when the delay is its own.",
+      "",
+      "The clause lets the contracting officer act as soon as the contractor falls behind.",
+      "The contracting officer can require more shifts and overtime, not only a schedule."
+    ],
+    "s": "https://www.acquisition.gov/far/52.236-15",
+    "from": [
+      "pm-applied-2026-12-23:vend-12",
+      "coverage-pm-controls:R08"
+    ]
+  },
+  {
+    "id": "vend-13",
+    "t": "vendors",
+    "topics": [
+      "vendors",
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A value engineering proposal on a federal fixed-price construction contract saves $100,000 after the government's own costs. Under FAR 52.248-3, what is the government's share?",
+    "o": [
+      "$55,000",
+      "$45,000",
+      "$75,000",
+      "$100,000"
+    ],
+    "a": [
+      1
+    ],
+    "e": "FAR 52.248-3 sets the government's share at 45 percent on fixed-price contracts and 75 percent on cost-reimbursement contracts, after subtracting the government's costs. Here 0.45 x $100,000 = $45,000, and the contractor keeps $55,000.",
+    "w": [
+      "$55,000 is the contractor's share.",
+      "",
+      "75 percent is the rate for cost-reimbursement contracts.",
+      "The clause shares the saving with the contractor; the government does not keep it all."
+    ],
+    "s": "https://www.acquisition.gov/far/52.248-3",
+    "from": [
+      "pm-applied-2026-12-23:vend-13",
+      "coverage-pm-controls:C55"
+    ]
   }
 ]);

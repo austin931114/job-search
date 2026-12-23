@@ -567,5 +567,295 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "pm-controls-2026-12-23:plan-18"
     ]
+  },
+  {
+    "id": "plan-19",
+    "t": "planning",
+    "topics": [
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A supplier failure has put the program 6 weeks behind. The scope has not changed, and the sponsor wants to keep measuring against the original plan. What do you do with the baseline?",
+    "o": [
+      "Re-baseline to the new dates, so the variance goes away",
+      "Keep the baseline and report a new forecast finish against it",
+      "Delete the baseline and track only the current schedule",
+      "Change the baseline durations of the late activities to match the actual durations reported"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A slip with no change of scope is a forecast change, not a baseline change. Keep the baseline, show the new forecast finish and the variance, and explain the recovery plan. GAO calls re-baselining rare: it removes the history of variances, so it is kept for approved changes that make the baseline meaningless.",
+    "w": [
+      "Re-baselining here hides a real slip. GAO says it removes the history of variances, and it needs an approved change.",
+      "",
+      "Without a baseline there is nothing to measure the slip against, which is what the sponsor asked for.",
+      "Editing the baseline to match actuals hides the variance. A baseline changes only through formal change control."
+    ],
+    "s": "https://www.gao.gov/assets/gao-16-89g.pdf",
+    "from": [
+      "pm-applied-2026-12-23:plan-19",
+      "coverage-pm-controls:C17"
+    ]
+  },
+  {
+    "id": "plan-20",
+    "t": "planning",
+    "topics": [
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "You collect progress from the field for this month's schedule update. Which question gives you the most reliable picture of the work left on a long activity?",
+    "o": [
+      "What percent complete is the activity, in your judgment?",
+      "When did it start, and how many working days are left?",
+      "Is the activity on track, yes or no?",
+      "How much of the activity's budget has been spent so far, according to the latest cost report?"
+    ],
+    "a": [
+      1
+    ],
+    "e": "GAO's schedule guide warns that percent complete is subjective and worse on long activities. Ask for the actual start and the remaining duration, so the schedule calculates the forecast from facts.",
+    "w": [
+      "Percent complete is a guess that tends to stall at 90 percent on long activities.",
+      "",
+      "A yes or no hides how much work is left and when it will finish.",
+      "Money spent is not work done. An activity can spend its budget and still be half finished."
+    ],
+    "s": "https://www.gao.gov/assets/gao-16-89g.pdf",
+    "from": [
+      "pm-applied-2026-12-23:plan-20",
+      "coverage-pm-controls:G5"
+    ]
+  },
+  {
+    "id": "plan-21",
+    "t": "planning",
+    "topics": [
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "In the first two monthly updates, total float on a near-critical path drops from 20 days to 4, but the project finish date has not moved. What does this most likely mean?",
+    "o": [
+      "Nothing yet, because the finish date has not moved",
+      "More serious delays and overruns may follow",
+      "The logic is too tight and lags should be added to restore the float",
+      "The baseline is wrong and should be reset to give the path its float back"
+    ],
+    "a": [
+      1
+    ],
+    "e": "GAO's schedule guide says a quick drawdown of total float early in a program may indicate that more serious delays and cost overruns will occur. Report the trend each update and find why the path is losing time.",
+    "w": [
+      "Float is the warning before the finish moves. Waiting for the finish to move loses the time to act.",
+      "",
+      "Lags added to create float hide the problem; they do not fix it.",
+      "Resetting the baseline hides the trend instead of explaining it."
+    ],
+    "s": "https://www.gao.gov/assets/gao-16-89g.pdf",
+    "from": [
+      "pm-applied-2026-12-23:plan-21",
+      "coverage-pm-controls:G5"
+    ]
+  },
+  {
+    "id": "plan-22",
+    "t": "planning",
+    "topics": [
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "Last week's work plan had 20 assignments, and the trades finished 15 of them as planned. What is the percent plan complete (PPC), and what is it for?",
+    "o": [
+      "75 percent; it shows how much of the project is finished",
+      "75 percent; it shows how reliable the weekly plan is",
+      "25 percent; it counts the assignments that were missed",
+      "75 percent; it is the share of the budget earned this week, and it can replace earned value"
+    ],
+    "a": [
+      1
+    ],
+    "e": "PPC is the assignments completed as planned divided by the assignments planned: 15 / 20 = 75 percent. The Lean Construction Institute uses it to measure how reliable the weekly plan is, and the reasons for each miss show what to fix. It says nothing about overall progress or cost.",
+    "w": [
+      "PPC covers one week's promises, not the progress of the whole project.",
+      "",
+      "25 percent is the share missed. PPC is the share completed as planned.",
+      "PPC counts assignments kept, not money. It does not measure cost or earned value."
+    ],
+    "s": "https://leanconstruction.org/wp-content/uploads/2023/10/2023_LCI_LeanConstructionPlannerStandard-Work.pdf",
+    "from": [
+      "pm-applied-2026-12-23:plan-22",
+      "coverage-pm-controls:G5"
+    ]
+  },
+  {
+    "id": "plan-23",
+    "t": "planning",
+    "topics": [
+      "planning",
+      "cost"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "In P6's earned value settings, the estimate to complete uses the formula ETC = PF x (BAC - EV) with PF = 1 / CPI. BAC is $500,000, EV is $180,000 and AC is $225,000. What is the estimate at completion?",
+    "o": [
+      "$545,000",
+      "$625,000",
+      "$500,000",
+      "$400,000"
+    ],
+    "a": [
+      1
+    ],
+    "e": "CPI = 180,000 / 225,000 = 0.80. ETC = (500,000 - 180,000) / 0.80 = 400,000. EAC = AC + ETC = 225,000 + 400,000 = 625,000, the same as BAC / CPI.",
+    "w": [
+      "That is AC + (BAC - EV), which uses PF = 1: the rest at budget rates.",
+      "",
+      "That assumes the budget holds, but the work so far costs more than planned.",
+      "That is the ETC alone, without the $225,000 already spent."
+    ],
+    "s": "https://docs.oracle.com/cd/F37128_01/client_help/en_US/earned_value_tab_-_admin_preferences_dialog_box.htm",
+    "from": [
+      "pm-applied-2026-12-23:plan-23",
+      "coverage-pm-controls:G7"
+    ]
+  },
+  {
+    "id": "plan-24",
+    "t": "planning",
+    "topics": [
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A team gives you a 3-week estimate for work your company has never done. How do you check it before you put it in the plan?",
+    "o": [
+      "Accept it, because the team doing the work knows best",
+      "Cross-check it with another method, such as an analogy or an independent estimate",
+      "Add 50 percent to it",
+      "Ask the team to cut it to 2 weeks, because estimates are usually padded and a tight date creates urgency"
+    ],
+    "a": [
+      1
+    ],
+    "e": "GAO's cost guide calls an estimate credible when it is cross-checked with other methods, its assumptions are tested for sensitivity and an independent estimate compares well. Ask how it was built, check it another way, and record it as a range with its assumptions.",
+    "w": [
+      "The team's view is the starting point, but an unchecked number with no basis is not yet credible.",
+      "",
+      "A flat markup has no basis and hides which part is uncertain.",
+      "Cutting an estimate by decree makes it less accurate, not more."
+    ],
+    "s": "https://www.gao.gov/assets/gao-20-195g.pdf",
+    "from": [
+      "pm-applied-2026-12-23:plan-24",
+      "coverage-pm-implementation:rank-15"
+    ]
+  },
+  {
+    "id": "plan-25",
+    "t": "planning",
+    "topics": [
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "The owner's late design approval and the contractor's late steel delivery both delayed the critical path in the same weeks. Under the SCL Delay and Disruption Protocol, what does the contractor get?",
+    "o": [
+      "Nothing, because its own delay cancels out the owner's",
+      "An extension of time, and extra cost only where it can separate the costs",
+      "Full time and full cost, because the owner's delay came first",
+      "Only cost, since time extensions need a single cause and cannot be shared between the parties under any contract"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The SCL Protocol calls this concurrent delay: two delays at the same time, one each party's risk, both on the critical path. The contractor's delay should not reduce the extension of time due, but it recovers extra cost only if it can separate the costs the owner's delay caused. The contract decides, and the Protocol is UK guidance.",
+    "w": [
+      "Under the Protocol the contractor's concurrent delay does not reduce the extension of time due.",
+      "",
+      "Order does not decide it, and cost needs the costs of each delay separated.",
+      "It is the other way round: time is usually given, and cost needs separated costs."
+    ],
+    "s": "https://www.scl.org.uk/sites/default/files/documents/SCL_Delay_Protocol_2nd_Edition_Final.pdf",
+    "from": [
+      "pm-applied-2026-12-23:plan-25",
+      "coverage-pm-controls:C25"
+    ]
+  },
+  {
+    "id": "plan-26",
+    "t": "planning",
+    "topics": [
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A delay happened 10 months ago, and the project has reliable monthly updates. Which delay analysis fits best now?",
+    "o": [
+      "An impacted as-planned analysis on the baseline",
+      "A windows analysis across the monthly updates",
+      "A time impact analysis on today's update, as if the event had just happened",
+      "A collapsed as-built analysis, because it is the one method that never needs a detailed as-built schedule"
+    ],
+    "a": [
+      1
+    ],
+    "e": "With reliable updates, a time slice windows analysis measures the critical delay in each window from what really happened. The SCL Protocol says that long after the event, a forward-looking analysis may no longer be appropriate.",
+    "w": [
+      "It ignores actual progress, so it is weak long after the event.",
+      "",
+      "A forward-looking analysis long after the event ignores what actually happened.",
+      "A collapsed as-built needs a detailed, logic-linked as-built schedule."
+    ],
+    "s": "https://www.scl.org.uk/sites/default/files/documents/SCL_Delay_Protocol_2nd_Edition_Final.pdf",
+    "from": [
+      "pm-applied-2026-12-23:plan-26",
+      "coverage-pm-controls:C25"
+    ]
+  },
+  {
+    "id": "plan-27",
+    "t": "planning",
+    "topics": [
+      "planning",
+      "datacenter"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A clash run on the BIM model shows a busway and a chilled water pipe in the same space over a data hall aisle. Install starts in three weeks. What should happen?",
+    "o": [
+      "Leave it to the two foremen to sort out in the field during install",
+      "Track it as an issue with an assignee and a due date, settled in coordination before install",
+      "Let the trade that installs first take the space",
+      "Send it straight to the owner as a change order, because any clash in the model is a design error that the owner pays for"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Clashes are settled in coordination before install, each tracked with an assignee, due date, location and trade. Procore, for example, creates coordination issues from Navisworks clashes. A fix that changes the design goes to the designer as an RFI.",
+    "w": [
+      "Fixing it in the field costs rework and days, and the fix may break clearances.",
+      "",
+      "First come first served leaves the second trade with no path and a rework bill.",
+      "Not every clash is a design error or a change; most are settled in coordination first."
+    ],
+    "s": "https://support.procore.com/products/online/user-guide/project-level/create_coordination_issues",
+    "from": [
+      "pm-applied-2026-12-23:plan-27",
+      "coverage-pm-controls:R04"
+    ]
   }
 ]);

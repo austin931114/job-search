@@ -312,5 +312,102 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "pm-prep:risk-10"
     ]
+  },
+  {
+    "id": "risk-11",
+    "t": "risk",
+    "topics": [
+      "risk"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A risk has a 25 percent chance of causing a $400,000 redesign. What is its expected monetary value (EMV)?",
+    "o": [
+      "$400,000",
+      "$100,000",
+      "$300,000",
+      "$25,000"
+    ],
+    "a": [
+      1
+    ],
+    "e": "EMV is probability times impact: 0.25 x $400,000 = $100,000. Add up the EMVs of the open risks and compare the total with the reserve left.",
+    "w": [
+      "That is the impact alone, without the probability.",
+      "",
+      "That uses 75 percent, the chance the risk does not happen.",
+      "That multiplies the percentage by a thousand, not by the impact."
+    ],
+    "s": "https://www.pmi.org/pmbok-guide-standards/lexicon",
+    "from": [
+      "pm-applied-2026-12-23:risk-11",
+      "coverage-pm-controls:55"
+    ]
+  },
+  {
+    "id": "risk-12",
+    "t": "risk",
+    "topics": [
+      "risk",
+      "planning"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A Monte Carlo run of the schedule gives an 80th percentile finish of March 14. The schedule's own finish is February 21 of the same year (not a leap year). For 80 percent confidence, how much schedule contingency is needed, and who holds it?",
+    "o": [
+      "21 days, spread across the activities as extra duration",
+      "21 days, held by the program manager and released through change control",
+      "None, because the schedule's own date is the plan",
+      "21 days, given to each subcontractor to add to its own activities as it sees fit"
+    ],
+    "a": [
+      1
+    ],
+    "e": "GAO's schedule guide sizes the contingency as the gap between the 80th percentile date and the deterministic finish: 7 days left in February plus 14 in March is 21 days. The program manager holds it and allocates it through a formal change process.",
+    "w": [
+      "Padding each activity hides the reserve and tends to get used up.",
+      "",
+      "The schedule's own date has a low chance of being met if the simulation puts 80 percent three weeks later.",
+      "Reserve given away to each subcontractor is no longer controlled by anyone."
+    ],
+    "s": "https://www.gao.gov/assets/gao-16-89g.pdf",
+    "from": [
+      "pm-applied-2026-12-23:risk-12",
+      "coverage-pm-controls:55"
+    ]
+  },
+  {
+    "id": "risk-13",
+    "t": "risk",
+    "topics": [
+      "risk"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A program must meet a security standard before go-live. Where should that requirement first show up?",
+    "o": [
+      "In the closeout checklist, to be checked once at the end",
+      "In the plan, as requirements with owners, controls, evidence and checkpoints",
+      "Only in the security team's own plan",
+      "In the risk register only, scored for likelihood and impact like any other risk to the program"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Compliance is a requirement, not a chance. PMI's PMP outline lists planning and managing project compliance as a project manager task, and NIST's Risk Management Framework builds security into every phase of the system life cycle. Put it in the plan with owners, evidence and checkpoints.",
+    "w": [
+      "A gap found at the end costs the most to fix and can stop the go-live.",
+      "",
+      "The program manager plans and tracks compliance with the security team, not apart from it.",
+      "It is a requirement that must be met, so it needs owners and evidence, not only a score."
+    ],
+    "s": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+    "from": [
+      "pm-applied-2026-12-23:risk-13",
+      "coverage-pm-implementation:rank-10"
+    ]
   }
 ]);

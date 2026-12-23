@@ -425,5 +425,167 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "analyst": "less"
     }
+  },
+  {
+    "id": "deliv-11",
+    "t": "delivery",
+    "topics": [
+      "delivery"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A cooling unit passes every test in its specification, but the operators find they cannot service it in the space it was given. Which check did it fail?",
+    "o": [
+      "Verification, because a test was missed",
+      "Validation: it meets the specification but not the users' needs",
+      "Neither, because it passed all its tests",
+      "Quality assurance, because nobody from the owner's team witnessed the factory test"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Verification asks whether a result meets its requirement or specification; validation asks whether it meets the needs of the customer and users. PMI's Lexicon defines both. The fix is to add the service clearance to the requirements and the design review.",
+    "w": [
+      "It passed every test it was given, so verification against the specification was met.",
+      "",
+      "Passing the tests shows only that the specification was met, not that the users can work with it.",
+      "Who witnessed the factory test does not change the gap: the need was never in the specification."
+    ],
+    "s": "https://www.pmi.org/pmbok-guide-standards/lexicon",
+    "from": [
+      "pm-applied-2026-12-23:deliv-11",
+      "coverage-pm-controls:G16"
+    ]
+  },
+  {
+    "id": "deliv-12",
+    "t": "delivery",
+    "topics": [
+      "delivery",
+      "vendors"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "On a federal construction contract, who is responsible for controlling the quality of the work?",
+    "o": [
+      "The government's inspectors, who check each item",
+      "The contractor; the government's quality assurance checks that the contract is met",
+      "The designer of record, who approves the shop drawings",
+      "Nobody until final acceptance, when the government inspects everything at once and lists the defects"
+    ],
+    "a": [
+      1
+    ],
+    "e": "FAR Part 46 makes the contractor responsible for controlling quality and tendering only work that conforms. Government quality assurance, including inspection, checks whether the contractor met the contract. FAR 52.246-12 adds that government inspection does not relieve the contractor of its own quality control.",
+    "w": [
+      "Government inspection is for the government's benefit and does not replace the contractor's control.",
+      "",
+      "The designer reviews submittals, but the builder controls the quality of the work.",
+      "Quality is controlled as the work goes on, not only at the end."
+    ],
+    "s": "https://www.acquisition.gov/far/part-46",
+    "from": [
+      "pm-applied-2026-12-23:deliv-12",
+      "coverage-pm-controls:G16"
+    ]
+  },
+  {
+    "id": "deliv-13",
+    "t": "delivery",
+    "topics": [
+      "delivery",
+      "vendors"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "Under FAR 52.246-12, once the government has accepted construction work, when can it still reject it?",
+    "o": [
+      "Any time within one year, for any defect",
+      "For latent defects, fraud, gross mistakes amounting to fraud, or under warranty rights",
+      "Never, because acceptance is final in every case",
+      "Whenever a new inspector finds a defect that an earlier inspection missed, even an obvious one in plain view"
+    ],
+    "a": [
+      1
+    ],
+    "e": "FAR 52.246-12 makes acceptance final and conclusive except for latent (hidden) defects, fraud, gross mistakes amounting to fraud, and the government's rights under a warranty. That is why inspection and records matter before acceptance.",
+    "w": [
+      "The clause sets no one-year window; acceptance is final except in the listed cases.",
+      "",
+      "The clause lists exceptions: hidden defects, fraud and warranty rights.",
+      "An obvious defect missed at inspection is not a latent defect, so acceptance stands."
+    ],
+    "s": "https://www.acquisition.gov/far/52.246-12",
+    "from": [
+      "pm-applied-2026-12-23:deliv-13",
+      "coverage-pm-controls:84"
+    ]
+  },
+  {
+    "id": "deliv-14",
+    "t": "delivery",
+    "topics": [
+      "delivery"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "Which three topics does the 2020 Scrum Guide set for Sprint Planning?",
+    "o": [
+      "What was done yesterday, what is next, and what is in the way",
+      "Why the Sprint is valuable, what can be Done, and how it will get done",
+      "Who is assigned, how many hours each task takes, and the deadline",
+      "The release date, the budget, and the change requests the steering group approved this month"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Sprint Planning answers why this Sprint is valuable (the Sprint Goal), what can be Done this Sprint, and how the chosen work will get done. The result is the Sprint Goal and the Sprint Backlog.",
+    "w": [
+      "Those are the old Daily Scrum questions, which the 2020 guide no longer prescribes.",
+      "",
+      "Scrum leaves task assignment and how to do the work to the Developers.",
+      "Release dates and budgets belong to the program, not to the Scrum event."
+    ],
+    "s": "https://scrumguides.org/scrum-guide.html",
+    "from": [
+      "pm-applied-2026-12-23:deliv-14",
+      "coverage-pm-implementation:rank-13"
+    ]
+  },
+  {
+    "id": "deliv-15",
+    "t": "delivery",
+    "topics": [
+      "delivery"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "NIST's glossary, quoting CNSSI 4009, lists the phases of the system development life cycle. Which list matches it?",
+    "o": [
+      "Plan, do, check, act",
+      "Initiation, development and acquisition, implementation, operation and maintenance, disposal",
+      "Initiating, planning, executing, monitoring and controlling, closing",
+      "Requirements, design, build, test, and then nothing after go-live, because operations has a separate life cycle run by another team"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The five phases run from initiation to disposal. Teams often split development into requirements, design, build and test, and gates such as test exit criteria and a go or no-go decision sit between them. NIST's Risk Management Framework builds security into every phase.",
+    "w": [
+      "That is the plan, do, check, act improvement cycle, not a system life cycle.",
+      "",
+      "Those are project management process groups, not the life of a system.",
+      "The system life cycle goes on through operation, maintenance and disposal."
+    ],
+    "s": "https://csrc.nist.gov/glossary/term/system_development_life_cycle",
+    "from": [
+      "pm-applied-2026-12-23:deliv-15",
+      "coverage-pm-implementation:rank-13"
+    ]
   }
 ]);

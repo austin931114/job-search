@@ -5,9 +5,9 @@
 **Report:** [028](../reports/028-ovhcloud-pee-2026-12-18.md)
 **Tracker:** #28, score 3.5/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 2 Glassdoor reviews (OVHcloud outside the US, read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched: the shared search budget ran out), 0 other candidate reports, 9 employer pages, 3 news and other (2 candidate reports in all, 0 of them from 2025 or 2026; none for OVHcloud US or this title)
+**Sources:** 4 Glassdoor reviews (OVHcloud outside the US, read as search summaries; 2 of them, for data center technicians, found on 2026-12-23), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (2 searches on 2026-12-23, none found), 0 other candidate reports, 10 employer pages, 3 news and other (4 candidate reports in all, 0 of them from 2025 or 2026; none for OVHcloud US or this title)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: the OVHcloud group publishes five generic hiring steps; no report exists for OVHcloud US or for this title; the round content comes from 12 sources on similar enablement jobs at other employers.
+**Evidence strength:** Weak: the OVHcloud group publishes five generic hiring steps; no report exists for OVHcloud US or for this title; the round content comes from 12 sources on similar enablement jobs at other employers. OVHcloud's careers site also has a short interview advice article. Mandarin sources searched 2026-12-23, none found.
 
 ## The 15-minute version (More important)
 
@@ -19,7 +19,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: 5 steps; an answer within 4 weeks of applying (as of 2026-12-23; [2]). Outside the US, reports describe 2 interviews and about 14 days, or a phone screen then HR over 4 weeks (2024 or undated; [5]) [candidate reports only, 2 of 2]; Indeed Canada rates 14 interviews as medium difficulty (as of 2026-12-23; [13]). No report covers OVHcloud US, so the rows follow the group's FAQ.
+Typical: 5 steps; an answer within 4 weeks of applying (as of 2026-12-23; [2]). OVHcloud's interview advice article describes a first talk with a recruiter, typically within a few weeks of applying, then meetings with team members (as of 2026-12-23, date read; [14]). Outside the US, reports describe 2 interviews and about 14 days, or a phone screen then HR over 4 weeks (2024 or undated; [5]) [candidate reports only, 2 of 4]; two data center technician reports describe a recruiter talk and about 2 weeks, and a relaxed interview in Limburg, Germany (as of 2023-10 and undated; [15]) [candidate reports only, 2 of 4]; Indeed Canada rates 14 interviews as medium difficulty, with a typical process of about a week (as of 2026-12-23; [13]). No report covers OVHcloud US, so the rows follow the group's FAQ.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -32,9 +32,10 @@ Typical: 5 steps; an answer within 4 weeks of applying (as of 2026-12-23; [2]). 
 ## What each round tests, and how to prepare (More important)
 
 ### Talent Acquisition talk (More important)
-- OVHcloud US: not reported. Outside the US: HR, then a technical step, then the manager (Montreal account manager, as of 2024-12; [5]) [candidate reports only, 1 of 2].
+- OVHcloud US: not reported. Outside the US: HR, then a technical step, then the manager (Montreal account manager, as of 2024-12; [5]) [candidate reports only, 1 of 4].
+- OVHcloud's own advice for any interview: be curious, be yourself, and research the company through its press and its website (as of 2026-12-23, date read; [14]).
 - Likely questions: why enablement after engineering; the 4 years the posting asks for; hybrid in Reston or remote [inferred from JD].
-- Follow-up depth: not reported.
+- Follow-up depth: not reported for this title. A data center technician in Germany described a relaxed interview with no rapid-fire follow-up questions (as of 2023-10; [15]) [candidate reports only, 1 of 4].
 - Pay: give the same number you gave on the form (see the tracker note). The posted base is $130,000 to $150,000 (as of 2026-12-23; [1]).
 
 ### Team manager interview (More important)
@@ -127,4 +128,6 @@ Missing from the site: how to design and measure a training program (learning go
 10. OVHcloud corporate, changes to the organization and executive committee, https://corporate.ovhcloud.com/en/newsroom/news/ovhcloud-changes-organization-executive-committee/, 2026-08-26, read 2026-12-23. employer page
 11. FrenchWeb, OVHcloud: 42% adjusted EBITDA margin and a strike that spreads to three data centers, https://www.frenchweb.fr/ovhcloud-42-de-marge-d-ebitda-ajuste-et-une-greve-qui-s-etend-a-trois-datacenters/900000123, 2026-10, read 2026-12-23. news
 12. OVHcloud US press release, named a Star by MarketsandMarkets for the third year, https://us.ovhcloud.com/press/press-releases/2026/ovhcloud-named-star-for-third-consecutive-year-in-markets-and-markets-report/, 2026-10, read 2026-12-23. employer page
-13. Indeed Canada, OVHcloud interviews (14 interviews, medium difficulty), https://ca.indeed.com/cmp/Ovhcloud/interviews, read as a search summary 2026-12-23. other (aggregate)
+13. Indeed Canada, OVHcloud interviews (14 interviews, medium difficulty, a typical process of about a week), https://ca.indeed.com/cmp/Ovhcloud/interviews, read as a search summary 2026-12-23. other (aggregate)
+14. OVHcloud careers, "Passion and eloquence: the delicate art of interviews", https://careers.ovhcloud.com/en/ovhcloud-and-you/job-inteview-advise/article-job-interview/, date not shown, read as a search summary 2026-12-23 (a direct read returned 404). employer page
+15. Glassdoor, OVHcloud data center technician interview reviews outside the US (one undated; one from Limburg, Germany, 2023-10), https://www.glassdoor.co.in/Interview/OVHcloud-Interview-E523060-RVW17252688.htm, read as search summaries 2026-12-23 (details could not be tied to single review links). candidate report

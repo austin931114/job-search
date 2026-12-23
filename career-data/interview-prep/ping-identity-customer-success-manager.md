@@ -5,7 +5,7 @@
 **Report:** [151](../reports/151-ping-identity-2026-12-22.md)
 **Tracker:** #151, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-23 ([28])
 **Researched:** 2026-12-23
-**Sources:** 10 Glassdoor reviews, 0 Blind posts (searched: no interview posts), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Ping Identity 面经"), 0 other candidate reports, 11 employer pages, 8 news and other (10 candidate reports in all, 5 of them from 2025 or 2026; the 4 for this title date from 2017 to 2024); plus 2 repository files. Indeed was not searched (it showed a security check).
+**Sources:** 10 Glassdoor reviews, 0 Blind posts (searched), 0 Reddit threads (not searched: blocked), 0 LeetCode Discuss posts (searched), 0 1point3acres or other Mandarin posts (searched "Ping Identity 面经"), 0 other candidate reports, 11 employer pages, 8 news and other (10 candidate reports in all, 5 of them from 2025 or 2026; the 4 for this title date from 2017 to 2024); plus 2 repository files. Indeed was not searched (security check page).
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Ping publishes no interview steps, the 4 CSM reports date from 2017 to 2024, and every 2025 or 2026 report is for a nearby role.
 **Process in one line:** recruiter call, possibly an emailed reasoning test, the VP or a manager of Customer Success, a senior or principal CSM, then sometimes cross-functional colleagues or a product talk; about 4 rounds over 3 to 4 weeks.
@@ -35,7 +35,7 @@ Typical: about 4 rounds over 3 to 4 weeks. Glassdoor's CSM page averages 25 days
 | 5 | Cross-functional or fit round | Video, 1 or 2 calls | Colleagues; in 2021 a solution architect with an account director | Fit with sales and technical teams | CSM 2021 and 2023 [20] |
 | 6 | Product presentation (possible) | Not reported for CSM | Not reported | A talk on one Ping product | TAM 2026 [21] |
 
-Every row rests on candidate reports only. The 2024 US candidate was told 2 to 3 interviews and had 4 (as of 2024-06-19; [18]).
+Every row rests on candidate reports only.
 
 ## What each round tests, and how to prepare (More important)
 
@@ -53,16 +53,16 @@ Every row rests on candidate reports only. The 2024 US candidate was told 2 to 3
 - Reported (2 reports, a 2024 CSM loop and a November 2024 Renewal Specialist loop): how do you manage and prioritize your book of business; follow-ups: not reported (as of 2025-01-10; [18], [22]) [candidate reports only].
 - Likely [inferred from JD]: How would you run customer communication in a sign-in outage? Which signals in support cases, surveys and renewal history show risk? How would you raise use of a feature the customer paid for and does not use? What have you done in Salesforce or Gainsight?
 - Vocabulary from a Ping Manager of Customer Success posting: renewal rate, churn, at-risk ARR, expansion, success plans, EBRs, health scores (posting removed 2026-07-23; [14]).
-- One level deeper: how you tier accounts and what you do each week per tier; in an outage, who you call first, how often you update, and what the closing note says.
+- One level deeper: how you tier accounts and what each tier gets weekly; in an outage, who you call first, how often you update, what the closing note says.
 
 ### Senior or principal CSM (More important)
 - Reported (1 report, 2024): unstructured questions picked from the resume; follow-ups: not reported (as of 2024-06-19; [18]) [candidate reports only]. The CIAM question came from a 2023 CSM loop (as of 2023-08-06; [20]).
-- Prepare [inferred]: which side is the identity provider and which the service provider, what an assertion or ID token carries, and what breaks when a signing certificate expires. CIAM serves many customers signing up with consent and little friction; workforce identity serves employees signing in to work apps.
+- Prepare [inferred]: which side is the identity provider and which the service provider, what an assertion or ID token carries, what breaks when a signing certificate expires. CIAM serves many customers signing up with consent and little friction; workforce identity serves employees signing in to work apps.
 - Product names: PingOne (multi-tenant SaaS), PingOne Advanced Identity Cloud (single-tenant SaaS), PingFederate (self-run federation server), PingID (MFA), PingOne Protect (risk), PingOne DaVinci, Identity for AI (as of 2026-12-23; [5]).
 
 ### Cross-functional round or presentation (Less important)
 - Reported: a solution architect and an account director together (CSM, 2021); a peer technical interview, then a presentation on one Ping product (TAM, March 2026); follow-ups: not reported (as of 2026-06-08; [20], [21]) [candidate reports only].
-- A mock call with an irate customer is on record only for a January 2025 support loop (as of 2026-12-23; [25]) [candidate reports only]. Rehearse one escalation call anyway: incident communication is the posting's first duty ([1]).
+- A mock call with an irate customer is on record only for a January 2025 support loop (as of 2026-12-23; [25]) [candidate reports only]. Rehearse one escalation call anyway; incidents are the posting's first duty ([1]).
 - Prepare [inferred]: a 10-minute talk on one product: the problem, how it works, adoption signals, one risk.
 
 ## Values and the behavioral round (Less important)
@@ -78,7 +78,7 @@ Every row rests on candidate reports only. The 2024 US candidate was told 2 to 3
 - (More important) The team: the CSM is a named technical resource. Separate open roles cover renewals (a renewals account manager owns the renewal portfolio and sends quotes at least 90 days ahead), Technical Account Managers, Support Account Managers and support engineers; a Senior CSM with the same duties pays $98,057 to $130,000 plus variable (as of 2026-12-23; [3]). A former employee wrote that new CS leadership brought layoffs and made staff interview for their own jobs (as of 2026-02-19; [26]) [employee reports only].
 - (More important) Ownership and leaders: founded in 2002 in Denver by Andre Durand and Bryan Field-Elliot; Thoma Bravo took it private in a deal that closed on 2022-10-18 (about $2.8 billion) and combined ForgeRock with Ping on 2023-08-23; about 2,311 employees (as of 2026-12-23; [13]). Older facts, still true: Thoma Bravo still publishes Ping releases (as of 2026-01-07; [12]). Andre Durand is CEO and founder (as of 2026-01-06; [8]).
 - News: bought Keyless, privacy-preserving biometrics (agreed 2025-10-30, live 2026-01-07; [7], [9]); a new Chief Revenue Officer from Slack over sales, marketing, solutions engineering, channels and revenue operations, in a release that does not mention customer success (as of 2026-01-06; [8]); Runtime Identity for AI agents (2026-06-16), a Leader in Gartner's 2026 Magic Quadrant for customer identity (2026-10-30), Identity for AI for consumer agents (2026-12-08) (as of 2026-12-23; [6], [10]).
-- Layoffs: none in Ping's newsroom for 2025 or 2026 (as of 2026-12-23; [6]). Blind threads from 2023 to 2024 put cuts after the buyout and the merger at 10 to 15% (as of 2026-12-23; [17]) [employee reports only]. A 2026 candidate was told of a yearly restructuring (as of 2026-06-08; [21]) [candidate reports only].
+- Layoffs: none in Ping's newsroom for 2025 or 2026 (as of 2026-12-23; [6]); employees on Blind put the 2023 to 2024 cuts at 10 to 15% (as of 2026-12-23; [17]) [employee reports only]. A 2026 candidate was told of a yearly restructuring (as of 2026-06-08; [21]) [candidate reports only].
 
 ## Five questions to ask (More important)
 
@@ -101,8 +101,8 @@ Study sheet for the job family: [Implementation, technical account and customer 
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: a reasoning test in 2 of 4 CSM reports.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: identity terms for business stakeholders.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Salesforce or Gainsight is required; the page has a Gainsight card.
-- More important: [Your questions to them](../../site/subject.html?id=questions) `questions`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: the most reported questions.
-- Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` (renewal rate, churn, at-risk ARR); [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase` (support-case and survey trends); [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`; [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Angry customers, and saying no](../../site/subject.html?id=angry) `angry` (a role play is on record only for a support loop); [The mock demo](../../site/subject.html?id=demo) `demo` (in case of a product talk); [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`; [Negotiating and comparing offers](../../site/subject.html?id=hire-offer) `hire-offer` (a 2026 TAM offer was withdrawn after an email negotiation, so keep any counter short and on a call; [21] [candidate reports only]).
+- More important: [Your questions to them](../../site/subject.html?id=questions) `questions`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: most reported.
+- Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` (renewal rate, churn, at-risk ARR); [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase` (support-case and survey trends); [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`; [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Angry customers, and saying no](../../site/subject.html?id=angry) `angry` (a role play is on record only for a support loop); [The mock demo](../../site/subject.html?id=demo) `demo` (in case of a product talk); [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`; [Negotiating and comparing offers](../../site/subject.html?id=hire-offer) `hire-offer` (a 2026 TAM offer was withdrawn after an email negotiation, so counter briefly by phone; [21] [candidate reports only]).
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
@@ -113,8 +113,8 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- 4 years in customer success: "My customer-facing years are as a consultant and solution engineer, plus support automation at Volvo Cars. I have not held the CSM title. Here is how I would run a book: tiers, a weekly routine, early risk signals."
-- Salesforce or Gainsight: say plainly you have not used them, explain how a CS tool builds a health score, and tie it to the KPI dashboards you built for Aden.
+- 4 years in customer success: "My customer-facing years are as a consultant and solution engineer. I have not held the CSM title; here is how I would run a book: tiers, a weekly routine, early risk signals."
+- Salesforce or Gainsight: say plainly you have not used them, explain how a CS tool builds a health score, and tie it to your KPI dashboards for Aden.
 - Identity and access management: "I have not run an IAM product. I have built pipelines that pull from OAuth REST APIs and worked on cybersecurity threat data at CrowdStrike." Add that you studied SAML, OIDC and MFA once it is true.
 - Pay: ask how large the variable part is; the posting does not say (as of 2026-12-22; [1]).
 

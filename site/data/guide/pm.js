@@ -4285,9 +4285,22 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "p": "The go or no-go decision before energization and before the integrated test, the readiness tracker, and what to do when a test fails, such as cooling that does not recover after a utility-loss test, are in Commissioning: test scripts, failed tests and turnover."
+      },
+      {
         "h": "When equipment is late",
         "tier": "more",
         "p": "Trace what the late item feeds: which halls, which systems and which tests. Model the delay in a copy of the schedule, as in Delays and recovery schedules. Then resequence: commission first the halls whose equipment has arrived, move crews, or overlap tests where the commissioning plan allows. Tell the customer early if a turnover date moves."
+      },
+      {
+        "h": "Follow-up chain: what drives a data center schedule",
+        "tier": "more",
+        "ol": [
+          "**They ask:** What drives a data center build schedule? **You say:** Power, in most cases: the long-lead electrical gear, its factory test and delivery, setting it, energizing permanent power, then commissioning from startup to the integrated systems test. The cooling plant needs that power before its own tests.",
+          "**Then:** The switchgear for Hall 1 is set on Friday. Can its functional test start on Monday? **You say:** Not unless the steps between are done and scheduled: installation checks, energization, startup and pre-functional checks, the load banks, and the commissioning agent, the vendor's technicians and the owner's witnesses.",
+          "**Then:** The switchgear for Hall 2 will be 8 weeks late. What do you do? **You say:** Trace what it feeds, model the delay in a copy of the schedule, and resequence: commission Hall 1 first, move crews, and overlap tests where the commissioning plan allows. I tell the customer early if a turnover date moves.",
+          "**Then:** Who decides that the integrated test can start? **You say:** One named person, on criteria written before the day: every Level 4 test passed or its open items accepted, no top-priority issues open, the procedure approved, and the load banks, technicians and witnesses booked. The details are in Go or no-go: energization and the integrated test."
+        ]
       },
       {
         "h": "MEP coordination and clashes",
@@ -4336,7 +4349,30 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Power and cooling: the order of work for a reliability target",
         "tier": "less",
-        "p": "The redundancy target, such as N+1 or 2N, decides what must be built and tested before load arrives; the levels are in Redundancy: what each level survives, in Data center and colocation basics. Plan the order so each path can be energized and tested on its own and then together: path A, then path B, then the transfer between them in the integrated systems test. Cooling needs permanent power before its own functional tests, and the halls need cooling before load banks heat them, so the cooling plant's power comes early. On a campus built in phases, every tie-in to live equipment needs a planned shutdown with a written method of procedure, so that the halls in use keep their redundancy."
+        "p": "The redundancy target, such as N+1 or 2N, decides what must be built and tested before load arrives; the levels are in Redundancy: what each level survives, in Data center and colocation basics. Plan the order so each path can be energized and tested on its own and then together."
+      },
+      {
+        "ol": [
+          "**Permanent power first**: the utility service and the medium-voltage switchgear, then the transformers, so that the plant can run on permanent power and not on temporary generators.",
+          "**Path A, then path B**, each from the switchgear to the UPS and the floor distribution, each started up and tested on its own before the next one is connected.",
+          "**Generators and transfer switches** with each path, tested with load banks.",
+          "**The cooling plant early**, because its own tests need permanent power, and the halls need cooling before load banks heat them.",
+          "**Both paths together last**: the transfer between them, maintenance on one path while the other carries the load, and the failure tests of the integrated systems test."
+        ]
+      },
+      {
+        "p": "On a campus built in phases, the halls already in use must keep their redundancy while the next phase is tied in. Each tie-in to live equipment needs a planned shutdown of one path with a written method of procedure, while the other path carries the load."
+      },
+      {
+        "h": "Live electrical work during a build or an emergency",
+        "tier": "less",
+        "ul": [
+          "**The rule**: OSHA's rule for general industry, 29 CFR 1910.333, says live parts must be deenergized before anyone works on or near them, unless the employer can show that deenergizing adds or increases hazards, or is infeasible because of the equipment's design or operational limits.",
+          "**What counts**: OSHA's examples of added hazards are cutting off life support equipment, emergency alarm systems, ventilation of hazardous locations, or the lighting of an area. Its examples of infeasibility include testing that can only be done with the circuit energized. A wish to avoid downtime is not on the list.",
+          "**In a data center**, redundancy is the way out: move the load to the other path and deenergize the one you work on, with lockout and tagout, under a written method of procedure.",
+          "**If work truly must be done live**: only qualified persons, a written justification approved by the person with authority under the site's energized work procedure, the protective equipment named on the arc flash label, and other safe work practices, as OSHA requires when parts stay energized.",
+          "**In an emergency**: make the area safe and call the qualified electrical staff and the site's emergency procedure. The program manager's part is to keep people out, inform the customer, and record what happened; never to direct live work. The technician side is in Safety and procedure."
+        ]
       },
       {
         "h": "What makes a hyperscale program different",
@@ -4431,6 +4467,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Haskell: campus for a confidential hyperscale technology provider",
         "url": "https://www.haskell.com/project/confidential-hyperscale-technology-provider/",
         "why": "One contractor's example: five standard buildings, phased turnover, long-lead procurement, CMAR"
+      },
+      {
+        "title": "OSHA 29 CFR 1910.333, Selection and use of work practices",
+        "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+        "why": "Deenergize before work unless it adds hazards or is infeasible, with OSHA's examples; other safe practices when parts stay live; lockout and tagging"
       }
     ]
   }

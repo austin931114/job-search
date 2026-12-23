@@ -313,5 +313,102 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "pm-prep:stake-10"
     ]
+  },
+  {
+    "id": "stake-11",
+    "t": "stakeholders",
+    "topics": [
+      "stakeholders"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A teammate you do not manage has missed two dates on your program. What is your first step?",
+    "o": [
+      "Report it to their manager today",
+      "Talk to them alone: the facts, the effect on the plan, and what is in the way",
+      "Quietly move their tasks to someone else",
+      "Raise it in the team meeting, so that everyone sees the dates matter and the team can push them to catch up"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Start with a private talk about facts and their effect, and ask what is blocking them. Agree one small step with a date. Bring in their manager only if that is missed and the plan is at risk, and tell the person first.",
+    "w": [
+      "Going to the manager first skips the chance to fix it and costs trust.",
+      "",
+      "Moving work silently hides the problem and leaves its cause in place.",
+      "Calling someone out in public hurts trust and morale; the talk belongs in private."
+    ],
+    "s": "https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf?rev=af7ae1c6006f43009fee4f613a350f9b",
+    "from": [
+      "pm-applied-2026-12-23:stake-11",
+      "coverage-pm-controls:G4"
+    ]
+  },
+  {
+    "id": "stake-12",
+    "t": "stakeholders",
+    "topics": [
+      "stakeholders",
+      "delivery"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "The business wants a new feature, but engineering keeps losing hours to the same repeat bugs. What is the best first move?",
+    "o": [
+      "Build the feature first, because the business asked",
+      "Put numbers on both and let the product owner decide on a split of capacity",
+      "Stop all feature work until every bug is fixed",
+      "Let engineering decide alone, since bugs are a technical matter, and tell the business afterward"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Show what the bugs cost each week and what the feature is worth, propose a share of capacity for fixing causes, and let the person who owns the priorities decide. In Scrum that is the Product Owner, who orders the Product Backlog.",
+    "w": [
+      "That ignores a cost the team pays every week.",
+      "",
+      "An all-or-nothing rule blocks value the business needs.",
+      "Priorities belong to the product owner, and leaving the business out loses its trust."
+    ],
+    "s": "https://scrumguides.org/scrum-guide.html",
+    "from": [
+      "pm-applied-2026-12-23:stake-12",
+      "coverage-pm-controls:G8"
+    ]
+  },
+  {
+    "id": "stake-13",
+    "t": "stakeholders",
+    "topics": [
+      "stakeholders"
+    ],
+    "roles": [
+      "pm"
+    ],
+    "q": "A design decision is made in a meeting at 9 a.m. Eastern, while the team in Singapore is asleep. What does GitLab's handbook suggest?",
+    "o": [
+      "Treat the decision as final, since enough people were there",
+      "Record the meeting, write the decision down, and leave it open 24 to 48 hours for their input",
+      "Hold all meetings at 9 a.m. Eastern so the time is predictable",
+      "Repeat the meeting live at night for Singapore, so that both teams hear everything from the speakers and nothing is lost"
+    ],
+    "a": [
+      1
+    ],
+    "e": "GitLab's all-remote meetings page says to record meetings that span time zones and, when a meeting is outside some participants' hours, to consider leaving decisions open for 24 to 48 hours. Rotating meeting times and writing decisions down keep one location from always missing out.",
+    "w": [
+      "People who could not attend lose their say, and the decision may miss what they know.",
+      "",
+      "A fixed time puts the cost on the same team every time.",
+      "A second live meeting doubles the time; a recording and a written decision do the same job."
+    ],
+    "s": "https://handbook.gitlab.com/handbook/company/culture/all-remote/meetings/",
+    "from": [
+      "pm-applied-2026-12-23:stake-13",
+      "coverage-pm-implementation:rank-17"
+    ]
   }
 ]);
