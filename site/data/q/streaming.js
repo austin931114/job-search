@@ -562,6 +562,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai",
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A provisioned Kinesis data stream has 10 shards and uses `advertiser_id` as the partition key. One advertiser sends about 3 MB/s. `WriteProvisionedThroughputExceeded` is high on one shard while the other shards are nearly idle. What fixes it?",
     "o": [
       "Switch the stream to on-demand mode, so that it scales for that advertiser's key.",

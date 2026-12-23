@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "In a provisioned Amazon Redshift cluster, what does the leader node do?",
     "o": [
       "Stores the table data in slices and runs the query steps on them",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Two large Redshift tables are joined on `customer_id` very often. Which distribution choice collocates the joining rows without storing a full copy of each table on every node?",
     "o": [
       "EVEN distribution for both tables",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Queries on a Redshift table got slower after months of deletes and updates. Which maintenance commands address this?",
     "o": [
       "VACUUM and ANALYZE on that table",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A Redshift `COPY` from S3 fails with a load error. Where do you find the row and the reason?",
     "o": [
       "The CloudTrail event history, in the event for the failed `COPY`",
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A Redshift cluster shows disk usage near 100% and queries fail with \"Disk Full\". Which causes are common? (Select 2)",
     "o": [
       "Joins that spill huge intermediate results to disk",
@@ -167,6 +182,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "Short dashboard queries on a Redshift cluster wait behind long ETL queries every morning. What does Redshift workload management (WLM) control that helps here?",
     "o": [
       "How rows are spread across the nodes, so queries move less data",
@@ -198,6 +216,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Two Athena queries on the same table return the same 20 rows, but one costs far more than the other. Both run on Athena engine version 3, without a Capacity Reservation. What explains the difference?",
     "o": [
       "The costly query scanned far more data, for example every partition",
@@ -229,6 +250,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "New Hive-style partition folders (`dt=2026-12-14/`) were added in S3. An Athena query returns no rows for that date. What fixes it?",
     "o": [
       "Run `MSCK REPAIR TABLE` or `ALTER TABLE ADD PARTITION`",
@@ -260,6 +284,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An Athena query fails with `HIVE_PARTITION_SCHEMA_MISMATCH`. What does it mean?",
     "o": [
       "The partition's S3 bucket is in another Region than the table",
@@ -291,6 +318,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A Glue crawler created the table that Athena uses for CSV files in S3. New files now carry an extra column, but the table does not show it. What brings the new column into the table?",
     "o": [
       "Run the crawler again, so it updates the table",
@@ -322,6 +352,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A daily Glue ETL job reprocesses all old files on each run. Which feature makes it process only new data?",
     "o": [
       "Job bookmarks",
@@ -353,6 +386,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A Glue Spark job fails with \"java.lang.OutOfMemoryError: Java heap space\" on the driver. Which cause is common?",
     "o": [
       "The job reads a very large number of small files",
@@ -384,6 +420,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Producers write to a provisioned Kinesis data stream with a well-spread partition key. Traffic doubled this week, and now every shard returns `ProvisionedThroughputExceededException`. What fixes it?",
     "o": [
       "Add shards or switch the stream to on-demand mode",
@@ -415,6 +454,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "The `GetRecords.IteratorAgeMilliseconds` metric of a Kinesis stream keeps rising. What does this mean?",
     "o": [
       "Producers send data more slowly than consumers read it",
@@ -446,6 +488,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A Kinesis consumer application was down from Friday evening until Monday morning. When it restarts, the oldest record left in the stream is from Sunday morning. What happened to the earlier records?",
     "o": [
       "They passed the stream retention period and expired",
@@ -477,6 +522,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "Data sent to Amazon Data Firehose appears in S3 only after a delay. What explains the delay?",
     "o": [
       "Firehose buffers records by size and by time",
@@ -508,6 +556,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "What does Redshift Spectrum let a customer do?",
     "o": [
       "Query data in S3 through external tables, without loading it into Redshift",
@@ -539,6 +590,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "After a data node failed, an Amazon OpenSearch Service domain shows cluster health \"red\". What does red mean?",
     "o": [
       "All shards are assigned, but the cluster has one node fewer",
@@ -570,6 +624,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An Athena query fails with \"Access Denied\" on S3. The user has Athena permissions. Which S3 permissions should you check? (Select 2)",
     "o": [
       "Read access to the S3 location of the table data",
@@ -602,6 +659,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Which file format and layout problem most often makes Spark, Glue, and Athena jobs slow on S3?",
     "o": [
       "A few large Parquet files",

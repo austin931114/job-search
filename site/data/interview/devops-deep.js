@@ -17,7 +17,8 @@
     "**The cache.** `COPY` is checked by the content and the permissions of the files, so a new date alone changes nothing. `RUN` is checked by the text of the command. [[d-inval]]",
     "**Copy-on-write.** The first time a container changes a file from the image, the whole file is copied into its own layer. So files with many writes belong on a volume. [[d-overlay]]",
     "**ENTRYPOINT and CMD.** In the exec form, CMD holds the default arguments, and what you type after the image name replaces them. The shell form of ENTRYPOINT ignores both. [[d-ref d-runref]]",
-    "**One tag, several CPU types:** `docker buildx build --platform linux/amd64,linux/arm64`. [[d-plat]]"
+    "**One tag, several CPU types:** `docker buildx build --platform linux/amd64,linux/arm64`. [[d-plat]]",
+    "**BuildKit** has been the builder on Linux since Docker Engine 23.0 (February 2023). It skips stages the result doesn't need and builds stages that don't depend on each other at the same time. Secret mounts need it. [[d-rn23 d-buildkit d-secrets]]"
   ]);
   add('dexit', [
     { q: "It dies too fast to look inside.", a: "Start the same image with a shell in place of the app: `docker run -it --entrypoint sh IMAGE`. [[d-runref]]" },
@@ -105,7 +106,7 @@
     { q: "The cloud bill for the cluster doubled. Where do you look?", a: "At what we reserve, before what we use. Nodes are bought for requests, so a request that's three times too high costs three nodes even when they sit idle. I'd compare requests with real use, and let the vertical autoscaler recommend numbers in its Off mode, where it changes nothing. Then I'd look for test clusters that run all night, and for the node autoscaler's lower limit. [[k-res k-vpa]]" }
   ]);
   add('drain', [
-    { q: "How often does a cluster need an upgrade?", a: "At least once a year. A minor version gets patches for about 14 months, and a new one comes out about every four months. 1.38 came out on December 16, 2026. [[k-releases k-patchrel k-v138 az-aksver]]" },
+    { q: "How often does a cluster need an upgrade?", a: "At least once a year. A minor version gets patches for about a year, then two more months of only critical fixes, and a new one comes out about every four months. 1.38 came out on December 16, 2026. [[k-releases k-patchrel k-v138 az-aksver]]" },
     { q: "Can you go from 1.35 straight to 1.37?", a: "Not for the control plane. You go one minor version at a time, the control plane first and then the nodes. A kubelet may be up to three minor versions older than the API server, never newer. [[k-kubeadmup k-version a-eksupdate]]" }
   ], [
     "**EKS** can roll a control plane back to the previous minor version within 7 days. Plan as if you can't, and test on another cluster first. [[a-eksupdate]]",

@@ -44,6 +44,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai",
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A credit union wants its member-help chatbot to answer questions about deposit rates and fee schedules that change every month. A teammate proposes fine-tuning a model on the current rate sheets. What is the better plan?",
     "o": [
       "Retrieve from an index of the current rate documents at query time, and refresh the index when rates change.",

@@ -401,6 +401,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai",
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An Athena table holds 1.2 TB of gzip-compressed CSV logs in one S3 prefix with no partitions. Nearly every query filters on the last 7 days and reads 4 of 60 columns. Which two changes cut the bytes Athena scans? (Select two.)",
     "o": [
       "Partition the data by date and filter on the partition column",

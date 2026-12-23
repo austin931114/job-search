@@ -3,6 +3,7 @@
   var G = window.INTERVIEW.devops;
   G.topics = (G.topics || []).concat([
     { id: "pods", group: "k8s", imp: "more", title: "Pods, Deployments and what happens after apply",
+      terms: ["pod", "k8s-deployment", "k8s-control-plane", "kubelet", "readiness-probe"],
       what: "You declare what you want, and controllers keep fixing the difference. A Pod is one or more containers that share an IP address. A Deployment creates a ReplicaSet for each version, and that keeps the right number of Pods running. [[k-comp k-pods k-deploy]] **After `kubectl apply`:** the API server stores the object, a controller creates the Pods, the scheduler picks a node, the kubelet (the agent on that node) pulls the image and starts it, and the readiness probe has to pass before traffic arrives. [[k-comp k-sched k-probes]]",
       table: { head: ["You want to run", "Use"], rows: [
         ["An API or a website", "Deployment [[k-workloads]]"],
@@ -23,6 +24,7 @@
       basis: "work", s: "k-comp k-sched k-quota k-probes" },
 
     { id: "rollout", group: "k8s", imp: "more", title: "Rollouts, rollbacks and release strategies",
+      terms: ["rolling-deployment", "blue-green", "canary-deployment", "rollback", "expand-contract"],
       what: "A Deployment replaces Pods a few at a time. By default, up to a quarter may be down and up to a quarter extra may run. If the new Pods never get ready, the rollout stalls and the old Pods keep serving. [[k-deploy]]",
       table: { head: ["Strategy", "How it works", "Going back", "Watch out for"], rows: [
         ["Rolling", "Replace a few at a time [[k-deploy a-rolling]]", "Another rolling update", "Old and new run together"],
@@ -44,6 +46,7 @@
       basis: "work", own: "One Proptimal release where the database changed too, and the order you did it in.", s: "a-bluegreen k-deploy h-rb" },
 
     { id: "svc", group: "k8s", imp: "more", title: "Services and DNS: finding a Pod",
+      terms: ["label-selector", "endpointslice", "readiness-probe", "dns", "connection-refused"],
       what: "Pods come and go, and each one gets a new address. A Service puts one fixed name in front of them. It finds Pods by their labels, and it sends traffic only to the ones that are ready. [[k-svc k-probes]] **Names:** `orders` works inside the same namespace. From another one, use `orders.shop`. [[k-dns]]",
       breaks: [
         "**The labels don't match.** The Pods are healthy, but the Service has nothing behind it. [[k-dbgsvc]]",
@@ -79,6 +82,7 @@
       basis: "know", s: "k-term a-alb k-hooks" },
 
     { id: "config", group: "k8s", imp: "more", title: "ConfigMaps and Secrets",
+      terms: ["configmap", "k8s-secret", "secrets-manager", "k8s-rbac"],
       what: "Both keep settings out of the image, so the same image runs in test and in production. A ConfigMap holds plain settings. A Secret holds passwords and tokens, but it's only base64 text, and anyone can turn that back. [[k-cm k-secret]]",
       table: { head: ["The app reads it as", "After a change"], rows: [
         ["An environment variable", "Nothing happens until the Pod restarts [[k-cm]]"],
@@ -99,6 +103,7 @@
       basis: "know", s: "k-secret k-encrypt a-eksenc k-secgood" },
 
     { id: "probes", group: "k8s", imp: "more", title: "Probes: startup, readiness, liveness",
+      terms: ["startup-probe", "readiness-probe", "liveness-probe"],
       what: "Probes are questions that Kubernetes keeps asking a container. **Startup:** have you finished starting? The others wait for it. **Readiness:** can you take traffic now? If not, you get none. **Liveness:** are you stuck? If yes, the container is restarted. [[k-probes]]",
       ex: { label: "Three probes for an app that starts slowly", code: "startupProbe:            # up to 30 x 10 = 300 seconds to start\n  httpGet: { path: /healthz, port: 8000 }\n  periodSeconds: 10\n  failureThreshold: 30\nreadinessProbe:\n  httpGet: { path: /ready, port: 8000 }\n  periodSeconds: 5\nlivenessProbe:\n  httpGet: { path: /healthz, port: 8000 }",
         note: "The defaults: every 10 seconds, 1 second to answer, 3 failures in a row. [[k-probes]]" },
@@ -116,6 +121,7 @@
       basis: "know", s: "k-probes k-life" },
 
     { id: "res", group: "k8s", imp: "more", title: "Requests and limits",
+      terms: ["resource-requests", "oomkilled", "eviction", "vpa"],
       what: "A request is what a container reserves, and the scheduler uses it to pick a node. A limit is the ceiling while it runs. Over the CPU limit, the container is slowed down. Over the memory limit, it's killed. [[k-res]]",
       breaks: [
         "**The nodes look idle, but nothing fits.** The scheduler adds up requests and doesn't look at real use. A node can be 90% reserved and 20% busy. [[k-res]]",
@@ -132,6 +138,7 @@
       basis: "know", s: "k-res k-mem cadvisor" },
 
     { id: "pending", group: "k8s", imp: "more", title: "Pending: no place for the Pod yet",
+      terms: ["pending-pod", "resource-requests", "taint", "persistent-volume-claim"],
       what: "The Pod exists, but it isn't running, usually because no node can take it. Nothing has started, so there are no logs. The events say why. [[k-life k-dbgpod]]",
       table: { head: ["The event says", "Cause", "Fix"], rows: [
         ["`Insufficient cpu` or `memory`", "No node has that much left to reserve [[k-res]]", "Lower a request that's too high, or add nodes"],
@@ -151,6 +158,7 @@
       basis: "know", s: "k-res k-dbgpod k-taint" },
 
     { id: "pull", group: "k8s", imp: "more", title: "ImagePullBackOff: the image doesn't arrive",
+      terms: ["imagepullbackoff", "container-image", "image-digest", "ecr"],
       what: "A node was picked, but it can't get the image. You first see `ErrImagePull`, then `ImagePullBackOff` while Kubernetes waits before the next try. The wait grows to 5 minutes. [[k-images]]",
       table: { head: ["The event mentions", "Cause", "Fix"], rows: [
         ["`not found`, `manifest unknown`", "Wrong name or tag, or it was never pushed [[oci-err]]", "Compare with the registry, letter by letter"],
@@ -171,6 +179,7 @@
       basis: "know", s: "k-images oci-err ctrd-resolver" },
 
     { id: "crash", group: "k8s", imp: "more", title: "CrashLoopBackOff: it starts and dies",
+      terms: ["crashloopbackoff", "exit-status", "liveness-probe", "init-container"],
       what: "The container starts, ends, and is started again. Kubernetes waits longer each time: 10 seconds, 20, 40, up to 5 minutes. The status only says that it's waiting. The cause is in the exit code and in the log of the container that died. [[k-life k-dbgrun]]",
       table: { head: ["Evidence", "Likely cause", "Next step"], rows: [
         ["Exit 1, an error in the log", "The app: often a missing setting or a database it can't reach", "Fix the setting or the code"],
@@ -192,6 +201,7 @@
       basis: "know", s: "k-dbgrun k-life k-termmsg" },
 
     { id: "oomk", group: "k8s", imp: "more", title: "OOMKilled: over the memory limit",
+      terms: ["oomkilled", "oom-killer", "resource-requests", "eviction"],
       what: "The container used more memory than its limit, so the kernel ended it. `describe` shows Last State `Terminated`, Reason `OOMKilled`, Exit Code 137. [[k-mem]]",
       table: { head: ["Memory over time", "Likely cause", "What to do"], rows: [
         ["Climbs for hours, drops at the restart, climbs again", "A leak", "Fix the leak. A higher limit only buys time"],
@@ -226,6 +236,8 @@
       basis: "know", s: "k-hpa k-vpa" },
 
     { id: "drain", group: "k8s", imp: "less", title: "Drains, upgrades and disruption budgets",
+      terms: ["node-drain", "pod-disruption-budget", "eks-upgrade-insights"],
+      why: "Less important for most DevOps jobs: the reports of real interviews rarely ask about cluster upgrades. For a platform job that runs the clusters itself, such as a posting that names AKS or EKS administration, node pools or upgrades, it's More important. Then study it right after the topics on Pending, ImagePullBackOff, CrashLoopBackOff and OOMKilled.",
       what: "Before you update or remove a node, you drain it: Kubernetes stops placing Pods there and moves the others away. A PodDisruptionBudget says how many Pods of an app may be down during such planned work. It doesn't help when a node simply dies. [[k-drain k-pdb]]",
       breaks: [
         "**The drain hangs.** The budget allows no Pod to go, for example `maxUnavailable: 0`, or one copy with `minAvailable: 1`. [[k-pdb]]",

@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A model scores 99% accuracy on training data and 70% on validation data. What is this called?",
     "o": [
       "Underfitting",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A fraud model must catch as many fraud cases as possible, even with more false alarms. Which metric should it favor?",
     "o": [
       "Precision",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A data set has 1% positive cases. A model predicts \"negative\" for every row. What is its accuracy, and what does that number hide?",
     "o": [
       "1%. It hides that the model is right on every negative row",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "What is the purpose of a validation set, as distinct from a test set?",
     "o": [
       "To update the model weights at the end of each epoch",
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "Training loss jumps up and down and never settles. Which hyperparameter is the first suspect?",
     "o": [
       "A learning rate that is too high",
@@ -166,6 +181,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A SageMaker training job fails at start with an S3 `AccessDenied` error for its input data. The execution role has the `AmazonSageMakerFullAccess` managed policy. What should you check?",
     "o": [
       "Whether the execution role can read that bucket and prefix",
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A request to create a SageMaker endpoint fails with `ResourceLimitExceeded` for `ml.g5.xlarge for endpoint usage`. What does the customer need?",
     "o": [
       "An IAM policy that allows the `sagemaker:CreateEndpoint` action",
@@ -228,6 +249,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A customer needs predictions for 50 million records once a night. No request needs an immediate answer. Which SageMaker option fits?",
     "o": [
       "A real-time endpoint that runs all day",
@@ -259,6 +283,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A new SageMaker real-time endpoint stays in `Creating` and then fails its health check. Which cause is common for a custom container?",
     "o": [
       "The container crashed at start or did not answer in time",
@@ -290,6 +317,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "An application gets `ThrottlingException` (HTTP 429) from Amazon Bedrock at peak hours. Which actions help? (Select 2)",
     "o": [
       "Retry with exponential backoff and jitter",
@@ -322,6 +352,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A call to Amazon Bedrock `InvokeModel` returns `AccessDeniedException`. Which cause is most likely?",
     "o": [
       "The prompt is longer than the model's context window",
@@ -353,6 +386,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A Bedrock request fails with `ValidationException`, and retrying gives the same error. What kind of problem is this?",
     "o": [
       "A network outage between the client and the Bedrock endpoint",
@@ -384,6 +420,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A model states a false fact with full confidence. What is this called, and which step reduces it?",
     "o": [
       "Overfitting. Train the model for more epochs on the same data",
@@ -415,6 +454,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A SageMaker real-time endpoint returns errors under load and `CPUUtilization` is at its limit. Which fix matches the service design?",
     "o": [
       "Configure auto scaling on the endpoint variant",
@@ -446,6 +488,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A prompt and its documents exceed the model context window. What happens, and what is a standard fix?",
     "o": [
       "The model reads the whole input, but more slowly. Raise the client timeout",
@@ -477,6 +522,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "In supervised learning, what is the difference between classification and regression?",
     "o": [
       "Classification predicts a category. Regression predicts a number",
@@ -508,6 +556,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A customer says a SageMaker training job shows `Failed` and asks why. Which check comes first?",
     "o": [
       "Read `FailureReason` from `DescribeTrainingJob`, then the CloudWatch logs",
@@ -539,6 +590,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A ticket summarizer built on Amazon Bedrock words its summary of the same ticket differently on every run. The team wants more consistent output. Which change helps most?",
     "o": [
       "Lower the temperature",
@@ -570,6 +624,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A user asks a support assistant \"I forgot my login.\" The knowledge base returns a passage titled \"Resetting your password,\" though the two texts share no words. What makes this match possible?",
     "o": [
       "An embedding model gave both texts vectors that are close together",
@@ -601,6 +658,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A bank's assistant on Amazon Bedrock must never give investment advice or show account numbers. Both rules are in the system prompt, but testers still talk the model into breaking them. What is the more reliable control?",
     "o": [
       "A guardrail with a denied topic and a sensitive information filter",
@@ -632,6 +692,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "An email filter moves the messages it flags as spam to a folder that nobody checks. Losing a real customer email is far worse than letting some spam through. Which metric should the team favor?",
     "o": [
       "Precision",
@@ -663,6 +726,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A team wants to predict how many support tickets will arrive next week, from the counts of past weeks. Which kind of problem is this, and how is it measured?",
     "o": [
       "Regression, measured by mean squared error",
@@ -694,6 +760,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "Calls to a model on Amazon Bedrock fail now and then with HTTP 503 `ServiceUnavailableException`. The account is well under its quotas for that model. Which response fits best?",
     "o": [
       "Retry with exponential backoff and consider cross-Region inference",
@@ -725,6 +794,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "more"
+    },
     "q": "A role's IAM policy allows `bedrock:InvokeModel` on all models. Calls to one third-party model still return `AccessDeniedException`, while other models work. What should you check next?",
     "o": [
       "Whether an SCP blocks the model, or its AWS Marketplace subscription failed",

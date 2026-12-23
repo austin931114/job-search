@@ -3,6 +3,7 @@
   var G = window.INTERVIEW.devops;
   G.topics = (G.topics || []).concat([
     { id: "image", group: "docker", imp: "more", title: "Images, layers and the build cache",
+      terms: ["image-layer", "build-cache", "multi-stage-build", "image-digest", "dockerfile"],
       what: "An image is a stack of read-only layers plus a few settings, such as which command to run. A container is a running copy with a thin writable layer on top. When you build again, Docker reuses the steps up to the first one that changed and runs everything below it. [[d-drv d-cache d-inval]] **Tag or digest:** a tag such as `1.4` is a name that somebody can move to a new image. A digest always means one exact image. [[d-best]]",
       ex: { label: "A Dockerfile in the right order", code: "FROM python:3.13-slim AS build\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir --prefix=/install -r requirements.txt\n\nFROM python:3.13-slim\nWORKDIR /app\nCOPY --from=build /install /usr/local\nCOPY . .\nUSER 1000\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]",
         note: "The package list is copied and installed before the code, so a change in the code doesn't install every package again. The second stage leaves the build leftovers behind. [[d-opt d-multi]]" },
@@ -21,6 +22,7 @@
       basis: "work", own: "One image you made smaller or faster, with the numbers before and after.", s: "d-history d-opt d-multi g-understand" },
 
     { id: "dfail", group: "docker", imp: "more", title: "Build and start errors: what the message means",
+      terms: ["build-cache", "shebang", "port", "no-space-left"],
       what: "Ask which stage failed. A build error is in the build output. If the container never started, `docker run` itself prints the reason. If it started and died, the reason is in `docker logs`. [[d-exit d-runref]]",
       table: { head: ["You see", "It means", "Check first"], rows: [
         ["`failed to compute cache key`, `not found`", "`COPY` can't find the file in the build folder [[d-ctx]]", "The path, the folder you build from, and `.dockerignore`"],
@@ -43,6 +45,7 @@
       basis: "know", c: ["docker build --no-cache ."], s: "d-inval d-plat d-ctx" },
 
     { id: "dexit", group: "docker", imp: "more", title: "A container that stops: read the exit code",
+      terms: ["exit-status", "sigterm", "sigkill", "oomkilled", "restart-policy"],
       what: "A container lives as long as its main process. When that process ends, the container stops and leaves an exit code. [[d-multisvc d-runref]]",
       table: { head: ["Code", "Meaning", "Look at"], rows: [
         ["0", "The process finished normally [[d-runref]]", "Did the server go to the background?"],
