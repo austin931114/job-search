@@ -66,7 +66,7 @@ Typical: 4 steps after the application, about 3 hours in all if the panel is one
 
 ## Values and the behavioral round (Less important)
 
-- Stated values: Carrot's careers page lists none (as of 2026-12-23; [8]). Built In lists five names (Customer Obsessed, Change the Game, Own It, Grow Together, Add Humanity), but notes that some such pages are written by AI and not reviewed by the company (search summary; [20]). Unverified: do not name them as Carrot's values in an interview.
+- Stated values: Carrot's careers page lists none (as of 2026-12-23; [8]). Built In's culture page, which says its text is written by AI and not reviewed by Carrot, names no values either, only the mission "fertility care for all" (updated 2026-09-08, read 2026-12-23; [20]). Do not name any values as Carrot's in an interview. Corrected on 2026-12-23 (review): this line said Built In lists five value names; those names came from a search summary and are not on the page.
 - The posting's own culture words: mission-driven; collaborative, inclusive and values-driven; Flexible Time Off and time to recharge (as of 2026-11-19; [1]).
 - Built In's summaries of employee views mention repeated layoffs, leadership changes and shifting priorities. They come from a third party, may be machine-written, and are unverified; no layoff news was found ([20]).
 - Round style: not reported.
@@ -78,8 +78,8 @@ Typical: 4 steps after the application, about 3 hours in all if the panel is one
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells, and to whom: fertility, pregnancy, hormonal health (menopause, low testosterone), adoption and surrogacy support, sold to employers and large health plans. Founded in 2016 by CEO Tammy Sun; COO Brooke Quinn since 2023; more than 500 employees in eight countries; care in 195+ countries (as of 2026-03-16; [13]). The posting counts more than a thousand employer, health plan and health system customers (as of 2026-11-19; [1]); 2026 launch material says more than 1,500 (search summary; [9]). The two figures conflict.
-- (More important) The team: BI is cross-functional, sits alongside Data Engineering, serves leaders across Carrot, and is building self-service BI (as of 2026-11-19; [1]). Carrot's data engineering postings name Snowflake, Fivetran, dbt, Prefect and AWS; none names the BI tool (search summary, as of 2026-12-23; [7]).
+- (More important) What it sells, and to whom: fertility, pregnancy, hormonal health (menopause, low testosterone), adoption and surrogacy support, sold to employers and large health plans. Founded in 2016 by CEO Tammy Sun; more than 500 employees in eight countries; care in 195+ countries (as of 2026-03-16; [13]). The posting counts more than a thousand employer, health plan and health system customers (as of 2026-11-19; [1]); the Good Answers release says more than 1,500 (as of 2026-12-01; [27]). The two figures differ in detail but do not conflict. Corrected on 2026-12-23 (review): the 1,500 figure was cited to the April launch post, which gives no count ([9]), and called a conflict; a named executive below the founders was also removed.
+- (More important) The team: BI is cross-functional, sits alongside Data Engineering, serves leaders across Carrot, and is building self-service BI (as of 2026-11-19; [1]). Carrot's open Sr. Data Engineer posting names Python, dbt, Prefect or Airflow, Snowflake, AWS (S3, Redshift) and Google Cloud, and no BI tool (updated 2026-09-17, read 2026-12-23; [24]); older, closed data engineering postings also named Fivetran (search summary; [7]). Corrected on 2026-12-23 (review): Fivetran is not in the open posting.
 - (More important) News from 2025 and 2026:
   - 2025: virtual menopause care early in the year, and Sprints (metabolic health and fertility) in July ([13]); a partnership using Oura and Dexcom wearable data (2025-11-14; [19]).
   - 2026-04-16: Carrot Intelligence, a proprietary AI platform, with a Global Price Monitoring System that runs AI over claims data to flag billing anomalies, price inflation and fraud ([9], [10], [14], [15]).
@@ -93,9 +93,9 @@ Typical: 4 steps after the application, about 3 hours in all if the panel is one
 ## Five questions to ask (More important)
 
 1. For the recruiter: "What does the 60-minute performance task look like: SQL, a dashboard or a write-up? Which tools, and may I use AI, as your note on AI encourages?" [the posting; [1]]
-2. "Your data engineering postings name Snowflake, Fivetran, dbt and Prefect. Which BI tool does this team use, and who owns the dbt models, BI or Data Engineering?" [the BI tool is never named; [7], [1]]
+2. "Your Sr. Data Engineer posting names Snowflake, dbt and Prefect. Which BI tool does this team use, and who owns the dbt models, BI or Data Engineering?" [the BI tool is never named; [24], [1]]
 3. "Carrot Intelligence and the Global Price Monitoring System run on claims data. Does BI report on them, and how is de-identified data handled in dashboards?" [the April 2026 launch; [9], [10]]
-4. "Carrot now cites more than 1,500 employer and health plan customers. Which recurring customer reports take the most BI time?" [the customer count; [9], [1]]
+4. "Carrot now cites more than 1,500 employer and health plan customers. Which recurring customer reports take the most BI time?" [the customer count; [27], [1]]
 5. "How will you measure Good Answers, which launched this month?" [the 2026-12-01 launch; [16]]
 
 ## Site topics to study for this job (More important)
