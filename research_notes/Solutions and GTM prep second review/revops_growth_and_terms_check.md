@@ -151,7 +151,7 @@ The guide's counts match the count note exactly, and every tag follows from its 
 | T-36 | GUIDE, colors, a (all but the last sentence) | A gate is a decision; a Red team reviews the draft as the evaluators will; "In Shipley's method the color teams sit between the gates"; 128 words | Correct | Matches Shipley's gate and Red definitions. 128 words. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
 | T-37 | GUIDE, colors, a (last sentence) | "because companies may use the names differently" | Partly right | Same issue as T-29: Shipley tells each company to define its own review points; it does not say that companies use the names differently. | [Shipley color teams](https://www.shipleywins.com/blogs/color-team-reviews) | 2026-12-23 |
 | T-38 | GUIDE, colors, terms and s | terms color-team; s "shipley" | Correct | The card and the key exist. | (script) | 2026-12-23 |
-| T-39 | GUIDE, feddata, imp | Tag "less" | Correct | Note: Less important. Even at 4 of 8 (T-44) it stays Less important under the note's rule, because the Leidos duties name no market research. | [Count note](https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md) | 2026-12-23 |
+| T-39 | GUIDE, feddata, imp | Tag "less" | Correct | Note: Less important. Even at 4 of 8 (T-44) it stays Less important under the note's rule, because the duties in the Leidos growth operations posting name no market research. | [Count note](https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md) | 2026-12-23 |
 | T-40 | GUIDE, feddata, table row SAM.gov | Opportunities that agencies post [[sam_opps]]; the registration of companies that want to do business with the government [[sam_reg]]; now also the award data that used to be in FPDS [[fpds]] | Correct | Contract Opportunities are "procurement notices from federal contracting offices". "A registration allows you to bid on government contracts and apply for federal assistance." "All contract award data that was previously available in FPDS.gov is now available in SAM.gov." | [SAM.gov opportunities](https://sam.gov/content/opportunities); [SAM.gov registration](https://sam.gov/entity-registration); [SAM.gov award data](https://sam.gov/fpds) | 2026-12-23 |
 | T-41 | GUIDE, feddata, table row FPDS | The record of awards and changes to them; FPDS.gov now sends you to SAM.gov, where searching the award data needs a SAM.gov account | Correct | FAR 4.606: report contract actions and "any modification to these contract actions that change previously reported contract action data, regardless of dollar value". SAM.gov: "Users attempting to access FPDS.gov will be redirected to SAM.gov"; "To view results, users will need to sign into SAM"; "A user account is required to access public data, but no specific role is needed." | [SAM.gov award data](https://sam.gov/fpds); [FAR 4.606](https://www.acquisition.gov/far/4.606) | 2026-12-23 |
 | T-42 | GUIDE, feddata, table row USAspending | "Federal spending, including contracts and grants, searchable by agency and company" | Correct | The Data Sources guide covers "federal awards such as contracts, grants, and loans". The Advanced Search page, read in the built-in browser, has Recipient and Agency filters among others. | [USAspending Data Sources](https://www.usaspending.gov/data/data-sources-download.pdf); [USAspending Advanced Search](https://www.usaspending.gov/search) | 2026-12-23 |
@@ -163,7 +163,7 @@ The guide's counts match the count note exactly, and every tag follows from its 
 | T-48 | GUIDE, feddata, terms and s | terms sam-gov, fpds, usaspending; s "usaspending fpds govwin" | Correct | All exist. | (script) | 2026-12-23 |
 | T-49 | GUIDE, update, imp | Tag "more" | Correct | Note: More important, "In the Leidos posting". | [Count note](https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_sales_revops.md) | 2026-12-23 |
 | T-50 | GUIDE, update, what | The Leidos posting asks for weekly leadership updates, executive briefings and dashboards, and for automating recurring reports with approved AI tools | Correct | "Develop weekly 5-15 leadership updates, executive briefings, dashboards, and actionable insights"; "Leverage approved AI tools, automation, and advanced analytics to simplify workflows, automate reporting"; the summary says "automate recurring activities". | [Leidos posting](https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824) | 2026-12-23 |
-| T-51 | GUIDE, update, why | "Executive reporting is named in 2 of 8 growth operations postings" | Partly right | Matches the note (G1, G4). G7 asks for "pipeline dashboards" and "quarterly business review (QBR) presentations", which fit the note's row "weekly updates, briefings, dashboards, PowerPoint". That is 3 of 8. G4's page refuses the fetch tool (HTTP 403), so G4 rests on the note's search summary. | [G7 posting](https://freehire.me/jobs/sales-operations-analyst-federal-practice-management-science-innovation-25rz3qmz) | 2026-12-23 |
+| T-51 | GUIDE, update, why | "Executive reporting is named in 2 of 8 growth operations postings" | Partly right | Matches the note (G1, G4). G7, which reports to the Chief Growth Officer, asks for "pipeline dashboards" and "quarterly business review (QBR) presentations", and its qualifications name "executive briefings". These fit the note's row "weekly updates, briefings, dashboards, PowerPoint". That is 3 of 8. G4's page refuses the fetch tool (HTTP 403), so G4 rests on the note's search summary. | [G7 posting](https://freehire.me/jobs/sales-operations-analyst-federal-practice-management-science-innovation-25rz3qmz) | 2026-12-23 |
 | T-52 | GUIDE, update, why | "it is a main duty at Leidos, together with automating it" | Correct | Executive communications and AI and operational transformation are both Primary Responsibilities. | [Leidos posting](https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824) | 2026-12-23 |
 | T-53 | GUIDE, update, more 2 | The posting calls them "5-15" updates and does not define the term | Correct | The live posting has "weekly 5-15 leadership updates" with no definition. | [Leidos posting](https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824) | 2026-12-23 |
 | T-54 | GUIDE, update, table, more 1, breaks, checks, next, q and a | Parts of the update; check AI drafts against the source totals; 145-word answer | Correct | Method advice. 145 words. | (method advice) | 2026-12-23 |
@@ -361,7 +361,7 @@ Federal market research is named in 3 of 8 growth operations postings, mostly fo
 
 Replacement:
 ```text
-Federal market research is named in 4 of 8 growth operations postings, two of them for capture roles, but not among the Leidos duties. [[count leidos_job]]
+Federal market research is named in 4 of 8 growth operations postings, two of them for capture roles, but not among the duties in the Leidos growth operations posting. [[count leidos_job]]
 ```
 
 ### RB-10 (T-51, Partly right): site/data/interview/revops-topics-1.js, topic update, field why
@@ -589,7 +589,7 @@ Current:
 
 Replacement:
 ```text
-| Federal market data: GovWin IQ, SAM.gov, FPDS, USAspending | Less important | 4 of 8 | Not among the Leidos duties |
+| Federal market data: GovWin IQ, SAM.gov, FPDS, USAspending | Less important | 4 of 8 | Not among the duties in the Leidos growth operations posting |
 ```
 
 ### RB-29 (N-08, Wrong): research_notes/Solutions and GTM prep verification/coverage_sales_revops.md, section 4 table, proposals row
@@ -703,7 +703,7 @@ Federal market research is named in 3 of 8 growth operations postings, mostly fo
 
 Replacement:
 ```text
-Federal market research is named in 4 of 8 growth operations postings, two of them for capture roles, but not among the Leidos duties.
+Federal market research is named in 4 of 8 growth operations postings, two of them for capture roles, but not among the duties in the Leidos growth operations posting.
 ```
 
 ### RX-6 (same as RB-10): research/36-solutions-gtm-verification-2026-12-23.md, topic table, update row

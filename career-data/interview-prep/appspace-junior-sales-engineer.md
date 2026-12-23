@@ -123,7 +123,7 @@ In order of importance:
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the posting asks you to present technical concepts in an accessible way.
 - More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: how these loops run elsewhere, including junior SE loops, since Appspace has no report.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: proofs of concept and RFP answers are duties.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: "why a junior sales engineer role after 4+ years of engineering" is the first red-flag question in the evaluation.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why a junior sales engineer role after 4+ years of engineering is the first red-flag question in the evaluation.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: working with an account executive, including one who over-promises.
 - More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: single sign-on is the integration buyers ask about first [inferred from JD].
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why Appspace; the "why us" bullet above gives the company part.

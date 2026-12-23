@@ -36,6 +36,7 @@ Typical: not reported. A Glassdoor overview described as dated shows about 42% o
 ### Recruiter screen (Less important)
 - What they probe: not reported. Likely why Bold Orange, travel and pay [inferred from JD]. Twin Cities hires work in the office 1 to 2 days a week, and remote hires travel to the Minneapolis office as requested; the posting says some travel is expected ([1]). How much: not public.
 - What a strong answer shows: the form did not ask for pay; if the recruiter asks, use your standing answer, and know that the posted range is $95,000 to $130,000 ([1] [10]). For travel, answer with your own limit (see the evaluation report) and ask how often remote staff are asked to come to the office. Ask for the steps.
+- Follow-up depth: not reported.
 
 ### Snowflake, dbt and SQL (More important)
 - What they probe [inferred from JD]: data modeling; ELT pipelines with dbt, Snowpipe, and Streams and Tasks; RBAC and security; performance and cost tuning; integrating Snowflake with Salesforce, Adobe and HubSpot as well as APIs, files and streams; SQL you can write, debug and optimize; strong Python; Kimball or Data Vault; data quality and CI/CD (as of 2026-12-22; [1]).
@@ -45,6 +46,7 @@ Typical: not reported. A Glassdoor overview described as dated shows about 42% o
   - The Snowflake bill doubled last month. What do you check first?
   - Design roles so that analysts read only the data they need.
   - Model campaign and customer data from Salesforce and HubSpot as a star schema, and say what one row means.
+- Follow-up depth: not reported.
 - What a strong answer shows:
   - Your own layers mapped onto Snowflake terms: Spark ETL into Azure Synapse and Azure Data Lake Storage, a SQL Server warehouse made 20% faster, BigQuery at CrowdStrike (cv.md; [10]).
   - Data quality you ran: parallel validation scripts and Great Expectations checks that cut validation time 50% (cv.md).
@@ -56,6 +58,7 @@ Typical: not reported. A Glassdoor overview described as dated shows about 42% o
   - Walk me through a RAG system you built. How did you chunk the text, and how did you know retrieval was good?
   - How would Cortex Search replace the vector store you used?
   - When would you call a Cortex AI function inside SQL instead of building a separate app?
+- Follow-up depth: not reported.
 - What a strong answer shows:
   - Your builds: the crypto AI agent on real-time market data APIs with an MCP server and RAG, and the tool-calling LLM agent at Proptimal with human approval (cv.md; [10]).
   - Measured cost: prompt caching cut uncached prompt tokens 69% per agent turn (cv.md).
@@ -63,6 +66,7 @@ Typical: not reported. A Glassdoor overview described as dated shows about 42% o
 
 ### Client-style or final round (Less important)
 - What it asks: not reported. The job makes you the day-to-day technical contact for client stakeholders (status, risks, recommendations), with presentations and demos, code and design review for junior engineers, pre-sales POCs and estimates on request, and reusable accelerators for the practice ([1]). A short presentation, demo or client scenario is possible [inferred from JD].
+- Follow-up depth: not reported.
 - What a strong answer shows: one client story with status, risk and recommendation, from freelance consulting for several clients since 2023 ([10]); requirements turned into specs as technical lead and product owner at Proptimal (cv.md; [10]).
 
 ## Values and the behavioral round (Less important)
@@ -98,6 +102,8 @@ Typical: not reported. A Glassdoor overview described as dated shows about 42% o
 
 Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data-eng)
 
+No candidate report exists for any Bold Orange engineering interview, so the tags follow the job description (no reports either way). The posting requires more topics than fit under More important; those marked "named in the posting" are Less important only because More important is kept to eight.
+
 In order of importance:
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: its topics cover Snowpipe, streams and tasks, dynamic tables and Snowflake access roles, and its study guide section names Bold Orange.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: required here and missing from cv.md.
@@ -106,7 +112,8 @@ In order of importance:
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: chunking, embeddings and retrieval, the required GenAI build.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: ELT that reruns safely and loads that arrive late.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: you are the client's day-to-day technical contact, and you answer without AI help.
-- Less important: [Data quality](../../site/subject.html?id=quality) `quality`: test strategy, data validation and UAT support.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Snowflake (1+ year required), dbt, Streamlit and the MarTech platforms are not in cv.md; say plainly what you have used and tie each tool to one you know.
+- Less important: [Data quality](../../site/subject.html?id=quality) `quality`: named in the posting: data quality is required, with test strategy, data validation and UAT support.
 - Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: retrieval quality evaluation is a named duty.
 - Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: Salesforce and HubSpot API limits and batches.
 - Less important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: duplicate customer records in a CRM.
@@ -116,10 +123,11 @@ In order of importance:
 - Less important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, estimates and task breakdowns.
 - Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: presentations and demos to clients.
 - Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: requirements from clients and pre-sales POCs.
+- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: named in the posting: consulting, agency or project-based delivery is required, with estimates and recommendations to clients.
 
 Missing from the site:
 - Cortex Search and Cortex AI functions (search service setup, calling AI functions from SQL, checking retrieval quality): both are named in the posting's GenAI duties, and no subject mentions them.
-- Streamlit in Snowflake (a small data app inside Snowflake, and how it reads tables and secrets): the posting asks you to build and deploy these apps, and no subject mentions Streamlit.
+- Streamlit in Snowflake (a small data app inside Snowflake, and how it reads tables and secrets): the posting asks you to build and deploy these apps, and no subject mentions Streamlit; `worktools` covers only how to answer about a tool you have not used.
 - Identity resolution and Customer 360 across MarTech sources (matching one customer across Salesforce, Adobe, HubSpot and Braze): the practice sells both, and `crm-data` covers duplicates inside one CRM only.
 - Data Vault basics (hubs, links, satellites, and when to use them instead of Kimball): the posting asks for Kimball or Data Vault, and the site covers only Kimball.
 - SnowPro Core exam scope (the topic areas, how the exam is taken, and a study plan): it is required within 90 days of hire, and no subject mentions it.

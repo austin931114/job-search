@@ -42,7 +42,7 @@ Typical: not published. The steps below are inferred, three to five rounds; time
 - Travel first: the posting says travel frequency "will be confirmed during the hiring process" (as of 2026-12-20; [1]). Ask how often, and to which sites. The tracker note says to withdraw if it is over about 30% ([4]).
 - Pay: if asked, give the same number you gave on the form, if the form asked (see the tracker note); the posted base is $120,000 to $150,000 ([1]).
 - Likely questions [inferred from JD]: why a forward deployed job; your Kubernetes and Helm work; a customer you worked with directly.
-- Follow-up depth: not reported. No reports either way, so the tag follows the posting, which leaves travel to this stage.
+- Follow-up depth: not reported. No reports either way, so the tag follows the posting, which leaves travel to be settled during hiring.
 
 ### Technical deep dive (More important)
 - What the job owns (as of 2026-12-20; [1]):

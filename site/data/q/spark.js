@@ -296,7 +296,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "`spark.sql.shuffle.partitions` defaults to 200, whatever the size of the data. 1 TB over 200 partitions is about 5 GB per task. Several thousand partitions would bring each task down to a few hundred MB. The clue is that all tasks are equally heavy. If only one were heavy, it would be skew, and more partitions might not help.",
+    "e": "`spark.sql.shuffle.partitions` defaults to 200, whatever the size of the data. 1 TB over 200 partitions is about 5 GB per task. Several thousand partitions would bring each task down to a few hundred MB. The clue is that all tasks are equally heavy. If only one were heavy, it would be skew, and more partitions might not help. As of December 2026, Spark 3.5 still gets fixes (3.5.10, November 2026) and is the engine of Glue 5.x.",
     "w": [
       "",
       "That setting controls how input files are split. It does not change the partitions after a shuffle.",
@@ -330,7 +330,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Adaptive query execution (AQE) is on by default since Spark 3.2.0. After a shuffle, it looks at the real sizes and merges small neighboring partitions, so you often see fewer than 200 tasks. The final plan in the SQL tab shows the change.",
+    "e": "Adaptive query execution (AQE) is on by default since Spark 3.2.0. After a shuffle, it looks at the real sizes and merges small neighboring partitions, so you often see fewer than 200 tasks. The final plan in the SQL tab shows the change. As of December 2026, Spark 3.5 still gets fixes (3.5.10, November 2026) and is the engine of Glue 5.x.",
     "w": [
       "",
       "Spark does not drop failed tasks. It retries them, and then fails the job if a task keeps failing.",
@@ -1113,7 +1113,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "With ANSI mode on, Spark follows the SQL standard more strictly. Overflow and invalid casts raise errors instead of returning null without a warning. The best fix is to clean the data, or to use `try_cast`, which returns null for bad values. Setting `spark.sql.ansi.enabled` to `false` brings back the old behavior.",
+    "e": "With ANSI mode on, Spark follows the SQL standard more strictly. Overflow and invalid casts raise errors instead of returning null without a warning. The best fix is to clean the data, or to use `try_cast`, which returns null for bad values. Setting `spark.sql.ansi.enabled` to `false` brings back the old behavior. Glue 6.0 came out in August 2026.",
     "w": [
       "",
       "Text columns are still read as text, and valid casts still work.",
