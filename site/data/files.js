@@ -137,7 +137,14 @@ window.DATA_FILES = {
     "data/interview/coding-topics-2.js",
     "data/interview/coding-topics-3.js",
     "data/interview/coding-topics-4.js",
-    "data/interview/coding-practice.js"
+    "data/interview/coding-practice.js",
+    "data/interview/dataeng-sources.js",
+    "data/interview/dataeng-review.js",
+    "data/interview/dataeng-topics-1.js",
+    "data/interview/dataeng-topics-2.js",
+    "data/interview/dataeng-topics-3.js",
+    "data/interview/dataeng-topics-4.js",
+    "data/interview/dataeng-practice.js"
   ],
   "questions": [
     "data/q/networking.js",

@@ -40,9 +40,8 @@ Typical: 3 to 4 steps over about 4 weeks (Dublin, 2024) to more than a month (Ch
 
 ### Recruiter call (More important)
 - What they probe: background and logistics ([11]) [candidate reports only]. For this job also where you will work, pay in USD and work authorization; your green card answers the authorization and sponsorship questions, and the OFAC question does not affect you (as of 2026-12-23; [1] [2]).
-- Reported questions: none for this role; follow-up depth not reported. One undated review says a candidate got no offer "due to specific legal requirements", with no detail ([11]) [candidate reports only].
-- Likely questions [inferred from JD]: why a GTM role after data and AI engineering; which agent you shipped that acts on its own; your pay range.
-- Your angle: confirm US remote and any travel to Chicago, Denver or San Francisco; ask the steps, whether the technical step is a take-home or live, and whether AI tools are allowed. Give the same pay range as on the form ([3]).
+- Reported questions: none for this role; follow-up depth not reported. Likely [inferred from JD]: why a GTM role after data and AI engineering; which agent you shipped that acts on its own; your pay range.
+- Your angle: confirm US remote and any travel; ask the steps, whether the technical step is a take-home or live, and whether AI tools are allowed. Give the same pay range as on the form ([3]).
 
 ### Hiring manager (More important)
 - What they probe: one report describes a manager "digging into my past experiences, future plans" (undated; [11]) [candidate reports only]. Follow-up depth: not reported.
@@ -53,9 +52,9 @@ Typical: 3 to 4 steps over about 4 weeks (Dublin, 2024) to more than a month (Ch
 ### Technical: practical build or live coding (More important)
 - Reported (Python developer, undated): a coding challenge built on a real problem Telnyx had faced, with about a week to submit ([13]) [candidate reports only].
 - Reported (Backend API Engineer, undated): live coding of a simple GenServer (a server process in the Elixir language), then API design, then monitoring; another candidate used their own open-source code as the exercise and got design questions mostly about APIs. The chain ran from code to design to operations; depth inside each step was not reported ([14]) [candidate reports only].
-- Reported (Technical Product Support Engineer, 2025-03): open a packet capture (.pcap) file, find the fault in a call, then write the customer email with the fix ([12]) [candidate reports only]. Telnyx likes tasks that end in a written explanation.
+- Reported (Technical Product Support Engineer, 2025-03): find the fault in a call from a packet capture, then write the customer email with the fix ([12]) [candidate reports only]. Telnyx tasks tend to end in a written explanation.
 - Likely question [inferred from JD]: "A CRM or enrichment API returns 429 errors during a bulk run. What do you do?" Likely chain: backoff with jitter that honors Retry-After; then "how do you stop a retry from sending the same email twice?" (an idempotency key, an outbox table, dedupe on a message key); then "how do you alert on it?"
-- Your angle: build the exercise from the 15-minute version, and be ready to explain every line, including any line an AI tool wrote.
+- Your angle: build the agent exercise and explain every line, including any an AI tool wrote.
 
 ### Technical: system design (More important)
 - Reported (Software Engineer, Dublin, 2026-05): three rounds, "first is recruiter, then technical, then team fit"; the system design round was the longest; follow-up depth not described ([11]) [candidate reports only].
@@ -68,15 +67,9 @@ Typical: 3 to 4 steps over about 4 weeks (Dublin, 2024) to more than a month (Ch
 
 ## Values and the behavioral round (Less important)
 
-- Telnyx publishes no named list of values. Its careers page heading reads "How we work: One global team, real trust, room to experiment", with employee quotes about "no bureaucracy", "You're trusted to make the call", a "low-ego culture" and freedom to test AI tools (as of 2026-12-23; [5]). The about page lists approach headings, not values ([6]). Value lists on third-party profiles are not Telnyx's own, so do not quote them.
-- The posting's behavioral bar: "High ownership: you deploy your own code, investigate your own incidents, and tie your work to revenue outcomes", and "Comfort with ambiguity and with working directly with non-technical stakeholders to find the right problem" (as of 2026-12-21; [1]).
-- No report describes a separate values round (as of 2026-12-23; [11]).
-- Stories to have ready (from your story bank):
-  - [Agentic] Human-in-the-loop LLM agent at Proptimal: guardrails on an agent that acts.
-  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: a fault you traced to its cause.
-  - [Cost] Prompt caching at Proptimal: cost per turn, measured.
-  - [Efficiency] Support processing time at Volvo Cars: automation for non-technical users, with the result.
-  - [Community] Guiding the Aden/Hive open-source project: open-source work is a bonus point.
+- Telnyx publishes no named list of values. Its careers page heading reads "How we work: One global team, real trust, room to experiment", with employee quotes about "no bureaucracy", "You're trusted to make the call" and a "low-ego culture" (as of 2026-12-23; [5]); the about page lists approach headings, not values ([6]). Value lists on third-party profiles are not Telnyx's own.
+- The posting's behavioral bar: "High ownership: you deploy your own code, investigate your own incidents, and tie your work to revenue outcomes", and "Comfort with ambiguity and with working directly with non-technical stakeholders to find the right problem" (as of 2026-12-21; [1]). No report describes a separate values round ([11]).
+- Stories to have ready (story bank): [Agentic] Human-in-the-loop LLM agent at Proptimal (guardrails); [Data Accuracy] Lost rows in the Proptimal extraction pipeline (a fault traced to its cause); [Cost] Prompt caching at Proptimal (cost per turn); [Efficiency] Support processing time at Volvo Cars (automation for non-technical users); [Community] Guiding the Aden/Hive open-source project (open source is a bonus point).
 
 ## Company facts (Less important; the first three bullets More important)
 
