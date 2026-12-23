@@ -406,12 +406,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions",
       "devops",
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
       "devops": "less",
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     },
     "q": "In this round you may use an AI assistant. It writes 60 lines, and your one example passes. What next?",
     "o": [
@@ -443,11 +445,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "more"
+      "devops": "more",
+      "data-ai": "more"
     },
     "q": "Ten minutes are left. Your code is right, but slow for large files, and there is no test yet. What is the best use of the time?",
     "o": [
@@ -481,12 +485,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "solutions",
       "devops",
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "imp": {
       "solutions": "less",
       "devops": "more",
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     },
     "q": "You must find the customer for each of 200,000 orders. There are 10,000 customers. Your first version has a loop inside a loop. What is the usual fix?",
     "o": [
@@ -518,11 +524,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "less",
-      "devops": "more"
+      "devops": "more",
+      "data-ai": "more"
     },
     "q": "Your function adds up the sales per customer, and it works. The interviewer says: \"Now the file is larger than the memory of the computer.\" What do you say first?",
     "o": [
@@ -554,11 +562,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "more",
-      "devops": "more"
+      "devops": "more",
+      "data-ai": "less"
     },
     "q": "A maker of coffee machines has a list of 80,000 serial numbers, in the order of sale. You need the first number that comes up a second time. What fits best?",
     "o": [
@@ -590,11 +600,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "less",
-      "devops": "less"
+      "devops": "less",
+      "data-ai": "less"
     },
     "q": "You want to join overlapping bookings into blocks. You go through the list once, from the first to the last, and compare each booking only with the newest block. How do you sort them first?",
     "x": "bookings = [(10, 11), (12, 13), (9, 17)]   # start, end\n# wanted: [(9, 17)]",
@@ -627,11 +639,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "less",
-      "devops": "more"
+      "devops": "more",
+      "data-ai": "less"
     },
     "q": "You have 200,000 rows. Assume that your program does 20 million simple steps in a second. Which plan is finished in about a second?",
     "o": [
@@ -663,11 +677,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "less",
-      "devops": "less"
+      "devops": "less",
+      "data-ai": "less"
     },
     "q": "An import worked in version 1 of a program and fails in version 1,000. Some version in between broke it, and it has failed ever since. One test takes 3 minutes. How long do you need at most, if you plan it well?",
     "o": [
@@ -699,11 +715,13 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "roles": [
       "solutions",
-      "devops"
+      "devops",
+      "data-ai"
     ],
     "imp": {
       "solutions": "less",
-      "devops": "less"
+      "devops": "less",
+      "data-ai": "less"
     },
     "q": "This function lists everything that is inside a machine. It works in your test. With the customer's real data it stops with `RecursionError`. What is the most likely reason?",
     "x": "def all_parts(contains, item):\n    found = []\n    for part in contains.get(item, []):\n        found.append(part)\n        found += all_parts(contains, part)\n    return found",
