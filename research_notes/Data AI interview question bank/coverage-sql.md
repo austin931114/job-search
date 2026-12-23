@@ -524,3 +524,31 @@ Suggested order of work, by what each row is worth:
 
 - **coding#debug, Hive note.** It says dynamic partition columns must come last in the SELECT, in the PARTITION() order, and that "Hive 3.0 and later relax this". The Hive manual says the partition columns must come last. From Hive 3.0.0 (HIVE-19083) you may leave out the PARTITION() clause, and Hive builds the partition spec itself. The column order rule is not dropped. Better wording: "From Hive 3.0 you may leave out the PARTITION() clause; the partition columns still come last." Source: [Hive Language Manual, DML](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DML).
 - **Section 4, items 1 to 3, still stand.** The evidence line in guide:dai-sql, the Less important tag on window functions in guide:ana-sql, and the alias sentence in guide:ana-sql were not changed since the first pass.
+
+## 6. Final, after the second pass (2026-12-23)
+
+The coding guide had a second pass and now has 38 topics and 77 drills, with the new file `coding-topics-5.js`. The 7 rows that section 5 left Shallow were scored again against the files as they are now, with the same rules. No item that a Covered row relied on was removed (checked: the coding and dataeng topics named in section 5 and snow-07 are all still there).
+
+**Final counts, out of 86 scored rows (SQL-044 is not scored): 85 Covered, 1 Shallow, 0 Missing.** Before any new guide: 52, 31 and 3. After section 5: 79, 7 and 0.
+
+| ID | Section 5 | Final | Item |
+|---|---|---|---|
+| SQL-007 | Shallow | Covered | coding#fanout (COUNT(1) = 5 beside COUNT(*) and COUNT(b.k), tested), and the new COUNT(1) drill in coding-practice.js |
+| SQL-013 | Shallow | Covered | coding#history (ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING, judged only when the frame count is 3, NULL for an empty frame; follow-up on the dashboard) |
+| SQL-018 | Shallow | Shallow | snow-07 (granting only); no item for these roles covers REVOKE or auditing grants |
+| SQL-040 | Shallow | Covered | coding#history (today against the product's own earlier average, empty days as 0 or not, top 5 departments with RANK and ties) |
+| SQL-045 | Shallow | Covered | coding#history (LAG per copy, IS DISTINCT FROM for the first event, share by branch from the copies table, saved as a dbt singular test) |
+| SQL-051 | Shallow | Covered | coding#debug (the fourth fault: a filter on ts, or a function around the partition column, reads every partition; tested with EXPLAIN) |
+| SQL-062 | Shallow | Covered | coding#reconcile (one row per id with ROW_NUMBER on both sides, then a FULL OUTER JOIN with a status; refunds, cents, currency, month edge, tolerance) |
+
+Still not Covered:
+
+- **SQL-018 (Shallow).** Taking rights away is still not taught to the data roles. No item covers REVOKE, listing who holds what (SHOW GRANTS), or access that survives a revoke through another role, PUBLIC, ownership or a future grant. The fix in section 3, item 18 still applies: a quiz beside snow-07 in `site/data/q/cloud.js`, subject `warehouse`.
+
+Also fixed in the second pass: the Hive wording in coding#debug noted in 5.5. It now says that from Hive 3.0.0 the PARTITION() clause may be left out and the partition columns still come last, which matches the Hive manual.
+
+The role tag notes in 5.3 still stand. No new item in the coding or dataeng guides covers time zone conversion syntax (AT TIME ZONE), TRUNCATE, or what an index is, so 3 rows still have their best item outside their role:
+
+- SQL-071 (data-ai)
+- SQL-079 (analyst)
+- SQL-081 (analyst)

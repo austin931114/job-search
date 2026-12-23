@@ -312,7 +312,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Since August 2025, an SQS message can be up to 1 MiB, up from 256 KiB. SNS followed in September 2026, but only after the topic's MaximumMessageSize is raised, so a large message can fail on one topic and pass on another.",
+          "Since August 2025, an SQS message can be up to 1 MiB, up from 256 KiB. SNS followed in September 2026, but only after the topic's MaximumMessageSize is raised, so a large message can fail on one topic and pass on another. A topic set above 256 KiB delivers only to SQS, Data Firehose and Lambda subscriptions, at most 100 of them, so email and HTTP subscribers need a topic that stays at 256 KiB (as of December 2026).",
           "The newer custom event buses (September 2026), which keep events and have their own quotas, are explained in \"EventBridge, and choosing between SNS, SQS and Step Functions\"; the older kind is now called a classic bus."
         ],
         "tier": "more"

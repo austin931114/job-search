@@ -125,9 +125,9 @@ In order of importance:
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for this role; the posting names SQL, Python and APIs, and the two Dune reports with steps, both apparently for engineers, describe pair programming, system design and technical rounds.
 
 Missing from the site:
-- Onchain data basics: how a blockchain transaction, its event logs and traces, token transfers, DEX trades and stablecoin transfers appear as table rows. No site file mentions blockchain, onchain data, Ethereum or stablecoins.
+- Onchain data basics: how a blockchain transaction, its event logs and traces, token transfers, DEX trades and stablecoin transfers appear as table rows. Narrowed on 2026-12-23: the site's new subject Fintech: payments, lending, identity and insurance has a one-line entry for Dune (onchain data from 130-plus chains as SQL tables, sold by subscription, API, datashares and feeds) and a payment stablecoin term, but nothing shows what onchain records look like as rows, and Ethereum is not mentioned.
 - DuneSQL as a dialect: Trino SQL with addresses and hashes as varbinary, UINT256 and INT256 types, and block_time or block_date filters on curated tables such as dex.trades. Trino appears on the site only as an engine name in two term entries, and varbinary nowhere.
-- Data delivery by warehouse share: how a customer receives data as a Snowflake, BigQuery or Databricks share (Delta Sharing) or in S3, and what to check when a share is stale or missing rows. Google Cloud for an AWS person now covers BigQuery and Google Cloud access, and Warehouses: speed and cost covers query speed and cost, but no subject covers data shares.
+- Data delivery by warehouse share: how a customer receives data as a Snowflake, BigQuery or Databricks share (Delta Sharing) or in S3, and what to check when a share is stale or missing rows. Google Cloud for an AWS person now covers BigQuery and Google Cloud access, and Warehouses: speed and cost covers query speed and cost, but no subject explains data shares; the Fintech subject's Dune entry only names them.
 
 ## Gaps and how to answer them (Less important)
 

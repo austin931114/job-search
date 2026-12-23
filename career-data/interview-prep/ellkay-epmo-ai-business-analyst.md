@@ -128,7 +128,7 @@ In order of importance:
 
 Missing from the site:
 - Asana itself: its rules (trigger, condition, action), custom fields, portfolios, reporting, AI Studio and AI Teammates. No site file mentions Asana. No-code automation in general is now covered: Connect two systems has a section on Zapier, Make and n8n, and Tools in the posting that you have not used has one on Power Automate.
-- Healthcare data networks and legacy archiving, as context for ELLKAY's project portfolio: what CommonWell and a QHIN are, and what an archive and decommission project for an old clinical system involves. Healthcare data and privacy rules covers HIPAA, PHI, HL7 and FHIR, but neither of these.
+- Legacy archiving, as context for ELLKAY's project portfolio: what an archive and decommission project for an old clinical system involves (the LKOasis side of the business). Narrowed on 2026-12-23: the site's new subject Healthcare: who pays whom, health data and the 2027 deadlines now explains TEFCA and QHINs and names CommonWell, but mentions moving old systems' data only in passing; Healthcare data and privacy rules covers HIPAA, PHI, HL7 and FHIR.
 
 ## Gaps and how to answer them (Less important)
 
