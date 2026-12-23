@@ -135,25 +135,27 @@ The hard limit is clearance work. Executive Order 12968 limits security clearanc
 
 **The two standard questions (More important).**
 
-> **Draft:** "Are you legally authorized to work in the United States?" "Yes." "Will you now or in the future require sponsorship?" "No." Optional add-on: "I'm a permanent resident, so I won't need sponsorship."
+These drafts are frames for any candidate: keep only the version that is true for you. (Changed in the review of 2026-12-23, so that no draft states one person's status.)
+
+> **Draft:** "Are you legally authorized to work in the United States?" "Yes." "Will you now or in the future require sponsorship?" A citizen or a permanent resident: "No." Someone on a temporary or employer-tied status, such as OPT or H-1B: usually "Yes", with one sentence on what a new employer would need to file, and when.
 
 **"Are you a US citizen?" (More important in Northern Virginia).**
 
-> **Draft:** "No. I'm a US permanent resident, authorized to work for any employer without sponsorship. Is citizenship a requirement for this role, for example because of a clearance or a federal contract?"
+> **Draft:** A citizen: "Yes." Then the clearance facts: the level you hold, or that you have none and would go through the investigation. Anyone else: "No, I'm a [permanent resident, or your status]. I'm authorized to work [for any employer], and I [won't / will] need sponsorship. Is citizenship a requirement for this role, for example because of a clearance or a federal contract?"
 
-If the answer is yes: "Then I'm not eligible for this one. If the team has roles without a clearance requirement, or commercial accounts, I'd like to be considered for those." If the reason given is ITAR or the EAR: "As a permanent resident I'm a US person under ITAR and the EAR, so export-controlled data shouldn't be a barrier." (Both lines are drafts.)
+If the answer is yes and you are not a citizen: "Then I'm not eligible for this one. If the team has roles without a clearance requirement, or commercial accounts, I'd like to be considered for those." If the reason given is ITAR or the EAR, a permanent resident can say: "As a permanent resident I'm a US person under ITAR and the EAR, so export-controlled data shouldn't be a barrier." (Both lines are drafts.)
 
 **"Can you obtain a security clearance?" (More important in Northern Virginia).**
 
-> **Draft:** "No. Clearances require US citizenship, and I'm a permanent resident. I can do all non-classified work, and I'm a US person for export control purposes." [Only if true: "I plan to apply for citizenship when I become eligible in (year), but I can't promise a date."]
+> **Draft:** A citizen: "I'm a US citizen. I don't hold one now, and I'm willing to go through the investigation." A non-citizen: "No. Clearances require US citizenship. I can do all non-classified work." A permanent resident can add: "And I'm a US person for export control purposes." [Only if true: "I plan to apply for citizenship when I become eligible in (year), but I can't promise a date."]
 
 **"Do you hold a Public Trust?" (Less important).**
 
-> **Draft:** "I don't have one. Is a permanent resident eligible for this position?"
+> **Draft:** "I don't have one." A non-citizen can add: "Is a non-citizen eligible for this position?"
 
-**A request for a copy of the green card before any offer (Less important).**
+**A request for a copy of a green card, passport or other ID before any offer (Less important).**
 
-> **Draft:** "I'm glad to complete Form I-9 when I start, and I'll bring documents from the I-9 list then. For now I can confirm I'm authorized to work for any employer without sponsorship."
+> **Draft:** "I'm glad to complete Form I-9 when I start, and I'll bring documents from the I-9 list then. For now I can confirm I'm authorized to work."
 
 ### Personal questions employers should not ask
 
@@ -161,7 +163,7 @@ Federal law does not ban every personal question, but it bans using the answers 
 
 **"Where are you from originally?" (Less important).**
 
-> **Draft:** "I grew up in [place, if you are comfortable saying], and I've lived and worked in the US since [year]. For this role, I'm authorized to work for any employer without sponsorship."
+> **Draft:** "I grew up in [place, if you are comfortable saying], and I've lived and worked in the US for [N] years. For this role, I'm authorized to work here[, and I won't need sponsorship: only if true]."
 
 **Questions about children or marriage (Less important).**
 

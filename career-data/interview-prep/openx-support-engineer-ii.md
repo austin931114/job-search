@@ -5,26 +5,26 @@
 **Report:** [048](../reports/048-openx-2026-12-18.md)
 **Tracker:** #48, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-18 (batch 1, approved by the owner in chat)
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (search summaries, engineering roles), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 4 1point3acres posts (engineering, 2016 to 2019), 0 other candidate reports, 11 employer pages, 11 news and other (8 candidate reports in all, 4 of them from 2025 or 2026, none for support). Not reachable: Reddit, Indeed, Comparably, Taro, Dataford, and full Glassdoor text.
+**Sources:** 4 Glassdoor reviews (search summaries, engineering roles, 2025 and 2026; Glassdoor's all-roles page was read earlier and is not re-read), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 4 1point3acres posts (engineering, 2016 to 2019; search summaries, the pages are blocked), 0 other candidate reports, 11 employer pages, 11 news and other (8 candidate reports in all, 4 of them from 2025 or 2026, none for support). Not reachable: Reddit, Indeed, Comparably, Taro, Dataford, 1point3acres pages, and full Glassdoor text.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: no report exists for any OpenX support, solutions or account role, so the steps are inferred from the posting, two closed 2025 OpenX support postings and the posting for the team's new leader.
+**Evidence strength:** Weak: no recent report exists for any OpenX support, solutions or account role, so the steps are inferred from the posting, two closed 2025 OpenX support postings, the posting for the team's new leader and 2025 to 2026 engineering loops.
 **Process in one line:** inferred: recruiter, hiring manager, one or two technical rounds, perhaps a partner email or mock call, then a senior leader; about 4 to 5 remote conversations, time to offer unknown.
 **Study first:** [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech), [When two numbers disagree](../../site/subject.html?id=reconcile), [SQL](../../site/subject.html?id=sql)
-**Biggest risk:** the posting asks for 3 to 5 years of technical support and working knowledge of programmatic ads; you have neither a support title nor ad tech work.
+**Biggest risk:** the posting asks for 3 to 5 years of technical support, support engineering or technical operations, and working knowledge of programmatic ads; you have neither a support title nor ad tech work.
 
 ## The 15-minute version (More important)
 
-- What decides this job [inferred from JD]: taking a partner's complaint (missing revenue, a deal that does not deliver, a page with no bids) to root cause on your own with SQL, browser developer tools and HTTP, then writing an email that needs little review (as of 2026-12-18; [1]).
-- No OpenX support interview has been published; the 8 reports found are engineering, so every step here is inferred (as of 2026-12-23; [20] to [24]). Ask the recruiter for the steps, any exercise, and the hours.
+- What decides this job [inferred from JD]: taking a partner's complaint (missing revenue, a deal that does not deliver, a page with no bids) to root cause on your own with SQL, browser developer tools and HTTP, then writing an email that needs little review (as of 2026-12-23; [1]).
+- No OpenX support interview has been published; the 8 reports found in search summaries are engineering, so every step here is inferred (as of 2026-12-23; [20] to [24]). Ask the recruiter for the steps, any exercise, and the hours.
 - The one exercise to practice: "A publisher's report shows 15% fewer impressions than their ad server." Agree on the metric and time zone, compare by day, ad unit and demand partner in SQL, then check filtered traffic, timeouts and where each system counts; then answer "the time zones match" and "you cannot get their logs" [inferred from JD]. The `adtech` subject works this case.
 - Second exercise: "A deal is not delivering." Check the deal ID setup in the buyer's DSP, the deal floor against the bids, the allowed buyer seats (`wseat`), `private_auction`, and the blocks (`bcat`, `badv`) (as of 2026-12-23; [17]).
-- Biggest gap and the answer: "My titles were engineering, but I built support tooling and chased wrong numbers to their cause. Ad tech is new; I have studied the OpenRTB auction, Prebid and deals." On pay, ask for the range at the recruiter screen and give a number inside the posted base, $89,000 to $105,000 (as of 2026-12-18; [1]).
-- The posting bans "AI slop" in code and customer answers (as of 2026-12-18; [1]): have one story of AI output you checked.
+- Biggest gap and the answer: the posting asks for 3 to 5 years of technical support, support engineering or technical operations, and 2 or more years facing customers (as of 2026-12-23; [1]). Say: "My titles were engineering, but I built support tooling and chased wrong numbers to their cause. Ad tech is new; I have studied the OpenRTB auction, Prebid and deals." On pay, ask for the range at the recruiter screen and give a number inside the posted base, $89,000 to $105,000, plus bonus and equity (as of 2026-12-23; [1]).
+- The posting bans "AI slop" in code and customer answers (as of 2026-12-23; [1]): have one story of AI output you checked.
 - Why OpenX: a new CEO, Robert Horler, since 2026-11-02, and a new Global Head of Customer Success Engineering asked to build discrepancy and reporting tools (as of 2026-12-23; [3], [8]). This seat helps build them.
 
 ## Interview steps, in order (More important)
 
-Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only loops on record are engineering: recruiter, manager, one technical round (February 2026); HR, hiring manager, a technical round with coding, 3 weeks (Krakow, February 2025) (as of 2026-12-23; [20], [23]) [candidate reports only].
+Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only loops on record are engineering: recruiter, manager, one technical round (February 2026); HR, hiring manager, a technical round with coding, 3 weeks (Krakow, February 2025) (as of 2026-12-23; [20], [23]) [candidate reports only]. Not re-read: Glassdoor's average for all roles is 20 days from 87 interviews (as of 2026-12-10; [28]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -37,8 +37,8 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- What they probe [inferred from JD]: years in support (3 to 5 asked) and customer-facing work (2 or more); ad tech; pay; hours across time zones (as of 2026-12-18; [1]).
-- Reported: in 2025 and 2026 engineering loops, one recruiter asked only general questions, and two candidates felt their background went unread (as of 2026-12-23; [20] to [22]) [candidate reports only]. Say your two best facts first.
+- What they probe [inferred from JD]: years in technical support, support engineering or technical operations (3 to 5 asked) and customer-facing work (2 or more); ad tech; pay; hours across time zones (as of 2026-12-23; [1]).
+- Reported: in 2025 and 2026 engineering loops, one recruiter asked only general questions, and two candidates felt their background went unread (as of 2026-12-23; [20] to [22]) [candidate reports only]. Say your two best facts first. Not re-read: a 2025 Pasadena engineer was offered only European-hours interview slots, 3 to 7 AM local time ([22]); if that happens, ask for a US-hours slot.
 - Follow-up depth: not reported.
 - What a strong answer shows: an honest count of support-like work, then what you have learned about OpenRTB and Prebid.
 
@@ -101,6 +101,7 @@ In order of importance:
 - More important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`, [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http` and [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: reproducing issues, response codes, timeouts.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [First reply, updates and handover](../../site/subject.html?id=reply) `reply`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: engineering titles for a seat that asks for 3 to 5 years of support work ([1]).
 - More important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: the guide's OpenX line, the 2026 Google remedies, the CEO change and OpenX's lawsuit (stay neutral), plus fee, ad quality and CTV numbers, for "What do you know about our industry?" (added to the site 2026-12-23).
 - Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (JavaScript's event loop and promises).
 - Less important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`, [Linux in short](../../site/subject.html?id=linux-short) `linux-short`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (BigQuery), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Salesforce, Jira, Charles).
@@ -127,7 +128,7 @@ Missing from the site:
 
 All read 2026-12-23 unless stated.
 
-1. OpenX (Lever), "Support Engineer II", https://jobs.lever.co/openx/7d625db5-f42d-44ed-94c3-f345b7affed4, created 2026-12-16, read 2026-12-18 (copy in career-data/jds/). employer page
+1. OpenX (Lever), "Support Engineer II", https://jobs.lever.co/openx/7d625db5-f42d-44ed-94c3-f345b7affed4, created 2026-12-16, read 2026-12-18 and again 2026-12-23 through Lever's postings API ([2]); copy in career-data/jds/. employer page
 2. OpenX, Lever postings API, https://api.lever.co/v0/postings/openx?mode=json (14 postings). employer page
 3. OpenX (Lever), "Global Head of Customer Success Engineering", https://jobs.lever.co/openx/a7aac3e0-a41f-4388-a4cb-680bf8a5eab3, created 2026-10-29. employer page
 4. Repository file: career-data/reports/048-openx-2026-12-18.md (evaluation report, 2026-12-18). other
@@ -150,9 +151,10 @@ All read 2026-12-23 unless stated.
 21. Glassdoor, OpenX review (SDET, November 2025), https://www.glassdoor.ie/Interview/OpenX-Interview-E424191-RVW101140626.htm, search summary (mapping not confirmed). candidate report
 22. Glassdoor, OpenX Engineer interviews (Pasadena, March 2025), https://www.glassdoor.ca/Interview/OpenX-Engineer-Interview-Questions-EI_IE424191.0,5_KO6,14.htm, search summary. candidate report
 23. Glassdoor, OpenX Staff Test Automation Engineer (Python) interviews (Krakow, February 2025), https://www.glassdoor.co.in/Interview/OpenX-Staff-Test-Automation-Engineer-Python-Interview-Questions-EI_IE424191.0,5_KO6,43.htm, search summary. candidate report
-24. 1point3acres, OpenX tag page (4 engineering posts, 2016 to 2019), https://www.1point3acres.com/bbs/tag-1074-1.html, search summaries. candidate report
+24. 1point3acres, OpenX tag page (4 engineering posts, 2016 to 2019), https://www.1point3acres.com/bbs/tag-1074-1.html, search summaries; the page is blocked (2026-12-23). candidate report
 25. Blind, OpenX company page (no interview threads), https://www.teamblind.com/company/OpenX/. other
 26. Repository file: research/29-support-interview-experiences-2026-12-22.md. other
 27. Repository file: career-data/interview-prep/story-bank.md. other
+28. Glassdoor, OpenX interviews, all roles (87 interviews, average 20 days, page updated 2026-12-10; read on the page earlier and not re-read), https://www.glassdoor.com/Interview/OpenX-Interview-Questions-E424191.htm. candidate report
 
 Searches with no result (2026-12-23): Glassdoor summaries for OpenX support, account and ad operations roles; 1point3acres "OpenX 面经" and "openx 电面 一亩三分地"; LeetCode Discuss; Blind's interview search.

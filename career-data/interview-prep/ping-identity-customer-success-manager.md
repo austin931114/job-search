@@ -29,7 +29,7 @@ Typical: about 4 rounds over 3 to 4 weeks. Glassdoor averages 25 days for CSMs (
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter call | Phone or video; length not reported | Recruiter | Logistics, pay, background | CSM 2024 [18]; CSM 2023 [20] |
-| 2 | Reasoning test (possible) | Online in 2023; length and vendor not reported (sellers say the CCAT, 15 minutes) | Nobody | Verbal and non-verbal reasoning; sometimes personality | CSM 2021 and 2023 [20]; support 2025 [23]; sellers [15], [16] |
+| 2 | Reasoning test (possible) | Length and vendor not reported (sellers say the CCAT, 15 minutes) | Nobody | Verbal and non-verbal reasoning; sometimes personality | CSM 2021 and 2023 [20]; support 2025 [23]; sellers [15], [16] |
 | 3 | VP or manager of Customer Success | Video; in 2024 mostly your questions | VP of Customer Success or a CS manager | How you run a book of accounts | CSM 2024 [18]; CSM 2021 and 2023 [20] |
 | 4 | Peer round | Video, unstructured | Principal or senior CSM | Your resume | CSM 2024 [18] |
 | 5 | Cross-functional or fit round | Video, 1 or 2 calls | Colleagues; in 2021 a solution architect with an account director | Fit with sales and technical teams | CSM 2021 and 2023 [20] |

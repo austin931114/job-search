@@ -5,7 +5,7 @@
   G.ideas = [
     { imp: "more", t: "The first call is a real filter", d: "In Ashby's data from 54 million applications, only about 35% of candidates pass the recruiter screen. It checks four limits (pay, place, work authorization, start date) and whether you can explain your work plainly. Have a one-line answer for each limit. [[ashby]]" },
     { imp: "more", t: "One 60-second introduction for each job family", d: "Three parts: what you do now, what you did before, and why this job. End on why this job, so the next question is about the role. Keep it under 90 seconds. [[penn]]" },
-    { imp: "more", t: "Two authorization questions, two short answers", d: "\"Are you authorized to work in the US?\" Yes. \"Will you now or in the future need sponsorship?\" No. These are the two questions the Justice Department calls appropriate before an offer. [[ier_letter]]" },
+    { imp: "more", t: "Two authorization questions, two short answers", d: "\"Are you authorized to work in the US?\" and \"Will you now or in the future need sponsorship?\" A citizen or a green card holder answers yes, then no; someone on a temporary or employer-tied status usually answers yes, then yes. These are the two questions the Justice Department calls appropriate before an offer. Answer each in one true sentence. [[ier_letter]]" },
     { imp: "more", t: "Citizenship limits are lawful only in a few places", d: "A security clearance and federal competitive service jobs require US citizenship. Export control does not: ITAR and the EAR count a permanent resident as a US person. Ask whether citizenship is a real requirement, and move on if it is. [[cfr117 itar ier_export]]" },
     { imp: "more", t: "Ask for their range before you give yours", d: "Since July 1, 2026, Virginia employers must post the pay or a good-faith range, and may not ask about your pay history. Use the posted range as the anchor and give a narrow range inside it. [[va_payrange]]" },
     { imp: "more", t: "Answer the gap in a few sentences, then move forward", d: "63% of hiring managers say a gap deserves an explanation, and only 12% treat it as a big negative. Say what ended, what you have done since, and why this job, then stop. [[rgtrends]]" },
@@ -21,7 +21,7 @@
     { imp: "less", t: "An AI interviewer scores what you say", d: "In Greenhouse's 2026 survey, 52% of employers said they use AI interviewers. Answer the exact question in full sentences, with one example and its result. [[gh_2026]]" },
     { imp: "less", t: "Only the written offer counts", d: "A verbal number can change. The written offer shows the level, the start date, the bonus terms and the contingencies, such as the background check and Form I-9." },
     { imp: "less", t: "A background check needs your written permission", d: "Under the Fair Credit Reporting Act, the employer must tell you in a separate notice, get your written consent, and give you a copy of the report before it rejects you because of it. [[ftc_bg]]" },
-    { imp: "less", t: "You choose your Form I-9 documents", d: "A green card alone proves identity and work permission, but an employer may not insist on it. You fill in Section 1 after you accept, by your first day of paid work. [[m274 i9_s1]]" },
+    { imp: "less", t: "You choose your Form I-9 documents", d: "A List A document, such as a US passport or a green card, proves identity and work permission by itself, but an employer may not insist on any one document. You fill in Section 1 after you accept, by your first day of paid work. [[m274 i9_s1]]" },
     { imp: "less", t: "Private stock options are worth zero in the base case", d: "They vest over years, usually with a one-year cliff, can't be sold easily, and often must be bought within about 90 days of leaving. Compare offers on cash first. [[usc422]]" },
     { imp: "less", t: "Mandarin is usually a plus, not a requirement", d: "Large Taiwanese tech employers list it as a plus or preferred. Mention it in one line, and be ready to switch to Mandarin for a few minutes if they check it. [[tsmc_post foxconn_post]]" },
     { imp: "skip", t: "Virginia voids non-competes only for lower pay", d: "The ban covers employees below the state's average weekly wage, about $78,365 a year in 2026, and anyone entitled to overtime. Above that line, read the clause before you sign. [[va_nc doli_aww]]" }
@@ -30,7 +30,7 @@
   G.method = {
     intro: "Screening questions are short, and people listen for a clear answer, a true one, and a link to this job. These steps work for almost every question in a first call. Say them out loud.",
     steps: [
-      { imp: "more", t: "Answer the question first", d: "One sentence that answers it, then the reason. \"Yes, I'm authorized to work in the US.\" \"My last role ended in March, and since then I've done contract work.\"" },
+      { imp: "more", t: "Answer the question first", d: "One sentence that answers it, then the reason. \"Yes, I'm authorized to work in the US.\" \"My last role ended in [month], and since then I've [what you have done].\"" },
       { imp: "more", t: "Keep it short, then stop", d: "30 to 90 seconds for most answers. Stop and let them ask. A long answer to a hard question sounds like an excuse." },
       { imp: "more", t: "Stay true and stay positive", d: "Never invent a client, a date or a number. Don't blame a past employer. If something is not true for you, leave that sentence out." },
       { imp: "more", t: "Bridge to this job", d: "End with why this role fits: one must-have from the posting and one piece of proof." },
@@ -46,7 +46,7 @@
       ["Reference check", "Up to them", "Two or three people who know your work and expect the call"]
     ] },
     phrases: [
-      "\"Yes, I'm authorized to work in the US, and I won't need sponsorship, now or in the future.\"",
+      "\"Yes, I'm authorized to work in the US, and [I won't need sponsorship, now or in the future / I'll need sponsorship (when and which kind)].\"",
       "\"Before I give a number, could you share the range for this role?\"",
       "\"Is this W2 or corp-to-corp, and who is the client?\"",
       "\"I'll confirm the right to represent once the client and the rate are in the email.\"",
