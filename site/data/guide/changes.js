@@ -110,10 +110,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "topics": ["web"],
     "order": 90,
     "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "Bigger S3 objects, closed S3 features, a new Amplify and the Node.js lines to build on.",
+    "sub": "Bigger S3 objects, a higher S3 read rate, closed S3 features, a new Amplify and the Node.js lines to build on.",
     "when": "About 3 minutes",
     "summary": [
       "Since December 2025, an S3 object can be up to 50 TB, uploaded in parts.",
+      "Since November 20, 2026, S3 serves at least 11,000 reads (GET or HEAD) a second per partitioned prefix, up from 5,500.",
       "Node.js 20 has been out of support since April 30, 2026.",
       "A new Amplify for web apps arrived in November 2026."
     ],
@@ -122,6 +123,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Since December 2025, an S3 object can be up to 50 TB, up from 5 TB. Such an object must be uploaded with multipart upload (parts of 5 MiB to 5 GiB, up to 10,000 parts), and one GET still returns at most 5 TB (as of December 2026).",
+          "Since November 20, 2026, S3 supports at least 11,000 GET or HEAD requests a second per partitioned prefix (a prefix that S3 has given its own partition), up from 5,500. Writes stay at 3,500 (as of December 2026). S3 still scales step by step, so a sudden jump on a prefix that was quiet before can return 503 Slow Down for a while.",
           "Node.js 20 has been out of support since April 30, 2026. The supported lines are 22 (to April 30, 2027), 24 (to April 30, 2028) and 26 (to April 30, 2029) (as of December 2026), so a build that pins Node 20 needs a move.",
           "The new Amplify (November 2026) is explained in \"Amplify hosting and build settings\" and \"The Amplify backend\"."
         ],
@@ -138,7 +140,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Older material still says",
-        "trap": "The largest S3 object is 5 TB. That is still the most one GET returns, but an object can now hold 50 TB."
+        "trap": "The largest S3 object is 5 TB, and a prefix serves 5,500 reads a second. Now an object can hold 50 TB (one GET still returns at most 5 TB), and a prefix serves at least 11,000 reads a second. Some AWS Knowledge Center pages still give 5,500."
       }
     ],
     "check": [
@@ -150,6 +152,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sources": [
       { "title": "Amazon S3 document history", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html", "why": "50 TB objects, conditional deletes, the default storage class and the end of SOAP." },
       { "title": "Amazon S3 multipart upload limits", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html", "why": "Part sizes and the number of parts." },
+      { "title": "AWS What's New: S3 increases the read request rate", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-increases-read-request-rate/", "why": "11,000 GET or HEAD requests a second per partitioned prefix, November 20, 2026." },
+      { "title": "Amazon S3: optimizing performance", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html", "why": "3,500 writes and 11,000 reads per partitioned prefix, and 503 Slow Down while S3 scales." },
       { "title": "AWS services in maintenance", "url": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html", "why": "S3 Object Lambda, S3 Select and S3 Glacier Select." },
       { "title": "AWS What's New: Amplify for web apps", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/", "why": "The new Amplify, November 30, 2026." },
       { "title": "Node.js release schedule", "url": "https://raw.githubusercontent.com/nodejs/Release/main/README.md", "why": "End dates of Node.js 20, 22, 24 and 26." },

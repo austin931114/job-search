@@ -295,7 +295,7 @@
       group: "integ",
       imp: "less",
       title: "API design: pages, long jobs, versions, REST or GraphQL",
-      why: "REST, GraphQL or an SDK is in 16% of the 269 postings, and at least four employer exercises work with an API or webhooks, among them Cassi, Coframe and Ethyca [[postings accounts]]. One prep site lists one API to design among its 14 system design questions for forward deployed engineers [[qlist_fde]].",
+      why: "REST, GraphQL or an SDK is in 16% of the 269 postings, and at least four employer exercises work with an API or webhooks, among them Cassi, Coframe and Ethyca [[postings accounts]]. One prep site lists one API to design among its 14 system design questions for forward deployed engineers [[qlist_fde]]. Another lists a question credited to Meta on privacy and permissions when you open an API to partners [[qb3_prep_sa]].",
       what: "Sometimes you design the API that the customer will call. Be predictable: lists come in pages, long work gives a job ID, repeats do no harm, and a change never breaks an old client without notice.",
       terms: ["pagination", "long-running-operation", "api-versioning", "idempotency-key", "graphql"],
       table: {
@@ -327,6 +327,7 @@
       next: [
         { q: "REST or GraphQL?", a: "REST, unless clients need very different fields from the same data. GraphQL lets them ask for exactly what they need, but one query can become very heavy, so I limit it." },
         { q: "How do customers sign in to the API?", a: "Server to server: a client ID and a secret, or a key per customer with limited rights and a way to change it without downtime." },
+        { q: "Outside partners will build on this API. What stops them from seeing too much?", a: "Each partner gets its own credentials with only the scopes it needs, and the server filters every answer by what that partner may see, not by what its screen shows. Personal fields go out only if the contract says so, and I log every call for each partner." },
         { q: "How do you know who still uses the old version?", a: "I log the version and the customer for every call. Then I write to the eleven that are left, and not to everyone." }
       ],
       q: "Design an API that lets a customer export all their orders.",
@@ -347,9 +348,9 @@
       group: "access",
       imp: "less",
       title: "Sign-in and access: company accounts, roles, and a login of your own",
-      why: "Sign-in or access control is in 9% of the 269 postings, and only one of our 56 reports and exercises is about sign-in [[postings accounts]]. But a login system is 2 of the 14 system design questions that one prep site lists for forward deployed engineers [[qlist_fde]]. WorkOS says that it assesses \"organization-scoped authorization\" [[workos]].",
+      why: "Sign-in or access control is in 9% of the 269 postings, and only one of our 56 reports and exercises is about sign-in [[postings accounts]]. But a login system is 2 of the 14 system design questions that one prep site lists for forward deployed engineers [[qlist_fde]]. WorkOS says that it assesses \"organization-scoped authorization\" [[workos]]. In the question bank of 2026-12-23, a Blend integration engineer interview had a heavy focus on authentication against authorization, in one report seen only in a search summary [[qb3_blend]].",
       what: "Four separate questions: who are you, do you have an account, which customer do you belong to, and may you do this? Staff of a company use single sign-on (SSO). Private people get a login of your own, or a sign-in service that you rent.",
-      terms: ["saml", "oidc", "scim", "oauth-2", "role-based-access", "password-hash", "session-web", "credential-stuffing"],
+      terms: ["saml", "oidc", "scim", "oauth-2", "role-based-access", "password-hash", "session-web", "credential-stuffing", "active-directory"],
       table: {
         head: ["Need", "Use", "It does not"],
         rows: [
@@ -384,7 +385,10 @@
         { q: "SAML or OpenID Connect?", a: "Whichever their identity provider supports well. Many large companies ask for SAML. For a new app I would start with OpenID Connect, because it is simpler to build and test." },
         { q: "They have no identity provider.", a: "Then a sign-in service, or an email link plus a second factor. If I must store passwords, only as slow hashes with a salt." },
         { q: "Would you build the login yourself?", a: "Rarely. A rented service does the resets, the second factor and the defense against attacks. I would build it only if the price for each user or a rule about the data says no to it." },
-        { q: "Do they need SCIM from day one?", a: "With 50 people, no. An account can be created at the first sign-in. With 5,000 people and audits, yes, because of the leavers." }
+        { q: "Do they need SCIM from day one?", a: "With 50 people, no. An account can be created at the first sign-in. With 5,000 people and audits, yes, because of the leavers." },
+        { q: "Authentication or authorization: what is the difference?", a: "Authentication proves who you are: a password, a second factor, or a signed answer from the company's identity provider. Authorization decides what you may do, here and now: this customer's records, this action. A person can pass the first and still fail the second." },
+        { q: "A user signs in fine, but one page refuses them. Which one failed?", a: "Authorization. The server knows who they are, but their role or their customer does not allow that page. I read the server's log for that one request: which user, which customer, and which rule said no." },
+        { q: "Their company runs Active Directory. Do we connect to it over LDAP?", a: "Only for an app inside their network. LDAP is the older protocol for reading and checking accounts in a directory, and it means opening their network to us. For a cloud product they usually sync AD to Microsoft Entra ID and sign in with SSO [[qb3_ldap qb3_entra]]. The study guide section APIs and integrations covers both under single sign-on." }
       ],
       q: "A customer with 5,000 employees wants to use our product. How do they sign in?",
       a: "They should use the company account they already have, so nobody gets a new password. We connect to their identity provider with SAML or OpenID Connect. Their system checks the password and the second factor, and sends us a signed answer that says who it is. We check that answer on our server and start a session. Their connection belongs to one customer in our database, so a person from another company can never land in their data. Next I ask how accounts are created and removed. With 5,000 people I would use SCIM: when HR adds someone, the account appears, and when someone leaves, it is switched off and we end the open sessions. Then permissions. Their admin maps groups to our roles, such as viewer or editor, and the default is the smallest one. Our server checks the role on every request. I would start with one department in test mode, and keep one emergency account in case the sign-in itself breaks.",

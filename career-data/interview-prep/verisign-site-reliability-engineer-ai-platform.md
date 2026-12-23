@@ -5,7 +5,7 @@
 **Report:** [039](../reports/039-verisign-2026-12-18.md)
 **Tracker:** #39, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-18 (batch 1)
 **Researched:** 2026-12-23
-**Sources:** 21 to 22 Glassdoor reviews (search summaries, 2012 to 2026, none for SRE), 2 Blind posts (2021), 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (two searches, none found), 1 other candidate report (Taro, 2015), 11 employer pages, 10 news and other (24 to 25 candidate reports in all, 4 or 5 of them from 2025 or 2026, none for an SRE, DevOps, platform or operations job). Not reachable: Reddit, Indeed, full Glassdoor text.
+**Sources:** 21 to 22 Glassdoor reviews (search summaries, 2012 to 2026, none for SRE), 2 Blind posts (2021), 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (two searches, none found), 1 other candidate report (Taro, 2015), 11 employer pages, 10 news and other (24 to 25 candidate reports in all, 4 or 5 from 2025 or 2026, none for SRE or platform jobs). Not reachable: Reddit, Indeed, full Glassdoor text.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no Verisign SRE or platform report exists; the steps come from software, analyst and intern loops, and the questions from the posting, its sister SRE postings and one DNS report with real follow-up depth.
 **Process in one line:** recruiter or HR screen, hiring manager, one or two technical rounds with engineers, a director, then checks after the offer; 3 to 5 conversations over about 3.5 weeks to 2 months [candidate reports only].
@@ -15,8 +15,8 @@
 ## The 15-minute version (More important)
 
 - What decides this job: running a new team's on-premises AI and LLM platform on Kubernetes: clusters in development, QA and production, maintenance under change management, user onboarding and access, runbooks, CI/CD, Ansible automation (required) and alert response with other teams (as of 2026-12-23; [1]). The bar is lower than the sister Kubernetes SRE posting's: 2+ years and $89,900 to $121,700 base plus bonus, against 8+ years ([1], [3]).
-- No SRE report exists, so every step is borrowed from other Verisign roles [candidate reports only]. Ask the recruiter for this team's rounds; one report says the process differs by department ([23]).
-- The one exercise to practice: the DNS chain. A Software Engineer II candidate on Verisign's DNS and Security Platform team was taken past DNS basics into zone transfers, DNSSEC, key rotation and caching behavior [candidate reports only; [18]]. Practice it out loud: how a resolver finds an answer; what a zone transfer does and who may ask for one; a signed name returns SERVFAIL, so is it a signing fault or a resolver fault; what a key rollover changes and what breaks if a resolver misses it; how TTLs and negative caching keep a fix from showing [inferred from JD].
+- No SRE report exists, so every step is borrowed from other Verisign roles (as of 2026-12-23; [18] to [26]) [candidate reports only]. Ask the recruiter for this team's rounds; one report says the process differs by department ([23]).
+- The one exercise to practice: the DNS chain. A Software Engineer II candidate on Verisign's DNS and Security Platform team was taken past DNS basics into zone transfers, DNSSEC, key rotation and caching behavior (undated, probably late 2024 or early 2025; [18]) [candidate reports only]. Practice it out loud: how a resolver finds an answer; what a zone transfer does and who may ask for one; a signed name returns SERVFAIL, so is it a signing fault or a resolver fault; what a key rollover changes and what breaks if a resolver misses it; how TTLs and negative caching keep a fix from showing [inferred from JD].
 - Ansible: required ([1]) and not on your CV ([2]). Before the screen, write a playbook that sets up a RHEL node (users, packages, a systemd service, an SELinux context), run it in check mode, then twice to show the second run changes nothing. Answer: "Not at work yet. I ran Kubernetes with Helm at Volvo Cars and wrote Terraform on Azure, and I built this playbook to learn Ansible."
 - No citizenship, clearance or export-control wording appears in any of Verisign's 19 postings; checks come after an offer: references, criminal record and other background checks, and a credit check where the role needs it (as of 2026-12-23; [6], [7]).
 - Hybrid in Reston: the form requires living within 70 driving miles (as of 2026-12-23; [1]), and the 10-K says most staff are in the office at least two days a week (as of 2026-02-05; [10]). On-call: both Kubernetes SRE postings (Reston and Switzerland) name a 24x7 tier 2/3 rotation; this one names only alert response (as of 2026-12-23; [1], [3], [4]). Ask.
@@ -48,7 +48,7 @@ Typical: 3 to 5 conversations over about 3.5 weeks to 2 months for experienced h
 
 ### Technical rounds (More important)
 - Reported: the DNS chain in the 15-minute version ([18]); about an hour of networking questions from a senior engineer (about 2016, older source; [22]); how DNS works (2022 intern) and how a resolver works (older reports) ([23], [24]) [candidate reports only].
-- What they probe [inferred from JD]: Linux administration and production troubleshooting; Kubernetes and containers; Ansible; source control and CI/CD; foundational networking and access controls ([1]). The sister posting's house stack: bare-metal clusters across data centers, monthly patching in change windows, GitOps, Kyverno admission policies, Prometheus, Grafana and Splunk (as of 2026-12-23; [3]). Name each piece and its job.
+- What they probe [inferred from JD]: Linux administration and production troubleshooting; Kubernetes and containers; Ansible; source control and CI/CD; foundational networking and access controls ([1]). The sister posting's house stack: bare-metal clusters across data centers, monthly patching in change windows, GitOps, Kyverno admission policies, Prometheus, Grafana and Splunk (as of 2026-12-23; [3]).
 - Likely chains [inferred from JD]:
   - "A pod asking for a GPU is stuck Pending": what the scheduler needs to see on the node; the node shows no GPUs, so check the driver, the device plugin and the node's logs; fix every node without touching each one (Ansible).
   - "Your playbook changes a file on every run": why that is a problem (idempotency); test it first (check mode, a test group); take it through the change window.
@@ -64,7 +64,7 @@ Typical: 3 to 5 conversations over about 3.5 weeks to 2 months for experienced h
 
 - Four values on the mission page (checked 2026-12-23; [8]): stewards of the internet and of the company; passion for technology and continuous improvement; respect and integrity; responsibility and a higher standard. The posting calls the role hands-on platform operations built on dependable execution, automation and continuous improvement ([1]).
 - How it is scored: not published; an older director round mixed behavioral and technical questions ([22]) [candidate reports only].
-- Story map: Stewardship and responsibility, a change you rolled back or a mistake you owned (the story bank still needs an own-mistake story; [29]); Improvement, [Automation] Validation automation at Stampin' Up!; Integrity, saying plainly that Ansible is new and showing the playbook; Higher standard, [Data Accuracy] Lost rows in the Proptimal extraction pipeline (checked against the source count, 40 rows read to all 301).
+- Story map: Stewardship and responsibility, a change you rolled back or a mistake you owned (the story bank still needs an own-mistake story; [29]); Improvement, [Automation] Validation automation at Stampin' Up!; Integrity, saying plainly that Ansible is new and showing the playbook; Higher standard, [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read to all 301).
 - Mood: 2025 employee reviews complain about leadership and morale ([27]); Blind rates Verisign 3.7 of 5 (as of 2026-12-23; [25]). Expect "why Verisign"; mission and stability (average tenure about 11 years, as of 2026-02-05; [10]) are honest answers.
 
 ## Company facts (Less important; the first three bullets More important)
@@ -72,9 +72,8 @@ Typical: 3 to 5 conversations over about 3.5 weeks to 2 months for experienced h
 - (More important) What it sells: .com and .net registry services, sold through registrars; it is the Root Zone Maintainer under an ICANN agreement that runs to 2032, and operates two of the 13 root server letters, A and J (as of 2026-02-05; [10], [13], [16]); the 13 letters run 2,060 instances worldwide (as of 2026-12-23; [16]). Verisign is the root zone signing key (ZSK) operator and ICANN the key signing key (KSK) operator (practice statement of July 2024; [14]); the new root KSK, KSK-2024, began signing on 2026-10-11, and ICANN reported the rollover completed as planned (as of 2026-10-15; [15]).
 - (More important) The team: new; it establishes and operates the company's on-premises AI and LLM platform on Kubernetes, giving engineers secure AI tooling, and works with infrastructure, security and engineering teams; size and manager not stated (as of 2026-12-23; [1]).
 - (More important) Numbers: Q3 2026 revenue $443.0 million, up 5.7%; 182.5 million .com and .net names, up 6.1%; 13.1 million new registrations in the quarter (as of 2026-10-22; [11]). 2026 guidance for domain growth rose from 1.5% to 3.5% in February to 6.5% to 7.0% in October, and the company credits AI website tools (as of 2026-10-23; [2], [17]). Full year 2025: revenue $1.66 billion, net income $826 million (as of 2026-02-05; [12]).
-- Leader: Jim Bidzos, Executive Chairman, President and CEO (as of 2026-02-05; [10]).
-- People: 928 employees at the end of 2025, about 93% in the US ([10]). No layoffs found (as of 2026-12-23; [2], [25]).
-- AI in the 10-K: AI sharpens attacks and DDoS, and AI compute raises costs ([10]); an on-premises platform fits that view [inference].
+- Leader and people: Jim Bidzos is Executive Chairman, President and CEO; 928 employees at the end of 2025, about 93% in the US (as of 2026-02-05; [10]). No layoffs found (as of 2026-12-23; [2], [25]).
+- AI in the 10-K: AI sharpens attacks and DDoS, and AI compute raises costs (as of 2026-02-05; [10]); an on-premises platform fits that view [inference].
 - Hiring: 19 postings, two of them the Kubernetes SRE jobs in Reston and Switzerland (as of 2026-12-23; [4], [6]); a network management posting also names a 24x7 rotation ([5]).
 
 ## Five questions to ask (More important)
@@ -97,7 +96,7 @@ In order of importance:
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: it holds the site's Ansible topic. The site tags Ansible Less important overall; for this job it is More important.
 - More important: [DNS](../../site/subject.html?id=dns) `dns`, with its section on DNS at a company that runs DNS (zone transfers, DNSSEC, anycast). That section names Verisign but predates the 2026 KSK rollover ([30]).
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`, [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`, [Lead an incident](../../site/subject.html?id=incident) `incident` and [After the incident](../../site/subject.html?id=postmortem) `postmortem`: alert response and problem isolation.
-- More important: `pipeline` and `git` (CI/CD, source control, GitOps); `rounds-devops`; `project` and `stories` (the architecture drill and the director).
+- More important: `pipeline` and `git` (CI/CD, GitOps); `rounds-devops`; `project` and `stories` (the architecture drill, the director).
 - Less important: `net-short`, `tcp`, `tls`, `lb`, `firewalls`, `net-tools` (foundational networking); `docker`; `release`; `design-infra` (rolling a change across a fleet); `iam` and `signin` (least privilege; both lean on AWS and web apps); `aicost` (what the platform's users weigh).
 - Less important: `hw` and `hw-diag` (bare-metal servers, GPU hosts; no reports either way); `pm-risk` (change control, for projects); `explain` (onboarding engineers); `scripts`; `ai-tools`; `ready`; `why-that`; `why`; `recruiter`; `questions`; `hire-pay`; `aws-core` (lowest; a 2017 systems engineer report asked AWS security questions, [24]).
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for SRE; one light session.
@@ -113,7 +112,7 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - RHEL administration: report 039 found Linux only as listed skills and Kubernetes work ([2]). Practice on a RHEL-compatible machine: `systemctl`, `journalctl`, `dnf`, SELinux contexts.
-- GPUs and model serving: your self-hosted Qwen work shows you have served models; say how you would expect GPUs to reach pods (a device plugin) and admit what you have not run.
+- GPUs and model serving: cite your self-hosted Qwen work; say how GPUs reach pods (a device plugin) and admit what you have not run.
 - Change management: without a change-window story, describe how you would plan one: ticket, window, rollback plan, check after.
 
 ## Sources (Can skip)

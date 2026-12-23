@@ -117,10 +117,11 @@
       why: "Rows ST-008 and ST-009 (explain standard deviation to someone new to statistics, two separate reports from US Census Bureau mathematical statistician interviews), ST-011 (the shape of daily searches per user, Google), ST-012 (the distribution of daily minutes per user, Meta) and ST-013 (median or mean). Our count: 5 rows. More important for government statistics jobs. [[gd-census aced-st aced-st2]]",
       what: "The standard deviation is the typical distance of values from their average, in the data's own units. The central limit theorem says the average of a large sample is close to normally distributed even when single values are not, which is why tests on averages work.",
       more: [
-        { title: "Two stores, both averaging 10 orders a day (tested in python3)", head: ["Store", "Orders on 8 days", "Standard deviation"], rows: [
+        { title: "Two stores, both averaging 10 orders a day (tested in python3)", head: ["Store", "Orders on 8 days", "Standard deviation (population)"], rows: [
           ["A", "9, 10, 11, 10, 9, 11, 10, 10", "0.7"],
           ["B", "0, 20, 10, 5, 15, 10, 2, 18", "6.9"]
         ] },
+        "**Population or sample?** The numbers in the table divide the squared distances by n, the 8 days: that is the population standard deviation of those 8 days. The usual sample formula divides by n - 1 instead, and gives 0.76 and 7.3 here (tested in python3). [[nist-sd]] Use n - 1 when the days are a sample and you want the spread of all days, which is the usual case. With many values, the two hardly differ.",
         { title: "Facts to have ready", items: [
           "It is the square root of the variance and has the data's units. Extreme values can distort it; the median absolute deviation and the interquartile range are steadier. [[nist-sd]]",
           "For bell-shaped data, about 68% of values lie within one standard deviation of the mean, 95% within two and 99.7% within three. [[psu-emp]]",
@@ -164,6 +165,7 @@
         "**Read aloud:** users who saw the new page spent $2.40 more over 30 days, comparing users with the same tenure. The 95% range is 2.40 plus or minus 1.96 x 0.95, so $0.54 to $4.26 (tested). Each extra year of tenure goes with $1.10 more.",
         "**R-squared of 0.04** means the model explains 4% of the differences in spend between users. That is normal, because people spend differently for many reasons. It does not weaken the treatment estimate, which rests on the random split. In large data a result can also be significant and still small. [[psu-corr]]",
         "**Categories.** A variable with c groups goes in as c - 1 indicator (0 or 1) columns, and the group left out is the reference. With regions North, South and West and North as the reference, the South coefficient is the difference from North. [[psu-dummy]]",
+        "**A number that should not be a straight line.** Hour of day entered as 0 to 23 forces the effect to change by the same amount every hour, from midnight to 11 pm. Delays peak in the evening, so that line fits badly. Put the hour in as bands (morning, midday, evening, night), each an indicator column, or as connected straight pieces that change slope at chosen points, called a piecewise linear model or a simple spline. [[psu-dummy]] A plot of the residuals against the hour shows the problem: a curve instead of random scatter.",
         "**Correlated inputs (multicollinearity).** The variance inflation factor is VIF = 1 / (1 - R squared of that input on the others). Above 4 deserves a look, above 10 is serious. It inflates the standard errors, but does not stop good predictions. Remedies: drop or combine inputs, or collect more data. [[psu-vif]]"
       ],
       breaks: [
@@ -230,12 +232,13 @@
 
     { id: "st-bayes", group: "stats", imp: "more", title: "Bayes with a base rate, the variance of a count, and expected value puzzles",
       why: "Probability is 6 rows by our count: Bayes' theorem (ST-014, tagged with consulting firms), the expected cost of a coupon (ST-015, Lyft), clicks in a small email group (ST-016, Kikoff), the expected return and NPV of uncertain projects (ST-017), when to re-roll a die (ST-018) and a probability case with charts (ST-019), the last three at Capital One. [[aced-st pc-kikoff pc-cap-stat gd-cap-sda]]",
-      what: "Bayes' theorem turns the chance of a signal given a cause into the chance of the cause given the signal. When the cause is rare, most signals are false alarms. For counts of yes or no events, the mean is np and the variance np(1 - p).",
+      what: "Bayes' theorem turns the chance of a signal given a cause into the chance of the cause given the signal: P(A given B) = P(B given A) x P(A) / P(B), which updates the prior P(A) into the posterior P(A given B). When the cause is rare, most signals are false alarms. For counts of yes or no events, the mean is np and the variance np(1 - p).",
       more: [
         { title: "Count 1,000 transactions (tested in python3)", head: ["", "Fraud", "Not fraud", "Total"], rows: [
           ["All", "10 (1%)", "990", "1,000"],
           ["Flagged", "9 (90% of fraud)", "49.5 (5% of good)", "58.5"]
         ] },
+        "**The formula.** P(A given B) = P(B given A) x P(A) / P(B). P(A), the chance before you see the signal, is the prior; P(A given B), the chance after it, is the posterior. [[psu-bayes]] P(B given A), the chance of the signal when A is true, is called the likelihood. On the table above, A is fraud and B is a flag: P(B) = 0.9 x 0.01 + 0.05 x 0.99 = 0.0585, so P(A given B) = 0.9 x 0.01 / 0.0585, about 15% (tested in python3). The table gives the same answer by counting, and is easier to explain out loud.",
         "A flag means fraud 9 / 58.5 = 15% of the time. Penn State's example is the same shape: a 1% disease and a test that is right 95% of the time give only a 16% chance of disease after a positive test. [[psu-bayes]]",
         { title: "Counts and spread (tested in python3)", items: [
           "A $5 coupon goes to 1,000 riders, and each uses it with a 30% chance. Expected uses: 1,000 x 0.3 = 300, so $1,500. Variance: 1,000 x 0.3 x 0.7 = 210, a standard deviation of about 14.5 uses, or $72. [[psu-binom]]",

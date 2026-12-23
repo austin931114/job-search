@@ -533,5 +533,221 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "analyst": "less"
     }
+  },
+  {
+    "id": "ops-ex-01",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "q": "Column A holds owner names written last name first, such as \"Lee, Dana\". In Excel for Microsoft 365, which formula puts the last name and the first name in two cells side by side?",
+    "o": [
+      "`=TEXTSPLIT(A2, \", \")`",
+      "`=TEXTSPLIT(A2, , \", \")`",
+      "`=TEXTSPLIT(A2, \",\")`",
+      "`=TEXTSPLIT(\", \", A2)`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "TEXTSPLIT(text, col_delimiter, [row_delimiter], ...) splits the text wherever the column delimiter appears and spills the parts across columns. Here the delimiter is the comma and the space together, so neither part keeps a stray space. Microsoft lists TEXTSPLIT for Excel for Microsoft 365, Excel for the web and Excel 2024, but not for Excel 2021, so ask which version the test uses.",
+    "w": [
+      "",
+      "The empty second argument puts \", \" in the row delimiter's place, so the parts spill down into rows, not across columns.",
+      "This splits at the comma alone, so the first name keeps a space at its start: \" Dana\".",
+      "The text to split comes first, then the delimiter."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/functions/textsplit-function",
+    "from": [
+      "qbank-2026-12-23:ops-ex-01"
+    ],
+    "imp": {
+      "analyst": "more",
+      "solutions": "less"
+    }
+  },
+  {
+    "id": "ops-ex-02",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "q": "A2 holds the date 3 March 2026. A report needs it written as 2026-03-03. Which formula does that?",
+    "o": [
+      "`=TEXT(A2, \"yyyy-mm-dd\")`",
+      "`=TEXT(A2, \"dd-mm-yyyy\")`",
+      "`=TEXT(A2, \"mmm d, yyyy\")`",
+      "`=TEXT(\"yyyy-mm-dd\", A2)`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "TEXT(value, format_text) shows a value in the format you give. In a date format, yyyy is the year in four digits, mm the month in two digits and dd the day in two digits. The result is text, which can make it hard to use in later calculations, so keep the real date in its own column for sorting and math.",
+    "w": [
+      "",
+      "This puts the day first: 03-03-2026.",
+      "mmm gives the short month name: Mar 3, 2026.",
+      "The value comes first, then the format code in quotes."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/functions/text-function",
+    "from": [
+      "qbank-2026-12-23:ops-ex-02"
+    ],
+    "imp": {
+      "analyst": "more",
+      "solutions": "less"
+    }
+  },
+  {
+    "id": "ops-ex-03",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "q": "You select A2:F200, one open deal per row, and add a conditional formatting rule that should color the whole row when the close date in column C has passed. Which formula does that?",
+    "o": [
+      "`=$C2<TODAY()`",
+      "`=C2<TODAY()`",
+      "`=$C$2<TODAY()`",
+      "`=$C2>TODAY()`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A formula rule starts with = and must return TRUE or FALSE. The $ before C keeps every cell in the row looking at column C, and the row number without a $ changes from row to row. TODAY() gives today's date, so the rule is TRUE for close dates in the past.",
+    "w": [
+      "",
+      "Without the $, the column moves as the rule goes across the row: for B2 it checks D2, so only the cells in column A check the close date.",
+      "With a $ on the row too, every row checks C2, so all rows get colored or none do.",
+      "This colors the deals whose close date is still ahead."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/use-formulas-to-apply-conditional-formatting-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f",
+    "from": [
+      "qbank-2026-12-23:ops-ex-03"
+    ],
+    "imp": {
+      "analyst": "more",
+      "solutions": "less"
+    }
+  },
+  {
+    "id": "ops-ex-04",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "q": "Column B holds each deal's region, and column C its amount. Which formula returns the largest amount in the West region?",
+    "o": [
+      "`=MAXIFS(C:C, B:B, \"West\")`",
+      "`=MAXIFS(B:B, C:C, \"West\")`",
+      "`=MAX(C:C)`",
+      "`=MINIFS(C:C, B:B, \"West\")`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "MAXIFS(max_range, criteria_range1, criteria1, ...) returns the largest value in max_range among the rows that meet every condition, and MINIFS returns the smallest. The ranges must have the same size and shape, or the result is #VALUE!. If no row matches, both return 0, so a 0 can mean there are no West deals, not a deal worth nothing.",
+    "w": [
+      "",
+      "The range to take the largest value from comes first. Swapped, the formula looks for West among the amounts, finds none, and returns 0.",
+      "MAX takes no condition, so it returns the largest amount in all regions.",
+      "MINIFS returns the smallest amount in the West, not the largest."
+    ],
+    "s": "https://support.microsoft.com/en-us/excel/functions/maxifs-function",
+    "from": [
+      "qbank-2026-12-23:ops-ex-04"
+    ],
+    "imp": {
+      "analyst": "more",
+      "solutions": "less"
+    }
+  },
+  {
+    "id": "ops-ex-05",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "q": "You record a macro that formats rows 2 to 201 of this week's export. Next week's export has 260 rows. What happens when you run the macro on it?",
+    "o": [
+      "It formats rows 2 to 201 only, because a recorded macro runs on the range it was recorded on",
+      "It finds the new rows and formats all 260",
+      "It stops with an error, because a recorded macro runs only once",
+      "It deletes rows 202 to 260"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The macro recorder writes each step you take as VBA code (Visual Basic for Applications, Excel's programming language). A macro recorded on a range runs only on the cells in that range, so rows added later are left out. To keep the code with the file, save it as a macro-enabled workbook (.xlsm), because a .xlsx workbook can't store VBA code.",
+    "w": [
+      "",
+      "The recorder repeats the exact range it saw. It doesn't look for new rows.",
+      "A recorded macro can run as often as you like.",
+      "A formatting macro changes only the cells it recorded. It doesn't delete anything."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/automate-tasks-with-the-macro-recorder-974ef220-f716-4e01-b015-3ea70e64937b",
+    "from": [
+      "qbank-2026-12-23:ops-ex-05"
+    ],
+    "imp": {
+      "analyst": "less",
+      "solutions": "less"
+    }
+  },
+  {
+    "id": "ops-ex-06",
+    "t": "excel",
+    "topics": [
+      "excel"
+    ],
+    "roles": [
+      "analyst",
+      "solutions"
+    ],
+    "q": "Your version of Excel has no TEXTSPLIT. Column A holds names such as \"Dana Lee\": first name, a space, then last name, with no middle names. How do you split them into two columns?",
+    "o": [
+      "Select the column, then Data, Text to Columns, Delimited, tick Space, choose a Destination, and Finish",
+      "Select the column, then Data, Text to Columns, Delimited, tick Comma, and Finish",
+      "Select the column, then Data, Text to Columns, Fixed width, with one break after the fifth character",
+      "Select the column, then Home, Wrap Text"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The Convert Text to Columns Wizard splits each cell wherever a delimiter you choose appears, and here the delimiter is the space. The Destination is where the split data appears: pick empty columns, so the original names stay as they are.",
+    "w": [
+      "",
+      "These names have no comma, so nothing would split. The delimiter here is the space.",
+      "Fixed width cuts every name at the same place, but first names have different lengths.",
+      "Wrap Text shows long text on several lines inside one cell. It doesn't split it."
+    ],
+    "s": "https://support.microsoft.com/en-us/office/split-text-into-different-columns-30b14928-5550-41f5-97ca-7a3e9c363ed7",
+    "from": [
+      "qbank-2026-12-23:ops-ex-06"
+    ],
+    "imp": {
+      "analyst": "less",
+      "solutions": "less"
+    }
   }
 ]);

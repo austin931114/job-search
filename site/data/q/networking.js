@@ -66,7 +66,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "An A record can only hold an IPv4 address; IPv6 addresses go in AAAA records, and this query asks for AAAA.",
-      "TTL only sets how long answers are cached; no TTL makes an A record answer a query for AAAA.",
+      "You can't set a TTL on an alias record that points to an AWS resource: Route 53 uses the resource's own TTL. And a TTL only sets how long answers are cached; no TTL makes an A record answer a query for AAAA.",
       "IPv6 clients will need that rule once they get an address, but DNS returns none, so they never try to connect."
     ],
     "s": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html",
@@ -532,7 +532,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "A broken chain would make both names warn; a warning for only one name points to the names on the certificate.",
-      "DNS only finds the server; the warning comes later, when the browser compares the name it asked for with the certificate.",
+      "An alias record that points to a load balancer has no TTL you can set: Route 53 uses the load balancer's own TTL. And DNS only finds the server; the warning comes later, when the browser compares the name it asked for with the certificate.",
       "A blocked port gives a timeout before any certificate is shown; a name warning means TLS got far enough to present one."
     ],
     "s": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html#https-cert-invalid",
