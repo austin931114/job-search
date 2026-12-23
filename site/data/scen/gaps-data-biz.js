@@ -196,6 +196,132 @@ window.SCEN = (window.SCEN || []).concat([
    ]
   },
   {
+   "id": "gdb-crm-x1",
+   "type": "sql",
+   "roles": [
+    "analyst",
+    "solutions"
+   ],
+   "imp": {
+    "analyst": "more",
+    "solutions": "less"
+   },
+   "level": "Medium",
+   "who": "Revenue operations and CRM roles",
+   "title": "Open deals missing a field their stage requires",
+   "scenario": "Every open opportunity must have the fields its stage requires, as listed in `stage_rules`. Write a query that returns one row per open opportunity and missing field, with the columns `opp_id`, `account`, `stage` and `missing_field`, sorted by `opp_id` and then `missing_field`. Closed deals (`is_closed = 1`) are out of scope.",
+   "exhibit": "opportunities\nopp_id | account | stage | owner | next_step | amount | close_date | is_closed\n101 | Alder Vet | Discovery | Ana | Book a demo | NULL | NULL | 0\n102 | Birch Clinic | Discovery | NULL | NULL | NULL | NULL | 0\n103 | Cedar Animal | Proposal | Ben | Send quote | 12000 | 2027-01-15 | 0\n104 | Dune Pets | Proposal | Ben | NULL | 8000 | NULL | 0\n105 | Elm Hospital | Negotiation | Cruz | Legal review | NULL | 2027-01-30 | 0\n106 | Fir Clinic | Closed Won | Ana | NULL | 15000 | 2026-12-01 | 1\n107 | Gale Vets | Negotiation | NULL | Final call | 20000 | 2027-02-10 | 0\n\nstage_rules\nstage | field\nDiscovery | owner\nDiscovery | next_step\nProposal | owner\nProposal | next_step\nProposal | amount\nProposal | close_date\nNegotiation | owner\nNegotiation | next_step\nNegotiation | amount\nNegotiation | close_date",
+   "hint": "Join each open opportunity to the rules for its stage. Then use CASE on the rule's field name to pick that column, and keep the rows where the picked value IS NULL.",
+   "checks": [
+    {
+     "label": "Joins stage_rules to the opportunities",
+     "re": "join\\s+stage_rules|stage_rules[\\s\\S]*join"
+    },
+    {
+     "label": "Matches each rule on the stage",
+     "re": "\\.stage\\s*=\\s*\\w+\\.stage"
+    },
+    {
+     "label": "Uses CASE to pick the column each rule names",
+     "re": "case\\s+\\w*\\.?field|case\\s+when"
+    },
+    {
+     "label": "Tests for missing values with IS NULL",
+     "re": "is\\s+null"
+    },
+    {
+     "label": "Leaves out closed deals",
+     "re": "is_closed\\s*=\\s*0|is_closed\\s*(<>|!=)\\s*1|not\\s+\\w*\\.?is_closed"
+    },
+    {
+     "label": "Does not compare with = NULL",
+     "not": "=\\s*null"
+    },
+    {
+     "label": "Sorts the result",
+     "re": "order\\s+by"
+    }
+   ],
+   "model": "SELECT o.opp_id, o.account, o.stage, r.field AS missing_field\nFROM opportunities o\nJOIN stage_rules r ON r.stage = o.stage\nWHERE o.is_closed = 0\n  AND CASE r.field\n        WHEN 'owner'      THEN o.owner\n        WHEN 'next_step'  THEN o.next_step\n        WHEN 'amount'     THEN CAST(o.amount AS TEXT)\n        WHEN 'close_date' THEN CAST(o.close_date AS TEXT)\n      END IS NULL\nORDER BY o.opp_id, missing_field;",
+   "result": "opp_id | account | stage | missing_field\n102 | Birch Clinic | Discovery | next_step\n102 | Birch Clinic | Discovery | owner\n104 | Dune Pets | Proposal | close_date\n104 | Dune Pets | Proposal | next_step\n105 | Elm Hospital | Negotiation | amount\n107 | Gale Vets | Negotiation | owner",
+   "e": "The join gives one row for each open opportunity and each rule of its stage, 20 rows here, because deal 106 is closed. CASE turns the rule's field name into that column's value, and IS NULL keeps the 6 gaps. In PostgreSQL every CASE branch must have one type, so the model casts the amount and the date to text; SQLite does not mind. Real CRM exports also hold blank text, which is not NULL, so wrap each value in `NULLIF(TRIM(...), '')` there. Because the rules live in a table, a new rule needs no change to the query.",
+   "rubric": [
+    "Did you leave closed deals out?",
+    "Does your query read the rules from the table, so a new rule needs no code change?",
+    "Would a blank string in next_step be caught on real data?"
+   ],
+   "basis": "original",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-crm-x1"
+   ],
+   "topics": [
+    "crmadmin"
+   ]
+  },
+  {
+   "id": "gdb-crm-x2",
+   "type": "sql",
+   "roles": [
+    "analyst",
+    "solutions"
+   ],
+   "imp": {
+    "analyst": "more",
+    "solutions": "less"
+   },
+   "level": "Medium",
+   "who": "Revenue operations and customer success roles",
+   "title": "Contracts ending soon with no renewal opportunity",
+   "scenario": "Today is 2026-12-23. List the contracts that end in the next 90 days (from 2026-12-23 through 2027-03-23) and have no renewal opportunity linked to them. A renewal opportunity has `type = 'Renewal'` and names the contract it renews in `renews_contract`. Columns: `contract_id`, `account_id`, `end_date`, `annual_value`, soonest first.",
+   "exhibit": "contracts\ncontract_id | account_id | end_date | annual_value\nC1 | A1 | 2027-01-15 | 24000\nC2 | A2 | 2027-02-28 | 18000\nC3 | A3 | 2027-03-20 | 30000\nC4 | A4 | 2027-04-10 | 12000\nC5 | A5 | 2026-12-20 | 9000\nC6 | A6 | 2027-03-01 | 15000\n\nopportunities\nopp_id | account_id | type | renews_contract | stage\nO1 | A1 | Renewal | C1 | Proposal\nO2 | A2 | New Business | NULL | Discovery\nO3 | A3 | Renewal | C0 | Closed Won\nO4 | A4 | Renewal | C4 | Discovery\nO5 | A6 | Renewal | C6 | Negotiation",
+   "hint": "Filter the contracts by end date first. Then keep a contract only if no renewal opportunity names it in renews_contract. Matching on the account is the trap.",
+   "checks": [
+    {
+     "label": "Keeps contracts without a match (NOT EXISTS, or LEFT JOIN with IS NULL)",
+     "re": "not\\s+exists|is\\s+null"
+    },
+    {
+     "label": "Matches the renewal to the contract, not the account",
+     "re": "renews_contract\\s*=\\s*\\w*\\.?contract_id|contract_id\\s*=\\s*\\w*\\.?renews_contract"
+    },
+    {
+     "label": "Counts only renewal opportunities",
+     "re": "type\\s*=\\s*'renewal'"
+    },
+    {
+     "label": "Starts the window today",
+     "re": "end_date\\s*>=?\\s*'2026-12-23'|end_date\\s+between"
+    },
+    {
+     "label": "Ends the window 90 days out",
+     "re": "90|2027-03-23"
+    },
+    {
+     "label": "Avoids NOT IN, which returns nothing if the list holds a NULL",
+     "not": "not\\s+in\\s*\\("
+    },
+    {
+     "label": "Sorts by end date",
+     "re": "order\\s+by\\s+\\w*\\.?end_date"
+    }
+   ],
+   "model": "SELECT c.contract_id, c.account_id, c.end_date, c.annual_value\nFROM contracts c\nWHERE c.end_date >= '2026-12-23'\n  AND c.end_date <= date('2026-12-23', '+90 days')\n  AND NOT EXISTS (\n        SELECT 1\n        FROM opportunities o\n        WHERE o.type = 'Renewal'\n          AND o.renews_contract = c.contract_id\n      )\nORDER BY c.end_date;",
+   "result": "contract_id | account_id | end_date | annual_value\nC2 | A2 | 2027-02-28 | 18000\nC3 | A3 | 2027-03-20 | 30000",
+   "e": "C1 and C6 have renewals that name them, C4 ends after 2027-03-23 and C5 has already ended, which leaves C2 and C3. C3 is the trap: account A3 has a renewal, but it renewed an older contract (C0), so a check by account drops C3 and returns only C2. In PostgreSQL write the window end as `DATE '2026-12-23' + 90`; SQLite uses `date('2026-12-23', '+90 days')`.",
+   "rubric": [
+    "Did you match renewals by contract, not by account?",
+    "Does your window include both 2026-12-23 and 2027-03-23?",
+    "Would your query still be right if an opportunity had NULL in renews_contract?"
+   ],
+   "basis": "original",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-crm-x2"
+   ],
+   "topics": [
+    "crmadmin"
+   ]
+  },
+  {
    "id": "gdb-training-x1",
    "type": "write",
    "roles": [
@@ -364,6 +490,356 @@ window.SCEN = (window.SCEN || []).concat([
    "basis": "original",
    "from": [
     "gaps-data-biz-2026-12-23:gdb-renewals-x2"
+   ]
+  },
+  {
+   "id": "gdb-legacy-x1",
+   "type": "sql",
+   "roles": [
+    "solutions",
+    "data-ai"
+   ],
+   "imp": {
+    "solutions": "more",
+    "data-ai": "more"
+   },
+   "topics": [
+    "legacymove"
+   ],
+   "topic": "legacymove",
+   "level": "Medium",
+   "who": "Implementation analyst or data engineer, after a test load",
+   "title": "Find every claim the migration got wrong",
+   "scenario": "A test load moved claims from a legacy platform into the new one. The vendor's sign-off report compares row counts by client: Acme 3 and 3, Birch 3 and 3, Cedar 1 and 2. They want to sign off Acme and Birch today. Write one query that lists every claim where the two tables disagree, with a label: `missing in new`, `extra in new`, `duplicated in new` or `amount differs`. Columns: `claim_id`, `problem`, `paid_old`, `paid_new` (totals per claim, in cents).",
+   "exhibit": "legacy_claims: the old platform\nclaim_id | client | paid_cents\nC101     | Acme   | 12000\nC102     | Acme   | 8050\nC103     | Acme   | 30000\nC104     | Birch  | 4500\nC105     | Birch  | 21000\nC106     | Birch  | 9999\nC107     | Cedar  | 1500\n\nnew_claims: after the test load\nclaim_id | client | paid_cents\nC101     | Acme   | 12000\nC102     | Acme   | 8050\nC102     | Acme   | 8050\nC104     | Birch  | 4500\nC105     | Birch  | 20100\nC106     | Birch  | 9999\nC107     | Cedar  | 1500\nC108     | Cedar  | 6000",
+   "hint": "Bring each table to one row per claim, with a count and a sum. Then keep the claims of both sides, matched or not, and say what is wrong with each.",
+   "checks": [
+    {
+     "label": "Brings each side to one row per claim before joining (`GROUP BY claim_id`)",
+     "re": "group\\s+by\\s+(\\w+\\.)?claim_id"
+    },
+    {
+     "label": "Keeps claims found on only one side (`FULL OUTER JOIN`, or two queries joined with `UNION`)",
+     "re": "full\\s+(outer\\s+)?join|union"
+    },
+    {
+     "label": "Counts the rows per claim, to catch duplicates",
+     "re": "count\\s*\\(\\s*\\*?\\s*\\)|count\\s*\\(\\s*\\w"
+    },
+    {
+     "label": "Adds up the amount per claim",
+     "re": "sum\\s*\\(\\s*(\\w+\\.)?paid_cents\\s*\\)"
+    },
+    {
+     "label": "Shows the claim number when one side is missing (`COALESCE`)",
+     "re": "coalesce\\s*\\(\\s*\\w+\\.claim_id"
+    },
+    {
+     "label": "Labels each problem with `CASE`",
+     "re": "case\\s+when"
+    }
+   ],
+   "model": "WITH o AS (\n  SELECT claim_id, COUNT(*) AS n_old, SUM(paid_cents) AS paid_old\n  FROM legacy_claims\n  GROUP BY claim_id\n), n AS (\n  SELECT claim_id, COUNT(*) AS n_new, SUM(paid_cents) AS paid_new\n  FROM new_claims\n  GROUP BY claim_id\n)\nSELECT COALESCE(o.claim_id, n.claim_id) AS claim_id,\n       CASE\n         WHEN n.claim_id IS NULL THEN 'missing in new'\n         WHEN o.claim_id IS NULL THEN 'extra in new'\n         WHEN n.n_new > o.n_old THEN 'duplicated in new'\n         ELSE 'amount differs'\n       END AS problem,\n       o.paid_old,\n       n.paid_new\nFROM o\nFULL OUTER JOIN n ON n.claim_id = o.claim_id\nWHERE o.claim_id IS NULL\n   OR n.claim_id IS NULL\n   OR o.n_old <> n.n_new\n   OR o.paid_old <> n.paid_new\nORDER BY claim_id;",
+   "result": "claim_id | problem | paid_old | paid_new\nC102 | duplicated in new | 8050 | 16100\nC103 | missing in new | 30000 | (null)\nC105 | amount differs | 21000 | 20100\nC108 | extra in new | (null) | 6000",
+   "e": "Acme's counts match only because the duplicated C102 hides the missing C103: Acme's total falls from 50,050 cents to 28,100. Birch's counts match too, but C105 lost 900 cents, the kind of error a misread digit makes. So neither client can be signed off on counts. Grouping before the join matters: joined row by row, C102's two new rows would each pair with its one old row and look like two good matches. Whole cents compare exactly, which is also how COBOL keeps money, with an implied decimal point.",
+   "rubric": [
+    "Did you check counts and sums, and can you say why counts alone would have passed Acme?",
+    "Would your query still flag C102 if the duplicate had a different amount?",
+    "How would you run this on 40 million claims? (Compare counts and sums by client and month first, then look inside the groups that differ.)"
+   ],
+   "basis": "original",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-legacy-x1"
+   ]
+  },
+  {
+   "id": "gdb-legacy-x2",
+   "type": "script",
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "less"
+   },
+   "topics": [
+    "legacymove"
+   ],
+   "area": "Python",
+   "level": "Medium",
+   "title": "Decode a mainframe claim record",
+   "scenario": "A legacy claims system sends fixed-length records of 24 bytes in EBCDIC (code page 037), laid out by the copybook in the exhibit. Write `decode(rec)`, which takes the 24 bytes of one record and returns a dict with `claim_id`, `last_name` (trailing spaces removed), `paid` (an exact `Decimal`) and `units` (an `int`). Use only the standard library, and fail loudly on any record of the wrong length or a field that is not packed decimal. Print the decoded records.",
+   "exhibit": "Copybook\n       01  CLAIM-REC.\n           05  CLAIM-ID       PIC X(8).\n           05  PATIENT-LAST   PIC X(10).\n           05  PAID-AMT       PIC S9(5)V99 COMP-3.\n           05  UNITS          PIC S9(3)    COMP-3.\n\nTwo records, as hex (the file was sent in binary mode)\nc3f0f0f0f4f4f7f1c7c1d9c3c9c1404040400123456c012c\nc3f0f0f0f4f4f7f2d67dd5c5c9d3404040400007500d001d",
+   "hint": "Text fields: slice the bytes and decode them with `cp037`. Packed fields: each byte holds two digits (`byte >> 4` and `byte & 0x0F`), and the last half byte is the sign. V99 means 2 implied decimal places.",
+   "checks": [
+    {
+     "label": "Decodes the text fields with an EBCDIC code page (`cp037`, `cp500` or `cp1140`)",
+     "re": "cp0?37|cp500|cp1140|ibm0?37|ebcdic[-_]cp"
+    },
+    {
+     "label": "Splits each byte into two half bytes (shift and mask, `divmod` or `.hex()`)",
+     "re": ">>\\s*4|&\\s*0x0?f\\b|divmod\\s*\\(|\\.hex\\s*\\("
+    },
+    {
+     "label": "Treats a sign half byte of D (or B) as negative",
+     "re": "0x0?[bd]\\b|['\"][bd]['\"]"
+    },
+    {
+     "label": "Keeps money exact with `Decimal`",
+     "re": "\\bdecimal\\s*\\("
+    },
+    {
+     "label": "Applies the 2 implied decimal places",
+     "re": "scaleb|/\\s*100\\b|10\\s*\\*\\*\\s*-?\\d|quantize|scale\\s*=\\s*2"
+    },
+    {
+     "label": "Checks the record length",
+     "re": "len\\s*\\("
+    },
+    {
+     "label": "Trims the trailing spaces of the name",
+     "re": "rstrip|strip\\s*\\("
+    },
+    {
+     "label": "Does not turn money into a float",
+     "not": "\\bfloat\\s*\\("
+    }
+   ],
+   "model": "from decimal import Decimal\n\nRECORD_LEN = 24\n\n\ndef unpack_comp3(b, scale=0):\n    # Two digits per byte; the last half byte is the sign.\n    digits = []\n    for byte in b[:-1]:\n        digits += [byte >> 4, byte & 0x0F]\n    digits.append(b[-1] >> 4)\n    sign = b[-1] & 0x0F\n    if any(d > 9 for d in digits) or sign < 0x0A:\n        raise ValueError(\"not packed decimal: \" + b.hex())\n    n = int(\"\".join(str(d) for d in digits))\n    if sign in (0x0B, 0x0D):\n        n = -n\n    # The V in the PIC clause: shift the point, store nothing.\n    return Decimal(n).scaleb(-scale)\n\n\ndef decode(rec):\n    if len(rec) != RECORD_LEN:\n        raise ValueError(\"expected %d bytes, got %d\" % (RECORD_LEN, len(rec)))\n    return {\n        \"claim_id\": rec[0:8].decode(\"cp037\"),\n        \"last_name\": rec[8:18].decode(\"cp037\").rstrip(),\n        \"paid\": unpack_comp3(rec[18:22], scale=2),\n        \"units\": int(unpack_comp3(rec[22:24])),\n    }\n\n\ndata = bytes.fromhex(\n    \"c3f0f0f0f4f4f7f1c7c1d9c3c9c1404040400123456c012c\"\n    \"c3f0f0f0f4f4f7f2d67dd5c5c9d3404040400007500d001d\"\n)\nfor i in range(0, len(data), RECORD_LEN):\n    print(decode(data[i:i + RECORD_LEN]))",
+   "result": "{'claim_id': 'C0004471', 'last_name': 'GARCIA', 'paid': Decimal('1234.56'), 'units': 12}\n{'claim_id': 'C0004472', 'last_name': \"O'NEIL\", 'paid': Decimal('-75.00'), 'units': -1}",
+   "e": "The packed field `01 23 45 6C` splits into the digits 0123456 and the sign C, so it is +1234.56 once the 2 implied decimals are applied, and `00 07 50 0D` is -75.00. Decoding the whole record as text would turn those bytes into junk characters, and `float` can lose cents on large sums. Checking the sign half byte is also a cheap test that you are reading the right layout: a header record read with the detail layout usually fails it.",
+   "rubric": [
+    "What does your code do with a sign half byte of F, and why is that right for an unsigned field?",
+    "How would you change it for a file whose records start with a 4-byte RDW (record descriptor word)?",
+    "Where would you write down which code page you used, so that the next person can check it?"
+   ],
+   "basis": "original",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-legacy-x2"
+   ]
+  },
+  {
+   "id": "gdb-events-x1",
+   "type": "sql",
+   "roles": [
+    "analyst",
+    "bi-ae"
+   ],
+   "imp": {
+    "analyst": "more",
+    "bi-ae": "more"
+   },
+   "topics": [
+    "events"
+   ],
+   "topic": "events",
+   "level": "Medium",
+   "who": "Data and BI analysts",
+   "title": "Find events missing a required property or fired twice",
+   "scenario": "The `events` table holds raw sign-up events, with their properties as JSON text, and `required_props` lists the properties the tracking plan requires for each event name. Return every event that breaks the plan in one of two ways: a required property is missing or empty, or the same user sent the same event name again less than 1 second after the previous one. Columns: `event_id`, `user_id`, `event_name`, `problem`, sorted by event_id.",
+   "exhibit": "events\nevent_id | user_id | event_name | event_ts | properties\n101 | u1 | Signup Form Submitted | 2026-12-01 10:00:00.120 | {\"method\":\"email\"}\n102 | u1 | Account Created | 2026-12-01 10:01:05.400 | {\"method\":\"email\",\"plan\":\"free\"}\n103 | u1 | Account Created | 2026-12-01 10:01:05.950 | {\"method\":\"email\",\"plan\":\"free\"}\n104 | u2 | Signup Form Submitted | 2026-12-01 11:20:00.000 | {\"method\":\"google\"}\n105 | u2 | Account Created | 2026-12-01 11:21:30.000 | {\"plan\":\"free\"}\n106 | u3 | Signup Form Submitted | 2026-12-01 12:00:00.000 | {\"method\":\"\"}\n107 | u3 | Account Created | 2026-12-01 12:00:41.000 | {\"method\":\"email\",\"plan\":\"pro\"}\n108 | u3 | Account Created | 2026-12-01 12:00:44.500 | {\"method\":\"email\",\"plan\":\"pro\"}\n109 | u4 | account_created | 2026-12-01 13:05:00.000 | {\"method\":\"email\",\"plan\":\"free\"}\n110 | u4 | Email Verified | 2026-12-01 13:07:10.000 | {}\n\nrequired_props\nevent_name | prop\nSignup Form Submitted | method\nAccount Created | method\nAccount Created | plan",
+   "hint": "Read a property with json_extract. For repeats, LAG gives the previous time within each user and event name, and a julianday difference times 86400 is seconds.",
+   "checks": [
+    {
+     "label": "Reads the property from the JSON (`json_extract`)",
+     "re": "json_extract"
+    },
+    {
+     "label": "Treats an empty value as missing",
+     "re": "nullif\\s*\\(|=\\s*''|length\\s*\\(|trim\\s*\\("
+    },
+    {
+     "label": "Joins each event to its required properties",
+     "re": "join\\s+required_props"
+    },
+    {
+     "label": "Takes the previous time within each user and event name",
+     "re": "lag\\s*\\([^)]*\\)\\s*over\\s*\\(\\s*partition\\s+by\\s+(\\w*\\.?user_id\\s*,\\s*\\w*\\.?event_name|\\w*\\.?event_name\\s*,\\s*\\w*\\.?user_id)"
+    },
+    {
+     "label": "Measures the gap in seconds",
+     "re": "86400|subsec"
+    },
+    {
+     "label": "Puts both kinds of fault in one result",
+     "re": "union"
+    }
+   ],
+   "model": "WITH missing AS (\n  SELECT e.event_id, e.user_id, e.event_name, 'missing ' || r.prop AS problem\n  FROM events e\n  JOIN required_props r ON r.event_name = e.event_name\n  WHERE NULLIF(TRIM(json_extract(e.properties, '$.' || r.prop)), '') IS NULL\n),\nordered AS (\n  SELECT event_id, user_id, event_name, event_ts,\n         LAG(event_ts) OVER (PARTITION BY user_id, event_name ORDER BY event_ts) AS prev_ts\n  FROM events\n),\nrepeats AS (\n  SELECT event_id, user_id, event_name, 'fired again within 1 second' AS problem\n  FROM ordered\n  WHERE prev_ts IS NOT NULL\n    AND (julianday(event_ts) - julianday(prev_ts)) * 86400 < 1\n)\nSELECT * FROM missing\nUNION ALL\nSELECT * FROM repeats\nORDER BY event_id;",
+   "result": "event_id | user_id | event_name | problem\n103 | u1 | Account Created | fired again within 1 second\n105 | u2 | Account Created | missing method\n106 | u3 | Signup Form Submitted | missing method",
+   "e": "Event 103 came 0.55 seconds after 102 for the same user and name: a double send. Event 108 came 3.5 seconds after 107, so it passes the 1-second rule but deserves a second look. Event 105 has no `method` at all and 106 has an empty one; `json_extract(...) IS NULL` alone finds only 105, which is why the model wraps it in `NULLIF(TRIM(...), '')`. Event 109, `account_created`, matches no plan entry, so neither check sees it: an anti-join to the plan's full list of event names would.",
+   "rubric": [
+    "Does your query count an empty string as missing?",
+    "Did you compare only events of the same user and the same name?",
+    "Which faulty event does neither check find, and which check would?"
+   ],
+   "basis": "original",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-events-x1"
+   ]
+  },
+  {
+   "id": "gdb-attrib-x1",
+   "type": "sql",
+   "roles": [
+    "analyst"
+   ],
+   "imp": {
+    "analyst": "more"
+   },
+   "topics": [
+    "attribution"
+   ],
+   "topic": "attribution",
+   "level": "Medium",
+   "who": "Data and revenue operations analysts",
+   "title": "Credit per channel under first touch, last touch and linear",
+   "scenario": "Each deal has an amount and the time it was created, and `touches` lists the marketing touches on each deal. Credit every deal's amount by three rules: first touch (all to the earliest touch), last touch (all to the latest touch) and linear (an equal share to each touch). Count only touches before the deal was created. Return one row per channel with the columns `channel`, `first_touch`, `last_touch` and `linear`, sorted by channel, with linear rounded to 2 decimals.",
+   "exhibit": "deals\ndeal_id | created_at | amount\nD1 | 2026-10-30 17:00 | 60000\nD2 | 2026-10-21 09:00 | 25000\nD3 | 2026-11-03 12:00 | 9000\n\ntouches\ntouch_id | deal_id | touch_ts | channel\n1 | D1 | 2026-10-01 09:00 | paid_social\n2 | D1 | 2026-10-09 14:00 | webinar\n3 | D1 | 2026-10-22 10:30 | email\n4 | D1 | 2026-10-30 16:45 | direct\n5 | D2 | 2026-10-05 11:00 | paid_search\n6 | D2 | 2026-10-12 08:15 | email\n7 | D2 | 2026-10-20 13:40 | paid_search\n8 | D2 | 2026-10-28 15:00 | email\n9 | D3 | 2026-11-02 10:00 | partner",
+   "hint": "Number each deal's touches from both ends with ROW_NUMBER, count them with COUNT(*) OVER, then sum per channel.",
+   "checks": [
+    {
+     "label": "Numbers the touches of each deal with a window function",
+     "re": "row_number\\s*\\(\\s*\\)\\s*over\\s*\\(\\s*partition\\s+by"
+    },
+    {
+     "label": "Orders newest first to find the last touch (`DESC`)",
+     "re": "order\\s+by[^)]*desc"
+    },
+    {
+     "label": "Counts the touches of each deal for the linear share",
+     "re": "count\\s*\\(\\s*\\*\\s*\\)\\s*over\\s*\\(\\s*partition\\s+by"
+    },
+    {
+     "label": "Keeps only touches before the deal was created",
+     "re": "touch_ts\\s*<=?\\s*\\w*\\.?created_at|created_at\\s*>=?\\s*\\w*\\.?touch_ts"
+    },
+    {
+     "label": "Avoids integer division in the linear share",
+     "re": "1\\.0\\s*\\*|\\*\\s*1\\.0|cast\\s*\\(|/\\s*1\\.0|\\breal\\b"
+    },
+    {
+     "label": "Groups by channel",
+     "re": "group\\s+by\\s+\\w*\\.?channel"
+    }
+   ],
+   "model": "WITH t AS (\n  SELECT x.channel, d.amount,\n         ROW_NUMBER() OVER (PARTITION BY x.deal_id ORDER BY x.touch_ts, x.touch_id) AS n_first,\n         ROW_NUMBER() OVER (PARTITION BY x.deal_id ORDER BY x.touch_ts DESC, x.touch_id DESC) AS n_last,\n         COUNT(*) OVER (PARTITION BY x.deal_id) AS n_touches\n  FROM touches x\n  JOIN deals d ON d.deal_id = x.deal_id\n  WHERE x.touch_ts < d.created_at\n)\nSELECT channel,\n       SUM(CASE WHEN n_first = 1 THEN amount ELSE 0 END) AS first_touch,\n       SUM(CASE WHEN n_last = 1 THEN amount ELSE 0 END) AS last_touch,\n       ROUND(SUM(1.0 * amount / n_touches), 2) AS linear\nFROM t\nGROUP BY channel\nORDER BY channel;",
+   "result": "channel | first_touch | last_touch | linear\ndirect | 0 | 60000 | 15000.0\nemail | 0 | 0 | 23333.33\npaid_search | 25000 | 25000 | 16666.67\npaid_social | 60000 | 0 | 15000.0\npartner | 9000 | 9000 | 9000.0\nwebinar | 0 | 0 | 15000.0",
+   "e": "Touch 8 (D2's email on 2026-10-28) came after D2 was created on 2026-10-21, so it is left out: D2's last touch is paid search, and its linear share is $25,000 / 3 = $8,333.33 a touch. Without that filter, email takes D2's last-touch credit. `1.0 *` stops integer division, which would cut email to 23333 and lose $1 across the table. Each model's column adds up to $94,000, the total of the 3 deals: run that check before you share the numbers.",
+   "rubric": [
+    "Does each model's column add up to the total of all deals?",
+    "Did you leave out touches that came after the deal was created?",
+    "What happens in your query if two touches on one deal have the same time?"
+   ],
+   "basis": "original",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-attrib-x1"
+   ]
+  },
+  {
+   "id": "gdb-snowflake-x1",
+   "type": "debug",
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "more"
+   },
+   "topics": [
+    "snowflake"
+   ],
+   "title": "The share is a day behind",
+   "area": "Data shares",
+   "scenario": "Your company shares a `trades` table with a fund through a Snowflake listing. Your account is in AWS US East and the fund's is in AWS Europe, so Cross-Cloud Auto-Fulfillment copies the data every 6 hours. On 2026-12-22 at 15:00 UTC the fund writes: \"December 21 is short and December 22 is empty.\" You pull the numbers in the exhibit. What is wrong, and what do you do?",
+   "exhibit": "Rows by trade_date (UTC), in your account\ntrade_date | rows\n2026-12-19 | 1,204,118\n2026-12-20 | 1,198,442\n2026-12-21 | 1,187,905\n2026-12-22 | 640,233\n\nRows by trade_date (UTC), as the fund counted them\ntrade_date | rows\n2026-12-19 | 1,204,118\n2026-12-20 | 1,198,442\n2026-12-21 | 297,416\n2026-12-22 | 0\n\nRefresh history for the fund's region (simplified)\nstarted (UTC)    | state\n2026-12-21 06:00 | SUCCEEDED\n2026-12-21 12:00 | FAILED\n2026-12-21 18:00 | FAILED\n2026-12-22 00:00 | FAILED\n2026-12-22 06:00 | FAILED\n2026-12-22 12:00 | FAILED",
+   "options": [
+    {
+     "t": "The fund counts by its local date in Europe, which moves rows into the wrong days. Ask them to group by the UTC date, and the numbers will match.",
+     "why": "A time zone moves a few hours of rows between neighboring days; it cannot empty a whole day or remove about 890,000 rows. The fund already counted by UTC date."
+    },
+    {
+     "t": "Your own pipeline is late and December 22 is not loaded yet. Wait for the nightly load, and the share will catch up by itself.",
+     "why": "Your account shows December 21 complete and December 22 filling up, so the source is current. The copy to Europe is what stopped."
+    },
+    {
+     "t": "The refreshes into the fund's region have failed since 12:00 UTC on December 21, so the fund sees the data as of 06:00 that day. Find why the refresh fails, fix it, run a refresh, and tell the fund what to recount.",
+     "why": "Right. December 19 and 20 match exactly, December 21 holds about a quarter of a day (6 of 24 hours), and nothing after. That is the shape of a copy that stopped at 06:00. Read LISTING_REFRESH_HISTORY and the daily failure email for the cause, and give the fund times and counts once it is fixed."
+    },
+    {
+     "t": "A secure view filter is hiding the fund's rows. Check that the mapping table holds the fund's account locator.",
+     "why": "A filter would cut rows on every day, but December 19 and 20 match exactly. The fund's rows are not filtered."
+    }
+   ],
+   "a": 2,
+   "basis": "original",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-snowflake-x1"
+   ]
+  },
+  {
+   "id": "gdb-signals-x1",
+   "type": "case",
+   "roles": [
+    "solutions"
+   ],
+   "imp": {
+    "solutions": "more"
+   },
+   "title": "Is the usage signal worth a seller's time?",
+   "scenario": "A developer platform wants sellers to call accounts whose API calls grew 3 weeks in a row on 2 or more keys. You tested the rule on last year's accounts, then ran a live test this quarter: of 400 flagged accounts, a random 200 got a seller's call and 200 were held out. All numbers are made up.",
+   "exhibit": "Last year: accounts with a first successful call\n                        accounts   paid within 90 days\nAll                     4,000      200\nFlagged by the rule       300      105\n\nThis quarter: flagged accounts, split at random\n                        accounts   paid within 90 days\nCalled by a seller        200       56\nHeld out                  200       40",
+   "steps": [
+    {
+     "q": "Last year, what share of all accounts paid within 90 days?",
+     "unit": "%",
+     "a": 5,
+     "how": "200 / 4,000 = 5%. This is the base rate."
+    },
+    {
+     "q": "Last year, what share of flagged accounts paid?",
+     "unit": "%",
+     "a": 35,
+     "how": "105 / 300 = 35%, 7 times the base rate."
+    },
+    {
+     "q": "What share of all paying accounts did the rule flag?",
+     "unit": "%",
+     "a": 52.5,
+     "how": "105 / 200 = 52.5%. The rule finds about half of the buyers."
+    },
+    {
+     "q": "This quarter, how many more accounts paid per 100 called than per 100 held out?",
+     "a": 8,
+     "how": "Called: 56 / 200 = 28%. Held out: 40 / 200 = 20%. The difference is 8 per 100."
+    },
+    {
+     "q": "Sales wants credit for all 56 paying accounts that got a call. What do you report?",
+     "options": [
+      "All 56: they paid after the call",
+      "About 16: 8 extra per 100, on 200 accounts",
+      "None: held-out accounts paid too"
+     ],
+     "a": 1,
+     "how": "Only the difference over the holdout group comes from the calls: 8 per 100 x 200 = 16. The other 40 would have paid anyway, as the held-out group shows."
+    },
+    {
+     "q": "Each call costs $150 of seller time, and each paying account brings $2,000 in its first year. What do the calls add in the first year, after their cost?",
+     "pre": "$",
+     "a": 2000,
+     "how": "16 extra paying accounts x $2,000 = $32,000. 200 calls x $150 = $30,000. $32,000 less $30,000 leaves $2,000."
+    }
+   ],
+   "model": "The rule is a good filter: flagged accounts paid at 35% against a 5% base rate, and it finds about half of all buyers. The calls added less than it looks. Called accounts paid at 28% against 20% for the held-out ones, so the calls added about 16 paying accounts out of 200, not 56. At $150 a call and $2,000 of first-year revenue, that is $32,000 for $30,000 of seller time, close to break-even in the first year.\n\nRecommendation: keep the rule, send flagged accounts a self-serve offer first, keep sellers for the largest accounts, and keep a holdout group to measure it again next quarter.",
+   "rubric": [
+    "Did you separate how well the rule finds buyers from what the calls added?",
+    "Did you credit only the difference over the holdout group?",
+    "Did you end with one recommendation and its number?"
+   ],
+   "basis": "original",
+   "from": [
+    "gaps-data-biz-2026-12-23:gdb-signals-x1"
+   ],
+   "topics": [
+    "salesops"
    ]
   },
   {

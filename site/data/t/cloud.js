@@ -333,11 +333,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "FLATTEN and VARIANT",
     "full": "",
     "topic": "cloud",
-    "local": true,
     "match": [
       "FLATTEN",
-      "LATERAL FLATTEN",
-      "VARIANT"
+      "LATERAL FLATTEN"
     ],
     "short": "FLATTEN is a Snowflake table function that explodes a VARIANT, OBJECT, or ARRAY into rows.",
     "more": "Output columns include SEQ, KEY, PATH, INDEX, VALUE, and THIS. OUTER defaults to FALSE, so rows with an empty array produce no output rows. Use LATERAL when a later FLATTEN must reference an earlier one.",

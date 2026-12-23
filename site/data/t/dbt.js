@@ -125,7 +125,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dbt-build"
     ],
     "topics": [
-      "dbt"
+      "dbt",
+      "birounds"
     ],
     "roles": [
       "data-ai",

@@ -5,8 +5,10 @@
 // to it, and check-data.js builds every plan through this file too.
 //
 // A block is a few subjects: learn them (short answer first), take a quiz on them, then say the follow-ups out loud.
-// The blocks are the same, in the same order, for every time left: a longer time only adds blocks at the end, so the first
-// hour is the same in all four. That is also why a tick is saved per job and round, not per time left:
+// With the same modes, the blocks are the same, in the same order, for every time left: a longer time only adds blocks at
+// the end. A longer plan may give a subject a deep dive where a shorter one reviews it quickly (modeOf below), and then its
+// blocks differ from that subject on. A tick is saved per job and round, not per time left, so it carries over where the
+// blocks are the same:
 // state.planDone['card:<id>:<kind>', 'job:<id>:<kind>' or 'mix:<name>'][<block key>] = '2026-12-23'.
 // Each subject is learned in one of two modes, quick review or deep dive (modeOf below), which sets how long it takes.
 // A mix (state.mixes[name]) is a plan whose subjects the owner chose: it starts from a job family's round, an employer
@@ -153,11 +155,12 @@
 
   // ------------------------------------------------------------ quick review or deep dive, for each subject of a plan
   // Coverage first. In a plan with a time limit every subject starts as a quick review, so the plan holds as many of the
-  // most asked subjects as it can. The time that is left then goes to deep dives for the subjects that are new to you or
-  // that you missed last time, most asked first, as long as the plan still holds as many subjects (build below). With no
-  // limit, every new or missed subject gets a deep dive. A subject you got right is reviewed quickly. The answers are read
-  // once, when the plan is first opened (planState), so the blocks do not move while you work through them. A tap on a
-  // subject sets its mode in this plan (planMode). For a tool, o.modes sets the mode: 'quick', 'deep', or { id: mode }.
+  // most asked subjects as it can. Only when every important subject fits that way does the time that is left go to deep
+  // dives, for the subjects that are new to you or that you missed last time, most asked first, each one only if every
+  // subject still fits (build below). With no limit, every new or missed subject gets a deep dive. A subject you got right
+  // is reviewed quickly. The answers are read once, when the plan is first opened (planState), so the blocks do not move
+  // while you work through them. A tap on a subject sets its mode in this plan (planMode). For a tool, o.modes sets the
+  // mode: 'quick', 'deep', or { id: mode }.
   // fixed(o, id): the mode set by a tap or by o.modes, else ''.
   function fixed(o, id) {
     if (o.modes) return (typeof o.modes === 'string' ? o.modes : o.modes[id]) === 'deep' ? 'deep' : 'quick';
@@ -279,22 +282,26 @@
     var S = PL().set, text = c ? cardText(c.id) : null, r = m ? mixRanked(m, J && J.id, K && K.id, text) : ranked(fam, K.id, text);
     var role = J ? J.role : ((homeJob(r.more[0]) || {}).role || 'support'), list = T.all ? r.more.concat(r.less) : r.more;
     if (T.all || o.modes) { var mm = {}; list.forEach(function (id) { mm[id] = fixed(o, id) || (!o.modes && wantsDeep(o, id) ? 'deep' : 'quick'); }); return make(mm); }
-    // Coverage first: quick reviews, then deep dives with the time left, most asked first. The minutes a deep dive adds are
-    // its extra learning; if packing it into the blocks still costs a subject, the last deep dive picked goes back to quick.
+    // Coverage first: quick reviews. If every important subject fits, the time left goes to deep dives, most asked first.
+    // The minutes a deep dive adds are its extra learning. All the deep dives that fit the time left are tried at once; if
+    // packing them into blocks and days leaves a subject out, they are tried one at a time instead, each kept only if every
+    // subject still fits.
     var base = {}; list.forEach(function (id) { base[id] = fixed(o, id) || 'quick'; });
-    var p0 = make(base), slack = slackOf(p0), picks = [], acc = 0;
+    var p0 = make(base);
+    if (full(p0) < list.length) return p0;
+    var slack = slackOf(p0), picks = [], acc = 0;
     list.forEach(function (id) {
-      if (fixed(o, id) || !wantsDeep(o, id) || p0.used.indexOf(id) < 0 || p0.part.indexOf(id) >= 0) return;
+      if (fixed(o, id) || !wantsDeep(o, id)) return;
       var extra = learnMin(id, role, 'deep') - learnMin(id, role, 'quick');
       if (extra > 0 && acc + extra <= slack) { picks.push(id); acc += extra; }
     });
-    while (picks.length) {
-      var mm2 = {}; Object.keys(base).forEach(function (id) { mm2[id] = base[id]; }); picks.forEach(function (id) { mm2[id] = 'deep'; });
-      var p1 = make(mm2);
-      if (full(p1) >= full(p0)) return p1;
-      picks.pop();
-    }
-    return p0;
+    var withDeep = function (ids) { var mm2 = {}; Object.keys(base).forEach(function (id) { mm2[id] = base[id]; }); ids.forEach(function (id) { mm2[id] = 'deep'; }); return make(mm2); };
+    if (!picks.length) return p0;
+    var p1 = withDeep(picks);
+    if (full(p1) === list.length) return p1;
+    var kept = [], best = p0;
+    picks.forEach(function (id) { var p2 = withDeep(kept.concat([id])); if (full(p2) === list.length) { kept.push(id); best = p2; } });
+    return best;
     function make(modes) {
     var all = [];
     list.forEach(function (id) { all = all.concat(pieces(id, role, modes[id])); });

@@ -427,7 +427,8 @@ try {
   const digest = require(path.join(ROOT, 'tools', 'card-digest.js')), old = digest.outOfDate(digest.files(digest.all()));
   if (old.length) notes.push('short plans: ' + old.length + ' card files are older than their cards (such as ' + old[0] + '): run node tools/card-digest.js');
 } catch (e) { notes.push('short plans: the cards in career-data/interview-prep could not be read (' + e.message + ')'); }
-// Each plan is built as a new owner gets it (no answers yet: quick reviews in 1 or 4 hours, deep dives in a day or more), and the
+// Each plan is built as a new owner gets it (no answers yet: quick reviews, and deep dives with the time left when every
+// important subject fits), and the
 // plans of a day or more also with every subject in a quick review, as for an owner who got everything right.
 let nPlans = 0;
 PT.jobs.map((j) => ({ job: j.id, name: j.id })).concat(CARDS.map((c) => ({ card: c.id, name: 'card ' + c.id }))).forEach((o) => kindIds.forEach((k) => (PL.times || []).forEach((t) => {

@@ -44,6 +44,12 @@ W.PATHS.jobs.forEach((j) => ['tech', 'final'].forEach((k) => ['1h', '4h', '1d', 
 })));
 check('with no answers, every plan teaches as many subjects in full as quick reviews do', same === all, same + ' of ' + all);
 check('the time left goes to deep dives', withDeep > 0, withDeep + ' of ' + all + ' plans have some');
+let flip = 0;
+W.PATHS.jobs.forEach((j) => ['tech', 'final'].forEach((k) => {
+  const p = SP.build({ job: j.id, kind: k, time: '2d' }), q = SP.build({ job: j.id, kind: k, time: '2d', modes: 'quick' });
+  if (deepIn(p).length && full(q) < q.more.length) flip++;
+}));
+check('deep dives come only when every important subject fits as a quick review', flip === 0, flip + ' plans');
 const pm = SP.build({ job: 'pm', kind: 'tech', time: '2d' });
 check('a plan with time to spare gives new subjects deep dives', deepIn(pm).length > 0 && full(pm) === pm.more.length, deepIn(pm).length + ' of ' + pm.more.length);
 check('a plan with no time to spare reviews quickly (Amazon, 2 days)', !deepIn(d2).length && full(d2) === full(q2), deepIn(d2).join(' '));
@@ -51,7 +57,7 @@ check('a deep dive of a subject takes its full reading time', SP.pieces('deploy'
 // One tap changes the mode of one subject in this plan only.
 SP.setMode(Object.assign({ time: '2d' }, job), id0, 'deep');
 let again = SP.build(Object.assign({ time: '2d' }, job));
-check('a tap sets one subject to a deep dive', again.modes[id0] === 'deep' && deepIn(again).length === 1, deepIn(again).join(' '));
+check('a tap sets one subject to a deep dive, and only that one is fixed', again.modes[id0] === 'deep' && Object.keys(state.planMode[SP.key(Object.assign({ time: '2d' }, job))]).join() === id0, deepIn(again).join(' '));
 check('the mode is kept per job and round', SP.build({ job: 'aws-support', kind: 'final', time: '2d' }).modes[id0] !== 'deep');
 SP.setModes(Object.assign({ time: '2d' }, job), '', []);
 check('"By my answers" clears the taps', SP.build(Object.assign({ time: '2d' }, job)).modes[id0] === 'quick');

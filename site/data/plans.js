@@ -6,8 +6,10 @@
 // kinds   the four rounds a plan can be for. Each job family maps them to its own rounds in rounds below.
 // times   the time left. Each longer plan starts with the blocks of the shorter one, so the first hour is the same in all four.
 //         all (no limit) has every More important subject, then the Less important ones, a day of study at a time, and no
-//         morning of the interview. In a plan of a day or more, or with no limit, a subject you got right is reviewed quickly
-//         and one that is new or missed gets a deep dive, which takes its full reading time (picks.js more).
+//         morning of the interview. A plan covers first: every subject starts as a quick review. Only if every important
+//         subject fits does the time that is left go to deep dives for the subjects that are new or missed, most asked first,
+//         each only if every subject still fits (plan.js build). With no limit, every new or missed subject gets one. A deep
+//         dive takes the subject's full reading time (picks.js more).
 // set     the time model, in minutes. A plan assumes that you say each answer out loud first and open the details only
 //         when you missed. A block is a few subjects: learn them, take a quiz on them, then say the follow-ups out loud.
 // rounds  for each job family, the rounds of data/paths.js that each kind covers, the most weighted first. An empty test
