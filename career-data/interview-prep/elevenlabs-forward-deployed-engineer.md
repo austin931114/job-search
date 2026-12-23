@@ -5,9 +5,12 @@
 **Report:** [079](../reports/079-elevenlabs-2026-12-22.md)
 **Tracker:** #79, score 3.5/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 3 Glassdoor reviews (read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (one search found none), 2 other candidate reports, 7 employer pages, 7 news and other (5 candidate reports in all, 3 of them from 2025 or 2026)
+**Sources:** 3 Glassdoor reviews (read as search summaries), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (one search found none), 2 other candidate reports, 9 employer pages, 7 news and other (5 candidate reports in all, 4 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, peer-tech, hiring-manager (CTO or founder)
 **Evidence strength:** Medium: a 2026 prep guide and one detailed 2025 forward deployed report agree on the steps; 3 Glassdoor reviews add little detail; ElevenLabs publishes no interview steps.
+**Process in one line:** a recruiter call of about 30 minutes, a 60-minute online test (CodeSignal in one guide; CoderPad or Codility on one prep site), live Python in a Google Doc, a customer case on Excalidraw, then the CTO or a founder; about 4 to 5 weeks to an offer, about 2 with a referral (as of 2026-11) [prep guides and candidate reports].
+**Study first:** [Practical code on messy data](../../site/subject.html?id=code-data), [Break down a vague problem](../../site/subject.html?id=vague), [Discovery: what does the customer need?](../../site/subject.html?id=discovery)
+**Biggest risk:** you have no voice or audio work, and voice agents are the core of ElevenAgents (report 079).
 
 ## The 15-minute version (More important)
 
@@ -106,6 +109,8 @@ In order of importance:
 - More important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how the job differs from a solutions engineer (asked in the CTO round).
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project` and [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the final round.
 - More important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: the 60-minute CodeSignal test, medium tasks with runnable tests.
+- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the sources disagree on the test platform, so ask which test it is and its rules, and set up the day before.
+- Less important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: one prep site names CoderPad or Codility for the test (as of 2026-06; [5]).
 - Less important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the Excalidraw sketch in the case.
 - Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: testing agents is part of the product; no reports either way.
 - Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: speed matters for voice; no reports either way.
@@ -114,14 +119,14 @@ In order of importance:
 - Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: for "why ElevenLabs": priced in credits per character of speech, and the EU AI Act rule for AI voice agents.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
-Missing from the site: voice agents (speech to text, text to speech, turn-taking, interruptions and the time budget of a spoken reply), which is the core of ElevenAgents; no subject covers voice [inferred from JD].
+Missing from the site: voice agents (speech to text, text to speech, turn-taking, interruptions and the time budget of a spoken reply), which is the core of ElevenAgents; no subject covers voice, and the nearest item is one Less important practice question on streaming speech to text [inferred from JD].
 
 ## Gaps and how to answer them (Less important)
 
 - Voice or conversational AI is only partial (report 079): "I have shipped chat agents with tools and evaluation, not a voice agent. What is new to me is speech timing and interruptions, and I would learn those first on your platform."
 - Pay is not posted and may be above the range in the profile (report 079): ask for the range at the recruiter screen.
 - Location: the posting prefers New York or San Francisco (as of 2026-12-23; [1]); say plainly what you can commit to, including travel.
-- Applications are capped at 2 per 90 days at ElevenLabs (tracker note), so this application counts toward that limit.
+- ElevenLabs limits each candidate to two applications within 90 days, for any job, and to no new application to the same job within 6 months (as of 2026-12-23; [19]; tracker note), so this application counts toward that limit.
 
 ## Sources (Can skip)
 
@@ -130,7 +135,7 @@ Missing from the site: voice agents (speech to text, text to speech, turn-taking
 3. Aced (formerly Exponent), "ElevenLabs Forward Deployed Engineer interview guide", https://www.aced.io/guides/elevenlabs-forward-deployed-engineer-interview, updated about 2026-11, read 2026-12-23. other (prep guide)
 4. Aced, ElevenLabs forward deployed interview experience ce0689 (filed as solutions architect in its web address), https://www.aced.io/experiences/eleven-labs-solutions-architect-interview-ce0689, interview about 2025, written about 2026-04, read 2026-12-23. candidate report
 5. Nora, "ElevenLabs Forward Deployed Engineer interview guide 2026", https://interview.norahq.com/interview-guides/elevenlabs-forward-deployed-engineer-interview-guide-2026, 2026-06-27, read 2026-12-23. other (prep site quoting unnamed candidates)
-6. Glassdoor, ElevenLabs interview reviews (3 forward deployed reviews: 2026-01, 2026-04 and one undated), https://static.glassdoor.ie/Interview/ElevenLabs-Interview-Questions-E9081894.htm, read as search summaries 2026-12-23. candidate report
+6. Glassdoor, ElevenLabs interview reviews (3 forward deployed reviews: 2025-10 from Madrid, for an interview in 2025-07; 2026-01; 2026-04), https://static.glassdoor.ie/Interview/ElevenLabs-Interview-Questions-E9081894.htm, read as search summaries 2026-12-23. candidate report
 7. ElevenLabs blog, AI agents and the candidate experience, https://elevenlabs.io/blog/agents-and-candidate-experience, 2025-08-21, read 2026-12-23. employer page
 8. ElevenLabs blog, "Series D", https://elevenlabs.io/blog/series-d, 2026-02-04, read 2026-12-23. employer page
 9. ElevenLabs blog, "$500M ARR and new investors", https://elevenlabs.io/blog/500m-arr-and-new-investors, 2026-05-05, read 2026-12-23. employer page
@@ -142,3 +147,5 @@ Missing from the site: voice agents (speech to text, text to speech, turn-taking
 15. Dealroom, ElevenLabs buys Japan's Kotoba (Nikkei figure), https://dealroom.co/news/173172-elevenlabs-buys-japan-s-kotoba-in-100m-voice-ai-deal/, 2026-11, read 2026-12-23. news
 16. Aced, "ElevenLabs Software Engineer interview guide", https://www.aced.io/guides/elevenlabs-software-engineer-interview, 2026, read 2026-12-23. other (prep guide)
 17. Aced, ElevenLabs software engineer interview experience 8e1b37, https://www.aced.io/experiences/eleven-labs-software-engineer-interview-8e1b37, interview about 2024 (older; used only to contrast the two loops), read 2026-12-23. candidate report
+18. ElevenLabs blog, "Kotoba is joining ElevenLabs" ("The acquisition closed on Dec. 17, 2026"), https://elevenlabs.io/blog/kotoba, published 2026-11-16, updated 2026-12-21, read 2026-12-23. employer page
+19. ElevenLabs (Ashby), application page for this job, notice on application limits, https://jobs.ashbyhq.com/ElevenLabs/6c4c57c1-ec72-42ba-af3a-eb7aebbde2e6/application, read 2026-12-23. employer page

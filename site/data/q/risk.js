@@ -322,6 +322,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "A risk has a 25 percent chance of causing a $400,000 redesign. What is its expected monetary value (EMV)?",
     "o": [
       "$400,000",
@@ -354,6 +357,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "A Monte Carlo run of the schedule gives an 80th percentile finish of March 14. The schedule's own finish is February 21 of the same year (not a leap year). For 80 percent confidence, how much schedule contingency is needed, and who holds it?",
     "o": [
       "21 days, spread across the activities as extra duration",
@@ -369,7 +375,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Padding each activity hides the reserve and tends to get used up.",
       "",
       "The schedule's own date has a low chance of being met if the simulation puts 80 percent three weeks later.",
-      "Reserve given away to each subcontractor is no longer controlled by anyone."
+      "GAO has the program manager allocate contingency to a subcontractor only as needed, through a formal change process."
     ],
     "s": "https://www.gao.gov/assets/gao-16-89g.pdf",
     "from": [
@@ -385,6 +391,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "A program must meet a security standard before go-live. Where should that requirement first show up?",
     "o": [
       "In the closeout checklist, to be checked once at the end",

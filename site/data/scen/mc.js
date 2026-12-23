@@ -1919,7 +1919,7 @@ window.SCEN = (window.SCEN || []).concat([
       },
       {
         "t": "The ship-to site on the PO is wrong.",
-        "why": "Correct. The requisition says Site B and the PO says Site A, so the PDUs would go to the wrong site. Fix the ship-to address before release, and check the date again: with a 6-week lead time, the order must go out by about 31 January."
+        "why": "Correct. The requisition says Site B and the PO says Site A, so the PDUs would go to the wrong site. Fix the ship-to address before release, and check the date again: under FCA the supplier hands the PDUs over at its own dock, so add the transit to the site to the 6-week lead time, and the order must go out before 31 January."
       },
       {
         "t": "FCA is the wrong rule for a truck shipment, so the Incoterm must be changed to FOB.",

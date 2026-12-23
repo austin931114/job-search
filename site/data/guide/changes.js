@@ -1235,19 +1235,21 @@ window.GUIDE = (window.GUIDE || []).concat([
     "topics": ["streaming"],
     "order": 90,
     "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "Spark 4 turned on ANSI mode, Kafka dropped ZooKeeper, and both added new ways to run.",
+    "sub": "Spark 4 turned on ANSI mode, AWS Glue 6.0 brought it to Glue jobs, and Kafka dropped ZooKeeper.",
     "when": "About 3 minutes",
     "summary": [
       "Spark 4.0 (May 2025) turned ANSI SQL mode on by default.",
+      "AWS Glue 6.0 (August 2026) runs Spark 4.1, so a Glue job moved to it gets ANSI mode.",
       "Kafka 4.0 (March 2025) runs only in KRaft mode, with no ZooKeeper."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
-          "Spark 4.0's ANSI mode default (May 2025), which makes a bad cast fail the job instead of returning null, is in \"Spark: how a job runs and why it fails\". Spark 4.0 also needs Java 17 or 21 and Scala 2.13.",
-          "Spark 4.1 (December 2025) added Spark Declarative Pipelines, the open-source form of Delta Live Tables, and Real-time Mode for millisecond streaming; the old Continuous trigger is now legacy.",
-          "Kafka 4.0's move to KRaft only (March 2025) is in \"Batch and streaming: Spark, Kafka, and Flink\"; the same release made the new consumer rebalance protocol (KIP-848) generally available, and consumers opt in with `group.protocol=consumer`."
+          "Spark 4.0 (May 2025) turned ANSI mode on by default: a bad cast, an overflow or an array index out of range now fails the job instead of returning null. \"Spark: how a job runs and why it fails\" covers how a Spark job fails. Spark 4.0 also needs Java 17 or 21 and Scala 2.13.",
+          "AWS Glue 6.0 (August 21, 2026) runs Spark 4.1.1 with Python 3.13, Java 17 and Scala 2.13, so a job moved from Glue 5 gets ANSI mode. Clean the data or use `try_cast`, and set `spark.sql.ansi.enabled=false` only as a short-term step. Glue 6.0 also removed EMRFS, so `s3://` paths go through S3A, and JARs built for Scala 2.12 must be rebuilt.",
+          "Spark 4.1 (December 2025) added Spark Declarative Pipelines, the open-source framework that Databricks' Lakeflow pipelines (formerly Delta Live Tables) build on, and Real-time Mode for millisecond streaming; the old Continuous trigger is now legacy.",
+          "Kafka 4.0 (March 2025) runs only in KRaft mode, with no ZooKeeper, and made the new consumer rebalance protocol (KIP-848) generally available. A consumer opts in with `group.protocol=consumer`, because the default is still `classic` (Kafka 4.4, as of December 2026). \"Kafka: partitions, consumer groups, lag and delivery\" has the details."
         ],
         "tier": "more"
       },
@@ -1256,7 +1258,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Spark 4.2 (July 2026) added QUALIFY and made Arrow-based Python UDFs the default, and Spark 4.3 (October 2026) dropped Python 3.10.",
           "Flink 2.0 (March 2025) removed the DataSet and Scala APIs, and Hadoop 3.5.0 (April 2026) needs Java 17 on servers.",
-          "Only Hive 4.2.x is supported (as of December 2026); Hive 2 and 3 reached end of life in 2024."
+          "An Iceberg v3 table written by Glue 6.0 can't be read by Athena SQL (\"Cannot read unsupported version 3\"), so AWS says to keep Iceberg v2 for tables Athena reads.",
+          "The Apache Hive project supports only the 4.2.x line (as of December 2026); Hive 2 and 3 reached end of life in 2024."
         ],
         "tier": "less"
       }
@@ -1273,7 +1276,13 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Spark 4.2.0 release", "url": "https://spark.apache.org/releases/spark-release-4-2-0.html", "why": "QUALIFY and Arrow Python UDFs." },
       { "title": "Apache Kafka 4.0.0 release", "url": "https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/", "why": "No ZooKeeper, and KIP-848." },
       { "title": "Apache Flink 2.0.0", "url": "https://flink.apache.org/2025/03/24/apache-flink-2.0.0-a-new-era-of-real-time-data-processing/", "why": "Removed APIs." },
-      { "title": "Apache Hadoop releases", "url": "https://hadoop.apache.org/releases.html", "why": "Hadoop 3.5.0 and Java 17." }
+      { "title": "AWS Glue 6.0 is available", "url": "https://aws.amazon.com/about-aws/whats-new/2026/08/aws-glue-6-0-price-reduction-iceberg-v3/", "why": "The Glue 6.0 date, Spark 4.1 and Python 3.13." },
+      { "title": "Migrating to AWS Glue 6.0", "url": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-60.html", "why": "ANSI mode on, EMRFS removed, Scala 2.13 JARs, and Iceberg v3 with Athena." },
+      { "title": "Spark 4.3.0 release", "url": "https://spark.apache.org/releases/spark-release-4-3-0.html", "why": "Python 3.10 dropped." },
+      { "title": "Kafka consumer rebalance protocol", "url": "https://kafka.apache.org/44/operations/consumer-rebalance-protocol/", "why": "Opt in with group.protocol=consumer." },
+      { "title": "Apache Hadoop releases", "url": "https://hadoop.apache.org/releases.html", "why": "The Hadoop 3.5.0 date." },
+      { "title": "Apache Hadoop 3.5.0", "url": "https://hadoop.apache.org/docs/r3.5.0/index.html", "why": "Java 17 on servers." },
+      { "title": "Apache Hive downloads", "url": "https://hive.apache.org/general/downloads/", "why": "Only 4.2.x is supported." }
     ]
   },
   {
@@ -1454,6 +1463,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A company on F32 wants staff without Pro licenses to view reports. Can they?",
         "a": "No. Free viewing needs F64 or larger. On F2 to F32 every viewer needs Pro or PPU, and authors always do."
+      },
+      {
+        "q": "A user with a Pro license asks why Copilot is missing from a report in their workspace. What do you check?",
+        "a": "Whether the workspace sits on a paid capacity of F2 or larger, or P1. A Pro or PPU license alone does not give Copilot, and a trial capacity does not count."
       }
     ],
     "sources": [
@@ -2026,7 +2039,6 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Skype retired on May 5, 2025, and Teams Free replaced it.",
           "Microsoft 365 suites are sold with and without Teams, and without it Teams needs its own license, so a new user with no Teams may simply lack that license. Prices rose on July 1, 2026: E3 is $39, E5 $60 and Business Standard $14 per user per month for suites with Teams (as of December 2026)."
         ],
         "tier": "more"
@@ -2034,6 +2046,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
+          "Skype's retirement (May 5, 2025) and its replacement, Teams Free, are explained in \"Microsoft 365, Entra ID and Intune\".",
           "Opsgenie, Atlassian's alerting and on-call tool, was taken off sale on June 4, 2025 and shuts down on December 15, 2027. Data not moved to Jira Service Management by then is deleted (Atlassian's migration page, read 2026-12-23).",
           "Microsoft 365 Copilot Business costs $21 per user per month for organizations with fewer than 300 users, available since December 1, 2025.",
           "Rovo, Atlassian's AI, comes with paid cloud plans: Atlassian announced this in April 2025 and added it plan by plan during 2025. Use beyond the monthly credit allowance has been billed since December 3, 2026.",

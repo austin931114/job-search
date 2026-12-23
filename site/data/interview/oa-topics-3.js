@@ -18,10 +18,12 @@
           ["Clipboard", "AI tools encouraged in the take-home [[clip_job]]"],
           ["Coinbase", "Engineering: an AI-assisted coding test since March 2026, and AI and documentation allowed in live coding [[cb_blog_ai]]"],
           ["Appian", "Restricted in live interviews and assessments unless Appian says otherwise. Some assessments include AI by design, announced ahead [[appian_job]]"],
-          ["Amazon", "No generative AI in interviews unless explicitly permitted. Its reimagined software engineer test lets candidates work with an AI assistant [[itpro amazon_ai]]"],
-          ["Twilio", "No AI that writes or feeds answers in live interviews. Assessments done on your own. Disclose AI that shaped your writing, code or design [[twilio_ai]]"],
-          ["Salesforce and Microsoft", "Your own work and skills, unless explicitly permitted [[sf_tips ms_tips]]"],
-          ["Bold Orange and Micron", "Suspected AI use ends the candidacy. Using AI to fabricate qualifications disqualifies [[boldorange micron_job]]"],
+          ["Appian's rule comes from a graduate posting", "That posting is for 2027 graduates, so ask whether it applies to your role [[appian_job]]"],
+          ["Amazon", "No generative AI in interviews unless explicitly permitted, in internal guidance reported by the press in 2025 [[itpro]]. In January 2026 Amazon said its reimagined software engineer test lets candidates work with an AI assistant [[amazon_ai]]"],
+          ["Twilio", "No AI tools that write or feed you answers in live interviews, including in hidden tabs or a shared screen. An assigned assessment should be done on your own. No AI avatars, deepfakes or third-party agents acting for you, and Twilio watches for tools that aren't allowed. Disclose AI that significantly shaped your writing, code or design; a short note is enough. Help that isn't allowed may lead to disqualification [[twilio_ai]]"],
+          ["Navy Federal", "Asks you to avoid AI tools or other outside help in interviews, recorded video included, so it hears your own words. It states no penalty [[navy_int]]"],
+          ["Salesforce and Microsoft", "Your own work and skills, unless explicitly permitted. Salesforce also bans recording or transcribing interviews [[sf_tips ms_tips]]"],
+          ["Bold Orange and Micron", "Bold Orange: suspected AI use removes you from the role you applied to. Micron: AI is welcome for your resume, but using it to fabricate qualifications disqualifies [[boldorange micron_job]]"],
           ["Snowflake, Elastic and Cambium", "No AI in application answers, take-homes or coding interviews. Interviews human to human. AI, notes and references banned, camera on [[snow_ai elastic_ai cambium]]"],
           ["Capital One and ElevenLabs", "No published rule found. Ask before each round [[c1_expect]]"]
         ]

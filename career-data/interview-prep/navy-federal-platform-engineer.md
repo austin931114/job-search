@@ -66,7 +66,7 @@ Live coding or a hands-on lab: no reports either way at Navy Federal. Take-home:
 
 ### Panel with the hiring manager and team (More important)
 - The guide warns of "opinion-based, hypothetical and behavioral-style questions" and asks for concise STAR answers (as of 2026-12-23; [1]).
-- Reported: a panel of three to four, technical and behavioral in one sitting (as of 2025; [11]) [candidate reports only, 3 of 5]. One reviewer found a STAR-only panel robotic and advised preparing for a conversation as well [11] [candidate reports only, 1 of 5].
+- Reported: a panel of three to four, technical and behavioral in one sitting (as of 2025; [11]) [candidate reports only, 3 of 5]. One reviewer found a STAR-only panel robotic and advised preparing for a conversation as well (date not shown; [11]) [candidate reports only, 1 of 5].
 - Likely questions [inferred from JD]: opinion (managed AKS against self-run clusters), hypothetical (an application team blames the platform for an outage), behavioral (an incident you led, and what changed after it).
 - Follow-up depth: not reported.
 

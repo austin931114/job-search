@@ -81,8 +81,8 @@ These are the Quick review ideas of each industry on the site, word for word wit
 **Public sector**
 
 - **Money follows two calendars, July 1 and October 1** (More important). Virginia counties budget from July 1, the federal government from October 1. After the record 43-day shutdown (October 1 to November 12, 2025) and a Homeland Security lapse (February 14 to April 30, 2026), most federal agencies now run on a continuing resolution through March 19, 2027. A continuing resolution keeps last year's level and usually blocks new programs, so new awards wait.
-- **Northern Virginia's counties are under budget pressure** (More important). Northern Virginia lost 12,400 federal jobs from December 2024 to December 2025. Fairfax gets 64.6% of its General Fund revenue from real estate taxes and cut 105 positions in its FY2027 budget. Loudoun leans on data center taxes, $794.8 million of computer equipment tax alone in its FY2026 proposal, and paused votes on new data centers on November 17, 2026.
-- **Rule deadlines that touch data work** (Less important). Fairfax and Loudoun must make web pages, dashboards and PDFs meet WCAG 2.1 AA by April 26, 2027. FedRAMP's consolidated rules become mandatory on January 1, 2027, CMMC third-party assessments have been paused since July 13, 2026, and federal agencies must apply minimum safeguards to high-impact AI. No saved posting names any of these rules, so know each in one sentence.
+- **Northern Virginia's counties are under budget pressure** (More important). Northern Virginia lost 12,400 federal jobs from December 2024 to December 2025. Fairfax gets 64.6% of its General Fund revenue from real estate taxes and cut 105 positions in its FY2027 budget. Loudoun leans on data center taxes, $879.1 million of computer equipment tax alone in its FY2027 budget and about $1.3 billion with their real property tax, and paused votes on new data centers on November 17, 2026.
+- **Rule deadlines that touch data work** (Less important). Fairfax and Loudoun must make web pages, dashboards and PDFs meet WCAG 2.1 AA by April 26, 2027. FedRAMP's consolidated rules become mandatory on January 1, 2027, the CMMC requirement for third-party assessments has been paused since July 13, 2026, and federal agencies must apply minimum safeguards to high-impact AI. No saved posting names any of these rules, so know each in one sentence.
 
 **Security and identity**
 
@@ -478,7 +478,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `saas_torc` | [Torc Robotics: home page, read December 23, 2026](https://torc.ai/) | December 23, 2026 |
 | `saas_sereact` | [Sereact: home page, read December 23, 2026](https://sereact.ai/) | December 23, 2026 |
 
-### Public sector (38 sources)
+### Public sector (50 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/public-sector.md` gives what each source supports.
 
@@ -487,11 +487,13 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `gov_ffx` | [Fairfax County: FY 2027 Adopted Budget Plan, Overview (PDF), adopted May 5, 2026](https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/fy2027/adopted/Overview.pdf) | May 5, 2026 |
 | `gov_ffx_job` | [Fairfax County: Statistical and Data Specialist II posting (26-01265), saved December 17, 2026](https://www.governmentjobs.com/careers/fairfaxcounty/jobs/5450585/statistical-and-data-specialist-ii) | December 17, 2026 |
 | `gov_ldnrev` | [Loudoun County: FY 2026 Proposed Budget, General Fund Revenue and Trends (PDF), early 2025](https://www.loudoun.gov/DocumentCenter/View/213184/General-Fund-Revenue-and-Trends-PDF) | 2025 |
+| `gov_ldn27` | [Loudoun County: FY 2027 Adopted Budget (PDF), adopted April 7, 2026](https://www.loudoun.gov/DocumentCenter/View/221475/FY-2027-Adopted-Budget-Document) | April 7, 2026 |
 | `gov_ldnstory` | [Loudoun County: Data Centers, The Loudoun Story, no date shown](https://www.loudoun.gov/6408/Data-Centers-The-Loudoun-Story) | no date on the page |
 | `gov_ldnpause` | [Loudoun County: News Flash on the board's pause of data center and substation applications, November 18, 2026](https://www.loudoun.gov/m/newsflash/Home/Detail/10993) | November 18, 2026 |
 | `gov_ldn_job` | [Loudoun County: Data Analyst posting (Mental Health, Substance Abuse and Developmental Services), opened October 5, 2026](https://www.governmentjobs.com/careers/loudoun/jobs/5503455/data-analyst) | October 5, 2026 |
 | `gov_ldnit_job` | [Loudoun County: IT Technician posting (Parks, Recreation and Community Services), opened December 16, 2026](https://www.governmentjobs.com/careers/loudoun/jobs/5583384/it-technician) | December 16, 2026 |
-| `gov_leidos` | [Leidos: third quarter 2026 results release (copy on Finviz), November 3, 2026](https://finviz.com/news/413958/leidos-delivers-strong-third-quarter-and-enhances-full-year-guidance) | November 3, 2026 |
+| `gov_leidos` | [Leidos: third quarter 2026 results release (Form 8-K, Exhibit 99.1, on SEC EDGAR), November 3, 2026](https://www.sec.gov/Archives/edgar/data/1336920/000133692026000290/ldos100226q3pressreleaseex.htm) | November 3, 2026 |
+| `gov_leidos10q` | [Leidos: Form 10-Q for the quarter ended October 2, 2026, with revenues by contract type in Note 2 (SEC EDGAR), November 3, 2026](https://www.sec.gov/Archives/edgar/data/1336920/000133692026000293/ldos-20261002.htm) | November 3, 2026 |
 | `gov_leidos_job` | [Leidos: Growth Operations Analyst posting, December 16, 2026](https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824) | December 16, 2026 |
 | `gov_oddball` | [Oddball: home page, opened December 23, 2026](https://oddball.io/) | December 23, 2026 |
 | `gov_oddball_job` | [Oddball: Integration Engineer posting (CMS team), updated December 4, 2026](https://job-boards.greenhouse.io/oddball/jobs/8213812003) | December 4, 2026 |
@@ -504,10 +506,13 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `gov_ethic` | [Ethicrithm: home page, opened December 23, 2026](https://www.ethicrithm.com/) | December 23, 2026 |
 | `gov_ethic_job` | [Ethicrithm: Foundry Deployment Strategist posting, December 22, 2026](https://ethicrithm.bamboohr.com/careers/44) | December 22, 2026 |
 | `gov_af` | [American Forests: About Us, opened December 23, 2026](https://www.americanforests.org/about-us/) | December 23, 2026 |
+| `gov_af990` | [American Forests: Form 990 for the year October 1, 2023 to September 30, 2024 (PDF, copy on Candid)](https://docs.candid.org/990/530/530196544/530196544_2024_202531929349300508_990.pdf) | filed 2025 |
 | `gov_af_job` | [American Forests: Data Systems Administrator posting, December 21, 2026](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=f4cdd59b-bdcf-4e58-9e68-112518aa9a0a&ccId=19000101_000003&lang=en_US&jobId=9205323087549_45) | December 21, 2026 |
 | `gov_crfb26` | [Committee for a Responsible Federal Budget: Appropriations Watch, FY 2026, updated June 11, 2026](https://crfb.org/blogs/appropriations-watch-fy-2026) | June 11, 2026 |
 | `gov_crfb27` | [Committee for a Responsible Federal Budget: Appropriations Watch, FY 2027, updated December 14, 2026](https://www.crfb.org/blogs/appropriations-watch-fy-2027) | December 14, 2026 |
 | `gov_bjs` | [Bureau of Justice Statistics: Recidivism of Prisoners Released in 34 States in 2012, a 5-Year Follow-Up, July 29, 2021](https://bjs.ojp.gov/library/publications/recidivism-prisoners-released-34-states-2012-5-year-follow-period-2012-2017) | July 29, 2021 |
+| `gov_bjs_pp` | [Bureau of Justice Statistics: Probation and Parole in the United States, 2024, April 29, 2026](https://bjs.ojp.gov/library/publications/probation-and-parole-united-states-2024) | April 29, 2026 |
+| `gov_bjs_cc` | [Bureau of Justice Statistics: Community corrections (probation and parole), topic page, no date shown](https://bjs.ojp.gov/topics/corrections/community-corrections) | no date on the page |
 | `gov_va2503` | [Code of Virginia: section 15.2-2503, the deadline for a county budget](https://law.lis.virginia.gov/vacode/title15.2/chapter25/section15.2-2503/) | no date on the page |
 | `gov_foia` | [Code of Virginia: section 2.2-3704, records requests and charges under the Virginia Freedom of Information Act, last amended 2023](https://law.lis.virginia.gov/vacode/title2.2/chapter37/section2.2-3704/) | 2023 |
 | `gov_vcdpa` | [Code of Virginia: section 59.1-576, scope and exemptions of the Consumer Data Protection Act](https://law.lis.virginia.gov/vacode/title59.1/chapter53/section59.1-576/) | no date on the page |
@@ -520,8 +525,15 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `gov_far16` | [Acquisition.gov: Revolutionary FAR Overhaul, Part 16, Types of Contracts, with Executive Order 14402 of April 30, 2026](https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-16) | April 30, 2026 |
 | `gov_gsa` | [GSA: GSA Expands OneGov AI Offerings with Discounted, Consumption-Based Access to OpenAI's ChatGPT, September 10, 2026](https://www.gsa.gov/about-gsa/newsroom/news-releases/gsa-expands-onegov-ai-offerings-with-discounted-openais-chatgpt-09102026) | September 10, 2026 |
 | `gov_bop` | [Federal Bureau of Prisons: First Step Act, no date shown](https://www.bop.gov/inmates/fsa/) | no date on the page |
+| `gov_hr1520` | [Senate Appropriations Committee: section-by-section summary of the continuing resolution through March 19, 2027 (PDF), December 2026](https://www.appropriations.senate.gov/imo/media/doc/further_continuing_appropriations_act_2027_section_by_section.pdf) | December 2026 |
+| `gov_crs_cr` | [Congressional Research Service: Continuing Resolutions, Overview of Components and Practices (R46595, copy on EveryCRSReport), March 27, 2025](https://www.everycrsreport.com/files/2025-03-27_R46595_a87c245d29ebbdcae251ab0d5a9708d2748f28fd.html) | March 27, 2025 |
+| `gov_crs_shut` | [Congressional Research Service: Government Shutdowns and Executive Branch Operations, Frequently Asked Questions (R47693, PDF copy on EveryCRSReport), January 15, 2026](https://www.everycrsreport.com/files/2026-01-15_R47693_336145b4dd3f1f4523107f43c6c33c13aeaaa294.pdf) | January 15, 2026 |
+| `gov_crs_cmmc` | [Congressional Research Service: CMMC Assessment Grants for Small Businesses, FY2027 NDAA Proposals (Insight IN12766, copy on EveryCRSReport), December 18, 2026](https://www.everycrsreport.com/reports/IN12766.html) | December 18, 2026 |
+| `gov_fdrclass` | [FedRAMP: Marketplace designations, the certification classes A to D, no date shown](https://www.fedramp.gov/brand/fedramp-marketplace/marketplace-designations/) | no date on the page |
+| `gov_vawa` | [34 U.S.C. 12291(b)(2): the confidentiality rule for Violence Against Women Act grantees (Cornell Legal Information Institute)](https://www.law.cornell.edu/uscode/text/34/12291) | no date on the page |
 | `gov_hunton` | [Hunton Andrews Kurth: CMMC Phase 2 Remains Paused, What's Next, November 10, 2026](https://www.hunton.com/government-contracts-intelligence-briefing/cmmc-phase-2-remains-paused-whats-next) | November 10, 2026 |
 | `gov_fox5` | [FOX 5 DC: DOGE's official July 4 expiration date leaves a lasting legacy, July 5, 2026](https://www.fox5dc.com/news/doge-july-4-expiration) | July 5, 2026 |
+| `gov_onebrief_d` | [SiliconANGLE: report on Onebrief's $200 million Series D and its purchase of Battle Road Digital, January 13, 2026](https://siliconangle.com/2026/01/13/onebrief-raises-200m-2-15b-valuation-acquires-battle-road-digital) | January 13, 2026 |
 
 ### Security and identity (27 sources)
 
@@ -557,7 +569,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `sec_wiz` | [Google Cloud: Google completes acquisition of Wiz, March 11, 2026 (seen only in a search summary)](https://cloud.google.com/blog/products/identity-security/google-completes-acquisition-of-wiz) | March 11, 2026 |
 | `sec_sbom` | [Help Net Security: CISA sets a new SBOM baseline, July 30, 2026 (seen only in a search summary)](https://www.helpnetsecurity.com/2026/07/30/cisa-sbom-guidance-updated/) | July 30, 2026 |
 
-### Ad tech (45 sources)
+### Ad tech (58 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/adtech.md` gives what each source supports.
 
@@ -572,7 +584,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `ad_baublebar_job` | [BaubleBar: Analytics Engineer posting, posted October 20, 2026](https://boards.greenhouse.io/baublebar/jobs/8303479) | October 20, 2026 |
 | `ad_freestar_home` | [Freestar: Home page, no date shown, read December 23, 2026](https://freestar.com/) | December 23, 2026 |
 | `ad_maq` | [Confiant: MAQ Index 2026, covering 2025, read December 23, 2026](https://confiant.com/maqindex) | December 23, 2026 |
-| `ad_stagwell` | [Stagwell: Form 10-Q for the quarter ended September 30, 2026 (SEC), filing date not shown](https://www.sec.gov/Archives/edgar/data/0000876883/000087688326000033/stgw-20260930.htm) | September 30, 2026 |
+| `ad_stagwell` | [Stagwell: Form 10-Q for the quarter ended September 30, 2026 (SEC), filed October 29, 2026](https://www.sec.gov/Archives/edgar/data/0000876883/000087688326000033/stgw-20260930.htm) | October 29, 2026 |
 | `ad_productsup_ai` | [Productsup: Productsup launches AI channels, March 22, 2026](https://www.productsup.com/media/productsup-launches-AI-channels-to-power-product-discovery-in-AI/) | March 22, 2026 |
 | `ad_productsup_enrich` | [Productsup: Productsup AI Enrich, May 21, 2026](https://www.productsup.com/media/productsup-ai-enrich-news-page/) | May 21, 2026 |
 | `ad_iab` | [IAB: Digital Ad Revenue Climbs to Nearly $300B as IAB Celebrates 30 Year Anniversary, April 16, 2026](https://www.iab.com/news/digital-ad-revenue-climbs-to-nearly-300b-as-iab-celebrates-30-year-anniversary/) | April 16, 2026 |
@@ -581,23 +593,24 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `ad_google_safety` | [Google: 2025 Ads Safety Report, April 16, 2026](https://blog.google/products/ads-commerce/2025-ads-safety-report/) | April 16, 2026 |
 | `ad_mstate` | [MultiState: Twenty-four states now have comprehensive consumer privacy laws, October 28, 2026](https://www.multistate.us/insider/2026/10/28/twenty-four-states-now-have-comprehensive-consumer-privacy-laws) | October 28, 2026 |
 | `ad_mstate_feb` | [MultiState: All of the comprehensive privacy laws that take effect in 2026, February 4, 2026](https://multistate.us/insider/2026/2/4/all-of-the-comprehensive-privacy-laws-that-take-effect-in-2026) | February 4, 2026 |
-| `ad_tag` | [TAG on PR Newswire: US ad industry extends success in fight against fraud with fourth straight year of sub-1% IVT in TAG Certified Channels, 2024 (seen only in a search summary)](https://prnewswire.com/news-releases/us-ad-industry-extends-success-in-fight-against-fraud-with-fourth-straight-year-of-sub-1-ivt-in-tag-certified-channels-302290249.html) | 2024 |
+| `ad_tag` | [TAG on PR Newswire: US ad industry extends success in fight against fraud with fourth straight year of sub-1% IVT in TAG Certified Channels, October 29, 2024](https://prnewswire.com/news-releases/us-ad-industry-extends-success-in-fight-against-fraud-with-fourth-straight-year-of-sub-1-ivt-in-tag-certified-channels-302290249.html) | October 29, 2024 |
 | `ad_digiday` | [Digiday: Ad tech briefing, CTV ad costs rose nearly 20% in Q3 after adjusting for quality, December 1, 2026](https://digiday.com/media-buying/ad-tech-briefing-ctv-ad-costs-rose-nearly-20-in-q3-after-adjusting-for-quality/) | December 1, 2026 |
 | `ad_digiday_amazon` | [Digiday: Amazon's ads near $20 billion in Q3 as it bets on agentic AI to fuel further growth, October 30, 2026](https://digiday.com/media/amazons-ads-nears-20-billion-in-q3-as-it-bets-on-agentic-ai-to-fuel-further-growth/) | October 30, 2026 |
 | `ad_ppc_ttd` | [PPC Land: Trade Desk beat Q1 estimates, Wall Street downgraded it anyway, May 10, 2026](https://ppc.land/trade-desk-beat-q1-estimates-wall-street-downgraded-it-anyway/) | May 10, 2026 |
 | `ad_ppc_openx` | [PPC Land: Robert Horler becomes OpenX's third CEO since January, November 2, 2026](https://ppc.land/robert-horler-becomes-openxs-third-ceo-since-january/) | November 2, 2026 |
 | `ad_itbrief` | [IT Brief Australia: OpenX rebrands as the Intelligent SSP to cut ad complexity, April 15, 2026](https://itbrief.com.au/story/openx-rebrands-as-the-intelligent-ssp-to-cut-ad-complexity) | April 15, 2026 |
-| `ad_ppc_comcast` | [PPC Land: Comcast exits NBCUniversal and Sky in 12-month tax-free spin, 2026 (announcement June 29, 2026)](https://ppc.land/comcast-exits-nbcuniversal-and-sky-in-12-month-tax-free-spin/) | June 29, 2026 |
+| `ad_ppc_comcast` | [PPC Land: Comcast exits NBCUniversal and Sky in 12-month tax-free spin, June 29, 2026](https://ppc.land/comcast-exits-nbcuniversal-and-sky-in-12-month-tax-free-spin/) | June 29, 2026 |
 | `ad_adx_roundup` | [AdExchanger: Daily News Roundup, October 27, 2026](https://adexchanger.com/daily-news-roundup/tuesday-27102026) | October 27, 2026 |
 | `ad_reuters` | [The Star (Reuters): Google to appeal against part of US court's decision in monopoly case, April 18, 2025](https://www.thestar.com.my/tech/tech-news/2025/04/18/google-to-appeal-against-part-of-us-court039s-decision-in-monopoly-case) | April 18, 2025 |
 | `ad_techcrunch` | [TechCrunch: Google spared from ad business breakup, but judge orders changes to how it operates, September 2, 2026](https://techcrunch.com/2026/09/02/google-spared-from-ad-business-breakup-but-judge-orders-changes-to-how-it-operates/) | September 2, 2026 |
 | `ad_adx_remedy` | [AdExchanger: The Court Just Unsealed Judge Brinkema's Remedies Decision In The Google Ad Tech Antitrust Case, September 16, 2026](https://www.adexchanger.com/platforms/the-court-just-unsealed-judge-brinkemas-remedies-decision-in-the-google-ad-tech-antitrust-case-heres-your-tldr/) | September 16, 2026 |
-| `ad_eufine` | [Axios: Google hit with $3.5B fine in EU over ad tech antitrust, September 5, 2025 (seen only in a search summary)](https://www.axios.com/2025/09/05/google-eu-fine-ad-tech-antitrust) | September 5, 2025 |
+| `ad_eufine` | [Euronews: EU Commission hits Google with hefty €2.95 billion fine, September 5, 2025](https://www.euronews.com/2025/09/05/eu-commission-hits-google-with-hefty-295-billion-fine) | September 5, 2025 |
 | `ad_chartbeat` | [Android Headlines: Google search publisher traffic declines 40 percent, on Chartbeat data, October 1, 2026](https://androidheadlines.com/2026/10/google-search-publisher-traffic-declines-40-percent.html) | October 1, 2026 |
 | `ad_privsandbox` | [Google Privacy Sandbox blog: Update on Plans for Privacy Sandbox Technologies, October 17, 2025](https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies) | October 17, 2025 |
+| `ad_ps_apr25` | [Google Privacy Sandbox blog: Next steps for Privacy Sandbox and tracking protections in Chrome, April 22, 2025](https://privacysandbox.google.com/blog/privacy-sandbox-next-steps) | April 22, 2025 |
 | `ad_gpp` | [TV Technology: IAB Tech Lab Expands Global Privacy Frameworks With GPP Updates and DDRF V2 Release, October 23, 2025](https://www.tvtechnology.com/news/iab-tech-lab-expands-global-privacy-frameworks-with-gpp-updates-and-ddrf-v2-release) | October 23, 2025 |
 | `ad_foley` | [Foley: Updated CCPA Regulations Approved by California Office of Administrative Law, September 23, 2025](https://www.foley.com/insights/publications/2025/09/updated-ccpa-regulations-approved-by-california-office-of-administrative-law/) | September 23, 2025 |
-| `ad_benesch` | [Benesch: The privacy patchwork grows, Alabama, Louisiana, Oklahoma and Vermont join the compliance landscape, 2026 (seen only in a search summary)](https://www.beneschlaw.com/insight/the-privacy-patchwork-grows-alabama-louisiana-oklahoma-and-vermont-join-the-compliance-landscape/) | 2026 |
+| `ad_benesch` | [Benesch: The privacy patchwork grows, Alabama, Louisiana, Oklahoma and Vermont join the compliance landscape, October 12, 2026](https://www.beneschlaw.com/insight/the-privacy-patchwork-grows-alabama-louisiana-oklahoma-and-vermont-join-the-compliance-landscape/) | October 12, 2026 |
 | `ad_schain` | [PPC Land: Ad buyers face longer supply chains under IAB Tech Lab's schain 1.1, November 19, 2026](https://ppc.land/ad-buyers-face-longer-supply-chains-under-iab-tech-labs-schain-1-1/) | November 19, 2026 |
 | `ad_ftc` | [FTC: FTC, States Sue Amazon Over Secret Ad Surcharge Scheme, August 31, 2026](https://ftc.gov/news-events/news/press-releases/2026/08/ftc-states-sue-amazon-over-secret-ad-surcharge-scheme) | August 31, 2026 |
 | `ad_doj` | [US Department of Justice: Department of Justice Again Wins Substantial Relief Against Google, September 16, 2026](https://www.justice.gov/opa/pr/department-justice-again-wins-substantial-relief-against-google) | September 16, 2026 |
@@ -605,9 +618,21 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `ad_gpc` | [Global Privacy Control: Home page, no date shown, read December 23, 2026](https://globalprivacycontrol.org/) | December 23, 2026 |
 | `ad_tcf23` | [IAB Europe: All you need to know about the transition to TCF v2.3, December 15, 2025](https://iabeurope.eu/all-you-need-to-know-about-the-transition-to-tcf-v2-3/) | December 15, 2025 |
 | `ad_tcf24` | [IAB Europe: TCF Policies v5.0.b and Specifications v2.4, confirmation of the timeline (letter), July 16, 2026](https://iabeurope.eu/wp-content/uploads/TCF_V-CMP_comms_TCFpoliciesV5.0.bAndSpecificationsV2.4ConfirmationOf-theTimeline_160726_IABEurope.pdf) | July 16, 2026 |
-| `ad_coppa` | [Federal Register: Children's Online Privacy Protection Rule, April 22, 2025 (seen only in a search summary)](https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule) | April 22, 2025 |
+| `ad_coppa` | [Federal Register (govinfo.gov copy): Children's Online Privacy Protection Rule, final rule, April 22, 2025](https://www.govinfo.gov/content/pkg/FR-2025-04-22/html/2025-05904.htm) | April 22, 2025 |
 | `ad_viewability` | [Google Ad Manager Help: Overview of Viewability and Active View, no date shown, read December 23, 2026](https://support.google.com/admanager/answer/4524488) | December 23, 2026 |
 | `ad_gmc` | [Google Merchant Center Help: Product data specification, no date shown, read December 23, 2026](https://support.google.com/merchants/answer/7052112) | December 23, 2026 |
+| `ad_doj_2025` | [US Department of Justice: Department of Justice Prevails in Landmark Antitrust Case Against Google, April 17, 2025](https://www.justice.gov/opa/pr/department-justice-prevails-landmark-antitrust-case-against-google) | April 17, 2025 |
+| `ad_cppa_ab566` | [California Privacy Protection Agency: Governor Signs Groundbreaking Privacy Bill Making It Easier for Californians to Protect Their Personal Data, October 8, 2025](https://cppa.ca.gov/announcements/2025/20251008_2.html) | October 8, 2025 |
+| `ad_ortb_release` | [IAB Tech Lab on GitHub: OpenRTB v2.6-202611 release notes, November 18, 2026](https://github.com/InteractiveAdvertisingBureau/openrtb2.x/releases/tag/2.6-202611) | November 18, 2026 |
+| `ad_goog10q` | [Alphabet: Form 10-Q for the quarter ended September 30, 2026 (SEC), filed October 29, 2026](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm) | October 29, 2026 |
+| `ad_amzn_q3` | [Amazon: Amazon.com Announces Third Quarter Results, October 29, 2026](https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx) | October 29, 2026 |
+| `ad_fiducia` | [Fiducia (ANA benchmark partner): Always-On Measurement Separates the Leaders: ANA Q3 2026 Benchmark Shows Performance Gap Widening to 23.6 Points, November 19, 2026](https://www.fiducia.eco/post/always-on-measurement-separates-the-leaders-ana-q3-2026-benchmark-shows-performance-gap-widening-to) | November 19, 2026 |
+| `ad_isba` | [ISBA and PwC: Programmatic supply chain transparency study II, summary, January 18, 2023](https://www.isba.org.uk/system/files/media/documents/2023-01/ISBA%20%20PwC%20programmatic%20supply%20chain%20study%20II%20(summary)-%2018%20January%202023.pdf) | January 18, 2023 |
+| `ad_comcast` | [NBCUniversal: Comcast Announces Plans to Separate Media and Technology Businesses into Two Leading Public Companies, June 29, 2026](https://nbcuniversal.com/article/comcast-announces-plans-separate-media-and-technology-businesses-two-leading-public-companies) | June 29, 2026 |
+| `ad_openx_ceo` | [OpenX: OpenX Appoints Robert Horler as Chief Executive Officer to Lead The Intelligent SSP's Next Phase of Growth, November 2, 2026](https://www.openx.com/press-releases/openx-appoints-robert-horler-as-chief-executive-officer-to-lead-the-intelligent-ssps-next-phase-of-growth/) | November 2, 2026 |
+| `ad_launchmetrics` | [Launchmetrics: Home page, no date shown, read December 23, 2026](https://www.launchmetrics.com/) | December 23, 2026 |
+| `ad_launchmetrics_miv` | [Launchmetrics: What is MIV, edited June 9, 2026](https://www.launchmetrics.com/resources/blog/what-is-miv) | June 9, 2026 |
+| `ad_adx_judgment` | [AdExchanger: Google And The DOJ Filed Their Proposed Final Judgments In The Ad Tech Case, October 5, 2026](https://www.adexchanger.com/publishers/google-and-the-doj-filed-their-proposed-final-judgments-in-the-ad-tech-case-heres-what-theyre-still-arguing-about/) | October 5, 2026 |
 
 ### Construction and engineering (63 sources)
 

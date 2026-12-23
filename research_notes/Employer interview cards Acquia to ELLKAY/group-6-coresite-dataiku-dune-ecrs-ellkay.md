@@ -445,7 +445,7 @@ Web sources
 43. S43. ECRS, Gateway EDI reaches 100 supplier integrations, https://www.ecrs.com/resources/library/p/ecrs-expands-supply-chain-efficiency-with-gateway-edi-solution-reaching-100-supplier-integrations/, Dec 2024, seen as a search snippet 2026-12-23. Employer release (snippet).
 44. S44. ECRS, team page, https://www.ecrs.com/company/team/, seen as a search snippet 2026-12-23. Employer page (snippet).
 45. S45. Glassdoor, ECRS interview reviews seen as search snippets only, https://www.glassdoor.ca/Interview/ECRS-Interview-E353505-RVW97698237.htm and https://www.glassdoor.com/Interview/ECRS-Interview-E353505-RVW8504122.htm, seen 2026-12-23. Candidate reports (snippets).
-46. S46. The Shelby Report, "ECRS names Rosner Chief Revenue Officer", https://theshelbyreport.com/2026/03/10/ecrs-names-rosner-chief-revenue-officer/, published 2026-03-10, seen as a search result 2026-12-23. News.
+46. S46. The Shelby Report, news item on ECRS naming a new Chief Revenue Officer, published 2026-03-10, seen as a search result 2026-12-23. News. Title and address left out on 2026-12-23 (review): both name the Chief Revenue Officer, an executive below the CEO.
 47. S47. ELLKAY, careers and values, https://www.ellkay.com/careers, read 2026-12-23. Employer page.
 48. S48. ELLKAY, news page, https://www.ellkay.com/news, no dates shown, read 2026-12-23. Employer page.
 49. S49. ELLKAY, "ELLKAY Names Ajay Kapare CEO", https://www.ellkay.com/news/pr-ellkay-ajay-kapare-ceo-2025, published 2025-03-03, read 2026-12-23. Employer release.
@@ -521,7 +521,6 @@ Local files (paths from the repository root)
 [S43]: https://www.ecrs.com/resources/library/p/ecrs-expands-supply-chain-efficiency-with-gateway-edi-solution-reaching-100-supplier-integrations/
 [S44]: https://www.ecrs.com/company/team/
 [S45]: https://www.glassdoor.ca/Interview/ECRS-Interview-E353505-RVW97698237.htm
-[S46]: https://theshelbyreport.com/2026/03/10/ecrs-names-rosner-chief-revenue-officer/
 [S47]: https://www.ellkay.com/careers
 [S48]: https://www.ellkay.com/news
 [S49]: https://www.ellkay.com/news/pr-ellkay-ajay-kapare-ceo-2025

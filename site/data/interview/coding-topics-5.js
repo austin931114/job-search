@@ -262,7 +262,7 @@
             "        log.append('cleaned up')"
           ].join("\n"),
           note: "A client task took two chunks and was then cancelled, as a server does when the tab closes. The cancellation arrived in the model stream at its next `await`, its `finally` ran, then the endpoint's: the log read model sent one, model sent two, model call closed, client left: cancelled, cleaned up (tested). The docs say to re-raise `CancelledError` once the clean-up is done. [[py-asyncio-task]] A server-sent event stream has the type `text/event-stream`, and each message ends with a blank line. [[mdn-sse]]" },
-        { title: "The same endpoints in FastAPI (checked against the docs, not run)",
+        { title: "The same endpoints in FastAPI (tested with FastAPI 0.168.4 under uvicorn 0.58.0)",
           code: [
             "from fastapi import FastAPI, HTTPException, Request",
             "from fastapi.responses import StreamingResponse",
@@ -289,7 +289,7 @@
             "            yield chunk",
             "    return StreamingResponse(gen(), media_type='text/event-stream')"
           ].join("\n"),
-          note: "`StreamingResponse` takes an async generator, and FastAPI's docs warn that a generator can only be cancelled where it reaches an `await`. [[fa-custom]] Starlette, the toolkit FastAPI is built on, gives `await request.is_disconnected()` to check whether the client has dropped the connection. [[st-requests]] FastAPI is not installed here, so this block was not run." },
+          note: "`StreamingResponse` takes an async generator, and FastAPI's docs warn that a generator can only be cancelled where it reaches an `await`. [[fa-custom]] Starlette, the toolkit FastAPI is built on, gives `await request.is_disconnected()` to check whether the client has dropped the connection. [[st-requests]] With a stand-in job service, the endpoints returned the id, the status and a 404; a client that read 3 chunks and closed the connection left the log as model call closed, client left: cancelled, cleaned up (tested). FastAPI 0.135.0 and later also has `EventSourceResponse` in `fastapi.sse`: yield items from the endpoint with `response_class=EventSourceResponse`, and FastAPI sends each as JSON, adds a keep-alive ping every 15 seconds and sets `Cache-Control: no-cache` (tested). [[fa-sse]]" },
         { title: "Which structure for which jobs (PY-095)",
           head: ["Jobs", "Structure", "Why"],
           rows: [
@@ -335,7 +335,7 @@
       why: "Changing or extending a small app is 6 of 100 Python questions (our count): add metadata fields with suitable types to API endpoints while the interviewer plays product manager (PY-092, Elicit) [[elicit]]; design and build a refund feature in an existing repo with the AI assistant (PY-014, Capital One) [[c-capone-swe]]; add payment logic to an existing backend from the payment provider's docs, then talk about scaling (PY-029, Klaviyo AI engineer) [[c-klaviyo]]; build a small FastAPI app from older docs of a Python ORM (PY-028, the same report); read a file of coordinates and call a map API from its docs (PY-002, Stripe) [[c-stripe-swe]]; and a command-line tool with several cloud providers behind one interface (PY-089, HeyGen, prep site). [[p-heygen]]",
       what: "Read the code path end to end before typing. Change the API so old clients keep working: a new response field is extra, a new request field is optional with the old behavior as its default, and nothing is renamed. Any call that moves money carries an idempotency key, so a retry cannot pay twice.",
       more: [
-        { title: "Add fields without breaking clients (tested with pydantic 2.5.3 on Python 3.12.4, and with plain dicts in Python 3.14)",
+        { title: "Add fields without breaking clients (tested with pydantic 2.14.4 on Python 3.14)",
           code: [
             "from pydantic import BaseModel",
             "",
@@ -376,11 +376,11 @@
             "        self.seen[key] = (request, response)",
             "        return response"
           ].join("\n"),
-          note: "On a made-up payment of 5,000 cents: a refund of 2,000 with key k1 brought the refunded total to 2,000; the same request again with k1 returned the same answer and refunded nothing more; k2 brought it to 4,000; k3 was refused because only 1,000 was left; and k1 with a different amount was refused as a reused key (tested). Stripe's API works the same way: it saves the status and body of the first request made with a key, returns them on retries, errors when a retry's parameters differ, and removes keys after at least 24 hours. [[stripe-idem]]" },
+          note: "On a made-up payment of 5,000 cents: a refund of 2,000 with key k1 brought the refunded total to 2,000; the same request again with k1 returned the same answer and refunded nothing more; k2 brought it to 4,000; k3 was refused because only 1,000 was left; and k1 with a different amount was refused as a reused key (tested). Stripe's API v1 works the same way: it saves the status and body of the first request made with a key, returns them on retries, errors when a retry's parameters differ, and removes keys after at least 24 hours. Its API v2 instead tries to finish failed work on a retry and returns an updated answer. [[stripe-idem]]" },
         [
           "**Two retries at the same moment.** A dict in one process does not protect two servers. Insert the key into a table with a unique key before doing anything: SQLite refused a second insert of the same key (tested), so only one request goes on to refund.",
-          "**FastAPI with an ORM, at the level these rounds ask (checked against the docs, not run).** An ORM (object-relational mapper) maps classes to tables and objects to rows. FastAPI's tutorial uses SQLModel, built on SQLAlchemy and pydantic: a table model is a class with `table=True`; a dependency that `yield`s a `Session` gives each request its own; a create handler calls `session.add`, `session.commit` and `session.refresh`; and a read calls `session.get` and raises `HTTPException(status_code=404)` when nothing is found. [[fa-sql]]",
-          "**Docs that do not match the library.** Check what is installed first: `importlib.metadata.version('pydantic')` returned '2.5.3' here (tested). [[py-importlib]] Then read the docs for that version, and try one small call in the interpreter before building on it.",
+          "**FastAPI with an ORM, at the level these rounds ask (tested with FastAPI 0.168.4 and SQLModel 0.0.51: a create returned the new id, and an unknown id gave a 404).** An ORM (object-relational mapper) maps classes to tables and objects to rows. FastAPI's tutorial uses SQLModel, built on SQLAlchemy and pydantic: a table model is a class with `table=True`; a dependency that `yield`s a `Session` gives each request its own; a create handler calls `session.add`, `session.commit` and `session.refresh`; and a read calls `session.get` and raises `HTTPException(status_code=404)` when nothing is found. [[fa-sql]]",
+          "**Docs that do not match the library.** Check what is installed first: `importlib.metadata.version('pydantic')` returned '2.14.4' here (tested). [[py-importlib]] Then read the docs for that version, and try one small call in the interpreter before building on it.",
           "**Providers behind one interface (PY-089).** Write the interface first (create, list, delete), one class per provider, and a fake provider for the tests, as in A class design task: a small bank, with rules kept as data."
         ]
       ],

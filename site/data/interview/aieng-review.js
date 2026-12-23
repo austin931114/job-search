@@ -14,7 +14,7 @@
     { imp: "more", t: "RAG has two halves. Find out which half failed before you fix anything.",
       d: "**RAG** (retrieval-augmented generation) first finds passages, then asks the model to answer from them. If the right passage was not in the top results, it is a retrieval problem. If it was there and the answer is still wrong, it is a generation problem. 21 questions in our bank are about RAG [[bank]]." },
     { imp: "more", t: "Vector search alone misses exact codes and names.",
-      d: "Keyword search (BM25) finds an exact string such as an error code; embeddings find meaning. Anthropic's test cut failed retrievals by 49% with contextual embeddings plus keyword search, and by 67% with reranking added [[a_retr]]. Foundry IQ (formerly Azure AI Search) merges the two lists with reciprocal rank fusion [[az_rrf]]." },
+      d: "Keyword search (BM25) finds an exact string such as an error code; embeddings find meaning. Anthropic's test cut failed retrievals by 49% with contextual embeddings plus keyword search, and by 67% with reranking added [[a_retr]]. Foundry IQ (Azure AI Search) merges the two lists with reciprocal rank fusion [[az_rrf]]." },
     { imp: "more", t: "Filter by the user's permissions before the model sees a passage.",
       d: "OWASP lists leaks between users who share one vector store as a top risk, and asks for permission-aware stores [[owasp08]]. A prompt that says \"do not show HR files\" is not a permission check." },
     { imp: "more", t: "\"How do you know it works?\" needs a test set built from real cases.",

@@ -860,7 +860,7 @@ The 40 rows that section 5 left not Covered (37 Shallow, 3 Missing) were scored 
 | BI-140 | Shallow | Shallow, then Covered in the review (section 7) | Q dai-ex-11 (slicer Report Connections, timeline, drill by double-click), Q dai-ex-14 (a variance column and a formula rule against a stated limit), IT bi#dashboard (next: an executive dashboard in Excel, now with the anomaly flag) |
 | BI-141 | Shallow | Covered | Q dai-bi-14 (the LOOKUP formula), IT bi#tableau (next: YoY, and why a year filter blanks it) |
 | BI-144 | Shallow | Covered | IT analytics#ba-push (conflicting asks for one dashboard, three levels) |
-| BI-148 | Shallow | Covered | Q dai-bi-13 (Edit interactions), IT bi#dashboard (next: two slicers that disagree, Sync slicers) |
+| BI-148 | Shallow | Covered | Q dai-bi-13 (Edit interactions), IT bi#dashboard (next: two slicers that disagree, Sync slicers, and since the review in section 7, hidden visual filters) |
 | BI-159 | Shallow | Covered | IT analytics#ba-jira (board, work types, a workflow of statuses and transitions, a priority rule), IT analytics#ba-scrum (next: velocity times capacity) |
 
 ### Rows still not Covered
@@ -927,3 +927,28 @@ The calendar-based time intelligence line flagged in the first pass now says "st
 | A slicer connects only to PivotTables that share a data source (Q dai-ex-11) | Microsoft's slicer page above |
 | Refresh limits (ba-push: 8 a day on Pro), Direct Lake fallback (Q dai-bi-10), and partition refresh through XMLA or the enhanced refresh API (Q dai-bi-11) | The Microsoft pages already cited above |
 | The worked numbers in ba-push ($102,000 against $124,000), ba-process (40 of 4,800 working minutes; a 3.5-day difference in differences), Q dai-bi-03 (9,900 against 9,000 is 10%) and Q dai-bi-14 (minus 10%) | Recomputed by this check |
+
+## 7. Review of the BI and Excel items (2026-12-23)
+
+A review checked the Excel quiz items `dai-ex-01` to `dai-ex-12`, the Power BI and Tableau items `dai-bi-01` to `dai-bi-16`, and the 14 follow-ups and 16 sources this session added to the BI guide. It read the Microsoft, Tableau and Snowflake pages on 2026-12-23 and tested the formulas in LibreOffice Calc. It sampled 16 Covered rows: BI-077, BI-082, BI-083, BI-084, BI-099, BI-100, BI-103, BI-104, BI-106, BI-108, BI-109, BI-110, BI-112, BI-113, BI-141 and BI-148. All 16 hold at the depth the bank asks. BI-148 gained one line.
+
+### Rows closed or deepened
+
+| ID | What was added | Source |
+|---|---|---|
+| BI-102 | IT bi#tableau, next "Which Tableau visual does Power BI lack?": the box plot. Tableau's Show Me builds one. Power BI has no built-in box plot as of December 2026, so you add a custom visual from AppSource or draw it with a Python or R visual. | https://help.tableau.com/current/pro/desktop/en-us/buildexamples_boxplot.htm and https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview |
+| BI-107 | Q dai-ex-13: `=IF(A2="", "", COUNTIF($A$2:A2, A2)>1)` leaves blank IDs empty, and COUNTBLANK counts them, so they can be reported as missing IDs | https://support.microsoft.com/en-us/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842 (an empty criteria cell counts as 0) |
+| BI-140 | Q dai-ex-14: a variance column and the formula rule `=ABS($D2)>10%`, against a limit agreed in advance. The follow-up "Build an executive dashboard in Excel" in IT bi#dashboard now names it. | https://support.microsoft.com/en-us/office/use-formulas-to-apply-conditional-formatting-fed60dfa-1d3f-4e13-9ecb-f1951ff89d7f |
+| BI-148 (already Covered) | The follow-up "Two slicers make the totals disagree" now says to check each visual's own filters in the Filters pane: a hidden filter still applies. | https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-report-filter |
+
+### Facts fixed
+
+| Item | Was | Now | Source |
+|---|---|---|---|
+| Q dai-ex-07 | Older versions need a helper column | Excel 2019 and older can also use INDEX with MATCH on the two multiplied tests, entered with Ctrl+Shift+Enter | https://support.microsoft.com/en-us/office/guidelines-and-examples-of-array-formulas-7d94a64e-3ff3-4686-9372-ecfd5caa57c7 |
+| Q dai-ex-09 | The Error Checking button converts text dates | It offers that for text dates with a two-digit year; DATEVALUE in a helper column fixes the others | https://support.microsoft.com/en-us/office/convert-dates-stored-as-text-to-dates-8df7663e-98e6-4295-96e4-32a67ec0a680 |
+| Q dai-bi-10 | Direct Lake needs a Fabric capacity (an F SKU) | An F SKU, or an older Premium (P) capacity until its subscription ends | https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview and https://learn.microsoft.com/en-us/power-bi/support/premium-migration-overview |
+| Q dai-bi-11 and the bi#service follow-up on one old partition | Partition refresh on Premium, Premium Per User or Embedded | Adds a Fabric capacity, which has the XMLA endpoint too | https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-connect-tools |
+| Source pbi-storage | Old page title | "Table storage mode in Power BI semantic models" | The page itself |
+
+The tags of all 30 items match the rows behind them. The Snowflake line in IT bi#speed (a new standard warehouse is Gen2 by default in most regions) is correct: https://docs.snowflake.com/en/user-guide/warehouses-gen2

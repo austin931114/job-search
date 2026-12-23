@@ -128,7 +128,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       lg_persist: { g: DOC, t: "LangGraph: persistence, checkpointers and stores", u: LG + "persistence" },
       lg_interrupts: { g: DOC, t: "LangGraph: interrupts for a person in the loop", u: LG + "interrupts" },
       llamaindex: { g: DOC, t: "LlamaIndex framework documentation", u: "https://developers.llamaindex.ai/python/framework/" },
-      az_rrf: { g: DOC, t: "Foundry IQ (Azure AI Search, renamed in November 2026): hybrid search scoring with reciprocal rank fusion", u: "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking" },
+      az_rrf: { g: DOC, t: "Foundry IQ (Azure AI Search): hybrid search scoring with reciprocal rank fusion", u: "https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking" },
       ragas: { g: DOC, t: "Ragas: the faithfulness metric", u: "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/" },
       hf_gen: { g: DOC, t: "Hugging Face Transformers: generation strategies (greedy, sampling, beam search)", u: "https://huggingface.co/docs/transformers/generation_strategies" },
       hf_quant: { g: DOC, t: "Hugging Face Transformers: quantization overview", u: "https://huggingface.co/docs/transformers/main/en/quantization/overview" },

@@ -745,7 +745,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "",
       "Not remembering suppliers you managed sounds like you did not manage them."
     ],
-    "s": "https://careers.microsoft.com/v2/global/en/hiring-tips",
+    "s": "https://www.ismworld.org/globalassets/pub/docs/210-ethics-book.pdf",
     "from": [
       "supply-gaps-2026-12-23:pr-22"
     ]
@@ -794,7 +794,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "dc-capacity"
     ],
     "imp": {
-      "dc-capacity": "less"
+      "dc-capacity": "more"
     },
     "q": "Talks with a supplier have stalled on price for an hour. What is most likely to move them?",
     "o": [

@@ -27,7 +27,7 @@
         { title: "The minimum detectable effect (tested in python3)", items: [
           "**What it is.** The minimum detectable effect (MDE) is the smallest true effect the test will detect as often as its power says, usually 80% of the time. [[em-mde]] Set it to the smallest effect worth finding, and the sample size follows from it.",
           "**Turned around.** From the users you have: MDE is about the square root of 16 x variance / n. On a 10% base with 10,000 users per group, that is about 1.2 points; with 40,000 per group, 0.6 points. Four times the users halves the MDE.",
-          "**Power below the MDE.** With 14,400 per group the MDE is 1 point. If the true lift is only half a point, the test finds it about 29% of the time, not 80%. So a flat result means \"probably smaller than about 1 point\", not \"no effect\".",
+          "**Power below the MDE.** With 14,400 per group the MDE is 1 point. If the true lift is only half a point, the test finds it about 29% of the time, not 80%. So a flat result does not mean \"no effect\": report the interval, whose top can still be as high as about 1.4 points here (tested).",
           "**Absolute or relative.** 1 point on a 10% base (10% to 11%) is a 10% relative lift. Say which one you mean, because they differ on every other base. [[em-mde]]"
         ] },
         { title: "Evaluating a ranking model, such as ads ranking (awareness level)", items: [
@@ -67,7 +67,7 @@
       more: [
         { head: ["Mistake", "What it does", "What to do"], rows: [
           ["Peeking", "Checking ten times makes what looks like 1% significance really 5%. Testing after every visitor, up to 150, gave false wins 26.1% of the time [[miller]]", "Fix the size and end date first. Look early only with a method planned for it"],
-          ["Many metrics", "With 20 metrics at 5% and no real change, the chance of at least one false win is 64%", "Name one primary metric. For several tests, compare each p with 0.05 divided by the number of tests (Bonferroni) [[psu-bonf]]"],
+          ["Many metrics", "With 20 independent metrics at 5% and no real change, the chance of at least one false win is 64%; metrics that move together give less", "Name one primary metric. For several tests, compare each p with 0.05 divided by the number of tests (Bonferroni) [[psu-bonf]]"],
           ["Novelty", "Interest in something new fades, so early effects are not always stable. Primacy is the opposite: an effect that grows as users learn [[novelty]]", "Plot the effect by day or by week of exposure"],
           ["A bad split", "The groups differ in who got in, not only in the change. Microsoft finds it in about 6% of its tests [[ms-srm]]", "Chi-square test on the counts. Stop and find the cause if p is below 0.0005"]
         ] },
@@ -93,7 +93,7 @@
       basis: "know",
       next: [
         { q: "The split is 50,600 to 49,400. Does that matter?", a: "Yes. Chi-square is 14.4 and p is about 0.00015, below Microsoft's 0.0005 line. Find the cause, such as a redirect or a filter after assignment, before reading any result. [[ms-srm]]" },
-        { q: "We tracked 12 metrics and two moved. Good news?", a: "With 12 metrics at 5% and no real effect, the chance of at least one false win is about 46%. Look at the primary metric; treat the others as ideas for the next test, or use 0.05 / 12 for each." },
+        { q: "We tracked 12 metrics and two moved. Good news?", a: "With 12 independent metrics at 5% and no real effect, the chance of at least one false win is about 46%, less if they move together. Look at the primary metric; treat the others as ideas for the next test, or use 0.05 / 12 for each." },
         { q: "How would you tell novelty from a real effect?", a: "Plot the lift by days since each user first saw the change. If it falls toward zero, it was novelty; if it holds or grows, it is real, or even primacy. [[novelty]]" },
         { q: "Can we ever look early?", a: "Yes, if the rule was set before the test: a method built for repeated looks, with a stricter threshold at each look, or a rule to stop early only for harm. Miller shows how much stricter the threshold must be. [[miller]]" }
       ],
@@ -191,7 +191,7 @@
         ] },
         "South's interval includes zero, so its drop may be noise. If you had planned the region split, say so; if you found it after the test, treat it as a new question to test.",
         "**A flat result.** \"Not significant\" does not mean \"no effect\". Report the interval, such as -0.3 to +0.9 points, and ask whether a gain as big as +0.9 would matter. If it would, the test was too small to decide.",
-        { title: "Launch metrics in SQL from messy logs (tested in SQLite)", code: "with first_assign as (            -- one row per user: the first assignment\n  select user_id, min(assigned_at) as assigned_at,\n         count(distinct variant) as n_variants, min(variant) as variant\n  from assignments group by user_id\n),\nclean as (                        -- drop users who saw both versions\n  select user_id, variant, assigned_at from first_assign where n_variants = 1\n),\nper_user as (                     -- only orders after assignment\n  select c.user_id, c.variant, count(o.user_id) as orders_after,\n         coalesce(sum(o.amount), 0) as spend_after\n  from clean c\n  left join orders o on o.user_id = c.user_id and o.ordered_at >= c.assigned_at\n  group by c.user_id, c.variant\n)\nselect variant, count(*) as users,\n       sum(orders_after > 0) as buyers,\n       round(1.0 * sum(orders_after > 0) / count(*), 3) as conversion,\n       round(avg(spend_after), 2) as spend_per_user\nfrom per_user group by variant order by variant;", note: "On 8 made-up users, one of whom saw both versions and two of whom ordered before assignment, it returns control 3 users at 0.333 and treatment 4 users at 0.75. The left join keeps users with no orders, so they count as zeros." }
+        { title: "Launch metrics in SQL from messy logs (tested in SQLite, DuckDB and PostgreSQL)", code: "with first_assign as (            -- one row per user: the first assignment\n  select user_id, min(assigned_at) as assigned_at,\n         count(distinct variant) as n_variants, min(variant) as variant\n  from assignments group by user_id\n),\nclean as (                        -- drop users who saw both versions\n  select user_id, variant, assigned_at from first_assign where n_variants = 1\n),\nper_user as (                     -- only orders after assignment\n  select c.user_id, c.variant, count(o.user_id) as orders_after,\n         coalesce(sum(o.amount), 0) as spend_after\n  from clean c\n  left join orders o on o.user_id = c.user_id and o.ordered_at >= c.assigned_at\n  group by c.user_id, c.variant\n)\nselect variant, count(*) as users,\n       sum(case when orders_after > 0 then 1 else 0 end) as buyers,\n       round(1.0 * sum(case when orders_after > 0 then 1 else 0 end) / count(*), 3) as conversion,\n       round(avg(spend_after), 2) as spend_per_user\nfrom per_user group by variant order by variant;", note: "On 8 made-up users, one of whom saw both versions and two of whom ordered before assignment, it returns control 3 users at 0.333 and treatment 4 users at 0.75. The left join keeps users with no orders, so they count as zeros. The case when form works in every dialect; PostgreSQL cannot sum a true or false value. Dropping users who saw both versions is safe only if they are few and about equal in both groups; otherwise keep each one in the first group they were assigned." }
       ],
       breaks: [
         "**Reading a segment found after the test as a result.** It is a hypothesis for the next test.",
@@ -226,7 +226,7 @@
           ["Difference in differences", "", "", "+4 hours"]
         ] },
         "500 drivers x 4 hours x $24 of margin an hour is $48,000 a week. The bonus costs 500 x $50 = $25,000, so it pays by about $23,000 a week, if the trends were parallel.",
-        "**Parallel trends.** The difference between the groups must stay constant over time without the change. It is the hardest assumption to meet, and there is no statistical test for it: look at many periods before the change. Use robust standard errors, because weeks in a row are correlated. [[did-cu]]",
+        "**Parallel trends.** The difference between the groups must stay constant over time without the change. It is the hardest assumption to meet, and no statistical test can prove it: look at many periods before the change. Use robust standard errors, because weeks in a row are correlated. [[did-cu]]",
         "**As a regression:** hours = b0 + b1 x treated + b2 x after + b3 x (treated x after). b3 is the difference in differences."
       ],
       breaks: [
@@ -257,7 +257,7 @@
       what: "Tell one test you ran as a short story with the statistics inside: the goal, the metric, the unit, the size, the test you used and why, the result with its range, and what was decided.",
       more: [
         { title: "Which test to name", head: ["Your outcome per user", "Test", "Why it fits"], rows: [
-          ["Yes or no, such as converted", "Two-proportion z-test, or chi-square on the 2 x 2 table", "On a 2 x 2 table the chi-square statistic is the square of the z statistic, so they agree [[psu-chisq]]"],
+          ["Yes or no, such as converted", "Two-proportion z-test, or chi-square on the 2 x 2 table", "On a 2 x 2 table the chi-square statistic, without the continuity correction, is the square of the z statistic, so they agree [[psu-chisq]]"],
           ["An amount, such as spend", "Two-sample t-test", "With large samples the mean is close to normal even for skewed data [[psu-twoprop]]"],
           ["Three or more versions", "ANOVA, then Tukey or Bonferroni comparisons", "One test first, then the pairs [[psu-anova]]"]
         ] },
@@ -278,7 +278,7 @@
       a: "At [the team], we wanted to know whether [the change] would raise [the outcome], because [why it mattered]. I chose [the primary metric] and watched [one guardrail]. We randomized [the unit, such as users at sign-up], and I sized the test for [the smallest effect worth finding], which needed about [number] users per group, so we ran [length]. The outcome was [yes or no per user, or an amount], so I used [a two-proportion z-test, or a t-test], because [the reason: a rate per user, or a mean with a large sample]. Before reading it, I checked that the split matched the plan. The result was [the change], with a 95% interval of [range]. We decided to [decision]. Looking back, I would [one change], because [reason].",
       basis: "frame",
       next: [
-        { q: "Why a z-test and not a chi-square test?", a: "For a yes or no outcome in two groups they give the same answer: the chi-square statistic is the square of z. [[psu-chisq]]" },
+        { q: "Why a z-test and not a chi-square test?", a: "For a yes or no outcome in two groups they give the same answer: the chi-square statistic is the square of z. Some software, such as SciPy by default, adds a continuity correction to a 2 x 2 table, which makes the p-value a little larger (tested). [[psu-chisq]]" },
         { q: "Spend is skewed. Was a t-test safe?", a: "With thousands of users per group, the average is close to normal even when spend is skewed, so yes. I would also check the median or trim extreme values to see that one big buyer did not drive the result." },
         { q: "What would you do differently?", a: "Name one real weakness: a test that was too small, a metric chosen late, or a split you did not check. Then say what you do now instead." }
       ],

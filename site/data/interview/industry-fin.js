@@ -135,7 +135,7 @@
           ["Take rate", "Revenue / GMV", "Affirm: 8.79% in that quarter [[fin_affirm_q1]]"],
           ["RLTC (revenue less transaction costs)", "Revenue minus the credit, funding and processing costs of the loans", "Affirm: $617.1 million, 4.3% of GMV; its target is 3.75% to 4.0% [[fin_affirm_q1]]"],
           ["Authorization (approval) rate", "Approved payment attempts / all attempts", "No public typical number, so don't quote one. Spreedly sells routing to raise it [[fin_spreedly_price]]"],
-          ["VAMP ratio (Visa)", "(Fraud reports + disputes) / settled online card sales, per month, all counted by number, not by dollars","A merchant is flagged at 1.5% and 1,500 counts since April 1, 2026 (it was 2.2%) [[fin_vamp]]"],
+          ["VAMP ratio (Visa)", "(Fraud reports + disputes) / settled online card sales, per month, all counted by number, not by dollars", "A merchant is flagged at 1.5% and 1,500 counts since April 1, 2026 (it was 2.2%) [[fin_vamp]]"],
           ["Stablecoin reserve income", "Average reserves x the interest rate they earn", "Circle: $657.6 million at 3.5% in Q3 2026. Coinbase's share: $306.9 million [[fin_circle fin_coin_q3]]"],
           ["Non-trading revenue (Coinbase)", "Subscription and services revenue / net revenue", "49% of $1.16 billion in Q3 2026 [[fin_coin_q3]]"]
         ]

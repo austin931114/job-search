@@ -38,9 +38,9 @@ Typical: 2 to about 5 rounds in AI and ML reports (as of 2025 to 2026; [15] [16]
 ## What each round tests, and how to prepare (More important)
 
 ### Online assessment (More important)
-- Format only, no items. UHG: "Some positions require an online assessment" (as of 2026-12-23; [1]). Reported: a coding quiz, then a recorded video (as of 2025-11; [16]); the February 2026 feature-building round (as of 2026-03-30; [13]); HackerRank with coding, SQL and multiple choice, and 6 easy coding questions in 170 minutes (older sources, 2019 and 2020, so the platform may have changed; [17]) [candidate reports only].
+- Format only, no items. UHG: "Some positions require an online assessment" (as of 2026-12-23; [1]). Reported: a coding quiz, then a recorded video (as of 2025-11; [16]); the February 2026 feature-building round (as of 2026-03-30; [13]); a proctored CodeSignal first screen rated hard, "basic MCP questions" then live coding, only basic syntax given for reference (US AI/ML Engineer, as of 2026-11-02; [35]); HackerRank with coding, SQL and multiple choice, and 6 easy coding questions in 170 minutes (older sources, 2019 and 2020; [17]) [candidate reports only].
 - Other 2026 UHG postings with this title ask for "basic software engineering concepts, data structures, and algorithms" (as of 2026-12-23; [33]).
-- Prepare: easy problems in Python against a 45-minute timer, and one practice of adding a feature to code you did not write.
+- Prepare: easy to medium problems in Python against a 45-minute timer with no outside help, and one practice of adding a feature to code you did not write.
 
 ### Recorded HireVue answers (More important)
 - Topics only: yourself, your projects, why Optum, why you would be a great candidate (undated; [16]); a 2022 UHG recorded interview asked for a self-introduction and the hardest feedback you had received (older source, 2022-10, the only dated recorded-question report; [19]) [candidate reports only]. It is one-way, so there are no follow-ups.
@@ -48,7 +48,7 @@ Typical: 2 to about 5 rounds in AI and ML reports (as of 2025 to 2026; [15] [16]
 
 ### Recruiter screen (More important)
 - UHG recruiters say to bring "prior work examples" for each responsibility and qualification in the posting (as of 2026-12-23; [3]).
-- Expect [inferred from JD]: your Java level; remote work; why healthcare; and, per report 047, why your last full-time role ended in March 2026 ([32]). Pay: ask for the range at the recruiter screen and give a number inside the posted $77,000 to $137,600 (as of 2026-12-18; [5]; see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`).
+- Expect [inferred from JD]: your Java level; remote work; why healthcare; and, per report 047, why your last full-time role ended in March 2026 ([32]). Pay: give a number inside the posted $77,000 to $137,600 ([5]; see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`).
 - Ask: is requisition 2394474 still being filled, or is there a sister posting? Which test applies? May you use AI in any round? Follow-up depth: not reported.
 
 ### Technical: coding and your resume (More important)
@@ -57,7 +57,7 @@ Typical: 2 to about 5 rounds in AI and ML reports (as of 2025 to 2026; [15] [16]
 - AI and ML reports: Python and pandas coding, SQL coding (as of 2025; [16]) [candidate reports only].
 
 ### Technical: ML and LLM concepts (More important)
-- Reported (4 reports): binomial probability, with one panelist on statistics and one on programming and ML algorithms (Bengaluru, as of 2025-05; [16]); case studies with ML and deep learning concepts (as of 2025; [16]); LLMs, LoRA, GRPO, QLoRA and transformer architecture right after live coding (undated; [16]); bias and variance, overfitting, imbalanced data and deployment (UHG, Minnetonka, older source, 2024-07, kept as a US report; [17]) [candidate reports only]. A Blind reply on an older lead-role interview, not naming Optum, recalled quantization, catastrophic forgetting, RAG and knowledge graphs (as of 2025-11-13; [18]) [candidate reports only].
+- Reported (4 reports): binomial probability (Bengaluru, as of 2025-05; [16]); case studies with ML and deep learning concepts (Bengaluru, interviewed December 2024; [16]); LLMs, LoRA, GRPO, QLoRA and transformer architecture right after live coding (undated; [16]); bias and variance, overfitting, imbalanced data and deployment (UHG, Minnetonka, older source, 2024-07, kept as a US report; [17]) [candidate reports only].
 - Follow-up depth: the one chain went from code into model internals ([16]). Expect [inferred from JD]: what LoRA changes, why QLoRA saves memory, when fine-tuning beats RAG. You fine-tuned with QLoRA and Unsloth ([32]), so they may push here.
 
 ### Technical: AI design (More important)
@@ -79,7 +79,7 @@ Typical: 2 to about 5 rounds in AI and ML reports (as of 2025 to 2026; [15] [16]
 
 - (More important) UnitedHealth Group runs UnitedHealthcare (insurance) and Optum (care, pharmacy, data and technology, financial services). Q3 2026 revenue was $112.7 billion, Optum's $66.9 billion (as of 2026-10-13; [23] [24]); for 2027 it guides revenue above $457 billion and no Medicare Advantage growth (as of 2026-12-16; [25] [26]).
 - (More important) The team: UHG's careers site shows about 28 Optum Health Financial Tech openings, mostly AI/ML engineering, architecture and software (as of 2026-12-23; [7]). Optum Financial uses AI to flag high-risk and deepfake callers in member support and is exploring AI for payment reconciliation (undated and as of 2026-07; [9] [10]). The team's tie to Optum Financial is likely, not confirmed.
-- (More important) Scrutiny: STAT reported AI use in fraud detection, clinical notes, claims and billing codes, and that patients may not know when AI shapes their care (as of 2026-04-06; [22]). UHG disclosed criminal and civil DOJ investigations of its Medicare business in July 2025 ([28]); on 2026-12-15 a judge dismissed with prejudice the DOJ civil case over at least $2.1 billion of Medicare Advantage billing ([27]). The criminal probe's status was not found (as of 2026-12-23).
+- (More important) Scrutiny: STAT reported AI use in fraud detection, clinical notes, claims and billing codes, and that patients may not know when AI shapes their care (as of 2026-04-06; [22]). UHG disclosed criminal and civil DOJ investigations of its Medicare business in July 2025 ([28]); in a ruling reported on 2026-12-15, a judge dismissed with prejudice the DOJ civil case over about $2.1 billion of Medicare Advantage billing ([27]). The criminal probe's status was not found (as of 2026-12-23).
 - Leadership: Stephen Hemsley returned as CEO in May 2025 after Andrew Witty stepped down (as of 2025-05; [29]).
 - Cost pressure: 2026 raises were capped at 0% to 2% amid layoffs (as of 2026-02-27; [30]); New Jersey WARN notices covered 572 Optum roles, mostly Optum Care (as of 2025-10; [31]). No cut was found in this team (as of 2026-12-18; [32]).
 
@@ -100,23 +100,23 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: resume grilling in every detailed report.
 - More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: probability, bias and variance, LoRA and QLoRA reported.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`, [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: Python and pandas coding, the clean-then-serve task, and easy array and stack problems under time.
-- More important: [Online tests](../../site/subject.html?id=tests) `tests`, [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: an assessment for some positions and recorded interviews; the HireVue topic cites UHG's rules.
+- More important: [Online tests](../../site/subject.html?id=tests) `tests`, [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`, [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: an assessment for some positions, a proctored CodeSignal screen in an October 2026 report, HackerRank in older UHG reports, and recorded interviews; the HireVue topic cites UHG's rules.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: the honest answer to "do you know Java?" and Java's core ideas.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`, [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: SQL coding reported; PHI rules at a health company; six values and preset video questions.
-- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: it names Optum throughout: who pays whom (claims, the medical loss ratio, PMPM, value-based care), the January 2027 FHIR API deadline that touches Optum, the rule that a licensed clinician makes the medical call when AI assists a coverage decision, UnitedHealth's 2025 and 2026 timeline, and a ready Optum sentence for "why us" (added to the site 2026-12-23).
+- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: it names Optum throughout: claims and the medical loss ratio, the January 2027 FHIR API deadline, the rule that a licensed clinician makes the medical call when AI assists a coverage decision, and a ready Optum sentence for "why us".
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Docker](../../site/subject.html?id=docker) `docker`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`, [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: the API, Dockerfile, GitHub Actions and Kubernetes steps of a December 2025 data engineering loop.
-- Less important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code` (HackerRank in older UHG reports), [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other` (its Codility topic counts one Optum report), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (the 2026 feature round), [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving` (the March 2026 question).
+- Less important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other` (its Codility topic counts one Optum report), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (the 2026 feature round), [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving` (the March 2026 question).
 - Less important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`, [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`, [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`, [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Azure operations](../../site/subject.html?id=azure) `azure`, [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: named in the posting; no reports either way.
 - Can skip: none. No evidence shows a round leaves out a topic the posting names.
 
 Missing from the site:
 - Spring Boot basics (dependency injection, REST controllers, exception handlers) and Java collections and streams: required, and a 2025 Optum loop asked each, then asked for code. `langs` covers Java's core ideas but not Spring.
 - Angular basics: named in the posting; the site has no text on it.
-- Health savings accounts and Optum Financial's payment products: `ind-health` now explains who pays whom and the claim flow, but has no text on HSAs or Optum Financial.
+- Health savings accounts and Optum Financial's payment products: not in `ind-health`.
 
 ## Gaps and how to answer them (Less important)
 
-- Java, Spring Boot, Kafka: answer as in the 15-minute version. Report 047 suggests building a small Spring Boot REST service that calls an LLM and publishes to Kafka before an interview, and naming it only once it exists (as of 2026-12-18; [32]).
+- Java, Spring Boot, Kafka: answer as in the 15-minute version. Report 047 suggests building a small Spring Boot REST service that calls an LLM and publishes to Kafka, and naming it only once it exists ([32]).
 - Front end: React and Next.js are in your skills list with no project bullet ([32]). Say what you built, and no more.
 - Healthcare: no healthcare employer. Use the cancer detection model, and know PHI terms from `health`.
 - The gap since March 2026: freelance AI engineer since August 2023, available now ([32]).
@@ -124,7 +124,7 @@ Missing from the site:
 ## Sources (Can skip)
 
 1. UnitedHealth Group, "Hiring process", https://www.unitedhealthgroup.com/careers/en/hiring-process.html, accessed 2026-12-23.
-2. UnitedHealth Group, "Digital video interviewing", https://unitedhealthgroup.com/careers/en/hiring-process/advice/digital-video-interviewing.html, search summary 2026-12-23.
+2. UnitedHealth Group, "Digital video interviewing", https://unitedhealthgroup.com/careers/en/hiring-process/advice/digital-video-interviewing.html, which now opens the "Interview tips" page (up to 3 minutes per answer, up to 3 takes in most cases, a practice question; it does not name HireVue), read 2026-12-23.
 3. UnitedHealth Group careers blog, "Preparing for the hiring process at UHG", https://www.unitedhealthgroup.com/careers/en/job-seeker-resources/blog/preparing-for-the-hiring-process-at-uhg.html, undated, accessed 2026-12-23.
 4. UnitedHealth Group, "Mission and values", https://www.unitedhealthgroup.com/mission, accessed 2026-12-23.
 5. UnitedHealth Group, "Associate AI/ML Engineer" (requisition 2394474), the URL above, posted 2026-12-16, archived in report 047 on 2026-12-18; HTTP 404 on 2026-12-23.
@@ -138,7 +138,7 @@ Missing from the site:
 13. LeetCode Discuss, Optum Senior Software Developer, https://leetcode.com/discuss/post/7564051/optum-interview-senior-software-develope-eobt/, February 2026, comments to 2026-03-30.
 14. LeetCode Discuss, job switch 2025 to 2026, https://leetcode.com/discuss/post/8289157/job-switch-attempt-2025-26-4-years-exp-s-bo7h/, 2026-05-23.
 15. Jointaro, Optum Associate AI/ML Engineer, Pune, July 2026, https://www.jointaro.com/interviews/companies/optum/experiences/associate-aiml-engineer-pune-maharashtra-july-1-2026-no-offer-negative-f037b5d2/, search summary.
-16. Glassdoor, Optum interview reviews, for example https://www.glassdoor.co.in/Interview/Optum-Interview-E2409113-RVW96975056.htm and reviews RVW97407563, RVW102158211, RVW101426440, RVW71780700, search snippets, 2026-12-23.
+16. Glassdoor, Optum interview reviews, for example https://www.glassdoor.co.in/Interview/Optum-Interview-E2409113-RVW96975056.htm (AI/ML Engineer, Bengaluru, interviewed December 2024) and reviews RVW97407563, RVW102158211, RVW101426440, RVW71780700 (a 2022 US candidate whose first step was HireVue), search snippets; these five pages read in full 2026-12-23.
 17. Glassdoor, UnitedHealth Group interview reviews, for example https://www.glassdoor.com/Interview/UnitedHealth-Group-Interview-E1991-RVW14690211.htm and reviews RVW24908692, RVW101066681, search snippets.
 18. Blind, "United Health Group (Optum) Lead AI/ML engineer interview", https://www.teamblind.com/post/united-health-group-optum-lead-ai-ml-engineer-interview-ziafzgzy, 2024-06-28, reply 2025-11-13.
 19. 1point3acres, thread 529185 (2019) and an October 2022 thread, https://www.1point3acres.com/bbs/thread-529185-1-1.html, search summaries.
@@ -156,3 +156,5 @@ Missing from the site:
 31. Becker's Payer, Optum New Jersey layoffs, https://www.beckerspayer.com/workforce/optum-to-lay-off-572-across-new-jersey/, 2025-10.
 32. This repository, evaluation report 047, [047](../reports/047-optum-2026-12-18.md), 2026-12-18.
 33. This repository, `research_notes/Data and AI interview verification/coverage-ai-eng.md` (other 2026 UHG postings with this title), read 2026-12-23.
+34. UHG, "Associate Software Engineer" (requisition 2397898), Minneapolis, telecommute anywhere in the US, posted 2026-11-06, https://careers.unitedhealthgroup.com/job/minneapolis/associate-software-engineer/34088/102958121536, read 2026-12-23.
+35. Glassdoor, Optum AI/ML Engineer review posted 2026-11-02 (interviewed October 2026, location given in Virginia; a proctored CodeSignal first round), on the page https://www.glassdoor.com/Interview/Optum-Interview-E2409113-RVW97407563.htm, read 2026-12-23.

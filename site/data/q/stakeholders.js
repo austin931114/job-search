@@ -323,6 +323,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "A teammate you do not manage has missed two dates on your program. What is your first step?",
     "o": [
       "Report it to their manager today",
@@ -355,6 +358,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "The business wants a new feature, but engineering keeps losing hours to the same repeat bugs. What is the best first move?",
     "o": [
       "Build the feature first, because the business asked",
@@ -386,7 +392,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
-    "q": "A design decision is made in a meeting at 9 a.m. Eastern, while the team in Singapore is asleep. What does GitLab's handbook suggest?",
+    "imp": {
+      "pm": "more"
+    },
+    "q": "A design decision is made in a meeting at 9 a.m. Eastern, after the working day in Singapore has ended. What does GitLab's handbook suggest?",
     "o": [
       "Treat the decision as final, since enough people were there",
       "Record the meeting, write the decision down, and leave it open 24 to 48 hours for their input",
@@ -396,7 +405,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "GitLab's all-remote meetings page says to record meetings that span time zones and, when a meeting is outside some participants' hours, to consider leaving decisions open for 24 to 48 hours. Rotating meeting times and writing decisions down keep one location from always missing out.",
+    "e": "GitLab's all-remote meetings page says to consider recording meetings that span time zones and, when a meeting is outside some participants' hours, to consider leaving decisions open for 24 to 48 hours. Rotating meeting times and writing decisions down keep one location from always missing out.",
     "w": [
       "People who could not attend lose their say, and the decision may miss what they know.",
       "",

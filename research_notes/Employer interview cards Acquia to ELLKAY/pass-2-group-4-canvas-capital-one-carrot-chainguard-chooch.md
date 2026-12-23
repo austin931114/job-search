@@ -87,6 +87,11 @@ Not searched, because the budget ran out: Jointaro, Prepfully, LeetCode Discuss,
 
 - No candidate report for any Canvas Medical role. The length and format of the troubleshooting step, and whether AI tools are allowed in it, are unknown. Whether the April 2026 listing was real.
 
+### Review 2026-12-23
+- The Lever API [P20] (https://api.lever.co/v0/postings/canvasmedical?mode=json) was read in full on 2026-12-23: none of the 6 postings describes interview steps, so the "part read" caveat is closed.
+- Aggregators [P21]: the Upfront listing (https://jobs.upfront.com/companies/canvas-medical/jobs/73239155-technical-support-specialist, read 2026-12-23) shows this title, remote, USD 80k to 100k a year plus equity, posted 6+ months ago and no longer accepting applications; the remoterocketship listing returned 404. So the same title was open earlier in 2026, though the 2026-04-03 date itself is on neither page.
+- The Ashby board [P19], read again on 2026-12-23 (https://api.ashbyhq.com/posting-api/job-board/canvas-medical?includeCompensation=true), lists the same 6 jobs, this one still open.
+
 ---
 
 ## 2. Capital One: Associate, Data Scientist, US Card (requisition R1005289), tracker row 42
@@ -250,6 +255,17 @@ The card already cites, as checked on 2026-12-16: the "What to expect" page (car
 - [inferred] For the role play, practice explaining a regression table, a p-value, R-squared and a gap between validation and production results to a non-technical partner [P7][P10].
 - [inferred] Ask which Power Day mix this US Card team uses, and what the team's work is. Two reports matched candidates to teams whose work differs from classic modeling: mostly data engineering [P9] and AI training [P12].
 - Gaps: no 2025 or 2026 report names this requisition or the associate level. No Mandarin post could be read in full. Glassdoor pages were not opened, so the pooled snippets cannot be tied to roles or dates. Prepfully, Jointaro, LeetCode Discuss and current Interview Query pages were not searched.
+
+### Review 2026-12-23
+- Online assessment: two more reports of the same CodeSignal notebook test were read in full on 2026-12-23, an intern's (interview May 2026: three pandas tasks and one model that had to reach a set score; https://prachub.com/interview-experiences/capital-one-intern-data-scientist-interview-experience-codesignal-hm-call-and-a-four-round-powerday) and a principal's (interview November 2026, page 2026-12-12; https://prachub.com/interview-experiences/capital-one-principal-data-scientist-interview-experience-a-codesignal-notebook-delay-and-a-passing-oa). With the aced.io report and the August 2026 report, four 2026 reports describe it.
+- Hiring manager screen: there is a 2026 report. The same intern had a 30-minute phone call with the hiring manager about 8 days after the test, on experience and recent projects.
+- Power Day technical: the intern's round was a code review and test scripts on scikit-learn style fit and transform classes, with shell scripts and test coverage, not puzzle-style coding; the aced.io report (about April 2026 by its relative dates on 2026-12-23) had a code review too. The intern's role play was on an A/B test, significance, p-values and regression output for a listener who is not technical.
+- R3 [P9], read again 2026-12-23: the post does not say its amusement park case was on pricing, capacity or testing, and its team had a lot of data engineering work plus some software work, not mostly data engineering.
+- R4 [P10]: the grocery delivery case is only in the bank's introduction, with no date; the housing item is called a house-price modeling assessment, with no round named; the airline delay deck item (2025-10-13) is labeled a technical screen prompt; and a visible item on taking an ML project to deployment (Senior+, 2026-05-31) is missing above.
+- R2 [P8]: the recruiter's email with the test said it was valid for one week.
+- Case tips and strategy pages [P4][P5], read 2026-12-23: practicing out loud with a partner, MECE and calculators when appropriate are on the strategy page; the case tips page says not every job has case interviews and asks for methods explained in non-technical terms.
+- Blind (https://www.teamblind.com/post/capital-one-power-day-senior-data-analyst-tfhixyvg, 2025-02-07, read 2026-12-23): a senior data analyst was told to expect 2 case interviews, 1 technical round on the data challenge and 1 behavioral round, the same mix as R2 and R3.
+- Mandarin: the counts stand (12 thread links, 3 tag pages, 4 Zhihu posts); 3 of the 4 posts from 2025 or 2026 were seen only as entries on the tag pages. Their content was not checked again: the sites refused reads, and no search budget was left.
 
 ---
 

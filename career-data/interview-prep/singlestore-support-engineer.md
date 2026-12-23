@@ -18,13 +18,13 @@
 - The one exercise to practice: explore an unfamiliar system out loud. In 2019 the situation was meant to be unfamiliar and was worked through with the interviewer ([8]); in 2020 one interview ran on servers SingleStore provided ([6]); 2024 to 2026 engineering candidates got an unknown code base on a remote machine ([9], [10]) [candidate reports only]. Find the logs, grep the error, read the config, check memory, disk I/O and network, and say what each check rules out.
 - The database chain to rehearse [inferred from JD]: a query got slow after a big load; read the plan; rows move between leaves, so why; which shard key stops that, at what cost; the customer cannot change the schema this week.
 - Biggest gaps: no support title against "4+ years", and MySQL and database internals. Answer: "My titles were engineering, but I built support tooling and debugged data problems for users. I have run PostgreSQL and SQL Server in production, and I have studied how SingleStore splits data across leaves and why a bad shard key causes skew."
-- Decide on the hours first: Monday to Friday, 9 AM to 6 PM Pacific, which is noon to 9 PM Eastern (as of 2026-12-23; [1]). Earlier SingleStore support postings had an on-call rotation that could include weekends and holidays (as of 2026-04-09, when the last one was removed; [4], [5]); the current one does not mention on-call. Ask in the first call.
+- Decide on the hours first: the job is remote in the US at $90,000 to $130,000 base, Monday to Friday, 9 AM to 6 PM Pacific, which is noon to 9 PM Eastern (as of 2026-12-23; [1]). Earlier SingleStore support postings had an on-call rotation that could include weekends and holidays (as of 2026-04-09, when the last one was removed; [4], [5]); the current one does not mention on-call. Ask in the first call.
 - No timed algorithm test is reported for support (2017 to 2023), but there were small script tasks, in Lua (2017) and Go (2018), and a 2019 candidate found data structures and algorithms useful ([6], [8], [28]) [candidate reports only]. No reports either way since 2023; ask the recruiter.
 - Why SingleStore: Vector Capital's growth buyout closed on 2025-10-16 and CEO Raj Verma stayed ([13]); cloud is more than 35% of ARR, and its net new ARR grew more than 80% (as of 2025-09-04; [11]). Support sits on the front line of a product that is moving to the cloud and to AI features.
 
 ## Interview steps, in order (More important)
 
-Typical: 5 to 6 interviews over 4 weeks (a 2023 referral; [7]); 4 weeks also in 2017 and 2019, and about 2 months for a 2018 Customer Support Engineer ([6], [8], [28]) [candidate reports only]. Glassdoor's average for all roles is 23 days from 140 interviews (as of 2026-11-07; [9]); its Support Engineer page shows 30 days from 6 interviews, difficulty 3.7 of 5 (as of 2023-09-19; [6]).
+Typical: 5 to 6 interviews over 4 weeks (a 2023 referral; [7]); 4 weeks also in 2017 and 2019, and about 2 months for a 2018 Customer Support Engineer ([6], [8], [28]) [candidate reports only]. Glassdoor's average for all roles is 23 days from 140 interviews (as of 2026-11-07; [9]); its Support Engineer page shows 30 days from 6 interviews (as of 2023-09-19; [6]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -40,11 +40,11 @@ Typical: 5 to 6 interviews over 4 weeks (a 2023 referral; [7]); 4 weeks also in 
 ### Recruiter screen (More important)
 - What they probe [inferred from JD]: 4+ years of advanced customer-facing support; MySQL, Kubernetes and Linux; the hours; pay, posted at $90,000 to $130,000 (as of 2026-12-23; [1]).
 - Reported: why technical support at SingleStore (2023; [7]); why this company, asked under the old name MemSQL (2019; [7]); your experience with distributed systems, and with databases, Linux and coding (2018; [28]) [candidate reports only]. Follow-up depth: not reported.
-- What a strong answer shows: an honest count (engineering roles that touched support, freelance client work since August 2023, no support title) and why database support. Ask about on-call here.
+- What a strong answer shows: an honest count of support-like work (no support title) and why database support. Ask about on-call here.
 
 ### Written assignment or sample tickets (More important)
 - Reported: example support tickets (2023; [6]); a take-home challenge with specific instructions (2023; [7]); an assignment first (2020; [6]); a take-home project (2019; [8]); a take-home code review, or a comparison of two programs' run times (2018; [28]); a take-home test by email (2017; [6]) [candidate reports only]. Length and timing: not reported. Follow-up depth: not reported.
-- Prepare [inferred from JD]: write for a wide range of users; ask for the missing facts (version, Helios or Self-Managed, cluster size, the exact error); say what you will do next and when you will write again (as of 2026-12-23; [1]).
+- Prepare [inferred from JD]: ask for the missing facts (version, Helios or Self-Managed, cluster size, the exact error); say what you will do next and when you will write again (as of 2026-12-23; [1]).
 
 ### Technical rounds: database, Linux and distributed systems (More important)
 - What they probe: MySQL-like databases and query optimization; Kubernetes and Linux (system I/O, network throughput, large logs); Python, Bash or Go, and navigating SingleStore's code base; distributed systems on AWS or GCP, with credit for finding bottlenecks (as of 2026-12-23; [1]).
@@ -54,7 +54,7 @@ Typical: 5 to 6 interviews over 4 weeks (a 2023 referral; [7]); 4 weeks also in 
   - Memory: a leaf is near its memory limit; which tables live in memory (rowstore); how you see what uses it; what you tell the customer meanwhile.
   - Host: one node is slow; CPU is fine, so disk I/O with iostat, then throughput with iperf3; you cannot log in, so what you ask the customer for.
   - Pipeline: a Kafka or S3 pipeline stopped loading; find the failing batch and its error.
-- Timed algorithm test: none reported for support (2017 to 2023), none either way since; engineering loops have data structures rounds ([10]).
+- Timed algorithm test: none reported for support; engineering loops have data structures rounds ([10]).
 
 ### Customer role play (More important)
 - Reported as a customer simulation in 2017 and 2018 (an install on a setup that breaks the standards) and as a role play inside the technical rounds in 2020 ([6], [28]) [candidate reports only]. Also asked in 2017: when do you escalate to engineering ([6]). Follow-up depth: not reported.
@@ -75,7 +75,7 @@ Typical: 5 to 6 interviews over 4 weeks (a 2023 referral; [7]); 4 weeks also in 
 - (More important) What it sells: a distributed SQL database for transactions, analytics and AI, wire-compatible with MySQL, as the Helios cloud service or Self-Managed, including on Kubernetes through the SingleStore Operator; more than 400 customers (as of 2026-12-23; [1], [19], [23]; customer count as of 2025-09-04; [11]).
 - (More important) Numbers for Q2 of fiscal 2026: ARR over $123 million, up 23% year over year; total net new ARR up 34%; managed and cloud services more than 35% of ARR, with their net new ARR up more than 80%; net retention 114%, gross retention 95%; more than $150 million in cash and no debt (as of 2025-09-04; [11]).
 - (More important) Ownership and leaders: a growth buyout led by Vector Capital, announced 2025-09-10 and closed on 2025-10-16; Raj Verma, CEO since September 2020 (co-CEO from July 2019), stayed; a new CFO, CHRO and General Counsel were named 2025-12-17, in a post that says SingleStore is building an enterprise AI platform (as of 2025-12-17; [12] to [15], [27]).
-- Launches: AI and ML Functions, Zero Copy Attach and Aura Analyst (as of 2025-10-01; [16]); version 9.0 generally available, with vector and full-text search changes (as of 2025-10-15; [18]); the Helios Fall 2026 release and Self-Managed version 10 (9.1 renamed), with a view of the largest memory users and Kafka Connect pipelines with Amazon Kinesis (as of 2026-10-27; [29]). The press page lists no 2026 release (as of 2026-12-23; [17]).
+- Launches: AI and ML Functions, Zero Copy Attach and Aura Analyst (as of 2025-10-01; [16]); version 9.0 generally available, with vector and full-text search changes (as of 2025-10-15; [18]); the Helios Fall 2026 release and Self-Managed version 10 (9.1 renamed), with a view of the largest memory users and Kafka Connect pipelines with Amazon Kinesis (as of 2026-10-27; [29]).
 - The team: the Support Engineering Team, frontline experts on critical customer issues, working with development, query performance engineering, product management and infrastructure SREs; Greenhouse department "Technical Support", Remote-US, requisition COG00072 (as of 2026-12-23; [1]). A second Support Engineer requisition in India, COG00073, was open on 2026-12-16 ([3]) but is no longer on the job board (as of 2026-12-23; [26]).
 - Stability: TrueUp's last recorded layoff is September 2022; its staff counts differ by page, about 320 or 600 (search summary, as of 2026-12-23; [24]). MemSQL became SingleStore on 2020-10-27 (search summary; [25]).
 
@@ -92,9 +92,9 @@ Typical: 5 to 6 interviews over 4 weeks (a 2023 referral; [7]); 4 weeks also in 
 Study sheet for the job family: [Support engineer at a software company](../../site/prepare.html?job=support)
 
 In order of importance:
-- More important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow` and [The server under the database](../../site/subject.html?id=db-server) `db-server`: query optimization, the reported performance tuning, disks and memory under a database.
-- More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: unfamiliar scenarios and the code base the posting says you will navigate.
-- More important: [CPU, memory and load](../../site/subject.html?id=load) `load`, [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`, [Disks, mounts and full disks](../../site/subject.html?id=disk) `disk` and [Network commands](../../site/subject.html?id=net-tools) `net-tools`: memory pressure, large logs, system I/O, throughput (iperf3), all hands-on.
+- More important: [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow` and [The server under the database](../../site/subject.html?id=db-server) `db-server`: query tuning, disks and memory under a database.
+- More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: unfamiliar systems and SingleStore's code base.
+- More important: [CPU, memory and load](../../site/subject.html?id=load) `load`, [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`, [Disks, mounts and full disks](../../site/subject.html?id=disk) `disk` and [Network commands](../../site/subject.html?id=net-tools) `net-tools`: memory, large logs, disk I/O and throughput (iperf3), all hands-on.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: take-homes in the 2017, 2018, 2019 and 2023 support loops, and script tasks in 2017 and 2018; the posting asks for Python, Bash or Go.
 - More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why support after engineering titles, against the posting's 4+ years.

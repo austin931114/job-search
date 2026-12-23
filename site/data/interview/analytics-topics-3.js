@@ -126,7 +126,7 @@
           "It is the square root of the variance and has the data's units. Extreme values can distort it; the median absolute deviation and the interquartile range are steadier. [[nist-sd]]",
           "For bell-shaped data, about 68% of values lie within one standard deviation of the mean, 95% within two and 99.7% within three. [[psu-emp]]",
           "The standard error is the standard deviation of the average: s / square root of n. It shrinks as the sample grows; the standard deviation does not. [[psu-se]]",
-          "The central limit theorem: the sample mean is about normal whatever the shape of the data. For skewed data, a sample of 25 to 30 is usually enough. [[psu-clt]]"
+          "The central limit theorem: in a large enough sample, the mean is about normal whatever the shape of the data, as long as its variance is finite. For skewed data, 25 to 30 is often enough; very skewed data, such as spend with a few huge buyers, can need far more. [[psu-clt]]"
         ] },
         "**Daily minutes or searches per user** are right-skewed: many light users, a few very heavy ones, and often a spike at zero. Report the median, a high percentile such as the 90th, and the share of users with zero, and draw it on a log scale."
       ],
@@ -155,12 +155,12 @@
 
     { id: "st-regression", group: "stats", imp: "more", title: "Regression output, read aloud to a business partner",
       why: "Regression is 8 rows by our count (ST-020 to ST-027), 6 of them at Capital One: explain an A/B test regression table, its p-value and its R-squared to a business partner (ST-020), critique and fix delay models (ST-021, ST-024), plan delay analyses (ST-022, ST-023) and a default model (ST-025). Google asks how to rank features (ST-026), and OpenAI what to do with highly correlated inputs (ST-027). [[pc-cap-stat pc-cap-ab aced-cap-ds aced-st]]",
-      what: "Read each line in the business's units. A coefficient is the change in the outcome for one more unit of an input, with the other inputs held fixed. Its p-value says whether it could be noise. R-squared is the share of the variation in the outcome that the model explains. [[psu-corr]]",
+      what: "Read each line in the business's units. A coefficient is the average difference in the outcome for one more unit of an input, with the other inputs held fixed. Its p-value says how often an estimate this far from zero would appear by chance if the true coefficient were zero. R-squared is the share of the variation in the outcome that the model explains. [[psu-corr]]",
       more: [
         { title: "A regression of 30-day spend in a test (made up, n = 2,000, R-squared 0.04)", head: ["Term", "Coefficient", "Standard error", "p-value"], rows: [
           ["Intercept", "41.20", "0.70", "below 0.001"],
           ["Treatment (1 = new page)", "2.40", "0.95", "0.012"],
-          ["Tenure, in years", "1.10", "0.30", "below 0.001"]
+          ["Tenure, in years", "1.10", "0.13", "below 0.001"]
         ] },
         "**Read aloud:** users who saw the new page spent $2.40 more over 30 days, comparing users with the same tenure. The 95% range is 2.40 plus or minus 1.96 x 0.95, so $0.54 to $4.26 (tested). Each extra year of tenure goes with $1.10 more.",
         "**R-squared of 0.04** means the model explains 4% of the differences in spend between users. That is normal, because people spend differently for many reasons. It does not weaken the treatment estimate, which rests on the random split. In large data a result can also be significant and still small. [[psu-corr]]",
@@ -180,7 +180,7 @@
         "Know VIF and the two cut-offs."
       ],
       q: "Here is the regression output from our checkout test. Explain it to a business partner who has no statistics background.",
-      a: "The main line is the treatment row. People who saw the new page spent $2.40 more over 30 days than people who did not, and that compares people with the same time as customers, so it is a fair comparison. The p-value of 0.012 says that a gap this large would be unlikely if the page made no difference. A better way to put it is the range: the data fit an increase of somewhere between about 50 cents and $4.25 per user. The tenure line says that customers who have been with us longer spend more, about $1.10 per year, which we expected. You may notice the R-squared of 0.04. That means our two inputs explain only 4% of why some people spend more than others, which is normal, because spending depends on many things we do not model. It does not change the answer to our question. Because users were split at random, the $2.40 is the effect of the page.",
+      a: "The main line is the treatment row. People who saw the new page spent $2.40 more on average over 30 days than people who did not, comparing people with the same time as customers. The p-value of 0.012 says that a gap this large would be unlikely if the page made no difference. A better way to put it is the range: the data fit an increase of somewhere between about 50 cents and $4.25 per user. The tenure line says that customers who have been with us longer spend more, about $1.10 per year, which we expected. You may notice the R-squared of 0.04. That means our two inputs explain only 4% of why some people spend more than others, which is normal, because spending depends on many things we do not model. It does not change the answer to our question. Because users were split at random, the $2.40 is the effect of the page.",
       basis: "know",
       next: [
         { q: "R-squared is only 0.04. Is the model useless?", a: "Not for this question. R-squared is about predicting each user's spend. The test asks whether the page changed spend, and the random split answers that. [[psu-corr]]" },
@@ -192,7 +192,7 @@
       s: "psu-corr psu-dummy psu-vif pc-cap-stat pc-cap-ab aced-cap-ds aced-st" },
 
     { id: "st-logistic", group: "stats", imp: "more", title: "Logistic regression and odds",
-      why: "Row ST-025 (estimate the chance of default for a new card segment with logistic regression, at Capital One), ST-021 and ST-024 (models with a yes or no target), ST-033 (who will donate, to maximize expected net revenue) and ST-031 (explain precision and recall to a non-technical person, at Google). Our count: 5 rows, 4 at Capital One. [[pc-cap-stat pc-cap-ab pc-cap-ba aced-st]]",
+      why: "Rows ST-025 (estimate the chance of default for a new card segment with logistic regression, at Capital One), ST-021 and ST-024 (models with a yes or no target), ST-033 (who will donate, to maximize expected net revenue) and ST-031 (explain precision and recall to a non-technical person, at Google). Our count: 5 rows, 4 at Capital One. [[pc-cap-stat pc-cap-ab pc-cap-ba aced-st]]",
       what: "Logistic regression models the log of the odds of a yes as a straight line in the inputs, where odds = p / (1 - p). exp(coefficient) is the odds ratio: how many times the odds multiply for one more unit of that input. [[psu-logit]]",
       more: [
         { title: "Facts to have ready [[psu-logit]]", items: [
@@ -224,15 +224,15 @@
       next: [
         { q: "Why not use linear regression?", a: "It can predict chances below 0 or above 1, and it assumes an input moves the chance by the same amount at every level. Logistic regression keeps the chance between 0 and 1." },
         { q: "How do you know the model is good?", a: "On data it has not seen: AUC for how well it ranks, a check that predicted and actual default rates match in each tenth of scores, and precision and recall at the cutoff the business will use. [[google-auc]]" },
-        { q: "Explain precision and recall to a business partner.", a: "Of the customers we flag, how many really default: that is precision. Of the customers who default, how many we flagged: that is recall. A stricter cutoff raises precision and lowers recall." },
+        { q: "Explain precision and recall to a business partner.", a: "Of the customers we flag, how many really default: that is precision. Of the customers who default, how many we flagged: that is recall. A stricter cutoff usually raises precision and lowers recall. [[google-auc]]" },
         { q: "How would you use it to set a credit limit or approve?", a: "Turn the chance into expected loss and expected profit for each applicant, and approve where expected profit is above zero. Then test the cutoff on a small share of applicants before using it for all." }
       ],
       terms: ["precision-recall", "score-cutoff"],
       s: "psu-logit google-auc pc-cap-stat pc-cap-ab pc-cap-ba aced-st" },
 
     { id: "st-bayes", group: "stats", imp: "more", title: "Bayes with a base rate, the variance of a count, and expected value puzzles",
-      why: "Probability is 6 rows by our count: Bayes' theorem (ST-014, tagged with consulting firms), the expected cost of a coupon (ST-015, Lyft), clicks in a small email group (ST-016, Kikoff), the expected return and NPV of uncertain projects (ST-017), when to re-roll a die (ST-018) and a probability case with charts (ST-019), the last three at Capital One. [[aced-st pc-kikoff pc-cap-stat gd-cap-sda]]",
-      what: "Bayes' theorem turns the chance of a signal given a cause into the chance of the cause given the signal: P(A given B) = P(B given A) x P(A) / P(B), which updates the prior P(A) into the posterior P(A given B). When the cause is rare, most signals are false alarms. For counts of yes or no events, the mean is np and the variance np(1 - p).",
+      why: "Probability is 6 rows by our count: Bayes' theorem (ST-014, tagged with Accenture, Deloitte, Goldman Sachs and two more), the expected cost of a coupon (ST-015, Lyft), clicks in a small email group (ST-016, Kikoff), the expected return and NPV of uncertain projects (ST-017), when to re-roll a die (ST-018) and a probability case with charts (ST-019), the last three at Capital One. [[aced-st pc-kikoff pc-cap-stat gd-cap-sda]]",
+      what: "Bayes' theorem turns the chance of a signal given a cause into the chance of the cause given the signal: P(A given B) = P(B given A) x P(A) / P(B), which updates the prior P(A) into the posterior P(A given B). When the cause is rare, most signals are false alarms. For a count of n independent yes or no events, each with the same chance p, the mean is np and the variance np(1 - p). [[psu-binom]]",
       more: [
         { title: "Count 1,000 transactions (tested in python3)", head: ["", "Fraud", "Not fraud", "Total"], rows: [
           ["All", "10 (1%)", "990", "1,000"],
@@ -261,7 +261,7 @@
       a: "I find it easiest to count. Take 1,000 transactions. 1% are fraud, so 10 are fraud and 990 are good. The rule catches 90% of the fraud, so 9 of the 10 are flagged. It also flags 5% of the good ones, which is about 50 of the 990. So about 59 transactions are flagged, and only 9 of them are fraud. That is about 15%. So a flagged transaction is still much more likely to be good than fraud. This matters for what we do with a flag. Blocking every flagged card would hit about 50 good customers for every 9 frauds caught. A better use is a cheap second check on flagged transactions, such as a text to the customer, because among flagged ones fraud is now 15%, not 1%. If the false alarm rate fell from 5% to 1%, the share would rise to about 48%.",
       basis: "know",
       next: [
-        { q: "A second check catches 90% of fraud and wrongly flags 10% of the good transactions that reach it. Now?", a: "Start from 15%: 0.9 x 15.4% against 0.1 x 84.6% gives about 62% fraud among transactions that fail both checks (tested)." },
+        { q: "A second check catches 90% of fraud and wrongly flags 10% of the good transactions that reach it. Now?", a: "Start from 15%: 0.9 x 15.4% against 0.1 x 84.6% gives about 62% fraud among transactions that fail both checks (tested). That assumes the second check's mistakes do not depend on the first's; if both miss the same cases, it is lower." },
         { q: "A $5 coupon goes to 1,000 riders, each using it with a 30% chance. What is the expected cost, and how much could it vary?", a: "$1,500 expected. The number of uses has a variance of 210, a standard deviation of about 14.5, so the cost is usually within about $145 of $1,500. [[psu-binom]]" },
         { q: "You roll a die and may re-roll once, keeping the second roll. When do you re-roll?", a: "When you roll 1, 2 or 3, because a re-roll is worth 3.5 on average. The expected value is 4.25." },
         { q: "Two plans have the same expected clicks. Why care about the variance?", a: "Budgets, staff and stock are planned for the bad case too. The plan with the smaller spread is easier to plan for, and in a test it gives a narrower interval." }

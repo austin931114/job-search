@@ -300,6 +300,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "On a federal construction job, the contractor hits rock that the soil report did not show. Under FAR 52.236-2, what must the contractor do first?",
     "o": [
       "Remove the rock, then bill the cost with the next invoice",
@@ -310,7 +313,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "FAR 52.236-2 requires prompt written notice before the conditions are disturbed. The contracting officer investigates, and if cost or time changes, the contract is adjusted. Without notice, no claim is allowed unless the contracting officer extends the time.",
+    "e": "FAR 52.236-2 requires prompt written notice before the conditions are disturbed. The contracting officer investigates, and if cost or time changes, the contract is adjusted. Without the required written notice, no claim is allowed.",
     "w": [
       "Disturbing the condition before notice can lose the right to an adjustment.",
       "",
@@ -332,6 +335,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "On a federal construction job, the contractor's own slow progress has put it behind the approved schedule. Under FAR 52.236-15, what can the contracting officer require?",
     "o": [
       "A change order that pays for the overtime",
@@ -364,6 +370,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "A value engineering proposal on a federal fixed-price construction contract saves $100,000 after the government's own costs. Under FAR 52.248-3, what is the government's share?",
     "o": [
       "$55,000",

@@ -49,7 +49,7 @@ Typical: "our interview process typically takes 3-4 weeks to complete" ([1]); re
 - Your angle: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (root cause) and [Automation] Validation automation at Stampin' Up! (validation time cut 50%); name Postman, Pytest, Playwright and Cypress from your CV.
 
 ### Stakeholder interview (More important)
-- No report describes it.
+- No report describes it. The closest: a 2024 Testing Manager loop weighed client communication, stakeholder management and media projects, and asked why you picked Testlio (as of 2024-08-19; [14]) [candidate reports only].
 - Likely question [inferred from JD]: "How do you find duplicates and gaps in session-level data?" Likely chain: a key per event (session, timestamp, event, sequence number); counts per session; the expected order (start before progress before complete); time gaps; SQL or a script to do it at scale.
 - Likely question [inferred from JD]: "Where have you used AI tools in testing?" Likely chain: what you automated (parsing logs, comparing payloads with a specification) and how you checked the AI's output.
 - Your angle: speak to the client in plain words: the metric affected, the cause, and what you need from them.

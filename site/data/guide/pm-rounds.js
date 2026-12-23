@@ -587,6 +587,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**They ask:** Walk me through the architecture of something you worked on, end to end. **You say:** One system only: who uses it, the path a request takes, where the data lives, and the one number that says it is healthy.",
           "**Then:** Tell me about an outage in it. **You say:** What users saw, how we found out, the cause, the fix, and what we changed so it cannot happen the same way again.",
           "**Then:** Where does the time go when it is slow? **You say:** I'd follow one request through each step with its timing, and name the slowest step and what we did about it.",
+          "**Then:** Where are the gaps in its infrastructure? **You say:** The one weak point I'd fix first, such as a single database with no standby or a step with no alarm, what it puts at risk, and what fixing it would take.",
           "**Then:** How would you debug a failure end to end? **You say:** Start from one failed request: who, since when, what changed. Then follow its id through the logs of each part until the step where it went wrong."
         ]
       },

@@ -38,34 +38,34 @@ Typical: a February 2025 referral called it a standard four-round process: HR ca
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter call (Less important)
-- Reported (1 summary, October 2026): end-to-end projects you owned, quantified impact, ambiguous problems, trade-offs, and how you use AI in daily work; follow-ups not reported (as of 2026-10; [11]) [candidate reports only].
+- Reported: end-to-end projects you owned, quantified impact, ambiguous problems, trade-offs, and how you use AI in daily work (PracHub, October 2026); a basic ML question (May 2024); a 2022 HR call turned into p-value and regression questions without warning (older) (as of 2026-12-23; [7] [11]) [candidate reports only].
 - Likely [inferred from JD]: you must live near a hub; 30 percent travel; the commission; why client-facing data science ([1]).
 - Ask: the screen's topics and platform, whether PySpark is in scope, and the take-home's time limit and AI rule.
 
 ### Technical screen: SQL, Python and maybe PySpark (More important)
-- Reported (4 reports, 2024 to 2025): two SQL ranking questions and an easy-to-medium Python question (April 2024); two PARTITION BY questions (May 2024); PySpark without notice (January 2025); one LeetCode-medium problem, PySpark questions and SQL, then a hiring manager (November 2025) (as of 2025-11; [7]) [candidate reports only]. A guide adds pandas-style tasks: removing duplicates, running totals, period-over-period change, cohort retention ([11]) [candidate reports only].
+- Reported (6 reports, 2024 to 2025): two hard SQL questions and one LeetCode-medium problem (January 2024); two PARTITION BY SQL questions and one medium Python problem (April or May 2024); two SQL ranking questions and LeetCode easy-to-medium Python (Senior Data Scientist, March or April 2024); two SQL and one Python, both medium (Senior Data Scientist, July 2024); PySpark without notice (Senior Data Scientist, January 2025); one LeetCode-medium problem, PySpark and SQL (February 2025) (as of 2025-03-22; [7]) [candidate reports only]. The PracHub guide suggests pandas-style practice (duplicates, running totals, period-over-period change, cohort retention); that is its advice, not a report ([11]).
 - Follow-up depth: not recorded for the live rounds.
 - Prepare: ROW_NUMBER, RANK, LAG and running sums over PARTITION BY; one medium Python problem in 25 minutes, talking as you go; PySpark DataFrame basics (select, filter, groupBy, join, a window).
 
 ### Statistics and ML questions (More important)
-- Reported (2022 to 2025, undated): define AUC for a person without a technical background; explain a p-value; linear against logistic regression (as of 2026-12-23; [7]) [candidate reports only].
+- Reported: define AUC for a person without a technical background (October 2024, a hire); ML and deep learning concepts from your CV (June 2025); a p-value, and linear against logistic regression (February 2022, older) (as of 2026-12-23; [7]) [candidate reports only].
 - Likely [inferred from JD]: precision and recall at a cutoff; train, holdout and out-of-time tests; threshold tuning; SHAP output explained to a fraud manager ([1]).
 - A chain to practice [inferred from JD]: "AUC is 0.85 on the client's file. Is that good?", then "What does the client see at their review rate?", then "Why might it drop next quarter?", then "Show it on one slide."
 
 ### Hiring manager (Less important)
-- Reported: a hiring manager after the technical round (November 2025) and a behavioral round with a team lead (May 2024); no question text (as of 2025-11; [7]) [candidate reports only].
+- Reported: the hiring manager after the technical round (February 2025) or right after the recruiter (September 2026); a project walk-through with the manager (Senior Data Scientist, July 2024); a behavioral round with a lead (May 2024); no question text (as of 2026-10-06; [7]) [candidate reports only].
 - Likely [inferred from JD]: a data story you presented to executives; a client whose fraud labels are weak; working with Sales on a deadline ([1]).
 
 ### Take-home (More important)
-- Reported: compare classification models, prepare the data, build a presentation and a short business case; billed at 2 hours but about 3 to do well; another candidate got no feedback; a senior candidate's had Python, R and shell questions (undated; as of 2026-12-23; [7]) [candidate reports only].
-- Prepare: plan 3 hours plus slides; ask whether 2 hours is a hard limit and whether AI tools are allowed; check every number twice (Details matter is a value; [3]); end with the business case in the client's terms.
+- Reported: evaluate classification models, with code, data preparation, a business case and a presentation (April or May 2024; January 2024); analyze a fraud-like data set, build a model and justify the metrics (February 2025); no data scientist report gives its length (as of 2026-12-23; [7]) [candidate reports only]. Older or other roles: Python, R and shell questions (Senior Data Scientist, 2020); a coding project billed at 2 hours that took about 3, with no feedback (Senior Data Engineer, 2021).
+- Prepare: ask for the time limit and whether AI tools are allowed; the PracHub guide budgets 3 to 6 hours, its own estimate ([11]); check every number twice (Details matter is a value; [3]); end with the business case in the client's terms.
 
 ### Panel presentation (More important)
-- Reported (1 report, May 2024): a panel of four heard the take-home and asked about approach and thought process (as of 2024-05; [7]) [candidate reports only]. This is the only recorded follow-up depth.
+- Reported: a panel of four asked about approach and thought process (May 2024), the only recorded follow-up depth; a panel of five (January 2024); the hiring manager, a VP and a senior data lead (February 2025) (as of 2025-02-28; [7]) [candidate reports only].
 - The team is in Commercial, so sales staff may join [inferred]; ask who sits on it ([2]).
 
 ### VP or leader (Less important)
-- Reported: a VP final (May 2024); a November 2025 final billed as behavioral became ML case studies, then no feedback for four weeks (as of 2025-11; [7]) [candidate reports only]. Keep ML case answers ready even for a "behavioral" final.
+- Reported: a VP final on explaining work to non-technical people (May 2024); a VP culture round (January 2024); a June 2025 final billed as behavioral became ML case studies, then no reply after four weeks (as of 2025-06-13; [7]) [candidate reports only]. Keep ML case answers ready even for a "behavioral" final.
 
 ## Values and the behavioral round (Less important)
 
@@ -79,7 +79,7 @@ Socure's eight values, with each meaning in short (careers page updated 2026-12-
 - Be candid: debate openly and early.
 - Details matter: in regulated industries a fraction of a point is worth millions.
 
-The posting warns that people who want predictability or a narrow scope will not fit (as of 2026-12-22; [1]). No report says which values are scored; the October 2026 recruiter focused on ownership, impact and AI use ([11]) [candidate reports only].
+The posting warns that people who want predictability or a narrow scope will not fit (as of 2026-12-22; [1]). No report says which values are scored.
 
 Stories from your story bank ([22]):
 - Impact more than effort, Compete to win: [Fine-Tuning] Patent classification, 62 to 71 percent against a baseline.
@@ -91,8 +91,8 @@ Stories from your story bank ([22]):
 ## Company facts (Less important; the first three bullets More important)
 
 - (More important) What it sells: identity verification and fraud scores, document verification (DocV Omega), and the RiskOS decision platform (the former Effectiv), plus RiskOS_Agents from Fravity (as of 2026-10-15; [4] [13]). More than 6,000 customers at Q3 2026, after 3,000+ joined through channel partners; new customers included Binance.US, SoFi, Circle and Stellar; 180 public sector organizations (as of 2026-10-15; [13]).
-- (More important) The team: Data Science, Client Analysis, listed under the Commercial department while Socure's other data scientist jobs sit under AI and Data (as of 2026-12-23; [2]). It analyzes customer data sets, explains how Socure's models perform, helps customers build risk policies, tells data stories before and after a sale, automates analysis and sometimes builds models. Named tools: PySpark, pandas, H2O, SHAP, SQL, Redshift, Snowflake, Databricks, EMR, Airflow, SFTP and PGP files, webhooks, Tableau, Looker; and backtesting, out-of-time analysis, threshold tuning and model and rule QA (as of 2026-12-22; [1]). The team posted roles at least three times: a senior one (removed 2025-07-28), a DS II (removed 2026-06-17) and this one (as of 2026-12-23; [17]).
-- (More important) Growth: Q2 2026 ARR $364 million, up 63 percent, net dollar retention 133 percent; an August 2026 investment at a $5.2 billion valuation led by Summit Partners with Goldman Sachs Alternatives, Wells Fargo, Docusign and others, mixing new capital with an employee share tender; Socure gave no size, and two outlets report $156 million (as of 2026-08-27; [4] [15]). Q3 2026: $42.7 million new bookings, $34.2 million renewed across 75 customers, logo churn 0.4 percent, tracking toward about $450 million ARR at year end (as of 2026-10-15; [13]).
+- (More important) The team: Data Science, Client Analysis, listed under the Commercial department while Socure's other data scientist jobs sit under AI and Data (as of 2026-12-23; [2]). It analyzes customer data sets, explains how Socure's models perform, helps customers build risk policies, tells data stories before and after a sale, automates analysis and sometimes builds models. Named tools: PySpark, pandas, H2O, SHAP, SQL, Redshift, Snowflake, Databricks, EMR, Airflow, SFTP and PGP files, webhooks, Tableau, Looker; and backtesting, out-of-time analysis, threshold tuning and model and rule QA (as of 2026-12-22; [1]). The team posted roles at least three times: a senior one (removed 2025-11-24), a DS II (removed 2026-06-17) and this one (as of 2026-12-23; [17]).
+- (More important) Growth: the August 2026 investment at a $5.2 billion valuation was led by Summit Partners with Goldman Sachs Alternatives, Wells Fargo, Docusign and others, mixing new capital with an employee share tender; Socure gave no size, and two outlets report $156 million (as of 2026-08-27; [4] [15]). Q3 2026: $42.7 million new bookings, $34.2 million renewed across 75 customers, logo churn 0.4 percent, tracking toward about $450 million ARR at year end (as of 2026-10-15; [13]).
 - Deals: Qlarifi, a real-time buy now, pay later credit database, used with the Identity Graph and RiskOS to spot loan stacking and first-party fraud (2025-12-05; [5]); Effectiv for $136 million (agreed 2024-10-24; older source, still true; [6]).
 - Layoffs: about 13 percent in mid-2022 and another cut in January 2023 (older sources; [16]); none found for 2025 or 2026 (as of 2026-12-23; [20]).
 - How results are sold: a card issuer re-ran a year of data against its legacy vendor, and one study covered 8.5 million records (search summary; as of 2026-12-23; [14]). SentiLink's public retrostudy guide shows the same method ([10]).
@@ -111,9 +111,9 @@ Stories from your story bank ([22]):
 Study sheet for the job family: [Data scientist](../../site/prepare.html?job=data-sci)
 
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: window-function questions in two 2024 screens ([7]).
-- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: a LeetCode-medium problem in November 2025 ([7]); your weak spot.
-- More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: PySpark in January and November 2025 ([7]); Spark and Databricks in the posting ([1]).
-- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: pandas-style tasks ([11]).
+- More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: a LeetCode-medium problem in January 2024 and February 2025 ([7]); your weak spot.
+- More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: PySpark in January and February 2025 ([7]); Spark and Databricks in the posting ([1]).
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: pandas-style tasks the PracHub guide suggests ([11]).
 - More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: AUC and regression questions; precision, recall and splits.
 - More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: cutoffs and review bands, the posting's threshold tuning.
 - More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: p-value questions.
@@ -122,20 +122,19 @@ Study sheet for the job family: [Data scientist](../../site/prepare.html?job=dat
 - Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot` (close to a client readout); [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`; [Tableau and Looker](../../site/subject.html?id=looker) `looker` and [Improve a dashboard](../../site/subject.html?id=dash) `dash`; [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (Snowflake, Redshift); [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` (Airflow, SFTP files, weekly reports); [Data quality](../../site/subject.html?id=quality) `quality`; [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` (agentic workflows in the posting); [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (asked by the recruiter, [11]); [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` (no reports either way of a mock client); [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (the VP final); [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the pay question; the posted range differs by hub, [1]); [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
 - Can skip: none. No source shows a round that leaves a topic out.
 
-Missing from the site:
-- Identity verification basics: `ind-fin` now covers KYC and CIP ("Fintech rules: what each one changes in your work") and synthetic identity fraud against identity theft (a term card); how document verification works, and first-party fraud (only named), are still missing ([21]).
-- Fraud score evaluation: fraud caught in the riskiest X percent is now in `ind-fin` (the fraud capture rate in "Lending, identity and insurance: how they make money"), and a practice question in the [industry guide](../../site/interview.html?guide=industry) works out the false positive rate at a 5 percent review rate; KS, Gini and score band tables are still missing ([21]).
-- Retro study and backtest design: `ind-fin` now gives scoring as of the application date (a follow-up in "Lending, identity and insurance: how they make money") and defines out-of-time tests in a few words; label quality and seasoning, and rejected applications, are still missing.
-- SHAP and model explanations for clients: `ind-fin` defines SHAP only in a few words ("each input's share of a score") and says how to get reason codes from a model, the inputs that pushed the score down most in plain words ("Fintech rules: what each one changes in your work"); reading SHAP output and explaining it to a client are still missing ([21]).
-- Graph analytics and entity resolution, both named in the posting ([1]): the site has no graph analytics, and entity resolution basics only as matching the records of one person or company across two business systems, in "Prove that two systems agree: matching and reconciliation" (`design-connect`).
+Missing from the site (`ind-fin` now covers KYC, CIP, synthetic identity fraud, fraud capture at a review rate, scoring as of the application date, and SHAP in a few words; [21]):
+- How document verification works, and first-party fraud (only named).
+- KS, Gini and score band tables.
+- Retro study design: label quality, seasoning and rejected applications.
+- Reading SHAP output and explaining it to a client.
+- Graph analytics and entity resolution, both named in the posting ([1]); entity resolution appears only as matching one person's records across two systems, in "Prove that two systems agree: matching and reconciliation" (`design-connect`).
 
 ## Gaps and how to answer them (Less important)
 
 - Identity verification and fraud prevention (strongly preferred; missing; [18]): "This is new to me. The closest work is a Llama threat classifier and a CVE database at CrowdStrike."
 - Unsupervised learning (required with supervised; partial, no clustering on the CV; [18]): say what you have shipped (supervised classifiers) and what you have not, then how you would use clustering on a client file.
-- Databricks and Snowflake (missing; [18]): Spark ETL on Azure, BigQuery and Synapse are the nearest.
-- Backtesting, threshold tuning and SHAP (partial; [18]): learn the out-of-time split and a score band table first.
-- Travel up to about 30 percent and two office days in Tysons: ask how the travel is spread across the year ([1]).
+- Databricks and Snowflake (missing), backtesting, threshold tuning and SHAP (partial; [18]): Spark ETL on Azure is the nearest; learn the out-of-time split and a score band table first.
+- Travel up to about 30 percent: ask how it is spread across the year ([1]).
 
 ## Sources (Can skip)
 
@@ -145,17 +144,17 @@ Missing from the site:
 4. Socure, growth investment and Fravity acquisition, https://www.socure.com/resources/news-and-press/strategic-growth-investment-fravity-acquisition, 2026-08-27. employer page
 5. Socure, "Socure acquires Qlarifi", https://www.socure.com/news-and-press/socure-acquires-qlarifi, 2025-12-05. employer page
 6. Socure, Effectiv acquisition, https://www.socure.com/news-and-press/socure-to-acquire-effectiv-for-136m, 2024-10-24 (older). employer page
-7. Glassdoor, Socure interviews, data scientist and other reports read as search summaries, https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm, accessed 2026-12-23; result pages included https://www.glassdoor.com/Interview/Socure-Interview-E1627708-RVW42595760.htm, https://www.glassdoor.com.au/Interview/Socure-Interview-E1627708-RVW92174355.htm, https://www.glassdoor.ca/Interview/Socure-Interview-E1627708-RVW104045412.htm and https://www.glassdoor.com/Interview/Socure-Interview-E1627708-RVW92433930.htm; page mapping not confirmed. candidate reports
-8. Glassdoor, Socure Associate Machine Learning Engineer (August 2025), https://www.glassdoor.ca/Interview/Socure-Associate-Machine-Learning-Engineer-Interview-Questions-EI_IE1627708.0,6_KO7,42.htm, search summary. candidate report
+7. Glassdoor, Socure Data Scientist and Senior Data Scientist interview pages and single reviews (reviews dated 2020 to 2026, including RVW95445992 from 2025-02-28 and the Senior Data Engineer review RVW46636777 from 2021), https://www.glassdoor.com/Interview/Socure-Interview-Questions-E1627708.htm, read in full 2026-12-23 (the data scientist page showed 10 reports, an average of 26 days). candidate reports
+8. Glassdoor, Socure Associate Machine Learning Engineer (interviewed August 2025, review dated 2025-09-13), https://www.glassdoor.ca/Interview/Socure-Associate-Machine-Learning-Engineer-Interview-Questions-EI_IE1627708.0,6_KO7,42.htm, read 2026-12-23. candidate report
 9. Blind, Socure interview page, https://www.teamblind.com/company/Socure/posts/socure-interview, accessed 2026-12-23. other
 10. SentiLink, "What goes into a SentiLink retrostudy", https://www.sentilink.com/resources/blog/what-goes-into-a-sentilink-retrostudy, 2026-05-05 (a competitor's method guide). other
 11. PracHub, Socure data scientist guide, https://prachub.com/interview-guide/socure-data-scientist-interview-questions-guide-2026, updated 2026-09-24 (stages unconfirmed; one October 2026 candidate summary counted). candidate report
 12. Nora, Socure data scientist guide (Big Data R&D team; cites no reports), https://interview.norahq.com/interview-guides/socure-data-scientist-interview-guide-2026, 2026-07-25. other
 13. ID Tech, Socure Q3 2026 bookings, https://idtechwire.com/socure-reports-42-7-million-in-q3-bookings-as-customer-count-doubles/, 2026-10-15. news
-14. ID Tech on DocV Omega results, https://idtechwire.com/socure-reports-docv-omega-fraud-detection-results/, and Socure's blog on beating a legacy vendor, https://www.socure.com/blog/outperform-fraud-detection-improvements, search summaries 2026-12-23. news
+14. ID Tech on DocV Omega results, https://idtechwire.com/socure-reports-docv-omega-fraud-detection-results/ (read 2026-12-23), and Socure's blog on beating a legacy vendor, https://www.socure.com/blog/outperform-fraud-detection-improvements (search summary, 2026-12-23). news
 15. Crunchbase News, https://news.crunchbase.com/venture/socure-raises-acquires-agentic-ai-startup-fravity/, and FinSMEs, https://www.finsmes.com/2026/08/socure-raises-156m-acquires-fravity.html, August 2026, search summaries. news
 16. Biometric Update, 2022 and 2023 layoffs (older), https://www.biometricupdate.com/202206/staffing-investments-continue-apace-at-digital-id-firms-but-cuts-also-announced and https://www.biometricupdate.com/202301/socure-slashes-workforce. news
-17. Built In copies of earlier Client Analysis postings, https://builtin.com/job/data-scientist-ii-client-analysis/9186299 (removed 2026-06-17) and https://builtin.com/job/senior-data-scientist-client-analysis/7188612 (removed 2025-07-28). other
+17. Built In copies of earlier Client Analysis postings, https://builtin.com/job/data-scientist-ii-client-analysis/9186299 (removed 2026-06-17) and https://builtin.com/job/senior-data-scientist-client-analysis/7188612 (removed 2025-11-24; remote US, $160K to $180K). other
 18. Evaluation report 077, [../reports/077-socure-2026-12-22.md](../reports/077-socure-2026-12-22.md), 2026-12-22. repository file
 19. Tracker row #77, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
 20. Research notes, `research_notes/Employer cards Onebrief to vCluster/socure.md` and `socure-followup.md`, 2026-12-23. repository file
