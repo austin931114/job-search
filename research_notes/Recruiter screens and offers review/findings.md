@@ -247,7 +247,7 @@ One row per claim. The checkers' full notes, with quotes from each source, are k
 
 ### Check G: Mandarin terms and the Taiwanese and Chinese firms
 
-P = problems, T = term rows, S = Mandarin sentences, G = firm and test facts. Taiwan forms were checked in NAER and the Ministry of Education dictionary; mainland forms in termonline, where its server answered.
+P = problems, T = term rows, S = Mandarin sentences, G = firm and test facts. Several P rows restate a T or G row (each says which), so the 54 rows cover 46 distinct items. Taiwan forms were checked in NAER and the Ministry of Education dictionary; mainland forms in termonline, where its server answered.
 
 | ID | Claim | Where now | Source | Verdict | Fix |
 |---|---|---|---|---|---|

@@ -15,7 +15,7 @@ The employer cards of 2026-12-23 end with a list "Missing from the site", and th
   - tree models.
   
   They make 6 study guide sections, 33 quiz questions, 31 term cards and 7 exercises (1 SQL, 2 calculations, 1 case, 2 judgment items and 1 writing task), in 4 new subjects and 1 existing one.
-- **Not added:** 9 topics. The 8 writers ran in parallel, and 6 of them stopped at about 18:00 when the account reached its weekly usage limit, which resets on 2026-12-30 at 1 PM Eastern. They stopped before they wrote any draft of these topics:
+- **Not added:** 9 topics. Eight writers worked in parallel. At about 18:00 the account reached its weekly usage limit, which resets on 2026-12-30 at 1 PM Eastern, and 7 of the 8 stopped. Three of those 7 had already handed in their drafts. No draft exists of these topics:
   - work tracking, project tools and intake;
   - CRM setup and sales systems;
   - buying signals;
@@ -228,4 +228,4 @@ Everything needed is in the shared notes folder of the session group, in `gaps-d
 - the register script (`integrate.js`), which skips what is already registered;
 - a link checker and a notes writer.
 
-The 6 writers that stopped kept their work so far and can be resumed after 2026-12-30 at 1 PM Eastern. Their research downloads are in the session's scratch folder, but no draft of these topics exists.
+The 5 writers whose topics are missing kept their work so far inside the session "gaps-data-biz", and that session can resume them after 2026-12-30 at 1 PM Eastern. Their research downloads are in that session's scratch folder, which a cleanup can clear, but no draft of these topics exists. A new session can also start from the kit and the brief.
