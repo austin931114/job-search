@@ -584,6 +584,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "API node",
     "full": "",
     "topic": "dsml",
+    "local": true,
     "match": [
       "api node",
       "api nodes",

@@ -186,67 +186,67 @@ The full answer, with sources, is `reports/Posting skill gaps interview question
 | 37 | LLMs (large language models) | 36 | 33 | 65 | ai-eng 10, support 4, swe 4 | aicost rag | Covered | Covered |
 | 38 | Cloud platforms in general | 35 | 30 | 64 | implementation 5, fde 4, swe 4 | aws-core | Covered | Covered |
 | 39 | Git and version control | 34 | 30 | 62 | ai-eng 6, implementation 5, devops 4 | git | Covered | Covered |
-| 40 | Project management | 34 | 32 | 51 | pm 9, implementation 7, controls 5 | plan | Covered | Covered |
-| 41 | SaaS and B2B software | 33 | 27 | 61 | implementation 14, solutions 5, support 4 | metrics | Covered | Covered |
-| 42 | Root cause analysis and postmortems | 33 | 33 | 56 | support 10, implementation 4, bizops 3 | postmortem | Covered | Covered |
-| 43 | Runbooks and playbooks | 32 | 31 | 51 | implementation 10, support 4, fde 4 | incident ready | Covered | Covered |
-| 44 | Server hardware and data center operations | 32 | 31 | 51 | implementation 4, fde 4, support 4 | dc-basics hw | Covered | Covered |
-| 45 | Customer onboarding and implementation | 31 | 28 | 55 | implementation 19, data-analyst 3, solutions 2 | onboarding | Covered | Covered |
-| 46 | CI/CD | 31 | 29 | 54 | data-eng 5, devops 5, swe 4 | pipeline | Covered | Covered |
-| 47 | Airflow and orchestration | 31 | 29 | 51 | implementation 5, data-eng 5, swe 3 | pipes | Covered | Covered |
-| 48 | Proofs of concept and pilots | 30 | 26 | 55 | ai-eng 8, solutions 5, fde 4 | pilot | Covered | Covered |
-| 49 | Azure | 30 | 21 | 53 | data-eng 4, devops 4, implementation 3 | azure | Covered | Covered |
-| 50 | Financial analysis and modeling | 30 | 29 | 43 | bizops 5, pm 5, controls 4 | pm-budget capex | Covered | Covered |
-| 51 | Scheduling and critical path | 30 | 28 | 42 | implementation 10, pm 7, controls 4 | plan p6 | Covered | Covered |
-| 52 | Discovery and requirements gathering | 29 | 29 | 51 | solutions 5, implementation 5, bizops 4 | discovery pm-agile | Covered | Covered |
-| 53 | IAM and access control | 29 | 27 | 50 | implementation 7, devops 4, swe 4 | iam | Covered | Covered |
-| 54 | Supply chain, inventory and logistics | 29 | 26 | 49 | pm 5, implementation 5, ai-eng 3 | mrp dc-supply freight | Covered | Covered |
-| 55 | Excel | 29 | 26 | 46 | bizops 6, implementation 6, data-analyst 5 | excel | Covered | Covered |
-| 56 | Negotiation, influence and conflict | 29 | 28 | 46 | implementation 9, pm 5, procure 3 | negotiate objections stories | Covered | Covered |
-| 57 | Salesforce | 28 | 24 | 51 | implementation 8, bizops 6, support 4 | crm-data | Covered | Covered |
-| 58 | Log analysis | 27 | 26 | 47 | support 9, implementation 4, data-eng 2 | linux-logs scripts | Covered | Covered |
-| 59 | Software testing | 27 | 26 | 46 | data-analyst 5, data-eng 4, bizops 4 | code-read | Covered | Covered |
-| 60 | Financial services and banking | 26 | 23 | 45 | implementation 8, solutions 3, bizops 3 | credit payments | Covered | Covered |
-| 61 | Facilitation and running meetings | 26 | 25 | 43 | implementation 7, fde 4, solutions 3 | pm-people | Covered | Covered |
-| 62 | Mentoring and coaching | 26 | 25 | 43 | swe 3, ai-eng 3, data-eng 3 | stories | Covered | Covered |
-| 63 | Customer training and enablement | 26 | 25 | 42 | implementation 11, fde 4, solutions 3 | explain onboarding | Covered | Covered |
-| 64 | Sales and revenue operations | 25 | 24 | 46 | bizops 6, solutions 5, implementation 4 | salesops routing | Covered | Covered |
-| 65 | Consulting | 25 | 22 | 41 | implementation 9, solutions 6, fde 2 | advise discovery vague | Shallow | Covered |
-| 66 | Linux and systems administration | 25 | 22 | 40 | support 6, devops 5, implementation 4 | linux-short | Covered | Covered |
-| 67 | CRM systems in general | 24 | 22 | 43 | implementation 8, bizops 5, support 4 | crm-data | Covered | Covered |
-| 68 | Healthcare | 24 | 19 | 43 | implementation 6, bizops 4, ai-eng 2 | health | Shallow | Covered |
-| 69 | Data modeling | 23 | 22 | 41 | data-eng 5, data-analyst 4, analytics-eng 4 | model | Covered | Covered |
-| 70 | Product management and roadmaps | 23 | 23 | 40 | implementation 5, solutions 3, fde 3 | pm-agile | Covered | Covered |
-| 71 | ERP systems (SAP, Oracle, NetSuite, Workday) | 23 | 22 | 32 | implementation 4, bizops 3, pm 2 | mrp products | Covered | Covered |
-| 72 | Security and vulnerability management | 22 | 19 | 38 | support 4, swe 4, pm 3 | websec | Covered | Covered |
-| 73 | Networking basics (TCP/IP) | 22 | 20 | 36 | devops 5, support 4, swe 3 | tcp ip | Covered | Covered |
-| 74 | Vendor management and procurement | 22 | 21 | 33 | pm 6, procure 4, implementation 3 | vendors negotiate | Covered | Covered |
-| 75 | Budget and cost tracking | 22 | 21 | 32 | controls 5, pm 5, devops 2 | pm-budget capex | Covered | Covered |
-| 76 | Incident management | 21 | 20 | 38 | support 6, devops 5, implementation 4 | incident | Covered | Covered |
-| 77 | Snowflake | 21 | 15 | 37 | data-eng 5, analytics-eng 4, data-analyst 3 | warehouse | Covered | Covered |
-| 78 | Relational databases | 21 | 17 | 36 | data-eng 5, support 3, analytics-eng 3 | db-choose | Covered | Covered |
-| 79 | Data warehouses and lakehouses | 20 | 18 | 36 | data-eng 7, analytics-eng 3, implementation 3 | warehouse | Covered | Covered |
-| 80 | Google Cloud | 20 | 12 | 36 | ai-eng 3, support 2, implementation 2 | gcp | Shallow | Covered |
-| 81 | Prompt engineering | 20 | 18 | 36 | ai-eng 6, bizops 4, swe 3 | aieval rag | Covered | Covered |
-| 82 | Kubernetes | 20 | 17 | 35 | support 4, devops 4, swe 3 | k8s | Covered | Covered |
-| 83 | Machine learning | 20 | 18 | 35 | ai-eng 6, data-sci 2, support 2 | ml | Covered | Covered |
-| 84 | AI coding tools (Claude Code, Copilot, Cursor) | 20 | 18 | 34 | ai-eng 4, swe 2, data-eng 2 | ai-tools | Shallow | Covered |
-| 85 | Forecasting | 20 | 19 | 33 | data-analyst 5, implementation 4, bizops 3 | salesops dc-forecast | Covered | Covered |
-| 86 | Risk management | 20 | 18 | 33 | implementation 7, pm 3, ai-eng 2 | pm-risk | Covered | Covered |
-| 87 | Sales engineering and pre-sales | 19 | 18 | 35 | solutions 10, implementation 5, fde 2 | rounds-solutions demo | Covered | Covered |
-| 88 | Agile and Scrum | 19 | 16 | 34 | ai-eng 4, swe 2, pm 2 | pm-agile | Covered | Covered |
-| 89 | Microsoft Office and 365 | 19 | 17 | 28 | implementation 6, procure 3, pm 2 | excel | Covered | Covered |
-| 90 | Product feedback and voice of the customer | 18 | 18 | 34 | implementation 12, solutions 3, ai-eng 1 | advise onboarding | Shallow | Covered |
+| 40 | Consulting | 34 | 31 | 56 | implementation 11, solutions 8, fde 3 | advise discovery vague | Shallow | Covered |
+| 41 | Project management | 34 | 32 | 51 | pm 9, implementation 7, controls 5 | plan | Covered | Covered |
+| 42 | SaaS and B2B software | 33 | 27 | 61 | implementation 14, solutions 5, support 4 | metrics | Covered | Covered |
+| 43 | Root cause analysis and postmortems | 33 | 33 | 56 | support 10, implementation 4, bizops 3 | postmortem | Covered | Covered |
+| 44 | Runbooks and playbooks | 32 | 31 | 51 | implementation 10, support 4, fde 4 | incident ready | Covered | Covered |
+| 45 | Server hardware and data center operations | 32 | 31 | 51 | implementation 4, fde 4, support 4 | dc-basics hw | Covered | Covered |
+| 46 | Customer onboarding and implementation | 31 | 28 | 55 | implementation 19, data-analyst 3, solutions 2 | onboarding | Covered | Covered |
+| 47 | CI/CD | 31 | 29 | 54 | data-eng 5, devops 5, swe 4 | pipeline | Covered | Covered |
+| 48 | Airflow and orchestration | 31 | 29 | 51 | implementation 5, data-eng 5, swe 3 | pipes | Covered | Covered |
+| 49 | Proofs of concept and pilots | 30 | 26 | 55 | ai-eng 8, solutions 5, fde 4 | pilot | Covered | Covered |
+| 50 | Azure | 30 | 21 | 53 | data-eng 4, devops 4, implementation 3 | azure | Covered | Covered |
+| 51 | Financial analysis and modeling | 30 | 29 | 43 | bizops 5, pm 5, controls 4 | pm-budget capex | Covered | Covered |
+| 52 | Scheduling and critical path | 30 | 28 | 42 | implementation 10, pm 7, controls 4 | plan p6 | Covered | Covered |
+| 53 | Discovery and requirements gathering | 29 | 29 | 51 | solutions 5, implementation 5, bizops 4 | discovery pm-agile | Covered | Covered |
+| 54 | IAM and access control | 29 | 27 | 50 | implementation 7, devops 4, swe 4 | iam | Covered | Covered |
+| 55 | Supply chain, inventory and logistics | 29 | 26 | 49 | pm 5, implementation 5, ai-eng 3 | mrp dc-supply freight | Covered | Covered |
+| 56 | Excel | 29 | 26 | 46 | bizops 6, implementation 6, data-analyst 5 | excel | Covered | Covered |
+| 57 | Negotiation, influence and conflict | 29 | 28 | 46 | implementation 9, pm 5, procure 3 | negotiate objections stories | Covered | Covered |
+| 58 | Salesforce | 28 | 24 | 51 | implementation 8, bizops 6, support 4 | crm-data | Covered | Covered |
+| 59 | Product feedback and voice of the customer | 27 | 26 | 50 | implementation 18, support 4, solutions 3 | advise onboarding | Shallow | Covered |
+| 60 | Log analysis | 27 | 26 | 47 | support 9, implementation 4, data-eng 2 | linux-logs scripts | Covered | Covered |
+| 61 | Software testing | 27 | 26 | 46 | data-analyst 5, data-eng 4, bizops 4 | code-read | Covered | Covered |
+| 62 | Financial services and banking | 26 | 23 | 45 | implementation 8, solutions 3, bizops 3 | credit payments | Covered | Covered |
+| 63 | Facilitation and running meetings | 26 | 25 | 43 | implementation 7, fde 4, solutions 3 | pm-people | Covered | Covered |
+| 64 | Mentoring and coaching | 26 | 25 | 43 | swe 3, ai-eng 3, data-eng 3 | stories | Covered | Covered |
+| 65 | Customer training and enablement | 26 | 25 | 42 | implementation 11, fde 4, solutions 3 | explain onboarding | Covered | Covered |
+| 66 | Sales and revenue operations | 25 | 24 | 46 | bizops 6, solutions 5, implementation 4 | salesops routing | Covered | Covered |
+| 67 | Linux and systems administration | 25 | 22 | 40 | support 6, devops 5, implementation 4 | linux-short | Covered | Covered |
+| 68 | CRM systems in general | 24 | 22 | 43 | implementation 8, bizops 5, support 4 | crm-data | Covered | Covered |
+| 69 | Healthcare | 24 | 19 | 43 | implementation 6, ai-eng 3, bizops 3 | health | Shallow | Covered |
+| 70 | AI coding tools (Claude Code, Copilot, Cursor) | 24 | 22 | 41 | ai-eng 4, support 3, implementation 2 | ai-tools | Shallow | Covered |
+| 71 | Data modeling | 23 | 22 | 41 | data-eng 5, data-analyst 4, analytics-eng 4 | model | Covered | Covered |
+| 72 | Product management and roadmaps | 23 | 23 | 40 | implementation 5, solutions 3, fde 3 | pm-agile | Covered | Covered |
+| 73 | ERP systems (SAP, Oracle, NetSuite, Workday) | 23 | 22 | 32 | implementation 4, bizops 3, pm 2 | mrp products | Covered | Covered |
+| 74 | Security and vulnerability management | 22 | 19 | 38 | support 4, swe 4, pm 3 | websec | Covered | Covered |
+| 75 | Networking basics (TCP/IP) | 22 | 20 | 36 | devops 5, support 4, swe 3 | tcp ip | Covered | Covered |
+| 76 | Vendor management and procurement | 22 | 21 | 33 | pm 6, procure 4, implementation 3 | vendors negotiate | Covered | Covered |
+| 77 | Budget and cost tracking | 22 | 21 | 32 | controls 5, pm 5, devops 2 | pm-budget capex | Covered | Covered |
+| 78 | Incident management | 21 | 20 | 38 | support 6, devops 5, implementation 4 | incident | Covered | Covered |
+| 79 | Snowflake | 21 | 15 | 37 | data-eng 5, analytics-eng 4, data-analyst 3 | warehouse | Covered | Covered |
+| 80 | Machine learning | 21 | 19 | 36 | ai-eng 6, data-sci 2, support 2 | ml | Covered | Covered |
+| 81 | Relational databases | 21 | 17 | 36 | data-eng 5, support 3, analytics-eng 3 | db-choose | Covered | Covered |
+| 82 | Data warehouses and lakehouses | 20 | 18 | 36 | data-eng 7, analytics-eng 3, implementation 3 | warehouse | Covered | Covered |
+| 83 | Google Cloud | 20 | 12 | 36 | ai-eng 3, support 2, implementation 2 | gcp | Shallow | Covered |
+| 84 | Prompt engineering | 20 | 18 | 36 | ai-eng 6, bizops 4, swe 3 | aieval rag | Covered | Covered |
+| 85 | Kubernetes | 20 | 17 | 35 | support 4, devops 4, swe 3 | k8s | Covered | Covered |
+| 86 | Forecasting | 20 | 19 | 33 | data-analyst 5, implementation 4, bizops 3 | salesops dc-forecast | Covered | Covered |
+| 87 | Risk management | 20 | 19 | 33 | implementation 7, pm 3, ai-eng 2 | pm-risk | Covered | Covered |
+| 88 | Sales engineering and pre-sales | 19 | 18 | 35 | solutions 10, implementation 5, fde 2 | rounds-solutions demo | Covered | Covered |
+| 89 | Agile and Scrum | 19 | 17 | 34 | ai-eng 4, swe 2, pm 2 | pm-agile | Covered | Covered |
+| 90 | Microsoft Office and 365 | 19 | 17 | 28 | implementation 6, procure 3, pm 2 | excel | Covered | Covered |
 | 91 | Debugging | 18 | 18 | 32 | support 4, analytics-eng 2, bizops 2 | code-read | Covered | Covered |
 | 92 | Java | 18 | 13 | 31 | data-eng 5, ai-eng 2, data-analyst 2 | langs | Shallow | Covered |
 | 93 | Databricks | 18 | 14 | 30 | data-eng 5, analytics-eng 3, data-sci 2 | warehouse stream | Covered | Covered |
 | 94 | JavaScript or TypeScript | 17 | 15 | 33 | ai-eng 6, support 3, fde 3 | langs browser | Covered | Covered |
-| 95 | DevOps and platform engineering | 17 | 15 | 29 | devops 5, data-eng 3, support 2 | pipeline rounds-devops | Covered | Covered |
-| 96 | Distributed systems and scalability | 17 | 16 | 29 | data-eng 4, implementation 3, devops 3 | design-cloud design-blocks | Covered | Covered |
-| 97 | Power BI | 16 | 13 | 31 | data-analyst 4, analytics-eng 4, bizops 2 | powerbi | Covered | Covered |
-| 98 | A/B testing and experiments | 16 | 16 | 30 | data-analyst 3, solutions 2, bizops 2 | stats | Covered | Covered |
-| 99 | Statistics | 16 | 12 | 28 | data-analyst 5, data-eng 2, analytics-eng 2 | stats | Covered | Covered |
-| 100 | Docker and containers | 16 | 14 | 27 | support 4, devops 4, implementation 2 | docker | Covered | Covered |
+| 95 | Code review | 17 | 17 | 29 | data-eng 3, ai-eng 3, swe 2 | code-read | Shallow | Covered |
+| 96 | DevOps and platform engineering | 17 | 15 | 29 | devops 5, data-eng 3, support 2 | pipeline rounds-devops | Covered | Covered |
+| 97 | Distributed systems and scalability | 17 | 16 | 29 | data-eng 4, implementation 3, devops 3 | design-cloud design-blocks | Covered | Covered |
+| 98 | Power BI | 16 | 13 | 31 | data-analyst 4, analytics-eng 4, bizops 2 | powerbi | Covered | Covered |
+| 99 | A/B testing and experiments | 16 | 16 | 30 | data-analyst 3, solutions 2, bizops 2 | stats | Covered | Covered |
+| 100 | Statistics | 16 | 12 | 28 | data-analyst 5, data-eng 2, analytics-eng 2 | stats | Covered | Covered |
 
 ## By job family
 

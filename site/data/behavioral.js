@@ -3249,7 +3249,7 @@ window.BEHAVIORAL = {
    "theme": "Your biggest project, end to end",
    "emp": [],
    "values": [],
-   "tip": "**More important.** In candidate reports from 2024 to 2026 this was the second most common behavioral question, for program, product and project roles alike, and often the first story of the round. Give the opening in about two minutes: the goal, the scope (people, teams, months), your own role, and the result with a number. Then expect the interviewer to go deeper: planning, coordination and risk, the measures, a hard partner, and a trade-off. Scope counts: one Google interviewer judged a story too small for the level and asked for another, so pick a project with other people and teams in it. For a technical round, be ready to draw it: five boxes or fewer, the data flow, and two decisions that were yours. Use only real events.",
+   "tip": "**More important.** In candidate reports from 2024 to 2026 this was the second most common behavioral question, for program and project roles alike, and often asked in the first screen. Give the opening in about two minutes: the goal, the scope (people, teams, months), your own role, and the result with a number. Then expect the interviewer to go deeper: planning, coordination and risk, the measures, a hard partner, and a trade-off. Scope counts: one Google interviewer judged a story too small for the level and asked for another, so pick a project with other people and teams in it. For a technical round, be ready to draw it: five boxes or fewer, the data flow, and two decisions that were yours. Use only real events.",
    "look": [
     "The goal, the scope (people, teams, months) and your own role, in the first 30 seconds.",
     "How you broke the work down, and the main dependency.",
@@ -3422,7 +3422,7 @@ window.BEHAVIORAL = {
    "theme": "How you work with others",
    "emp": [],
    "values": [],
-   "tip": "**More important.** Teamwork came up at Capital One, Microsoft, Meta and Apple, often as 'How would you describe your collaboration style?'. Give two or three habits, each with a one-line real example, then the kind of team you do your best work in. In a group interview where many tasks are split among peers, say how you would split them: by strength, by dependency, and with one owner for each. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
+   "tip": "**More important.** Teamwork came up at Capital One, Microsoft, Meta and Apple; Apple asked 'How would you describe your collaboration style?'. Give two or three habits, each with a one-line real example, then the kind of team you do your best work in. In a group interview where many tasks are split among peers, say how you would split them: by strength, by dependency, and with one owner for each. Write the parts as short notes in the boxes, in order. The automatic checks are made for 2-minute stories, so treat them only as a rough guide here.",
    "look": [
     "Two or three habits, each with a one-line real example.",
     "What each partner role needs from you, such as engineers, product managers or the business.",

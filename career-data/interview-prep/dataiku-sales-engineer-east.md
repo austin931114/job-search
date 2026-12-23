@@ -3,11 +3,14 @@
 **URL:** https://job-boards.greenhouse.io/dataiku/jobs/6275323004
 **Legitimacy:** High Confidence
 **Report:** [004](../reports/004-dataiku-2026-12-15.md)
-**Tracker:** #4, score 4.1/5, status Applied (as of 2026-12-23); applied about 2026-12-15 (the exact date was not recorded; the owner confirmed the application on 2026-12-17)
+**Tracker:** #4, score 4.1/5, status Applied (as of 2026-12-23); applied about 2026-12-15 (date not recorded; the owner confirmed it on 2026-12-17)
 **Researched:** 2026-12-23
 **Sources:** 0 Glassdoor reviews read in full; about 18 Glassdoor fragments, all read as search summaries (about 11 from the first search and about 7 from a second search on 2026-12-23, plus a question on experience with Dataiku seen across several reviews and 1 employer reply; some may be the same review); 0 Reddit threads (searched in the first pass, none found), and 0 Blind posts and 0 LeetCode Discuss posts (one combined search on 2026-12-23 found none, a weak check because the search tool dropped its OR operators); 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found, and 1point3acres refuses direct reads); 2 other candidate sources (a Bravado search summary, since the site did not load, and Comparably's figures as a search summary); 7 employer pages, the posting and the docs included (no interview prep page for sales roles; the only hiring write-up covers engineering); 2 news and other, plus 2 prep sites not counted as candidate reports and 4 more pages seen only as a summary or a title, or not read; 5 local research files (about 20 candidate reports or fragments in all, at least 2 of them from 2025 or 2026; most are older or undated)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: about 20 fragments agree on a role-play demo inside a multi-step loop, but every candidate report is a search summary, none was read in full, only 2 are in the Sales Engineer family (Dubai 2020, Amsterdam undated), and only prep sites describe how hard the role-play pushes back.
+**Evidence strength:** Weak: about 20 fragments agree on a role-play demo inside a multi-step loop, but every candidate report is a search summary, none was read in full, only 2 are in the Sales Engineer family (Dubai 2020, Amsterdam undated), and only prep sites describe how hard the role-play pushes back. Review 2026-12-23: the employer reply said to describe competency-based hiring could not be found again; see Interview steps.
+**Process in one line:** reports for nearby roles show a recruiter or HR screen, the hiring manager, a sales engineer peer interview, a prepared demo run as a mock sales meeting with competing personas, then a final with a director [candidate reports only]; Comparably gives 4 rounds on average and a reply in 2 to 4 weeks.
+**Study first:** [The mock demo](../../site/subject.html?id=demo), [Discovery: what does the customer need?](../../site/subject.html?id=discovery), [Objections, competitors and salespeople](../../site/subject.html?id=objections)
+**Biggest risk:** you have no sales or pre-sales history, and the role-play demo with competing personas is where that gap shows, so an unrehearsed demo or a weak answer to the open-source objection could end the loop.
 
 ## The 15-minute version (More important)
 
@@ -33,7 +36,7 @@ Typical: 4 or 5 steps over a few weeks; summaries range from about one day to fi
 - Bravado (search summary): HR screening; manager and peer interviews; a second-level manager with a demo; a final screen with a global director ([8] [candidate reports only]).
 - Glassdoor summaries: recruiter screen, hiring manager, a sales meeting role-play, a culture interview and a roundtable ([9] [candidate reports only]). Implementation Manager, Jan 2022, about 2 weeks: recruiter, team lead, a presentation to the team lead and a director, a Sales Engineer interview, then a director ([9] [candidate reports only]).
 - The order may differ: a French-language review lists the hiring manager, a recruiter, a role-play, a Solutions Engineer, then the hiring manager's own manager ([16] [candidate reports only]). That puts the role-play before the sales engineer interview, while this table puts the peer interview first. A search summary may not keep the order, so treat it as a possible difference, not a correction, and ask the recruiter.
-- Competency-based hiring: in a Glassdoor reply, Dataiku said it had introduced competency-based hiring that year (the year was not shown; [18]). That means structured questions, each scored against a skill set in advance.
+- How answers are judged: in a Glassdoor reply, Dataiku said its hiring decisions rest on whether a candidate has the skills the role needs and meets its cultural competencies (read as a search summary, 2026-12-23; date not shown; [18]). Corrected on 2026-12-23 (review): this line said Dataiku had introduced competency-based hiring that year, with structured questions each scored against a set skill; three searches on 2026-12-23 found no reply with that wording, only the one above [18].
 - Likely steps for this job [inferred from JD]: a recruiter screen; a pre-sales manager; a peer sales engineer; a prepared demo or role-play for a manager and senior sales engineers; a final with a director or regional leader.
 - Dataiku interviews only on Zoom, never asks for payment, and never asks candidates to buy or download other apps (as of 2026-12-15; [1]).
 
@@ -41,15 +44,15 @@ Typical: 4 or 5 steps over a few weeks; summaries range from about one day to fi
 
 ### Recruiter or HR screen (More important)
 - Reported: what is your experience with Dataiku? Several candidates were asked this, roles and dates not shown; a Customer Success Manager was asked to describe their background in customer success ([17] [candidate reports only]). Say plainly that you have not used Dataiku hands-on, and what you have used for the same work (see Tools in the posting that you have not used).
-- Likely topics [inferred from JD]: why pre-sales; the East territory and travel, which the posting does not state; pay. The posted base is $128,000 to $160,000, and commission or other variable pay may apply to eligible roles (as of 2026-12-15; [1]). The tracker records no pay answer from the form; if you gave one, give the same number again.
+- Likely topics [inferred from JD]: why pre-sales; the East territory and travel, which the posting does not state; pay. The posted base is $128,000 to $160,000, and commission or other variable pay may apply to eligible roles (as of 2026-12-15; [1]). If the form asked for a pay number, give the same answer you gave on the form (the tracker note does not record one).
 - Follow-up depth: not reported.
-- Ask: which requisition fits a first-time sales engineer, since a Sales Engineer II (East) posting carried the same text and pay [2]; what the technical round covers; the demo brief (length, persona, product), which no source gives.
+- Ask: at which level this hire sits, since a Sales Engineer II (East) posting with the same text and pay was gone by 2026-12-16 [2] [13]; what the technical round covers; the demo brief (length, persona, product), which no source gives. Corrected on 2026-12-23 (review): this line asked which of two requisitions fits, but only this one is open; the Sales Engineer II (East) page returned 404 on 2026-12-23 [21].
 
 ### Hiring manager (More important)
 - Reported: how you run a discovery call and prepare a demo, and how you work with the sales team ([9] [candidate reports only]).
 - Reported behavioral questions, round not named: how do you handle a misalignment of expectations (role and date not shown; [15]); walk me through how you work with senior stakeholders and build credibility with them (Solutions Consultant, the nearest role, date not shown; [17]) ([candidate reports only]).
 - Likely questions [inferred from JD]: how you qualify an opportunity; a deal you helped win; which use case you would lead with in one of the three verticals (all predicted by the evaluation, 2026-12-15; [2]).
-- Follow-up depth: not reported. If the competency-based hiring in Dataiku's reply still applies [18], each answer is scored against a set skill, so give the whole story, with your own part, a number and the result (an inference from the reply, not a reported rule).
+- Follow-up depth: not reported. Dataiku's reply says decisions rest on the skills the role needs and on its cultural competencies [18], so give the whole story, with your own part, a number and the result (an inference from the reply, not a reported rule).
 - A strong answer: learn one qualification framework (MEDDICC or BANT) before the call, and bring one true story per vertical [2]: Manufacturing, the support classifier at Volvo Cars (processing time down 90%); Financial Services, the Proptimal model in which a deterministic engine computes every number; Life Sciences, the cancer-detection model deployed on AWS (91% accuracy).
 
 ### Peer interview (More important)
@@ -68,7 +71,7 @@ Typical: 4 or 5 steps over a few weeks; summaries range from about one day to fi
 
 ### Final with a director (More important)
 - Reported: culture fit and the values ([8] [9] [candidate reports only]); in the French-language review the last step was the hiring manager's own manager ([16] [candidate reports only]), which fits if that manager is a director. Changed on 2026-12-23 from Less important: several reports show this round, and a round that reports show is tested is More important.
-- Speak about results, cost and risk in a few sentences. Know that Maxwell Long joined as President and Chief Revenue Officer on 2026-06-01 [4].
+- Speak about results, cost and risk in a few sentences. Know that a new President and Chief Revenue Officer joined on 2026-06-01, so sales leadership is recent [4].
 - Follow-up depth: not reported.
 
 ### Online test (Less important)

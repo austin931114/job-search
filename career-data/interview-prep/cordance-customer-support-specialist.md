@@ -45,14 +45,14 @@ Typical: not published by Cordance or Aldrich (as of 2026-12-23; [4] [7]). Other
 
 ### HR or recruiter screen (More important)
 - What they probe: background and motivation, from the Cordance Group reports ([17]) [candidate reports only]; pay, because none is posted and the form asks for your expectations (as of 2026-12-23; [1]).
-- Reported, paraphrased: your background (Customer Success Manager, Boston, review dated 2026-06-09; the review does not say which round asked it; [17]) [candidate reports only]. The April 2026 HR interviewer could say little beyond the company and the general role ([17]) [candidate reports only], so bring your own questions about the team and the product.
+- Reported, paraphrased: your background, and your approach to customer success (Customer Success Manager, Boston, interviewed April 2026, review dated 2026-06-09; two search summaries place both questions in that candidate's only call, an HR interview; [17]) [candidate reports only]. The April 2026 HR interviewer could say little beyond the company and the general role ([17]) [candidate reports only], so bring your own questions about the team and the product.
 - Follow-up depth: not reported. The April 2026 report says only "no follow-up", which may mean no follow-up questions or no word after the call ([17]) [candidate reports only].
 - Employer prep pages: none; Cordance and Aldrich publish nothing about this round ([4] [7]).
 - Likely [inferred from JD]: why support; which product (ask them); support hours and time zone, which the posting does not state ([1] [20]).
 - A strong answer: lead with the support automation, the chatbot, root-cause troubleshooting and testing, and say plainly that you have not run customer webinars (report 174's strategy; [18]).
 
 ### Support manager (More important)
-- Reported, paraphrased: your approach to customer success (Customer Success Manager, Boston, review dated 2026-06-09; the round is not stated; [17]) [candidate reports only]. No support question is reported at Cordance.
+- Reported: nothing for this round, which is itself inferred. The question on your approach to customer success, listed here before, came in an HR interview (see the HR or recruiter screen; [17]) [candidate reports only]. No support question is reported at Cordance.
 - Follow-up depth: not reported.
 - Employer prep pages: none ([4] [7]).
 - Likely [inferred from JD]: how you triage many tickets at once; a hard problem you traced to its root cause, and how you would explain it to a non-technical customer; documentation you wrote that cut repeat questions; how you would test a new release before customers see it; how you use AI tools and check their answers ([1] [18]). The posting lists "Foundational AI Literacy" as a competency but gives it no text ([1]).
@@ -60,12 +60,12 @@ Typical: not published by Cordance or Aldrich (as of 2026-12-23; [4] [7]). Other
 - A strong answer: [Efficiency] Support processing time at Volvo Cars (support processing 90% faster) and [Data Accuracy] Lost rows in the Proptimal extraction pipeline (from 40 rows read to all 301), each told in plain words, with the customer's problem first ([18]).
 
 ### Mini training or mock ticket (More important)
-- Reported, paraphrased: no Cordance report mentions a training, a mock ticket or any other exercise ([17]). The closest reported question: how you approach change management when teams are resistant or unsure (a President-level loop in Raleigh, through a hiring agency, date not shown; the summary does not say which call asked it; [17]) [candidate reports only]. For support, think of a customer's staff who resist a new release.
+- Reported, paraphrased: no Cordance report mentions a training, a mock ticket or any other exercise ([17]). The closest reported question: how you approach change management when teams are resistant or unsure (a President-level loop in Raleigh, through a hiring agency, date not shown; the summary does not say which call asked it; another summary on 2026-12-23 places the question in a recruiter-sourced Raleigh report, and a third dates a Raleigh President-level review 2026-01-22, so which report asked it is not certain; [17]) [candidate reports only]. For support, think of a customer's staff who resist a new release.
 - Follow-up depth: not reported.
 - Employer prep pages: none ([4] [7]).
 - The posting requires training delivery, so a short live demonstration is a fair way to test it [inferred from JD] ([1]).
 - Practice a 10-minute remote training on online invoice payments in the Service & Invoice Portal: paying ahead on a schedule, paying with no login, and the automated dunning emails ([11]). Give an agenda, a live walk-through, one check that people follow, questions, and a short follow-up note that links a help article [inferred from JD].
-- Practice a mock ticket [inferred from the Aldrich product pages]: "A distributor says a buyer sees the wrong price for one item." First reply; questions (which customer account, which item, since when, did the price change in the ERP); checks (that customer's price in the ERP, the last sync); escalation; and the time of your next update ([10]).
+- Practice a mock ticket [inferred from the Aldrich product pages]: "A distributor says a buyer sees the wrong price for one item." First reply; questions (which customer account, which item, since when, did the price change in the ERP); checks (that customer's price in the ERP, the last sync, and the site as that buyer sees it, through WebAlliance's "Emulate Users" feature for troubleshooting a user's account; [9]); escalation; and the time of your next update ([10]).
 
 ### Prepare: support terms (More important)
 - Terms [general term]: an SLA (service level agreement) sets target times for the first reply and the fix; CSAT is a customer satisfaction score from a short survey; an escalation passes a case to a person or team who can do more; a knowledge base holds the help articles customers can read themselves; ITIL is a framework that names incidents, service requests, problems and changes. These come from general knowledge, not from a source, so check them in `it-desk` and `worktools`.

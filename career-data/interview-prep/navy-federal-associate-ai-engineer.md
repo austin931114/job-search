@@ -8,7 +8,7 @@
 **Sources:** 8 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 8 employer pages, 6 news and other (8 candidate reports in all, 4 of them from 2025 or 2026; older reports on branch and contact-center tests not counted)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Navy Federal publishes its hiring steps and an interview guide; 8 candidate reports read as search summaries, 4 from 2025, none for this exact title (the nearest are other Vienna technical jobs, a data scientist and an AI engineer intern).
-**Process in one line:** Navy Federal's own steps are apply (a test only if a link came after you applied), a recruiter screen, interviews with the hiring manager and team (several rounds possible, about 2 to 3 weeks), then a verbal offer, a letter and a background check; 2025 reports for Vienna technical jobs add a recruiter call, sometimes a video call with one team member, and a panel of three or four mixing technical and behavioral questions, 2 to 3 rounds in all and a few weeks to about 3 months to an answer (candidate reports only; none for this title).
+**Process in one line:** Navy Federal's own steps: apply (a test only if a link came after you applied), a recruiter screen, interviews with the hiring manager and team (several rounds possible; the stage takes about 2 to 3 weeks), then a verbal offer, a letter and a background check. 2025 reports for Vienna technical jobs describe a recruiter call, sometimes a video call with one team member, then a panel of three or four mixing technical and behavioral questions: 2 to 3 rounds in all, a few weeks to about 3 months to an answer (candidate reports only; none for this title).
 **Study first:** [Walk me through your project](../../site/subject.html?id=project), [Assistants over documents (RAG)](../../site/subject.html?id=rag), [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval)
 **Biggest risk:** the panel goes deep into your own projects, and the posting's core duties (evaluation datasets, monitoring and Responsible AI) are where report 013 finds the least evidence, so a project story without a test set and a before-and-after number is the likeliest way to fall short.
 
@@ -16,7 +16,7 @@
 
 - What decides it: a recruiter screen, then interviews with the hiring manager and team, often ending in a panel of three or four that mixes technical and behavioral questions (as of 2026-12-23; [1] [2]; 2025 reports in [11]) [candidate reports only, 3 of 8 for the panel].
 - Rule for every round: Navy Federal asks candidates to answer in their own words and avoid AI tools or other outside help during interviews (as of 2026-12-23; [1]). Notes are fine on a phone call (as of 2026-12-23; [1]). No AI assistant on screen, ever.
-- Practice this: a five-minute walk through one AI project you built, then the follow-ups "how did you know it worked?", "what broke?" and "how would you monitor it in production?". One report says the questions went deep into the candidate's own projects, with some Python coding problems [11] [candidate reports only, 1 of 8].
+- Practice this: a five-minute walk through one AI project you built, then the follow-ups "how did you know it worked?", "what broke?" and "how would you monitor it in production?". One report says the questions went deep into the candidate's own projects, with some Python coding problems (date not shown; [11]) [candidate reports only, 1 of 8].
 - Biggest gaps (report 013; [16]): Responsible AI and governance, AI monitoring, evaluation frameworks, vector and graph databases, Databricks, and Microsoft Foundry. Honest answer: say which of these you have used, and for the rest name the closest thing you built and how you would learn the tool.
 - "Why us": the role sits in the AI Center for Enablement (C4E), whose members "contribute to platform, engineering, and operations" so that the rest of the credit union adopts AI (as of 2026-12-23; [4]), and Navy Federal serves more than 15 million members (as of 2026-05; [5]). Tie your answer to members first, the "Integrity" value (as of 2026-12-23; [3]).
 
@@ -26,7 +26,7 @@ Typical: a recruiter screen, then one or two interviews (as of 2025; [11] [12]) 
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Online assessment | Only if the posting needs one; the link comes right after you apply and must be done before the application counts | Nobody | Not reported for technical jobs | [2] [4] employer pages |
+| 1 | Online assessment | Only if the posting needs one; the link comes after you apply and must be done before the application counts | Nobody | Not reported for technical jobs | [2] [4] employer pages |
 | 2 | Recruiter screen | Phone; length not reported | Talent Acquisition recruiter | Qualifications, interest, schedule | [1] [2] employer pages; [11] candidate reports |
 | 3 | Team or hiring manager interview | Microsoft Teams video or phone | Hiring manager or one team member | Your projects and skills | [1] employer page; [11] [candidate reports only, 1 of 8] |
 | 4 | Panel | Teams or on site in Vienna; "multiple rounds" possible | Hiring manager and team; 3 or 4 people (engineers and a manager) in reports | Technical and behavioral, mixed | [1] [2] employer pages; [11] [candidate reports only, 3 of 8] |
@@ -43,7 +43,7 @@ Take-home: not reported. Interviews are never by text message or chat app (as of
 
 ### Recruiter screen (More important)
 - The guide asks you to prepare an elevator pitch about yourself, your goals and how you will contribute, and to know the history, mission and values (as of 2026-12-23; [1]).
-- Expect: why Navy Federal; why an associate title (report 013 flags this); the hybrid schedule in Vienna, Monday to Friday 8:00 to 4:30 (as of 2026-12-23; [4]). The posting gives no number of office days. If asked about pay, give the same number you gave on the form (see report 013, section D).
+- Expect: why Navy Federal; why an associate title (report 013 flags this); the hybrid schedule in Vienna, Monday to Friday 8:00 to 4:30 (as of 2026-12-23; [4]). The posting gives no number of office days. If asked about pay, give the same number you gave on the form (see the tracker note).
 - Follow-up depth: not reported.
 
 ### Technical and project interviews (More important)

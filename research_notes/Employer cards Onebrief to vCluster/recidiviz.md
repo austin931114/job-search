@@ -82,10 +82,10 @@ Likely questions with follow-ups [inferred from JD]:
 ## 4. What are Recidiviz's stated values, and what does the behavioral round look for?
 
 ### Takeaway
-Recidiviz lists five values on its careers page: "Assume good intent", "Be a person", "If you find a problem, you fix it", "Creatively unstick yourself" and "Grow from failure". The posting adds kindness, humility, listening, and close working ties with government staff, plus empathy both for them and for the people the mission serves, even when those two groups disagree. Experience interviews are structured, so give one full example per question.
+Recidiviz lists five guiding principles on its careers page (its team page names three core values: humility, transparency and collaboration): "Assume good intent", "Be a person", "If you find a problem, you fix it", "Creatively unstick yourself" and "Grow from failure". The posting adds kindness, humility, listening, and close working ties with government staff, plus empathy both for them and for the people the mission serves, even when those two groups disagree. Experience interviews are structured, so give one full example per question.
 
 ### Cited Findings
-- Values as named on the careers page: "Assume good intent", "Be a person", "If you find a problem, you fix it", "Creatively unstick yourself", "Grow from failure" (as of 2026-12-23; [Recidiviz careers](https://www.recidiviz.org/careers)).
+- The careers page heads them "A few of our guiding principles": "Assume good intent", "Be a person", "If you find a problem, you fix it", "Creatively unstick yourself", "Grow from failure" (as of 2026-12-23; [Recidiviz careers](https://www.recidiviz.org/careers)). The team page says the team aligns on its core values of humility, transparency and collaboration (as of 2026-12-23; [Recidiviz team](https://www.recidiviz.org/team)).
 - Posting, paraphrased: people who do well lead with kindness and humility, assume good intent, learn from failure and fix problems they see; they like working side by side with government leaders and staff; they listen well; and they build relationships and empathy with both the agencies and the people the mission serves, even when the two sides feel opposed (as of 2026-12-18; [Recidiviz posting](https://job-boards.greenhouse.io/recidiviz/jobs/4713473006)).
 - Interviews use structured questions and objective grading with several decision makers (as of 2026-12-23; [Recidiviz careers](https://www.recidiviz.org/careers)).
 - 93% of staff would recommend Recidiviz as a great place to work (as of a June 2025 anonymous survey; [Recidiviz careers](https://www.recidiviz.org/careers)).
@@ -111,7 +111,7 @@ Recidiviz is a nonprofit, independent since 2019 after starting as a volunteer p
 - Mission: "We build technology that reduces the number of people in prison" (as of 2026-12-23; [Recidiviz about](https://www.recidiviz.org/about)).
 - History: a volunteer project at Google in 2017, an independent 501(c)(3) nonprofit in 2019 (as of 2026-12-23; [Recidiviz llms.txt](https://www.recidiviz.org/llms.txt)); part of Y Combinator's 2019 class (as of 2026-12-18; posting). Co-founders: Clementine Jacoby, Andrew Warren and Joshua Essex (as of 2026-12-23; [Recidiviz team](https://www.recidiviz.org/team); [Recidiviz about](https://www.recidiviz.org/about)).
 - Reach: 19 state corrections departments, responsible for almost 1 in 2 people in US prisons and on community supervision (as of 2026-12-23; [Recidiviz about](https://www.recidiviz.org/about)); 19 or more departments plus some city and county systems (as of 2026-12-23; [llms.txt](https://www.recidiviz.org/llms.txt)). The posting says over 20 state partners and over 46% of the incarcerated population (as of 2026-12-18; posting). The counts differ slightly; say "about 20 states" or use the current about page.
-- Impact claims: over 250,000 people helped to return home sooner (as of 2026-12-23; [Recidiviz about](https://www.recidiviz.org/about)); an estimated $1.5 billion saved for partner agencies since 2019 (as of 2026-03-24; [Recidiviz, Fast Company post](https://www.recidiviz.org/updates/most-innovative-2026)); projections of more than $2.35 billion in costs avoided and 245,000 life years given back (as of 2026-12-23; about page; these are projections, not results).
+- Impact claims: over 250,000 people helped to return home sooner (as of 2026-12-23; [Recidiviz about](https://www.recidiviz.org/about)), which the 2026 year-end post raises to more than 350,000 (as of 2026-12-17; [Recidiviz, 2026, A Year of Milestones](https://www.recidiviz.org/updates/2026-a-year-of-milestones)); an estimated $1.5 billion saved for partner agencies since 2019 (as of 2026-03-24; [Recidiviz, Fast Company post](https://www.recidiviz.org/updates/most-innovative-2026)); projections of more than $2.35 billion in costs avoided and 245,000 life years given back (as of 2026-12-23; about page; these are projections, not results).
 - Products: a modular Corrections Platform (presentence investigation, intake, classification, sentencing and time computation, a tablet app, restrictive housing, programming, case planning, supervision tasks, supervision classification and discharge) (as of 2026-12-23; [llms.txt](https://www.recidiviz.org/llms.txt)). The tablet app for incarcerated people launched in 2025 and nearly 40,000 people have logged in (the post says over half of people in US prisons lack basic facts about their own sentences, such as release dates); a new AI Case Planning Assistant saves case managers about an hour per first assessment and 20 minutes per reassessment in early results (as of 2026-03-24; [Fast Company post](https://www.recidiviz.org/updates/most-innovative-2026)).
 - AI and data rules: AI with a person in the loop, checked for bias; partner data is not used to train outside models; controls aligned with SOC 2 Type 2, CJIS, NIST 800-53 and HIPAA; hosted on Google Cloud; code open source on GitHub (as of 2026-12-23; [llms.txt](https://www.recidiviz.org/llms.txt)).
 - Recognition: Fast Company's World's Most Innovative Companies of 2026, not-for-profit category (as of 2026-03-24; [Recidiviz post](https://www.recidiviz.org/updates/most-innovative-2026)). Recidiviz gave 2025 Data-Driven Corrections Awards to states, including Tennessee's Department of Correction (as of 2025-12-01; [Recidiviz awards post](https://recidiviz.org/updates/2025-data-driven-corrections-awards-winners), search summary). Its careers page lists a Wall Street Journal item from June 18, 2026 as its latest press (as of 2026-12-23; careers page).
@@ -128,7 +128,7 @@ Recidiviz is a nonprofit, independent since 2019 after starting as a volunteer p
 
 ### Gaps
 - No 2025 or 2026 annual report was found; a search summary says the press page lists only older year-in-review files.
-- The team page names no CEO; the KTTC article calls Clementine Jacoby a founder.
+- The team page lists three co-founders without titles; the CEO's own team profile names Clementine Jacoby as CEO (as of 2026-12-23; [Recidiviz team profile](https://www.recidiviz.org/team/cjacoby)), and the KTTC article calls her a founder.
 
 ## 6. Five questions to ask the interviewer
 
@@ -180,11 +180,11 @@ No hard blocker. The main risk is the stated live coding in SQL and pandas, for 
 - Take-homes for other roles were called vague or a lot of unpaid work [candidate reports only] (sources in section 3).
 - Forecasting and causal inference are preferred and missing from the CV (as of 2026-12-18; report 035, section B).
 - Controls aligned with CJIS (as of 2026-12-23; [llms.txt](https://www.recidiviz.org/llms.txt)); the evaluation report found no posting line on background checks but noted that some state corrections agencies require fingerprint checks for people who handle their data (as of 2026-12-18; report 035, dealbreaker gate).
-- No citizenship or clearance wording; the posting says visa sponsorship is not available, which does not affect a green card holder, and that applicants are considered regardless of criminal history (as of 2026-12-18; posting).
+- No citizenship or clearance wording; the posting says visa sponsorship is not available, and that applicants are considered regardless of criminal history (as of 2026-12-23; posting).
 - Fully remote in the US is allowed, with offices in Oakland and New York (as of 2026-12-18; posting).
 
 ### Inferences
-- A background check for criminal justice data is about identity and record, not citizenship, so it is unlikely to block a green card holder; confirm with the recruiter (question 5).
+- Whether any background or fingerprint check applies, and what it covers, is not stated; ask the recruiter (question 5), and see the site subject `hire-auth` for work authorization questions.
 
 ### Gaps
 - No source on whether any partner requires a fingerprint check for this role.

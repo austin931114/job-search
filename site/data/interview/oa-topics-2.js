@@ -92,7 +92,7 @@
       imp: "less",
       title: "SHL Verify: adaptive reasoning tests",
       terms: ["adaptive-test"],
-      what: "SHL's Verify tests are adaptive: the next item depends on your last answer. The Interactive versions use hands-on item types, give partial credit and can be proctored remotely [[shl_vin_cat]]. They give more time per item than the CCAT, 67 to 108 seconds, and each answer is final.",
+      what: "SHL's Verify tests are adaptive: the next item depends on your last answer. The Interactive versions use hands-on item types, give partial credit and can be proctored remotely [[shl_vin_cat]]. They give more time per item than the CCAT, 67 to 108 seconds.",
       table: {
         head: ["Test", "Items", "Time", "Per item"],
         rows: [
@@ -106,18 +106,19 @@
       why: "No employer in your tracker is known to use SHL Verify. Read this if an invitation names SHL.",
       more: [
         "**Practice the exact style.** SHL has 28 free practice tests, including an Excel 365 simulation and a work simulation with an AI helper. Practice the style that the invitation names, interactive or standard. [[shl_practice]]",
-        "**A deductive score gets checked.** The Deductive test can be followed by a short verification test, so expect your score to be checked a second time. [[shl_ded]]"
+        "**A deductive score can be checked.** An employer can add a verification test after the Deductive test. [[shl_ded]]",
+        "**You can hide the timer.** Since June 2026 SHL lets candidates hide the clock. If you do, check it every few items. [[shl_notes]]"
       ],
       breaks: [
         "Practicing the standard style when the invitation says interactive, or the reverse.",
         "An outdated browser.",
         "A simulation that needs a computer, attempted on a phone.",
-        "Expecting to go back and change an answer."
+        "Skipping the examples before the timed part, then losing time on the item types."
       ],
       checks: [
         "Read the instructions and do the examples before the timed part starts. [[shl_advice]]",
         "Budget 67 to 108 seconds an item, by test.",
-        "Treat each answer as final.",
+        "Check the clock every few items, even if you hide it.",
         "Use SHL's free practice in the same style.",
         "Take it on a computer, not a phone."
       ],

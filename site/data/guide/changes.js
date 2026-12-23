@@ -81,7 +81,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Response streaming for REST APIs (November 2025) runs up to 15 minutes and gets past the 29-second and 10 MB limits, as \"The 29-second limit and the 504\" mentions. It needs a proxy integration (HTTP_PROXY or AWS_PROXY), ends after 5 idle minutes, and can't be combined with caching or mapping templates.",
+          "Response streaming for REST APIs (November 2025) runs up to 15 minutes and gets past the 29-second and 10 MB limits, as \"The 29-second limit and the 504\" mentions. It needs a proxy integration (HTTP_PROXY or AWS_PROXY), ends after 5 idle minutes on a Regional or private API (30 seconds on an edge-optimized one), and can't be combined with caching, response compression or mapping templates.",
           "Since November 2026, REST APIs accept JWT authorizers, which used to be an HTTP API feature. A JWT (JSON Web Token) authorizer checks a signed token from an identity provider without any code of your own.",
           "Since November 2025, a REST API can send requests to an internal Application Load Balancer through a private integration (a connection from API Gateway into your VPC)."
         ],
@@ -303,12 +303,13 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A customer grew a gp3 volume an hour ago and needs more space now. Can they?",
-        "a": "Yes, once the first change has completed, up to four changes in 24 hours. Then they grow the partition and the file system inside Linux, as after the first change."
+        "a": "Yes, once the first change has completed, up to four changes in 24 hours. `aws ec2 describe-volumes-modifications` shows the state: the new size can be used at optimizing, but the next change waits for completed, and optimizing can take hours on a large volume. Then they grow the partition and the file system inside Linux, as after the first change."
       }
     ],
     "sources": [
       { "title": "Amazon EBS document history", "url": "https://docs.aws.amazon.com/ebs/latest/userguide/doc-history.html", "why": "gp3 limits, Elastic Volumes changes, Recycle Bin and volume copies." },
-      { "title": "Amazon EBS volume types", "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html", "why": "gp3 and gp2 limits, and Adaptive Volumes." }
+      { "title": "Amazon EBS volume types", "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html", "why": "gp3 and gp2 limits, and Adaptive Volumes." },
+      { "title": "EBS: monitor a volume change", "url": "https://docs.aws.amazon.com/ebs/latest/userguide/monitoring-volume-modifications.html", "why": "The modifying, optimizing and completed states, and how long optimizing takes." }
     ]
   },
   {
@@ -336,7 +337,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "Step Functions limits did not change (as of December 2026): 256 KiB of data between steps, 25,000 history events per run, 1 year for a Standard run and 5 minutes for an Express run."
+          "Step Functions limits did not change (as of December 2026), and 256 KiB between steps is still one of them; \"Step Functions: one process, many steps\" lists them."
         ],
         "tier": "less"
       }
@@ -344,12 +345,13 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A 600 KB message goes into SQS fine but fails on SNS. Why?",
-        "a": "SQS has taken up to 1 MiB since August 2025. Since September 2026 SNS takes 1 MiB too, but only after the topic's MaximumMessageSize is raised, so this topic still has the old limit. Raise it, or put the payload in S3 and send its address."
+        "a": "SQS has taken up to 1 MiB since August 2025. Since September 2026 SNS takes 1 MiB too, but only after the topic's MaximumMessageSize is raised, so this topic still has the old limit, and the publish fails with an InvalidParameter error. Raising it works only if every subscription is SQS, Data Firehose or Lambda, at most 100 of them. Otherwise put the payload in S3 and send its address."
       }
     ],
     "sources": [
       { "title": "AWS What's New: SQS messages up to 1 MiB", "url": "https://aws.amazon.com/about-aws/whats-new/2025/08/amazon-sqs-max-payload-size-1mib/", "why": "The SQS change, August 2025." },
       { "title": "AWS What's New: SNS supports 1 MiB", "url": "https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-sns-1mib-support/", "why": "The SNS change and the topic setting, September 2026." },
+      { "title": "SNS: publishing large messages", "url": "https://docs.aws.amazon.com/sns/latest/dg/large-message-payloads.html", "why": "The InvalidParameter error and which subscriptions a large topic allows." },
       { "title": "EventBridge quotas", "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-quota.html", "why": "New custom event buses and classic buses." },
       { "title": "Step Functions quotas", "url": "https://docs.aws.amazon.com/step-functions/latest/dg/service-quotas.html", "why": "The limits that did not change." }
     ]
@@ -390,7 +392,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "After a security policy change, some old devices can't load the site through CloudFront. What do you check?",
-        "a": "Which security policy the distribution uses. A TLS 1.3-only policy turns away clients that only speak TLS 1.2 or older. Pick a policy that still allows TLS 1.2 if those clients matter."
+        "a": "Which security policy the distribution uses. A TLS 1.3-only policy, such as TLSv1.3_2025 (August 2025), turns away clients that only speak TLS 1.2 or older. Pick a policy that still allows TLS 1.2, such as TLSv1.2_2025 (October 2025), if those clients matter."
       }
     ],
     "sources": [
@@ -431,13 +433,14 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Why would a team pick a regional NAT gateway?",
-        "a": "It needs no public subnet and covers all zones with one gateway, so there is one ID to route to and no gateway per zone to forget. The older kind lives in one zone, in a public subnet."
+        "a": "It needs no public subnet and covers all zones with one gateway, so there is one ID to route to and no gateway per zone to forget. The older kind lives in one zone, in a public subnet. AWS bills it by the hour for each zone it runs in, and it can't do private NAT. When work starts in a new zone, it can take up to 60 minutes to expand there, and until then that traffic crosses zones."
       }
     ],
     "sources": [
       { "title": "Amazon VPC document history", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/WhatsNew.html", "why": "Regional NAT gateways, November 2025." },
       { "title": "Amazon VPC quotas", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html", "why": "MaxRules and the security group defaults." },
-      { "title": "Amazon VPC pricing", "url": "https://aws.amazon.com/vpc/pricing/", "why": "The public IPv4 charge." }
+      { "title": "Amazon VPC pricing", "url": "https://aws.amazon.com/vpc/pricing/", "why": "The public IPv4 charge, and regional NAT billed per zone." },
+      { "title": "Regional NAT gateways", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html", "why": "No public subnet, up to 60 minutes to expand, and no private NAT." }
     ]
   },
   {
@@ -711,7 +714,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Version 1.38 (December 2026) is the newest, and 1.35 reaches end of life on February 28, 2027 (as of December 2026); \"Drains, upgrades and disruption budgets\" explains the support window.",
           "The retirement of Ingress NGINX (March 2026) is in \"Ingress and Gateway: traffic from outside\"; its replacement is the Gateway API (GatewayClass, Gateway and HTTPRoute), whose v1.7 came out in October 2026.",
-          "Since 1.35 (December 2025) the kubelet refuses to start on a node with cgroup v1, the old way Linux limits a group of processes, and 1.35 is the last version that supports containerd 1.x. So an old node image can fail to join after an upgrade.",
+          "Since 1.35 (December 2025) the kubelet by default refuses to start on a node with cgroup v1, the old way Linux limits a group of processes, and 1.35 is the last version that supports containerd 1.x. So an old node image can fail to join after an upgrade.",
           "Helm 4 (November 2025) renamed flags, as \"Helm: charts, values and a failed release\" shows, and Helm 3 gets only security fixes until February 10, 2027."
         ],
         "tier": "more"
@@ -720,7 +723,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "Sidecar containers have been generally available since 1.33 (April 2025): an init container with `restartPolicy: Always` that runs beside the app. In-place Pod resize, which changes CPU and memory without a restart, has been generally available since 1.35.",
-          "The HPA can scale to zero as a beta in 1.37, kube-proxy's IPVS mode and kube-dns are deprecated, and kube-proxy's nftables mode is generally available."
+          "The HPA (Horizontal Pod Autoscaler, which adds or removes Pods) can scale to zero as a beta in 1.37. It's on by default, but only with metrics from outside the Pods, such as a queue length (object or external metrics). kube-proxy's IPVS mode is deprecated and planned to be off by default from 1.40, kube-dns is deprecated, and kube-proxy's nftables mode is generally available, though iptables stays the default."
         ],
         "tier": "less"
       }
@@ -736,7 +739,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Kubernetes 1.35 release", "url": "https://kubernetes.io/blog/2025/12/17/kubernetes-v1-35-release/", "why": "cgroup v1, containerd 1.x, in-place resize and IPVS." },
       { "title": "Ingress NGINX retirement", "url": "https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/", "why": "The retirement in March 2026." },
       { "title": "Gateway API releases", "url": "https://github.com/kubernetes-sigs/gateway-api/releases", "why": "Gateway API v1.7." },
-      { "title": "Helm 4 released", "url": "https://helm.sh/blog/helm-4-released", "why": "Renamed flags and server-side apply." },
+      { "title": "Helm 4 released", "url": "https://helm.sh/blog/helm-4-released", "why": "Helm 4.0.0 (November 2025) and server-side apply." },
+      { "title": "Helm 4 overview", "url": "https://helm.sh/docs/overview/", "why": "The renamed flags, such as `--atomic` to `--rollback-on-failure`." },
+      { "title": "Kubernetes: virtual IPs and service proxies", "url": "https://kubernetes.io/docs/reference/networking/virtual-ips/", "why": "iptables as the default mode, and the IPVS plan." },
       { "title": "Helm 3 end of life", "url": "https://helm.sh/blog/helm-v3-end-of-life", "why": "Security fixes until February 10, 2027." }
     ]
   },

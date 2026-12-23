@@ -103,6 +103,14 @@ BJAK prints one three-step template on almost all of its 1,543 postings: an onli
 - 2026 company news after the December 2025 Bloomberg interview: none found; the US neobank's licence or bank partner is unknown.
 - Whether the practical task replaces the test for applied AI roles, and whether AI tools are allowed in it: unknown.
 
+### Review 2026-12-23
+- User count: "about 7 million users" is Bloomberg's figure from 2025-12-16 [S5]. BJAK's own pages now say more than 9 million users (careers page), 9M+ users (home page, https://bjak.my/en) and 9M+ people served, 16+ insurers and takaful operators and about 200 employees (About Us, https://bjak.my/about-us), with no date shown, read 2026-12-23. The cards now give 9 million from BJAK's pages and keep 7 million as Bloomberg's dated figure; question 3 above should do the same.
+- The US product designer [S8]: there was an offer. The final rounds were with an executive director and the chairman, and a verbal offer was withdrawn a day later when the job was canceled (interviewed October 2025, review dated 2025-12-11; Glassdoor review page https://www.glassdoor.com/Interview/Bjak-Interview-E3055055-RVW101778068.htm, read in full by the coordinator 2026-12-23).
+- The AI and ML candidate asked about Node.js [S9]: August 2025 in one search summary (https://www.glassdoor.com/Interview/Bjak-Interview-E3055055-RVW99283010.htm, read as a search summary 2026-12-23).
+- Enhancv [S14]: it counts about 2,500 roles, but whether it flagged any BJAK posting as a likely ghost job is not confirmed; its page returned HTTP 404 on 2026-12-23.
+- Names: BJAK Malaysia's chief executive is now named by title only, under the repository's rule on naming staff below the founder.
+- Confirmed on 2026-12-23 through the Ashby job board API (https://api.ashbyhq.com/posting-api/job-board/bjakcareer?includeCompensation=true): 1,543 postings; both target postings still listed, remote, for candidates based in the US; each title posted for 23 locations; no posting shows pay or names a test platform. New: Berita Harian reported BJAK's recognition by Bank Negara Malaysia on 2026-06-16 (https://www.bharian.com.my/amp/berita/nasional/2026/06/1572628/bjak-diiktiraf-oleh-bank-negara-malaysia, read 2026-12-23).
+
 ---
 
 ## 2. Backblaze: Solutions Engineer, AI and application storage (row 8, score 4.3)

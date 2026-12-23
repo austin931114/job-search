@@ -1115,12 +1115,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "522 means that Cloudflare could not finish a connection to the origin in time: for example, no SYN-ACK came back within 19 seconds. Cloudflare names a firewall that blocks its address ranges as the most common cause. Other causes are an overloaded origin and a DNS record in Cloudflare that points to an old origin address.",
+  "e": "522 means that Cloudflare timed out reaching the origin: no SYN-ACK came back within 19 seconds, or no data came within 90 seconds after the connection opened. Cloudflare names a firewall that blocks its address ranges as the most common cause. Other causes are an overloaded origin and a DNS record in Cloudflare that points to an old origin address.",
   "w": [
    "",
    "The visitors reach Cloudflare, which writes the error page, so their DNS answers work.",
    "A certificate problem at the origin shows as 525 or 526, after the connection is made.",
-   "An exception in the app would come back as an HTTP answer, such as a 500. A 522 means no connection was made at all."
+   "An exception in the app would come back as an HTTP answer, such as a 500. A 522 means that the origin sent nothing in time: no connection, or no data on it."
   ],
   "s": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/",
   "from": [

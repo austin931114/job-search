@@ -227,7 +227,10 @@ window.INTERVIEW = window.INTERVIEW || {};
       shl_practice: { g: VEND, t: "SHL: free practice tests", u: "https://www.shl.com/practice-tests/" },
       shl_advice: { g: VEND, t: "SHL: assessment advice for candidates", u: "https://www.shl.com/shldirect/en/assessment-advice/" },
       shl_excel: { g: VEND, t: "SHL catalog: Microsoft Excel 365 simulation", u: "https://www.shl.com/products/product-catalog/view/microsoft-excel-365-new" },
-      shl_opq: { g: VEND, t: "SHL catalog: Occupational Personality Questionnaire (OPQ32r)", u: "https://www.shl.com/products/product-catalog/view/occupational-personality-questionnaire-opq32r" },
+      shl_opq: { g: VEND, t: "SHL: OPQ product fact sheet (2022, PDF)", u: "https://service.shl.com/docs/OPQ%20Product%20Fact%20Sheet%20(1).pdf" },
+      shl_opq_ex: { g: VEND, t: "SHL Direct: an example of the OPQ's forced-choice blocks of three", u: "https://www.shl.com/shldirect/en/assessment-advice/" },
+      shl_notes: { g: VEND, t: "SHL: release notes of 2026-08-12, including the option to hide the timer", u: "https://support.shl.com/documents/2030/attachments/7507" },
+      shl_kx: { g: VEND, t: "SHL: the IBM Kenexa catalog, still listed in 2026", u: "https://shl.com/c/global/ibm-kenexa-catalog/" },
       shl_ibm: { g: VEND, t: "PR Newswire: SHL partners with IBM for Kenexa assessments (2020)", u: "https://www.prnewswire.com/news-releases/shl-partners-with-ibm-for-kenexa-talent-assessments-300984065.html" },
       kx_catalog: { g: VEND, t: "Kenexa assessment catalog, hosted by the University of Nebraska Medical Center (PDF)", u: "https://www.unmc.edu/human-resources/_documents/nu-values/KX-Assessment-Catalog.pdf" },
       ikm: { g: VEND, t: "IKM: its adaptive method", u: "https://ikmnet.com/?p=35230" },
@@ -243,6 +246,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       hv_retake: { g: VEND, t: "HireVue help: retaking an interview", u: "https://hirevuesupport.zendesk.com/hc/en-us/articles/360028139712-Retake-an-Interview" },
       hv_prep: { g: VEND, t: "HireVue blog: how to prepare for your HireVue assessment", u: "https://www.hirevue.com/blog/candidates/how-to-prepare-for-your-hirevue-assessment" },
       hv_games: { g: VEND, t: "HireVue: game-based assessments", u: "https://www.hirevue.com/platform/game-based-assessments" },
+      hv_games_blog: { g: VEND, t: "HireVue blog: what game-based assessments are (2023-03-09)", u: "https://hirevue.com/blog/what-are-game-based-assessments" },
       hv_cheat: { g: VEND, t: "HireVue: cheating and fraud", u: "https://www.hirevue.com/platform/cheating-and-fraud" },
       hv_fraud: { g: VEND, t: "HireVue: advanced fraud detection (November 2026)", u: "https://www.hirevue.com/press-release/hirevue-launches-advanced-fraud-detection-to-help-employers-validate-candidate-identity-and-skills" },
       hv_insights: { g: VEND, t: "HireVue: Interview Insights (October 2025)", u: "https://www.hirevue.com/press-release/hirevue-announces-interview-insights-expanding-its-innovation-in-skill-validation" },
@@ -267,6 +271,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       iio: { g: DATA, t: "interviewing.io: how hard is it to cheat with ChatGPT in technical interviews?", u: "https://interviewing.io/blog/how-hard-is-it-to-cheat-with-chatgpt-in-technical-interviews" },
       talogy: { g: DATA, t: "Talogy: research on generative AI in assessments", u: "https://talogy.com/en/why-talogy/news-press/talogy-finds-trust-disconnect-in-genai-research/" },
       fortune_harver: { g: DATA, t: "Fortune: a Stanford study of a hiring algorithm's racial disparities (2026-05-26)", u: "https://fortune.com/2026/05/26/ai-hiring-algorithm-racial-disparities-pymetrics-stanford-study/" },
+      pym_paper: { g: DATA, t: "The study itself: adverse impact of a game-based hiring tool across 1,746 positions (arXiv, FAccT 2026)", u: "https://arxiv.org/abs/2605.27371" },
       hrdive_fakes: { g: DATA, t: "HR Dive: candidates' AI use is obscuring their viability, a survey", u: "https://www.hrdive.com/news/job-candidates-ai-usage-is-obscuring-their-viability-report-finds/875232/" },
 
       // Candidate reports, including our own

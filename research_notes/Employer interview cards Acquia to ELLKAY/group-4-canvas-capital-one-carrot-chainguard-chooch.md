@@ -923,6 +923,13 @@ Tie the questions to the Henry Schein deal, travel, the new field team, ERP inte
 #### Gaps
 - None beyond those above.
 
+### Review 2026-12-23
+- One product: the 5.4 takeaway says Chooch now sells one thing. The home page (https://www.chooch.com/, read 2026-12-23) leads with hospital inventory management, but its Solutions menu still lists vision AI for safety and security, vision AI for manufacturing, remote patient monitoring and medical inventory management, so "leads with" is the safe wording. The card was changed.
+- Confirmed the same day: the posting is still published on Workable (published 2026-12-20; remote US; $120,000 to $150,000; the travel line as quoted; no interview steps, test or checks), through https://apply.workable.com/api/v2/accounts/chooch/jobs/9EB8AE3D06; 11 open jobs in the Workable widget data, with this posting the only one that mentions hiring; the hospital inventory page's product, security and results claims; and the Henry Schein release of 2026-10-06 (read from its PDF), which quotes the CEO named in 5.4 and says the two companies manage onboarding together.
+- Dates in the job list: the Technical Operations Engineer was published 2026-12-17 and the Machine Learning Engineer 2026-10-20 (both first created in 2025).
+- The application form had no salary question and no custom screening questions (application draft, 2026-12-22), so the card no longer points to a form answer for pay.
+- Not re-checked: the Glassdoor review RVW85596663 (the search budget was used up) and the AI Breakthrough award page (aimagazine.com refused the read).
+
 ---
 
 ## Candidate report counts, by employer and platform (as of 2026-12-23)

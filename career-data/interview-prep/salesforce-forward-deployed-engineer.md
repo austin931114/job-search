@@ -25,7 +25,7 @@
 
 ## Interview steps, in order (More important)
 
-Salesforce prints no FDE process. The posting's Job Category is Sales (as of 2026-12-23; [1]), but the work is engineering, so the loop may follow the sales roadmap, the engineering one or a mix: ask the recruiter.
+The posting's Job Category is Sales (as of 2026-12-23; [1]), so the loop may follow Salesforce's sales roadmap, its engineering one or a mix: ask the recruiter.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -61,7 +61,7 @@ Typical: 4 to 5 rounds; Glassdoor FDE reports list 4 rounds (a test and 2 interv
 - Your angle: the engineering roadmap expects LLMs, MCP (a standard way to connect tools to a model), RAG and prompting ([3]), your strongest ground; for data, the Proptimal extraction fix ([Data Accuracy]: rows read went from 40 to all 301).
 
 ### Final round: requirements and the customer (More important)
-- What they probe (4 FDE reports): how you collect requirements, ask clarifying questions and talk with the business (as of 2025-10-21); prior Salesforce experience, with rejection feedback on too little shipped work and no formal leadership (as of 2026-08-27 and 2026-12-16); a demo and a project, on site (as of 2026-12-11) [candidate reports only] ([13]). Prep guides add a deployment that went wrong (as of 2026-10-28; [22]). A nearby Deployment Strategist final was in person in New York, on qualifying accounts and adoption (as of 2025-12-21; [16]) [candidate reports only].
+- What they probe (4 FDE reports): how you collect requirements, ask clarifying questions and talk with the business (as of 2025-10-21); prior Salesforce experience, with rejection feedback on too little shipped work and no formal leadership (as of 2026-08-27 and 2026-12-16); a demo and a project, on site (as of 2026-12-11) [candidate reports only] ([13]). Prep guides add a deployment that went wrong (as of 2026-10-28; [22]). A nearby Deployment Strategist had an in-person final in New York (as of 2025-12-21; [16]) [candidate reports only].
 - Likely: a seller promised something the platform cannot do yet, since FDEs report platform gaps to product [inferred from JD] ([1]).
 - Your angle: rehearse the requirements walk-through and a short demo of one agent you built; use the Volvo Cars support story ([Efficiency]: processing time cut 90%) as the customer problem.
 
@@ -82,7 +82,7 @@ Stories to have ready: Trust, the approval step you kept on an AI action before 
 
 ## Five questions to ask (More important)
 
-1. "How are pods staffed on this team now, and how many accounts does a mid-level FDE carry at one time?" ([7] [1])
+1. "How are pods staffed now, and how many accounts does a mid-level FDE carry at once?" ([7] [1])
 2. "For someone in Northern Virginia, is the 25% travel on-site weeks at one customer, or a few days a month? What does Office - Flexible mean for Virginia - Remote?" ([1] [34])
 3. "How much of a typical build is in Agentforce Builder and Agent Script, and how much is Apex, Flow or outside code?" ([24])
 4. "How do you judge an engagement a success: the customer's own KPI, Agentic Work Units, or agents in production?" ([11] [1])
@@ -105,13 +105,13 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend` (the model-choice scenario), [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`.
 - Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Snowflake, Databricks), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`, [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`, [Negotiating and comparing offers](../../site/subject.html?id=hire-offer) `hire-offer` (a 2025 report of a first offer one level down).
-- Can skip: none. Networking, Linux and data center topics are left off because the posting does not ask for them; no reports either way.
+- Can skip: none (networking, Linux and data center topics are left off: the posting does not ask for them; no reports either way).
 
 Missing from the site:
-- Agentforce in depth (the reasoning engine, Agentforce Builder and Agent Script, testing, Observability), Flow (Salesforce's no-code automation) and Data 360 with zero-copy access to Snowflake and Databricks: the site's Salesforce topic gives Agentforce one row.
+- Agentforce in depth (the reasoning engine, Agent Script, testing, Observability), Flow (Salesforce's no-code automation) and Data 360 with zero-copy access to Snowflake and Databricks: the site's Salesforce topic gives Agentforce one row.
 - Informatica and Agentic Work Units, one paragraph each.
 
-Where the site differs: `rounds-fde` cites one report for Salesforce's timed coding test; the 2026 engineering roadmap and four FDE reports now support it ([3] [13] [15]). The site does not say that an on-site is required before any offer ([2]).
+Where the site differs: `rounds-fde` cites one report for Salesforce's timed test (the roadmap and four FDE reports now back it; [3] [13] [15]) and leaves out the on-site rule ([2]).
 
 ## Gaps and how to answer them (Less important)
 

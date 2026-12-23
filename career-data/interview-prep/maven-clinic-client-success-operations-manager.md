@@ -5,7 +5,7 @@
 **Report:** [172](../reports/172-maven-clinic-2026-12-23.md)
 **Tracker:** #172, score 3.1/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 7 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 1 other candidate report (Indeed's summary), 12 employer pages, 7 news and other (8 candidate reports in all, 2 of them from 2025 or 2026)
+**Sources:** 7 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 1 other candidate report (Indeed's summary), 13 employer pages, 7 news and other (8 candidate reports in all, 2 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed, case
 **Evidence strength:** Weak: Maven publishes no interview steps; 7 Glassdoor reports read as search summaries (2 dated 2025) and an Indeed summary, none for client success. Mandarin sources searched 2026-12-23, none found.
 **Process in one line:** Maven publishes no steps; one report (date not shown) gives a recruiter phone screen, a hiring manager video interview, then three cross-functional video interviews, about 30 days in all, and some loops for other roles add a case [candidate reports only].
@@ -136,7 +136,7 @@ Missing from the site:
 ## Sources (Can skip)
 
 1. Maven Clinic (Greenhouse), "Client Success Operations Manager", https://job-boards.greenhouse.io/mavenclinic/jobs/8981446002, published 2026-12-10, read 2026-12-23 (saved copy in career-data/jds/). employer page
-2. Maven Clinic, public Greenhouse job feed, https://boards-api.greenhouse.io/v1/boards/mavenclinic/jobs?content=true, first 100,000 characters read 2026-12-23. employer page
+2. Maven Clinic, public Greenhouse job feed, https://boards-api.greenhouse.io/v1/boards/mavenclinic/jobs?content=true, first 100,000 characters read 2026-12-23; all 33 postings read again in review 2026-12-23 to count the Work Together Days wording (24 monthly, 2 quarterly, 3 with no frequency including this one, 4 without the rule). employer page
 3. Maven Clinic, "Careers", https://mavenclinic.com/careers, read 2026-12-23. employer page
 4. Maven Clinic, earlier client success postings (enrollment, engagement and net revenue retention named as measures), https://job-boards.greenhouse.io/mavenclinic/jobs/7849835002 and https://job-boards.greenhouse.io/mavenclinic/jobs/8141556002, read as search summaries 2026-12-23. employer page
 5. Maven Clinic, Principal Product Manager posting, https://job-boards.greenhouse.io/mavenclinic/jobs/8330458002, 2026, read as a search summary 2026-12-23. employer page
@@ -159,5 +159,6 @@ Missing from the site:
 22. Glassdoor, Maven Clinic interview review (New York, October 2025, probably finance, forecast-model case, about 2 months), https://www.glassdoor.com/Interview/Maven-Clinic-Interview-E1057076-RVW97903064.htm, read as a search summary 2026-12-23 (page attribution uncertain). candidate report
 23. Glassdoor, Maven Clinic interview reviews, dates and most roles not shown (a take-home case presented to a panel; HR, hiring manager, then a technical assessment; a frontend recruiter screen and live coding build; one reviewer saying there was no traditional process), https://www.glassdoor.co.in/Interview/Maven-Clinic-Interview-E1057076-RVW103426532.htm, https://www.glassdoor.com/Interview/Maven-Clinic-Interview-E1057076-RVW77717194.htm, https://www.glassdoor.com/Interview/Maven-Clinic-Interview-E1057076-RVW31684718.htm and https://www.glassdoor.ca/Interview/Maven-Clinic-Interview-E1057076-RVW45241595.htm, read as search summaries 2026-12-23 (which page holds which report was not identifiable). candidate report (4 reports)
 24. Indeed, Maven Clinic interviews summary (about 2 weeks, from a few reviews, some from 2023), https://www.indeed.com/cmp/Maven-Clinic, read as a search summary 2026-12-23. candidate report
+25. Maven Clinic (Greenhouse), "Head of Partnerships" (one of the postings with "monthly Work Together Days" for Boston, DC, Chicago, Seattle and San Francisco), https://job-boards.greenhouse.io/mavenclinic/jobs/8970573002, published 2026-12-09, read 2026-12-23. employer page
 
 Notes: the 7 Glassdoor reports are [20], [21], [22] and the 4 in [23]; the 2025 reports are [21] and [22]. Review [20] has a high review number and is probably from 2026, but its date was not shown, so it is not counted as 2025 or 2026. A report of two casual talks with a client success head sits on a different Glassdoor page ("Maven", E5049452) that may be another company, so it was left out. Searches for Reddit threads and Mandarin posts (面经, 面试, 一亩三分地) found no interview posts; the Mandarin search found only a 2022 company article (36Kr) (2026-12-23).
