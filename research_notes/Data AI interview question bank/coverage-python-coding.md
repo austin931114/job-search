@@ -461,17 +461,17 @@ Topic ids below are written `coding#topic`; drills are `coding#pN`.
 | PY-001 | Missing | Shallow | coding#classes (rules as data, an operator table, rules checked on load, "Why not eval?"), coding#airound | Parsing a rule written as text (tokens, and or or, brackets) into that structure. Adding an operator is now taught: one entry in the table. |
 | PY-003 | Shallow | Covered | coding#debugrepo (run everything, group failures by cause, fix the shared cause first, explain each bug) | |
 | PY-004 | Shallow | Covered | coding#stages (a store built in levels: records, prefix scan, time to live, backup and restore), coding#classes ("a parking lot or a file store?") | A worked file store (largest files, space per user) is not shown, but every step it needs is. |
-| PY-005 | Shallow | Covered | coding#ratelimit (sliding log, token bucket and fixed window classes with the clock passed in; idle users; many servers), coding#p43 | |
+| PY-005 | Shallow | Covered | coding#ratelimit (sliding log, token bucket and fixed window classes with the clock passed in; idle users; many servers), coding#p44 | |
 | PY-007 | Shallow | Covered | coding#classes (a small bank; checks before any change; history; top spenders; balance at a past time; a new rule as a new row) | |
 | PY-009 | Shallow | Covered | coding#debugrepo (a practice repo with three planted bugs, the order of work, one sentence per bug), coding#stages next2 (behind on time) | |
 | PY-010 | Shallow | Covered | coding#review (review order; pin behavior with tests before a refactor; the tennis scorer as a table plus deuce and advantage rules) | |
-| PY-011 | Missing | Shallow | coding#p34 (nearest of known points with broadcasting and `argmin`, no loop), coding#p35 | Writing the classifier as a network's forward pass (a linear layer with weights 2X and minus the squared norms as the bias, then argmax). |
+| PY-011 | Missing | Shallow | coding#p35 (nearest of known points with broadcasting and `argmin`, no loop), coding#p36 | Writing the classifier as a network's forward pass (a linear layer with weights 2X and minus the squared norms as the bias, then argmax). |
 | PY-013 | Shallow | Covered | coding#debugrepo ("the security bug": a missing owner filter, fixed where the data is read, with a two-merchant test) | |
-| PY-021 | Missing | Covered | coding#p10 (Gray code as `i ^ (i >> 1)`), coding#p11, coding#p47 | Why the formula works is not explained; enough for the reported online test. |
-| PY-022 | Missing | Covered | coding#backtrack (this exact problem: choose, explore, undo; save a copy; exponential cost), coding#p44 | |
+| PY-021 | Missing | Covered | coding#p11 (Gray code as `i ^ (i >> 1)`), coding#p12, coding#p48 | Why the formula works is not explained; enough for the reported online test. |
+| PY-022 | Missing | Covered | coding#backtrack (this exact problem: choose, explore, undo; save a copy; exponential cost), coding#p45 | |
 | PY-023 | Shallow | Covered | coding#debugrepo next1 (the agent says all tests pass: read its diff, check no test was weakened, rerun), coding#airound | |
-| PY-024 | Shallow | Covered | coding#intervals (meeting rooms with a min-heap of end times; touching meetings), coding#p30 | |
-| PY-025 | Shallow | Covered | coding#p48 (one sorted list, row `p // cols`, column `p % cols`) | |
+| PY-024 | Shallow | Covered | coding#intervals (meeting rooms with a min-heap of end times; touching meetings), coding#p31 | |
+| PY-025 | Shallow | Covered | coding#p49 (one sorted list, row `p // cols`, column `p % cols`) | |
 | PY-026 | Shallow | Covered | coding#review next0 (walk through a codebase: entry point and tests, one request end to end, the main parts and how data moves), coding#review (the PR review that followed) | |
 | PY-033 | Shallow | Covered | coding#stages | |
 | PY-035 | Shallow | Covered | coding#api (a next-link loop, retries, a set of URLs already seen, an error naming the URL; a token that expires midway, kept in one place) | Headers read from one response and sent on the next are close to, but not the same as, the token refresh shown. |

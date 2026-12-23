@@ -551,7 +551,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "s": "https://www.ibm.com/think/topics/ai-vs-machine-learning-vs-deep-learning-vs-neural-networks",
     "from": [
-      "question-bank-2026-12-23:SE-40"
+      "question-bank-2026-12-23:SE-40",
+      "question-bank-2026-12-23:PD-28"
     ]
   },
   {
