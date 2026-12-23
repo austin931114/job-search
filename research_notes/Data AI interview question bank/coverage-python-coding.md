@@ -578,3 +578,101 @@ Section 3 still holds the opening question, follow-ups and answers for each gap 
 - Item 3: code-puzzle still lists no exercises (`ex: ""` in picks.js), but it now shows the 11 pattern topics of the coding guide, each with templates and follow-ups.
 - Items 4 and 5 still hold for sef-s01 to sef-s11 and se#algo; the coding guide now teaches the same patterns, and more, for the owner's roles.
 - Wrong or outdated: nothing found in the new guide. Spot checks matched: the cooldown formula (13 for the drill), greedy against fewest transfers (4 against 3), the fixed window against the sliding log (4 against 2 allowed), the corridor (8 steps), Python 3.14's public max-heap functions in `heapq`, `itertools.batched` from 3.12, and `Series.mode` returning every tie. The guide's header says its pandas answers were run in pandas 2.2; the behaviors it relies on are the same in pandas 3.
+
+## 6. Final, after the second pass (2026-12-23)
+
+**What was checked.** The second pass of the coding guide (`site/data/interview/coding-*.js`, now 38 topics and 77 drills, including `coding-topics-5.js`) and the three analyst pandas questions at the end of `site/data/q/python.js` (ana-py-01 to ana-py-03). Every row that section 5 left Shallow was scored again with the same rules, after opening the new topics `coding#service`, `coding#apibuild` and `coding#aitasks`, the new parts of `coding#classes`, `coding#hashmap`, `coding#backtrack`, `coding#bigfile` and `coding#greedy`, and drills p49 to p76. No site file was changed.
+
+**Final counts (93 scored rows; 7 rows that only describe a format are not scored).** Covered 82, Shallow 11, Missing 0. Section 5: Covered 53, Shallow 40, Missing 0. First pass: Covered 19, Shallow 62, Missing 12.
+
+Tags that still have a row not Covered (a row counts under each of its tags):
+
+| Topic tag | Scored rows | Covered | Shallow |
+|---|---|---|---|
+| ai-assisted-coding | 34 | 28 | 6 |
+| pandas-groupby | 3 | 1 | 2 |
+| python-dicts-strings | 12 | 10 | 2 |
+| algo-graph-bfs | 8 | 7 | 1 |
+| algo-hashmap | 8 | 7 | 1 |
+| algo-heap | 7 | 6 | 1 |
+| new:parser | 2 | 1 | 1 |
+| new:pyspark | 1 | 0 | 1 |
+| new:rag-from-scratch | 1 | 0 | 1 |
+| new:reconcile | 2 | 1 | 1 |
+| practical-build | 15 | 14 | 1 |
+| python-api-pagination | 6 | 5 | 1 |
+| python-debug-repo | 10 | 9 | 1 |
+| python-oop | 14 | 13 | 1 |
+
+Every other tag is fully Covered.
+
+### Final status of the rows section 5 left not Covered
+
+| ID | Section 5 | Final | Item |
+|---|---|---|---|
+| PY-001 | Shallow | Shallow | coding#classes |
+| PY-002 | Shallow | Shallow | coding#apibuild, coding#api, coding#stages |
+| PY-011 | Shallow | Covered | coding#p70, coding#p34 |
+| PY-012 | Shallow | Covered | coding#service, coding#p76 |
+| PY-014 | Shallow | Covered | coding#apibuild, coding#p65, coding#airound |
+| PY-015 | Shallow | Covered | coding#classes, coding#p64 |
+| PY-027 | Shallow | Covered | coding#backtrack, coding#p53, coding#tree |
+| PY-028 | Shallow | Covered | coding#apibuild, coding#service |
+| PY-029 | Shallow | Covered | coding#apibuild, coding#p65 |
+| PY-034 | Shallow | Shallow | coding#aitasks, coding#reconcile |
+| PY-039 | Shallow | Shallow | coding#heap, dai-llm |
+| PY-041 | Shallow | Covered | coding#service, coding#airound, coding#tests |
+| PY-045 | Shallow | Shallow | coding#plain, web#code-cs |
+| PY-055 | Shallow | Covered | coding#bigfile, coding#p71 |
+| PY-057 | Shallow | Shallow | ana-py-02, ana-py-03, coding#pandas |
+| PY-059 | Shallow | Covered | coding#hashmap, coding#p63, coding#p61 |
+| PY-060 | Shallow | Covered | coding#classes, coding#p52, coding#plain |
+| PY-063 | Shallow | Shallow | coding#pandas |
+| PY-064 | Shallow | Covered | coding#aitasks, coding#p66, coding#bfs |
+| PY-065 | Shallow | Covered | coding#classes, coding#lru |
+| PY-070 | Shallow | Covered | coding#greedy, coding#p75, coding#p41 |
+| PY-074 | Shallow | Shallow | coding#debugrepo, coding#airound, coding#apibuild |
+| PY-075 | Shallow | Covered | coding#p56, coding#bfs |
+| PY-076 | Shallow | Covered | coding#p69 |
+| PY-077 | Shallow | Covered | coding#service, coding#heap |
+| PY-078 | Shallow | Covered | coding#aitasks, coding#p72 |
+| PY-079 | Shallow | Shallow | coding#bfs, coding#p40 |
+| PY-081 | Shallow | Shallow | coding#aitasks |
+| PY-083 | Shallow | Shallow | coding#p55 |
+| PY-084 | Shallow | Covered | coding#aitasks, coding#p67 |
+| PY-085 | Shallow | Covered | coding#p68, coding#aitasks |
+| PY-086 | Shallow | Covered | coding#p68, coding#aitasks, coding#classes |
+| PY-087 | Shallow | Covered | coding#aitasks, coding#p73 |
+| PY-088 | Shallow | Covered | coding#aitasks, coding#p74 |
+| PY-089 | Shallow | Covered | coding#apibuild, coding#classes, coding#tests |
+| PY-092 | Shallow | Covered | coding#apibuild, coding#p57 |
+| PY-093 | Shallow | Covered | coding#service |
+| PY-094 | Shallow | Covered | coding#service, coding#p54 |
+| PY-095 | Shallow | Covered | coding#service |
+| PY-096 | Shallow | Covered | coding#aitasks, coding#service, coding#airound |
+
+Notes on rows scored Covered with a small piece missing:
+- **PY-028:** the FastAPI and ORM code in coding#apibuild was checked against the docs but not run, as the guide says.
+- **PY-065:** the naming layer for users is not shown as such. The storage interface and the LRU are taught separately, and joining them is a direct step.
+- **PY-075:** the report gives only the topic. The ring distance (p56) and BFS are taught, but the hard parts of the real task are unknown.
+- **PY-076:** reading the changed files from git (`subprocess.run` with `git diff --name-only`) is not shown. The ownership logic is.
+- **PY-089:** command-line subcommands (`argparse`) are not shown. The provider interface and the fakes are.
+- **PY-096:** covered by combining the priority scheduler (coding#aitasks), the production checks (coding#service) and working with the tool (coding#airound). There is no worked airport task.
+
+### Rows still not Covered (11)
+
+- **PY-001:** rules kept as data and an operator table are taught, but not parsing a rule written as text (tokens, and or or, brackets) into that structure.
+- **PY-002:** reading unfamiliar docs and calling the API are taught, but not drawing the result (plotting the route), which the candidate said took the most time.
+- **PY-034:** record matching on shared keys is taught (union-find, the SQL reconcile on a transaction id). Matching receipts to card transactions with no shared id is not: candidate pairs by amount and a date window, a merchant name score, one-to-one assignment, and a list for a person to review.
+- **PY-039:** retrieval written by hand is not taught: overlapping chunks, a word score (TF-IDF or BM25 from Counters), the top 3 with a heap, and recall checked on a few prompts. Only the heap and the ideas (dai-llm) are on the site.
+- **PY-045:** the array part is covered, but not the computer science follow-ups: deadlocks, process scheduling, stack against heap memory, and a hash map against a sorted map (Java TreeMap). They are still only in the support guide's web#code-cs, partly.
+- **PY-057:** success rates by group (ana-py-02) and the mode with ties (ana-py-03, coding#pandas next2) are now taught. Allocating units under uncertainty is not: an expected value per group in code, then assigning units by it.
+- **PY-063:** the pandas part is covered, but not the same groupby in PySpark (`groupBy(...).agg(F.avg(...))`), which the interviewer asked for. The Spark items on the site are support troubleshooting.
+- **PY-074:** the repo-debugging method is covered, but not tracing a bug through a full-stack app (from the page, through the API, to the store).
+- **PY-079:** the maze with keys and doors is covered (coding#bfs, coding#p40), but not the suffix problem in the same round. The site has no suffix or trie item. The title is senior or above, which the owner skips.
+- **PY-081:** ranking playing cards is covered (coding#aitasks `hand_key`), but not the configurable logger class (levels, where output goes, format) in the same round.
+- **PY-083:** file checksums are covered (coding#p55), but not judging a feature rollout from data in code. Only the analytics guide covers experiments, and not as code.
+
+**Reach, noted on the way.** ana-py-01 to ana-py-03 have the topic python and the role analyst, but the analyst role has no python topic, so the quiz offers them only in the wider scopes. They are on the code-data subject page (`site/data/picks.js`).
+
+**Wrong or outdated:** nothing found in the second pass. Spot checks matched the source: the ring distance (2 hops from hub 1 to hub 9 of 10), the courier costs ($25 and $165), the poker drill (4 of 43 cards), the reviewer drill (cy, dee and lead) and the task order (fetch, build, docs, test, lint), all worked by hand. The pyarrow batch sizes in p71 were not checked here.

@@ -63,7 +63,8 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
   - A trace to the root cause: the lost-rows fix, 40 of 301 rows read at first, then all 301 (cv.md; [12]).
   - Code review habits: pull request reviews and CI/CD practices on an 11,000+ star open-source project (cv.md; [12]).
 
-### Final or leader round (Less important)
+### Final or leader round (More important)
+- Tagged More important on 2026-12-23 (it was Less important): the round is not reported for data roles, but the posting names its likely topic, business partnership on shared metric definitions (no reports either way).
 - What it asks: not reported for data roles. Older reports for other roles describe in-person rounds, sometimes with the co-founders, the COO and the CTO [candidate reports only] ([6]).
 - Likely focus [inferred from JD]: business partnership, meaning consistent metric definitions across E-Commerce, Wholesale, Merchandising, Marketing, Supply Chain, Operations and Finance ([1]).
 - Follow-up depth: none found (no data-role report in two searches).

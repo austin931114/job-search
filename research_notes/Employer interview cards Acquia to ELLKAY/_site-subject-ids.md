@@ -1,4 +1,4 @@
-# Site subject ids (from site/data/subjects.js, read 2026-12-23, refreshed after the 14:19 changes)
+# Site subject ids (from site/data/subjects.js, read 2026-12-23, refreshed after the 14:44 changes)
 
 Link form: site/subject.html?id=ID. Group headings are not subject pages; only the ids in the lists are.
 
@@ -213,7 +213,7 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - delay: Delays and recovery schedules -- Measure what a late delivery does to the finish date in a copy of the schedule, and propose a way to win the time back.
 - capex: Capex, opex and budget tracking -- Tag spending as capital or operating, and explain a budget variance and an accrual.
 - procore: Procore administration -- Set up permissions templates by role, and find out why a user cannot see a tool.
-- pm-sysdesign: TPM system design prompts -- Design a counting, booking, feed, alerting or elevator system, then say what fails, how fast it is and how you roll back.
+- pm-sysdesign: TPM system design prompts -- Design a counting, booking, feed, alerting, elevator, ad filter, ad exchange, live streaming or app store system, then say what fails, how fast it is and how you roll back.
 - pm-forecast: Cost forecasting, billing and month-end -- Forecast the final cost bottom-up, work out over and under billing, price a delay, and close the month.
 - pm-commissioning: Commissioning: tests, failures and turnover -- Turn a sequence of operations into a test script, sort out a failed test, and hand over with work still open.
 - pm-techbasics: Technical basics for TPM interviews -- Answer the impedance, master data, stored procedure, cloud model and threat model questions some TPM loops add.
@@ -237,7 +237,7 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - bids: Construction bids and subcontracts -- Run a bid from the requisition to the award, and level the bids before you compare them.
 - qmsr: Supplier controls in regulated buying -- Say why a change of supplier is a quality decision in a regulated company, and what FDA can now inspect.
 - mrp: MRP, shortages and expediting -- Work out a net requirement and an order date, and say what you do when a part runs short.
-- freight: Freight cost analysis -- Find savings in a year of freight bills, and say what each saving costs in service.
+- freight: Freight cost analysis -- Pick a mode, compare carrier quotes on your own shipments, find savings in a year of freight bills, and say what each saving costs in service.
 - dc-forecast: Delivery and capacity forecasts -- Keep a rolling delivery forecast, sort its gaps, and learn from each miss.
 - ie: Industrial engineering: bottlenecks, dispatching, lean and SPC -- Work out how many tools a step needs, pick the next lot by critical ratio, and read a control chart.
 - sc-case: Supply chain cases out loud -- Work a spoken supply chain case in a set order, ask for the data that is not there, and end on one recommendation with its trigger.
@@ -255,3 +255,14 @@ Link form: site/subject.html?id=ID. Group headings are not subject pages; only t
 - health: Healthcare data and privacy rules -- Say what HIPAA covers, what you do when patient data turns up in a ticket or a log, and what HL7 and FHIR are.
 - adtech: Ad tech: the auction, the impression and two counts that disagree -- Say how one ad gets shown, work out fill rate and eCPM, and find why two impression counts differ.
 - gov: Public sector data -- Say which rules apply to personal data, and where a denominator comes from.
+
+## Industry knowledge (group industry)
+- ind-how: What do you know about our industry? -- Answer in about a minute: how the employer earns its money, one number with its date, one change from 2025 or 2026, and where your work fits.
+- ind-fin: Fintech: payments, lending, identity and insurance -- Say how a card network, a lender, an identity check and an insurer each earn money, give one number with its date, and say what each rule changes in your work.
+- ind-dc: Cloud, data centers and chips -- Say who pays whom from the cloud to the landlord, why power and memory limit growth in 2026, and what Virginia changes on January 1, 2027.
+- ind-health: Healthcare: who pays whom, health data and the 2027 deadlines -- Follow a claim from provider to payer, work out a medical loss ratio and PMPM, and say what changes on January 1, 2027.
+- ind-saas: B2B SaaS: seats, usage and outcome prices -- Explain net revenue retention and gross margin, say why prices moved from seats to usage and outcomes in 2026, and answer what a buyer asks before signing.
+- ind-gov: Public sector: budgets, contracts and deadlines -- Say where county and federal money comes from, what a continuing resolution and a shutdown do to the work, and which rules have 2027 deadlines.
+- ind-sec: Security and identity -- Say how security companies earn renewals, which flaws to fix first and why, and what SOC 2, ISO 27001 and CMMC each prove.
+- ind-ad: Ad tech: fees, privacy signals and the Google case -- Say how much of an ad dollar reaches the publisher, what consent strings carry, and what the 2026 Google remedy and the kept cookies change.
+- ind-build: Construction and engineering -- Say who pays an overrun under each contract type, why margins are thin, and how data center demand, prices and lead times changed in 2025 and 2026.

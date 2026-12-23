@@ -36,6 +36,7 @@ Typical: 4 to 5 rounds [inferred from JD and candidate reports]. Time: Glassdoor
 ### Recruiter screen (More important)
 - What they probe [inferred from JD]: whether 4 years with strong agent and API work can stand in for the 7+ years the posting asks; travel; pay. The form did not ask for salary ([13]).
 - Reported: candidates came through a recruiter in 2024, and one security engineer said HR explained the whole process clearly ([10]) [candidate reports only].
+- The nearest customer-facing posting, a Customer Success Engineer, asks 6 or more years in a technical customer-facing role ([16]), close to this job's 7 or more, so expect the years question in any customer-facing loop here [inferred].
 - Follow-up depth: not reported.
 - A strong answer shows:
   - The security link in the first lines: the agent builds, the solution engineer client work and the CrowdStrike CVE and threat work, as the evaluation advises ([13]).
@@ -43,8 +44,9 @@ Typical: 4 to 5 rounds [inferred from JD and candidate reports]. Time: Glassdoor
   - Pay: ask for their range, since it is not posted.
 
 ### Online test (Less important)
-- Not reported for any ArmorCode role seen. No reports either way: ask the recruiter.
-- Follow-up depth: not reported.
+- Changed 2026-12-23: this card said no ArmorCode role reported an online test. That is now wrong. An AmbitionBox report for a senior engineering analyst in India (date not shown) had a coding test as the first round, with Java and Spring as prep topics ([14]) [candidate reports only]. A prep site says engineering loops start with a technical assessment on data structures, algorithms and high-level design, and labels its round formats unconfirmed ([15]) [prep-site retelling]. Topics and depth only; no wording is recorded here.
+- For customer-facing roles and this FDE job, none is reported. It stays Less important because the posting names no test, but ask the recruiter in the first call whether the FDE loop uses the engineering coding test.
+- Follow-up depth: not reported for the test itself; the prep site says standard data structure operations must be coded without library shortcuts ([15]) [prep-site retelling].
 
 ### Hiring manager screen (More important)
 - Reported: for a director of customer success in March 2026, an informal call with the hiring manager, then a third-party consultant; the hiring manager rescheduled four times, and the candidate called the experience negative ([8]) [candidate reports only].
@@ -54,12 +56,15 @@ Typical: 4 to 5 rounds [inferred from JD and candidate reports]. Time: Glassdoor
 
 ### Technical rounds (More important)
 - Reported [candidate reports only]: a customer support engineer was asked AppSec, operating system and networking questions, called fair for the posting, plus Linux and security questions and how to inspect an API call in Chrome's developer tools (March 2024; [9]). An engineer had problem solving in Spring Boot, system design and a project deep dive (October 2024; [12]).
+- Added 2026-12-23, engineering loops on AmbitionBox [candidate reports only]: deadlocks, specifically the circular wait condition, in a one-on-one round (January 2025); why microservices matter, with real cases from your own work (date not shown); a system design round after the coding test (senior engineering analyst, India) ([14]).
+- A prep site's topic list for ArmorCode engineering [prep-site retelling; it cites no sources]: what happens when you enter a URL, and how a DNS lookup works; diagnosing out-of-memory errors; slow performance in a distributed system; reversing a linked list several ways; comparing sorting algorithms; searching a large unsorted dataset; Spring JDBC against Spring JPA; database transactions under high concurrency; and SQL on keyset pagination and join fan-out ([15]).
 - Likely questions [inferred from JD]:
   - Build or design an integration: pull findings from a scanner's REST API (pagination, auth, rate limits), normalize the JSON, remove duplicates, and push tickets to Jira or ServiceNow through webhooks.
   - Design a triage agent on the platform's API: how you check its output, catch made-up answers, and keep customer data out of third-party models.
   - SAST, DAST, SCA, CSPM and ASPM: what each finds and where each runs in a CI/CD pipeline. In short: SAST reads source code without running it; DAST tests a running app from outside; SCA checks open-source packages for known flaws; CSPM checks cloud account settings; ASPM gathers the findings from all of them in one place and ranks them.
-- Follow-up depth: not reported; one support engineer called the questions fair for the posting, but no report says how far the follow-ups went ([9]) [candidate reports only].
+- Follow-up depth: engineering loops asked for both code and design: a coding test, a system design round and a database round with the CTO ([14]) [candidate reports only]. A prep site says interviewers probe every claim down to internals (Java memory, Spring data access, transactions) and expect you to explain anything on your resume at that level ([15]) [prep-site retelling; unverified]. One support engineer called the questions fair for the posting ([9]) [candidate reports only]. No FDE or customer-facing report gives depth.
 - A strong answer shows:
+  - Internals for everything on your resume, in case the FDE loop borrows this habit: Kubernetes, Crossplane, REST APIs and OAuth, and LLM agents [inferred].
   - Working Python with retries and paging, tied to a pipeline you built that loads JSON from OAuth REST APIs (Stampin' Up!; [13]).
   - The CrowdStrike database of normalized CVE data as proof you can clean security findings ([13]).
   - AI judgment: human approval for risky actions and a deterministic engine for every number, as in your Proptimal agent ([13]).
@@ -70,10 +75,10 @@ Typical: 4 to 5 rounds [inferred from JD and candidate reports]. Time: Glassdoor
 - A strong answer shows: something small that works, with a few tests and a short README, and a defense of every choice.
 
 ### Panel or final round (More important)
-- Reported: a round with the CEO in 2024, and a final interview with the CEO in 2026 ([11], [8]) [candidate reports only].
+- Reported: a round with the CEO in 2024, and a final interview with the CEO in 2026 ([11], [8]) [candidate reports only]. Engineering loops in India report a round with the CTO focused on databases ([14]) [candidate reports only], so a technical hire's leadership round may be with the CTO [inferred].
 - Likely [inferred from JD]: a workshop, enablement session or executive readout, since the posting says FDEs run them and present to CISOs ([1]); for example, explain a risk reduction result to a CISO in two minutes.
 - Follow-up depth: not reported.
-- A strong answer shows: results, cost and risk in a few sentences, in the 5H vocabulary below.
+- A strong answer shows: results, cost and risk in a few sentences, in the 5H vocabulary below; and, for a CTO round, one practice pass on SQL and data modeling for findings data: keys that remove duplicates, joins and pagination [inferred, weak].
 
 ## Values and the behavioral round (More important)
 
@@ -115,6 +120,7 @@ In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: SQL is required with the APIs.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: triage assistants and remediation workflows are named duties.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: judgment about AI limits and checking outputs is required.
+- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: building customer-specific AI use cases and protecting customer data when using AI tools are named; when an LLM is the wrong tool, and what a risky use needs reviewed.
 - More important: [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec`: application security is required; the common web app flaws that AppSec scanners find.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD pipelines and DevSecOps are named; its DevSecOps topic covers SAST, DAST and dependency scanning.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keeping findings and Jira or ServiceNow tickets in step.
@@ -126,9 +132,16 @@ In order of importance:
 - More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: protecting customer data in every build is a named duty.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting expects AI coding tools, with every line reviewed.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: time to first value, CSAT or NPS and net revenue retention are the success measures.
+- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: supporting renewals, executive readouts and customer health are named; its account at risk, business review and presentation topics fit; no reports either way.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the posting names the 5H values; tell stories that show them.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Jira, ServiceNow and Jenkins are named and none is in your CV; it explains Jira issues, workflows and JQL, and how to answer about a tool you have not used.
 - Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how FDE loops run elsewhere, since ArmorCode has no FDE report.
+- Less important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: ArmorCode engineering loops in India start with a coding test ([14]); none is reported for customer-facing roles, and the posting names no test.
+- Less important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: the same engineering coding test; its platform is not named ([14]).
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: data structures and algorithms in the engineering coding test ([14], [15]); the FDE build is closer to `code-data`.
+- Less important: [Locks and transactions](../../site/subject.html?id=db-locks) `db-locks`: engineering loops report a database round with the CTO ([14]), and a prep site lists transactions under high concurrency ([15]); the posting names only SQL.
+- Less important: [Operating system basics](../../site/subject.html?id=os) `os`: a January 2025 engineering round asked about deadlocks and circular wait ([14]), and a 2024 support loop asked operating system questions ([9]); its guide gives the four conditions for a deadlock.
+- Less important: [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend`: an engineering loop asked why microservices matter ([14]); it has the question on one application against microservices.
 - Less important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: inspecting an API call in Chrome's developer tools was asked in a 2024 support loop.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted and the form did not ask; ask for the range first.
 
@@ -149,17 +162,22 @@ Missing from the site:
 ## Sources (Can skip)
 
 1. ArmorCode on Greenhouse, "Forward Deployed Engineer (US)", https://job-boards.greenhouse.io/armorcode/jobs/5312352007, posted 2026-11-30, fetched 2026-12-22 (saved copy: career-data/jds/140-2026-12-22_armorcode_forward-deployed-engineer.md). Employer page.
-2. ArmorCode, careers page, https://www.armorcode.com/careers.md, updated 2026-05-29, read 2026-12-23. Employer page.
+2. ArmorCode, careers page, https://www.armorcode.com/careers.md, updated 2026-05-29, read 2026-12-23 and read again in full in a second search the same day (nothing on the hiring process, rounds, tests or preparation, and no FAQ). Employer page.
 3. ArmorCode, "ArmorCode Doubles Growth, Boosts AI Security Governance with New Funding and Board Appointment", https://www.armorcode.com/news/armorcode-doubles-growth-new-funding-and-board-appointment, 2026-03-03, read 2026-12-23. Employer release.
 4. ArmorCode, "ArmorCode Launches Anya Agents and New Patents ...", https://www.armorcode.com/news/introducing-anya-agents, 2026-05-19, read 2026-12-23. Employer release.
 5. ArmorCode, "ArmorCode Named a Leader in IDC MarketScape for ASPM", https://armorcode.com/news/idc-marketscape-aspm-2025-vendor-assessment, September 2025, seen 2026-12-23 as a search summary only. Employer release.
 6. Gartner Peer Insights, ArmorCode in ASPM tools, https://www.gartner.com/reviews/market/application-security-posture-management-aspm-tools/vendor/armorcode, undated, seen 2026-12-23 as a search summary only. Aggregator.
 7. CB Insights, ArmorCode profile, https://www.cbinsights.com/company/armorcode, undated, seen 2026-12-23 as a search summary only. Aggregator.
-8. Glassdoor, "ArmorCode Interview Questions", https://www.glassdoor.ca/Interview/ArmorCode-Interview-Questions-E6836558.htm, seen 2026-12-23 as search summaries only (sign-in wall). Candidate reports (including the March 2026 director of customer success report and the overall figures).
+8. Glassdoor, "ArmorCode Interview Questions", https://www.glassdoor.ca/Interview/ArmorCode-Interview-Questions-E6836558.htm, seen 2026-12-23 as search summaries only (sign-in wall); a second search the same day named the Team Lead role behind the 3-month process. Candidate reports (including the March 2026 director of customer success report and the overall figures).
 9. Glassdoor, "ArmorCode Customer Support Engineer II Interview Questions", https://www.glassdoor.ca/Interview/ArmorCode-Customer-Support-Engineer-II-Interview-Questions-EI_IE6836558.0,9_KO10,38.htm, seen 2026-12-23 as a search summary only. Candidate report (March 2024).
 10. Glassdoor, "ArmorCode Senior Security Engineer Interview Questions", https://www.glassdoor.ca/Interview/ArmorCode-Senior-Security-Engineer-Interview-Questions-EI_IE6836558.0,9_KO10,34.htm, seen 2026-12-23 as a search summary only. Candidate report (May 2024).
 11. Glassdoor, review RVW87127176, https://www.glassdoor.com/Interview/ArmorCode-Interview-E6836558-RVW87127176.htm, seen 2026-12-23 as a search summary only. Candidate report (2024).
 12. Glassdoor, review RVW103824282, https://www.glassdoor.co.nz/Interview/ArmorCode-Interview-E6836558-RVW103824282.htm, seen 2026-12-23 as a search summary only. Candidate report (October 2024).
 13. Evaluation report 140, https://github.com/austin931114/job-search/blob/main/career-data/reports/140-armorcode-2026-12-22.md, 2026-12-22. Local file.
+14. AmbitionBox, ArmorCode interview questions, https://ambitionbox.com/interviews/armorcode-interview-questions and https://ambitionbox.com/interviews/armorcode-interview-questions/sde, undated (one question dated January 2025), HTTP 403, seen 2026-12-23 as a search summary only; the summary did not say which report each question came from. Candidate reports (engineering roles, India).
+15. PracHub, "ArmorCode Software Engineer Interview Questions Guide 2026", https://prachub.com/interview-guide/armorcode-software-engineer-interview-questions-guide-2026, updated 2026-10-02, read in full 2026-12-23. Prep site; cites no candidate reports or official page, and labels its round formats unconfirmed.
+16. ArmorCode customer-facing postings, dates not shown, seen 2026-12-23 as search summaries only: Customer Success Engineer on Built In, https://builtin.com/job/customer-success-engineer/2552437, and on Seedtable, https://seedtable.com/jobs/245329; Solutions Architect, Customer Success, on Built In, https://builtin.com/job/solutions-architect-customer-success/7835963 and https://builtin.com/job/solutions-architect/4686180; and Greenhouse, https://job-boards.greenhouse.io/armorcode/jobs/4979653007, https://job-boards.greenhouse.io/armorcode/jobs/4952258007 and https://job-boards.greenhouse.io/armorcode/jobs/4704814007. Employer postings, some through job boards.
 
 Glassdoor summaries did not always tie a claim to one review address, so a cited Glassdoor address may be one of several pages that carried the same snippet.
+
+Mandarin sources: on 2026-12-23 one search with Chinese interview terms, aimed at Zhihu and Xiaohongshu and shared with Alarm.com and Appspace, returned no ArmorCode post from any site. 1point3acres was not searched by site for ArmorCode. Most reports found come from India, so Mandarin posts may simply be rare [inferred]. None found is a fact about this search, not proof that no post exists.
