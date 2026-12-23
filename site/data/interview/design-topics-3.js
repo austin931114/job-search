@@ -43,7 +43,7 @@
         "Watching only the number of messages. 10,000 can be ten seconds of work or ten hours."
       ],
       next: [
-        { q: "What do you watch?", a: "The age of the oldest message, because it says how far behind we are. Amazon SQS leaves out messages that already came back three times, so I also count failed tries and the dead-letter queue." },
+        { q: "What do you watch?", a: "The age of the oldest message, because it says how far behind we are. On a standard queue, Amazon SQS leaves out messages that came back three times or more, so I also count failed tries and the dead-letter queue." },
         { q: "What if the order matters?", a: "Usually it matters per customer, not for everything. I group by customer ID, so one stuck message holds up only that customer. If I move it to a dead-letter queue, the order for that customer is broken, so I decide that with the business." },
         { q: "Why not Kafka?", a: "One team reads these messages once. A simple queue is less to run. If a second team needs the same events, each team gets its own queue. I look at a stream when someone has to read old events again." }
       ],
@@ -55,7 +55,7 @@
         "**First in, first out.** An SQS FIFO queue keeps the order within a group [[sqs_order]] and ignores a second send of the same message for 5 minutes [[sqs_fifo]]. A worker can still get a message twice. By default it allows 300 calls a second for each action, or 3,000 messages in batches of ten. A high throughput mode allows far more [[sqs_msg]].",
         "**How long to catch up.** Backlog / (work rate - arrival rate). An hour down at 50 a second leaves 180,000 messages. At 80 a second, with 50 still arriving, it takes 100 minutes. To clear an hour within the next hour, you need twice the capacity [[bl_backlog]].",
         "**New first?** After an outage, fresh messages may matter more than old ones. Amazon describes moving the old backlog aside [[bl_backlog]].",
-        "**A trap with dead letters.** On an SQS standard queue, a message keeps its old age when it moves to the dead-letter queue. Give that queue a longer life, or the message is gone before anyone looks [[sqs_dlq]].",
+        "**A trap with dead letters.** On an SQS standard queue, a message keeps its first send time when it moves to the dead-letter queue, and it expires by that time. The age metric of the dead-letter queue starts again at the move, so the message looks younger than it is. Give that queue a longer life, or the message is gone before anyone looks [[sqs_dlq]].",
         "**Order in Kafka.** Events with the same key go to the same partition and are read in the order they were written [[kafka]]."
       ],
       s: "sqs_std sqs_vis bl_backlog",

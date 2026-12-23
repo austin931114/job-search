@@ -3266,7 +3266,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "LimitNOFILE"
     ],
     "short": "The most files and network connections that one process may have open at the same time.",
-    "more": "For a service under systemd, only `LimitNOFILE=` in the unit counts. `/etc/security/limits.conf` is for logins, cron and sudo, not for services.",
+    "more": "For a service under systemd, only `LimitNOFILE=` in the unit counts. Without it, systemd gives a service 1024, and a program may raise that itself up to 524288 (`DefaultLimitNOFILE=1024:524288` in systemd-system.conf). `/etc/security/limits.conf` is for logins, cron and sudo, not for services. `ulimit -n` shows the limit of your own shell.",
     "ex": "`cat /proc/PID/limits` shows the limit of a running process. `sudo ls /proc/PID/fd | wc -l` shows how many it uses.",
     "test": "`Too many open files` only at busy times. Raise the limit, but also ask if the program forgets to close its connections.",
     "see": [

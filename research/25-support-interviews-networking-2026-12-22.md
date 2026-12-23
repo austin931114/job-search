@@ -130,6 +130,8 @@ Two formats repeat outside AWS: the interviewer plays the customer, and a compar
 
 The guide has 84 topics, 48 pattern questions, 50 scenarios and 84 practice questions. Around it there are 33 quiz questions and 27 term cards in the topic Networking in depth, one study guide section, and one step in the study plan. The step links the guide, the quiz, the term cards and both study guide sections on networks, so the old and the new items are studied together.
 
+**Update, 23 December 2026.** The topic Networking in depth now has 83 quiz questions and 46 term cards, and the topic Networking has 27 quiz questions and 86 term cards. All 27 Networking questions now carry a tag for the support role (16 More important, 11 Less important). Every More important part of the study guide sections `sup-net`, `sup-netdeep` and `sup-netfirst` now has a 60-second answer and a Key terms line. A second check of 97 claims against AWS pages, RFCs and the Linux source found no wrong statement. Seven passages got a more exact line, such as how long `TIME_WAIT` lasts on Linux (60 seconds). A new Less important topic covers DNS at a company that runs DNS. The check and its sources are in [networking.md](../research_notes/Support%20infra%20prep%20verification/networking.md).
+
 ## How the guide was checked
 
 - **Fact checks:** eleven agents, each with its own part, tried to refute the text against the saved official pages. They found 185 problems, 18 of them wrong statements. I read each one again on the source page and corrected it. The record, with the corrections that matter most, is in [fact-checks.md](../research_notes/networking-guide-2026-12-22/fact-checks.md).

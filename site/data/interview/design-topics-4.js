@@ -329,7 +329,7 @@
       group: "cloud",
       imp: "more",
       title: "Find the fault in a design: who, since when, what changed, one record",
-      why: "In 8 of our 56 reports and exercises the candidate gets a system that somebody else built, and all 8 are for forward deployed roles, one of them shared with solutions engineers [[accounts]]. Cohere calls one of its rounds \"System Design Debugging\" [[gaij_cohere]]. Troubleshooting is in 27% of the 269 postings, and in 57% of those for implementation roles [[postings]].",
+      why: "In 8 of our 56 reports and exercises the candidate gets a system that somebody else built, and all 8 are for forward deployed roles, one of them shared with solutions engineers [[accounts]]. One candidate's account of a Cohere interview names a round \"System Design Debugging\" [[gaij_cohere]]. Troubleshooting is in 27% of the 269 postings, and in 57% of those for implementation roles [[postings]].",
       what: "They show you a drawing or a story, and something is wrong. Do not guess. Ask who is affected and since when, follow one record through the system, and split the path in half.",
       terms: ["request-id", "trace", "golden-signals", "root-cause"],
       table: {

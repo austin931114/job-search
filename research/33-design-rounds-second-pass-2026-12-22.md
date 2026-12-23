@@ -60,7 +60,7 @@ These describe the type of task only. WorkOS asks candidates not to do the exerc
 | [WorkOS][workos], solutions engineer | 60 minutes live: about 10 to clarify, 35 to build, 15 to show that it works. AI tools are welcome. New since October 2026. | Understanding the customer, access inside one organization, ownership, checking the work, communication |
 | [Diagrid][diagrid], solutions engineer | Build a small agent and demo it in 20 to 30 minutes | Business value, a clear presentation, code quality, what production would need. Extra for failure and recovery. |
 | [Cassi][cassi], forward deployed engineer | Repair a billing connection in 90 minutes | Totals that match, a safe second run, each customer's data kept apart, honest scope |
-| [Ramp][ramp], forward deployed engineer | Not described | Engineering, design included, is a bar to pass and not something to maximize. Then drive, care for the customer, clear words. |
+| [Ramp][ramp], forward deployed engineer | Not described | Engineering, design included, is a bar to pass, and Ramp does not try to push it higher. It names drive first, as its best predictor of performance on the job, and also looks for care for the customer and clear words. |
 | [Palantir][palopen], all roles | Open-ended questions | State the options, settle on one, get something small working first |
 
 GitLab, Algolia, WorkOS and Ramp all name understanding the customer and explaining clearly. None of these four lists names scale. Diagrid's does, as one part of what production needs, and Qualtrics grades it for software engineers.

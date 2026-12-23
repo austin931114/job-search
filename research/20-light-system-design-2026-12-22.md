@@ -843,7 +843,7 @@ Common follow-ups:
 - **What the age leaves out.** On an SQS standard queue, a message that came back three times goes to the back of the line, and the age of the oldest message then shows the next one ([dead-letter queues][sqs-dlq]). So also count failed tries and the dead-letter queue.
 - **Catching up.** Time to clear = backlog / (work rate - arrival rate). An hour down at 50 messages a second leaves 180,000. If workers handle 80 a second, clearing takes 100 minutes. At 100 a second it takes 60. Amazon makes the same point: to clear an hour's outage within the next hour, you need double the capacity ([Builders' Library][bl-backlog]).
 - **Old news first?** After an outage, fresh messages may matter more than old ones. Amazon describes moving the old backlog aside and working on new messages first ([Builders' Library][bl-backlog]).
-- **Dead-letter trap.** On an SQS standard queue, a message keeps its original age when it moves to the dead-letter queue. So set a longer retention there, or it can expire before anyone looks ([dead-letter queues][sqs-dlq]).
+- **Dead-letter trap.** On an SQS standard queue, a message keeps its first send time when it moves to the dead-letter queue, and it expires by that time. The age metric of the dead-letter queue starts again at the move, so the message looks younger than it is. So set a longer retention there, or it can expire before anyone looks ([dead-letter queues][sqs-dlq]).
 - **FIFO and dead letters.** AWS advises against a dead-letter queue when exact order must hold, because removing one message changes the sequence ([dead-letter queues][sqs-dlq]).
 
 ### Key terms

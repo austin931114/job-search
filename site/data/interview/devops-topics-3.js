@@ -109,7 +109,7 @@
       basis: "work", s: "g-syntax g-conc g-env g-oidc" },
 
     { id: "cisecret", group: "cicd", imp: "more", title: "Secrets in a pipeline, and OIDC",
-      terms: ["github-oidc", "secrets-manager", "least-privilege-agent", "secret-push-protection"],
+      terms: ["github-oidc", "trust-policy", "iam-role", "sts", "secrets-manager"],
       what: "The safest secret is the one you don't store. With OIDC (OpenID Connect), the job shows a signed token that says which repository and branch it comes from. The cloud checks it and gives access that runs out by itself. On AWS, that's a role that trusts your repository. [[g-oidc g-oidcaws]] What's left goes in the tool's secret store, for one environment only. [[g-env]]",
       breaks: [
         "**The secret is empty.** GitHub gives an empty text and no error. The run came from a fork or from Dependabot, or the secret belongs to an environment that the job doesn't name. [[g-secrets g-usesecrets]]",
@@ -125,6 +125,7 @@
       basis: "know", s: "g-oidcaws g-oidc g-env" },
 
     { id: "jenkins", group: "cicd", imp: "less", title: "Jenkins, if you've used another tool",
+      why: "Less important: Jenkins is named in about 14% of DevOps postings (22% in Northern Virginia). If a posting names it, this topic moves up, because the interview will ask how you'd learn it.",
       what: "Jenkins is a build server that you run yourself. The controller plans the work, agents do it, and a `Jenkinsfile` in the repository describes the pipeline. [[j-nodes j-file]]",
       table: { head: ["GitHub Actions", "Jenkins"], rows: [
         ["Workflow file", "`Jenkinsfile` [[j-file]]"],
@@ -167,6 +168,7 @@
 
     // ---------------------------------------------------------------- infrastructure as code
     { id: "state", group: "iac", imp: "more", title: "Terraform state and the lock",
+      terms: ["terraform-state", "terraform-backend", "state-lock", "terraform-workspace"],
       what: "State is the record that links each line of your code to one real thing in the cloud. A team keeps it in one shared place, such as an S3 bucket with versions and encryption turned on. A lock stops two runs from changing it at the same time. [[t-purpose t-state t-lock t-s3]]",
       ex: { label: "A shared state with a lock", code: "terraform {\n  backend \"s3\" {\n    bucket       = \"acme-tf-state\"\n    key          = \"orders/prod.tfstate\"\n    region       = \"us-east-1\"\n    encrypt      = true\n    use_lockfile = true\n  }\n}", note: "Locking through a DynamoDB table still works, but it's deprecated. [[t-s3]]" },
       breaks: [
@@ -184,6 +186,7 @@
       basis: "know", own: "How you stored and locked the state at Volvo Cars, if you remember it.", s: "t-src-lock t-force t-s3 g-conc" },
 
     { id: "apply", group: "iac", imp: "more", title: "Plan, apply, and an apply that fails halfway",
+      terms: ["terraform-plan", "tainted", "terraform-import", "terraform-state"],
       what: "Plan compares the code, the state and the real cloud, and shows what would change. Apply does it. If apply fails partway, Terraform keeps what's finished and records it. It doesn't go back. Things that don't depend on the failed part still get made. [[t-plan t-applytut t-src-walk]]",
       table: { head: ["In the plan", "It means", "How careful"], rows: [
         ["`+`", "Create [[t-manage]]", "Check names and sizes"],
@@ -227,6 +230,8 @@
       basis: "know", s: "t-life t-drift" },
 
     { id: "cfn", group: "iac", imp: "more", title: "CloudFormation next to Terraform",
+      terms: ["cfn-stack", "change-set", "rollback-complete", "update-rollback-failed", "deletion-policy"],
+      why: "More important for AWS jobs, such as an AWS support engineer whose interview covers deployment. For other DevOps jobs it's Less important: only about 10% of DevOps postings name CloudFormation (17% in Northern Virginia), against 58% for Terraform.",
       what: "CloudFormation is AWS's own tool. A template describes the resources, and a stack is the group made from it. The big difference shows when a change fails: CloudFormation goes back by default, except in its express mode, and Terraform keeps what worked. [[a-what a-fail a-express t-applytut]]",
       table: { head: ["Stack status", "What happened", "What you can do"], rows: [
         ["`ROLLBACK_COMPLETE`", "The first create failed and was cleaned up [[a-status2]]", "Read the events, delete the stack, create it again"],
@@ -247,6 +252,8 @@
       basis: "bridge", s: "a-fail t-applytut a-cont" },
 
     { id: "ansible", group: "iac", imp: "less", title: "Ansible: setting up servers",
+      terms: ["ansible", "configuration-management", "idempotent"],
+      why: "Less important overall, but common near Washington: about 23% of DevOps postings name Ansible, and 34% in Northern Virginia, mostly jobs that look after servers rather than containers. If a posting names it, learn the playbook and check mode well enough to explain them.",
       what: "Terraform creates the servers. Ansible sets them up: packages, files, users, services. It needs no agent on the server. It logs in over SSH and runs a playbook, which is a YAML file with tasks. [[an-intro an-play]] **Idempotent** means that a second run changes nothing if everything is already right. [[an-gloss an-intro]]",
       ex: { label: "A small playbook", code: "- name: Web servers\n  hosts: web\n  become: true\n  tasks:\n    - name: Write the nginx settings\n      ansible.builtin.template:\n        src: nginx.conf.j2\n        dest: /etc/nginx/nginx.conf\n      notify: Restart nginx\n  handlers:\n    - name: Restart nginx\n      ansible.builtin.service:\n        name: nginx\n        state: restarted", note: "The handler at the end runs only if the file really changed. [[an-hand]]" },
       breaks: [

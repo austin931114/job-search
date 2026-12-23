@@ -4,6 +4,7 @@
   G.topics = (G.topics || []).concat([
     // ---------------------------------------------------------------- monitoring and incidents
     { id: "signals", group: "ops", imp: "more", title: "What to measure: four signals",
+      terms: ["golden-signals", "latency-and-throughput", "saturation", "p99"],
       what: "Google's SRE book names four things to watch for any service that people use. They show what users feel, so start with them and not with the CPU. [[s-mon]]",
       table: { head: ["Signal", "It means", "Example for a web API"], rows: [
         ["Latency", "How long a request takes. Look at failed ones separately [[s-mon]]", "99% of requests finish in 400 ms"],
@@ -22,6 +23,7 @@
       basis: "know", s: "s-mon s-slo" },
 
     { id: "mlt", group: "ops", imp: "more", title: "Metrics, logs and traces",
+      terms: ["metric-counter", "metric-histogram", "structured-log", "trace", "label-cardinality", "trace-sampling"],
       what: "Three kinds of evidence. **Metrics** are numbers over time, and they say that something is wrong. **Logs** are lines written by the app, and they say what happened. **Traces** follow one request through all services, and they say where the time went. A trace ID in the log lines connects them. [[o-signals o-traces o-ctx]]",
       breaks: [
         "**A label with user IDs.** In Prometheus, every new combination of labels is a new time series. With millions of users it gets slow and expensive. [[p-naming p-instr]]",
@@ -38,6 +40,7 @@
       basis: "know", s: "o-signals o-traces s-trouble" },
 
     { id: "slo", group: "ops", imp: "more", title: "SLI, SLO and the error budget",
+      terms: ["sli", "slo", "service-level-agreement", "error-budget"],
       what: "An **SLI** is a measure, such as good requests divided by all requests. An **SLO** is the target for it, over a time window. An **SLA** is a contract, with a price if you miss it. The **error budget** is what the target leaves over: 99.9% leaves 0.1% that may fail. [[s-slo w-slo s-risk]]",
       table: { head: ["Target", "Down per month", "Down per year"], rows: [
         ["99%", "7.2 hours [[s-avail]]", "3.65 days"],
@@ -56,6 +59,7 @@
       basis: "know", s: "s-slo w-slo w-budget" },
 
     { id: "alert", group: "ops", imp: "more", title: "Alerts that are worth waking up for",
+      terms: ["burn-rate", "error-budget", "alert-fatigue", "runbook", "on-call"],
       what: "An alert at night should mean that users have a problem now and that a person can do something about it. Everything else is a ticket or a graph. [[s-mon p-alerting]] A good way is to watch how fast the error budget goes. **Burn rate 1** uses it up in exactly the window. [[w-alert]]",
       table: { head: ["For a 99.9% target over 30 days", "Errors", "Budget gone in"], rows: [
         ["Burn rate 1", "0.1% [[w-alert]]", "30 days"],
@@ -76,6 +80,7 @@
       basis: "know", s: "s-mon p-alerting w-alert" },
 
     { id: "incident", group: "ops", imp: "more", title: "Running an incident",
+      terms: ["incident", "incident-lead", "blast-radius", "rollback"],
       what: "In a big outage, one person leads and doesn't fix. They keep the overview, give out the work and decide. One group changes the system, and nobody else does. Someone tells customers and managers what's going on, at fixed times. [[s-manage w-inc pd-roles]]",
       table: { head: ["Role", "Does", "Doesn't"], rows: [
         ["Incident commander", "Leads, decides, keeps the overview [[pd-roles s-manage]]", "Fix things [[pd-roles]]"],
@@ -94,6 +99,7 @@
       basis: "know", own: "The Proptimal crash: who told the user, and what you said.", s: "w-inc s-manage s-trouble pd-during" },
 
     { id: "post", group: "ops", imp: "more", title: "The postmortem",
+      terms: ["blameless", "post-incident-analysis", "incident"],
       what: "A written record of what happened, what it did to users, what people did, why it happened, and what will change. Blameless means you ask why the system let it happen. You assume that people acted sensibly with what they knew. [[s-post]]",
       breaks: [
         "**\"Human error\" as the cause.** Ask one more question: why was it so easy to do that? [[s-post]]",
@@ -107,6 +113,7 @@
 
     // ---------------------------------------------------------------- real reports, scripts, tickets, AI tools
     { id: "rounds", group: "live", imp: "more", title: "What people report about these interviews",
+      terms: ["recruiter-screen", "panel-interview", "bar-raiser", "interview-ai-policy"],
       what: "Reports from candidates and interviewers, 2020 to 2026. Most rows are one person's view, and most people are anonymous. Glassdoor, Taro, Blind and PracHub block automated reading, so those were read only through the text that search results show.",
       table: { head: ["Where and when", "What happened", "What to take from it"], rows: [
         ["AWS cloud support, Herndon, June and July 2025", "A phone round, then four interviews: two technical, two with managers or about behavior. One person got the offer and called networking a must. The other didn't. [[e-gd-aws]]", "The person with the offer called networking a must, so do that guide too."],
@@ -139,6 +146,7 @@
       basis: "know", s: "e-gd-aws e-gd-aws2" },
 
     { id: "coding", group: "live", imp: "more", title: "The coding round",
+      terms: ["live-coding", "clarifying-question", "edge-case", "big-o", "sliding-window"],
       what: "Ask the recruiter if there is one, and which kind. All 12 accounts from people with experience had some coding. 7 had an algorithm puzzle. 4 describe a practical script: read a log or a CSV file, or build a small tool. 3 more only say \"scripting\". But 9 of the 12 are about Apple, Meta, Google or Bloomberg. [[e-etsy e-meta1 e-meta3 e-apple2 e-bb]] Two people who talked to many companies disagree. One had no coding at all in six months. The other one, after about 32 companies in 2025, says that they want puzzles of medium difficulty, and not only scripts. [[e-hn-none e-many2]]",
       table: { head: ["What you may get", "What to take care of", "How to practice"], rows: [
         ["Read a log or a CSV file, and count or compare something [[e-etsy e-meta1]]", "Does it survive a huge file and a broken line?", "The topic A script that reads a log, the small scripts in the cases, and the exercises on the Scenarios page"],
@@ -166,6 +174,7 @@
       ] },
 
     { id: "script", group: "live", imp: "more", title: "A script that reads a log",
+      terms: ["regular-expression", "sort-uniq", "edge-case", "pipefail"],
       what: "Some of these interviews have a small practical script in place of an algorithm puzzle: read a file, count something, print the top five. Python's standard library is enough. [[py-re py-coll py-csv]]",
       ex: { label: "Which pages fail most? (nginx or Apache log)", code: "import re\nimport sys\nfrom collections import Counter\n\nLINE = re.compile(r'\"(?P<method>\\S+) (?P<path>\\S+) [^\"]*\" (?P<status>\\d{3}) ')\n\nerrors, unread = Counter(), 0\nwith open(sys.argv[1], errors=\"replace\") as log:\n    for line in log:                       # one line at a time, so a huge file is fine\n        m = LINE.search(line)\n        if not m:\n            unread += 1                    # count what you can't read\n        elif m[\"status\"].startswith(\"5\"):\n            errors[m[\"path\"].split(\"?\")[0]] += 1\n\nfor path, count in errors.most_common(5):\n    print(f\"{count:6} {path}\")\nif unread:\n    print(f\"{unread} lines could not be read\", file=sys.stderr)",
         note: "This was run on a small sample log. The format is the usual one for web servers: address, time, request, status, size. [[nginx-log py-coll py-re]]" },
@@ -183,6 +192,7 @@
       basis: "know", s: "py-coll py-re nginx-log" },
 
     { id: "design", group: "live", imp: "more", title: "The design round",
+      terms: ["load-balancer", "single-point-of-failure", "static-stability", "graceful-degradation", "cache-aside"],
       what: "7 of the 12 accounts from people with experience had one. At Etsy, the task was the platform for an app that already exists. At Apple, it was a system that survives failures, with releases, rollbacks and monitoring. At Google and Cisco ThousandEyes, it was a service for very many users. [[e-etsy e-appledo e-goog2 e-te]] Four tasks with a checklist are on the Scenarios page.",
       table: { head: ["Step", "What you say"], rows: [
         ["1. Ask", "Who uses it, and how much? How long may it be down? How much data may be lost? How many people look after it?"],
@@ -213,6 +223,7 @@
       ] },
 
     { id: "ticket", group: "live", imp: "more", title: "The written update",
+      terms: ["support-case", "case-severity", "escalation"],
       what: "Support work ends with writing: a reply to a customer, or a note for the colleague who takes over. GitLab's hiring starts with a written task, and PostHog looks for people who can explain a complex fix in plain words. [[e-gl-cs e-ph]]",
       table: { head: ["For a customer", "For a colleague"], rows: [
         ["What doesn't work, in their words", "What's broken, for whom, since when"],
@@ -231,6 +242,7 @@
       basis: "know", s: "e-gl-cs e-ph" },
 
     { id: "ai", group: "live", imp: "more", title: "AI tools, in the interview and at work",
+      terms: ["interview-ai-policy", "ai-overreliance", "package-hallucination", "log-redaction"],
       what: "The rules differ, so ask before the round. Datadog says no in live interviews, unless you're told in advance. Red Hat forbids it in business and panel interviews. In technical interviews some of its teams allow it, so you ask first and say what you use. PostHog allows it on the paid trial day, and looks at how you use it. [[e-dd e-rh e-ph]] GitLab wants you to say when you've used it, and to answer in your own words. [[e-gl-ai]] Amazon told CNBC in 2025 that candidates have to confirm they won't use unauthorized tools in an interview or an assessment. [[e-cnbc]]",
       breaks: [
         "**You use it for every step.** One team allowed ChatGPT in its test. A candidate asked it everything, and the team learned next to nothing about them. [[e-hn-ai]]",

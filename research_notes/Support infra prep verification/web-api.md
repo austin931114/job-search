@@ -13,7 +13,7 @@ Scope: the support role's study sections `sup-web`, `sup-web-browser`, `sup-web-
 | Tags changed | 16: 5 topics, 7 "Check yourself" items, 4 quiz items, all Less important to More important |
 | Topics given a "Key terms" line | 15, in 5 sections (none had one before) |
 | Topics given a 60-second answer | 1 (all 15 More important topics now have one) |
-| `node check-data.js` | No problems in my files. At the end it reported 6 problems, all "source ... is not used" in the devops interview guide, which another session is editing. Earlier in the run it reported `data/picks.js: out of date` (see the last section) |
+| `node check-data.js` | No problems in my files. The last run reported 15 problems, all "source ... is not used" in the devops interview guide, which another session is editing. `node tools/subject-picks.js --check` says `picks.js` is out of date (see the last section) |
 
 ## Which claims are wrong or outdated?
 
@@ -100,7 +100,7 @@ Sources for the table: the 20 AWS support interview reports and 24 postings coun
 | SingleStore | 2 or more Glassdoor reports for Technical Support Engineer | An assignment, then technical rounds: troubleshooting, a role play, performance tuning; a question on distributed systems ([Glassdoor](https://www.glassdoor.com.hk/Interview/SingleStore-Technical-Support-Engineer-Interview-Questions-EI_IE633058.0,11_KO12,38.htm)) | None named |
 | Chainguard | 2 Glassdoor reports | A behavioral and light technical talk with the hiring manager, then a technical assessment ([Glassdoor](https://www.glassdoor.co.uk/Interview/Chainguard-Interview-E8067937-RVW95797754.htm)) | None named |
 | CircleCI | 2 Glassdoor reports for Support Engineer | Remote work, customer-facing experience ([Glassdoor](https://www.glassdoor.co.uk/Interview/CircleCI-Interview-E919755-RVW26197960.htm)); a take-home with Docker debugging was for a solutions engineer, not support | None named |
-| Spreedly | 0 for support; 1 of an unnamed role (July 2025) with a take-home coding task ([Glassdoor](https://www.glassdoor.com.au/Interview/Spreedly-Interview-Questions-E1362343.htm)) | The posting asks for SDK troubleshooting and API experience ([posting](https://wellfound.com/jobs/5194800-support-engineer)) | APIs and SDKs |
+| Spreedly | 0 for support; 1 of an unnamed role (July 2025) with a take-home coding task ([Glassdoor](https://www.glassdoor.com.au/Interview/Spreedly-Interview-Questions-E1362343.htm)) | Search results for its Support Engineer posting name SDK troubleshooting (its Checkout SDK) and API work ([search result](https://wellfound.com/jobs/5194800-support-engineer)). Three copies of the posting no longer load, so this rests on search text only | APIs and SDKs |
 | Yugabyte | 0 for support | A Technical Support Engineer posting (removed November 2025) asks for a strong base in databases or distributed systems, plus cloud, Linux or scripting; PostgreSQL is a plus ([posting](https://builtin.com/job/technical-support-engineer/7038024)) | None named |
 | Canvas Medical | 0 | The support posting asks for REST API familiarity, SQL and the FHIR API ([posting](https://jobs.upfront.com/companies/canvas-medical/jobs/73239155-technical-support-specialist)) | REST APIs |
 | OpenX, Confiant | 0 for support (engineering reports only) | | |
@@ -199,7 +199,7 @@ Next after these: TLS and certificates, then rate limits, retries and idempotenc
 2. **`site/data/subjects.js`**: nothing needed. I added no new question, exercise, term or section. The new 60-second answer and Key terms lines sit inside existing topics.
 3. **`site/data/paths.js`**: nothing needed. The AWS technical round's sheet already lists `dns` and `tls` as More important, which the raised tags now match.
 4. **Optional, if the coordinator wants the missing topic:** a new subject for debugging a customer's SDK or client library (read the SDK's version and retry settings, turn on its debug log, reproduce with curl, compare). It would need an entry in `subjects.js` and a new topic in a support guide section. I did not write the topic.
-5. **Other sessions' files:** `node check-data.js` reported 6 unused sources in the devops interview guide (`k-releases`, `k-patchrel`, `k-v138`, `k-kubeadmup`, `d-buildkit`, `d-rn23`). Not mine, not touched.
+5. **Other sessions' files:** the last `node check-data.js` run reported 15 unused sources in the devops interview guide (such as `k-releases`, `az-pipe` and `ps-getsvc`). Not mine, not touched.
 6. **Files outside this family:** none needed changes. No bi, se, design, analyst, pm, solutions or data-ai file holds the corrected wording. I searched `site/data` for the old text of all three fixes.
 
 No private findings, so no file in the private `reports/` folder.

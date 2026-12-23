@@ -1833,7 +1833,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "TCP waits 1 second for the answer to its first packet, then it sends the packet again. New kernels repeat it every second. Older ones, such as 6.1, wait 2 more seconds, so there you see 1 and 3 seconds. Look for lost packets on the way, or for a limit that drops them. A program that accepts new connections too slowly can cause this, too.",
+    "e": "TCP waits 1 second for the answer to its first packet, then it sends the packet again. From version 6.5 on, the client's kernel repeats it every second for the first four tries (`tcp_syn_linear_timeouts`). Older ones, such as 6.1, wait 2 more seconds, so there you see 1 and 3 seconds. Look for lost packets on the way, or for a limit that drops them. A program that accepts new connections too slowly can cause this, too.",
     "w": [
       "",
       "It is checked only after the connection is open. And an old one gives an error, not a wait.",
