@@ -137,17 +137,17 @@
       table: {
         head: ["Test", "Format", "What to know"],
         rows: [
-          ["Kenexa Prove It, now on SHL", "A full Excel simulation at Normal User or Power User level, timed or untimed", "Most shortcuts work, and a task counts only if done correctly [[kx_catalog shl_ibm]]"],
-          ["SHL Excel 365", "A newer simulation", "Sold alongside the Kenexa content [[shl_excel]]"],
-          ["IKM", "Adaptive multiple choice, 5 options with up to 3 correct", "Partial credit, and extreme wrong answers lose heavily [[ikm]]"],
-          ["TestGorilla", "Excel General 12 minutes (worksheet basics, VLOOKUP, SUMIF), Advanced 10 minutes, a Google Sheets simulation 60 minutes", "No going back, and a skip counts as wrong [[tg_excel tg_excel_adv tg_sheets]]"],
+          ["Kenexa Excel tests, delivered by SHL", "A full Excel simulation at Normal User or Power User level, timed or untimed. The timed Excel 2010 Normal User test allows 45 minutes", "Most shortcuts work, and a task counts only if done correctly [[kx_catalog shl_ibm shl_kx]]"],
+          ["SHL Excel 365", "A newer simulation, among SHL's practice tests [[shl_practice]]", "Listed next to the Kenexa catalog, which SHL still sells [[shl_excel shl_kx]]"],
+          ["IKM", "Adaptive multiple choice, 5 options with up to 3 correct", "Partial credit, and badly wrong answers lose substantial credit [[ikm]]"],
+          ["TestGorilla", "Excel General 12 minutes (worksheet basics, VLOOKUP, SUMIF), Advanced 10 minutes, a Google Sheets simulation 60 minutes [[tg_excel tg_excel_adv tg_sheets]]", "No going back, and a skip counts as wrong [[tg_guide]]"],
           ["Criteria Excel 365", "12 questions in about 5 minutes, or 3 simulations plus 12 questions in about 7", "Scored 1 to 20 [[crit_excel]]"]
         ]
       },
       why: "No employer in your tracker is known to use these vendors. Excel skill still gets checked: a 2023 Hilton report mentions an Excel test, and Fairfax data postings ask you to rate your Excel level against set descriptions [[hilton_gd ffx_data]].",
       more: [
         "**One study list covers them all:** XLOOKUP and INDEX with MATCH, SUMIFS, nested IF, text and date functions, data cleaning, PivotTables and pivot charts, conditional formatting, data validation, sorting and filtering, Power Query, and basic macros. The Excel subject on this site teaches the formulas.",
-        "**IKM rewards honest doubt.** A question can have up to three right options. Pick only the ones you believe, because a wild pick loses more than it gains [[ikm]]. A prep site describes 30 to 50 questions in 30 to 60 minutes, with no skipping and no going back [[wikijob_ikm]]."
+        "**IKM rewards honest doubt.** A question can have up to three right options. Add an option only when you have a reason: IKM says badly wrong answers lose substantial credit, while slightly wrong ones that show some understanding lose less [[ikm]]. A prep site describes 30 to 50 questions in 30 to 60 minutes, with no skipping and no going back [[wikijob_ikm]]."
       ],
       breaks: [
         "Trial and error inside a simulation.",
@@ -158,7 +158,7 @@
       checks: [
         "Finish each simulation task exactly as worded.",
         "Use the fastest method you know. Shortcuts are supported and not penalized.",
-        "In IKM, select only the options you believe.",
+        "In IKM, add an option only when you have a reason for it.",
         "Check the Excel version and whether the test is timed.",
         "Drill the study list until each item takes under a minute."
       ],

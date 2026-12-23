@@ -190,6 +190,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "lag",
     "term": "Lag and lead",
     "topic": "planning",
+    "local": true,
     "match": [
       "lag",
       "lags"
@@ -324,6 +325,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "resource-leveling",
     "term": "Resource leveling",
     "topic": "planning",
+    "local": true,
     "match": [
       "resource leveling",
       "leveling"

@@ -387,6 +387,13 @@ Bold Orange publishes no interview steps, and no candidate report for an enginee
 - Whether there is a SQL test, a Snowflake or dbt exercise, or a take-home: unknown.
 - Practice headcount, number of certified staff, and how much travel "as requested" means: not public.
 
+### Review 2026-12-23
+- The B2B software firm [S73]: the 2026-11-18 article says Bold Orange unified scattered customer data in Snowflake into one marketing database; it names neither SAP nor Salesforce (https://boldorange.com/insights/bold-orange-further-invests-in-snowflake-practice-to-help-brands-turn-customer-data-into-growth/, read 2026-12-23).
+- The practice launch [S74]: the 2026-10-22 release says the practice launched "earlier this year", with no month, so "early in 2026" became "earlier in 2026" (https://boldorange.com/insights/bold-orange-achieves-select-ai-data-cloud-service-partner-tier-with-snowflake/, read 2026-12-23).
+- The mantra [S71]: the four traits are in the founder and CEO's letter on the Life at BOCO page; "Stay Curious, Stay Bold, and Stay Brave" is in the Media Director posting (created 2026-12-04), which that page shows, and in no other Bold Orange posting (Lever API https://api.lever.co/v0/postings/bold-orange?mode=json, read 2026-12-23).
+- Postings [S70]: 9 on the afternoon of 2026-12-23 (8 earlier that day); the new one is a Senior Strategist, AI Search & Digital Experience, Content Strategy Focus, created 2026-12-23. All 9 carry the no-AI rule and none describes the steps. The target posting was still open, remote, at $95,000 to $130,000 (same API, read 2026-12-23).
+- New candidate report: a January 2025 candidate who applied online (role not named) described up to 5 rounds, the last with the CEO, and was turned down before it (Glassdoor Brazil, https://www.glassdoor.com.br/Entrevista/Bold-Orange-Perguntas-entrevista-E1935736.htm, read as a search summary 2026-12-23) [candidate reports only]. So the likely loop above may have a final round with the CEO.
+
 ---
 
 ## 6. Candidate report counts by employer and platform

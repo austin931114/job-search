@@ -181,6 +181,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "account-hierarchy",
     "term": "account hierarchy",
     "topic": "salesops",
+    "local": true,
     "match": [
       "account hierarchy",
       "parent account",
@@ -255,6 +256,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "sandbox",
     "term": "sandbox",
     "topic": "salesops",
+    "local": true,
     "match": [
       "sandbox",
       "Salesforce sandbox"

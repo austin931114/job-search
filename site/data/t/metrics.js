@@ -296,6 +296,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Turnover rate",
     "full": "",
     "topic": "metrics",
+    "local": true,
     "match": [
       "turnover rate",
       "turnover",

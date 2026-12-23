@@ -28,11 +28,11 @@
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Application review | Not described | Recruiting | Fit to the posting | [1] |
-| 2 | Online test (likely) | HackerRank; about 100 minutes, 1 or 2 LeetCode medium problems (2024, 2025); 90 or 60 minutes in 2026 reports | Nobody | Algorithms under time | [1]; [6] [7] [8] [candidate reports only] |
+| 2 | Online test (maybe) | HackerRank; 90 to 120 minutes, 1 to 3 LeetCode medium problems (2021 to 2024); one 2026 report had a Karat live round instead | Nobody (Karat: an interviewer) | Algorithms under time | [1]; [6] [7] [11] [31] [candidate reports only] |
 | 3 | Recruiter interview | About 30 minutes (2025 report) | Recruiter | Background, values | [1]; [6] [candidate reports only] |
 | 4 | Hiring manager interview | 45 to 60 minutes; a "Deep dive" on the role and team | Your manager or a close colleague | Your expertise, team fit | [1] |
 | 5 | Meet with Twilions | 3 to 5 interviews of 45 to 60 minutes, maybe over several days | Team members | Coding, debugging, pair programming, system design, values | [1]; [12] [13] [18] [19] [20] [candidate reports only] |
-| 6 | Presentation or technical assessment | "Depending on the role"; a 2022 L2 recruiter mentioned a possible take-home | Not stated | Technical depth | [1]; [16] [candidate reports only] |
+| 6 | Presentation or technical assessment | "Depending on the role"; a 2022 L2 recruiter mentioned a possible take-home, and an April 2026 report had a large take-home | Not stated | Technical depth | [1]; [16] [7] [candidate reports only] |
 | 7 | Offer | After the interview team's debrief | Recruiter | Not a test | [1] |
 
 Typical: about 5 to 7 sessions after the test [inferred from [1] and reports]. A 2022 L2 offer had four onsite rounds, two technical and two behavioral; another 2022 L2 final round was "something like a batch hiring day" (older sources, 2022, the only L2 onsite descriptions; [14] [17]) [candidate reports only]. Time to offer: not published (as of 2026-12-23; [1]).
@@ -40,16 +40,16 @@ Typical: about 5 to 7 sessions after the test [inferred from [1] and reports]. A
 ## What each round tests, and how to prepare (More important)
 
 ### Online test (More important)
-- Format only. HackerRank, about 100 minutes at LeetCode medium for SWE II (as of 2025-04 and 2024-10; [6] [8]); 2 mediums for a Staff role (as of 2025-01-29; [20]); 2 easy to medium problems in about 90 minutes for a remote L2 (older source, 2024, in line with 2025 reports; [11]); two string-processing problems in 90 minutes (2026, year unconfirmed; [7]). One January 2025 L2 candidate met an unexpected IDE requirement ([6]) [candidate reports only].
+- Format only. HackerRank, 100 minutes, one LeetCode medium, for a SWE II in Toronto (interviewed autumn 2024; the Glassdoor and Jointaro texts are the same report; [6] [8]); 2 mediums for a Staff role (as of 2025-01-29; [20]); 2 easy to medium problems in about 90 minutes for a remote L2 (older source, 2024; [11]); 90, 115 and 120 minutes for L2 in 2021 and 2022 (older sources; [31]); two string-processing problems in 90 minutes, and a 60-minute intern test (2026, year unconfirmed; [7]); a Karat live round in React and Node.js, an interviewer watching the screen, Claude and a coding assistant provided (Software Engineer, San Jose, as of 2026-10-20; [7]) [candidate reports only].
 - Prepare: two mediums in 90 minutes in HackerRank's own editor, in Python; write edge cases before code.
 
 ### Recruiter interview (More important)
-- Reported: about 30 minutes of standard behavioral questions for culture fit and the values (as of 2025-04; [6]) [candidate reports only]. Follow-up depth: not reported.
+- Reported: about 30 minutes of standard behavioral questions for culture fit and the values (SWE II, Toronto, autumn 2024; [6]) [candidate reports only]. Follow-up depth: not reported.
 - Expect [inferred from JD]: 4+ years building and operating production services; on-call; where you live (not CA, CT, NJ, NY, PA or WA) (as of 2026-12-18; [4]). Pay: Virginia pay is "discussed during the hiring process", so ask for the Virginia range and give a number inside it; the lowest posted tier is $119,600 to $134,550 (as of 2026-12-18; [4]; see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`).
 - Ask: which rounds this team uses; which language and IDE to have ready; HackerRank or your own machine.
 
 ### Hiring manager (More important)
-- Twilio calls it a "Deep dive" on the role and team dynamics ([1]). Reported: introductions, current experience, behavioral and scenario questions (L1, as of 2025-10-07; [18]); experience and values (London, as of 2025-01; [6]) [candidate reports only].
+- Twilio calls it a "Deep dive" on the role and team dynamics ([1]). Reported: introductions, current experience, behavioral and scenario questions (L1, as of 2025-10-07; [18]); the trade-offs of using several databases, your CV and past challenges (Dublin, as of 2026-10-30; [7]); a system design round led by the hiring manager (SWE II, Toronto, autumn 2024; [6]) [candidate reports only].
 - Prepare a 5-minute walk through the Proptimal agent (FastAPI, LiteLLM, SSE streaming, human approval) and the prompt caching cost cut ([Cost]), with what failed and what you measured.
 
 ### Coding: practical builds (More important)

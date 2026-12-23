@@ -49,7 +49,7 @@ No drug test is named on the county pages read (as of 2026-12-23; [1]). The Dece
 
 ### Structured panel interview (More important)
 - What they probe: the posting's list: explain complex data to varied audiences; clean data and assess program performance; data management and process improvement; the mission of the Department of Family Services and DSVS; equity principles; Excel, SPSS, Power BI, ArcGIS or survey tools; statistics; presenting and defending ideas (as of 2026-12; [8]).
-- Questions reported at Fairfax County, other jobs, paraphrased: tell us about yourself and why you fit the job; a time you made a poor decision and what you would do now; how you would tell your boss you disagree with a decision; about ten "how would you handle this" questions asked in turn by three panelists (as of 2016 to 2025; [18]) [candidate reports only, 4 of 6].
+- Questions reported at Fairfax County, other jobs, paraphrased: tell us about yourself and why you fit the job; a time you made a poor decision and what you would do now; how you would tell your boss you disagree with a decision; about ten "how would you handle this" questions asked in turn by three panelists (as of 2011 to 2025; [18]) [candidate reports only, 4 of 6].
 - One 2016 report says the candidate could read the questions beforehand (as of 2016; [18]) [candidate reports only, 1 of 6]. Use any reading time to note one story per question.
 - Likely questions [inferred from JD]: walk us through a dashboard you built for people who are not analysts; how you would check a grant report before it is submitted; what you do when two systems give different counts for the same program; how you would handle a partner's request for client-level data; how you would teach program staff to trust and use the numbers.
 - Follow-up depth: not reported for this division. One report describes the questions asked in turn with little else (as of an unknown date; [18]) [candidate reports only, 1 of 6]. Expect short follow-ups such as "what was the result" or "what would you do differently" [inferred from JD].
@@ -71,7 +71,7 @@ No drug test is named on the county pages read (as of 2026-12-23; [1]). The Dece
 
 ## Values and the behavioral round (More important)
 
-- County policy: One Fairfax, a racial and social equity policy adopted in 2017 by the Board of Supervisors and School Board; each department writes yearly Equity Impact Plans, and 2025 plans are posted (as of 2026-12-23; [13] [14]) [2017 source, fact unchanged]. The posting asks for "knowledge of equity related principles" (as of 2026-12; [8]).
+- County policy: One Fairfax, a racial and social equity policy adopted in November 2017 by the Board of Supervisors and School Board; more than 40 departments write yearly Equity Impact Plans, and the 2025 plans and 2024 reports are posted (as of 2026-12-23; [13] [14]) [2017 source, fact unchanged]. The posting asks for "knowledge of equity related principles" (as of 2026-12; [8]).
 - DSVS values: Collaboration, Trauma-Informed, Person-centered, Empathy, Accountability, Equity, Manage with Data (as of 2026-12-23; [9]).
 - Style: a panel of three or more asking behavioral and situational questions (as of 2026-12-23; [1] [18]). Answer in STAR form and keep each answer to about two minutes.
 - Stories to have ready:
@@ -82,18 +82,18 @@ No drug test is named on the county pages read (as of 2026-12-23; [1]). The Dece
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) The team: Domestic and Sexual Violence Services (DSVS) in the Department of Family Services, at the Pennino Building in Fairfax. The analyst builds DSVS dashboards and automated reports, cleans data, and keeps grant reporting accurate and auditable for leadership, program staff, grant owners and outside partners (as of 2026-12; [8]). The role reports to the division's Operations Manager (as of 2026-12-17; [19]).
+- (More important) The team: Domestic and Sexual Violence Services (DSVS) in the Department of Family Services, at the Pennino Building in Fairfax. The analyst builds DSVS dashboards and automated reports, cleans data, and keeps grant reporting accurate and auditable for leadership, program staff, grant owners and outside partners (as of 2026-12; [8]). The role works "Under general supervision of the Operations Manager" (as of 2026-12; [8]).
 - (More important) DSVS's 2021 to 2026 strategic plan names data-informed practice as a priority (clear and complete data, data in decisions, ethical and lawful data handling, staff data literacy) and plans to make its technology VAWA compliant and cut repeated data entry (as of 2026-12-23; [9]).
-- (More important) Labor contract: county workers voted to unionize in May 2025; the first general-government contract with SEIU Virginia 512 covers more than 11,000 workers, was ratified in October 2025 and funded by the Board on December 9, 2025. It brings regular raises, a higher salary ceiling, a health premium freeze, permanent telework rules, and a duty to work with employees before bringing in AI tools (as of 2025-12; [15]). Its term runs July 1, 2026 to June 30, 2029 (as of 2026-12-23; [12]).
+- (More important) Labor contract: county workers voted to unionize in May 2025; the first general-government contract with SEIU Virginia 512 covers more than 11,000 workers, was ratified in October 2025 and funded by the Board on December 9, 2025. It brings regular raises, a higher salary ceiling, a health premium freeze, permanent telework rules, and a duty to work with employees before bringing in AI tools (as of 2025-12; [15]). Its term runs July 1, 2026 to June 30, 2029; the contract says the county and the union will meet before AI tools that directly affect working conditions are brought in, and that the first 12 months are a probation period (as of 2026-12-23; [12]).
 - Budget: the FY 2027 budget proposed on February 17, 2026 had a 2 percent cost-of-living raise and cut 107 merit positions among $32.9 million of reductions (as of 2026-02; [10] [16]). The Board adopted it on May 5, 2026 and lowered the real estate tax rate to $1.12 (as of 2026-05; [11]). No hiring freeze found.
-- Context (Less important): national reports in 2025 and 2026 say the federal Office on Violence Against Women held back about $150 million meant for domestic violence services; none names Fairfax (as of 2026; [17]).
+- Context (Less important): a national report from June 2026 says the federal Office on Violence Against Women held back about $150 million meant for domestic violence services; it does not name Fairfax (as of 2026-06; [17]).
 
 ## Five questions to ask (More important)
 
 1. Which grant reports take the most staff time today, and which parts are still built by hand? [posting: grant catalogs and Power BI dashboards, [8]; plan goal to cut repeated data entry, [9]]
 2. How does DSVS keep survivor data confidential when it shares dashboards with grant partners and the community? [plan: ethical and lawful data handling, VAWA compliant technology, [9]]
 3. The strategic plan runs through 2026. Which data goal is furthest from done, and will the next plan change it? [9]
-4. How will the contract's rule on working with employees before adding AI tools affect report automation here? [15]
+4. How will the contract's rule on working with employees before adding AI tools affect report automation here? [12] [15]
 5. Who are the main users of the dashboards, and what would a strong first 90 days look like for them? [posting: leadership, program staff, grant owners, [8]]
 
 ## Site topics to study for this job (More important)
@@ -109,11 +109,11 @@ In order of importance:
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the job builds and maintains dashboards.
 - More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the posting names statistical analysis skills.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: named in the posting; the likeliest tool for an exercise.
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: the posting lists query development and maintaining data queries, and the county's class specification for this title says it "Designs and runs database queries" and names SQL among its tools (as of 2026-12-23; [8] [20]).
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: "accurate, auditable reporting" for grants.
 - More important: [County and state applications and tests](../../site/subject.html?id=oa-gov) `oa-gov`: the posting names a panel that may include an exercise; supplemental answers are checked against your history.
 - More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: "tell us about yourself" is reported at Fairfax panels for other jobs.
 - More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: grant reporting is named; county money, grants and a sentence for Fairfax.
-- Less important: [SQL](../../site/subject.html?id=sql) `sql`: the posting names data queries, not SQL by name.
 - Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: for a written exercise.
 - Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: Fairfax's steps in short.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.

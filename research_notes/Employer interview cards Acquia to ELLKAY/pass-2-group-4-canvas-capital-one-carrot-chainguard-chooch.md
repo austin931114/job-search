@@ -304,6 +304,11 @@ The card already cites, as checked on 2026-12-16: the "What to expect" page (car
 
 - The task's format, tools and AI rules; any BI or analytics engineer report; the Software Engineer loop.
 
+### Review 2026-12-23
+- The feed: on 2026-12-23 it held 10 postings, not about 11, and all 10 were read (https://boards-api.greenhouse.io/v1/boards/carrotfertility/jobs?content=true, in two parts). Only this job has a performance task. The Software Engineer posting, read alone (https://boards-api.greenhouse.io/v1/boards/carrotfertility/jobs/6270410004), has no interview section, so that gap is closed: five of the 10 postings print no loop.
+- This posting: still open on 2026-12-23, first published 2026-08-24, updated 2026-11-19, with the same four steps (https://boards-api.greenhouse.io/v1/boards/carrotfertility/jobs/6144245004).
+- The Data Engineer review [P25] (RVW102167033): the search summaries of 2026-12-23 date it January 2026, not June 2025; the date stays uncertain, and the card now gives both. Those summaries also show only 3 Carrot interview reviews in all: the first pass's take-home report and its sales enablement report are one review (RVW102072009, January 2026), whose take-home came after the hiring manager call with two days to finish it.
+
 ---
 
 ## 4. Chainguard: Technical Support Engineer, AMER East, tracker row 36
@@ -351,6 +356,10 @@ The card already cites, as checked on 2026-12-16: the "What to expect" page (car
 
 - The format of the technical assessment; the rest of the Greenhouse feed; any 2026 support report.
 
+### Review 2026-12-23
+- The TSE review posted 2025-12-24 (RVW101963079): the search summaries of 2026-12-23 show the January 2024 interview date and the December 2025 post date on the same review, so it reads as a late review of a January 2024 loop, not a date that "does not fit". The card now says so.
+- The feed: the plain job list on 2026-12-23 (https://boards-api.greenhouse.io/v1/boards/chainguard/jobs) had 87 jobs, five of them support jobs (TSE AMER - East, Senior TSE AMER - West, Senior TSE UK, Staff TSE AMER, TSE India); the Senior TSE AMER - East posting seen on 2026-12-18 was gone. The two support postings read in full, this one and the Senior TSE, AMER - West (https://boards-api.greenhouse.io/v1/boards/chainguard/jobs/4716831006), print no interview steps and no working hours.
+
 ---
 
 ## 5. Chooch: Forward Deployed Engineer, Inventory Control Tower, tracker row 146
@@ -387,6 +396,9 @@ The card already cites, as checked on 2026-12-16: the "What to expect" page (car
 ### Gaps
 
 - Any candidate report for Chooch's current engineering team.
+
+### Review 2026-12-23
+- Confirmed: the Workable widget data (https://apply.workable.com/api/v1/widget/accounts/chooch?details=true) still lists 11 jobs, and this posting is the only one that mentions hiring; the posting was still published (https://apply.workable.com/api/v2/accounts/chooch/jobs/9EB8AE3D06). The Glassdoor review [P32] was not re-checked, because the search budget was used up.
 
 ---
 

@@ -563,6 +563,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Public and private API keys",
     "full": "",
     "topic": "products",
+    "local": true,
     "match": [
       "public api key",
       "private api key",
@@ -708,6 +709,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Ramp",
     "full": "",
     "topic": "products",
+    "local": true,
     "match": [
       "Ramp"
     ],
@@ -1376,6 +1378,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Incompletion log",
     "full": "",
     "topic": "products",
+    "local": true,
     "match": [
       "incompletion log",
       "incomplete"
@@ -1471,6 +1474,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Partner functions",
     "full": "",
     "topic": "products",
+    "local": true,
     "match": [
       "sold-to party",
       "ship-to party",

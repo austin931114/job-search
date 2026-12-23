@@ -724,6 +724,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Threat intelligence",
     "full": "",
     "topic": "obs",
+    "local": true,
     "match": [
       "threat intelligence",
       "threat intel",
@@ -790,6 +791,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Child org",
     "full": "",
     "topic": "obs",
+    "local": true,
     "match": [
       "child org",
       "child orgs",

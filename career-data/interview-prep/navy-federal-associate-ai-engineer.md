@@ -47,7 +47,7 @@ Take-home: not reported. Interviews are never by text message or chat app (as of
 - Follow-up depth: not reported.
 
 ### Technical and project interviews (More important)
-- What they probe (the posting): 1 to 2 years building AI solutions, including agents and chatbots on platforms such as Azure AI Foundry; evaluation datasets and automated evaluation; monitoring and alerting; RAG and NLP; Python; SQL and NoSQL; React or Angular with Node.js; Django or Flask; REST APIs; Databricks; vector and graph databases; CI/CD; GitHub Copilot (as of 2026-12-16; [15]).
+- What they probe (the posting): 1 to 2 years building AI solutions, including agents and chatbots on platforms such as Azure AI Foundry; evaluation datasets and automated evaluation; monitoring and alerting; RAG and NLP; Python; SQL and NoSQL; React or Angular with Node.js; Django or Flask; REST APIs; Databricks; vector and graph databases; CI/CD; GitHub Copilot (as of 2026-12-23, text unchanged since 2026-12-16; [4] [15]).
 - Reported, paraphrased:
   - Questions mostly about your own past projects, in detail, plus some Python coding problems (date not shown; [11]) [candidate reports only, 1 of 8].
   - A 2025 data scientist was asked about Python and SQL, visualization tools, and the properties of models such as ARIMA and random forest (as of 2025; [11]) [candidate reports only, 1 of 8].
@@ -84,17 +84,17 @@ Take-home: not reported. Interviews are never by text message or chat app (as of
 ## Company facts (Less important; first three bullets More important)
 
 - (More important) Navy Federal is a not-for-profit credit union for the military community, founded in 1933 by seven Navy Department employees, with more than 15 million members, a workforce of over 25,000, and 383 locations after opening 15 branches in 2025 (as of 2026-05; [3] [5]). Assets were $203.58 billion on March 31 (as of 2026-08; [8]).
-- (More important) The team: AI Engineering in Enterprise Data and Information Management (EDIM), part of the AI Center for Enablement (C4E) (as of 2026-12-23; [4]). Navy Federal postings describe C4E as providing "platform, engineering, and enablement services" for generative AI (as of 2026-12-23; [13]).
+- (More important) The team: AI Engineering in Enterprise Data and Information Management (EDIM), part of the AI Center for Enablement (C4E), whose members "contribute to platform, engineering, and operations" (as of 2026-12-23; [4]). An open AI Engineer (Agentic AI) posting uses the same words (as of 2026-12-23; [17]).
 - (More important) Scrutiny of algorithms: in February 2026 an appeals court revived a proposed class in a lawsuit claiming Navy Federal's semi-automated mortgage underwriting harmed minority applicants (as of 2026-03; [10]). Expect care about fairness and review of any automated decision.
-- Leadership: CEO Dietrich Kuhlmann, a retired Navy rear admiral, took over in 2024 (as of 2026-08; [8]). EVP and CIO Tony Gallardy was quoted when Navy Federal ranked No. 4 among large employers on Computerworld's 2026 Best Places to Work in IT (as of 2026-01; [6]).
-- Regulators: the CFPB's November 2024 overdraft order was terminated in mid-2025 (as of 2025-07; [9]).
+- Leadership: CEO Dietrich Kuhlmann, a retired Navy rear admiral, took over in 2024 (as of 2026-08; [8]). Navy Federal's EVP and CIO was quoted when it ranked No. 4 among large employers on Computerworld's 2026 Best Places to Work in IT (as of 2026-01; [6]).
+- Regulators: the CFPB's November 2024 overdraft order (more than $95 million) was terminated on 2025-07-01 (as of 2026-12-23; [9]).
 - Other 2026 news: Fortune's 100 Best Companies to Work For for the 15th year in a row (April), No. 1 in a US customer experience ranking (July), and interest-free loans for members during federal shutdowns (as of 2026-12-23; [5] [7]). No layoffs found.
 - AI already in use (Less important): a Capgemini client story says Navy Federal used Microsoft AI to classify and route back-office and CRM cases (undated; [14]).
 
 ## Five questions to ask (More important)
 
 1. Which AI solutions has the team put into production, and how are they evaluated before each release? [posting: evaluation datasets and automated evaluation, [15]]
-2. What does C4E give other teams today: a shared platform, reusable parts, or training? [13]
+2. What does C4E give other teams today: a shared platform, reusable parts, or training? [the posting names platform, engineering and operations work, [4]]
 3. How does an AI use case get approved for fairness, privacy and model risk, given the scrutiny on automated decisions? [10]
 4. Is the team moving to the new Foundry agent API before the classic agents retire, and what does that change for you? [15]
 5. How many days a week does the team work on site in Vienna? [posting says hybrid but no number, [4]]

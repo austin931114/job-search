@@ -110,21 +110,21 @@ Before any call, AI tools help review applications and humans make every hiring 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation) (the site files client success titles here)
 
 In order of importance:
-- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: account health, expansion, and seeing early when a merchant may leave.
-- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the reported mock QBR is its business review role play, and it also covers an account at risk, like the reported client who wants to leave, and a book of many accounts handled in tiers ([11]) [candidate reports only].
-- More important: [Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric](../../site/subject.html?id=products) `products`: Affirm's product and checkout flow, the basics a merchant asks about.
-- More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: the reported merchant who wants to leave Affirm.
+- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the reported mock QBR (Toronto, November 2024) is its business review role play, and it also covers an account at risk, like the reported client who wants to leave (2019), and a book of many accounts handled in tiers ([11]) [candidate reports only]; the posting itself asks for merchant business reviews and retention ([1]).
 - More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: a difficult client and a client unhappy with an outcome are both reported ([11]) [candidate reports only].
-- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a difficult client, an unhappy outcome, priorities and competing demands are all reported ([11]) [candidate reports only].
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a take-home exercise (2019), a mock QBR (November 2024) and a 2 to 3 day data take-home presented to a panel (January 2025, for a QA Manager in Customer Success) are reported ([11]) [candidate reports only].
+- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: account health, expansion, and seeing early when a merchant may leave.
+- More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: the reported merchant who wants to leave Affirm (2019).
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a difficult client, an unhappy outcome, priorities, competing demands and a book of business you grew are all reported ([11]) [candidate reports only].
+- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: a merchant whose Affirm sales fell, the case to practice for the business review.
+- More important: [Products of six employers: Outreach, Affirm, Ramp, NetSuite, Rescale, Schneider Electric](../../site/subject.html?id=products) `products`: Affirm's product and checkout flow, the basics a merchant asks about.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why Affirm is a reported opening question ([11]) [candidate reports only]; one fact, such as the 48 percent growth in active merchants.
 - More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the reported question on which market vertical Affirm fits best asks what you know about its market ([11]) [candidate reports only]; this gives a one-minute frame: how the employer earns, one number with its date, one change, and a question back.
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: for the same question and for why Affirm, this explains how a pay-over-time lender earns from merchant fees and interest, and which numbers it watches.
-- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: walk through your background is a reported opening question ([11]) [candidate reports only].
+- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: walk through your background and tell me about yourself are reported opening questions ([11]) [candidate reports only].
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting names Salesforce and Google Workspace, and Salesforce is not on your CV; it shows how to answer for a tool you have not used, explains CRM objects and workflows, and has a Google Sheets section.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: Salesforce is named; this covers its data model and clean records.
-- More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: a merchant whose Affirm sales fell.
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: retention and churn, defined so that two people get the same number.
-- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a take-home exercise (2019) and a mock QBR are reported ([11]) [candidate reports only].
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the posting asks you to coordinate fixes with internal teams and communicate progress.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the posting asks you to explain performance and Affirm's solutions to merchants.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: the posting asks for clear writing, such as answers to merchants.
@@ -133,6 +133,8 @@ In order of importance:
 - Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: its deeper reading, Ecommerce basics, explains checkout conversion and average order value, two numbers of a merchant business review.
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: a merchant performance dashboard.
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: no reports either way; the posting names no API or coding work, the evaluation report expects no coding test ([2]), and products already covers the checkout calls merchants ask about.
+
+Changed on 2026-12-23 (review): Technical account manager rounds, Angry customers and Take-home work moved to the top, because the prepared exercise (reported in 2019, 2024 and 2025) and the difficult client questions have the most evidence, and the posting asks for merchant business reviews; Business cases moved up for the same review ([1] [11]).
 
 Missing from the site:
 - A merchant business review for a pay-over-time lender, with Affirm's share of the merchant's sales: tam-account teaches how to build and present a business review, payments (its deeper reading, Ecommerce basics) covers checkout conversion and average order value, and bizcase covers approval rates, but nothing applies them to a lender's merchant or measures a provider's share of sales.

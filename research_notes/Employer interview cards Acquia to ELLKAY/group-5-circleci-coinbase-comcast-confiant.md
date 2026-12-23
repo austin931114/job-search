@@ -325,7 +325,7 @@ Neither Comcast nor FreeWheel publishes an interview process for experienced hir
 
 | # | Step | What reports say | Evidence |
 |---|------|------------------|----------|
-| 1 | Online test | FreeWheel big data engineer (2017): a HackerRank test of one easy, one hard and one SQL question. FreeWheel (2018): a HackerRank challenge, then a phone interview. Comcast data engineer (Philadelphia, dated 2024 or 2025): a HackerRank coding test | [53] [candidate reports only, SS] |
+| 1 | Online test | FreeWheel big data engineer (2017): a HackerRank test of one easy, one hard and one SQL question. FreeWheel (2018): a HackerRank challenge, then a phone interview. Comcast Lead Data Engineer (Philadelphia, January 2024 per a 2026-12-23 summary of its page; see the review below): a HackerRank coding test | [53] [candidate reports only, SS] |
 | 2 | Recruiter or HR call | 2017 report: HR talk on big data background | [53] [candidate reports only, SS] |
 | 3 | Hiring manager | Comcast Philadelphia: behavioral talk with the hiring manager | [53] [candidate reports only, SS] |
 | 4 | Technical rounds | Comcast data engineer reports (many outside the US): SQL and Python problems, PySpark, window functions (rank, LEAD and LAG, joins), ETL and project discussion; Philadelphia added live coding, a project walkthrough and a case study. FreeWheel software engineer (2026): LeetCode-medium questions; another: 15 minutes of C++ basics, a 45-minute HackerRank-style problem and a 1-hour system design | [53] [candidate reports only, SS] |
@@ -356,10 +356,10 @@ Neither Comcast nor FreeWheel publishes an interview process for experienced hir
 - Behavioral style: no published format; reports describe a hiring manager behavioral talk and project walkthrough ([53]) [candidate reports only].
 
 **Company facts and news (2025 and 2026)**
-- FreeWheel describes itself as the leading global technology platform for streaming advertising, "A Comcast Company", with technology, data and marketplaces for buyers and sellers across screens and channels; offices in New York, Chicago, London, Paris and elsewhere (as of 2026-12-16; [46]); the posting says nine countries ([39]). Its general manager is Mark McKee (as of 2026-03-11; [45]).
+- FreeWheel describes itself as the leading global technology platform for streaming advertising, "A Comcast Company", with technology, data and marketplaces for buyers and sellers across screens and channels; offices in New York, Chicago, London, Paris and elsewhere (as of 2026-12-16; [46]); the posting says nine countries ([39]). A general manager runs it (as of 2026-03-11; [45]). Corrected on 2026-12-23 (review): named by title only, under the public repository rule.
 - FreeWheel news, from its own news page (as of 2026-12-23; [44]):
   - 2026-01-06: NBCUniversal, RPA, FreeWheel and Newton Research introduce agentic AI buying across linear and digital premium video.
-  - 2026-01-14: Don Amboyer named general manager of Strata, FreeWheel's media management software.
+  - 2026-01-14: a new general manager named for Strata, FreeWheel's media management software (name removed on 2026-12-23 in the review, under the public repository rule).
   - 2026-03-11: AI agent infrastructure built on FreeWheel's own MCP server plus "Intelligence" tools for deal performance, spend and inventory quality, piloted with the agency PMG ([45]).
   - 2026-04-14: a Context Engine for AI-driven contextual targeting across premium video. 2026-04-22: a new partner portal for its open platform strategy.
   - 2026-05-19 and 2026-03-18: political advertising partnerships (DSPolitical; Tunnl audiences) for the 2026 midterms.
@@ -367,7 +367,7 @@ Neither Comcast nor FreeWheel publishes an interview process for experienced hir
   - 2026-12-16: renewed as ad server for Monumental Sports Network, the Washington, DC regional sports network ([46]).
   - 2025: Experian targeting partnership (2025-08-27), Roku joins the Streaming Hub (2025-10-07), Lionsgate exclusive FAST inventory deal (2025-12-18).
 - Comcast structure: the spin-off of the cable networks as Versant (USA, CNBC, MSNBC, E!, Syfy, Oxygen, Golf Channel and digital assets such as Fandango and Rotten Tomatoes) was completed 2026-01-02; FreeWheel is not among Versant's assets (as of 2026-12-23; [49]).
-- On 2026-06-29 Comcast announced a plan to spin off NBCUniversal (with Sky) as a separate public company in about one year. Comcast would keep broadband, wireless, business services and its technology platforms; Mike Cavanagh would lead NBCUniversal and former CFO Michael Angelakis would become Comcast's CEO after completion, with Brian Roberts involved in both. The release does not say which company FreeWheel joins (as of 2026-06-29; [48] [49]).
+- On 2026-06-29 Comcast announced a plan to spin off NBCUniversal (with Sky) as a separate public company in about one year. Comcast would keep broadband, wireless, business services and its technology platforms; co-CEO Mike Cavanagh would lead NBCUniversal and a former Comcast CFO would become Comcast's CEO after completion, with Chairman and co-CEO Brian Roberts involved in both. The release does not say which company FreeWheel joins (as of 2026-06-29; [48] [49]).
 - Layoffs: WARN notices covered nearly 1,000 Comcast jobs (Philadelphia 634, Washington 159, New Jersey 119, California 82), mostly ending 2026-12-31; Comcast cited an organizational redesign and planned a fourth-quarter restructuring charge above $1 billion. FreeWheel, advertising and Virginia were not named (as of 2026-11-02; [50]).
 - Comcast 2025: revenue $123.7 billion and about 179,000 employees (as of 2026-12-23; [49]; the employee count also in [50]).
 
@@ -396,6 +396,8 @@ Neither Comcast nor FreeWheel publishes an interview process for experienced hir
 - No new candidate-report search was possible in this run (search limit); all candidate reports here were read by earlier runs as search summaries.
 - Where FreeWheel lands after the NBCUniversal spin-off is not stated in the release.
 - On-site days in Reston are unconfirmed.
+
+**Review 2026-12-23.** What was wrong, and the correct facts: (1) Three executives were named who are not a CEO or a founder (FreeWheel's general manager, Strata's general manager, and Comcast's future CEO, now a strategic advisor); they are now named by title only (public repository rule). (2) The Philadelphia HackerRank-first loop is dated in two ways: a summary of the Comcast Lead Data Engineer page gives Philadelphia, January 2024, 4 weeks (https://www.glassdoor.co.uk/Interview/Comcast-Lead-Data-Engineer-Interview-Questions-EI_IE1280.0,7_KO8,26.htm), while another summary gives the same steps for a Comcast data scientist, November 2020 (https://www.glassdoor.com/Interview/Comcast-Data-Scientist-Interview-Questions-EI_IE1280.0,7_KO8,22.htm); both seen only as search summaries on 2026-12-23. (3) No source found on 2026-12-23 rates a Comcast data engineer HackerRank test easy to medium or medium to hard; the 30 to 60 minute item is a Chennai written first round with one LeetCode easy to medium problem, role not shown (search summaries of Comcast reviews such as https://www.glassdoor.co.in/Interview/Comcast-Interview-E1280-RVW74088056.htm, 2026-12-23). (4) Confirmed: the Workday job is open, posted 2026-12-14, end date 2027-01-15, Virginia Pay Range $97,222.00 to $145,833.00, no workplace type given (Workday job API, https://comcast.wd115.myworkdayjobs.com/wday/cxs/comcast/Comcast_Careers/job/VA---Reston-11951-Freedom-Dr-Ste-900/Data-Engineer-2---Reston--VA---Freewheel_R450338-1, read 2026-12-23); the Blind thread is dated 2024-02-26 and its 2 to 3 weeks is in a reply dated 2024-03-05; the Databricks story's numbers and the news dates match their pages (read 2026-12-23).
 
 ---
 

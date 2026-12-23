@@ -5,9 +5,12 @@
 **Report:** [163](../reports/163-hologram-2026-12-23.md)
 **Tracker:** #163, score 3.8/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 2 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 15 employer pages, 5 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
+**Sources:** 2 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 16 employer pages, 5 news and other (2 candidate reports in all, 0 of them from 2025 or 2026)
 **Audiences covered:** hiring-manager, take-home, peer-tech, cross-team, leadership, executive
 **Evidence strength:** Medium: Hologram prints all six steps and their lengths for this posting, but no candidate has reported a solutions engineer loop; the 2 Glassdoor reports found are for data engineering (2022 and 2023). Mandarin sources searched 2026-12-23, none found.
+**Process in one line:** six printed steps: a 15-minute hiring manager intro, a 45 to 60 minute take-home, a 60-minute peer technical interview, a 30-minute cross-team interview, a 60-minute area leadership interview and a 30-minute executive interview, with no recruiter screen printed and time to offer not reported (as of 2026-12-11; [1]).
+**Study first:** [Take-home work and trial days](../../site/subject.html?id=takehome), [How to search for a fault, out loud](../../site/subject.html?id=method), [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns)
+**Biggest risk:** the posting asks for hands-on cellular networks, IoT devices, radio access technologies, eUICC, TCP/IP, UDP and MQTT, which you have not used (report 163), and the take-home and the 60-minute peer technical interview come right after the 15-minute intro.
 
 ## The 15-minute version (More important)
 
@@ -54,8 +57,8 @@ Typical: the six steps printed on the posting, with no recruiter screen printed 
 ### Peer Technical Interview (More important)
 - What they probe [inferred from JD]: cellular networks, IoT devices, RATs and eUICC; TCP/IP, UDP and MQTT; Python or Ruby, SQL and REST APIs; troubleshooting from logs, API responses and device configs (as of 2026-12-11; [1]).
 - Facts from Hologram's docs to know:
-  - A Hologram SIM holds several connectivity profiles (one per mobile core); only one is active at a time; eUICC SIMs can take new profiles over the air; with Outage Protection a SIM moves to a backup profile after a fallback event, by default after 15 minutes (as of 2026-12-23, date read; [10]).
-  - The device needs the APN "hologram" to reach the internet (as of 2026-12-23, date read; [10]). The APN (access point name) tells the carrier which data network the device joins.
+  - A Hologram SIM can support several mobile cores, which the dashboard shows as connectivity profiles, but most Hologram SIMs have a single installed profile; multi-core Hyper SIMs hold several, and only one is active at a time; eUICC SIMs can take new profiles over the air; with Outage Protection a SIM moves to a backup profile after a fallback event, by default after 15 minutes (as of 2026-12-23, date read; [10]).
+  - The default APN is "hologram"; APNs are set per profile and in rare cases differ (as of 2026-12-23, date read; [10]). The APN (access point name) tells the carrier which data network the device joins.
   - The IMEI identifies the device's modem and its first digits (the TAC) give the modem model; networks do not always send it, so the dashboard shows the last known one (as of 2026-12-23, date read; [10]).
   - LTE-M (also called Cat-M1) is a radio technology built for IoT; NB-IoT is a low-power wide-area technology; carriers usually favor ordinary 4G and 5G traffic over both ([11], [12]).
 - Questions reported: none. Likely [inferred from JD]:
@@ -84,7 +87,7 @@ Typical: the six steps printed on the posting, with no recruiter screen printed 
 - Stories: [Efficiency] Support processing time at Volvo Cars (GPT classifier, 90%); [Agentic] Human-in-the-loop LLM agent at Proptimal.
 
 ### Executive Interview (Less important)
-- 30 minutes; the executive is not named. Hologram's named leaders are CEO Ben Forgan and CTO Pat Wilbur (as of 2026-04-29; [16]). An earlier Solutions Engineer I posting had a CEO interview (date not shown, as of 2026-12-23, date read; [5]).
+- 30 minutes; the executive is not named. Hologram's CEO is Ben Forgan; the same article also names the CTO (as of 2026-04-29; [16]). An earlier Solutions Engineer I posting had a CEO interview (date not shown, as of 2026-12-23, date read; [5]).
 - What they probe [inferred]: values, motivation and judgment.
 - Follow-up depth: not reported.
 - Prepare: why IoT connectivity now; one view on Conductor and eUICC; one question on where the business is going.
@@ -104,13 +107,13 @@ Typical: the six steps printed on the posting, with no recruiter screen printed 
 
 - (More important) What it sells: cellular IoT connectivity: SIMs (Hyper eUICC SIMs), a dashboard and an API, for more than 6,000 businesses in 190 countries over 550 carrier networks; more than 3 TB of data a day; a contractual 99.95% uptime SLA (as of 2026-04-29; [16]). The posting cites more than 5 billion transactions a month (as of 2026-12-11; [1]).
 - (More important) The team: Customer Solutions Engineering, under Revenue (as of 2026-12-23; [2]); post-sales; remote-first, with a $1,000 hiring bonus and a $250 monthly home-office stipend (as of 2026-12-11; [1]). A staff solutions engineer described customers whose devices have no Wi-Fi or Ethernet (e-scooters, remote patient monitors, container trackers), each different by country, carrier and modem ([17]) [2022 source, fact unchanged].
-- (More important) Conductor (April 2026): policy-based SIM orchestration that provisions, switches and audits eUICC profiles over the air, with rules-based failover and profile switches triggered by API; in alpha on current Hyper SIMs; new SGP.32 Hyper SIMs in limited supply, with full Conductor API support expected in summer 2026 ([16]). SGP.32 is the GSMA's eSIM standard, first published in July 2023, for loading SIM profiles over the air onto IoT devices with limited networks or screens ([22]).
+- (More important) Conductor (April 2026): policy-based SIM orchestration that provisions, switches and audits eUICC profiles over the air, with rules-based failover and profile switches triggered by API; in alpha on current Hyper SIMs; new SGP.32 Hyper SIMs in limited supply, with full Conductor API support expected in summer 2026 ([16]). Hologram's own Conductor guide still said "available now in alpha", with full API support "expected this summer" and a dashboard view "later in 2026", when read on 2026-12-23 (page undated; [23]), so check what has shipped before you talk about it. SGP.32 is the GSMA's eSIM standard, first published in July 2023, for loading SIM profiles over the air onto IoT devices with limited networks or screens ([22]).
 - News: a May 2026 product update (proactive alerts, cleaner billing, coverage visibility, faster device setup) ([13]); Hologram's 2026 trends post counts 37 operators phasing out 2G and 39 retiring 3G during 2025 and 2026 ([14]); customers quoted include Verkada and Farmer's Fridge, which cut connectivity cost 50% across 2,000 smart fridges (as of 2026-04-29; [16]).
 - Funding and size: a $65 million Series B in 2021 ([18]); headquarters Chicago, founded 2013 (as of 2026-12-23; [19]). No 2025 or 2026 funding, layoff, acquisition or leadership change found (search 2026-12-23).
 
 ## Five questions to ask (More important)
 
-1. Conductor is in alpha and SGP.32 SIMs arrive in 2026. How much of onboarding is now setting up profile policies and failover, and how does the team learn it? [Conductor, [16]]
+1. Your Conductor guide still calls Conductor alpha, with SGP.32 SIMs in limited supply. How much of onboarding is now setting up profile policies and failover, and how does the team learn it? [Conductor, [16], [23]]
 2. With 2G and 3G shutting down in 2025 and 2026, how many escalations are migrations of older devices? [trends post, [14]]
 3. Which AI-driven support tools does the team run today, and what should a new solutions engineer improve first? [posting, [1]]
 4. Of your Level 2 escalations, how many turn out to be device or firmware problems rather than SIM or carrier problems? [troubleshooting guides, [8], [9]]
@@ -140,7 +143,8 @@ In order of importance:
 - Less important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: the role is post-sales and the printed loop has no sales step, but the cross-team interview's team is not named, so a customer objection or a handoff with Sales could still come up; no reports either way (as of 2026-12-11; [1]).
 - Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the posting does not say whether AI tools are allowed in the take-home; ask.
 - Less important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: for "why IoT connectivity now?" in the executive round.
-- Can skip: [The mock demo](../../site/subject.html?id=demo) `demo`: the printed loop has no demo step (as of 2026-12-11; [1]).
+- Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: no step is named a demo, but the posting lists the steps by name and length only and does not rule one out (as of 2026-12-11; [1]); the peer technical or area leadership interview could ask you to walk through your take-home or show how you would set up a customer's devices [inferred].
+- Can skip: none. The posting names the steps without saying what happens in them, so no source shows a round that leaves one of these out.
 
 Missing from the site:
 - Cellular IoT basics: SIM identifiers (ICCID, IMSI, IMEI), network registration and the data session, the APN, roaming and multi-carrier profiles, radio technologies (2G, 3G, LTE Cat-1, LTE-M, NB-IoT) and the network shutdowns, eUICC and SGP.32, and AT commands to query a modem. A word search of the site finds no "eUICC", "LTE-M", "NB-IoT" or "roaming".
@@ -176,7 +180,7 @@ Missing from the site:
 19. CB Insights, "Hologram", https://www.cbinsights.com/company/hologram, read as a search summary 2026-12-23. news and other
 20. Glassdoor, Hologram interview review (Senior Data Engineer, Chicago, April 2022, take-home), https://www.glassdoor.com.au/Interview/Hologram-Interview-E2083338-RVW80630125.htm, read as a search summary 2026-12-23. candidate report
 21. Glassdoor, Hologram interview questions page (Senior Data Engineer, 2023-10-03, no detail), https://www.glassdoor.com/Interview/Hologram-Interview-Questions-E2083338.htm, read as a search summary 2026-12-23. candidate report
-
 22. GSMA, "SGP.32 v1.0.1, eSIM IoT technical specification", https://www.gsma.com/solutions-and-impact/technologies/esim/gsma_resources/sgp-32-v1-0/, July 2023 (later versions to v1.3, 2026-05-22), read as a search summary 2026-12-23. news and other
+23. Hologram Docs, "Conductor", https://docs.hologram.io/guides/sims/conductor, undated, read 2026-12-23. employer page
 
 Notes: neither candidate report is from 2025 or 2026 or for a solutions engineer. Searches for Reddit, Blind, LeetCode Discuss and Mandarin posts (面经, 面试) on Hologram interviews found none (2026-12-23). The take-home's content was not sought from leaked sources.

@@ -614,6 +614,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Guardrails (Foundry)",
     "full": "",
     "topic": "llm",
+    "local": true,
     "match": [
       "guardrails",
       "content filter",
@@ -902,6 +903,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Agent tracing",
     "full": "",
     "topic": "llm",
+    "local": true,
     "match": [
       "agent tracing",
       "tracing"
@@ -917,7 +919,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "parallel-tool-calls"
     ],
     "topics": [
-      "llm"
+      "llm",
+      "evals"
     ],
     "roles": [
       "data-ai"

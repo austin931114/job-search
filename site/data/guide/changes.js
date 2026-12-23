@@ -455,13 +455,13 @@ window.GUIDE = (window.GUIDE || []).concat([
     "summary": [
       "Since March 15, 2026, public certificates last at most 200 days, and from March 15, 2027 at most 100 days.",
       "Let's Encrypt ended OCSP and its expiry emails in 2025.",
-      "Most human HTTPS traffic to Cloudflare now uses a post-quantum key exchange, which makes the first TLS message larger."
+      "Most human HTTPS connections to Cloudflare now use a post-quantum key exchange (as of December 2026), which makes the first TLS message larger."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
-          "The shrinking lifetimes (200 days from March 2026, 100 from 2027, 47 from 2029) are explained in \"On the way: certificates, DNS, CDNs, proxies and load balancers\"; since February 2026, ACM public certificates last 198 days, and ACM starts renewing them 45 days before expiry.",
+          "The shrinking lifetimes (200 days from March 2026, 100 from 2027, 47 from 2029) are explained in \"On the way: certificates, DNS, CDNs, proxies and load balancers\"; since February 2026, ACM public certificates last 198 days (as of December 2026), and ACM starts renewing them 45 days before expiry.",
           "Let's Encrypt turned off OCSP in 2025, so revocation goes through CRLs (lists of revoked certificates), and it stopped expiry emails on June 4, 2025. Watching expiry is now the owner's job: automatic renewal, plus an alarm such as ACM's DaysToExpiry metric.",
           "Post-quantum key exchange (X25519MLKEM768) protected nearly 73% of human HTTPS connections to Cloudflare at the end of 2026. Apple warns that some old servers fail because they can't read the larger first message, so a failure that hits only new clients points there."
         ],
@@ -474,8 +474,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "Public certificates are becoming server-only: Let's Encrypt dropped client authentication in February 2026, and Chrome requires server-only certificates issued from March 15, 2027. Mutual TLS, where the client also shows a certificate, then needs a private CA.",
-          "ACM has had ACME endpoints since June 2026, so standard ACME clients can get certificates from it, and its email validation is deprecated during 2027.",
+          "Public certificates are becoming server-only: Let's Encrypt dropped client authentication from its default certificates in February 2026 and from all of them in July 2026, and Chrome requires server-only certificates issued from March 15, 2027. Mutual TLS, where the client also shows a certificate, then needs a private CA.",
+          "ACM has had ACME endpoints since June 2026, so standard ACME clients can get certificates from it; the ACME client, not ACM, renews those. AWS plans to stop issuing email-validated ACM certificates on March 31, 2027 and to stop renewing them on September 30, 2027, so move them to DNS validation.",
+          "Let's Encrypt's default certificates last 90 days (as of December 2026), 64 days from February 10, 2027 and 45 days from February 16, 2028, so a renewal timer fixed at 60 days will fail. \"On the way: certificates, DNS, CDNs, proxies and load balancers\" has the details.",
           "Since January 2026, Let's Encrypt offers 6-day certificates, also for IP addresses."
         ],
         "tier": "less"
@@ -737,6 +738,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sources": [
       { "title": "Kubernetes releases", "url": "https://kubernetes.io/releases/", "why": "Current versions and end of life dates." },
       { "title": "Kubernetes 1.35 release", "url": "https://kubernetes.io/blog/2025/12/17/kubernetes-v1-35-release/", "why": "cgroup v1, containerd 1.x, in-place resize and IPVS." },
+      { "title": "Kubernetes 1.33 release", "url": "https://kubernetes.io/blog/2025/04/23/kubernetes-v1-33-release/", "why": "Sidecar containers and nftables mode generally available." },
+      { "title": "Kubernetes 1.37 release", "url": "https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/", "why": "HPA scale to zero in beta, and kube-dns deprecated." },
       { "title": "Ingress NGINX retirement", "url": "https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/", "why": "The retirement in March 2026." },
       { "title": "Gateway API releases", "url": "https://github.com/kubernetes-sigs/gateway-api/releases", "why": "Gateway API v1.7." },
       { "title": "Helm 4 released", "url": "https://helm.sh/blog/helm-4-released", "why": "Helm 4.0.0 (November 2025) and server-side apply." },
@@ -762,9 +765,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Since June 2025 ECS uses the non-blocking log driver mode by default. A slow log destination no longer stalls the app, but log lines can be dropped when the buffer fills, so missing lines are a known cause, not proof of a crash.",
+          "Since June 2025 ECS uses the non-blocking log driver mode by default. A slow log destination no longer stalls the app, but log lines can be dropped when the buffer fills, so missing lines are a known cause, not proof of a crash. The buffer is set by `max-buffer-size` (10m by default); a task that must keep every line can set `mode` to `blocking` in its log settings, or the account can set `defaultLogDriverMode`.",
           "ECS runs blue/green (July 2025) and linear and canary deployments (October 2025) by itself, as \"ECS and ECR: tasks, services and image pulls\" explains.",
-          "EKS can roll a cluster back one minor version within 7 days of an in-place upgrade (as of December 2026). Node groups go back first, add-ons are not rolled back, Fargate is not supported, and the automatic upgrade at the end of extended support can't be undone."
+          "EKS can roll a cluster back one minor version within 7 days of an in-place upgrade (as of December 2026). Managed node groups that are on the new version go back first, add-ons are not rolled back, Fargate pods are not rolled back (delete the ones on the new version first), and the automatic upgrade at the end of extended support can't be undone."
         ],
         "tier": "more"
       },
@@ -779,13 +782,19 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A customer upgraded EKS from 1.36 to 1.37 yesterday and their app broke. Can they go back?",
-        "a": "Yes: within 7 days of an in-place upgrade, EKS can roll back one minor version. The node groups must go back first, add-ons stay as they are and need a check by hand, and Fargate is not supported."
+        "a": "Yes: within 7 days of an in-place upgrade, EKS can roll back one minor version. Rollback readiness insights in the console list what blocks it. Managed node groups on 1.37 must go back first, add-ons stay as they are and need a check by hand, and Fargate pods on 1.37 must be deleted first, because EKS can't roll them back."
+      },
+      {
+        "q": "A team wants canary deployments for an ECS service. Do they need CodeDeploy?",
+        "a": "No. Since October 2025 ECS does linear and canary deployments itself, and blue/green since July 2025, when the service's deployment controller is ECS. Traffic moves through an Application or Network Load Balancer, Service Connect or VPC Lattice. A bake time and CloudWatch alarms decide whether it rolls back. CodeDeploy still works for services that use it."
       }
     ],
     "sources": [
       { "title": "Amazon ECS document history", "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/document_history.html", "why": "The non-blocking log default and the built-in deployment types." },
       { "title": "EKS Kubernetes versions", "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html", "why": "Versions in standard and extended support." },
-      { "title": "EKS: roll back a cluster upgrade", "url": "https://docs.aws.amazon.com/eks/latest/userguide/rollback-cluster.html", "why": "The 7 days and the limits of a rollback." }
+      { "title": "EKS: roll back a cluster upgrade", "url": "https://docs.aws.amazon.com/eks/latest/userguide/rollback-cluster.html", "why": "The 7 days and the limits of a rollback." },
+      { "title": "ECS API: LogConfiguration", "url": "https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_LogConfiguration.html", "why": "The `mode` and `max-buffer-size` options, and lost lines when the buffer fills." },
+      { "title": "ECS: resources for blue/green, linear and canary", "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/blue-green-deployment-implementation.html", "why": "The load balancer, Service Connect or VPC Lattice that moves traffic." }
     ]
   },
   {
@@ -1651,7 +1660,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "About 3 minutes",
     "summary": [
       "Anthropic's lineup is Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5, from $0.10 to $8 per million input tokens.",
-      "OpenAI's GPT-6.x models replaced the o-series and GPT-5, which are shut down.",
+      "OpenAI's GPT-6.x models replaced the o-series and the first GPT-5, which are shut down; GPT-4o and GPT-4.1 are next, on January 14, 2027.",
       "Prompt caching changed at Anthropic, OpenAI and Google, and batches are still about half price."
     ],
     "blocks": [
@@ -1659,9 +1668,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Anthropic's lineup is Fable 5.2 ($8 in and $40 out per million tokens), Opus 5.6 ($4 and $20), Sonnet 5.6 ($2 and $10) and Haiku 5.5 ($0.10 and $0.50 for prompts up to 100,000 tokens, more past that) (as of December 2026).",
-          "OpenAI's current models are GPT-6.x Astra ($8 and $40), Sol ($2 and $10), Terra ($1 and $5) and Luna ($0.10 and $0.50) (as of December 2026). o1, o3-mini, o4-mini and GPT-4 shut down on October 23, 2026, o3 and GPT-5 on December 11, 2026, and GPT-4o and GPT-4.1 follow on January 14, 2027.",
-          "Prompt caching changed (as of December 2026): Claude's automatic caching (February 2026) needs only one top-level `cache_control` field; OpenAI's GPT-5.6 and later keep the cache 30 minutes, or 12 hours on the Responses API, and now charge 1.25 or 2.5 times input to write it; Gemini 4 caches by itself, with reads at 5 percent of input.",
-          "Batches are still about half price at all three providers, as \"Which model, how fast, how much\" shows; a Claude batch holds up to 100,000 requests or 256 MB (as of December 2026)."
+          "OpenAI's older models are being shut down: o1, o3-mini, o4-mini and GPT-4 on October 23, 2026, o3 and the first GPT-5 on December 11, 2026, and GPT-4o and GPT-4.1 are scheduled for January 14, 2027 (as of December 2026). Names and prices change every few months, so in an interview name the trade-off (a bigger model costs more per token and answers more slowly) and say you would check the provider's current page and rerun your test set before you switch.",
+          "Prompt caching changed (as of December 2026): Claude's automatic caching (February 2026) needs only one top-level `cache_control` field; OpenAI's GPT-5.6 and later keep the cache 30 minutes, or 12 hours on the Responses API, and now charge 1.25 or 2.5 times input to write it; Gemini 4 caches by itself, with reads at 5 percent of input, and Google's pricing page says writes will cost 1.25 times input from January 12, 2027.",
+          "Batches are still about half price at all three providers, OpenAI's Batch API and Google's Batch API included, and \"Which model, how fast, how much\" shows when a batch fits; a Claude batch holds up to 100,000 requests or 256 MB, and an OpenAI batch up to 50,000 requests or 200 MB (as of December 2026)."
         ],
         "tier": "more"
       },
@@ -1669,12 +1678,17 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "The tokenizer that came with Claude Opus 4.7 (April 2026) turns the same text into about 30 percent more tokens, so a cost estimate made on an older model comes out low.",
-          "Claude API version 2026-10-21 removes `temperature`, `top_p` and `top_k`, and several newer Claude models reject a prefilled reply, so use structured outputs to get JSON."
+          "Claude API version 2026-10-21 removes `temperature`, `top_p` and `top_k`, and several newer Claude models reject a prefilled reply, so use structured outputs to get JSON.",
+          "OpenAI's current GPT-6.x models are Astra ($8 in and $40 out per million tokens), Sol ($2 and $10), Terra ($1 and $5) and Luna ($0.10 and $0.50), each with about 1.05M tokens of context; a request with more than 272,000 input tokens is billed at a higher rate for the whole request (as of December 2026)."
         ],
         "tier": "less"
       }
     ],
     "check": [
+      {
+        "q": "A customer's app still calls GPT-4o. What do you tell them?",
+        "a": "OpenAI plans to shut GPT-4o down on January 14, 2027 (as of December 2026), so plan the move now: pick a current model, rerun the test set on it, compare cost and speed, and switch before the date. Shutdown dates and prices move, so I'd check OpenAI's deprecations page again before I quote one."
+      },
       {
         "q": "Your cost estimate came from an older Claude model. Why might the real bill be higher?",
         "a": "The tokenizer that came with Opus 4.7 makes about 30 percent more tokens for the same text, and some prices rise past a prompt size, such as Haiku 5.5 past 100,000 tokens. I'd measure tokens on the model we will use, then add caching and batches where they fit."
@@ -1686,7 +1700,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Claude prompt caching", "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching", "why": "Automatic caching and cache prices." },
       { "title": "OpenAI pricing", "url": "https://developers.openai.com/api/docs/pricing", "why": "GPT-6.x prices." },
       { "title": "OpenAI deprecations", "url": "https://developers.openai.com/api/docs/deprecations", "why": "Shutdown dates." },
-      { "title": "OpenAI prompt caching", "url": "https://developers.openai.com/api/docs/guides/prompt-caching", "why": "Cache lifetimes and write charges." }
+      { "title": "OpenAI prompt caching", "url": "https://developers.openai.com/api/docs/guides/prompt-caching", "why": "Cache lifetimes and write charges." },
+      { "title": "OpenAI Batch API", "url": "https://developers.openai.com/api/docs/guides/batch", "why": "Half price, up to 50,000 requests or 200 MB." },
+      { "title": "Gemini API pricing", "url": "https://aistudio.google.com/docs/pricing", "why": "Gemini 4 implicit caching, the write charge from January 12, 2027, and the half-price Batch API." }
     ]
   },
   {
@@ -1927,7 +1943,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "summary": [
       "Skype retired on May 5, 2025; Teams Free replaced it.",
       "A Microsoft 365 license may not include Teams.",
-      "Opsgenie ends on April 5, 2027; its features moved into Jira Service Management."
+      "Opsgenie shuts down on December 15, 2027; its features are moving into Jira Service Management."
     ],
     "blocks": [
       {
