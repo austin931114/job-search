@@ -102,7 +102,7 @@ Each row is a skill that 5 or more postings name and that scored Shallow or Miss
 | Jira | 12 | Shallow | Covered | Tools in the posting that you have not used (6 topics), new subject |
 | Data privacy (HIPAA, GDPR) | 12 | Shallow | Covered | The healthcare section: PHI in a ticket or a log, and GDPR and PII |
 | Support ticketing tools | 12 | Shallow | Covered | The tools section: Zendesk, Jira Service Management, Freshdesk |
-| Google Sheets and Workspace | 10 | Missing | Shallow | The tools section: Google Sheets: QUERY, XLOOKUP and pivot tables. The Excel subjects teach the same functions. |
+| Google Sheets and Workspace | 10 | Missing | Covered | The tools section: Google Sheets: QUERY, XLOOKUP and pivot tables, and, since the review, Google Workspace: Apps Script, shared drives and why a user can't open a file, with term cards for IMPORTRANGE, ARRAYFORMULA and Apps Script. The Excel subjects teach the same functions. |
 | Slack and Teams | 10 | Shallow | Covered | The tools section |
 | Healthcare data standards (HL7, FHIR) | 9 | Shallow | Covered | The healthcare section: HL7 v2, FHIR, EHRs and claims data, and 3 term cards |
 | Ruby, PHP or Perl | 9 | Shallow | Covered | The languages section: C#, Ruby and the rest |
@@ -130,7 +130,7 @@ These also got sections, though the corrected counts or subjects put them outsid
 
 Where the new subjects sit on the study sheets: Tools in the posting that you have not used is on every recruiter call. Consulting is on the implementation customer round and the forward deployed case. Google Cloud is on the solutions technical talk, the DevOps tools round and the data engineer tools round. Languages is on the data engineer SQL and Python round and the AI engineer coding round. Healthcare is on the implementation technical round and the data analyst business case, and ad tech on the data analyst business case. All are under Less important, with the posting count as the reason, except Consulting on the implementation customer round. That one is under More important since the review below: feedback to the product team is named in 27 of the 170 saved postings, 18 of them implementation jobs, and consulting in 34, 11 of them implementation jobs. The notes for healthcare and ad tech say they count only when the employer works in that field.
 
-Skills that fewer than 5 postings name and that are still Shallow or Missing: Ansible (4), cloud cost and FinOps (4), Scala (4), microservices (4), object-oriented design (4), ServiceNow (3), HTML and CSS (3), NLP (3, Missing), Python web frameworks (3), C or C++ (2) and Oracle Cloud (2). None was worked on here. Node.js (3) and R (1) are now Covered by other sessions' material.
+Skills that fewer than 5 postings name and that are still Shallow or Missing: Ansible (4), cloud cost and FinOps (4), Scala (4), microservices (4), object-oriented design (4), ServiceNow (3), HTML and CSS (3), NLP (3), Python web frameworks (3), C or C++ (2) and Oracle Cloud (2). None was worked on here. Node.js (3) and R (1) are now Covered by other sessions' material.
 
 ## What interviews ask about these skills
 
@@ -304,7 +304,7 @@ To add a skill, add one line to `SKILLS` in the tool: its name, a pattern for th
 
 ## Open items
 
-- Google Sheets (10 postings) is still Shallow. The research calls the spreadsheet task the best documented practical test for analyst jobs, so it is worth practicing with the Excel material (Lookups and conditional sums, A timed Excel test) as well as the new Sheets topic.
+- Google Sheets (10 postings) is Covered since the review, but the research calls the spreadsheet task the best documented practical test for analyst jobs, so it is still worth practicing with the Excel material (Lookups and conditional sums, A timed Excel test) as well as the Sheets topics.
 - MCP and tool calling (12 postings, more than any agent framework) is Covered by the tool's rule, but the research found no interview evidence on MCP itself yet.
 - No interview source was found for Copilot Studio, Sigma, Domo, Confluence, or CMMS questions in project controls. Those topics rest on product documentation.
-- The 60-second answers have slots such as "[your example: ...]". The owner fills them with true stories; uncleared work stories go in `private/`, not in these tracked files.
+- The 60-second answers have slots such as "[Your example: say what you built with it.]". Since the review, each slot is a whole sentence and many suggest a true story from the CV; the owner checks that each suggested story is true before using it. Uncleared work stories go in `private/`, not in these tracked files.

@@ -10,7 +10,7 @@ This report uses four evidence levels. **Strong** means several first-hand candi
 
 | Skill area | Saved postings that name it (of 170) | Best interview evidence found | Strength | Overall tag |
 |---|---|---|---|---|
-| AI coding tools (Claude Code, Copilot, Cursor) | 24 in all: Claude Code 9, GitHub Copilot 6, Cursor 5 | 4 candidate reports; 7 employers that score verification of AI output | Strong | More important |
+| AI coding tools (Claude Code, Copilot, Cursor) | 24 in all: Claude Code 9, Copilot 6 (GitHub Copilot by name in 5), Cursor 5 (renamed Grok Build in November 2026), Codex 2 | 4 candidate reports; 7 employers that score verification of AI output | Strong | More important |
 | Agent frameworks (LangChain, LangGraph, LlamaIndex) | AI agents 42; LangChain 6, LangGraph 4, LlamaIndex 2 | 1 full candidate loop; prep banks | Weak to moderate | More important for agent design; Less important for framework details |
 | Code review | 17 | 5 sources for the disagreement question; employer pages on AI-assisted rounds | Moderate | More important |
 | Google Cloud for an AWS person | 20 | 2 to 3 prep guides, 2 forum threads | Weak | More important (four differences) |

@@ -43,7 +43,7 @@ No Vultr interview report exists for the FDE, support, reliability or program ma
 The only reported Vultr interview question is a behavioral one: a conflict you had with another engineer. Interviews ran on Zoom or Google Meet. No follow-up depth is reported.
 
 ### Cited Findings
-- January 2026, role not named: 4 interviews (company recruiter, a peer, the hiring manager, a director), all on Zoom or Google Meet; the one question listed was about a conflict you had with another engineer; about 2 weeks [candidate reports only] (search summary, 2026-12-23; [Glassdoor Vultr interviews](https://www.glassdoor.ca/Interview/Vultr-Interview-Questions-E1426275.htm)).
+- January 2026, role not named: 4 interviews (company recruiter, a peer, the hiring manager, a director), all on Zoom or Google Meet; the one question listed was about a conflict you had with another engineer; about 2 weeks [candidate reports only] (search summary, 2026-12-23; [Glassdoor Vultr interviews](https://www.glassdoor.ca/Interview/Vultr-Interview-Questions-E1426275.htm)). Card review, 2026-12-23: a second search summary put these four video interviews (recruiter, peer, hiring manager, director) in an October 2025 Trust and Safety Investigator report instead, so the attribution is not settled (full text not re-read: blocked).
 - March 2026: the candidate was disappointed with the professionalism of the process; no questions listed [candidate reports only] (same summary).
 - 2023 (older): the candidate felt their time was wasted on a simple phone screen; about 3 weeks [candidate reports only] (same summary).
 

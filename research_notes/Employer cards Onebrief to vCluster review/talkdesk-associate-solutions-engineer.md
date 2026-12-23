@@ -2,7 +2,7 @@
 
 Card: `career-data/interview-prep/talkdesk-associate-solutions-engineer.md`. Notes: `research_notes/Employer cards Onebrief to vCluster/talkdesk.md` and `talkdesk-followup.md`.
 Tracker match: row 23 matches the live posting read through Greenhouse's job API on 2026-12-23: same title, still open (HTTP 200), first published 2026-10-13, updated 2026-10-21, location "Remote - United States", office "USA (Remote)", OTE $124,000 to $164,000 with no base posted, applied 2026-12-17, status Applied. No tracker mistakes. The posting text itself says it was posted on 10/02/2026 and gives no closing date.
-Counts: 52 facts checked, 5 wrong, 5 fixed, 12 could not be re-read.
+Counts: 52 facts checked, 5 wrong, 5 fixed, 11 could not be re-read.
 Evidence strength: Medium to Medium: Talkdesk's own hiring page (re-read) gives the steps; the candidate reports come only from Glassdoor search summaries of the first round, which could not be searched again (shared web search budget used up) or opened (coordinator's fetch rule), and none is for the associate title.
 
 | # | Claim (short) | Source | Verdict | Fix |
@@ -60,7 +60,7 @@ Evidence strength: Medium to Medium: Talkdesk's own hiring page (re-read) gives 
 | 51 | `ai-tools` covers the BrightHire recording | `se#aicoding`, read by `ai-tools` | right | none |
 | 52 | The site's "Challenge/Panel" practice item knows only the name | [24] `se-practice.js`, line 272 | right | shortened |
 
-Public repository fixes: `talkdesk.md` (section 9, the Region line) stated which choice the application made on the hiring region question; rewritten to list the form's four choices without the answer. No staff names below the CEO, recruiter details or status statements were found in the card or notes. Not my file: report 023 (section B, gap 3) quotes the same choice in a way that may read as the answer; left for the coordinator.
+Public repository fixes: `talkdesk.md` (section 10, Risks, the Region line) stated which choice the application made on the hiring region question; rewritten to list the form's four choices without the answer. No staff names below the CEO, recruiter details or status statements were found in the card or notes. Not my file: report 023 (section B, gap 3) quotes the same choice in a way that may read as the answer; left for the coordinator.
 Study list fixes: moved [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` to More important (only OTE is posted); reworded the `explain` reason; shortened `discovery` and `ind-saas`. All names match; order checked.
 Length: 2,998 words before Sources (was 3,003); 15-minute version 478 words, 8 bullets (was 372, 7 bullets). The new bullet covers pay, the online test, travel and dates, which the 15-minute version lacked. Quotes cut to one per source for [1], [2] and [13].
 Left open: the Glassdoor facts could not be re-checked (no search budget; Glassdoor may not be opened); what the West hiring region covers, and whether it means living in a Western state, is stated nowhere; the base and variable split is not posted; the posting is 2.5 months old.
