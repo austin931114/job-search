@@ -5,32 +5,33 @@
 **Report:** [101](../reports/101-canvas-medical-2026-12-22.md)
 **Tracker:** #101, score 4.2/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([3], [4])
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews (Glassdoor searched, read as search summaries: no Canvas Medical interview reviews), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 6 employer pages, 13 news and other (0 candidate reports in all, 0 of them from 2025 or 2026); plus 4 source entries that are files in this repository
+**Sources:** 0 Glassdoor reviews (Glassdoor searched, read as search summaries: no Canvas Medical interview reviews), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports, 8 employer pages, 15 news and other (0 candidate reports in all, 0 of them from 2025 or 2026); plus 4 source entries that are files in this repository
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: Canvas publishes no interview steps and no candidate report exists for any Canvas Medical role, so every step and question here is inferred from the posting.
+**Evidence strength:** Weak: Canvas publishes no interview steps for this job and no candidate report exists for any Canvas Medical role in English or Mandarin, so every step and question here is inferred from the posting and from one hiring note on another Canvas posting.
 
 ## The 15-minute version (More important)
 
-- Evidence is thin. The posting lists no interview steps, the careers page has no process text, and no candidate report turned up for any Canvas Medical role (as of 2026-12-23; [1], [19], [21], [23]). Every step and question on this card is [inferred from JD]. Ask the recruiter for the steps, and whether AI tools are allowed in any exercise.
+- Evidence is thin. The posting lists no interview steps, the careers page has no process text, and no candidate report turned up for any Canvas Medical role, in English or Mandarin (as of 2026-12-23; [1], [19], [21], [23], [27]). Every step and question on this card is [inferred from JD]. Ask the recruiter for the steps, and whether AI tools are allowed in any exercise.
 - What will likely decide it: hands-on troubleshooting with the tools the posting names (Sentry, Elastic ES|QL, read-only SQL, REST and FHIR API responses), and writing that both clinicians and engineers can act on (as of 2026-12-22; [1]) [inferred from JD].
-- The one exercise to practice: one ticket from start to end, out loud. Read the symptom, query the logs, confirm the data with a read-only SQL query, read the stack trace, then write the escalation: steps to reproduce, expected and actual result, and the evidence [inferred from JD].
+- The one exercise to practice: one ticket from start to end, out loud. Read the symptom, query the logs, confirm the data with a read-only SQL query, read the stack trace, then write the escalation: steps to reproduce, expected and actual result, and the evidence [inferred from JD]. Practice it with someone watching: Canvas's only published hiring note, on a security posting, makes its main technical interview a paired session with an engineer on job-like work, so a live, paired ticket walk-through is plausible here too ([24]) [inferred from JD] (the researcher's inference from that other posting; not reported for this job).
 - Biggest gap: healthcare. The posting requires EMR workflows, FHIR, HL7 or CCDA, and medical billing, and your CV shows none of them (as of 2026-12-22; [3]). Honest answer: "Healthcare is new to me. I learn a domain fast, as I did with commercial real estate at Proptimal." Add what you studied (FHIR resources, HL7 versus FHIR, EPCS, claims) only after you have studied it; the site's `health` subject covers HIPAA, FHIR, HL7 v2 and claims basics.
 - For "why us": Canvas Studio, in beta since 2026-05-21, lets clinicians and staff build EMR workflows that run as plugins, powered by Claude Code and the Canvas SDK ([5]). Your Python and AI coding agent work fits the plugin tickets that will bring. Canvas was also named 2026 Best in KLAS for Ambulatory Specialty EHR (as of 2026-02-04; [9], [10]).
 
 ## Interview steps, in order (More important)
 
-Typical: about 3 to 5 talks after the application; time from application to offer not reported (as of 2026-12-23) [inferred from JD]. No candidate report covers any Canvas Medical role, so no step below is confirmed.
+Typical: about 3 to 5 talks after the application; time from application to offer not reported (as of 2026-12-23) [inferred from JD]. No candidate report covers any Canvas Medical role, so no step below is confirmed. Canvas's only posting that says how it hires, for a Founding Security Engineer (published 2026-12-08), names one step, its main technical interview: a paired threat-modeling session with an engineer, worked as on the job ([24]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter or talent screen | About 30 minutes; links come through Ashby, Canvas's applicant system | A recruiter | Background, why healthcare, remote setup, pay, start date | [inferred from JD]; [1] |
 | 2 | Hiring manager talk | Not reported | Likely the support lead | Ranking 10 to 20 open issues; writing for clinicians and developers | [inferred from JD]; [1] |
-| 3 | Troubleshooting exercise | Live or take-home: not reported | Not reported | A stack trace, a log query, read-only SQL, API status codes and JSON, an escalation write-up | [inferred from JD]; [1] |
+| 3 | Troubleshooting exercise | Live or take-home: not reported; a live, paired session is plausible, as in Canvas's one published hiring note for another job | Not reported; an engineer or the support lead is plausible | A stack trace, a log query, read-only SQL, API status codes and JSON, an escalation write-up | [inferred from JD]; [1]; [24] employer page (another job) |
 | 4 | Panel or team talks | Not reported | Engineering, customer success or implementation | Working with engineers; care for customers | [inferred from JD] |
 | 5 | Senior leader talk | Possible; not reported | A senior leader | Motivation and fit, as is common at a small company | [inferred from JD] |
 
 - The posting mentions no coding test, and the Ashby form asked only for name, email and resume (as of 2026-12-22; [1], [3]).
-- An older Canvas job board on Lever says Canvas may use AI tools to help screen applications, and that people make the final hiring decisions (search summary, page date unknown; [18]).
+- An older Canvas job board on Lever says Canvas may use AI tools to help screen applications, and that people make the final hiring decisions (search summary, page date unknown; [18]). Its 6 postings, created 2025-06-04 to 2025-09-09, describe no interview steps ([25]).
+- One job aggregator dates a listing of this job 2026-04-03, which would mean the same title was open earlier in 2026 and the 2026-12-22 date is a repost. Seen only in a search summary, so unverified ([26]); no candidate from an earlier round has posted.
 
 ## What each round tests, and how to prepare (More important)
 
@@ -52,6 +53,7 @@ Typical: about 3 to 5 talks after the application; time from application to offe
 ### Troubleshooting exercise (More important)
 - What they probe: the posting's own 90-day bar. Use SQL, Sentry and Elastic with confidence, and write escalations that engineers can act on with no back-and-forth (as of 2026-12-22; [1]).
 - Canvas's support leader said support staff are more and more expected to work with APIs, SDKs, the application database and technical logs, and stressed good documentation (as of 2025-01-15; [17]).
+- Format: not reported for this job. Canvas's Founding Security Engineer posting (2026-12-08) calls its main technical interview a paired threat-modeling session in which the candidate and an engineer work through part of Canvas's plugin sandbox together, as on the job; it gives no length and says nothing about take-homes or AI tools ([24]). A live, paired ticket walk-through is plausible here [inferred from JD] (an inference from that posting). Ask the recruiter.
 - Likely questions [inferred from JD]:
   - "A clinic says a lab order never reached the lab. Walk me through it." Check the interface status and the logs, confirm the order rows with SQL, then escalate with the evidence.
   - "A developer gets a 401, 403 or 422 from the FHIR API." Think authentication, then permissions or scopes, then payload validation.

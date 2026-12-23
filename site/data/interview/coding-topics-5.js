@@ -8,7 +8,7 @@
   var G = window.INTERVIEW.coding;
   G.topics = (G.topics || []).concat([
     { id: "history", group: "sql", imp: "more", title: "Compare each row with its own past: the rows before, the earlier average, the event before",
-      why: "Comparing a row with earlier or later rows of the same key is 8 of 87 SQL questions (our count). Rolling distinct users, working days and clock-in pairs has five of them; this topic has the other three. Flag each sale below the average of that product's previous three sales, then show it on a dashboard (SQL-013, Amazon BIE onsite) [[c-amzn-bie-d]]; the top 5 departments by the number of products whose revenue today is at least twice their own average on earlier days (SQL-040, Meta senior data engineer screen, December 2026) [[c-meta-grocery]]; and a library rule that a book can be returned only while it is checked out (SQL-045, Meta data engineer screen, a search extract).",
+      why: "Comparing a row with earlier or later rows of the same key is 8 of 87 SQL questions (our count). Four are in Rolling distinct users, working days and clock-in pairs, and a year-over-year one in Ratios and comparisons in HAVING, in one pass; this topic has the other three. Flag each sale below the average of that product's previous three sales, then show it on a dashboard (SQL-013, Amazon BIE onsite) [[c-amzn-bie-d]]; the top 5 departments by the number of products whose revenue today is at least twice their own average on earlier days (SQL-040, Meta senior data engineer screen, December 2026) [[c-meta-grocery]]; and a library rule that a book can be returned only while it is checked out (SQL-045, Meta data engineer screen, a search extract).",
       what: "Say the frame in words first: the three sales before this one, every earlier day, the event just before. Then write it: `ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING`, a `GROUP BY` over the earlier days, or `LAG`. Then decide what an empty past means, and say it.",
       more: [
         { title: "The three sales before this one, PostgreSQL 16 and SQLite 3.54 (tested)",
@@ -85,14 +85,14 @@
         { q: "Do days with no sales count as zero?",
           a: "Ask, because it changes the answer: 3 products qualified when only days with sales counted, and 4 when empty days counted as 0 (tested). For zeros, join the sales to a date spine from each product's first sale to yesterday. A product first sold today has no earlier days; leave it out and say so." },
         { q: "Top 5 departments, with ties.",
-          a: "`RANK() OVER (ORDER BY n DESC)` and keep rank 5 or better, so a tie for fifth keeps every tied department. `DENSE_RANK` keeps five distinct counts, which can be many more departments, and `LIMIT 5` cuts through a tie in no fixed order. [[pg-window]] Say which you chose." },
+          a: "`RANK() OVER (ORDER BY n DESC)` and keep rank 5 or better, so a tie for fifth keeps every tied department. `DENSE_RANK` keeps five distinct counts, which can be many more departments. [[pg-window]] `ORDER BY n DESC LIMIT 5` cuts through a tie, and which tied rows you get is not fixed. [[pg-select]] Say which you chose." },
         { q: "How do you stop broken library histories from coming back?",
           a: "Save the LAG query as a data test, such as a dbt singular test, which fails the build when it returns any row. [[dbt-tests]] Then fix the source: the app should refuse a return for a copy that is not checked out." }
       ],
       q: "For each sale, flag it if its price is below the average of the same product's three previous sales.",
       a: "I want, for each sale, the three sales of the same product just before it, not counting the sale itself. That is a window partitioned by product and ordered by sale time, with the sale id as a tie-breaker, and the frame rows between 3 preceding and 1 preceding. Over that frame I take the average price and also the count of rows. I flag a sale only when the count is 3, because a product's first sales have fewer than three earlier sales, and the very first has none: its average is NULL, so the comparison is unknown rather than false. I write the flag as a CASE that returns 1 or 0, so it can be summed later. On my test data, a product sold at 10, 12, 11, 9.80, 13 and 8, and the 9.80 and 8 sales were flagged. Then I ask what they want for products with fewer than three sales, and whether two sales can share a time.",
       basis: "know",
-      s: "c-amzn-bie-d c-meta-grocery pg-expr pg-window pg-srf dbt-tests",
+      s: "c-amzn-bie-d c-meta-grocery pg-expr pg-window pg-srf pg-select dbt-tests",
       terms: ["sql-window-frame", "sql-rows-frame", "sql-range-frame", "sql-lag-lead", "dbt-data-test"],
       see: "bi#t-dashboard dataeng#t-monitor" },
     { id: "reconcile", group: "sql", imp: "less", title: "Reconcile two money tables when both hold copies",

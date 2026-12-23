@@ -13,7 +13,7 @@
 
 - The evidence is thin. No report exists for this role. The ECRS reports found are search summaries for other jobs: a Customer Care Representative (review dated 2025-05-30) and a Deployment Coordinator review from 2015 that describes a January 2011 interview. Changed on 2026-12-23: the card counted a third, separate 2011 report, but a second search tied the 2011 interview to the 2015 review, and only two review addresses were found, so there are 2 or 3 reports, probably 2 ([11] [14] [candidate reports only]). They describe a slow, personal process of about 4 to 6 weeks: HR, a department director or manager, and in 2025 a final interview with the CEO ([11] [candidate reports only]).
 - What likely decides it [inferred from JD]: proof that you can take a customer's or a supplier's messy product file, clean it, import it on time, and keep the customer and the project manager informed while you do it (as of 2026-12-21; [1]).
-- The one thing to practice: cleaning a supplier product file in Excel (UPCs, duplicates, units, price formats), then saying how you keep a customer on schedule when their data is late. Both are the evaluation's predicted questions (as of 2026-12-22; [2]). An Excel or data exercise is plausible, since the posting requires advanced Excel and data set management via API [1] [inferred from JD].
+- The one thing to practice: cleaning a supplier product file in Excel (UPCs, duplicates, units, price formats), then saying how you keep a customer on schedule when their data is late. Both are the evaluation's predicted questions (as of 2026-12-22; [2]). Add how you calm that customer: de-escalation is the one topic the 2025 report shows being asked in rounds HR joined ([11] [candidate reports only]). An Excel or data exercise is plausible, since the posting requires advanced Excel and data set management via API [1] [inferred from JD].
 - Biggest gap: no retail inventory or buyer experience, which the posting prefers, and no point-of-sale work [1] [2]. Honest answer: "I have not worked in retail. I have cleaned and loaded data from spreadsheets, PDFs and APIs, with checks that catch bad rows before they load." Your application essay already said you have no direct retail inventory experience, so keep the same line [2].
 - "Why us" fact: ECRS keeps adding AI features to CATAPULT: Cognition analytics was live in 600+ stores by 2025-05-30, DemandFill 3.0 AI ordering reported results on 2025-12-11, and Vision Match produce recognition launched on 2026-11-11 ([4]). All of them depend on clean item data, which is what this job builds [inferred from JD].
 - Pay is not posted, and the evaluation expects it to be low for your level, so ask early (as of 2026-12-22; [2]). If asked for a number, give the same number you gave on the form (see the tracker note).
@@ -36,31 +36,31 @@ Typical: 3 or 4 conversations over about 4 to 6 weeks (2025: about 6 weeks from 
 ## What each round tests, and how to prepare (More important)
 
 ### HR or phone screen (More important)
-- Reported: in 2025 the first two rounds, with HR and the customer care director, asked about past sales experience and de-escalation ([11] [candidate reports only, 1 of 3]).
+- Reported: in 2025 the first two rounds, with HR and the customer care director, asked about past sales experience and de-escalation; the rest of the question list was cut off in the summary (Customer Care Representative, review dated 2025-05-30; [11] [candidate reports only, 1 of 2 or 3]).
 - Likely questions [inferred from JD]: why this role, which the evaluation calls below your level; how you work with customers and suppliers by phone and email; whether you know CATAPULT or any point-of-sale system [1] [2].
-- Follow-up depth: not reported for the screen itself. The 2015 Deployment Coordinator report calls its whole process (phone, in-person, lunch) loosely structured, with probing questions; it says no more ([11] [candidate reports only, 1 of 3]).
+- Follow-up depth: not reported for the screen itself. The old review calls its whole process (phone, in-person, lunch) loosely structured, with probing questions, and says no more; the 2025 summary lists topics but no follow-ups (as of 2026-12-23; [11] [14] [candidate reports only]).
 - A strong answer: one minute on data onboarding work: the PDF and spreadsheet extraction pipeline at Proptimal (rows read rose from 40 to all 301), the formula-driven Excel export (builds 35% faster), Spark ETL that loads JSON from OAuth REST APIs, and Great Expectations checks that cut validation time 50% [2]. Ask about pay here [2]; the method is in The pay question, Virginia's pay law and market pay.
 
 ### Department interview with the implementation or database manager (More important)
 - What the job asks (as of 2026-12-21; [1]): interview customers about their database requirements; analyze, manipulate and import customer-approved data to build the customer's CATAPULT database; evaluate supplier data; keep the customer informed during the build and request data updates; give project managers regular status updates; help suppliers and existing retailers onto the Universal Product Database (UPD); gather feedback from customers, installers and trainers, and suppliers to improve onboarding.
 - Likely questions [inferred from JD]: how you would clean and import a supplier product file (UPCs, duplicates, units, price formats); how you keep a customer on schedule when their data is late; item data basics such as UPC, SKU, vendor item code and case pack [2].
-- Follow-up depth: only the old 2015 report speaks to it, and it says no more than loosely structured, with probing questions ([11] [candidate reports only, 1 of 3]).
+- Follow-up depth: only the old review speaks to it, and it says no more than loosely structured, with probing questions ([11] [candidate reports only, 1 of 2 or 3]). No exercise, code or request for numbers is reported (none found, as of 2026-12-23; [14]).
 - Context for answers: the UPD is a free, ECRS-hosted cloud database of digital content for hundreds of thousands of products (images, health attributes, ingredients, nutrition facts, ordering data, barcodes and descriptors) that retailers and suppliers both keep up to date; ECRS says it cuts the labor of entering items (page undated, read 2026-12-23; [6]). Gateway EDI reached 100 supplier integrations (Dec 2024, search summary; [7]). EDI Fast Track for supplier integrations launched on 2026-01-28; POS Data Bridge, which helps move historical data into CATAPULT, on 2025-11-04; updated third-party integration and API guidance on 2026-03-12 ([4]).
 - Database: the posting names no SQL or database product, and which database CATAPULT runs on is not known (as of 2026-12-23; [1] [13]). Ask.
 - A strong answer: a plan in steps: profile the file (row count, blank fields, duplicate UPCs, unit and price formats); fix it with written rules and a change log; send the open questions to the customer in one message; import only what the customer approved; then compare counts and totals with the source. Tie it to "[Data Accuracy] Lost rows in the Proptimal extraction pipeline".
-- Less important: de-escalation. The 2025 customer care rounds asked about it, for a different job ([11] [candidate reports only, 1 of 3]); the posting names email and phone communication and keeping customers informed, but not upset customers [1]. A likely version here [inferred from JD]: a customer upset that the install date may slip because their supplier data is late. Show that you own your part, give the time of the next update, and tell the project manager early.
+- More important: de-escalation. The 2025 rounds that HR joined asked about it, for a customer care job ([11] [candidate reports only, 1 of 2 or 3]); the posting names email and phone communication and keeping customers informed, but not upset customers [1]. Changed on 2026-12-23 from Less important: it is the one topic the only recent ECRS report shows being asked in a round HR attends. A likely version here [inferred from JD]: a customer upset that the install date may slip because their supplier data is late. Show that you own your part, give the time of the next update, and tell the project manager early.
 
 ### Excel or data exercise (More important)
-- No reports either way: no ECRS report mentions a test. Plausible because advanced Excel and data set management via API are required (as of 2026-12-21; [1]) [inferred from JD].
+- No reports either way: no ECRS report mentions a test (none found in a second search either, 2026-12-23; [14]). Plausible because advanced Excel and data set management via API are required (as of 2026-12-21; [1]) [inferred from JD].
 - Follow-up depth: not reported.
 - Practice [inferred from JD]: XLOOKUP between a supplier file and a customer item list; duplicate codes found with COUNTIF; a pivot table of items per department; codes that Excel has damaged. A UPC typed into a number cell loses its leading zeros and can show in scientific notation, so keep codes as text and say why.
 
 ### Lunch interview (Less important)
-- No reports either way for this role: only the 2015 Deployment Coordinator report mentions one, after the in-person interview ([11] [candidate reports only, 1 of 3]). The posting names none, and the job is remote US, so ask whether there is one [inferred from JD]. If there is, treat it as part of the interview.
+- No reports either way for this role: only the old review mentions one, after the in-person interview, and it describes a January 2011 interview ([11] [candidate reports only, 1 of 2 or 3]). The posting names none, and the job is remote US, so ask whether there is one [inferred from JD]. If there is, treat it as part of the interview.
 - Follow-up depth: not reported.
 
 ### Final with a senior leader (Less important)
-- Reported: in 2025, a final interview with the CEO ([11] [candidate reports only, 1 of 3]). Founder Pete Catoe is CEO, and Caroline Catoe has run day-to-day operations as President since February 2022 ([9] [10]).
+- Reported: in 2025, a final interview with the CEO ([11] [candidate reports only, 1 of 2 or 3]). Founder Pete Catoe is CEO, and Caroline Catoe has run day-to-day operations as President since February 2022 ([9] [10]).
 - Follow-up depth: not reported.
 - Prepare a short "why ECRS" answer tied to the values below and to clean item data feeding its AI features [inferred from JD].
 
@@ -69,7 +69,7 @@ Typical: 3 or 4 conversations over about 4 to 6 weeks (2025: about 6 weeks from 
 - The careers page names "Recognize and Reward" as a core value, tied to a recognition program and annual awards, and stresses teamwork, company events and volunteering in the Boone area (as of 2026-12-23; [3]).
 - Certified Evergreen by the Tugboat Institute since 2019, built on the Evergreen 7Ps: purpose, perseverance, people first, private ownership, profit, paced growth and pragmatic innovation ([8] [2019 source, fact unchanged]). ECRS was named a Top 25 Evergreen Company for the third year on 2026-03-17 ([4]).
 - The posting describes courteous, knowledgeable people who strive for excellence, and says applicants who show integrity and competence get consideration (as of 2026-12-21; [1]).
-- No scoring method is published (as of 2026-12-23; [13]). The 2015 report calls the interviews loosely structured, with probing questions ([11] [candidate reports only, 1 of 3]).
+- No scoring method is published (as of 2026-12-23; [13] [14]). The old review calls the interviews loosely structured, with probing questions ([11] [candidate reports only, 1 of 2 or 3]).
 - Stories to have ready [inferred from JD]:
   - Owning a data quality fix: "[Data Accuracy] Lost rows in the Proptimal extraction pipeline".
   - Checks that catch bad data before it loads: "[Automation] Validation automation at Stampin' Up!".
@@ -84,6 +84,7 @@ Typical: 3 or 4 conversations over about 4 to 6 weeks (2025: about 6 weeks from 
 - News, 2025 ([4]): Cognition live in 600+ stores (05-30); SOC 2 Type 1 (08-04); POS Data Bridge (11-04); an AI chat assistant in ECRS Docs (11-18); DemandFill 3.0 AI ordering results (12-11).
 - News, 2026 ([4]): CATAPULT Fuel (01-12); Chat with Cognition (01-22); EDI Fast Track (01-28); SOC 2 Type 2 (02-11); AI pilot results at the NGA Show (02-18); Merrick Rosner hired as Chief Revenue Officer (03-09; also in The Shelby Report, [12]); integration and API guidance (03-12); Top 25 Evergreen (03-17); a reciProfity prepared-foods integration (04-01); a 98% customer retention claim (04-15); Best Place to Work in Watauga County (04-23); AutoScale Max G3 (06-11); record attendance at the Ignite 2026 conference in Nashville (08-18); 820+ CATAPULT locations accepting health benefit cards (10-26); Vision Match (11-11).
 - Acquisitions: none in 2025 or 2026; reciProfity was acquired in September 2023 ([4]). Funding and layoffs: not reported.
+- Hiring: the careers page says ECRS hired close to 40 Appalachian State graduates in five years, 20 or more in the past three, and links to the ADP job board; it gives no hiring steps, timelines, tests or FAQ (no date shown, read 2026-12-23; [3]).
 
 ## Five questions to ask (More important)
 
@@ -103,17 +104,18 @@ In order of importance:
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: manipulating and importing customer data, which the posting names: duplicates, bad data at entry, bulk changes with a backup and a dry run.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when the supplier's item count and the customer's do not match.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: bringing a new store and its suppliers to go-live.
+- More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: customer implementation and supplier onboarding are the posting's core duties; this covers go or no-go, hand-over and an onboarding plan, though the posting does not name UAT or hypercare.
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the email updates and data requests the job sends every day.
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: regular status updates to project managers.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: data set management via API is required.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: supplier connections to the Universal Product Database, which the posting names; its text touches file exchange.
 - More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: importing a customer's data to create its CATAPULT database, which the posting names, with a way back.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer about CATAPULT and point-of-sale systems, which you have not used.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: de-escalation is the one topic the only recent ECRS report shows being asked in rounds HR joined (2025, for a customer care job).
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: expect "why this role", since the evaluation calls it below your level.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why ECRS, for the final.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: reading a messy product file, joining it to another and counting it, if Python is allowed; the posting names Excel and APIs, not code.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: in case the role writes SQL; ask.
-- Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: de-escalation was asked at ECRS in 2025.
 - Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: what implementation interviews ask at other employers.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`: if the recruiter names an Excel or data test.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted and may be low, so ask for the range first.
@@ -136,7 +138,7 @@ From the evaluation report (as of 2026-12-22; [2]):
 
 1. ECRS, "Implementation Database Specialist" (ADP Workforce Now job 9202758145264_37, requisition 3821796), https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=cf3e7f5e-75e2-425c-b471-16a0b1f61090&ccId=19000101_000001&lang=en_US&jobId=9202758145264_37, posted 2026-12-21, read 2026-12-22; saved copy `career-data/jds/089-2026-12-22_ecrs_implementation-database-specialist.md`. employer page
 2. Evaluation report 089, `career-data/reports/089-ecrs-2026-12-22.md`, 2026-12-22. local file
-3. ECRS, careers, https://www.ecrs.com/careers/, read 2026-12-23. employer page
+3. ECRS, careers, https://www.ecrs.com/careers/, no date shown (mentions 2026), read 2026-12-23, twice. employer page
 4. ECRS, news, https://www.ecrs.com/news, items 2025-02-17 to 2026-11-11, read 2026-12-23. employer page
 5. ECRS, homepage, https://www.ecrs.com/, read 2026-12-23. employer page
 6. ECRS, inventory and supply chain page (Universal Product Database), https://www.ecrs.com/?p=278, no date shown, read 2026-12-23. employer page
@@ -144,6 +146,7 @@ From the evaluation report (as of 2026-12-22; [2]):
 8. ECRS, "ECRS Achieves Certified Evergreen Company Status", https://ecrs.com/?p=12428, published 2019-11-14, read 2026-12-23. employer release (older; ownership and the 7Ps unchanged as far as found)
 9. ECRS, "ECRS Appoints New President", https://www.ecrs.com/resources/library/p/ecrs-appoints-new-president/, published 2022-02-23, read 2026-12-23. employer release (older; titles still current per [10])
 10. ECRS, team page, https://www.ecrs.com/company/team/, seen as a search summary 2026-12-23. employer page (search summary)
-11. Glassdoor, ECRS interview reviews seen as search summaries only, https://www.glassdoor.ca/Interview/ECRS-Interview-E353505-RVW97698237.htm and https://www.glassdoor.com/Interview/ECRS-Interview-E353505-RVW8504122.htm, seen 2026-12-23. candidate reports (search summaries)
+11. Glassdoor, ECRS interview reviews seen as search summaries only: the Customer Care Representative review RVW97698237 (dated 2025-05-30), https://www.glassdoor.ca/Interview/ECRS-Interview-E353505-RVW97698237.htm and https://www.glassdoor.co.uk/Interview/ECRS-Interview-E353505-RVW97698237.htm, and the Deployment Coordinator review RVW8504122 (a 2015 review of a January 2011 interview), https://www.glassdoor.com/Interview/ECRS-Interview-E353505-RVW8504122.htm, seen 2026-12-23. Only these two review numbers were found, which is why the card now counts 2 or 3 reports. candidate reports (search summaries)
 12. The Shelby Report, "ECRS names Rosner Chief Revenue Officer", https://theshelbyreport.com/2026/03/10/ecrs-names-rosner-chief-revenue-officer/, published 2026-03-10, seen as a search result 2026-12-23. news
 13. Research notes for this card, `research_notes/Employer interview cards Acquia to ELLKAY/group-6-coresite-dataiku-dune-ecrs-ellkay.md`, 2026-12-23. local file
+14. Second-pass research notes, `research_notes/Employer interview cards Acquia to ELLKAY/pass-2-group-6-coresite-dataiku-dune-ecrs-ellkay.md`, 2026-12-23 (the report count, follow-up depth, the Mandarin search and the employer prep page search). local file

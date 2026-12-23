@@ -5,41 +5,44 @@
 **Report:** [008](../reports/008-backblaze-2026-12-16.md)
 **Tracker:** #8, score 4.3/5, status Applied (applied 2026-12-16 to req 342; as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 1 Glassdoor review (read as search summaries, none read in full; role and date not shown), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 7 employer pages, 14 news and other (4 investor relations releases, 9 news, research and legal pages, 1 employee review), plus the local evaluation report and research note (1 candidate report in all; its date is not shown)
+**Sources:** about 8 Glassdoor reviews across two searches (read as search summaries, none read in full; mostly software engineering, none for an SE or sales role; one, from April 2023, gives a question), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found, and these sites refuse direct reads), 0 other candidate reports, 12 employer pages (including 5 Backblaze blog posts, 2 of them seen only as search summaries), 15 news and other (4 investor relations releases, 9 news, research and legal pages, 1 employee review, 1 Comparably statistics page), plus the local evaluation report and research note (about 8 candidate reports in all, none for an SE role, none dated 2025 or 2026; most are undated)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
-**Evidence strength:** Medium: the employer prints the four conversations and what they ask, but no candidate report exists for any Backblaze solutions engineer role.
+**Evidence strength:** Medium: the employer prints the four conversations and what they ask, and both reqs still did on 2026-12-23, but no candidate report exists for any Backblaze solutions, sales engineering, account or customer success role, in English or Mandarin.
 
 ## The 15-minute version (More important)
 
-- What decides this loop: one proof of concept you ran, told well. The posting names four conversations and says they will ask you to walk through a PoC, including a result the customer did not hope for and how you reported it, plus a technical problem you dug into yourself and how you work with customers and Account Executives (as of 2026-11-18; [1]).
+- What decides this loop: one proof of concept you ran, told well, including what went wrong. The posting names four conversations and says they will ask you to walk through a PoC, including a result the customer did not hope for and how you reported it, plus a technical problem you dug into yourself and how you work with customers and Account Executives (as of 2026-11-18; [1]); both reqs still say so on 2026-12-23 ([2] [5]). Backblaze writes the failure into the question, so expect what went wrong, what you told the customer and what you changed [inferred from [5]].
 - The one thing to practice: the Proptimal extraction fix told as a PoC. Success criterion: every row read. Test: a 300-unit rent roll and a 22-page file. Result, reported plainly: 40 of 301 rows at first, then all 301, and 87 seconds down to 29 ([23]). For the result the customer did not hope for, use only a case you really remember; never invent one ([23]).
 - Biggest gap: cv.md has no vendor PoC and no pre-sales title ([23]). Honest answer: "I have not run a vendor PoC. I have run tests for clients that proved or disproved a fix, and I reported the numbers plainly, including the bad ones." Then tell the story.
 - Why Backblaze: B2 revenue grew 47% in Q3 2026 and B2 ARR 53%; three of four large deals were for AI workloads; the CEO calls B2 the "capacity tier for AI infrastructure companies and AI builders" (as of 2026-11-02; [8]). This seat focuses on AI and application storage customers ([1]).
-- No coding round, demo, presentation or take-home is named, but the posting names programming fluency, so be ready to describe a test script you wrote ([1]). The role reports to the SE Manager, or to the VP of Solutions Engineering until the manager is hired, and both seats are open (as of 2026-12-23; [1] [3] [4]), so your hiring manager may change during the process [inferred from [3] [4]].
-- Where the evidence is thin: no candidate report exists for any Backblaze SE role; the one report is a company-wide Glassdoor summary with role and date not shown ([20]). Which conversation covers which topic is [inferred from JD].
+- No coding round, demo, presentation, panel or take-home is named, while Backblaze's AE, AI Specialist, customer success and marketing loops each name a panel, so the SE loop is probably conversations only [inferred from [5]]. The posting names programming fluency, so be ready to describe a test script you wrote ([1]). The role reports to the SE Manager, or to the VP of Solutions Engineering until the manager is hired, and both seats are open (as of 2026-12-23; [1] [3] [4]), so your hiring manager may change during the process [inferred from [3] [4]].
+- Ask before you answer: a 2020 Backblaze post says the SE manager then looked first for "the ability to ask the right questions", and that SEs need not be programmers but should read code and possibly write scripts; the current posting repeats these traits ([1] [24]).
+- Where the evidence is thin: no candidate report exists for any Backblaze SE, sales or customer success role in two searches, in English or Mandarin ([29]); the reports seen are company-wide Glassdoor summaries, mostly for software engineers ([20] [27]). Which conversation covers which topic is [inferred from JD].
 
 ## Interview steps, in order (More important)
 
-Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average across all Backblaze roles, unverified, seen in a search snippet (as of 2026-10; [20]).
+Typical: 4 conversations (as of 2026-11-18, unchanged on 2026-12-23; [1] [2] [5]). Time: about 25 days on average across all Backblaze roles on Glassdoor (as of 2026-10; [20]); 2 weeks to 2 months in Glassdoor reports, mostly for software engineers ([27]); about two rounds and a reply within a week on Comparably ([28]). The sources disagree, none is for an SE role, and all were seen in search snippets.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter screen | not reported | Recruiter | not reported; likely why Backblaze, why SE, which req fits, pay and travel [inferred from JD] | [1] employer page |
+| 1 | Recruiter screen | not reported for the SE; an older Backblaze post on engineer hiring says 30 minutes | Recruiter | not reported; likely why Backblaze, why SE, which req fits, pay and travel [inferred from JD] | [1] employer page; [25] older post |
 | 2 | Hiring manager | not reported | The SE Manager, or the VP of Solutions Engineering until the manager is hired (both seats open) | The PoC walkthrough and how you work with AEs [inferred from JD] | [1] [3] [4] employer pages |
 | 3 | Principal solutions architect | not reported | The principal solutions architect | Technical depth: where storage sits in an AI data pipeline [inferred from JD] | [1] employer page |
 | 4 | Solutions Engineering team member | not reported | A member of the SE team | Daily work: hands-on tests, write-ups, customer channels [inferred from JD] | [1] employer page |
 
 - The posting names who you meet and three topics: a PoC you ran (with the unwelcome result), a technical problem you dug into, and how you work with customers and AEs ([1]). Length and platform of each conversation: not reported.
-- Other Backblaze postings print a panel or a take-home when the employer wants one: AE Neocloud UK (a pursuit walkthrough, talks with the Sales Engineer and the Field CTO, then a panel); customer success roles (talent acquisition intro, hiring manager, panel, final); an account-based marketing role (take-home and panel) (as of 2026-12-23; [5]). The SE Manager loop, for comparison: recruiter, VP of Solutions Engineering, principal solutions architect, and a sales manager from the AE team ([3]).
+- Other Backblaze postings print a panel, a take-home or a presentation when the employer wants one: AE Neocloud UK (a pursuit walkthrough, including one that stalled, talks with the Sales Engineer and the Field CTO, then a panel); the AI Specialist and Executive Program Lead (a presentation of your own 90-day plan, then a panel); customer success roles (talent acquisition intro, hiring manager, panel, final); an account-based marketing role (take-home and panel) (as of 2026-12-23; [5]). The SE Manager loop, for comparison: recruiter, VP of Solutions Engineering, principal solutions architect, and a sales manager from the AE team ([3]).
+- Backblaze publishes no hiring guide or candidate FAQ: the careers page links only to the job board, the postings carry the interview sections, and the blog's hiring posts that show a date are from 2016 to 2020 ([5] [6] [24] to [26]).
 - Glassdoor statistics across all roles: about 71% positive across 17 interviews, difficulty about 2.7 of 5, a presentation in about 9% of reported processes; unverified, seen in a search snippet (as of 2026-10; [20]).
 
 ## What each round tests, and how to prepare (More important)
 
-### Recruiter screen (Less important)
-- What they probe: not reported. Likely: why Backblaze, why SE, which of reqs 342 and 370 fits you, pay, and travel for events [inferred from JD].
+### Recruiter screen (More important)
+- Tagged More important on 2026-12-23 (it was Less important): the employer names this conversation, and the posting's three topics apply to the whole loop (no reports either way for SE roles).
+- What they probe: not reported for the SE. Likely: why Backblaze, why SE, which of reqs 342 and 370 fits you, pay, and travel for events [inferred from JD]. An older Backblaze post on engineer hiring says recruiters screen out people who need a highly structured setting (older, for software engineers, search summary; [25]).
 - Req 342 (the one you applied to) posts base pay of $99,000 to $108,000; req 370 has the same text at $128,000 to $144,000, and both were live on 2026-12-23 ([1] [2]). Variable pay and RSUs are named, amounts not stated ([1]).
 - Follow-up depth: not reported.
-- What a strong answer shows: for pay, give the same number you gave on the form (see the tracker note). The posting mentions events and gives no travel percentage ([1]); answer with your own limit (see the evaluation report).
+- What a strong answer shows: for pay, give the same number you gave on the form (see the tracker note). The posting mentions events and gives no travel percentage ([1]); answer with your own limit (see the evaluation report). For why SE: in 2018 the team changed its title from sales engineer to solutions engineer because the job is solving the customer's problem, not hitting a quota (2020 post; [24]).
 
 ### Hiring manager (More important)
 - What they probe (from the posting): how you defined success with the customer, tested against what they run today, and reported the results plainly, including ones they did not hope for; how you join discovery with the AE from the first call; how you stay engaged after the sale (as of 2026-11-18; [1]).
@@ -48,9 +51,9 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
   - Walk me through a proof of concept you ran. What did success mean, and which result did the customer not hope for?
   - How do you work with an Account Executive from the first call? What do you ask in discovery?
   - The posting rules out people who stay at the demo layer, wait for an AE to ask before engaging, or see the job as finished at signature ([1]). Expect a question on each.
-- Follow-up depth: not reported.
+- Follow-up depth: Backblaze writes it into the question: the result the customer did not hope for, and how you reported it ([1]); for AE and AI Specialist roles, a pursuit or a relationship that stalled ([5]). SE candidate reports on follow-ups: none found. Expect what went wrong, what you told the customer and what you changed [inferred from [5]].
 - What a strong answer shows:
-  - The extraction story as a PoC: the success test you set first, the test itself, and the numbers ([23]).
+  - The extraction story as a PoC: the success test you set first, the test itself, and the numbers ([23]); then one real setback and what you changed.
   - Discovery built on the three items the posting names: the customer's workload, success criteria and timeline ([1]).
   - MEDDPICC named as something you have read about, not used ([23]).
 
@@ -60,7 +63,8 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
   - Where does storage sit in model training and in inference: data loading, checkpoints, model artifacts?
   - What do multipart upload, presigned URLs, lifecycle rules and egress mean for a customer moving off AWS S3?
   - How would you design a fair throughput test of B2 against what the customer runs today?
-- Follow-up depth: not reported for this role. One company-wide Glassdoor report, role and date not shown, describes a second interviewer who focused on Python [candidate reports only] ([20]).
+- Backblaze's own posts reward questions and reasoning: in 2020 the SE manager looked first for asking the right questions and talking at the customer's technical level, and expected SEs to read code and possibly write scripts ([24]); an older post on engineer interviews says the coding exercises judge how you reason more than a perfect answer, and suggests asking for clarification (older, for software engineers, search summary; [25]).
+- Follow-up depth: not reported for this role. One company-wide Glassdoor report, role and date not shown, describes a second interviewer who focused on Python [candidate reports only] ([20]). Ask your clarifying questions out loud before you answer [inferred from [24] [25]].
 - What a strong answer shows:
   - A pipeline you built, drawn as compute, network and storage boxes: Spark ETL into Azure Synapse and Azure Data Lake Storage, and the Azure Spark platform you designed with Terraform ([23]).
   - Training and inference you did: QLoRA fine-tuning and local LLM inference on long patent texts, and where those jobs read and write large files ([23]).
@@ -69,6 +73,7 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
 ### Solutions Engineering team member (More important)
 - What they probe: not reported; the employer names this conversation, so it is tagged by the posting (no reports either way). Likely the daily work: shared customer channels, scripting a test, writing up what you found [inferred from JD].
 - The team's work, from the posting: join at the first discovery call; run the PoC; lead through the technical win, then step back so the AE can negotiate; answer questions in shared customer channels after the sale; help adoption; work with the AE on expansion; carry gaps to Product with evidence; contribute benchmarks, technical content and events ([1]).
+- The team then and now: in 2020 it was a manager and three SEs; an AE brought them in for technical requests, and they stayed in touch with customers after setup (older source; [24]). Today the manager seat covers AI and Enterprise SEs, with a VP seat above it ([3] [4]).
 - Follow-up depth: not reported.
 - What a strong answer shows: hands-on habits with numbers, such as the parallel validation scripts and Great Expectations checks that cut validation time 50% ([23]). Report 008 suggests a short practice run before the loop: a Python script that uploads and reads files against an S3-compatible bucket, timed, with a one-page write-up. Present it only as practice ([23]).
 
@@ -78,7 +83,7 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
 - An older jobs page, seen only as a search summary, lists a different set (Be good; Trust is paramount; Build a good product; Charge fairly; Be open, honest, and accepting with customers and each other). Use the careers page list as current ([7]).
 - Every posting ends by saying Backblaze values being fair and good to customers, partners and employees ([1]).
 - What the behavioral side looks for, from the posting: honesty when a test goes against you, curiosity, testing things yourself and writing down what you find, listening, working with the AE from the first call, and staying with the customer after the sale ([1]). The PoC question fits Fair & good and Open communication: tell the bad result plainly and show how you reported it [inferred from [1] and [6]].
-- Style of the behavioral questions: not reported (no SE reports).
+- Style of the behavioral questions: not reported for SE roles. One April 2023 Glassdoor report, role and round not shown, was asked about experience, goals and how the candidate could make an impact [candidate reports only, 2023 source] ([27]).
 - Stories to have ready:
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: the PoC walkthrough and the problem you dug into yourself.
   - [Automation] Validation automation at Stampin' Up!: scripting tests and automating work.

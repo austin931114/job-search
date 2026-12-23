@@ -261,3 +261,54 @@ Chains in `pm-implementation-questions.md`: chain 1 (FIS, test plan against stra
 - `node check-data.js`: 15 problems, none from this work. All 15 are files other sessions are still writing that are not yet listed in `site/data/files.js`: `data/guide/changes.js`, `data/interview/aieng-*` (4), `analytics-*` (5), `coding-review.js`, `coding-sources.js`, `dataeng-*` (3). No problem names a file, section, item, subject or sheet from this change.
 - `node tests/serve-test.js`: 42 passed, 0 failed.
 - Rendered check: on a scratch server with a scratch answer log, `guide.html?role=pm` shows all 7 sections with their tier tags and quiz buttons, `subject.html?id=pm-forecast` shows 7 questions and 1 exercise, and `scenarios.html?role=pm&types=calc` lists the exercise. No console errors.
+
+## 4. Second pass: four more design prompts (2026-12-23)
+
+The coordinating session asked for worked examples for the four TPM system design rows that stayed Shallow (rows 5, 26, 27 and 81 in `pm-tpm-questions.md`). They were added to `pm-sysdesign` in place, after "Follow-ups on prompt 5" and before the follow-up chains. The coordinating session's edits to `pm-forecast` and `pm-commissioning` were kept as they were: the script loaded the current file, checked that writing it back unchanged gives the same bytes, and changed only `pm-sysdesign`.
+
+### Changes
+
+- `site/data/guide/pm-rounds.js`, section `pm-sysdesign`:
+  - Title "TPM system design: five worked prompts" is now "TPM system design: nine worked prompts". Summary line 2 names the nine kinds.
+  - "Who gets this round": two sentences added. Prompts 1 to 5 are the kinds asked more than once; prompts 6 to 9 are reported once each, so they are tagged Less important.
+  - Added "Prompt 6: block election ads from foreign actors, with a model and reviewers" (Less important), for row 5. It covers the requirements (US law on foreign nationals, Google's election ads verification), assumed numbers (2,000,000 ads a day, about 23 a second; 2% to review is 40,000 a day, which needs 100 reviewers at 400 a day), and the data flow: rules first, two model scores, three bands, a review queue, labels and appeals. Choices: set the threshold by the cost of each mistake, and measure misses with a random sample of approved ads. Links to the design guide topics A machine learning system: features, training, serving and drift; Safe actions: limits in code, and a person who approves; and How do you know that the AI works: test sets and graders.
+  - Added "Follow-ups on prompt 6": model down, speed, reviewer backlog before an election, drift, rolling out a new model (shadow mode, one country, thresholds as settings), and appeals.
+  - Added "Ship prompt 6 as a TPM": the teams, the milestones up to the fixed election date, and the launch risks with the numbers to watch.
+  - Added "Prompt 7: a programmatic ad exchange" (Less important), for row 26. Assumed numbers: 100,000 requests a second to 10 buyers is 1,000,000 bid requests a second, about 8 Gbit/s. The latency budget is 200 ms: 10, then 120 (tmax, the value in the spec's example request), then 10, then 60. Logs: 4.32 billion auctions a day at half the peak, about 2.2 TB at 500 bytes a row. The data flow uses OpenRTB terms: tmax, a no-bid as HTTP 204, the floor, the win notice (nurl) and the billing notice (burl). There is a worked auction from the spec's own example: floor $0.85, bids $1.00, $0.90 and $0.80; first price pays $1.00, the spec's second price illustration pays $0.91. Links to Idempotency: twice has the same effect as once, and to Queues: let the sender finish before the receiver starts.
+  - Added "Follow-ups on prompt 7": slow buyer, a slow exchange, billing mismatch (links to Prove that two systems agree: matching and reconciliation), region failure, and changing the auction type by A/B test.
+  - Added "Ship prompt 7 as a TPM": the teams, the milestones (format agreed, two-buyer test, shadow traffic, 1 percent, billing matched before the first invoice), the risks and the numbers to watch.
+  - Added "Prompt 8: live streaming for audio and video" (Less important), for row 27. Assumed numbers: 10,000 broadcasts, 2,000,000 viewers; 60 Gbit/s ingest; three ladder rows from Apple's example list (6,000, 3,000 and 365 kbit/s), so 30,000 encodes; 6 Tbit/s out, about 2.7 PB an hour. Delay: RFC 8216's three target durations gives 3 x 6 = 18 seconds or more. The data flow runs from ingest (RTMPS or SRT) to the transcoder (a key frame every 2 seconds), the packager (6-second segments, playlists, multivariant playlist), the origin, the CDN and an adaptive bitrate player. Choices: the delay tiers (standard; low-latency HLS with one-second parts; IVS under 5 s and real-time under 300 ms), what to cache and for how long, transcoding cost, and the ingest protocols. Links to A web app that stays up: the standard cloud picture, and to Caches: keep a copy, and decide how old it may be.
+  - Added "Follow-ups on prompt 8": transcoder crash, poor broadcaster network, one huge event, slow start, and rolling out encoder or player changes.
+  - Added "Ship prompt 8 as a TPM": the teams, the milestones, the risks and the numbers to watch.
+  - Added "Prompt 9: an app store, with the database choice" (Less important), for row 81. Assumed numbers: 2,000,000 apps and 500,000,000 users. Downloads are 100,000,000 a day, about 1,157 a second (about 3,500 at a 3x peak), and 5 PB a day at 50 MB each. Purchases are 2,000,000 a day, about 23 a second. App files take 500 TB. It links to The tables behind an app: keys, links and one rule.
+  - Added "Which store holds what, and why" (Less important). It is a table of six kinds of data with the store and the reason for each: relational, search index, object storage behind a CDN, cached pages, batch counts and the warehouse.
+  - Added a code block with seven tables and their keys, plus the upload and download flows. The flows use an idempotency key, purchase and entitlement written in one transaction, and a signed CDN link.
+  - Added "Follow-ups on prompt 9": NoSQL or relational, a bad update (Google Play staged rollout: halt, then a fixed version on top), payment provider down, slow pages at a launch, and a removed app still shown in search.
+  - Added "Ship prompt 9 as a TPM": the teams, the milestones, the risks and the numbers to watch.
+  - "Key terms": 11 terms added (classification threshold; precision and recall; bid request and tmax; floor price and CPM; win and billing notices; transcode, rendition and ladder; segment and playlist; adaptive bitrate; CDN; staged rollout; entitlement).
+  - Check questions: 4 added (the narrow auto-block band, a buyer after tmax, 18 seconds behind live, a halted staged rollout).
+  - Sources: 8 added, each opened and checked on 2026-12-23. They are OpenRTB 2.6 (GitHub, IAB Tech Lab), RFC 8216, Apple's HLS authoring specification, the Amazon IVS low-latency guide, Google's Machine Learning Crash Course page on thresholds, Google Ads policy on political content, the FEC page on foreign nationals, and Play Console Help on staged rollouts.
+- `site/data/subjects.js`, subject `pm-sysdesign`: `can` now names the four new prompts. `also` adds `design#mlsystem design#guardrails design#aieval design#reconcile design#app design#datamodel`.
+- `site/data/picks.js`: regenerated.
+
+Every number in the four prompts was recomputed: 2,000,000 / 86,400 = 23.1; 40,000 / 400 = 100; 100,000 x 10 = 1,000,000; 1,000,000 x 1 KB = 8 Gbit/s; 10 + 120 + 10 + 60 = 200; 50,000 x 86,400 = 4.32 billion; x 500 B = 2.16 TB; x 10 bids = 43.2 billion; 10,000 x 6 Mbit/s = 60 Gbit/s; 2,000,000 x 3 Mbit/s = 6 Tbit/s = 2.7 PB an hour; 3 x 6 s = 18 s; 100,000,000 / 86,400 = 1,157, x 3 = 3,472; 100,000,000 x 50 MB = 5 PB; 2,000,000 / 86,400 = 23.1; 2,000,000 x 5 x 50 MB = 500 TB; $0.90 + $0.01 = $0.91. Inputs that are assumptions are labelled as assumed in the text.
+
+### Re-scores
+
+coverage-pm-controls.md, TPM rows:
+
+| Row | Old score | New score | Site item that now answers it |
+|---|---|---|---|
+| 5 | Shallow | Covered | `pm-sysdesign` "Prompt 6: block election ads from foreign actors, with a model and reviewers", its follow-ups and "Ship prompt 6 as a TPM" (labels, review queue, cost of a false block, appeals) |
+| 26 | Shallow | Covered | `pm-sysdesign` "Prompt 7: a programmatic ad exchange", its follow-ups and "Ship prompt 7 as a TPM" (auction flow, latency budget, bid logging, billing notices) |
+| 27 | Shallow | Covered | `pm-sysdesign` "Prompt 8: live streaming for audio and video", its follow-ups and "Ship prompt 8 as a TPM" (ingest, transcode, package, CDN delivery, delay) |
+| 81 | Shallow | Covered | `pm-sysdesign` "Prompt 9: an app store, with the database choice", "Which store holds what, and why", the tables, its follow-ups and "Ship prompt 9 as a TPM" |
+
+These four replace the Shallow to Shallow lines for rows 5, 26, 27 and 81 in section 2.
+
+### Checks
+
+- `node tools/subject-picks.js`: wrote site/data/picks.js, 225 subjects, 1327 places.
+- `node check-data.js`: 30 problems, none from this pass. They are: `data/guide/changes.js` not listed in `files.js`; 25 unused sources in the coding interview guide; and `se#sfdc`, `design#llmwork`, `design#s-feed` and `design#s-pos` belonging to no subject. All are other sessions' work in progress. This pass only added links to one subject, which cannot remove another item's subject.
+- `node tests/serve-test.js`: 42 passed, 0 failed.
+- Rendered check, on a scratch server with a scratch answer log: `guide.html?role=pm` shows "TPM system design: nine worked prompts" with prompts 6 to 9, the store table and four "Ship prompt" blocks, with no stray `**` or backticks. `subject.html?id=pm-sysdesign` shows the new `can` text and the six added design guide links. No console errors.
