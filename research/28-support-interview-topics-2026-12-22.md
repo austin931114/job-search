@@ -135,6 +135,49 @@ The same interviewer has two more tips:
 - If a question is very wide, ask what they are looking for. They are happy to say it, and hardly anybody asks.
 - Say "I don't know" when you don't. A wrong answer is "four times worse", and searching in secret during the call is worse still.
 
+## Checked again on 2026-12-23
+
+**What Amazon itself publishes about the process.** Each point was read on the page that day.
+
+- [Amazon's interview guide][azguide], April 2025, gives these facts:
+  - the phone screen is a 30 to 45 minute talk with a recruiter or hiring manager
+  - the loop is four to six interviews of 45 to 60 minutes, virtual or in person
+  - one interviewer is a Bar Raiser from outside the hiring team
+  - Amazon aims to answer within two business days after a phone interview and five after the loop, longer for senior jobs or in busy periods
+  - STAR is "the cornerstone" of the interviews, with answers of 2 to 3 minutes, "I" statements, numbers and lessons learned
+  - for software developers and data scientists, about half of the process is technical. It says nothing of the kind for support.
+- [AWS's hiring page][awshire] gives the online tests: a work style assessment of 10 to 20 minutes and a work sample simulation of 20 to 60 minutes. It calls Bar Raisers neutral parties who look at the long term.
+- No Amazon page gives the length of the whole process. Figures like "3 to 6 weeks" come from coaching sites.
+- The atoz.amazon pages on the loop, the phone screen and the principles are drawn by a script. A page reader sees only their headings, so the quotes taken from them before could not be checked again. The site now quotes the two pages above instead.
+- The 16 Leadership Principles: their names and order match [Amazon's list][azlp]. The last two were added on [July 1, 2021][azlp2021].
+
+**Support plans, as they stand.** Developer Support and Business Support stopped taking new customers on December 2, 2025, and both end on January 1, 2027 ([FAQ][supfaq], [end of support][supeos]).
+- Business Support accounts are not moved to Business Support+ on their own.
+- Enterprise On-Ramp ends the same day, and its customers are moved to Enterprise Support during 2026.
+- All three stay in AWS GovCloud (US).
+- Enterprise Support now starts at $5,000, down from $15,000.
+- The response targets did not change. Only Enterprise Support and Unified Operations customers can change the severity of an open case, and Basic Support can't open technical cases ([case management][supcase]).
+
+**Technical account managers (TAM).** A count of what TAM interviews test was made from two kinds of source:
+- 17 short candidate texts, only 2 of them dated:
+  - technical depth came up in 8
+  - behavior in 7
+  - a presentation or role play in 6, 5 of them at one database company
+  - account management in none
+- 5 processes that employers publish:
+  - a hiring manager in all 5
+  - technical questions in 4
+  - a work sample in 4
+  - a presentation in 3
+  - account management in 2
+
+The fullest AWS account ([tamloop]) has a phone interview, then four rounds over two days: technical breadth, technical depth with three questions about behavior, the hiring manager with five, and a Bar Raiser. On the site:
+- TAM rounds are in `?guide=se#t-tam`, for the role `solutions`
+- the AWS team is in the incident guide's topic "Who does what in Unified Operations", which now says why it matters more for a TAM job
+- business reviews, success plans and health scores are in the guide section "Customer success and onboarding".
+
+**Tags changed.** "Free places to practice" went from More to Less important, because no interview asks about the sites.
+
 ## What stays unknown
 
 - How interviews for Support Engineer II in the United States run today: how many rounds, in which order, and whether there is an exercise. The recruiter is the best source.
@@ -170,3 +213,10 @@ Glassdoor, Indeed, Reddit, Quora, LeetCode, AmbitionBox and Naukri refuse automa
 [pharmacy]: https://atoz.amazon/en-us/jobs/job/10632100
 [phone]: https://atoz.amazon/en-us/jobs/hiring-process/phone-screening
 [topics]: https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/software-development-topics
+[azguide]: https://www.aboutamazon.com/news/workplace/amazon-interview-guide
+[awshire]: https://aws.amazon.com/careers/how-we-hire/
+[azlp]: https://www.aboutamazon.com/about-us/leadership-principles
+[azlp2021]: https://www.aboutamazon.com/news/company-news/two-new-leadership-principles
+[supfaq]: https://aws.amazon.com/premiumsupport/faqs/
+[supeos]: https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html
+[supcase]: https://docs.aws.amazon.com/awssupport/latest/user/case-management.html

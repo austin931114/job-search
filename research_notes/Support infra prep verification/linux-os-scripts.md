@@ -121,13 +121,13 @@ Every topic heading, quiz question and term in this slice now has a tag for each
 
 | Where | Items | Tag | Reason |
 |---|---|---|---|
-| `sup-linux` topic headings | Boot, step by step; Which command answers which question; SSH failures; Shell facts | More important | Boot 10 of 16, commands 8 of 16, SSH 5 of 16, processes, permissions and signals 4 of 16 and 10 of 17 (`research/26`) |
+| `sup-linux` topic headings | Boot, step by step; Which command answers which question; SSH failures; Shell facts | More important | Boot 10 of 16 AWS reports, commands 8 of 16, SSH 5 of 16; Shell facts covers processes and signals (4 of 16, and 10 of 17 similar-job reports) and permissions (4 of 16) (`research/26`) |
 | `sup-linux` recall | `wa`, `kill -15` and `-9`, publickey | More important | Same topics |
 | `q/linuxnet.js` (dc-tech) | `dct-cl-01`, `02`, `03`, `06`, `08`, `11` | More important | Link down, port LED, drive serials, kernel messages and the BMC event log are the diagnosis steps that `research/15` puts first |
 | `q/linuxnet.js` (dc-tech) | `dct-cl-04`, `05`, `07`, `09`, `10` | Less important | Counters, optics, lspci, ipmitool syntax and FRU data: detail behind the first checks |
 | `t/linuxnet.js` (dc-tech) | `ethtool`, `ip-link` More; `lspci`, `mdstat` Less | as above | as above |
 | `t/linux.js` | `dmesg`, `lsblk` for dc-tech | More important | Matches `dct-cl-08` and `dct-cl-06` |
-| `t/linux.js`, `t/scripts.js` | `exit-status`, `set-lookup`, `big-o` for solutions | Less important | The solutions quiz items on the same ideas are Less (`scr-27`) |
+| `t/linux.js`, `t/scripts.js` | `exit-status`, `set-lookup`, `big-o` for solutions | Less important | `big-o` and `set-lookup` match `scr-27` (the slow double loop), which is Less for solutions. No solutions quiz item is about exit codes, so `exit-status` is background there |
 | `t/scripts.js` | `edge-case` for solutions | More important | Matches `scr-14` and `scr-28`, both More for solutions |
 
 **Tags changed**
@@ -135,12 +135,12 @@ Every topic heading, quiz question and term in this slice now has a tag for each
 | Item | Old | New | Reason and evidence |
 |---|---|---|---|
 | `sup-osbasics`, "What is asked" | More | Less | It is the evidence for the section, not something to say in the interview; nothing in it can be studied as an answer |
-| Linux guide topic `links` (hard and symbolic links) | More | Less | 0 of 16 AWS reports and 3 of 17 similar-job reports (`research/26`), lower than every other More topic |
+| Linux guide topic `links` (hard and symbolic links) | More | Less | 0 of 16 AWS reports and 3 of 17 similar-job reports: the only theme in the table of `research/26` that no AWS report names, and that note itself says ten sentences are enough |
 
 **Ease of study**
 
 - New 60-second answers: Walk me through the Linux boot; first minute on a misbehaving server; SSH fails, narrow it down; exit code 137; a log file and 15 minutes; the checkout failures in lab 1; random API failures in lab 2; the certificate that works in your browser in lab 3; a user locked out again and again (Less important topic, added for IT jobs). Each is 86 to 115 words, about one minute spoken.
-- Key terms lines follow the format already used in `sup-spark` and others: `<p class="small"><b>Key terms:</b> <b>term</b> (plain definition), ...</p>`.
+- Key terms lines follow the format already used in other sections of `support.js` and `support-deploy.js`: `<p class="small"><b>Key terms:</b> <b>term</b> (plain definition), ...</p>`.
 - "In one minute" boxes: `sup-linux` went from 3 to 5 points (boot, load, full disk, SSH, services and exit codes); `sup-scripts` gained the request ID and the safe script; `sup-osbasics` gained memory; `sup-labs` gained one point per lab.
 
 ### Inferences
@@ -149,9 +149,11 @@ Every topic heading, quiz question and term in this slice now has a tag for each
 
 1. **Boot, and a server that won't start.** The topic named most (10 of 16 AWS reports); one 60-second story covers the whole chain.
 2. **A slow server: load average, state D and the first-minute commands.** 8 and 5 of 16 AWS reports, 6 of 17 others, and 8 of 12 DevOps reports name Linux.
-3. **Memory, swap, the OOM killer and exit code 137.** 7 of 16 AWS and 7 of 17 others, and it is the usual reason a container dies, which the Deployment profile cares about.
-4. **Logs: count with awk, sort and uniq, then follow one request ID in UTC.** 27 of 47 employers name logs, hands-on tasks appear in 2 of 16 and 5 of 17 reports; lab 1 practices it with real output.
-5. **SSH failures read by their error message.** 5 of 16 AWS reports, and the daily case in AWS support; the full disk (also 5 of 16) is the next one.
+3. **Memory, swap, the OOM killer and exit code 137.** 7 of 16 AWS and 7 of 17 others, and the OOM killer is a common reason a container dies, which the Deployment profile cares about.
+4. **SSH failures read by their error message.** 5 of 16 AWS reports, and the guide now maps each message (timed out, refused, publickey) to its causes.
+5. **A full disk: `df -h` against `df -i`, and a deleted file that is still open.** 5 of 16 AWS reports, and the short section had these two causes mixed up until this check, so read it again.
+
+Next after these: logs. Count with awk, sort and uniq, then follow one request ID in UTC. Only 2 of 16 AWS reports name them, but 27 of 47 employers name logs in their postings, two Support Engineer reports describe a log task, and lab 1 practices it with real output.
 
 ### Gaps
 
@@ -161,14 +163,14 @@ Every topic heading, quiz question and term in this slice now has a tag for each
 ## Shared file changes for the coordinator
 
 1. **`site/data/picks.js` is out of date.** Run `node tools/subject-picks.js` once the other sessions are done. Causes from this slice: longer texts in `sup-linux`, `sup-scripts`, `sup-osbasics`, `sup-labs`; new questions `os-25`, `os-26`, `os-27`; new term `group-policy`; new `imp` fields. `node tools/subject-picks.js os` already places the new questions in subject `os` through `all: 'osbasics'`, so `subjects.js` needs no change for them.
-2. **`site/data/paths.js`, a study sheet for IT technician and help desk jobs.** Today the `support` family matches `help ?desk` and `\bIT (support|technician|analyst|specialist)`, so an IT technician gets the software support sheet, where Windows is Less important. Proposed: add this family to `jobs` just before `support` (patterns are tried from the top), add `'it-support'` to the group "Support and operations" after `'support'`, and in the `support` entry replace `help ?desk|\\bIT (support|technician|analyst|specialist)` with `\\bIT analyst`, because IT analyst postings vary (the county IT analyst posting in the tracker is a business systems and SQL report job, not help desk).
+2. **`site/data/paths.js`, a study sheet for IT technician and help desk jobs.** Today the `support` family matches `help ?desk` and `\bIT (support|technician|analyst|specialist)`, so an IT technician gets the software support sheet, where Windows is Less important. Proposed: add this family to `jobs` just before `support` (patterns are tried from the top), add `'it-support'` to the group "Support and operations" after `'support'`, and in the `support` entry replace `help ?desk|\\bIT (support|technician|analyst|specialist)` with `\\bIT analyst` and drop `'IT Support'` from its `also`, because IT analyst postings vary (the county IT analyst posting in the tracker is a business systems and SQL report job, not help desk).
 
 ```js
     { id: 'it-support', name: 'IT technician or help desk', short: 'IT and help desk', role: 'support',
       match: 'help ?desk|service desk|desktop support|\\bIT (support|technician|specialist)',
       also: ['IT Technician', 'Help Desk Analyst', 'Desktop Support Technician'],
       about: 'You keep the computers, accounts and printers of one organization working, and you help its staff on the phone and in person.',
-      sure: 'Weak: two county postings in Northern Virginia, one account of a Microsoft directory support interview (2012), and question lists for help desk jobs. No full interview report for these jobs was read. (Research note 26, second check)',
+      sure: 'Weak: one county IT technician posting in Northern Virginia, one account of a Microsoft directory support interview (2012), and question lists for help desk jobs. No full interview report for these jobs was read. (Research note 26, second check)',
       rounds: [
         { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why'] },
         { id: 'panel', name: 'Panel interview', time: '30 to 60 minutes', what: 'Usually a panel with set questions: how you fix a sign-in or printer problem for an upset user, how you rank tickets, and basic Windows and network questions.',

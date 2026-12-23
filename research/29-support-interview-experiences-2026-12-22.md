@@ -126,6 +126,28 @@ Free places to practice, each one opened on 2026-12-22: SadServers, Command Chal
 
 The guide has 28 topics, 30 pattern questions, 30 cases and 48 quick questions. Quiz questions and written drills for the same topic come from other work on the same day ([note 28](28-support-interview-topics-2026-12-22.md)).
 
+## Checked again on 2026-12-23
+
+- **GitLab's order, read again in its handbook** ([gl]):
+  - the written take-home comes first, with 6 calendar days, and is graded in 1 to 3 days
+  - then a 40-minute recruiter call
+  - the 90-minute technical interview, on a broken server and customer scenarios, with Bash and an SSH key needed and a search engine allowed
+  - a 60-minute panel with two support engineering managers
+  - 60 minutes with a senior manager or director
+  - three references
+  - The site's topic "The usual path, round by round" now lists this order.
+- **A second, weaker count, for technical support engineers at smaller software companies.** It has 22 candidate texts, nearly all short search texts. Only 6 are dated 2022 to 2026, and only 1 is from the United States, so it doesn't replace the 15 full accounts. What came up:
+  - technical questions in 9, a recruiter call in 7, a hiring manager in 6
+  - a round about behavior in 6, or 8 counting behavior anywhere
+  - a written or take-home task in 5, coding in 5 (mostly on HackerRank)
+  - a live broken-system round in 3, a role play in 1, SQL in 1
+  - None of the nine smaller vendors checked publishes its process.
+  - The order of importance matches the 15 accounts, with one difference: written tasks are more common here.
+- **PostHog also publishes its process for technical account managers and customer success** ([phcs]):
+  - For a TAM: about 45 minutes with the team lead (25 to 30 minutes of questions, then a 15 to 20 minute demo of the candidate's current product), a 30-minute culture interview, and a paid day of work with tasks such as ranking customers and a demo role play.
+  - For customer success: the paid day pays 1,000 USD, and PostHog decides within 48 hours.
+  - What TAM interviews test elsewhere is counted in [note 28](28-support-interview-topics-2026-12-22.md), under "Checked again on 2026-12-23".
+
 ## What stays unknown
 
 - How interviews for Amazon Support Engineer II in the United States run. Neither this work nor note 25 found an account from somebody who had one. The closest are two reports from 2025 about AWS cloud support in Herndon, Virginia, read only as search summaries: a phone interview, then in one case four more. They're in the first rows of the table `#t-rounds` in `?guide=devops`.
@@ -183,3 +205,4 @@ Glassdoor, Reddit, Medium, LeetCode, Quora, Zhihu, Dcard, PTT, Naukri and Taro r
 [circle]: https://write.as/kelvintaywl/reflections-from-software-engineering-to-technical-support
 [labs]: https://jacobian.org/2021/dec/24/wst-labs/
 [school]: https://news.ycombinator.com/item?id=33360114
+[phcs]: https://posthog.com/handbook/people/hiring-process/sales-cs-hiring

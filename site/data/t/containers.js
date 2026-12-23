@@ -505,7 +505,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "EKS Pod Identity"
     ],
     "short": "An EKS feature that links an IAM role to a service account through an association, with an agent on the nodes.",
-    "more": "The role trusts the EKS Pod Identity service, so the same trust policy can work across clusters.",
+    "more": "The role trusts the EKS Pod Identity service, so the same trust policy can work across clusters. It does not work for pods on Fargate or on Windows nodes: those use IRSA.",
     "ex": "An association between the reports service account and a role.",
     "vs": "IAM roles for service accounts use an OIDC provider for each cluster.",
     "test": "When it is wrong, the symptoms match IRSA: calls with the node's role, or AccessDenied.",

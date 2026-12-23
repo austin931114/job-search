@@ -18,7 +18,7 @@ Helpers read each posting on the employer's own site and built a report, a tailo
 - 4 of the 6 Consider jobs: ArmorCode, RFA, Expensify and Coinbase.
 - The 4 Expensify essays, after reading them.
 
-### 1.1 Submitted (14)
+### 1.1 Submitted (15)
 
 | # | Company | Role | Score | Form | Confirmation |
 |---|---|---|---|---|---|
@@ -36,6 +36,7 @@ Helpers read each posting on the employer's own site and built a report, a tailo
 | 140 | ArmorCode | Forward Deployed Engineer (US) | 3.4 | Greenhouse | Thank you page |
 | 149 | RFA | Automation Engineer | 3.4 | Lever | "Application submitted!" |
 | 138 | Coinbase | Specialist, Custody Product Operations | 3.4 | Greenhouse | Thank you page (owner entered the email code) |
+| 135 | SentiLink | Fraud Intelligence Analyst, Insurance | 3.7 | Ashby | "successfully submitted" (owner typed the human check and submitted) |
 
 **Answers worth knowing for later calls:**
 - **Oddball:** a federal Medicare (CMS) contract. The posting says some roles "may" require citizenship. If this one does, withdraw.
@@ -67,9 +68,8 @@ Helpers read each posting on the employer's own site and built a report, a tailo
   - This is the second Coinbase application in 30 days and the second of the 3 Coinbase allows in 6 months. 043 is still held.
 - Demographic questions were left blank wherever they were optional. No text-message consent was given anywhere.
 
-### 1.2 Approved but not sent (3)
+### 1.2 Approved but not sent (2)
 
-- **135 SentiLink, Fraud Intelligence Analyst (3.7):** every field is filled in Chrome. It waits for the owner to type the human-check word and press Submit.
 - **136 Lendistry, AI Agentic Engineer (3.8):** a Workday form. It waits for the owner to sign in or create the account.
 - **153 Expensify, Customer Success Manager (3.3):**
   - The owner approved the four essays as written.
@@ -100,11 +100,10 @@ These were moved to Processed in `pipeline.md`:
 ## 2. Housekeeping
 
 - The folder sync had made 108 copies of files with " 2" or " 3" in the name. All were byte-identical to their originals and were deleted. Only exact copies were removed.
-- The tracker now has 95 rows marked Applied.
+- The tracker now has 96 rows marked Applied.
 
 ## 3. Still open
 
-- SentiLink: the human check and Submit (owner).
 - Lendistry: Workday sign-in (owner).
 - Expensify: retry when the page is back.
 - From 12-22:

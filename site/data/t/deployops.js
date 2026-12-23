@@ -355,7 +355,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The saved settings for starting EC2 instances: AMI, instance type, network, role and user data.",
     "more": "Each change makes a new version. A group can use a set version, the default version, or the latest version.",
     "ex": "Version 12 of web-lt, with the new AMI.",
-    "vs": "A launch configuration is the older form, which cannot be changed after it is created.",
+    "vs": "A launch configuration is the older form, which cannot be changed after it is created. Accounts created on or after October 1, 2024 cannot create launch configurations at all.",
     "test": "Two similar groups behave differently: check which template version each uses.",
     "see": [
       "asg",
