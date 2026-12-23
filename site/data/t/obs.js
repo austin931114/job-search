@@ -817,5 +817,168 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "solutions-prep:child-org"
     ]
+  },
+  {
+    "id": "datadog-agent",
+    "term": "Datadog Agent",
+    "full": "",
+    "topic": "obs",
+    "match": [
+      "Datadog Agent",
+      "datadog-agent"
+    ],
+    "short": "The program that runs on a host or as a container, collects metrics, logs and traces, and sends them to Datadog with the account's API key.",
+    "more": "Its main settings file on Linux is /etc/datadog-agent/datadog.yaml, with the API key, the Datadog site and switches such as logs_enabled. Each integration, such as PostgreSQL, has its own conf.yaml under conf.d. After a change to a yaml file, restart the Agent.",
+    "ex": "`sudo datadog-agent status` lists the running checks, and `sudo datadog-agent check postgres` runs one check once.",
+    "vs": "An API key lets the Agent send data. An application key, used together with an API key, lets a script read or change things through Datadog's API.",
+    "test": "Name the first three checks when nothing arrives from a host: outbound access or the proxy, the API key, and the site.",
+    "see": [
+      "dogstatsd",
+      "unified-service-tagging"
+    ],
+    "topics": [
+      "obs"
+    ],
+    "roles": [
+      "devops",
+      "support"
+    ],
+    "imp": {
+      "devops": "more",
+      "support": "more"
+    },
+    "from": [
+      "devops:ddagent"
+    ]
+  },
+  {
+    "id": "dogstatsd",
+    "term": "DogStatsD",
+    "full": "",
+    "topic": "obs",
+    "match": [
+      "DogStatsD",
+      "StatsD"
+    ],
+    "short": "The part of the Datadog Agent that takes custom metrics from an app over UDP, port 8125 by default, adds them up and sends them on.",
+    "more": "It comes with the Agent. It adds up what it gets over each flush interval, 10 seconds, and sends the result to Datadog, so the app sends small messages and the Agent does the rest.",
+    "ex": "A checkout service counts each order as `orders.placed:1|c` sent to localhost port 8125.",
+    "vs": "An integration check pulls numbers from a service such as PostgreSQL. DogStatsD waits for your app to send its own numbers.",
+    "test": "Say where an app's custom counter goes first, and on which port.",
+    "see": [
+      "datadog-agent"
+    ],
+    "topics": [
+      "obs"
+    ],
+    "roles": [
+      "devops",
+      "support"
+    ],
+    "imp": {
+      "devops": "less",
+      "support": "less"
+    },
+    "from": [
+      "devops:ddagent"
+    ]
+  },
+  {
+    "id": "unified-service-tagging",
+    "term": "Unified service tagging",
+    "full": "",
+    "topic": "obs",
+    "match": [
+      "unified service tagging",
+      "DD_ENV",
+      "DD_SERVICE",
+      "DD_VERSION"
+    ],
+    "short": "Datadog's rule of putting the same three tags, env, service and version, on all metrics, logs and traces, so they can be joined.",
+    "more": "In containers the tags come from the variables DD_ENV, DD_SERVICE and DD_VERSION, and from container labels such as com.datadoghq.tags.env. With the version tag you can compare a new release with the old one.",
+    "ex": "`DD_ENV=prod DD_SERVICE=checkout DD_VERSION=1.4.2` on the checkout container.",
+    "test": "Name the three tags, and say what the version tag lets you do after a release.",
+    "see": [
+      "datadog-agent"
+    ],
+    "topics": [
+      "obs"
+    ],
+    "roles": [
+      "devops",
+      "support"
+    ],
+    "imp": {
+      "devops": "less",
+      "support": "less"
+    },
+    "from": [
+      "devops:ddagent"
+    ]
+  },
+  {
+    "id": "apm-agent",
+    "term": "APM agent",
+    "full": "Application performance monitoring agent",
+    "topic": "obs",
+    "match": [
+      "APM agent",
+      "APM agents",
+      "New Relic agent"
+    ],
+    "short": "A library that runs inside an app's own process and reports its requests, response times and errors to a monitoring service such as New Relic.",
+    "more": "New Relic's agents need the account's license key and should get an app name, which is how you find the app in the UI. In Node.js the agent has to load before any other module, for example with `node -r newrelic app.js`.",
+    "ex": "`NEW_RELIC_LICENSE_KEY=KEY NEW_RELIC_APP_NAME=demo-app node -r newrelic app.js`",
+    "vs": "A host agent, such as the Datadog Agent, runs next to the app as its own program. An APM agent runs inside the app.",
+    "test": "Name the two settings a New Relic APM agent needs before data shows up.",
+    "see": [
+      "datadog-agent"
+    ],
+    "topics": [
+      "obs"
+    ],
+    "roles": [
+      "devops",
+      "support"
+    ],
+    "imp": {
+      "devops": "less",
+      "support": "less"
+    },
+    "from": [
+      "devops:newrelic"
+    ]
+  },
+  {
+    "id": "universal-forwarder",
+    "term": "Universal Forwarder",
+    "full": "",
+    "topic": "obs",
+    "match": [
+      "Universal Forwarder",
+      "Splunk forwarder",
+      "fishbucket"
+    ],
+    "short": "Splunk's small program on a server that reads log files named in inputs.conf and sends them on to be indexed.",
+    "more": "It knows each file by a checksum (CRC) of its first 256 bytes, kept in its fishbucket with how far it has read. Two files that start the same way can look like one, so one is skipped. crcSalt and initCrcLength change that, but can make files be read twice.",
+    "ex": "`[monitor:///var/log/app.log]` with `index = web` and `sourcetype = app_log` in inputs.conf.",
+    "test": "Give two reasons a file named in inputs.conf could still be missing from search.",
+    "see": [
+      "siem"
+    ],
+    "topics": [
+      "obs"
+    ],
+    "roles": [
+      "devops",
+      "support"
+    ],
+    "imp": {
+      "devops": "less",
+      "support": "less"
+    },
+    "from": [
+      "devops:splunk"
+    ]
   }
 ]);

@@ -46,7 +46,7 @@
       basis: "work", own: "One Proptimal release where the database changed too, and the order you did it in.", s: "a-bluegreen k-deploy h-rb" },
 
     { id: "svc", group: "k8s", imp: "more", title: "Services and DNS: finding a Pod",
-      terms: ["label-selector", "endpointslice", "readiness-probe", "dns", "connection-refused", "k8s-network-policy"],
+      terms: ["label-selector", "endpointslice", "readiness-probe", "dns", "connection-refused", "k8s-network-policy", "kube-proxy"],
       what: "Pods come and go, and each one gets a new address. A Service puts one fixed name in front of them. It finds Pods by their labels, and it sends traffic only to the ones that are ready. [[k-svc k-probes]] **Names:** `orders` works inside the same namespace. From another one, use `orders.shop`. [[k-dns]]",
       breaks: [
         "**The labels don't match.** The Pods are healthy, but the Service has nothing behind it. [[k-dbgsvc]]",
@@ -255,6 +255,7 @@
       basis: "know", s: "k-drain k-pdb k-version" },
 
     { id: "rbac", group: "k8s", imp: "less", title: "Who may do what: RBAC and service accounts",
+      terms: ["oidc", "tenant-isolation", "k8s-operator"],
       what: "RBAC means role-based access control. A Role lists allowed actions in one namespace, and a ClusterRole does it for the whole cluster. A binding gives the role to a person, a group or a service account. A service account is the identity of a Pod. [[k-rbac k-sa]]",
       breaks: [
         "**`Forbidden`.** The message names the account, the action and the object. Read it before you change anything. [[k-dbgrun]]",

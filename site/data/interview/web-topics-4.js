@@ -238,7 +238,7 @@
           a: "Say what the step should do, write a plain word in its place, and go on. A clear plan with a gap is better than silence." }
       ] },
     { id: "sfn", group: "flow", imp: "less", title: "Step Functions: one process, many steps",
-      what: "Step Functions runs a process as a list of steps, called a state machine, and remembers where each run is. It handles the waiting, the retries and the errors between the steps, so your functions don't have to. [[sfn_what sfn_err]] Sources for the table: [[sfn_types sfn_limits sfn_redrive]]",
+      what: "Step Functions runs a process as a list of steps, called a state machine, and remembers where each run is. It handles the waiting, the retries and the errors between the steps, so your functions don't have to. [[sfn_what sfn_err]] The limits in the table and below are as of December 2026. Sources for the table: [[sfn_types sfn_limits sfn_redrive]]",
       table: { head: ["Question", "Standard", "Express"],
         rows: [
           ["How long can one run take?", "Up to 1 year", "Up to 5 minutes"],

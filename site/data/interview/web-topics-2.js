@@ -176,7 +176,7 @@
       ] },
     { id: "apigw-timeout", group: "api", imp: "more", title: "The 29-second limit and the 504",
       terms: ["api-gateway", "http-504", "lambda-timeout", "integration-latency", "async-invoke"],
-      what: "API Gateway waits a limited time for the backend: 29 seconds by default on a REST API, and at most 30 on an HTTP API. When a REST API reaches the limit, the caller gets a 504, even if the function is still working and succeeds later. [[a_limits a_httpq a_gwtypes]] **Fixes, in order.** Make the slow step faster. Or accept the job, return an ID at once and do the work in the background. [[a_async]] A Regional or private REST API can also ask for a longer limit, which may lower your account's request limit. REST APIs can stream a reply for up to 15 minutes. [[a_limits a_stream]]",
+      what: "API Gateway waits a limited time for the backend: 29 seconds by default on a REST API, and at most 30 on an HTTP API. When a REST API reaches the limit, the caller gets a 504, even if the function is still working and succeeds later. [[a_limits a_httpq a_gwtypes]] **Fixes, in order.** Make the slow step faster. Or accept the job, return an ID at once and do the work in the background. [[a_async]] A Regional or private REST API can also ask for a longer limit, which may lower your account's request limit. As of December 2026, REST APIs can stream a reply for up to 15 minutes. [[a_limits a_stream]]",
       breaks: [
         "The function's timeout is 60 seconds, so its log shows success at 35 seconds. The caller already got an error at 29.",
         "The caller tries again while the first call is still running. The work is done twice.",
@@ -622,7 +622,7 @@
           a: "Yes, since October 2026: a Web Function runs a whole web app, with its own address and a rate limit. [[l_webfn]]" }
       ] },
     { id: "lam-web", group: "lambda", imp: "less", title: "Lambda Web Functions: a whole web app on Lambda",
-      what: "Since October 2026, Lambda can run a normal web server, such as an Express app, behind its own HTTPS address. The documentation now calls the older kind, where your code gets one event at a time, an Event Function. [[l_webfn l_rel]]",
+      what: "Since October 2026, Lambda can run a normal web server, such as an Express app, behind its own HTTPS address. The documentation now calls the older kind, where your code gets one event at a time, an Event Function. [[l_webfn l_rel]] The table shows the limits as of December 2026.",
       table: { head: ["Question", "Event Function", "Web Function"],
         rows: [
           ["What is your code?", "A handler that gets one event", "A web app that answers requests"],

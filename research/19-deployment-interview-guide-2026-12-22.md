@@ -228,7 +228,7 @@ After the second pass, the Deployment guide has 23 sections, 46 customer scenari
   - ECS pause hooks and Early Success Criteria, which change what "stuck" and "successful" mean.
   - ECR replication of deletions: an image can vanish in another Region.
   - EKS lifecycle events in EventBridge, and EKS CA rotation.
-  - CloudFormation's default quota of 300,000 stacks, up from 2,000.
+  - CloudFormation's default quota of 300,000 stacks, up from 2,000 on 2026-11-20 (as of December 2026; [What's New](https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-stacks-per-account-quota/)).
 
 ### What stays unknown
 

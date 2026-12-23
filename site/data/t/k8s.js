@@ -887,5 +887,69 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "devops:gitops"
     ]
+  },
+  {
+    "id": "kube-proxy",
+    "term": "kube-proxy",
+    "topic": "k8s",
+    "match": [
+      "kube-proxy",
+      "kube proxy"
+    ],
+    "short": "The program on each node that makes a Service's cluster IP work, by sending traffic for it to one of the Pods behind it.",
+    "more": "It watches Services and EndpointSlices and writes rules on the node, with iptables by default, or ipvs or nftables. The cluster IP isn't on any machine: the rules catch traffic to it and pick a Pod at random. A headless Service has no cluster IP, so kube-proxy leaves it alone.",
+    "ex": "A Service has the cluster IP 10.96.0.15. A request to 10.96.0.15:80 from any node goes to one of its three Pods.",
+    "vs": "CoreDNS turns the Service's name into the cluster IP. kube-proxy gets the traffic from that IP to a Pod.",
+    "test": "The Service resolves, but nothing answers, and its EndpointSlice is empty: kube-proxy has no Pod to send to, so look at the selector and readiness.",
+    "see": [
+      "endpointslice"
+    ],
+    "topics": [
+      "k8s"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "less",
+      "devops": "more"
+    },
+    "from": [
+      "devops:svc"
+    ]
+  },
+  {
+    "id": "k8s-operator",
+    "term": "Operator",
+    "full": "Kubernetes operator",
+    "topic": "k8s",
+    "match": [
+      "Kubernetes operator",
+      "Kubernetes operators",
+      "operator pattern"
+    ],
+    "short": "A program in the cluster that manages an app through a custom resource, doing the steps a person would, such as backups and upgrades.",
+    "more": "It's a controller, a loop that watches objects and changes the cluster until it matches them, but for a kind of object you add yourself. You write what you want, such as a database with three copies, and the operator creates it, backs it up and upgrades it.",
+    "ex": "You apply a resource of kind PostgresCluster with three instances, and the operator makes the StatefulSet, the Services and the backup jobs.",
+    "vs": "A Helm chart installs an app once per command. An operator keeps watching and acting on it while it runs.",
+    "test": "Say what makes an operator different from the controllers Kubernetes ships with: it acts on a custom resource.",
+    "see": [
+      "statefulset"
+    ],
+    "topics": [
+      "k8s"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "less",
+      "devops": "less"
+    },
+    "from": [
+      "devops:rbac"
+    ]
   }
 ]);

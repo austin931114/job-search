@@ -716,7 +716,7 @@ No posting names any of these, so know each in two sentences and spend your stud
 Three things changed the industry in 2025 and 2026:
 1. **AI spending kept climbing.** Amazon expects about $220 billion of capital spending in 2026, Microsoft about $170 billion and Meta $135 billion to $145 billion.
 2. **Memory became the bottleneck.** Micron's quarterly revenue rose 366% in a year, and HBM is sold out for 2027.
-3. **Power became the hard limit in Northern Virginia.** PJM auctions cleared at the cap four times, Loudoun ended by-right approval, and PJM now plans to connect some new loads only if they accept curtailment.
+3. **Power became the hard limit in Northern Virginia.** PJM auctions cleared at the cap four times, Loudoun ended by-right approval and then paused its votes on new data centers, Dominion's GS-5 class makes large customers pay for most of the power they reserve from January 2027, and PJM now plans to connect some new loads only if they accept curtailment.
 
 ### 4.1 AI spending and campus deals
 
@@ -838,7 +838,8 @@ Three things changed the industry in 2025 and 2026:
 - **Status, December 2026:** no later chip proclamation appears through December 4, 2026. Micron's 10-Q calls the outcome "currently unknown" and warns of possible broader tariffs.
 
 **Other** (**Can skip**)
-- **February 24, 2026:** a 10% Section 122 import surcharge for 150 days, to July 24, 2026, that excluded goods under Section 232 tariffs and certain electronics ([Proclamation 11012](https://www.govinfo.gov/content/pkg/FR-2026-02-25/html/2026-03824.htm)).
+- **February 20, 2026:** in Learning Resources, Inc. v. Trump (No. 24-1287), the US Supreme Court held that the International Emergency Economic Powers Act (IEEPA) "does not authorize the President to impose tariffs" ([Supreme Court, 2025 term opinions](https://www.supremecourt.gov/opinions/slipopinion/25)). The Section 232 tariffs above rest on a different law, the Trade Expansion Act, so the ruling did not remove them (my reading of the two sources).
+- **February 24, 2026:** a 10% Section 122 import surcharge for 150 days, to July 24, 2026, that excluded goods under Section 232 tariffs and certain electronics ([Proclamation 11012](https://www.govinfo.gov/content/pkg/FR-2026-02-25/html/2026-03824.htm)). Whether it was extended or challenged afterward was not checked.
 - New Section 232 actions on processed critical minerals (January 14, 2026), polysilicon (August 6, 2026), wind turbines (October 22, 2026) and robotics and industrial machinery (October 28, 2026). These are titles only ([Federal Register list](https://www.federalregister.gov/api/v1/documents.json?per_page=1000&order=oldest&conditions[type][]=PRESDOCU&conditions[presidential_document_type][]=proclamation&conditions[signing_date][gte]=2025-07-01&fields[]=title&fields[]=signing_date&fields[]=html_url&fields[]=proclamation_number)).
 
 ### 4.4 Power grid and on-site generation
@@ -870,11 +871,22 @@ Three things changed the industry in 2025 and 2026:
 
 ### 4.5 Virginia and Loudoun policy
 
-**Loudoun Phase 1** (**More important**)
-- March 18, 2025: Loudoun's Phase 1 took effect. New data centers need a Board special exception where they had been by right. Phase 2 standards are expected in 2027 (section 3.5).
+**Dominion's GS-5 rate class** (**More important**)
+- March 2025: Dominion filed its biennial review with the large-load proposal; the SCC ordered notice and a hearing on April 24, 2025.
+- The SCC's final order (date not given in the court opinion) approved Rate Schedule GS-5 effective January 1, 2027: 25 MW or more at a 75% load factor, minimum demand charges, and 14-year contracts for new customers.
+- December 23, 2026: the Supreme Court of Virginia affirmed the order ([opinion](https://www.vacourts.gov/opinions/opnscvwp/1260277.pdf)). Details are in section 3.5.
 
-**State siting law** (**Less important**)
-- 2026 General Assembly: HB 153 and SB 94 created Code § 15.2-2209.5, the site assessment for facilities of 100 MW or more (section 3.5).
+**Loudoun Phase 1, then a pause** (**More important**)
+- March 18, 2025: Loudoun's Phase 1 took effect. New data centers need a Board special exception where they had been by right.
+- November 17, 2026: the Board paused action on legislative data center and substation applications for up to 12 months, retroactive to September 15, 2026, until it adopts the Phase 2 standards, expected in summer 2027 ([Loudoun News Flash](https://www.loudoun.gov/m/newsflash/Home/Detail/10993)). Details are in section 3.5.
+
+**Prince William Digital Gateway** (**Less important**)
+- September 15, 2025: the Circuit Court's order voiding the three rezonings (up to 37 data centers) took effect.
+- March 31, 2026: the Court of Appeals of Virginia affirmed ([opinion](https://www.vacourts.gov/opinions/opncavwp/1584254.pdf)).
+
+**State actions** (**Less important**)
+- 2026 General Assembly: HB 153 and SB 94 created Code § 15.2-2209.5, the site assessment for facilities of 100 MW or more; HB 284 and SB 371 created Code § 56-596.7, demand flexibility programs for customers of 25 MW or more (section 3.5).
+- September 18, 2026: Governor Spanberger's Executive Order 22 set the Virginia Data Center Accountability Framework (section 3.5).
 
 **Loudoun budget dependence** (**Less important**)
 - Data centers paid $1.2 billion of property tax in FY2026, 39% of the county budget, projected at $1.3 billion and 40% in FY2027 ([Loudoun dashboard](https://www.loudoun.gov/6439/Data-Centers-Data-Center-Dashboard)).

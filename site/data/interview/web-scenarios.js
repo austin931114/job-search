@@ -309,7 +309,7 @@
       first: "What's the first error in the log? What was in the last commit?",
       steps: [
         "Read the build log from the top to the first error. [[g_logs]]",
-        "Compare the Node.js version in the build with the one on the laptop. Does Amplify still support it? [[h_ssr]]",
+        "Compare the Node.js version in the build with the one on the laptop. Does Amplify still support it? [[h_ssr]] In December 2026 the Node.js project supports versions 22, 24 and 26. Node.js 20 has been out of support since April 30, 2026. [[node_rel]]",
         "Is a variable missing in this branch's settings? [[h_env]]",
         "Is the lock file up to date? Run `npm ci` on a clean copy.",
         "Did the build pass, and only the site is broken? Check `baseDirectory`. [[h_redirtb]]"

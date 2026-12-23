@@ -479,5 +479,164 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "from": [
    "support-reports:utc"
   ]
+ },
+ {
+  "id": "two-pointers",
+  "term": "Two pointers",
+  "topic": "livecoding",
+  "match": [
+   "two pointers",
+   "two-pointer"
+  ],
+  "short": "Two positions that walk through a list or a text at the same time, so one pass does the work of a loop inside a loop.",
+  "more": "Either one from each end that move toward each other (is it a palindrome?), or one in each of two sorted lists (merge them). Each step moves one pointer forward, so the whole is O(n).",
+  "ex": "Merging two sorted lists of a million numbers each: two pointers take two million steps. Putting them together and sorting takes about forty million.",
+  "vs": "A sliding window is two pointers that both move the same way and keep a range between them.",
+  "test": "Ask: is the input sorted, or can I sort it first? Then two pointers may work.",
+  "see": [
+   "big-o",
+   "sliding-window"
+  ],
+  "topics": [
+   "livecoding",
+   "python"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "more"
+  },
+  "from": [
+   "support-infra-2026-12-23:two-pointers"
+  ]
+ },
+ {
+  "id": "lru-cache",
+  "term": "LRU cache",
+  "full": "least recently used",
+  "topic": "livecoding",
+  "match": [
+   "LRU",
+   "least recently used"
+  ],
+  "short": "A cache with a size limit that, when it is full, throws out the entry that was used longest ago.",
+  "more": "It works best when what was used recently is likely to be used again. In Python, `functools.lru_cache` does it for a function, and an `OrderedDict` with `move_to_end` and `popitem(last=False)` gives you one with get and put in O(1).",
+  "ex": "A cache of 2: put a, put b, read a, put c. b is thrown out, because a was read after it.",
+  "vs": "A cache without a limit never throws anything out, and grows until memory runs out.",
+  "test": "Say what counts as a use: only a read, or a write too.",
+  "see": [
+   "cache-aside"
+  ],
+  "topics": [
+   "livecoding",
+   "python"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "less"
+  },
+  "from": [
+   "support-infra-2026-12-23:lru-cache"
+  ]
+ },
+ {
+  "id": "inverted-index",
+  "term": "Inverted index",
+  "topic": "scripts",
+  "match": [
+   "inverted index"
+  ],
+  "short": "A map from each word to the places it appears in, such as the files or the lines.",
+  "more": "In Python it is a dictionary from a word to a set of file names. You build it in one pass over all files, and then \"which files have this word?\" is a single lookup.",
+  "ex": "Ten log files: `{\"timeout\": {\"a.log\", \"c.log\"}, \"refused\": {\"b.log\"}}`.",
+  "vs": "A plain count says how often a word appears, not where.",
+  "test": "Ask whether the answer needs the places, or only the number.",
+  "see": [
+   "set-lookup"
+  ],
+  "topics": [
+   "scripts"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "less"
+  },
+  "from": [
+   "support-infra-2026-12-23:inverted-index"
+  ]
+ },
+ {
+  "id": "sessionization",
+  "term": "Sessions from a log",
+  "topic": "scripts",
+  "match": [
+   "sessionization",
+   "sessionize"
+  ],
+  "short": "Grouping one user's events into visits: a new session starts when the user was quiet for longer than a set gap, such as 30 minutes.",
+  "more": "Sort each user's times, then count the gaps longer than the limit, plus one. If the lines come from several servers they are out of order, so sort first. In a stream, keep the time of each user's last event instead.",
+  "ex": "Events at 10:00, 10:20 and 11:05 with a 30-minute gap: two sessions.",
+  "vs": "A sign-in session in a web app is a different thing: a cookie or a token, not a gap in a log.",
+  "test": "Ask what happens at exactly the gap: is 30 minutes still the same session?",
+  "see": [
+   "unix-time"
+  ],
+  "topics": [
+   "scripts"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "more"
+  },
+  "from": [
+   "support-infra-2026-12-23:sessionization"
+  ]
+ },
+ {
+  "id": "nalsd",
+  "term": "NALSD",
+  "full": "non-abstract large system design",
+  "topic": "design",
+  "match": [
+   "NALSD",
+   "non-abstract large system design"
+  ],
+  "short": "Google's name for a design round in which you must say how many machines, disks and network links your design needs.",
+  "more": "Its method asks in turn: is it possible, can we do better, is it feasible at this size, is it resilient, can we do better. The sums are said out loud, and each one should change the design.",
+  "ex": "1 million log lines a second at 500 bytes is 500 MB a second, about 43 TB a day. That decides disks and machines before any tool is named.",
+  "vs": "A design round without numbers stops at boxes and arrows.",
+  "test": "After each sum, say what it decides.",
+  "see": [
+   "peak-load"
+  ],
+  "topics": [
+   "design"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "more"
+  },
+  "from": [
+   "support-infra-2026-12-23:nalsd"
+  ]
  }
 ]);
