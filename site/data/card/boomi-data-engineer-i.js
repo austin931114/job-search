@@ -293,7 +293,8 @@ window.CARD["boomi-data-engineer-i"] = {
   {
    "tier": "less",
    "ids": [
-    "db-slow"
+    "db-slow",
+    "warehouse"
    ],
    "why": "; this one covers plans and indexes; no reports either way."
   },

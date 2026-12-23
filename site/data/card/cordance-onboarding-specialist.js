@@ -242,7 +242,8 @@ window.CARD["cordance-onboarding-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "tam-account"
+    "tam-account",
+    "pm-implement"
    ],
    "why": ", and the rest is about renewals, which the posting does not name; no reports either way."
   },

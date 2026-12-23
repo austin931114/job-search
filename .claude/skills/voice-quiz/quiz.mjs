@@ -17,8 +17,9 @@
 //   node quiz.mjs model                        the model answer and its key points, after the learner has spoken
 //   node quiz.mjs rate got|partly|missed       how the spoken answer compared; then next, skip or end as above
 //
-// Choice: --subjects dns,tls  --topics networking  --job aws-support [--round deploy]  --card <employer card id> [--round]
-//         --ids a,b  (talk: --guide network)
+// Choice: --subjects dns,tls  --topics networking  --job aws-support [--round deploy]  --card <employer card id>
+//         [--card-round case; or --round when there is no --job]  --ids a,b  (talk: --guide network)
+//         Choices add up: --card X --job Y mixes two interviews in one quiz.
 //         --missed  --due  --new  --imp more  --count 10 (or all)  --no-exhibits
 // Options: --role support  --interview 2026-12-25T14:00 (short schedule)  --server http://localhost:8080
 //          --log FILE  --dry-run (record nothing)  --session FILE
@@ -75,6 +76,10 @@ function loadData() {
 // An employer card (data/cards.js) and its text (data/card/<id>.js): its job family and the subjects it says to study,
 // "study first" first, then the More important ones and the rest, in the card's order. With a round of its job family,
 // only the card's subjects in that round (or the round's own, when the card names none of them).
+function cardRound() {
+  const r = (opt['card-round'] && opt['card-round'] !== true) ? opt['card-round'] : (!opt.job && opt.round && opt.round !== true) ? opt.round : '';
+  return r ? String(r) : '';
+}
 function cardSubjects(D, id, round) {
   const c = D.cards.find((x) => x.id === id);
   if (!c) fail('No employer card "' + id + '". Run: find <employer>');
@@ -250,8 +255,10 @@ async function start() {
     label.push(job.name + (opt.round ? ': ' + rounds[0].name : ''));
   }
   if (opt.card && opt.card !== true) {
-    const C = cardSubjects(D, String(opt.card), opt.round && opt.round !== true ? String(opt.round) : '');
-    role = role || (C.job && C.job.role) || 'all';
+    const C = cardSubjects(D, String(opt.card), cardRound());
+    const cardRole = (C.job && C.job.role) || 'all';
+    // Two interviews of different roles in one quiz: no single role's tags fit every question.
+    role = opt.role && opt.role !== true ? role : !role ? cardRole : role === cardRole ? role : 'all';
     C.ids.forEach((sid) => subjectQuestions(D, sid).forEach((id) => add(id, sid)));
     label.push(C.label);
   }
@@ -466,7 +473,7 @@ async function talk() {
   }
   list(opt.subjects).forEach(addSubject);
   if (opt.card && opt.card !== true) {
-    const C = cardSubjects(D, String(opt.card), opt.round && opt.round !== true ? String(opt.round) : '');
+    const C = cardSubjects(D, String(opt.card), cardRound());
     C.ids.forEach(addSubject);
     // A card whose subjects have no interview guide topics: the guides its job family reviews.
     if (!Object.keys(want).length && C.job) roundsOf(D, C.job).forEach((r) => (r.review || []).forEach((g) => { if (I[g]) guides.push(g); }));

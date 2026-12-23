@@ -160,7 +160,9 @@ window.CARD["spreedly-support-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "patterns"
+    "patterns",
+    "postmortem",
+    "monitoring"
    ],
    "why": "(Datadog)."
   },
@@ -168,16 +170,42 @@ window.CARD["spreedly-support-engineer"] = {
    "tier": "less",
    "ids": [
     "langs",
-    "mobile"
+    "mobile",
+    "websec",
+    "tls",
+    "signin",
+    "ai-tools",
+    "scripts"
    ],
    "why": "."
   },
   {
    "tier": "less",
    "ids": [
-    "hire-checks"
+    "hire-checks",
+    "hire-auth",
+    "hire-fit"
    ],
    "why": "(support after engineering titles)."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "roleplay",
+    "angry",
+    "credit",
+    "reconcile",
+    "sql",
+    "net-short",
+    "tcp",
+    "dns",
+    "pm-people",
+    "stories",
+    "why",
+    "recruiter",
+    "questions"
+   ],
+   "why": "."
   },
   {
    "tier": "less",

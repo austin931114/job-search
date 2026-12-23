@@ -186,7 +186,8 @@ window.CARD["navy-federal-technology-product-analyst"] = {
   {
    "tier": "more",
    "ids": [
-    "ind-how"
+    "ind-how",
+    "ind-fin"
    ],
    "why": "has the facts."
   },

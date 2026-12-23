@@ -154,7 +154,16 @@ window.CARD["openx-support-engineer-ii"] = {
   {
    "tier": "less",
    "ids": [
-    "net-short"
+    "net-short",
+    "incident",
+    "angry",
+    "dash",
+    "recruiter",
+    "why",
+    "stories",
+    "questions",
+    "offer",
+    "hire-pay"
    ],
    "why": "(the pay question)."
   },

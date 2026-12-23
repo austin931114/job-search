@@ -211,7 +211,8 @@ window.CARD["nebius-logistics-planning-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "ai-tools"
+    "ai-tools",
+    "oa-ai"
    ],
    "why": "."
   },

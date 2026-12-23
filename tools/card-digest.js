@@ -19,7 +19,7 @@
 // staff below the founders, the owner's citizenship, residency or clearance. The cards' own rules keep these out. This
 // script also prints every line that names citizenship, clearance, visas or sponsorship, so that a person can check it.
 'use strict';
-const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const CARDS = path.join(ROOT, 'career-data', 'interview-prep');
 const OUT = path.join(ROOT, 'site', 'data', 'cards.js');
@@ -35,7 +35,20 @@ function clean(s) {
     .replace(/\s+([,;.)])/g, '$1').replace(/\u2014/g, ', ').replace(/\u2013/g, ' to ')
     .replace(/[ \t]+/g, ' ').trim();
 }
-function subjectIds(s) { const out = []; String(s).replace(/subject\.html\?id=([a-z0-9-]+)/g, (m, id) => { if (out.indexOf(id) < 0) out.push(id); return m; }); return out; }
+// The subjects a line names, in order: by a link to its page, or by its id in backticks when that is a subject's id.
+let KNOWN = null;
+function known() {
+  if (KNOWN) return KNOWN;
+  const ctx = vm.createContext({ window: {} });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', 'data', 'subjects.js'), 'utf8'), ctx);
+  KNOWN = new Set([].concat(...(ctx.window.SUBJECTS || []).map((g) => g.list.map((x) => x.id))));
+  return KNOWN;
+}
+function subjectIds(s) {
+  const out = [];
+  String(s).replace(/subject\.html\?id=([a-z0-9-]+)|`([a-z0-9-]+)`/g, (m, a, b) => { const id = a || b; if ((a || known().has(id)) && out.indexOf(id) < 0) out.push(id); return m; });
+  return out;
+}
 // The lines of one "## Heading (tag)" section, up to the next "## ".
 function section(lines, start) {
   const i = lines.findIndex((l) => l.indexOf('## ' + start) === 0);

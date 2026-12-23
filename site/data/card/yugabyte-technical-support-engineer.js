@@ -147,7 +147,12 @@ window.CARD["yugabyte-technical-support-engineer"] = {
    "ids": [
     "db-locks",
     "db-change",
-    "db-products"
+    "db-products",
+    "db-choose",
+    "db-server",
+    "disk",
+    "load",
+    "process"
    ],
    "why": "."
   },
@@ -155,7 +160,12 @@ window.CARD["yugabyte-technical-support-engineer"] = {
    "tier": "less",
    "ids": [
     "k8s-bad",
-    "survive"
+    "survive",
+    "net-short",
+    "tcp",
+    "linux-net",
+    "firewalls",
+    "aws-core"
    ],
    "why": "."
   },
@@ -163,9 +173,25 @@ window.CARD["yugabyte-technical-support-engineer"] = {
    "tier": "less",
    "ids": [
     "hire-intro",
-    "hire-fit"
+    "hire-fit",
+    "hire-auth"
    ],
    "why": "(the H-1B paragraph)."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "postmortem",
+    "angry",
+    "explain",
+    "roleplay",
+    "scripts",
+    "recruiter",
+    "limit",
+    "questions",
+    "offer"
+   ],
+   "why": "."
   },
   {
    "tier": "less",

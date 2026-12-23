@@ -239,7 +239,8 @@ window.CARD["alarmcom-devops-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "git"
+    "git",
+    "pipeline"
    ],
    "why": "."
   },
@@ -253,7 +254,8 @@ window.CARD["alarmcom-devops-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "linux-inside"
+    "linux-inside",
+    "linux-short"
    ],
    "why": "covers first; no Alarm.com report goes down to signals, file descriptors or strace; no reports either way."
   },

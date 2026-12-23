@@ -219,7 +219,8 @@ window.CARD["alarmcom-program-manager-corporate-it"] = {
   {
    "tier": "less",
    "ids": [
-    "pm-techbasics"
+    "pm-techbasics",
+    "azure"
    ],
    "why": "covers Azure itself; the circuit, master data and stored procedure parts are for other teams; no reports either way."
   },

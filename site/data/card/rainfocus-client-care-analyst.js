@@ -186,7 +186,9 @@ window.CARD["rainfocus-client-care-analyst"] = {
   {
    "tier": "skip",
    "ids": [
-    "code-puzzle"
+    "code-puzzle",
+    "patterns",
+    "browser"
    ],
    "why": ") stays More important."
   }

@@ -136,7 +136,8 @@ window.CARD["navy-federal-project-manager"] = {
   {
    "tier": "more",
    "ids": [
-    "ind-how"
+    "ind-how",
+    "ind-fin"
    ],
    "why": "has the facts."
   },

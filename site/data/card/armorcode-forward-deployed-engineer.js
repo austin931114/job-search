@@ -225,7 +225,8 @@ window.CARD["armorcode-forward-deployed-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "ind-saas"
+    "ind-saas",
+    "ind-sec"
    ],
    "why": "."
   },
@@ -267,7 +268,8 @@ window.CARD["armorcode-forward-deployed-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "code-puzzle"
+    "code-puzzle",
+    "code-data"
    ],
    "why": "."
   },

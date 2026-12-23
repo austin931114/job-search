@@ -190,7 +190,8 @@ window.CARD["vultr-forward-deployed-engineer"] = {
   {
    "tier": "skip",
    "ids": [
-    "code-puzzle"
+    "code-puzzle",
+    "scripts"
    ],
    "why": "."
   }

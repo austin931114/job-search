@@ -227,7 +227,8 @@ window.CARD["navy-federal-platform-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "ind-fin"
+    "ind-fin",
+    "ind-how"
    ],
    "why": "."
   },

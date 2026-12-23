@@ -91,7 +91,11 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
    "ids": [
     "linux-short",
     "process",
-    "boot"
+    "boot",
+    "disk",
+    "load",
+    "linux-logs",
+    "linux-net"
    ],
    "why": "the posting requires Linux administration and desires RHEL."
   },
@@ -122,9 +126,57 @@ window.CARD["verisign-site-reliability-engineer-ai-platform"] = {
   {
    "tier": "more",
    "ids": [
+    "pipeline",
+    "git",
+    "rounds-devops",
+    "project",
+    "stories"
+   ],
+   "why": "(the architecture drill, the director)."
+  },
+  {
+   "tier": "more",
+   "ids": [
     "ind-sec"
    ],
    "why": "Verisign's line for \"What do you know about our industry?\": a registry paid a fee for each.com and.net name registered or renewed, 182.5 million names in Q3 2026, its renewal rate, and.web (added to the site 2026-12-23)."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "net-short",
+    "tcp",
+    "tls",
+    "lb",
+    "firewalls",
+    "net-tools",
+    "docker",
+    "release",
+    "design-infra",
+    "iam",
+    "signin",
+    "aicost"
+   ],
+   "why": "(what the platform's users weigh)."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "hw",
+    "hw-diag",
+    "pm-risk",
+    "explain",
+    "scripts",
+    "ai-tools",
+    "ready",
+    "why-that",
+    "why",
+    "recruiter",
+    "questions",
+    "hire-pay",
+    "aws-core"
+   ],
+   "why": "(lowest; a 2017 systems engineer report asked AWS security questions,)."
   },
   {
    "tier": "less",

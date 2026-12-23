@@ -201,7 +201,8 @@ window.CARD["canvas-medical-technical-support-specialist"] = {
   {
    "tier": "less",
    "ids": [
-    "incident"
+    "incident",
+    "reply"
    ],
    "why": "covers. Added on 2026-12-23 (review)."
   },

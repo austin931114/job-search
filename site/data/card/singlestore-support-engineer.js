@@ -153,7 +153,9 @@ window.CARD["singlestore-support-engineer"] = {
     "sql",
     "db-copies",
     "db-change",
-    "db-products"
+    "db-products",
+    "db-locks",
+    "db-connect"
    ],
    "why": "."
   },
@@ -168,7 +170,31 @@ window.CARD["singlestore-support-engineer"] = {
   {
    "tier": "less",
    "ids": [
-    "stream"
+    "stream",
+    "process",
+    "linux-net",
+    "linux-inside"
+   ],
+   "why": "."
+  },
+  {
+   "tier": "less",
+   "ids": [
+    "incident",
+    "reply",
+    "angry",
+    "explain",
+    "aws-core",
+    "survive",
+    "design-cloud",
+    "design-blocks",
+    "recruiter",
+    "hire-manager",
+    "why",
+    "stories",
+    "questions",
+    "offer",
+    "limit"
    ],
    "why": "."
   },

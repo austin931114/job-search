@@ -177,7 +177,8 @@ window.CARD["navy-federal-associate-ai-engineer"] = {
   {
    "tier": "more",
    "ids": [
-    "ind-how"
+    "ind-how",
+    "ind-fin"
    ],
    "why": "the facts."
   },

@@ -254,7 +254,8 @@ window.CARD["appian-software-engineer-ii-customer-networking"] = {
   {
    "tier": "less",
    "ids": [
-    "linux-inside"
+    "linux-inside",
+    "linux-net"
    ],
    "why": "covers its network side; strace and /proc help when you see only one end of a problem [inferred]; no reports either way."
   },
