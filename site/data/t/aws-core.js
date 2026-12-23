@@ -1389,7 +1389,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Elastic IP"
     ],
     "short": "A static public IPv4 address that stays with your account until you release it, and that you can move between instances or network interfaces.",
-    "more": "An ordinary public IPv4 address changes when an instance stops and starts; an Elastic IP address does not. AWS charges for every public IPv4 address, attached or idle. The default quota is 5 per Region.",
+    "more": "An ordinary public IPv4 address changes when an instance stops and starts; an Elastic IP address does not. As of December 2026, AWS charges $0.005 per hour, about $3.65 a month, for every public IPv4 address, attached or idle, and the default quota is 5 per Region.",
     "ex": "A customer's partners allow-list one IP address, and it changes after every stop and start. Associating an Elastic IP address keeps it fixed.",
     "vs": "A public NAT gateway also uses an Elastic IP address, which becomes the single source address for outbound traffic from the private subnets behind it.",
     "test": "An Elastic IP address does not make a subnet public; the route to an internet gateway does. It gives a fixed public address that can be remapped to another instance after a failure.",
@@ -2416,10 +2416,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Service Quotas",
       "quota increase"
     ],
-    "short": "A limit on how many resources or requests an AWS account may use, usually per Region, such as 1,000 concurrent Lambda executions; quotas were formerly called limits.",
+    "short": "A limit on how many resources or requests an AWS account may use, usually per Region, such as 1,000 concurrent Lambda executions by default (as of December 2026); quotas were formerly called limits.",
     "more": "Each quota has a default value and is adjustable or fixed. Adjustable quotas can be raised in the Service Quotas console or through a support case; AWS reviews each request.",
     "ex": "At peak, a customer's Lambda functions are throttled with HTTP 429. The account is at its default concurrency of 1,000 in that Region. After checking for runaway invocations, request a quota increase in Service Quotas.",
-    "vs": "Throttling is the rejection you get when a rate limit is hit. Quotas also cap totals, such as 5 Elastic IP addresses per Region by default.",
+    "vs": "Throttling is the rejection you get when a rate limit is hit. Quotas also cap totals, such as 5 Elastic IP addresses per Region by default (as of December 2026).",
     "test": "Hitting a limit: check whether the quota is adjustable, request an increase in the right Region, and request it early, because approval is not instant. A fixed quota needs a design change.",
     "see": [
       "throttling",

@@ -16,13 +16,13 @@ window.PATHS = {
     recruiter: {
       name: 'Recruiter call', time: 'about 30 minutes',
       what: 'A first talk about you, your reason for this job, your pay range and the next steps. Use it to find out which rounds come next, because that decides what to study.',
-      more: ['recruiter', 'why'], less: ['project', 'offer', 'ai-tools', ['worktools', 'If the posting names a tool you have not used: 52 of the 170 saved postings name one.']],
+      more: ['recruiter', 'hire-intro', 'why', 'hire-leaving', 'hire-auth', 'hire-pay'], less: ['hire-fit', 'project', 'offer', 'ai-tools', 'hire-follow', ['worktools', 'If the posting names a tool you have not used: 52 of the 170 saved postings name one.']],
       ask: ['Which rounds come next, how long is each one, and who will I talk to?', 'Is there a coding round, a case or a task to do at home? Which kind?', 'Which topics should I prepare? Is there a document for it?', 'May I use AI tools, and in which rounds?']
     },
     manager: {
       name: 'Hiring manager', time: '30 to 60 minutes',
       what: 'A talk about your past work, your reason for this job, and how you would work with this team.',
-      more: ['project', 'why', 'stories', 'questions'], less: ['limit', 'ai-tools', 'offer']
+      more: ['hire-manager', 'project', 'why', 'stories', 'questions'], less: ['hire-fit', 'limit', 'ai-tools', 'offer', 'hire-follow']
     },
     takehome: {
       name: 'Take-home task', time: 'a few hours, then a talk about it',
@@ -32,7 +32,7 @@ window.PATHS = {
     final: {
       name: 'Final round: you, your stories, senior people', time: '30 to 60 minutes each',
       what: 'Questions about how you worked in the past, why you want this job, and often a talk with somebody senior.',
-      more: ['stories', 'why', 'questions'], less: ['leader', 'project', 'limit', 'offer']
+      more: ['stories', 'why', 'questions'], less: ['leader', 'project', 'limit', 'offer', 'hire-offer', 'hire-checks', 'hire-follow']
     }
   },
 
@@ -40,7 +40,8 @@ window.PATHS = {
     { name: 'Support and operations', jobs: ['aws-support', 'it-gov', 'support', 'devops', 'dc-tech'] },
     { name: 'Customers and solutions', jobs: ['solutions', 'fde', 'implementation', 'gtm'] },
     { name: 'Data, AI and software', jobs: ['analytics-eng', 'data-analyst', 'data-eng', 'data-sci', 'ai-eng', 'swe'] },
-    { name: 'Business and projects', jobs: ['bizops', 'controls', 'pm', 'procure', 'logistics', 'ie', 'dc-capacity'] }
+    { name: 'Business and projects', jobs: ['bizops', 'controls', 'pm', 'procure', 'logistics', 'ie', 'dc-capacity'] },
+    { name: 'Any job: first calls, agencies and offers', jobs: ['calls'] }
   ],
 
   jobs: [
@@ -440,6 +441,32 @@ window.PATHS = {
           what: 'No employer on our list publishes one. The exercises are what the job does: a circuit, sellable power, a run-out date, and PUE in dollars.',
           more: ['dc-capacity', 'excel', 'dc-power'], less: ['pm-budget', 'reconcile'] },
         { id: 'final', kind: 'final' }
+      ] },
+
+    { id: 'calls', name: 'First calls and final steps, for any job', short: 'First calls and offers', role: 'support',
+      match: 'recruiter (call|screen)|phone screen|hr screen|staffing agency|agency call|contract.to.hire|\\bc2c\\b|corp.to.corp|\\bw-?2 contract|1099 contract|job offer|offer call|negotiat|reference check|background check|mandarin interview|bilingual interview',
+      also: ['Recruiter screen', 'Staffing agency call', 'Contract-to-hire', 'Job offer'],
+      about: 'The first calls and the last steps of any hiring process: the recruiter and hiring manager screens, staffing agencies and contracts, pay, the offer and its checks, and interviews in Mandarin.',
+      sure: 'From the guide "Recruiter calls, staffing agencies, pay and offers": laws and government pages, employer and agency pages, surveys of 1,000 to 1,500 hiring managers, and career guides. No survey counts how often each question comes up, so the order is a judgment from those sources. (Research note 42)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', name: 'Recruiter screen',
+          more: ['recruiter', 'hire-intro', 'hire-leaving', 'hire-auth', 'hire-pay', 'why', 'hire-fit'], review: ['hire'] },
+        { id: 'manager', kind: 'manager', more: ['hire-manager', 'project', 'hire-fit', 'why', 'questions'], review: ['hire'] },
+        { id: 'agency', name: 'A call with a staffing agency', short: 'Staffing agency', time: 'often a short call',
+          what: 'A recruiter at an agency calls about a contract or contract-to-hire job. They want your rate and its tax type, your start date, interview times and your consent to submit you. Ask who the client is before you give a rate.',
+          more: ['hire-agency', 'hire-rtr', 'hire-intro', 'hire-auth'], less: ['hire-pay', 'hire-leaving'], review: ['hire'] },
+        { id: 'offer', name: 'The offer call and the negotiation', short: 'Offer and negotiation', time: 'a few short calls over a few days',
+          what: 'Usually a call first, then the written offer. Thank them, ask for it in writing, ask for time to decide, and ask once for one number with a reason.',
+          more: ['hire-offer', 'hire-checks'], less: ['hire-pay', 'offer'], review: ['hire'] },
+        { id: 'checks', name: 'Background check, references and Form I-9', short: 'Checks and Form I-9', time: 'from a few days to a few weeks after you accept',
+          what: 'Most offers depend on a background check, references and Form I-9. You give written permission for the check, choose your Form I-9 documents, and warn your references before they get a call.',
+          more: ['hire-checks'], less: ['hire-auth', 'offer'], review: ['hire'] },
+        { id: 'after', name: 'After any round: thank-you notes and follow-up', short: 'After a round', time: 'a few minutes, the same day',
+          what: 'A short thank-you note the same day, then one follow-up when the date they gave passes. Ask in every round when you will hear back.',
+          more: ['hire-follow', 'questions'], review: ['hire'] },
+        { id: 'mandarin', name: 'A Mandarin check, or an interview at a Taiwanese or Chinese firm', short: 'Mandarin interview', time: 'often a few minutes inside another round',
+          what: 'Most checks are informal: someone switches to Mandarin for a few minutes. Large Taiwanese firms list Mandarin as a plus, not as a requirement.',
+          more: ['hire-mandarin', 'hire-intro'], less: ['hire-auth'], review: ['hire'] }
       ] }
   ]
 };

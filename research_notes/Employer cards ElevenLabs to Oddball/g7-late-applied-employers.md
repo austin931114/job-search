@@ -80,7 +80,12 @@ Legend: [E] employer page, [N] news or other, [C] candidate report. "Read as sea
 (to fill)
 
 ### Cited Findings
-(to fill)
+
+#### Keeper
+- Values on the careers page: Integrity, Innovation, Creativity, Boldness, Accountability, Collaboration (read 2026-12-23) [E] — [Keeper careers](https://www.keepersecurity.com/careers)
+- The About page says Keeper hires people who are coachable, intuitive, persistent and team driven. Read as a search summary [E] — [Keeper, About](https://keepersecurity.com/about)
+- Employee reviews are split: one sales employee praised a culture of winning; a former employee called it cold and transactional, and Keeper replied that its culture is about collaboration, innovation and accountability. Built In's AI-written summaries describe a fast, often high-pressure pace. Read as search summaries [C, N] — [Glassdoor employee review](https://www.glassdoor.com/Reviews/Employee-Review-Keeper-Security-E748901-RVW103704150.htm); [Built In, Keeper culture](https://builtin.com/company/keeper-security-inc/faq/culture-values)
+- Reported behavioral question (prep site, not a candidate report): turn a dissatisfied customer into an advocate [N] — [InterviewPrep, Keeper Security interview questions](https://interviewprep.org/keeper-security-interview-questions/)
 
 ### Inferences
 (to fill)
@@ -94,7 +99,16 @@ Legend: [E] employer page, [N] news or other, [C] candidate report. "Read as sea
 (to fill)
 
 ### Cited Findings
-(to fill)
+
+#### Keeper
+- Keeper sells zero-knowledge, zero-trust password, passkey, secrets, remote connection and privileged access management; core offering KeeperPAM; in the Gartner Magic Quadrant for PAM; 23 languages, sold in 150+ countries (as of 2026-12-22) [E] — [Keeper posting](https://job-boards.greenhouse.io/keepersecurity/jobs/4566217009)
+- 2026 retrospective (2026-12-21): more than 100,000 enterprise customers and 5 million paid users; 2026 launches include Keeper Developer Center (December 2026), KeeperDB (a database client with a built-in AI agent), Self-Managed Keeper (on-premises for air-gapped sites), agentic AI governance in Endpoint Privilege Manager, an agent kit, a JetBrains extension, a Wiz integration, a Microsoft Power Platform connector, KeeperPAM approval workflows, Universal Secrets Sync, and access controls in Slack, Teams and Google Chat with ServiceNow, Freshservice and Jira apps; a 2026 MSP partner program; Gartner named Keeper the second fastest-growing security software vendor (2025 market share, report of 2026-05-11) and placed it in the 2026 PAM Magic Quadrant (2026-10-21); CEO and co-founder Darren Guccione, CTO and co-founder Craig Lurey; no leadership change announced [E] — [PR Newswire, Keeper 2026 retrospective](https://www.prnewswire.com/news-releases/keeper-security-2026-retrospective-identity-security-in-the-agentic-era-302972369.html)
+- ARR passed $225 million (2026-07-09); KeeperPAM launched February 2025 with 10x year-over-year revenue growth since; more than 95,000 organizations then, about 850 new organizations a month; profitable and debt free; the CEO spoke of a path to $1 billion ARR that would give "optionality for a public offering" (no IPO filing) [E] — [Keeper blog, $225M ARR](https://www.keepersecurity.com/blog/2026/07/09/keeper-passes-225m-in-arr-as-ai-native-identity-security-takes-off/)
+- New North America sales leaders for private and public sector named 2026-09-03 [E] — [Keeper blog, sales leaders](https://www.keepersecurity.com/blog/2026/09/03/keeper-names-jessica-krowel-and-bill-grabner-to-lead-north-america-private-and-public-sector-sales/)
+- Self-Managed Keeper launched November 2026 (search summary) [N] — [SecurityBrief UK, Keeper tag](https://securitybrief.co.uk/tag/keeper-security)
+- Offices: El Dorado Hills CA, Chicago IL (headquarters), Cork Ireland, Tokyo Japan; remote hiring across most US states (read 2026-12-23) [E] — [Keeper careers](https://www.keepersecurity.com/careers)
+- Customer counts differ by release (93,000 on the careers page; 95,000 in July 2026; 100,000 in December 2026). Use the latest company figure with its date.
+- Funding, layoffs, acquisitions: none found in 2025 or 2026 searches (2026-12-23).
 
 ### Inferences
 (to fill)

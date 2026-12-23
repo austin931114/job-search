@@ -106,7 +106,14 @@ window.DATA_FILES = {
     "data/interview/revops-review.js",
     "data/interview/revops-topics-1.js",
     "data/interview/revops-topics-2.js",
-    "data/interview/revops-practice.js"
+    "data/interview/revops-practice.js",
+    "data/interview/hire-sources.js",
+    "data/interview/hire-review.js",
+    "data/interview/hire-topics-1.js",
+    "data/interview/hire-topics-2.js",
+    "data/interview/hire-topics-3.js",
+    "data/interview/hire-topics-4.js",
+    "data/interview/hire-practice.js"
   ],
   "questions": [
     "data/q/networking.js",
@@ -309,7 +316,8 @@ window.DATA_FILES = {
     "data/t/saas.js",
     "data/t/looker.js",
     "data/t/aidata.js",
-    "data/t/design.js"
+    "data/t/design.js",
+    "data/t/hiring.js"
   ],
   "guide": [
     "data/guide/support.js",

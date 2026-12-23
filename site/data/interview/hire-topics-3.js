@@ -1,0 +1,274 @@
+// First calls and final steps, part 3c: pay (the expectations question, Virginia's pay rules, market pay) and
+// Mandarin (Taiwanese and Chinese firms in the US, the language check, technical terms). Practice phrases in Mandarin
+// were composed for practice, not taken from a source. Every company and number in a sample answer is made up.
+(function () {
+  var G = window.INTERVIEW.hire;
+  G.topics = G.topics.concat([
+    // ------------------------------------------------------------ pay
+    {
+      id: "expect",
+      group: "pay",
+      imp: "more",
+      title: "\"What are you expecting?\"",
+      terms: ["pay-transparency"],
+      see: "se#t-pay",
+      what: "Almost every recruiter screen asks it, often in the first ten minutes. In a 2026 survey, 82% of hiring managers had stopped replying to a candidate whose pay expectations were above the budget. [[rgtrends]] The 2026 advice is the same in most guides: research the market first, ask for the employer's range, and if you must give a number, give a narrow range whose bottom is a number you would accept. [[indeed_salary]] In Virginia, the range printed in the posting now gives you the anchor. [[va_payrange]]",
+      table: {
+        head: ["Situation", "What to say"],
+        rows: [
+          ["The posting shows a range", "\"I saw the range of A to B. From what I know so far, I'd expect to land in the middle to upper part of it.\""],
+          ["No range is posted", "\"Could you share the range budgeted for this role?\""],
+          ["They insist on your number", "\"Based on the market for this kind of role in Northern Virginia, I'm looking at X to Y in base, depending on the level and the rest of the package.\""],
+          ["\"What are you making now?\" for a Virginia job", "\"I'd rather keep the focus on this role. Let's work from the range for this position.\""],
+          ["A contract role", "Answer with an hourly rate, and say whether it is W2 or corp-to-corp"]
+        ]
+      },
+      more: [
+        "**The bottom of your range is what they hear.** Give a range only if you would accept its bottom. [[indeed_salary]]",
+        "**Never naming a number first is the classic advice.** It comes from a well-known 2012 essay. [[kalzumeus]] In 2026, with a range in most postings, the practical move is to anchor on the employer's own range instead.",
+        "**Declining to share pay history is normal.** In a 2020 survey of job seekers, 17% never disclosed their pay and 58% followed salary history bans, so saying no rarely stands out. [[agan]]",
+        "**Pin down the level.** A wide range covers several levels, so ask which level the role is and where people at that level usually start. \"Market pay for your job families\" shows how wide the ranges run.",
+        "**County jobs start low in the range.** At Fairfax County, new hires normally start at the minimum, can be offered up to the midpoint, and need extra approvals above it. [[fairfax_faq]]",
+        "**Contract roles are priced by the hour.** \"The hourly rate, and turning it into a salary\" shows how to compare a rate with a salary."
+      ],
+      breaks: [
+        "A number with no research behind it.",
+        "Your old salary, offered without being asked.",
+        "\"Whatever is fair\", which leaves the anchor to them.",
+        "A range whose bottom you would not accept."
+      ],
+      checks: [
+        "Before every screen, write down the posted range and the number you will say.",
+        "Look up the market band for the job family.",
+        "Decide your lowest acceptable base before the call."
+      ],
+      next: [
+        { q: "\"That's above our range.\"", a: "\"Thanks for telling me. What is the range? If the base is fixed, I'd like to understand the bonus and the rest of the package before we rule it out.\"" },
+        { q: "\"Can you give me a single number?\"", a: "One number from inside the range, near the middle or the upper part, with a reason: the level, or a skill the posting names." }
+      ],
+      q: "\"Before we go further, what are your salary expectations?\"",
+      a: "Thanks for asking early, it saves us both time. I saw the posted range of [the posted range], and from what I know about the role so far, I'd expect to land in the [middle or upper part] of it, given my experience with [the skill the posting names first]. Could you tell me how the level is set for this role, and where people at that level usually start? Base pay matters most to me, but I'm also interested in the bonus, the 401(k) match and the benefits, so I'm open to talking about the full package once we both know the fit is right. Is that range still current for this opening?",
+      basis: "frame",
+      own: "If no range is posted, ask for it first. Your own numbers are kept outside this public site.",
+      s: "rgtrends indeed_salary va_payrange kalzumeus agan fairfax_faq"
+    },
+    {
+      id: "paylaw",
+      group: "pay",
+      imp: "more",
+      title: "Virginia's pay rules: posted ranges and no salary history",
+      terms: ["pay-transparency", "salary-history-ban"],
+      what: "Since July 1, 2026, Virginia Code section 40.1-28.7:12 requires employers to put the pay, or a good-faith pay range, in every public and internal posting, including promotions and transfers. It bars them from asking about or relying on your pay history, and from retaliating if you decline to share it or ask for the range. [[va_payrange]] The law came from SB 215 and HB 636, signed by Governor Spanberger on April 22, 2026. [[va_law ebg]]",
+      table: {
+        head: ["The rule", "What it means for you"],
+        rows: [
+          ["A pay range in every posting", "A Virginia posting should show a range. If it doesn't, you may ask, and asking is protected"],
+          ["No pay history questions", "\"What are you making now?\" is a question a Virginia employer may not ask"],
+          ["Pay history you volunteer", "They may use it only to offer more than their first offer"],
+          ["Penalties", "The Attorney General can seek up to $1,000 for a first violation and up to $5,000 for each later one, and you can sue within one year"],
+          ["A posting without a range", "The employer gets 15 business days after written notice to fix it before anyone can sue"]
+        ]
+      },
+      more: [
+        "**Who it covers.** The text sets no size threshold, and law firms read it as covering all Virginia employers. It does not say whether it reaches remote jobs or public employers. [[va_payrange williamsmullen]]",
+        "**Remote jobs from other states.** Many remote US postings show a range because of laws in Colorado, California, Washington, New York, Illinois, Maryland, DC and other places. The reach differs: some laws cover any job that could be filled in the state, and New York also covers jobs outside the state that report to a New York office. [[ny_dol cooley]]",
+        "**Nearby rules.** Maryland covers jobs done at least partly in Maryland, including remote workers there. DC's rule, in force since June 30, 2024, covers DC jobs wherever the employer is based, and bans wage history questions. [[md_faq dc_oag]]",
+        "**No county rule.** No Fairfax or Loudoun County rule on pay ranges or salary history for private employers was found; the state law now does that job.",
+        "**The posting is a fixable mistake, not bad faith.** Because of the 15-day cure period, the useful move when a range is missing is simply to ask for it."
+      ],
+      breaks: [
+        "Arguing the law on a first call. A calm turn to the range works better.",
+        "Volunteering a past salary that sits below the range."
+      ],
+      checks: [
+        "Note whether each Virginia posting shows a range, and ask for it if not.",
+        "Practice the one-line answer to \"What are you making now?\"."
+      ],
+      next: [
+        { q: "A recruiter for a Virginia job asks your current salary.", a: "\"I'd rather keep the focus on this role. The posted range works for me.\" If they press: \"Virginia's law doesn't let employers ask that now, so let's work from the range.\"" },
+        { q: "A remote job from an employer in a state with no ban asks your pay history.", a: "The question may be legal there. You may still decline politely: \"I'd rather focus on the range for this role.\"" }
+      ],
+      q: "\"What are you making in your current or last role?\" (a Virginia job)",
+      a: "I'd rather keep the focus on this role and what it's worth. I saw the posted range of $95,000 to $120,000, and it works for me. Based on my experience with SQL, data pipelines and the cloud tools you listed, I'd expect to land in the upper half of it. If it helps, I can tell you what matters most to me in the package: the base first, then the bonus and the 401(k) match. Could you tell me how the level is set for this role, and where in the range a person with four years of experience usually starts?",
+      basis: "sample",
+      s: "va_payrange va_law ebg williamsmullen ny_dol cooley md_faq dc_oag"
+    },
+    {
+      id: "market",
+      group: "pay",
+      imp: "less",
+      title: "Market pay for your job families",
+      what: "The newest federal pay data are BLS figures for May 2025, released May 15, 2026. In the Washington metro area, median pay for these computer and business jobs runs about 10% to 43% above the US median. [[bls_oews]] For a mid-level candidate the realistic zone is the metro 25th percentile to the median; the 75th percentile is a stretch. The data count base pay and commissions, but not stock or most bonuses, so total pay at big tech firms runs higher. [[bls_oews]] Many newer titles have no BLS code, so use the closest code as the floor and a printed range from a similar posting as the ceiling.",
+      table: {
+        head: ["Job family", "Closest BLS occupation", "DC metro, 25th percentile to median", "A printed range, December 2026"],
+        rows: [
+          ["Cloud and technical support", "User support; systems administrators", "$61,470 to $77,860; $98,650 to $125,430", "AWS Support Engineer II, Herndon: $95,600 to $160,000 [[amz_se2]]"],
+          ["Data center technician", "No good code (office machine repairers: $43,680 to $53,420)", "Use postings instead", "Amazon data center technician, Louisa: $30.91 to $54.18 an hour [[amz_dct]]"],
+          ["DevOps, IT and governance", "Systems administrators; systems analysts", "$98,650 to $125,430; $99,690 to $127,040", "None read"],
+          ["Solutions, implementation, forward deployed", "Sales engineers", "$132,240 to $153,410", "Snowflake implementation engineer, remote: $119,000 to $156,400 [[snow]]"],
+          ["Data analyst, data scientist, BI, analytics engineer", "Data scientists; management analysts", "$105,700 to $132,200; $101,400 to $126,830", "Capital One senior data analyst, McLean: $111,200 to $126,900 [[c1_sda]]"],
+          ["Data engineer, AI engineer, software engineer", "Software developers", "$123,720 to $154,930", "Capital One Data Engineer 4, McLean: $197,300 to $225,100 [[c1_de4]]"],
+          ["Business operations, controls, program manager", "Management analysts; project management specialists", "$101,400 to $126,830; $95,150 to $127,030", "Amazon Tech Infra Program Manager II: $127,100 to $171,900 [[amz_tpm]]"],
+          ["Procurement and logistics", "Buyers and purchasing agents; logisticians", "$77,690 to $104,880; $81,410 to $104,330", "None read"],
+          ["Industrial engineer, capacity planner", "Industrial engineers; operations research analysts", "$98,410 to $117,600; $85,450 to $127,600", "None read"]
+        ]
+      },
+      more: [
+        "**The level drives pay more than the title word.** Capital One's associate project manager in McLean posts $81,700 to $93,300, below the metro 25th percentile for project managers, while Amazon's program manager II posts $127,100 to $171,900. [[c1_apm amz_tpm]]",
+        "**One range for several cities, or one range per city.** Amazon lists Dallas, Herndon and Seattle at the same range for support engineers, while Capital One prices McLean about 10% above Richmond, Plano and Chicago for the same data engineer level. [[amz_se2 c1_de4]]",
+        "**County government jobs.** Fairfax County's FY 2027 pay plan puts IT Technician II at $66,784 to $116,873 and Business Analyst II at $76,984 to $134,722, but new hires are normally offered between the minimum and the midpoint ($91,828 and $105,853). [[fairfax_plan fairfax_faq]]",
+        "**Hourly to yearly.** An hourly rate times 2,080 hours is a full year with no unpaid time: $30.91 to $54.18 an hour is about $64,300 to $112,700 a year, before overtime or shift pay."
+      ],
+      breaks: [
+        "Quoting a national median for a Northern Virginia job.",
+        "Comparing a senior posting's range with a mid-level offer."
+      ],
+      checks: [
+        "For each job family you apply to, note the metro band from the table.",
+        "Save the printed ranges of two similar postings."
+      ],
+      next: [
+        { q: "\"Where did you get that number?\"", a: "\"From the BLS figures for the Washington metro area, and the ranges posted for similar roles here.\" Name one posting." }
+      ],
+      q: "\"How did you arrive at your range?\"",
+      a: "I looked at two things. First, the federal wage data for the Washington metro area: for [the closest occupation], the middle of the market runs from about [the 25th percentile] to [the median]. Second, the ranges that similar employers post here, such as [one employer and its range]. With about [years] years of experience in [the skills this role needs], I'd place myself around [your point in the band]. That's why I said [your range]. I also know the level matters more than the title, so if this role is set at a different level than I assumed, I'm glad to hear how you see it, and to adjust.",
+      basis: "frame",
+      s: "bls_oews amz_se2 c1_sda fairfax_plan"
+    },
+    // ------------------------------------------------------------ Mandarin and bilingual interviews
+    {
+      id: "firms",
+      group: "mandarin",
+      imp: "less",
+      title: "Interviews at Taiwanese and Chinese firms in the US",
+      what: "Large Taiwanese tech employers usually list Mandarin as \"a plus\" or \"preferred\", not as a requirement. [[tsmc_post foxconn_post]] Near Northern Virginia, the clearest \"Mandarin required\" listings seen were technician and project roles at small data center service firms in Ashburn that serve Chinese clients. The big hiring by Taiwanese server makers (Foxconn, Quanta, Wistron, Wiwynn) is in Wisconsin, Texas and California, with a recruiting fair planned for the Washington, DC area. [[cna_fair]] No company publishes its full US process; candidates describe a recruiter screen, a hiring manager round, then technical or panel rounds, over about 2 to 4 weeks at TSMC and Lenovo, and longer at TikTok.",
+      table: {
+        head: ["What differs", "What to expect", "What to ask"],
+        rows: [
+          ["Language", "The interviewer may switch to Mandarin without warning", "\"Do team meetings run in Chinese or in English?\""],
+          ["Headquarters", "Daily contact with Taiwan or China, and calls in the late evening, US time", "\"What time are meetings with headquarters, Eastern time?\""],
+          ["Training", "TSMC may offer 6 to 12 months of training in Taiwan [[tsmc_post]]", "\"Is there a training period abroad, and how long is it?\""],
+          ["Hours and hierarchy", "Reports of long days and strict rules at some sites", "\"What are the usual hours, and is there on-call?\""],
+          ["Personal questions", "Age, marriage or hometown questions are routine in HR rounds in Taiwan, but risky for US employers", "Steer back to the work, politely"]
+        ]
+      },
+      more: [
+        "**Prepare your introduction and one project story in Mandarin.** Candidate reviews describe TikTok, Foxconn and TSMC interviews held partly or fully in Mandarin, sometimes with no warning.",
+        "**US law still applies.** Taiwanese firms in the US have faced suits over Mandarin-only meetings, documents in Chinese and strict management. [[wj_suits]] A 2024 class action against TSMC alleges a preference for Asian and Taiwanese workers; these are allegations, and TSMC denies wrongdoing. [[howington focus_tsmc]]",
+        "**Export and data rules.** A green card holder is a US person under both the deemed export rule and the Justice Department's Data Security Program, so working for a Chinese or Taiwanese firm's US unit does not by itself make you a \"covered person\". [[bis_deemed doj_dsp]] At TikTok, ask which entity a role sits in: the majority-American USDS joint venture (US data, the recommendation algorithm, trust and safety) or a TikTok global US entity (ads, e-commerce, marketing). [[tiktok_jv]]",
+        "**Ask about stability in a final round.** New US limits on Chinese drones, connected cars and AI chips shape these firms' business, so it is fair to ask how the team's work depends on them."
+      ],
+      breaks: [
+        "Freezing when the call switches to Mandarin.",
+        "Only mainland words with a Taiwan team, or the reverse.",
+        "Not asking about hours and calls with headquarters until after the offer."
+      ],
+      checks: [
+        "Practice your introduction and one project story in Mandarin, out loud.",
+        "Prepare the three questions on meeting language, time zones and training trips."
+      ],
+      next: [
+        { q: "The interviewer asks your age and whether you're married.", a: "Kindly, in Mandarin: 這部分我想先專注在跟工作有關的內容。 (Zhè bùfèn wǒ xiǎng xiān zhuānzhù zài gēn gōngzuò yǒuguān de nèiróng: I'd like to focus on the work first.) Then offer a project story." }
+      ],
+      q: "The hiring manager at a Taiwanese firm asks: \"Do you have any questions for us?\"",
+      a: "Yes, a few. First, what language do team meetings usually run in, and how much of the work is with the team in Taiwan? Second, what time do meetings with headquarters usually happen, Eastern time, and is there an on-call rotation? Third, is there a training period in Taiwan, and if so, how long is it, and is it for everyone in this role? And last, what would make someone in this role successful in the first six months, from your point of view? I'm asking because I'd like to work closely with headquarters, and I want to be sure I can plan for the hours and the travel.",
+      basis: "sample",
+      s: "tsmc_post foxconn_post cna_fair wj_suits howington bis_deemed doj_dsp tiktok_jv"
+    },
+    {
+      id: "langcheck",
+      group: "mandarin",
+      imp: "less",
+      title: "The Mandarin check, and bilingual roles",
+      what: "Most language checks are informal: the recruiter or the hiring manager switches to Mandarin, or asks you to talk in Chinese for a few minutes. Some employers buy short tests, such as AI-scored speaking tests, or official ACTFL tests, whose ratings come only from Language Testing International. [[actfl]] The level words come from the US government's ILR scale: limited working is ILR 2, and professional working, full professional, and native or bilingual line up with ILR 3, 4 and 5. [[ilr]] EEOC guidance allows a requirement to speak another language only when the job needs it. [[eeoc_no]]",
+      table: {
+        head: ["The posting says", "Roughly means", "What they will check"],
+        rows: [
+          ["Mandarin a plus, or preferred", "Useful with headquarters or clients", "A few minutes of conversation, if anything"],
+          ["Professional working proficiency", "About ILR 3: most work topics, formal and informal", "Talking about your work in Mandarin"],
+          ["Fluent, or native", "Works with headquarters without friction", "Your work, in Mandarin, at a natural pace; sometimes reading or writing"],
+          ["A bilingual support or client role", "You serve customers who speak Mandarin", "A short role play with a customer"]
+        ]
+      },
+      more: [
+        "**The weak spots for a speaker from Taiwan.** Spoken Mandarin is rarely the problem. The likely gaps are reading and writing Simplified characters, mainland technical words, and formal written business Chinese, if the role faces mainland teams. A role that faces Taiwan mainly needs Traditional characters and Taiwan terms.",
+        "**Bilingual work and pay.** Employers may assign bilingual staff to customers who speak that language, and federal law does not require extra pay for it, as long as the extra work is not unpaid hours. [[eeoc_no]] Ask in the screen whether the role pays a bilingual differential.",
+        "**Use the labels recruiters use.** LinkedIn's five levels are Elementary, Limited working, Professional working, Full professional, and Native or bilingual. Put Mandarin at your true level, with a line on where you used it at work.",
+        "**Mixing in English is normal.** If you don't know a technical word in Mandarin, say the English term inside the Mandarin sentence, such as API, pipeline or RAG. \"Mandarin terms for your field\" lists the words that change between Taiwan and the mainland."
+      ],
+      breaks: [
+        "Claiming a written level you can't show in a short test.",
+        "Struggling through a hard technical point in Mandarin when you could ask to give that part in English."
+      ],
+      checks: [
+        "Say your introduction in Mandarin twice: with Taiwan words, then with mainland words.",
+        "Read a short technical text in Simplified characters aloud, such as a product page."
+      ],
+      next: [
+        { q: "\"Can we switch to Mandarin for a few minutes?\"", a: "\"當然可以。\" (Dāngrán kěyǐ: of course.) Then give your introduction and one project, at a natural pace." },
+        { q: "You'd rather answer the technical part in English.", a: "技術的部分我可以用英文回答嗎？有些專有名詞我比較習慣用英文。 (Jìshù de bùfèn wǒ kěyǐ yòng Yīngwén huídá ma? May I answer the technical part in English? I'm more used to some terms in English.)" }
+      ],
+      q: "\"Our team works with headquarters in Taiwan. How would you rate your Mandarin, and how have you used it at work?\"",
+      a: "[Your level, for example: Mandarin is my first language], so speaking and listening are [at a native level]. I read and write [Traditional characters fluently], and I read [Simplified characters well, though I write them more slowly]. At work, I've used it [where you really used it: with a client, a vendor, a team in Asia], for example when I [one true example]. I'm used to switching between the two languages, so in a meeting I can explain a technical point in Mandarin and then write the follow-up in English for the US team. If it helps, we can switch to Mandarin now for a few minutes, and you can judge for yourself.",
+      basis: "frame",
+      s: "actfl ilr eeoc_no"
+    },
+    {
+      id: "mterms",
+      group: "mandarin",
+      imp: "less",
+      title: "Mandarin terms for your field",
+      what: "Most core software, data and AI words differ between Taiwan and the mainland, and so do some everyday work words that matter in an interview, such as project, support, quality and user. [[cg_it]] Many supply chain and data center words are the same word in both places, in a different script. AI words are still settling: since March 2026, mainland standards recommend 词元 (cíyuán) for an LLM token, and mainland usage favors 智能体 (zhìnéngtǐ) for an agent. [[gmw]] With a mainland team, a speaker from Taiwan is understood with Taiwan words, but switching the top pairs sounds natural and avoids small confusions.",
+      table: {
+        head: ["English", "Taiwan (Traditional)", "Mainland (Simplified)", "Note"],
+        rows: [
+          ["data; database", "資料 zīliào; 資料庫 zīliàokù", "数据 shùjù; 数据库 shùjùkù", "Comes up in almost every answer"],
+          ["program; code", "程式 chéngshì; 程式碼 chéngshìmǎ", "程序 chéngxù; 代码 dàimǎ", ""],
+          ["software; hardware", "軟體 ruǎntǐ; 硬體 yìngtǐ", "软件 ruǎnjiàn; 硬件 yìngjiàn", ""],
+          ["algorithm", "演算法 yǎnsuànfǎ", "算法 suànfǎ", ""],
+          ["server", "伺服器 sìfúqì", "服务器 fúwùqì", ""],
+          ["network", "網路 wǎnglù", "网络 wǎngluò", ""],
+          ["cloud computing", "雲端運算 yúnduān yùnsuàn", "云计算 yún jìsuàn", ""],
+          ["data warehouse", "資料倉儲 zīliào cāngchǔ", "数据仓库 shùjù cāngkù", ""],
+          ["API", "應用程式介面", "应用程序接口", "Usually just said as API"],
+          ["debugging; log file", "除錯 chúcuò; 紀錄檔 jìlùdǎng", "调试 tiáoshì; 日志 rìzhì", "Support and DevOps answers"],
+          ["artificial intelligence", "人工智慧 réngōng zhìhuì", "人工智能 réngōng zhìnéng", ""],
+          ["large language model", "大型語言模型 dàxíng yǔyán móxíng", "大语言模型, or 大模型 dà móxíng", ""],
+          ["AI agent", "AI 代理 AI dàilǐ, or 代理程式", "智能体 zhìnéngtǐ", "Still settling in both places"],
+          ["chip", "晶片 jīngpiàn", "芯片 xīnpiàn", "Chip and server makers"],
+          ["technical support", "技術支援 jìshù zhīyuán", "技术支持 jìshù zhīchí", ""],
+          ["project", "專案 zhuān'àn", "项目 xiàngmù", ""],
+          ["quality; quality control", "品質 pǐnzhí; 品管 pǐnguǎn", "质量 zhìliàng; 质量控制", ""],
+          ["information; user", "資訊 zīxùn; 使用者 shǐyòngzhě", "信息 xìnxī; 用户 yònghù", ""],
+          ["document; file", "文件 wénjiàn; 檔案 dǎng'àn", "文档 wéndàng; 文件 wénjiàn", "文件 means document in Taiwan, but file on the mainland"],
+          ["optimize; access permissions", "最佳化 zuìjiāhuà; 存取權限 cúnqǔ quánxiàn", "优化 yōuhuà; 访问权限 fǎngwèn quánxiàn", ""],
+          ["stakeholder", "利害關係人 lìhài guānxìrén", "利益相关者 lìyì xiāngguānzhě", "Program and supply chain roles"],
+          ["data center; rack", "資料中心 zīliào zhōngxīn; 機櫃 jīguì", "数据中心 shùjù zhōngxīn; 机柜 jīguì", "Data center roles"],
+          ["UPS; cooling", "不斷電系統 bùduàndiàn xìtǒng; 散熱 sànrè", "不间断电源 bùjiànduàn diànyuán; 制冷 zhìlěng", "Data center roles"],
+          ["Same word in both: machine learning, RAG, fine-tuning, root cause analysis, lead time, procurement, milestone", "機器學習, 檢索增強生成, 微調, 根本原因分析, 前置時間, 採購, 里程碑", "机器学习, 检索增强生成, 微调, 根本原因分析, 前置时间, 采购, 里程碑", "Only the script changes"]
+        ]
+      },
+      more: [
+        "**English inside a Mandarin sentence is safe.** API, pipeline, deploy, RAG and SLA are commonly said in English in both places.",
+        "**Default to Taiwan words with a Taiwanese firm.** With TSMC, Foxconn, Quanta, Wistron or Delta, Taiwan wording is the natural default. With a team run from the mainland, switching the words in this table is enough; you don't need a mainland accent.",
+        "**Some pairs are tendencies, not rules.** The shared Wikipedia list itself notes that 文件 and 檔案 are used interchangeably in practice. [[cg_it]]",
+        "**Many term cards on this site have Mandarin too.** The terms page shows the Taiwan and mainland forms on those cards, and has a Mandarin recall mode."
+      ],
+      breaks: [
+        "Saying 文件 to a mainland team when you mean a file, not a document.",
+        "Translating every English term, which sounds stiff in tech talk."
+      ],
+      checks: [
+        "Say each pair in the table out loud, both ways.",
+        "Tell one project story twice: once with Taiwan words, once with mainland words."
+      ],
+      next: [
+        { q: "You hear 智能体 in a question from a mainland team.", a: "It means an AI agent. In Taiwan you would more often say AI 代理 or 代理程式." }
+      ],
+      q: "Describe one of your projects in Mandarin, with Taiwan words.",
+      a: "Taiwan words: 我之前負責一個專案，目標是把每天的報表從手動改成自動化。我負責設計資料流程和寫程式，最後把處理時間縮短了一半。 Pinyin: Wǒ zhīqián fùzé yí ge zhuān'àn, mùbiāo shì bǎ měitiān de bàobiǎo cóng shǒudòng gǎichéng zìdònghuà. Wǒ fùzé shèjì zīliào liúchéng hé xiě chéngshì, zuìhòu bǎ chǔlǐ shíjiān suōduǎn le yíbàn. In English: I led a project to turn the daily reports from manual work into an automated process. I designed the data flow and wrote the code, and in the end we cut the processing time in half. With a mainland team, say 项目, 数据 and 代码 instead of 專案, 資料 and 程式.",
+      basis: "sample",
+      s: "cg_it gmw"
+    }
+  ]);
+})();

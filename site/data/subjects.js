@@ -17,7 +17,7 @@
 window.SUBJECTS = [
   { id: 'talk', name: 'The interview itself', list: [
     { id: 'recruiter', name: 'The recruiter call', can: 'Say who you are in one minute, why you want this job, and ask which rounds come next.',
-      read: 'se#recruiter', also: 'support#r-path' },
+      read: 'hire#screen hire#aiscreen se#recruiter', also: 'support#r-path' },
     { id: 'why', name: 'Why this job, and why them?', can: 'Give a reason that fits your past, and one thing about the company that you looked up.',
       read: 'support#y-why se#why support#y-product support#p-why', q: 'sp-03' },
     { id: 'project', name: 'Walk me through your project', can: 'Tell one project in three to five minutes: the problem, your choice, the result, and what you would change.',
@@ -40,7 +40,7 @@ window.SUBJECTS = [
     { id: 'tests', name: 'Online tests', can: 'Know which kinds there are, and practice the kind that the recruiter names.',
       read: 'se#assessment', links: [['Work styles drill (Amazon)', 'workstyles.html']], term: 'work-style-assessment work-sample-simulation' },
     { id: 'questions', name: 'Your questions to them', can: 'Ask three questions that only somebody who prepared would ask.',
-      read: 'se#ask support#g-ask' },
+      read: 'hire#ask se#ask support#g-ask' },
     { id: 'offer', name: 'Pay, references and the offer', can: 'Give a range, ask for time, and know what a reference call is about.',
       read: 'se#pay se#close' },
     { id: 'practice', name: 'How to practice, and why people get a no', can: 'Practice out loud on real systems, and avoid the reasons that others name for a no.',
@@ -71,6 +71,32 @@ window.SUBJECTS = [
       read: 'it-hire' }
   ] },
 
+  { id: 'hire', name: 'First calls, agencies and offers', list: [
+    { id: 'hire-intro', name: 'Tell me about yourself', can: 'Say who you are in about 60 seconds, in three parts, with one version for each kind of job you apply to.',
+      read: 'hire#intro' },
+    { id: 'hire-manager', name: 'The hiring manager screen', can: 'Walk through one project in depth, say why this team, and show how you work.',
+      read: 'hire#manager', also: 'se#manager' },
+    { id: 'hire-leaving', name: 'Why you left, and what you have done since', can: 'Explain a layoff or a gap, and your freelance work, in a few true sentences, then move on to this job.',
+      read: 'hire#gap hire#freelance' },
+    { id: 'hire-fit', name: 'A new kind of job, less pay, or "overqualified"', can: 'Give the pull toward the new work, proof that you have done some of it, and a reason to stay.',
+      read: 'hire#switch hire#lesspay hire#overq', also: 'se#why' },
+    { id: 'hire-auth', name: 'Work authorization and citizenship', can: 'Answer the two authorization questions, say where citizenship is really required, and handle a question that should not be asked.',
+      read: 'hire#auth hire#citizen hire#illegal', term: 'knockout-question us-person' },
+    { id: 'hire-agency', name: 'Staffing agency calls, contracts and rates', can: 'Ask four questions before you give a rate, compare W2, 1099 and corp-to-corp, and turn any hourly rate into a salary.',
+      read: 'hire#agencycall hire#contracts hire#rate hire#c2h', term: 'w2-contract contract-1099 corp-to-corp contract-to-hire bill-rate vendor-management-system' },
+    { id: 'hire-rtr', name: 'Agency submissions and your personal data', can: 'Confirm a right to represent only for one named job, avoid a duplicate submission, and keep your SSN and ID copies until after an offer.',
+      read: 'hire#rtr hire#pii', term: 'right-to-represent duplicate-submission' },
+    { id: 'hire-pay', name: "The pay question, Virginia's pay law and market pay", can: 'Ask for the range first, give a narrow range inside it, and know what a Virginia employer must post.',
+      read: 'hire#expect hire#paylaw hire#market', also: 'se#pay', term: 'pay-transparency salary-history-ban' },
+    { id: 'hire-offer', name: 'Negotiating and comparing offers', can: 'Ask once for one number with a reason, compare offers on one year of cash, and value startup options at zero.',
+      read: 'hire#negotiate hire#compare hire#equity', term: 'sign-on-clawback vesting-cliff strike-price' },
+    { id: 'hire-checks', name: 'From the offer to your first day', can: 'Get the offer in writing, ask for time, and know your rights in the background check, the reference calls and Form I-9.',
+      read: 'hire#timeline hire#checks hire#i9 hire#sign', also: 'se#close', term: 'contingent-offer exploding-offer adverse-action form-i-9 e-verify' },
+    { id: 'hire-follow', name: 'Thank-you notes and follow-up', can: 'Send a short note the same day, and follow up at the right times without pestering.',
+      read: 'hire#follow' },
+    { id: 'hire-mandarin', name: 'Interviews in Mandarin, and at Taiwanese and Chinese firms', can: 'Know how these firms interview, pass a short check in Mandarin, and use the technical terms of Taiwan or the mainland.',
+      read: 'hire#firms hire#langcheck hire#mterms' }
+  ] },
   { id: 'customer', name: 'Working with customers', list: [
     { id: 'roleplay', name: 'The interviewer plays the customer', can: 'Take a complaint, ask the right questions, and keep the customer calm while you search.',
       read: 'support#r-role network#roleplay network#down support#u-call support#p-line', cases: 'support#s-live-role', q: 'sp-02 sp-06 sp-16 sp-19', rest: 'customers', ex: 'sup-j15 sup-j16 sup-j17 sup-m03' },

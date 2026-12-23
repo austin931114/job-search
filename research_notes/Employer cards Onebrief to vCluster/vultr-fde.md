@@ -113,7 +113,7 @@ Vultr is a privately held cloud and GPU infrastructure provider founded by David
 
 ### Cited Findings
 - From Vultr's postings: 33 cloud data center locations; "hundreds of thousands of active customers across 185 countries"; Cloud Compute, Cloud GPU, Bare Metal and Cloud Storage; "In December 2024 Vultr announced an equity financing at a $3.5 billion valuation."; "Founded by David Aninowsky and self-funded for over a decade, Vultr has grown to become the world's largest privately-held cloud infrastructure company." (a company claim) (as of 2026-12-23; [Vultr Ashby feed](https://api.ashbyhq.com/posting-api/job-board/Vultr?includeCompensation=true)).
-- Funding: the December 2024 round was reported at $333 million, led by LuminArx and AMD Ventures; a $329 million credit financing followed in June 2025 "to expand global AI infrastructure" (via report 026, citing [DCD](https://www.datacenterdynamics.com/en/news/vultr-completes-333m-financing-with-luminarx-and-amd-ventures-values-company-at-35bn) and [Business Wire](https://www.businesswire.com/news/home/20250623608954/en/Vultr-Secures-329-Million-in-Credit-Financing-to-Expand-Global-AI-Infrastructure-and-Cloud-Computing-Platform/); both returned 403 on 2026-12-23, not re-read). Report 026 also mentions a 33rd region in Milan in 2026, without a link.
+- Funding: the December 2024 round was reported at $333 million, led by LuminArx and AMD Ventures; a $329 million credit financing followed in June 2025, to expand its global AI infrastructure and cloud platform per the Business Wire headline (via report 026, citing [DCD](https://www.datacenterdynamics.com/en/news/vultr-completes-333m-financing-with-luminarx-and-amd-ventures-values-company-at-35bn) and [Business Wire](https://www.businesswire.com/news/home/20250623608954/en/Vultr-Secures-329-Million-in-Credit-Financing-to-Expand-Global-AI-Infrastructure-and-Cloud-Computing-Platform/); both returned 403 on 2026-12-23, not re-read). Report 026 also mentions a 33rd region in Milan in 2026, without a link.
 - From a secondary source read on 2026-12-23 by the repo's industry note (`research_notes/Industry knowledge for interviews/cloud-datacenter.md`, lines 134, 135, 728 and 863 to 869; [Wikipedia, Vultr](https://en.wikipedia.org/wiki/Vultr), citing Reuters, Bloomberg, CNBC, the WSJ and Techzine): founded in 2014, based in West Palm Beach, Florida; the June 2025 credit came from Bank of America, Citi and Goldman Sachs; on December 2, 2025 Vultr said it plans to spend more than $1 billion on a 50 MW cluster of AMD chips in Ohio; and an order of AMD "Helios" racks from HPE was reported at $1.2 billion (Techzine, dated October 1, 2026). Not re-read for this note.
 - Vultr's blog, December 2026: a Vultr app for Slack that gives access to Vultr Support (Dec 9); Vultr IAM upgrades and a listing in the Okta Integration Network (Dec 9); support for a US AI exports program through AMD and NVIDIA technology consortia (Dec 9); VX1 CPU-optimized instances and new Block Storage and File System options (Dec 10); a sovereign cloud report and Gartner's infrastructure conference (Dec 17) (read 2026-12-23; [Vultr blog](https://blogs.vultr.com/)).
 - Hiring: 73 listed jobs on 2026-12-23, including data center technician and site manager roles in Springfield (OH), Lithia Springs (GA), Kansas City (MO), Eagan (MN), Piscataway (NJ), Royse City (TX), Wise (VA), Pryor (OK) and East Wenatchee (WA), a construction lead in Pecos (TX), and operations roles in Chennai, India (same feed).
@@ -203,6 +203,21 @@ The skill gap on GPU, BMC and fabrics is the main risk, then the shift pattern. 
 
 ### Gaps
 - None.
+
+## 10. Rules on AI tool use during interviews
+
+### Takeaway
+None found. Vultr's postings and careers page say nothing about AI tools in interviews or exercises.
+
+### Cited Findings
+- The posting's "INCLUSION & PRIVACY" text covers equal opportunity, a background check only after an accepted offer, and applicant data privacy, with no rule on AI tools (as of 2026-12-23; [Vultr Ashby feed](https://api.ashbyhq.com/posting-api/job-board/Vultr?includeCompensation=true)).
+- The one Vultr candidate report on record does not mention AI tools (section 1).
+
+### Inferences
+- Expect to reason aloud without an assistant in live troubleshooting questions. If a written or take-home exercise appears, ask the recruiter whether AI tools are allowed before using one.
+
+### Gaps
+- No rule either way, and no report either way.
 
 ## Coverage
 

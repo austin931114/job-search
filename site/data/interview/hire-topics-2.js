@@ -1,0 +1,600 @@
+// First calls and final steps, part 3b: the hard questions (the gap, the switch, pay, overqualified, freelance work,
+// work authorization, citizenship, personal questions) and the offer (negotiating, comparing, stock options, the timeline,
+// background checks and references, Form I-9, what you sign). Every company and number in a sample answer is made up.
+(function () {
+  var G = window.INTERVIEW.hire;
+  G.topics = G.topics.concat([
+    // ------------------------------------------------------------ hard questions
+    {
+      id: "gap",
+      group: "hard",
+      imp: "more",
+      title: "Why did you leave, and what have you done since?",
+      what: "Recruiters ask it in nearly every first call, and the hiring manager often asks again. Layoffs were common: US employers announced 1.2 million job cuts in 2025, and tech cuts from January to November 2026 were 16% above the same months of 2025. [[challenger25 challenger26]] In November 2026, 28% of unemployed people had been looking for 27 weeks or more. [[bls_ted]] So a long search is not unusual, but it still needs a short, true answer: 63% of hiring managers say a gap raises questions that deserve an explanation, and only 12% treat it as a big negative. [[rgtrends]]",
+      table: {
+        head: ["They ask", "Say", "Don't say"],
+        rows: [
+          ["\"Why did you leave?\"", "The role ended in a restructuring, in a month and year. One sentence.", "A story about the company's mistakes"],
+          ["\"Were you laid off?\"", "Yes, and the true scope: my team, or a group of roles", "\"I resigned\" or \"I left to freelance\", when it isn't true"],
+          ["\"What have you done since?\"", "The real work: contract projects, hours, results, and what you studied", "\"Just looking\", or work you can't back up"],
+          ["\"Why is it taking so long?\"", "You have been choosing roles carefully, and contract work kept you busy", "Market numbers as an excuse"]
+        ]
+      },
+      more: [
+        "**Two or three sentences, then turn to the job.** A university career office advises an answer that is honest, brief and about what comes next, and says a gap of a few months needs no explanation. If you are asked directly, say yes calmly, and if it is true, add that it was not about performance. [[wgu]]",
+        "**Show what filled the time.** In a 2026 experiment with 294 recruiters, the penalty for a break faded as the break lay further back, and the authors' review of earlier studies found that productive activity, such as training, removes most of the penalty for a long time out of work. [[iza]]",
+        "**Never say you resigned when you were laid off.** In a 2026 survey of 1,000 laid-off workers, half had told someone they resigned. [[rg_layoffs]] A reference call or an employment check can show the truth, and a false answer can cost the offer.",
+        "**Contract work changes the story.** If you kept working on contract after a full-time role ended, the gap is in full-time employment, not in work. Claim only the real hours, clients and dates. \"Tell me about your freelance work\" explains how that work gets checked.",
+        "**The numbers are for you, not for them.** Use one short phrase at most, such as \"there were wide cuts in tech this year\". More than that sounds like an excuse."
+      ],
+      breaks: [
+        "A long answer that explains every step of the restructuring.",
+        "Anger at the old employer, or at the market.",
+        "Rounding part-time contract work up to full time.",
+        "A different reason on the application form, the resume and the call."
+      ],
+      checks: [
+        "Write the one-sentence reason, with the month and year, and say it the same way everywhere.",
+        "List what you did since: projects, hours a week, results, courses.",
+        "If a form asks for the reason you left, pick the accurate option, such as Position eliminated, never Resigned.",
+        "Ask a former manager now whether they will be a reference."
+      ],
+      next: [
+        { q: "\"Was it about performance?\"", a: "Only if it is true: \"No. My whole team was affected, and my manager there will be a reference.\"" },
+        { q: "\"Why haven't you found something yet?\"", a: "\"I've kept doing contract work, and I've been choosing carefully which full-time roles to go after. This one is a close fit because...\" Then name one must-have from the posting." },
+        { q: "\"Have you been working at all?\"", a: "The true answer, with hours and one result. If not, say what you studied or built, and stop there." }
+      ],
+      q: "\"I see your last full-time role ended this year. What happened, and what have you been doing since?\"",
+      a: "My full-time role at [employer] ended in [month and year], when [the company cut a group of roles in a restructuring]. [Only if true: it wasn't about performance, and my manager there is one of my references.] Since then I've kept working as [your contract title], about [true hours] a week, mostly [the kind of work]. The project I'd point to is [one project], where [the result, with its number]. I've also been [a course, a certificate or a project] to get ready for [this kind of role]. I've been choosing carefully which full-time roles to go after, and this one stands out because [one must-have from the posting that matches your work]. I can start [your true start date].",
+      basis: "frame",
+      own: "Your own version, with the real dates, is kept outside this public site.",
+      s: "challenger26 bls_ted rgtrends wgu iza rg_layoffs"
+    },
+    {
+      id: "switch",
+      group: "hard",
+      imp: "more",
+      title: "Why this kind of job, after AI engineering?",
+      see: "se#t-why support#t-y-why",
+      what: "Every application in a new job family invites this question, from the recruiter and again from the manager. Behind it are three worries: you will leave soon, you lack the experience, or you will slow the team while you learn. [[bu_change]] In a 2025 survey of 1,000 hiring decision makers, 74% worried that a person who looks like a step down will leave when something better comes along. [[express]] The answer that works has four parts: the pull toward the new work, proof you have done some of it, your plan for the gaps, and a reason to stay.",
+      table: {
+        head: ["Part", "What it sounds like", "Why it works"],
+        rows: [
+          ["Pull", "\"The part of my work I liked best was...\"", "A move toward something, not away from something"],
+          ["Proof", "\"I already did this when...\", with a result", "The change becomes a step you have already taken"],
+          ["Plan", "\"The gap is X, and I'm closing it by...\"", "Honest about what is missing"],
+          ["Stay", "\"I'd like to grow into...\", a step inside this job family", "Answers the fear that you will leave"]
+        ]
+      },
+      more: [
+        "**Angles that are true for an AI and data engineer.** Technical support: you debug production problems and you write things down. Solutions: you can build what you demo and explain it to buyers. Data analyst or BI: you already work with SQL, pipelines and metrics, and you want to answer business questions instead of running the infrastructure. Supply chain or operations: use it only with a true link, such as a client project or your operations research degree. [[bu_change]]",
+        "**Job hopping is the top red flag.** It was named by 65% of 1,500 hiring managers in 2026, so the answer must point to staying. [[rgtrends]]",
+        "**Don't promise never to leave.** It isn't believable. Name a realistic next step inside this job family instead.",
+        "**If the market played a part, one clause is enough.** \"The market made me think hard about what I want\" is honest. Then move to the pull."
+      ],
+      breaks: [
+        "Explaining why the old field was bad.",
+        "\"I'm open to anything\", which sounds like a stopgap.",
+        "An angle with no true link to your past work."
+      ],
+      checks: [
+        "Pick the one part of your past work that looks most like this job, with its number.",
+        "Name the biggest gap the posting shows, and what you are doing about it.",
+        "Write one sentence about where you'd like to be in two years, inside this job family."
+      ],
+      next: [
+        { q: "\"Won't you go back to engineering when the market recovers?\"", a: "\"I've thought about that. What I'm choosing is this work itself, and my engineering background makes me better at it, not restless.\" Then name a next step inside this job family." },
+        { q: "\"Why not stay in AI engineering?\"", a: "The pull first, then at most one clause about the market. No complaints." }
+      ],
+      q: "\"You've been an AI and platform engineer. Why move into [this kind of role]?\"",
+      a: "In my engineering work, the part I did best and enjoyed most was [one true example: debugging production problems with users, turning messy data into answers, or explaining systems to customers]. At [employer], for example, I [one piece of work that looks like this job], and [its result, with a number]. I want a job where that is the center of the work, not a side task. The gap I see for this role is [one honest gap], and I'm closing it by [what you are doing: a course, practice, a project]. My background helps here, because [one way engineering makes you better at this job]. I'm looking for a team to grow with: in two years I'd like to be [a realistic next step inside this job family].",
+      basis: "frame",
+      s: "bu_change express rgtrends"
+    },
+    {
+      id: "lesspay",
+      group: "hard",
+      imp: "more",
+      title: "\"This role pays less than your last one. Is that OK?\"",
+      terms: ["pay-transparency", "salary-history-ban"],
+      what: "It comes up when your resume shows a higher-paid title than the job. The worry behind it is real: in a 2026 survey of 1,500 hiring managers, 47% feared that an overqualified person's pay expectations would exceed the budget, and 82% had stopped replying to a candidate whose expectations were above it. [[rgtrends]] A pay cut is common now: 27% of new hires in late 2025 took one. [[zip_q4]] So a plain yes, with a reason, is believable.",
+      more: [
+        "**Say yes to the range out loud.** If the posting shows a range and it works for you, say so. Since July 1, 2026, Virginia has required a good-faith pay range in every job posting, so a Virginia posting gives you one to point to. [[va_law]]",
+        "**Steady income is a fair reason.** In a 2025 survey, 59% of job seekers named the need for income as their top reason for applying to roles they were overqualified for. [[express]] Pair it with a reason about the work.",
+        "**Don't name your old salary.** A Virginia employer may not ask for it, and may not hold it against you if you decline. If you volunteer it, they may use it only to offer more. [[va_law]] \"Virginia's pay rules: posted ranges and no salary history\" has the details, and \"What are you expecting?\" has the answer to the pay question itself."
+      ],
+      breaks: [
+        "A long pause, then \"I guess so\".",
+        "\"Money doesn't matter to me\", which nobody believes.",
+        "Naming your old salary, which ties the talk to it."
+      ],
+      checks: [
+        "Before the call, check that the posted range really works for you.",
+        "Write one sentence on why you want this work, apart from the pay."
+      ],
+      next: [
+        { q: "\"Won't you leave when a better-paid offer comes along?\"", a: "Point to the work and a next step inside this team. \"You seem overqualified. Won't you be bored, or leave?\" has the full answer." }
+      ],
+      q: "\"Your last role probably paid more than this one. Is that a problem?\"",
+      a: "No, it isn't. I saw the range of [the posted range] before I applied, and it works for me. I've planned for the change. What I'm choosing here is [the work, the team or the growth path], because [one true reason tied to this job]. Pay matters to me, of course, so I'd hope to land [where in the range you are aiming], given my experience with [the skill the posting asks for most]. But I'd rather do work I'm good at, on a team I want to stay with, than chase a title. I'm also flexible on [something true: the start date, onsite days, or the timing of the first review], and I'm glad to talk about the full offer when we get there.",
+      basis: "frame",
+      s: "rgtrends zip_q4 express va_law"
+    },
+    {
+      id: "overq",
+      group: "hard",
+      imp: "more",
+      title: "\"You seem overqualified. Won't you be bored, or leave?\"",
+      what: "A master's degree and an engineering title can make an analyst, support or operations job look like a step down. Most employers will still consider you: 70% of hiring decision makers said they do. But in the same 2025 survey, 74% worried the person would leave, and 75% that they would lose motivation. [[express]] In a 2026 survey, 36% had passed on someone they expected to be hard to manage, and only 20% judged overqualified applicants like everyone else. [[rgtrends]]",
+      table: {
+        head: ["Their worry", "Answer it with"],
+        rows: [
+          ["You will leave for something better", "A work reason to stay, and a next step inside this team"],
+          ["You will be bored", "The part of this job you want to do every day"],
+          ["You will be hard to manage", "You are glad to learn this team's way of working"],
+          ["You will cost more", "\"The posted range works for me\""]
+        ]
+      },
+      more: [
+        "**Don't argue that you are not overqualified.** And don't hide the degree or the titles. Name the worry, answer it with a fact, and say how the extra experience helps the team.",
+        "**What employers say they gain.** In the 2025 survey: more confidence on the job (50%), higher productivity (48%), better decisions (47%), mentoring junior staff (46%) and little training needed (45%). [[express]] One of these, with an example, makes a good last line."
+      ],
+      breaks: [
+        "\"I'm not overqualified\", which argues with the interviewer.",
+        "Hinting that this job is a stopgap.",
+        "Talking down the role: \"this should be easy for me\"."
+      ],
+      checks: [
+        "Pick the one part of this job you truly want to do every day.",
+        "Prepare one example of taking direction well, from a manager or a client."
+      ],
+      next: [
+        { q: "\"Why would someone with a master's want this job?\"", a: "\"The degree gave me [a true skill], which I use every day in this kind of work. What I want now is [the work], and this role is where that happens.\"" }
+      ],
+      q: "\"Honestly, you look overqualified for this. Won't you be bored here?\"",
+      a: "I understand the concern, and I'd ask the same thing. I'm applying because [a specific part of this job] is the work I want to do every day. In my last role, [an example where you did that work], and that was the part I enjoyed most. My background means I'll ramp up fast on [tools or systems in the posting], so the team gets value early. At the same time, your team knows this product and these customers far better than I do, and I'm glad to learn your way of doing things from the people who built it. I'd like to stay and grow into [a realistic next step inside this team]. And on pay, the posted range works for me.",
+      basis: "frame",
+      s: "express rgtrends"
+    },
+    {
+      id: "freelance",
+      group: "hard",
+      imp: "more",
+      title: "Tell me about your freelance work",
+      terms: ["contract-1099"],
+      what: "Freelance work counts as real experience when it reads like a job: a title with Freelance or Contract in it, true dates, named or clearly described clients, the scope, the results and proof. Background check companies verify self-employment with documents, not with a call to HR. HireRight, for example, asks for 1099 forms covering the start and end years, a business name record, a business license, or a Schedule C prepared by someone else. [[hireright_self]]",
+      table: {
+        head: ["Looks real", "Looks weak"],
+        rows: [
+          ["\"Freelance AI engineer\" or \"Contract technical lead\" as the title", "A made-up company that looks like a permanent employer"],
+          ["Month and year dates, and true hours", "\"2023 to present\" with no detail"],
+          ["Clients by name, or by industry and size when an NDA applies", "No clients at all"],
+          ["Results with numbers, and two client references", "A list of tools"],
+          ["1099s, invoices or contracts on hand", "Nothing to show at the background check"]
+        ]
+      },
+      more: [
+        "**Label it so nobody is surprised.** A 2026 resume guide advises putting Freelance, Self-employed or Independent contractor in the title, and warns that presenting freelance work as a permanent job can hurt at the reference check. [[resumeworded]]",
+        "**Overlap with a full-time job.** If you took contract projects while you had a full-time job, list them as their own entry, with true dates and a part-time label, so the overlap is visible. Be ready to say the work was done outside work hours and, if true, allowed by your employer. No authoritative source covers this; it is common practice.",
+        "**Collect the documents now.** The background check comes after the offer, and missing papers slow it down. Ask two clients now whether they will take a reference call."
+      ],
+      breaks: [
+        "Rounding part-time work up to full time.",
+        "A title that hides that the work was freelance.",
+        "Naming a client whose NDA forbids it."
+      ],
+      checks: [
+        "Write the title, dates, hours a week and clients exactly as your resume shows them.",
+        "Pick one project with a result and its number.",
+        "Find your 1099s, contracts or invoices for each year."
+      ],
+      next: [
+        { q: "\"Was that full time?\"", a: "The true answer: \"It was part-time, about N hours a week, alongside my full-time job until that job ended. Since then it has been my main work.\" Keep each part only if it is true." },
+        { q: "\"Can we verify it?\"", a: "\"Yes. I have the 1099s and contracts for those years, and two clients who can confirm the work.\"" }
+      ],
+      q: "\"I see freelance work on your resume since [year]. Tell me about it.\"",
+      a: "Since [year] I've done contract work as [your title], under [your business name, or my own name]. My clients have included [a named client, or a description such as a mid-size logistics company when an NDA applies]. A typical engagement ran [length] and covered [the tasks]. For example, for [a client] I [what you built], and [the result, with its number]. Until [month and year] it was part-time, about [hours] a week outside my full-time job. Since then it has been my main work, at about [hours] a week. It taught me [one skill this job needs, such as scoping work with a customer]. I can share references from [number] clients, and I have the contracts and tax forms if you need to verify it.",
+      basis: "frame",
+      own: "Keep the part-time sentence only if it is true for you.",
+      s: "hireright_self resumeworded"
+    },
+    {
+      id: "auth",
+      group: "hard",
+      imp: "more",
+      title: "Work authorization: the two questions, and a green card",
+      terms: ["form-i-9", "e-verify"],
+      what: "Almost every application, and many first calls, ask two questions that the Justice Department's office for immigrant and employee rights (IER) calls appropriate: are you legally authorized to work in the US, and will you now or in the future need sponsorship for a work visa. [[ier_letter]] A green card holder answers yes, then no. IER calls it best practice not to ask about citizenship or immigration status at all, unless a law, regulation, executive order or government contract requires it. [[ier_fact]]",
+      table: {
+        head: ["Question", "A green card holder's answer"],
+        rows: [
+          ["Are you legally authorized to work in the US?", "Yes"],
+          ["Will you now or in the future need sponsorship?", "No. \"I'm a permanent resident, so I won't need sponsorship.\""],
+          ["What is your visa status?", "\"I'm a lawful permanent resident, so I don't need a visa or sponsorship.\""],
+          ["Can you send a copy of your green card?", "\"I'll complete Form I-9 when I start. For now I can confirm I'm authorized to work for any employer.\""]
+        ]
+      },
+      more: [
+        "**No sponsorship is worth more in 2026.** Since September 21, 2025, a new H-1B petition for a worker outside the US has carried a $100,000 payment. [[dla_h1b]] And the government has acted against employers that favor visa holders: nine Justice Department settlements by April 2026, and an EEOC lawsuit in September 2026 over an \"ONLY H-1B\" recruiting email. [[doj_compunnel eeoc_sibi]] Say it plainly once; there is no need to dwell on it.",
+        "**Documents come after you accept.** Form I-9 and E-Verify may not be run before you accept an offer, and you choose which documents to show. [[eeoc_cit]] \"Form I-9 and E-Verify with a green card\" has the steps.",
+        "**Federal law protects permanent residents, with a timing limit.** Citizenship status discrimination is barred against \"protected individuals\", and a permanent resident stops being one for that claim if they don't apply for citizenship within six months of becoming eligible. Protection against national origin discrimination covers everyone authorized to work. [[usc1324b]] This is background, not an interview answer, and not legal advice."
+      ],
+      breaks: [
+        "Explaining your whole immigration history.",
+        "Sending a photo of your green card to a recruiter before an offer.",
+        "Ticking \"will need sponsorship\" by mistake on a form."
+      ],
+      checks: [
+        "Read how each application form words the two questions before you answer.",
+        "Keep the one-sentence answer ready for calls."
+      ],
+      next: [
+        { q: "\"Are you a US citizen?\"", a: "Answer truthfully, then ask whether citizenship is a real requirement. \"Are you a US citizen? Clearances and Northern Virginia\" has the full answer." }
+      ],
+      q: "\"Before we go further: are you authorized to work in the US, and will you need sponsorship?\"",
+      a: "Yes, I'm authorized to work in the US, and no, I won't need sponsorship, now or in the future. I'm a lawful permanent resident, so I can work for any employer without a visa. When we get to an offer, I'll complete Form I-9 like everyone else. Is there anything about the role itself, such as a security clearance or a citizenship requirement from a government contract, that I should know about? I'd rather we both find that out now than later, so neither of us loses time on a role I can't take.",
+      basis: "sample",
+      s: "ier_letter ier_fact eeoc_cit dla_h1b"
+    },
+    {
+      id: "citizen",
+      group: "hard",
+      imp: "more",
+      title: "\"Are you a US citizen?\" Clearances and Northern Virginia",
+      terms: ["us-person"],
+      what: "In Northern Virginia many jobs are federal or sit on classified contracts, so recruiters often ask about citizenship. Those limits are lawful: a security clearance requires US citizenship, with only rare exceptions tied to one contract, and federal competitive service jobs require citizenship too. [[cfr117 cfr5_73]] Virginia law lets an employer require citizenship where a federal national security rule applies. [[va_2905]] Export control is not such a reason: ITAR and the EAR count a permanent resident as a US person, and they contain no hiring rules. [[itar ear ier_export]]",
+      table: {
+        head: ["The job needs", "Open to a green card holder?", "What to say"],
+        rows: [
+          ["A security clearance (Secret, Top Secret)", "No", "\"I can't hold a clearance. Does the team have work without one?\""],
+          ["A federal civil service job", "Usually no", "Read the citizenship line in the announcement"],
+          ["Public Trust", "Depends on the agency", "\"Is a permanent resident eligible for this one?\""],
+          ["Data under ITAR or the EAR", "Yes: you are a US person", "\"As a permanent resident I'm a US person under ITAR and the EAR.\""],
+          ["None of these", "Yes", "\"Is citizenship a real requirement for this role?\""]
+        ]
+      },
+      more: [
+        "**Ask early, kindly.** \"Is citizenship a requirement for this role, for example because of a clearance or a federal contract?\" saves both sides weeks.",
+        "**Don't offer a path you don't have.** A Limited Access Authorization for a non-citizen is rare, started by the employer and the government, tied to one contract, and not valid for Top Secret or intelligence work. [[cfr117]] Mention a plan to apply for citizenship only if it is true, and don't promise a date.",
+        "**Filter postings first.** Words like \"clearance required\", \"active Secret\", \"TS/SCI\", \"US citizenship required\" and \"Public Trust\" mark the closed doors. [[clearancejobs]] Commercial software, SaaS support, data and supply chain roles at companies outside defense stay open.",
+        "**\"US citizens only\" with no reason can be unlawful.** IER lists that wording as a risk when no law or contract requires it. [[ier_fact]] Filing a complaint is your choice; in an interview, just ask what is behind it.",
+        "**Equal finalists.** Federal law lets an employer prefer a US citizen over an equally qualified non-citizen. [[usc1324b]]"
+      ],
+      breaks: [
+        "Saying \"I can get a clearance\" or \"I'm getting one\".",
+        "Arguing the law with a recruiter.",
+        "A false answer because the question shouldn't have been asked."
+      ],
+      checks: [
+        "Read each Northern Virginia posting for clearance and citizenship words before you apply.",
+        "Have the one-line US person answer ready for export-controlled roles."
+      ],
+      next: [
+        { q: "\"Can you obtain a security clearance?\"", a: "\"No. Clearances require US citizenship, and I'm a permanent resident. I can do all the unclassified work, and I'm a US person for export control.\"" },
+        { q: "\"The client requires citizens only.\"", a: "\"Then I'm not eligible for this one. If you have roles without a clearance requirement, or commercial clients, I'd like to be considered for those.\"" }
+      ],
+      q: "A Reston recruiter asks: \"Are you a US citizen?\"",
+      a: "No, I'm a US permanent resident. I'm authorized to work for any employer, and I'll never need sponsorship. Is citizenship a requirement for this role, for example because it needs a security clearance or sits on a federal contract? If it does, I'm not eligible, and I'd rather tell you now than waste your time. If the team also has work without a clearance, or commercial clients, I'd like to be considered for that. And if the concern is export-controlled data under ITAR or the EAR, permanent residents count as US persons there, so that wouldn't be a barrier.",
+      basis: "sample",
+      s: "cfr117 cfr5_73 va_2905 itar ear ier_export ier_fact"
+    },
+    {
+      id: "illegal",
+      group: "hard",
+      imp: "less",
+      title: "Personal questions they shouldn't ask",
+      what: "Most personal questions, such as age, birthplace, marriage and children, are not banned outright by federal law, but employers may not base decisions on the answers, and the questions themselves can be evidence of discrimination. Disability questions before an offer are banned. [[eeoc_prohib eeoc_marital]] Since July 1, 2026, the Virginia Human Rights Act covers employers with 5 or more employees, down from 15, and gives two years to file a complaint. [[crowell]] It protects marital status, age (40 and over), national origin, pregnancy and more, but not citizenship. [[va_2905]]",
+      table: {
+        head: ["They ask", "The concern behind it", "A calm answer"],
+        rows: [
+          ["\"Where are you from originally?\"", "Language, or work authorization", "\"I've lived and worked in the US since [year], and I don't need sponsorship.\""],
+          ["\"Do you have kids?\" or \"Are you married?\"", "Your schedule", "\"Nothing gets in the way of the schedule this role needs. Is there on-call I should know about?\""],
+          ["\"When did you graduate?\"", "Age, or experience", "\"I have about [N] years of experience, plus my master's.\""],
+          ["\"Any health conditions?\" before an offer", "Whether you can do the job", "\"I can perform the duties of this role. Is there a specific requirement?\""]
+        ]
+      },
+      more: [
+        "**Answer the job concern, briefly and truthfully.** Share personal facts only if you want to, ask without accusing how the question relates to the job, and note it for later, when you decide whether you want that employer. Never give a false answer.",
+        "**Language is fair game for a bilingual role.** If the job needs Mandarin, questions about your languages are about the job, so answer them fully.",
+        "**Salary history is the one you will hear most.** \"Virginia's pay rules: posted ranges and no salary history\" covers it."
+      ],
+      breaks: [
+        "A lecture on the law.",
+        "A false answer."
+      ],
+      checks: [
+        "Prepare one neutral sentence about where you are from."
+      ],
+      next: [
+        { q: "\"Is English your first language?\"", a: "\"No, Mandarin is. I've studied and worked in English for [N] years.\" If the role is bilingual, that is a strength, so say so." }
+      ],
+      q: "\"So where are you originally from? Is your family here with you?\"",
+      a: "I grew up in [place, only if you are comfortable saying], and I've lived and worked in the US since [year]. I'm a permanent resident, so I'm authorized to work for any employer without sponsorship. As for family, nothing in my personal life gets in the way of the hours or the travel this role needs. Is there a particular schedule, on-call rotation or travel pattern I should know about? I'd like to make sure I understand what the job asks for day to day, so I can tell you honestly whether it fits.",
+      basis: "frame",
+      s: "eeoc_prohib eeoc_marital crowell va_2905"
+    },
+    // ------------------------------------------------------------ the offer and the final checks
+    {
+      id: "negotiate",
+      group: "offer",
+      imp: "more",
+      title: "Negotiating the offer, and the sign-on bonus",
+      terms: ["sign-on-clawback"],
+      see: "se#t-pay",
+      what: "Most people who negotiate get something: in ZipRecruiter's survey of people hired in late 2025, 90.2% of those who negotiated got some added benefit, and 69% got better base pay. Yet only 30.4% negotiated. [[zip_q4]] In a 2026 survey of 1,000 hiring managers, the median raise they would accept over a first offer was about 22%, and only 10% would accept 40% or more. [[rg_insights]] Ask once, for one number, with a reason.",
+      table: {
+        head: ["Step", "What to say or do"],
+        rows: [
+          ["Thank them", "\"Thank you. I'm excited about the role.\" Ask for the offer in writing before you discuss details."],
+          ["Base first", "\"Based on the range of A to B and the scope we discussed, I was hoping for X. Is there room?\""],
+          ["If base is fixed", "A sign-on bonus, an early review with a set raise, a remote day, more PTO, or a later start date"],
+          ["Close", "\"Could you send the updated offer in writing, with the start date, the level and the sign-on terms?\""]
+        ]
+      },
+      more: [
+        "**Base comes first because it compounds.** Raises, bonus targets and the 401(k) match are usually a percent of base. One-time money is the usual trade when the band is maxed.",
+        "**Late 2026 gives a mid-level candidate moderate room.** Tech job postings from January to November 2026 were up 16% on 2025, and the unemployment rate for tech jobs was 2.9% in November. [[comptia]] But quits stayed low, at 2.1% in October [[jolts]], and the growth in postings leaned toward senior roles. [[indeed_senior]] A competing offer, or an AI skill named in the posting, gives you the most room.",
+        "**Sign-on bonuses are the exception.** 15.4% of new hires got one in late 2025 [[zip_q4]], and about 3% of US job postings mentioned one in early 2026, most of them in healthcare. [[indeed_signon]] Read the repayment terms: what triggers repayment, whether it is prorated by month, and whether you repay the gross or the net amount. Ask for no repayment if you are laid off. Federal tax on a bonus is usually withheld at the flat 22% supplemental rate. [[p15]]",
+        "**Virginia has no rule on sign-on repayment.** California and New York limited \"stay or pay\" terms in 2026; Virginia did not, so the contract wording decides. [[proskauer_stay]]",
+        "**A contract role negotiates the rate.** \"The hourly rate, and turning it into a salary\" covers that."
+      ],
+      breaks: [
+        "Accepting on the call, before you have read the written offer.",
+        "Several asks at once, each with a different number.",
+        "A bluff about a competing offer.",
+        "Resigning anywhere before every agreed change is in writing."
+      ],
+      checks: [
+        "Know your number, and the number below which you would say no, before the call.",
+        "Have the posted range, and one reason for your number.",
+        "List two things to ask for if the base is fixed."
+      ],
+      next: [
+        { q: "\"This is our best offer.\"", a: "\"I understand the base is fixed. Could we look at a sign-on bonus, or a review at six months with a set raise if I meet agreed goals?\"" },
+        { q: "\"What would it take for you to sign today?\"", a: "One number and one condition: \"If you can bring the base to X, I'm ready to sign this week.\" Say it only if it is true." }
+      ],
+      q: "The recruiter calls: \"We'd like to offer you the role at $108,000.\" The posted range was $100,000 to $125,000.",
+      a: "Thank you, that's great news, and I'm excited about the role and the team. Before I accept, I'd like to talk about the base. Based on the posted range of $100,000 to $125,000, and the scope we discussed, especially owning the pipeline work and the reporting for the finance team, I was hoping for $118,000. Is there room to get there? If the base is fixed, I'd also be glad to look at a sign-on bonus or a review at six months. Could you send the offer in writing, with the start date, the level and any bonus terms, so I can read it carefully? I can get back to you by Thursday.",
+      basis: "sample",
+      s: "zip_q4 rg_insights comptia jolts indeed_senior indeed_signon p15 proskauer_stay"
+    },
+    {
+      id: "timeline",
+      group: "offer",
+      imp: "more",
+      title: "From the verbal offer to your start date",
+      terms: ["contingent-offer", "exploding-offer"],
+      see: "se#t-close",
+      what: "An offer often comes first by phone, then in writing, and most are contingent on a background check, references and Form I-9. A verbal number can change: only the written offer shows the bonus terms, the level, the start date and the contingencies. No reliable 2025 or 2026 data shows how many days experienced hires get to decide. A few business days to a week is common, and a 24 to 48 hour deadline is a pressure tactic more than a rule.",
+      table: {
+        head: ["Stage", "Do", "Don't"],
+        rows: [
+          ["Verbal offer", "Thank them, say you're glad, ask for it in writing", "Accept, or negotiate details, on the spot"],
+          ["Written offer", "Check base, bonus, sign-on terms, level, start date, place, PTO, contingencies", "Sign with an item missing"],
+          ["Deciding", "Ask for a short, specific extension, with a reason", "Go silent"],
+          ["Background check and references", "Return forms fast, and brief your references", "Resign before the check clears"],
+          ["Before day one", "Confirm the start date in writing, and bring your I-9 documents", "Stop every other search too early"]
+        ]
+      },
+      more: [
+        "**Asking for time is normal.** \"Could I have until Friday to decide? I have a final round on Thursday and want to give you a firm answer.\"",
+        "**Tell the other employers.** If you have an offer with a deadline, tell the companies you are still talking with. Some can speed up.",
+        "**Wait for the check to clear.** A withdrawn offer is most likely before the background check clears, so if you have a job to resign from, resign after written clearance when the timeline allows.",
+        "**Read the restrictive clauses before you sign.** \"What you sign: non-compete and invention clauses\" lists what to check."
+      ],
+      breaks: [
+        "Resigning on a verbal offer.",
+        "Accepting an exploding offer in a panic.",
+        "Letting a deadline pass without a word."
+      ],
+      checks: [
+        "Ask which contingencies apply: the background check company, references, a drug test, Form I-9, E-Verify.",
+        "Ask when benefits start."
+      ],
+      next: [
+        { q: "\"We need an answer by tomorrow.\"", a: "\"I want to give you a real yes. Could I have until Friday? I'm finishing one other process.\" If they refuse, decide on what you know." }
+      ],
+      q: "You get a verbal offer on a Tuesday, and you have a final round elsewhere on Thursday. What do you say?",
+      a: "Thank you so much, I'm really glad to hear it, and this team is one of my top choices. Could you send the offer in writing, so I can read the details carefully, including the bonus terms, the level, the start date and any contingencies? I want to be open with you: I have one final round on Thursday that I committed to before this. Could I give you a firm answer by Friday afternoon? If anything in the written offer needs a conversation, I'll raise it as soon as I've read it, so we don't lose time. And please tell me the next steps, such as the background check, so I can start any forms right away.",
+      basis: "sample"
+    },
+    {
+      id: "checks",
+      group: "offer",
+      imp: "more",
+      title: "Background checks and references",
+      terms: ["adverse-action"],
+      what: "When an employer uses a background check company, the federal Fair Credit Reporting Act applies. The employer must tell you in a separate written notice and get your written permission. Before rejecting you because of the report, it must give you a copy and a summary of your rights, then a final notice. [[ftc_bg fcra_b]] A typical check covers identity, employment dates and titles, education and criminal records, and sometimes credit or a drug test. References usually come at the end: two or three people, often called before or alongside the written offer.",
+      table: {
+        head: ["Part", "What to prepare"],
+        rows: [
+          ["Employment history", "Every employer with exact dates, your title, a manager and an HR contact"],
+          ["Freelance work", "1099s, contracts or invoices for each year"],
+          ["Education", "Degree certificates and transcripts, especially from abroad"],
+          ["Records abroad", "Tell the recruiter early. A Swedish criminal record extract is requested by you, not the employer, and takes up to two weeks [[polisen]]"],
+          ["References", "Two or three people who agreed, each sent the posting and the stories you told"]
+        ]
+      },
+      more: [
+        "**Back-channel references happen.** In a 2026 survey of more than 1,000 US workers, 37% said a potential employer had contacted someone they never listed. [[cpa_backdoor]] You can ask the recruiter not to contact a current employer before an offer, and offer the names you'd prefer they call.",
+        "**What a former employer may say in Virginia.** An employer that answers questions about your performance, conduct or reasons for leaving is immune from civil suits unless it acted in bad faith, proven by clear and convincing evidence. [[va_ref]] Many employers give only dates and title, by their own policy.",
+        "**Virginia's Clean Slate rule.** Since July 1, 2026, employers may not require you to disclose sealed criminal records, with exceptions such as police jobs and federal national security positions. [[va_seal ml_cleanslate]]",
+        "**Above $75,000 the seven-year limit doesn't apply.** For a job paying $75,000 or more, a background check may report items older than seven years, and convictions are never time-limited. [[fcra_c]]",
+        "**Who to pick as references.** A recent direct manager first, then a senior peer or partner team, then someone you supported, such as a client. For a manager abroad, say which time zone they are in."
+      ],
+      breaks: [
+        "A date on the resume that doesn't match the employer's records.",
+        "References who don't know a call is coming.",
+        "Ignoring a pre-adverse action notice instead of answering it quickly."
+      ],
+      checks: [
+        "Make the list of employers with exact dates now.",
+        "Ask your references, and send them the posting.",
+        "If you worked abroad, start any record requests early."
+      ],
+      next: [
+        { q: "\"Can we contact your current employer?\"", a: "\"Yes, after an offer. Before that, I'd rather you didn't; here are two other people who know my work.\"" },
+        { q: "The check shows a date that doesn't match.", a: "Answer the pre-adverse action notice at once, with documents: an offer letter, a pay stub or a tax form." }
+      ],
+      q: "\"We'll need three references. Who would you give us?\"",
+      a: "Sure. First, [name], who was my direct manager at [employer] for [time], and can speak to [the work most like this job]. Second, [name], a senior engineer on [a partner team], who worked with me on [a project] and can speak to how I handle problems in production. Third, [name], [a client or stakeholder] from my contract work, who can speak to how I scope work and keep a customer informed. [One of them] is in [time zone], so email works best to set up a time. I'll let each of them know you may call this week, and I'll send them the job description so the conversation is useful for you.",
+      basis: "frame",
+      s: "ftc_bg fcra_b fcra_c polisen cpa_backdoor va_ref va_seal"
+    },
+    {
+      id: "compare",
+      group: "offer",
+      imp: "less",
+      title: "Comparing offers on one page",
+      what: "Put each offer on the same one-year cash basis: base, the bonus you expect to be paid, the first-year sign-on, the retirement match you will really get, and any employer HSA deposit. Subtract the costs that differ: your share of health premiums, your likely out-of-pocket costs, and the commute. Keep private-company stock in its own column, at zero in the base case. A job that starts in January 2027 runs under the 2027 limits: you can put up to $25,500 in a 401(k), and Social Security tax stops after $192,300 of pay. [[irs_2027 p15]]",
+      table: {
+        head: ["Line", "Offer A, hybrid (made up)", "Offer B, remote startup (made up)"],
+        rows: [
+          ["Base", "$118,000", "$128,000"],
+          ["Bonus paid, sign-on, 401(k) match", "$11,800, $10,000 and $4,720", "None"],
+          ["Health costs you pay", "$2,800", "$3,600, after a $1,000 HSA deposit"],
+          ["Commute, 3 days a week", "$2,070 and 207 hours", "None"],
+          ["Year 1 cash after costs", "$139,650", "$124,400"],
+          ["Year 2, with no sign-on", "$129,650", "$124,400"]
+        ]
+      },
+      more: [
+        "**Ask what the bonus really paid.** Use the target times a realistic payout, and ask what it paid in each of the last two years.",
+        "**Health costs vary a lot.** In KFF's 2026 survey, workers paid $7,471 a year on average toward family coverage, and the average single deductible was $1,955. [[kff]] Price the plan tier you need.",
+        "**Base outweighs one-time money.** In the example, A leads by $15,250 in year 1 but only $5,250 in year 2, and if A's bonus pays half, B leads in year 2.",
+        "**Then weigh what money doesn't show:** PTO, onsite days and commute hours, the title and level (ask for the level's pay band), the first raise review, and the contingencies.",
+        "**A contract offer is not a salary offer.** \"The hourly rate, and turning it into a salary\" shows how to compare one."
+      ],
+      breaks: [
+        "Comparing base alone.",
+        "Counting startup options at the investors' price.",
+        "Forgetting that a sign-on comes only once."
+      ],
+      checks: [
+        "Get every offer in writing before you compare.",
+        "Ask each employer for the benefits summary and the premium for your tier.",
+        "Work out year 1 and year 2 separately."
+      ],
+      next: [
+        { q: "One offer is a W2 contract at an hourly rate.", a: "Turn it into yearly cash using the hours you will really be paid for, then subtract the benefits you would pay for yourself." }
+      ],
+      q: "How would you compare a $118,000 hybrid offer with a $128,000 remote startup offer?",
+      a: "I'd put both on the same one-year basis. For the first offer I'd add the bonus I expect to be paid, the first-year sign-on and the 401(k) match I'd really get, then subtract my share of the health premium, the deductible I'm likely to reach, and the cost of commuting three days a week. For the startup I'd do the same, and I'd count its stock options at zero in the base case, with an upside case beside it, because private shares can't be sold and sit behind the investors. Then I'd repeat it for year two, without the sign-on, since base pay is what compounds. In this example the hybrid offer leads by about $15,000 in year one and about $5,000 in year two. Last, I'd weigh what money doesn't show: commute hours, PTO, the level and the team.",
+      basis: "sample",
+      s: "irs_2027 p15 kff"
+    },
+    {
+      id: "equity",
+      group: "offer",
+      imp: "less",
+      title: "Startup stock options, in plain words",
+      terms: ["vesting-cliff", "strike-price"],
+      what: "A stock option is the right to buy common shares at a fixed strike price. For an incentive stock option (ISO) the law requires a strike of at least the fair market value on the grant date, which a private company sets with a 409A valuation. [[usc422 cfr409a]] Most grants vest over four years with a one-year cliff, and most must be exercised within about 90 days of leaving; three months after leaving is also the deadline to keep ISO tax treatment. [[usc422]] Private options can't be sold easily, sit behind investors' liquidation preferences, and shrink with each funding round, so value them at zero in the base case.",
+      table: {
+        head: ["Ask", "Why it matters"],
+        rows: [
+          ["How many fully diluted shares are there?", "Your options divided by this is your percentage"],
+          ["What is the strike price, and the date of the last 409A?", "What you pay to buy each share"],
+          ["What was the last preferred price, and what are the preferences?", "Investors are paid back first in a sale"],
+          ["How long is the exercise window after leaving?", "90 days can force you to pay cash fast, or lose the options"],
+          ["ISOs or NSOs? Early exercise? Acceleration on a sale?", "The tax treatment, and what happens in a sale"]
+        ]
+      },
+      more: [
+        "**Cliff.** Nothing vests until the first anniversary; then 25% vests at once, and the rest usually monthly. Leaving at month 11 means leaving with nothing.",
+        "**Paper value.** Options times (a price per share minus the strike). At the 409A price on the grant date this is about zero by design. At the last preferred price it is an optimistic upper marker, not a value.",
+        "**The cost to keep them when you leave.** Options times the strike, paid inside the window, plus tax: income tax on the spread for non-qualified options (NSOs), or possibly the alternative minimum tax for ISOs. [[irs427]] A window of years instead of 90 days has real value.",
+        "**The $100,000 ISO limit.** Options covering more than $100,000 of stock, at its grant-date value, that first become exercisable in one year are treated as NSOs. Most mid-level grants are under it. [[usc422]]"
+      ],
+      breaks: [
+        "Valuing options at the investors' price.",
+        "Not asking for the total share count, so the number of options means nothing.",
+        "Missing the 90-day window after leaving."
+      ],
+      checks: [
+        "Ask the five questions in the table before you accept.",
+        "Write the base case at zero, and the upside case beside it."
+      ],
+      next: [
+        { q: "\"We can't share the share count.\"", a: "Then the grant can't be valued. Treat it as zero, and negotiate the base instead." }
+      ],
+      q: "A startup offers 12,000 options at a $1.50 strike. How do you value them?",
+      a: "I'd start with five questions: the total fully diluted shares, the strike price and the date of the last 409A valuation, the last preferred price and its preference terms, the exercise window after leaving, and whether these are ISOs or NSOs. Say there are 12 million shares, so my grant is 0.1%. At the 409A price the options are worth about zero today, by design. At a $6 preferred price the paper spread is $4.50 a share, or $54,000 over four years, but employees hold common stock, which sits behind the investors' preferences, so that is an upper marker, not a value. Keeping the options after leaving would cost $18,000 in cash within the window, plus tax. So in my comparison I'd count them at zero and show the upside separately.",
+      basis: "sample",
+      s: "usc422 cfr409a irs427"
+    },
+    {
+      id: "i9",
+      group: "offer",
+      imp: "less",
+      title: "Form I-9 and E-Verify with a green card",
+      terms: ["form-i-9", "e-verify"],
+      what: "Every new hire fills in Form I-9. You complete Section 1 by your first day of paid work, and only after accepting the offer; the employer completes Section 2 within three business days. [[i9_s1 i9_s2]] A green card (Form I-551) is a List A document: by itself it proves both identity and permission to work. You choose which documents to show, so an employer may not insist on the green card if you show, for example, a driver's license and an unrestricted Social Security card. [[m274 ier_export]] The current edition of the form is dated 01/20/25. [[uscis_i9]]",
+      table: {
+        head: ["Step", "What happens"],
+        rows: [
+          ["Section 1", "Tick the permanent resident box and write your USCIS or A-number. Leaving it blank is now a fined error for the employer [[foley_i9]]"],
+          ["Section 2", "The employer looks at your documents, in person or, for an E-Verify employer, on a live video call [[i9_remote]]"],
+          ["E-Verify", "A case by the third business day, and a green card triggers photo matching [[everify_overview everify_photo]]"],
+          ["The card expires later", "No reverification for that job [[m274]]"]
+        ]
+      },
+      more: [
+        "**Not before the offer.** Form I-9 and E-Verify may not be run before you accept an offer. [[eeoc_cit]] If a recruiter asks for a copy of your green card early, say you'll complete Form I-9 when you start.",
+        "**If your card is expiring.** An expired card with the receipt for Form I-90, or a Form N-400 receipt that shows an automatic extension, counts as a List A document. [[m274]]"
+      ],
+      breaks: [
+        "Bringing a photocopy instead of the original document.",
+        "Leaving the USCIS or A-number blank."
+      ],
+      checks: [
+        "Check your green card's expiry date now.",
+        "On day one, bring the card, or a driver's license and an unrestricted Social Security card."
+      ],
+      next: [
+        { q: "HR asks for a new green card when yours expires a year after you start.", a: "Point politely to the USCIS handbook for employers (M-274, section 7.1): a permanent resident who showed a green card is not reverified." }
+      ],
+      q: "Explain what Form I-9 asks of a green card holder.",
+      a: "After you accept the offer, and by your first day of paid work, you fill in Section 1 of Form I-9. You tick the box for a lawful permanent resident and write your USCIS number, which is on the card. Within three business days the employer looks at your documents and fills in Section 2. You choose the documents: the green card alone is enough, or a driver's license with an unrestricted Social Security card. If the employer uses E-Verify, it opens a case by the third business day, and your green card photo is matched. When the card later expires, the employer should not ask you to show a new one for that job.",
+      basis: "know",
+      s: "i9_s1 i9_s2 m274 uscis_i9 everify_photo"
+    },
+    {
+      id: "sign",
+      group: "offer",
+      imp: "less",
+      title: "What you sign: non-compete and invention clauses",
+      what: "Offer papers often include a non-compete, a non-solicitation clause, confidentiality, an invention assignment and sometimes arbitration. Virginia bans non-competes for low-wage employees: those who earn less than the state's average weekly wage ($1,507.01 a week in 2026, about $78,365 a year) and, since July 1, 2025, anyone entitled to overtime, whatever the pay. [[va_nc doli_aww]] A salaried mid-level hire above that line can still be bound, if a court finds the terms reasonable.",
+      table: {
+        head: ["Clause", "What to check"],
+        rows: [
+          ["Non-compete", "How long, where, and which competitors"],
+          ["Non-solicitation", "Customers only, or coworkers too"],
+          ["Invention assignment", "List your prior work and side projects; ask to carve out your own time and equipment"],
+          ["Sign-on repayment", "What triggers it, and whether it is prorated"],
+          ["Arbitration", "Whether disputes go to a court or to an arbitrator"]
+        ]
+      },
+      more: [
+        "**New in 2026.** A non-compete signed, changed or renewed on or after July 1, 2026 can't be enforced against someone fired without cause, unless the employer pays severance or other money that was disclosed when the clause was signed. [[ml_noncompete]]",
+        "**The federal ban is gone.** In September 2025 the FTC dropped its appeals and accepted that its 2024 nationwide ban was set aside. It now acts case by case. [[ftc_nc]]",
+        "**Virginia has no statute limiting invention clauses.** Unlike California, Virginia has no law that limits what an invention assignment may claim, so the contract wording decides what the employer owns."
+      ],
+      breaks: [
+        "Signing without reading the restrictive clauses.",
+        "Leaving side projects off the list of prior inventions."
+      ],
+      checks: [
+        "Ask for every agreement before day one, not on day one.",
+        "List the prior inventions and side projects you want to keep."
+      ],
+      next: [
+        { q: "The non-compete covers any AI company in the US for two years.", a: "Ask to narrow it to named competitors, a shorter time and the work you actually do." }
+      ],
+      q: "The offer includes a two-year non-compete. What do you ask?",
+      a: "I'd ask four things, politely and in writing. First, how long it lasts and where: two years nationwide is broad for a mid-level role, so I'd ask for twelve months and a list of named competitors. Second, whether it applies if I'm let go without cause; for agreements signed after July 1, 2026, Virginia doesn't enforce it then unless severance was promised when I signed. Third, I'd check whether the role is overtime-eligible, because then Virginia bans the non-compete outright. Fourth, I'd ask to list my prior work and side projects on the invention assignment, and to carve out what I build on my own time with my own equipment. None of this is legal advice; for a big clause, a short call with an employment lawyer is worth it.",
+      basis: "sample",
+      s: "va_nc doli_aww ml_noncompete ftc_nc"
+    }
+  ]);
+})();

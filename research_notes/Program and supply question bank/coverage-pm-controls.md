@@ -1,5 +1,136 @@
 # Coverage check: study site against reported questions for program, project, TPM, controls, scheduler, Procore and data center roles (2026-12-23)
 
-Status: in progress. Tables are being filled in.
+Status: in progress. Part 1 (the pm-tpm table) is written. The controls table, roll-ups, gap list and top 15 follow.
 
-Inputs: pm-tpm-questions.md, controls-dc-questions.md, depth-standards-and-postings.md, 00-site-inventory-before.md (all in this folder). Site files read: site/data/guide/pm.js, site/data/guide/dc-capacity.js, site/data/q/*.js, site/data/t/*.js, site/data/scen/*.js, site/data/behavioral.js, site/data/interview/design-*.js, se-*.js, incident-*.js, site/data/subjects.js.
+## How this check was done
+
+- Inputs, all in this folder: `pm-tpm-questions.md` (106 dated rows, plus undated and older items), `controls-dc-questions.md` (C01 to C98 candidate rows, R01 to R37 recruiter and vendor rows, O01 to O16 older rows), `depth-standards-and-postings.md` (depth levels 1 to 5), `00-site-inventory-before.md`.
+- Site files read: `site/data/guide/pm.js`, `guide/dc-capacity.js`, `guide/dc-tech.js`, the design guide (`site/data/interview/design-*.js`), `behavioral.js`, `subjects.js`, and the quiz, term and exercise files under `site/data/q/`, `site/data/t/` and `site/data/scen/`. Before any row was scored Missing, the whole `site/data` folder was searched for its key words.
+- Scores:
+  - **Covered**: the site answers at the depth asked, including the reported follow-ups.
+  - **Shallow**: the topic is on the site, but not at that depth, or the follow-ups are not answered.
+  - **Missing**: nothing on the site answers it.
+- Behavioral questions (marked "(B)" after the question) are scored against the prompts in `behavioral.js`. A prompt with look-for and avoid guidance of the same type counts as Covered. When the only matching prompt belongs to another role (not pm, dc-capacity or all), the row is still Covered, and the note says "Flag", because the cheap fix is to tag that prompt for pm.
+- TPM system design questions are scored against the design guide (`interview.html?guide=design`), and the row names the topics that answer it. The design guide is written for solutions and forward deployed rounds. It teaches the method and the building blocks (structure, clarify, numbers, queue, cache, batch, app, recovery and more), but it has no worked classic product prompts. So a product prompt is Shallow when the method and blocks apply but no worked example exists, and Covered only when a topic answers the prompt itself.
+- How site items are named: a guide section id with the block heading in parentheses, such as `pm-planning (Worked example: critical path)`; a design guide topic as `design: golive`; a subject as its id with "subject" after it; an exercise, quiz or prompt by its id (`pm-j02`, `cs-01`, `pm-s04`).
+- Role and source codes in the tables:
+  - Roles: TPM; PM for program and project manager; Impl for implementation project manager.
+  - Sources: CR is a candidate report (Glassdoor, Medium or Blind, mostly seen through search summaries). VC is a candidate experience posted on a vendor site. VL is a vendor question list. PB is a practitioner blog.
+
+## 1. pm-tpm-questions.md, dated rows (counted)
+
+### Part A: technical, functional and case questions
+
+| id | Short question | Topic | Role, source | Best site item | Score | What is missing |
+|---|---|---|---|---|---|---|
+| 1 | Plan a program to repair a city's roads | Program sense | TPM, VL | pm-planning (From charter to schedule; Work breakdown structure); pm-w04; pm-p07 | Shallow | No worked program-sense case that starts from a vague brief: goals, phases, metrics, risks, first steps |
+| 2 | A framework for heavy requirement changes that keeps quality | Scope and change | TPM, VL | pm-risk (Change control); pm-stakeholders (Saying no or negotiating scope); pm-r02 | Covered | The quality guard (acceptance criteria, test gates) is only implied |
+| 3 | A backend that records a listen after 30 seconds | System design | TPM, VL | design: structure, numbers, queue, idempotency, batch | Shallow | Method only; no worked event-counting example (one count per user and track, late events) |
+| 4 | Real-time anomaly detection on system metrics | System design | TPM, VL | design: batch, queue; monitoring subject; quiz obs-09 | Shallow | No worked design: baselines, fixed thresholds against learned ones, alert noise |
+| 5 | An ad filter that uses predictive models against election interference | System design | TPM, VL | design: aieval, guardrails, batch | Shallow | No classifier pipeline: labels, review queue, cost of a false block, appeals |
+| 6 | A streaming pipeline for viewing metrics that loses nothing in spikes | System design | TPM, VL | design: queue, idempotency, retries, pipeline; q/streaming and t/streaming (replication, acks) | Covered | |
+| 7 | What makes a design review work, and how often to hold one | Technical process | TPM, VC | pm-delivery (Milestone gates in a hybrid program) | Shallow | No design review item: entry criteria, who attends, the decision record, cadence by phase |
+| 8 | Take a product from concept to production, then work with suppliers | Program sense | TPM, VC | design: golive; pm-delivery (Milestone gates in a hybrid program); pm-vendors (The vendor lifecycle) | Shallow | Hardware build stages (prototype, EVT, DVT, PVT, ramp) and supplier readiness are missing |
+| 9 | Two vendors offer similar parts with different distribution: pick one | Vendor management | TPM, VC | pm-vendors (Evaluating bids on more than price; Scorecards, late suppliers and single sources); dcc-m01 | Covered | |
+| 10 | Impedance formula, power relations, then debug a circuit board | Technical fundamentals | TPM, VC | pm-datacenter (Units that trip people up); dcc-power (Units and the 80% rule) | Shallow | Watts equal volts times amps is there; impedance, Ohm's law and board debugging are missing |
+| 11 | Design an airline booking system | System design | TPM, VC | design: datamodel, idempotency, cache, app | Shallow | No seat hold or double-booking example |
+| 12 | Design a data pipeline | System design | TPM, VC | design: pipeline | Covered | |
+| 13 | An overview of master data management technologies | Technical fundamentals | TPM, VC | none; the phrase appears in passing in dc-capacity and bi-topics-3 | Missing | No MDM item: golden record, match and merge, data stewards, hub styles |
+| 14 | Write SQL stored procedures; code a palindrome check | Technical fundamentals | TPM, VC | db guide (stored procedures named); code-puzzle subject | Shallow | Stored procedures are named, not taught; the palindrome is not worked (the two-pointer pattern is) |
+| 15 | Your favorite product and how you would improve it | Product sense | TPM, VC | none (one line in t/ba) | Missing | No product sense method: user, pain, goal metric, options, trade-off |
+| 16 | Your quality control process | Technical process | PM, VL (borderline date) | dcc-ie (Lean, Six Sigma and control charts); dcc-qmsr; pm-vendors (Submittals, change orders and acceptance) | Shallow | No quality plan for a PM: QA against QC, acceptance criteria, inspections, defect tracking |
+| 17 | Design a recommendation news feed | System design | TPM, VL | design: structure, cache, queue, batch | Shallow | No feed example (build the feed when a post is written or when it is read; ranking) |
+| 18 | Build an anomaly detection solution | System design | TPM, VL | as row 4 | Shallow | As row 4 |
+| 19 | Graph algorithms and live data for an arrival time estimate | System design | TPM, VL | none; "shortest path" appears only for network routing in q/netdeep | Missing | No shortest-path or arrival-time content |
+| 20 | Monitor hardware health and trigger a part replacement | System design | TPM, VL | dct-hw (The BMC); dct-diag; design: queue, debug | Shallow | Domain facts exist for dc-tech; no design: telemetry, failure rules, ticket, spares, technician dispatch |
+| 21 | A message system with persistence, replication and recovery | System design | TPM, VL | design: queue, retries, recovery; q/streaming and t/streaming (replication factor, acks) | Covered | |
+| 22 | Keep data governance from slipping as new sources arrive | Technical fundamentals | TPM, VL | design: security; quality subject; t/modeling (one term) | Shallow | No governance process: owners, a catalog, classification at intake, checks in the pipeline |
+| 23 | The technical design of a program you owned, and why | Technical retrospective | TPM, VL | design: ownproject, defense; why-that subject | Covered | |
+| 24 | Elevator control for 100 floors; a hospital against a condo | System design | TPM, VL | design: clarify, structure | Shallow | No dispatch logic or priority modes (emergency, peak hours) |
+| 25 | A communication model that aligns teams without flooding them | Status and communication | TPM, VL | pm-stakeholders (Communication plan; Status report structure); pm-w01 | Covered | |
+| 26 | Build a programmatic ad exchange | System design | TPM, VL | design: numbers, queue, cache | Shallow | No auction flow, latency budget or bid logging |
+| 27 | A live streaming platform for audio and video | System design | TPM, VL | design: app, cache; CDN in the network guide | Shallow | No ingest, transcode and delivery example |
+| 28 | Design a travel website | System design | TPM, VC | design: app, datamodel, cache | Shallow | No search and booking example with outside inventory |
+| 29 | A complex program: stakeholders, team, escalations, priorities | Program walkthrough | TPM, VC | pm-s01; pm-w04; pm-risk (Escalation thresholds) | Covered | |
+| 30 | What WhatsApp should ship next; raise adoption in developing markets | Product sense | TPM, CR | none | Missing | No product sense or adoption-metric item |
+| 31 | Program sense: roadmaps, budgets, resources, shifting goals | Program sense | TPM, CR | pm-delivery (A release plan across several teams); pm-capex; pm-planning (Resource leveling) | Shallow | No roadmap item: themes, dependencies, re-planning when goals move |
+| 32 | Observability for production backends | Technical fundamentals | TPM, VL | monitoring subject (devops guide); q/obs | Covered | It lives in devops and is not linked from the pm path |
+| 33 | Capacity planning and leveling with hard deadlines and few hours | Resources and capacity | TPM, VL | pm-planning (Resource leveling); pm-delivery (Velocity and forecasting); pm-j02 | Covered | |
+| 34 | Spread critical news across time zones and separate teams | Status and communication | TPM, VL | pm-stakeholders (Communication plan) | Shallow | No practice for working apart: written decisions, overlap hours, handoff notes |
+| 35 | Best end-to-end delivery, with team conflict and result | Program walkthrough | TPM, VL | pm-s01; pm-stakeholders (Influence without authority and team conflict) | Covered | |
+| 72 | A global software deployment system; then failure, latency, rollback | System design | TPM, CR | design: golive, recovery; release subject (support-deploy) | Covered | The release content sits under support; no link from the pm path |
+| 73 | What happens when you type a URL | Technical fundamentals | TPM, CR | open subject (support guide) | Covered | |
+| 74 | Design an elevator (product design) | System design | TPM, CR | design: clarify | Shallow | As row 24 |
+| 75 | A product has a high return rate: diagnose with metrics | Metrics and data | TPM, CR | bizcase subject; pm-m06 | Covered | |
+| 76 | A recommendation system, with trade-offs | System design | TPM, PB | design: batch, cache, aieval | Shallow | No recommendation content: candidates, ranking, cold start |
+| 77 | Architecture of a major initiative and how teams were set up | Technical retrospective | TPM, VL | design: ownproject; pm-delivery (A release plan across several teams) | Covered | |
+| 78 | An online shopping platform | System design | TPM, VL | design: app, datamodel, idempotency | Shallow | No cart, stock and checkout example |
+| 79 | Move users to an API that breaks backward compatibility | Migration | TPM, VL | design: apidesign, migrate | Covered | |
+| 80 | Find the break-even, then a timeline with metrics; inputs change mid-case | Business case | TPM, VL | quiz cs-01; bizcase subject; design: numbers | Shallow | Break-even sits in the analyst case set only; no practice redoing numbers aloud when an input changes |
+| 81 | An app store, with the database choice and structure | System design | TPM, VL | design: datamodel, basics, app | Shallow | The database choice is taught; the app store itself is not |
+| 82 | Track and cut engineering risks before they hit the critical path | Risk | TPM, VL | pm-risk (The risk register; Responses to threats; Escalation thresholds); pm-m04; pm-w03 | Covered | |
+| 83 | Estimate a new project with no past records | Estimation | PM, VL (borderline date) | pm-planning (Estimating; Three-point (PERT) estimate) | Shallow | No method for estimates without data: expert judgment, ranges, a spike, points to re-estimate |
+| 84 | Your process for closing out a project | Life cycle | PM, VL (borderline date) | pm-risk (Decision log and lessons learned); turnover term in pm-dcbuild | Shallow | No closeout list: acceptance, handover, financial and contract close, release the team, archive |
+| 85 | Handle scope creep | Scope and change | PM, VL (borderline date) | pm-stakeholders (Saying no or negotiating scope); pm-risk (Change control); pm-j04 | Covered | |
+| 86 | Your experience with end-to-end delivery | Life cycle | PM, CR | pm-delivery (Program, project and life cycle); pm-s01 | Covered | |
+| 87 | Experience with budgets, timelines and group projects | Budget and cost | PM, CR | pm-capex (Track the budget every month); pm-cost; pm-s01 | Covered | |
+| 88 | The most technically complex project, and why | Technical retrospective | TPM, VC (Amazon) | pm-s01; design: ownproject | Covered | |
+
+### Part B: situational questions, and behavioral questions that test a program skill
+
+| id | Short question | Topic | Role, source | Best site item | Score | What is missing |
+|---|---|---|---|---|---|---|
+| 36 | A big bug the day before release | Launch decision | PM, VL (borderline date) | design: golive (the go-back number); pm-p04; pm-r03 | Covered | |
+| 37 | Conflicting mandates: find the real priority | Stakeholders | TPM, VL | pm-stakeholders (RACI and decision roles; Running a meeting that decides); pm-j02 | Covered | |
+| 38 | Raised a team's maturity with agile, reporting or a protocol (B) | Agile and process | TPM, VL | pm-s08; pm-delivery | Covered | |
+| 39 | Took over a critical workstream with no owner (B) | Ownership | TPM, VL | pm-s12 | Covered | |
+| 40 | Switched between programs and changed your technical depth (B) | Ownership | TPM, VL | none | Missing | No prompt on switching context or changing depth |
+| 41 | An underperforming teammate | People problems | TPM, VC | pm-stakeholders (Influence without authority and team conflict) | Shallow | Covers conflict between teams; nothing on one person who underperforms when you are not their manager |
+| 42 | Prioritize competing priorities | Prioritization | TPM, VC | pm-j02; dcc-b15; MoSCoW in t/ba and q/ba | Shallow | No PM method (impact, urgency, critical path, cost of delay); the methods sit in the BA files |
+| 43 | Not enough data to decide | Ambiguity | TPM, VC | pm-s10; sup-b10 | Covered | |
+| 44 | Work across time zones and keep the schedule | Status and communication | TPM, VC | pm-stakeholders (Communication plan) | Shallow | As row 34 |
+| 45 | Your team faced a similar problem before | Lessons learned | TPM, VC | pm-risk (Decision log and lessons learned) | Covered | |
+| 46 | Technical judgment that changed a project's direction (B) | Technical retrospective | TPM, VC | pm-s05; dcc-b11; design: ownproject | Covered | |
+| 47 | Saying no to stakeholders | Stakeholders | TPM, VC | pm-stakeholders (Saying no or negotiating scope); pm-w02 | Covered | |
+| 48 | A time data failed you (B) | Metrics and data | TPM, VC | dcc-b04; dcc-b09; pm-s05 | Covered | Flag: the closest prompts are dc-capacity ones |
+| 49 | Changed strategy when stakeholders disagreed (B) | Scope and change | TPM, VC | pm-s11; pm-s04 | Covered | |
+| 50 | A difficult stakeholder (B) | Stakeholders | TPM, VC | p05 (solutions); pm-s03 | Covered | Flag: the difficult-person prompt is a solutions one |
+| 51 | A conflict with engineers (B) | Conflict | TPM, VC | pm-j06; ana-b13; pm-stakeholders (team conflict) | Covered | |
+| 52 | How you use AI in your own life (B) | AI use | TPM, VC | ai-tools subject; sup-b07 | Covered | Flag: not on the pm path |
+| 53 | Business pushes a new requirement while engineering keeps hitting the same bugs | Prioritization | TPM, VL | pm-j04; sup-b05 | Shallow | No item weighing new work against repeat defects or tech debt |
+| 54 | Deliverables change sharply after launch: keep speed and morale | Scope and change | TPM, VL | pm-risk (Change control); pm-delivery (Velocity and forecasting) | Shallow | Re-planning after launch and team morale are not covered |
+| 55 | Put numbers on future threats; act on early data to save a launch | Risk | TPM, VL | pm-risk (Scoring); pm-s07 | Shallow | Scoring is probability times impact only; no expected cost, schedule range or leading indicators |
+| 56 | A technical failure you diagnosed with engineering (B) | Technical retrospective | TPM, VL | pm-r03; incident guide; design: debug | Covered | |
+| 57 | Owned a project you were not first responsible for (B) | Ownership | TPM, VL | pm-s12; pm-r01; pm-hiring (Say it in 60 seconds) | Covered | |
+| 58 | A large feature set with half the headcount and rigid stakeholders | Resources and capacity | TPM, VL | pm-j02; pm-stakeholders (Saying no or negotiating scope); pm-planning (Shortening the schedule) | Covered | |
+| 59 | A major decision you made without consulting anyone (B) | Ambiguity | TPM, VL | none | Missing | No prompt on deciding alone: when it is right, and how you told people after |
+| 60 | The hardest technical program, and decisions you made yourself (B) | Technical retrospective | TPM, VL | pm-s01; design: ownproject | Covered | |
+| 61 | A new business request against a stream of repeat bugs | Prioritization | TPM, VL | as row 53 | Shallow | As row 53 |
+| 62 | The most complex project you led (B) | Program walkthrough | TPM, VC | pm-s01 | Covered | |
+| 63 | Working on a cross-functional team (B) | Stakeholders | TPM, VC | pm-s03; dcc-b06 | Covered | |
+| 64 | Negotiated a win-win (B) | Stakeholders | TPM, VL | dcc-b18; dcc-negotiate | Covered | Flag: a dc-capacity prompt only |
+| 65 | A process change you drove from the ground up (B) | Agile and process | TPM, VL | pm-s08 | Covered | |
+| 66 | Two departments deadlocked over who owns a deliverable | Conflict | TPM, VL | pm-stakeholders (RACI and decision roles; team conflict); pm-p06 | Covered | |
+| 67 | A high-visibility project missed its targets (B) | Failure | TPM, VL | pm-s09; pm-s02 | Covered | Flag: the prompts are about a mistake or a slip, not a missed program goal |
+| 68 | Keep expectations realistic when priorities change | Scope and change | TPM, VL | pm-stakeholders (Saying no or negotiating scope); pm-risk (Change control) | Covered | |
+| 69 | Raised standards on a hardware sync under a tight deadline (B) | Team performance | TPM, VL | dcc-b10; cb-08 | Covered | Flag: no pm raise-the-bar prompt |
+| 70 | A major setback and how you overcame it (B) | Failure | PM, VL (borderline date) | pm-s02; pm-s09 | Covered | |
+| 71 | How you handle difficult situations | Conflict | PM, CR | pm-s02; pm-j01 to pm-j08 | Covered | |
+| 89 | Prioritize tasks in a complex project | Prioritization | TPM, VL | pm-planning (Worked example: critical path); pm-j02 | Shallow | As row 42 |
+| 90 | Rescue a project a quarter behind, with no alignment and half the outside capacity gone | Delay and recovery | TPM, VL | pm-delay (Recover the time); pm-r01; pm-j01; pm-planning (Shortening the schedule) | Covered | |
+| 91 | Limit the slip when the team will miss a date | Delay and recovery | TPM, VL | pm-delay (Recover the time; Report it); pm-s02 | Covered | |
+| 92 | Forced to prioritize several projects (B) | Prioritization | TPM, VL | dcc-b15 | Covered | Flag: the urgent-requests prompt exists only for dc-capacity |
+| 93 | A team member hurts morale and delays the project | People problems | TPM, VL | pm-stakeholders (team conflict) | Shallow | As row 41 |
+| 94 | A shipped program disappoints the client | Customer expectations | TPM, VL | p05; sup-b17; onboarding subject (sol-cs) | Covered | Flag: other roles' prompts |
+| 95 | A project missed its KPIs: what went wrong (B) | Failure | TPM, VL | pm-s09; pm-s02 | Covered | Flag: as row 67 |
+| 96 | Data behind a key program decision (B) | Metrics and data | TPM, VL | pm-s05 | Covered | |
+| 97 | Coworkers or staff who resist change | Change management | PM, CR | pm-s08 (one look-for line on adoption) | Shallow | Nothing on why people resist and what to do: involve them early, pilot, lower their cost |
+| 98 | Build trust with someone who doubts your expertise | Stakeholders | PM, CR | pm-s03 | Shallow | No item on earning credibility: listen first, small proof, admit what you do not know |
+| 99 | How you handle conflict | Conflict | PM or TPM, CR | pm-stakeholders (team conflict); ana-b13; pm-j06 | Covered | |
+| 100 | How you handled a difficult situation | Conflict | PM, CR | pm-s02; pm-j01 to pm-j08 | Covered | |
+| 101 | A difficult customer and how you resolved it (B) | Customer expectations | Impl, CR | p05; sup-b17 | Covered | Flag: other roles' prompts |
+| 102 | Problems you solved, and why those solutions | Technical retrospective | PM, CR | pm-s01; why-that subject | Covered | |
+| 103 | How you use AI at work, and how you manage a team (B) | AI use | PM, CR | ai-tools subject | Shallow | The AI half is covered; the management-style half is missing |
+| 104 | A time you failed; about three follow-ups per answer (B) | Failure | TPM, CR | pm-s09; sef-p05 | Covered | Flag: no follow-up ladder for a 20-minute deep dive |
+| 105 | A time you disagreed with leadership (B) | Conflict | TPM, VC (Amazon) | pm-s04; dcc-b13 | Covered | |
+| 106 | A time you influenced a technical decision (B) | Stakeholders | TPM, VC (Amazon) | pm-s03; pm-s04 | Covered | |

@@ -40,7 +40,7 @@ The job is to run the architecture team's operation: take design requirements in
 - Responsibilities: "Own intake of design requirements into the architecture team, documenting specifications from customer contracts and other upstream sources, and translating them into a clear, prioritized design queue."; work with the Director "to allocate architects across active designs based on capacity and specialization, keeping the pooled-team model running smoothly"; "Schedule and track design tasks across every active build: maintaining a single, accurate view of what's in progress, what's blocked, and what's coming next."; communicate status to Data Center Construction, Infrastructure & Operations, Procurement, TPM and leaders; own documentation and tracking systems; support the Director on hiring plans, process definition and team structure (as of 2026-12-23; [Ashby feed](https://api.ashbyhq.com/posting-api/job-board/Vultr?includeCompensation=true)).
 - Ideal candidate: "real fluency in data center architecture with program management skill", understanding "what the architects are designing well enough to schedule and prioritize"; intake and prioritization for "a shared, bandwidth-constrained resource pool"; resource and capacity planning across concurrent projects; cross-functional communication; "the connective layer between a technical team and the rest of the organization". Preferred: a hybrid architecture and program role; "data center design processes, hardware BOMs, or physical infrastructure deployment"; org planning for a growing function (as of 2026-12-23; same source).
 - Nearby Vultr roles, same feed (as of 2026-12-23):
-  - Sr. Technical Program Manager, Data Center & Network Delivery (same team, $120,000 to $150,000, 10+ years): end-to-end delivery of data center builds; the "source of truth" for schedules, dependencies and risks; executive summaries and dashboards; "Expert-level proficiency in Smartsheet and Jira Plans"; "a strong foundational understanding of data center deployments and the critical path items required for infrastructure rollouts".
+  - Sr. Technical Program Manager, Data Center & Network Delivery (same team, $120,000 to $150,000, 10+ years): end-to-end delivery of data center builds; the "source of truth" for schedules, dependencies and risks; executive summaries and dashboards; "Expert-level proficiency in Smartsheet and Jira Plans"; "A strong foundational understanding of data center deployments and the critical path items required for infrastructure rollouts".
   - Manager, Technical Program Management, Data Center Delivery (same team, $175,000 to $190,000, 12+ years): "deep fluency in global data center deployments, power/cooling dependencies, and critical-path execution for AI and Cloud infrastructure".
   - Senior Electrical Design Engineer (Construction & Delivery, $135,000 to $180,000): "electrical design packages: power distribution, switchgear, generators, UPS, and busway"; constructibility reviews and RFI resolution; client and tenant design reviews; "multiple concurrent site designs".
   - AI Cluster Architect (Engineering, two postings, $200,000 to $220,000): power-aware design "starting from a fixed power envelope", sizing GPUs, storage, networking fabric and cooling; fabric designs "across technologies like InfiniBand, RoCE, and SpectrumX".
@@ -86,7 +86,7 @@ The role sits in Infrastructure Program Management, works "alongside the Directo
 
 ### Cited Findings
 - "This role sits alongside the Director, Data Center Architecture, translating the team's technical work into a well-run, predictable, and repeatable operation." (as of 2026-12-23; Ashby feed).
-- Infrastructure Program Management had 3 listed jobs on 2026-12-23: this one, the Sr. TPM for Data Center & Network Delivery and the Manager, TPM, Data Center Delivery. Data center site roles were open in nine US states plus Chennai, India, and Construction & Delivery had 3 listed jobs (same feed; see `vultr-fde.md`, section 6).
+- Infrastructure Program Management had 3 listed jobs on 2026-12-23: this one, the Sr. TPM for Data Center & Network Delivery and the Manager, TPM, Data Center Delivery. Data center site roles were open in nine US states, with operations roles in Chennai, India, and Construction & Delivery had 3 listed jobs (same feed; see `vultr-fde.md`, section 6).
 
 ### Inferences
 - Reporting line is not stated. Report 026 suggests asking whether the role reports to the Director (report 026, "Verification priorities").
@@ -198,6 +198,21 @@ The data center architecture gap is the main risk. Level ambiguity and several V
 
 ### Gaps
 - None.
+
+## 10. Rules on AI tool use during interviews
+
+### Takeaway
+None found. Vultr's postings and careers page say nothing about AI tools in interviews or exercises.
+
+### Cited Findings
+- The posting's "INCLUSION & PRIVACY" text covers equal opportunity, a background check only after an accepted offer, and applicant data privacy, with no rule on AI tools (as of 2026-12-23; [Vultr Ashby feed](https://api.ashbyhq.com/posting-api/job-board/Vultr?includeCompensation=true)).
+- The one Vultr candidate report on record does not mention AI tools (section 1).
+
+### Inferences
+- If a written exercise or case appears (for example, an intake and tracking plan), ask the recruiter whether AI tools are allowed, and say how you checked anything a tool drafted.
+
+### Gaps
+- No rule either way, and no report either way.
 
 ## Coverage
 

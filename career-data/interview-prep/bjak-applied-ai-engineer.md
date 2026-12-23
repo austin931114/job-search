@@ -102,6 +102,7 @@ In order of importance:
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the technical call may open your own code.
 - More important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: the posting names latency and cost; the study sheet marks it More important for BJAK.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
+- Less important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: candidates describe a system design talk in the technical interview.
 - Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML and PyTorch questions in one AI test report.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: if the first step is a practical task.
 - Less important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: its page holds JavaScript basics (one thread, promises, fetch), and Node.js came up for one candidate.

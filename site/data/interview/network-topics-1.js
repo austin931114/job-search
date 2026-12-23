@@ -306,6 +306,11 @@
         "Two machines have the same IP address. Traffic goes to one or the other."
       ],
       checks: ["`ip neigh` on Linux. INCOMPLETE or FAILED means that nobody answered.", "VPC Flow Logs do not record ARP."],
+      next: [
+        { q: "Walk me through ARP in detail.", a: "Machine A wants to reach 10.0.0.5 in its own network. It looks in its ARP cache first. If the address is not there, it sends a request to everyone, as a broadcast: who has 10.0.0.5? Only the owner answers, straight to A, with its MAC address. Both sides keep the pair for a while, so the next packets need no question. [[rfc-826 man-ipneigh]]" },
+        { q: "Follow one ping to a machine in another network, there and back.", a: "A sees that the target is not in its subnet, so it sends the echo request to its router: it uses ARP for the router's MAC address, not for the target's. The router lowers the TTL by one, looks up its route, and sends the packet on with new MAC addresses for the next link. This repeats until the last router uses ARP for the target. The target sends an echo reply, which travels back the same way, though not always along the same path. [[rfc-792 rfc-826 rfc-1812]]" },
+        { q: "How does this work in IPv6?", a: "IPv6 has no ARP. Neighbor Discovery does the job with ICMPv6 messages. A Neighbor Solicitation goes to a multicast address made from the target's address, not to everyone, and the target answers with a Neighbor Advertisement. Routers announce themselves and their prefixes with Router Advertisements, so a host finds its router, and often builds its own address, without DHCP. [[rfc-4861]]" }
+      ],
       q: "When does a machine use ARP, and when does it use its router?",
       a: "The machine first asks: is this address in my own network? It uses its mask to decide. If yes, it uses ARP to find the hardware address and sends the packet directly. If no, it sends the packet to its router, the default gateway. It uses ARP only to find the router. So a wrong mask gives a strange picture. The internet works, but some machines that should go through the router do not, because my machine looks for them nearby. In AWS you rarely need this. But for an on-premises customer it is a good check when only one address range fails. I have not solved an ARP problem at work. I know it as the last step at the bottom of the path.",
       basis: "bridge",
@@ -342,10 +347,56 @@
         "Linux: `ip addr`, `ip route` and `resolvectl status`.",
         "VPC: `aws ec2 describe-dhcp-options`"
       ],
+      next: [
+        { q: "The laptop has no address yet. Which addresses does its first message use?", a: "It sends from 0.0.0.0, because it has no address, to 255.255.255.255, the broadcast for the local network. The message is UDP, sent to port 67, the server's port. The server answers to port 68, the client's port. [[rfc-2131]]" },
+        { q: "How does the DHCP server know which device is asking?", a: "By the client identifier, if the device sends one. If not, by the hardware address in the message, the MAC address. A reservation works the same way: the server always gives the same address to the same identifier. [[rfc-2131]]" },
+        { q: "New devices get no address, but the old ones work. What is wrong?", a: "Most likely the pool is used up: every address in the range is lent out. Old devices keep their leases, new ones get no offer, and they fall back to 169.254.x.x. Check the free addresses on the server, then make the range larger, shorten the lease time, or remove old reservations. If the server sits in another network, also check that the router still passes the requests on. [[rfc-2131 rfc-3927]]" }
+      ],
       q: "You connect a new laptop to the office network. What happens before it can open a website?",
       a: "The laptop has no address yet, so it asks for one. It sends a DHCP discover message to everyone in the local network. A server offers an address, the laptop requests it, and the server acknowledges it. With the address come the mask, the router and the DNS server. All of this is lent for a certain time, the lease. Now the laptop can look up the name of the website. If the DNS server is in another network, the laptop needs its router first. It uses ARP to find the router's hardware address. Then the DNS question goes out, and after that the connection to the website. If this fails, I look at the address first. If it starts with 169.254, no DHCP server answered. Then I check the cable, the Wi-Fi and the DHCP server. If the address is fine but names do not work, I check which DNS server the laptop got. At Volvo Cars I supported more than 1,000 platform users with VPN, sign-in and network problems. In a case like that, a good first question is: which address and which DNS server does this laptop have right now?",
       basis: "work",
       s: "rfc-2131 rfc-3927 rfc-826 man-ipconfig man-resolvectl vpc-dhcpoptionsetconcepts vpc-dhcpoptionset"
+    },
+    {
+      id: "usernet",
+      group: "found",
+      imp: "more",
+      title: "A user has no internet, no Wi-Fi or no VPN",
+      terms: ["dhcp", "link-local-address", "default-gateway", "dns", "nslookup"],
+      what: "Help desk and IT support interviews often start here: one person cannot get online, or the VPN connects and nothing inside works. Work from the device outward: the link, the address, the router, then names. Ask early whether other people have the same problem, because that decides where you look.",
+      table: {
+        head: ["Check", "On Windows", "What it tells you"],
+        rows: [
+          ["Is it only this user?", "Ask, or try a second device", "One user: the device. Everyone: the network"],
+          ["The link", "Wi-Fi on, airplane mode off, cable in", "No link, and nothing above it can work"],
+          ["The address", "`ipconfig /all`", "169.254.x.x: no DHCP answer. It also shows the mask, the gateway, the DNS servers and the lease"],
+          ["The router", "`ping` the default gateway", "No reply: the problem is between the device and the router"],
+          ["Names", "`nslookup example.com`", "Works by IP address but not by name: DNS"]
+        ]
+      },
+      breaks: [
+        "Only one user has no Wi-Fi: the saved network, the password, the driver, or power saving on the adapter. Forget the network and join it again. [[man-wifiwin]]",
+        "Wi-Fi drops at random: power saving on the adapter, an old driver, or a crowded band. Try the other band, 2.4 or 5 GHz. [[man-wifiwin]]",
+        "Connected to Wi-Fi, but no internet: read the address. 169.254.x.x means that no DHCP server answered. [[rfc-3927 man-ipconfig]]",
+        "On the VPN, internal sites fail by name but open by IP address: the laptop still asks a DNS server that does not know the internal names.",
+        "On the VPN, internal addresses fail too: the route for that network is missing. With split tunnel, only the networks on the VPN's list go into the tunnel. [[cvpn-split-tunnel-vpn]]"
+      ],
+      checks: [
+        "`ipconfig /all` shows the full setup of every adapter: address, mask, default gateway, DHCP server, DNS servers and the lease. [[man-ipconfig]]",
+        "`ipconfig /release` and then `ipconfig /renew` ask DHCP again. `ipconfig /flushdns` empties the saved DNS answers. [[man-ipconfig]]",
+        "`Resolve-DnsName NAME -Server 10.0.0.2` in PowerShell asks one DNS server directly, for example the company's server behind the VPN. [[man-resolvedns]]"
+      ],
+      next: [
+        { q: "Only this one user has no Wi-Fi. Others in the room are fine. What next?", a: "The network works, so it is this device or its settings. Check that Wi-Fi is on and airplane mode off, then forget the network and join it again with the password. If it still fails, try the device on another network, update or reinstall the adapter's driver, and as the last step run a network reset. [[man-wifiwin]]" },
+        { q: "The Wi-Fi drops every few minutes, at random. What do you look at?", a: "Power saving on the Wi-Fi adapter, which can switch it off, and the driver. Then the radio: a weak signal far from the access point, or a crowded channel. Moving to the other band, 2.4 or 5 GHz, is a quick test. [[man-wifiwin]]" },
+        { q: "On the VPN, the user reaches nothing inside. How do you tell routing, DNS and split tunnel apart?", a: "Try an internal server by IP address first. If the IP address works and the name does not, it is DNS: the laptop asks a server that does not know internal names. If the IP address fails too, it is routing: with split tunnel, only the networks on the VPN's list go into the tunnel, so a missing one goes out to the internet and gets lost. If the user also loses the internet, the VPN probably sends all traffic into the tunnel, and the other side gives it no way out. [[cvpn-split-tunnel-vpn cvpn-no-internet-access]]" },
+        { q: "How would you explain the DNS part to a user who is not technical?", a: "The VPN opens the door to the office, but your laptop still asks the home phone book for office names, and that book does not have them. We will tell the laptop to use the office phone book while the VPN is on." },
+        { q: "The internet is slow for one user. Where do you start?", a: "Compare. Is it slow on a cable too, and on another device? A ping to the gateway with times that jump around points to Wi-Fi. A long pause before every site starts points to DNS. If only one site is slow, look at that site or the way to it. [[man-wifiwin man-ping]]" }
+      ],
+      q: "A user calls: \"I have no internet.\" Walk me through it.",
+      a: "First I ask if anyone near them has the same problem, because that decides where I look. If the whole office is down, it is the network, and I check the router and the provider's line. If it is only this user, I work from the device outward. Is Wi-Fi on, airplane mode off, the cable in? Then I have them run ipconfig with the option all, and read the address back to me. An address that starts with 169.254 means that no DHCP server answered, so I renew the lease and check the Wi-Fi or the port. A normal address with a gateway means that I ping the gateway next. No reply means the problem sits between the laptop and the router. If the gateway answers, I try a name. If an IP address works but a name does not, it is DNS, and I read the DNS servers in the same output. I say each step in plain words, and I tell the user what I found before I move on, so they know what is happening.",
+      basis: "know",
+      s: "man-ipconfig rfc-2131 rfc-3927 man-wifiwin man-ping man-resolvedns cvpn-split-tunnel-vpn"
     },
     {
       id: "mtu",

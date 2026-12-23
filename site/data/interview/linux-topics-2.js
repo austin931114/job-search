@@ -320,7 +320,8 @@
         "Wrong user name. Amazon Linux uses `ec2-user`, Ubuntu uses `ubuntu`, Debian uses `admin`. [[ec2-connecting]]",
         "Wrong private key, or its file is open to other users. `chmod 400 key.pem` fixes the second one. [[ec2-connecting]]",
         "Wrong rights on the server. The home folder, `.ssh` and `authorized_keys` must belong to the user, and nobody else may write to them. A safe repair is 700 for the two folders and 600 for the file. [[m-sshd ec2-connecting]]",
-        "The private key is lost. Then you add a new public key through another way in. [[kc-key]]"
+        "The private key is lost. Then you add a new public key through another way in. [[kc-key]]",
+        "An old DSA key no longer works. OpenSSH 10.0 (April 2025) dropped DSA keys and uses a post-quantum key exchange by default (a way to agree on the session key that a future quantum computer can't break). Since 10.1 (October 2025), the client warns when the server can't do that; the fix is a newer OpenSSH on the server. Ubuntu 26.04 has OpenSSH 10.2. [[u-sshrel u-rel2604]]"
       ],
       cmds: [
         { c: "ssh -v -i key.pem USER@HOST", m: "Shows which key is offered and what the server answers. [[m-ssh ec2-connecting]]" },
@@ -395,13 +396,18 @@
         ["Cron", "Not installed by default [[al-crontimers]]", "Installed [[w-ubman26]]"],
         ["Extra security", "SELinux, permissive [[al-selinux]]", "AppArmor, on [[u-apparmor]]"],
         ["SSH service", "`sshd`", "`ssh` [[v-sshunit]]"],
-        ["`/bin/sh`", "`bash`. Check with `ls -l /bin/sh` [[w-alimage]]", "`dash`, not bash [[z-ubsh]]"]
+        ["`/bin/sh`", "`bash`. Check with `ls -l /bin/sh` [[w-alimage]]", "`dash`, not bash [[z-ubsh]]"],
+        ["`sudo`", "The original sudo [[w-alami]]", "24.04: the original sudo. 26.04: sudo-rs, a rewrite in Rust (the original is `sudo.ws`) [[u-rel2604 u-sudors]]"],
+        ["Core commands such as `ls`", "GNU coreutils [[w-alami]]", "24.04: GNU coreutils. 26.04: Rust coreutils, but `cp`, `mv` and `rm` are still GNU, and `gnuls` runs the GNU `ls` [[u-rel2604]]"],
+        ["Time sync", "chrony [[w-alami]]", "24.04: systemd-timesyncd. 26.04: chrony with NTS (Network Time Security), on new installs [[u-rel2604]]"],
+        ["Journal after a reboot", "Kept if `/var/log/journal` exists (systemd older than 259) [[w-alami sd-259]]", "24.04: the same. 26.04: always kept (systemd 259) [[sd-259 u-rel2604]]"],
+        ["Tool that builds the initramfs (the boot image)", "dracut [[w-alami]]", "24.04: initramfs-tools. 26.04: dracut [[u-rel2604]]"]
       ] },
       breaks: [
         "Amazon Linux 2 reached its end of support on June 30, 2026. Customers who move to 2023 miss `crontab` and `/var/log/messages`. [[al2-faq al-crontimers al-journald]]",
         "On Amazon Linux 2023, `dnf upgrade` says `Nothing to do`, because the version is locked. Use `sudo dnf check-release-update`. [[al-determ-usage al-determ]]",
         "On Ubuntu 24.04 and later, an automatic update can restart services. [[u-rel2404]]",
-        "Amazon Linux 2027 exists only as a preview, so it is not for production yet. SELinux blocks by default there. [[al27-compare]]"
+        "Amazon Linux 2027 has been a preview since September 3, 2026, with no release date as of December 2026, so it is not for production yet. SELinux blocks by default there. [[al27-compare al27-news]]"
       ],
       cmds: [
         { c: "cat /etc/os-release", m: "Which Linux and which version. Always the first question. [[t-cat al-osrel]]" },

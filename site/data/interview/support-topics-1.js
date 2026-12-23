@@ -215,7 +215,9 @@
       next: [
         { q: "Why did you start with this one?", a: "\"It was the only one where the customer couldn't work at all.\"" },
         { q: "This customer has written three times. What do you notice?", a: "\"That nobody ever answered the second question. I'd start there.\"" },
-        { q: "What would you do with one more hour?", a: "Read it from the list you kept while you worked." }
+        { q: "What would you do with one more hour?", a: "Read it from the list you kept while you worked." },
+        { q: "Write the reply to this one ticket. You have ten minutes.", a: "The answer in the first two lines, then what you saw, the steps with a test, and when they'll hear from you. The example above has that shape. The guide Incidents has another one, with a weak version next to it, in its topic \"A written reply that needs no second one\"." },
+        { q: "Your written English will be checked too. What do you watch?", a: "Short sentences, one idea each, and numbered steps. No guesses written as facts. Read it once out loud before you send it. GitLab says that its assessment checks written English as well as the technical answers. [[r_qtsea]]" }
       ],
       deep: [
         "Things that can hide in a ticket: two problems in one message, a password in plain text, a wrong assumption, a request for a date you can't promise, and a feature that doesn't exist. Find them before you write.",

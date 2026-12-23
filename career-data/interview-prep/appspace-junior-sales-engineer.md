@@ -95,7 +95,7 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
   - February 2026: a ContactMonkey integration; the evaluation report also lists Appspace on the 2026 Inc. 5000 ([15]).
   - 2026-03-23: the Custom Assistants Framework, built on MCP, launched at the Gartner Digital Workplace Summit ([7], search summary only).
   - June 2026: Bring Your Own Model (Azure OpenAI, Azure AI Foundry, Google Gemini) ([8]).
-  - WOW26 (2026-09-28 to 2026-09-30, Scottsdale): Appspace Context, with Situational Signage (screens react to occupancy and visitors) and Organic UI; MCP access for ChatGPT, Claude and Copilot; agents act within user permissions and keep audit trails. The analyst called parts of it vision rather than mature product ([8]). A Migration Studio for moving off old intranets was also announced, date unclear ([10] in the list below is a candidate source; see source 9 for the posting and source 16 for this item).
+  - WOW26 (2026-09-28 to 2026-09-30, Scottsdale): Appspace Context, with Situational Signage (screens react to occupancy and visitors) and Organic UI; MCP access for ChatGPT, Claude and Copilot; agents act within user permissions and keep audit trails. The analyst called parts of it vision rather than mature product ([8]). A Migration Studio for moving off old intranets was also announced, date unclear ([16], search summary only).
   - Layoffs: none found in the searches run (a negative result, not proof).
 - (Less important) Interview statistics: Indeed's Malaysia page rated the experience unfavorable and the difficulty medium, from fewer than 10 interviews ([14]); no overall Glassdoor figure was seen ([10]) [candidate reports only].
 

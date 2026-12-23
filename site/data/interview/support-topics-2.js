@@ -23,7 +23,8 @@
       next: [
         { q: "And if a developer job opens here in a year?", a: "\"I'd want to be good at this first. What I look for is hard problems, and people who need them solved. That's here.\"" },
         { q: "What won't you like about support?", a: "Something true and small, and what you do about it." },
-        { q: "What did your friends say about this change?", a: "The honest version. It's a friendly way to ask if you've thought it through." }
+        { q: "What did your friends say about this change?", a: "The honest version. It's a friendly way to ask if you've thought it through." },
+        { q: "Why DevOps or cloud work, then, and not support?", a: "The same frame works. Name the part of your past work that's already like it, give one real example, and say what you'd give up. For a data engineer that's often the pipelines you kept running, the failures you debugged at night, and the scripts that made a manual step go away. Then say which part you want more of: building the platform, or keeping it running." }
       ],
       deep: [
         "What former developers say they like. At Sonar: learning something new with the next ticket, where the old job meant building one more similar service. At GitLab: following a problem through its twists, and becoming the expert for one part of the product. [[j_sonar j_gldev]]",
@@ -52,7 +53,9 @@
       next: [
         { q: "What did the others on the team do?", a: "Name the roles and what each one did. Then yours again." },
         { q: "Why did you choose this tool?", a: "What else you looked at, and one thing about it that you regret." },
-        { q: "How did you measure that number?", a: "Where it comes from, from when to when, and what it doesn't show." }
+        { q: "How did you measure that number?", a: "Where it comes from, from when to when, and what it doesn't show." },
+        { q: "Introduce yourself in under a minute.", a: "Three sentences: what you do and for how long, one result with a number, and why this job. Then stop, and let them choose where to go. Practice it with a timer. The one-minute version is harder to write than the two-minute one." },
+        { q: "What do you do day to day in your current or last job?", a: "Three real tasks, in the order of the time they take, each with its tool. Expect them to pick one and go technical. In Microsoft support reports, the day-to-day question opened the technical round, and the next question was how you'd troubleshoot that work. [[r_qtsec]] So name only tasks that you can go deep on." }
       ],
       deep: [
         "One page for each project, five lines: what it was for, my part, one fault, one number, one thing I'd do differently.",
@@ -81,7 +84,10 @@
       a: "In [role], I had promised [who] that [what] would be ready by [when]. On [day] I found out that it wouldn't be, because [reason in plain words]. My task was to tell them early enough that they could still do something about it. I called them the same [morning or day], and I started with the news, not with the reasons: \"It won't be ready on [day]. It will be [new date], and here's what you can use until then.\" Then I explained in two sentences what had happened, and which part was my fault: [your part]. They were [how they reacted]. I asked what hurt most about the delay. It was [answer], so I [what you did for exactly that]. In the end, [the result]. Since then I [what you changed, such as giving a date only after a test run].",
       next: [
         { q: "What would you do differently today?", a: "One concrete thing, and a time when you've done it since." },
-        { q: "What exactly did they say?", a: "The real words, if you remember them. It makes the story yours." }
+        { q: "What exactly did they say?", a: "The real words, if you remember them. It makes the story yours." },
+        { q: "Tell me about a conflict with a colleague.", a: "Pick a disagreement about the work, not about a person: a design, a priority, a deadline. Say what each side wanted, and why theirs made sense too. Then what settled it: data, a small test, or asking the person who decides. End with how you work together now. Google, Meta and Bloomberg reliability loops and IT panels asked this in 2024 to 2026, and a Google round on this kind of question ran to about ten of them: conflict, ownership, unclear goals, hard decisions. [[r_qsre r_qit]]" },
+        { q: "Tell me about a time you had little help, or worked on your own.", a: "Show how you got unstuck without waiting: what you read, what you tried, whom you asked, and when. Name the moment you did ask, because on your own doesn't mean never asking. Datadog support and an Apple reliability team asked this in 2024 and 2025. [[r_qtsed r_qsre]]" },
+        { q: "Our values are on our website. Tell me about a time you showed one of them.", a: "Before the interview, write each value next to one of your stories. In the answer, name the value in the first sentence, tell the story in STAR order, and end with what it changed. Etsy's reliability loop had a round tied to its core values. [[r_qsre]]" }
       ],
       deep: [
         "At Amazon, each round is built on two or three principles, so the same story shouldn't come twice. [[c_amz]]",
@@ -95,6 +101,37 @@
       ],
       basis: "frame",
       own: "Choose news that was partly your fault. It shows more than news from somebody else." },
+
+    { id: "y-reflect", group: "you", imp: "more", title: "Stories that end in what you learned: mistakes, feedback, growth mindset", terms: ["star-method", "star-r", "growth-mindset"],
+      what: "Some questions want the lesson more than the success: a time you were wrong, missed a target, got hard feedback, or had to change course. Microsoft's careers page asks candidates to answer in STAR(R) order: Situation, Task, Action, Result and Reflection. It names growth mindset among the traits it looks for, and describes it as true learners who pick up new skills fast. [[e_mstips]] In the reports collected for this site, questions like these came from Meta, Microsoft, Google, MongoDB and IT panels. [[r_qsre r_qtam r_qit]]",
+      breaks: [
+        "A mistake that was really someone else's, or one so small that it says nothing.",
+        "The story ends at the result. The Reflection is what they listen for: what you've done differently since.",
+        "A lesson in general words, such as \"I learned to communicate better\". Name the habit.",
+        "You sound defensive about the feedback, or you agree with it only to look good."
+      ],
+      checks: [
+        "Choose three stories: a time you were wrong after you'd convinced others, a target you missed, and feedback that you didn't like at first.",
+        "For each, write the Reflection as one habit and one later time when you used it.",
+        "Say the mistake early and plainly, in the first two sentences. Spend most of the time on what you did about it.",
+        "For Microsoft, read the other traits on the same page: customer obsession, One Microsoft, diverse and inclusive. [[e_mstips]] Match one story to each."
+      ],
+      q: "Tell me about a time you were sure you were right, convinced others, and then found out you were wrong.",
+      a: "In [role], we had to choose [the decision]. I was sure that [your view], because [your reason], and I convinced [who] to go with it. Two weeks later, [what showed that you were wrong: a number, a failure, a user]. My task then was to say so quickly, before more work was built on it. I told [who] the same day: \"I was wrong about [point]. Here's what the data shows, and here's what I suggest now.\" We [what you changed], and it cost us [time or money]. In the end, [the result, with a number]. Looking back, my reason wasn't the problem. I hadn't tested it on [what you skipped] before I argued for it. Since then, before I push for a decision, I [the habit, such as running a small test or asking who would disagree]. The last time I did that was [later example], and it caught [what it caught].",
+      next: [
+        { q: "What did you learn from it?", a: "One habit, not a feeling, and a later time when you used it. \"Since then I test the idea on one real case before I argue for it. Last month that showed me I was wrong before anyone else had to.\"" },
+        { q: "Tell me about feedback that was hard to hear.", a: "The feedback in the words you heard it, how you reacted at first, and what you checked to see whether it was right. Then the change, and how you know that it worked, such as asking the same person a month later." },
+        { q: "You missed a target. What did you do?", a: "When you saw it coming, whom you told and how early, and what you cut or changed. Then the number you reached, and what you changed so that the next target is real. A target that nobody heard about until the deadline is the weak version." },
+        { q: "The goal or the requirements changed halfway. What did you do?", a: "What changed and when, what it cost, what you kept and what you dropped. Show that you asked early what the new goal was, and told people the new date. Capital One asked this in a 2025 DevOps loop. [[r_qdev]]" },
+        { q: "Did you ever change a customer's mind?", a: "With evidence they could check themselves: a test, a number from their own system, or a small trial. End with whether you turned out to be right, and say so if you weren't." }
+      ],
+      deep: [
+        "Microsoft also says that candidates may be asked how they'd approach a role-related task or scenario, that they should ask clarifying questions and state their assumptions, and that it doesn't expect them to know everything. [[e_mstips]] A growth mindset fits there too: say what you'd learn first, and how.",
+        "Amazon asks similar questions under its Leadership Principles. The Amazon material on this site covers them, so don't prepare a second set of stories. Prepare a second ending.",
+        "The extra R costs ten seconds. Ending every story with one sentence of reflection answers the most common follow-up before they ask it."
+      ],
+      basis: "frame",
+      own: "Use a real mistake. A made-up one has no detail, and the follow-up questions find that out." },
 
     { id: "y-product", group: "you", imp: "less", title: "Homework on the product",
       what: "4 of the 15 accounts were asked what they knew about the company or its products. [[c_sfj c_nx21 c_cisco c_netapp]] Elastic's support director calls it the number one frustration when someone doesn't know what the software does, and suggests that you download it and dig in before the interview. [[i_sager]] It's asked only sometimes, but it's the cheapest preparation there is.",
