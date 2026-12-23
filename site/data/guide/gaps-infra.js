@@ -4004,24 +4004,24 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Key points",
      "tier": "more",
      "ul": [
-      "**The cycle.** Microsoft releases its monthly security update on the second Tuesday, usually at 10:00 AM Pacific, and each one is cumulative, so a device needs only the latest. Linux has no fixed release day, so most teams patch Linux servers on their own monthly schedule, with urgent fixes in between.",
-      "**Rings and pilot groups.** A test ring of IT devices first, then a pilot that represents every hardware model, key app and site, then the broad ring, with the most critical machines last. Microsoft warns that IT and lab devices do not make a representative pilot.",
+      "**The cycle.** Microsoft releases its monthly security update on the second Tuesday, usually at 10:00 AM Pacific, and each one is cumulative: it carries the earlier months' fixes too. Linux distributions have no shared release day, so you set your own schedule for Linux servers, such as a monthly window with urgent fixes in between.",
+      "**Rings and pilot groups.** A test ring of IT devices first, then a pilot that represents every hardware model, key app and site, then the broad ring, with the most critical machines last. Microsoft notes that IT and lab devices usually are not a representative sample.",
       "**Deferrals, deadlines and grace periods.** A deferral delays the offer, a deadline forces the install, and a grace period is the last window before a forced restart. For monthly updates Microsoft advises a deferral under three days, a deadline of 0 or 1 day, and a grace period of 1 or 2 days.",
-      "**Compliant means installed and restarted.** A pending restart, a failed install and a device that has not reported are not compliant. Report the share by ring and by day, and list exceptions with an owner and an end date.",
+      "**Compliant means installed and restarted.** Count a pending restart, a failed install and a device that has not reported as not compliant. Report the share by ring and by day, and list exceptions with an owner and an end date.",
       "**Servers against laptops.** Laptops patch themselves on deadlines; servers patch in maintenance windows, a batch at a time, with a health check before the next batch. Rollback differs too: pause and uninstall on Windows, undo the package transaction or rebuild from the last good image on Linux."
      ]
     },
     {
      "part": "who",
-     "p": "Who needs this. DevOps: More important, TherapyNotes names patching and upgrades, and its card expects a question on patching Windows Server and RHEL without an outage; Verisign names maintenance under change management. Data and AI: More important, RFA names patching through Intune and RMM tools, and its card expects a rollout exercise with a pilot group, rings and rollback. Cloud support: More important, Sardine's IT helpdesk posting asks you to investigate failed updates and get Macs back into compliance in Jamf."
+     "p": "Who needs this. DevOps: More important, TherapyNotes asks you to manage patching and upgrades, and its card expects a question on patching Windows Server and RHEL without an outage; Verisign names maintenance under change management. Data and AI: More important, RFA names patching among the automations it runs through RMM platforms, and its card expects a rollout exercise with a pilot group, rings and rollback. Cloud support: More important, Sardine's IT helpdesk posting asks you to investigate failed updates and get Macs back into compliance in Jamf."
     },
     {
      "part": "followups",
      "h": "Follow-up questions",
      "tier": "more",
      "ul": [
-      "**Who goes in the pilot ring?** A representative sample: every hardware model, the key apps, each site, and people who use their devices every day. Microsoft says IT, lab devices and the newest hardware usually are not representative.",
-      "**The pilot reports that the update breaks the VPN client on one model. What now?** Pause the broad ring before it installs, uninstall the update on the affected pilot devices, and log the issue. In Intune a pause lasts up to 35 days and reaches devices at their next check-in, so a few may install first.",
+      "**Who goes in the pilot ring?** A representative sample: every hardware model, the key apps, each site, and people who use their devices regularly. Microsoft says IT, lab devices and the newest hardware usually are not representative.",
+      "**The pilot reports that the update breaks the VPN client on one model. What now?** Pause the broad ring before it installs, use Uninstall on the pilot ring to roll the update back, and log the issue. In Intune a pause lasts up to 35 days and reaches devices at their next check-in, so a few may install first.",
       "**How do you patch Linux servers without an outage?** In batches behind the load balancer: drain a batch, install the security updates, restart if `needs-restarting -r` says so, check health, then move on. For servers built from images, build a new image and replace them instead.",
       "**A device shows non-compliant although the patch installed. Why?** It is waiting for a restart. AWS Patch Manager, for example, reports a patch installed without a restart as `INSTALLED_PENDING_REBOOT`, which stays non-compliant until the node restarts and is scanned again.",
       "**Can servers skip restarts?** Partly. Windows hotpatch and Linux kernel live patching apply many security fixes in memory, but hotpatch still needs a baseline restart every three months, and live patches cover only some kernel fixes."
@@ -4061,20 +4061,20 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "TherapyNotes asks its cloud systems engineer to manage patching and upgrades; its card expects a question on patching Windows Server and RHEL without an outage, with follow-ups on images against patching in place, rolling order and rollback. Verisign asks for routine maintenance under change management, and its sister posting names monthly patching in change windows. RFA names patching through Intune and RMM tools (remote monitoring and management software for many client networks, such as NinjaOne); its card's exercise pushes a fix to 500 machines with a pilot group, rings and rollback. Sardine asks you to investigate failed updates and bring Macs back into compliance in Jamf. These rounds are inferred from the postings."
+     "p": "TherapyNotes asks its cloud systems engineer to manage patching and upgrades; its card expects a question on patching Windows Server and RHEL without an outage, with follow-ups on images against patching in place, rolling order and rollback. Verisign asks for routine maintenance under change management, and its sister posting names monthly patching in change windows. RFA names patching among the automations it runs through RMM platforms (remote monitoring and management software that runs many client networks, such as NinjaOne), and asks for Intune experience; its card's exercise pushes a vulnerability fix to 500 machines with a pilot group, rings and rollback. Sardine asks you to investigate failed updates and bring Macs back into compliance in Jamf. These rounds are inferred from the postings."
     },
     {
      "part": "deep",
      "h": "Deep dive: how it works, step by step",
      "tier": "more",
      "ol": [
-      "**Know what shipped.** Microsoft's monthly security update comes on the second Tuesday, usually at 10:00 AM Pacific, and is cumulative; out-of-band updates come when a flaw cannot wait. On RHEL, `dnf updateinfo --list security` lists the security advisories that apply to a server.",
-      "**Sort the fleet into rings.** A test ring of IT devices first, a pilot ring that covers every hardware model, key app and site, then broad rings, with mission-critical machines last. Microsoft's own plan uses three: Preview, Limited (pilot and validation) and Broad.",
+      "**Know what shipped.** Microsoft's monthly security update comes on the second Tuesday, and out-of-band updates come when a flaw cannot wait. On RHEL, `dnf updateinfo --list security` lists the security advisories that apply to a server.",
+      "**Sort the fleet into rings.** A test ring of IT devices first, a pilot ring that covers every hardware model, key app and site, then broad rings, with mission-critical machines last. Microsoft's deployment guide describes a common structure of three: Preview, Limited (pilot and validation) and Broad.",
       "**Set deferrals and deadlines per ring.** Windows Autopatch recommends, for monthly updates (deferral, deadline and grace period, in days): Test ring 0, 0, 0; Ring 1 1, 0, 1; Last ring 2, 1, 2. After the deadline and the grace period, the restart is forced.",
-      "**Watch the pilot, then advance.** Microsoft prefers a red button (the update flows until someone stops it) over a green button (each ring waits for sign-off), for speed. Set the stop rule in advance: a spike in crashes or tickets, or failed installs above a set share.",
+      "**Watch the pilot, then advance.** Microsoft says a red button (the update flows until someone stops it) beats a green button (each ring waits for sign-off) when speed is the goal. Set the stop rule in advance: a spike in crashes or tickets, or failed installs above a set share.",
       "**Patch servers in maintenance windows.** One group at a time: drain it from the load balancer, install, restart, check health, return it. On AWS this is Patch Manager with a patch baseline (the rules for which patches are approved); on Azure, Update Manager.",
-      "**Report compliance.** Count devices installed and restarted on the current update, by ring and by day. Count a pending restart, a failed install and a device that has not reported as non-compliant, and list approved exceptions with an owner and an end date.",
-      "**Roll back when needed.** On Windows, pause the ring and use Intune's Uninstall on the affected devices. On RHEL, `dnf history undo` reverses a package transaction, and a bad kernel is skipped by booting the previous one. Image-built servers are replaced from the last good image.",
+      "**Report compliance.** Count devices installed and restarted on the current update, by ring and by day; a pending restart, a failed install or a silent device is non-compliant. List approved exceptions with an owner and an end date.",
+      "**Roll back when needed.** On Windows, pause the ring and use Intune's Uninstall on the ring that installed it. On RHEL, `dnf history undo` reverses a package transaction, and a bad kernel is skipped by booting the previous one. Image-built servers are replaced from the last good image.",
       "**Close the month.** Record what was patched, what was excepted and why, and what broke. TherapyNotes' card lists patch records among the audit evidence for HIPAA and HITRUST, and the record shapes next month's rings."
      ]
     },
@@ -4082,7 +4082,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: a worked example, one month for 2,000 laptops and 300 servers (practice numbers, made up)",
      "tier": "more",
-     "p": "Day 0 is Patch Tuesday. The laptops run Windows 11 in Intune with Autopatch's recommended quality update settings, so nearly every laptop that is switched on has installed and restarted by day 5. The 300 servers, half RHEL and half Windows Server, patch in three windows of under 4 hours on days 2, 4 and 5; production is split in two halves so every clustered service keeps one side running. In each window servers go in batches of 10, and the run stops if 2 in a batch fail their health check. The day 7 report, in the table under \"The month in numbers (practice data)\": 1,912 of 2,000 laptops (95.6%) against a target of 95%, and 296 of 300 servers (98.7%). The 88 laptops: 51 have not checked in for 7 days, 22 wait for a restart, 9 failed to install, and 6 are lab devices with an approved exception that ends next month. The 4 servers: 2 database nodes wait for a restart that needs a planned failover, 1 failed because `/var` was full, and 1 vendor appliance has an exception until its vendor certifies the update. Had the pilot broken the VPN client on day 1, you would pause the broad ring before day 2, uninstall the update on the affected pilot laptops, and report day 7 as at most 240 of 2,000 (12%), with the reason."
+     "p": "Day 0 is Patch Tuesday. The laptops run Windows 11 in Intune with Autopatch's recommended quality update settings, so nearly every laptop that is switched on has installed and restarted by day 5. The 300 servers, half RHEL and half Windows Server, patch in three windows of under 4 hours on days 2, 4 and 5; production is split in two halves so every clustered service keeps one side running. In each window servers go in batches of 10, and the run stops if 2 in a batch fail their health check. The day 7 report (see \"The month in numbers (practice data)\"): 1,912 of 2,000 laptops (95.6%) against a target of 95%, and 296 of 300 servers (98.7%). The 88 laptops: 51 have not checked in for 7 days, 22 wait for a restart, 9 failed to install, and 6 are lab devices with an approved exception that ends next month. The 4 servers: 2 database nodes wait for a restart that needs a planned failover, 1 failed because `/var` was full, and 1 vendor appliance has an exception until its vendor certifies the update. Had the pilot broken the VPN client on day 1, you would pause the broad ring before day 2, use Uninstall on the pilot ring, and report day 7 as at most 240 of 2,000 (12%), with the reason."
     },
     {
      "part": "deep",
@@ -4092,7 +4092,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "A pilot ring made of IT staff only. It misses the hardware, drivers and apps that real users have.",
       "Counting installed as compliant. A device waiting for a restart still runs the old code.",
       "Patching every node of a cluster in the same window, so the service goes down with the last one.",
-      "No stop rule. Without a set threshold for failed installs or new tickets, a bad update reaches the broad ring before anyone decides to pause.",
+      "No stop rule, so a bad update reaches the broad ring before anyone decides to pause.",
       "Exceptions with no owner or end date, and devices that never check in left out of the count. A report of 99% of reporting devices can hide 5% of the fleet."
      ]
     },
@@ -4172,12 +4172,12 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Intune update rings",
         "Assign those settings to device groups, one ring per stage such as test, pilot and production; pause, resume, extend, or uninstall the latest update.",
-        "Uninstall also pauses the ring. Do not give Autopatch devices custom rings."
+        "Uninstall also pauses the ring. Autopatch devices usually should not get custom rings."
        ],
        [
         "Windows Autopatch",
         "Microsoft runs the rings for Windows, Microsoft 365 Apps, Edge and Teams. Each group has a Test ring and a Last ring that cannot be removed, and up to 15 rings.",
-        "Aims to keep at least 95% of up-to-date devices on the latest quality update. Since April 2025 it also comes with Business Premium and A3 or higher."
+        "Aims to keep at least 95% of the devices it counts as Up to Date (those that meet its prerequisites) on the latest quality update. Since April 2025 it also comes with Business Premium and A3 or higher."
        ],
        [
         "WSUS (Windows Server Update Services)",
@@ -4186,7 +4186,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        ],
        [
         "Hotpatch",
-        "Installs security updates in memory without a restart, on Windows 11 24H2 or later and on Windows Server 2025 in Azure or connected through Azure Arc.",
+        "Installs security updates in memory without a restart, on Windows 11 24H2 or later, on the Azure Edition of Windows Server 2022 and 2025 in Azure or Azure Local, and on Windows Server 2025 connected through Azure Arc.",
         "A baseline update with a restart comes every three months, and there is no automatic rollback."
        ]
       ]
@@ -4196,7 +4196,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Linux servers: the commands",
      "tier": "more",
-     "code": "# RHEL and other dnf systems\ndnf updateinfo --list security       # security advisories that apply\ndnf upgrade --security               # install only security fixes\ndnf upgrade --advisory=ADVISORY_ID   # install one advisory\nneeds-restarting -r                  # exit code 1: restart needed; 0: not\ndnf history list                     # past package transactions\ndnf history undo TRANSACTION_ID      # reverse one transaction\n\n# Unattended security updates: /etc/dnf/automatic.conf\n[commands]\nupgrade_type = security\napply_updates = yes\nreboot = when-needed\n# then turn on the timer\nsystemctl enable --now dnf-automatic.timer\n\n# Ubuntu: /etc/apt/apt.conf.d/20auto-upgrades\nAPT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";\n# Ubuntu creates this file when a restart is needed\nls /var/run/reboot-required"
+     "code": "# RHEL and other dnf systems\ndnf updateinfo --list security       # security advisories that apply\ndnf upgrade --security               # install only security fixes\ndnf upgrade --advisory=ADVISORY_ID   # install one advisory\nneeds-restarting -r                  # exit code 1: restart needed; 0: not\ndnf history list                     # past package transactions\ndnf history undo TRANSACTION_ID      # reverse one transaction\n\n# Unattended security updates: /etc/dnf/automatic.conf\n[commands]\nupgrade_type = security\napply_updates = yes\nreboot = when-needed\nsystemctl enable --now dnf-automatic.timer\n\n# Ubuntu: /etc/apt/apt.conf.d/20auto-upgrades\nAPT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";\n# present when Ubuntu needs a restart\nls /var/run/reboot-required"
     },
     {
      "part": "deep",
@@ -4222,7 +4222,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "rows": [
        [
         "Windows with Intune",
-        "Pause the ring, then Uninstall the latest quality or feature update on the affected devices; they restart at once.",
+        "Pause the ring, then Uninstall the latest quality or feature update for that ring; removal starts at once, and a needed restart cannot be delayed by the user.",
         "Devices install it again when the pause ends if it still applies, so fix or block it first."
        ],
        [
@@ -4233,7 +4233,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Hotpatch",
         "No automatic rollback: uninstall the hotpatch and install the last baseline, with a restart.",
-        "Keep a normal restart window ready for that case."
+        "Plan a restart window for it."
        ],
        [
         "RHEL",
@@ -4252,7 +4252,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Mac fleets: enforced updates in Jamf (Sardine #168)",
      "tier": "more",
-     "p": "Macs take enforced updates through declarative device management (DDM, where the Mac gets the target and applies it itself): the management server sends a target version and a deadline in the device's local time. Before the deadline the user sees more and more notices, and in the last 24 hours Do Not Disturb no longer hides them. At the deadline macOS force quits all open apps, even with unsaved documents, and restarts; on Apple silicon it uses the bootstrap token (a key that authorizes updates) if one is available, or asks the user for their password. If the update does not finish, the Mac retries when it is back online. In Jamf Pro, managed software updates need macOS 14 or later to download and schedule an install, and a bootstrap token escrowed with Jamf to install without the user. Apple removed the old MDM software update commands and profile settings in macOS 27 (as of December 2026), and Jamf's blueprints replace them. For a Mac that failed its update, check that it is enrolled and checking in, open the Management tab of its inventory record to see the plan's status, and confirm that its bootstrap token is escrowed."
+     "p": "Macs take enforced updates through declarative device management (DDM, where the Mac gets the target and applies it itself): the management server sends a target version and a deadline in the device's local time. Before the deadline the user sees more and more notices, and in the last 24 hours Do Not Disturb no longer hides them. At the deadline macOS force quits all open apps, even with unsaved documents, and restarts; on Apple silicon it uses the bootstrap token (a key that authorizes updates) if one is available, or asks the user for their password. In Jamf Pro, managed software updates need macOS 14 or later to download and schedule an install, and a bootstrap token escrowed with Jamf to install without the user. Apple removed the old MDM software update commands and profile settings in macOS 27 (as of December 2026), and Jamf's blueprints replace them. For a Mac that failed its update, check that it is enrolled and checking in, open the Management tab of its inventory record to see the plan's status, and confirm that its bootstrap token is escrowed."
     },
     {
      "part": "deep",

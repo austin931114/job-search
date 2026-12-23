@@ -2656,7 +2656,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    },
    "q": "On Wednesday afternoon the pilot ring reports that this month's update breaks the VPN client on one laptop model. The broad ring is set to be offered the update on Thursday. In Intune, what do you do first?",
    "o": [
-    "Pause quality updates on the broad ring now, then use Uninstall on the pilot ring for the affected laptops.",
+    "Pause quality updates on the broad ring now, then use Uninstall on the pilot ring.",
     "Delete the update ring policies so no device gets the update.",
     "Wait until Thursday to see whether the broad ring has the same problem.",
     "Set the broad ring's deadline to 0 days so a fix arrives faster."
@@ -2664,7 +2664,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     0
    ],
-   "e": "A pause stops quality updates on a ring for up to 35 days and reaches devices at their next check-in, so set it before the broad ring is offered the update. Uninstall removes the latest update from devices that installed it, with a restart, and also pauses that ring.",
+   "e": "A pause stops quality updates on a ring for up to 35 days and reaches devices at their next check-in, so set it before the broad ring is offered the update. Uninstall rolls back the latest update for a whole ring at once, restarting devices without a delay option if needed, and also pauses that ring.",
    "w": [
     "",
     "That throws away the ring settings you need next month; a pause is Intune's documented way to stop a ring.",
@@ -2740,7 +2740,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "a": [
     1
    ],
-   "e": "Compliance counts against the whole fleet: 1,881 / 2,000 = 94.05%. The 100 laptops that have not checked in are unknown, not compliant, and they are often the ones in trouble, so they get their own line and an owner.",
+   "e": "Compliance counts against the whole fleet: 1,881 / 2,000 = 94.05%. The 100 laptops that have not checked in are unknown, not compliant, so they get their own line and an owner. Autopatch's reports, for example, describe each device's quality update status as Up to Date, Not up to Date or Not Ready.",
    "w": [
     "The 99% is measured only over laptops that reported, so it hides the 100 that did not.",
     "",
