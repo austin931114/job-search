@@ -103,27 +103,27 @@ Typical: not reported for data roles. Company-wide statistics, unverified, seen 
 
 Study sheet for the job family: [Analytics engineer or BI engineer](../../site/prepare.html?job=analytics-eng)
 
-No report covers this role, so the tags follow the job description (no reports either way). The posting names more topics than fit under More important; those marked "named in the posting" below are Less important only because they are secondary to SQL and modeling.
+No report covers this role, so the tags follow the job description: a subject the posting names is More important, any other is Less important (no reports either way).
 
 In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: the posting's most important skill, with grain and duplication named.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: staging to reporting layers; its topics include a retail sales star and a daily inventory snapshot.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: discrepancies between reports and source systems.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: tests and documentation are a listed duty.
+- More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting names failed transformations and scheduled jobs.
+- More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: the posting asks you to refactor existing SQL and models and troubleshoot failed transformations.
 - More important: [Git](../../site/subject.html?id=git) `git`: practical Git is a required qualification, and branches, pull requests and reviews are a listed duty.
 - More important: [dbt](../../site/subject.html?id=dbt) `dbt`: in the stack and the team's standards, and not in cv.md.
+- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is the warehouse in the stack.
+- More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: the posting asks for consistent definitions of key business metrics across seven teams.
+- More important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: the posting asks for metadata and semantic context for Snowflake Cortex AI.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: dbt, Snowflake, Fivetran and Power BI are not in cv.md, and the posting says the exact stack is not required.
+- More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: Power BI is the BI tool in the stack.
 - More important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: what these rounds usually ask, since BaubleBar prints no steps.
-- Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: named in the posting: metadata and semantic context for Snowflake Cortex AI.
-- Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: named in the posting: consistent definitions across seven business teams.
-- Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: named in the posting: Snowflake is the warehouse.
-- Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: named in the posting: the BI tool in the stack.
-- Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: named in the posting: failed transformations and scheduled jobs.
-- Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: refactoring existing models and reasoning about unexpected results.
+- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its topic on files and SFTP covers nightly file feeds, which the posting lists as helpful.
+- More important: [Payment networks](../../site/subject.html?id=payments) `payments`: read its deeper part, Ecommerce basics (an order from cart to refund, conversion rate, average order value); the posting lists e-commerce data and Shopify as helpful.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: for business partners who ask why a number changed.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: only if the recruiter names a take-home.
-- Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: its deeper read, Ecommerce basics, walks an online order from cart to refund and defines conversion rate and average order value; e-commerce data and Shopify are on the posting's helpful list.
-- Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its topic on files and SFTP covers nightly file feeds, which the posting lists as helpful.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the report reads the seat as a little junior for you; have a true reason this seat fits.
 
 Missing from the site:

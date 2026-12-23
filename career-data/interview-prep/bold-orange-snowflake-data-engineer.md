@@ -102,7 +102,7 @@ Typical: not reported. A Glassdoor overview described as dated shows about 42% o
 
 Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data-eng)
 
-No candidate report exists for any Bold Orange engineering interview, so the tags follow the job description (no reports either way). The posting requires more topics than fit under More important; those marked "named in the posting" are Less important only because More important is kept to eight.
+No candidate report exists for any Bold Orange engineering interview, so the tags follow the job description: a subject the posting names is More important, any other is Less important (no reports either way).
 
 In order of importance:
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: its topics cover Snowpipe, streams and tasks, dynamic tables and Snowflake access roles, and its study guide section names Bold Orange.
@@ -110,20 +110,20 @@ In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: write, debug and optimize complex queries.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: Kimball is named; say what one row means.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: chunking, embeddings and retrieval, the required GenAI build.
+- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: retrieval quality evaluation is a named duty.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: ELT that reruns safely and loads that arrive late.
+- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: the posting asks you to integrate Salesforce, Adobe and HubSpot, APIs, files and streams.
+- More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality is required, with test strategy, data validation and UAT support.
+- More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: DevOps and CI/CD practices are required.
+- More important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: streaming sources are a named duty and Kafka and Spark a plus; your Spark work fits.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: you are the client's day-to-day technical contact, and you answer without AI help.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Snowflake (1+ year required), dbt, Streamlit and the MarTech platforms are not in cv.md; say plainly what you have used and tie each tool to one you know.
-- Less important: [Data quality](../../site/subject.html?id=quality) `quality`: named in the posting: data quality is required, with test strategy, data validation and UAT support.
-- Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: retrieval quality evaluation is a named duty.
-- Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: Salesforce and HubSpot API limits and batches.
-- Less important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: duplicate customer records in a CRM.
-- Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: streaming sources, and your Spark work.
-- Less important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: DevOps and CI/CD practices are required.
-- Less important: [Git](../../site/subject.html?id=git) `git`: reviewing junior engineers' code.
-- Less important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, estimates and task breakdowns.
-- Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: presentations and demos to clients.
-- Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: requirements from clients and pre-sales POCs.
-- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: named in the posting: consulting, agency or project-based delivery is required, with estimates and recommendations to clients.
+- More important: [The mock demo](../../site/subject.html?id=demo) `demo`: presentations and demos to clients are a named duty.
+- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the posting asks you to turn client requirements into designs and support pre-sales POCs.
+- More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, estimates, task breakdowns and Agile or Kanban work are named.
+- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: consulting, agency or project-based delivery is required, with estimates and recommendations to clients.
+- More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the posting names Salesforce and HubSpot as sources, where duplicate customer records are the usual problem.
+- Less important: [Git](../../site/subject.html?id=git) `git`: the posting names code review and CI/CD, but not Git itself.
 
 Missing from the site:
 - Cortex Search and Cortex AI functions (search service setup, calling AI functions from SQL, checking retrieval quality): both are named in the posting's GenAI duties, and the site mentions Cortex only where its agents read a semantic view (`metrics` and `aidata`).

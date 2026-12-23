@@ -64,7 +64,7 @@ Round one's two follow-up chains still stand: DNS basics pushed into zone transf
 ## 4. Open items from round one
 
 ### Takeaway
-Open item: any SRE or operations interview report. None found. The live postings add one fact: Verisign's Kubernetes platform team now hires in Reston and in Villars-sur-Glâne, Switzerland, and both SRE Kubernetes postings carry a 24x7 rotation. This AI Platform posting still has no rotation wording.
+Open item: any SRE or operations interview report. None found. The live postings add one fact: Verisign's Kubernetes platform team is hiring in Reston and in Villars-sur-Glâne, Switzerland, and both SRE Kubernetes postings carry a 24x7 rotation. This AI Platform posting still has no rotation wording.
 
 ### Cited Findings
 - Live list: 19 Verisign jobs. Site Reliability Engineer - Kubernetes appears twice: Reston (8215249003, updated 2026-12-09) and Villars-sur-Glâne, Switzerland (8235764003, updated 2026-12-16). Both say "Own platform incident response as a primary on-call engineer" and "Participate in a 24x7 on call rotation for tier 2/3 support" (read 2026-12-23). [Greenhouse, job 8235764003](https://job-boards.greenhouse.io/verisign/jobs/8235764003); [Greenhouse, job 8215249003](https://job-boards.greenhouse.io/verisign/jobs/8215249003)
@@ -81,7 +81,7 @@ Open item: any SRE or operations interview report. None found. The live postings
 ## 5. What changes the round-one notes
 
 ### Takeaway
-No change to the steps or questions. Add the Switzerland SRE Kubernetes posting, note that the older ops postings are closed, and add about 4 older reports to the count.
+No change to the steps or questions. Add the Switzerland SRE Kubernetes posting, note that the older ops postings are closed, and add 4 to 5 older reports to the count.
 
 ### Cited Findings
 - Round one cited only the Reston SRE Kubernetes and network management postings for on-call (2026-12-23). [verisign.md](verisign.md)

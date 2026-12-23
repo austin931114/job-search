@@ -99,25 +99,25 @@ Typical: 4 stages, per the careers page (as of 2026-12-23; [3]). Time from appli
 
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
-No candidate report exists for any Beam role, so the tags follow the job description and Beam's own pages (no reports either way). Topics marked "named in the posting" are Less important only because More important is kept to eight.
+No candidate report exists for any Beam role, so the tags follow the job description and Beam's own pages: a subject the posting names is More important, any other is Less important (no reports either way).
 
 In order of importance:
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: adoption, champions, health scores and renewals are the job.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: other US roles have a role-play, and a steering call is a likely one.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: other US roles have a take-home task.
+- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: the posting names steering calls with operational leaders.
+- More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: the posting names KPIs, adoption, renewals and expansion.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a slipping account and its recovery.
-- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the mission question on the form and in the talent call.
+- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the posting asks you to learn each team's workflows, usage and barriers.
+- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the posting asks you to read dashboards and check what sits behind the numbers.
+- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the posting asks for mission-driven people, and the form asked how you would help Beam's mission.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: making technology relevant to people who never asked for it.
+- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the posting names being the voice of the customer to Product and Engineering.
+- More important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: the posting wants you to challenge when it is right for the customer.
+- More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the posting asks you to run adoption experiments and build evidence ahead of conversions and renewals.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: finals with the CEO and the CCO in other US roles.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a move into customer success with no account portfolio, which the report lists as a risk; give the pull toward the work and proof you have done some of it.
-- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: named in the posting: being the voice of the customer and bringing what frontline teams need back to Product and Engineering.
-- Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: named in the posting: adoption, renewals and expansion numbers.
-- Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: reading usage dashboards and what sits behind them.
-- Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: from a pilot to a rollout, as at Fairfax.
-- Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: each team's workflows and barriers.
-- Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: named in the posting: steering calls with operational leaders.
-- Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: the posting wants you to challenge when it is right for the customer.
-- Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: client data in public services.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting says you need not have done this exact role, and the report lists no account portfolio as a risk; give the pull toward the work and proof you have done some of it.
+- More important: [Public sector data](../../site/subject.html?id=gov) `gov`: the posting calls US public sector or human services experience a big plus; this covers the rules on personal data.
 - Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: account manager and implementation rounds.
 
 Missing from the site:

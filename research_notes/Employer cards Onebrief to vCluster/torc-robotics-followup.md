@@ -82,9 +82,9 @@ Driverless trucks on public roads: not confirmed as of 2026-12-23. Torc aimed to
 
 ### Inferences
 - Before using any AI tool in a Torc assessment, ask the recruiter; the policy neither allows nor forbids it.
-- The opt-out is worth knowing about but not worth using: a manual review may be slower.
+- The opt-out is the owner's choice; the policy does not say whether a manual review changes the timeline.
 - For the interview, do not say the driver-out launch happened. If it is announced before the interview, it is a natural opener; if not, ask what commercial freight in 2027 will need from Enterprise IT.
-- The values still guide the behavioral round even though the current pages omit them, because Built In's profile (round one) and Torc's blog both use them.
+- The values probably still shape the behavioral round, since Built In's profile (round one) and Torc's own blog both use them, but the current pages omit them; prepare one story for each and do not quote them as current Torc wording.
 
 ### Gaps
 - The bias audit's findings (linked, not read).

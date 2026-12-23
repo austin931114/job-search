@@ -11,9 +11,9 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "Longer runs, new kinds of functions, and runtimes that reached their end.",
     "when": "About 3 minutes",
     "summary": [
-      "On-demand functions can run for 30 minutes since November 2026, up from 15.",
+      "Since November 2026, on-demand functions can run for 30 minutes, up from 15.",
       "Lambda now has several kinds of compute: Event Functions, Web Functions, Managed Instances, durable functions and MicroVMs.",
-      "Node.js 20, Python 3.10 and .NET 8 are deprecated, and Amazon Linux 2 ended on June 30, 2026."
+      "Node.js 20, Python 3.10, .NET 8 and provided.al2 are deprecated, so functions on them get no security patches."
     ],
     "blocks": [
       {
@@ -29,14 +29,14 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "SnapStart, which starts new copies from a saved snapshot to shorten cold starts, works for container images too since September 2026. It covers Java 11, Python 3.12, .NET 8 and later.",
+          "Since September 2026, SnapStart (new copies start from a saved snapshot, so cold starts are shorter) works for container images too; \"Lambda and API Gateway deployments\" lists its runtimes.",
           "Unchanged (as of December 2026): 6 MB for a synchronous request or response (200 MB when streamed), 1 MB for an asynchronous event, and 1,000 concurrent executions by default."
         ],
         "tier": "less"
       },
       {
         "h": "Older material still says",
-        "trap": "Lambda stops a function after 15 minutes, and runtimes on Amazon Linux 2 are current. On-demand functions may now run 30 minutes, and Amazon Linux 2 ended on June 30, 2026."
+        "trap": "Lambda stops a function after 15 minutes. Since November 2026 an on-demand function may run 30 minutes, and the other kinds of compute have their own limits."
       }
     ],
     "check": [
@@ -177,7 +177,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "The root user of every account type (standalone, management and member) must register MFA within 14 days of the first console sign-in attempt (as of December 2026). AWS recommends passkeys or security keys.",
           "`aws login` (AWS CLI 2.32.0 or later) turns a console sign-in into temporary CLI credentials, refreshed every 15 minutes, for a session of up to 12 hours (as of December 2026). IAM Identity Center users still run `aws sso login`, and neither needs long-lived access keys on a laptop.",
           "Trust policies for shared OIDC providers such as GitHub Actions must check specific token claims since June 2025, and `job_workflow_ref` is accepted in place of `sub` since May 2026. OIDC (OpenID Connect) lets a pipeline trade its own token for AWS credentials, and the provider is shared by everyone on GitHub, so a policy must name the repository.",
-          "S3 Access Denied messages name the policy type (June 2025) and, in more cases, the policy itself (August 2026); \"AccessDenied in an app (IAM)\" shows how to read them."
+          "Inside one AWS Organization, S3 Access Denied (403) messages have named the policy type and the reason since June 2025, and in more cases the policy itself since August 2026; \"AccessDenied in an app (IAM)\" shows how to read them."
         ],
         "tier": "more"
       },
@@ -213,14 +213,14 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "CloudTrail Lake closed to new customers, the X-Ray SDKs get only security fixes, and DevOps Guru has an end date.",
     "when": "About 3 minutes",
     "summary": [
-      "CloudTrail Lake takes no new customers since May 31, 2026.",
+      "CloudTrail Lake has taken no new customers since May 31, 2026.",
       "For new tracing work, AWS points to OpenTelemetry, not the X-Ray SDKs."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
-          "CloudTrail Lake, the SQL store for CloudTrail events, takes no new customers since May 31, 2026. Trails, CloudTrail Insights and the 90-day event history are not affected, and AWS points new customers to CloudWatch.",
+          "CloudTrail Lake, the SQL store for CloudTrail events, has taken no new customers since May 31, 2026. Trails, CloudTrail Insights and the 90-day event history are not affected, and AWS points new customers to CloudWatch.",
           "The X-Ray SDKs and daemon get only security fixes since February 2026, as \"X-Ray: following one request\" explains; new code uses OpenTelemetry."
         ],
         "tier": "more"
@@ -236,7 +236,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A new customer wants to run SQL over a year of CloudTrail events. What do you suggest?",
-        "a": "Not CloudTrail Lake, which takes no new customers since May 31, 2026. A trail keeps events beyond the 90-day history in S3; they can query them where AWS now points, in CloudWatch, or with Athena over the trail's bucket."
+        "a": "Not CloudTrail Lake, which has taken no new customers since May 31, 2026. A trail keeps the events in S3 beyond the 90-day event history, and for queries AWS now points new customers to CloudWatch."
       }
     ],
     "sources": [
@@ -335,46 +335,6 @@ window.GUIDE = (window.GUIDE || []).concat([
     ]
   },
   {
-    "id": "chg-dynamo",
-    "title": "What changed in 2025 and 2026: DynamoDB",
-    "roles": ["support"],
-    "topics": ["databases"],
-    "order": 90,
-    "from": "research/40-recent-changes-2025-2026-2026-12-23.md",
-    "sub": "Global tables can be strongly consistent, and capacity mode can change more often.",
-    "when": "About 3 minutes",
-    "summary": [
-      "Global tables can use multi-Region strong consistency since June 2025.",
-      "The 400 KB item limit did not change."
-    ],
-    "blocks": [
-      {
-        "h": "Most likely to come up",
-        "ul": [
-          "Global tables, which copy a table to several Regions, can use multi-Region strong consistency since June 2025. Older answers say a read in another Region may lag, so ask which consistency mode the table uses before you explain a stale read.",
-          "A table can switch between on-demand and provisioned capacity up to four times in 24 hours since August 2025."
-        ],
-        "tier": "more"
-      },
-      {
-        "h": "Good to know",
-        "ul": [
-          "The item size limit is still 400 KB (as of December 2026)."
-        ],
-        "tier": "less"
-      }
-    ],
-    "check": [
-      {
-        "q": "A customer writes an item in us-east-1 and reads the old value in us-west-2 a moment later. What do you ask?",
-        "a": "Which consistency mode the global table uses. With eventual consistency across Regions a short lag is expected. Since June 2025 a global table can use multi-Region strong consistency, which returns the latest write."
-      }
-    ],
-    "sources": [
-      { "title": "DynamoDB document history", "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DocumentHistory.html", "why": "Multi-Region strong consistency, capacity mode switches and the item limit." }
-    ]
-  },
-  {
     "id": "chg-cdn",
     "title": "What changed in 2025 and 2026: CloudFront",
     "roles": ["support", "devops"],
@@ -384,7 +344,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "Flat-rate plans, functions that can call out, and stricter TLS options.",
     "when": "About 3 minutes",
     "summary": [
-      "CloudFront sells flat-rate pricing plans since November 2025.",
+      "CloudFront has offered flat-rate pricing plans since November 2025.",
       "CloudFront Functions can call other services with cf.fetch() since November 2026.",
       "Viewer mutual TLS and TLS 1.3-only policies arrived in 2025."
     ],
@@ -392,7 +352,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Flat-rate pricing plans (November 2025) charge a fixed monthly price instead of paying per use. A billing question about CloudFront now starts with which kind of plan the account has.",
+          "Since November 2025, a distribution can subscribe to a flat-rate pricing plan instead of paying by usage. So a CloudFront billing question now starts with whether the distribution is on a plan.",
           "CloudFront Functions, the small functions that run at the edge on every request, can call other services with `cf.fetch()` since November 2026. Before, they could only change the request or the response.",
           "CloudFront can check a certificate from the viewer (mutual TLS, November 2025) and offers TLS 1.3-only security policies (2025). A security policy sets which TLS versions viewers may use, so an old client can fail after a change."
         ],
@@ -544,7 +504,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "Older material still says",
-        "trap": "Chrome is about to remove third-party cookies. Google dropped that plan, so the classic case is still \"works in Chrome, fails in Safari\"."
+        "trap": "Chrome is about to remove third-party cookies. Google dropped that plan, so the classic case is still a cookie that works in Chrome and fails in Safari."
       }
     ],
     "check": [
@@ -733,7 +693,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "EKS supports 1.35 to 1.37 in standard support and 1.32 to 1.34 in extended support, with 14 months plus 12 for each version, and Kubernetes 1.38 is not on EKS yet (as of December 2026)."
+          "EKS has 1.35 to 1.37 in standard support and 1.32 to 1.34 in extended support, and Kubernetes 1.38 is not on EKS yet (as of December 2026). Each version gets 14 months of standard support, then 12 months of extended support."
         ],
         "tier": "less"
       }
@@ -787,7 +747,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Why pin an action to a SHA when a tag like v4 is easier to read?",
-        "a": "A tag can be moved to other code, as in the tj-actions attack of March 2025, and every workflow that uses it then runs that code with its secrets. A full commit SHA can't change. A comment with the version keeps it readable, and Dependabot can update the SHA."
+        "a": "A tag can be moved to other code, as in the tj-actions attack of March 2025, and every workflow that uses it then runs that code with its secrets. A full commit SHA can't change, and a comment with the version number keeps it readable."
       }
     ],
     "sources": [
@@ -819,7 +779,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "IBM completed its purchase of HashiCorp in February 2025, and Terraform is still under BUSL 1.1 (Business Source License), which is source-available rather than open source. OpenTofu is the open-source fork, so ask which one the customer runs.",
           "S3 state locking with `use_lockfile = true` (Terraform 1.11) is in \"Terraform state and the lock\"; DynamoDB locking is deprecated but still works in 1.17 (as of December 2026).",
-          "HashiCorp reported a security issue in its CI systems in December 2026 (HCSEC-2026-64), and OpenTofu advised relying on lock files. The `.terraform.lock.hcl` file records provider hashes, so with it committed a changed provider download fails instead of running."
+          "HashiCorp reported a credential issue in its CI systems in December 2026 (HCSEC-2026-64) and found no compromised releases; OpenTofu advised lock files and pausing automatic provider upgrades. A committed `.terraform.lock.hcl` fixes each provider's version and checksums, so a changed download fails instead of running."
         ],
         "tier": "more"
       },
@@ -1234,7 +1194,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Snowflake is ending sign-in with a password alone: from August to October 2026 it is blocked for all users, service users included, account by account. Tools should use key pairs, OAuth or SSO, so a nightly load that fails at sign-in may be using a password.",
           "Delta Live Tables is now Lakeflow Spark Declarative Pipelines, as \"Cloud data platforms\" notes; the Python API is `from pyspark import pipelines as dp`, and old `import dlt` code still runs.",
-          "The Iceberg v3 spec is complete: deletion vectors (deleted rows kept as a bitmap instead of extra delete files), row lineage, a variant type for semi-structured data and nanosecond timestamps. Iceberg 1.10 (September 2025) was the first Java release with full v3 support, and v4 is still being designed."
+          "The Iceberg v3 spec is complete: deletion vectors (deleted rows kept as a bitmap instead of extra delete files), row lineage, a variant type for semi-structured data and nanosecond timestamps. Version 4 is still being designed."
         ],
         "tier": "more"
       },
@@ -1280,7 +1240,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Python 3.9 (October 2025) and 3.10 (October 2026) reached end of life. pandas 3.0 and Airflow 3.4 need 3.11 or newer, and NumPy 2.5 supports only 3.12 to 3.14 (as of December 2026).",
+          "Python 3.9 (October 2025) and 3.10 (October 2026) reached end of life. pandas 3.0 needs 3.11 or newer, and NumPy 2.5 supports only 3.12 to 3.14 (as of December 2026).",
           "pandas 3.0 (January 2026) always uses Copy-on-Write, as \"Practical Python\" says: a chained assignment such as `df[mask][\"y\"] = 0` never changes `df` and warns with ChainedAssignmentError, so assign with one `.loc` call.",
           "pandas 3.0 stores text in a new `str` dtype, with NaN for missing values, so code that looks for `object` dtype to find text columns needs a change."
         ],
@@ -1298,8 +1258,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "check": [
       {
-        "q": "Old pandas code runs df[df.status == \"late\"][\"flag\"] = 1 and nothing changes. Why?",
-        "a": "In pandas 3.0 Copy-on-Write is always on, so the first indexing returns a new object and the assignment never reaches df; pandas warns with ChainedAssignmentError. Write it as one call: df.loc[df.status == \"late\", \"flag\"] = 1."
+        "q": "Old pandas code runs `df[df.status == \"late\"][\"flag\"] = 1` and nothing changes. Why?",
+        "a": "In pandas 3.0 Copy-on-Write is always on, so the first indexing returns a new object and the assignment never reaches df; pandas warns with ChainedAssignmentError. Write it as one call: `df.loc[df.status == \"late\", \"flag\"] = 1`."
       }
     ],
     "sources": [
@@ -1382,7 +1342,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "Looker Studio's return to the name Data Studio (April 2026) is in \"Looker and LookML\".",
           "Conversational Analytics, plain-language questions answered through the LookML model, is generally available since late 2025, and data agents on dashboards since October 2026. Seeing the SQL it writes needs the `see_sql` permission since December 2026.",
-          "A Looker-managed MCP server is generally available since October 2026, so AI tools can query Looker through its semantic layer; MCP (Model Context Protocol) is a standard way for AI tools to call other systems. Gemini use above the included amount is billed from February 1, 2027."
+          "A Looker-managed MCP server is generally available since October 2026, so AI tools can query Looker through its semantic layer; MCP (Model Context Protocol) is a standard way for AI tools to call other systems. Gemini use beyond an instance's token allocation is billed from February 1, 2027."
         ],
         "tier": "more"
       },
@@ -1428,8 +1388,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "The COPILOT() worksheet function was only a preview and was removed on September 14, 2026; Copilot now works from its pane, so don't say you use the function.",
-          "XLOOKUP and dynamic arrays are in Microsoft 365, Excel 2021 and Excel 2024, not in Excel 2016 or 2019. GROUPBY, PIVOTBY, the REGEX functions and TRIMRANGE are Microsoft 365 only, so say which version you used.",
-          "Python in Excel is generally available for business and enterprise users on Windows, the web (March 2025) and Mac (May 2025); home plans have it only in preview, and there is none on iPad or phones."
+          "XLOOKUP is in Microsoft 365, Excel 2021 and Excel 2024, not in Excel 2016 or 2019. GROUPBY, PIVOTBY, the REGEX functions and TRIMRANGE are Microsoft 365 only, so say which version you used.",
+          "Python in Excel is generally available for business and enterprise users on Windows, the web (March 2025) and Mac (May 2025); Family, Personal and Education users have it only in preview, and there is none on iPad or phones."
         ],
         "tier": "more"
       },
@@ -1475,7 +1435,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "1M-token context windows are normal at Anthropic, OpenAI and Google (as of December 2026), as \"An assistant over a customer's documents (RAG)\" notes. So \"do we need retrieval?\" is now about cost, speed and who may see what: retrieval still wins for collections far larger than 1M tokens, for document-level permissions and for citing sources.",
+          "1M-token context windows are normal at Anthropic, OpenAI and Google (as of December 2026), as \"An assistant over a customer's documents (RAG)\" notes. So whether to build retrieval is now a question of cost, speed and who may see what: retrieval still wins for collections far larger than 1M tokens, for document-level permissions and for citing sources.",
           "Hybrid search (keyword plus vector, merged with Reciprocal Rank Fusion) followed by reranking is still the standard, as \"LLM applications: RAG, agents, and evaluation\" explains; Amazon S3 Vectors now does full-text (BM25) and hybrid search in the same index."
         ],
         "tier": "more"
@@ -1609,7 +1569,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "sub": "Current model prices, retired models, and caching rules that changed at every provider.",
     "when": "About 3 minutes",
     "summary": [
-      "Anthropic's lineup is Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5, all with 1M tokens of context.",
+      "Anthropic's lineup is Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5, from $0.10 to $8 per million input tokens.",
       "OpenAI's GPT-6.x models replaced the o-series and GPT-5, which are shut down.",
       "Prompt caching changed at Anthropic, OpenAI and Google, and batches are still about half price."
     ],
@@ -1617,10 +1577,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Anthropic's lineup is Fable 5.2 ($8 in and $40 out per million tokens), Opus 5.6 ($4 and $20), Sonnet 5.6 ($2 and $10) and Haiku 5.5 ($0.10 and $0.50 up to 100,000 tokens), all with 1M tokens of context and up to 128,000 output tokens (as of December 2026).",
-          "OpenAI's current models are GPT-6.x Astra ($8 and $40), Sol ($2 and $10), Terra ($1 and $5) and Luna ($0.10 and $0.50), with about 1.05M tokens of context (as of December 2026). o1, o3-mini, o4-mini and GPT-4 shut down on October 23, 2026, o3 and GPT-5 on December 11, 2026, and GPT-4o and GPT-4.1 follow on January 14, 2027.",
-          "Prompt caching changed: Claude caches automatically since February 2026; OpenAI's newer models keep the cache 30 minutes or 12 hours and now charge 1.25 or 2.5 times input to write it; Gemini 4 caches by itself, with reads at 5 percent of input (as of December 2026).",
-          "Batches are still about half price at all three providers; a Claude batch holds up to 100,000 requests or 256 MB (as of December 2026)."
+          "Anthropic's lineup is Fable 5.2 ($8 in and $40 out per million tokens), Opus 5.6 ($4 and $20), Sonnet 5.6 ($2 and $10) and Haiku 5.5 ($0.10 and $0.50 for prompts up to 100,000 tokens, more past that) (as of December 2026).",
+          "OpenAI's current models are GPT-6.x Astra ($8 and $40), Sol ($2 and $10), Terra ($1 and $5) and Luna ($0.10 and $0.50) (as of December 2026). o1, o3-mini, o4-mini and GPT-4 shut down on October 23, 2026, o3 and GPT-5 on December 11, 2026, and GPT-4o and GPT-4.1 follow on January 14, 2027.",
+          "Prompt caching changed (as of December 2026): Claude's automatic caching (February 2026) needs only one top-level `cache_control` field; OpenAI's GPT-5.6 and later keep the cache 30 minutes, or 12 hours on the Responses API, and now charge 1.25 or 2.5 times input to write it; Gemini 4 caches by itself, with reads at 5 percent of input.",
+          "Batches are still about half price at all three providers, as \"Which model, how fast, how much\" shows; a Claude batch holds up to 100,000 requests or 256 MB (as of December 2026)."
         ],
         "tier": "more"
       },
@@ -1636,7 +1596,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "Your cost estimate came from an older Claude model. Why might the real bill be higher?",
-        "a": "The tokenizer since Opus 4.7 makes about 30 percent more tokens for the same text, and some prices rise above a prompt size, such as Haiku 5.5 above 100,000 tokens. I'd measure tokens on the model we will use, then add caching and batches where they fit."
+        "a": "The tokenizer since Opus 4.7 makes about 30 percent more tokens for the same text, and some prices rise past a prompt size, such as Haiku 5.5 past 100,000 tokens. I'd measure tokens on the model we will use, then add caching and batches where they fit."
       }
     ],
     "sources": [
@@ -1803,7 +1763,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Procore's AI is called Procore Helix: Procore Assist answers questions about project data, and Agent Builder (open beta since October 2025) builds agents from plain-language prompts, such as one that drafts RFIs.",
+          "Procore's AI is called Procore Helix: Procore Assist answers questions about project data, ready-made agents such as an RFI Creation Agent do set jobs, and Agent Builder (open beta since October 2025) builds agents from plain-language prompts.",
           "A redesigned Permissions page arrived on October 13, 2026, and more tools got granular permissions in 2026; templates and levels work as \"Procore administration\" describes."
         ],
         "tier": "more"

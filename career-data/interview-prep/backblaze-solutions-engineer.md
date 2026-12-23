@@ -109,28 +109,28 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
 
 Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions)
 
-The posting says what the four conversations will ask, but no candidate report covers this role, so beyond that list the tags follow the job description (no reports either way). Topics the posting names that are not under More important are Less important only because More important is kept to eight.
+The posting says what the four conversations will ask, but no candidate report covers this role, so the tags follow the job description: a subject the posting names is More important, any other is Less important (no reports either way).
 
 In order of importance:
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the posting's interview section is built around a PoC you ran.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the result the customer did not hope for, and how you reported it.
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: you join discovery with the AE from the first call; its page also explains MEDDPICC.
+- More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: the interview asks how you work with Account Executives, and the posting compares cost with AWS and Google.
 - More important: [The technical talk without code](../../site/subject.html?id=tech-talk) `tech-talk`: the principal solutions architect will ask how compute, storage and networking fit together.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a technical problem you dug into yourself.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: programming fluency to script tests is required, so be ready to describe a test script out loud.
+- More important: [S3, Amplify and email from an app](../../site/subject.html?id=hosting) `hosting`: the S3 API is a plus in the posting; this covers presigned URLs and multipart uploads.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a technical result for an engineer or an executive.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the report's red-flag questions include why you, when you have not held a Solutions Engineer title.
+- More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: the posting names adoption and expansion after the sale.
+- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the posting asks you to carry gaps and requests to Product with evidence.
+- More important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: the posting names AWS among the clouds that count, and compares Backblaze's cost with AWS and Google.
+- More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: the posting asks how Backblaze fits into a customer's AI data pipeline.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting says a sales background is not required, and the report's red-flag questions include why you, when you have not held a Solutions Engineer title.
 - More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: it names Backblaze's four conversations and the missing demo round.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: for the recruiter and the hiring manager.
-- Less important: [S3, Amplify and email from an app](../../site/subject.html?id=hosting) `hosting`: presigned URLs and multipart uploads, for the S3 API questions.
-- Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: where a storage layer sits in a pipeline.
 - Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: your Spark platform is the pipeline you can draw.
-- Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: the posting compares Backblaze's cost with AWS and Google, so know the AWS side.
-- Less important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: adoption and expansion after the sale.
-- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the posting asks you to carry gaps and requests to Product with evidence.
 - Less important: [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: the report lists why your last full-time role ended as a red-flag question.
-- Less important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: working with AEs, and the comparison with AWS and Google.
-- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: programming fluency is named, so be ready to describe a test script out loud, though no coding round is named.
-- Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: no demo round is named, though Glassdoor shows a presentation in about 9% of processes across all roles (unverified; [20]); read it if the recruiter adds one.
+- Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: the posting says the job is not demos and hand-offs and names no demo round, though Glassdoor shows a presentation in about 9% of processes across all roles (unverified; [20]); read it if the recruiter adds one.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer prints four conversations and none is a coding round, but the posting names programming fluency and one company-wide report (role not shown) had an interviewer focused on Python; no reports either way for this role.
 
 Missing from the site:

@@ -88,7 +88,7 @@ Soften the on-call risk from "probable" to "possible": the current US posting dr
 - The word check in section 4 found no on-call, rotation or after-hours wording in the current text (2026-12-23). [Greenhouse API, job 4683728006](https://boards-api.greenhouse.io/v1/boards/yugabyte/jobs/4683728006)
 
 ### Inferences
-- Card Sources line: Glassdoor 1 support report (2021) plus 4 testing or intern reports from 2025 (search summaries), LeetCode Discuss 2 (about 2024 and undated), Blind 1 (2022), 1point3acres 0 (searched, none found), Reddit 0 (not reachable), Indeed 0.
+- Card Sources line: Glassdoor 1 support report (2021), 2 to 4 testing or intern reports from 2025 and 2 engineering reports with no year shown (all search summaries); Cockroach Labs peer 2 (2020); LeetCode Discuss 2 (about 2024 and undated); Blind 1 (2022); 1point3acres 0 (searched, none found), Reddit 0 (not reachable), Indeed 0.
 - Evidence strength for the support loop stays Weak.
 
 ### Gaps

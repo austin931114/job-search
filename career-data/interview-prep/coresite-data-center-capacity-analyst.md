@@ -111,18 +111,18 @@ In order of importance:
 - More important: [Power and cooling](../../site/subject.html?id=dc-power) `dc-power`: the power path from the utility to the rack, for the schematics and for the highly utilized equipment duty.
 - More important: [Data center and colocation basics](../../site/subject.html?id=dc-basics) `dc-basics`: racks, power, cooling and cross-connects in plain words, for the recruiter and the panel.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: the capacity and inventory dashboards for three teams.
+- More important: [Delivery and capacity forecasts](../../site/subject.html?id=dc-forecast) `dc-forecast`: the posting asks for trends in capacity use and order tracking.
 - More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau is named in the posting and is in your CV; the dashboards may be built in it or in Power BI.
+- More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: named in the posting, not in your CV.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer about AutoCAD, Revit, an inventory (DCIM) tool and Power BI, the posting's tools that are not in your CV.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: inventory records, drawings and readings that do not match.
+- More important: [Data quality](../../site/subject.html?id=quality) `quality`: the posting asks for accurate reports and dashboards, and process changes that improve data accuracy.
+- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: the posting asks you to present findings to stakeholders at all levels, General Management included.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: candidates report being asked what they know about CoreSite.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`: not named in the posting, but a quick table task in a skills test may use it [inferred from JD].
-- Less important: [Data quality](../../site/subject.html?id=quality) `quality`: the checks that keep reports accurate.
-- Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: named in the posting, not in your CV.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the evaluation's red-flag question on moving from AI engineering to an analyst seat.
 - Less important: [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: what planners are asked, and in which order.
-- Less important: [Delivery and capacity forecasts](../../site/subject.html?id=dc-forecast) `dc-forecast`: trends in capacity use.
 - Less important: [Data center construction and commissioning](../../site/subject.html?id=dc-build) `dc-build`: how new halls such as DE3 come online.
-- Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: presenting to General Management.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: CoreSite is cautious about AI tools.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: 2 of the 3 reports read in full describe no reply after the last round.
 

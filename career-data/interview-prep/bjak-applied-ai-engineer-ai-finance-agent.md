@@ -98,21 +98,21 @@ Study sheet for the job family: [AI engineer](../../site/prepare.html?job=ai-eng
 In order of importance:
 - More important: [Online tests](../../site/subject.html?id=tests) `tests`: the first step is a timed test, and fast finishers go first.
 - More important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: heaps and graphs came up in AI test reports; it covers heaps and breadth-first search.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: the posting asks for Python and backend work, and comfort with messy real-world data.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agents for claims, renewals and payments, with dangerous steps behind code and a person.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: evaluation and monitoring are named, and they are your main gap.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: documents and knowledge bases are named in the posting.
+- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the agent connects to internal APIs and business systems.
+- More important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: the posting asks you to design evaluation, monitoring and fallback flows, and candidates describe a system design talk.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: the technical call may open your own code.
 - More important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: the posting names latency and cost; the study sheet marks it More important for BJAK.
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the last round is with a CEO.
-- Less important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: candidates describe a system design talk in the technical interview.
-- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and backend work, if the first step is a practical task.
-- Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the agent connects to internal APIs and business systems.
-- Less important: [Payment networks](../../site/subject.html?id=payments) `payments`: payments are one of the named workflows.
+- More important: [Payment networks](../../site/subject.html?id=payments) `payments`: payments are one of the named workflows.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting names building with AI tools; ask the rules before the test.
+- More important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: it has a row on BJAK's printed steps.
 - Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML and PyTorch questions in one AI test report. Its longer text "PyTorch basics for an LLM application engineer" covers tensors, the training loop, eval mode and no_grad (site text added 2026-12-23).
 - Less important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: defend the design of your own agent.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: for insurance and US finance questions beyond your experience.
-- Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: ask the rules before the test.
-- Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: it has a row on BJAK's printed steps.
 - Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: this posting prefers Python, but the shared form asked about Node.js and one candidate's interview turned to it; answer at your true level.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: no US posting shows pay, and the report says it may be below US norms; ask for the range first.
 

@@ -100,19 +100,19 @@ Study sheet for the job family: [Implementation, technical account and customer 
 In order of importance:
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: advanced Excel is required, and an Excel task is the likeliest test.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: evaluating supplier data, and checking that an import is complete and its totals right.
+- More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: manipulating and importing customer data, which the posting names: duplicates, bad data at entry, bulk changes with a backup and a dry run.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when the supplier's item count and the customer's do not match.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: bringing a new store and its suppliers to go-live.
-- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: data set management via API is required.
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: the email updates and data requests the job sends every day.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: expect "why this role", since the evaluation calls it below your level.
+- More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: regular status updates to project managers.
+- More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: data set management via API is required.
+- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: supplier connections to the Universal Product Database, which the posting names; its text touches file exchange.
+- More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: importing a customer's data to create its CATAPULT database, which the posting names, with a way back.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer about CATAPULT and point-of-sale systems, which you have not used.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: expect "why this role", since the evaluation calls it below your level.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why ECRS, for the final.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: reading a messy product file, joining it to another and counting it, if Python is allowed; the posting names Excel and APIs, not code.
-- Less important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the same skills on item records: duplicates, bad data at entry, bulk changes with a backup and a dry run.
-- Less important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: moving a store's history from its old system into CATAPULT, with a way back.
-- Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keeping supplier and retailer data in step; its text touches file exchange.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: in case the role writes SQL; ask.
-- Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: regular status updates to project managers.
 - Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: de-escalation was asked at ECRS in 2025.
 - Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: what implementation interviews ask at other employers.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`: if the recruiter names an Excel or data test.

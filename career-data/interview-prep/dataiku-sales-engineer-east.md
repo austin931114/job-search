@@ -106,21 +106,21 @@ In order of importance:
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the step before the demo; its longer text covers MEDDPICC and BANT qualification.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: skeptical personas, competitors, and splitting work with the Account Executive.
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the POCs and evaluations the posting names, with an end date and a measure for success.
+- More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: proving an AI result in the POCs and evaluations the posting names.
+- More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: leading the agreed course of action in a POC, which the posting names, and a customer request beyond it.
 - More important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: the classic ML lifecycle; its longer texts are the site's Dataiku platform section (Flow, recipes, LLM Mesh, deployment) and PyTorch basics.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic orchestration with a person in control, Dataiku's 2026 message; its longer text covers LangChain, LangGraph and LlamaIndex, which the posting names.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: RAG pipelines are named in the posting.
-- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the pull toward pre-sales and proof you have done some of it, for the biggest gap (no quota or deal history).
-- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for AWS Bedrock, Azure Foundry, GCP Vertex AI, TensorFlow and Hugging Face, which are not in your CV.
-- Less important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: the Google names for AWS services, Vertex AI among them.
-- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: a request beyond the agreed POC, a bad idea turned into options, and a customer need taken to the product team.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for AWS Bedrock, Azure Foundry, GCP Vertex AI, TensorFlow and Hugging Face, named in the posting and not in your CV.
+- More important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: GCP Vertex AI is named in the posting; this gives the Google match for the AWS services you know.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: talking to every level of the customer's team, which the posting names, and the business personas in the role-play.
+- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: talking to C-level executives, which the posting names, and the director final.
+- More important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: Financial Services is one of the three verticals the posting names; material for a demo story.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the pull toward pre-sales and proof you have done some of it, for the biggest gap (no quota or deal history).
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why Dataiku.
 - Less important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the usual order and what each round is judged on.
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: practice for the persona part of the role-play.
-- Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: how to show an AI result is good enough in a POC.
 - Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: cost per run, an early question in enterprise AI deals.
-- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the director final.
-- Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: for the business personas in the role-play.
-- Less important: [Credit and fraud risk](../../site/subject.html?id=credit) `credit`: material for a Financial Services demo story.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting names ML and agent frameworks but no coding round.
 
 Missing from the site:

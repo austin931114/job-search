@@ -76,9 +76,10 @@ Open item 2: take-home format. Not settled. The FIT report says the take-home ca
 - Senior Solutions Engineer: read API docs and answer a mock customer email within 24 hours [candidate reports only] (section 2).
 - Software engineer: the timed take-home "does require using AI otherwise there is not enough time" (one candidate's view, not a SentiLink rule) [candidate reports only] (search summary, 2026-12-23).
 - The posting asks for 2 to 3 years in fraud, risk or a related analytical field and pays $110,000 to $120,000 plus equity (posting text saved 2026-12-22; `career-data/jds/135-2026-12-22_sentilink_fraud-intelligence-analyst-insurance.md`). Another FIT posting asks for 3+ years (search summary, 2026-12-23).
+- FIT postings describe the work as investigating fraud cases, reviewing and labeling applications for fraud, finding fraud patterns and passing what is learned to product teams (search summary of FIT postings, 2026-12-23). [Built In, FIT Analyst](https://builtin.com/job/fraud-intelligence-analyst/8971385)
 
 ### Inferences
-- The FIT job is reviewing and labeling applications for fraud, so a take-home built on a small set of applications or identity records, with a written explanation of each call, would fit the role. This is a guess, not a report.
+- Since the job is reviewing and labeling applications, a take-home built on a small set of applications or identity records, with a written explanation of each call, would fit the role. This is a guess, not a report.
 - Ask the recruiter three things when the take-home is sent: the time limit, the expected output (slides, document, spreadsheet), and whether AI tools may be used.
 
 ### Gaps

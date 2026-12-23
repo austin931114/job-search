@@ -30,7 +30,7 @@ window.INTERVIEW = window.INTERVIEW || {};
     checked: "2026-12-23", answerFirst: true,
     sourceGroups: [EMP, CAND, SUM, VEND, SF, DBT, SPK, KAF, AF, DOC, METH],
     labels: {
-      quickSub: "Twenty things to know before a data engineering round. Read them first, and again right before the call.",
+      quickSub: "The things to know before a data engineering round. Read them first, and again right before the call.",
       answerSub: "Seven steps for a modeling question, a pipeline design and a data system design round.",
       topicsSub: "Each topic starts with the opening question and an answer to say out loud. Then how it works, the wrong moves, the terms, and the follow-up chain: the questions an interviewer asks next, in the order they go deeper.",
       ask: "The opening question",

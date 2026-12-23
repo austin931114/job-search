@@ -101,23 +101,23 @@ In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: joins, groupings and window functions you can trust; DuneSQL is Trino SQL.
 - More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: why a query is slow or costly in Snowflake or BigQuery, where datashares land; the same thinking as Dune's partition filters.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the API is one of the three delivery channels.
+- More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: working Python is a must-have; for a hands-on exercise.
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: getting customers from contract to production is half the job.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: missing-data complaints and freshness checks.
+- More important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: delivery issues to investigate with Engineering.
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: queries, dashboards and demos that prove a use case.
+- More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: clear writing is a must-have, coverage statements and long-form guides are duties, and its longer text now covers help articles, runbooks and READMEs.
+- More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: trials and POCs with senior SEs and Account Executives.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: fluent AI tool use is a must-have, and the GTM team is AI first.
+- More important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: the posting asks you to build AI tools the GTM team uses, and Dune Agent writes DuneSQL that you will check.
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: feedback to Product as clear, prioritized themes, which the posting names, and a customer request beyond what a trial covers.
-- Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: clear writing is a must-have, coverage statements and long-form guides are duties, and its longer text now covers help articles, runbooks and READMEs.
+- More important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: BigQuery is a datashare target the posting names; this covers Google Cloud access (projects, IAM, service accounts).
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for Snowflake, Databricks and dbt, named in the posting and not in your CV.
+- More important: [dbt](../../site/subject.html?id=dbt) `dbt`: a nice-to-have, and Dune has a dbt connector.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when a customer's figure differs from Dune's.
-- Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: trials and POCs with senior SEs and Account Executives.
 - Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the first call with an institution.
-- Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: Dune Agent writes DuneSQL, and you will check AI-written SQL.
-- Less important: [An API call fails, or is slow](../../site/subject.html?id=api-fault) `api-fault`: delivery issues to investigate with Engineering.
-- Less important: [dbt](../../site/subject.html?id=dbt) `dbt`: a nice-to-have, and Dune has a dbt connector.
-- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for Snowflake, Databricks and dbt, which are not in your CV.
-- Less important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: BigQuery and Google Cloud access (projects, IAM, service accounts), for a BigQuery datashare.
-- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, so ask for the range first.
-- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: if the exercise is hands-on Python.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the founder call.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: pay is not posted, so ask for the range first.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for this role; the posting names SQL, Python and APIs, and the one Dune report, for an engineer, describes pair programming and system design.
 
 Missing from the site:
