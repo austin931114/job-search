@@ -13,7 +13,7 @@
 **Closing date:** not stated. Posted 2026-12-21; ADP showed 191 applicants on 2026-12-22.
 **PDF:** output/088-american-forests-data-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 088
-**Status:** Evaluated 2026-12-22; not submitted yet.
+**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch 2). ADP form; owner consented to ADP privacy notice and entered email code; owner first skipped, then approved applying; AI resume review left on (as ECRS); databases list from CV; self-ID blank; e-signature
 
 **Apply.** A nonprofit data systems job: design and run the Airtable bases for program data (agreements, tree allocations, goals, grant reporting), keep them in sync with finance (Unanet) and fundraising (Raiser's Edge), build automations and AI-assisted workflows with human review, and help move data into a warehouse or lakehouse such as Databricks. SQL, data quality, pipelines, Python and AI tools match well. Airtable, the main tool, is not in cv.md.
 
