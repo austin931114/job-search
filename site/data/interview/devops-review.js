@@ -2,6 +2,10 @@
 (function () {
   var G = window.INTERVIEW.devops;
   G.ideas = [
+    { imp: "more", t: "In a Dockerfile, the order is the speed.",
+      d: "Docker reuses the steps up to the first one that changed. So copy the package list and install the packages before you copy the code. [[d-inval d-opt]]" },
+    { imp: "more", t: "`exec format error` means the wrong CPU type.",
+      d: "An image built on an Apple laptop is for ARM, and most servers need `linux/amd64`. Build with `--platform`. [[man-execve d-plat]]" },
     { imp: "more", t: "Say which stage failed.",
       d: "Placing the Pod, pulling the image, starting it, keeping it running, or sending it traffic. Each stage leaves its evidence in its own place. [[k-dbgpod]]" },
     { imp: "more", t: "No logs? Read the events.",
@@ -26,12 +30,16 @@
       d: "A second build for production is something nobody has tested. [[aws-once]]" },
     { imp: "more", t: "Nobody changed the code? Something else moved.",
       d: "A package, a base image, the build machine, or a token that ran out. Compare today's log with the last good one. [[d-best g-secure]]" },
+    { imp: "more", t: "A pipeline shouldn't hold a cloud key.",
+      d: "With OIDC, each run gets access that runs out by itself, and the cloud role trusts only your repository and environment. [[g-oidc g-oidcaws]]" },
     { imp: "more", t: "Terraform keeps the finished part. CloudFormation goes back.",
       d: "After a failed apply, fix the cause and plan again. After a failed stack update, read the events. [[t-applytut a-fail]]" },
     { imp: "more", t: "State links your code to real things.",
       d: "Point Terraform at an empty state, and it wants to create everything a second time. [[t-purpose]]" },
     { imp: "more", t: "In a plan, look for the minus signs first.",
       d: "`-` destroys. `-/+` destroys and then creates again. On a database, stop there. [[t-manage]]" },
+    { imp: "more", t: "On Azure, the ideas are the same, with other names.",
+      d: "AKS for EKS, ACR for ECR, Workload ID for IRSA, Azure Pipelines for GitHub Actions, Bicep for CloudFormation, and Log Analytics with KQL for CloudWatch Logs. [[az-acr az-wid az-pipe az-bicep az-la]]" },
     { imp: "more", t: "Wake people up for what users feel.",
       d: "Errors and slowness are worth a page. High CPU alone usually isn't. [[s-mon p-alerting]]" },
     { imp: "more", t: "An SLO is a number and a time window.",

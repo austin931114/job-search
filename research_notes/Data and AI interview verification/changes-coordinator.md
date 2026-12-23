@@ -12,7 +12,7 @@ Format: file | job family / round | subject | old | new | evidence (note)
 - case | credit | less "For lenders" | less "For lenders and fintech risk teams" | Affirm Risk and Analytics posting
 - case | gov | less | moved to the new panel round as more | Fairfax hiring process overview
 - case | what text adds "candidates say the cases weigh the most; Affirm gave a case in 4 of 9 accounts" | coverage-analyst section 1
-- new round panel "Public sector: structured panel and written exercise" | more gov, stories, writing, explain; less excel, reconcile | Fairfax hiring process overview (panel of three or more; some processes add a written test or exercise); 2 accounts of questions handed out shortly before
+- new round panel "Public sector: structured panel and written exercise" | more gov, stories, explain; less writing (for a timed writing exercise), excel, reconcile | Fairfax hiring process overview (panel of three or more; some processes add a written test or exercise); 2 accounts of questions handed out shortly before
 - takehome | explain | none | more | Capital One data challenge discussed on Power Day; Affirm slides 2 of 9
 
 ## paths.js, analytics-eng
