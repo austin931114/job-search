@@ -39,7 +39,7 @@
         "**The lines are JSON.** Use `jq`, not `awk`: `jq -r 'select(.status==502) | .path' app.log`"
       ],
       checks: [
-        "In CloudWatch, Logs Insights does the same job: `filter status = 502 | stats count() by path | sort count() desc`. [[o_insights cw_insights]]",
+        "In CloudWatch, Logs Insights does the same job: `filter status = 502 | stats count(*) as errors by path | sort errors desc`. [[o_insights cw_insights]]",
         "Compare with a good hour. Is 502 new, or were there always ten a day?"
       ],
       q: "You get an access log with a million lines. The customer says \"it's failing\". What do you do first?",

@@ -44,7 +44,7 @@
         "**Run both from the same computer with `curl -i`.** If the bad one now works, the request itself is fine, and the browser is what blocks it. Look at CORS. The copy has the same cookies and the same token, so they aren't the cause. [[g_net]]",
         "**Read the status code, the body and the headers of the bad reply.** Work out who answered: CloudFront, API Gateway or the backend.",
         "**Compare the two calls line by line** with the table above. Write down every difference.",
-        "**Find the call in the API's access log** by its request ID. The same line can hold the function's own request ID, which leads you to its log. If the function still has no line after a few minutes, the call stopped before it. [[a_logvars a_restvars l_exec]]",
+        "**Find the call in the API's access log** by its request ID. The same line can hold the function's own request ID, which leads you to its log. If the function still has no line after 10 minutes, the call probably stopped before it, or the function's role may not write logs. [[a_logvars a_restvars l_exec]]",
         "**Change one thing at a time** until the bad call works. Then explain why that thing mattered."
       ],
       q: "GET /orders works and POST /orders fails. Walk me through it.",
@@ -456,7 +456,7 @@
           a: "No. CPU grows with it. A slow start or heavy code often gets faster with more memory. [[l_memory]]" }
       ] },
     { id: "lam-limits", group: "lambda", imp: "less", title: "Timeout and memory",
-      what: "You set how long one call may run (3 seconds by default, 30 minutes at most) and how much memory it gets (128 MB by default). More memory also means more CPU. [[l_timeout l_memory]]",
+      what: "You set how long one call may run (3 seconds by default, 30 minutes at most for a function that runs on demand) and how much memory it gets (128 MB by default). More memory also means more CPU. [[l_timeout l_memory]]",
       breaks: [
         "The timeout sits just above the average, so slower calls fail. [[l_timeout]]",
         "The timeout is very long, so a stuck call holds its place for minutes and uses up concurrency.",
@@ -507,7 +507,7 @@
         "`aws lambda get-policy --function-name <name>` shows the function's own policy: which services and accounts may call it. In the same account, a caller's own IAM policy can allow it too."
       ],
       q: "A Lambda function works when you test it in the console, but not when API Gateway calls it. Why?",
-      a: "When I test it in the console, I'm the caller, with my own rights. When API Gateway calls it, API Gateway needs permission, and that's in the function's resource-based policy. So first I'd check if the function started at all. If there's no log line for the call, it never ran, and I'd look at that policy. It can be missing, or it can name a different API or route. If there is a log line, permission was fine and something else differs. Then I'd compare the event. The console's test event is often much simpler than the real one from API Gateway.",
+      a: "When I test it in the console, I'm the caller, with my own rights. When API Gateway calls it, API Gateway needs permission, and that's in the function's resource-based policy. So first I'd check if the function started at all. If there's still no log line for the call after some minutes, it probably never ran, and I'd look at that policy. It can be missing, or it can name a different API or route. If there is a log line, permission was fine and something else differs. Then I'd compare the event. The console's test event is often much simpler than the real one from API Gateway.",
       basis: "know" },
     { id: "lam-vpc", group: "lambda", imp: "less", title: "Lambda inside a VPC",
       what: "A function can be connected to your VPC so it can reach private things like a database. Once connected, it follows that network's rules, so it loses internet access unless you give it a route out. [[l_vpc]]",
@@ -627,7 +627,7 @@
         "**A CORS error.** Lambda adds no CORS headers here. The app has to send them. [[wf_net]]"
       ],
       checks: [
-        "`curl -i https://ADDRESS/path`, then read the header `lambda-web-error-type`. `Platform.` points to Lambda and its limits, `Runtime.` and `Application.` to the app. A 403 without that header means that the address wants a signed request. [[wf_trouble]]",
+        "`curl -i https://ADDRESS/path`, then read the header `lambda-web-error-type`. `Platform.` points to Lambda and its limits, `Runtime.` and `Application.` to the app. A 403 without that header is either the app's own answer or a refused sign-in: the call wasn't signed, its signature is wrong, or the caller lacks permission. [[wf_trouble]]",
         "The header `lambda-web-logstream` names the log to open. [[wf_trouble]]",
         "A 429 has several causes: the rate, the number of copies, or the account. The header `lambda-web-error-type` tells you which one. [[wf_trouble]]"
       ],

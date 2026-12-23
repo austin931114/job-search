@@ -3,7 +3,8 @@
 // duplicate ids, missing fields, answer keys, a reason for every wrong option, a source on every item
 // (or basis 'original' on a scenario written without one), links between items (term see lists, guide links,
 // diagrams, media, role plan links), role tags that point to no profile, importance tags (imp), topics that do not exist, the
-// interview guides (tags, sources, answer length, table width, how many items), data files
+// interview guides (tags, sources, answer length, table width, how many items), the subject map and the study sheets
+// (every item has a subject, picks.js is up to date, a subject page gets every file it needs), data files
 // on disk that no list names, that every item of the 7 old tracks is in the shared base (from fields), and the
 // writing rules (no em dash, no en dash, no emoji) in every site file. Exits 1 on any problem.
 'use strict';
@@ -38,6 +39,7 @@ const B = W.BEHAVIORAL || {};
 const roleIds = new Set(ROLES.map((r) => r.id)), topicIds = new Set(TOPICS.map((t) => t.id));
 const qIds = new Set(Q.map((q) => q.id)), gIds = new Set(G.map((g) => g.id)), gdIds = new Set(GD.map((g) => g.id)), sIds = new Set(S.map((s) => s.id));
 
+const SUBJECTS = [].concat(...(W.SUBJECTS || []).map((g) => g.list)), subjectIds = new Set(SUBJECTS.map((s) => s.id));
 const PAGES = new Set(fs.readdirSync(SITE).filter((f) => f.endsWith('.html')));
 function uniqueIds(list, kind) {
   const seen = {};
@@ -88,6 +90,12 @@ function checkLink(href, where) {
   ['topics', 'topic'].forEach((k) => (q.get(k) || '').split(',').filter((t) => t && t !== 'all').forEach((t) => { if (!topicIds.has(t)) bad(where, 'link to missing topic ' + t); }));
   (q.get('types') || '').split(',').filter(Boolean).forEach((t) => { if (!S.some((s) => s.type === t)) bad(where, 'link to missing scenario type ' + t); });
   if (q.get('imp') && q.get('imp') !== 'more') bad(where, 'imp in a link can only be more: ' + href);
+  if (page === 'subject.html' && !subjectIds.has(q.get('id'))) bad(where, 'link to missing subject ' + href);
+  (q.get('subjects') || '').split(',').filter(Boolean).forEach((s) => { if (!subjectIds.has(s)) bad(where, 'link to missing subject ' + s); });
+  if (q.get('job')) {
+    const j = ((W.PATHS || {}).jobs || []).filter((x) => x.id === q.get('job'))[0];
+    if (!j || (q.get('round') && !j.rounds.some((x) => x.id === q.get('round')))) bad(where, 'link to missing study sheet ' + href);
+  }
   if (q.get('role') && q.get('role') !== 'all' && !roleIds.has(q.get('role'))) bad(where, 'link to missing role ' + q.get('role'));
 }
 
@@ -262,6 +270,93 @@ Object.keys(IV).forEach((k) => {
   Object.keys(src).forEach((s) => { if (!used.has(s)) bad(w, 'source ' + s + ' is not used'); });
   notes.push('interview guide ' + k + ': ' + (g.topics || []).length + ' topics, ' + asked.length + ' model answers, ' + (g.scenarios || []).length + ' scenarios, ' + (g.practice || []).length + ' practice questions, ' + used.size + ' sources');
 });
+
+// ---------------------------------------------------------------- the subject map (data/subjects.js, data/picks.js)
+// Every topic, pattern, case and section is on a subject page or linked from one, and no text is on two pages. Every question,
+// exercise and term has a subject.
+const picker = require(path.join(ROOT, 'tools', 'subject-picks.js')), split = picker.split;
+uniqueIds(SUBJECTS, 'subject'); uniqueIds(W.SUBJECTS || [], 'subject group');
+const shown = {}, linked = {}, owner = {};
+SUBJECTS.forEach((s) => {
+  const w = 'subject ' + s.id;
+  Object.keys(s).forEach((k) => { if (['id', 'name', 'can', 'read', 'deeper', 'also', 'cases', 'links', 'q', 'ex', 'term', 'topics', 'find', 'all', 'rest'].indexOf(k) < 0) bad(w, 'unknown field ' + k); });
+  ['name', 'can', 'read'].forEach((k) => { if (!isStr(s[k])) bad(w, 'no ' + k); });
+  ['read', 'deeper', 'also'].forEach((k) => split(s[k]).forEach((r) => {
+    if (!picker.find(W, r)) return bad(w, k + ' names a missing topic, pattern or section: ' + r);
+    if (k === 'also') linked[r] = true; else (shown[r] = shown[r] || []).push(s.id);
+  }));
+  split(s.cases).forEach((r) => { if (!picker.findCase(W, r)) bad(w, 'missing case ' + r); linked[r] = true; });
+  split(s.q).forEach((x) => { if (!qIds.has(x)) bad(w, 'missing question ' + x); });
+  split(s.ex).forEach((x) => { if (!sIds.has(x)) bad(w, 'missing exercise ' + x); });
+  split(s.term).forEach((x) => { if (!gIds.has(x)) bad(w, 'missing term ' + x); });
+  split([s.topics, s.all, s.rest].join(' ')).forEach((t) => { if (!topicIds.has(t)) bad(w, 'missing topic ' + t); });
+  split([s.all, s.rest].join(' ')).forEach((t) => { (owner[t] = owner[t] || []).push(s.id); });
+  if (s.find) try { new RegExp(s.find, 'i'); } catch (e) { bad(w, 'find is a bad pattern: ' + e.message); }
+  (s.links || []).forEach((l) => checkLink(l[1], w));
+});
+Object.keys(shown).forEach((r) => { if (shown[r].length > 1) bad('subjects', r + ' is shown by ' + shown[r].join(' and ')); });
+const inMap = (r) => { if (!shown[r] && !linked[r]) bad('subjects', r + ' belongs to no subject'); };
+GD.forEach((s) => inMap(s.id));
+Object.keys(IV).forEach((g) => { (IV[g].topics || []).forEach((t) => inMap(g + '#' + t.id)); (IV[g].patterns || []).forEach((p) => inMap(g + '#p-' + p.id)); (IV[g].scenarios || []).forEach((c) => inMap(g + '#' + c.id)); });
+TOPICS.forEach((t) => { const n = (owner[t.id] || []).length; if (n > 1 || (!n && Q.some((q) => q.t === t.id))) bad('subjects', 'quiz topic ' + t.id + ' needs exactly one subject with it in all or rest, it has ' + n); });
+if (SUBJECTS.length && !problems.length) {
+  const data = picker.load(), res = picker.compute(data), have = {};
+  if (picker.draw(res) !== fs.readFileSync(picker.OUT, 'utf8')) bad('data/picks.js', 'out of date, run: node tools/subject-picks.js');
+  ['q', 'ex', 'term'].forEach((k) => { have[k] = new Set([].concat(...Object.keys(res.picks).map((id) => split(res.picks[id][k])))); });
+  Q.forEach((x) => { if (!have.q.has(x.id)) bad('subjects', 'question ' + x.id + ' belongs to no subject'); });
+  S.forEach((x) => { if (!have.ex.has(x.id)) bad('subjects', 'exercise ' + x.id + ' belongs to no subject'); });
+  G.forEach((x) => { if (!have.term.has(x.id)) bad('subjects', 'term ' + x.id + ' belongs to no subject'); });
+  // A subject page loads only the files that picks.js names for it. With only these files, each of its parts must be the same as
+  // with all of them, and so must the sources that it cites.
+  const code = {}, json = JSON.stringify;
+  SUBJECTS.forEach((s) => {
+    const w = 'subject ' + s.id, c = vm.createContext({ window: {} });
+    try { split(res.picks[s.id].files).forEach((f) => { code[f] = code[f] || new vm.Script(fs.readFileSync(path.join(SITE, 'data', f + '.js'), 'utf8')); code[f].runInContext(c); }); } catch (e) { return bad(w, 'its files do not run without the others: ' + e.message); }
+    c.window.GUIDE = c.window.GUIDE || []; c.window.INTERVIEW = c.window.INTERVIEW || {};
+    const pairs = split(s.read + ' ' + (s.deeper || '')).map((r) => [r, picker.find(W, r), picker.find(c.window, r)]).concat(split(s.cases).map((r) => [r, picker.findCase(W, r), picker.findCase(c.window, r)]));
+    pairs.forEach(([r, all, few]) => {
+      if (!all) return;
+      if (!few || json(few.x) !== json(all.x)) return bad(w, r + ' is not complete with the files of this subject');
+      if (!all.g) return;
+      const A = W.INTERVIEW[all.g], F2 = c.window.INTERVIEW[all.g];
+      picker.cited(all.x).forEach((k) => { if (json((F2.sources || {})[k]) !== json(A.sources[k])) bad(w, 'source ' + k + ' of ' + r + ' is not in the files of this subject'); });
+      ['name', 'topic', 'labels', 'answerFirst'].forEach((k) => { if (json(F2[k]) !== json(A[k])) bad(w, all.g + ' has no ' + k + ' in the files of this subject'); });
+    });
+  });
+}
+
+// ---------------------------------------------------------------- the study sheets (data/paths.js), read through map.js as the pages do
+const PT = W.PATHS || { kinds: {}, groups: [], jobs: [] };
+run('map.js');
+const SM = W.StudyMap, onSheet = new Set();
+uniqueIds(PT.jobs, 'job');
+PT.jobs.forEach((j) => {
+  const w = 'job ' + j.id;
+  ['name', 'short', 'match', 'about', 'sure'].forEach((k) => { if (!isStr(j[k])) bad(w, 'no ' + k); });
+  if (!roleIds.has(j.role)) bad(w, 'no role ' + j.role);
+  if (PT.groups.filter((g) => g.jobs.indexOf(j.id) >= 0).length !== 1) bad(w, 'must be in exactly one group');
+  uniqueIds(j.rounds, w + ' round');
+  try { new RegExp(j.match, 'i'); } catch (e) { return bad(w, 'match is a bad pattern: ' + e.message); }
+  // The titles shown on the start page have to find this job when somebody types them.
+  (j.also || []).concat(j.name).forEach((t) => { if (!SM.findJobs(t).some((x) => x.id === j.id)) bad(w, 'typing "' + t + '" does not find it'); });
+  j.rounds.forEach((r) => {
+    const at = w + ' round ' + r.id;
+    if (r.kind && !PT.kinds[r.kind]) return bad(at, 'no kind ' + r.kind);
+    const sh = SM.sheet(j.id, r.id);
+    ['name', 'short', 'what'].forEach((k) => { if (!isStr(sh[k])) bad(at, 'no ' + k); });
+    if (!sh.items.some((x) => x.tier === 'more')) bad(at, 'nothing is tagged more');
+    sh.items.forEach((x) => { onSheet.add(x.id); if (!subjectIds.has(x.id)) bad(at, 'no subject ' + x.id); });
+    sh.review.forEach((g) => { if (!IV[g]) bad(at, 'review names a missing interview guide ' + g); });
+    sh.also.forEach((x) => { if (!j.rounds.some((y) => y.id === x)) bad(at, 'also names a missing round ' + x); });
+    sh.links.forEach((l) => checkLink(l[1], at));
+  });
+});
+PT.groups.forEach((g) => g.jobs.forEach((id) => { if (!PT.jobs.some((j) => j.id === id)) bad('job group ' + g.name, 'missing job ' + id); }));
+notes.push('study map: ' + SUBJECTS.length + ' subjects, ' + PT.jobs.length + ' job families, ' + PT.jobs.reduce((a, j) => a + j.rounds.length, 0) + ' study sheets. On no sheet: ' + (SUBJECTS.filter((s) => !onSheet.has(s.id)).map((s) => s.id).join(', ') || 'none'));
+
+// serve.js keeps an answer log for each role, so it has to know them all.
+const served = (/const ROLES = \[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT, 'serve.js'), 'utf8')) || ['', ''])[1];
+ROLES.forEach((r) => { if (served.indexOf("'" + r.id + "'") < 0) bad('serve.js', 'ROLES lacks ' + r.id + ', so the answers of this role are not saved'); });
 
 // ---------------------------------------------------------------- behavioral
 const prompts = B.prompts || [];

@@ -14,6 +14,11 @@ window.DATA_FILES = {
     "roles/dc-tech.js",
     "roles/bi-ae.js"
   ],
+  "map": [
+    "data/subjects.js",
+    "data/paths.js",
+    "data/picks.js"
+  ],
   "interview": [
     "data/interview/linux-sources.js",
     "data/interview/linux-review.js",

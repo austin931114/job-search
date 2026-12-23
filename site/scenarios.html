@@ -58,6 +58,7 @@
       <div class="score-big" id="score"></div>
       <div id="byType"></div>
       <div class="row" style="margin-top:14px">
+        <a class="btn primary hidden" id="backTo"></a>
         <button class="primary" id="again">Back to start</button>
         <button id="copyRes">Copy results for Claude</button>
       </div>
@@ -69,6 +70,7 @@
 <script src="chart.js"></script>
 <script src="data/files.js"></script>
 <script src="common.js"></script>
+<script src="map.js"></script>
 <script>
 // One engine for every scenario type of the old one-role pages: judge, mc, rank, write (aws-support-prep and
 // the four pages copied from it), calc (datacenter-ops-prep), sql, design and debug (data-ai-prep), and sql,
@@ -124,11 +126,14 @@ Prep.ready(function (R) {
   var INDEX = {}; ALL.forEach(function (it, i) { INDEX[it.id] = i; });
   var want = (P.params.get('types') || '').split(',').filter(function (t) { return GENERIC[t]; });
   var topic = P.params.get('topic');
+  // subjects=dns shows the exercises of these subjects (data/picks.js), of any role. With start=1 they begin at once.
+  var M = window.StudyMap, subj = (P.params.get('subjects') || '').split(',').filter(function (id) { return M.subject(id); }), at = M.here(), mine = null;
+  if (subj.length) { mine = {}; subj.forEach(function (id) { M.split(M.picks(id).ex).forEach(function (x) { mine[x] = true; }); }); }
   var ITEMS = [], TYPES = [];
   function home(it) { return (it.roles || [])[0] || ''; }
   function itemTopic(it) { return it.topic || (it.topics || [])[0] || undefined; }
   function compute() {
-    ITEMS = P.forRole(ALL);
+    ITEMS = mine ? ALL.filter(function (i) { return mine[i.id]; }) : P.forRole(ALL);
     if (topic) ITEMS = ITEMS.filter(function (i) { return i.topic === topic || (i.topics || []).indexOf(topic) >= 0; });
     var present = {}; ITEMS.forEach(function (i) { present[i.type] = true; });
     TYPES = roleTypes.concat(ORDER.filter(function (t) { return roleTypes.indexOf(t) < 0; })).filter(function (t) { return present[t]; });
@@ -157,7 +162,9 @@ Prep.ready(function (R) {
   function renderStart() {
     compute();
     var sv = saved(), h = '';
-    if (topic) {
+    if (mine) {
+      h += '<p class="small">Showing only the exercises for <b>' + subj.map(function (id) { return P.esc(M.subject(id).name); }).join(', ') + '</b>. <a href="' + P.esc(P.href('scenarios.html')) + '">Show all exercises</a></p>';
+    } else if (topic) {
       h += '<p class="small">Showing only <b>' + P.esc(P.topicInfo(topic).name) + '</b> items. <a href="' + P.esc(P.href('scenarios.html', P.scope() !== 'role' ? 'scope=' + P.scope() : '')) + '">Show all topics</a></p>';
     }
     TYPES.forEach(function (t) {
@@ -182,7 +189,7 @@ Prep.ready(function (R) {
     if (P.role === 'all') return null;
     return { role: P.forRole(ALL, 'role').length, related: P.forRole(ALL, 'related').length, all: P.forRole(ALL, 'all').length };
   }
-  P.scopeBar($('scopeBox'), function () {
+  if (!mine) P.scopeBar($('scopeBox'), function () {
     // Keep the ticked types across a scope change.
     var ticked = [].slice.call(document.querySelectorAll('#types input')).filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
     if (ticked.length) want = ticked;
@@ -656,8 +663,15 @@ Prep.ready(function (R) {
     };
   }
 
+  // The exercises of one subject lead back to it, and those of a study sheet to the sheet.
+  if (mine && (subj.length === 1 || at)) {
+    $('backTo').href = subj.length === 1 ? M.subjectHref(subj[0], at) : M.sheetHref(at.job, at.round);
+    $('backTo').textContent = subj.length === 1 ? 'Back to: ' + M.subject(subj[0]).name : 'Back to the study sheet';
+    $('backTo').classList.remove('hidden'); $('again').classList.remove('primary');
+  }
   renderStart();
-}, { need: ['scenarios'], gloss: true });
+  if (mine && P.params.get('start') && ITEMS.length) begin(false);
+}, { need: ['map', 'scenarios'], gloss: true });
 </script>
 </body>
 </html>

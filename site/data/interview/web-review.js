@@ -166,7 +166,7 @@
     { q: "Did the function run, and what did it say?",
       rows: [
         { c: "aws logs tail /aws/lambda/NAME --since 1h --follow", imp: "more",
-          m: "New log lines as they come. No line for your call means that it never ran." },
+          m: "New log lines as they come. No line for your call usually means that it never ran. But new lines can take 5 to 10 minutes, and a role without log rights leaves none." },
         { c: "aws lambda get-policy --function-name NAME", imp: "more",
           m: "Who may call the function. A missing or wrong entry here gives a 500 at the API. [[l_apigw a_httplambda]]" },
         { c: "aws lambda get-function-configuration --function-name NAME --query \"[Timeout,MemorySize]\"", imp: "more",

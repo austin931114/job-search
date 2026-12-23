@@ -44,7 +44,7 @@ function send(res, code, text) {
 // .gitignore keeps out of the public repository. Only this computer and devices on a private network may
 // read or write the log, a request may carry at most 500 answers in 256 KB, and only known fields are kept.
 const ANSWERS = process.env.ANSWERS_FILE || path.join(root, 'private', 'answers.jsonl');
-const ROLES = ['support', 'pm', 'analyst', 'solutions', 'data-ai', 'dc-capacity', 'dc-tech', 'devops', 'all'];
+const ROLES = ['support', 'pm', 'analyst', 'solutions', 'data-ai', 'dc-capacity', 'dc-tech', 'devops', 'bi-ae', 'all'];
 const KINDS = ['quiz', 'scen', 'ws', 'ws-run', 'beh-choice', 'beh-story'];
 const MAX_BODY = 256 * 1024, MAX_ITEMS = 500;
 // Field name -> check. Anything else in an entry is dropped.

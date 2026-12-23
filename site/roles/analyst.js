@@ -11,9 +11,9 @@ window.ROLES.push({
   "title": "Analyst interview practice",
   "lead": "Practice for data, business, and operations analyst interviews at Capital One, Freddie Mac, Cisco, Navy Federal Credit Union, and Fairfax County. All questions and scenarios here are original, written from official documentation and the employers' own pages. None is an employer's real question.",
   "tiers": {
-    "more": "Core",
-    "less": "By employer",
-    "skip": "Optional"
+    "more": "More important",
+    "less": "Less important",
+    "skip": "Can skip"
   },
   "tierNotes": {
     "more": "About 2 hours 10 minutes, for every role",
@@ -110,7 +110,7 @@ window.ROLES.push({
     "analytics"
   ],
   "planTitle": "Study plan",
-  "planIntro": "Do the core steps once, in order. Then, before each interview, do that employer's steps. For each topic: skim its terms (about 5 minutes), take its quiz and tap any underlined word you do not remember, then read the guide only for what you missed. Times assume about a minute per quiz question.",
+  "planIntro": "Do the steps tagged More important once, in order. Then, before each interview, do that employer's steps. For each topic: skim its terms (about 5 minutes), take its quiz and tap any underlined word you do not remember, then read the guide only for what you missed. Times assume about a minute per quiz question.",
   "plan": [
     {
       "key": "sql",

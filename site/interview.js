@@ -1,5 +1,6 @@
 // Draws an interview guide from window.INTERVIEW[id] (data/interview/*.js).
 // build(guide) returns HTML text and uses no page objects, so Node can run it too (to make a one-file copy).
+// pen(guide, page) draws single topics, patterns and cases, so that subject.html can put pieces of several guides on one page.
 // wire(root) adds the behavior: the "Only More important" filter, open and close all answers, and the
 // marker for the section being read. In every text, [[key other]] names sources; they become small numbered links.
 // A guide may leave out symptoms, commands, patterns, scenarios and leadership: the part is not drawn. It may also put
@@ -40,9 +41,13 @@
     return out;
   }
 
-  // ------------------------------------------------------------ the whole guide as HTML text
-  function build(G) {
-    var S = G.sources, order = [], number = {}, body = '', nav = [], own = G.labels || {}, cards = {};
+  // ------------------------------------------------------------ the pieces of a guide
+  // pen(G, page) returns the functions that draw one topic, pattern or case of the guide G. page collects the sources:
+  // order (the sources in the order of their first use) and number (the number of each one). A page with pieces of several
+  // guides shares one page object with mixed: true. Then a source counts by its address, ids start with the guide's id, and
+  // place(key) says what another topic or pattern is called and where it is, such as place('web#t-sqs').
+  function pen(G, page) {
+    var S = G.sources, order = page.order, number = page.number, pre = page.mixed ? G.id + '-' : '', own = G.labels || {}, cards = {};
     ((typeof window !== 'undefined' && window.GLOSSARY_ALL) || []).forEach(function (c) { cards[c.id] = cards[c.id] || c; });
     function has(list) { return !!(list && list.length); }
     // The guide's own words for this place, or the usual ones. {n} is the number of items there.
@@ -50,8 +55,9 @@
 
     function cite(keys) {
       var links = keys.split(/\s+/).filter(function (k) { return S[k]; }).map(function (k) {
-        if (!number[k]) { order.push(k); number[k] = order.length; }
-        return '<a href="' + esc(S[k].u) + '" target="_blank" rel="noopener" title="' + esc(S[k].t) + '" aria-label="Source ' + number[k] + ': ' + esc(S[k].t) + '">' + number[k] + '</a>';
+        var id = page.mixed ? S[k].u : k;
+        if (!number[id]) { order.push(page.mixed ? S[k] : k); number[id] = order.length; }
+        return '<a href="' + esc(S[k].u) + '" target="_blank" rel="noopener" title="' + esc(S[k].t) + '" aria-label="Source ' + number[id] + ': ' + esc(S[k].t) + '">' + number[id] + '</a>';
       });
       return links.length ? '<sup class="cite">' + links.join(' ') + '</sup>' : '';
     }
@@ -80,6 +86,64 @@
         (x.c ? '<div class="written"><b>The commands in writing</b><ul>' + x.c.map(function (c) { return '<li>' + command(c) + '</li>'; }).join('') + '</ul></div>' : '') +
         (x.own ? '<p class="own"><b>Add your own detail:</b> ' + txt(x.own) + '</p>' : '') + sources(x.s) + (why ? '<p class="srcs"><b>Why this tag:</b> ' + txt(why) + '</p>' : '') + '</details>';
     }
+    // The key terms of a topic with their one-line meaning from the term cards, closed until tapped. Without the cards (in Node) it is not drawn.
+    function keyTerms(ids) {
+      var mine = (ids || []).map(function (id) { return cards[id]; }).filter(Boolean);
+      return mine.length ? '<details class="model terms"><summary>' + fmt(say('terms', 'Key terms')) + ' <span class="how">' + mine.map(function (c) { return esc(c.term); }).join(', ') + '</span></summary>' +
+        table(['Term', 'In one line'], mine.map(function (c) { return ['<b>' + fmt(c.term) + '</b>', fmt(c.short)]; }), null, 'next') + '</details>' : '';
+    }
+    // Where other guides on this site go deeper: "guide#t-topic" or "guide#p-pattern". Without the other guides (in Node) it is not drawn.
+    function place(k) {
+      var all = (typeof window !== 'undefined' && window.INTERVIEW) || {}, at = k.split('#'), g = all[at[0]];
+      var t = g && (g.topics || []).filter(function (x) { return 't-' + x.id === at[1]; })[0], p = g && (g.patterns || []).filter(function (x) { return 'p-' + x.id === at[1]; })[0];
+      return t || p ? { title: t ? t.title : p.name.replace(/^\d+\. /, ''), guide: g.name, href: 'interview.html?guide=' + at[0] + '#' + at[1] } : null;
+    }
+    function alsoSee(keys) {
+      var links = (keys || '').split(/\s+/).filter(Boolean).map(page.place || place).filter(Boolean).map(function (x) { return '<a href="' + esc(x.href) + '">' + fmt(x.title) + '</a> (' + esc(x.guide) + ')'; });
+      return links.length ? '<p class="srcs also"><b>More on this site:</b> ' + links.join(', ') + '</p>' : '';
+    }
+    function topic(t) {
+      // The likely question with its answer. It comes last, or right after the first line in a guide with levels (G.answerFirst).
+      var qa = '<h4>' + fmt(say('ask', 'Likely question')) + '</h4><p class="ask">' + fmt(t.q) + '</p>' + answer(t);
+      return '<article class="card item" id="' + pre + 't-' + t.id + '" data-imp="' + t.imp + '"><div class="ih"><h3>' + fmt(t.title) + '</h3>' + tag(t.imp) + '</div><p class="what">' + txt(t.what) + '</p>' + (t.why ? '<details class="why"><summary>Why this tag</summary><p>' + txt(t.why) + '</p></details>' : '') + keyTerms(t.terms) + (G.answerFirst ? qa : '') + (own.more ? '<h4>' + fmt(own.more) + '</h4>' : '') +
+        (t.diagram ? '<div data-diagram="' + esc(t.diagram) + '"></div>' : '') +
+        (t.table ? table(t.table.head, t.table.rows.map(function (r) { return r.map(txt); })) : '') +
+        (t.more || []).map(block).join('') +
+        (t.ex ? '<h4>' + fmt(t.ex.label) + '</h4><pre><code>' + esc(t.ex.code) + '</code></pre>' + (t.ex.note ? '<p class="small">' + txt(t.ex.note) + '</p>' : '') : '') +
+        (t.breaks && t.breaks.length ? '<h4>' + fmt(say('breaks', 'How it breaks')) + '</h4>' + list(t.breaks) : '') +
+        (t.checks || t.cmds ? '<h4>' + fmt(say('checks', 'How to check it')) + '</h4>' + (t.checks ? list(t.checks) : '') + (t.cmds ? '<dl class="cmds">' + t.cmds.map(function (c) { return '<div><dt>' + command(c.c) + '</dt><dd>' + txt(c.m) + '</dd></div>'; }).join('') + '</dl>' : '') : '') +
+        // Two more parts a topic may have: what they ask next, with short answers, and a deeper level that stays closed until tapped.
+        (has(t.next) ? '<h4>' + fmt(say('next', 'What they ask next')) + '</h4>' + table(say('nextHead', ['If they ask', 'Say']), t.next.map(function (x) { return ['<span class="see">' + fmt(x.q) + '</span>', txt(x.a)]; }), null, 'next') : '') +
+        (G.answerFirst ? '' : qa) +
+        (has(t.deep) ? '<details class="model deep"><summary>' + fmt(say('deep', 'Go deeper')) + ' <span class="how">' + t.deep.length + (t.deep.length === 1 ? ' point' : ' points') + '</span></summary>' + list(t.deep) + '</details>' : '') + alsoSee(t.see) + '</article>';
+    }
+    function question(q, i) {
+      return '<li class="item" id="' + pre + q.id + '" data-imp="' + q.imp + '"><div class="ih"><p class="ask"><span class="n">' + (i + 1) + '.</span> ' + fmt(q.q) + '</p>' + tag(q.imp) + '</div>' + answer(q, null, q.why) + '</li>';
+    }
+    // A question pattern: how it sounds, the frame to answer with, and its questions.
+    function pattern(p) {
+      return '<div class="card" id="' + pre + 'p-' + p.id + '"><h3>' + fmt(p.name) + '</h3><p class="what">' + txt(p.ask) + '</p><div class="callout"><span class="label">The frame</span><ol>' + p.frame.map(function (f) { return '<li>' + txt(f) + '</li>'; }).join('') + '</ol></div>' +
+        (p.word ? '<p>' + txt(p.word) + '</p>' : '') + (p.table ? table(p.table.head, p.table.rows.map(function (r) { return r.map(txt); })) : '') +
+        '<ol class="rows">' + p.qs.map(question).join('') + '</ol></div>';
+    }
+    // A case. A step may show an example output (code). In a simulation (sim: true) every step stays closed, so the
+    // reader says the next check first and then gets the output, as in an interview.
+    function scenario(s) {
+      return '<li class="item" id="' + pre + s.id + '" data-imp="' + s.imp + '"><div class="ih"><h4>' + fmt(s.title) + '</h4>' + tag(s.imp) + '</div><p class="says">"' + fmt(s.says) + '"</p>' +
+        '<details class="model"><summary>' + fmt(s.sim ? say('sim', 'Start the case') : say('steps', 'Order of checks')) + ' <span class="how">' + s.steps.length + ' steps</span></summary>' + (s.first ? '<p><b>Ask first:</b> ' + txt(s.first) + '</p>' : '') +
+        (s.ex ? '<h4>' + fmt(s.ex.label) + '</h4><pre><code>' + esc(s.ex.code) + '</code></pre>' : '') + '<ol class="steps">' + s.steps.map(function (x) {
+          if (typeof x === 'string') return '<li>' + txt(x) + '</li>';
+          var step = '<b>' + fmt(x.do) + '</b>' + (x.cmd ? '<span class="cmd">' + command(x.cmd) + '</span>' : '') + (x.code ? '<pre><code>' + esc(x.code) + '</code></pre>' : '') + ' <span class="tells">' + txt(x.tells) + '</span>';
+          return '<li>' + (s.sim ? '<details class="model"><summary>' + fmt(say('simStep', 'Say your next check, then open')) + '</summary>' + step + '</details>' : step) + '</li>';
+        }).join('') + '</ol><p class="fix"><b>' + fmt(say('fix', 'Then:')) + '</b> ' + txt(s.fix) + '</p>' + (s.tell ? '<p><b>' + fmt(say('tell', 'Tell the customer:')) + '</b> "' + txt(s.tell) + '"</p>' : '') + sources(s.s) + '</details></li>';
+    }
+    return { has: has, say: say, cite: cite, txt: txt, list: list, table: table, topic: topic, question: question, pattern: pattern, scenario: scenario };
+  }
+
+  // ------------------------------------------------------------ the whole guide as HTML text
+  function build(G) {
+    var S = G.sources, order = [], number = {}, body = '', nav = [];
+    var pn = pen(G, { order: order, number: number }), has = pn.has, say = pn.say, cite = pn.cite, txt = pn.txt, list = pn.list, table = pn.table, topic = pn.topic, question = pn.question, pattern = pn.pattern, scenario = pn.scenario;
     function section(id, title, sub, html, links, short) {
       nav.push({ id: id, title: title, short: short || title, links: links || [] });
       body += '<section class="topic" id="' + id + '" data-topic="' + esc(G.topic || G.id) + '"><div class="topic-head"><span class="num">' + nav.length + '</span><div><h2>' + esc(title) + '</h2>' +
@@ -107,35 +171,6 @@
       }).join('') + '</ol>' + (G.method.table ? '<h3>' + fmt(G.method.table.title) + '</h3>' + table(G.method.table.head, G.method.table.rows.map(function (r) { return r.map(txt); })) + (G.method.table.note ? '<p class="muted small">' + txt(G.method.table.note) + '</p>' : '') : '') + '<h3>Sentences you can use</h3>' + list(G.method.phrases) + '<div class="callout tip"><span class="label">Tip</span><p>' + txt(G.method.tip) + '</p></div></div>');
 
     // 3. Topics
-    // The key terms of a topic with their one-line meaning from the term cards, closed until tapped. Without the cards (in Node) it is not drawn.
-    function keyTerms(ids) {
-      var mine = (ids || []).map(function (id) { return cards[id]; }).filter(Boolean);
-      return mine.length ? '<details class="model terms"><summary>' + fmt(say('terms', 'Key terms')) + ' <span class="how">' + mine.map(function (c) { return esc(c.term); }).join(', ') + '</span></summary>' +
-        table(['Term', 'In one line'], mine.map(function (c) { return ['<b>' + fmt(c.term) + '</b>', fmt(c.short)]; }), null, 'next') + '</details>' : '';
-    }
-    // Where other guides on this site go deeper: "guide#t-topic" or "guide#p-pattern". Without the other guides (in Node) it is not drawn.
-    function alsoSee(keys) {
-      var all = (typeof window !== 'undefined' && window.INTERVIEW) || {}, links = (keys || '').split(/\s+/).map(function (k) {
-        var at = k.split('#'), g = all[at[0]], t = g && (g.topics || []).filter(function (x) { return 't-' + x.id === at[1]; })[0], p = g && (g.patterns || []).filter(function (x) { return 'p-' + x.id === at[1]; })[0];
-        return t || p ? '<a href="interview.html?guide=' + esc(at[0]) + '#' + esc(at[1]) + '">' + fmt(t ? t.title : p.name.replace(/^\d+\. /, '')) + '</a> (' + esc(g.name) + ')' : '';
-      }).filter(Boolean);
-      return links.length ? '<p class="srcs also"><b>More on this site:</b> ' + links.join(', ') + '</p>' : '';
-    }
-    function topic(t) {
-      // The likely question with its answer. It comes last, or right after the first line in a guide with levels (G.answerFirst).
-      var qa = '<h4>' + fmt(say('ask', 'Likely question')) + '</h4><p class="ask">' + fmt(t.q) + '</p>' + answer(t);
-      return '<article class="card item" id="t-' + t.id + '" data-imp="' + t.imp + '"><div class="ih"><h3>' + fmt(t.title) + '</h3>' + tag(t.imp) + '</div><p class="what">' + txt(t.what) + '</p>' + (t.why ? '<details class="why"><summary>Why this tag</summary><p>' + txt(t.why) + '</p></details>' : '') + keyTerms(t.terms) + (G.answerFirst ? qa : '') + (own.more ? '<h4>' + fmt(own.more) + '</h4>' : '') +
-        (t.diagram ? '<div data-diagram="' + esc(t.diagram) + '"></div>' : '') +
-        (t.table ? table(t.table.head, t.table.rows.map(function (r) { return r.map(txt); })) : '') +
-        (t.more || []).map(block).join('') +
-        (t.ex ? '<h4>' + fmt(t.ex.label) + '</h4><pre><code>' + esc(t.ex.code) + '</code></pre>' + (t.ex.note ? '<p class="small">' + txt(t.ex.note) + '</p>' : '') : '') +
-        (t.breaks && t.breaks.length ? '<h4>' + fmt(say('breaks', 'How it breaks')) + '</h4>' + list(t.breaks) : '') +
-        (t.checks || t.cmds ? '<h4>' + fmt(say('checks', 'How to check it')) + '</h4>' + (t.checks ? list(t.checks) : '') + (t.cmds ? '<dl class="cmds">' + t.cmds.map(function (c) { return '<div><dt>' + command(c.c) + '</dt><dd>' + txt(c.m) + '</dd></div>'; }).join('') + '</dl>' : '') : '') +
-        // Two more parts a topic may have: what they ask next, with short answers, and a deeper level that stays closed until tapped.
-        (has(t.next) ? '<h4>' + fmt(say('next', 'What they ask next')) + '</h4>' + table(say('nextHead', ['If they ask', 'Say']), t.next.map(function (x) { return ['<span class="see">' + fmt(x.q) + '</span>', txt(x.a)]; }), null, 'next') : '') +
-        (G.answerFirst ? '' : qa) +
-        (has(t.deep) ? '<details class="model deep"><summary>' + fmt(say('deep', 'Go deeper')) + ' <span class="how">' + t.deep.length + (t.deep.length === 1 ? ' point' : ' points') + '</span></summary>' + list(t.deep) + '</details>' : '') + alsoSee(t.see) + '</article>';
-    }
     function inGroup(items, id) { return items.filter(function (x) { return x.group === id; }); }
     section('topics', 'Topics', say('topicsSub', 'What it is, how it breaks, how to check it, and one likely question.'),
       '<div class="card index-card">' + G.topicGroups.map(function (g) {
@@ -160,27 +195,10 @@
       }).join('') + (has(G.drill) ? drill(G.drill) : ''), G.commands.map(function (g, i) { return { id: 'c-' + (i + 1), t: g.q }; }).concat(has(G.drill) ? { id: 'drill', t: say('drill', 'Say the command') } : []), 'Commands');
 
     // 5. Patterns
-    function question(q, i) {
-      return '<li class="item" id="' + q.id + '" data-imp="' + q.imp + '"><div class="ih"><p class="ask"><span class="n">' + (i + 1) + '.</span> ' + fmt(q.q) + '</p>' + tag(q.imp) + '</div>' + answer(q, null, q.why) + '</li>';
-    }
     if (has(G.patterns)) section('patterns', say('patterns', 'Three question patterns'), say('patternsSub', 'Most hard questions follow one of these. Learn the frame, then practice the questions.'),
-      G.patterns.map(function (p) {
-        return '<div class="card" id="p-' + p.id + '"><h3>' + fmt(p.name) + '</h3><p class="what">' + txt(p.ask) + '</p><div class="callout"><span class="label">The frame</span><ol>' + p.frame.map(function (f) { return '<li>' + txt(f) + '</li>'; }).join('') + '</ol></div>' +
-          (p.word ? '<p>' + txt(p.word) + '</p>' : '') + (p.table ? table(p.table.head, p.table.rows.map(function (r) { return r.map(txt); })) : '') +
-          '<ol class="rows">' + p.qs.map(question).join('') + '</ol></div>';
-      }).join(''), G.patterns.map(function (p) { return { id: 'p-' + p.id, t: p.name }; }), 'Patterns');
+      G.patterns.map(pattern).join(''), G.patterns.map(function (p) { return { id: 'p-' + p.id, t: p.name }; }), 'Patterns');
 
-    // 6. Scenarios. A step may show an example output (code). In a simulation (sim: true) every step stays closed, so the
-    // reader says the next check first and then gets the output, as in an interview.
-    function scenario(s) {
-      return '<li class="item" id="' + s.id + '" data-imp="' + s.imp + '"><div class="ih"><h4>' + fmt(s.title) + '</h4>' + tag(s.imp) + '</div><p class="says">"' + fmt(s.says) + '"</p>' +
-        '<details class="model"><summary>' + fmt(s.sim ? say('sim', 'Start the case') : say('steps', 'Order of checks')) + ' <span class="how">' + s.steps.length + ' steps</span></summary>' + (s.first ? '<p><b>Ask first:</b> ' + txt(s.first) + '</p>' : '') +
-        (s.ex ? '<h4>' + fmt(s.ex.label) + '</h4><pre><code>' + esc(s.ex.code) + '</code></pre>' : '') + '<ol class="steps">' + s.steps.map(function (x) {
-          if (typeof x === 'string') return '<li>' + txt(x) + '</li>';
-          var step = '<b>' + fmt(x.do) + '</b>' + (x.cmd ? '<span class="cmd">' + command(x.cmd) + '</span>' : '') + (x.code ? '<pre><code>' + esc(x.code) + '</code></pre>' : '') + ' <span class="tells">' + txt(x.tells) + '</span>';
-          return '<li>' + (s.sim ? '<details class="model"><summary>' + fmt(say('simStep', 'Say your next check, then open')) + '</summary>' + step + '</details>' : step) + '</li>';
-        }).join('') + '</ol><p class="fix"><b>' + fmt(say('fix', 'Then:')) + '</b> ' + txt(s.fix) + '</p>' + (s.tell ? '<p><b>' + fmt(say('tell', 'Tell the customer:')) + '</b> "' + txt(s.tell) + '"</p>' : '') + sources(s.s) + '</details></li>';
-    }
+    // 6. Scenarios
     if (has(G.scenarios)) section('scenarios', say('scenarios', 'Troubleshooting scenarios'), say('scenariosSub', G.scenarios.length + ' cases. Say your order of checks first, then open it.', G.scenarios.length),
       '<div class="card index-card">' + G.scenarioGroups.map(function (g) {
         return '<h4>' + esc(g.title) + '</h4>' + index(inGroup(G.scenarios, g.id).map(function (s) { return { id: s.id, imp: s.imp, t: s.title }; }));
@@ -319,7 +337,7 @@
     show();
   }
 
-  var api = { build: build, layout: layout, wire: wire };
+  var api = { build: build, layout: layout, wire: wire, pen: pen };
   if (typeof window !== 'undefined') window.InterviewGuide = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })();

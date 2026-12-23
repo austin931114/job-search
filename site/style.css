@@ -879,7 +879,7 @@ header.top .track-name { font-size: 0.8125rem; color: var(--muted); white-space:
 pre.work { white-space: pre-wrap; }
 
 /* ---------- One site: role chip, role picker, scope switch, related items ---------- */
-header.top .role-chip { flex: none; font-size: 0.8125rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0.2rem 0.65rem; text-decoration: none; white-space: nowrap; margin-right: 0.3rem; }
+header.top .role-chip { flex: none; max-width: 15rem; overflow: hidden; text-overflow: ellipsis; font-size: 0.8125rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 0.2rem 0.65rem; text-decoration: none; white-space: nowrap; margin-right: 0.3rem; }
 @media (hover: hover) { header.top .role-chip:hover { background: var(--hover); } }
 .scope { display: inline-flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.2rem 0 0.8rem; }
 .scope button { font-size: 0.8125rem; padding: 0.25rem 0.7rem; border-radius: 999px; }
@@ -895,3 +895,76 @@ header.top .role-chip { flex: none; font-size: 0.8125rem; font-weight: 600; colo
 .also-in ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
 .also-wording { margin: 0.4rem 0 0; font-size: 0.9rem; }
 .also-wording summary { cursor: pointer; color: var(--muted); }
+
+/* ---------- Study sheets, subjects and the start page ---------- */
+.crumb { margin: 0 0 0.2rem; font-size: 0.9375rem; }
+.crumb a { text-decoration: none; font-weight: 500; }
+.crumb a::before { content: ""; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.45rem; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+.when { margin: -0.1rem 0 0.6rem; }
+.what { font-size: 1.0625rem; }
+.card > h2 { margin-top: 0; font-size: 1.25rem; }
+/* A row of links to other rounds, guides or subjects. */
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chips a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.4rem; padding: 0.3rem 0.9rem; border-radius: 999px; border: 1px solid var(--hair-strong); background: var(--card); color: var(--text); text-decoration: none; font-size: 0.9375rem; font-weight: 500; line-height: 1.25; }
+@media (hover: hover) { .chips a:hover { border-color: var(--accent); } }
+.chips a.here { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+.chips a.done::before { content: ""; flex: none; width: 0.36rem; height: 0.7rem; margin: -0.2rem 0.15rem 0 0.1rem; border-right: 2px solid var(--good); border-bottom: 2px solid var(--good); transform: rotate(45deg); }
+/* The rounds of one job. The whole card opens the round. */
+.rounds { list-style: none; counter-reset: round; padding: 0; margin: 0; }
+.rounds > li { counter-increment: round; position: relative; max-width: none; margin: 0.8rem 0; }
+.rounds h3 { margin: 0; }
+.rounds h3::before { content: counter(round) ". "; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rounds p { margin: 0.35rem 0 0; }
+.rounds .time { color: var(--muted); font-size: 0.875rem; margin-top: 0.1rem; }
+a.over { text-decoration: none; }
+a.over::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+@media (hover: hover) { li.card:has(> a.over):hover, .job-card:has(a.over):hover { border-color: var(--accent); } }
+/* A study sheet uses the list of the study plan. The name opens the subject, and the box ticks it. */
+.prio .go { margin: 1.1rem 0 0.9rem; }
+.prio-steps a.st { color: inherit; text-decoration: none; }
+.prio-steps a.st > span { color: var(--accent); }
+.prio-steps .st small.note { color: var(--text); }
+.prio-steps .time { text-align: right; }
+.prio-steps .time small { display: block; font-size: 0.75rem; }
+.prio-steps input[data-done] { width: 1.35rem; height: 1.35rem; margin-top: 0.1rem; }
+/* The menu fits in one row on an iPad: without the site's name, and closer together. On a phone the pages scroll sideways. */
+@media (max-width: 60rem) {
+  header.top { flex-wrap: nowrap; gap: 0.4rem; padding-left: max(0.75rem, env(safe-area-inset-left)); padding-right: 0; }
+  header.top .brand { display: none; }
+  header.top .role-chip { max-width: 9.5rem; padding: 0.3rem 0.7rem; }
+  header.top nav { flex: 1 1 auto; gap: 0; }
+  header.top nav a { padding: 0.45rem 0.62rem; }
+}
+@media (max-width: 40rem) { header.top .role-chip { max-width: 7.5rem; } }
+/* One subject: the goal with its tick, the way through a study sheet, and the longer texts. */
+.path { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; font-size: 0.9375rem; }
+.path .crumb { margin: 0; }
+.goal .what { margin: 0.1rem 0 0.4rem; font-size: 1.125rem; line-height: 1.45; }
+label.check.tick { align-items: center; font-size: 1rem; }
+label.check.tick input { width: 1.35rem; height: 1.35rem; margin: 0; }
+.goal.end { margin-top: 3rem; }
+h2.sec-title { margin: 2.4rem 0 0.2rem; font-size: 1.35rem; }
+details.longer { border-top: 1px solid var(--hair-strong); margin: 0; padding: 0.9rem 0; }
+details.longer > summary { font-size: 1.0625rem; }
+details.longer h2.sec-title { display: none; }
+/* The start page and the list of subjects. */
+.job-card { position: relative; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.job-card h3, .job-card p { margin: 0; }
+.job-card p { font-size: 0.9375rem; }
+.job-card p.small { font-size: 0.8125rem; margin-top: auto; }
+.gl-search { margin: 0 0 1rem; }
+.subjects { list-style: none; margin: 0; padding-top: 0.4rem; padding-bottom: 0.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 0 1.75rem; }
+.subjects li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 0.75rem; align-items: start; max-width: none; margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--hair); }
+.subjects input { width: 1.35rem; height: 1.35rem; margin: 0.1rem 0 0; accent-color: var(--accent); }
+.subjects a { color: inherit; text-decoration: none; }
+.subjects a b { color: var(--accent); }
+.subjects small, .hits small { display: block; color: var(--muted); font-size: 0.8125rem; line-height: 1.45; }
+.subjects .time { color: var(--muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+.subjects li.done a b { color: var(--muted); }
+.group { scroll-margin-top: 4rem; }
+.group h2 { margin-bottom: 0.4rem; }
+.hits ul { list-style: none; padding: 0; margin: 0; }
+.hits li { max-width: none; margin: 0; padding: 0.55rem 0; border-top: 1px solid var(--hair); }
+.hits li:first-child { border-top: 0; }
+.hits li a { font-weight: 600; text-decoration: none; }
+.hits mark { background: var(--warn-soft); color: inherit; border-radius: 3px; padding: 0 0.1em; }

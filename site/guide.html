@@ -43,14 +43,14 @@
 </main>
 <script src="data/files.js"></script>
 <script src="common.js"></script>
+<script src="sections.js"></script>
 <script>
 // The study guide. Ported from aws-support-prep/cheatsheet.html (and the other tracks' cheatsheet.html and
-// analyst-prep/guide.html): each section keeps its markup in window.GUIDE[].html. pm-prep's sections are data
-// (blocks), drawn by the block renderer from pm-prep/guide.html. The role's sections come first, in the role's order.
+// analyst-prep/guide.html). sections.js draws the text of a section. The role's sections come first, in the role's order.
 Prep.ready(function (R) {
   var P = window.Prep, Gloss = window.Gloss;
   P.nav('guide.html');
-  var G = window.GUIDE || [], Q = window.QUESTIONS || [], BY = {};
+  var G = window.GUIDE || [], BY = {};
   G.forEach(function (g, i) { g._i = i; BY[g.id] = g; });
   var word = P.testWord();
   var box = document.getElementById('sections');
@@ -60,6 +60,8 @@ Prep.ready(function (R) {
   document.getElementById('lead').innerHTML = R
     ? '<b>' + P.esc(R.name) + '.</b> The facts behind this role\'s practice questions, in order of importance.'
     : 'The facts behind every role\'s practice questions, role by role. <a href="index.html?pick=1">Pick a role</a> to see only its sections, in its order.';
+  document.getElementById('lead').innerHTML += ' One subject at a time is on the <a href="' + P.esc(P.href('subjects.html')) + '">Subjects</a> page' +
+    (!R || (R.modules || []).indexOf('interview') >= 0 ? ', and the topics with model answers and cases are in the <a href="' + P.esc(P.href('interview.html')) + '">interview guides</a>' : '') + '.';
   document.getElementById('howto').innerHTML = [
     'Take a section\'s quiz first, cold. Then read only the parts a quiz miss sends you to. Testing yourself helps more than reading again.',
     'The sections are in order of importance. Start at the top and stop when you run out of time.',
@@ -122,44 +124,6 @@ Prep.ready(function (R) {
     return (g.roles || []).map(function (r) { return '<span class="from-role" title="' + P.esc(P.roleName(r)) + '">' + P.esc(shortName(r)) + '</span>'; }).join(' ');
   }
 
-  // ------------------------------------------------------------ pm-prep block sections
-  function block(b) {
-    var h = b.h ? '<h3>' + P.esc(b.h) + '</h3>' : '';
-    if (b.p != null) return h + '<p>' + P.fmt(b.p) + '</p>';
-    if (b.ul) return h + '<ul>' + b.ul.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ul>';
-    if (b.ol) return h + '<ol>' + b.ol.map(function (x) { return '<li>' + P.fmt(x) + '</li>'; }).join('') + '</ol>';
-    if (b.table) {
-      var t = b.table;
-      return h + '<div class="tw"><table>' + (t.head ? '<tr>' + t.head.map(function (x) { return '<th>' + P.fmt(x) + '</th>'; }).join('') + '</tr>' : '') +
-        t.rows.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + P.fmt(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>';
-    }
-    if (b.code != null) return h + '<pre class="exhibit">' + P.esc(b.code) + '</pre>';
-    if (b.flow) return h + '<ol class="flow">' + b.flow.map(function (x) { return '<li><span>' + P.fmt(x) + '</span></li>'; }).join('') + '</ol>' + (b.cap ? '<p class="flow-cap">' + P.fmt(b.cap) + '</p>' : '');
-    if (b.trap) return '<div class="callout trap"><span class="label">' + P.esc(b.h || 'Common trap') + '</span><p>' + P.fmt(b.trap) + '</p></div>';
-    if (b.tip) return '<div class="callout tip"><span class="label">' + P.esc(b.h || 'Tip') + '</span><p>' + P.fmt(b.tip) + '</p></div>';
-    return '';
-  }
-  // Questions on a topic, counted as the quiz will show them: this role's, or every role's for another role's section.
-  function nQuestions(topic, other) {
-    return Q.filter(function (q) { return q.t === topic && (other || !R || P.inRole(q)); }).length;
-  }
-  function quizHref(topic, other) {
-    return P.href('quiz.html', 'topics=' + topic + '&count=all&start=1' + (other ? '&scope=all' : ''));
-  }
-  function blocksBody(g, inf) {
-    var nq = nQuestions(inf.topic, inf.other);
-    return '<div class="card">' + (g.summary && g.summary.length ? '<div class="callout"><span class="label">In one minute</span><ul>' +
-        g.summary.map(function (s) { return '<li>' + P.fmt(s) + '</li>'; }).join('') + '</ul></div>' : '') +
-      (g.blocks || []).map(block).join('') + '</div>' +
-      ((g.check && g.check.length) || nq ? '<div class="card recall"><h3>Check yourself</h3><p class="muted small">Answer out loud first, then open the answer.</p>' +
-        (g.check || []).map(function (c) { return '<details><summary>' + P.fmt(c.q) + '</summary><p class="ans">' + P.fmt(c.a) + '</p></details>'; }).join('') +
-        (nq ? '<div class="row" style="margin-top:0.9rem"><a class="btn primary" href="' + P.esc(quizHref(inf.topic, inf.other)) + '">Quiz me on this (' + nq + ' questions) <span class="arrow" aria-hidden="true">→</span></a></div>' : '') +
-        '</div>' : '') +
-      (Array.isArray(g.sources) && g.sources.length ? '<div class="card learn"><h3 class="part-title">Sources</h3><ul class="refs">' + g.sources.map(function (s) {
-        return '<li><a href="' + P.esc(s.url) + '" target="_blank" rel="noopener"><span class="rt">' + P.esc(s.title) + '</span><span class="rs">' + P.esc(P.sourceLabel(s.url)) + '</span>' + (s.why ? '<span class="rw">' + P.esc(s.why) + '</span>' : '') + '</a></li>';
-      }).join('') + '</ul></div>' : '');
-  }
-
   // ------------------------------------------------------------ the same topic in other roles
   function sameTopic(g, onPage) {
     var mineRoles = g.roles || [];
@@ -177,16 +141,6 @@ Prep.ready(function (R) {
       var href = onPage[o.id] ? '#' + o.id : P.href('guide.html#' + o.id, '', o.roles[0]);
       return '<li><a href="' + P.esc(href) + '">' + P.esc(o.title) + '</a>' + fromRole(o) + '</li>';
     }).join('') + '</ul></aside>';
-  }
-
-  // Plain links inside another role's section open the quiz or scenarios with every role's items.
-  function widenLinks(root) {
-    Array.prototype.forEach.call(root.querySelectorAll('a[href]'), function (a) {
-      var h = a.getAttribute('href');
-      if (!/^(quiz|scenarios)\.html/.test(h) || /[?&]scope=/.test(h)) return;
-      var at = h.indexOf('#'), hash = at >= 0 ? h.slice(at) : '', base = at >= 0 ? h.slice(0, at) : h;
-      a.setAttribute('href', base + (base.indexOf('?') >= 0 ? '&' : '?') + 'scope=all' + hash);
-    });
   }
 
   // ------------------------------------------------------------ the legend of source tags
@@ -221,7 +175,7 @@ Prep.ready(function (R) {
         '<div><p class="tier-line">' + inf.tag + (inf.other || !R ? ' ' + fromRole(g) : '') + (when ? ' ' + when : '') + '</p>' +
         '<h2>' + P.esc(g.title) + '</h2>' + (g.sub ? '<p class="sub">' + P.fmt(g.sub) + '</p>' : '') + '</div>' +
         (g.tag || '') + '</div>' +
-        (g.blocks ? blocksBody(g, inf) : (g.html || '')) +
+        window.Sections.body(g, inf.topic, inf.other) +
         sameTopic(g, onPage) +
         '</section>';
     });
@@ -232,16 +186,7 @@ Prep.ready(function (R) {
       return '<p><span class="tag ' + l[0] + '">' + l[1] + '</span> ' + l[2] + '</p>';
     }).join('') + (list.some(function (g) { return g.blocks; }) ? '<p>Data-driven sections list the pages their facts come from under <b>Sources</b>.</p>' : '');
 
-    // Each quiz button with data-qbtn says how many questions its topic has.
-    Array.prototype.forEach.call(box.querySelectorAll('[data-qbtn]'), function (a) {
-      var other = !!a.closest('[data-other]'), n = nQuestions(a.getAttribute('data-qbtn'), other);
-      a.firstChild.textContent = a.firstChild.textContent.replace(/ $/, '') + ' (' + n + ' questions) ';
-    });
-    Array.prototype.forEach.call(box.querySelectorAll('section[data-other]'), widenLinks);
-    P.roleLinks(box);
-    P.mount(box);
-    // Hide learning cards that have no videos or reading.
-    Array.prototype.forEach.call(box.querySelectorAll('.learn'), function (c) { if (!c.children.length) c.classList.add('hidden'); });
+    window.Sections.finish(box);
     // Terms with a dotted underline open a short refresher: each term at its first use in a section.
     if (Gloss) Array.prototype.forEach.call(box.querySelectorAll('section.topic'), Gloss.markSection);
     setupSpy();

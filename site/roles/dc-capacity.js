@@ -11,9 +11,9 @@ window.ROLES.push({
   "title": "Data center capacity and procurement practice",
   "lead": "Practice for interviews for data center capacity analyst, procurement analyst or manager, and logistics analyst roles in Northern Virginia and remote. Every question and scenario here is original and written from cited standards and references. None comes from an employer's interview or assessment.",
   "tiers": {
-    "more": "Core",
-    "less": "By role",
-    "skip": "Optional"
+    "more": "More important",
+    "less": "Less important",
+    "skip": "Can skip"
   },
   "tierNotes": {
     "more": "About 3 hours 25 minutes, for every role in this family",

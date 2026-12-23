@@ -11,8 +11,8 @@ window.ROLES.push({
   "title": "Data and AI engineer interview practice",
   "lead": "Practice for data engineer, analytics engineer and applied AI engineer interviews at Coinbase, Comcast and FreeWheel, Navy Federal, and ePlus. All questions and scenarios are original and written from public documentation. None are an employer's.",
   "tiers": {
-    "more": "Core",
-    "less": "Role-specific",
+    "more": "More important",
+    "less": "Less important",
     "skip": "Can skip"
   },
   "tierNotes": {
@@ -410,7 +410,7 @@ window.ROLES.push({
   ],
   "skip": [
     "<b>Reading the whole study guide.</b> Read a section only when its quiz shows a gap.",
-    "<b>The other topics' role-specific steps</b> until you have an interview with that employer.",
+    "<b>The steps tagged Less important</b> until you have an interview with an employer that they name.",
     "<b>The background</b> at the bottom of this page: what each employer's process looks like and where the facts come from."
   ],
   "checklistTitle": "Interview-day checklist",

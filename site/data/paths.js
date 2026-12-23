@@ -1,0 +1,306 @@
+// The study sheets: which interview is coming up, and what to study for it, in order. Used by index.html and prepare.html.
+//   kinds   sheets that most jobs share. A round with kind: 'recruiter' takes that sheet, puts its own items in front
+//           and may replace the name, the time or the text.
+//   groups  the job families as the start page shows them.
+//   jobs    one entry per job family:
+//     match   which job titles belong here (a pattern, tried from the top of the list down)
+//     also    a few titles to show
+//     role    the role profile that the quiz, the terms and the stories use (roles/*.js)
+//     sure    where the order comes from, and how far to trust it
+//     rounds  name, time, what (what to expect), then the subjects of data/subjects.js in order: more, less and skip.
+//             An item is a subject id, or [id, why it is here]. also: rounds that the same interview may include.
+//             review: interview guides whose one-page review to read right before the call. ask: what to ask the recruiter.
+// The numbers come from the notes in research/. Change them there first.
+window.PATHS = {
+  kinds: {
+    recruiter: {
+      name: 'Recruiter call', time: 'about 30 minutes',
+      what: 'A first talk about you, your reason for this job, your pay range and the next steps. Use it to find out which rounds come next, because that decides what to study.',
+      more: ['recruiter', 'why'], less: ['project', 'offer', 'ai-tools'],
+      ask: ['Which rounds come next, how long is each one, and who will I talk to?', 'Is there a coding round, a case or a task to do at home? Which kind?', 'Which topics should I prepare? Is there a document for it?', 'May I use AI tools, and in which rounds?']
+    },
+    manager: {
+      name: 'Hiring manager', time: '30 to 60 minutes',
+      what: 'A talk about your past work, your reason for this job, and how you would work with this team.',
+      more: ['project', 'why', 'stories', 'questions'], less: ['limit', 'ai-tools', 'offer']
+    },
+    takehome: {
+      name: 'Take-home task', time: 'a few hours, then a talk about it',
+      what: 'You work alone, and then you explain and defend what you made. Ask for the time limit and the rules on AI tools before you start.',
+      more: ['takehome'], less: ['ai-tools', 'practice']
+    },
+    final: {
+      name: 'Final round: you, your stories, senior people', time: '30 to 60 minutes each',
+      what: 'Questions about how you worked in the past, why you want this job, and often a talk with somebody senior.',
+      more: ['stories', 'why', 'questions'], less: ['leader', 'project', 'limit', 'offer']
+    }
+  },
+
+  groups: [
+    { name: 'Support and operations', jobs: ['aws-support', 'support', 'devops', 'dc-tech'] },
+    { name: 'Customers and solutions', jobs: ['solutions', 'fde', 'implementation'] },
+    { name: 'Data, AI and software', jobs: ['analytics-eng', 'data-analyst', 'data-eng', 'data-sci', 'ai-eng', 'swe'] },
+    { name: 'Business and projects', jobs: ['bizops', 'pm', 'dc-capacity'] }
+  ],
+
+  jobs: [
+    // ------------------------------------------------------------ support and operations
+    { id: 'aws-support', name: 'Cloud support engineer', short: 'Cloud support', role: 'support',
+      match: 'cloud support|aws support|support engineer i{1,3}\\b|support engineer.*(aws|azure|cloud)|(aws|azure|cloud).*support engineer|network (engineer|operations|administrator|technician|support)',
+      also: ['AWS Support Engineer', 'Cloud Support Engineer', 'Cloud Support Associate', 'Azure Support Engineer'],
+      about: 'You help the customers of a cloud provider when something is broken, by ticket, chat and phone.',
+      sure: 'Counted in 20 interview reports, 24 postings for cloud support and 13 detailed postings from the United States. No full report of a Support Engineer II interview in the United States could be found. (Research notes 25 and 28)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', ['rounds-support', 'So that you know what the recruiter is talking about.']], ask: ['How many interviews are there, and which ones are technical?', 'Does the area that I chose decide the topics?', 'Is there a document to prepare with?', 'Is there a coding task, a log file or a live exercise?', 'May I use notes or AI tools?'] },
+        { id: 'test', name: 'Online test', what: 'Some of these jobs start with one. A part of it can follow the areas that you chose when you applied, and those questions can go deep.',
+          more: ['tests', 'net-short', 'linux-short', 'method'], less: ['aws-core', 'db-connect', ['stream', 'If you chose Big Data.'], ['warehouse', 'If you chose Analytics.'], ['ml', 'If you chose AI and machine learning.']] },
+        { id: 'tech', name: 'Technical interview: networks and fault finding', short: 'Technical: networks', time: '45 to 60 minutes',
+          what: 'Most likely one call with an engineer first, and two technical interviews in the final round. Expect many short questions on basics, and a few cases in which something is broken. The questions get harder until you stop. That is the plan, and not a bad sign.',
+          more: [['patterns', 'Three patterns cover most of the cases.'], ['method', 'They listen for the check, and for your reason.'], ['tcp', 'Named in 13 of 20 reports.'], ['dns', 'Named in 12 of 20 reports.'], ['ip', 'The layers in 10 of 20 reports, DHCP in 7, subnets in 5.'], ['http', 'Named in 8 of 20 reports.'], ['open', '7 of 20 reports ask for the way from the address to the page.'], ['tls', 'Named in 7 of 20 reports.'], ['net-tools', 'Named in 7 of 20 reports.'], ['firewalls', 'No report names them, but many faults in a VPC come from here.'], ['vpc', 'Routing in 5 of 20 reports, NAT in 4.'], ['limit', 'Ten people say that the questions went on until they had no answer left.']],
+          less: ['lb', ['hybrid', 'VPN in 3 of 20 reports, BGP in 1.'], 'cdn', 'dns-aws', 'endpoints', 'net-run'],
+          also: ['linux', 'deploy', 'webmobile'], review: ['network'] },
+        { id: 'linux', name: 'Technical interview: Linux and logs', short: 'Technical: Linux', time: 'often a part of the technical interviews',
+          what: 'Linux or Windows administration is in 8 of 13 detailed postings, and scripts, tools or automation in 7. Reading a log comes up more often than writing a program.',
+          more: ['linux-short', 'load', 'disk', 'process', 'boot', 'linux-logs', ['scripts', 'Some people got a log file to work through.'], 'linux-net', 'linux-in'], less: ['os', 'code-read', 'docker'], also: ['tech'], review: ['linux'] },
+        { id: 'deploy', name: 'Your own area: Deployment', short: 'Area: Deployment', time: '45 to 60 minutes',
+          what: 'People were asked about the areas that they had named or rated high. For Deployment that means releases, pipelines, infrastructure as code, containers and the permissions behind them.',
+          more: ['deploy', 'release', 'deploy-cases', 'terraform', 'cfn', 'pipeline', 'ecs-eks', 'docker', 'lambda', 'iam', 'compute', 'lb'], less: ['k8s', 'k8s-bad', 'git', 'net-run', 'monitoring', 'why-that', 'aws-news'], also: ['tech', 'linux'], review: ['devops'] },
+        { id: 'webmobile', name: 'Your own area: Web and mobile development', short: 'Area: Web and mobile', time: '45 to 60 minutes',
+          what: 'People were asked about the areas that they had named or rated high. For web and mobile that means a call that fails somewhere between the browser, the edge, the API, the function and the database.',
+          more: ['api-fault', 'http', 'browser', 'apigw', 'lambda', 'cdn', 'signin', 'hosting', 'mobile', 'api'], less: ['messages', 'dynamo', 'iam', 'watch', 'websec', 'db-connect', 'lb', 'aws-news'], also: ['tech', 'linux'], review: ['web'] },
+        { id: 'customer', name: 'A customer case, a ticket or a role play', short: 'Customer case', time: 'a part of an interview, or a written task',
+          what: 'Writing is in 10 of 13 detailed postings, and critical events or escalations in 9. You may get a written case, or an interviewer who plays the customer.',
+          more: ['roleplay', 'incident', 'reply', 'writing', 'explain', 'angry', 'risk', 'survive'], less: ['postmortem', 'ready'], review: ['incident', 'support'] },
+        { id: 'values', name: 'Leadership Principles', time: 'about half of the final round',
+          what: 'Expect two to four of these questions in every interview, and a follow-up question on every number. One person who was hired had been told to prepare 12 to 16 stories. The same story twice costs points.',
+          more: [['stories', 'Start with the principle that you have no story for. For many people it is "Have Backbone; Disagree and Commit".'], 'why', ['ai-tools', 'All 48 open postings asked for AI in daily work. Have one true story ready.'], 'project', 'questions'], less: ['leader', 'offer', 'tests'],
+          links: [['Amazon prompts and your stories', 'behavioral.html?employer=amazon']], review: ['support'] }
+      ] },
+
+    { id: 'support', name: 'Support engineer at a software company', short: 'Software support', role: 'support',
+      match: '^(?!.*program support).*support (engineer|specialist|analyst)|technical support|product support|customer (support|service|incident)|help ?desk|\\bIT (support|technician|analyst|specialist)|systems? admin|customer reliability|data support',
+      also: ['Technical Support Engineer', 'Product Support Engineer', 'Customer Reliability Engineer', 'IT Support'],
+      about: 'You help the customers of one product. You read logs, rebuild the fault, and write the answer.',
+      sure: 'Counted in 15 reports that can be read in full. Most are from India, from 2020 to 2024, and 9 of them from people who came straight from college. They show what the rounds are made of, and not how hard they are. (Research note 29)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-support'] },
+        { id: 'test', name: 'Multiple-choice test', what: '9 of 15 people had one first. The questions are about basics.', more: ['tests', 'net-short', 'linux-short', 'sql'], less: ['os', 'db-choose', 'open'] },
+        { id: 'tech', name: 'Technical interview', time: '45 to 90 minutes', what: 'Networks came up in 11 of 15 reports, Linux or operating systems in 10, a broken system to talk through in 8, and databases or SQL in 6. The questions are about basics, and they get deeper.',
+          more: ['patterns', 'method', ['net-short', '11 of 15 reports.'], ['linux-short', '10 of 15 reports.'], 'open', 'dns', 'tcp', 'http', 'api', ['load', 'A slow server is a common case.'], 'disk', ['sql', 'Databases or SQL in 6 of 15 reports.'], 'limit'], less: ['tls', 'process', 'api-fault', 'browser', 'signin', 'db-connect', 'db-slow', 'ip', 'code-read', 'docker', 'k8s-bad'], also: ['live'], review: ['network', 'linux'] },
+        { id: 'live', name: 'Repair a broken system, live', short: 'Live repair', time: 'up to 90 minutes', what: 'You share a screen with a system that has a fault in it. GitLab does this for 90 minutes and lets you use a search engine. They score the search: which check, why, and what it ruled out.',
+          more: ['method', 'linux-logs', 'load', 'disk', 'process', 'linux-net', 'scripts', 'net-tools', 'practice'], less: ['boot', 'lb', 'db-connect', 'docker', 'k8s-bad', 'git'], review: ['linux'] },
+        { id: 'customer', name: 'Role play or ticket exercise', short: 'Role play or tickets', time: '30 to 60 minutes, or a few days at home', what: 'In 4 of 15 reports the interviewer played the customer. GitLab and Cockroach Labs use written exercises, such as replies to customers.',
+          more: ['roleplay', 'reply', 'writing', 'explain', 'angry'], less: ['incident', 'takehome', 'api'], review: ['support'] },
+        { id: 'code', name: 'A small coding task', short: 'Small coding task', what: '4 of 15 people had one. Two say outright that there was none, so ask.', more: ['scripts', 'code-data', 'code-read'], less: ['sql', 'code-puzzle'] },
+        { id: 'manager', kind: 'manager', what: '14 of 15 reports had a round about the person, or a part of one. 9 people were asked why they want this role or support, and 10 about their own projects.', more: ['why', 'project'], less: ['practice'], review: ['support'] }
+      ] },
+
+    { id: 'devops', name: 'DevOps, SRE or platform engineer', short: 'DevOps and SRE', role: 'devops',
+      match: 'devops|\\bsre\\b|site reliability|reliability engineer|platform engineer|infrastructure engineer|cloud (operations|systems|engineer|infrastructure)|build and release|release engineer|systems engineer|observability',
+      also: ['Site Reliability Engineer', 'Platform Engineer', 'Cloud Operations Engineer', 'Infrastructure Engineer'],
+      about: 'You build and run the systems that other teams release their software on.',
+      sure: 'Counted in 12 reports by people with experience, and in 721 postings. Most of the reports are about very large companies. (Research notes 23 and 30)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-devops'] },
+        { id: 'live', name: 'Linux, networks and a broken system', short: 'Linux and fault finding', what: 'Linux came up in 8 of 12 reports, a broken system in 7, and networks in 4. You say your next check, and the interviewer tells you what it shows.',
+          more: ['method', 'patterns', 'linux-short', 'load', 'disk', 'process', 'linux-net', 'lb', 'dns'], less: ['boot', 'linux-logs', 'os', 'tcp', 'tls', 'net-tools', 'limit'], review: ['linux', 'network'] },
+        { id: 'tools', name: 'Kubernetes, pipelines and Terraform', short: 'Tools', what: 'Of 721 postings, 68% name Terraform, 66% Kubernetes and 63% pipelines. In the reports, containers came up in 4 of 12. Interviewers want reasons: why this tool, what broke, and what you would do differently.',
+          more: ['k8s-bad', 'k8s', 'docker', 'pipeline', 'terraform', 'release', 'why-that'], less: ['ecs-eks', 'cfn', 'git', 'net-run', 'iam', 'compute', 'azure'], review: ['devops'] },
+        { id: 'run', name: 'Monitoring and incidents', time: 'often a part of another round', what: 'Monitoring, targets or incidents came up in 5 of 12 reports, and 76% of the postings name monitoring.', more: ['monitoring', 'incident', 'postmortem', 'ready'], less: ['survive', 'risk', 'watch', 'db-connect', 'db-copies'], review: ['incident'] },
+        { id: 'code', name: 'Coding round', what: 'All 12 people with experience had some coding. 7 had an algorithm puzzle, and 4 describe a practical script, such as reading a log or building a small tool. Ask which kind it is.', more: ['scripts', 'code-puzzle', 'code-data'], less: ['code-read', 'ai-tools', 'git'] },
+        { id: 'design', name: 'Design round', what: '7 of 12 had one. Examples: the platform for an app that exists already, or a system that survives failures, with releases, rollbacks and monitoring.', more: ['design-how', 'design-cloud', 'design-defend', 'survive', 'release'], less: ['design-blocks', 'design-live', 'k8s', 'monitoring', 'compute'], review: ['design'] },
+        { id: 'final', kind: 'final', name: 'Behavior, or the hiring manager', what: '11 of 12 had a round like this. One of them names it as the reason for the no.', more: ['stories', 'project', 'why-that'] }
+      ] },
+
+    { id: 'dc-tech', name: 'Data center technician', short: 'Data center technician', role: 'dc-tech',
+      match: 'data ?cent(er|re) (technician|operations tech)|break.?fix|hardware technician|server technician|field (service )?technician',
+      also: ['Server Break-Fix Technician', 'Data Center Operations Technician'],
+      about: 'You replace server parts, find hardware faults, and lay cables, safely and by the procedure.',
+      sure: 'From postings, the CompTIA exam lists and summaries of a few reports. No employer publishes what it asks. (Research note 15)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'], ask: ['Is there a practical test with real hardware?', 'Which shifts does the team work, and how often at night or on weekends?', 'Which rounds come next, and how long is each one?'] },
+        { id: 'tech', name: 'Interview: hardware and how you work', short: 'Technical', time: '45 to 60 minutes', what: 'The few reports describe about half technical questions and half questions about how you work. The level is that of a beginner: name the parts, read the lights and the log, and replace a part safely.',
+          more: ['hw', 'hw-diag', 'hw-safety', ['stories', 'Have one about safety, and one about following a procedure.']], less: ['dc-basics', 'dc-power', 'os', 'linux-short', 'net-tools', 'ip', 'reply'] },
+        { id: 'final', kind: 'final', less: ['hw-safety'] }
+      ] },
+
+    // ------------------------------------------------------------ customers and solutions
+    { id: 'solutions', name: 'Solutions engineer', short: 'Solutions', role: 'solutions',
+      match: 'solutions? (engineer|architect|consultant|specialist)|sales engineer|pre-?sales|customer engineer|partner (engineer|solutions)|solutions engineering',
+      also: ['Sales Engineer', 'Solutions Architect', 'Pre-Sales Engineer', 'Customer Engineer'],
+      about: 'You work with salespeople: find out what the customer needs, show the product, and win the technical side of the deal.',
+      sure: 'Counted in 22 jobs that print their steps, 24 reports by solutions architects and 552 postings. (Research notes 31 and 33)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-solutions'], less: ['rounds-similar'] },
+        { id: 'manager', kind: 'manager', what: 'In a survey, 95% of 103 managers who hire for this job use this talk. They gave motivation 9.3 of 10 points, and hard skills 6.1.', more: ['why', 'project'], less: ['discovery', 'objections'] },
+        { id: 'demo', name: 'Demo, presentation or role play', short: 'Demo or role play', time: '45 to 90 minutes', what: '15 of 22 jobs have a demo or a presentation, and 4 a talk with somebody who plays the customer. At GitLab: 10 to 15 minutes of questions, 20 to 30 of demo, then a discussion.',
+          more: ['discovery', 'demo', 'objections', 'pilot'], less: ['roleplay', 'explain', 'leader', 'products'], review: ['se'] },
+        { id: 'design', name: 'Case or whiteboard', what: '6 of 22 jobs have a design round, and 6 a case. The task can be an integration, an AI system, a cloud app, a broad problem or a fault to find. Ask the recruiter which one it is.',
+          more: ['design-how', 'design-connect', 'design-defend', 'design-blocks', 'rag', 'agents'], less: ['design-access', 'design-cloud', 'design-live', 'vague', 'aieval', 'pipes'], review: ['design'] },
+        { id: 'tech', name: 'Technical talk with an engineer', short: 'Technical talk', time: '30 to 60 minutes', what: 'You explain how systems talk to each other, mostly without code. Postings name AI models or agents (49%), a cloud (41%) and Kubernetes (23%). SQL counts mostly at companies that sell databases or data platforms.',
+          more: ['tech-talk', 'api', 'signin', 'http'], less: ['rag', 'aws-core', 'docker', 'k8s', 'sql', 'websec', 'open', 'limit'], review: ['design'] },
+        { id: 'takehome', kind: 'takehome', what: '6 of 22 jobs have one. You explain it afterwards. One employer adds a mock call with a customer.', more: ['takehome', 'design-defend', 'demo'], less: ['design-live', 'code-data', 'writing'] },
+        { id: 'code', name: 'Live coding or SQL', what: 'Rare: 3 of 22 jobs print it, and none of the 24 reports by architects had it. Databricks is the best known exception.', more: ['code-data', 'sql', 'code-read'], less: ['ai-tools', 'code-puzzle', 'api'] },
+        { id: 'final', kind: 'final', what: '10 of 22 jobs name a founder or another senior leader, 6 a round on values, and 6 a reference check.', more: ['leader', 'stories'], less: ['risk'] }
+      ] },
+
+    { id: 'fde', name: 'Forward deployed engineer', short: 'Forward deployed', role: 'solutions',
+      match: 'forward deployed|\\bfde\\b|deployment (strategist|engineer|specialist)|ai (deployment|enablement|solutions)|enablement engineer|field engineer',
+      also: ['Deployment Strategist', 'Forward Deployed Software Engineer', 'AI Deployment Engineer'],
+      about: 'You sit with a customer, turn a vague problem into software, and make it work in their systems.',
+      sure: 'Counted in 25 jobs that print their steps, 45 and 55 reports (two counts) and 274 postings. (Research notes 31 and 33)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-fde'], less: ['leader'] },
+        { id: 'code', name: 'Practical coding', time: 'up to 90 minutes', what: 'In 14 of 45 reports there is live code or debugging, and 4 of those 14 describe a classic puzzle. The usual tasks: read a messy file, call an API, repair code that somebody else wrote.',
+          more: ['code-data', 'code-read', 'api', 'ai-tools'], less: ['code-puzzle', 'sql', 'scripts', 'git', 'browser'], review: ['se'] },
+        { id: 'case', name: 'Case: a broad customer problem', short: 'Case', time: '75 minutes to 2 hours', what: '14 of 25 jobs have a case, or an exercise close to the job. You ask, choose a small first version, and say how you would measure it.', more: ['vague', 'discovery', 'design-how', 'design-defend'], less: ['bizcase', 'explain', 'reconcile', 'design-connect'], review: ['se', 'design'] },
+        { id: 'design', name: 'Design round', what: 'AI systems lead the list: 18 of 56 reports and exercises are about one. Questions about your choices come next, with 14.',
+          more: ['rag', 'agents', 'design-defend', 'design-how', 'aieval', 'design-live', 'design-connect'], less: ['aicost', 'design-blocks', 'design-access', 'design-cloud', 'pipes', 'model'], review: ['design'] },
+        { id: 'takehome', kind: 'takehome', what: '12 of 45 reports had one, and 6 of 25 jobs print it. You explain it afterwards.', more: ['takehome', 'design-defend', 'design-live'], less: ['code-data', 'aieval', 'demo'] },
+        { id: 'trial', name: 'Trial day', time: 'half a day or more', what: '8 of 25 jobs have one: you work with the team on something real or close to it.', more: ['takehome', 'vague', 'code-data', 'ai-tools'], less: ['explain', 'questions', 'git'] },
+        { id: 'final', kind: 'final', name: 'Senior leader and values', what: '18 of 25 jobs name a founder or another senior leader. Sometimes it is the first call, so prepare it early.', more: ['leader', 'why', 'stories', 'project'], less: ['onboarding'] }
+      ] },
+
+    { id: 'implementation', name: 'Implementation, technical account and customer success', short: 'Implementation and customer success', role: 'solutions',
+      match: 'implementation|onboarding|integration (engineer|specialist|analyst)|technical account manager|\\btam\\b|customer success|client success|delivery consultant|professional services|account manager|application engineer|migration|\\bconsult(ant|ing)',
+      also: ['Implementation Engineer', 'Technical Account Manager', 'Customer Success Engineer', 'Integration Engineer', 'Delivery Consultant'],
+      about: 'You bring a customer from the contract to daily use, and keep it working.',
+      sure: 'Thin: 7 customer success jobs that print their steps, 28 postings for implementation, and no report on implementation interviews that could be opened. (Research notes 31 and 33)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-similar'] },
+        { id: 'tech', name: 'Technical interview', what: 'Of 28 postings for implementation, 71% name APIs or integrations, 57% troubleshooting, 50% going live, and 39% SQL or data models. For a technical account manager at a cloud provider, use the sheets of cloud support too.',
+          more: ['api', 'method', 'design-connect', 'design-live', 'signin'], less: ['sql', 'patterns', 'api-fault', 'http', 'reconcile', 'db-change', 'limit'], review: ['design'] },
+        { id: 'customer', name: 'Customer case, mock call or presentation', short: 'Customer case', what: '5 of 7 customer success jobs have a presentation, and 4 a case. It is often made from the numbers of one customer. One company prints a mock onboarding call.',
+          more: ['onboarding', 'roleplay', 'explain', 'angry', 'discovery'], less: ['vague', 'plan', 'pm-people', 'demo', 'writing', 'products', 'metrics'], review: ['se'] },
+        { id: 'takehome', kind: 'takehome', more: ['takehome', 'onboarding'], less: ['writing', 'reconcile'] },
+        { id: 'final', kind: 'final', what: '6 of 7 customer success jobs name a founder or another senior leader.', more: ['leader', 'stories'] }
+      ] },
+
+    // ------------------------------------------------------------ data, AI and software
+    { id: 'analytics-eng', name: 'Analytics engineer or BI engineer', short: 'Analytics and BI', role: 'bi-ae',
+      match: 'analytics engineer|business intelligence|\\bbi\\b|power bi|tableau|looker|dashboard|reporting (analyst|engineer|developer)|data visuali[sz]ation',
+      also: ['BI Engineer', 'BI Developer', 'Power BI Developer', 'Data Analytics Engineer'],
+      about: 'You turn raw data into tables and reports that people can trust.',
+      sure: 'Counted in 46 postings and ten published grading guides for take-homes, with the printed steps of 11 employers. (Research note 32)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-data'] },
+        { id: 'project', name: 'Talk about one or two of your projects', short: 'Project talk', time: '45 to 60 minutes', what: 'Two employers print a round like this. After SQL, much of the process is talking.', more: ['project', 'dash', 'stories'], less: ['explain', 'limit', 'questions'], review: ['bi'] },
+        { id: 'sql', name: 'Live SQL', what: '43 of 46 postings name SQL. Say first what one row means, and check the total at the end.', more: ['sql', 'reconcile', 'model'], less: ['db-slow', 'warehouse', ['code-data', 'Python is in 81% of the postings for analytics engineers, and in 48% for BI.'], 'excel'], review: ['bi'] },
+        { id: 'tools', name: 'The tools in the posting', short: 'Tools', what: 'dbt is in 16 of 21 postings for analytics engineers and in 4 of 25 for BI. Power BI is in 18 of 25 for BI and in 7 of 21 for analytics engineers. Read only the tools that your posting names.',
+          more: [['dbt', 'For analytics engineers.'], ['powerbi', 'For BI.'], 'model', 'quality'], less: [['looker', 'Tableau and Looker, if the posting names one.'], 'metrics', 'warehouse', 'aidata', 'git', 'pipes'], review: ['bi'] },
+        { id: 'case', name: 'Business case or stakeholder role play', short: 'Business case', time: '30 to 60 minutes', what: 'One candidate says that the final business case was the round they failed, and not SQL.', more: ['bizcase', 'metrics', 'reconcile'], less: ['dash', 'stats', 'roleplay', 'explain'], review: ['bi'] },
+        { id: 'takehome', kind: 'takehome', time: '1 to 6 hours', what: 'Of ten published grading guides, all ten score how you explain the work, nine the data model or what one row means, and eight tests or checks of the data. The costliest mistake is a number that looks fine and is wrong.', more: ['takehome', 'reconcile', 'quality', 'model'], less: ['dash', 'dbt', 'metrics'] },
+        { id: 'final', kind: 'final', less: ['explain'] }
+      ] },
+
+    { id: 'data-analyst', name: 'Data analyst', short: 'Data analyst', role: 'analyst',
+      match: '^(?!.*data ?cent)(.*\\b(data|product|marketing|risk|credit|fraud|insights?|quantitative|financial|finance|budget(ing)?|workforce)\\b.*(analyst|analytics)|.*analyst.*(data|analytics|risk|insights)|.*statistic|.*data (quality|governance)|.*financial planning|.*fp&a)',
+      also: ['Product Analyst', 'Risk Analyst', 'Reporting Analyst', 'Insights Analyst'],
+      about: 'You answer business questions with data, and explain the answer to people who decide.',
+      sure: 'From the pages of employers such as Capital One and Freddie Mac, and from postings for BI jobs. No count of reports. (Research notes 11 and 32)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-analyst'] },
+        { id: 'test', name: 'SQL or Excel test', what: 'Queries against a small set of tables, or a workbook with questions. Check for rows that count twice.', more: ['sql', 'excel'], less: ['tests', 'reconcile', 'code-data'] },
+        { id: 'tech', name: 'Numbers and tools', what: 'How you check a number, build a report and read a test.', more: ['reconcile', 'dash', 'stats', 'powerbi'], less: ['metrics', 'looker', 'model', 'quality', 'aidata'], review: ['bi'] },
+        { id: 'case', name: 'Business case', time: '30 to 60 minutes', what: 'Capital One gives a short case first and two or three more in the last round. Say your plan, do the arithmetic out loud, and end with a recommendation.', more: ['bizcase', 'metrics', 'stats'], less: [['payments', 'For banks and card companies.'], ['credit', 'For lenders.'], ['gov', 'For the public sector.'], 'explain'], review: ['bi'] },
+        { id: 'takehome', kind: 'takehome', more: ['takehome', 'reconcile', 'dash'], less: ['quality', 'stats'] },
+        { id: 'final', kind: 'final' }
+      ] },
+
+    { id: 'data-eng', name: 'Data engineer', short: 'Data engineer', role: 'data-ai',
+      match: 'data engineer|\\betl\\b|data platform|data infrastructure|data warehouse|snowflake|databricks|big data|data (systems|architect|integration)|database (engineer|specialist|developer|admin)',
+      also: ['Associate Data Engineer', 'Snowflake Data Engineer', 'Data Platform Engineer', 'ETL Developer'],
+      about: 'You move data from where it starts to where it is used, on time and complete.',
+      sure: 'Thin: five postings, one employer that prints its steps, and a few single reports. There is no interview guide of its own, so this sheet takes its parts from the study guide for data and AI and from the BI, design and database guides. (Research note 13)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter' },
+        { id: 'sqlpy', name: 'SQL and Python, live', what: 'One report from 2026 describes four SQL questions and two in Python, from easy to medium. Some teams that work like software teams ask algorithm puzzles.', more: ['sql', 'code-data'], less: ['db-slow', 'code-puzzle', 'code-read', 'reconcile'] },
+        { id: 'tech', name: 'Pipelines, models and tools', short: 'Pipelines and tools', what: 'A load that runs twice, rows that arrive late, a table that is too slow or too expensive. Read the tools that the posting names.', more: ['pipes', 'model', 'quality', 'warehouse', 'stream'], less: ['dbt', 'reconcile', 'db-choose', 'dynamo', 'azure', 'pipeline', 'terraform'], review: ['bi'] },
+        { id: 'design', name: 'Design a data system', short: 'Design', what: 'You draw the way of the data from the source to the report, and say what happens when a part fails. One candidate showed slides for about 25 minutes, and then had 20 minutes of questions.', more: ['design-how', 'pipes', 'stream', 'design-defend'], less: ['model', 'warehouse', 'design-blocks', 'survive', 'quality'], review: ['design'] },
+        { id: 'takehome', kind: 'takehome', more: ['takehome', 'quality', 'model'], less: ['pipes', 'code-data'] },
+        { id: 'final', kind: 'final' }
+      ] },
+
+    { id: 'data-sci', name: 'Data scientist', short: 'Data scientist', role: 'analyst',
+      match: 'data scien|machine learning scientist|research scientist|decision scien|applied scien',
+      also: ['Associate Data Scientist', 'Applied Scientist'],
+      about: 'You use statistics and models to answer questions and to predict.',
+      sure: 'Weak: this repository holds no study of these interviews. The sheet puts together the parts that fit, from the BI guide and the study guides for analysts and for AI. Ask the recruiter for the topics.',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter' },
+        { id: 'stats', name: 'Statistics and machine learning', what: 'Experiments, p-values, overfitting, precision and recall, and how you split data. Explain each one in plain words first.', more: ['stats', 'ml'], less: ['aieval', 'explain', 'rag', 'reconcile'], review: ['bi'] },
+        { id: 'code', name: 'SQL and Python', what: 'Queries on a few tables, and a small task on a messy file.', more: ['sql', 'code-data'], less: ['code-puzzle', 'code-read', 'model'] },
+        { id: 'case', name: 'Case: a metric, a test or a model', short: 'Case', what: 'A number moved, or somebody wants a model. Split the question into parts before you name a method.', more: ['bizcase', 'metrics', 'stats'], less: ['dash', 'vague', 'credit', 'design-defend'], review: ['bi'] },
+        { id: 'takehome', kind: 'takehome', less: ['stats', 'explain', 'quality'] },
+        { id: 'final', kind: 'final' }
+      ] },
+
+    { id: 'ai-eng', name: 'AI engineer', short: 'AI engineer', role: 'data-ai',
+      match: '\\b(ai|ml|llm|genai)\\b.*(engineer|developer|scientist)|machine learning engineer|generative ai|agentic|prompt engineer|engineer.{0,12}\\b(ai|ml)\\b',
+      also: ['Applied AI Engineer', 'Machine Learning Engineer', 'AI Software Engineer', 'LLM Engineer'],
+      about: 'You build products on top of AI models: assistants, agents and the tests that show that they work.',
+      sure: 'Thin: one employer page and the design rounds of forward deployed engineers. There is no interview guide of its own, so this sheet takes its parts from the design and solutions guides and the study guide for data and AI. (Research notes 13 and 33)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter' },
+        { id: 'tech', name: 'AI systems in depth', short: 'AI systems', what: 'How an assistant finds the right passage, when an agent is worth it, how you test it, and what it costs.', more: ['rag', 'agents', 'aieval', 'aicost', 'ai-tools'], less: ['ml', 'design-live', 'aidata', 'api'], review: ['design'] },
+        { id: 'code', name: 'Coding', what: 'Mostly Python. Ask if it is a practical task or a puzzle, and if you may use an AI tool.', more: ['code-data', 'code-read', 'api'], less: ['code-puzzle', 'sql', 'git', 'scripts'] },
+        { id: 'design', name: 'Design an AI system', short: 'Design', what: 'In the design rounds that we counted, AI systems lead the list: 18 of 56 reports and exercises. Agents alone are in 10 of them.', more: ['design-how', 'rag', 'agents', 'aieval', 'design-defend', 'design-live'], less: ['design-access', 'design-blocks', 'pipes', 'aicost'], review: ['design'] },
+        { id: 'takehome', kind: 'takehome', more: ['takehome', 'aieval', 'design-live'], less: ['rag', 'agents', 'code-data'] },
+        { id: 'final', kind: 'final', more: ['stories', 'ai-tools'] }
+      ] },
+
+    { id: 'swe', name: 'Software engineer', short: 'Software engineer', role: 'data-ai',
+      match: 'software (engineer|developer)|back.?end|front.?end|full.?stack|python developer|web developer|automation engineer|programmer',
+      also: ['Backend Engineer', 'Full-Stack Engineer', 'Python Developer'],
+      about: 'You write and run the software itself.',
+      sure: 'Weak: this repository holds no study of these interviews, and only a little on algorithm puzzles. The sheet puts together the parts that fit. If the job matters to you, plan extra practice on puzzles.',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter' },
+        { id: 'code', name: 'Coding', what: 'Ask if it is a puzzle or a practical task. Say your plan before you type, test with a small example, and name the cost of your solution.', more: ['code-puzzle', 'code-data', 'code-read'], less: ['git', 'ai-tools', 'sql', 'scripts'] },
+        { id: 'design', name: 'System design', what: 'An app that has to grow or stay up, or a plain service such as a login.', more: ['design-how', 'design-cloud', 'design-blocks', 'design-defend'], less: ['design-access', 'design-connect', 'db-choose', 'survive', 'api'], review: ['design'] },
+        { id: 'web', name: 'Web, databases and operations', short: 'Web and databases', what: 'How the parts below the code work: HTTP, the browser, queries and locks, containers and releases.', more: ['http', 'api', 'browser', 'db-slow', 'db-locks'], less: ['signin', 'websec', 'docker', 'pipeline', 'open', 'os', 'monitoring'], review: ['web', 'db'] },
+        { id: 'takehome', kind: 'takehome', less: ['code-data', 'design-live'] },
+        { id: 'final', kind: 'final' }
+      ] },
+
+    // ------------------------------------------------------------ business and projects
+    { id: 'bizops', name: 'Business, sales or revenue operations', short: 'Business operations', role: 'analyst',
+      match: '(business|sales|revenue|commercial|growth|gtm|go-to-market|marketing) (operations|ops|systems|process|technology)|\\brevops\\b|\\bgtm\\b|business analyst|business process|salesforce|\\bcrm\\b|\\berp\\b|sales compensation|growth engineer|ai business|applications? analyst|technology analyst|quotation|incentive|\\bhris\\b|revenue (specialist|analyst)',
+      also: ['Sales Operations Analyst', 'Revenue Operations Analyst', 'Business Operations Analyst', 'Business Analyst'],
+      about: 'You keep the numbers, the tools and the processes of a sales or business team in order.',
+      sure: 'Weak: one employer page and general advice. No count of reports. Ask the recruiter which round comes next. (Research note 11)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-analyst'] },
+        { id: 'takehome', kind: 'takehome', name: 'Take-home with business data', short: 'Take-home', what: 'A file with customers, deals or orders, and a question from the business. Look for the same account twice, empty fields and totals that do not match. Then answer the question, and say what you assumed.', more: ['takehome', 'reconcile', 'salesops', 'ai-tools', 'quality'], less: ['excel', 'sql', 'explain', 'project'] },
+        { id: 'tech', name: 'Interview: data, CRM and process', short: 'Technical', what: 'How a sales pipeline works, how you find and repair bad data, and how you would automate one step.', more: ['salesops', 'reconcile', 'sql', 'excel'], less: ['metrics', 'dash', 'design-connect', 'powerbi', 'quality'], review: ['bi'] },
+        { id: 'case', name: 'Business case', what: 'A number moved, or two teams disagree. Split it into parts, and end with one recommendation.', more: ['bizcase', 'metrics', 'explain'], less: ['pm-agile', 'stats', 'dash'] },
+        { id: 'manager', kind: 'manager' },
+        { id: 'final', kind: 'final' }
+      ] },
+
+    { id: 'pm', name: 'Program or project manager', short: 'Program manager', role: 'pm',
+      match: 'program (manager|coordinator|associate|support|and operations|analyst)|project (manager|controls|engineer|lead|coordinator|scheduler|operation)|\\btpm\\b|\\bpmo\\b|epmo|scrum|scheduler|delivery manager|estimator|cost engineer|planner|operations? lead|product (analyst|manager|owner)|capital projects|construction|planning engineer|procore',
+      also: ['Technical Program Manager', 'Project Manager', 'Project Controls Engineer', 'Scheduler'],
+      about: 'You bring work of many people to an end date, and say early when it will not hold.',
+      sure: 'From the pages of eight employers. Amazon and Google publish the most. No reports were read. (Research note 10)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-pm'] },
+        { id: 'skills', name: 'Phone or panel interview', time: 'up to 60 minutes', what: 'At Amazon the phone interview takes 60 minutes: about half on the Leadership Principles, and half on the job. Amazon and Google ask every candidate the same questions, and score the answers against a list that was written before.', more: ['plan', 'pm-risk', 'pm-people', 'stories'], less: ['pm-budget', 'pm-agile', 'vendors', 'incident'] },
+        { id: 'tech', name: 'Technical part', what: 'Amazon asks technical program managers at least one design question. The data center jobs at Google ask for racks, space, power and cooling.', more: ['dc-basics', 'design-how'], less: ['dc-power', 'dc-capacity', 'design-defend', 'fab', 'survive'] },
+        { id: 'write', name: 'Writing task', time: 'at home, or a part of a round', what: 'Amazon sends technical program managers a writing task two days before the final round.', more: ['pm-people', 'risk', 'stories'], less: ['writing', 'pm-risk'] },
+        { id: 'final', kind: 'final', less: ['pm-people'] }
+      ] },
+
+    { id: 'dc-capacity', name: 'Procurement, supply chain and data center capacity', short: 'Procurement and capacity', role: 'dc-capacity',
+      match: 'procure|buyer|purchas|supply|logistic|sourcing|capacity|contracts? administrat|warehous|industrial engineer|inventory|\\bofci\\b',
+      also: ['Data Center Capacity Analyst', 'Procurement Buyer', 'Supply Chain Specialist', 'Logistics Analyst'],
+      about: 'You make sure that space, power and equipment are there before somebody needs them.',
+      sure: 'From the postings of eight employers. None of them publishes a test, so the topics come from what the postings ask for. (Research note 14)',
+      rounds: [
+        { id: 'recruiter', kind: 'recruiter', more: ['recruiter', 'why', 'rounds-dc'] },
+        { id: 'tech', name: 'Interviews with the team', short: 'Team interviews', time: 'up to an hour each', what: 'Microsoft names two to four talks of up to an hour. Expect the words of the trade, a plan for a shortage, and how you deal with suppliers.', more: [['vendors', 'First, if the job is about buying.'], ['dc-supply', 'Lead times, stock and freight.'], ['dc-capacity', 'First, if the job is about a data center.'], 'dc-power', 'dc-basics'], less: ['excel', 'plan', 'pm-risk', 'sql'] },
+        { id: 'case', name: 'A case with numbers', short: 'Case', what: 'No employer on our list publishes one. The exercises are what the job does: a circuit, a run-out date, a reorder point, two bids.', more: ['dc-capacity', 'dc-supply', 'vendors', 'excel'], less: ['dc-power', 'pm-budget', 'reconcile'] },
+        { id: 'final', kind: 'final', less: ['vendors'] }
+      ] }
+  ]
+};

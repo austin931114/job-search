@@ -111,7 +111,8 @@
     ROLES = (window.ROLES || []).slice().sort(function (a, b) { return (a.order || 99) - (b.order || 99); });
     ROLES.forEach(function (r) { ROLE_BY[r.id] = r; });
     (window.TOPIC_LIST || []).forEach(function (t, i) { TOPICS[t.id] = { id: t.id, name: t.name, color: t.color || ((i % 9) + 1), n: i }; });
-    var asked = params.get('role');
+    var asked = params.get('role'), job = params.get('job');
+    if (job && !asked) ((window.PATHS || {}).jobs || []).forEach(function (j) { if (j.id === job) asked = j.role; });
     var last = (load().role || '');
     role = asked && (asked === 'all' || ROLE_BY[asked]) ? asked : (ROLE_BY[last] || last === 'all' ? last : 'all');
     R = ROLE_BY[role] || null;
@@ -181,7 +182,7 @@
   function testWord() { return (R && R.testWord) || 'interview'; }
 
   // ------------------------------------------------------------ links
-  var PAGES = ['index.html', 'guide.html', 'interview.html', 'terms.html', 'quiz.html', 'scenarios.html', 'behavioral.html', 'workstyles.html'];
+  var PAGES = ['index.html', 'prepare.html', 'subjects.html', 'subject.html', 'guide.html', 'interview.html', 'terms.html', 'quiz.html', 'scenarios.html', 'behavioral.html', 'workstyles.html', 'study.html'];
   // href('quiz.html', 'topics=sql&start=1') or href('guide.html#ana-sql'): the link keeps the current role.
   function href(page, extra, r) {
     r = r || role;
@@ -205,20 +206,21 @@
     });
   }
 
-  // The top bar: the site, the role, and the pages this role uses.
+  // The top bar: what is being prepared (a study sheet or a role), and the pages. It has to fit on an iPad.
+  // home: the study sheet or role plan opened last. prepare.html and a role's start page set it with setHome().
+  function setHome(href, text, at) { update(function (s) { s.home = { href: href, text: text, role: role, job: (at && at.job) || '', round: (at && at.round) || '' }; }); }
   function nav(here) {
-    var pages = [['index.html', 'Start'], ['guide.html', 'Study guide'], ['terms.html', 'Terms'], ['quiz.html', (R && R.quizName) || 'Quiz'],
-      ['scenarios.html', (R && R.scenarioName) || 'Scenarios']];
-    if (!R || !R.noBehavioral) pages.push(['behavioral.html', 'Behavioral']);
-    var mods = R ? (R.modules || []) : ROLES.reduce(function (a, r) { return a.concat(r.modules || []); }, []);
-    if (mods.indexOf('workstyles') >= 0) pages.push(['workstyles.html', 'Work styles']);
-    if (mods.indexOf('interview') >= 0) pages.splice(1, 0, ['interview.html', 'Interview guide']);
-    pages.push(['study.html', 'Study next']);
+    var mods = R ? (R.modules || []) : ['interview'], guides = mods.indexOf('interview') >= 0 ? 'interview.html' : 'guide.html';
+    var pages = [['index.html', 'Start'], ['subjects.html', 'Subjects'], [guides, 'Guides'], ['quiz.html', 'Quiz'], ['scenarios.html', 'Exercises'],
+      ['behavioral.html', 'Stories'], ['terms.html', 'Terms'], ['study.html', 'Study next']];
+    // A page without its own place in the menu marks the one it belongs to.
+    var at = { 'guide.html': guides, 'interview.html': guides, 'subject.html': 'subjects.html', 'prepare.html': 'index.html', 'workstyles.html': 'behavioral.html' }[here] || here;
+    var home = load().home, chip = home && home.role === role ? home : { href: R ? href('index.html') : 'index.html', text: R ? R.short || R.name : 'All roles' };
     var h = '<a class="brand" href="index.html">Interview practice</a>' +
-      '<a class="role-chip" href="index.html?pick=1" title="Change the role">' + esc(R ? R.short || R.name : 'All roles') + '</a>' +
+      '<a class="role-chip" href="' + esc(chip.href) + '" title="Back to: ' + esc(chip.text) + '">' + esc(chip.text) + '</a>' +
       '<nav aria-label="Pages">';
     pages.forEach(function (p) {
-      h += '<a href="' + esc(href(p[0])) + '"' + (p[0] === here ? ' class="here" aria-current="page"' : '') + '>' + p[1] + '</a>';
+      h += '<a href="' + (p[0] === 'index.html' ? 'index.html' : esc(href(p[0]))) + '"' + (p[0] === at ? ' class="here"' + (p[0] === here ? ' aria-current="page"' : '') : '') + '>' + p[1] + '</a>';
     });
     h += '</nav>';
     var header = document.createElement('header');
@@ -451,37 +453,46 @@
   // ------------------------------------------------------------ loading
   // ready(fn, { need: ['questions', 'terms'], gloss: true }) loads the base files, then the kinds asked for,
   // then gloss.js when asked, and calls fn() once everything ran. A file that fails is named on the page.
+  // more: a function that returns single files to load after that, such as those of one subject. A page that uses it
+  // also picks its own term files; otherwise gloss loads all terms.
+  var got = {};
+  // Files load 6 at a time; within a batch, async = false keeps the list order, and batches run in turn.
+  function fetchFiles(files, done) {
+    files = files.filter(function (f, i) { return !got[f] && files.indexOf(f) === i; });
+    var failed = [];
+    (function batch(i) {
+      if (i >= files.length) { report(failed); done(); return; }
+      var part = files.slice(i, i + 6), left = part.length;
+      part.forEach(function (f) {
+        var s = document.createElement('script');
+        s.src = f; s.async = false;
+        s.onload = function () { got[f] = true; if (--left === 0) batch(i + 6); };
+        s.onerror = function () { failed.push(f); if (--left === 0) batch(i + 6); };
+        document.head.appendChild(s);
+      });
+    })(0);
+  }
+  function report(failed) {
+    if (!failed.length) return;
+    var note = el('div', { 'class': 'feedback bad' }, 'These data files did not load: ' + failed.map(function (f) { return '<code>' + esc(f) + '</code>'; }).join(', ') + '. Keep the whole <code>site</code> folder together.');
+    var m = document.querySelector('main'); if (m) m.insertBefore(note, m.firstChild);
+  }
+  function kinds(list) { var F = window.DATA_FILES || {}; return list.reduce(function (a, k) { return a.concat(F[k] || []); }, []); }
   function ready(fn, opts) {
     opts = opts || {};
     function go() {
-      var F = window.DATA_FILES || {};
-      var files = (F.base || []).slice();
-      (opts.need || []).forEach(function (k) { files = files.concat(F[k] || []); });
-      if (opts.gloss && (opts.need || []).indexOf('terms') < 0) files = files.concat(F.terms || []);
-      var failed = [];
-      // Files load 6 at a time; within a batch, async = false keeps the list order, and batches run in turn.
-      (function batch(i) {
-        if (i >= files.length) { finish(); return; }
-        var part = files.slice(i, i + 6), left = part.length;
-        part.forEach(function (f) {
-          var s = document.createElement('script');
-          s.src = f; s.async = false;
-          s.onload = function () { if (--left === 0) batch(i + 6); };
-          s.onerror = function () { failed.push(f); if (--left === 0) batch(i + 6); };
-          document.head.appendChild(s);
-        });
-      })(0);
-      function finish() {
-        if (!files.length || failed.length) {
-          var note = el('div', { 'class': 'feedback bad' }, (files.length ? 'These data files did not load: ' + failed.map(function (f) { return '<code>' + esc(f) + '</code>'; }).join(', ') + '.' : 'The file list <code>data/files.js</code> did not load.') + ' Keep the whole <code>site</code> folder together.');
-          var m = document.querySelector('main'); if (m) m.insertBefore(note, m.firstChild);
-        }
+      if (!window.DATA_FILES) { report(['data/files.js']); indexRoles(); fn(R); return; }
+      var need = opts.need || [];
+      fetchFiles(kinds(['base'].concat(need, opts.gloss && !opts.more && need.indexOf('terms') < 0 ? ['terms'] : [])), function () {
         if (!indexed) { indexed = true; indexRoles(); migrate(); flush(); }
+        fetchFiles(opts.more ? opts.more(R) || [] : [], finish);
+      });
+      function finish() {
         if (opts.gloss) {
           // Term cards for this role first, then terms of other roles on this role's topics.
           var all = window.GLOSSARY || [];
           window.GLOSSARY_ALL = all;
-          window.GLOSSARY = role === 'all' ? all : all.filter(function (g) { return inRole(g); }).concat(all.filter(function (g) { return isRelated(g); }));
+          window.GLOSSARY = role === 'all' || opts.more ? all : all.filter(function (g) { return inRole(g); }).concat(all.filter(function (g) { return isRelated(g); }));
           var g = document.createElement('script');
           g.src = 'gloss.js';
           g.onload = function () { fn(R); };
@@ -500,8 +511,8 @@
     get role() { return role; }, get R() { return R; }, get ROLES() { return ROLES; }, roleById: function (id) { return ROLE_BY[id] || null; },
     get TOPICS() { return TOPICS; }, roleTopics: roleTopics, topicInfo: topicInfo, topicRank: topicRank, itemRank: itemRank,
     inRole: inRole, isRelated: isRelated, scope: scope, forRole: forRole, roleName: roleName, tiers: tiers, tierTag: tierTag, impOf: impOf, impRank: impRank, testWord: testWord,
-    href: href, roleLinks: roleLinks, nav: nav, scopeBar: scopeBar,
+    href: href, roleLinks: roleLinks, nav: nav, setHome: setHome, scopeBar: scopeBar,
     sourceLabel: sourceLabel, videoCard: videoCard, docItem: docItem, media: media, videoFor: videoFor, mount: mount, guideFor: guideFor,
-    ready: ready, migrate: migrate, record: record, flush: flush, answers: answers
+    ready: ready, fetchFiles: fetchFiles, kinds: kinds, migrate: migrate, record: record, flush: flush, answers: answers
   };
 })();

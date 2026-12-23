@@ -24,9 +24,9 @@ Prep.ready(function (R) {
   var G = ALL[P.params.get('guide')] || ALL[ids.filter(function (k) { return P.inRole(ALL[k]); })[0]] || ALL[ids[0]];
   if (!G) { document.getElementById('wait').textContent = 'There is no interview guide yet.'; return; }
   root.innerHTML = InterviewGuide.layout(G);
-  // More than one guide for this role: a row of links above the title.
+  // The other guides for this role: a row of links above the title.
   var mine = ids.filter(function (k) { return P.inRole(ALL[k]); }), body = root.querySelector('.guide-body');
-  if (mine.length > 1 && body) {
+  if (mine.length && body) {
     var row = document.createElement('nav');
     row.className = 'iv-guides';
     row.setAttribute('aria-label', 'Interview guides');
@@ -37,6 +37,11 @@ Prep.ready(function (R) {
       if (ALL[k] === G) { a.className = 'here'; a.setAttribute('aria-current', 'page'); }
       row.appendChild(a);
     });
+    // The older texts, which go with the quiz topics, are on a page of their own.
+    var more = document.createElement('a');
+    more.href = P.href('guide.html');
+    more.textContent = 'Study guide';
+    row.appendChild(more);
     body.insertBefore(row, body.firstChild);
   }
   P.mount(root);

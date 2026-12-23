@@ -88,6 +88,10 @@ const entry = (n, extra) => Object.assign({ v: 1, uid: uid(n), at: '2026-12-16T1
     // The same origin, as a page served by serve.js sends it, is accepted.
     r = await req(port, 'POST', '/api/answers', [entry(40)], { 'Content-Type': 'application/json', Origin: 'http://127.0.0.1:' + port });
     check('POST with the same origin is 201', r.status === 201, r.status + ' ' + r.body);
+    // Answers of every role on the site are saved. A role that serve.js does not know would lose them without a word.
+    const roles = fs.readdirSync(path.join(__dirname, '..', 'site', 'roles')).map((f) => f.replace(/\.js$/, ''));
+    r = await req(port, 'POST', '/api/answers', roles.map((x, i) => entry(50 + i, { role: x })));
+    check('answers of all ' + roles.length + ' roles are accepted', r.status === 201, r.status + ' ' + r.body);
   } finally {
     srv.kill();
     fs.rmSync(dir, { recursive: true, force: true });

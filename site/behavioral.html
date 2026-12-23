@@ -878,6 +878,7 @@ Prep.ready(function (R) {
   document.title = (RB.title || 'Behavioral practice') + (R ? ': ' + (R.short || R.name) : '');
   $('title').textContent = RB.title || 'Behavioral practice';
   $('lead').textContent = RB.lead;
+  if (((window.Prep.roleById(window.Prep.role) || {}).modules || []).indexOf('workstyles') >= 0) $('lead').insertAdjacentHTML('beforeend', ' This role also has a <a href="' + P.esc(P.href('workstyles.html')) + '">work styles drill</a>.');
   if (RB.can) { $('howTitle').textContent = 'What this drill can and cannot do'; $('how').outerHTML = '<ul id="how">' + RB.can.map(function (c) { return '<li>' + c + '</li>'; }).join('') + '</ul>'; }
   else $('how').innerHTML = (RB.how || []).map(function (c) { return '<li>' + c + '</li>'; }).join('');
   if (RB.scoring) { $('scoreNote').hidden = false; $('scoreNote').innerHTML = P.fmt(RB.scoring); }

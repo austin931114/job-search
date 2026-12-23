@@ -85,6 +85,8 @@
       <div class="muted" id="rLine"></div>
       <div id="rTopics"></div>
       <div class="row" style="margin-top:14px">
+        <a class="btn primary hidden" id="backTo"></a>
+        <a class="btn hidden" id="goOn"></a>
         <button class="primary" id="again">New quiz</button>
         <button id="retryMissed">Retry the ones I missed or guessed</button>
         <button id="copyRes">Copy results for Claude</button>
@@ -101,6 +103,7 @@
 
 <script src="data/files.js"></script>
 <script src="common.js"></script>
+<script src="map.js"></script>
 <script>
 // The quiz. Ported from aws-support-prep/technical.html (the fullest of the 7 quiz pages): four modes, recall first,
 // an "I'm guessing" box, a reason for every wrong answer, term cards that hold back the term a question asks
@@ -663,6 +666,14 @@ Prep.ready(function (R) {
     P.copyText(lines.join('\n'), $('copyRes'));
   };
   $('start').onclick = function () { start(); };
+  // A quiz on one subject leads back to it, and to the next subject of the study sheet. A mixed quiz leads back to the sheet.
+  function from(subj, at) {
+    var sh = at && M.sheet(at.job, at.round), one = subj.length === 1, b = $('backTo'), g = $('goOn'), i = sh && one ? sh.items.map(function (x) { return x.id; }).indexOf(subj[0]) : -1, next = i >= 0 && sh.items[i + 1];
+    if (one) { b.href = M.subjectHref(subj[0], at); b.textContent = 'Back to: ' + M.subject(subj[0]).name; }
+    else if (sh) { b.href = M.sheetHref(at.job, at.round); b.textContent = 'Back to the study sheet'; }
+    if (b.href) { b.classList.remove('hidden'); $('again').classList.remove('primary'); }
+    if (next) { g.href = M.subjectHref(next.id, at); g.textContent = 'Next: ' + M.subject(next.id).name; g.classList.remove('hidden'); }
+  }
   $('moreOnly').onchange = poolInfo;
   $('moreWrap').classList.toggle('hidden', !ALL.some(function (q) { return P.impOf(q); }));
 
@@ -694,9 +705,14 @@ Prep.ready(function (R) {
   // quiz.html?role=analyst&topics=sql&start=1 (10-question practice) or quiz.html?role=pm&mode=due.
   // topics=all picks every topic on offer. A topic outside this role widens the scope so it can be shown.
   // ids=a,b,c with start=1 runs exactly those questions, of any role, in that order (topics and count are ignored).
+  // subjects=dns,tcp with start=1 runs questions of these subjects (data/picks.js): new ones first, then the missed ones. count says
+  // how many. job and round name the study sheet that the link came from, so the result page can lead back to it.
   var params = P.params;
   var want = params.get('topics'), m = params.get('mode'), c = params.get('count'), go = params.get('start');
   var ids = (params.get('ids') || '').split(',').filter(function (id) { return byId[id]; });
+  var M = window.StudyMap, subj = (params.get('subjects') || '').split(',').filter(function (id) { return M.subject(id); }), at = M.here();
+  if (subj.length) ids = M.quizIds(subj, c || 10);
+  if (subj.length || at) from(subj, at);
   var list = want && want !== 'all' ? want.split(',').filter(Boolean) : null;
   if (list && R && P.scope() !== 'all') {
     // Is a requested topic missing from the topics this scope offers?
@@ -725,13 +741,13 @@ Prep.ready(function (R) {
     poolInfo();
   }
   // Clean the address but keep the role and the scope, so a reload shows the same setup.
-  ['topics', 'mode', 'count', 'start', 'ids', 'imp'].forEach(function (k) { params.delete(k); });
+  ['topics', 'mode', 'count', 'start', 'ids', 'imp', 'subjects', 'job', 'round'].forEach(function (k) { params.delete(k); });
   if (sc === 'role') params.delete('scope');
   params.set('role', P.role);
   history.replaceState(null, '', location.pathname + '?' + params.toString().replace(/%2C/g, ',') + location.hash);
   if (go && ids.length) start(ids, 'list');
   else if (go) start();
-}, { need: ['questions', 'diagrams', 'media'], gloss: true });
+}, { need: ['map', 'questions', 'diagrams', 'media'], gloss: true });
 </script>
 </body>
 </html>
