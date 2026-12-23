@@ -209,7 +209,7 @@ Correct today but likely to change. Suggested wording: "(as of December 2026)".
 ### Spark and AWS Glue
 - More important: Spark 4.0 (2025-05-23) turned ANSI SQL mode on by default. A bad cast or an overflow now stops the job with an error instead of quietly giving null. It also needs Java 17 or 21 and Scala 2.13.
 - More important (AWS support): Glue 6.0 (2026-08-21) moved Glue from Spark 3.5 to Spark 4.1. ANSI mode is on, S3A is the only S3 filesystem, and the price per DPU-hour is 30% lower. The classic upgrade ticket is "my cast now fails".
-- More important: Spark 4.1 (2025-12-16) added Spark Declarative Pipelines, the open-source form of what Databricks sold as Delta Live Tables, and Real-time Mode for millisecond streaming.
+- More important: Spark 4.1 (2025-12-16) added Spark Declarative Pipelines, the open-source framework that Databricks' Lakeflow pipelines (formerly Delta Live Tables) build on, and Real-time Mode for millisecond streaming.
 - Less important: Spark 4.2 (2026-07-14) added `QUALIFY` and geospatial types, and made Arrow-based Python UDFs the default. Spark 4.3 (2026-10-30) let Real-time Mode keep state and dropped Python 3.10.
 - Less important: the old Continuous trigger is now legacy. Spark 3.5 still gets fixes (3.5.10, 2026-11-22).
 
@@ -237,7 +237,7 @@ Correct today but likely to change. Suggested wording: "(as of December 2026)".
 - Less important: dbt Core 1.10 came out on 2025-06-16, 1.11 on 2025-12-19 and 1.12 on 2026-07-16. Name the version you used in an interview.
 
 ### Warehouses and lakehouse platforms
-- More important: Snowflake is ending sign-in with a password alone. Snowsight logins needed MFA from late 2025, new users from May to July 2026, and from August to October 2026 password-only sign-in is blocked for all users, service users included, account by account. Tools should use key pairs, OAuth or SSO.
+- More important: Snowflake is ending sign-in with a password alone. Snowsight logins needed MFA from late 2025, new users from May to July 2026, and from August to October 2026 password-only sign-in is blocked for all users, service users included, account by account. People then need MFA or SSO; service users can't use a password at all and sign in with a key pair, OAuth, a programmatic access token or workload identity federation (Snowflake's authentication overview, read 2026-12-23).
 - Less important: a new Snowflake standard warehouse is Gen2 by default where Gen2 is available (2026_03 bundle); existing warehouses stay Gen1.
 - More important (Databricks roles): Delta Live Tables is now called Lakeflow pipelines. The Python API is `from pyspark import pipelines as dp`; old `import dlt` code still runs.
 - Less important: Databricks Lakebase, a managed Postgres, became GA on AWS on 2026-01-22. Community Edition was retired around the end of 2025 and replaced by the serverless-only Free Edition.
