@@ -3068,7 +3068,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "tier": "more",
         "ul": [
           "Access is set with **permissions templates**: a saved set of levels, one per tool, given to users by role.",
-          "The levels are None, Read Only, Standard and Admin.",
+          "As of December 2026, the levels are None, Read Only, Standard and Admin.",
           "A **granular permission** adds one action to a Read Only or Standard user, without making that person an admin.",
           "A few tools use role-based privileges set on the user's directory record, for example an accounting approver for ERP integrations.",
           "Procore advises giving only the access the work needs. Build templates by role, such as superintendent or subcontractor, instead of editing users one by one."
@@ -3077,7 +3077,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Project templates and tool setup",
         "tier": "more",
-        "p": "A **project template** gives every new job the same tools, settings, cost codes and workflows. For RFIs, set the RFI manager, the assignees and the distribution list. Each RFI has a **ball in court** field for the person who must act next, and a status: Draft, Open, Closed, Closed-Draft or Recycled. A change event, or a potential change order, can be created from an RFI, which links the question to its cost. Change orders and cost reports describes what happens next."
+        "p": "A **project template** gives every new job the same tools, settings, cost codes and workflows. For RFIs, set the RFI manager, the assignees and the distribution list. Each RFI has a **ball in court** field for the person who must act next, and a status, such as Draft, Open or Closed. An RFI closed straight from Draft gets Closed-Draft. Since January 27, 2025, an RFI moved to the Recycle Bin keeps its status, so an Open RFI stays Open. RFIs deleted before then can still show Recycled. To find deleted RFIs, filter on the Recycle Bin. A change event, or a potential change order, can be created from an RFI, which links the question to its cost. Change orders and cost reports describes what happens next."
       },
       {
         "h": "The link to accounting",
@@ -3097,7 +3097,12 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Certification",
         "tier": "less",
-        "p": "Procore's admin certification is a self-paced course in three parts: configure company settings; configure users and projects; manage tools and data. Each part ends with a final exam, and passing all three gives \"Procore Certified: Procore Admin\". The one administrator posting checked listed it as preferred, not required."
+        "p": "As of December 2026, Procore's admin certification is a self-paced course in three parts: configure company settings; configure users and projects; manage tools and data. Each part ends with a final exam, and passing all three gives \"Procore Certified: Procore Admin\". The one administrator posting checked listed it as preferred, not required."
+      },
+      {
+        "h": "Procore's AI tools",
+        "tier": "less",
+        "p": "As of December 2026, Procore calls its AI layer **Procore Helix**. **Procore Assist** answers questions about project data. **Agent Builder**, in open beta since October 2025, builds agents from a plain-language description. An agent here is an AI helper that carries out one task, such as drafting an RFI."
       },
       {
         "h": "Say it in 60 seconds",
@@ -3163,6 +3168,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "title": "Procore certification: Procore Admin, Part 3, manage tools and data",
         "url": "https://learn.procore.com/product-certification-procore-admin-manage-tools-and-data",
         "why": "Part 3 of the admin certification"
+      },
+      {
+        "title": "Procore: new AI innovations (Groundbreak 2025)",
+        "url": "https://www.procore.com/press/procore-advances-the-future-of-construction-with-new-ai-innovations",
+        "why": "Procore Helix, Procore Assist and Agent Builder"
       }
     ]
   },

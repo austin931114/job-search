@@ -1602,5 +1602,64 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-interview:vpc-resolver"
     ]
+  },
+  {
+    "id": "neighbor-discovery",
+    "term": "Neighbor Discovery",
+    "full": "Neighbor Discovery for IPv6 (NDP)",
+    "topic": "netdeep",
+    "match": [
+      "Neighbor Discovery",
+      "Neighbor Solicitation"
+    ],
+    "short": "The IPv6 way to find the hardware address of a neighbour and the local router. It replaces ARP.",
+    "more": "It uses ICMPv6 messages: Neighbor Solicitation and Neighbor Advertisement for addresses, Router Solicitation and Router Advertisement for routers. A solicitation goes to a small multicast group made from the target's address, not to every host.",
+    "ex": "A host wants to reach its neighbour 2001:db8::5. It sends a Neighbor Solicitation, and the neighbour answers with a Neighbor Advertisement that carries its MAC address.",
+    "vs": "ARP does the same job for IPv4, with a broadcast to everyone on the network.",
+    "test": "`ip -6 neigh` shows the neighbours that a Linux host has found. FAILED for the router means that nothing outside the local network will work.",
+    "see": [
+      "arp"
+    ],
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "question-bank-2026-12-23:neighbor-discovery"
+    ]
+  },
+  {
+    "id": "split-tunnel",
+    "term": "Split tunnel",
+    "topic": "netdeep",
+    "match": [
+      "split tunnel",
+      "split-tunnel"
+    ],
+    "short": "A VPN setting that sends only the traffic for the company's networks through the tunnel. Everything else uses the user's own internet connection.",
+    "more": "On AWS Client VPN, the endpoint then pushes only the routes in its route table to the client. Without split tunnel, all of the client's traffic goes into the tunnel.",
+    "ex": "Users reach servers in 10.1.0.0/16 but not in 10.2.0.0/16. The second network is missing from the endpoint's route table, so its traffic never enters the tunnel.",
+    "vs": "A full tunnel sends everything through the VPN, web browsing included.",
+    "test": "Compare the networks the client sends into the tunnel with the endpoint's route table. A network that is missing there goes out to the internet and gets lost.",
+    "see": [
+      "client-vpn"
+    ],
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "question-bank-2026-12-23:split-tunnel"
+    ]
   }
 ]);

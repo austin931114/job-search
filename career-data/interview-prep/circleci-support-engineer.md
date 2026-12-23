@@ -126,7 +126,7 @@ Missing from the site:
 - Supporting a customer's self-hosted install: what a support bundle collects, and how to read it for a CircleCI server install that fails on Kubernetes: no subject; no match for support bundle or self-hosted (`k8s` covers Helm only).
 - iOS builds and code signing: certificates, provisioning profiles, keychains on a CI machine and Fastlane match: no subject; no match for iOS, code signing, provisioning or Fastlane (`mobile` covers push messages, not signing).
 - CircleCI's own concepts: config.yml, orbs, executors (Docker, machine, macOS, Windows, Arm), contexts, workflows, credits and self-hosted runners: no match for CircleCI, orb or runner (`pipeline` uses GitHub Actions and Jenkins).
-- CVE triage, a nice to have in the posting: read a CVE (a public vulnerability record) and decide whether a customer's image is affected: no match for CVE.
+- CVE triage, a nice to have in the posting: read a CVE (a public vulnerability record) and decide whether a customer's build image is affected: no subject; CVE appears only in one glossary term, Amazon Inspector.
 
 ## Gaps and how to answer them (Less important)
 

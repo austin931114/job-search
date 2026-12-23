@@ -434,5 +434,35 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "from": [
    "support-reports:source-map"
   ]
+ },
+ {
+  "id": "vary-header",
+  "term": "Vary",
+  "topic": "webbase",
+  "match": [
+   "Vary header",
+   "Vary: Accept"
+  ],
+  "short": "A reply header that names the request headers that changed the reply, so that a cache keeps a separate copy for each value of them.",
+  "more": "Send the same `Vary` on every reply for one address. `Vary: *` means that no cache may reuse the reply.",
+  "ex": "A site picks the language from `Accept-Language`. It must send `Vary: Accept-Language`, or a shared cache serves one language to everyone.",
+  "vs": "`Cache-Control` says how long a copy may be kept. `Vary` says which copies must be kept apart.",
+  "test": "`curl -i` prints the reply headers, so you can see whether `Vary` is there and what it lists.",
+  "see": [
+   "cache-control",
+   "cache-key"
+  ],
+  "topics": [
+   "webbase"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "question-bank-2026-12-23:vary-header"
+  ]
  }
 ]);

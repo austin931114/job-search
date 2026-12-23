@@ -38,6 +38,7 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
 ### Recruiter screen (Less important)
 - What they probe: not reported. Likely: why Backblaze, why SE, which of reqs 342 and 370 fits you, pay, and travel for events [inferred from JD].
 - Req 342 (the one you applied to) posts base pay of $99,000 to $108,000; req 370 has the same text at $128,000 to $144,000, and both were live on 2026-12-23 ([1] [2]). Variable pay and RSUs are named, amounts not stated ([1]).
+- Follow-up depth: not reported.
 - What a strong answer shows: for pay, give the same number you gave on the form (see the tracker note). The posting mentions events and gives no travel percentage ([1]); answer with your own limit (see the evaluation report).
 
 ### Hiring manager (More important)
@@ -47,6 +48,7 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
   - Walk me through a proof of concept you ran. What did success mean, and which result did the customer not hope for?
   - How do you work with an Account Executive from the first call? What do you ask in discovery?
   - The posting rules out people who stay at the demo layer, wait for an AE to ask before engaging, or see the job as finished at signature ([1]). Expect a question on each.
+- Follow-up depth: not reported.
 - What a strong answer shows:
   - The extraction story as a PoC: the success test you set first, the test itself, and the numbers ([23]).
   - Discovery built on the three items the posting names: the customer's workload, success criteria and timeline ([1]).
@@ -58,6 +60,7 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
   - Where does storage sit in model training and in inference: data loading, checkpoints, model artifacts?
   - What do multipart upload, presigned URLs, lifecycle rules and egress mean for a customer moving off AWS S3?
   - How would you design a fair throughput test of B2 against what the customer runs today?
+- Follow-up depth: not reported for this role. One company-wide Glassdoor report, role and date not shown, describes a second interviewer who focused on Python [candidate reports only] ([20]).
 - What a strong answer shows:
   - A pipeline you built, drawn as compute, network and storage boxes: Spark ETL into Azure Synapse and Azure Data Lake Storage, and the Azure Spark platform you designed with Terraform ([23]).
   - Training and inference you did: QLoRA fine-tuning and local LLM inference on long patent texts, and where those jobs read and write large files ([23]).
@@ -66,6 +69,7 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
 ### Solutions Engineering team member (Less important)
 - What they probe: not reported. Likely the daily work: shared customer channels, scripting a test, writing up what you found [inferred from JD].
 - The team's work, from the posting: join at the first discovery call; run the PoC; lead through the technical win, then step back so the AE can negotiate; answer questions in shared customer channels after the sale; help adoption; work with the AE on expansion; carry gaps to Product with evidence; contribute benchmarks, technical content and events ([1]).
+- Follow-up depth: not reported.
 - What a strong answer shows: hands-on habits with numbers, such as the parallel validation scripts and Great Expectations checks that cut validation time 50% ([23]). Report 008 suggests a short practice run before the loop: a Python script that uploads and reads files against an S3-compatible bucket, timed, with a one-page write-up. Present it only as practice ([23]).
 
 ## Values and the behavioral round (More important)
@@ -105,6 +109,8 @@ Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average acros
 
 Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions)
 
+The posting says what the four conversations will ask, but no candidate report covers this role, so beyond that list the tags follow the job description (no reports either way).
+
 In order of importance:
 - More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the posting's interview section is built around a PoC you ran.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the result the customer did not hope for, and how you reported it.
@@ -112,6 +118,7 @@ In order of importance:
 - More important: [The technical talk without code](../../site/subject.html?id=tech-talk) `tech-talk`: the principal solutions architect will ask how compute, storage and networking fit together.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a technical problem you dug into yourself.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a technical result for an engineer or an executive.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the report's red-flag question is "You have not been a Solutions Engineer. Why you?"
 - More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: it names Backblaze's four conversations and the missing demo round.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: for the recruiter and the hiring manager.
 - Less important: [S3, Amplify and email from an app](../../site/subject.html?id=hosting) `hosting`: presigned URLs and multipart uploads, for the S3 API questions.
@@ -119,10 +126,12 @@ In order of importance:
 - Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: your Spark platform is the pipeline you can draw.
 - Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: the posting compares Backblaze's cost with AWS and Google, so know the AWS side.
 - Less important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: adoption and expansion after the sale.
+- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: the posting asks you to carry gaps and requests to Product with evidence.
+- Less important: [Why you left, and what you have done since](../../site/subject.html?id=hire-leaving) `hire-leaving`: the report lists why your last full-time role ended as a red-flag question.
 - Less important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: working with AEs, and the comparison with AWS and Google.
-- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: a test script you can describe out loud.
-- Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: no demo round is named; read it only if the recruiter adds one.
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer prints its loop with no coding round, and the study sheet marks puzzles to skip for this family.
+- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: programming fluency is named, so be ready to describe a test script out loud, though no coding round is named.
+- Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: no demo round is named, though Glassdoor shows a presentation in about 9% of processes across all roles (unverified; [20]); read it if the recruiter adds one.
+- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer itself prints all four conversations and what they will ask, and none is a coding round; the study sheet also marks puzzles to skip for this family.
 
 Missing from the site:
 - Storage in AI training and inference pipelines (how data reaches GPUs, checkpoints during training, where model artifacts live): the posting asks where a storage layer sits and lists checkpointing as a plus; no subject covers it.
@@ -137,6 +146,7 @@ Missing from the site:
 - Object storage, the S3 API and GPU workloads (preferred, partial; [23]): AWS S3 in your skills, Azure Data Lake Storage, local LLM inference and QLoRA fine-tuning; no S3 API work, GPU tuning or checkpointing. Say what you did, then place storage in a training pipeline.
 - Whole-deal experience at a smaller company and MEDDPICC (preferred, missing; [23]): say you have not used MEDDPICC and name what each letter asks.
 - "You have not been a Solutions Engineer. Why you?" (red-flag question in the report; [23]): client-facing work, hands-on testing habits, and the cloud and data pipeline depth the posting asks for.
+- Why your last full-time role ended (red-flag question in the report; [23]): answer in a few true sentences, add your freelance client work since 2023, and move back to this job.
 
 ## Sources (Can skip)
 

@@ -533,7 +533,7 @@
         { do: "`pull_request_target` with a checkout of the pull request", tells: "The worst line. A stranger's code runs with your rights and your secrets. Use `pull_request` for the tests. [[g-secure g-prtdoc]]" },
         { do: "`|| true` after the tests", tells: "The step is always green, also when the tests fail. [[bash-exit]]" },
         { do: "The deploy step has no condition", tells: "It runs for pull requests too. Make it a job of its own, only for main, that needs the tests. [[g-syntax]]" },
-        { do: "`some-user/setup-tools@main`", tells: "Somebody else's code, and it can change any day. Pin it to a full commit, or use a lockfile for the workflows. [[g-secure g-lock]]" },
+        { do: "`some-user/setup-tools@main`", tells: "Somebody else's code, and it can change any day. Pin it to a full commit, or use a lockfile for the workflows. As of December 2026, GitHub's page doesn't say whether the lockfile is still a preview. [[g-secure g-lock]]" },
         { do: "`permissions: write-all`", tells: "Give `contents: read`, and more only to the job that needs it. [[g-token]]" },
         { do: "A stored AWS key", tells: "Use short-lived access through OIDC. [[g-oidcaws]]" }
       ],
