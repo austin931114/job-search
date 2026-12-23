@@ -93,7 +93,7 @@ Typical: 2 to 3 rounds after the recruiter for Manassas engineers; about 4 weeks
 - (More important) AI inside Micron: more than 95% of professionals use generative AI and two-thirds use agentic features; nearly all first-draft code is written by AI; AI spending paid back more than 10 times in fiscal 2026 (as of 2026-12-17; [4]).
 - Manassas: on 2026-12-16 Apple agreed to about $8.5 billion in direct commitments for memory from the Manassas fab, the first LPDDR5X made in the US, with production from 2028 (as of 2026-12-17; [4]). Coverage says Micron will invest more than $1 billion more at Manassas (as of 2026-12; [9]). Micron marked the start of 1-alpha DRAM production there in May 2026, with a $275 million CHIPS Act award (as of 2026-05-22; [8]).
 - Micron left the Crucial consumer business: announced 2025-12-03, shipments through February 2026 (as of 2025-12; [10]). HBM is sold out for 2027 (as of 2026-12-17; [4]).
-- Leadership: CEO Sanjay Mehrotra; on 2026-08-26 Manish Bhatia became President and COO and Scott DeBoer President and Chief Technology and Products Officer (as of 2026-08-26; [7]).
+- Leadership: CEO Sanjay Mehrotra; on 2026-08-26 Micron named a new President and Chief Operating Officer and a new President and Chief Technology and Products Officer (as of 2026-08-26; [7]).
 - Layoffs in 2026: none found (search, 2026-12-23).
 
 ## Five questions to ask (More important)

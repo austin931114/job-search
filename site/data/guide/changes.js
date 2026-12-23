@@ -1492,17 +1492,17 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "1M-token context windows are normal at Anthropic, OpenAI and Google (as of December 2026), as \"An assistant over a customer's documents (RAG)\" notes. So whether to build retrieval is now a question of cost, speed and who may see what: retrieval still wins for collections far larger than 1M tokens, for document-level permissions and for citing sources.",
-          "Hybrid search (keyword plus vector, merged with Reciprocal Rank Fusion) followed by reranking is still the standard, as \"LLM applications: RAG, agents, and evaluation\" explains; Amazon S3 Vectors now does full-text search (BM25, a keyword ranking) and hybrid search in the same index."
+          "1M-token context windows are normal at Anthropic, OpenAI and Google (as of December 2026), as \"An assistant over a customer's documents (RAG)\" notes. So whether to build retrieval is now a question of cost, speed and who may see what: every call pays for the whole prompt, and some prices rise past a size (OpenAI charges twice the input price above 272,000 input tokens). Retrieval still wins for collections far larger than 1M tokens, for document-level permissions and for citing sources.",
+          "Hybrid search (keyword plus vector, merged with Reciprocal Rank Fusion) followed by reranking is still the standard, as \"Defending your RAG pipeline: chunks, hybrid search, reranking and recall at k\" explains; Amazon S3 Vectors now does full-text search (BM25, a keyword ranking) and hybrid search in the same index."
         ],
         "tier": "more"
       },
       {
         "h": "Good to know",
         "ul": [
-          "Google's gemini-embedding-2, which also embeds images, has been generally available since April 2026, and text-embedding-004 was shut down on January 14, 2026; OpenAI's embedding models did not change.",
+          "Google's gemini-embedding-2, which also embeds images, has been generally available since April 2026, and the Gemini API shut down text-embedding-004 on January 14, 2026; OpenAI's embedding models did not change.",
           "pgvector 1.0.0 (December 2026) turns on iterative index scans for HNSW indexes (the usual graph index for vectors) by default and drops Postgres 13 and 14.",
-          "The Azure AI Search docs now read Foundry IQ (Azure AI Search); its agentic retrieval plans several subqueries and merges them, and document-level permission filtering is generally available in REST API version 2026-10-01."
+          "The Azure AI Search docs now read Foundry IQ (Azure AI Search); its agentic retrieval plans several subqueries and merges them, and document-level permission filtering is generally available in REST API version 2026-10-01 for supported Blob, ADLS Gen2 and indexed SharePoint sources."
         ],
         "tier": "less"
       }
