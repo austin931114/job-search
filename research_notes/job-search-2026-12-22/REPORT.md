@@ -145,7 +145,7 @@ None of these is new: all were open before 2026-12-21, and the 12-21 check did n
    - [Project Controls, Staff (31389)](https://mcdean.dejobs.org/manassas-va/project-controls-staff/94999E7D33984CFC8D218A815034088C/job/), Manassas, $90,640 to $113,300
    - [Project Engineer Staff (31931)](https://mcdean.dejobs.org/tysons-va/project-engineer-staff/DE260AF3001C4DBEBCBC8D1DABAFFFB7/job/), Tysons, $90,640 to $135,960
    - [Project Engineer, Staff (35357)](https://mcdean.dejobs.org/aldie-va/project-engineer-staff/5ED653D2B2DB443FB3B8E20BDBE383C4/job/), Aldie, pay not posted
-2. **Title keywords.** The title filter dropped 3 of today's Apply jobs: Productsup Delivery Consultant (4.5), Navy Federal Technology Product Analyst (4.2) and Affirm Analyst (3.9). Add "Delivery Consultant" and "Product Analyst" to `portals.yml`, along with yesterday's list (section 5 of the 2026-12-21 report)?
+2. **Title keywords.** The title filter dropped 3 of today's Apply jobs: Productsup Delivery Consultant (4.5), Navy Federal Technology Product Analyst (4.2) and Affirm Analyst (3.9). Add "Delivery Consultant" and "Product Analyst" to `portals.yml`, along with yesterday's list (section 5 of the 2026-12-21 report)? **Done on 2026-12-22, evening:** 12 keywords added and 9 duplicates removed; see section 1 of `research/21-job-search-improvements-2026-12-22.md`.
 3. **A slower Greenhouse sweep.** Greenhouse refused today's sweep again (section 5). Reading those boards needs a slower sweep, which means a change to career-ops and several hours of running. Set it up?
 4. Still open from yesterday: keep the 3.5 bar or count Consider jobs toward the 10 a day; keep the Amazon rule; apply to the Microsoft Azure engineer job whose pay midpoint is $152,000.
 

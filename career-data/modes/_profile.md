@@ -57,7 +57,7 @@ These were hard limits until 2026-12-17. Now they lower the score a little and g
 - **3.5 and up: Apply.** (Was 4.0.)
 - **3.0 to 3.4: Consider.** List these for the owner to choose from.
 - **Below 3.0: Skip.**
-- Volume goal: at least 10 good applications each weekday. Prepare tailored CVs and form drafts in batches. Show each batch (job, score, and every form answer that is not already an approved standard answer) and submit only after the owner says yes to that batch.
+- Volume: no daily cap since 2026-12-22 (apply wherever there is a chance), but at most 2 applications to one employer in any 30 days unless the owner says yes to more. Prepare tailored CVs and form drafts in batches. Show each batch (job, score, and every form answer that is not already an approved standard answer) and submit only after the owner says yes to that batch.
 
 ## Work Authorization
 

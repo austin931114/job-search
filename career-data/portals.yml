@@ -906,18 +906,13 @@ title_filter:
     - "Operations Analyst"
     - "Capacity Analyst"
     - "Capacity Planning"
-    - "Capacity Planner"
     - "Automation Engineer"
     - "Infrastructure Analyst"
     - "Data Center Analyst"
     - "Reporting Analyst"
-    - "Supply Chain Analyst"
     - "Supply Chain"
-    - "Procurement Analyst"
     - "Procurement"
     - "Sourcing Analyst"
-    - "Demand Planner"
-    - "Supply Planner"
     - "Commodity Analyst"
     - "Vendor Management"
     - "Program Manager"
@@ -933,7 +928,6 @@ title_filter:
     # -- Added 2026-12-18: broad search at the owner's request --
     - "Application Support"
     - "Production Support"
-    - "Customer Success Engineer"
     - "Integration Engineer"
     - "Integrations Engineer"
     - "Implementation Specialist"
@@ -955,8 +949,6 @@ title_filter:
     - "Data Scientist"
     - "Operations Research"
     - "Capacity Manager"
-    - "Region Planner"
-    - "Regional Planner"
     - "Deployment Analyst"
     - "Deployment Engineer"
     - "Deployment Specialist"
@@ -985,12 +977,30 @@ title_filter:
     - "Chinese"
     - "Bilingual"
     - "Data Center Technician"
-    - "Data Center Operations Technician"
     - "Software Engineer"
     - "Python Engineer"
     - "Python Developer"
     - "Data Specialist"
     - "Statistical"
+    # -- Added 2026-12-22 (owner approved): titles the filter dropped that the
+    # title reviews on 2026-12-21 and 2026-12-22 found worth applying to. --
+    - "Project Manager"
+    - "word:AI"
+    - "Systems Engineer"
+    - "Client Success"
+    - "DevOps"
+    - "Product Operations"
+    - "Quality Engineer"
+    - "word:IT Analyst"
+    - "Technology Analyst"
+    - "Fraud"
+    - "Delivery Consultant"
+    - "Product Analyst"
+    # Removed 2026-12-22: Capacity Planner, Customer Success Engineer, Data Center
+    # Operations Technician, Demand Planner, Procurement Analyst, Region Planner,
+    # Regional Planner, Supply Chain Analyst and Supply Planner. Each contains a
+    # shorter keyword in this list ("Planner", "Customer Success", "Supply Chain",
+    # "Procurement", "Data Center Operations"), so it could never keep a job alone.
   negative:
     # [CUSTOMIZE] Add keywords for roles you want to exclude
     # "Junior" removed: entry-level planning and analyst roles are wanted.

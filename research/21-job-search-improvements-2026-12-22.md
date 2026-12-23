@@ -30,6 +30,17 @@ The setup fixes in section 5 are smaller:
 - slow the directory sweep down;
 - record each posting's date.
 
+### Done on 2026-12-22, evening
+
+The owner said "go and improve it". These changes are now in place:
+
+- **House rules** (`career-data/modes/_custom.md`, `career-data/modes/_profile.md`, `AGENTS.md`, `README.md`): no daily cap; at most 2 applications to one employer in any 30 days, unless the owner says yes to more; and a daily title review.
+- **Title review tool:** `node tools/title-review.mjs` lists the jobs the title filter dropped that day in Northern Virginia or remote US. On the 2026-12-22 scan it listed 66 jobs, including the 3 Apply jobs the manual review found that day.
+- **Title keywords** (`career-data/portals.yml`): 12 added: Project Manager, AI (whole word), Systems Engineer, Client Success, DevOps, Product Operations, Quality Engineer, IT Analyst (whole phrase), Technology Analyst, Fraud, Delivery Consultant and Product Analyst. By a rough count, on 2026-12-21 and 2026-12-22 they would have kept about 50 more local or remote-US jobs, about 25 a day to triage. 9 keywords that a shorter keyword already covers were removed. The other keywords that never matched stay: most were added on 2026-12-18 and have had only a few days to match.
+- **Tracker:** Clipboard (row 58) is now Assessment, and the AWS application has row 117 with status Interview. `stats.mjs` now counts both.
+
+Still open: a referral step (it needs names from the owner), a weekly outcomes check-in, and a slower Greenhouse sweep.
+
 ## 2. What the repository's own data show
 
 Read at about 4:20 PM on 2026-12-22. Another session was submitting applications during the afternoon, so the counts were still rising.

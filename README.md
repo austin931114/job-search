@@ -15,7 +15,7 @@ The job search runs on [career-ops](https://github.com/career-ops-hq/career-ops)
 
 `research/18-job-search-setup-2026-12-18.md` maps how all of this fits together, with the open questions and loose ends as of 2026-12-18.
 
-**Daily routine:** scan the employer list and the wider sources in `modes/_custom.md`, triage the new postings, and evaluate them. 3.5 and up is Apply; 3.0 to 3.4 is Consider. The aim is at least 10 good applications each weekday. The assistant drafts applications in batches and submits a batch only after the owner approves it in chat; the owner signs in, creates accounts and enters codes. career-ops itself never submits an application.
+**Daily routine:** scan the employer list and the wider sources in `modes/_custom.md`, triage the new postings, and evaluate them. 3.5 and up is Apply; 3.0 to 3.4 is Consider. There is no daily cap (since 2026-12-22), but at most 2 applications go to one employer in any 30 days. After each scan, `node tools/title-review.mjs` lists the jobs the title filter dropped in Northern Virginia or remote US, for a second look. The assistant drafts applications in batches and submits a batch only after the owner approves it in chat; the owner signs in, creates accounts and enters codes. career-ops itself never submits an application.
 
 **Private files stay off GitHub.** `.gitignore` keeps out the files career-ops treats as private: intake documents (`documents/`), received offers (`data/offers/`), interview transcripts (`interview-prep/sessions/`), writing samples, contact lists (`data/contacts.tsv`, `data/Connections.csv`) and anything named like a passport or diploma. Only their README and `.gitkeep` files are in git. The rest of `career-data/`, apart from caches and scratch files, is published.
 
