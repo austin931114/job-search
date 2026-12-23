@@ -24,6 +24,13 @@ Shared by every researcher and card writer in this group. Read it all before you
 - Do not edit `career-data/data/applications.md`, `career-data/reports/`, `career-data/application-drafts/`, `career-data/data/pipeline.md` or anything under `site/`. Read them freely.
 - Do not apply to jobs, send messages, or sign in anywhere.
 
+## Added rules from the owner (2026-12-23, after the research started)
+
+- Finding no reports does not show that a topic is not tested. An earlier study of the Amazon assessment made that mistake: the real test asked detailed Spark, Hadoop and networking questions that the site had cut. Tag a topic `Can skip` only when there is evidence that the round does not test it, and cite that evidence. With no evidence either way, write "no reports either way", and keep the topic on the study list if the job description needs it.
+- Search for the questions candidates actually report, not only the topic names, and record how deep the follow-up questions went (for example: "asked what an index is, then why the planner ignored it, then how to prove that with EXPLAIN"). Include Mandarin sources such as 1point3acres (一亩三分地; search "{employer} 面经" and "{employer} 面试"), and the employer's own interview prep pages. Count them with the other reports.
+- Where this meets the rule on leaked tests: record the questions candidates report from live rounds (recruiter, technical, panel), along with their follow-ups. For proctored online tests (CodeSignal, HackerRank, HireVue and similar), record the format, length, topics and difficulty only, never the items word for word.
+- Cards: each round in section 2 lists its reported questions with the follow-up depth, for example "Reported (2 reports, 2025): X; follow-ups went to Y, then Z". A `Can skip` tag in section 6 must name its evidence.
+
 ## Inputs in the repository (read, do not edit)
 
 Repository root: `/Users/zhangyongnan/Desktop/Tools/Job Finding/job-search`
