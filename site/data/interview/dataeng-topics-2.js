@@ -119,9 +119,10 @@
         { q: "Where does retry logic for an external API live?", a: "Short retries of one call live in the code, with a timeout and backoff. Task retries in Airflow cover the rest. Errors that cannot pass raise `AirflowFailException`, which fails the task without retrying. [[af_tasks]]" },
         { q: "How are alerts raised?", a: "An `on_failure_callback` on the task, or in default_args for every task, sends the DAG, task, date and log link to the team's channel. A retry callback can send a quieter warning first. [[af_sdk]]" },
         { q: "How do you stop a slow task from blocking the night?", a: "Set `execution_timeout` on the task, and a Deadline Alert on the DAG run, so someone hears before the reports are due." },
-        { q: "Can a task pass data to the next one?", a: "Only small values through XCom, such as a file path or a row count. Large data goes through storage, and the task passes its location. [[af_best]]" }
+        { q: "Can a task pass data to the next one?", a: "Only small values through XCom, such as a file path or a row count. Large data goes through storage, and the task passes its location. [[af_best]]" },
+        { q: "The team schedules its work in Databricks, not Airflow. Now what?", a: "Lakeflow Jobs, the Databricks scheduler, covers the same cases. If one team owns both, make them two tasks in one job: the second depends on the first and, by default, runs only if it succeeded. Across teams, give the second job a table update trigger, so it runs when the first job's table changes; a wait after the last change lets a burst of updates start one run. A Run Job task can also start one job from another. [[dbx_dep dbx_trig]]" }
       ],
-      s: "af_assets af_ext af_sensors af_sdk af_tasks af_callbacks af_deadline af_best b_aced_list b_gd_c1 b_gd_adecco",
+      s: "af_assets af_ext af_sensors af_sdk af_tasks af_callbacks af_deadline af_best dbx_dep dbx_trig b_aced_list b_gd_c1 b_gd_adecco",
       terms: ["airflow-asset", "airflow-sensor", "exponential-backoff", "airflow-deadline-alert"],
       see: "design#t-retries" },
 

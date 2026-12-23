@@ -106,7 +106,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:pipe-03"
     ],
     "imp": {
-      "data-ai": "skip"
+      "data-ai": "less"
     }
   },
   {
@@ -301,7 +301,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "The SLA feature was removed in Airflow 3.0. Airflow 3.1 added Deadline Alerts: a reference point such as `DAGRUN_QUEUED_AT`, an interval, and a callback that runs when the deadline passes. The docs mark Deadline Alerts as experimental in 3.1.",
+    "e": "The SLA feature was removed in Airflow 3.0. Airflow 3.1 added Deadline Alerts: a reference point such as `DAGRUN_QUEUED_AT`, an interval, and a callback that runs when the deadline passes. The docs mark Deadline Alerts as experimental, still in 3.4.1 (as of December 2026).",
     "w": [
       "SLAs were removed in Airflow 3.0, so this parameter no longer works.",
       "This times out a single task execution; it does not watch the run as a whole, and it stops the work.",
@@ -313,7 +313,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:pipe-09"
     ],
     "imp": {
-      "data-ai": "skip"
+      "data-ai": "less"
     }
   },
   {

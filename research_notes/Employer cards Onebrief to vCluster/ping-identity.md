@@ -176,9 +176,9 @@ No clearance or citizenship wording. The real risks are the 4-year customer succ
 
 ### Cited Findings
 - No citizenship or clearance line; the form asks only about right to work and sponsorship (as of 2026-12-22; [evaluation report](../../career-data/reports/151-ping-identity-2026-12-22.md)).
-- Requires "A minimum of 4 years of related experience in Customer Success / Experience" and SFDC or Gainsight experience; the candidate has no CSM title and no Salesforce or Gainsight (as of 2026-12-22; JD and evaluation report).
+- Requires "A minimum of 4 years of related experience in Customer Success / Experience" and experience with SFDC, Gainsight or an equivalent CRM (review, 2026-12-23: the posting allows an equivalent CRM); the candidate has client-facing years but no CSM title, and no CRM (as of 2026-12-23; JD and evaluation report).
 - After-hours or weekend coverage and occasional travel to customer sites (as of 2026-12-22; [posting](https://job-boards.greenhouse.io/pingidentity/jobs/8912619002)).
-- Pay $76,000 to $95,000 plus variable; the bottom is under the owner's $80,000 floor and the top is under the $100,000 target (as of 2026-12-22; posting).
+- Pay $76,000 to $95,000 plus variable, given as the Colorado range under Colorado's pay law; the bottom is under the owner's $80,000 floor and the top is under the $100,000 target (as of 2026-12-23; posting).
 - Possible timed cognitive test: CCAT format of 50 questions in 15 minutes per JobTestPrep (a seller); it is not an algorithm puzzle, but it is timed. [candidate reports only for its use at Ping] ([JobTestPrep](https://jobtestprep.com/ping-identity-assessment-test))
 - Slow or abrupt decisions in 2026: 5 to 6 weeks of silence before an offer (TAM) and a second interview cancelled with less than 24 hours' notice (Service Design Lead). [candidate reports only] (section 1)
 

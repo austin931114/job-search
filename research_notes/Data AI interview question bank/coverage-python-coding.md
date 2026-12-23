@@ -581,11 +581,11 @@ Section 3 still holds the opening question, follow-ups and answers for each gap 
 
 ## 6. Final, after the second pass (2026-12-23)
 
-**What was checked.** The second pass of the coding guide (`site/data/interview/coding-*.js`, now 38 topics and 77 drills, including `coding-topics-5.js`) and the three analyst pandas questions at the end of `site/data/q/python.js` (ana-py-01 to ana-py-03). Every row that section 5 left Shallow was scored again with the same rules, after opening the new topics `coding#service`, `coding#apibuild` and `coding#aitasks`, the new parts of `coding#classes`, `coding#hashmap`, `coding#backtrack`, `coding#bigfile` and `coding#greedy`, and drills p49 to p76. A third pass then added one block, titled "Less important: ...", for each of 9 of the 11 rows still Shallow; those rows were scored again against the files as they are now (see "Third pass" below). No site file was changed.
+**What was checked.** The second pass of the coding guide (`site/data/interview/coding-*.js`, then 38 topics and 77 drills (88 drills after the review in section 7), including `coding-topics-5.js`) and the three analyst pandas questions at the end of `site/data/q/python.js` (ana-py-01 to ana-py-03). Every row that section 5 left Shallow was scored again with the same rules, after opening the new topics `coding#service`, `coding#apibuild` and `coding#aitasks`, the new parts of `coding#classes`, `coding#hashmap`, `coding#backtrack`, `coding#bigfile` and `coding#greedy`, and drills p49 to p76. A third pass then added one block, titled "Less important: ...", for each of 9 of the 11 rows still Shallow; those rows were scored again against the files as they are now (see "Third pass" below). No site file was changed.
 
-**Final counts (93 scored rows; 7 rows that only describe a format are not scored).** Covered 91, Shallow 2, Missing 0. After the second pass: Covered 82, Shallow 11. Section 5: Covered 53, Shallow 40, Missing 0. First pass: Covered 19, Shallow 62, Missing 12.
+**Final counts (93 scored rows; 7 rows that only describe a format are not scored).** Covered 93, Shallow 0, Missing 0 after the review in section 7, which closed PY-002 and PY-079. Before it: Covered 91, Shallow 2. After the second pass: Covered 82, Shallow 11. Section 5: Covered 53, Shallow 40, Missing 0. First pass: Covered 19, Shallow 62, Missing 12.
 
-Tags that still have a row not Covered (a row counts under each of its tags):
+Tags that had a row not Covered before the review in section 7 (a row counts under each of its tags). After it, every tag is fully Covered:
 
 | Topic tag | Scored rows | Covered | Shallow |
 |---|---|---|---|
@@ -601,7 +601,7 @@ Every other tag is fully Covered.
 | ID | Section 5 | Final | Item |
 |---|---|---|---|
 | PY-001 | Shallow | Covered | coding#classes (rule text parser), coding#airound |
-| PY-002 | Shallow | Shallow | coding#apibuild, coding#api, coding#stages |
+| PY-002 | Shallow | Covered (review, 2026-12-23) | coding#apibuild (follow-up: draw what the API returns), coding#api, coding#stages |
 | PY-011 | Shallow | Covered | coding#p70, coding#p34 |
 | PY-012 | Shallow | Covered | coding#service, coding#p76 |
 | PY-014 | Shallow | Covered | coding#apibuild, coding#p65, coding#airound |
@@ -626,7 +626,7 @@ Every other tag is fully Covered.
 | PY-076 | Shallow | Covered | coding#p69 |
 | PY-077 | Shallow | Covered | coding#service, coding#heap |
 | PY-078 | Shallow | Covered | coding#aitasks, coding#p72 |
-| PY-079 | Shallow | Shallow | coding#bfs, coding#p40 |
+| PY-079 | Shallow | Covered (review, 2026-12-23) | coding#bfs, coding#p40, coding#p87 (longest shared ending with a backward trie) |
 | PY-081 | Shallow | Covered | coding#aitasks (logger class, hand_key) |
 | PY-083 | Shallow | Covered | coding#plain (judging a rollout), coding#p55 |
 | PY-084 | Shallow | Covered | coding#aitasks, coding#p67 |
@@ -642,7 +642,7 @@ Every other tag is fully Covered.
 | PY-096 | Shallow | Covered | coding#aitasks, coding#service, coding#airound |
 
 Notes on rows scored Covered with a small piece missing:
-- **PY-028:** the FastAPI and ORM code in coding#apibuild was checked against the docs but not run, as the guide says.
+- **PY-028:** the FastAPI and ORM code in coding#apibuild was checked against the docs but not run at first. The review on 2026-12-23 ran it with FastAPI 0.168.4 and SQLModel 0.0.51 (see section 7).
 - **PY-065:** the naming layer for users is not shown as such. The storage interface and the LRU are taught separately, and joining them is a direct step.
 - **PY-075:** the report gives only the topic. The ring distance (p56) and BFS are taught, but the hard parts of the real task are unknown.
 - **PY-076:** reading the changed files from git (`subprocess.run` with `git diff --name-only`) is not shown. The ownership logic is.
@@ -651,7 +651,7 @@ Notes on rows scored Covered with a small piece missing:
 - **PY-063:** the PySpark code was checked against the docs but not run, as the guide says.
 - **PY-096:** covered by combining the priority scheduler (coding#aitasks), the production checks (coding#service) and working with the tool (coding#airound). There is no worked airport task.
 
-### Rows still not Covered (2)
+### Rows not Covered before the review (2), both closed in section 7
 
 - **PY-002:** reading unfamiliar docs and calling the API are taught (coding#apibuild, coding#api), but not drawing the result (plotting the route), which the candidate said took the most time.
 - **PY-079:** the maze with keys and doors is covered (coding#bfs, coding#p40), but not the suffix problem in the same round; the site has no suffix or trie item. The title is senior or above, which the owner skips.
@@ -670,4 +670,14 @@ Notes on rows scored Covered with a small piece missing:
 
 **Reach.** ana-py-01 to ana-py-03 have the topic python and the role analyst. The analyst role now lists python as a Less important topic (`site/roles/analyst.js`), so the quiz offers them in the default scope. They are also on the code-data subject page (`site/data/picks.js`). The point in section 4 that the analyst role has no Python topic no longer holds.
 
-**Wrong or outdated:** nothing found in the second pass. Spot checks matched the source: the ring distance (2 hops from hub 1 to hub 9 of 10), the courier costs ($25 and $165), the poker drill (4 of 43 cards), the reviewer drill (cy, dee and lead) and the task order (fetch, build, docs, test, lint), all worked by hand. The pyarrow batch sizes in p71 were not checked here.
+**Wrong or outdated:** nothing found in the second pass. Spot checks matched the source: the ring distance (2 hops from hub 1 to hub 9 of 10), the courier costs ($25 and $165), the poker drill (4 of 43 cards), the reviewer drill (cy, dee and lead) and the task order (fetch, build, docs, test, lint), all worked by hand. The pyarrow batch sizes in p71 were not checked here; the review in section 7 ran them (3, 3 and 2 in pyarrow 27.0.0 and 14.0.2).
+
+## 7. Review, 2026-12-23: the Python code run again
+
+**What was run.** Every Python block and drill answer in the coding guide owned by the Python review, in Python 3.14.2 (pytest 9.2.0, pydantic 2.14.4, FastAPI 0.168.4 with uvicorn 0.58.0, SQLModel 0.0.51, matplotlib 3.11.2), and the pandas, NumPy and pyarrow items in pandas 3.1.2, NumPy 2.5.5 and pyarrow 27.0.0, then again in pandas 2.2.2, NumPy 1.26.4 and pyarrow 14.0.2. The results matched in both pandas versions; only the text dtype differs (`str` against `object`). PySpark could not be run (no working Java here), so its lines stay marked as checked against the docs.
+
+**Rows closed (Shallow to Covered).**
+- **PY-002:** coding#apibuild's follow-up on unfamiliar docs now ends with the output step: draw what the API returns with matplotlib (`subplots`, `plot`, `savefig`), check the point count and bounds, or print a text map. Run with matplotlib 3.11.2.
+- **PY-079:** drill coding#p87 answers a longest shared ending query with a backward trie that keeps the best name at each node, with the tie rules, checked against a full scan on 1,000 random cases. It is Less important: the only evidence is this one prep-site listing from a senior-level round.
+
+**Corrections to the guide.** Among them: the intervals `free_slots` block let a meeting after hours stretch the day; the job service swallowed its own stop when a job was cancelled at the same moment; the retry block failed on a `Retry-After` given as a date; `tail` returned every line when asked for 0; `load_day` crashed on a line of valid JSON that is not an object; the top 2 per region block could list one product twice; and the parametrized tests block could not run (a missing import). Each was fixed and run again. Version labels now name what was run.

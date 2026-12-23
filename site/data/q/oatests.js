@@ -1944,7 +1944,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    1
   ],
-  "e": "PI's Cognitive Assessment gives 50 items in 12 minutes, and only right answers count. By default you get one attempt, and the employer can resend it up to 2 more times. An invitation that expires before you start, or a test you start and don't finish, uses an attempt, so open it only when you have 15 quiet minutes to finish in one sitting.",
+  "e": "PI's Cognitive Assessment gives 50 items in 12 minutes, and only right answers count. By default you get one attempt, and the employer can resend it up to 2 more times. An invitation that expires before you start, or a test you start and don't finish, uses an attempt, so start it only when you have 15 quiet minutes to finish in one sitting.",
   "w": [
    "PI counts a test started and not finished as a used attempt. Closing the tab doesn't reset it.",
    "",
@@ -2044,7 +2044,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    0
   ],
-  "e": "Twilio's policy asks you to disclose AI that \"significantly shaped\" any part of your application, such as code or writing samples, and says a simple note that a section was drafted with help from a named tool is enough. AI is fine for interview practice, grammar and your resume, but not for producing or feeding answers in live interviews, and an assigned assessment should be done on your own. AI avatars, deepfakes, outside agents and any masking of who you are are banned, and Twilio warns that help it hasn't allowed can lead to disqualification.",
+  "e": "Twilio's policy asks you to disclose AI that \"significantly shaped\" any part of your application, such as code or writing samples, and says a simple note that a section was drafted with help from a named tool is enough. AI is fine for interview practice, grammar and your resume, but not for producing or feeding answers in live interviews, and an assigned assessment should be done on your own. Twilio bans AI avatars, deepfakes, outside agents and any masking of your identity, and warns that help it hasn't allowed can lead to disqualification.",
   "w": [
    "",
    "Twilio asks you to disclose AI that significantly shaped any part of your application, code included.",

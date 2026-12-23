@@ -1912,6 +1912,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     "summary": [
       "Agentforce 360 (October 2025) is Salesforce's agent product, and Data Cloud is now Data 360.",
       "Since September 2025 users can't use a connected app that the org has not installed.",
+      "Since December 31, 2025, Salesforce no longer supports Workflow Rules and Process Builder, so new automation is built in Flow.",
       "Since June 2025, HubSpot Credits pay for usage-based AI."
     ],
     "blocks": [
@@ -1919,7 +1920,8 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Agentforce 360 (October 2025) added a builder where you describe the agent you want, and its data layer is Data 360, called Data Cloud until October 14, 2025. Clean, de-duplicated records matter more once an agent reads them.",
-          "Since early September 2025, users can't use a connected app that the org has not installed. Users who had already authorized the app keep it, unless it uses the OAuth device flow, and so do users with the Approve Uninstalled Connected Apps or Use Any API Client permission. An integration that stops working for new users may need an admin to install the app and set who may use it."
+          "Since early September 2025, users can't use a connected app that the org has not installed. Users who had already authorized the app keep it, unless it uses the OAuth device flow, and so do users with the Approve Uninstalled Connected Apps or Use Any API Client permission. An integration that stops working for new users may need an admin to install the app and set who may use it.",
+          "Salesforce stopped supporting Workflow Rules and Process Builder, its two older automation tools, on December 31, 2025. Rules and processes that are already active keep running, but Salesforce no longer fixes their bugs or helps with them in a support case. New automation is built in Flow, the low-code automation tool, and the Migrate to Flow tool converts old rules. So when an interviewer asks how you would automate something in Salesforce, answer with a flow, or with Apex, Salesforce's own programming language, for a busy object with complex logic; \"Salesforce platform basics for consultants and forward deployed engineers\" explains that choice."
         ],
         "tier": "more"
       },
@@ -1937,6 +1939,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "A sales tool's sign-in to Salesforce stopped working for new users in September 2025. What changed?",
         "a": "Users can't use a connected app that the org has not installed, unless they had already authorized it or hold a permission such as Approve Uninstalled Connected Apps. An admin installs the app and sets who may use it."
+      },
+      {
+        "q": "How would you create a follow-up task for the account owner when a deal closes in Salesforce?",
+        "a": "With a record-triggered flow, which runs after the deal is saved as Closed Won and creates the task. Not with a workflow rule or a Process Builder process: Salesforce stopped supporting both on December 31, 2025. Old ones still run, but nobody fixes them, so plan to move them with the Migrate to Flow tool."
       }
     ],
     "sources": [
@@ -1946,6 +1952,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Agentforce pricing", "url": "https://www.salesforce.com/agentforce/pricing/", "why": "Per conversation, Flex Credits and per user." },
       { "title": "Salesforce: new editions for 2026", "url": "https://www.salesforce.com/news/stories/salesforce-simplifies-editions-2026/", "why": "Core, Advanced and Max." },
       { "title": "Salesforce Admins: connected app usage restrictions", "url": "https://admin.salesforce.com/blog/2025/get-ready-for-changes-to-connected-app-usage-restrictions", "why": "The change from September 2025." },
+      { "title": "Salesforce Help: Workflow Rules and Process Builder end of support", "url": "https://help.salesforce.com/s/articleView?id=001096524&type=1", "why": "Support ended December 31, 2025; active rules keep running; Flow Builder and the Migrate to Flow tool." },
       { "title": "HubSpot Credits and billing", "url": "https://knowledge.hubspot.com/account-management/understand-hubspot-credits-and-billing", "why": "How credits work, and that unused credits expire each month." },
       { "title": "HubSpot: credits for Breeze Customer Agent", "url": "https://ir.hubspot.com/news-releases/news-release-details/hubspot-credits", "why": "Credits for Customer Agent from June 2, 2025." },
       { "title": "HubSpot Fall 2025 Spotlight", "url": "https://www.hubspot.com/company-news/fall-2025-spotlight", "why": "Data Hub." },

@@ -329,7 +329,7 @@
         { q: "Why does a window function not work here?",
           a: "A window function sees the input rows, not the decisions made for earlier rows. Here each decision changes the state for the next row." },
         { q: "When does a running total work?",
-          a: "When every row is always applied, such as a bank balance or stock after deliveries and sales. Then `SUM(qty) OVER (ORDER BY time)` is right." },
+          a: "When every row is always applied, such as a bank balance or stock after deliveries and sales. Then `SUM(qty) OVER (ORDER BY time, id)` is right. Without the id, two rows at the same time both got the total after both (tested)." },
         { q: "Each request asks for a block of seats, not units.",
           a: "The same walk, with the free seats as the state; you may also need to record which seats each request got. Say that a short Python loop would be clearer, and ask which the team uses." }
       ],

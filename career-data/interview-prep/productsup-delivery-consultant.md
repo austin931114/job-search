@@ -10,7 +10,7 @@
 **Evidence strength:** Weak: the 3 reports from 2025 and 2026 are for sales and engineering jobs, and Glassdoor's 6 customer-side reports date from 2022 or earlier and could not be read.
 **Process in one line:** a 30-minute talent acquisition screen with behavioral questions (the pay range is shared there), then a Professional Services hiring manager, likely a practical data task, then team or cross-functional conversations; about 3 to 4 rounds over 2 to 8 weeks.
 **Study first:** [Practical code on messy data](../../site/subject.html?id=code-data), [Data quality](../../site/subject.html?id=quality), [Written answers and ticket exercises](../../site/subject.html?id=writing)
-**Biggest risk:** XSLT, the job's core tool, is not on your CV, and pay for this entry-level (IC1) job is not posted until the first interview.
+**Biggest risk:** XSLT, the job's core tool, is not on your CV (the posting accepts the aptitude to pick it up quickly), and pay for this entry-level (IC1) job is not posted until the first interview.
 
 ## The 15-minute version (More important)
 
@@ -20,7 +20,7 @@
 - Learn XSLT basics before the hiring manager round: template rules that match patterns, and XPath to select nodes (as of 2026-12-23; [15]). The posting accepts familiarity with XSLT or the aptitude to pick it up quickly (as of 2026-12-22; [1]).
 - Biggest gap: XSLT and e-commerce feed tools are not on your CV (as of 2026-12-22; [16]). Answer: "I have not written XSLT in production. I transform messy structured data all the time: in the Proptimal pipeline, rows read from a rent roll went from 40 to all 301 because I checked counts against the source. I have started on XSLT and XPath; here is a small transform I wrote." Say the last part only once it is true.
 - Why us: Productsup sends product data for more than 1,000 companies to more than 2,500 channels, over two trillion products a month (as of 2026-12-23; [3]). In 2026 it shipped tools for AI shopping: AI Enrich, AI Visibility, Productsup Kai and Productsup Studio (as of 2026-12-23; [5]). Your data quality and LLM work fits where feeds are going.
-- Confirm early: the IC1 pay range comes in the first interview (as of 2026-12-22; [16]); the evaluation report estimates $60,000 to $85,000 for entry implementation jobs, which is not a sourced figure. The job is remote on the US East Coast, with no citizenship or clearance wording (as of 2026-12-22; [1]).
+- Confirm early: the IC1 pay range comes in the first interview, says the application form (as of 2026-12-23; [18]); the evaluation report estimates $60,000 to $85,000 for entry implementation jobs, which is not a sourced figure. The job is remote on the US East Coast, with no citizenship or clearance wording (as of 2026-12-22; [1]).
 - Frame the level: a planned step into delivery, using the posting's path to independent delivery or technical implementation roles (as of 2026-12-22; [1]).
 
 ## Interview steps, in order (More important)
@@ -39,7 +39,7 @@ Typical: 3 to 4 rounds. The 2025 and 2026 reports took 2 weeks (sales) to 2 mont
 ### Talent acquisition screen (More important)
 - Reported (1 report, April 2026, Senior PHP Engineer): an elevator pitch; two behavioral questions on team communication, managing pushback and how peers see you; "What are your strengths?"; follow-ups: none, the call ended after about 15 minutes (as of 2026-05-29; [7]) [candidate reports only].
 - Reported (1 question, a customer-side role, year not shown): explain what Productsup is to an 80-year-old; follow-ups: not reported (as of 2026-12-23; [13]) [candidate reports only]. A plain answer: a shop has thousands of products, and every website it sells on wants the list in its own format; Productsup takes the list once, cleans it, and sends each site the version it accepts. One level deeper: what happens when a site rejects a product.
-- The pay range is given in this interview (as of 2026-12-22; [16]). Hear it first, then give a number inside it (`hire-pay`).
+- The pay range is given in this interview (as of 2026-12-23; [16], [18]). Hear it first, then give a number inside it (`hire-pay`).
 - Your angle: a data engineer who turns messy data into clean, checked output for clients, now moving into delivery.
 
 ### Hiring manager (More important)
@@ -69,7 +69,7 @@ Typical: 3 to 4 rounds. The 2025 and 2026 reports took 2 weeks (sales) to 2 mont
 - (More important) The team: Professional Services, in the Customer Experience department, is a technical, customer-facing group. Senior Implementation Consultants lead full enterprise implementations; the Delivery Consultant carries out structured tasks for senior colleagues and supports CSMs, who own accounts and net revenue retention (as of 2026-12-22; [1]).
 - (More important) Funding and leaders: Productsup raised over $70 million in 2022 from Bregal Milestone and Nordwind Capital and bought World of Content the same year; these older facts are still the latest funding on its own page (as of 2026-12-23; [3]). It has about 200 employees from 40+ nationalities (as of 2026-12-23; [2]), and the posting calls it a profitable company (as of 2026-12-22; [1]). Johannis Hatt is co-founder and CEO; Marcel Hollerbach is co-founder and Chief Innovation Officer (as of 2026-12-23; [4]).
 - News, newest first: Productsup Studio, to enrich product data for Google's AI shopping (2026-12-06); Productsup Kai, an AI assistant for feed management (2026-11-18); approved Walmart Marketplace solution provider (2026-09-01); a warning about people impersonating the Productsup brand (2026-08-11); a partnership with Glance on agentic commerce (2026-08-10); AI Visibility, for product discoverability in ChatGPT, Gemini, Google AI Mode and Perplexity (2026-07-08); AI Enrich (2026-05-21); AI channels (2026-03-22); Comparison Shopping Services for Google Shopping (2025-07-07). No layoffs, funding or leadership changes on the first news page (as of 2026-12-23; [5]).
-- Because of the impersonation notice, check that any recruiter contact comes from Productsup's own domain or its HiBob site; the notice text itself was not read (as of 2026-12-23; [5]).
+- Because of the impersonation notice, check that any recruiter contact comes from Productsup's own domain or its HiBob site. The notice says official contact comes only from a productsup.com address, its HiBob system or its verified LinkedIn channels, that it never recruits through WhatsApp, text messages or personal phone numbers, and that it never asks candidates for payments (as of 2026-08-11; [5], [19]).
 
 ## Five questions to ask (More important)
 
@@ -107,7 +107,7 @@ Missing from the site:
 - XSLT: use the answer in the first section, and write one small transform (CSV or XML to a Merchant Center feed) before the hiring manager round.
 - E-commerce feeds: "I have not run product feeds, but the pattern is the one I use in data pipelines: a source, a target schema, rules, checks, and a rejection report."
 - Over-qualified for IC1: a deliberate move into delivery with a clear path ([1]); you want to learn the platform from the tickets up.
-- Pay: the range comes in the first interview (as of 2026-12-22; [16]); hear it first, then give a number inside it (`hire-pay`).
+- Pay: the range comes in the first interview (as of 2026-12-23; [16], [18]); hear it first, then give a number inside it (`hire-pay`).
 
 ## Sources (Can skip)
 
