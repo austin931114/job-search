@@ -251,7 +251,7 @@
           ["A security clearance (Secret, Top Secret)", "US citizens, with rare exceptions", "A citizen: whether you hold one, or that you would go through the investigation. Anyone else: \"Does the team have work without a clearance?\""],
           ["A federal civil service job", "Usually US citizens only", "Read the citizenship line in the announcement"],
           ["Public Trust", "Depends on the agency", "A non-citizen: \"Is a non-citizen eligible for this one?\""],
-          ["Data under ITAR or the EAR", "US persons: citizens, green card holders, refugees and people granted asylum", "A green card holder: \"As a permanent resident I'm a US person under ITAR and the EAR.\""],
+          ["Data under ITAR or the EAR", "US persons: citizens, green card holders, refugees and people granted asylum", "Anyone on that list: \"Under ITAR and the EAR I count as a US person.\""],
           ["None of these", "Anyone authorized to work", "\"Is citizenship a real requirement for this role?\""]
         ]
       },
@@ -272,12 +272,12 @@
         "Have the one-line US person answer ready for export-controlled roles."
       ],
       next: [
-        { q: "\"Can you obtain a security clearance?\"", a: "A citizen: \"I'm a US citizen. I don't hold one now, and I'm willing to go through the investigation.\" Don't predict the result. A non-citizen: \"No. Clearances require US citizenship. I can do the unclassified work.\" A green card holder can add: \"And I'm a US person for export control.\"" },
+        { q: "\"Can you obtain a security clearance?\"", a: "A citizen: \"I'm a US citizen. I don't hold one now, and I'm willing to go through the investigation.\" Don't predict the result. A non-citizen: \"No. Clearances require US citizenship. I can do the unclassified work.\" A non-citizen who counts as a US person under the export rules (a green card holder, a refugee or someone granted asylum) can add: \"And I'm a US person for export control.\"" },
         { q: "\"Do you hold an active clearance?\"", a: "The level, whether it is active, and when the last investigation was, in one sentence. If you have none, say so, and say whether you would go through one." },
         { q: "\"The client requires citizens only.\"", a: "First ask what is behind it: \"Is that because of a clearance or a government contract?\" A law, a regulation or a government contract makes it lawful. A client's preference alone does not, and an agency that goes along with one can share the liability; \"green card holders only\" is unlawful in the same way. [[osc_staff]] If the requirement is real and you are not a citizen: \"Then I'm not eligible for this one. If you have roles without a clearance requirement, or commercial clients, I'd like to be considered for those.\" This is general information, not legal advice." }
       ],
       q: "A Reston recruiter asks: \"Are you a US citizen?\"",
-      a: "If you are a citizen: \"Yes, I am. Does the role need a clearance? I [hold an active (level) clearance / don't hold one now, and I'm willing to go through the investigation].\" If you are not: \"No, I'm a [permanent resident, or your status]. I'm authorized to work [for any employer], and I [won't / will] need sponsorship. Is citizenship a requirement for this role, for example because it needs a security clearance or sits on a federal contract? If it is, I'm not eligible, and I'd rather tell you now than waste your time. If the team also has work without a clearance, or commercial clients, I'd like to be considered for that.\" A green card holder can add, if they name export control: \"Under ITAR and the EAR, permanent residents count as US persons, so that wouldn't be a barrier.\"",
+      a: "If you are a citizen: \"Yes, I am. Does the role need a clearance? I [hold an active (level) clearance / don't hold one now, and I'm willing to go through the investigation].\" If you are not: \"No. I'm [your status, in a few words]. I'm authorized to work [for any employer], and I [won't / will] need sponsorship. Is citizenship a requirement for this role, for example because it needs a security clearance or sits on a federal contract? If it is, I'm not eligible, and I'd rather tell you now than waste your time. If the team also has work without a clearance, or commercial clients, I'd like to be considered for that.\" If they name export control, a non-citizen who counts as a US person under those rules (a green card holder, a refugee or someone granted asylum) can add: \"Under ITAR and the EAR I count as a US person, so that wouldn't be a barrier.\"",
       basis: "frame",
       own: "Say only the version that is true for you. Your own answer is kept outside this public site.",
       s: "cfr117 cfr5_73 va_2905 itar ear ier_export ier_fact osc_staff"
@@ -545,7 +545,7 @@
       },
       more: [
         "**Not before the offer.** Form I-9 and E-Verify may not be run before you accept an offer. [[eeoc_cit]] If a recruiter asks early for a copy of your green card, passport or other documents, say you'll complete Form I-9 when you start.",
-        "**If your green card is expiring.** An expired card with the receipt for Form I-90, or a Form N-400 receipt that shows an automatic extension, counts as a List A document. [[m274]]"
+        "**If a green card is expiring.** An expired card with the receipt for Form I-90, or a Form N-400 receipt that shows an automatic extension, counts as a List A document. [[m274]]"
       ],
       breaks: [
         "Bringing a photocopy instead of the original document.",
@@ -556,10 +556,10 @@
         "On day one, bring one document from List A, or one from List B and one from List C, such as a driver's license and an unrestricted Social Security card."
       ],
       next: [
-        { q: "HR asks for a new green card when yours expires a year after you start.", a: "Point politely to the USCIS handbook for employers (M-274, section 7.1): a permanent resident who showed a green card is not reverified." }
+        { q: "HR asks a permanent resident for a new green card when the card shown at hiring expires a year later.", a: "Point politely to the USCIS handbook for employers (M-274, section 7.1): a permanent resident who showed a green card is not reverified." }
       ],
-      q: "Explain what Form I-9 asks of a new hire, for example a green card holder.",
-      a: "After you accept the offer, and by your first day of paid work, you fill in Section 1 of Form I-9. You tick the box for your status, and a permanent resident writes the USCIS number from the card. Within three business days the employer looks at your documents and fills in Section 2. You choose the documents: one from List A, such as a US passport or a green card, or one from List B and one from List C, such as a driver's license with an unrestricted Social Security card. If the employer uses E-Verify, it opens a case by the third business day, and the photo on a passport, a green card or a work permit card is matched. When a green card later expires, the employer should not ask you to show a new one for that job.",
+      q: "Explain what Form I-9 asks of a new hire.",
+      a: "After you accept the offer, and by your first day of paid work, you fill in Section 1 of Form I-9. You tick the box for your status, and a permanent resident writes the USCIS number from the card. Within three business days the employer looks at your documents and fills in Section 2. You choose the documents: one from List A, such as a US passport or a green card, or one from List B and one from List C, such as a driver's license with an unrestricted Social Security card. If the employer uses E-Verify, it opens a case by the third business day, and the photo on a passport, a green card or a work permit card is matched. When a green card shown at hiring later expires, the employer should not ask for a new one for that job.",
       basis: "know",
       s: "i9_s1 i9_s2 m274 uscis_i9 everify_photo"
     },

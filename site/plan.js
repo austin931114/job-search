@@ -345,20 +345,29 @@
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 
   // ------------------------------------------------------------ for the pages
-  function P() { return window.Prep; }
-  function source(o) { return o.card ? 'card=' + o.card : 'job=' + o.job; }
+  function source(o) { return o.mix ? 'mix=' + encodeURIComponent(o.mix) : o.card ? 'card=' + o.card : 'job=' + o.job; }
   // The address of a plan, and the part of an address that names it on another page (b: the block).
-  function href(o, hash) { return P().href('prepare.html' + (hash || ''), source(o) + '&kind=' + o.kind + '&time=' + o.time, o.role); }
-  function ctx(o, b) { return '&' + source(o) + '&kind=' + o.kind + '&time=' + o.time + (b ? '&b=' + b : ''); }
-  // The plan named in this page's address: card or job, kind and time (b: the block, part: the part of a subject).
+  function href(o, hash) { return P().href('prepare.html' + (hash || ''), source(o) + (o.mix ? '' : '&kind=' + o.kind) + '&time=' + o.time, o.role); }
+  function ctx(o, b) { return '&' + source(o) + (o.mix ? '' : '&kind=' + o.kind) + '&time=' + o.time + (b ? '&b=' + b : ''); }
+  // The plan named in this page's address: card or job, kind and time, or a mix and time (b: the block, part: the part of a subject).
   function here() {
-    var q = P().params, k = q.get('kind'), t = q.get('time'), c = q.get('card'), j = q.get('job');
+    var q = P().params, k = q.get('kind'), t = q.get('time'), c = q.get('card'), j = q.get('job'), x = q.get('mix');
+    var o = { time: time(t) ? t : '1d', b: Number(q.get('b')) || 0, part: Number(q.get('part')) || 0 };
+    if (x) {
+      var m = mixOf(x);
+      if (!m) return null;
+      o.mix = x; o.kind = m.kind || ''; if (m.card && card(m.card)) { o.card = m.card; o.job = card(m.card).job; } else if (m.job) o.job = m.job;
+      o.role = o.job && SM().job(o.job) ? SM().job(o.job).role : ((homeJob((m.add || [])[0]) || {}).role || P().role);
+      return o;
+    }
     if (!k || !kind(k) || (!c && !j)) return null;
-    var o = { kind: k, time: time(t) ? t : '1d', b: Number(q.get('b')) || 0, part: Number(q.get('part')) || 0 };
+    o.kind = k;
     if (c) { if (!card(c)) return null; o.card = c; o.job = card(c).job; } else { if (!SM().job(j)) return null; o.job = j; }
     o.role = (SM().job(o.job) || {}).role;
     return o;
   }
+  // Does this page's address name a plan (a kind, or a mix)? The pages load data/plans.js only then.
+  function inAddress() { var q = window.Prep && window.Prep.params; return !!(q && (q.get('kind') || q.get('mix'))); }
   // The kind of plan that covers a round of a family (the first kind that lists it), for the links from a study sheet.
   function kindOf(fam, round) { return (PL().kinds.filter(function (k) { return split((PL().rounds[fam] || {})[k.id]).indexOf(round) >= 0; })[0] || kind('tech')).id; }
   // The steps of block b: a piece of a subject to learn, a quiz on some subjects (n questions), or these question ids again.
@@ -367,6 +376,12 @@
   function redoHref(o, b, qids) { return P().href('quiz.html', 'ids=' + qids.join(',') + '&start=1' + ctx(o, b.num), o.role); }
   // The block with this number in a plan, and what comes after a piece of it: the next piece, or else the block's quiz.
   function block(plan, num) { return plan.blocks.filter(function (b) { return b.num === num; })[0] || null; }
+  // The block and piece of a subject in a plan (after its mode changed, its block number can change too).
+  function find(plan, id, part) {
+    var out = null;
+    plan.blocks.some(function (b) { return (b.pieces || []).some(function (p) { if (p.id === id && (p.of < 2 || p.part === (part || 1) || part > p.of)) { out = { block: b, piece: p }; return true; } return false; }); });
+    return out;
+  }
   function after(o, plan, num, id, part) {
     var b = block(plan, num), ps = (b && b.pieces) || [], i = -1;
     ps.forEach(function (p, n) { if (p.id === id && (p.of < 2 || p.part === (part || 1))) i = n; });
@@ -375,8 +390,8 @@
     if (b.quizN) return { href: quizHref(o, b, b.subjects, b.quizN), text: 'Next: the quiz on this block', at: i + 1, of: ps.length };
     return { href: href(o, '#b-' + num), text: 'Back to my plan', at: i + 1, of: ps.length };
   }
-  function key(o) { return (o.card ? 'card:' + o.card : 'job:' + o.job) + ':' + o.kind; }
-  function done(o, k) { return ((P().load().planDone || {})[key(o)] || {})[k] || ''; }
+  function key(o) { return o.mix ? 'mix:' + o.mix : (o.card ? 'card:' + o.card : 'job:' + o.job) + ':' + o.kind; }
+  function done(o, k) { return ((stored().planDone || {})[key(o)] || {})[k] || ''; }
   function tick(o, k, on) {
     P().update(function (s) {
       var all = s.planDone = s.planDone || {}, m = all[key(o)] = all[key(o)] || {};
@@ -384,16 +399,17 @@
     });
   }
   // The last plan opened: the start page offers it again.
-  function last() { return P().load().planPick || null; }
-  function remember(o) { P().update(function (s) { s.planPick = { card: o.card || '', job: o.card ? '' : o.job, kind: o.kind, time: o.time }; }); }
+  function last() { return stored().planPick || null; }
+  function remember(o) { P().update(function (s) { s.planPick = o.mix ? { mix: o.mix, time: o.time } : { card: o.card || '', job: o.card ? '' : o.job, kind: o.kind, time: o.time }; }); }
   function name(o) {
     var c = o.card && card(o.card), j = SM().job(o.job), k = kind(o.kind), t = time(o.time);
+    if (o.mix) return o.mix + ': ' + (t ? t.name : '');
     return (c ? c.employer + ', ' + c.title : j ? j.name : '') + ': ' + (k ? k.name.toLowerCase() : '') + ', ' + (t ? t.name : '');
   }
   // Quiz questions of these subjects that were last answered wrong (or with "I'm guessing"), from the answer log and the
   // older counts. cb(ids, answered): answered is how many of their questions have an answer at all.
   function missed(subjects, cb) {
-    var want = {}, last = {}, st = (P().load().qstats) || {};
+    var want = {}, last = {}, st = stored().qstats || {};
     subjects.forEach(function (id) { split(SM().picks(id).q).forEach(function (q) { want[q] = true; }); });
     P().answers(function (log) {
       log.forEach(function (e) { if (e.kind === 'quiz' && !e.repeat && want[e.id]) last[e.id] = e; });
@@ -405,7 +421,9 @@
 
   window.StudyPlan = {
     kind: kind, time: time, card: card, cardText: cardText, cardFile: cardFile, sheets: sheets, pool: pool, inKind: inKind, ranked: ranked,
-    itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, key: key, done: done, tick: tick,
-    kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, after: after, last: last, remember: remember, name: name, missed: missed, split: split
+    itemsOf: itemsOf, parts: parts, pieces: pieces, pack: pack, build: build, href: href, ctx: ctx, here: here, inAddress: inAddress, key: key, done: done, tick: tick,
+    kindOf: kindOf, stepHref: stepHref, quizHref: quizHref, redoHref: redoHref, block: block, find: find, after: after, last: last, remember: remember, name: name, missed: missed, split: split,
+    modeOf: modeOf, setMode: setMode, setModes: setModes, prepare: prepare, refresh: refresh, stateOf: stateOf, states: states, stateIn: stateIn, STATE: STATE, saidKeys: saidKeys,
+    mixes: mixes, mixOf: mixOf, freeName: freeName, saveMix: saveMix, dropMix: dropMix, homeJob: homeJob, moreCount: moreCount, mixRanked: mixRanked
   };
 })();
