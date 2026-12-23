@@ -181,11 +181,11 @@ Missing from the site:
 The Pacific hours wish is the main screen-out risk; the missing customer success title and expansion selling are the main interview risks.
 
 ### Cited Findings
-- Pacific time zone or Pacific hours wanted; the candidate answered No to the Pacific question (as of 2026-12-23; evaluation report; [posting](https://job-boards.greenhouse.io/imanage/jobs/4563437009))
+- Pacific time zone or Pacific hours wanted, and the form asks "Are you located in the Pacific Time Zone (PT)?" (as of 2026-12-23; [posting](https://job-boards.greenhouse.io/imanage/jobs/4563437009) and its Greenhouse form questions, read 2026-12-23). For the answer given, check the tracker note.
 - Expansion and outreach to new business groups for Sales are named duties (as of 2026-12-22; posting)
 - Law firm experience, JD or paralegal preferred, not required (as of 2026-12-22; posting)
 - Travel 4 to 5 times a year (as of 2026-12-22; posting)
-- No clearance or citizenship line; "not eligible for employment visa sponsorship now or in the future", which a green card holder meets (as of 2026-12-22; posting)
+- No clearance or citizenship line; applicants must be legally authorized to work in the United States, and the job is "not eligible for employment visa sponsorship now or in the future" (as of 2026-12-23; posting). If work authorization comes up, settle it at the first call (site subject `hire-auth`).
 - Two applications per 30 days at iManage; this one counts (as of 2026-12-22; posting)
 - Slow or missing follow-up is a repeated candidate complaint. [candidate reports only] ([Glassdoor AI summary](https://www.glassdoor.com/Interview/iManage-Customer-Success-Manager-Interview-Questions-EI_IE1311409.0,7_KO8,32.htm); [Glassdoor review](https://www.glassdoor.com/Interview/iManage-Interview-E1311409-RVW85581541.htm))
 

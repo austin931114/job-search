@@ -1,6 +1,6 @@
 # Solera Health, Client Success Manager (tracker #170): research notes for the interview card
 
-Researched 2026-12-23. Inputs read: `career-data/reports/170-solera-health-2026-12-23.md`, `career-data/jds/170-2026-12-23_solera-health_client-success-manager.md`. Posting: https://job-boards.greenhouse.io/solera/jobs/8508306 (Remote, United States; 5% travel; pay not posted; posted 2026-12-22). Status in the report: Applied 2026-12-23 (batch 5; salary answer $100,000 to $125,000). The study site (`site/data/`) says nothing about Solera Health (grep found no file). Solera's Greenhouse board lists only this one job (checked 2026-12-23 through the public board API).
+Researched 2026-12-23. Inputs read: `career-data/reports/170-solera-health-2026-12-23.md`, `career-data/jds/170-2026-12-23_solera-health_client-success-manager.md`. Posting: https://job-boards.greenhouse.io/solera/jobs/8508306 (Remote, United States; 5% travel; pay not posted; posted 2026-12-22). Status in the report: Applied 2026-12-23 (batch 5). The study site (`site/data/`) says nothing about Solera Health (grep found no file). Solera's Greenhouse board lists only this one job (checked 2026-12-23 through the public board API).
 
 Name warning: Glassdoor and search engines mix Solera Health (Glassdoor employer id E1110548) with Solera Holdings, an unrelated auto claims software company (E42515, Westlake, Texas). Only E1110548 reviews are used here.
 
