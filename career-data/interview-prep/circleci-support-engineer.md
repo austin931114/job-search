@@ -104,22 +104,22 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 In order of importance:
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: half the job is building and fixing support agents.
 - More important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: testing agent answers for accuracy is a listed duty.
+- More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: agents answer from sources and help articles that you keep current, a named duty.
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: the old reports describe a walkthrough of each troubleshooting step.
+- More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: reading logs and writing scripts to reproduce problems are required.
 - More important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad`: kubectl and failing installs are named in the posting.
+- More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Helm and self-hosted installs are required; Helm is covered here.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: the product is CI/CD, and a build that turns red with no code change is a typical ticket.
 - More important: [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin) `signin`: SSO and OAuth troubleshooting is named, and it is a gap.
 - More important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: incident updates and handoffs across time zones.
+- More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: incident updates and the on-call rotation are named.
 - More important: [Docker](../../site/subject.html?id=docker) `docker`: named in the posting and in the old take-home.
-- Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`: Helm is covered here.
-- Less important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: an agent's sources and help articles.
-- Less important: [TLS and certificates](../../site/subject.html?id=tls) `tls`: certificate failures in builds.
-- Less important: [DNS](../../site/subject.html?id=dns) `dns`: builds that fail on name lookups.
-- Less important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: scripts that reproduce a problem.
-- Less important: [Git](../../site/subject.html?id=git) `git`: code hosting and checkouts.
-- Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: on-call and incident updates.
+- More important: [Git](../../site/subject.html?id=git) `git`: Git and code hosting sign-in are required.
+- More important: [DNS](../../site/subject.html?id=dns) `dns`: networking basics are required and a gap; builds that fail on name lookups.
+- More important: [TLS and certificates](../../site/subject.html?id=tls) `tls`: certificate problems are a nice to have, and security basics are required.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting names iOS code signing, support bundles and identity providers, which are gaps for you.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "why support" after engineering work.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a gap is that your CV has no support title, and the posted band is below your usual target (report 022).
-- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the gaps name iOS signing tools (Xcode, Fastlane) and identity providers you have not used.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no support reports either way; the posting names no algorithms, and only a 2025 Senior Software Engineer screen had one ([18]).
 
 Missing from the site:

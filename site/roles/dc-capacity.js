@@ -79,7 +79,9 @@ window.ROLES.push({
       "guides": [
         "dcc-mrp",
         "dcc-freight",
-        "dcc-forecast"
+        "dcc-forecast",
+        "dcc-demand",
+        "dcc-case"
       ]
     },
     {
@@ -201,6 +203,14 @@ window.ROLES.push({
         [
           "Forecasts",
           "guide.html#dcc-forecast"
+        ],
+        [
+          "Demand",
+          "guide.html#dcc-demand"
+        ],
+        [
+          "Cases",
+          "guide.html#dcc-case"
         ]
       ],
       "topics": [

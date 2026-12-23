@@ -103,16 +103,16 @@ In order of importance:
 - More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: launch readiness with testing, approvals and go-live.
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: seven partner teams and documented handoffs.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: procedures and client notices.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the posting asks for clear training and client communications on complex changes.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: supported-asset data reconciled against approved sources.
 - More important: [Find risks before they hurt](../../site/subject.html?id=ready) `ready`: name the biggest risks in a launch plan.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: AI or automation without weakening controls.
-- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why custody, honestly.
+- More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: the posting asks when to escalate and names post-launch monitoring; client updates during a disruption.
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the tenet questions; Coinbase's guide says the recruiter checks tenet fit ([4]).
+- More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: Coinbase's guide says the recruiter asks how the mission resonates and about crypto ([4]); why custody, honestly.
+- More important: [Excel](../../site/subject.html?id=excel) `excel`: trackers and spreadsheets are required; already a strength.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the gaps are launch coordination and custody; report 138 calls it the right level with the wrong background so far.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the tenet questions.
-- Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: client impact for non-technical partners.
-- Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: client updates during a disruption.
-- Less important: [Excel](../../site/subject.html?id=excel) `excel`: trackers and spreadsheets are required; already a strength.
-- Less important: [Online tests](../../site/subject.html?id=tests) `tests`: the reasoning assessment.
+- Less important: [Online tests](../../site/subject.html?id=tests) `tests`: the reasoning assessment; one timed practice set is the preparation.
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how operations and program loops run.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer says so. Coinbase's guide gives coding tests (CodeSignal, live coding) only to Product, Engineering and Design roles, and other roles get a work trial ([4]); report 138 also expects no coding test ([2]).
 
