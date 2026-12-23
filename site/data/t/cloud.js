@@ -32,7 +32,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:snowflake-virtual-warehouse"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -61,7 +62,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:snowflake-multi-cluster-warehouse"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "snowflake-micro-partition",
@@ -93,7 +97,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:snowflake-micro-partition"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -127,7 +132,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:snowflake-clustering-key"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -157,7 +163,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:snowflake-time-travel"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "snowflake-zero-copy-clone",
@@ -186,7 +195,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:snowflake-zero-copy-clone"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "snowflake-result-cache",
@@ -217,7 +229,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:snowflake-result-cache"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -247,7 +260,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:snowflake-stream"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "snowflake-dynamic-table",
@@ -276,7 +292,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:snowflake-dynamic-table"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "snowpipe",
@@ -304,7 +323,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:snowpipe"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "snowflake-flatten",
@@ -333,7 +355,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:snowflake-flatten"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "delta-lake",
@@ -363,7 +388,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:delta-lake"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "delta-transaction-log",
@@ -390,7 +418,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:delta-transaction-log"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "delta-vacuum",
@@ -415,7 +446,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:delta-vacuum"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "delta-optimize",
@@ -442,7 +476,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:delta-optimize"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "delta-merge",
@@ -470,7 +507,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:delta-merge"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "delta-schema-evolution",
@@ -499,7 +539,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:delta-schema-evolution"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "liquid-clustering",
@@ -529,7 +572,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:liquid-clustering"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "medallion-architecture",
@@ -566,7 +612,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "less",
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -594,7 +641,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:unity-catalog"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "auto-loader",
@@ -623,7 +673,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:auto-loader"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "lakeflow-pipelines",
@@ -653,7 +706,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:lakeflow-pipelines"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "apache-iceberg",
@@ -681,7 +737,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:apache-iceberg"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "avro",
@@ -708,7 +767,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:avro"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "adls-hierarchical-namespace",
@@ -737,7 +799,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:adls-hierarchical-namespace"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "microsoft-fabric",
@@ -770,7 +835,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:microsoft-fabric"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -803,7 +869,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:bigquery-partitioned-table"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -836,7 +903,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:bigquery-clustered-table"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {

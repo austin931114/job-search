@@ -34,7 +34,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-01"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -70,7 +71,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-02"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -106,7 +108,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-03"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -141,7 +144,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-04"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -176,7 +180,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-05"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -211,7 +216,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-06"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -247,7 +253,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-07"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -282,7 +289,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-08"
     ],
     "imp": {
-      "bi-ae": "skip"
+      "bi-ae": "skip",
+      "data-ai": "skip"
     }
   },
   {
@@ -317,7 +325,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-09"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -352,7 +361,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-10"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -387,7 +397,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-11"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -423,7 +434,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-12"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -458,7 +470,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-13"
     ],
     "imp": {
-      "bi-ae": "skip"
+      "bi-ae": "skip",
+      "data-ai": "skip"
     }
   },
   {
@@ -494,7 +507,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:mod-14"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {

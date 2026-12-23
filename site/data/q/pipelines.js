@@ -35,7 +35,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:pipe-01"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -70,7 +71,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:pipe-02"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -102,7 +104,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/timetable.html",
     "from": [
       "data-ai-prep:pipe-03"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "pipe-04",
@@ -136,7 +141,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:pipe-04"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -169,7 +175,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/sensors.html",
     "from": [
       "data-ai-prep:pipe-05"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "pipe-06",
@@ -200,7 +209,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html",
     "from": [
       "data-ai-prep:pipe-06"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "pipe-07",
@@ -231,7 +243,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/xcoms.html",
     "from": [
       "data-ai-prep:pipe-07"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "pipe-08",
@@ -262,7 +277,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html",
     "from": [
       "data-ai-prep:pipe-08"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "pipe-09",
@@ -293,7 +311,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://airflow.apache.org/docs/apache-airflow/stable/howto/deadline-alerts.html",
     "from": [
       "data-ai-prep:pipe-09"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "pipe-10",
@@ -328,7 +349,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:pipe-10"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -363,7 +385,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:pipe-11"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -398,7 +421,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:pipe-12"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -434,7 +458,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:pipe-13"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -466,7 +491,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.databricks.com/aws/en/ldp/expectations",
     "from": [
       "data-ai-prep:pipe-14"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "pipe-15",
@@ -498,7 +526,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.delta.io/delta-constraints/",
     "from": [
       "data-ai-prep:pipe-15"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "ae-pipe-01",

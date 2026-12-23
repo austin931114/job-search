@@ -37,6 +37,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "datacenter-ops-prep:an-03"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "less"
     }
   },
@@ -72,6 +73,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:ex-02"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "less"
     }
   },
@@ -107,6 +109,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:ex-04"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "less"
     }
   },
@@ -142,6 +145,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:ex-05"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -177,6 +181,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:ex-06"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -212,6 +217,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:ex-07"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "less"
     }
   },
@@ -247,6 +253,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:ex-08"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -257,7 +264,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "excel"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "q": "`XLOOKUP` finds a station's city by ID. The station list holds ID S2 twice, with two different cities. What happens?",
     "o": [
@@ -276,11 +284,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It returns one match.",
       "It does not know which one is newer."
     ],
-    "s": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929",
+    "s": "https://support.microsoft.com/en-us/excel/functions/xlookup-function",
     "from": [
       "bi-ae:ae-ex-01"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -291,7 +300,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "excel"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "q": "Every month you clean the same export: delete two columns, fix the dates, remove test rows. What saves the most time and mistakes?",
     "o": [

@@ -330,7 +330,8 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:sql-s01"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -363,7 +364,8 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:sql-s02"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -396,7 +398,8 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:sql-s03"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -431,7 +434,8 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:sql-s04"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -465,7 +469,8 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:sql-s05"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -499,7 +504,8 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:sql-s06"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -533,7 +539,8 @@ window.SCEN = (window.SCEN || []).concat([
       "data-ai-prep:sql-s07"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {

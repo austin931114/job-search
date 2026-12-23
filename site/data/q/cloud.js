@@ -34,7 +34,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:cloud-01"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -70,7 +71,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:cloud-02"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -102,7 +104,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.snowflake.com/en/user-guide/data-time-travel",
     "from": [
       "data-ai-prep:cloud-03"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "cloud-04",
@@ -136,7 +141,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:cloud-04"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -169,7 +175,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.snowflake.com/en/user-guide/streams-intro",
     "from": [
       "data-ai-prep:cloud-05"
-    ]
+    ],
+    "imp": {
+      "data-ai": "more"
+    }
   },
   {
     "id": "cloud-06",
@@ -201,7 +210,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.databricks.com/aws/en/delta/history",
     "from": [
       "data-ai-prep:cloud-06"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "cloud-07",
@@ -232,7 +244,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.databricks.com/aws/en/delta/optimize",
     "from": [
       "data-ai-prep:cloud-07"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "cloud-08",
@@ -263,7 +278,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.databricks.com/aws/en/delta/clustering",
     "from": [
       "data-ai-prep:cloud-08"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "cloud-09",
@@ -294,7 +312,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.databricks.com/aws/en/delta/merge",
     "from": [
       "data-ai-prep:cloud-09"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "cloud-10",
@@ -326,7 +347,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.databricks.com/aws/en/delta/schema-validation",
     "from": [
       "data-ai-prep:cloud-10"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "cloud-11",
@@ -357,7 +381,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.databricks.com/aws/en/query/formats/avro",
     "from": [
       "data-ai-prep:cloud-11"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "cloud-12",
@@ -388,7 +415,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
     "from": [
       "data-ai-prep:cloud-12"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "cloud-13",
@@ -402,7 +432,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support"
     ],
     "imp": {
-      "support": "more"
+      "support": "more",
+      "data-ai": "less"
     },
     "q": "An Athena table holds 1.2 TB of gzip-compressed CSV logs in one S3 prefix with no partitions. Nearly every query filters on the last 7 days and reads 4 of 60 columns. Which two changes cut the bytes Athena scans? (Select two.)",
     "o": [
@@ -457,7 +488,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html",
     "from": [
       "data-ai-prep:cloud-14"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "cloud-15",
@@ -492,7 +526,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:cloud-15"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -524,7 +559,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "s": "https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-namespace",
     "from": [
       "data-ai-prep:cloud-16"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "ae-cloud-01",

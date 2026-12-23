@@ -32,7 +32,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-model"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -65,7 +66,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-ref"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -99,7 +101,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-source"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -132,7 +135,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-dag"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -168,7 +172,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-staging-layer"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -202,7 +207,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-materialization"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -236,7 +242,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-ephemeral"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -270,7 +277,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-incremental-model"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -302,7 +310,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-unique-key"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -337,7 +346,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-incremental-strategy"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -369,7 +379,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-microbatch"
     ],
     "imp": {
-      "bi-ae": "skip"
+      "bi-ae": "skip",
+      "data-ai": "skip"
     }
   },
   {
@@ -402,7 +413,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-full-refresh"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -436,7 +448,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-on-schema-change"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -471,7 +484,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-data-test"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -505,7 +519,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-unit-test"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -539,7 +554,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-contract"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -573,7 +589,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-snapshot"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -607,7 +624,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-hard-deletes"
     ],
     "imp": {
-      "bi-ae": "skip"
+      "bi-ae": "skip",
+      "data-ai": "skip"
     }
   },
   {
@@ -642,7 +660,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-build"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -677,7 +696,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-graph-operators"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -711,7 +731,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-slim-ci"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -746,7 +767,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-jinja-macro"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -781,7 +803,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dbt-versions"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {

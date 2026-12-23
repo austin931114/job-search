@@ -23,13 +23,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "from": [
       "bi-ae:t-system-of-record"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -57,13 +59,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "from": [
       "bi-ae:t-reconciliation"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -90,13 +94,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "from": [
       "bi-ae:t-cut-off-rule"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -124,13 +130,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "from": [
       "bi-ae:t-gross-net-amount"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -156,13 +164,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "from": [
       "bi-ae:t-as-reported-restated"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -186,13 +196,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "from": [
       "bi-ae:t-variance-bridge"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -216,13 +228,15 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "from": [
       "bi-ae:t-reconcile-tolerance"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   }
 ]);

@@ -438,7 +438,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "stats"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "q": "An A/B test should split people 50/50. You planned 5,000 in each group and got 5,210 and 4,790. What do you do?",
     "o": [
@@ -462,7 +463,280 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-st-03"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-st-01",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "You plan an A/B test on spend per customer. The standard deviation is $40, and you want to detect a change of $2. Using the rule of thumb n = 16 x (standard deviation squared) / (change squared) for each group, at 95% confidence and 80% power, how many customers do you need in each group?",
+    "o": [
+      "About 320",
+      "About 1,600",
+      "About 6,400",
+      "About 25,600"
+    ],
+    "a": [
+      2
+    ],
+    "e": "n = 16 x 40 squared / 2 squared = 16 x 1,600 / 4 = 6,400 customers in each group. Kohavi and coauthors give this rule for 95% confidence and 80% power, and use 21 in place of 16 for 90% power. The change enters squared, so to detect a change half as large ($1) you need 4 times the customers: 25,600 in each group.",
+    "w": [
+      "That is 16 x 40 / 2, without squaring. Both the standard deviation and the change are squared.",
+      "That is 40 squared alone. The rule multiplies by 16 and divides by the change squared.",
+      "",
+      "That is the number for a $1 change. Halving the change multiplies the sample by 4."
+    ],
+    "s": "https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf",
+    "from": [
+      "analyst-interview:ana-st-01"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-st-02",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A test plan says the test has 80% power to detect a lift of 0.5 percentage points in conversion. What does that mean?",
+    "o": [
+      "There is an 80% chance that the new page is better",
+      "If the true lift is 0.5 points, the test will show a statistically significant result about 80% of the time",
+      "80% of users will see the new page",
+      "The result will be significant at the 80% confidence level"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Power is the probability of correctly rejecting the null hypothesis when it is false: the chance that the test detects an effect of the stated size when the effect is really there. It equals 1 minus the Type II error rate. A test with low power often misses real effects, so \"no significant difference\" from a small test is weak evidence that nothing changed.",
+    "w": [
+      "Power is not the chance that the new page is better. It assumes a true lift of a given size and asks how often the test would detect it.",
+      "",
+      "That is the traffic split, a separate choice.",
+      "The confidence level, often 95%, sets the false positive rate. Power is about missing a real effect."
+    ],
+    "s": "https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf",
+    "from": [
+      "analyst-interview:ana-st-02"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-st-03",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "Match each result to a test. Result 1: counts of approved and declined applications under two versions of a page. Result 2: average basket value per user in two groups of about 4,000 users each. Which pairing fits?",
+    "o": [
+      "Result 1: two-sample t-test. Result 2: chi-square test.",
+      "Result 1: chi-square test of independence. Result 2: two-sample t-test.",
+      "Both: chi-square tests",
+      "Both: paired t-tests"
+    ],
+    "a": [
+      1
+    ],
+    "e": "A chi-square test of independence asks whether the split between categories (approved or declined) depends on the group, using a table of observed counts. A two-sample t-test asks whether two group means are equal, so it fits an average such as basket value. Use a paired t-test only when the same units are measured twice, such as the same users before and after a change.",
+    "w": [
+      "Swapped. A chi-square test works on counts in categories, and a t-test compares means.",
+      "",
+      "Basket value is a measurement in dollars, not a count in categories.",
+      "A paired test needs the same users measured twice. These groups hold different users."
+    ],
+    "s": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chi2_contingency.html",
+    "from": [
+      "analyst-interview:ana-st-03"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "ana-st-04",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A 2 x 2 table compares fraud flags under an old rule and a new rule. One cell has an expected count of 3. What should you do before you trust a chi-square p-value?",
+    "o": [
+      "Nothing: the chi-square test works for any table",
+      "Use a t-test on the counts instead",
+      "Note that a common guideline asks for expected counts of at least 5 in every cell, and use an exact test, such as Fisher's exact test, for a small 2 x 2 table",
+      "Double every count so that each cell is large enough"
+    ],
+    "a": [
+      2
+    ],
+    "e": "SciPy's documentation for chi2_contingency says an often quoted guideline is to use the test only if the observed and expected frequencies in each cell are at least 5. For a small 2 x 2 table it points to fisher_exact, an exact test that does not rely on that large-sample approximation. The expected count of a cell is its row total times its column total, divided by the grand total.",
+    "w": [
+      "The p-value rests on an approximation that is poor when expected counts are small.",
+      "A t-test compares means of measurements. It does not fix a small table of counts.",
+      "",
+      "Doubling invents data and makes the result look more certain than it is."
+    ],
+    "s": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chi2_contingency.html",
+    "from": [
+      "analyst-interview:ana-st-04"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-st-05",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A test report shows 20 metrics, each tested at the 5% level. Suppose the change truly did nothing to any of them. About how many metrics would you expect to show a significant change anyway?",
+    "o": [
+      "None, because the change did nothing",
+      "About 1",
+      "About 5",
+      "About 10"
+    ],
+    "a": [
+      1
+    ],
+    "e": "At a 5% level, each metric with no real change still has a 1 in 20 chance of a false positive, so 20 metrics give about 1 by chance. If the metrics are independent, the chance of at least one false positive is about 64% (1 minus 0.95 to the power 20). Microsoft's experimentation team makes the same point about cutting results into 20 segments. Name one primary metric before the test and treat other moves as leads to check, or use a correction such as Bonferroni, which divides 5% by the number of tests.",
+    "w": [
+      "A 5% level means about 1 in 20 tests of nothing comes out significant by chance.",
+      "",
+      "5% of 20 metrics is 1, not 5.",
+      "That would be a 50% false positive rate."
+    ],
+    "s": "https://www.microsoft.com/en-us/research/uploads/prod/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf",
+    "from": [
+      "analyst-interview:ana-st-05"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-st-06",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A new checkout page raises purchases per visitor by 2%, and the result is significant. Page load time, which your team set as a guardrail metric, rose from 1.8 to 3.5 seconds. What do you report?",
+    "o": [
+      "Ship it: only the main metric decides",
+      "Ignore load time, because the test was not designed to measure it",
+      "The main metric improved, but a guardrail got much worse, so flag it and do not call it a clean win until the slowdown is understood or fixed",
+      "Rerun the test until load time no longer looks worse"
+    ],
+    "a": [
+      2
+    ],
+    "e": "Microsoft's experimentation team describes guardrail metrics as metrics that do not show whether a feature succeeded, but that you do not want to harm much when you decide to ship. Their example is page load time: small slowdowns can be expected, but large ones are generally not allowed. The main decision metric is called the Overall Evaluation Criterion (OEC). Report both, and name the trade-off.",
+    "w": [
+      "Guardrails exist so that a win on the main metric cannot hide serious harm elsewhere.",
+      "The team chose load time as a guardrail before the test. Watching it is exactly what it is for.",
+      "",
+      "Rerunning until you get the result you want raises the chance of a false result, and the slowdown is still there."
+    ],
+    "s": "https://www.microsoft.com/en-us/research/uploads/prod/2020/08/2017-08-KDDMetricInterpretationPitfalls.pdf",
+    "from": [
+      "analyst-interview:ana-st-06"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-st-07",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A change to the checkout page was tested on all site visitors, but only about 10% of visitors ever reach checkout. To measure its effect on purchases, which users should you analyze?",
+    "o": [
+      "All visitors, because more data always gives more power",
+      "Visitors in both groups who reached the checkout page",
+      "Only visitors in the new version who reached checkout",
+      "Only visitors who bought something"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Kohavi and coauthors advise that if you change the checkout page, you analyze only users who got to the page, because everyone else adds noise and makes the effect harder to detect. Apply the same filter to both groups, so you still compare like with like. The 90% who never saw checkout could not be affected by the change.",
+    "w": [
+      "Users who never saw the change add noise, not information, so the test loses power.",
+      "",
+      "You need the same filter in the control group, or you compare different kinds of users.",
+      "Filtering on the outcome removes the very difference you want to measure."
+    ],
+    "s": "https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf",
+    "from": [
+      "analyst-interview:ana-st-07"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-st-08",
+    "t": "stats",
+    "topics": [
+      "stats"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A test of a reminder email gives a 95% confidence interval for the change in on-time payments of +0.2 to +1.4 percentage points. The email pays for itself only if the lift is at least 1 point. What do you tell the manager?",
+    "o": [
+      "The email pays for itself, because the result is significant",
+      "There is no effect, because the interval includes 1",
+      "The lift is very likely above zero, but the data fit anything from 0.2 to 1.4 points, so it is not yet clear that the email pays for itself",
+      "The true lift is 0.8 points"
+    ],
+    "a": [
+      2
+    ],
+    "e": "A confidence interval gives a range of plausible values for the size of the effect, while the test only says whether there is a difference. Zero is outside this interval, so the lift is significant at the 5% level. But the threshold that matters for the decision, 1 point, sits inside the interval. Say both, then suggest a next step: a larger test, or a cheaper email that pays off at a smaller lift.",
+    "w": [
+      "Significant only means the lift is probably above zero. Much of the interval is below the 1 point you need.",
+      "An interval that includes 1 means 1 is plausible. It does not mean the effect is zero.",
+      "",
+      "0.8 is the middle of the interval, the best single estimate, but the true lift could be anywhere in the range."
+    ],
+    "s": "https://ai.stanford.edu/~ronnyk/2009controlledExperimentsOnTheWebSurvey.pdf",
+    "from": [
+      "analyst-interview:ana-st-08"
+    ],
+    "imp": {
+      "analyst": "more"
     }
   }
 ]);

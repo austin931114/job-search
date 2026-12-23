@@ -33,7 +33,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:airflow-dag"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -65,7 +66,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:airflow-sensor"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "airflow-deferrable",
@@ -96,7 +100,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:airflow-deferrable"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "airflow-data-interval",
@@ -128,7 +135,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:airflow-data-interval"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "airflow-timetable",
@@ -158,7 +168,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:airflow-timetable"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "airflow-catchup",
@@ -190,7 +203,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:airflow-catchup"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -227,7 +241,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "less",
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -256,7 +271,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:airflow-depends-on-past"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "airflow-trigger-rule",
@@ -289,7 +307,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:airflow-trigger-rule"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "airflow-xcom",
@@ -318,7 +339,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:airflow-xcom"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "airflow-pool",
@@ -349,7 +373,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:airflow-pool"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "airflow-asset",
@@ -380,7 +407,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:airflow-asset"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "airflow-task-mapping",
@@ -409,7 +439,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:airflow-task-mapping"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "airflow-deadline-alert",
@@ -439,7 +472,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:airflow-deadline-alert"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "pipe-idempotency",
@@ -475,7 +511,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "more",
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -514,7 +551,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "less",
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -546,7 +584,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:pipe-elt"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -585,7 +624,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "solutions"
     ],
     "imp": {
-      "solutions": "less"
+      "solutions": "less",
+      "data-ai": "more"
     },
     "from": [
       "data-ai-prep:pipe-cdc",
@@ -630,7 +670,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:pipe-schema-evolution"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   },
   {
     "id": "pipe-openlineage",
@@ -659,7 +702,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:pipe-openlineage"
-    ]
+    ],
+    "imp": {
+      "data-ai": "skip"
+    }
   },
   {
     "id": "dq-checks",
@@ -693,7 +739,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dq-checks"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -743,7 +790,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       }
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -779,7 +827,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dq-freshness"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -812,7 +861,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dq-write-audit-publish"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -848,7 +898,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dq-expectations"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -880,6 +931,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "from": [
       "data-ai-prep:dq-delta-constraint"
-    ]
+    ],
+    "imp": {
+      "data-ai": "less"
+    }
   }
 ]);

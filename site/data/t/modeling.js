@@ -46,7 +46,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       }
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -80,7 +81,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:dimensional-four-step"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -135,7 +137,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "more",
-      "solutions": "more"
+      "solutions": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -168,7 +171,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:transaction-fact-table"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -202,7 +206,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:periodic-snapshot-fact"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -236,7 +241,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:accumulating-snapshot-fact"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -270,7 +276,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:factless-fact-table"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -305,7 +312,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:additive-fact"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -340,7 +348,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:semi-additive-fact"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -375,7 +384,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:non-additive-fact"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -408,7 +418,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:surrogate-key"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -443,7 +454,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:natural-key"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -477,7 +489,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:date-dimension"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -510,7 +523,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:degenerate-dimension"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -544,7 +558,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:junk-dimension"
     ],
     "imp": {
-      "bi-ae": "skip"
+      "bi-ae": "skip",
+      "data-ai": "skip"
     }
   },
   {
@@ -578,7 +593,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:role-playing-dimension"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -611,7 +627,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:conformed-dimension"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -644,7 +661,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:bus-matrix"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -679,7 +697,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:snowflake-dimension"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -714,7 +733,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:bridge-table"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -767,7 +787,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       }
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -802,7 +823,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:scd-type-2"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -837,7 +859,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:late-arriving-fact"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -871,7 +894,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data-ai-prep:snapshot-type-2-columns"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {

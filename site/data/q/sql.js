@@ -156,7 +156,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:sql-02"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -686,7 +687,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:sql-01"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -722,7 +724,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:sql-03"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -760,7 +763,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "analyst-prep:sql-06"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -796,7 +800,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:sql-05"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -815,7 +820,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "support": "more",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     },
     "q": "A report lists customers who never ordered. One order has no customer. What does the query return?",
     "x": "customers          orders\nid | name          order_id | customer_id\n1  | ana           10       | 1\n2  | ben           11       | 1\n3  | cy            12       | NULL\n\nSELECT name FROM customers\nWHERE id NOT IN (SELECT customer_id FROM orders);",
@@ -857,7 +863,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "support": "more",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     },
     "q": "PostgreSQL rejects this query. Which rewrite returns each customer whose payments sum to more than 100 (ana 120, ben 150)?",
     "x": "payments\ncustomer | amount\nana      | 80\nana      | 40\nben      | 150\ncy       | 30\n\nSELECT customer, SUM(amount) AS total\nFROM payments\nWHERE total > 100\nGROUP BY customer;",
@@ -898,7 +905,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "imp": {
       "support": "more",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     },
     "q": "The goal is every user with their paid amount, or NULL if they have none. The query returns only ana. What fixes it?",
     "x": "users        pays\nid | name    user_id | status   | amt\n1  | ana     1       | paid     | 50\n2  | ben     1       | refunded | 20\n3  | cy      2       | refunded | 30\n\nSELECT u.name, p.amt\nFROM users u\nLEFT JOIN pays p ON p.user_id = u.id\nWHERE p.status = 'paid';",
@@ -942,7 +950,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "solutions": "more",
       "support": "more",
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     },
     "q": "Revenue per customer should be ana 140 and ben 70. The query shows ana 340. What is wrong?",
     "x": "ord                            items\norder_id | customer | total     order_id | sku\n1        | ana      | 100       1        | x\n2        | ana      | 40        1        | y\n3        | ben      | 70        1        | z\n                                2        | x\n                                3        | y\n\nSELECT o.customer, SUM(o.total) AS revenue,\n       COUNT(i.sku) AS n_items\nFROM ord o JOIN items i ON i.order_id = o.order_id\nGROUP BY o.customer;",
@@ -1002,7 +1011,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:sql-10"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -1038,7 +1048,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:sql-11"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -1076,7 +1087,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "solutions-prep:sql-06"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -1112,7 +1124,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:sql-13"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -1148,7 +1161,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:sql-14"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -1184,7 +1198,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:sql-15"
     ],
     "imp": {
-      "bi-ae": "skip"
+      "bi-ae": "skip",
+      "data-ai": "skip"
     }
   },
   {
@@ -1220,7 +1235,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:sql-16"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "less"
     }
   },
   {
@@ -1256,7 +1272,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:sql-17"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -1293,7 +1310,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "data-ai-prep:sql-18"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {

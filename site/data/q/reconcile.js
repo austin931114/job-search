@@ -9,7 +9,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "q": "Finance says October revenue is lower than your dashboard. What do you do first?",
     "o": [
@@ -33,7 +34,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-rec-01"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -43,7 +45,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "q": "You match two monthly sales reports by order ID. Almost every order that is in only one of them was placed on the first or last day of a month. Which cause fits best?",
     "o": [
@@ -67,7 +70,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-rec-02"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -77,7 +81,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "q": "You compare November fees by session. The total gap is only $1. What should you conclude?",
     "x": "session_id | dash_amount | ledger_amount | gap\n103        | NULL        | 5             |  -5\n105        | 10          | 4             |   6",
@@ -102,7 +107,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-rec-03"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -112,7 +118,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "q": "You want every order that is in only one of two systems, whichever side it is missing from. Which join do you start with?",
     "o": [
@@ -136,7 +143,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-rec-04"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -146,7 +154,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "q": "After you join orders to payments, your total is higher than finance's, and some order IDs appear twice. What is the quickest proof of the cause?",
     "o": [
@@ -170,7 +179,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-rec-05"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -181,7 +191,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "modeling"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "q": "Last night a customer's region was overwritten in the customer table. This morning, last year's sales by region differ from the report everyone saved. Which statement is right?",
     "o": [
@@ -205,7 +216,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-rec-06"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -216,7 +228,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "metrics"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "q": "Active drivers were 2 in October and 3 in November. A report for the two months together shows 3, not 5. Which number is wrong?",
     "o": [
@@ -240,7 +253,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-rec-07"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -250,7 +264,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "q": "Two numbers disagree, the meeting is in an hour, and you have not found the cause. What do you send?",
     "o": [
@@ -274,7 +289,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-rec-08"
     ],
     "imp": {
-      "bi-ae": "more"
+      "bi-ae": "more",
+      "data-ai": "more"
     }
   },
   {
@@ -284,7 +300,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "q": "Your report is about 3% higher than finance's, on every day of every month. Which cause do you test first?",
     "o": [
@@ -308,7 +325,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-rec-09"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   },
   {
@@ -318,7 +336,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "reconcile"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "data-ai"
     ],
     "q": "When should you agree on how large a gap you will leave unexplained?",
     "o": [
@@ -342,7 +361,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "bi-ae:ae-rec-10"
     ],
     "imp": {
-      "bi-ae": "less"
+      "bi-ae": "less",
+      "data-ai": "more"
     }
   }
 ]);
