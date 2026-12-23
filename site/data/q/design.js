@@ -1917,7 +1917,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "Live, the model always predicts the future from the past, and a split by time copies that. scikit-learn's TimeSeriesSplit always tests on rows that come after the training rows. Fitting scaling or other cleaning on the training rows only keeps the test from seeing the future.",
+    "e": "Live, the model always predicts the future from the past, and a split by time copies that. scikit-learn's TimeSeriesSplit always tests on rows that come after the training rows. Fitting scaling or other cleaning on the training rows only keeps the test from seeing the future. A label that looks ahead, such as a cancel in the next month, needs a gap of that length between the training rows and the test rows too, so that no training label reaches into the test months: TimeSeriesSplit has a gap setting for this.",
     "w": [
       "Shuffled folds assume that rows do not depend on each other. With data over time, the test peeks at the future and looks better than real use.",
       "That measures memory, not prediction, and it hides overfitting.",

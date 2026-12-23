@@ -178,7 +178,7 @@ window.SCEN = (window.SCEN || []).concat([
       "Starts from the decision: 400 calls each Monday, so the list and its timing come first.",
       "Defines the label and the moment, for example a cancel within 30 days after the Monday it is scored.",
       "Uses only features known on that Monday, and names one that would leak, such as the cancel reason.",
-      "Splits by time: trains on the older months and tests on the latest ones.",
+      "Splits by time: trains on the older months and tests on the latest ones, with a gap as long as the 30-day label between them.",
       "Counts how many of the top 400 cancel, or uses recall, instead of accuracy, because only about 3% cancel.",
       "Compares the model with a simple rule that the team could use today.",
       "Scores once a week into a table, with no live endpoint, and gives each name a reason the caller can use.",

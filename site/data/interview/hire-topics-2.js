@@ -10,7 +10,7 @@
       group: "hard",
       imp: "more",
       title: "Why did you leave, and what have you done since?",
-      what: "Recruiters ask it in nearly every first call, and the hiring manager often asks again. Layoffs were common: US employers announced 1.2 million job cuts in 2025, and tech cuts from January to November 2026 were 16% above the same months of 2025. [[challenger25 challenger26]] In November 2026, 28% of unemployed people had been looking for 27 weeks or more. [[bls_ted]] So a long search is not unusual, but it still needs a short, true answer: 63% of hiring managers say a gap raises questions that deserve an explanation, and only 12% treat it as a big negative. [[rgtrends]]",
+      what: "Recruiters ask it in nearly every first call, and the hiring manager often asks again. Layoffs were common: US employers announced 1.2 million job cuts in 2025, and tech cuts from January to November 2026 were 16% above the same months of 2025. [[challenger25 challenger26]] In November 2026, 28% of unemployed people had been looking for 27 weeks or more. [[bls_ted]] So a long search is not unusual, but it still needs a short, true answer: in a 2026 online poll by Resume Genius, a career-tools company, 63% of hiring managers said a gap raises questions that deserve an explanation, and only 12% treated it as a big negative. [[rgtrends]]",
       table: {
         head: ["They ask", "Say", "Don't say"],
         rows: [
@@ -23,7 +23,7 @@
       more: [
         "**Two or three sentences, then turn to the job.** A university career office advises an answer that is honest, brief and about what comes next, and says a gap of a few months usually needs no explanation. If you are asked whether it was about performance, answer calmly and directly, and if it is true, say it was not. [[wgu]]",
         "**Show what filled the time.** In an experiment with 294 recruiters in Belgium (run in 2025, published in 2026), the penalty for a break faded as the break lay further back, and breaks for burnout or mental health were penalized most. The authors also cite an earlier study that found productive activity, such as training, can cancel the penalty for a long time out of work. [[iza]]",
-        "**Never say you resigned when you were laid off.** In a 2026 survey of 1,000 laid-off workers, half had told someone they resigned. [[rg_layoffs]] A reference call or an employment check can show the truth, and a false answer can cost the offer.",
+        "**Never say you resigned when you were laid off.** In a 2026 online survey of 1,000 laid-off workers by the same company, half had told someone they resigned. [[rg_layoffs]] A reference call or an employment check can show the truth, and a false answer can cost the offer.",
         "**Contract work changes the story.** If you kept working on contract after a full-time role ended, the gap is in full-time employment, not in work. Claim only the real hours, clients and dates. \"Tell me about your freelance work\" explains how that work gets checked.",
         "**The numbers are for you, not for them.** Use one short phrase at most, such as \"there were wide cuts in tech this year\". More than that sounds like an excuse."
       ],
@@ -56,7 +56,7 @@
       imp: "more",
       title: "Why this kind of job, after a different one?",
       see: "se#t-why support#t-y-why",
-      what: "Every application in a new job family invites this question, from the recruiter and again from the manager. Behind it are three worries: you will leave soon, you lack the experience, or you will slow the team while you learn. [[bu_change]] In a 2025 survey of 1,000 hiring decision makers, 74% worried that a person who looks like a step down will leave when something better comes along. [[express]] The answer that works has four parts: the pull toward the new work, proof you have done some of it, your plan for the gaps, and a reason to stay.",
+      what: "Every application in a new job family invites this question, from the recruiter and again from the manager. Behind it are three worries: you will leave soon, you lack the experience, or you will slow the team while you learn. [[bu_change]] In a 2025 Harris Poll of 1,000 hiring decision makers for Express Employment Professionals, a staffing firm, 74% worried that a person who looks like a step down will leave when something better comes along. [[express]] The answer that works has four parts: the pull toward the new work, proof you have done some of it, your plan for the gaps, and a reason to stay.",
       table: {
         head: ["Part", "What it sounds like", "Why it works"],
         rows: [
@@ -68,7 +68,7 @@
       },
       more: [
         "**An example: angles that are true for an AI and data engineer.** Technical support: you debug production problems and you write things down. Solutions: you can build what you demo and explain it to buyers. Data analyst or BI: you already work with SQL, pipelines and metrics, and you want to answer business questions instead of running the infrastructure. Supply chain or operations: use it only with a true link, such as a client project or a degree in the field. Every other background has its own angles; find the true ones the same way. [[bu_change]]",
-        "**Job hopping is the top red flag.** It was named by 65% of 1,500 hiring managers in 2026, so the answer must point to staying. [[rgtrends]]",
+        "**Job hopping is the top red flag.** It was named by 65% of 1,500 hiring managers in Resume Genius's 2026 poll, so the answer must point to staying. [[rgtrends]]",
         "**Don't promise never to leave.** It isn't believable. Name a realistic next step inside this job family instead.",
         "**If the market played a part, one clause is enough.** \"The market made me think hard about what I want\" is honest. Then move to the pull."
       ],
@@ -97,7 +97,7 @@
       imp: "more",
       title: "\"This role pays less than your last one. Is that OK?\"",
       terms: ["pay-transparency", "salary-history-ban"],
-      what: "It comes up when your resume shows a higher-paid title than the job. The worry behind it is real: in a 2026 survey of 1,500 hiring managers, 47% feared that an overqualified person's pay expectations would exceed the budget, and 82% had stopped replying to a candidate whose expectations were above it. [[rgtrends]] A pay cut is common now: 27% of new hires in late 2025 took one. [[zip_q4]] So a plain yes, with a reason, is believable.",
+      what: "It comes up when your resume shows a higher-paid title than the job. The worry behind it is real: in Resume Genius's 2026 poll of 1,500 hiring managers, 47% feared that an overqualified person's pay expectations would exceed the budget, and 82% had stopped replying to a candidate whose expectations were above it. [[rgtrends]] A pay cut is common now: in ZipRecruiter's survey of new hires, 27% of those hired in late 2025 took one. [[zip_q4]] So a plain yes, with a reason, is believable.",
       more: [
         "**Say yes to the range out loud.** If the posting shows a range and it works for you, say so. Since July 1, 2026, Virginia has required a good-faith pay range in every job posting, so a Virginia posting gives you one to point to. [[va_law]]",
         "**Steady income is a fair reason.** In a 2025 survey for a staffing firm, the need for income was the most common reason job seekers gave for applying to roles they were overqualified for (59%), just ahead of better work-life balance (56%). [[express]] Pair it with a reason about the work.",
@@ -125,7 +125,7 @@
       group: "hard",
       imp: "more",
       title: "\"You seem overqualified. Won't you be bored, or leave?\"",
-      what: "A master's degree and an engineering title can make an analyst, support or operations job look like a step down. Most employers will still consider you: 70% of hiring decision makers said they do. But in the same 2025 survey, 74% worried the person would leave, and 75% that they would lose motivation. [[express]] In a 2026 survey, 36% had passed on someone they expected to be hard to manage, and only 20% judged overqualified applicants like everyone else. [[rgtrends]]",
+      what: "A master's degree and an engineering title can make an analyst, support or operations job look like a step down. Most employers will still consider you: 70% of hiring decision makers said they do in the 2025 Harris Poll for Express, a staffing firm. But in the same survey, 74% worried the person would leave, and 75% that they would lose motivation. [[express]] In Resume Genius's 2026 poll, 36% had passed on someone they expected to be hard to manage, and only 20% judged overqualified applicants like everyone else. [[rgtrends]]",
       table: {
         head: ["Their worry", "Answer it with"],
         rows: [
@@ -137,7 +137,7 @@
       },
       more: [
         "**Don't argue that you are not overqualified.** And don't hide the degree or the titles. Name the worry, answer it with a fact, and say how the extra experience helps the team.",
-        "**What employers say they gain.** In the 2025 survey: more confidence on the job (50%), higher productivity (48%), better decisions (47%), mentoring junior staff (46%) and little training needed (45%). [[express]] One of these, with an example, makes a good last line."
+        "**What employers say they gain.** In the 2025 Harris Poll for Express: more confidence on the job (50%), higher productivity (48%), better decisions (47%), mentoring junior staff (46%) and little training needed (45%). [[express]] One of these, with an example, makes a good last line."
       ],
       breaks: [
         "\"I'm not overqualified\", which argues with the interviewer.",
@@ -324,7 +324,7 @@
       title: "Negotiating the offer, and the sign-on bonus",
       terms: ["sign-on-clawback"],
       see: "se#t-pay",
-      what: "Most people who negotiate get something: in ZipRecruiter's survey of people hired in late 2025, 90.2% of those who negotiated got some added benefit, and 69% got better base pay. Yet only 30.4% negotiated. [[zip_q4]] In a 2026 survey of 1,000 hiring managers, the median raise they would accept over a first offer was about 22%, and only 10% would accept 40% or more. [[rg_insights]] Ask once, for one number, with a reason.",
+      what: "Most people who negotiate get something: in ZipRecruiter's survey of people hired in late 2025, 90.2% of those who negotiated got some added benefit, and 69% got better base pay. Yet only 30.4% negotiated. [[zip_q4]] In a 2026 Resume Genius survey of 1,000 hiring managers (its dates were not stated), the median raise they would accept over a first offer was about 22%, and only 10% would accept 40% or more. [[rg_insights]] Ask once, for one number, with a reason.",
       table: {
         head: ["Step", "What to say or do"],
         rows: [
@@ -337,7 +337,7 @@
       more: [
         "**Base comes first because it compounds.** Raises, bonus targets and the 401(k) match are usually a percent of base. One-time money is the usual trade when the band is maxed.",
         "**Late 2026 gives a mid-level candidate moderate room.** Tech job postings from January to November 2026 were up 16% on 2025, and the unemployment rate for tech jobs was 2.9% in November. [[comptia]] But quits stayed low, at 2.1% in October [[jolts]], and the growth in postings leaned toward senior roles. [[indeed_senior]] A competing offer, or an AI skill named in the posting, gives you the most room.",
-        "**Sign-on bonuses are the exception.** 15.4% of new hires got one in late 2025 [[zip_q4]], and about 3% of US job postings on Indeed offered one in December 2025. Healthcare jobs were the most likely to offer one. [[indeed_signon]] Read the repayment terms: what triggers repayment, whether it is prorated by month, and whether you repay the gross or the net amount. Ask for no repayment if you are laid off. Federal tax on a bonus is usually withheld at the flat 22% supplemental rate. [[p15]]",
+        "**Sign-on bonuses are the exception.** In ZipRecruiter's survey, 15.4% of new hires got one in late 2025 [[zip_q4]], and about 3% of US job postings on Indeed offered one in December 2025. Healthcare jobs were the most likely to offer one. [[indeed_signon]] Read the repayment terms: what triggers repayment, whether it is prorated by month, and whether you repay the gross or the net amount. Ask for no repayment if you are laid off. Federal tax on a bonus is usually withheld at the flat 22% supplemental rate. [[p15]]",
         "**Virginia has no rule on sign-on repayment.** New York's Trapped at Work Act bans most \"stay or pay\" terms in agreements made on or after December 19, 2026, though a sign-on bonus can still be taken back if you quit. [[ny_taw]] California passed a similar law in 2025, but a 2026 law moved its start to contracts signed on or after January 1, 2027. [[ca_ab1697]] Virginia's Code has no such rule, so the contract wording decides.",
         "**A contract role negotiates the rate.** \"The hourly rate, and turning it into a salary\" covers that."
       ],
@@ -419,7 +419,7 @@
         ]
       },
       more: [
-        "**Back-channel references happen.** In a 2026 survey of more than 1,000 US workers, 37% said a potential employer had contacted someone they never listed. [[cpa_backdoor]] You can ask the recruiter not to contact a current employer before an offer, and offer the names you'd prefer they call.",
+        "**Back-channel references happen.** In a 2026 survey of more than 1,000 US workers for Zety, a resume-tools company, 37% said a potential employer had contacted someone they never listed. [[cpa_backdoor]] You can ask the recruiter not to contact a current employer before an offer, and offer the names you'd prefer they call.",
         "**What a former employer may say in Virginia.** When another employer asks, a Virginia employer that shares your performance, conduct or reasons for leaving can't be held liable unless it acted in bad faith. Good faith is presumed, and overcoming it takes clear and convincing evidence that it knew the information was false, didn't care whether it was, or meant to mislead. [[va_ref]] Some employers give only dates and title, by their own policy; no source we found says how many.",
         "**Virginia's Clean Slate rule.** Since July 1, 2026, public employers, and private employers that no federal law or rule governs in hiring, may not require you to disclose sealed criminal records, with exceptions such as police jobs and federal national security positions. [[va_seal ml_cleanslate]]",
         "**Above $75,000 the seven-year limit doesn't apply.** For a job paying $75,000 or more, a background check may report items older than seven years, and convictions are never time-limited. [[fcra_c]]",

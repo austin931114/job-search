@@ -87,7 +87,7 @@
       ],
       breaks: [
         "Hypothetical answers (\"I would...\"), which the documented scorer does not count. [[connect_scoring]]",
-        "Reading an AI-written script. In 2025, 32% of US hiring managers said they had caught candidates doing it. [[gh_2025]]",
+        "Reading an AI-written script. In a 2025 survey by Greenhouse, a hiring software vendor, 32% of US hiring managers said they had caught candidates doing it. [[gh_2025]]",
         "Long silences while you think, if the agent moves on. Say \"Let me think for a moment\" first.",
         "Not asking for an accommodation or a human interview when you need one."
       ],
@@ -172,7 +172,7 @@
       more: [
         "**Why this tag.** It is in almost every process, and the manager's view usually decides whether you go on. At Amazon, the rounds after the phone screens have 2 to 7 interviewers. [[amz]] Booz Allen asks candidates to prepare stories about solving problems and choosing tools, and to ask questions back. [[booz]]",
         "**Each interviewer writes a separate scorecard.** In Ashby's data, 38% of pairs of scorecards for the same candidate differ by one point or more. [[ashby]] Don't assume that a story you told the recruiter reached the manager.",
-        "**Details only you would know.** In a 2025 survey, 74% of US hiring managers were more concerned about fake credentials, deepfakes or misrepresented experience than a year before. [[gh_2025]] The small details of your own project are the best proof that it is yours."
+        "**Details only you would know.** In Greenhouse's 2025 survey, 74% of US hiring managers were more concerned about fake credentials, deepfakes or misrepresented experience than a year before. [[gh_2025]] The small details of your own project are the best proof that it is yours."
       ],
       breaks: [
         "A project story that says \"we\" all the way through, so the manager can't find your part.",

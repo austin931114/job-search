@@ -12,7 +12,7 @@
       title: "\"What are you expecting?\"",
       terms: ["pay-transparency"],
       see: "se#t-pay",
-      what: "Almost every recruiter screen asks it, often in the first ten minutes. In a 2026 survey, 82% of hiring managers had stopped replying to a candidate whose pay expectations were above the budget. [[rgtrends]] The 2026 advice is the same in most guides: research the market first, ask for the employer's range, and if you must give a number, give a narrow range whose bottom is a number you would accept. [[indeed_salary]] In Virginia, the range printed in the posting now gives you the anchor. [[va_payrange]]",
+      what: "Almost every recruiter screen asks it, often in the first ten minutes. In Resume Genius's 2026 poll, 82% of hiring managers had stopped replying to a candidate whose pay expectations were above the budget. [[rgtrends]] Indeed's 2026 guide gives the usual advice: research the market first, ask for the employer's range, and if you must give a number, give a narrow range whose bottom is a number you would accept. [[indeed_salary]] In Virginia, the range printed in the posting now gives you the anchor. [[va_payrange]]",
       table: {
         head: ["Situation", "What to say"],
         rows: [

@@ -24,8 +24,8 @@ Line numbers are those of the files when each row was checked. Later edits moved
 | F | `dc-capacity.js`: freight and logistics (`dcc-freight`) and its quiz | 81 | 67 | 14 | 14 | 0 | 0 (0 left) |
 | G | `dc-capacity.js`: supply, MRP, forecasting, industrial engineering, cases, demand and S&OP; their quiz and exercises | 106 | 88 | 18 | 16 | 2 | 0 (0 left) |
 | H | `behavioral.js`: the 21 new prompts and the follow-ups on 45 prompts | 74 | 44 | 27 | 24 | 3 | 3 (2 left) |
-| K | Coordinator (K rows): the site itself, links and anchors, the "Only More important" filter, study times, chain placement, spot checks, and the points the reviewers left open | 35 | 18 | 16 | 16 | 0 | 1 (1 left) |
-| **All** | | **788** | **621** | **154** | **149** | **5** | **13 (5 left)** |
+| K | Coordinator (K rows): the site itself, links and anchors, the "Only More important" filter, study times, chain placement, spot checks, and the points the reviewers left open | 38 | 21 | 16 | 16 | 0 | 1 (1 left) |
+| **All** | | **791** | **624** | **154** | **149** | **5** | **13 (5 left)** |
 
 "Left" rows give their reason in the Fix column. Most are logs that keep their history, coverage gaps from employers the owner has not applied to, or chains already marked as likely. "Right" includes rows where a quiz item only gained an importance tag.
 
@@ -861,3 +861,6 @@ Line numbers are those of the files when each row was checked. Later edits moved
 | K-33 | 29 dated rows still Shallow or Missing; deepen those from employers the owner applied to first | research/47 section 7.1 | career-data/data/applications.md | Coverage | The review closed 10 (80, 54, 103, 59, C82, P13, P21, P34, P41, P42). None of the 19 left comes from an employer in the tracker; the tracker's Google, HubSpot, Dayforce and Workday matches are tool names in other employers' rows |
 | K-34 | U51 (a critical shipment delayed, damaged or held in customs) can now be scored Covered | site/data/guide/dc-capacity.js dcc-freight "A critical import held by customs, or damaged" | 19 U.S.C. 1499 (5 days to release or detain, 30 days to deemed exclusion), 49 CFR 370 (30 and 120 days), as cited in the block | Right | Re-scored Shallow to Covered |
 | K-35 | Excel chains moved; subject and sheet minutes | site/data/picks.js (generated) | node tools/subject-picks.js | Right | excel: 14 minutes reading plus a drill of 2 (3 for the section), 16 on every dc-capacity sheet; no NaN on the pm or dc-capacity sheets |
+| K-36 | The changed pages render, anchors open and the filter works | 86 pages: guides, behavioral pages, every study sheet of the pm, dc-capacity and dc-tech job families, 40 subject pages | browser, scratch answer log, port 8434 | Right | none: no empty page, no missing same-page anchor; 111 cross-page targets on 45 pages all open (4 needed a longer wait while their guide files loaded); on all 40 subject pages "Only More important" hides every Less important and Can skip part |
+| K-37 | Console errors during the pass | site/interview.js | browser console | Right | none in this work. Another session's edit of interview.js (commit dbf2c8a) threw "qa is not defined" for a few minutes on the networking guide and two subject pages; re-checked clean after that session's next change |
+| K-38 | Reviewer F: a table with LEFT JOIN is too wide at 768 px | site/data/guide/*.js | browser at 768 px: 58, 77 and 10 tables on the dc-capacity, pm and dc-tech guides | Right | none: every table sits in a scrolling wrapper and no page scrolls sideways; the table F saw is not on these guides |

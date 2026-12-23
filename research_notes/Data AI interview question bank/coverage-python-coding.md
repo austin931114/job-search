@@ -479,21 +479,21 @@ Topic ids below are written `coding#topic`; drills are `coding#pN`.
 | PY-037 | Missing | Covered | coding#tree (depth, levels, BST check, lowest common ancestor, in order without recursion) | |
 | PY-046 | Shallow | Covered | coding#classes (fraud-style rules over transactions as data, a priority of block, review and allow, the names of the rules that fired), coding#window next1 (requests in a time window) | |
 | PY-047 | Missing | Covered | coding#greedy next0 (every account ends with $100) | |
-| PY-049 | Shallow | Covered | coding#p33 (a stack of iterators, order kept), coding#backtrack next2 (too deep), coding#tests (empty input, bad types: say the rule and test it) | |
-| PY-051 | Shallow | Covered | coding#hashmap next1 (two hops with a Counter, skipping the user and accounts already followed, a tie rule), coding#p4 and dai-sql-s01 (the SQL anti-join) | |
-| PY-052 | Shallow | Covered | coding#heap (this exact problem: one heap per category, `(rating, -id)` for the tie, O(n log k)), coding#nth next0 and coding#p17 (per-group DENSE_RANK and ROW_NUMBER in SQL) | |
+| PY-049 | Shallow | Covered | coding#p34 (a stack of iterators, order kept), coding#backtrack next2 (too deep), coding#tests (empty input, bad types: say the rule and test it) | |
+| PY-051 | Shallow | Covered | coding#hashmap next1 (two hops with a Counter, skipping the user and accounts already followed, a tie rule), coding#p5 and dai-sql-s01 (the SQL anti-join) | |
+| PY-052 | Shallow | Covered | coding#heap (this exact problem: one heap per category, `(rating, -id)` for the tie, O(n log k)), coding#nth next0 and coding#p18 (per-group DENSE_RANK and ROW_NUMBER in SQL) | |
 | PY-053 | Shallow | Covered | coding#etl (flatten nested fields, dedupe keeping the first ingest, replace the whole day, late events by event date, tests with `tmp_path` and two runs) | Writing Parquet with partitions (pyarrow or `to_parquet`) is not shown; the day-by-day replace is. |
 | PY-054 | Shallow | Covered | coding#etl (each line checked, bad lines kept with numbers, dedupe, event date), coding#bigfile next0, pd-11 and py-17 (NULL against zero), dai-mod (grain first, for the DDL), dai-dbg-s03 (skew) | No single worked chat-log design; every piece is taught. |
-| PY-056 | Shallow | Covered | coding#pandas (merge with `validate` and `indicator`, `fill_value` against `fillna`, missing months with `reindex` on a `period_range`), coding#p36, coding#p37 | Reading several CSV files into one frame is not shown (one `concat`). |
-| PY-062 | Shallow | Covered | coding#window (this exact problem: best starts at the first window, k checks), coding#tests (its test cases), coding#p27 | |
+| PY-056 | Shallow | Covered | coding#pandas (merge with `validate` and `indicator`, `fill_value` against `fillna`, missing months with `reindex` on a `period_range`), coding#p37, coding#p38 | Reading several CSV files into one frame is not shown (one `concat`). |
+| PY-062 | Shallow | Covered | coding#window (this exact problem: best starts at the first window, k checks), coding#tests (its test cases), coding#p28 | |
 | PY-066 | Shallow | Covered | coding#bigfile (a `tail` that seeks from the end in binary and reads backward in blocks, tested) | |
 | PY-067 | Shallow | Covered | coding#bfs next1 (components by BFS from each unseen node, or union-find), next0 (islands) | Union-find is named here and coded in coding#aitasks (record matching). |
-| PY-068 | Missing | Covered | coding#lru (dict plus doubly linked list with dummy ends, dry run, time to live with a clock passed in, O(1)), coding#p31, coding#p42 | |
-| PY-069 | Shallow | Covered | coding#heap next0 and `least_time` (the formula, checked against a heap simulation, the frame drawn out), coding#p39 | |
-| PY-070 | Missing | Shallow | coding#greedy (net balances, two-heap greedy settlement, why it is not always the fewest, the 4 against 3 example), coding#p41 | Code for the true fewest transfers (a search over groups that sum to zero), which is what this problem asks for. |
+| PY-068 | Missing | Covered | coding#lru (dict plus doubly linked list with dummy ends, dry run, time to live with a clock passed in, O(1)), coding#p32, coding#p43 | |
+| PY-069 | Shallow | Covered | coding#heap next0 and `least_time` (the formula, checked against a heap simulation, the frame drawn out), coding#p40 | |
+| PY-070 | Missing | Shallow | coding#greedy (net balances, two-heap greedy settlement, why it is not always the fewest, the 4 against 3 example), coding#p42 | Code for the true fewest transfers (a search over groups that sum to zero), which is what this problem asks for. |
 | PY-071 | Missing | Covered | coding#lru | |
-| PY-073 | Missing | Covered | coding#twoptr (this exact problem, with the sentence that proves it), coding#p28 | |
-| PY-080 | Shallow | Covered | coding#bfs next2 and `steps_with_keys` (the state is the cell plus the keys as bits), coding#p40 (this corridor) | |
+| PY-073 | Missing | Covered | coding#twoptr (this exact problem, with the sentence that proves it), coding#p29 | |
+| PY-080 | Shallow | Covered | coding#bfs next2 and `steps_with_keys` (the state is the cell plus the keys as bits), coding#p41 (this corridor) | |
 | PY-065 | Missing | Shallow | coding#lru (capacity, two versions, threads, `functools.lru_cache`) | The reported follow-ups: a storage backend you can swap, a naming layer for users, absorbing a new requirement without a rewrite. |
 | PY-090 | Missing | Covered | coding#classes (an extensible rules engine: rules as rows, an operator table, rules checked on load, the names of the rules that fired) | |
 
@@ -563,7 +563,7 @@ Section 3 still holds the opening question, follow-ups and answers for each gap 
    - new:reconcile: PY-034, PY-087 (see item 4).
    - python-api-pagination: PY-002, PY-029 (see item 1).
    - algo-intervals: PY-085, PY-086 (see item 2).
-   - new:numpy-vectorize: PY-011 (the forward-pass half). One follow-up after coding#p34.
+   - new:numpy-vectorize: PY-011 (the forward-pass half). One follow-up after coding#p35.
    - new:parser: PY-001 (parsing rule text). One follow-up in coding#classes.
    - new:algo-recursion: PY-027 (memoization with `functools.cache`). One follow-up in coding#backtrack or coding#tree.
    - python-debug-repo: PY-074 (a bug traced through page, API and database in a full-stack app).
@@ -581,7 +581,7 @@ Section 3 still holds the opening question, follow-ups and answers for each gap 
 
 ## 6. Final, after the second pass (2026-12-23)
 
-**What was checked.** The second pass of the coding guide (`site/data/interview/coding-*.js`, then 38 topics and 77 drills (88 drills after the review in section 7), including `coding-topics-5.js`) and the three analyst pandas questions at the end of `site/data/q/python.js` (ana-py-01 to ana-py-03). Every row that section 5 left Shallow was scored again with the same rules, after opening the new topics `coding#service`, `coding#apibuild` and `coding#aitasks`, the new parts of `coding#classes`, `coding#hashmap`, `coding#backtrack`, `coding#bigfile` and `coding#greedy`, and drills p49 to p76. A third pass then added one block, titled "Less important: ...", for each of 9 of the 11 rows still Shallow; those rows were scored again against the files as they are now (see "Third pass" below). No site file was changed.
+**What was checked.** The second pass of the coding guide (`site/data/interview/coding-*.js`, then 38 topics and 77 drills (88 drills after the review in section 7), including `coding-topics-5.js`) and the three analyst pandas questions at the end of `site/data/q/python.js` (ana-py-01 to ana-py-03). Every row that section 5 left Shallow was scored again with the same rules, after opening the new topics `coding#service`, `coding#apibuild` and `coding#aitasks`, the new parts of `coding#classes`, `coding#hashmap`, `coding#backtrack`, `coding#bigfile` and `coding#greedy`, and drills p50 to p77. A third pass then added one block, titled "Less important: ...", for each of 9 of the 11 rows still Shallow; those rows were scored again against the files as they are now (see "Third pass" below). No site file was changed.
 
 **Final counts (93 scored rows; 7 rows that only describe a format are not scored).** Covered 93, Shallow 0, Missing 0 after the review in section 7, which closed PY-002 and PY-079. Before it: Covered 91, Shallow 2. After the second pass: Covered 82, Shallow 11. Section 5: Covered 53, Shallow 40, Missing 0. First pass: Covered 19, Shallow 62, Missing 12.
 
