@@ -4,6 +4,7 @@
   G.topics = G.topics.concat([
     // ------------------------------------------------------------ locks and transactions
     { id: "blocking", group: "locks", imp: "more", title: "Blocking: one session holds up the others",
+      terms: ["db-lock", "transaction", "idle-in-transaction", "head-blocker", "statement-timeout", "ddl"],
       what: "Two transactions that change the same row can't do it at the same time. The second waits until the first one ends. [[pg_lock]]",
       ex: { label: "Real output: one sleeping report stops a whole site",
         code: " app         | state               | blocked_by   | query\n report_job  | idle in transaction | {}           | select count(*) from orders\n migration   | active              | {report_job} | alter table orders add column ...\n web_request | active              | {migration}  | select status from orders ...",
@@ -76,6 +77,7 @@
 
     // ------------------------------------------------------------ connections
     { id: "cantconnect", group: "connect", imp: "more", title: "The app can't connect",
+      terms: ["name-resolution-error", "connection-timed-out", "connection-refused", "security-group", "database-port", "loopback-address"],
       what: "The error tells you how far the connection got. For the path inside AWS, see also \"RDS: when the app can't connect\" in the Web and mobile guide. [[kc_conn pg_start]]",
       table: { head: ["What you see", "How far it got", "Check"],
         rows: [
@@ -116,6 +118,7 @@
       basis: "know", s: "pg_auth ms_18456 pg_hba my_access rds_ssl" },
 
     { id: "pool", group: "connect", imp: "more", title: "Too many connections",
+      terms: ["max-connections", "connection-pooling", "rds-proxy", "idle-in-transaction", "static-parameter"],
       what: "Two limits look alike: the app's own pool, and the server's maximum. Find out which one it is, then what the connections are doing. [[sa_err pg_conn]]",
       table: { head: ["Message", "Which limit", "First question"],
         rows: [
@@ -171,6 +174,7 @@
 
     // ------------------------------------------------------------ copies, failover, recovery
     { id: "replica", group: "copies", imp: "more", title: "How replication works, and building a replica",
+      terms: ["replication", "transaction-log", "replication-slot", "read-replica", "asynchronous-replication", "synchronous-replication"],
       what: "The primary writes a change log. A replica copies the log and replays it. Building one is a common hands-on task: some candidates for Redis and Percona report it. [[pg_standby r22]]",
       ex: { label: "A PostgreSQL replica in one command (I ran it on version 16)",
         code: "pg_basebackup -h PRIMARY -U repl -D /data/replica \\\n  -R -C -S replica1 -X stream -c fast\n\n-R    writes the connection settings, and marks it as a replica\n-C -S creates a slot, so the primary keeps the log it needs\n\nThen start it, and on the primary run:\nselect application_name, state from pg_stat_replication;\n walreceiver | streaming",
@@ -190,6 +194,7 @@
       own: "Build one on your laptop first. Then you can say: \"I've done it on a test setup.\" That is worth more than the theory." },
 
     { id: "lag", group: "copies", imp: "more", title: "Replication lag",
+      terms: ["replica-lag", "asynchronous-replication", "transaction-log", "read-replica", "read-after-write-consistency"],
       what: "Two steps can fall behind: receiving the log, and replaying it. The fix depends on which one. [[pg_act]]",
       table: { head: ["What is behind", "Usual reason", "What helps"],
         rows: [
@@ -227,6 +232,7 @@
       basis: "know", s: "rds_fail rds_maz rds_rr" },
 
     { id: "backup", group: "copies", imp: "more", title: "Backups, and going back to a moment in time",
+      terms: ["pitr", "automated-backups", "transaction-log", "rpo", "rto", "transaction"],
       what: "A point-in-time restore takes a full backup and replays the change log up to the second you choose. On RDS you get a new database next to the old one. [[rds_pit]]",
       table: { head: ["Word", "Meaning", "Ask the customer"],
         rows: [

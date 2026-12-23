@@ -940,5 +940,198 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-reports:oauth-state"
     ]
+  },
+  {
+    "id": "apigw-http-api",
+    "term": "HTTP API (API Gateway)",
+    "topic": "api",
+    "match": [
+      "HTTP API"
+    ],
+    "short": "The kind of API Gateway API with fewer features than a REST API, made to cost less.",
+    "more": "It has no API keys or usage plans, no AWS WAF, no private endpoints, no execution logs and no X-Ray. It does have access logs, JWT and Lambda authorizers, a built-in CORS setting and automatic deployment. It waits at most 30 seconds for the backend, and a path that matches no route gets a 404 `Not Found`.",
+    "ex": "A mobile app's backend that needs only sign-in by token and a Lambda function fits an HTTP API.",
+    "vs": "A REST API is the choice for API keys with a limit per customer, request checks, AWS WAF or a private endpoint. There, a wrong path gives a 403.",
+    "test": "Ask which kind the customer has before anything else. The logs, the errors and the CORS setup differ.",
+    "see": [
+      "api-gateway",
+      "apigw-route",
+      "access-log"
+    ],
+    "topics": [
+      "api",
+      "web"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-reports:apigw-http-api"
+    ]
+  },
+  {
+    "id": "access-log",
+    "term": "Access log",
+    "topic": "api",
+    "match": [
+      "access log"
+    ],
+    "short": "A log with one line per request: who called, what they asked for, when, and what answer they got.",
+    "more": "In API Gateway you turn it on for each stage, send it to a log group you choose, and pick its fields with `$context` variables, such as `$context.requestId`, `$context.status` and `$context.integrationLatency`. It's the only log an HTTP API has. A REST API can also write execution logs, to a log group that API Gateway names itself.",
+    "ex": "A format in JSON: `{ \"requestId\": \"$context.requestId\", \"ip\": \"$context.identity.sourceIp\", \"status\": \"$context.status\" }`",
+    "vs": "An execution log, on a REST API only, shows the steps API Gateway took inside one request, with any errors. An access log has one line per request.",
+    "test": "Have the format record both request IDs, the API's and the backend's, so one line leads you into the function's own log.",
+    "see": [
+      "request-id",
+      "apigw-http-api",
+      "logs-insights"
+    ],
+    "topics": [
+      "api",
+      "web",
+      "obs"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-reports:access-log"
+    ]
+  },
+  {
+    "id": "apigw-route",
+    "term": "Route (API Gateway)",
+    "topic": "api",
+    "match": [
+      "API route",
+      "route key"
+    ],
+    "short": "A method plus a path, such as `GET /orders`, that tells API Gateway which backend gets the call.",
+    "more": "A route can use `ANY` for every method, and `{proxy+}` for every path below it. In an HTTP API, the `$default` route catches what no other route matches. In a REST API the same idea is a resource with a method, and a call that matches none gets a 403 `Missing Authentication Token`.",
+    "ex": "The route `GET /orders/{id}` sends `GET /orders/42` to the function that reads one order.",
+    "vs": "A stage is a deployed copy of the whole API. A route is one door into it.",
+    "test": "Compare the caller's exact method, path and stage with the routes that are deployed on that stage.",
+    "see": [
+      "api-stage",
+      "apigw-http-api",
+      "api-gateway"
+    ],
+    "topics": [
+      "api",
+      "web"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-reports:apigw-route"
+    ]
+  },
+  {
+    "id": "lambda-timeout",
+    "term": "Timeout (Lambda)",
+    "topic": "api",
+    "match": [
+      "Lambda timeout",
+      "function timeout",
+      "Task timed out"
+    ],
+    "short": "The longest time one call of a Lambda function may run before Lambda stops it.",
+    "more": "It's 3 seconds unless you change it, and you can set it up to 1,800 seconds (30 minutes). A call that reaches it ends with `Task timed out after 3.00 seconds` in the log. The caller may stop waiting sooner: API Gateway gives up after 29 seconds by default on a REST API.",
+    "ex": "The function finishes after 40 seconds and logs a success, but the user already got a 504 from API Gateway at 29 seconds.",
+    "vs": "Throttling means the call never started. A timeout means it started and was stopped.",
+    "test": "Compare the maximum of the Duration metric with the timeout. A flat line right at the timeout means calls are being cut off.",
+    "see": [
+      "lambda",
+      "report-line",
+      "http-504"
+    ],
+    "topics": [
+      "api",
+      "web",
+      "serverless"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "more"
+    },
+    "from": [
+      "support-reports:lambda-timeout"
+    ]
+  },
+  {
+    "id": "cognito-trigger",
+    "term": "Lambda trigger (Cognito)",
+    "topic": "api",
+    "match": [
+      "Lambda trigger",
+      "Cognito trigger"
+    ],
+    "short": "Your own Lambda function that a Cognito user pool runs at a step of sign-up or sign-in, such as before sign-up or before it issues tokens.",
+    "more": "Cognito calls most triggers and waits for the reply, which must come within 5 seconds. If the function is slow or fails, the sign-in fails, and the error message names the trigger.",
+    "ex": "A pre token generation trigger that reads from a slow database makes sign-ins fail at peak time.",
+    "vs": "An API authorizer checks each call to an API. A Cognito trigger runs only at steps of sign-up and sign-in.",
+    "test": "Did sign-in break right after a release? Read the trigger's own log and its duration first.",
+    "see": [
+      "cognito-pools",
+      "managed-login",
+      "lambda"
+    ],
+    "topics": [
+      "api",
+      "web"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-reports:cognito-trigger"
+    ]
+  },
+  {
+    "id": "saml-metadata",
+    "term": "SAML metadata",
+    "topic": "api",
+    "match": [
+      "SAML metadata",
+      "IdP metadata"
+    ],
+    "short": "An XML file from the company's identity provider that describes it, with its sign-in address and the certificate it signs with.",
+    "more": "Cognito takes it as a file or as a URL. With a URL, Cognito fetches it again by itself, usually every six hours. When the company changes its signing certificate, its assertions are signed with a key that Cognito doesn't know yet, and sign-in fails for everyone from that company. To switch safely, the company publishes the old and the new certificate together for at least six hours.",
+    "ex": "Their admin switches to a new certificate in the morning. If Cognito has their metadata as a file, nobody from that company can sign in until someone uploads the new file.",
+    "vs": "The SAML assertion is the signed note that comes with each sign-in. The metadata describes the system that signs it.",
+    "test": "Compare the certificate in a failed assertion with the one in the metadata on file.",
+    "see": [
+      "saml",
+      "saml-assertion",
+      "idp-web"
+    ],
+    "topics": [
+      "api",
+      "web"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "from": [
+      "support-reports:saml-metadata"
+    ]
   }
 ]);

@@ -111,3 +111,171 @@ The supply side needs eleven additions, led by the one with the best evidence. *
 ### Little needs deleting once tags follow the role
 
 Only two things should be removed outright: the unsourced liquid cooling line and the "sole-source" alias on the single-source card. Everything else is a tagging decision. For the program roles, the semiconductor fab section and the Micron, GitLab, Twilio and DataBank employer cards are Can skip, though the fab material stays useful for fab jobs. Scrum timeboxes in minutes, the DoD risk wording, banking regulation items ba-04 to ba-06, the PERT weighted estimate (Less important for schedulers), utilization and supply planning math, the SLA credit worked example (Less important for contract administration roles) and the design-defend and survive rounds (Less important for Amazon TPMs) are Can skip for most program role types. For the supply roles, all of power and cooling is Can skip for six of the nine role types: the procurement agent keeps only the names of the equipment in the power path, the site procurement manager keeps those names and how heat leaves the hall (both Less important), and the capacity analyst keeps the power and capacity material. The ASHRAE class tables, WUE and CUE, cleanroom class numbers, the market vacancy figure, the EOQ formula (keep one line for buyers) and the FAR day counts are Can skip for all nine supply role types, except that the day counts are Less important for construction procurement on federal projects. SLA credit bands and colocation lease types are Can skip except for the capacity analyst, and the whole fab section is Can skip except for the industrial engineer. Certification study is Can skip everywhere: one honest sentence about status and plans is enough where a posting prefers a credential, and **the site should not add PMP exam material**, which prepares for an exam rather than an interview.
+
+## Tag by role, then study these 10 topics first
+
+The notes use one tagging rule, and this report keeps it. A topic is **More important** for a role type when 3 or more reports for that role mention it, or when it is the main duty in that role's postings and at least one source tests it; **Less important** when only 1 or 2 reports or a secondary posting duty point to it; **Can skip** when nothing does. Where a fact check and a coverage study disagreed, the coverage evidence sets the tag and the fact check sets the text. That makes earned value More important only for project controls, where 5 reports ask it, and Less important elsewhere. Contingency versus management reserve becomes Less important (no report asks it), although the text should still get the PMI definitions. Scrum structure becomes Less important for IT roles, More important when the posting requires Scrum, and Can skip for construction roles. The data center check's More important tags for rack math, redundancy, Tiers, PUE and colocation pricing hold only for the capacity analyst, and PUE drops to Less important even there; for data center TPMs, data center basics stay More important but the PUE example and Tier details are Less important.
+
+In the tables, More means More important, Less means Less important and Skip means Can skip. The first table covers the program side. Amazon program managers follow the Amazon TPM column except for the design round.
+
+| Topic | IT and implementation PMs | Telecom and data center programs, TPMs | Amazon TPM | Project controls | Schedulers | Procore admin | Capital projects, operations lead |
+|---|---|---|---|---|---|---|---|
+| Behavioral stories, why this job, the recruiter call | More | More | More | More | More | More | More |
+| Leadership Principle stories, the writing assessment | Skip | Less | More | Skip | Skip | Skip | Skip |
+| Charter, WBS, critical path and float (with negative float), compression, baseline, RACI | More | More | More | More | More | Less | More |
+| RAID log, risk register, change control, escalation | More | More | More | More | Less | Less | More |
+| Stakeholders, status reports, influence | More | More | More | More | More | Less | More |
+| Earned value core: SV, CV, SPI, CPI, EAC = BAC / CPI | Less | Less | Less | More | Less | Skip | Less |
+| TCPI, other EAC forms, the two reserves, KPI design | Less | Less | Less | Less | Skip | Skip | Less |
+| Predictive, adaptive or hybrid delivery | More | Less | Less | Skip | Skip | Skip | Skip |
+| Scrum accountabilities, events and artifacts | Less (More if the posting requires Scrum) | Skip | Less | Skip | Skip | Skip | Skip |
+| Kanban metrics, velocity | Less | Skip | Skip | Skip | Skip | Skip | Skip |
+| Decision log, blameless review | Less | Less | Less | Skip | Skip | Skip | Skip |
+| RFI, RFP and RFQ, contract types, SOW, bid scoring | Less | More | Less | Less | Skip | Skip | More |
+| Data center basics: power chain, redundancy, Tiers, PUE | Skip | More for data center TPMs, Less for telecom | Less (More for infrastructure TPMs) | Less | Less | Skip | Less |
+| Design at the level of architecture | Skip | Less (data center TPMs) | More | Skip | Skip | Skip | Skip |
+| Written exercise | Less | Less | More | Less | Less | Skip | Less |
+| Excel | Less | Less (More for budget roles) | Skip | More | Less | Less | More |
+| Online tests and recorded video | Less | Less | Less | Less | Less | Less | More for hotel capital projects |
+| P6 building blocks (new) | Skip | Skip | Skip | Less | More | Skip | Skip |
+| Updating a P6 schedule (new) | Skip | Skip | Skip | More | More | Skip | Skip |
+| Schedule health checks, DCMA and GAO (new) | Skip | Less (data center TPMs) | Skip | Less | More | Skip | Skip |
+| Delay impact and what-if (new) | Skip | Skip | Skip | Less | More | Skip | Skip |
+| Construction change orders and field RFIs (partly on the site) | Skip | Less | Skip | More | Less | More | Less |
+| Cost report, forecast, cash flow, billing (new) | Skip | Less (More for budget roles) | Skip | More | Less | Less | More |
+| Capital and operating spend (new) | Less (More for corporate IT) | Less (More for budget roles) | Skip | Less | Skip | Skip | More |
+| Procore administration (new) | Skip | Skip | Skip | Less | Skip | More | Less |
+| Data center build sequence and commissioning (new) | Skip | More for data center TPMs, Less for telecom | Less | Less (More at data center contractors) | More at data center contractors | Skip | Less |
+| SDLC phases and a Jira workflow (new) | Less (More if the posting names Jira) | Skip | Skip | Skip | Skip | Skip | Skip |
+| Program sense round (new) | Less | Less | Less | Skip | Skip | Skip | Skip |
+| Contract and invoice checks | Skip | More for contract roles | Skip | Less | Skip | Less | More for operations leads, Less for hotel |
+| Fab section; Micron, GitLab, Twilio, DataBank cards; DoD risk wording; ba-04 to ba-06; Scrum timeboxes | Skip | Skip | Skip | Skip | Skip | Skip | Skip |
+| PMP and other certifications | Less | Less | Skip | Less | Less | Less | Less |
+
+The second table covers what the site already has on the supply side. Its columns are the electronics buyer (BUY-E), the life sciences buyer (BUY-L), the procurement agent at an electrical contractor (AGT), the site procurement manager (SPM), the supply chain specialist at an engineering and construction firm (SCS), the logistics analyst (LOG), the logistics planning specialist (LPS), the fab industrial engineer (IE) and the colocation capacity analyst (CAP).
+
+| Site item | BUY-E | BUY-L | AGT | SPM | SCS | LOG | LPS | IE | CAP |
+|---|---|---|---|---|---|---|---|---|---|
+| Behavioral drill | More | More | More | More | More | More | More | More | More |
+| Excel | More | More | More | Less | More | More | More | Less | More |
+| SQL | Skip | Skip | Skip | Skip | Skip | Less | Skip | More | Less |
+| Working a scenario out loud | Less | Less | Less | More | Less | More | Less | Less | More |
+| RFI, RFQ and RFP | More | More | More | More | More | More | Skip | Skip | Skip |
+| Bid leveling, TCO | More | More | More | More | More | Less | Skip | Skip | Skip |
+| Purchase to pay, three-way match | More | More | Less | More | Less | Less | Less | Skip | Skip |
+| OFCI | Skip | Skip | Less | More | Less | Skip | Skip | Skip | Skip |
+| Change orders, back charges, liquidated damages | Less | Less | More | More | More | Skip | Skip | Skip | Skip |
+| Statement of work | Skip | Skip | Less | Less | More | Skip | Skip | Skip | Skip |
+| Supplier or carrier scorecard | More | More | Less | More | Less | More | Less | Skip | Skip |
+| Back-scheduling long-lead equipment | Less | Less | More | More | More | Skip | More | Skip | Less |
+| Reorder point, safety stock, ABC, cycle counting | More | More | Skip | Less | Skip | Less | Less | Less | Skip |
+| EOQ formula | Less | Less | Skip | Skip | Skip | Skip | Skip | Skip | Skip |
+| Incoterms 2020, UCC FOB | Less | Less | Less | Less | Less | More | More | Skip | Skip |
+| LTL and FTL, accessorials | Less | Less | Skip | Skip | Skip | More | Less | Skip | Skip |
+| NMFC freight class | Skip | Skip | Skip | Skip | Skip | Less | Skip | Skip | Skip |
+| Demurrage, detention, HTS codes, bill of lading | Skip | Skip | Skip | Skip | Skip | Less | Less | Skip | Skip |
+| Supply planning math (MAPE, reorder point) | Less | Less | Skip | Skip | Skip | Less | More | Less | Less |
+| Reconciling two numbers that disagree | Less | Less | Skip | Skip | Skip | Less | Less | Less | Less |
+| Power path, names of the equipment | Skip | Skip | Less | Less | Skip | Skip | Skip | Skip | More |
+| kW, kVA, three-phase math, 80% rule | Skip | Skip | Skip | Skip | Skip | Skip | Skip | Skip | More |
+| Redundancy, Uptime Tiers | Skip | Skip | Skip | Less | Skip | Skip | Skip | Skip | More |
+| How heat leaves the hall (CRAH, CRAC) | Skip | Skip | Skip | Less | Skip | Skip | Skip | Skip | Less |
+| PUE | Skip | Skip | Skip | Skip | Skip | Skip | Skip | Skip | Less |
+| ASHRAE class tables, WUE, CUE | Skip | Skip | Skip | Skip | Skip | Skip | Skip | Skip | Skip |
+| Capacity stack, stranded capacity, run-out and decision dates | Skip | Skip | Skip | Less | Skip | Skip | Less | Skip | More |
+| Colocation pricing: flat-rate and metered power, MRC, NRC | Skip | Skip | Skip | Skip | Skip | Skip | Skip | Skip | More |
+| Market types, vacancy figure | Skip | Skip | Skip | Skip | Skip | Skip | Skip | Skip | Less |
+| Fab: tool qualification, cycle time, x-factor, SEMI E10 states, queues | Skip | Skip | Skip | Skip | Skip | Skip | Skip | More | Skip |
+| Fab: process loop, yield | Skip | Skip | Skip | Skip | Skip | Skip | Skip | Less | Skip |
+| Cleanroom class numbers, CMP detail | Skip | Skip | Skip | Skip | Skip | Skip | Skip | Skip | Skip |
+| FAR day counts | Skip | Skip | Less | Skip | Less | Skip | Skip | Skip | Skip |
+| Published hiring processes, STAR(R) | Less | Less | Less | More | Less | Less | Less | Less | Less |
+
+The third table tags the topics the site lacks, using the role names above. Every role type not named in a row should treat that topic as Can skip.
+
+| New topic | More important for | Less important for |
+|---|---|---|
+| Updating a P6 schedule | Project controls, schedulers | None |
+| P6 building blocks | Schedulers | Project controls |
+| Schedule health checks (DCMA, GAO) | Schedulers | Project controls, data center TPMs |
+| Delay impact and what-if | Schedulers | Project controls |
+| Cost report, forecast, cash flow, billing | Project controls, capital projects and operations leads, budget program roles | Schedulers, Procore administrators, other telecom and data center programs |
+| Capital and operating spend | Corporate IT, budget program roles, capital projects and operations leads | Other IT roles, other telecom programs, project controls |
+| Procore administration | Procore administrators | Project controls, operations leads who use Procore |
+| Data center build sequence and commissioning | Data center TPMs; schedulers and project controls at data center contractors | Telecom programs, Amazon TPMs, other project controls, capital projects |
+| SDLC phases and a Jira workflow | IT PMs whose posting names Jira | Other IT PMs |
+| Program sense round | None | IT, telecom and data center programs, Amazon |
+| Timed Excel test practice | BUY-E, BUY-L, AGT, SCS, LOG, LPS, CAP | SPM, IE |
+| Negotiating with a supplier | BUY-E, BUY-L, AGT, SPM, SCS | None |
+| MRP, shortages and expediting | BUY-E, BUY-L | None |
+| Construction procurement: bids, tabulation, subcontracts | AGT, SCS, SPM | None |
+| Freight cost analysis and carrier performance | LOG | None |
+| Rolling delivery forecast and gap handling | LPS | None |
+| Fab capacity planning and bottlenecks | IE | None |
+| Dispatching and queue-time limits | IE | None |
+| Lean, Six Sigma, SPC, OEE and takt | IE | BUY-E, BUY-L at manufacturers |
+| Capacity forecasting, drawings and dashboards | CAP | None |
+| Supplier controls in regulated manufacturing | BUY-L | None |
+| ITAR basics | None | BUY-E |
+| Safety stock with variability, inventory turns, days of supply, landed cost | Supply planners, procurement analysts | None |
+| Blanket orders, Kraljic matrix, should-cost, cost-plus-incentive contracts | None | Procurement roles |
+| Cash-to-cash cycle, perfect order index, certification details, sealed bids outside federal work | None | None |
+
+### The ten topics to study first
+
+The ranking below is for the family as a whole. It weighs each topic first by report evidence and second by how many of the eighteen role types it serves, and it assumes the behavioral stories and the three prepared answers in the next section come before all ten.
+
+| Rank | Topic | Why it ranks here | Tag and roles |
+|---|---|---|---|
+| 1 | Timed Excel test practice: exact lookups with missing keys, SUMIFS, a two-field pivot table, sorting and ranking, cleaning text and dates, one chart, each step said out loud | The most reported technical test: about 11 supply reports, plus 5 program reports and 2 aggregates | More important for 7 of 9 supply roles, project controls and capital projects |
+| 2 | Critical path and float: forward and backward pass, total and free float, negative float under a finish constraint, crashing the right activity | 4 reports; the core of every scheduling and controls interview; the site text needs GAO's negative float rule | More important for every program role type except the Procore administrator |
+| 3 | Risk, issues, change control and bad news: the RAID log, when a risk becomes an issue, escalation thresholds, telling a client about a delay or an overbilling | "A project slipped" in 6 reports; the 2026 PMP outline raised this domain from 8% to 26% | More important for IT, telecom and data center programs, Amazon, project controls and capital projects |
+| 4 | Earned value and the cost forecast: SV, CV, SPI, CPI, EAC = BAC / CPI, the condition on CPI x SPI, TCPI to BAC, the bottom-up EAC, cash flow | Earned value in 5 controls reports; budgeting and re-forecasting in 3 | More important for project controls, capital projects and budget roles; Less important elsewhere |
+| 5 | Updating a P6 schedule and checking its health: the data date, actuals and remaining duration, retained logic against progress override, DCMA checks | P6 experience in 5 reports; a recruiting firm recommends a hands-on P6 test | More important for schedulers and project controls (new topic) |
+| 6 | Supplier negotiation: target, walk-away point, BATNA, trading concessions, one real negotiation story | Glassdoor's aggregate buyer page calls it the most common buyer question | More important for the five buying roles (new topic) |
+| 7 | Sourcing and bid evaluation: choosing RFI, RFQ or RFP, bid leveling and tabulation, TCO, weighted scorecards with weights fixed before bids arrive | A core duty in every buying posting; the site covers it well already | More important for the five buying roles |
+| 8 | Purchase order control: MRP net requirements, the shortage and open order reports, the three-way match and invoice holds, reorder point and safety stock | MRP in 4 manufacturing buyer reports; daily duty in buyer postings | More important for both buyers; Less important for the other buying roles |
+| 9 | Long-lead equipment and the construction side: back-scheduling from the need date, OFCI, change orders and who may direct them, commissioning levels | A core duty in data center procurement, controls and TPM postings; 2 data center reports | More important for AGT, SPM, SCS, LPS, data center TPMs and data center contractors |
+| 10 | Data center capacity: installed, usable and sellable capacity, N+1 and 2N, the 80% rule and three-phase math, stranded capacity, run-out and decision dates | Named in the capacity analyst and data center TPM postings; no direct report | More important for the capacity analyst and data center program roles only |
+
+Four role types should swap items. A fab industrial engineer should replace items 9 and 10 with fab capacity planning and with dispatching and queue-time limits, and add SQL, which the posting lists as a fundamental skill. A logistics analyst should replace item 8 with freight cost analysis (routing guides, accessorials and carrier scorecards), and a logistics planning specialist should replace item 7 with the rolling delivery forecast and gap handling. An Amazon program manager or TPM should put Leadership Principle stories, the writing assessment and, for TPMs, design at the level of architecture ahead of items 4 and 5, which matter little there.
+
+## One story set serves all 8 families after 3 new people stories
+
+One set of stories can serve every job family, because the question types repeat across families and the employers' answer frames differ only in wording. Ranked by how many independent sources name them (nine university career center lists, seven employer pages, and an analysis of about 200,000 Glassdoor reviews at 179 large US companies), the strongest types are why this role and company, a failure or mistake, teamwork, a conflict with a coworker, leading something, and influence without authority ([Northeastern](https://careers.northeastern.edu/resources/interview-type-behavioral-and-situational/); [Ohio State](https://vet.osu.edu/sites/default/files/documents/interview-guide_behavioral-questions.pdf); [CNBC](https://www.nbcbayarea.com/news/business/money-report/these-are-the-3-most-common-job-interview-questions-how-to-ace-them-according-to-experts/3752376)). A tight deadline, disagreeing with a decision, strengths and weaknesses, prioritizing, going above and beyond, an angry customer, a decision based on data, learning fast, ambiguity, adapting to change and a change you led follow at medium strength. "Tell me about yourself" is not behavioral but opens most interviews, and it ranked second in the Glassdoor analysis. The question about a career change or a gap has almost no count, because the lists are written for students, yet it deserves More important: every interviewer sees the CV, weak answers about a gap or "why us" were among the stated reasons for rejection in the repository's solutions research, and LinkedIn found that 52% of hiring managers want candidates to raise a career break themselves ([LinkedIn](https://news.linkedin.com/2022/march/new-way-to-represent-career-breaks-on-linkedin)).
+
+The employer frames are compatible. Amazon asks for the context, the task, your actions and the outcome, in the first person and with metrics, and calls STAR one way to tell it ([Amazon interview loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop)); Google suggests stating a result as accomplished X, as measured by Y, by doing Z ([Google interview tips](https://www.google.com/about/careers/applications/interview-tips/)); Microsoft recommends STAR(R) ([Microsoft interview tips](https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips)); and Eaton asks for real examples in STAR form ([Eaton](https://www.eaton.com/us/en-us/company/careers/hiring-process/interview-tips.html)). A story written once with its context, task, first-person actions, a measured result and one sentence of reflection fits all four. What differs is volume. An Amazon loop has five interviews, each typically with two or three behavioral questions, and each interviewer is assigned different principles, so **Amazon needs about ten stories**, while most other employers need five to eight ([Amazon BIE prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/business-intelligence-engineer); [Amazon PM prep](https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/program-manager)).
+
+The current story bank cannot do this yet. The notes label its 14 public stories B1 to B14; those used below are B1 (data validation automation), B2 (KPI dashboards), B3 (missing rows in an extraction pipeline), B4 (a support ticket classifier), B5 (leading a small engineering team), B6 (cloud platform capacity), B7 (a faster data warehouse), B9 (a spreadsheet export users can check), B10 (an AI agent where a person approves each edit), B11 (lower AI cost per turn), B12 (better classification accuracy for a research client) and B13 (reviewing outside contributors' work). They are strong on technical results and weak on situations with other people: **none is written around a conflict, a mistake, a disagreement, a deadline under pressure, competing priorities or an unhappy customer**, and four of those six are among the eight most common question types. Against Amazon's 16 principles, Dive Deep, Insist on the Highest Standards, Deliver Results, Invent and Simplify, and Frugality are covered; Have Backbone; Disagree and Commit, Earn Trust, Bias for Action, Think Big, and Strive to be Earth's Best Employer have no story. A core of eight stories, the six below plus B10 and B11, answers 14 of the 18 common question types, and three prepared answers (why this role and company, a weakness, and the career change or gap) cover three more. The last type, an angry customer, matters mostly for support and solutions roles, and each family adds two or three stories of its own.
+
+| Job family | Lead with | Add first |
+|---|---|---|
+| Program and project manager | B5, B1, B4 | A missed date and when you told people; influence without authority; a disagreement; a vendor |
+| Procurement and supply chain | B11 (a cost saving), B9, B1 | A vendor or contractor problem; a negotiation; an improper request you refused |
+| Data center capacity and technician | B6, B3, B1 | A safety stop; a procedure followed exactly; a handover; several urgent requests at once |
+| Support engineer | B3, B4, B10 | An angry customer; a mistake; an incident under pressure; a trade-off explained to someone senior |
+| Solutions engineer | B10, B4, B11, B13 | A frustrated customer; telling a customer no; why a customer-facing role |
+| Data and AI engineer | B3, B10, B11, B12 | A mistake; a disagreement about a design |
+| Analyst | B3, B2, B9, B7 | Analysis that changed a decision; explaining to a non-technical person; an error found after sharing |
+| BI and analytics engineer | B2, B7, B3, B9 | Two teams with different numbers; saying "not yet" to a request; a report nobody used |
+
+### The six stories to prepare first
+
+| Order | Story | New or existing | What to add | Question types it covers | Principles |
+|---|---|---|---|---|---|
+| 1 | A disagreement: P1a (the decision changed) or, better, P1b (you lost and made the other plan work) | New, from a real event | What you disagreed about, what you said, the outcome, what you did after | Conflict, disagreeing, influence, teamwork | Have Backbone; Disagree and Commit, Earn Trust, Are Right A Lot |
+| 2 | A mistake of your own (P5) | New, from a real event | What went wrong, how you found it, whom you told, what changed | Failure or mistake; also a source for a real weakness | Earn Trust, Ownership, Learn and Be Curious |
+| 3 | B3, missing rows in an extraction pipeline | Existing | How you found the cause | Decision based on data, above and beyond; a mistake if the defect was your own | Dive Deep, Insist on the Highest Standards, Deliver Results, Ownership |
+| 4 | B4, support ticket classifier | Existing | How you learned the real need and how the result was measured | A change you led, data, influence if people had to adopt it | Customer Obsession, Invent and Simplify, Deliver Results |
+| 5 | B5, leading a small engineering team, joined with P4 (ownership while leading) | Existing | A situation, a result and one coaching moment | Leading, prioritizing, ambiguity, adapting to change, conflict inside the team | Ownership, Hire and Develop the Best, Deliver Results |
+| 6 | Acting under pressure before all the facts were in (P6) | New, from a real event | The incident, launch or deadline, what you decided and why | Deadline, prioritizing, ambiguity, telling bad news | Bias for Action, Deliver Results, Earn Trust |
+
+Together the six cover **13 of the 18 common question types, all 8 job families and 12 of the 16 principles**; Frugality, Think Big, Strive to be Earth's Best Employer, and Success and Scale Bring Broad Responsibility are left for later stories. The order follows the evidence: conflict and failure are strong question types with no story behind them, and the repository's own instructions already name Have Backbone; Disagree and Commit as the principle to start with. Next come B11 (cost and Frugality, for procurement), B10 (judgment about risk, for solutions and data roles), an angry customer story (support and solutions), B12 (learning fast) and a vendor story. For buyers and procurement agents the vendor or negotiation story should move up to seventh, because negotiation is the most common buyer question. Stories 1, 2 and 6 need real events that only the candidate knows. Do not invent them: Amazon says interviewers will dig for the details they need, and Google says to expect follow-up questions ([Amazon interview loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop); [Google interview tips](https://www.google.com/about/careers/applications/interview-tips/)).
+
+The site should add six More important items. The first is a shared prompt for a career change or a gap, with a five-part answer of about 45 seconds: what happened, what you did since, why this kind of job, one result from past work that the job needs, and why this employer, ending on the role rather than the past ([UCF](https://career.ucf.edu/blog/2024/08/21/how-to-address-concerns-about-a-career-change-during-an-interview/)). The others are a "Tell me about yourself" frame (now, before, next), a weakness prompt (a real weakness that is not the job's main skill, what you do about it, and a sign it is improving), a "why this employer" frame, a story coverage checklist that maps each of the 18 question types to a story label and shows empty rows as the next story to write, and Amazon's own answer guidance on the support page. No primary source prescribes a frame for "Tell me about yourself" or a weakness, so label those two as the site's advice. Less important: an angry customer prompt for support, Google's results formula on its employer entry, turning p12 (today the only career-change prompt, for solutions and support) into a shared prompt, and three supply prompts on a supplier or carrier that let you down, schedule flexibility, and why this industry. Can skip: a note on "Googleyness", since the program guide already says Google's current pages do not use the word. Finally, the answer length targets differ between roles (150 to 350 words in some checks, 200 to 350 in others, under 250 for analysts). At 140 words a minute, 2 minutes is about 280 words, so one shared range would be simpler.
+
+## Conclusion
+
+The errors cluster in three kinds of text: paraphrases of legal rules, claims that follow a single vendor source, and copies of employer pages. Seven of the ten procurement errors are loose readings of FAR or FMC rules, the 2N+1 error came from following one vendor blog against the site's own diagram, and more than a quarter of the hiring-process claims needed a fix, nine of them because a page changed or a gap closed within a week of the last check. Future checks will catch the most by re-reading those three kinds of text, and by searching for every copy of a corrected fact across the site, the research notes and the private guides, as the repository's rules already require. The method and the math, by contrast, are sound and need only sharper wording.
+
+The bigger lever is routing, not content. The same topic is More important for one role type and Can skip for the next, so the two broad sheets give most of these eighteen role types the wrong order even where every fact is right. Splitting the sheets by role, adding the nine controls topics and timed Excel practice, and writing the three missing people stories would do more for these interviews than any new formula. The evidence is the weakest link: most counts rest on snippets about neighboring titles. The surest way to improve the tags is to log each real interview by topic rather than by question, in a private note, so that future counts come from the interviews this site is actually used for.

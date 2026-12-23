@@ -3,6 +3,7 @@
   var G = window.INTERVIEW.web;
   G.topics = (G.topics || []).concat([
     { id: "cf-basics", group: "hosting", imp: "more", title: "CloudFront origins and behaviors",
+      terms: ["cloudfront", "cdn", "cloudfront-origin", "cloudfront-behavior", "cache-key"],
       what: "CloudFront is AWS's CDN: it keeps copies of your files at many places near users. An origin is where it fetches the real content, and a behavior is a rule that says which paths go to which origin, and how to cache them. [[f_how f_behavior]]",
       breaks: [
         "**The wrong behavior matches.** Rules are tried in order. If `/*` settings catch `/api/*`, your API replies get cached. [[f_behavior]]",
@@ -19,6 +20,7 @@
       a: "That sounds like the CDN is treating every search as the same page. A cache decides what's \"the same\" by its cache key, and that's often just the address without the query string. So the first search gets stored, and the next person gets that copy, whatever they typed. By default CloudFront also doesn't pass query strings on to the server. I'd test two searches through CloudFront and look at the headers to see if the second is a hit from cache. Then I'd make the same two calls to the server directly. The fix is to add the query string to the cache key for that path. CloudFront then sends it on to the server as well. I'd use a separate rule, so images and scripts stay cached. Just turning the cache off isn't enough, because the query string still wouldn't reach the server.",
       basis: "know" },
     { id: "cf-cache", group: "hosting", imp: "more", title: "CloudFront caching and invalidation",
+      terms: ["cloudfront", "cloudfront-invalidation", "cache-control", "private-window", "curl"],
       what: "CloudFront keeps a file until its time runs out, which is 24 hours by default if nothing else says so. An invalidation removes files early, but only from CloudFront and not from browsers. [[f_expire f_inv]] **Best habit:** put a version in the file name, like `app.4f2c.js`. AWS recommends this over invalidation when files change often. For files without a version, such as HTML, give browsers a short time with `max-age` and CloudFront a longer one with `s-maxage`. [[f_update f_expire]]",
       breaks: [
         "You upload a new file under the same name. CloudFront keeps serving the old one. [[f_update]]",
@@ -40,6 +42,7 @@
           a: "Their own browser has a copy, and you can't clear that. A new file name for each release solves it. [[f_update]]" }
       ] },
     { id: "cf-oac", group: "hosting", imp: "more", title: "Origin Access Control for S3",
+      terms: ["oac", "bucket-policy", "cloudfront-origin", "kms-key-policy", "s3-access-denied"],
       what: "Origin Access Control (OAC) lets CloudFront read a private S3 bucket, so nobody can go around CloudFront. The bucket's policy must allow CloudFront, and name your distribution. [[f_oac]]",
       ex: { label: "What OAC needs: one statement, inside \"Statement\" in the bucket policy",
         code: "{ \"Effect\": \"Allow\",\n  \"Principal\": { \"Service\": \"cloudfront.amazonaws.com\" },\n  \"Action\": \"s3:GetObject\",\n  \"Resource\": \"arn:aws:s3:::my-bucket/*\",\n  \"Condition\": { \"StringEquals\": { \"AWS:SourceArn\": \"arn:aws:cloudfront::123456789012:distribution/EXAMPLEID\" } } }" },
@@ -58,6 +61,7 @@
       a: "Every page failing points to access, and not to one missing file. I'd check how CloudFront reads the bucket. With Origin Access Control, the bucket stays private and its policy allows CloudFront for this one distribution. So I'd open the policy and compare the distribution ID. A copied policy with an old ID is an easy mistake. Next I'd check that the origin is the normal bucket address and not the website address, since OAC doesn't work with that. If the files are encrypted with a customer key, the key policy also has to allow CloudFront. If only one page failed, I'd look for the file itself. S3 says 403 for a missing file when the caller can't list the bucket.",
       basis: "know" },
     { id: "cf-403", group: "hosting", imp: "more", title: "Every reason for a CloudFront 403",
+      terms: ["http-403", "web-waf", "rate-based-rule", "oac", "cloudfront"],
       what: "A 403 means someone refused the request, and with CloudFront that can be CloudFront, the web firewall or your own server. The wording and the headers tell you which one. [[f_403]]",
       table: { head: ["Reason", "How to spot it"],
         rows: [
@@ -79,6 +83,7 @@
       a: "I'd take one user who works and one who doesn't, and compare four things: where they are, how they connect, what they ask for and how they're signed in. If the failing users are all in one country, I'd check for a country restriction. If they share an office network, the web firewall may be blocking that address or a rule may match something they send. If it's only private files, a signed URL may have expired. If it's one path, the file may be missing. If WAF logging is on, that's quick to check, because the log names the rule or rule group that blocked a request. If a rule is too strict, I'd switch it to count for a while, which only records matches, and then tune it.",
       basis: "know" },
     { id: "cf-5xx", group: "hosting", imp: "more", title: "CloudFront 502, 503 and 504",
+      terms: ["cloudfront-origin", "http-502", "tls", "certificate-chain", "subject-alternative-name", "openssl-s-client"],
       what: "These mean CloudFront reached for your origin and something went wrong there. 502 is a broken connection or a bad reply, 503 is usually an overloaded origin, and 504 is no reply in time. [[f_502 f_503 f_504]]",
       table: { head: ["Code", "Usual cause", "Check"],
         rows: [
@@ -117,6 +122,7 @@
       a: "I'd ask first if it needs a server. A plain React app is just files, so S3 with CloudFront in front works well. A Next.js app that builds pages on a server needs something that runs code, like Amplify. For the simple case, I'd keep the bucket private and let only CloudFront read it. CloudFront gives me HTTPS, my own domain and speed. I'd watch three things. Refreshing a page like `/settings` fails unless I send unknown paths to `index.html`. The HTML must not be cached for long, or users see old releases. And script files need a version in their name.",
       basis: "know" },
     { id: "s3-upload", group: "hosting", imp: "more", title: "S3 uploads from a web or mobile app",
+      terms: ["presigned-url", "multipart-upload", "http-413", "http-504", "api-gateway"],
       what: "A presigned URL is a link that lets someone upload or download one file for a limited time, without AWS keys. Multipart upload sends a large file in parts, so only a failed part must be sent again. [[s_presign s_mpu]]",
       breaks: [
         "**Large files only.** They pass through API Gateway (10 MB at most) or Lambda (6 MB, which is about 4.5 MB of real file, because files travel as longer text). Send them straight to S3 with a presigned URL. [[a_limits l_limits a_binary]]",
@@ -139,6 +145,7 @@
           a: "It was signed with temporary credentials. When they expire, the URL dies too. [[s_presign]]" }
       ] },
     { id: "amp-host", group: "hosting", imp: "more", title: "Amplify hosting and build settings",
+      terms: ["amplify", "lock-file", "environment-variable", "build-artifact", "webhook", "url-rewrite"],
       what: "AWS Amplify builds your web app from Git and hosts it, with HTTPS and a CDN. There are two hosting products: the newest Amplify (Gen 3), which AWS recommends for new apps, and Amplify Hosting, which works with the older generations. [[g_welcome h_welcome]]",
       ex: { label: "amplify.yml: the build file for Amplify Hosting",
         code: "version: 1\nfrontend:\n  phases:\n    preBuild:\n      commands: [ npm ci ]\n    build:\n      commands: [ npm run build ]\n  artifacts:\n    baseDirectory: build\n    files: [ \"**/*\" ]" },
@@ -252,6 +259,7 @@
           a: "Add a global secondary index with the email as its key. It's a copy that is a moment behind. [[d_read]]" }
       ] },
     { id: "ddb-throttle", group: "data", imp: "more", title: "DynamoDB throttling and hot keys",
+      terms: ["ddb-partition", "partition-key", "hot-partition", "throttling", "wcu", "gsi-back-pressure"],
       what: "DynamoDB refuses requests above the table's capacity or above what one partition, a slice of the table, can take. Each partition handles up to 3,000 read units and 1,000 write units per second, so one very busy key can be throttled while the table looks quiet. [[d_key]]",
       breaks: [
         "**A hot key.** All writes go to the same key, such as today's date or one famous customer. [[d_uniform]]",
@@ -273,6 +281,7 @@
           a: "Partly. It grows with traffic, but one hot key still has its own limit. [[d_ondemand d_key]]" }
       ] },
     { id: "rds-conn", group: "data", imp: "more", title: "RDS: when the app can't connect",
+      terms: ["rds", "max-connections", "connection-pool", "connection-leak", "rds-proxy", "security-group"],
       what: "RDS runs databases like Postgres and MySQL for you. An app usually fails to connect for one of two reasons: the network blocks it, or the database has no free connections left. [[r_trouble r_limits]]",
       table: { head: ["What you see", "What it means"],
         rows: [
@@ -302,6 +311,7 @@
           a: "Some sessions get pinned: they use settings that tie them to one connection, so the proxy can't share it. [[r_proxy]]" }
       ] },
     { id: "sqs", group: "data", imp: "more", title: "SQS: queues between parts of an app",
+      terms: ["sqs-queue", "visibility-timeout", "dlq", "at-least-once", "idempotent"],
       what: "SQS holds messages until a worker is ready, so a slow or broken worker doesn't stop the app. The worker must delete each message when it's done (Lambda does this for you), or the message comes back after the visibility timeout, 30 seconds by default. [[q_vis]]",
       breaks: [
         "**Handled twice.** The job takes longer than the visibility timeout, so the message shows up again while the first worker is still busy. [[q_vis]]",
@@ -346,6 +356,7 @@
           a: "SNS wraps the message in its own envelope. Turn on raw message delivery, or unwrap it in the code. [[sns_raw]]" }
       ] },
     { id: "push", group: "data", imp: "more", title: "Mobile push messages",
+      terms: ["sns-topic", "device-token", "certificate"],
       what: "A push message goes from your server to SNS, then to Apple's service (APNs) or Google's (FCM), and then to the phone. The app gives you a device token, the phone's address for push, and SNS stores it as a platform endpoint. [[n_push n_endpoint]]",
       breaks: [
         "**It stops for one user.** Apps get a new token at times, for example after a reinstall. The old endpoint is switched off. Save the new token each time the app starts. [[n_endpoint n_pushbest]]",
@@ -413,6 +424,7 @@
           a: "Yes. Cognito's built-in sender has a small daily limit and is meant for testing. For real use, connect it to SES, and then the sandbox rules count. [[c_email]]" }
       ] },
     { id: "sdk-creds", group: "access", imp: "more", title: "SDK credentials and Region",
+      terms: ["aws-sdk", "credential-chain", "iam-role", "region", "s3-access-denied"],
       what: "An SDK is AWS's library for calling its services from code. It looks for credentials in a fixed list of places and stops at the first ones it finds, and it needs a Region, the part of the world where your resources are. [[k_creds k_region]]",
       breaks: [
         "**Works on the laptop, fails on the server.** The laptop has a developer's keys. The server uses a role with fewer rights.",
@@ -429,6 +441,7 @@
       a: "The code is the same, so I'd compare who it runs as. On the laptop it uses the developer's own keys, which often can do almost anything. On the server it uses a role, and that role may lack one permission. I'd run `aws sts get-caller-identity` in both places. That tells me the exact user or role. Then I'd read the error, because AWS says who was refused, which action and which file. If the server isn't using the role I expect, I'd look for old keys in its environment variables. The SDK checks those before the server's role, and it stops at the first keys it finds. Then I'd give the role only the right it needs, on that one bucket. Being refused can also be correct. So I'd ask \"should this role have access?\" before I ask \"how do I open it up?\"",
       basis: "know" },
     { id: "sdk-retry", group: "access", imp: "more", title: "SDK retries, backoff and jitter",
+      terms: ["exponential-backoff", "throttling", "aws-sdk", "idempotent", "circuit-breaker"],
       what: "SDKs try again by themselves when a call is throttled or the server has a short problem, 3 attempts in total by default for most services. Backoff means waiting longer before each try, and jitter means adding a random bit so that not everyone tries at once. [[k_retry]]",
       breaks: [
         "**Retrying what can't work.** Most 400s and 403s will fail again. Read the error's name and not only the number: DynamoDB sends throttling as a 400, and that's worth another try. So are timeouts and server errors. [[d_err b_retry]]",
@@ -449,6 +462,7 @@
           a: "One of them. If each layer tries three times, one click can become 243 calls at the bottom. [[b_retry]]" }
       ] },
     { id: "iam", group: "access", imp: "more", title: "AccessDenied in an app (IAM)",
+      terms: ["iam-policy", "explicit-deny", "implicit-deny", "bucket-policy", "scp", "kms-key-policy"],
       what: "IAM decides who may do what in AWS, through policies, which are lists of allowed and denied actions. A request needs at least one \"allow\" and no \"deny\", and one explicit deny always wins. [[i_denied]] Source for the wording: [[i_denied]]",
       table: { head: ["The message says", "It means", "Fix"],
         rows: [
@@ -477,6 +491,7 @@
           a: "Start from the exact action and resource in the error message. Allow that, test it, and stop there." }
       ] },
     { id: "cw-logs", group: "watch", imp: "more", title: "CloudWatch Logs: finding the one line that matters",
+      terms: ["cloudwatch", "logs-insights", "request-id", "access-log", "utc"],
       what: "CloudWatch Logs stores the text your services write, in log groups (one per function or API) and log streams (one per running copy). Logs Insights searches many of them at once with short queries. [[l_logs o_insights]]",
       ex: { label: "Logs Insights: the last 20 errors with their request IDs",
         code: "fields @timestamp, @requestId, @message\n| filter @message like /(?i)(error|exception|timed out)/\n| sort @timestamp desc\n| limit 20" },
@@ -517,6 +532,7 @@
       a: "I'd start from what the user feels. So first an alarm on the share of 5xx errors at the API, and one on slow replies, using p99 and not the average. Then a few that tell me why: Lambda throttles above zero, the function's longest duration near its timeout, and failed async events. If there's a queue, the age of the oldest message. I'd keep the list short. If an alarm rings and nobody has to act, people stop looking. Each one should say what to check first. I'd also watch for silent failures. If an import loads only half of the rows and nothing crashes, an error alarm can't see it. A check that compares rows in with rows out would. So I'd ask the customer: what could go wrong here without an error?",
       basis: "know" },
     { id: "xray", group: "watch", imp: "more", title: "X-Ray: following one request",
+      terms: ["aws-x-ray", "trace", "trace-sampling", "opentelemetry", "apigw-http-api"],
       what: "X-Ray records the path of a request through your services and how long each step took. One request's record is a trace, and each step is a segment or subsegment. [[x_concepts]]",
       breaks: [
         "**The failed request isn't there.** By default only the first request each second and 5% of the rest are recorded. [[x_sampling]]",

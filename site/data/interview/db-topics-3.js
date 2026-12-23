@@ -4,6 +4,7 @@
   G.topics = G.topics.concat([
     // ------------------------------------------------------------ moves, upgrades and changes
     { id: "migrate", group: "change", imp: "more", title: "Moving a database",
+      terms: ["dms", "pipe-cdc", "replication", "cutover", "data-migration-validation"],
       what: "Copy everything once, keep the copy up to date while the old one still runs, then switch the app over. AWS's posting for a database support engineer names migrations, and two AWS candidates report questions about them. [[aws_job r22]] AWS's tool for it is DMS, the Database Migration Service. In AWS Support, DMS can also mean a team: Developer and Mobile Services. [[aws_leo]]",
       table: { head: ["What people check", "What they forget", "What happens then"],
         rows: [
@@ -118,6 +119,7 @@
 
     // ------------------------------------------------------------ SQL
     { id: "joins", group: "sql", imp: "more", title: "Joins, and rows that go missing",
+      terms: ["left-join", "inner-join", "sql-null", "count-star", "group-by", "join-fan-out"],
       what: "An inner join keeps only pairs. A left join keeps every row of the first table. [[pg_join]]",
       ex: { label: "Find customers with no orders (tested on PostgreSQL 16)",
         code: "select c.name\nfrom customers c\nleft join orders o on o.customer_id = c.id\nwhere o.id is null;\n\n-- the same with NOT EXISTS, which is safe with NULLs\nselect name from customers c\nwhere not exists (select 1 from orders o\n                  where o.customer_id = c.id);" },
@@ -136,6 +138,7 @@
       c: ["select c.id, c.name, count(o.id) as paid_orders from customers c left join orders o on o.customer_id = c.id and o.status = 'paid' group by c.id, c.name order by paid_orders desc;"] },
 
     { id: "grouping", group: "sql", imp: "more", title: "Grouping, and finding duplicates",
+      terms: ["group-by", "having", "sql-where", "row-number", "count-star", "transaction"],
       what: "`WHERE` filters rows before grouping. `HAVING` filters the groups afterwards. [[pg_agg]]",
       ex: { label: "Three queries worth knowing by heart (tested)",
         code: "-- values that appear more than once\nselect email, count(*)\nfrom customers\ngroup by email\nhaving count(*) > 1;\n\n-- share of failed orders per customer\nselect customer_id,\n  round(100.0 * count(*) filter (where status = 'failed')\n        / count(*), 1) as pct_failed\nfrom orders\ngroup by customer_id;\n\n-- delete the copies, keep the newest\ndelete from people p\nusing (select id, row_number() over\n         (partition by email order by id desc) as rn\n       from people where email is not null) d\nwhere p.id = d.id and d.rn > 1;",

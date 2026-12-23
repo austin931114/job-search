@@ -15,6 +15,7 @@
   G.topics = [
     // ------------------------------------------------------------ the basics
     { id: "parts", group: "basics", imp: "more", title: "What happens when you run a query",
+      terms: ["explain", "db-index", "db-lock", "transaction-log", "max-connections"],
       what: "A database server is a few programs around some files. If you can name the parts, you can say which one is in trouble. [[pg_over pg_arch]]",
       table: { head: ["Part", "What it does", "When it's in trouble"],
         rows: [
@@ -35,6 +36,7 @@
       basis: "know", s: "pg_path pg_arch pg_wal" },
 
     { id: "dbtypes", group: "basics", imp: "more", title: "Which kind of database, and why",
+      terms: ["relational-database", "nosql", "dynamodb", "acid", "oltp", "data-warehouse"],
       what: "Start from the questions the app will ask, not from the product. AWS lists this question in its interview advice for people early in a cloud career. [[aws_prep aws_pick]]",
       table: { head: ["Kind", "Good at", "Weak at", "Example"],
         rows: [
@@ -107,6 +109,7 @@
 
     // ------------------------------------------------------------ slow queries
     { id: "slowcase", group: "slow", imp: "more", title: "\"The database is slow\": the first five minutes",
+      terms: ["wait-event", "db-lock", "idle-in-transaction", "explain", "connection-pooling", "db-index"],
       what: "This is the question to prepare best. PostHog and GitLab both say that they interview with realistic support cases. [[h_posthog h_gitlab]]",
       ex: { label: "Read this list from top to bottom",
         code: " app         | state               | wait          | age\n report_job  | idle in transaction | Client        | 00:42:10\n migration   | active              | Lock:relation | 00:04:02\n web_request | active              | Lock:relation | 00:03:55\n web_request | active              |               | 00:00:01",
@@ -125,6 +128,7 @@
       basis: "know", s: "pg_act pg_stmt h_gitlab" },
 
     { id: "plans", group: "slow", imp: "more", title: "Reading a query plan",
+      terms: ["explain", "sequential-scan", "db-index", "selective-filter", "planner-statistics", "transaction"],
       what: "A plan is a tree of steps. Find the step where the rows or the time jump. [[pg_explain]]",
       ex: { label: "Real output, shortened: 18 rows out of 1.5 million, with no useful index",
         code: "Sort (actual time=16.039 rows=6 loops=3)\n  ->  Parallel Seq Scan on orders\n        (actual time=0.404..16.016 rows=6 loops=3)\n        Filter: (customer_id = 4711)\n        Rows Removed by Filter: 499994\nExecution Time: 18.915 ms",
@@ -144,6 +148,7 @@
       basis: "know", s: "pg_explain pg_exp" },
 
     { id: "indexes", group: "slow", imp: "more", title: "Indexes: which one, and why it isn't used",
+      terms: ["db-index", "selective-filter", "composite-index", "planner-statistics", "explain"],
       what: "An index is a sorted copy of some columns. It helps when a query needs a small part of a big table. [[pg_idx]]",
       table: { head: ["Why the database ignores it", "Example", "What to do"],
         rows: [
@@ -199,6 +204,7 @@
       basis: "work", s: "pg_stmt sa_load" },
 
     { id: "cpu", group: "slow", imp: "more", title: "High CPU, with or without a slow query",
+      terms: ["enhanced-monitoring", "database-insights", "explain", "planner-statistics", "cache-aside"],
       what: "First make sure that it's the database. Then ask whether each query got heavier, or whether there are simply more of them. [[kc_cpu kc_pgcpu ms_cpu]]",
       breaks: [
         "One query lost its good plan: a new release, old statistics, or a missing index.",

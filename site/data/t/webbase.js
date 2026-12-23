@@ -243,5 +243,197 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
   "from": [
    "support-reports:envelope-encryption"
   ]
+ },
+ {
+  "id": "devtools",
+  "term": "Developer tools (browser)",
+  "topic": "webbase",
+  "match": [
+   "developer tools",
+   "DevTools"
+  ],
+  "short": "The tools built into a desktop browser that show each request a page makes, with its headers and timing, and every script error.",
+  "more": "The Network panel lists the requests and their status codes. The Console shows script errors. Tick Preserve log to keep the list when the page reloads or moves on, and Disable cache to load the page as a first visit would.",
+  "ex": "In Chrome, F12 or Ctrl+Shift+I opens them on Windows, and Cmd+Option+I on a Mac. Safari shows them only after you turn on its features for web developers, under Settings, Advanced.",
+  "vs": "A HAR file is a saved copy of the Network panel, for someone else to read later.",
+  "test": "Look for the first request that failed, not the last one. The later errors often follow from it.",
+  "see": [
+   "har",
+   "private-window",
+   "cookie"
+  ],
+  "topics": [
+   "webbase",
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-reports:devtools"
+  ]
+ },
+ {
+  "id": "third-party-cookie",
+  "term": "Third-party cookie",
+  "topic": "webbase",
+  "match": [
+   "third-party cookie",
+   "cross-site cookie"
+  ],
+  "short": "A cookie that belongs to another site than the one in the address bar, such as a sign-in or chat box placed inside a page.",
+  "more": "It can only travel between sites if it is set with `SameSite=None` and `Secure`. Even then, Safari blocks it by default, and Firefox keeps it in a separate cookie jar for each site. Chrome still sends it by default, but not in an Incognito window or when the user turns it off.",
+  "ex": "A shop at `shop.example` shows a chat box from `chat.example.net`. There, the chat box's cookie is a third-party cookie, so in Safari the chat box forgets who you are.",
+  "vs": "A first-party cookie belongs to the site in the address bar. Browsers keep sending those.",
+  "test": "Does it fail only in Safari, or only in a private window? Suspect a third-party cookie.",
+  "see": [
+   "cookie",
+   "samesite",
+   "session-web"
+  ],
+  "topics": [
+   "webbase",
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-reports:third-party-cookie"
+  ]
+ },
+ {
+  "id": "http-413",
+  "term": "HTTP 413",
+  "topic": "webbase",
+  "match": [
+   "HTTP 413",
+   "413",
+   "Content Too Large",
+   "Payload Too Large"
+  ],
+  "short": "The status code that says the request body is larger than the server is willing or able to take.",
+  "more": "RFC 9110 calls it Content Too Large. Older texts say Payload Too Large or Request Entity Too Large. Each layer on the way can have its own size limit, and the first one that is too small answers. A REST API in API Gateway refuses bodies over 10 MB, for example.",
+  "ex": "Photos of 5 MB upload, and photos of 12 MB fail at once with a 413. The function behind the API never runs.",
+  "vs": "A 504 means a gateway waited too long for the server behind it. A 413 is about size, not time.",
+  "test": "Find the smallest size that fails. That number often names the layer with the limit.",
+  "see": [
+   "http-status-code",
+   "presigned-url",
+   "multipart-upload"
+  ],
+  "topics": [
+   "webbase",
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-reports:http-413"
+  ]
+ },
+ {
+  "id": "url-rewrite",
+  "term": "Rewrite (URL)",
+  "topic": "webbase",
+  "match": [
+   "rewrite rule",
+   "URL rewrite"
+  ],
+  "short": "A rule on the server or the CDN that answers one address with the content of another, while the browser keeps the address it asked for.",
+  "more": "A single-page app needs one. Any address that isn't a real file gets `index.html` with a 200, and the app then draws the right screen. The rule must leave real files alone. If it also catches scripts, a missing script comes back as HTML, and the page fails with a confusing script error.",
+  "ex": "A user refreshes `/orders/42`. There's no file with that name, so the rewrite returns `index.html`, and the app shows order 42.",
+  "vs": "A redirect sends the browser to a new address, and the address bar changes.",
+  "test": "Refresh a page deep inside the app. A 404 or a 403 there often means the rewrite is missing.",
+  "see": [
+   "http-redirect",
+   "spa",
+   "amplify"
+  ],
+  "topics": [
+   "webbase",
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "from": [
+   "support-reports:url-rewrite"
+  ]
+ },
+ {
+  "id": "origin-request-policy",
+  "term": "Origin request policy (CloudFront)",
+  "topic": "webbase",
+  "match": [
+   "origin request policy",
+   "AllViewerExceptHostHeader"
+  ],
+  "short": "The CloudFront setting that says which headers, cookies and query strings of the viewer's request go on to the origin, without adding them to the cache key.",
+  "more": "By default, CloudFront sends the path, the body and a few headers of its own, and it leaves out `Authorization` on GET requests. Values in the cache key are sent anyway. The managed policy AllViewerExceptHostHeader sends everything except `Host`. It's meant for origins such as API Gateway and Lambda function URLs, which expect their own name in `Host`.",
+  "ex": "An API works when called directly, but returns 401 through CloudFront. Add `Authorization` to this policy or to the cache key.",
+  "vs": "The cache policy decides what is in the cache key. A value that is only in this policy reaches the origin but doesn't split the cache, so replies that depend on it must not be cached.",
+  "test": "Compare the headers in the origin's log with the ones the browser sent.",
+  "see": [
+   "cache-key",
+   "cloudfront-behavior",
+   "cloudfront-origin"
+  ],
+  "topics": [
+   "webbase",
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-reports:origin-request-policy"
+  ]
+ },
+ {
+  "id": "source-map",
+  "term": "Source map",
+  "topic": "webbase",
+  "match": [
+   "source map"
+  ],
+  "short": "A file that links the packed code a browser runs back to the original files and lines, so an error can point at real names.",
+  "more": "For release, build tools squeeze JavaScript into a few very long lines, so a stack trace often names one file and line 1. The browser finds the map through a `sourceMappingURL` comment in the file or a `SourceMap` header, and its developer tools then show the original code.",
+  "ex": "The build writes `app.4f2c.js` and, next to it, `app.4f2c.js.map`.",
+  "vs": "A stack trace says where the error happened. The source map makes that place readable.",
+  "test": "Does the trace name only one huge file at line 1? Ask whether the source maps were published.",
+  "see": [
+   "stack-trace",
+   "devtools"
+  ],
+  "topics": [
+   "webbase",
+   "web"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "from": [
+   "support-reports:source-map"
+  ]
  }
 ]);

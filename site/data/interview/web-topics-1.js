@@ -15,6 +15,7 @@
   ];
   G.topics = (G.topics || []).concat([
     { id: "web-open", group: "web", imp: "more", title: "What happens when you open a website",
+      terms: ["dns", "tcp", "tls", "certificate", "http-status-code", "firewall"],
       what: "The browser looks up the name, opens a connection, agrees on encryption, asks for the page and draws it. Each step fails in its own way, so the error tells you which step to look at. [[w_browser]]",
       table: { head: ["Step", "What it does", "What failure looks like"],
         rows: [
@@ -48,6 +49,7 @@
           a: "Each one's DNS answer, then `curl -v` from both. The first line that differs is the lead." }
       ] },
     { id: "web-methods", group: "web", imp: "more", title: "HTTP methods and safe retries",
+      terms: ["http-request", "idempotent", "idempotency-key", "rest-api"],
       what: "A method is the verb of a request: GET reads, POST creates, PUT replaces, PATCH changes a part and DELETE removes. GET, PUT and DELETE are idempotent, meaning that sending them twice has the same effect as once, and POST and PATCH are not. [[w_methods w_idem]]",
       breaks: [
         "The path accepts GET but not POST. A REST API answers 403 \"Missing Authentication Token\". An HTTP API answers 404. [[a_gwtypes a_routes]]",
@@ -68,6 +70,7 @@
         { q: "GET is safe to repeat. Can it still cause trouble?", a: "Yes, if it's slow. A thousand impatient reloads can bring down a database." }
       ] },
     { id: "web-headers", group: "web", imp: "more", title: "Headers worth knowing",
+      terms: ["content-type", "cache-control", "bearer-token", "cloudfront", "cache-key", "origin-request-policy"],
       what: "Headers are labels on a request or reply that say who's asking, what format the body is in and how long a copy may be kept. When two calls look the same but act differently, the difference is often a header.",
       table: { head: ["Header", "What it does", "How it bites"],
         rows: [
@@ -91,6 +94,7 @@
       a: "I'd suspect the `Authorization` header. By default CloudFront removes it from GET requests before it calls the server behind it. So the API gets a request with no token and says 401, even though the browser sent one. If GET fails and POST works, that's a strong sign, because a POST keeps the header. To prove it, I'd make the same call twice, once straight to the API and once through CloudFront, and compare which headers reach the API's log. The fix is to tell CloudFront to pass that header on: in the cache key, or in the policy that says what goes to the server. If that policy forwards everything and the server is API Gateway or Lambda, it must leave out the `Host` header. I'd also check that signed-in replies aren't cached and shared between users.",
       basis: "know" },
     { id: "web-status", group: "web", imp: "more", title: "Status codes: what the number tells you",
+      terms: ["http-status-code", "http-502", "http-504", "upstream", "api-gateway", "proxy-integration"],
       what: "The status code is a three-digit answer from whoever handled the request last. The first digit gives the direction: 2 means it worked, 3 means look elsewhere or use your copy, 4 means the request was refused, and 5 means a server failed. [[w_status]] The nine codes that matter most for APIs are in the table under question 3. 502 and 504 come from something in the middle, such as a CDN or API Gateway. [[w_502 w_504]] These are the others that cause confusion:",
       table: { head: ["Code", "What it means", "Why it misleads"],
         rows: [
@@ -126,6 +130,7 @@
           a: "429, 500, 502, 503 and 504, with growing waits, and a POST only with a unique key. Not 400, 401, 403 or 404, because the answer won't change. One exception: DynamoDB reports throttling as a 400, and that one you retry. [[k_retry d_err]]" }
       ] },
     { id: "web-cookies", group: "web", imp: "more", title: "Cookies and sessions",
+      terms: ["cookie", "session-web", "refresh-token", "third-party-cookie", "sticky-session"],
       what: "A cookie is a small piece of text the server asks the browser to keep and send back with each request. A session is the server's memory of who you are, and the cookie usually carries only the session's ID. [[w_cookies]]",
       breaks: [
         "**SameSite.** This setting says whether the cookie travels when the request starts on another site. With `Lax` or `Strict`, a page embedded elsewhere gets no cookie and the user looks signed out. `None` needs `Secure`, which means HTTPS only. [[w_setcookie]]",
@@ -150,6 +155,7 @@
           a: "The load balancer always sends one user to the same server. If that server goes away, its users are signed out. A shared store for sessions avoids that." }
       ] },
     { id: "web-jwt", group: "web", imp: "more", title: "Tokens and JWT",
+      terms: ["jwt", "claim", "access-token", "refresh-token", "bearer-token", "http-401"],
       what: "A token is a signed pass that the app sends with each call. A JWT (JSON Web Token) is the common format: a header, a set of facts called claims, and a signature that shows nobody changed them. [[j_jwt]]",
       ex: { label: "In the browser's Console: read a token's claims", code: "JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))" },
       breaks: [
@@ -173,6 +179,7 @@
         { q: "What if someone changes the user ID inside the token?", a: "Then the signature no longer fits, and the API refuses it." }
       ] },
     { id: "web-oauth", group: "web", imp: "more", title: "OAuth 2.0 and OpenID Connect",
+      terms: ["oauth-2", "oidc", "access-token", "authorization-code-grant", "callback-url", "scope"],
       what: "OAuth 2.0 lets an app act for a user without seeing their password: the user signs in at a trusted server, which gives the app an access token. OpenID Connect adds an ID token on top, which tells the app who the user is. [[j_oauth j_oidc]]",
       table: { head: ["Step", "What happens"],
         rows: [
@@ -204,6 +211,7 @@
           a: "The ID token tells the app who signed in. The access token is for the API, and says what's allowed. [[j_oidc]]" }
       ] },
     { id: "web-cors", group: "web", imp: "more", title: "CORS, and why it fails",
+      terms: ["origin-web", "cors", "preflight", "curl", "http-401"],
       what: "A browser stops a page on one origin from reading replies from another, and an origin is the scheme, host and port together. CORS (cross-origin resource sharing) is the set of reply headers that says which other origins are allowed. [[w_cors]]",
       ex: { label: "Send the preflight by hand",
         code: "curl -i -X OPTIONS https://api.example.com/orders \\\n  -H \"Origin: https://app.example.com\" \\\n  -H \"Access-Control-Request-Method: POST\" \\\n  -H \"Access-Control-Request-Headers: content-type,authorization\"" },
@@ -230,6 +238,7 @@
           a: "The browser refuses it. You must name the exact site and allow credentials. [[w_corserr]]" }
       ] },
     { id: "web-cache", group: "web", imp: "more", title: "Caching and cache headers",
+      terms: ["cache-control", "cdn", "hash-web", "etag", "cloudfront-invalidation", "private-window"],
       what: "A cache keeps a copy of a reply so the next request is faster. The `Cache-Control` header tells the browser and the CDN (a network of servers close to users) how long they may reuse it. [[w_cache]] A hash is a short code made from the file's content. Next.js adds hashes and that long header to its own files. [[g_next w_cache]]",
       table: { head: ["File", "Header", "Why"],
         rows: [
@@ -263,6 +272,7 @@
           a: "Clear it at once, send `Cache-Control: private, no-store` on such pages, and clear it once more. Then find out who saw it. In CloudFront, the minimum TTL must be 0 too, or it keeps them anyway. [[f_behavior]]" }
       ] },
     { id: "web-rest", group: "web", imp: "more", title: "REST, and how SOAP differs",
+      terms: ["rest-api", "soap-web", "http-status-code", "stateless-app"],
       what: "REST is a style: each thing has its own address, such as `/orders/42`, and you use HTTP methods such as GET and POST on it. SOAP is a strict protocol: every call is an XML message in an envelope, and a contract file, called a WSDL, lists what you may send. [[cmp_soap w_rest]] Sources for the table: [[cmp_soap]]",
       table: { head: ["Question", "REST", "SOAP"],
         rows: [
@@ -310,6 +320,7 @@
       a: "I'd ask two things first: how fast must the update arrive, and does the app only listen, or does it send too? If a few seconds is fine, asking the API every few seconds is the simplest and the easiest to debug. If it must be instant, I'd suggest a WebSocket, or AppSync subscriptions if they already use GraphQL. With a live connection, the app has to plan for losing it. API Gateway closes a WebSocket after 2 hours, or after 10 quiet minutes. So the app must reconnect and then fetch whatever it missed. I'd test the reconnect path early, because that's where I'd expect trouble.",
       basis: "know" },
     { id: "web-render", group: "web", imp: "more", title: "Single-page apps and server rendering",
+      terms: ["spa", "ssr", "url-rewrite", "http-404", "amplify", "cloudfront"],
       what: "A single-page app (SPA) loads one HTML page, and JavaScript draws every screen after that. With server-side rendering (SSR), a server builds the HTML for each page, and Next.js can do both. [[w_spa w_ssr]]",
       breaks: [
         "**SPA, refresh fails.** `/dashboard` exists only inside the JavaScript. On refresh, the browser asks the server for a file with that name, and there isn't one. [[h_redir]]",
@@ -331,6 +342,7 @@
           a: "The server sends ready HTML, and JavaScript then takes it over in the browser. Until that's done, buttons do nothing. If the two don't match, a click can even reach the wrong button. [[react_hyd]]" }
       ] },
     { id: "web-devtools", group: "web", imp: "more", title: "Browser developer tools",
+      terms: ["devtools", "har", "private-window", "cookie", "bearer-token"],
       what: "These tools are built into every desktop browser and show each request, its headers, its timing and any script error. For a web problem, they're the fastest way to see which side failed. [[w_devtools g_net]]",
       table: { head: ["Panel", "Use it for"],
         rows: [
@@ -359,6 +371,7 @@
           a: "No answer arrived. It was blocked by the browser or an extension, or the connection broke." }
       ] },
     { id: "no-tool", group: "web", imp: "more", title: "They take your tool away: what you use instead",
+      terms: ["request-id", "access-log", "throttling", "lambda-execution-role", "region", "lambda-alias"],
       what: "You name a check, and the interviewer says that it isn't possible here. A candidate for a support job at another company describes this, and it's good practice for every case in this guide.",
       table: { head: ["They say", "Then use", "What it still tells you"],
         rows: [
@@ -421,6 +434,7 @@
           a: "I'd say how sure, and why: \"It's likely the network, because the same call works from another subnet. One test will prove it.\"" }
       ] },
     { id: "web-mobile", group: "web", imp: "more", title: "How a mobile app is different",
+      terms: ["ipv6", "ip-address", "dns", "ip-allowlist", "certificate-chain"],
       what: "A mobile app calls the same APIs as the website, but on networks, devices and app versions that you don't control. A broken release can't be pulled back at once, because people update when they like.",
       breaks: [
         "**Cellular networks.** Many carriers give phones only IPv6, the newer kind of address, and translate the rest. An app with a fixed IPv4 address in its code can fail there. Use names, never addresses. [[g_ipv6]]",
@@ -465,6 +479,7 @@
       a: "\"Some users\" is the clue, so I'd find out what they share. I'd ask for three slow users and three fast ones, then compare country, device, network and how much data each account holds. Then I'd split the time. If the wait is before the server answers, it's the backend, and I'd look at X-Ray and the database. If it's the download, it's file size or distance. I'd also use p95 and not the average, because the average hides a small slow group. Account size is a common one. A page that's fine with 10 records can crawl with 10,000.",
       basis: "know" },
     { id: "web-attacks", group: "web", imp: "more", title: "Attacks on a web app, and what stops each one",
+      terms: ["ddos", "web-waf", "rate-based-rule", "aws-shield", "xss", "idor"],
       what: "Some attacks trick the app, so that it runs a stranger's text as code or hands out data without asking whose it is, and these are fixed in the code. Others flood it with requests until real users can't get in, and these are stopped in front of the app. [[mdn_attacks sh_over]]",
       table: { head: ["Attack", "What happens", "What stops it"],
         rows: [
@@ -525,6 +540,7 @@
           a: "It looks back over a window: five minutes by default, one minute at the shortest. It isn't exact, so leave some room. [[w_ratehl]]" }
       ] },
     { id: "web-200", group: "web", imp: "more", title: "The API says success, but nothing happened",
+      terms: ["http-status-code", "sqs-queue", "dlq", "partial-success", "async-invoke"],
       what: "A 202 means only that the request was accepted, and a 200 means only that one server says it worked. The real work may still be waiting, may have failed later, or may have failed inside a reply that says 200. [[mdn_202]]",
       table: { head: ["What you called", "What you see", "Where the truth is"],
         rows: [
@@ -557,6 +573,7 @@
           a: "Find out which ones already finished. Then resend the rest, with a unique key on each order so that a second copy changes nothing. [[b_idem]]" }
       ] },
     { id: "api-slow", group: "web", imp: "more", title: "A slow API: find where the time goes",
+      terms: ["curl", "aws-x-ray", "explain", "db-index", "n-plus-1-query", "p99"],
       what: "A slow call spends its time somewhere: in the browser, on the network, waiting for its turn, in your code or in the database. Split the total into those parts first, because each part has a different fix.",
       table: { head: ["Part", "How to see it", "Usual fix"],
         rows: [
@@ -596,6 +613,7 @@
           a: "Give users a smaller page of results, cache the common answer for a short time, or roll back the release that started it." }
       ] },
     { id: "alb", group: "web", imp: "more", title: "Load balancer errors: 502, 503 and 504",
+      terms: ["load-balancer", "target-group", "http-502", "alb-idle-timeout", "http-keep-alive", "deregistration-delay"],
       what: "A load balancer takes each request and passes it to one healthy server, called a target. When it answers with an error of its own, the code tells you what went wrong between the load balancer and the target. [[elb_trouble]] Sources for the table: [[elb_trouble]]",
       table: { head: ["Code", "What happened", "Check first"],
         rows: [
@@ -626,6 +644,7 @@
           a: "For traffic that isn't HTTP, for a fixed address, or for very high speed. It passes connections along and doesn't read the request. [[elb_types]]" }
       ] },
     { id: "crypto", group: "web", imp: "more", title: "Encryption, hashing and signing",
+      terms: ["symmetric-encryption", "hash-web", "password-hash", "digital-signature", "tls", "sse-kms"],
       what: "Encryption hides data so that only someone with the key can read it. Hashing makes a fixed-length fingerprint that you can't turn back, and a signature proves who sent something and that nobody changed it. [[mdn_hash mdn_sym mdn_sig]]",
       table: { head: ["Job", "Tool", "Where you meet it"],
         rows: [

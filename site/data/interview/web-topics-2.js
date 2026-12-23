@@ -3,6 +3,7 @@
   var G = window.INTERVIEW.web;
   G.topics = (G.topics || []).concat([
     { id: "api-compare", group: "api", imp: "more", title: "One call works, another fails: compare them",
+      terms: ["curl", "cors", "api-stage", "resource-policy", "throttling", "http-403"],
       what: "Two calls to the same API can differ in route, method, headers, body, sign-in or backend. Compare them layer by layer, and the first real difference is your lead.",
       table: { head: ["Layer", "What to compare", "What a difference causes"],
         rows: [
@@ -51,6 +52,7 @@
       a: "The good call is my reference, so I'd compare the bad one against it. First I'd get both requests exactly as they were sent, from the browser's Network panel, and run them with curl on the same machine. If they both work there, the requests are fine and the browser is blocking one, so I'd look at CORS. If one still fails, I'd go down the layers. Same host and stage? Same method, headers, body size and token? Then I'd check what's behind each route, because two routes can call two functions with different permissions. The status code tells me where to begin. For a 403, I'd read the exact message, since on a REST API \"Missing Authentication Token\" usually means a wrong path or method. For a 500 with nothing in the function's log, I'd check whether API Gateway may call that function, and whether it's throttled. For a 502, I'd open the function's log, and for a 504, I'd look for what's slow. An HTTP API often just says 500. Then I'd tell the customer which difference caused it, and how to test for it before the next release.",
       basis: "know" },
     { id: "api-codes", group: "api", imp: "more", title: "What each error code tells you",
+      terms: ["http-500", "api-gateway", "resource-policy", "lambda-concurrency", "throttling", "lambda-execution-role"],
       what: "The status code tells you who refused the call, or who failed. Use it to choose the first log to open. The table is for a REST API with a Lambda function behind it.",
       table: { head: ["Code", "What it means here", "Check first"],
         rows: [
@@ -109,6 +111,7 @@
       a: "It tells me that the function probably never ran, so I'd stop reading its code. API Gateway answers 500 when Lambda refuses the call. I'd check two things. First, permission. The function's own policy has to allow this API and this route, and a policy that names only the GET route leaves POST without it. The get-policy command shows it. Second, throttles. If the function is at its concurrency limit, the call is refused before it starts, and the Throttles metric goes up. Then I'd check that I'm looking in the right place: the right Region, the right function, and a role that may write logs. Without that permission a function can run and leave nothing. Once I know which one it is, I'd fix it, repeat the same call, and look for the new log line.",
       basis: "know" },
     { id: "apigw-types", group: "api", imp: "more", title: "REST, HTTP and WebSocket APIs",
+      terms: ["api-gateway", "apigw-http-api", "websocket", "usage-plan", "web-waf", "access-log"],
       what: "API Gateway gives your code a web address, checks each call, and passes it on to a backend such as Lambda. There are three kinds: REST APIs have the most features, HTTP APIs are simpler and cheaper, and WebSocket APIs keep a connection open. [[a_types a_ws]] Sources for the table: [[a_types a_cors a_httpcors a_gwtypes a_routes l_apigw a_httplambda a_limits a_httpq]]",
       table: { head: ["Question", "REST API", "HTTP API"],
         rows: [
@@ -131,6 +134,7 @@
       a: "I'd start from what they need. If they need API keys with a limit per customer, a web firewall in front, request checks or private access, that's a REST API. If they need a simple, cheaper front door for Lambda or a web service, with sign-in by token, an HTTP API is enough. For support, the choice also changes how I debug. A REST API has step-by-step execution logs. An HTTP API has access logs only, so I'd make sure the right fields are in them. And a wrong path looks different: a 403 on REST, a 404 on HTTP. So before anything else, I'd ask which of the two the customer has.",
       basis: "know" },
     { id: "apigw-stages", group: "api", imp: "more", title: "Stages, routes and deployments",
+      terms: ["apigw-route", "api-stage", "http-403", "api-gateway", "iam"],
       what: "A route is a method plus a path, such as `GET /orders`, and a stage is a named, deployed copy of the API, such as `prod`. In a REST API, changes to routes and integrations aren't live until you deploy them to a stage. [[a_deploy]]",
       breaks: [
         "A new method works in the console's test but gives 403 for callers. It was never deployed to the stage. [[a_deploy a_gwtypes]]",
@@ -146,6 +150,7 @@
       a: "The message is misleading. It often means API Gateway found no route for that method and path on that stage. The console's test runs against the API as it's drawn right now. Callers use the deployed copy. So if someone added the method and didn't deploy, the test passes and callers get a 403. I'd compare the caller's exact URL with the stage's address, including the stage name. Then I'd check when that stage was last deployed. If it's older than the change, I'd deploy and try again. If the route is there, I'd ask whether that method uses IAM sign-in, because an unsigned request gives the same message.",
       basis: "know" },
     { id: "apigw-integrations", group: "api", imp: "more", title: "Integrations and the 502",
+      terms: ["api-gateway", "proxy-integration", "http-502", "lambda", "handler"],
       what: "An integration is the link from a route to its backend: a Lambda function, another web address or an AWS service. With proxy integration, API Gateway passes the whole request to your function, and on a REST API the function must reply in an exact shape. [[a_proxyint a_proxyerr]]",
       ex: { label: "The shape a function must return (REST API, proxy integration)",
         code: "{ \"statusCode\": 200, \"headers\": { \"Content-Type\": \"application/json\" }, \"body\": \"{\\\"ok\\\": true}\" }" },
@@ -170,6 +175,7 @@
           a: "They want to change the request or the reply without touching the code. The price is mapping errors by hand." }
       ] },
     { id: "apigw-timeout", group: "api", imp: "more", title: "The 29-second limit and the 504",
+      terms: ["api-gateway", "http-504", "lambda-timeout", "integration-latency", "async-invoke"],
       what: "API Gateway waits a limited time for the backend: 29 seconds by default on a REST API, and at most 30 on an HTTP API. When a REST API reaches the limit, the caller gets a 504, even if the function is still working and succeeds later. [[a_limits a_httpq a_gwtypes]] **Fixes, in order.** Make the slow step faster. Or accept the job, return an ID at once and do the work in the background. [[a_async]] A Regional or private REST API can also ask for a longer limit, which may lower your account's request limit. REST APIs can stream a reply for up to 15 minutes. [[a_limits a_stream]]",
       breaks: [
         "The function's timeout is 60 seconds, so its log shows success at 35 seconds. The caller already got an error at 29.",
@@ -191,6 +197,7 @@
           a: "The client thinks it failed and sends it again. Now it's done twice, unless the function is safe to repeat." }
       ] },
     { id: "apigw-auth", group: "api", imp: "more", title: "Who may call: authorizers and API keys",
+      terms: ["api-authorizer", "jwt", "token-scope", "http-401", "http-403", "usage-plan"],
       what: "An authorizer is the check that decides if a caller may use a route. The choices are IAM (AWS keys sign the call), a Cognito or JWT authorizer (checks a token) and a Lambda authorizer (your own code decides). [[a_authflow a_jwt a_lambdaauth]] Sources for the table: [[a_gwtypes a_restjwt a_cognito a_lambdaauth a_keysource i_sig]]",
       table: { head: ["Check", "Typical failure"],
         rows: [
@@ -219,6 +226,7 @@
           a: "No. It says which app is calling, for limits. Keys get copied, so don't use one to prove who somebody is. [[a_plans]]" }
       ] },
     { id: "apigw-throttle", group: "api", imp: "more", title: "Throttling and usage plans",
+      terms: ["throttling", "http-429", "usage-plan", "api-key", "exponential-backoff", "service-quota"],
       what: "Throttling means refusing calls above a set rate, with status 429. In most Regions, the default is 10,000 calls per second for your whole account, with a short burst of 5,000, shared by all your APIs. [[a_account a_throttle]]",
       breaks: [
         "One busy API uses up the account's share, and a different API gets 429. [[a_account]]",
@@ -241,6 +249,7 @@
           a: "The limit of the whole account or of that stage was reached, by somebody else. [[a_throttle]]" }
       ] },
     { id: "apigw-cors", group: "api", imp: "more", title: "Setting up CORS in API Gateway",
+      terms: ["cors", "preflight", "proxy-integration", "origin-web", "api-stage", "curl"],
       what: "For a REST API, you create an OPTIONS method for the preflight, and your own replies must carry the CORS headers too. For an HTTP API, you fill in one CORS setting and API Gateway answers the preflight itself. [[a_cors a_httpcors]]",
       breaks: [
         "**REST with proxy integration.** You turned on CORS in the console, so OPTIONS works. But the function's own reply lacks the header, and the real call still fails. [[a_cors]]",
@@ -271,6 +280,7 @@
       a: "A refresh opens a new connection, so I'd guess the old one closed and the app didn't notice. I'd ask how long \"a while\" is. API Gateway closes a WebSocket that's been quiet for 10 minutes, and it closes every connection after 2 hours. If the times match one of those, that's my answer. The fix is in the app. Send a small message every few minutes to keep the connection busy. When it closes, reconnect with a short, growing wait. And after reconnecting, fetch what was missed, because messages sent during the gap don't come back by themselves. I'd confirm it with the browser's Network panel, which shows exactly when the connection closed.",
       basis: "know" },
     { id: "lam-sometimes", group: "lambda", imp: "more", title: "Why a function fails only some of the time",
+      terms: ["throttling", "lambda-concurrency", "report-line", "lambda-timeout", "execution-environment", "max-connections"],
       what: "When some calls fail and others don't, something differs between them. Put failed calls next to good ones, and find what the failed ones share.",
       table: { head: ["The bad calls...", "Likely cause", "Proof"],
         rows: [
@@ -317,6 +327,7 @@
       a: "Something is different about the calls that fail, so my job is to find what they have in common. I'd start with the metrics. If Throttles is up, the code never ran, and I'd look at concurrency. If Errors is up, it ran and failed, so I'd open the logs. The REPORT line gives me the duration and memory for each call. If the failures all stop at the timeout, something is slow. If memory is at the limit, the input is too big, or something stays in memory between calls. Then I'd put a few failed calls next to a few good ones. Same input shape? Same log stream? Same time of day? If they all wait on the database, I'd check its connection count. If one event fails every time I replay it, it's the data. Once I had the cause, I'd fix it, replay the events that failed, and add an alarm.",
       basis: "know" },
     { id: "lam-causes", group: "lambda", imp: "more", title: "The 12 usual causes: proof and fix",
+      terms: ["throttling", "lambda-concurrency", "service-quota", "lambda-timeout", "max-connections", "rds-proxy"],
       what: "Each cause leaves its own trace in the metrics or the log. Match the trace first, because the fixes are very different.",
       table: { head: ["Cause", "How to tell", "Fix"],
         rows: [
@@ -403,6 +414,7 @@
       a: "Peak time means load, so I'd guess a limit. Either too many calls run at once, or something behind the function can't keep up. The two look different. If Throttles goes up, Lambda refused the calls and the code never ran. I'd compare ConcurrentExecutions with the account's limit and with the reserved number for this function. If Errors goes up instead, the calls ran and failed, so I'd open the log of a few failed ones. If they stop at the timeout, or say too many connections, the database is the weak point. Then a higher Lambda limit would make things worse, because it sends even more load to it. I'd prove it with one graph that shows both numbers over the same hours. Then I'd fix that one limit, set an alarm on it, and handle the events that were lost.",
       basis: "know" },
     { id: "lam-signs", group: "lambda", imp: "more", title: "Which metric or log line shows what",
+      terms: ["cloudwatch", "report-line", "throttling", "cold-start", "async-invoke", "http-504"],
       what: "Lambda reports in two places: metrics in CloudWatch, and a REPORT line at the end of each call's log. Together they tell a timeout, a crash, a refused call and a cold start apart.",
       table: { head: ["Metric", "What it counts", "What it points to"],
         rows: [
@@ -470,6 +482,7 @@
       a: "I'd look at real durations first, and at the slowest ones. The average doesn't help here. If the slowest normal call takes 4 seconds, I'd leave some room and set maybe 10. Then I'd look at both sides. The caller's limit should be longer than mine. If a REST API is in front, that's 29 seconds by default, so a 60-second function makes no sense there. And each call my function makes should have a shorter limit than the function, so I get a clear error and not just \"timed out\". I'd test with the biggest real input. A limit based on a small test file would be wrong.",
       basis: "know" },
     { id: "lam-conc", group: "lambda", imp: "more", title: "Concurrency",
+      terms: ["lambda-concurrency", "throttling", "service-quota", "region"],
       what: "Concurrency is how many calls are running at the same moment. It equals calls per second times seconds per call, and by default an account gets 1,000 per Region, though a new one may start lower. [[l_conc l_limits]] Sources: [[l_reserved l_prov]]",
       table: { head: ["Setting", "What it does", "Use it when"],
         rows: [
@@ -496,6 +509,7 @@
         { q: "Why might you lower the limit on purpose?", a: "To protect a database behind it. A queue in front keeps the rest until it's their turn." }
       ] },
     { id: "lam-perm", group: "lambda", imp: "more", title: "Two sides of permission",
+      terms: ["lambda-execution-role", "resource-policy", "iam-role", "iam-policy", "api-gateway"],
       what: "The execution role says what your function may do, such as read a table. The resource-based policy says who may call your function, such as API Gateway or S3. [[l_role l_policy]]",
       breaks: [
         "**The role is missing a right.** The function starts, then logs `AccessDenied` for one action.",
@@ -531,6 +545,7 @@
           a: "Call something inside the VPC and something outside from the same function, each with a short timeout. One works and one doesn't." }
       ] },
     { id: "lam-async", group: "lambda", imp: "more", title: "Three ways to call it, and who retries",
+      terms: ["async-invoke", "event-source-mapping", "dlq", "idempotent", "sqs-queue"],
       what: "A function can be called and waited for (synchronous), handed an event and left alone (asynchronous), or fed by Lambda itself from a queue or stream. The way it's called decides who retries when it fails. [[l_retries]] Sources: [[l_retries l_async l_sqs]]",
       table: { head: ["Way", "Examples", "When it fails"],
         rows: [
@@ -557,6 +572,7 @@
           a: "Because retries are normal, and even a good event can arrive more than once. [[l_async]]" }
       ] },
     { id: "lam-pack", group: "lambda", imp: "more", title: "Works on the laptop, fails in Lambda",
+      terms: ["handler", "lambda-layer", "container-image", "execution-environment"],
       what: "Lambda runs your code on Amazon Linux, with only the files you packed, the built-in runtime and any layers. Code that leans on something from your laptop, such as a library, a folder or a chip type, fails there. [[lam_pypkg lam_tdeploy]]",
       breaks: [
         "**`Runtime.ImportModuleError`.** A library isn't in the package or sits in the wrong folder, or the handler setting names a file that isn't there. [[lam_tdeploy]]",
@@ -645,6 +661,7 @@
           a: "On AWS's page for it. For new Node.js apps it now recommends Web Functions, and the adapter for other languages and for containers. [[lwa wf_run]]" }
       ] },
     { id: "lab", group: "lambda", imp: "more", title: "Build one function and break it",
+      terms: ["function-url", "lambda-timeout", "lambda-concurrency", "throttling", "http-429", "cors"],
       what: "A tiny function with its own web address lets you see most Lambda failures with your own eyes. You need an AWS account and a browser, and you delete everything at the end. [[l_start]] Then open Configuration, Function URL, and create one with the auth type NONE. That makes the address public, so nobody needs to sign in. [[lam_urls]] After the 429 row, remove the limit. Before the CORS row, set the auth type back to NONE. Then turn on CORS in the settings of the address, and try `fetch` again.",
       table: { head: ["Do this", "What you should see", "What it teaches"],
         rows: [
@@ -690,6 +707,7 @@
           a: "Lambda refused the call before my code ran, so there was nothing to log. It shows in the Throttles metric. [[l_metrics]]" }
       ] },
     { id: "cog-pools", group: "signin", imp: "more", title: "User pools and identity pools",
+      terms: ["cognito-pools", "access-token", "iam-role", "api-authorizer", "s3-access-denied"],
       what: "A user pool is a list of users with a sign-in service that gives out tokens. An identity pool takes a token and gives back temporary AWS credentials, so an app can call something like S3 directly. [[c_what]]",
       table: { head: ["The app needs to", "Use"],
         rows: [
@@ -707,6 +725,7 @@
       a: "A user pool answers \"who are you?\" It stores the users, handles sign-in and gives the app tokens. An identity pool answers \"what can you touch in AWS?\" It takes a token and gives back temporary AWS credentials tied to a role. If the app only calls my API, I need just the user pool, because API Gateway can check its token. If the app talks to an AWS service directly, like uploading a photo to S3, I need the identity pool as well. It matters when something breaks. If the user can't sign in, I look at the user pool. If they're signed in and S3 says access denied, I look at the identity pool's role.",
       basis: "know" },
     { id: "cog-tokens", group: "signin", imp: "more", title: "The three tokens",
+      terms: ["access-token", "refresh-token", "jwt", "claim", "token-scope", "api-authorizer"],
       what: "After sign-in, Cognito gives an ID token (who the user is), an access token (what the user may do) and a refresh token (used to get new ones). The refresh token lasts 30 days by default, and the other two are short-lived. [[c_id c_access c_refresh]]",
       breaks: [
         "The app sends the wrong one. See the rule under authorizers.",
@@ -727,6 +746,7 @@
         { q: "Which claim shows the token's type?", a: "`token_use`: `id` or `access`. An API that expects one refuses the other. [[c_verify]]" }
       ] },
     { id: "cog-login", group: "signin", imp: "more", title: "The login page and common sign-in errors",
+      terms: ["managed-login", "callback-url", "authorization-code-grant", "cognito-trigger", "devtools"],
       what: "Cognito can host the sign-in page for you, and it's now called managed login (the older one is the hosted UI). Your app sends users there, and they come back to your callback URL with a code or an error. [[c_login]] All of these are on Cognito's troubleshooting page. [[c_trouble]]",
       table: { head: ["What you see", "What it means"],
         rows: [
@@ -749,6 +769,7 @@
       a: "Nobody at all means something shared broke, so I'd ask what changed this morning. A release, a new web address, a certificate, a setting in Cognito? Then I'd try to sign in myself, with the Network panel open and Preserve log ticked, and find the step that fails. If the login page shows `redirect_mismatch`, the app's address changed and isn't on the allowed list. If the password is accepted and then it fails, I'd look at any Lambda trigger, because Cognito gives it only 5 seconds. If a change caused it, I'd undo that first. People need to get back in before I write up the reason. While I work, I'd tell the customer what I know, what I'm checking and when they'll hear from me next. One question sorts these fast: is it one person, one group or everyone?",
       basis: "know" },
     { id: "sso", group: "signin", imp: "more", title: "Single sign-on with SAML",
+      terms: ["saml", "saml-assertion", "idp-web", "saml-metadata", "certificate"],
       what: "With SAML, a company's own sign-in system checks its staff and then sends your app a signed note that says who they are. In Cognito, your user pool is the app side, called the service provider, and the company's system is the identity provider. [[cog_saml cog_samlinit]]",
       table: { head: ["Name", "What it's for", "What it passes"],
         rows: [

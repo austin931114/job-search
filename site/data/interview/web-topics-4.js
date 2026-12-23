@@ -3,6 +3,7 @@
   var G = window.INTERVIEW.web;
   G.topics = (G.topics || []).concat([
     { id: "code-read", group: "code", imp: "more", title: "Read an error: stack traces and logs",
+      terms: ["stack-trace", "request-id", "source-map"],
       what: "A stack trace is the list of functions that were running when the code failed, with file names and line numbers. It tells you where the program noticed the problem, and the cause is often a little earlier. [[mdn_callstack py_err]]",
       ex: { label: "A Python trace. Read the last line first, then go up to the first file you own",
         code: "Traceback (most recent call last):\n  File \"/app/server.py\", line 41, in handler\n    total = price_of(order)\n  File \"/app/pricing.py\", line 12, in price_of\n    return order[\"price\"] * order[\"count\"]\nTypeError: can't multiply sequence by non-int of type 'str'" },
@@ -29,6 +30,7 @@
           a: "Passwords, tokens, card numbers and personal data. Logs are read by many people and kept for a long time." }
       ] },
     { id: "code-logs", group: "code", imp: "more", title: "Search a log from the command line",
+      terms: ["grep", "awk", "sort-uniq", "logs-insights", "http-status-code", "utc"],
       what: "A log is a text file with one event per line, so a few small commands can find the pattern in a million lines. First you filter the lines, then you cut out one field, then you count. [[man_grep man_awk]] In order: the last 20 lines with a 502, a count of every status code, the paths that fail most, and each crash with the lines around it.",
       ex: { label: "An access log line, and the four searches you need most",
         code: "203.0.113.9 - - [22/Dec/2026:10:15:32 +0000] \"POST /orders HTTP/1.1\" 502 157 0.041\n\nawk '$9 == 502' access.log | tail -20\nawk '{print $9}' access.log | sort | uniq -c | sort -rn\nawk '$9 == 502 {print $7}' access.log | sort | uniq -c | sort -rn | head\ngrep -B2 -A30 'Traceback' app.log | less" },
@@ -53,6 +55,7 @@
           a: "Cut the time down to the minute and count: `grep ERROR app.log | cut -c1-16 | uniq -c`. A spike at the same minute of every hour points to a scheduled job." }
       ] },
     { id: "code-git", group: "code", imp: "more", title: "Undo a change in Git without hurting anyone",
+      terms: ["git-revert", "git-reset", "rollback", "git-reflog"],
       what: "Git keeps the history of your code as a chain of saved versions, called commits. To undo a commit that others already have, add a new commit that reverses it, and don't erase the old one. [[git_revert git_undo]]",
       table: { head: ["Your situation", "Command", "What it does"],
         rows: [
@@ -83,6 +86,7 @@
         { q: "Someone committed a password. Is a revert enough?", a: "No. It's still in the history. Change the password first, and then clean up." }
       ] },
     { id: "code-python", group: "code", imp: "more", title: "Python basics that come up",
+      terms: ["memory-leak", "connection-leak", "file-descriptor", "oomkilled", "execution-environment"],
       what: "They can ask about the language you name, so know how it fails and not only how to write it. Python runs your code line by line and finds a wrong type only when that line runs, which is why some errors reach users. [[py_err]]",
       table: { head: ["Question", "Answer"],
         rows: [
@@ -143,6 +147,7 @@
           a: "One slow calculation now blocks every user, not just one page. Move it to a worker or to another service." }
       ] },
     { id: "code-sql", group: "code", imp: "more", title: "SQL or NoSQL, and what a transaction is",
+      terms: ["relational-database", "nosql", "dynamodb", "transaction", "acid", "db-index"],
       what: "A SQL database, such as Postgres, keeps data in tables with fixed columns and can join them in any way you ask. A NoSQL database, such as DynamoDB, gives up most of that freedom so that it can stay fast at any size. [[cmp_sqlnosql ddb_nosql]] **A transaction** is a group of changes that all happen, or none of them does. The four promises are called ACID: all or nothing (atomic), rules are kept (consistent), others don't see half of it (isolated), and saved means saved (durable). [[pg_acid cmp_acid]]",
       table: { head: ["Ask the customer", "Points to SQL", "Points to NoSQL"],
         rows: [
@@ -302,6 +307,7 @@
           a: "On a classic bus it is, unless you set up an archive or a dead-letter queue. A newer kind of custom bus, out since September 2026, keeps events for 24 hours or longer. It has subscribers in place of rules, and by default it gives up after 5 retries or 5 minutes. So ask which kind it is. [[eb_arch nw_eb eb_newretry]]" }
       ] },
     { id: "iot", group: "flow", imp: "more", title: "AWS IoT Core: devices that can't connect",
+      terms: ["mqtt", "certificate", "cognito-pools", "openssl-s-client"],
       what: "AWS IoT Core lets devices, such as sensors, send and receive small messages, usually over a protocol called MQTT. A device usually proves who it is with a certificate, a mobile app does it with Cognito, and a policy says what they may do. [[iot_what iot_mqtt iot_policies]]",
       breaks: [
         "**It never connects.** The certificate isn't active, no policy is attached, or the device uses the wrong address. [[iot_conn]]",
