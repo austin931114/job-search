@@ -106,13 +106,17 @@ In order of importance:
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: reports and dashboards are a main duty.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: present findings to staff and stakeholders.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: named in the posting.
+- More important: [County and state applications and tests](../../site/subject.html?id=oa-gov) `oa-gov`: the county panel and its possible exercise; its table gives a likely one for a Loudoun data analyst.
+- More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: the posting names familiarity with health records and with federal and state rules.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: recurring reports that must match.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: how to define a measure clearly.
 - Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: for a possible writing sample.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: where county money comes from, the July fiscal year, and outcome measures.
+- Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: fingerprinting, credit, NCIC and DMV checks and three references come before the formal offer.
 - Can skip: none.
 
-Missing from the site: program evaluation methods (logic models, outcome measures, plan-do-study-act cycles), because the job does program evaluation and quality improvement; federal privacy rules for substance use records (42 CFR Part 2) and working with health record exports; any Loudoun-specific hiring material.
+Missing from the site: program evaluation methods (logic models, plan-do-study-act cycles), because the job does program evaluation and quality improvement; working with health record exports. Now on the site: outcome measures in [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov); the updated federal Part 2 rule for substance use records, in one row of [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health); Loudoun-specific hiring material (the application screen and a likely exercise for this job) in [County and state applications and tests](../../site/subject.html?id=oa-gov).
 
 ## Gaps and how to answer them (Less important)
 

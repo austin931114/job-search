@@ -106,8 +106,12 @@ In order of importance:
 - More important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: owning communication across Support, implementation, Product and Sales.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: usage data and health.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
+- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the posting names a portfolio, renewal risk with recovery plans, and presenting to boards.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a possible final round; no reports either way.
 - Less important: [First reply, updates and handover](../../site/subject.html?id=reply) `reply`, [Break down a vague problem](../../site/subject.html?id=vague) `vague`, [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections` (renewal pushback), [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: you have not held a customer success title, and the posting asks for 3+ years in one.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: Lone Wolf sells subscription software that associations buy for their members; retention and renewal numbers.
+- Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: a 2025 candidate heard nothing after the second interview; follow up politely if a step goes quiet.
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:

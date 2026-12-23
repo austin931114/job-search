@@ -345,4 +345,80 @@ Twilio (L2), Lumen (Software Engineer II) and Appian (Software Engineer II) ([co
 
 **What was cut or tagged Can skip.** Nothing was tagged Can skip for this sheet. The take-home round now says "Rare at this level: 1 of 30 reports".
 
+## Every added topic and item
+
+### Subjects, guide sections, study sheet rounds and role page topics
+
+| Kind | Name (id) | File | Tags | Evidence |
+|---|---|---|---|---|
+| Subject | AI and software engineer interviews, and the rules on AI tools (rounds-ai) | site/data/subjects.js | More important in the recruiter rounds of the ai-eng and swe sheets | coverage-ai-eng.md |
+| Guide section | AI and software engineer interviews: the rounds and the rules on AI tools (ai-rnd) | site/data/guide/ai-rounds.js (new file), role data-ai | 5 parts More important, 1 Less important (listed below the table) | 30 AI engineer reports, 30 software engineer II reports, employers' own pages |
+| Study sheet round | Public sector: structured panel and written exercise (data-analyst, panel) | site/data/paths.js | More: gov, stories, explain; Less: writing, excel, reconcile | Fairfax County's hiring overview; 2 accounts of questions handed out before the interview |
+| Study sheet round | Timed test or performance task (analytics-eng, test) | site/data/paths.js | More: sql, tests; Less: code-data, reconcile, excel | a timed test in 3 of 26 reports; Carrot's 60-minute task |
+| Study sheet round | Online test (data-eng, test) | site/data/paths.js | More: sql, code-data, tests; Less: code-puzzle | a HackerRank or CodeSignal test in 3 of 11 reports |
+| Study sheet round | Online test or practical task (ai-eng, test) | site/data/paths.js | More: tests, code-data; Less: code-puzzle (More if the test is timed puzzles, as at Lumen), sql | an online test in 6 of 30 reports; BJAK, Navy Federal, Lumen |
+| Study sheet round | Deep dive into your own project (ai-eng, project) | site/data/paths.js | More: project, design-defend, aieval; Less: stories, explain, limit | 17 of 30 reports, the most common round; vCluster's 45-minute deep dive |
+| Study sheet round | Online test (swe, test) | site/data/paths.js | More: tests, code-puzzle; Less: code-data, sql | 13 of 30 reports (HackerRank 4, CodeSignal 2); Twilio may use HackerRank; Lumen uses Vervoe |
+| Study sheet round | Debug or review code that exists (swe, existing) | site/data/paths.js | More: code-read; Less: git, ai-tools, api-fault | debugging existing code in 9 of 30 reports, code review in 3 |
+| Role page topic | Metric definitions and workforce numbers (metrics), analyst | site/roles/analyst.js | Less important, 15 minutes, "Recidiviz, Onebrief, Hilton" | Recidiviz form, Onebrief metrics catalog, Hilton workforce metrics |
+| Role page topic | When two numbers disagree (reconcile), data-ai | site/roles/data-ai.js | More important, 30 minutes | Coinbase data engineer SQL round as reconciliation; Woolpert and Elliott Davis postings |
+| Role page topics (4) | AI system design: assistants, agents and cost (design); evals; livecoding; aitools; all data-ai | site/roles/data-ai.js | Less important each, with a who note ("AI engineer jobs", "AI engineer and software jobs", "Every role: ask before each round") | 82 data-ai quiz items (36 of them More important) sat on topics the role page did not list, so its quiz could not offer them |
+
+The six parts of ai-rnd: Applied AI engineer loops: what comes up (More important); Software engineer II loops: what comes up (More important); What the target employers print about their process (More important); The rules on AI tools, employer by employer (More important, a table of 15 rows); What to ask the recruiter (More important); How sure these counts are (Less important).
+
+Parts added inside existing guide sections, which are not counted as topics: in guide/analyst.js, Joins and grain and How to work a live SQL question (ana-sql), Designing a test (ana-stats), Model and measures (ana-bi), and Core credit measures and Fintech fraud and credit cutoffs (ana-credit). Also in guide/analyst.js, ana-excel was split into three parts, ana-ba gained Requirements in practice, ana-gov now has three tagged parts (The Fairfax panel and exercise; Rates, small counts and privacy; Survey estimates), and ana-hiring was rewritten into The common core, Employer by employer, and Rules that differ by employer. In guide/data-ai.js, the Spark trigger table gained a row for Real-time mode, and dai-strm gained a version line. Role page labels: roles/analyst.js gained the scenario labels "Work out the numbers" (calc) and "Write the Python" (script); roles/data-ai.js gained "Write the Python" (script).
+
+### Quiz questions (84)
+
+| File | Ids | Count | Tags | What they cover |
+|---|---|---|---|---|
+| q/stats.js | ana-st-01 to ana-st-08 | 8 | analyst: More 03, 08; Less the rest | sample size and power, a chi-square or a t-test, small expected counts, 20 metrics at once, a guardrail that got worse, analyzing only exposed users, a confidence interval against a decision threshold |
+| q/excel.js | ana-ex-01 to ana-ex-06 | 6 | analyst: More 02, 04, 05; Less 01, 03, 06 | XLOOKUP for tiers, SUMIFS with a cell, mixed references, a PivotTable on a fixed range, numbers stored as text, Power Query for 3.6 million rows |
+| q/case.js | ana-cs-01 to ana-cs-06 | 6 | analyst: More 01, 02, 04, 06; Less 03, 05 | the funnel step that broke, a drop at an app release, sizing, the net value of a fraud rule, a short-loan lender's health, a pooled rate against an average of rates |
+| q/ba.js | ana-ba-01 to ana-ba-08 | 8 | analyst: More 01 to 04; Less 05 to 08 | Given, When, Then; INVEST; BPMN; the as-is map; UAT; a traceability matrix; MoSCoW; a testable requirement for an AI feature |
+| q/govdata.js | ana-gv-01 to ana-gv-06 | 6 | analyst: More 01, 05, 06; Less 02 to 04 | rates per 1,000 residents, complementary suppression, Safe Harbor, the ACS difference test, the Fairfax panel, answering a structured panel |
+| q/credit.js | ana-cr-01 to ana-cr-04 | 4 | analyst: Less | profit at three score cutoffs, precision and recall, tiered cutoffs, vintages at the same age |
+| q/metrics.js | ana-met-01 to ana-met-04 | 4 | analyst: More 02; Less 01, 03, 04 | open and closed funnels, cohort retention, JOLTS separations, a turnover rate |
+| q/delivery.js | ana-dl-01 to ana-dl-03 | 3 | analyst: Less | refinement, the artifact commitments, the Sprint Review (Scrum Guide, November 2020 edition) |
+| q/sql.js | ae-sql-05 to ae-sql-07 | 3 | analyst More and bi-ae More on all three; data-ai More 05, 07, Less 06 | a NULL fee in a sum, BETWEEN on a timestamp, an inner join that drops a region |
+| q/cloud.js | snow-01 to snow-09 | 9 | data-ai: More 01 to 04, 06, 07; Less 05, 08, 09. bi-ae: Less 01 to 03, 06, 07; Can skip 04, 05, 08, 09 | a MERGE with two source rows, COPY FORCE, FLATTEN OUTER, stream rows for an update, a stale stream, the 60-second billing minimum, USAGE and future grants, Snowpipe and a reused file name, a task that starts suspended |
+| q/python.js | py-15 to py-20 | 6 | data-ai and bi-ae: More 15, 16, 18, 19; Less 17, 20 | merge with indicator and validate, groupby dropping missing keys, min_count, pivot_table's default mean, keep_default_na, Copy-on-Write |
+| q/llm.js | llm-21 to llm-25 | 5 | data-ai: Less | batch APIs, prompt caching on two providers, the Responses API, adaptive thinking, vector index types in Azure AI Search |
+| q/aiml.js | ml-31 | 1 | data-ai and support: Less | ROC AUC against average precision at a 0.5 percent fraud rate |
+| q/evals.js | ev-12 to ev-19 | 8 | data-ai: More all but ev-17 (Less); solutions Less on ev-12 to ev-15 | a judge's true positive rate, error analysis first, pass or fail checks, a regression case from a real failure, position bias, verbosity and self-enhancement bias, recall at 5, mean reciprocal rank |
+| q/aitools.js | ait-12 to ait-16 | 5 | data-ai: More 12 to 14; Less 15, 16; solutions Less on 13, 14 | one call, a workflow or an agent; the lethal trifecta; excessive agency; MCP tool annotations are hints; bad MCP input comes back as a tool result |
+| q/livecoding.js | lc-20, lc-21 | 2 | data-ai and solutions: Less | a heap for the k slowest requests, breadth-first search on a grid |
+
+### Exercises (31)
+
+| File | Ids | Count | Tags | What they cover |
+|---|---|---|---|---|
+| scen/calc.js | ana-k01, ana-k02 | 2 | analyst: Less ana-k01, More ana-k02 | users and days for an A/B test; the step rates of a loan funnel |
+| scen/sql.js | ae-sql-s01 to ae-sql-s06 | 6 | s01: bi-ae and data-ai More, analyst Less; s02: data-ai More, bi-ae Less; s03: all three More; s04: all three Less; s05: analyst and bi-ae More, data-ai Less; s06: all three More | an SCD type 2 owner on the close day, a MERGE change feed, a signup funnel in one query, gaps and islands, a date spine with zeros, totals without fan-out |
+| scen/pandas.js (new file) | pd-01 to pd-16 | 16 | data-ai and bi-ae: More pd-01, 03 to 07, 09 to 13; Less pd-02, pd-08; pd-14 to pd-16 data-ai Less, bi-ae More, analyst More | groupby and missing keys, min_count, empty merge keys, a merge check before a load, pivot_table, explode, "N/A" as an answer, pandas 3 datetime units, a failing test across three files, merge_asof, three plain Python debugs (a 0% discount, "Refund " with a space, a UTC date), monthly revenue, top 2 per region, week over week |
+| scen/code.js (new file) | dai-code-s01 to dai-code-s07 | 7 | data-ai: More s01 to s05; Less s06, s07; solutions Less s01 to s06 | an eval harness, a retry with one idempotency key, async calls with at most 5 in flight, pagination, an AI-written patch that breaks 1.10, a webhook review, a chat under a token budget |
+
+The SQL models were run on PostgreSQL 16 and, where it has the syntax, SQLite. The 7 scripts in scen/code.js ran on Python 3.14.2 and 3.9.6. pd-11 to pd-13 ran on Python 3.14.2, and the failing test text of pd-09 was run; the other pandas answers were checked against the pandas docs, because pandas is not installed on the computer that wrote them, and each explanation says which.
+
+### Term cards (56)
+
+| File | Ids | Tags | What they cover |
+|---|---|---|---|
+| t/stats.js | oec, guardrail-metric, chi-square-test, two-sample-t-test, multiple-testing, triggered-filtering | analyst: More chi-square-test, two-sample-t-test; Less the rest | experiment design terms |
+| t/excel.js | mixed-reference, excel-table, numbers-stored-as-text | analyst: More excel-table, numbers-stored-as-text; Less mixed-reference | spreadsheet traps |
+| t/case.js | sizing-estimate | analyst: Less | sizing |
+| t/ba.js | given-when-then, invest, bpmn, as-is-to-be, traceability-matrix, moscow | analyst: More the first four; Less traceability-matrix, moscow | requirements craft |
+| t/govdata.js | rate-per-population, complementary-suppression, structured-interview | analyst: More rate-per-population, structured-interview; Less complementary-suppression | public sector data and panels |
+| t/credit.js | score-cutoff, precision-recall | analyst: Less | fraud and credit cutoffs |
+| t/metrics.js | funnel-conversion, cohort-retention, separations, turnover-rate | analyst: More funnel-conversion, cohort-retention; Less separations, turnover-rate | funnels, retention and workforce numbers |
+| t/cloud.js | snowflake-nondeterministic-merge, snowflake-load-metadata, snowflake-task, snowflake-future-grant, snowflake-access-control | data-ai: More all but snowflake-task (Less); bi-ae: Less, snowflake-task Can skip | Snowflake loading, tasks and grants |
+| t/python.js | pandas-merge-indicator, pandas-pivot-table, pandas-na-values, pandas-explode, pandas-merge-asof, pandas-drop-duplicates, pandas-min-count, pandas-datetime-unit | data-ai and bi-ae: More the first six; Less pandas-min-count, pandas-datetime-unit | the pandas functions of the exercises |
+| t/llm.js | message-batches, responses-api, adaptive-thinking, hnsw, ivf-index, exhaustive-knn | data-ai: Less (message-batches also solutions Less) | batch APIs, the Responses API, adaptive thinking, vector indexes |
+| t/aiml.js | roc-auc, pr-auc | data-ai: Less | the two curve summaries and when each misleads |
+| t/evals.js | error-analysis, tpr-tnr, judge-bias, recall-at-k, mean-reciprocal-rank, eval-harness | data-ai: More; solutions Less on error-analysis, tpr-tnr, eval-harness | evals |
+| t/aitools.js | lethal-trifecta, excessive-agency, tool-annotation | data-ai: More lethal-trifecta, excessive-agency; Less tool-annotation | agent safety |
+| t/livecoding.js | heap | data-ai and solutions: Less | heaps |
+
+One card was extended rather than added: t/llm.js prompt-caching now says OpenAI caches by default while Claude caching is opt-in. The analyst worker also corrected four card texts (regression, nev, rls, context-filter; see [Every fact fixed](#every-fact-fixed)).
+
 <!-- NEXT -->
