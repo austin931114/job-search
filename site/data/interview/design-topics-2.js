@@ -499,7 +499,7 @@
         "**Shared responsibility.** AWS protects the cloud itself. The customer is responsible for what they put in it: systems, settings and access [[aws_srm]]. The same split goes for your product, so write down who does what.",
         "**SOC reports.** They are examination reports by an independent third party about a company's controls [[aws_soc]]. A Type 2 report covers a period, often 12 months, and tests that the controls worked. A Type 1 report looks at one date only [[ms_soc2]]. Ask which one they need.",
         "**HIPAA.** There is no HIPAA certification for a cloud provider. A business associate addendum is the contract that is needed when a cloud provider handles protected health information [[aws_hipaa]].",
-        "**FedRAMP.** The US government's program to assess and authorize cloud services for agencies [[fedramp]]. It matters in Northern Virginia, where many customers are agencies or work for them.",
+        "**FedRAMP.** The US government's program that checks and certifies the security of cloud services. Each agency still authorizes its own use of a service [[fedramp]]. It matters in Northern Virginia, where many customers are agencies or work for them.",
         "**A wish that is not safe.** Name the harm in one sentence, and offer a safe way with nearly the same effort. \"If the key is in the page, every visitor can read it. Our server can make the call, and it takes the same day of work.\"",
         "**Questions with no clear answer.** \"I will find out by Thursday\" is a good answer, if you write it down and do it."
       ],

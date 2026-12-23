@@ -391,7 +391,7 @@ How to read it:
 
 **The same idea in other engines**
 
-- **MySQL:** look for `type: ALL`, a high `rows`, `Using filesort` and `Using temporary` ([MySQL: EXPLAIN output](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/explain-output.html)).
+- **MySQL:** look for `type: ALL`, a high `rows`, `Using filesort` and `Using temporary` ([MySQL: EXPLAIN output](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/explain-output.html)). Since 9.5, plain `EXPLAIN` prints a tree instead, and `EXPLAIN FORMAT=TRADITIONAL` brings this table back ([MySQL 9.5.0 release notes](https://docs.oracle.com/cd/E17952_01/mysql-9.7-relnotes-en/news-9-5-0.html)).
 - **MongoDB:** compare `totalDocsExamined` with `nReturned` ([MongoDB: analyze a query](https://www.mongodb.com/docs/manual/tutorial/analyze-query-plan/)). The ideal ratio of scanned to returned documents is 1 to 1 ([MongoDB: performance](https://www.mongodb.com/docs/manual/administration/performance-tuning/)).
 - **Snowflake:** open the Query Profile. Compare partitions scanned with partitions total, and look for bytes spilled ([Snowflake: query profile](https://docs.snowflake.com/en/user-guide/ui-snowsight-activity)).
 - **DynamoDB:** there is no plan. Check whether the code calls `Query` or `Scan`, and compare `ScannedCount` with `Count` ([DynamoDB: query results](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Query.Other.html)).
@@ -1263,7 +1263,7 @@ WHERE id = 1 AND version = 7;   -- 0 rows updated means someone got there first
 
 ### Level 3: deep dive
 
-- **Write skew.** I tested the classic rule "someone must stay on call". Two people each checked that the other was on call, then took themselves off. Under Repeatable Read, both commits succeeded and nobody was left. Under Serializable, one failed with `40001` and one person stayed.
+- **Write skew.** I tested the classic rule "someone must stay on call". Two people each checked that the other was on call, then took themselves off. Under Repeatable Read, both commits succeeded and nobody was left. Under Serializable, one failed with `40001` and one person stayed. That is PostgreSQL. In Oracle, two Serializable transactions can both commit here, so the code has to lock the rows with `SELECT ... FOR UPDATE` ([Oracle: SQL processing](https://docs.oracle.com/en/database/oracle/oracle-database/19/adfns/sql-processing-for-application-developers.html)).
 - **Phantoms.** The SQL standard allows new rows to appear in a repeated query under Repeatable Read. PostgreSQL doesn't ([PG: isolation](https://www.postgresql.org/docs/current/transaction-iso.html)).
 - **PostgreSQL's Serializable doesn't add blocking.** It tracks what each transaction read, and cancels one if the result might not match running them one at a time ([PG: isolation](https://www.postgresql.org/docs/current/transaction-iso.html)). To be safe, it sometimes cancels a harmless one too.
 - **MySQL's Read Committed takes fewer gap locks**, so there are fewer blocked inserts ([MySQL: isolation levels](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/innodb-transaction-isolation-levels.html)).

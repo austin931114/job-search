@@ -51,7 +51,7 @@
       deep: [
         "Cost is the planner's own unit. Actual time is in milliseconds. Don't mix them up. [[pg_explain]]",
         "`work_mem` is 4 MB by default, for each sort or hash step. A hash may use twice as much. [[pg_mem]]",
-        "MySQL shows a full scan as `type: ALL`, and extra work as `Using filesort` or `Using temporary`. [[my_expout]]"
+        "In MySQL 8.4, a full scan shows as `type: ALL`, and extra work as `Using filesort` or `Using temporary`. From 9.5 on, plain `EXPLAIN` prints a tree instead, and a full scan reads `Table scan on orders`. `EXPLAIN FORMAT=TRADITIONAL` brings the table back. [[my_expout my_95]]"
       ] },
     indexes: {
       next: [
@@ -94,7 +94,7 @@
     isolation: {
       deep: [
         "PostgreSQL's Repeatable Read stops you with error 40001 if somebody changed your row. MySQL's applies your update to the newest version, so read, calculate and write can still lose an update. [[pg_iso my_read]]",
-        "Two doctors both check that the other is on call, and both sign off. Each change is fine alone, but together they break the rule. Only Serializable catches that. In my test, it cancelled one of them.",
+        "Two doctors both check that the other is on call, and both sign off. Each change is fine alone, but together they break the rule. In PostgreSQL, only Serializable catches that. In my test, it cancelled one of them. Oracle's Serializable lets both through, so there the code has to lock the rows with `select ... for update`. [[ora_dev]]",
         "DynamoDB reads may be slightly old unless you ask for a strongly consistent read. [[dd_read]]"
       ] },
     vacuum: {

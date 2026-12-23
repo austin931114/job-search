@@ -170,6 +170,8 @@ window.INTERVIEW.linux = {
     "m-journalctl": { t: "man page: journalctl(1)", u: "https://man7.org/linux/man-pages/man1/journalctl.1.html" },
     "m-journaldconf": { t: "man page: journald.conf(5)", u: "https://man7.org/linux/man-pages/man5/journald.conf.5.html" },
     "m-kill": { t: "man page: kill(1)", u: "https://man7.org/linux/man-pages/man1/kill.1.html" },
+    "u-last": { t: "Ubuntu 26.04: util-linux without the program last", u: "https://changelogs.ubuntu.com/changelogs/pool/main/u/util-linux/util-linux_2.41.3-3ubuntu2/changelog" },
+    "sd-259": { t: "systemd: news of version 259", u: "https://github.com/systemd/systemd/blob/main/NEWS" },
     "m-last": { t: "man page: last(1)", u: "https://man7.org/linux/man-pages/man1/last.1.html" },
     "m-limits": { t: "man page: limits.conf(5)", u: "https://man7.org/linux/man-pages/man5/limits.conf.5.html" },
     "m-logrotate": { t: "man page: logrotate(8)", u: "https://man7.org/linux/man-pages/man8/logrotate.8.html" },

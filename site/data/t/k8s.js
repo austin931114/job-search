@@ -732,7 +732,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The rules for who may do what in a cluster. A role lists the actions, and a binding gives it to somebody.",
     "more": "Forbidden means: we know who you are, and you may not. Unauthorized means: we do not know who you are.",
-    "ex": "kubectl auth can-i list pods --as=system:serviceaccount:shop:deploy",
+    "ex": "kubectl auth can-i list pods -n shop --as=system:serviceaccount:shop:deploy",
     "vs": "IAM decides who gets into an EKS cluster. RBAC can decide what they do inside.",
     "test": "Forbidden: read the account name in the message first.",
     "see": [

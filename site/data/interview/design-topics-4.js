@@ -82,7 +82,7 @@
           ["Containers without a server", "Fargate", "Container Apps", "Cloud Run"],
           ["Sign-in for your users", "Cognito", "Entra External ID", "Identity Platform"],
           ["Passwords and keys", "Secrets Manager", "Key Vault", "Secret Manager"],
-          ["Numbers and logs", "CloudWatch", "Azure Monitor", "Cloud Monitoring"],
+          ["Numbers and logs", "CloudWatch", "Azure Monitor", "Cloud Monitoring, Cloud Logging"],
           ["Models by API", "Bedrock", "Foundry", "Model Garden"]
         ]
       },
@@ -538,7 +538,7 @@
         "**When to do it.** Many teams wait for the third case. With one you can't tell what is special, and with ten it is too late to change cheaply. This is a rule of thumb, not a law.",
         "**The cost of copies.** Ten copies and one security fix are ten changes, ten tests and ten releases.",
         "**Settings are data.** Keep versions of them, so that you can see who changed what on Tuesday, and go back.",
-        "**Tenants.** All customers in one system also means that their data must stay apart. See the topic \"One system, many customers\" in this guide."
+        "**Tenants.** All customers in one system also means that their data must stay apart. See the topic \"Many customers, one product\" in this guide."
       ],
       s: "cassi coframe",
       own: "something you built once and then again for someone else, and what you changed.",
@@ -562,7 +562,7 @@
         ]
       },
       more: [
-        "The lengths in the table are from Algolia (debrief and call), Diagrid (demo) and GitLab (panel) [[algolianext diagrid gitlabpanel]]. Who listens to a debrief or a demo is our guess. Ask about your own round.",
+        "The lengths in the table are from Algolia (debrief and call), Diagrid (demo) and GitLab (panel) [[algolianext diagrid gitlabpanel gitlabcand]]. Who listens to a debrief or a demo is our guess. Ask about your own round.",
         "**What you hand in counts too.** 8 of 56 name a README, a note, a message to the customer or a recording [[accounts]]. One page is enough: what it does, how to start it in three commands, two choices with the reason, how you checked it, what is missing, and where an AI tool helped."
       ],
       ex: {

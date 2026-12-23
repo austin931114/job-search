@@ -60,7 +60,7 @@
         note: "The space after the second 7 is the trap. A row without an id or a date goes into a list of its own, so it does not vanish without a word. `get` and `str` are there for the rows that an interviewer tries next: no id at all, or an id that is a number. Dates written like this sort correctly as text."
       },
       more: [
-        "**Why this tag.** At least 14 of 45 forward deployed reports have live or timed coding. None of the 24 for solutions architects does, but do not count on that: Databricks prints live coding for solutions engineers and architects. [[tally dbx_post]] One person with a forward deployed offer there called the coding round practical, and not an absurd puzzle. [[c_dbx]] Other loops do use puzzles. The next topic is about those.",
+        "**Why this tag.** At least 14 of 45 forward deployed reports have live or timed coding. None of the 24 for solutions architects does, but do not count on that: Databricks prints live coding for solutions engineers and architects. [[tally dbx_post dbx_arch]] One person with a forward deployed offer there called the coding round practical, and not an absurd puzzle. [[c_dbx]] Other loops do use puzzles. The next topic is about those.",
         "**Tasks that grow.** At Anthropic and OpenAI, prep guides describe one task in several steps, and each step adds something new. [[ac_anth ac_openai]] So write small functions with clear names, and keep the old tests running.",
         "**Which language.** Python is in 79% of forward deployed postings. TypeScript, JavaScript or React is in 51%, so be able to read and fix a small web page as well. [[tally]] For Stripe, a prep guide tells you to review how these behave in the browser. [[ac_stripe]] At ClickHouse it is SQL, live and without AI tools. [[clickhouse]]"
       ],
@@ -140,7 +140,7 @@
         "**Count the steps, not the seconds.** For 100,000 rows, one pass is 100,000 steps, sorting is about 1.7 million, and every pair is 5 billion. Only the last one is a problem.",
         "Palantir asks you to know what your code costs, in memory as well as in time. It also asks what a faster version would change in real life. [[pal_eff]]",
         "Its page on problems says that a new problem is rarely unique: take away the details, and it is often one that you have solved before. So the story in the task is there to be taken off. [[pal_solve]]",
-        "One person with a Palantir loop behind them gives this advice: a working solution first, not a clever one that is unfinished. [[aced_fde]]"
+        "One person with a Palantir loop behind them gives this advice: a working solution first, not a clever one that is unfinished. [[c_palfde]]"
       ]
     },
     {
@@ -313,7 +313,7 @@
         "Practice with three decisions for each design: what you chose, what you turned down, and why.",
         "Know a few parts very well: one database, one queue, one way to run code.",
         "Do one design out loud per week, with a friend who changes a requirement in the middle.",
-        "Practice without a drawing too. In one AWS report the interviewer wanted no diagram and kept raising the requirements. [[aced_sa]]"
+        "Practice without a drawing too. In one Amazon report the interviewer wanted no diagram and kept raising the requirements. [[c_amzgen]]"
       ],
       next: [
         { q: "\"Now it has to work in Europe as well.\"", a: "Ask why: the law, or speed? The first moves the data, the second may need only copies." },
@@ -325,7 +325,7 @@
       s: "exaws agents evals",
       deep: [
         "Two people who used to hire at AWS disagree on breadth. One says that you need solid knowledge in every main area for the phone round. [[raj]] The other says that depth in what you have really used beats a wide list. [[exaws]] Two sentences on each area and two areas in depth cover both.",
-        "A prep guide describes Amazon's design round in the same way, as a talk without a diagram, but it rests on the same report. [[ac_aws]] So ask, and practice both."
+        "A prep guide describes Amazon's design round in the same way, as a talk without a diagram, but it may rest on the same report. [[ac_aws]] So ask, and practice both."
       ]
     },
     {
@@ -416,7 +416,7 @@
       title: "Breaking down a vague problem",
       terms: ["decomposition", "problem-statement", "work-and-waiting-time", "bottleneck", "starting-value", "first-version", "riskiest-assumption"],
       see: "design#t-structure design#t-clarify bi#t-case",
-      what: "You get one open sentence from a made-up customer, and up to an hour. There is no single right answer. They watch how you find the person, the goal, the data and the first step. It is the round that forward deployed interviews are known for.",
+      what: "You get one open sentence from a made-up customer, and about an hour, at some companies up to two. There is no single right answer. They watch how you find the person, the goal, the data and the first step. It is the round that forward deployed interviews are known for.",
       table: {
         head: ["Minutes", "What you do", "What you say"],
         rows: [
@@ -796,7 +796,7 @@
           ["Tell me about the last deal or project that went badly.", "A real one, and what changed", "\"We can't think of one\""]
         ]
       },
-      more: ["**Why this tag.** It is in every round. A Cresta recruiter sees it come up in the feedback again and again when someone asked nothing. [[cresta]] The first three questions come from a staffing firm's list. [[kore1]] The number four is from a 2023 article by the head of a software company, who gives no source. [[psc_metric]] At Sourcegraph it was three. [[sourcegraph]]"],
+      more: ["**Why this tag.** It is in every round. A Cresta recruiter sees it come up in the feedback again and again when someone asked nothing. [[cresta]] The first three questions come from a staffing firm's list. [[kore1]] The number four is from a 2023 article by the head of a software company, who gives no source. [[psc_metric]] At Sourcegraph it was three. [[sourcegraph_nums]]"],
       breaks: [
         "\"No, you've answered everything.\"",
         "Asking the final panel what the job is. A solutions architect candidate at VMware did that in 2023. In the feedback call it was named as one of two reasons for the no. [[hn_vmware]] Ask the recruiter and the manager, early.",

@@ -453,7 +453,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "DNS resolver"
     ],
     "short": "The DNS server your computer asks, which finds the answer by querying other servers and caches it for the record's TTL.",
-    "more": "Examples: your provider's resolver, public ones such as 8.8.8.8, and in a VPC the Route 53 Resolver at the VPC base address plus two (10.0.0.2 in 10.0.0.0/16). Linux lists its resolvers in `/etc/resolv.conf`.",
+    "more": "Examples: your provider's resolver, public ones such as 8.8.8.8, and in a VPC the Route 53 VPC Resolver at the VPC base address plus two (10.0.0.2 in 10.0.0.0/16). Linux lists its resolvers in `/etc/resolv.conf`.",
     "ex": "Users on one network see the old address and others the new one: their resolvers cached the record at different times. `dig @8.8.8.8 app.example.com` shows one resolver's current answer.",
     "vs": "An authoritative name server holds the records. A resolver holds none permanently: it looks answers up and caches them.",
     "test": "Without a cache: resolver asks a root server, then a TLD server, then the authoritative name server. Stale answers come from resolver caches.",
@@ -760,9 +760,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Route 53"
     ],
     "short": "The AWS DNS service: it registers domains, serves as the authoritative name servers for them, and can route traffic using health checks.",
-    "more": "Records live in a hosted zone; each public hosted zone gets four name servers, which the domain's registrar must list. The separate Route 53 Resolver answers DNS queries inside VPCs.",
+    "more": "Records live in a hosted zone; each public hosted zone gets four name servers, which the domain's registrar must list. The separate Route 53 VPC Resolver answers DNS queries inside VPCs.",
     "ex": "Instances cannot resolve a name in a Route 53 private hosted zone. The VPC has `enableDnsHostnames` off: private zones need it and `enableDnsSupport` both turned on.",
-    "vs": "Public hosted zones are authoritative DNS for the internet. Route 53 Resolver is the recursive resolver inside each VPC.",
+    "vs": "Public hosted zones are authoritative DNS for the internet. Route 53 VPC Resolver is the recursive resolver inside each VPC.",
     "test": "Domain moved to Route 53 but not resolving: compare the registrar's name servers with the hosted zone's NS record. Private hosted zone not resolving: check the VPC's two DNS settings.",
     "see": [
       "hosted-zone",

@@ -61,7 +61,7 @@
     { imp: "less", see: "`ContainerCreating` for minutes", check: "A volume that can't be mounted, often because its Secret is missing", s: "k-src-mount", cmd: "kubectl events --for pod/POD" },
     { imp: "less", see: "`Evicted`", check: "The node ran low on something, often disk", s: "k-evict", cmd: "kubectl get pod POD -o jsonpath='{.status.message}'" },
     { imp: "less", see: "Autoscaler shows `<unknown>`", check: "Is metrics-server working? Then look for a container with no CPU request", s: "k-hpa k-metrics", cmd: "kubectl describe hpa NAME" },
-    { imp: "less", see: "`Forbidden` from the API", check: "Which account asked, and what that account may do", s: "k-authz k-rbac", cmd: "kubectl auth can-i list pods --as=system:serviceaccount:NS:NAME" },
+    { imp: "less", see: "`Forbidden` from the API", check: "Which account asked, and what that account may do", s: "k-authz k-rbac", cmd: "kubectl auth can-i list pods -n NS --as=system:serviceaccount:NS:NAME" },
     { imp: "less", see: "`kubectl drain` hangs", check: "A disruption budget that lets no Pod go", s: "k-drain k-pdb", cmd: "kubectl get pdb -A" },
     { imp: "more", see: "Container exits at once", check: "The exit code, then the last lines of the log", s: "d-exit d-runref", cmd: "docker ps -a" },
     { imp: "more", see: "Container runs, but nobody reaches it", check: "Is the port published? Does the app listen on `0.0.0.0`?", s: "d-port", cmd: "docker ps" },

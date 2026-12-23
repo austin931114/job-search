@@ -33,7 +33,7 @@
       breaks: [
         "The endpoint's security group does not allow port 443 from the clients: a timeout.",
         "Private DNS is off, so the normal name still leads to the public address.",
-        "The endpoint exists in one zone only, or for another service.",
+        "The endpoint is for another service. Or it has an interface in one zone only, and that zone fails. Until then, it serves every zone of the VPC.",
         "The endpoint policy says no: 403."
       ],
       checks: [
@@ -284,7 +284,7 @@
       breaks: [
         "Peering cannot be created at all.",
         "With a VPN, the VPC's own local route wins. Traffic for those addresses never leaves the VPC.",
-        "Two networks with the same range cannot talk through a transit gateway either."
+        "Two networks with the same range cannot talk through a transit gateway either, unless you set up its 1:1 NAT."
       ],
       checks: [
         "`aws ec2 describe-vpcs --query \"Vpcs[].[VpcId,CidrBlockAssociationSet[].CidrBlock]\"`. It shows all ranges of each VPC. Compare it with the list from the office."
@@ -369,7 +369,7 @@
       id: "res",
       group: "r53",
       imp: "less",
-      title: "Route 53 Resolver endpoints",
+      title: "Route 53 VPC Resolver endpoints",
       what: "Resolver endpoints let DNS questions cross between your VPC and your own network. An **inbound** endpoint takes questions from the office into AWS, and an **outbound** endpoint with rules sends questions from the VPC to the office's DNS servers.",
       breaks: [
         "The wrong direction was chosen.",

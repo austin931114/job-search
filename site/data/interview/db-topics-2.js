@@ -11,7 +11,7 @@
       breaks: [
         "A script changed some rows and never committed. It shows as `idle in transaction`.",
         "A schema change waits behind a long query. Every new query on that table then waits behind the schema change. [[pg_alter pg_info]]",
-        "A plain `CREATE INDEX` stops all writes to the table, but no reads. [[pg_create]]"
+        "In PostgreSQL, a plain `CREATE INDEX` stops all writes to the table, but no reads. In MySQL (InnoDB), reads and writes go on while a normal index is built. [[pg_create my_ddl]]"
       ],
       cmds: [
         { c: "select pid, state, pg_blocking_pids(pid), query from pg_stat_activity;", m: "Follow the numbers to the session with an empty list. That's the head. [[pg_info]]" },
@@ -199,7 +199,7 @@
         ] },
       checks: [
         "PostgreSQL, on the primary: `pg_current_wal_lsn()` minus `sent_lsn` isn't sent yet, and `flush_lsn` minus `replay_lsn` isn't replayed yet. [[pg_standby]]",
-        "On RDS, read `ReplicaLag`. With no writes at all, it can show up to 5 minutes when nothing is wrong. [[rds_pgrr]]",
+        "On RDS, read `ReplicaLag`. On PostgreSQL with no writes at all, it can show up to 5 minutes when nothing is wrong. On MySQL, it is the same number as `Seconds_Behind_Source`. [[rds_pgrr rds_rrmon]]",
         "MySQL: `Seconds_Behind_Source` can show 0 when the network is slow. `NULL` means that replaying has stopped, or that nothing arrives any more. [[my_rep]]",
         "MySQL with a table that has no primary key or other useful index: the replica may read the whole table for each group of changes. [[my_rows]]",
         "Aurora replicas share the storage, so they're usually well under 100 ms behind. [[aur_rep]]"

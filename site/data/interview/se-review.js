@@ -15,7 +15,7 @@
     { imp: "more", t: "Say \"I\" for what you did", d: "They can only credit you with what you did yourself. Before each interview, write down three decisions that were yours." },
     { imp: "more", t: "Make it smaller, out loud", d: "Palantir's advice is a working idea first, and more afterwards. [[pal_open]] Say what the first version leaves out, and why that is safe." },
     { imp: "more", t: "The customer is several people", d: "One uses it, one pays, and one can say no. Some demo panels play these parts. [[quota]] Answer each in their own terms." },
-    { imp: "more", t: "Prepare three different \"why\" answers", d: "Why this kind of job, why this company, and why customers. One answer does not cover all three. Stripe and Palantir press hard on it. [[c_stripe aced_fde]]" },
+    { imp: "more", t: "Prepare three different \"why\" answers", d: "Why this kind of job, why this company, and why customers. One answer does not cover all three. Stripe and Palantir press hard on it. [[c_stripe c_palwhy]]" },
     { imp: "more", t: "Behavioral questions are everywhere", d: "A former AWS architect counts three of five rounds as behavioral. [[raj]] At Palantir they sit inside the technical rounds. [[ac_pal]] Have six real stories ready." },
     { imp: "more", t: "A pilot needs an end", d: "Two to four weeks, three or four written tests, one named judge, and a date for the decision. [[kore1]] Without them it is a free trial that never ends." },
     { imp: "more", t: "Rules on AI tools differ", d: "Google allows none. [[google]] Anthropic and Snowflake allow none live or at home, unless they say so. [[anth_ai snow_ai]] Sierra wants its software engineers to use them. [[sierra]] Ask every time." },

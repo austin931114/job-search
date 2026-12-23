@@ -192,7 +192,7 @@
       q: "The flow log shows ACCEPT for the request and REJECT for the reply. What does it tell you?",
       a: "It tells me that the request passed all rules on the way in. The security group and the network ACL both said yes. Then the answer was blocked on the way out. It cannot be the security group. A security group remembers the connection and lets the reply go. So it is the network ACL. It remembers nothing and needs its own rule for the reply. I open the outbound rules of the network ACL for that subnet. The reply goes to the client's temporary port. So I look for a rule that allows ports 1024 to 65535 to the client's address. Usually it is missing, or it covers only a part of the range. One exception: packets that arrive late, after the connection has closed, also show as REJECT. So I look for a pattern and not at one line. After the fix, I test again and wait, because flow logs come with some delay. I have not used flow logs in production. I learned to read the lines from the AWS examples, and this pair is the most useful one to know.",
       basis: "bridge",
-      s: "vpc-flow-logs-basics vpc-flow-log-records vpc-flow-logs-records-examples vpc-flow-logs-limitations amazoncloudwatch-logs-cwl-analyzelogdata-discoverable-fields"
+      s: "vpc-flow-logs-basics vpc-security-group-rules vpc-flow-log-records vpc-flow-logs-records-examples vpc-flow-logs-limitations amazoncloudwatch-logs-cwl-analyzelogdata-discoverable-fields"
     },
     {
       id: "ra",
@@ -214,7 +214,7 @@
       q: "The Reachability Analyzer says \"reachable\", but the client gets \"connection refused\". How can both be true?",
       a: "They answer different questions. The analyzer reads the settings: routes, security groups, network ACLs. It says that the way is open. It does not send a packet, and it does not look inside the machine. \"Refused\" comes from the machine. The packet arrived, and nothing listens on that port. So the two fit together well: the network is fine, and the app is the problem. On the server I check which programs listen, and on which address. If the app listens only on 127.0.0.1, it accepts nobody from outside. Or it has crashed, or it uses another port. This tool is a good way to end the discussion \"is it the network?\". It gives a clear yes or no for the AWS part. I have not used it in production. I would use it early in a case, because it names the exact rule and saves guessing.",
       basis: "bridge",
-      s: "ra-how-reachability-analyzer-works ra-getting-started-cli ra-explanation-codes rfc-9293"
+      s: "ra-what-is-reachability-analyzer ra-how-reachability-analyzer-works ra-getting-started-cli ra-explanation-codes rfc-9293"
     },
     {
       id: "naa",
@@ -399,7 +399,7 @@
         "Your test comes from your machine. The app may run somewhere else, with other rules."
       ],
       checks: [
-        "\"succeeded\": the path is fine. Look at the app.",
+        "\"succeeded\" (on Amazon Linux \"Connected to\"): the path is fine. Look at the app.",
         "\"refused\": the machine answers, but nothing listens on that port.",
         "Nothing until it times out: a route or a firewall. Add `-w 5` to wait only 5 seconds.",
         "Without nc: `telnet 10.0.2.15 5432`. \"Connected\" means open."
@@ -407,7 +407,7 @@
       q: "An app says \"cannot connect to the database\". How does nc help you?",
       a: "I run nc from the same place where the app runs, to the database's name and port. The place matters. A test from my laptop proves nothing about the app. If it connects, the network is fine. Then I look at the user name, the password, the encryption setting and the database's own limits. If it times out, I check the route and the security group of the database. It must allow the port from the app's security group. If it is refused, the database is not running, or it listens on another port. If the name does not resolve, it is DNS. So one command splits the problem into four different cases, and each has another next step. I would do this for my container service on EC2 as well. I would run the test inside the container, not only on the machine around it.",
       basis: "know",
-      s: "man-nc rds-chap-troubleshooting rfc-9293"
+      s: "man-nc rds-chap-troubleshooting rfc-9293 b-ncat"
     },
     {
       id: "ss",
@@ -605,7 +605,7 @@
       table: {
         head: ["Number", "What it points to"],
         rows: [
-          ["350 seconds", "A NAT gateway or a Network Load Balancer drops a quiet connection"],
+          ["350 seconds", "A NAT gateway or a Network Load Balancer drops a quiet connection. The newest EC2 types (Nitro v6) forget it after the same time"],
           ["60 seconds", "The default time that an Application Load Balancer waits for the app: 504"],
           ["29 seconds", "API Gateway stops waiting: 504"],
           ["10 seconds", "An Application Load Balancer could not connect to the target: 504"],
@@ -624,7 +624,7 @@
       q: "A customer says: \"The request always fails after the same time.\" Why does the exact number of seconds help you?",
       a: "Because a failure at the same second again and again is almost never a coincidence. It is a time limit that somebody has set. So I ask for the exact number, and I measure it myself with curl. Then I compare. About 60 seconds and a 504: the Application Load Balancer waited for the app. About 10 seconds and a 504: it could not even connect to the app. 29 seconds: that is API Gateway. 350 quiet seconds: a NAT gateway or a Network Load Balancer dropped a connection without traffic. 5 extra seconds at the start of a call: the first DNS server does not answer, and the machine asks the next one. The number only gives me the first suspect. I still prove it. I look for the same time in the log of that service. Then I decide which side is wrong. Often the limit is fine, and the app is too slow. To raise the limit would only hide the problem. I learned these numbers from the documentation. The habit behind them works everywhere: ask for the exact time before you guess.",
       basis: "know",
-      s: "alb-load-balancer-troubleshooting alb-edit-load-balancer-attributes apigw-api-gateway-execution-service-limits-table vpc-nat-gateway-troubleshooting nlb-update-idle-timeout man-resolvconf apigw-supported-gateway-response-types man-ipsysctl lam-configuration-timeout vpc-nat-gateway-basics vpc-amazondns-concepts vpc-amazon-vpc-limits ec2-network-mtu tgw-transit-gateway-quotas vpn-vpn-limits vpc-subnet-sizing"
+      s: "alb-load-balancer-troubleshooting alb-edit-load-balancer-attributes apigw-api-gateway-execution-service-limits-table vpc-nat-gateway-troubleshooting nlb-update-idle-timeout ec2-security-group-connection-tracking man-resolvconf apigw-supported-gateway-response-types man-ipsysctl lam-configuration-timeout vpc-nat-gateway-basics vpc-amazondns-concepts vpc-amazon-vpc-limits ec2-network-mtu tgw-transit-gateway-quotas vpn-vpn-limits vpc-subnet-sizing"
     },
     {
       id: "roleplay",

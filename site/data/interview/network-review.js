@@ -187,7 +187,7 @@
       see: "Fails only at busy times",
       check: "Limits: NAT ports, DNS queries, throttling. A limit is reached only under load.",
       cmd: "CloudWatch: ErrorPortAllocation of the NAT gateway, Throttles of the function",
-      s: "vpc-nat-gateway-basics vpc-amazondns-concepts"
+      s: "vpc-nat-gateway-basics vpc-amazondns-concepts lam-monitoring-metrics-types"
     },
     {
       imp: "more",

@@ -24,8 +24,8 @@
       what: "Ask which stage failed. A build error is in the build output. If the container never started, `docker run` itself prints the reason. If it started and died, the reason is in `docker logs`. [[d-exit d-runref]]",
       table: { head: ["You see", "It means", "Check first"], rows: [
         ["`failed to compute cache key`, `not found`", "`COPY` can't find the file in the build folder [[d-ctx]]", "The path, the folder you build from, and `.dockerignore`"],
-        ["`failed to connect to the docker API`", "The `docker` command can't reach the Docker service [[d-src-req]]", "Is it running? Is `DOCKER_HOST` set by mistake?"],
-        ["`requested access to the resource is denied`", "Wrong image name, or you aren't logged in [[oci-err]]", "The spelling, then `docker login`"],
+        ["`Cannot connect to the Docker daemon`, or since version 29 also `failed to connect to the docker API`", "The `docker` command can't reach the Docker service [[d-src-req d-src-err]]", "Is it running? Is `DOCKER_HOST` set by mistake?"],
+        ["`pull access denied`, or `requested access to the resource is denied`", "Wrong image name, or you aren't logged in [[oci-err]]", "The spelling, then `docker login`"],
         ["`toomanyrequests`", "Docker Hub's pull limit [[d-hub oci-err]]", "Log in, or pull from your own registry"],
         ["`port is already allocated`", "Another container holds that port on the host [[d-src-port]]", "`docker ps`"],
         ["`exec format error`", "The program was built for another CPU type [[man-execve d-plat]]", "`docker image inspect -f '{{.Architecture}}' IMAGE`"],

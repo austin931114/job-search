@@ -148,7 +148,7 @@
     "`-target` is for emergencies. It skips the rest, and other differences pile up unseen. [[t-plan]]"
   ]);
   add('cfn', [
-    { q: "Where's the reason for a rollback?", a: "In the stack's events. The newest one is at the top, so I look near the end for the FAILED line with the earliest time. Everything after it only shows the way back. [[a-status2 a-trouble]]" },
+    { q: "Where's the reason for a rollback?", a: "In the stack's events. The newest one is at the top, and older updates are in the same list. So I go down to the start of the last update and take its first FAILED line. Everything after it only shows the way back. [[a-status2 a-trouble]]" },
     { q: "Can CloudFormation keep the finished part?", a: "Yes, you can choose to keep what was created successfully. It isn't available for updates that replace something. [[a-fail]]" }
   ], [
     "`DeletionPolicy: Snapshot` takes a snapshot and then deletes the database. To keep the database itself, use `Retain`. [[a-del]]",

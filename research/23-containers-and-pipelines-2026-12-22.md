@@ -449,7 +449,7 @@ Errors worth recognizing on sight:
 |---|---|---|
 | `failed to compute cache key: ... "/main.c": not found` | `COPY` can't find the file in the build context ([build context][d-ctx]) | The path, the folder you build from, and `.dockerignore` |
 | `Cannot connect to the Docker daemon`, or in Docker 29 `failed to connect to the docker API` | The client can't reach `dockerd` ([daemon troubleshooting][d-trouble]) | Is it running? Is `DOCKER_HOST` set by mistake? |
-| `requested access to the resource is denied` | Wrong image name, or you aren't logged in ([registry error codes][oci-err]) | Spelling first, then `docker login` |
+| `pull access denied`, or `requested access to the resource is denied` | Wrong image name, or you aren't logged in ([registry error codes][oci-err]) | Spelling first, then `docker login` |
 | `toomanyrequests: You have reached your pull rate limit` | Docker Hub's pull limit ([Docker Hub limits][d-hub], [registry error codes][oci-err]) | Log in, or pull through a cache or your own registry |
 | A bare `429 Too Many Requests` | Docker Hub's separate abuse limit, which is the same for every account ([Docker Hub limits][d-hub]) | Slow the requests down. Logging in doesn't help |
 | `Bind for 0.0.0.0:8080 failed: port is already allocated` | Another container holds that host port ([Docker source][d-src-port]) | `docker ps`, then stop it or pick another port |

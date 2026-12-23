@@ -744,7 +744,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The network settings that a VPC hands to its instances, above all the DNS server.",
     "more": "You cannot edit one. You create a new one and link it to the VPC. Running instances take it when they renew their lease, within a few hours.",
     "ex": "A company sets its own DNS server here. After a typing mistake, no instance can resolve names.",
-    "vs": "Route 53 Resolver rules send only some names to another DNS server.",
+    "vs": "Route 53 VPC Resolver rules send only some names to another DNS server.",
     "test": "Names fail in the whole VPC, but `dig @169.254.169.253` works: look at the DHCP option set.",
     "see": [
       "dhcp",

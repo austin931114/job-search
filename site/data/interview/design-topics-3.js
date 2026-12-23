@@ -437,7 +437,7 @@
       deep: [
         "**Two kinds of search.** Search by meaning finds \"time off\" when the user types \"vacation\". Keyword search finds exact codes. In Anthropic's test from 2024, the right passage was not among the best 20 in 5.7% of cases with meaning only, 2.9% with context lines and keywords added, and 1.9% with a reranker on top. Twenty passages also worked better than five or ten [[ctx_retrieval]].",
         "**Size of a passage.** Microsoft suggests starting with 512 tokens and 25% overlap [[az_chunk]]. Treat it as a first try, and test.",
-        "**Rights can be stale.** Azure AI Search keeps a copy of the permissions for some sources, so a change does not count at once [[az_doclevel]]. For secret files, check at the source again before you show the answer.",
+        "**Rights can be stale.** Foundry IQ (called Azure AI Search until November 2026) keeps a copy of the permissions for some sources, so a change does not count at once [[az_doclevel]]. For secret files, check at the source again before you show the answer.",
         "**Right source, wrong answer.** Microsoft shows an example with groundedness 0.9 and correctness 0.4: the source was right and the conclusion was wrong [[az_rageval]]. So one score is not enough.",
         "**A search that shows a list** is a design of its own. Say which fields are searched, what comes first, which filters there are, and what happens with a typing error or with no result. Take 20 real searches, write down the best result for each, and change one setting at a time. Algolia's exercise is of this kind [[algolia]].",
         "**Shared stores.** OWASP lists leaks between customers in a shared vector store as a risk of its own [[llm08]].",

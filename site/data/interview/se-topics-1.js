@@ -586,7 +586,7 @@
       s: "kore1 gl_pov redshift",
       deep: [
         "One staffing firm looks for this reply: two to four weeks, three or four written criteria, one named person who judges it, and a decision date. [[kore1]]",
-        "Sourcegraph gives real numbers to people who apply to lead its team. The goal for a trial was 30 days, and it took 49. The goal was a technical yes in 80% of the trials, and the result was 77%. The page has no date. [[sourcegraph]]",
+        "Sourcegraph gives real numbers to people who apply to lead its team. The goal for a trial was 30 days, and it took 49. The goal was a technical yes in 80% of the trials, and the result was 77%. The numbers are from January 2023. [[sourcegraph_nums]]",
         "GitLab uses one to three measurable goals in 30 days, with a check every week. It wants a reason, named people, a scope, an owner, a decision date and a recorded result. [[gl_pov]]",
         "AWS's playbook for one of its databases starts the same way, with setting goals for the test. [[redshift]]"
       ]
@@ -666,7 +666,7 @@
         "Prepare what you would say when a colleague has promised too much. That is the question below."
       ],
       next: [
-        { q: "\"How many account executives would you support?\"", a: "Ask them. Sourcegraph's public handbook says three for each solutions engineer. [[sourcegraph]] The head of a software company wrote four in 2023, without a source. [[psc_metric]]" },
+        { q: "\"How many account executives would you support?\"", a: "Ask them. In January 2023, Sourcegraph's public handbook said three for each solutions engineer. [[sourcegraph_nums]] The head of a software company wrote four in 2023, without a source. [[psc_metric]]" },
         { q: "\"The demo is tomorrow, and you know nothing about the customer.\"", a: "Ask for ten minutes with the account executive or the customer today. Three questions are enough to choose what to show." }
       ],
       q: "On a call, the account executive tells the customer that the product can do something it cannot do. What do you do?",

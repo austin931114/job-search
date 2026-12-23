@@ -151,7 +151,7 @@
         ["`Start request repeated too quickly`", "The service crashed at every start, and systemd gave up. [[y-sysconf]]", "the lines before it: the first error"]
       ] },
       next: [
-        { q: "After a reboot, the old journal is gone. Why?", a: "The journal was only in memory. With `Storage=auto`, journald writes to the disk only if the folder `/var/log/journal` exists. [[m-journaldconf]]" }
+        { q: "After a reboot, the old journal is gone. Why?", a: "The journal was only in memory. With `Storage=auto`, the default before systemd 259, journald writes to the disk only if the folder `/var/log/journal` exists. Ubuntu 26.04 has 259, so there it always writes to the disk. [[m-journaldconf sd-259]]" }
       ],
       deep: [
         "**The journal says that messages were suppressed. What is that?** A limit. If one service writes too much in a short time, journald drops the rest. The default is 10,000 messages in 30 seconds, and several times more when the disk has much free space. So the line you need may be missing. [[m-journaldconf]]"
@@ -459,7 +459,7 @@
       cmds: [
         { c: "docker ps -a", m: "Status and exit code, also for stopped containers. [[d-ps]]" },
         { c: "docker logs --tail 50 NAME", m: "The last output, also after the container stopped. [[d-logs]]" },
-        { c: "docker inspect -f \"{{.State.ExitCode}} {{.State.OOMKilled}} {{.RestartCount}}\" NAME", m: "Exit code, killed for memory or not, number of restarts. If the container runs again, the first two start again at 0 and `false`. Then `docker events` still shows the old code. [[y-dockerevents w-swagger d-inspect d-restart]]" },
+        { c: "docker inspect -f \"{{.State.ExitCode}} {{.State.OOMKilled}} {{.RestartCount}}\" NAME", m: "Exit code, killed for memory or not, number of restarts. If the container runs again, the first two start again at 0 and `false`. Then `docker events --since 24h` still shows the old code. [[y-dockerevents w-swagger d-inspect d-restart]]" },
         { c: "docker exec -it NAME sh", m: "A shell inside a running container. [[d-exec]]" },
         { c: "docker run --rm -it --entrypoint sh IMAGE", m: "Starts the image with a shell, to look around when the app stops at once. [[d-runcli]]" }
       ],

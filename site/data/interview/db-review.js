@@ -175,7 +175,7 @@
         { q: "Paid orders of the last seven days.", imp: "more", c: "select * from orders where status = 'paid' and created_at >= now() - interval '7 days';",
           m: "Leave the column alone. `date(created_at) >= ...` can't use a normal index on `created_at`. [[pg_expr]]" },
         { q: "Customers whose email address is missing (NULL).", imp: "more", c: "select * from customers where email is null;",
-          m: "`= null` is never true. It finds nothing, and you get no error. An empty text isn't NULL, so this query misses it. [[pg_comp]]" },
+          m: "`= null` is never true. It finds nothing, and you get no error. An empty text isn't NULL, so this query misses it. Oracle is the exception: there, an empty text is NULL. [[pg_comp ora_null]]" },
         { q: "Correct the city of customer 42, safely.", imp: "more", c: ["select * from customers where id = 42;", "begin;", "update customers set city = 'Denver' where id = 42;", "commit;"],
           m: "Type them one at a time. If the update says 1 row, type `commit`. If not, type `rollback`." },
         { q: "How many different customers ordered this year?", imp: "more", c: "select count(distinct customer_id) from orders where created_at >= date_trunc('year', now());",
@@ -187,7 +187,7 @@
         { q: "Orders per day for the last 30 days.", imp: "less", c: "select date_trunc('day', created_at) as day, count(*) from orders where created_at >= current_date - 29 group by 1 order by 1;",
           m: "That's today and the 29 days before. A day without orders has no row. Say that before the interviewer does. [[pg_date]]" },
         { q: "Name and city, with \"unknown\" where the city is missing (NULL).", imp: "less", c: "select name, coalesce(city, 'unknown') from customers;",
-          m: "`coalesce` returns the first value that isn't NULL. An empty text stays empty. [[pg_cond]]" }
+          m: "`coalesce` returns the first value that isn't NULL. An empty text stays empty, except in Oracle, where it counts as NULL. [[pg_cond ora_null]]" }
       ] },
     { title: "Answer in one line",
       rows: [

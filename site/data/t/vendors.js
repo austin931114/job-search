@@ -494,7 +494,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "single-source",
       "sole-source"
     ],
-    "short": "A part or service that only one supplier or one facility can provide.",
+    "short": "A part or service that you get from only one supplier or one facility.",
     "more": "If that source cannot deliver, for example after a fire or closure, there is no quick alternative. Mitigations include qualifying a second source, holding buffer stock, and tracking mitigation actions with owners and dates.",
     "ex": "Custom switchgear from one factory with a 30-week lead time, on the critical path to energizing a hall.",
     "test": "Show that you treat single-source items as schedule risks early, before a slip, and report a possible delay in writing with a recommendation.",

@@ -51,6 +51,7 @@ window.INTERVIEW = window.INTERVIEW || {};
 
       qualtrics: { g: EMP, t: "Qualtrics: tips for the system design interview (software engineers)", u: "https://www.qualtrics.com/articles/qualtrics-life/tips-candidates-system-design-interview-qualtrics/" },
       palantir: { g: EMP, t: "Palantir: open-ended questions", u: "https://www.palantir.com/careers/getting-hired/navigating-open-ended-questions/" },
+      gitlabcand: { g: EMP, t: "GitLab: what candidates for solutions architect can expect", u: "https://gitlab-com.gitlab.io/customer-success/solutions-architecture/sa-candidate-experience/" },
       gitlabpanel: { g: EMP, t: "GitLab: panel instructions for solutions architects", u: "https://gitlab-com.gitlab.io/customer-success/solutions-architecture/sa-candidate-experience/panel_instructions/" },
       gitlabscore: { g: EMP, t: "GitLab: how interviewers score", u: "https://handbook.gitlab.com/handbook/hiring/conducting-a-gitlab-interview/" },
       openaiguide: { g: EMP, t: "OpenAI: interview guide", u: "https://openai.com/interview-guide/" },
@@ -170,7 +171,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       openai_evals: { g: AIS, t: "OpenAI: evaluation best practices", u: "https://developers.openai.com/api/docs/guides/evaluation-best-practices" },
       az_agents: { g: AIS, t: "Azure: AI agent orchestration patterns", u: "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/ai-agent-design-patterns" },
       az_rageval: { g: AIS, t: "Azure: evaluating answers from retrieval", u: "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase" },
-      az_doclevel: { g: AIS, t: "Azure AI Search: document permissions", u: "https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview" },
+      az_doclevel: { g: AIS, t: "Foundry IQ (Azure AI Search): document permissions", u: "https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview" },
       az_chunk: { g: AIS, t: "Azure AI Search: splitting documents", u: "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents" },
       claude_models: { g: AIS, t: "Claude: models and prices", u: "https://platform.claude.com/docs/en/models/overview" },
       claude_cache: { g: AIS, t: "Claude: prompt caching", u: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching" },
@@ -209,7 +210,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       aws_soc: { g: SEC, t: "AWS: questions about SOC reports", u: "https://aws.amazon.com/compliance/soc-faqs/" },
       ms_soc2: { g: SEC, t: "Microsoft: SOC 2 Type 1 and Type 2", u: "https://learn.microsoft.com/en-us/compliance/regulatory/offering-soc-2" },
       aws_hipaa: { g: SEC, t: "AWS: HIPAA", u: "https://aws.amazon.com/compliance/hipaa-compliance/" },
-      fedramp: { g: SEC, t: "FedRAMP", u: "https://www.fedramp.gov/" },
+      fedramp: { g: SEC, t: "FedRAMP: what an agency does itself", u: "https://www.fedramp.gov/2026/agencies/use/" },
 
       aws_avail: { g: ARC, t: "AWS: availability in numbers", u: AWS + "wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html" },
       aws_dr: { g: ARC, t: "AWS: recovery strategies", u: AWS + "wellarchitected/latest/framework/rel13-bp02.html" },

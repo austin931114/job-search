@@ -62,7 +62,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "RDS can't encrypt a database that already exists, so Terraform would delete it and create an empty one. Make an encrypted copy of a snapshot, restore from that, and switch over. Protect the database with `prevent_destroy`.",
+    "e": "RDS can't encrypt a database that already exists, so Terraform would delete it and create an empty one. Restore a snapshot and choose a KMS key while you do it, then switch over. (Before December 2026, you had to copy the snapshot with a key first.) Protect the database with `prevent_destroy`.",
     "w": [
       "",
       "Terraform manages the database. It never touches the rows in it.",

@@ -235,7 +235,7 @@
         "**A skipped resource.** After `--resources-to-skip` it looks fine in the list, but it may not match the template. Repair it before the next update. [[a-cont]]"
       ],
       cmds: [
-        { c: "aws cloudformation describe-stack-events --stack-name NAME", m: "The newest line comes first. So look near the end for the FAILED line with the earliest time. If the rollback failed too, read that failure separately. [[a-status2 a-trouble]]" },
+        { c: "aws cloudformation describe-stack-events --stack-name NAME", m: "The newest line comes first, and older updates are in the same list. So go down to the start of the last update, and read its first FAILED line. If the rollback failed too, read that failure separately. [[a-status2 a-trouble]]" },
         { c: "aws cloudformation continue-update-rollback --stack-name NAME", m: "Goes on with the way back, once the cause is fixed. [[a-cont]]" }
       ],
       q: "What's the difference between a failed Terraform apply and a failed CloudFormation update?",

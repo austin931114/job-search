@@ -63,7 +63,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "Durbin"
     ],
     "short": "The Federal Reserve rule on debit card interchange fees and routing.",
-    "ex": "The rule text caps large-issuer debit interchange at 21 cents plus 5 basis points, plus 1 cent for fraud prevention.",
+    "ex": "The rule text caps large-issuer debit interchange at 21 cents plus 5 basis points, plus up to 1 cent for fraud prevention. On October 26, 2026 an appeals court agreed that this cap is void, which counts from the day its mandate goes out. Check the status before an interview.",
     "vs": "It covers debit only, not credit.",
     "test": "Say 'the rule text sets' rather than 'the current cap is': the cap was vacated in court in 2026, pending the mandate.",
     "see": [

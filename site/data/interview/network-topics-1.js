@@ -147,9 +147,9 @@
       ],
       checks: ["TCP: `nc -vz host 443`. UDP: test with the real app, such as `dig example.com @10.0.0.2`."],
       q: "What is the difference between TCP and UDP, and why does it matter when you troubleshoot?",
-      a: "TCP is like a phone call. Both sides say hello first, and lost words are repeated. UDP is like a postcard. You send it and hope. For troubleshooting this means: with TCP, I can test the port and get a clear result. Connected, refused or timeout. With UDP there is no hello, so an open port and a blocked port can look the same. Then I test with the real program. DNS is the best example. Most questions go over UDP. Long answers move to TCP. If a firewall allows only one of them, some names work and some do not. That looks like a strange, random error, but it is a rule. At Volvo Cars I supported users with VPN problems. I keep in mind that a VPN needs its own ports and protocols open, before anything inside it can work.",
+      a: "TCP is like a phone call. Both sides say hello first, and lost words are repeated. UDP is like a postcard. You send it and hope. For troubleshooting this means: with TCP, I can test the port and get a clear result. Connected, refused or timeout. With UDP there is no hello, so an open port and a blocked port can look the same. Then I test with the real program. DNS is the best example. Most questions go over UDP. Long answers move to TCP. If a firewall allows UDP but blocks TCP, short answers work and long ones do not. That looks like a strange, random error, but it is a rule. At Volvo Cars I supported users with VPN problems. I keep in mind that a VPN needs its own ports and protocols open, before anything inside it can work.",
       basis: "work",
-      s: "rfc-9293 rfc-768 rfc-1035 r53-best-practices-dns rfc-9114"
+      s: "rfc-9293 rfc-768 rfc-1035 rfc-1123 r53-best-practices-dns rfc-9114"
     },
     {
       id: "handshake",
@@ -172,7 +172,7 @@
       q: "One client gets \"connection refused\", another gets a timeout. What is the difference?",
       a: "Refused is an answer. The client's first packet reached the machine, and the machine said no, because nothing listens on that port. So the route and the firewalls are fine. I go to the server and check if the app is running, on the right port and on the right address. A timeout is silence. The packet was dropped on the way, or the reply was. So I check the route, the security group and the network ACL. In AWS, a security group drops packets without an answer. So a missing rule looks like a timeout, not like a refusal. If two clients see different errors for the same server, I compare their paths. One gets through to the machine, and the other does not. At Volvo Cars I supported more than 1,000 platform users with VPN, sign-in and network problems. This one question already separates a network problem from a server problem.",
       basis: "work",
-      s: "rfc-9293 man-curlerr vpc-flow-log-records ec2-troubleshootinginstancesconnecting"
+      s: "rfc-9293 man-curlerr b-curlconnect vpc-flow-log-records ec2-troubleshootinginstancesconnecting"
     },
     {
       id: "close",
@@ -363,7 +363,7 @@
       q: "You said that the browser opens a connection to port 443. Go deeper: what happens between the first packet and the first byte of the page?",
       a: "First the TCP handshake. My side sends a SYN from a temporary port to port 443. The server answers with SYN-ACK, and my side confirms with an ACK. That costs one round trip, so a far server is slower here. Then TLS. My browser sends the name of the site and the encryption methods that it knows. The server chooses one and sends its certificate. My browser checks the name, the dates and who signed it. Both sides now have the same keys. With TLS 1.3 this costs one more round trip. After that, the browser sends the HTTP request. From here the time belongs to the server: a load balancer, the app and perhaps a database. When their answer starts to arrive, that is the first byte. curl can print the time of each step. So if somebody says that a site is slow, I do not guess. I look at which step takes the time: the name, the connection, the certificate or the app.",
       basis: "know",
-      s: "rfc-9293 rfc-8446 rfc-1035 rfc-2131 rfc-826 rfc-6066 rfc-9110 rfc-9113 man-curl"
+      s: "rfc-9293 rfc-8446 rfc-1035 rfc-2131 rfc-826 rfc-6066 rfc-9110 rfc-9113 man-curl b-firefox136 b-chrome154"
     },
     {
       id: "dns",
@@ -703,7 +703,7 @@
       q: "Describe a simple VPC for a web app.",
       a: "I take one VPC with a range that nobody else in the company uses. I use at least two Availability Zones, so that one can fail. In each zone I make a public and a private subnet. The public subnets have a route to the internet gateway. The load balancer lives there, and the NAT gateways too. The app servers live in the private subnets, and the database as well. Nobody on the internet can start a connection to them. If they need updates, they go out through the NAT gateway. The security groups build on each other. The load balancer accepts port 443 from everyone. The app accepts its port only from the load balancer's group. The database accepts its port only from the app's group. I have run a web service in containers on one EC2 instance. This design is the next step from there: no single machine that everything depends on.",
       basis: "work",
-      s: "vpc-what-is-amazon-vpc vpc-default-vpc vpc-configure-subnets vpc-vpc-internet-gateway vpc-view-vpc-resource-map vpc-security-vpc-bpa elb-how-elastic-load-balancing-works"
+      s: "vpc-what-is-amazon-vpc peer-vpc-peering-basics vpc-default-vpc vpc-configure-subnets vpc-vpc-internet-gateway vpc-view-vpc-resource-map vpc-security-vpc-bpa elb-how-elastic-load-balancing-works"
     },
     {
       id: "subnet",

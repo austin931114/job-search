@@ -378,6 +378,7 @@ window.INTERVIEW.devops = {
     "ctrd-start": { t: "containerd source: internal/cri/server/container_start.go", g: "Source code and specifications", u: "https://github.com/containerd/containerd/blob/main/internal/cri/server/container_start.go" },
     "ctrd-pf": { t: "containerd source: internal/cri/server/sandbox_portforward_linux.go", g: "Source code and specifications", u: "https://github.com/containerd/containerd/blob/main/internal/cri/server/sandbox_portforward_linux.go" },
     "d-src-api": { t: "Docker source: api/swagger.yaml", g: "Source code and specifications", u: "https://github.com/moby/moby/blob/docker-v29.9.2/api/swagger.yaml" },
+    "d-src-err": { t: "Docker source: client/errors.go", g: "Source code and specifications", u: "https://github.com/moby/moby/blob/docker-v29.9.2/client/errors.go" },
     "d-src-req": { t: "Docker source: client/request.go", g: "Source code and specifications", u: "https://github.com/moby/moby/blob/docker-v29.9.2/client/request.go" },
     "d-src-state": { t: "Docker source: daemon/container/state.go", g: "Source code and specifications", u: "https://github.com/moby/moby/blob/docker-v29.9.2/daemon/container/state.go" },
     "d-src-port": { t: "Docker source: daemon/libnetwork/portallocator/portallocator.go", g: "Source code and specifications", u: "https://github.com/moby/moby/blob/master/daemon/libnetwork/portallocator/portallocator.go" },

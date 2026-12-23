@@ -5,6 +5,8 @@
 .iv code.long { white-space: normal; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .iv code.long span { white-space: nowrap; }
 .iv pre code { white-space: pre-wrap; background: none; padding: 0; }
+/* Sections of the study guide on a subject page have no mark for long commands. So there each one may wrap, except in a table, which can scroll. */
+.iv .piece:not([data-guide]) :not(td):not(pre) > code { white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* The guide explains its terms, so the underline of the pop-up explanations is quiet here. */
 .iv button.term { text-decoration-color: var(--line); text-decoration-thickness: 1px; }
 .iv .card > h3:first-child, .iv .ih h3, .iv .ih h4 { margin-top: 0; }
