@@ -575,7 +575,9 @@
       terms: ["tls", "certificate", "certificate-authority", "certificate-chain", "subject-alternative-name", "cname"],
       what: "TLS encrypts the connection and proves that the server is the one you asked for. The proof is a **certificate**: a file with the server's names, signed by an authority that your device trusts.",
       more: [
-        "**Why two kinds of keys?** The certificate belongs to a key pair: one key is public, and the other one stays secret on the server. With it, the server proves who it is. This is called **asymmetric**. The data itself is encrypted with one key that both sides share. They agree on it in the handshake. This is called **symmetric**, and it is faster."
+        "**Why two kinds of keys?** The certificate belongs to a key pair: one key is public, and the other one stays secret on the server. With it, the server proves who it is. This is called **asymmetric**. The data itself is encrypted with one key that both sides share. They agree on it in the handshake. This is called **symmetric**, and it is faster.",
+        "**Shorter lifetimes.** Since March 15, 2026, a public certificate lasts at most 200 days. The limit falls to 100 days on March 15, 2027 and to 47 days on March 15, 2029, so renewal must be automatic. [[man-cabsc081]]",
+        "**Post-quantum key exchange.** New systems now add X25519MLKEM768 to TLS 1.3, a way to agree on the key that a future quantum computer can't break: OpenSSL since 3.5 (April 2025), and Apple's systems since iOS 26 and macOS Tahoe 26. A server that does not support it simply picks another option. Some old servers fail, because their TLS code cannot read the larger first message. [[man-opensslnews man-applepq]]"
       ],
       breaks: [
         "It has expired.",
@@ -586,7 +588,7 @@
       ],
       checks: [
         "`openssl s_client -connect www.example.com:443 -servername www.example.com </dev/null | openssl x509 -noout -text`. Look for \"Not After\" and \"Subject Alternative Name\".",
-        "Console: Certificate Manager (ACM), status and renewal. A public certificate from ACM is valid for 198 days. `aws acm describe-certificate --certificate-arn <arn>`"
+        "Console: Certificate Manager (ACM), status and renewal. As of December 2026, a public certificate from ACM is valid for 198 days. The public limit falls to 100 days on March 15, 2027, and ACM had announced no change for that by December 23, 2026. [[man-acm198 man-acmhistory man-cabsc081]] `aws acm describe-certificate --certificate-arn <arn>`"
       ],
       next: [
         { q: "Walk me through the TLS 1.3 handshake.", a: "The client sends a Client Hello: the TLS versions and cipher suites it knows, its half of the key exchange, and the site name (SNI). The server answers with a Server Hello: its choice and its half of the key. From here on everything is encrypted. The server sends its certificate, a signature that proves it holds the private key, and a Finished message. The client checks all three and sends its own Finished. That is one round trip before the request can go. [[rfc-8446 rfc-6066]]" },
