@@ -610,7 +610,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "A Tableau view shows the top 3 stations by energy. Reston has four stations. After someone filters the city to Reston, only one station is left. Why?",
     "o": [
-      "The top 3 was picked before the city filter ran",
+      "The top 3 was picked from all stations, because the top N filter and the city filter run at the same step",
       "Tableau hides stations with small values",
       "The extract is out of date",
       "Top N works only with measures on the rows shelf"
@@ -618,12 +618,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Tableau applies top N filters before ordinary dimension filters. Make the city filter a context filter. It then runs before the top N filter, so the top 3 is chosen from Reston only.",
+    "e": "The top N filter and the city filter are both dimension filters, and Tableau's help says filters like these run at the same time, each on all the rows. So the top 3 is chosen from every station, and the view shows only the rows that pass both filters: the one Reston station in that top 3. Make the city filter a context filter. Context filters run before dimension filters, so the top 3 is then chosen from Reston only.",
     "w": [
       "",
-      "It does not hide a row because it is small. The top 3 filter had already removed the other stations.",
+      "Tableau does not hide a row because it is small. The other Reston stations are not in the top 3 of all stations, so the top N filter drops them.",
       "Old data would not change how many stations show.",
-      "The setup is fine. The order of the filters is the issue."
+      "The setup is fine. The issue is that both filters run at the same step, each on all the rows."
     ],
     "s": "https://help.tableau.com/current/pro/desktop/en-us/order_of_operations.htm",
     "from": [

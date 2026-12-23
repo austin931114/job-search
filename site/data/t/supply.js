@@ -26,6 +26,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "from": [
       "datacenter-ops-prep:long-lead"
     ]
@@ -55,6 +58,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:back-schedule"
     ]
@@ -195,6 +201,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:fob"
     ]
@@ -227,6 +236,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:ltl"
     ]
@@ -242,7 +254,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "NMFC class"
     ],
     "short": "The NMFC classification of a commodity for LTL pricing, from 50 to 500.",
-    "more": "Set by four characteristics: density, handling, stowability, and liability. Lower classes usually cost less per pound.",
+    "more": "Set by four characteristics: density, handling, stowability, and liability. Lower classes usually cost less per pound. Since July 19, 2025 (NMFC Docket 2025-1), many more items are classed by density alone, on a 13-step density scale.",
     "ex": "Dense steel parts may be class 50 to 70; light bulky items rate higher.",
     "vs": "Not the same as a hazardous materials class.",
     "test": "Misclassified freight is reclassified and rebilled.",
@@ -255,6 +267,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "from": [
       "datacenter-ops-prep:freight-class"
     ]
@@ -285,6 +300,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:accessorial"
     ]
@@ -299,7 +317,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "detention"
     ],
     "short": "Ocean freight charges for holding past free time: demurrage for a container at the marine terminal, detention for extended use of the container or equipment.",
-    "more": "The FMC defines them by the asset that is the source of the charge: land or container.",
+    "more": "FMC rules treat the two together as charges for the use of marine terminal space (land) or shipping containers, not including freight.",
     "ex": "Customs holds a container 5 days past free time: demurrage; the trucker returns the empty late: detention.",
     "vs": "Accessorials are road freight service fees.",
     "test": "Plan customs paperwork early to avoid them.",
@@ -313,6 +331,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "from": [
       "datacenter-ops-prep:demurrage"
     ]
@@ -344,6 +365,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "from": [
       "datacenter-ops-prep:hts"
     ]
@@ -359,7 +383,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "bills of lading"
     ],
     "short": "The carrier's receipt for freight, listing the shipper, consignee, origin, destination, packages, and description.",
-    "more": "Federal rules require for-hire motor carriers to issue one.",
+    "more": "Federal rules require for-hire, non-exempt motor carriers to issue one.",
     "ex": "The dock checks the BOL against the PO and notes damage before signing.",
     "vs": "The commercial invoice states sale value for customs.",
     "test": "Note exceptions on the BOL at delivery, or a damage claim is harder.",
@@ -373,8 +397,314 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "from": [
       "datacenter-ops-prep:bill-of-lading"
+    ]
+  },
+  {
+    "id": "mrp",
+    "term": "MRP",
+    "full": "material requirements planning",
+    "topic": "supply",
+    "match": [
+      "MRP",
+      "material requirements planning",
+      "materials requirements planning"
+    ],
+    "short": "A planning method that works out what to order and when, from the build plan, the bill of materials, stock and lead times.",
+    "more": "It nets: the gross requirement minus stock on hand minus scheduled receipts gives the net requirement. Then it offsets: the order is released one lead time before the need date. It runs inside the ERP system.",
+    "ex": "150 boards × 2 connectors = 300; minus 60 on hand and 40 due gives 200, released in week 4 for week 6.",
+    "test": "Walk through gross, net and offset, in that order.",
+    "see": [
+      "net-requirement",
+      "scheduled-receipt",
+      "shortage-report"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:mrp"
+    ]
+  },
+  {
+    "id": "net-requirement",
+    "term": "Net requirement",
+    "full": "",
+    "topic": "supply",
+    "match": [
+      "net requirement",
+      "net requirements"
+    ],
+    "short": "What MRP still has to order: the gross requirement minus projected stock on hand minus scheduled receipts.",
+    "more": "If it is zero or less, no new order is planned for that week.",
+    "ex": "300 needed, 60 on hand and 40 due: the net requirement is 200.",
+    "test": "Subtract both the stock and the orders already placed.",
+    "see": [
+      "mrp",
+      "scheduled-receipt"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:net-requirement"
+    ]
+  },
+  {
+    "id": "scheduled-receipt",
+    "term": "Scheduled receipt",
+    "full": "",
+    "topic": "supply",
+    "match": [
+      "scheduled receipt",
+      "scheduled receipts"
+    ],
+    "short": "An order already placed and due to arrive.",
+    "more": "MRP counts it as supply. A planned order is only the system's suggestion until it is released, when it becomes a scheduled receipt.",
+    "ex": "An open purchase order for 40 connectors due in week 5.",
+    "vs": "A planned order has not been placed yet.",
+    "test": "Tell a scheduled receipt from a planned order.",
+    "see": [
+      "mrp",
+      "net-requirement"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:scheduled-receipt"
+    ]
+  },
+  {
+    "id": "shortage-report",
+    "term": "Shortage report",
+    "full": "",
+    "topic": "supply",
+    "match": [
+      "shortage report",
+      "shortage reports"
+    ],
+    "short": "The ERP list of parts whose supply does not cover demand.",
+    "more": "Buyers work it every day, starting with the part that would stop a line first: get a confirmed date, ask for a partial shipment or faster freight, check approved alternates, and tell planning early.",
+    "ex": "A connector runs out in week 6 and the next delivery is in week 8, so it tops the shortage report.",
+    "test": "Say who decides a schedule change: planning, with your options and their cost.",
+    "see": [
+      "mrp",
+      "expediting"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:shortage-report"
+    ]
+  },
+  {
+    "id": "expediting",
+    "term": "Expediting",
+    "full": "",
+    "topic": "supply",
+    "match": [
+      "expediting",
+      "expedite"
+    ],
+    "short": "Pushing an order to arrive sooner, for example by faster freight or a partial shipment.",
+    "more": "It costs money, so price it against the cost of the delay, and record the cause so that repeat problems reach the supplier's scorecard.",
+    "ex": "Air freight for 200 connectors costs less than a one-week stop of the line.",
+    "test": "Give the cost of expediting next to the cost of waiting.",
+    "see": [
+      "shortage-report",
+      "supplier-scorecard"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:expediting"
+    ]
+  },
+  {
+    "id": "routing-guide",
+    "term": "Routing guide",
+    "full": "",
+    "topic": "supply",
+    "match": [
+      "routing guide",
+      "routing guides"
+    ],
+    "short": "The shipper's ordered list of carriers for each lane, primary carrier first.",
+    "more": "It is built from a freight bid. When the primary carrier rejects a load, the next carrier gets it, and when the guide runs out, the load goes to the spot market, usually at a higher price.",
+    "ex": "One lane: primary carrier A, backups B and C, then the spot market.",
+    "test": "Say what a falling acceptance rate costs on a lane.",
+    "see": [
+      "tender-acceptance",
+      "ltl"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:routing-guide"
+    ]
+  },
+  {
+    "id": "tender-acceptance",
+    "term": "Tender acceptance",
+    "full": "",
+    "topic": "supply",
+    "match": [
+      "tender acceptance",
+      "primary acceptance",
+      "tender rejection"
+    ],
+    "short": "The share of the loads offered to a carrier that it accepts.",
+    "more": "Primary acceptance is the share the lane's primary carrier accepts. One large broker calls 90% the industry standard; a lower rate pushes loads to backups and the spot market.",
+    "ex": "A primary carrier accepts 70 of 100 tenders: 70% primary acceptance.",
+    "test": "Treat a low rate as a reason to rebid the lane.",
+    "see": [
+      "routing-guide"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:tender-acceptance"
+    ]
+  },
+  {
+    "id": "freight-audit",
+    "term": "Freight audit",
+    "full": "",
+    "topic": "supply",
+    "match": [
+      "freight audit",
+      "freight bill audit"
+    ],
+    "short": "Checking carrier invoices against the agreed rates and the real shipments before payment.",
+    "more": "Duplicate and wrong charges, such as accessorials the site did not need, are the quickest freight savings.",
+    "ex": "An invoice bills a liftgate at a site with a loading dock: dispute the charge.",
+    "test": "Audit before you analyze, or wrong charges distort every total.",
+    "see": [
+      "accessorial",
+      "ltl"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "from": [
+      "supply-2026-12-23:freight-audit"
+    ]
+  },
+  {
+    "id": "rolling-forecast",
+    "term": "Rolling forecast",
+    "full": "",
+    "topic": "supply",
+    "match": [
+      "rolling forecast",
+      "rolling forecasts",
+      "rolling delivery forecast"
+    ],
+    "short": "A forecast republished on a fixed cycle that always looks the same distance ahead.",
+    "more": "One logistics planning posting asks for a 2 to 8 week delivery forecast by site and week, published weekly, then compared with actual arrivals, with the cause of each miss recorded.",
+    "ex": "Every Monday: deliveries for weeks 2 to 8 by data center and item family.",
+    "test": "Compare last week's forecast with what arrived, and fix the causes that repeat.",
+    "see": [
+      "supply-gap"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "from": [
+      "supply-2026-12-23:rolling-forecast"
+    ]
+  },
+  {
+    "id": "supply-gap",
+    "term": "Supply gap",
+    "full": "",
+    "topic": "supply",
+    "match": [
+      "supply gap",
+      "supply gaps"
+    ],
+    "short": "Demand that supply does not cover.",
+    "more": "One logistics planning posting sorts gaps into four kinds: no supply, a late ETA, a quantity mismatch and a missing confirmation. Each gap goes to the weekly supply and demand review with options, an owner and a date.",
+    "ex": "A rack order the vendor has not confirmed is a missing confirmation.",
+    "test": "Name the kind of gap before you propose a fix.",
+    "see": [
+      "rolling-forecast",
+      "shortage-report"
+    ],
+    "topics": [
+      "supply"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "from": [
+      "supply-2026-12-23:supply-gap"
     ]
   }
 ]);

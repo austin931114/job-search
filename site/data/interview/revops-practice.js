@@ -41,7 +41,7 @@
     { level: "medium", imp: "less", q: "150 qualified deals, an average deal of $1,000, a win rate of 25% and a 30-day cycle. What is the sales velocity?",
       a: "150 x $1,000 x 0.25 / 30 = $1,250 a day." },
     { level: "medium", imp: "less", q: "The forecast was $2.0M and the actual was $1.7M. What is the error?",
-      a: "Actual minus forecast: minus $300K. As a share of the actual it is minus 17.6%. With the forecast as the base it would be 15.0%, so say which base you use." },
+      a: "Actual minus forecast: minus $300K. As a share of the actual it is minus 17.6%. With the forecast as the base it would be minus 15.0%, so say which base you use." },
     { level: "medium", imp: "less", q: "Closed is $400K and Commit is $300K. What does a cumulative rollup show for Commit?",
       a: "$700K, because a cumulative Commit adds Closed. A single-category rollup would show $300K. Don't compare one kind with the other." },
     { level: "medium", imp: "less", q: "Three deals: $100K at 75%, $50K at 90% and $200K at 10%. What is the weighted pipeline?",
@@ -61,7 +61,7 @@
     { level: "medium", imp: "more", q: "Two accounts have the same website. Are they duplicates?",
       a: "Not on that alone. Locations of one operator often share a website. Salesforce's standard rule never matches on the website alone; it needs a phone or a street address with it. Check the address, and use a parent account for locations." },
     { level: "medium", imp: "more", q: "Your load file has the same new facility on two rows. A duplicate rule is active. What happens?",
-      a: "Both rows are created, because records saved at the same time are compared only with records already in Salesforce, not with each other. Dedupe the file before you load it." },
+      a: "Both rows are created, because a rule that blocks or alerts compares records saved at the same time only with records already in Salesforce, not with each other. A rule set to report still lists the pair. Dedupe the file before you load it." },
     { level: "medium", imp: "more", q: "A field is required on the page layout. Does an integration have to fill it?",
       a: "No. Required on the layout works only on the screen. A field required on every save applies to the API and imports too." },
     { level: "medium", imp: "more", q: "The win rate rose from 20% to 30%. Name three things to check before you call it good news.",
@@ -73,7 +73,7 @@
     { level: "medium", imp: "less", q: "What is an IDIQ contract, and why can its award bring little money at first?",
       a: "An indefinite-delivery, indefinite-quantity contract sets limits, and the government then places orders under it. The money comes with the task orders, so ask whether the company counts the ceiling or the expected orders." },
     { level: "medium", imp: "less", q: "What do the Pink, Red and Gold teams check?",
-      a: "In Shipley's terms, Pink checks that the early draft follows the win strategy, Red predicts how the proposal will be scored and how to improve it, and Gold checks that the changes are in before the decision to submit." },
+      a: "In Shipley's terms, Pink checks compliance and how well the proposal carries out the win strategy, Red predicts how the proposal will be scored and how to improve it, and Gold checks that the changes are in before the decision to submit." },
 
     // ------------------------------------------------------------ hard
     { level: "hard", imp: "less", q: "Target $12M, quota $1M, sellers reach 80% on average, 10 ramped sellers today. New sellers sell little for 6 months. How many must you hire in January?",

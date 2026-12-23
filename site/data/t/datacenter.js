@@ -56,6 +56,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pm",
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "pm-prep:n-plus-1",
       "datacenter-ops-prep:n-plus-1"

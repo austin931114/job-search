@@ -46,7 +46,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "All costs over the life of an asset: purchase, freight, installation, energy, maintenance, downtime, and disposal.",
     "more": "For equipment that runs all year, energy often outweighs the price difference between bids.",
-    "ex": "A UPS 2 points more efficient saves about $15,000 a year on a 1,000 kW load at $0.08 per kWh.",
+    "ex": "A UPS at 97% efficiency instead of 95% saves about $15,000 a year on a 1,000 kW load at $0.08 per kWh.",
     "vs": "Price is one input to TCO, not the same thing.",
     "test": "Show the TCO period, the energy price, and the discount rate if you use one.",
     "see": [
@@ -59,6 +59,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:tco"
     ]
@@ -90,6 +93,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:weighted-scorecard"
     ]
@@ -148,6 +154,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:back-charge"
     ]
@@ -176,6 +185,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:liquidated-damages"
     ]
@@ -206,6 +218,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:three-way-match"
     ]
@@ -221,10 +236,10 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "purchase to pay",
       "P2P"
     ],
-    "short": "The whole process from a need to the supplier being paid: requisition, sourcing, PO, receipt, invoice, match, payment.",
+    "short": "The whole process from a need to the supplier being paid: requisition, approval, PO, receipt, invoice, match, payment.",
     "more": "ERP systems such as NetSuite or Oracle run it; Nebius names PO to receipt work in its logistics posting.",
     "ex": "A site requests spares; purchasing issues a PO; the dock receives; AP matches and pays.",
-    "vs": "Source to pay adds the sourcing and contract steps at the front.",
+    "vs": "Source to pay adds the sourcing and contract steps at the front. A purchase requisition is an internal request to buy; the purchase order is the commitment sent to the supplier.",
     "test": "Expect questions on where errors happen in this chain.",
     "see": [
       "purchase-order",
@@ -236,6 +251,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:procure-to-pay"
     ]
@@ -267,6 +285,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:ofci"
     ]
@@ -342,10 +363,285 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "from": "pm-prep:vendor-scorecard",
         "term": "Vendor scorecard",
         "short": "A periodic rating of a vendor on fixed factors, such as quality, schedule, cost control and management.",
-        "more": "Federal past performance evaluations use a five-level scale from exceptional to unsatisfactory and give the contractor 14 calendar days to comment.",
+        "more": "Federal past performance evaluations use a five-level scale from exceptional to unsatisfactory and give the contractor up to 14 calendar days to comment.",
         "ex": "Quarterly scorecard: quality Satisfactory, schedule Marginal because 3 of 8 milestones slipped, cost control Very good.",
         "test": "Mention that you share the scorecard with the vendor and let it respond before it drives a renewal decision."
       }
+    ]
+  },
+  {
+    "id": "batna",
+    "term": "BATNA",
+    "full": "best alternative to a negotiated agreement",
+    "topic": "procurement",
+    "match": [
+      "BATNA",
+      "BATNAs",
+      "best alternative to a negotiated agreement"
+    ],
+    "short": "Your best option if this negotiation ends with no deal, such as a second qualified supplier.",
+    "more": "It is the measure for judging any offer: do not accept a deal worse than your BATNA. Your walk-away point follows from it.",
+    "ex": "Your usual supplier asks $55 a bracket, and a qualified second source quotes $52 with the same terms. Your BATNA is the $52 quote.",
+    "test": "Name your BATNA before you name a target price.",
+    "see": [
+      "reservation-price",
+      "zopa",
+      "sole-source"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "from": [
+      "supply-2026-12-23:batna"
+    ]
+  },
+  {
+    "id": "reservation-price",
+    "term": "Walk-away point",
+    "full": "reservation price",
+    "topic": "procurement",
+    "match": [
+      "walk-away point",
+      "walk-away price",
+      "reservation price"
+    ],
+    "short": "The worst deal you will still accept. For a buyer, the highest price you would pay.",
+    "more": "It comes from your BATNA. Set it before the talk, so that pressure in the room does not move it.",
+    "ex": "With a $52 second source, your walk-away point with the usual supplier is about $52, plus any cost of switching.",
+    "test": "Say where your walk-away point comes from.",
+    "see": [
+      "batna",
+      "zopa"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "from": [
+      "supply-2026-12-23:reservation-price"
+    ]
+  },
+  {
+    "id": "zopa",
+    "term": "ZOPA",
+    "full": "zone of possible agreement",
+    "topic": "procurement",
+    "match": [
+      "ZOPA",
+      "zone of possible agreement"
+    ],
+    "short": "The range of deals that both sides prefer to having no deal.",
+    "more": "It can include terms other than price, such as lead time, payment terms or the length of the agreement.",
+    "ex": "You will pay up to $52 and the supplier will go down to $50, so the zone on price runs from $50 to $52.",
+    "test": "Look for terms other than price that widen the zone.",
+    "see": [
+      "batna",
+      "reservation-price"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:zopa"
+    ]
+  },
+  {
+    "id": "addendum",
+    "term": "Addendum",
+    "full": "",
+    "topic": "procurement",
+    "match": [
+      "addendum",
+      "addenda"
+    ],
+    "short": "A written change or answer sent to every bidder before bids are due.",
+    "more": "It keeps all bidders pricing the same scope. Answering one bidder alone makes the bids hard to compare and the process unfair.",
+    "ex": "A bidder asks whether startup and testing are in scope; the answer goes to all bidders as an addendum.",
+    "test": "Say that every answer goes to all bidders in writing.",
+    "see": [
+      "bid-leveling",
+      "request-for-proposal"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "more"
+    },
+    "from": [
+      "supply-2026-12-23:addendum"
+    ]
+  },
+  {
+    "id": "retainage",
+    "term": "Retainage",
+    "full": "",
+    "topic": "procurement",
+    "match": [
+      "retainage"
+    ],
+    "short": "Part of a progress payment that the buyer holds back to protect itself until the work is right.",
+    "more": "Under the federal fixed-price construction clause, payment is made in full while progress is satisfactory, and up to 10% may be held while it is not (FAR 52.232-5). Private contracts set their own terms.",
+    "ex": "A $200,000 progress payment with 5% retainage pays $190,000 now and holds $10,000.",
+    "test": "Say why the buyer holds it: leverage to get the work finished and corrected.",
+    "see": [
+      "performance-bond",
+      "change-order"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:retainage"
+    ]
+  },
+  {
+    "id": "performance-bond",
+    "term": "Performance and payment bonds",
+    "full": "",
+    "topic": "procurement",
+    "match": [
+      "performance bond",
+      "performance bonds",
+      "payment bond",
+      "payment bonds",
+      "performance and payment bonds"
+    ],
+    "short": "Surety bonds: one guarantees that the work will be done, the other that subcontractors and suppliers get paid.",
+    "more": "On federal construction contracts above $150,000, the contractor must furnish both before work starts (FAR 28.102-1). Thresholds change, so check the current FAR text.",
+    "ex": "A $2 million federal fit-out contract needs both bonds before work starts.",
+    "test": "Tell a performance bond from a payment bond.",
+    "see": [
+      "retainage"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:performance-bond"
+    ]
+  },
+  {
+    "id": "qmsr",
+    "term": "QMSR",
+    "full": "Quality Management System Regulation",
+    "topic": "procurement",
+    "match": [
+      "QMSR",
+      "Quality Management System Regulation"
+    ],
+    "short": "FDA's quality rule for medical device makers, in effect since February 2, 2026.",
+    "more": "It incorporates ISO 13485:2016 by reference. Outsourcing and Purchasing is one of the six areas FDA uses to group it, and FDA now intends to review supplier audit records at inspections. FDA neither requires nor issues ISO 13485 certificates.",
+    "ex": "A buyer for a diagnostic kit maker works only with approved suppliers and keeps supplier audit records ready for an inspection.",
+    "test": "Say that a change of supplier or material is a quality decision, not only a price decision.",
+    "see": [
+      "dual-sourcing",
+      "sole-source"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:qmsr"
+    ]
+  },
+  {
+    "id": "dual-sourcing",
+    "term": "Dual sourcing",
+    "full": "",
+    "topic": "procurement",
+    "match": [
+      "dual sourcing",
+      "dual-sourcing",
+      "dual source"
+    ],
+    "short": "Keeping two qualified suppliers for one material or part.",
+    "more": "It costs qualification work and some volume leverage, but it gives a quick alternative when one supplier fails. In regulated manufacturing, a new source must pass the same evaluation before it can be used.",
+    "ex": "A buyer qualifies a second supplier for a critical reagent before the first supplier's planned plant shutdown.",
+    "test": "Weigh the cost of qualifying a second source against the risk of having one.",
+    "see": [
+      "sole-source",
+      "batna",
+      "qmsr"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:dual-sourcing"
+    ]
+  },
+  {
+    "id": "itar",
+    "term": "ITAR",
+    "full": "International Traffic in Arms Regulations",
+    "topic": "procurement",
+    "match": [
+      "ITAR",
+      "International Traffic in Arms Regulations"
+    ],
+    "short": "The US rules on defense articles and their technical data.",
+    "more": "Releasing ITAR technical data to a foreign person counts as an export, even inside the US. That is why some buyer postings limit access to ITAR product and data to US citizens and permanent residents. The definitions are in 22 CFR part 120, subpart B; a reorganization changed the section numbers, so cite the current text.",
+    "ex": "An electronics buyer posting limits access to ITAR product and data to US citizens and permanent residents.",
+    "test": "Say that you follow the export control rules on who may see drawings and data.",
+    "see": [
+      "procure-to-pay"
+    ],
+    "topics": [
+      "procurement"
+    ],
+    "roles": [
+      "dc-capacity"
+    ],
+    "imp": {
+      "dc-capacity": "less"
+    },
+    "from": [
+      "supply-2026-12-23:itar"
     ]
   }
 ]);

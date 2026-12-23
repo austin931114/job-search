@@ -27,7 +27,7 @@ window.INTERVIEW = window.INTERVIEW || {};
     sources: {
       // Employers' own postings and hiring pages
       clip_job: { g: OWN, t: "Clipboard: Sales Operations Analyst posting, with its interview steps", u: "https://jobs.ashbyhq.com/clipboard/5981222f-7c67-410f-a898-f9eb525c2cc3" },
-      clip_hire: { g: OWN, t: "Clipboard blog: our philosophy on hiring (February 2026)", u: "https://www.clipboard.com/blog/our-philosophy-on-hiring" },
+      clip_hire: { g: OWN, t: "Clipboard blog: how we hire at Clipboard (February 2026)", u: "https://www.clipboard.com/resources/blog/how-we-hire-at-clipboard" },
       kin_job: { g: OWN, t: "Kin Insurance: Revenue Operations Analyst, AI Agents posting", u: "https://jobs.ashbyhq.com/kin/f3ee1362-49aa-4edb-a99a-a9efb7bcdfbc" },
       leidos_job: { g: OWN, t: "Leidos: Growth Operations Analyst posting", u: "https://careers.leidos.com/job/reston/growth-operations-analyst/46819/104691829824" },
       capture_job: { g: OWN, t: "Capture Analyst posting, Leesburg, Virginia (ClearanceJobs)", u: "https://www.clearancejobs.com/jobs/9348109/capture-analyst" },
@@ -35,9 +35,9 @@ window.INTERVIEW = window.INTERVIEW || {};
       bluejay_job: { g: OWN, t: "Bluejay: GTM Engineer posting, with its interview steps", u: "https://www.ycombinator.com/companies/bluejay/jobs/bJ6qvpe-gtm-engineer" },
       hud_job: { g: OWN, t: "HUD: GTM Engineer posting, with its interview steps", u: "https://www.ycombinator.com/companies/hud/jobs/S4iMOoe-gtm-engineer" },
       weave_job: { g: OWN, t: "Weave: Founding GTM Engineer posting, with its interview steps", u: "https://www.ycombinator.com/companies/weave-3/jobs/Cvp3fnW-founding-gtm-engineer" },
-      folsom_job: { g: OWN, t: "Folsom AI: GTM Engineer posting, with its interview steps", u: "https://www.ycombinator.com/companies/folsom-ai/jobs/Sd6rTgj-gtm-engineer" },
+      folsom_job: { g: OWN, t: "Reason, listed before as Folsom AI: GTM Engineer posting, with its interview steps", u: "https://www.ycombinator.com/companies/reason/jobs/Sd6rTgj-gtm-engineer" },
       lumana_job: { g: OWN, t: "Lumana: GTM Engineer posting, with its interview steps and its rule on AI", u: "https://jobs.ashbyhq.com/lumana/4a239c10-63e0-4fb7-8587-dbf13081d59c" },
-      secfix_job: { g: OWN, t: "Secfix: GTM Engineer posting, with its interview steps", u: "https://jobs.ashbyhq.com/secfix/59670476-4f25-48a3-a11e-66c7a72416bf" },
+      secfix_job: { g: OWN, t: "Secfix: GTM Engineer posting for recent graduates in India, with its interview steps", u: "https://jobs.ashbyhq.com/secfix/59670476-4f25-48a3-a11e-66c7a72416bf" },
       lemlist_job: { g: OWN, t: "lemlist: GTM Engineer posting, with its interview steps", u: "https://jobs.ashbyhq.com/lemlist/4780f8ba-41be-42c7-9981-35938d12cc76" },
       clay_hire: { g: OWN, t: "Clay: how to hire a GTM engineer, advice to employers (April 2026)", u: "https://www.clay.com/blog/how-to-hire-a-gtm-engineer" },
 
@@ -67,7 +67,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       sf_upsert: { g: DOCS, t: "Salesforce REST API: upsert records by External ID", u: "https://developer.salesforce.com/docs/platform/api-rest/guide/resources-sobject-upsert-patch.html" },
       sf_ldv: { g: DOCS, t: "Salesforce: loading large amounts of data through the API", u: "https://developer.salesforce.com/docs/platform/salesforce-large-data-volumes-bp/guide/ldv-deployments-best-practices-api-loading-data.html" },
       sf_sandbox: { g: DOCS, t: "Salesforce Help: sandbox types and templates", u: SF + "platform.create_test_instance.htm&type=5" },
-      sf_soql: { g: DOCS, t: "Salesforce: SOQL SELECT syntax", u: "https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-select-fields.html" },
+      sf_soql: { g: DOCS, t: "Salesforce: SOQL relationship queries", u: "https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-relationships.html" },
       hs_dedupe: { g: DOCS, t: "HubSpot: deduplication of records", u: "https://knowledge.hubspot.com/records/deduplication-of-records" },
       hs_merge: { g: DOCS, t: "HubSpot: merge records", u: "https://knowledge.hubspot.com/records/merge-records" },
       sf_terr: { g: DOCS, t: "Salesforce Help: Sales Territories, formerly Enterprise Territory Management", u: SF + "sales.tm2_territory_mgmt_overview.htm&type=5" },
@@ -77,10 +77,12 @@ window.INTERVIEW = window.INTERVIEW || {};
       leandata: { g: DOCS, t: "LeanData, a routing vendor: lead routing software guide", u: "https://www.leandata.com/blog/lead-routing-software-guide/" },
       revhero: { g: DOCS, t: "RevenueHero, a routing vendor: weighted lead routing", u: "https://www.revenuehero.io/blog/weighted-lead-routing-explained" },
       gmail_rules: { g: DOCS, t: "Google: email sender guidelines for Gmail", u: "https://support.google.com/a/answer/81126" },
+      gmail_pm: { g: DOCS, t: "Google: Postmaster Tools dashboards, with how the spam rate is counted", u: "https://support.google.com/mail/answer/14668346" },
       shipley: { g: DOCS, t: "Shipley: color team reviews", u: "https://www.shipleywins.com/blogs/color-team-reviews" },
       far_idiq: { g: DOCS, t: "FAR 16.504: indefinite-quantity contracts", u: "https://www.acquisition.gov/far/16.504" },
       sam_opps: { g: DOCS, t: "SAM.gov: contract opportunities", u: "https://sam.gov/content/opportunities" },
-      fpds: { g: DOCS, t: "FPDS: the Federal Procurement Data System", u: "https://www.fpds.gov/" },
+      sam_reg: { g: DOCS, t: "SAM.gov: entity registration", u: "https://sam.gov/entity-registration" },
+      fpds: { g: DOCS, t: "SAM.gov: contract award data, formerly FPDS (the Federal Procurement Data System)", u: "https://sam.gov/fpds" },
       usaspending: { g: DOCS, t: "USAspending.gov: federal spending data", u: "https://www.usaspending.gov/" },
       govwin: { g: DOCS, t: "Deltek: GovWin IQ", u: "https://www.deltek.com/en/government-contracting/govwin" },
 
@@ -88,9 +90,10 @@ window.INTERVIEW = window.INTERVIEW || {};
       bridge: { g: DATA, t: "The Bridge Group: 2026 AE models, motions and metrics, a survey of 158 companies", u: "https://www.bridgegroupinc.com/research/2026-ae-models-motions-metrics" },
       bls_tenure: { g: DATA, t: "BLS: median tenure with the current employer was 4.1 years in January 2026", u: "https://www.bls.gov/opub/ted/2026/median-tenure-with-current-employer-was-4-1-years-in-january-2026.htm" },
       hbr_leads: { g: DATA, t: "Harvard Business Review: the short life of online sales leads (2011)", u: "https://hbr.org/2011/03/the-short-life-of-online-sales-leads" },
+      forrester_quota: { g: DATA, t: "Forrester blog: sales success is not about hitting quota (May 2020)", u: "https://www.forrester.com/blogs/sales-success-not-about-hitting-quota/" },
 
       // Candidate reports and our count of them
-      count: { g: CAND, t: "Our count: 21 sales and revenue operations interviews, 3 postings, 8 growth operations postings (research note, 2026-12-23)", u: NOTES + "coverage_sales_revops.md" },
+      count: { g: CAND, t: "Our count: 21 sales and revenue operations process descriptions, 3 of them postings, and 8 growth operations postings (research note, 2026-12-23)", u: NOTES + "coverage_sales_revops.md" },
       gtmcount: { g: CAND, t: "Our count: 8 printed GTM engineer loops and 20 employers' postings (research note, 2026-12-23)", u: NOTES + "coverage_se_presales.md" },
       g_rippling: { g: CAND, t: "Glassdoor: a Rippling revenue strategy and operations interview (June 2026)", u: "https://www.glassdoor.com/Interview/Rippling-Interview-E2521509-RVW104214580.htm" },
       g_linkedin: { g: CAND, t: "Glassdoor: LinkedIn Sales Operations Analyst interviews", u: "https://www.glassdoor.com/Interview/LinkedIn-Sales-Operations-Analyst-Interview-Questions-EI_IE34865.0,8_KO9,33.htm" },
@@ -99,7 +102,9 @@ window.INTERVIEW = window.INTERVIEW || {};
 
       // Recruiters, prep sites and vendors
       gtmsearch: { g: PREP, t: "GTM Engineer Search, a recruiter: the GTM engineer case study interview (August 2026)", u: "https://gtmengineersearch.com/gtm-engineer-case-study-interview/" },
-      gtmepulse: { g: PREP, t: "GTME Pulse, a career site: GTM engineer interview questions (March 2026)", u: "https://gtmepulse.com/insights/interview-questions-2026/" }
+      gtmsearch_ai: { g: PREP, t: "GTM Engineer Search, a recruiter: AI policy for GTM engineer interviews (August 2026)", u: "https://gtmengineersearch.com/gtm-engineer-interview-ai-policy/" },
+      gtmepulse: { g: PREP, t: "GTME Pulse, a career site: GTM engineer interview questions (March 2026)", u: "https://gtmepulse.com/insights/interview-questions-2026/" },
+      varicent: { g: PREP, t: "Varicent, a seller of sales pay software: sales compensation terms", u: "https://www.varicent.com/blog/sales-comp-terms" }
     }
   };
 })();

@@ -149,6 +149,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dc-capacity",
       "pm"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:stranded-capacity",
       "pm-prep:stranded-capacity"
@@ -187,6 +190,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:spare-capacity"
     ]
@@ -214,6 +220,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:idle-capacity"
     ]
@@ -242,6 +251,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:safety-margin"
     ]
@@ -259,7 +271,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "kW/rack"
     ],
     "short": "Power per rack or per unit of floor area, usually stated in kW per rack.",
-    "more": "Schneider Electric's older paper called above 8 kW per rack high density; AI racks now reach tens of kW or more and often need liquid cooling.",
+    "more": "Uptime Institute's 2026 survey treats 30 kW per rack as the lower bound of high density. Some sites now run racks above 100 kW, and these often need liquid cooling.",
     "ex": "A hall designed for 10 kW per rack cannot take 40 kW racks without new power and cooling distribution.",
     "vs": "Average density hides hot spots; plan by rack.",
     "test": "Density changes the limit that binds first: dense racks run out of cooling and power before space.",
@@ -285,7 +297,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "from": "pm-prep:power-density",
         "term": "Power density",
         "short": "Power drawn per cabinet, in kW per rack, a key design and capacity number.",
-        "more": "An Uptime Institute survey found a mean of 8.4 kW per rack in 2020, with 5 to 9 kW the most common. Above roughly 20 to 25 kW, liquid cooling becomes more economical.",
+        "more": "Uptime Institute's 2026 survey found that the average of each site's most common rack density passed 11 kW for the first time, or 7.8 kW without a few new sites whose typical rack is above 30 kW. 24% of operators now have some racks at 30 kW or more, up from 19% in 2025.",
         "ex": "A row of GPU servers at 40 kW per rack needs very different cooling than a row at 6 kW.",
         "test": "Explain how rising density can strand space while power and cooling run out."
       }
@@ -401,6 +413,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "skip"
+    },
     "from": [
       "datacenter-ops-prep:vacancy"
     ]
@@ -461,6 +476,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:colo-pricing"
     ]
@@ -491,6 +509,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:flat-rate-power"
     ]
@@ -520,6 +541,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:metered-power"
     ]
@@ -542,7 +566,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "MMR"
     ],
     "short": "A physical or virtual link from a customer's equipment to another party in the facility: a carrier, a cloud on-ramp, or a partner.",
-    "more": "Usually billed with a one-time fee and a monthly fee. A strong revenue line for interconnection-heavy operators such as CoreSite.",
+    "more": "Usually billed with a one-time installation fee and a monthly fee. A strong revenue line for interconnection-heavy operators: at Equinix, interconnection was 19% of recurring revenue in 2024.",
     "ex": "A customer orders a fiber cross connect to a cloud provider's cage.",
     "vs": "Cabling inside the customer's own rack is not a cross connect.",
     "test": "Mention it as part of colocation revenue and inventory.",
@@ -561,6 +585,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dc-capacity",
       "pm"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:cross-connect",
       "pm-prep:cross-connect"
@@ -602,6 +629,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:mrc-nrc"
     ]

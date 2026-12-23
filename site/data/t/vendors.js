@@ -45,7 +45,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "FFP"
     ],
     "short": "A contract where the vendor is paid one agreed price and carries the risk of its own cost overruns.",
-    "more": "It places maximum risk and full responsibility for costs, and the resulting profit or loss, on the contractor. It fits work whose risk is small or can be predicted.",
+    "more": "It places maximum risk and full responsibility for costs, and the resulting profit or loss, on the contractor. It fits work whose risk is small or can be predicted. In the FAR overhaul text that federal agencies have been adopting in 2026, fixed price is the default and preferred contract type, and since a 2026 executive order the agency head must approve a written justification for other types above set dollar limits.",
     "ex": "Install 40 cabinets per issued drawings for $180,000. If labor runs over, the vendor absorbs it.",
     "vs": "Cost reimbursable and time and materials contracts leave cost risk with the buyer.",
     "test": "Asked which contract type to use, link it to how well the scope is defined: stable scope favors fixed price.",
@@ -409,7 +409,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "change orders"
     ],
     "short": "A written order that changes the scope, method, schedule or price of a contract after award.",
-    "more": "Under the federal construction changes clause, an informal order counts as a change only after the contractor gives written notice, and costs incurred more than 20 days before that notice are not covered.",
+    "more": "Under the federal construction changes clause, an informal order from the contracting officer counts as a change only if the contractor gives written notice, and costs incurred more than 20 days before that notice are not covered.",
     "ex": "Change order 7 adds 12 cabinets to the cage layout, plus $38,000 and 5 working days.",
     "vs": "A submittal does not change the contract. A change order does.",
     "test": "Show discipline: every scope change goes through a written change order with cost and schedule impact before work starts.",
@@ -427,6 +427,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "pm",
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "pm-prep:change-order",
       "datacenter-ops-prep:change-order"
@@ -491,12 +494,12 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "vendors",
     "match": [
       "single source",
-      "single-source",
-      "sole-source"
+      "single-source"
     ],
-    "short": "A part or service that you get from only one supplier or one facility.",
+    "short": "A part or service that comes from only one supplier or one facility.",
     "more": "If that source cannot deliver, for example after a fire or closure, there is no quick alternative. Mitigations include qualifying a second source, holding buffer stock, and tracking mitigation actions with owners and dates.",
     "ex": "Custom switchgear from one factory with a 30-week lead time, on the critical path to energizing a hall.",
+    "vs": "CIPS uses single sourcing for choosing one supplier when others exist, and sole sourcing for when only one supplier exists. GAO's supply chain reports use single source of supply for any part that comes from one supplier or facility.",
     "test": "Show that you treat single-source items as schedule risks early, before a slip, and report a possible delay in writing with a recommendation.",
     "see": [
       "supplier-scorecard"

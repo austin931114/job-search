@@ -133,7 +133,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "It needs seconds to start and come up to speed, so the UPS carries the load in between. Its runtime is limited by the fuel on site.",
     "ex": "A site has six 3 MW generators in N+1 with 48 hours of fuel.",
     "vs": "A UPS bridges seconds to minutes. A generator runs for hours or days.",
-    "test": "Uptime Institute requires an engine generator even at Tier I. Generators are long-lead equipment.",
+    "test": "Uptime Institute requires on-site power production, usually an engine generator, even at Tier I, with 12 hours of fuel on site. Generators are long-lead equipment.",
     "see": [
       "ups",
       "ats",
@@ -187,7 +187,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "from": "pm-prep:automatic-transfer-switch",
         "term": "Automatic transfer switch",
         "short": "A switch that moves the load from utility power to generator power when the utility fails, and back when it returns.",
-        "more": "It switches so the two sources never feed the load at the same time. There is a short gap during transfer, which the UPS covers for critical load.",
+        "more": "In the common open-transition type, the two sources never feed the load at the same time, so there is a short gap during transfer, which the UPS covers for critical load. A closed-transition type overlaps them for less than 100 milliseconds when both are live, as on the return to utility.",
         "ex": "Utility drops; generators start; the ATS shifts the hall to generator power; when utility is stable again it transfers back.",
         "test": "Walk the power chain in order and say what each device does during a utility outage."
       }
@@ -206,7 +206,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "more": "It usually sits after the UPS, between the A and B paths.",
     "ex": "A single-corded network appliance is fed from an STS that picks the A or B side.",
     "vs": "An ATS works upstream between utility and generator and is much slower.",
-    "test": "Use it in an answer about single-corded loads in a 2N site.",
+    "test": "Use it in an answer about single-corded loads in a 2N site, and add that Uptime Institute expects a point-of-use transfer switch at the rack for Tier III and Tier IV.",
     "see": [
       "ats",
       "dual-corded",
@@ -476,6 +476,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:kw"
     ]
@@ -506,6 +509,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:kva"
     ]
@@ -540,6 +546,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dc-capacity",
       "pm"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:power-factor",
       "pm-prep:power-factor"
@@ -582,6 +591,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:three-phase"
     ]
@@ -597,7 +609,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "continuous load"
     ],
     "short": "A breaker that carries a continuous load, one that runs 3 hours or more, may carry only 80% of its rating unless it is listed for 100%.",
-    "more": "It comes from the National Electrical Code. Data center IT load runs all the time, so planners treat 80% of every branch circuit as usable.",
+    "more": "It comes from the National Electrical Code (NFPA 70): Article 100 defines a continuous load, 210.20(A) sets the 125% rule for branch-circuit breakers, 210.19(A) for their conductors, and 215.2 and 215.3 for feeders. The 2026 NEC dropped the 125% from load calculations (120.5(E)) but not from breaker sizing. Data center IT load runs all the time, so planners treat 80% of every branch circuit as usable.",
     "ex": "A 30 A breaker carries 24 A of continuous load.",
     "vs": "It is not a safety margin chosen by the company and not a power factor.",
     "test": "Apply it before the three-phase formula in rack circuit questions.",
@@ -611,6 +623,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:eighty-percent"
     ]
@@ -638,6 +653,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:n"
     ]
@@ -671,6 +689,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dc-capacity",
       "pm"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:two-n",
       "pm-prep:two-n"
@@ -680,7 +701,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
         "from": "pm-prep:two-n",
         "term": "2N redundancy",
         "short": "A full mirror of the required capacity, so two complete systems each able to carry the load.",
-        "more": "An entire set can be taken down for maintenance or fail while the other carries the load. 2N+1 adds one more spare.",
+        "more": "An entire set can be taken down for maintenance or fail while the other carries the load. 2N+1, also written 2(N+1), adds a spare module to each set.",
         "ex": "Full load needs 4 UPS modules; 2N installs 8, in two sets of 4.",
         "vs": "N+1 adds a single spare unit, not a second system.",
         "test": "Count units for N, N+1 and 2N from a given N, and say what each survives."
@@ -699,7 +720,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "catcher"
     ],
     "short": "A design with three or more UPS modules, each with its own output, where the load is spread so that the others pick up a failed module's share.",
-    "more": "It reaches concurrent maintainability with less equipment than 2N. A variant uses a reserve \"catcher\" block. Loads must be balanced carefully.",
+    "more": "It reaches concurrent maintainability with less equipment than 2N. A variant uses a reserve \"catcher\" block. Loads must be balanced carefully. Block redundant usually means the catcher variant.",
     "ex": "Three 1,000 kW blocks each carry 667 kW; if one fails, the other two carry 1,000 kW each.",
     "vs": "2N duplicates everything; distributed redundant shares a smaller reserve.",
     "test": "Common in large colocation and hyperscale builds.",
@@ -780,7 +801,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "Uptime Institute's four levels of data center infrastructure topology: I Basic Capacity, II Redundant Capacity, III Concurrently Maintainable, IV Fault Tolerance.",
     "more": "Each tier includes the one below. The standard defines what the site can lose, not an uptime percentage; downtime figures were removed in 2009.",
     "ex": "A Tier III site can take any UPS module out for maintenance with no IT shutdown.",
-    "vs": "Not an availability guarantee; SLAs in contracts set commitments.",
+    "vs": "Not an availability guarantee; SLAs in contracts set commitments. Not the same as the TIA-942 ratings, Rated-1 to Rated-4, which come from a different standard.",
     "test": "Know the four names and the one-line difference between III and IV.",
     "see": [
       "concurrently-maintainable",
@@ -795,6 +816,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dc-capacity",
       "pm"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:tier",
       "pm-prep:uptime-tier"

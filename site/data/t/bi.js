@@ -597,7 +597,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "context filters"
     ],
     "short": "A Tableau filter that runs before the other filters in the view.",
-    "more": "Tableau applies filters in a fixed order. Only extract and data source filters come before context filters. Top N and `FIXED` come after them, and before ordinary dimension filters.",
+    "more": "Tableau applies filters in a fixed order. Only extract and data source filters come before context filters. `FIXED` expressions are worked out after context filters and before dimension filters. A top N filter and a general dimension filter run at the same time, each on all the rows, so make the general filter a context filter when the top N should respect it.",
     "ex": "Make the city filter a context filter, and \"top 3 stations\" is chosen from that city only.",
     "vs": "Filter context in DAX is something else: all the filters in force for a number.",
     "test": "If a top N list or a share looks wrong after filtering, think of the order first.",

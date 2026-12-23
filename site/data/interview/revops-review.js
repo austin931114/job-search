@@ -19,7 +19,7 @@
     { imp: "less", t: "Count ramping sellers as fractions", d: "Sellers needed = target / (quota x attainment). In a 2026 survey of 158 companies, 48% of account executives reached quota and ramp took 6.2 months. [[bridge]]" },
     { imp: "less", t: "Match to the account before you rotate", d: "Route a new lead in a fixed order: the owner of the account it belongs to, then territory rules, then a rotation among available sellers, then a queue someone watches. [[leandata]]" },
     { imp: "more", t: "GTM engineer loops are built around a build", d: "7 of 8 printed loops have a take-home, a timed task or a multi-day trial, and 6 of 8 include a founder. None has a mock discovery call. [[gtmcount]]" },
-    { imp: "less", t: "Protect the sending domain", d: "Google asks bulk senders for SPF, DKIM and DMARC, one-click unsubscribe, and a low spam rate. One careless campaign can send all of a company's email to spam. [[gmail_rules]]" },
+    { imp: "less", t: "Protect the sending domain", d: "Google asks bulk senders for SPF, DKIM and DMARC, one-click unsubscribe, and a low spam rate. Frequent spam reports lower the domain's reputation, and then more of the company's email, not only that campaign, can land in spam. [[gmail_rules]]" },
     { imp: "less", t: "At a government contractor, know the capture words", d: "Gate review, PWin, bid or no bid, the Win Plan and color teams. The Leidos reports we found, all for other jobs, describe behavioral panels and no take-home. [[leidos_job count]]" },
     { imp: "skip", t: "Leave commission math out", d: "It shows up in 0 of 21 descriptions, only in tests for commission analysts. Know what OTE, accelerators and clawbacks mean, and stop there. [[count]]" }
   ];

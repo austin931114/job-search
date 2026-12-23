@@ -29,20 +29,20 @@
           ["Walkthrough or presentation of your work", "7 of 21 [[count]]", "Whether you can defend your choices, and change the work when asked"],
           ["Hiring manager", "30 minutes at Clipboard [[clip_job]]", "Ownership, judgment, and how you work when the task is unclear"],
           ["Panel or senior leader", "A panel in 4 of 21, a senior leader in 2 of 21 [[count]]", "Fit with the team and the business"],
-          ["Timed SQL or Excel test", "1 of 21 [[g_linkedin]]", "Speed with the tools"]
+          ["Timed SQL or Excel test", "1 of 21, at LinkedIn [[count g_linkedin]]", "Speed with the tools"]
         ]
       },
       why: "Knowing the rounds tells you what to practice, and the case is in most of them. Our count of 21 process descriptions is small, and most come from search summaries of review sites, so read the numbers as a rough guide. [[count]]",
       more: [
         "**Clipboard prints its steps.** First a review of your application, looking for things you built, automated or owned. Then a take-home of about 2 hours, with 48 hours to hand it in, on a fictional company with a mock website and a CRM. AI tools are encouraged. Then a 30-minute walkthrough: you demo what you built, explain your decisions and make a small live change. Then 30 minutes with the manager. Some people also talk with an executive, and then come references. [[clip_job]]",
         "**Kin** names interviews with recruiters, hiring managers and team members, and a skills assessment \"if applicable\", without saying what kind. [[kin_job]]",
-        "**Leidos** reports, all for other jobs, describe panels of two to four people with questions about your resume. None mentions a take-home. [[g_leidos]]",
+        "**Leidos** reports, all for other jobs, describe panels of two to four people with questions about your resume. None mentions a take-home. [[count g_leidos]]",
         "**People read the work.** Clipboard says that people, not AI, review every case. They look for ownership, clarity and judgment, and say there is rarely one right answer. [[clip_hire]]"
       ],
       breaks: [
         "Preparing for a SQL test that never comes, and not for the defense of a case.",
         "Not asking what the case is, so you bring slides to a round that wants a running system.",
-        "Treating the manager round as small talk. At Clipboard it is a scored round of its own. [[clip_job]]"
+        "Treating the manager round as small talk. At Clipboard it is a published step of its own. [[clip_job]]"
       ],
       checks: [
         "Ask the recruiter what kind of case it is, how long it should take, the rule on AI tools, and who is in the walkthrough.",
@@ -72,14 +72,14 @@
           ["What you get", "A file of accounts, deals or activity, and a question", "A fictional company: a mock website, a CRM, and a task [[clip_job]]"],
           ["What you hand in", "A short answer with numbers, a few slides or a sheet", "Something that runs, a readme, and a note on your choices"],
           ["Where it goes wrong", "Counting duplicates twice, then a confident wrong number", "A script that writes bad data, or runs twice and doubles it"],
-          ["What they grade", "One clear recommendation, backed by the data [[b_linkedin]]", "Judgment and care with data, and how you checked the AI's work [[clip_hire]]"]
+          ["What they grade", "Structure, thought process and a data mindset [[b_linkedin]], and a clear thesis backed by the data [[count]]", "Ownership, clarity and judgment [[clip_hire]], plus care with data and how you checked the AI's work [[clip_job]]"]
         ]
       },
-      why: "A take-home is in 9 of 21 descriptions, and a case of some kind in 16. [[count]] The build kind is the one at Clipboard, where it is published as the main step. [[clip_job]]",
+      why: "A take-home is in 9 of 21 descriptions, and a case of some kind in 16. [[count]] The build kind is the one at Clipboard, where it is the second of five published steps, before the walkthrough. [[clip_job]]",
       more: [
-        "**Time.** Clipboard asks for about 2 hours, within 48 hours. [[clip_job]] Other reports name about 6 hours, and one says 8 to 12 hours for thorough work. [[count]] Stop near the time they asked for, and write down what you would do next.",
+        "**Time.** Clipboard asks for about 2 hours, within 48 hours. [[clip_job]] One other report names about 6 hours, and another says 8 to 12 hours for thorough work. [[count]] Stop near the time they asked for, and write down what you would do next.",
         "**A published practice task.** One hiring vendor publishes a small fictional CRM file with planted problems: a possible duplicate, a missing lead status, an owner change without a note, a routing case with no rule, an activity date before the created date, and one approved exception that is not a defect. You sort each record and plan a safe change. [[opus_ws]] It is a good model of what a build or a data cleanup case looks for.",
-        "**No employer publishes a score sheet** in what we read. The vendor above grades four things: telling a defect from a decision, applying the policy exactly, testing and recovery, and the note to a sales leader. [[opus_ws]]"
+        "**No employer publishes a score sheet** in what we read. The vendor above rates four things as Strong, Adequate or Weak, to guide a discussion rather than to give a score: telling a defect from a decision, applying the policy exactly, testing and recovery, and the note to a sales leader. [[opus_ws]]"
       ],
       breaks: [
         "Starting to code or chart before writing down the question in your own words.",
@@ -119,7 +119,7 @@
           ["Their questions", "the rest", "Limits, what breaks first, how you used AI"]
         ]
       },
-      why: "A walkthrough or presentation is in 7 of 21 descriptions. [[count]] The live change is printed only by Clipboard, but it is a scored step there, and it shows quickly whether you understand what you built. [[clip_job]] The minutes in the table are our suggestion. Clipboard does not publish a plan for the call.",
+      why: "A walkthrough or presentation is in 7 of 21 descriptions. [[count]] The live change is printed only by Clipboard, but it is a published step there, and it shows quickly whether you understand what you built. [[clip_job]] The minutes in the table are our suggestion. Clipboard does not publish a plan for the call.",
       more: [
         "**Build so that a change is quick.** Keep rules, thresholds and mappings in one place, such as one settings file or the top of the script. Name things plainly. Keep your test cases with known answers, so you can show that a change broke nothing.",
         "**Show a before and after.** \"I changed the rule, ran it again, and 14 accounts moved. Here they are, and here's why.\" A change that moves 2,000 rows when you expected 14 is a finding, not a failure, if you notice it.",
@@ -164,7 +164,7 @@
           ["Working without a clear task", "A vague request", "The question you asked first, and the small first version"]
         ]
       },
-      why: "Clipboard prints it as a step of its own, and the posting asks for someone \"comfortable being the last line of defense before changes affect production systems and large datasets\". [[clip_job]] Kin's values include acting like an owner. [[kin_job]] A manager round is named in 3 of 21 descriptions, which under-counts it, because the reports focus on the case. [[count]]",
+      why: "Clipboard prints it as a step of its own, and the posting asks for someone \"comfortable being the last line of defense before changes affect production systems and large datasets\". [[clip_job]] Kin's values include acting like an owner. [[kin_job]] A manager round is named in 3 of 21 descriptions, which probably under-counts it, because the reports focus on the case. [[count]]",
       more: [
         "**Clipboard's posting also asks for** evidence of building, strong attention to detail, and an \"AI-native\" way of working where you know where AI can fail and how to check it. [[clip_job]] Prepare one story for each.",
         "**Use the stories you already have.** The site's behavioral prompts and the guide topic Behavioral questions explain the form. Here, add one number to each story: rows fixed, hours saved, or errors caught."
@@ -207,10 +207,10 @@
           ["Measure", "Report accuracy on labeled cases, with how many cases", "A claim of 95% that rests on 10 examples"]
         ]
       },
-      why: "AI work is in 3 of 3 of the postings we read, and in none of the 21 older candidate reports, which are mostly from before these postings. [[count]] Expect at least one question on how you check AI output.",
+      why: "AI work is in 3 of 3 of the postings we read, and in none of the 18 candidate reports in our count, which are mostly older than these postings. [[count]] Expect at least one question on how you check AI output.",
       more: [
         "**Separate what the source says from what the model added.** A guide on GTM case interviews rewards exactly this, and marks down accuracy claims without labeled data. [[gtmsearch]]",
-        "**A/B tests of prompts** need a clean test group and a control group, as Kin's posting says. [[kin_job]] Split the cases at random, decide the measure before you look, and run both versions on the same kind of cases.",
+        "**A/B tests of prompts** need clean test and control environments, as Kin's posting puts it. [[kin_job]] Split the cases at random, decide the measure before you look, and run both versions on the same kind of cases.",
         "**Leidos** speaks of \"approved AI tools\" and \"responsible AI adoption\". [[leidos_job]] Ask which tools are approved, and keep customer and contract data out of the others."
       ],
       breaks: [
@@ -246,18 +246,18 @@
       table: {
         head: ["Round", "In 8 printed loops", "What it looks like"],
         rows: [
-          ["Founder or senior leader", "6 [[gtmcount]]", "15 to 60 minutes, often first: why this, and how fast you learn"],
-          ["Take-home or timed task", "4", "From a few hours to 8 to 10 hours within a week [[secfix_job lemlist_job]]"],
+          ["Founder or CEO", "6, and a VP at a seventh [[gtmcount]]", "15 to 60 minutes, often first: why you and why this company, and fit with its mission and pace"],
+          ["Take-home or timed task", "4", "From a few hours of work to about 8 to 10 hours, handed in within 48 hours to 7 days [[bluejay_job lemlist_job lumana_job secfix_job]]"],
           ["Work trial", "3", "1 to 5 days with the team, paid at two of them [[hud_job weave_job folsom_job]]"],
           ["Live build", "3", "A live session on a systems problem, thinking out loud [[bluejay_job]]"],
-          ["Debrief of the take-home", "2 say so", "About 30 minutes on your choices [[bluejay_job]]"]
+          ["Debrief of the take-home", "2 say so", "Your choices, where it breaks and how it would scale; at Bluejay this shares a 30-minute round with a live problem [[bluejay_job lemlist_job]]"]
         ]
       },
       why: "7 of the 8 printed loops have a take-home, a timed task or a multi-day trial, and 6 of 8 include a founder. [[gtmcount]] The sample is small and comes from startups, so read it as a pattern, not a rule.",
       more: [
-        "**The title means two jobs.** At most startups it is an internal builder. Adaption's posting asks for Clay enrichment across providers, SQL with Python or TypeScript, APIs and webhooks, daily building with an AI coding tool, and work measured in meetings booked, pipeline and hours saved. [[adaption_job]] At Clay, the title is also used for a customer-facing technical seller, and then the solutions engineer rounds apply.",
+        "**The title means two jobs.** Often it is an internal builder. Adaption's posting asks for Clay enrichment across providers, SQL with Python or TypeScript, APIs and webhooks, daily building with an AI coding tool, and work measured in meetings booked, pipeline and hours saved. [[adaption_job]] At Clay, the title is also used for a customer-facing technical seller, and then the solutions engineer rounds apply. [[gtmcount]]",
         "**Clay's own hiring guide** suggests take-homes such as: find what drives reply rates in an outbound data set, build a campaign from GTM data in 60 minutes, form a hypothesis about target accounts and find matches, or find which inbound leads convert. Its red flags: tunnel vision, chasing new tools, ignoring deliverability or data quality, over-building, and no sense of the business. [[clay_hire]]",
-        "**Rules on AI differ.** Lumana forbids real-time AI help in interviews without permission. [[lumana_job]] A recruiter's guide lets candidates use their usual AI tools in take-homes. [[gtmsearch]] Ask every time."
+        "**Rules on AI differ.** Lumana forbids real-time AI help in interviews without permission. [[lumana_job]] A recruiter's guide for employers says to assume candidates use AI in take-homes, to say whether that is allowed, and to ask for a short account of the tools used. [[gtmsearch_ai]] Ask every time."
       ],
       breaks: [
         "A beautiful workflow with no link to meetings or pipeline.",
@@ -329,7 +329,7 @@
       title: "Measure GTM work, and keep email out of spam",
       terms: ["ab-test", "spam-rate", "sales-pipeline"],
       see: "bi#t-saas",
-      what: "Say how a GTM system pays off in numbers that sales cares about: meetings booked, pipeline created, and hours saved. And protect the sending domain, because one careless campaign can send all of the company's email to spam.",
+      what: "Say how a GTM system pays off in numbers that sales cares about: meetings booked, pipeline created, and hours saved. And protect the sending domain: Google warns that when people often report a domain's email as spam, its future email is more likely to be marked as spam, and that can include the company's other messages. [[gmail_rules]]",
       table: {
         head: ["Measure", "How to count it"],
         rows: [
@@ -337,7 +337,7 @@
           ["Pipeline created", "The value of new opportunities linked to the campaign"],
           ["Reply rate", "Replies divided by emails delivered, not sent"],
           ["Hours saved", "Time per task before and after, times the people who do it"],
-          ["Spam rate", "Spam complaints divided by delivered email. Google asks senders to stay below 0.3%, and advises below 0.1% [[gmail_rules]]"]
+          ["Spam rate", "Spam reports divided by email delivered to the inbox. Google asks senders to stay below 0.3%, and advises below 0.1% [[gmail_rules gmail_pm]]"]
         ]
       },
       why: "Adaption measures the job in meetings booked, pipeline and hours saved. [[adaption_job]] Clay's guide lists ignoring deliverability or data quality as a red flag, [[clay_hire]] and a GTM career site names not tying the work to revenue as a common reason for a no. [[gtmepulse]]",
@@ -372,7 +372,7 @@
       title: "Pipeline reviews: submissions, awards and win rate",
       terms: ["pwin", "win-rate", "idiq", "bookings-billings-revenue"],
       see: "bi#t-reconcile",
-      what: "At a government contractor, growth means winning contracts, and growth operations keeps the numbers behind it. The Leidos posting asks for monthly sector pipeline reviews and a yearly review for the chief growth officer: pipeline health, awards, bookings, submissions, forecasts, and how they compare with the growth plan. It also asks you to reconcile awards with Finance. [[leidos_job]]",
+      what: "At a government contractor, growth means winning contracts, and growth operations keeps the numbers behind it. The Leidos posting asks for monthly sector pipeline reviews and a yearly review for the CGO, most likely the chief growth officer: pipeline health, awards, bookings, submissions, forecasts, and how they compare with the growth plan. It also asks you to reconcile awards with Finance. [[leidos_job]]",
       table: {
         head: ["Number", "What it means", "Ask before you count"],
         rows: [
@@ -386,7 +386,7 @@
       why: "Pipeline reporting is named in 6 of 8 analyst postings for growth or business development operations, and it is the first duty in the Leidos posting. [[count leidos_job]]",
       more: [
         "**Ceilings are not money yet.** An indefinite-delivery, indefinite-quantity contract (IDIQ) sets limits, and the government then places orders under it. [[far_idiq]] So the award of a large IDIQ may bring little money until task orders come. Ask how the company counts it.",
-        "**Awards lag submissions** by months. Compare a period's awards with the submissions that were decided in it, not with what was sent that month.",
+        "**Awards often come months after submissions.** Compare a period's awards with the submissions that were decided in it, not with what was sent that month.",
         "**Reconcile with Finance** by contract number. List every difference with its cause and amount, such as timing, a different value, or a contract missing in one system."
       ],
       breaks: [
@@ -397,7 +397,7 @@
       checks: [
         "Work out both win rates for a small made-up list: 10 decided bids, 4 won, worth 20, 5, 5 and 2 million, with the 6 losses worth 40 million in total.",
         "Write a one-line definition for each row of the table, then ask in the interview how they define them.",
-        "Learn what a recompete is: a bid to keep a contract you already hold."
+        "Learn what a recompete is: a new competition for work whose current contract is ending. The company that holds it now, the incumbent, bids to keep it, and others bid to take it."
       ],
       next: [
         { q: "\"Which matters more, win rate by count or by value?\"", a: "Both. By count shows how well we choose and write bids. By value shows whether we win the large ones. Show them side by side." },
@@ -425,9 +425,9 @@
           ["PWin", "Estimated chance of winning", "Keeps it current in the CRM, and flags old values"]
         ]
       },
-      why: "Gate reviews or the Win Plan are named in 4 of 8 growth operations postings, and PWin in 2 of 8. [[count]] Leidos asks the analyst to coordinate the sector gate reviews. [[leidos_job]] A capture analyst posting in Leesburg asks for capture briefings, gate review materials and PWin assessments. [[capture_job]]",
+      why: "Gate reviews or the Win Plan are named in 4 of 8 growth operations postings, and PWin or a competitive assessment in 2 of 8. [[count]] Leidos asks the analyst to coordinate the sector gate reviews. [[leidos_job]] A capture analyst posting in Leesburg asks for capture briefings, gate review materials and PWin assessments. [[capture_job]]",
       more: [
-        "**Gates and color teams are different.** In Shipley's words, decision gates decide whether a pursuit goes on, and color team reviews are more tactical and improve the bid. [[shipley]] The topic Color team reviews lists the colors.",
+        "**Gates and color teams are different.** In Shipley's words, decision gates decide whether a pursuit goes on, while color team reviews strengthen the capture plan and the proposal between the gates, and are often more tactical than strategic. [[shipley]] The topic Color team reviews lists the colors.",
         "**You support, you don't decide.** The capture manager and leaders decide. The analyst makes sure the facts are complete, on time and the same in every system."
       ],
       breaks: [
@@ -438,7 +438,7 @@
       checks: [
         "Explain capture, gate, PWin and bid or no bid in one sentence each.",
         "Sketch one slide for a gate review: the pursuit, value, PWin, timing, cost to bid, open risks, the decision asked for.",
-        "Learn the stages of a federal pursuit in order: identify, qualify, capture, proposal, submit, award."
+        "Learn one common way to name the stages of a federal pursuit: identify, qualify, capture, proposal, submit, award. Companies name and split them differently, so ask how this one does."
       ],
       next: [
         { q: "\"How would you keep PWin honest?\"", a: "Show when each was last changed, ask the capture lead to confirm at each gate, and compare past PWin with what we actually won." }
@@ -454,20 +454,20 @@
       imp: "less",
       title: "Color team reviews",
       terms: ["color-team"],
-      what: "Color team reviews are set points where a team reads a proposal or its plan and improves it. Each color has a job. The colors and their meanings vary between companies, so ask which ones this company uses.",
+      what: "Color team reviews are set points where a team reads a proposal or its plan and improves it. Each color has a job. Companies may use other colors, or give a color a different job, so ask which ones this company uses.",
       table: {
         head: ["Color", "What it checks, in Shipley's words, simplified"],
         rows: [
           ["Blue", "The capture plan and the strategy [[shipley]]"],
           ["Black Hat", "What the competitors will likely offer and how they will try to win"],
-          ["Pink", "Whether the early draft follows the win strategy"],
+          ["Pink", "Whether the proposal complies with the request for proposal and carries out the win strategy"],
           ["Red", "How the proposal will likely be scored, and how to improve it"],
           ["Green", "The price, for review and approval"],
           ["Gold", "That the Red and Green changes are in, before the decision to submit"],
           ["White Hat", "Lessons learned, and changes to the process"]
         ]
       },
-      why: "Color teams are named in 2 of 8 growth operations postings, where the analyst schedules the reviews and tracks the actions. [[count]] Writers and capture managers run them. Know the words, but don't spend long on them.",
+      why: "Color teams are named in 2 of 8 growth operations postings, where the analyst schedules the reviews and tracks the actions. [[count]] Who leads them differs by company. Know the words, but don't spend long on them.",
       breaks: [
         "Reviews scheduled too late to make the changes.",
         "Findings from Red that nobody checks at Gold."
@@ -477,7 +477,7 @@
         "Say what the analyst does: books the people, sends the materials, records the findings, and tracks each one to closed."
       ],
       q: "\"What's the difference between a Red team and a gate review?\"",
-      a: "A gate review is a decision: do we keep spending money on this pursuit, or stop? Leaders make it, with the facts on value, chance of winning and cost to bid. A Red team is a review of the proposal itself. A group reads the draft the way the government evaluators will, predicts how it will be scored, and recommends changes. So the gate decides whether we go on, and the Red team makes the bid better. In Shipley's method the color teams sit between the gates. As the analyst, I'd schedule both, make sure the reviewers get the materials in time, record the findings, and track each one until it's closed. I'd also ask early which colors this company uses, because the names and their meanings vary between companies.",
+      a: "A gate review is a decision: do we keep spending money on this pursuit, or stop? Leaders make it, with the facts on value, chance of winning and cost to bid. A Red team is a review of the proposal itself. A group reads the draft the way the government evaluators will, predicts how it will be scored, and recommends changes. So the gate decides whether we go on, and the Red team makes the bid better. In Shipley's method the color teams sit between the gates. As the analyst, I'd schedule both, make sure the reviewers get the materials in time, record the findings, and track each one until it's closed. I'd also ask early which colors this company uses, because companies may use the names differently.",
       basis: "know",
       s: "shipley"
     },
@@ -491,8 +491,8 @@
       table: {
         head: ["Source", "What you find there"],
         rows: [
-          ["SAM.gov", "Contract opportunities that agencies post, and the registration of companies that want to do business with the government [[sam_opps]]"],
-          ["FPDS", "The record of federal contract awards and changes to them [[fpds]]"],
+          ["SAM.gov", "Contract opportunities that agencies post [[sam_opps]], the registration of companies that want to do business with the government [[sam_reg]], and now also the contract award data that used to be in FPDS [[fpds]]"],
+          ["FPDS, now inside SAM.gov", "The record of federal contract awards and changes to them. FPDS.gov now sends you to SAM.gov, where searching the award data needs a SAM.gov account [[fpds]]"],
           ["USAspending.gov", "Federal spending, including contracts and grants, searchable by agency and company [[usaspending]]"],
           ["GovWin IQ", "A paid service from Deltek that tracks opportunities and the market [[govwin]]"]
         ]
@@ -507,7 +507,7 @@
         "Say in one sentence what each source in the table is for."
       ],
       q: "\"How would you find out how much an agency spends with our competitors?\"",
-      a: "I'd start with public award data. USAspending.gov lets me search federal awards by agency and by company, so I'd pull the contracts of the agency we care about for the last few years and group them by company. FPDS holds the underlying contract records, so I'd use it to check details on the large awards, such as the contract type and the dates. I'd be careful with the values: an award can show a ceiling, while the money actually obligated is often much less, so I'd label which one each number is. If we have GovWin IQ, I'd use it for what's coming next, such as recompetes and expected requests for proposal. Then I'd show the top competitors by obligated dollars, the contracts that expire soon, and say where each number came from and when I pulled it.",
+      a: "I'd start with public award data. USAspending.gov lets me search federal awards by agency and by company, so I'd pull the contracts of the agency we care about for the last few years and group them by company. The contract award data in SAM.gov, which used to be FPDS, holds the underlying contract records, so I'd use it to check details on the large awards, such as the contract type and the dates. I'd be careful with the values: an award can show a ceiling, while the money actually obligated is often much less, so I'd label which one each number is. If we have GovWin IQ, I'd use it for what's coming next, such as recompetes and expected requests for proposal. Then I'd show the top competitors by obligated dollars, the contracts that expire soon, and say where each number came from and when I pulled it.",
       basis: "know",
       s: "usaspending fpds govwin"
     },
@@ -565,15 +565,15 @@
           ["Commission math", "0 of 21 descriptions. It shows up only in tests for commission analysts [[count]]"],
           ["Clay, LeanData, Gong, Clari and Tableau, for sales operations", "Named in none of the 3 postings and none of the 21 descriptions. For GTM engineers, Clay is different [[count gtmcount]]"],
           ["Salesforce limits and product trivia", "No report asks for it"],
-          ["A take-home for Leidos", "0 of 4 reports and 0 of 8 postings mention one"],
-          ["Writing or pricing proposals", "Proposal writers and capture managers do it, not growth operations analysts"],
+          ["A take-home for Leidos", "0 of 4 reports and 0 of 8 postings mention one [[count]]"],
+          ["Writing or pricing proposals", "Proposal and pricing teams do it. The Leidos posting doesn't list it, and a capture analyst posting names Pricing and Proposals as teams the analyst works with [[leidos_job capture_job]]"],
           ["The security clearance process", "The Leidos growth operations posting needs no clearance [[leidos_job]]"]
         ]
       },
       why: "Each row has no interview evidence in our count. If a recruiter names one of them, it moves up.",
       breaks: ["Spending an evening on commission formulas while the case and its walkthrough go unpracticed."],
       checks: [
-        "Know the words only: OTE is on-target earnings, the pay at 100% of quota. An accelerator pays a higher rate above quota. A clawback takes back commission when a customer leaves early.",
+        "Know the words only: OTE is on-target earnings, the pay at 100% of quota. An accelerator pays a higher rate above quota. A clawback takes back commission already paid, for example when the money is not collected or a signed contract changes, such as an early cancellation. [[varicent]]",
         "If the posting names a tool, read its overview page and stop there."
       ],
       q: "\"What does OTE mean, and why does sales operations care?\"",

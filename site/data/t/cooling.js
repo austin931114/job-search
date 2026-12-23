@@ -385,6 +385,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dc-capacity",
       "pm"
     ],
+    "imp": {
+      "dc-capacity": "less"
+    },
     "from": [
       "datacenter-ops-prep:ashrae-range",
       "pm-prep:ashrae-recommended-range"
@@ -428,6 +431,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "skip"
+    },
     "from": [
       "datacenter-ops-prep:w-class"
     ]
@@ -444,7 +450,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "data center infrastructure efficiency"
     ],
     "short": "Total facility energy divided by the energy delivered to IT equipment. 1.0 would mean zero overhead.",
-    "more": "Defined by The Green Grid and standardized in ISO/IEC 30134-2, with the annual figure as the reference. Overhead is cooling, power losses, and lighting.",
+    "more": "Defined by The Green Grid and standardized in ISO/IEC 30134-2 (second edition, January 2026), with the annual figure as the reference. Overhead is cooling, power losses, and lighting. Uptime Institute's 2026 survey put the industry average at 1.52.",
     "ex": "13,140 MWh total ÷ 8,760 MWh IT = PUE 1.50.",
     "vs": "DCiE is the inverse (IT ÷ total), shown as a percent.",
     "test": "Ask for the period and the measurement points when someone quotes a very low PUE.",
@@ -463,6 +469,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "dc-capacity",
       "pm"
     ],
+    "imp": {
+      "dc-capacity": "more"
+    },
     "from": [
       "datacenter-ops-prep:pue",
       "pm-prep:pue"
@@ -503,6 +512,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "skip"
+    },
     "from": [
       "datacenter-ops-prep:wue"
     ]
@@ -531,6 +543,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-capacity"
     ],
+    "imp": {
+      "dc-capacity": "skip"
+    },
     "from": [
       "datacenter-ops-prep:cue"
     ]

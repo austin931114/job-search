@@ -20,7 +20,7 @@
           ["Won", "30", "From Discovery to won: 30 of 200 = 15%, which is 40% times 37.5%"]
         ]
       },
-      why: "A case on go-to-market data is the most common kind of case content: 5 of 21 descriptions ask you to find a bottleneck or say where sales should focus. [[count]] The funnel is the usual first cut.",
+      why: "A case on go-to-market data is the most common kind of case content: 5 of 21 descriptions ask you to analyze sales or go-to-market data and recommend, for example by finding a bottleneck or saying where sales should focus. [[count]] The funnel is the usual first cut.",
       more: [
         "**Count by cohort.** Take the deals that entered a stage in one period, and follow those same deals. Dividing this month's wins by this month's new deals mixes deals from different months.",
         "**The win rate you plan with depends on where you start counting.** A win rate from Discovery is lower than one from Proposal, so pair each rate with pipeline counted from the same stage. [[hs_coverage]]"
@@ -138,7 +138,7 @@
         "**Weighted pipeline** multiplies each deal by its stage probability. HubSpot shows it as amount times deal probability. Example: $100K at 75%, $50K at 90% and $200K at 10% weigh $140K, against $350K unweighted. [[hs_forecast]]",
         "**Weight by your own history.** Closed plus each category times its past close rate: $400K + $300K x 85% + $200K x 40% = $735K. The rates must come from your own data.",
         "**A manager's adjustment** changes the forecast only, never the deals. So a report on the deals and the forecast page can differ by the amount of the adjustment. [[th_forecast]]",
-        "**Error.** Forecast $2.0M, actual $1.7M: the error is minus $300K, or minus 17.6% of the actual. With the forecast as the base it would be 15.0%, so say which base you use. If a team reports \"forecast accuracy\", ask how they compute it. [[fpp]]",
+        "**Error.** Forecast $2.0M, actual $1.7M: the error is minus $300K, or minus 17.6% of the actual. With the forecast as the base it would be minus 15.0%, so say which base you use. If a team reports \"forecast accuracy\", ask how they compute it. [[fpp]]",
         "**Names changed.** Salesforce now calls the feature Salesforce Forecasting. Older material says Collaborative Forecasts, so know both names. [[sf_map]]"
       ],
       breaks: [
@@ -177,11 +177,11 @@
           ["Opportunity", "One possible deal", "Several open deals for the same purchase"]
         ]
       },
-      why: "Salesforce is named in 2 of 3 postings we read, and Clipboard lists its data model as a nice-to-have, but only 1 of 21 candidate reports describes an interview built around a CRM. [[count clip_job]] Know the words well enough to read the data in a case.",
+      why: "Salesforce is named in 2 of 3 postings we read, and Clipboard lists its data model as a nice-to-have, but only 1 of the 18 candidate reports in our count describes an interview built around a CRM. [[count clip_job]] Know the words well enough to read the data in a case.",
       more: [
         "**Say what one row means** before you count anything. \"One row per facility\" and \"one row per company\" give different totals.",
         "**Convert into what already exists.** A lead from a company that's already in the CRM should be converted into that account, not into a new one. The seller can also skip creating an opportunity when there is no deal yet. [[sf_leadconvert]]",
-        "**People change jobs.** Median time with the current employer was 4.1 years in January 2026, so contact data goes out of date every year. [[bls_tenure]]"
+        "**People change jobs.** Median time with the current employer was 4.1 years in January 2026, so every year some of your contacts change jobs and their records go out of date. [[bls_tenure]]"
       ],
       breaks: [
         "Counting leads and contacts together, so one person is counted twice.",
@@ -214,10 +214,10 @@
           ["HubSpot", "Matches contacts by email and companies by domain; merges two at a time", "Merges can't be undone [[hs_dedupe hs_merge]]"]
         ]
       },
-      why: "Clipboard's posting names merges, deduplication, account mapping and enrichment as duties. [[clip_job]] No candidate report names cleanup as the task (0 of 21), but duplicates break the counts in an analysis case, and one hiring vendor's practice task plants a possible duplicate among its problems. [[count opus_ws]]",
+      why: "Clipboard's posting names merges, deduplication, account mapping and enrichment as duties. [[clip_job]] No description in our count names cleanup as the task (0 of 21), but duplicates break the counts in an analysis case, and one hiring vendor's practice task plants a possible duplicate among its problems. [[count opus_ws]]",
       more: [
         "**Same website is not the same account.** Twelve locations of one operator can share a website. They are a family of accounts under a parent, not twelve duplicates. Salesforce's standard rule never matches on the website alone. [[sf_stdmatch]]",
-        "**Rules miss records saved together.** A duplicate rule compares new records only with records already saved, not with each other. So dedupe a load file before you load it. [[sf_duprules]]",
+        "**Rules miss records saved together.** A rule set to block or alert compares records saved together only with records already saved, not with each other, so both copies get in. A rule set to report still lists them. So dedupe a load file before you load it. [[sf_duprules]]",
         "**Keep a map of what was merged into what.** In Salesforce, a merged-away record keeps the ID of the survivor in MasterRecordId. Use it to repoint counts and other systems. [[sf_account]]",
         "**Merge math.** One Salesforce merge handles three records, so seven copies of one company take three merges. [[sf_merge]]"
       ],
@@ -292,7 +292,7 @@
       table: {
         head: ["Step", "What you do", "Why"],
         rows: [
-          ["Rehearse", "Run it in a Partial Copy or Full sandbox, which hold data. A Developer sandbox has none [[sf_sandbox]]", "Find the rules and triggers that fire"],
+          ["Rehearse", "Run it in a Partial Copy or Full sandbox, which hold a copy of the data. A Developer sandbox copies only the setup [[sf_sandbox]]", "Find the rules and triggers that fire"],
           ["Back up", "Export the records and the fields you will change", "So you can put them back"],
           ["Dry run", "Print what would change, and count it", "A count far from what you expected stops the job"],
           ["Small batch", "Change 50 records, then check them", "Mistakes stay small"],
@@ -347,8 +347,8 @@
       why: "Capacity, headcount or resource allocation is the case in 2 of 21 descriptions. [[count]] Know the arithmetic and its inputs.",
       more: [
         "**Benchmarks from the Bridge Group's 2026 survey** of 158 companies: 48% of account executives reached quota, ramp took 6.2 months on average, and the median quota was $960K. It is a survey, so use it as a reference, not a rule. [[bridge]]",
-        "**Top-down and bottom-up.** Top-down starts from the company's financial goal and divides it. Bottom-up starts from what each territory can produce. Most companies mix the two. Salesforce's rule of thumb is a quota that at least half the team can reach. [[sf_quota]]",
-        "**Over-assignment** means the sellers' quotas add up to more than the team's target, as a cushion. Example: quotas of $11M under a $10M target is 10% over-assigned."
+        "**Top-down and bottom-up.** Top-down starts from the company's financial goal and divides it. Bottom-up starts with managers and sellers setting quotas they believe they can reach, which then go up to the leaders. Most companies mix the two. Salesforce's rule of thumb is a quota that at least half the team can reach. [[sf_quota]]",
+        "**Over-assignment** means the sellers' quotas add up to more than the team's target, as a cushion. Example: quotas of $11M under a $10M target is 10% over-assigned. [[forrester_quota]]"
       ],
       breaks: [
         "Counting a new hire as a full seller from day one.",
@@ -383,7 +383,7 @@
       why: "Territory design is the case in none of the 21 descriptions, [[count]] but Clipboard's analysts own an account distribution system, [[clip_job]] so know how fairness is judged.",
       more: [
         "**Plan the new model next to the old one.** In Salesforce a territory model can be planned while the current one stays active, and only one model is active at a time. [[sf_terr]]",
-        "**Judge balance with numbers:** accounts per seller, total potential per seller, and last year's bookings per territory. If only 3 of 20 sellers reach quota, suspect the quotas or territories before the sellers. [[bridge]]",
+        "**Judge balance with numbers:** accounts per seller, total potential per seller, and last year's bookings per territory. In the Bridge Group's 2026 survey, 48% of account executives reached quota. [[bridge]] So if only 3 of 20 sellers (15%) reach it, suspect the quotas or territories before the sellers.",
         "**Rules of engagement** say who owns an account when two rules disagree, such as a new location of a company whose other locations already have an owner."
       ],
       breaks: [
@@ -413,14 +413,14 @@
           ["Match to the account", "The owner of the company or its parent gets it [[leandata]]", "Keeps one seller per customer"],
           ["Rules", "By region, size or industry, in a numbered list [[sf_assign]]", "Clear territories"],
           ["Round robin", "The next seller in turn [[hs_rotate]]", "Even spread among equals"],
-          ["Weighted", "A ramping seller gets a smaller share, such as half [[revhero]]", "Mixed experience"]
+          ["Weighted", "A ramping seller gets a smaller share, such as 10% to 15% of the team's leads at first, raised as they ramp [[revhero]]", "Mixed experience"]
         ]
       },
       why: "Routing is the case in none of the 21 descriptions, [[count]] but Clipboard names account distribution among the systems its analysts own. [[clip_job]] If you apply there, give it more time.",
       more: [
         "**HubSpot** can rotate records to owners in a workflow, with load balanced, round robin or random spreading, and can skip sellers who are set to away. [[hs_rotate]]",
         "**Weighted shares** are weight divided by the sum of weights: weights 1, 1 and 0.5 give 40%, 40% and 20%. [[revhero]]",
-        "**Speed to lead.** Research in Harvard Business Review found that most companies answer online leads too slowly. [[hbr_leads]] Many teams set a rule such as a first reply within minutes in working hours."
+        "**Speed to lead.** Research in Harvard Business Review found that most companies answer online leads too slowly. [[hbr_leads]] A routing vendor says a reply within five minutes greatly improves the chance of reaching the person, compared with 30 minutes or more. [[leandata]] So set a target in minutes for working hours."
       ],
       breaks: [
         "Round robin before matching, so a known customer gets a new seller.",
@@ -459,7 +459,7 @@
           ["5. Recommend", "One action, its expected effect, its risk, and how you'd measure it"]
         ]
       },
-      why: "A case of some kind is in 16 of 21 descriptions, and 5 of 21 ask you to analyze go-to-market data and recommend. [[count]] Rippling's case asked for bottlenecks in go-to-market data. [[g_rippling]] Advice from a sales strategy case: focus on structure, thought process and data mindset. [[b_linkedin]]",
+      why: "A case of some kind is in 16 of 21 descriptions, and 5 of 21 ask you to analyze go-to-market data and recommend. [[count]] Rippling's case asked for bottlenecks in go-to-market data. [[count g_rippling]] Advice from a sales strategy case: focus on structure, thought process and data mindset. [[b_linkedin]]",
       more: [
         "**Start with the answer.** Open the presentation with your recommendation and the one number behind it. Then show how you got there.",
         "**Data traps are part of the test.** Duplicates that inflate counts, deals with close dates in the past, renamed stages, and a period that is not complete yet. Name the ones you found and what you did."
