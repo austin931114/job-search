@@ -5,28 +5,31 @@
 **Report:** [013](../reports/013-navy-federal-2026-12-16.md)
 **Tracker:** #13, score 4.1/5, status Applied (as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 7 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 8 employer pages, 6 news and other (7 candidate reports in all, 4 of them from 2025 or 2026)
+**Sources:** 8 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 8 employer pages, 6 news and other (8 candidate reports in all, 4 of them from 2025 or 2026; older reports on branch and contact-center tests not counted)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Medium: Navy Federal publishes its hiring steps and an interview guide; 7 candidate reports read as search summaries, 4 from 2025, none for this exact title (the nearest are other Vienna technical jobs, a data scientist and an AI engineer intern).
+**Evidence strength:** Medium: Navy Federal publishes its hiring steps and an interview guide; 8 candidate reports read as search summaries, 4 from 2025, none for this exact title (the nearest are other Vienna technical jobs, a data scientist and an AI engineer intern).
+**Process in one line:** Navy Federal's own steps are apply (a test only if a link came after you applied), a recruiter screen, interviews with the hiring manager and team (several rounds possible, about 2 to 3 weeks), then a verbal offer, a letter and a background check; 2025 reports for Vienna technical jobs add a recruiter call, sometimes a video call with one team member, and a panel of three or four mixing technical and behavioral questions, 2 to 3 rounds in all and a few weeks to about 3 months to an answer (candidate reports only; none for this title).
+**Study first:** [Walk me through your project](../../site/subject.html?id=project), [Assistants over documents (RAG)](../../site/subject.html?id=rag), [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval)
+**Biggest risk:** the panel goes deep into your own projects, and the posting's core duties (evaluation datasets, monitoring and Responsible AI) are where report 013 finds the least evidence, so a project story without a test set and a before-and-after number is the likeliest way to fall short.
 
 ## The 15-minute version (More important)
 
-- What decides it: a recruiter screen, then interviews with the hiring manager and team, often ending in a panel of three or four that mixes technical and behavioral questions (as of 2026-12-23; [1] [2]; 2025 reports in [11]) [candidate reports only, 3 of 7 for the panel].
+- What decides it: a recruiter screen, then interviews with the hiring manager and team, often ending in a panel of three or four that mixes technical and behavioral questions (as of 2026-12-23; [1] [2]; 2025 reports in [11]) [candidate reports only, 3 of 8 for the panel].
 - Rule for every round: Navy Federal asks candidates to answer in their own words and avoid AI tools or other outside help during interviews (as of 2026-12-23; [1]). Notes are fine on a phone call (as of 2026-12-23; [1]). No AI assistant on screen, ever.
-- Practice this: a five-minute walk through one AI project you built, then the follow-ups "how did you know it worked?", "what broke?" and "how would you monitor it in production?". One report says the questions went deep into the candidate's own projects, with some Python coding problems [11] [candidate reports only, 1 of 7].
+- Practice this: a five-minute walk through one AI project you built, then the follow-ups "how did you know it worked?", "what broke?" and "how would you monitor it in production?". One report says the questions went deep into the candidate's own projects, with some Python coding problems [11] [candidate reports only, 1 of 8].
 - Biggest gaps (report 013; [16]): Responsible AI and governance, AI monitoring, evaluation frameworks, vector and graph databases, Databricks, and Microsoft Foundry. Honest answer: say which of these you have used, and for the rest name the closest thing you built and how you would learn the tool.
-- "Why us": the role sits in the AI Center for Enablement, which gives the rest of the credit union generative AI platforms and help (as of 2026-12-23; [4] [13]), and Navy Federal serves more than 15 million members (as of 2026-05; [5]). Tie your answer to members first, the "Integrity" value (as of 2026-12-23; [3]).
+- "Why us": the role sits in the AI Center for Enablement (C4E), whose members "contribute to platform, engineering, and operations" so that the rest of the credit union adopts AI (as of 2026-12-23; [4]), and Navy Federal serves more than 15 million members (as of 2026-05; [5]). Tie your answer to members first, the "Integrity" value (as of 2026-12-23; [3]).
 
 ## Interview steps, in order (More important)
 
-Typical: a recruiter screen and one to three interviews; the interview stage "can typically take about 2-3 weeks" (as of 2026-12-23; [2]); reports run from a few weeks to about 3 months (as of 2025; [11]) [candidate reports only, 2 of 7].
+Typical: a recruiter screen and one to three interviews; the interview stage "can typically take about 2-3 weeks" (as of 2026-12-23; [2]); reports run from a few weeks to about 3 months (as of 2025; [11]) [candidate reports only, 2 of 8].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Online assessment | Only if the posting needs one; the link comes right after you apply and must be done before the application counts | Nobody | Not reported for technical jobs | [2] [4] employer pages |
 | 2 | Recruiter screen | Phone; length not reported | Talent Acquisition recruiter | Qualifications, interest, schedule | [1] [2] employer pages; [11] candidate reports |
-| 3 | Team or hiring manager interview | Microsoft Teams video or phone | Hiring manager or one team member | Your projects and skills | [1] employer page; [11] [candidate reports only, 1 of 7] |
-| 4 | Panel | Teams or on site in Vienna; "multiple rounds" possible | Hiring manager and team; 3 or 4 people (engineers and a manager) in reports | Technical and behavioral, mixed | [1] [2] employer pages; [11] [candidate reports only, 3 of 7] |
+| 3 | Team or hiring manager interview | Microsoft Teams video or phone | Hiring manager or one team member | Your projects and skills | [1] employer page; [11] [candidate reports only, 1 of 8] |
+| 4 | Panel | Teams or on site in Vienna; "multiple rounds" possible | Hiring manager and team; 3 or 4 people (engineers and a manager) in reports | Technical and behavioral, mixed | [1] [2] employer pages; [11] [candidate reports only, 3 of 8] |
 | 5 | Offer and background check | Verbal offer from the recruiter, then a letter by email; check of employment, education, criminal and credit history | Recruiter, onboarding team | Not a test | [2] employer page |
 
 Take-home: not reported. Interviews are never by text message or chat app (as of 2026-12-23; [2]).
@@ -46,13 +49,13 @@ Take-home: not reported. Interviews are never by text message or chat app (as of
 ### Technical and project interviews (More important)
 - What they probe (the posting): 1 to 2 years building AI solutions, including agents and chatbots on platforms such as Azure AI Foundry; evaluation datasets and automated evaluation; monitoring and alerting; RAG and NLP; Python; SQL and NoSQL; React or Angular with Node.js; Django or Flask; REST APIs; Databricks; vector and graph databases; CI/CD; GitHub Copilot (as of 2026-12-16; [15]).
 - Reported, paraphrased:
-  - Questions mostly about your own past projects, in detail, plus some Python coding problems (date not shown; [11]) [candidate reports only, 1 of 7].
-  - A 2025 data scientist was asked about Python and SQL, visualization tools, and the properties of models such as ARIMA and random forest (as of 2025; [11]) [candidate reports only, 1 of 7].
-  - After presenting model results, a candidate was asked what business strategy they recommend (date not shown; [11]) [candidate reports only, 1 of 7].
-  - An AI engineer intern had behavioral calls and no coding (as of 2026-12-16; [12]) [candidate reports only, 1 of 7].
+  - Questions mostly about your own past projects, in detail, plus some Python coding problems (date not shown; [11]) [candidate reports only, 1 of 8].
+  - A 2025 data scientist was asked about Python and SQL, visualization tools, and the properties of models such as ARIMA and random forest (as of 2025; [11]) [candidate reports only, 1 of 8].
+  - After presenting model results, a candidate was asked what business strategy they recommend (date not shown; [11]) [candidate reports only, 1 of 8].
+  - An AI engineer intern had behavioral calls and no coding (as of 2026-12-16; [12]) [candidate reports only, 1 of 8].
 - Likely questions [inferred from JD]: how you would build and test a chatbot over policy documents for member service staff; how you catch and reduce wrong answers; what you monitor once it is live; when an agent is worth it over a fixed flow; how you keep member data out of prompts and logs; what you do when evaluation scores drop after a model upgrade.
 - Know the new names: Azure AI Foundry is now Microsoft Foundry, content filters are now "guardrails", and the classic Foundry agents retire on 2027-03-31 (as of 2026-12-16; [15]).
-- Follow-up depth: one report says the project questions went into detail (date not shown; [11]) [candidate reports only, 1 of 7]. Expect "why this design", "how did you measure it" and "what would you change" on each project [inferred from JD].
+- Follow-up depth: one report says the project questions went into detail (date not shown; [11]) [candidate reports only, 1 of 8]. Expect "why this design", "how did you measure it" and "what would you change" on each project [inferred from JD].
 - What a strong answer shows:
   - An evaluation set and a number: what you measured before and after a change.
   - Safety in a regulated lender: human review where errors are costly, logging, and data access rules.
@@ -60,7 +63,7 @@ Take-home: not reported. Interviews are never by text message or chat app (as of
 
 ### Panel with the hiring manager and team (More important)
 - The guide warns of "opinion-based, hypothetical and behavioral-style questions" and asks for concise STAR answers (as of 2026-12-23; [1]).
-- Reported: a panel of three to four, technical and behavioral in one sitting (as of 2025; [11]) [candidate reports only, 3 of 7]. Behavioral topics reported at Navy Federal: prioritizing work, handling conflict, past experience (as of 2023; [11]) [candidate reports only, other jobs].
+- Reported: a panel of three to four, technical and behavioral in one sitting (as of 2025; [11]) [candidate reports only, 3 of 8]. Behavioral topics reported at Navy Federal: prioritizing work, handling conflict, past experience (as of 2023; [11]) [candidate reports only, other jobs].
 - Likely questions [inferred from JD]: opinion (what do you think of AI coding assistants at a bank?), hypothetical (a business team wants a chatbot live in two weeks), behavioral (a time you disagreed with a technical decision).
 - Follow-up depth: not reported.
 - End by restating your interest and asking about next steps; send a thank-you email to the recruiter the next day (as of 2026-12-23; [1]).

@@ -37,7 +37,7 @@ Typical: not published. The steps below are inferred, three to five rounds; time
 - Chooch had 11 open jobs on Workable on 2026-12-23 ([5]):
   - this job; a Backend Software Engineer (Integrations), a DevOps / Cloud Engineer and a Frontend Engineer (Product UI), all remote US and posted 2026-12-17;
   - three on-site Field Deployment Technicians (San Francisco, Los Angeles, and Cary, NC) and a Healthcare Field Implementation Specialist (San Francisco);
-  - a Healthcare Implementation Project Coordinator (remote, 2026-11-25), a Machine Learning Engineer (Pleasanton, hybrid, 2026-10-20) and a Technical Operations Engineer (San Mateo, hybrid).
+  - a Healthcare Implementation Project Coordinator (remote, 2026-11-25), a Machine Learning Engineer (Pleasanton, hybrid, 2026-10-20) and a Technical Operations Engineer (San Mateo, hybrid, 2026-12-17).
 
 ## What each round tests, and how to prepare (More important)
 
@@ -141,6 +141,8 @@ In order of importance:
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA awareness, a nice-to-have; the product processes no patient data.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the posting names AI coding tools used with strong testing and review.
 - Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how FDE loops run elsewhere, since Chooch publishes none.
+- Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the intro call may be with the hiring manager [inferred from JD]; walk through one Kubernetes and Helm project in depth; no reports either way.
+- Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: whether the practical exercise is live, a take-home or a trial is not reported; the posting names none.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: ERP counts against Chooch's counts.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a talk with the CEO of a small company.
 - Less important: [Demand forecasting and S&OP](../../site/subject.html?id=demand) `demand`: the product flags replenishment needs, and this subject covers forecasts by item and location, the kind that replenishment and safety stock rest on; the posting names replenishment only as a nice-to-have, and forecasting not at all.
@@ -166,9 +168,9 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md and, for the re-checks of [5] and [12], pass-2-group-4-canvas-capital-one-carrot-chainguard-chooch.md in the same folder (both researched 2026-12-23). The second pass searched 1point3acres, Zhihu and Xiaohongshu, and the open web with Mandarin terms, and found nothing on Chooch. Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so the Glassdoor claim rests on search-result text.
+Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md and, for the re-checks of [5] and [12], pass-2-group-4-canvas-capital-one-carrot-chainguard-chooch.md in the same folder (both researched 2026-12-23). The second pass searched 1point3acres, Zhihu and Xiaohongshu, and the open web with Mandarin terms, and found nothing on Chooch. Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so the Glassdoor claim rests on search-result text. A review on 2026-12-23 re-read the posting, the Workable job data, the Henry Schein release, the hospital inventory page and the home page, and corrected the card where they disagreed.
 
-1. Chooch, "Forward Deployed Engineer - Inventory Control Tower" (Workable posting), https://apply.workable.com/chooch/j/9EB8AE3D06, published 2026-12-20, read 2026-12-23 through the saved copy in [2]. employer page
+1. Chooch, "Forward Deployed Engineer - Inventory Control Tower" (Workable posting), https://apply.workable.com/chooch/j/9EB8AE3D06, published 2026-12-20, read 2026-12-23 through the saved copy in [2] and again live through the Workable API on 2026-12-23 (still published). employer page
 2. Repository file: career-data/jds/146-2026-12-22_chooch_forward-deployed-engineer.md (saved copy of [1], fetched 2026-12-22 from Workable), read 2026-12-23.
 3. Repository file: career-data/reports/146-chooch-2026-12-22.md (evaluation report, 2026-12-22; status line 2026-12-23), read 2026-12-23.
 4. Repository file: career-data/data/applications.md, row 146 (tracker), read 2026-12-23.
@@ -182,3 +184,5 @@ Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-c
 12. Glassdoor, Chooch interview review (ML Ops Engineer, Istanbul; interview April 2022, review apparently dated 2024-03-22), https://www.glassdoor.com/Interview/Chooch-Interview-E4423806-RVW85596663.htm, and the questions page, https://www.glassdoor.ca/Interview/Chooch-Interview-Questions-E4423806.htm, search-result text only, seen 2026-12-23 in two searches. candidate report
 13. Marquis Who's Who press release on Chooch's CEO, https://markets.financialcontent.com/fourptsmedia.kutv/article/accwirecq-2025-7-29-marquis-whos-who-honors-anubhav-saxena-for-creating-a-global-impact-through-technology-and-purpose, 2025-07-29, search-result text only, seen 2026-12-23. news and other (press release)
 14. CB Insights, Chooch people page, https://www.cbinsights.com/company/chooch-intelligence-technologies/people, search-result text only, seen 2026-12-23 (lists a co-founder as CEO; likely out of date). news and other (aggregator)
+15. Chooch, home page, https://www.chooch.com/, read 2026-12-23 (leads with hospital inventory management; the Solutions menu lists five solutions). employer page
+16. Repository file: career-data/application-drafts/146-chooch-2026-12-22.md (application draft; used only for which questions the form asked), read 2026-12-23.

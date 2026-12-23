@@ -130,6 +130,7 @@ In order of importance:
 - More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting asks you to turn client business requirements into GenAI applications and to support pre-sales POCs, and the practice's accelerator sets use case priorities ([6]); it covers when an LLM is the wrong tool and how to rank use cases by value and risk.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the posting names Salesforce and HubSpot as sources, where duplicate customer records are the usual problem.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: Java or Scala is a plus; it covers Java, not Scala.
+- Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: one January 2025 report (role not named) says the last of up to 5 rounds was with the CEO [candidate reports only] ([15]); the posting names no such round (added 2026-12-23 in the review).
 - Less important: [Git](../../site/subject.html?id=git) `git`: the posting names code review and CI/CD, but not Git itself.
 
 Missing from the site:
@@ -151,7 +152,7 @@ Missing from the site:
 ## Sources (Can skip)
 
 1. Bold Orange, "Snowflake Data Engineer", Lever, https://jobs.lever.co/bold-orange/187d856b-a86c-4cb9-9763-cefe867dc87c, created 2026-12-22, live 2026-12-23, read 2026-12-23 (saved in career-data/jds/). Employer page.
-2. Bold Orange, Lever board API (8 postings, including "Lead Software Engineer, Data", https://jobs.lever.co/bold-orange/5ad3069a-ae5d-4c1e-85f8-54067033b28e, created 2026-09-11), https://api.lever.co/v0/postings/bold-orange?mode=json, read 2026-12-23. Employer page.
+2. Bold Orange, Lever board API (9 postings on the afternoon of 2026-12-23, 8 earlier that day; all 9 carry the no-AI rule, and only the Media Director posting, created 2026-12-04, has the mantra; including "Lead Software Engineer, Data", https://jobs.lever.co/bold-orange/5ad3069a-ae5d-4c1e-85f8-54067033b28e, created 2026-09-11), https://api.lever.co/v0/postings/bold-orange?mode=json, read 2026-12-23. Employer page.
 3. Bold Orange, Life at BOCO, https://boldorange.com/life-at-boco/, read 2026-12-23. Employer page.
 4. Bold Orange, news index, https://boldorange.com/news/all-posts/, read 2026-12-23. Employer page.
 5. Bold Orange, "Bold Orange Further Invests in Snowflake Practice" (title shortened), https://boldorange.com/insights/bold-orange-further-invests-in-snowflake-practice-to-help-brands-turn-customer-data-into-growth/, 2026-11-18, read 2026-12-23. Employer page.
@@ -164,3 +165,4 @@ Missing from the site:
 12. Bold Orange, careers URL, https://boldorange.com/careers/, returned HTTP 404 on 2026-12-23. Employer page (error).
 13. Pages for BOLD (bold.com), a different company, left out: https://www.glassdoor.co.in/Interview/BOLD-Interview-E1202836-RVW67938710.htm and https://dataford.io/interview-guides/bold/data-engineer, read as search summaries 2026-12-23. Other company.
 14. Mandarin search results, 2026-12-23, about other companies, for example https://juejin.cn/post/7146151385707315213 and https://www.1point3acres.com/bbs/thread-335393-1-1.html, read as search summaries. No Bold Orange post found.
+15. Glassdoor Brazil, "Bold Orange Perguntas entrevista" (Bold Orange interview questions), https://www.glassdoor.com.br/Entrevista/Bold-Orange-Perguntas-entrevista-E1935736.htm, interview January 2025 (role not named), read as a search summary 2026-12-23 (the page refuses direct reads, HTTP 403). Candidate report.

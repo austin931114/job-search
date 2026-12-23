@@ -532,6 +532,7 @@ window.INTERVIEW.network = {
     "rfc-6265": { t: "RFC 6265: cookies", u: "https://www.rfc-editor.org/rfc/rfc6265.html" },
     "b-idem": { t: "Amazon Builders' Library: making retries safe with idempotent APIs", u: "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" },
     "k-stats": { t: "Linux kernel: interface statistics", u: "https://docs.kernel.org/networking/statistics.html" },
+    "k-portrange41": { t: "Linux 4.1 kernel documentation: the older local port range, 32768 to 61000", u: "https://github.com/torvalds/linux/blob/v4.1/Documentation/networking/ip-sysctl.txt" },
     "codedeploy-agent-config": { t: "CodeDeploy: agent configuration reference", u: "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-agent-configuration.html" },
     "man-usposting": { t: "AWS job posting: Support Engineer II (Seattle, Herndon, Dallas)", u: "https://atoz.amazon/en-us/jobs/job/10619181" },
     "man-webfarm": { t: "Microsoft: one app on several servers", u: "https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/web-farm" },

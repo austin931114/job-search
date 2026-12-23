@@ -8,12 +8,16 @@
 **Sources:** 3 Glassdoor reviews with dates (read as search summaries), plus a search summary of other Kin engineering and product reviews from 2019 to 2026 whose count was not shown, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 9 employer pages, 4 news and other (3 dated candidate reports in all, 1 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the posting names the kinds of interviews and a skills assessment but not their order or content; no report covers revenue operations; the AI agent work is well described by Kin's posting and a vendor case study. Mandarin sources searched 2026-12-23, none found.
-**Closes:** 2027-01-11 (as of 2026-12-22; tracker note).
+**Process in one line:** the posting names a recruiter call, a hiring manager interview, a skills assessment "if applicable" and team interviews, 3 to 4 steps in an order inferred from the posting; time to offer not reported for this role (other Kin roles took 5 days to about 4 weeks [candidate reports only, 2022 and 2024]).
+**Study first:** [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval), [Agents that act, and their limits](../../site/subject.html?id=agents), [Statistics and experiments](../../site/subject.html?id=stats)
+**Biggest risk:** the skills assessment is promised but not described, and the posting asks for 0 to 2 years with no insurance, Looker or contact-center tools in your record, so ask the recruiter what the assessment is and have a clear answer to "why this level?"
+
+**Closes:** 2027-01-11 (as of 2026-12-23; [1]).
 
 ## The 15-minute version (More important)
 
 - What decides this loop: whether you can keep Kin's sales and cross-sell AI agents healthy and measurable. That means QA across the agents, dashboards on agent health, A/B tests of models, prompts or workflows "with clean test and control environments", and root cause analysis turned into recommendations. Entry level (0 to 2 years), remote; applications close 2027-01-11 (as of 2026-12-18; [1]).
-- What the agents are: at least one is a Regal phone agent that qualifies callers and hands them to licensed sales or service agents. Kin role-played and stress-tested it before launch, then reviewed live calls in a feedback loop; Regal reports 95% customer satisfaction, 0-second response and 3 times shorter handle time (undated vendor case study, as of 2026-12-23, date read; [10]). The posting also names HubSpot, Bland, QA applications and telephony (as of 2026-12-18; [1]).
+- What the agents are: at least one is a Regal phone agent; the case study is about qualifying callers and transferring them to licensed sales or service agents. Kin staff role-played calls before launch, including curve balls, then reviewed live calls with Regal in a feedback loop; Regal reports 95% customer satisfaction, 0-second response and 3 times shorter handle time (undated vendor case study, as of 2026-12-23, date read; [10]). The posting also names HubSpot, Bland, QA applications and telephony (as of 2026-12-18; [1]).
 - Practice two things out loud [inferred from JD]: a weekly QA plan for a phone sales agent (call sample, scorecard, error categories, owner and fix date), and an A/B test of two prompts (one change, random split, one main metric and guardrails, volume decided in advance, a readout with a decision).
 - The assessment: the posting promises a skills assessment "relevant to the position, if applicable" and says no more (as of 2026-12-18; [1]). Ask the recruiter whether it is SQL, a dashboard or a case.
 - Biggest gaps: no insurance, Looker, Databricks or contact-center tools in your record, and the posting asks for 0 to 2 years, so expect "why this level?" (report 070). Honest answers are below.
@@ -28,7 +32,7 @@ Typical: not stated for this role. The posting says the process varies by role (
 | 1 | Recruiter call | Short call | Recruiter | Background and fit | [1] employer page (as of 2026-12-18); [14] candidate reports (2019 to 2026) |
 | 2 | Hiring manager interview | Not reported | Hiring manager | Not reported for this role | [1] employer page (as of 2026-12-18) |
 | 3 | Skills assessment, if applicable | Not described | | "relevant to the position" | [1] employer page (as of 2026-12-18) |
-| 4 | Team interviews | Not reported for this role; one Kin onsite had 8 people over 4 hours (role not shown) | Team members | Culture fit, background, KPI and performance management | [1] employer page (as of 2026-12-18); [14] candidate reports (2019 to 2026) |
+| 4 | Team interviews | Not reported for this role; one Kin onsite had 8 people over 4 hours (marketing, Chicago, 2019) | Team members | Culture fit, background, KPI and performance management | [1] employer page (as of 2026-12-18); [14] candidate reports (2019 to 2026) |
 | 5 | Take-home | Reported for a product manager (round 3) and engineers (code challenge), not for this role | | | [14] candidate reports (2019 to 2026) |
 
 ## What each round tests, and how to prepare (More important)
@@ -60,7 +64,7 @@ Typical: not stated for this role. The posting says the process varies by role (
 - What a strong answer shows: a query you check against a total, and a recommendation with the number behind it.
 
 ### Team interviews (Less important)
-- Reported: "members of teams" are promised (as of 2026-12-18; [1]); one Kin onsite had 8 people over 4 hours (reviews of 2019 to 2026; [14]) [candidate reports only].
+- Reported: "members of teams" are promised (as of 2026-12-18; [1]); one Kin onsite had 8 people over 4 hours (a marketing report, 2019; [14]) [candidate reports only].
 - Likely questions [inferred from JD]: working with shifting priorities; keeping stakeholders current; when to escalate a question and to whom.
 - Follow-up depth: not reported.
 
@@ -82,7 +86,7 @@ Typical: not stated for this role. The posting says the process varies by role (
 - Q3 2026 (2026-11-10): revenue $63.7M, up 24%; new policy sales up 53%, the most in any quarter; 91% of customers renew when offered; baseline adjusted EBITDA margin 50%; an adjusted EBITDA loss of $3.7M from higher growth spending; renewing customers add auto insurance and home financing over time; most business processes use AI ([6]).
 - Cross-sell launches: home financing in Florida (2025-10); auto insurance in Florida and Texas (2026-01) and Colorado (2026-11); a licensed home equity lender in Florida (2026-08); a home equity line of credit in California (2026-09) ([5]).
 - AI shopping agents: quoting opened to Muse (2026-09), WebMCP (2026-10), design partner in the Personal Agent Protocol (2026-11) ([5]).
-- Other 2026 news: Okta's CFO joined the board (2026-04); Oklahoma launch (2026-04); a $335M catastrophe bond (2026-05); Douglas Everson named Chief Product Officer (2026-05); home policies in force above 250,000 (2026-06). No IPO filing, layoff or acquisition appears in the newsroom (as of 2026-12-23; [5]).
+- Other 2026 news: Okta's CFO joined the board (2026-04); Oklahoma launch (2026-04); a $335M catastrophe bond (2026-05); a new Chief Product Officer (2026-05); home policies in force above 250,000 (2026-06). No IPO filing, layoff or acquisition appears in the newsroom (as of 2026-12-23; [5]).
 
 ## Five questions to ask (More important)
 

@@ -122,7 +122,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Since December 2025, an S3 object can be up to 50 TB, up from 5 TB. Such an object must be uploaded with multipart upload (parts of 5 MiB to 5 GiB, up to 10,000 parts), and one GET still returns at most 5 TB (as of December 2026).",
+          "Since December 2025, an S3 object can be up to 50 TB, up from 5 TB. Such an object must be uploaded with multipart upload (parts of 5 MiB to 5 GiB, up to 10,000 parts), and one GET still returns at most 5 TB (as of December 2026). A GET for more fails with 405 Method Not Allowed, so a bigger object is read in pieces, by byte range or by part number, which the S3 Transfer Manager does in parallel.",
           "Since November 20, 2026, S3 supports at least 11,000 GET or HEAD requests a second per partitioned prefix (a prefix that S3 has given its own partition), up from 5,500. Writes stay at 3,500 (as of December 2026). S3 still scales step by step, so a sudden jump on a prefix that was quiet before can return 503 Slow Down for a while.",
           "Node.js 20 has been out of support since April 30, 2026. The supported lines are 22 (to April 30, 2027), 24 (to April 30, 2028) and 26 (to April 30, 2029) (as of December 2026), so a build that pins Node 20 needs a move.",
           "The new Amplify (November 2026) is explained in \"Amplify hosting and build settings\" and \"The Amplify backend\"."
@@ -146,7 +146,11 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A customer can't set up S3 Object Lambda in a new account. Why?",
-        "a": "S3 Object Lambda has taken no new customers since November 2025; only accounts that already used it keep it. For a new design, change the data in a Lambda function in front of S3 instead, for example behind CloudFront or in the app."
+        "a": "S3 Object Lambda has taken no new customers since November 7, 2025; only accounts that already used it, and some AWS partners, keep it. For a new design, AWS suggests a Lambda function reached through CloudFront, API Gateway or a function URL, or making the change in the app itself. The data stays in S3."
+      },
+      {
+        "q": "A job reads a 20 TB object from S3 with one GET and gets 405 Method Not Allowed. Why?",
+        "a": "An object can now hold 50 TB, but one GET still returns at most 5 TB. Read the object in pieces, with byte ranges or part numbers, in parallel; the S3 Transfer Manager in the SDKs does this."
       }
     ],
     "sources": [
@@ -155,6 +159,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "AWS What's New: S3 increases the read request rate", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-increases-read-request-rate/", "why": "11,000 GET or HEAD requests a second per partitioned prefix, November 20, 2026." },
       { "title": "Amazon S3: optimizing performance", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html", "why": "3,500 writes and 11,000 reads per partitioned prefix, and 503 Slow Down while S3 scales." },
       { "title": "AWS services in maintenance", "url": "https://docs.aws.amazon.com/general/latest/gr/maintenance_services.html", "why": "S3 Object Lambda, S3 Select and S3 Glacier Select." },
+      { "title": "Amazon S3: downloading objects", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/download-objects.html", "why": "One GET returns at most 5 TB, the 405 error, and reading in ranges or parts." },
+      { "title": "S3 Object Lambda availability change", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html", "why": "Who keeps Object Lambda, and the designs AWS suggests instead." },
       { "title": "AWS What's New: Amplify for web apps", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/", "why": "The new Amplify, November 30, 2026." },
       { "title": "Node.js release schedule", "url": "https://raw.githubusercontent.com/nodejs/Release/main/README.md", "why": "End dates of Node.js 20, 22, 24 and 26." },
       { "title": "Node.js: evolving the release schedule", "url": "https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule", "why": "One release line a year from Node.js 27." }
@@ -1539,18 +1545,17 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "MCP (Model Context Protocol, the standard way for an AI app to call tools and read data) had four versions: 2025-03-26 (Streamable HTTP and OAuth), 2025-06-18 (structured tool output, and elicitation, where the server asks the user for input), 2025-11-25 (URL elicitation, and tasks for long calls) and 2026-07-28. The current one is stateless: no `initialize` handshake, no sessions, and a client asks a server what it offers with `server/discover`.",
-          "MCP 2026-07-28 deprecated roots, sampling and logging under a new 12-month policy, so they can be removed in the first version on or after July 28, 2027.",
+          "MCP (Model Context Protocol, the standard way for an AI app to call tools and read data) had four versions: 2025-03-26 (Streamable HTTP and OAuth), 2025-06-18 (structured tool output, and elicitation, where the server asks the user for input), 2025-11-25 (URL elicitation, and experimental tasks for long calls) and 2026-07-28, the current one (as of December 2026). What 2026-07-28 changed, a stateless protocol with no `initialize` handshake or sessions, and roots, sampling and logging deprecated with removal possible from July 28, 2027, is explained in \"Frameworks: LangGraph, a plain loop, or ReAct, and what MCP is for\".",
           "MCP, goose and AGENTS.md moved to the Linux Foundation's new Agentic AI Foundation on December 9, 2025, with AWS, Anthropic, Google, Microsoft and OpenAI among its platinum members.",
-          "OpenAI shut down the Assistants API on August 26, 2026 and Agent Builder on November 30, 2026; new agent code on OpenAI uses the Responses API with Conversations."
+          "OpenAI shut down the Assistants API on August 26, 2026 and Agent Builder on November 30, 2026; new agent code on OpenAI uses the Responses API with Conversations, or the Agents SDK in place of Agent Builder."
         ],
         "tier": "more"
       },
       {
         "h": "Good to know",
         "ul": [
-          "LangChain and LangGraph 1.0 (October 2025) moved the ready-made agent to `create_agent` in place of `langgraph.prebuilt`, and Microsoft Agent Framework 1.0 (April 2026) follows Semantic Kernel and AutoGen for new work.",
-          "A2A, the protocol for agents to talk to each other, reached version 1.0 in early 2026."
+          "LangChain and LangGraph 1.0 (October 2025) moved the ready-made agent to LangChain's `create_agent`, which replaces `create_react_agent` from the now deprecated `langgraph.prebuilt`, and Microsoft Agent Framework 1.0 (April 2026) follows Semantic Kernel and AutoGen for new work.",
+          "A2A, the protocol for agents to talk to each other, reached version 1.0 in March 2026."
         ],
         "tier": "less"
       }

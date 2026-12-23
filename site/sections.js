@@ -17,8 +17,10 @@
     }
     if (b.code != null) return h + '<pre class="exhibit">' + P.esc(b.code) + '</pre>';
     if (b.flow) return h + '<ol class="flow">' + b.flow.map(function (x) { return '<li><span>' + P.fmt(x) + '</span></li>'; }).join('') + '</ol>' + (b.cap ? '<p class="flow-cap">' + P.fmt(b.cap) + '</p>' : '');
-    if (b.trap) return '<div class="callout trap"><span class="label">' + P.esc(b.h || 'Common trap') + '</span><p>' + P.fmt(b.trap) + '</p></div>';
-    if (b.tip) return '<div class="callout tip"><span class="label">' + P.esc(b.h || 'Tip') + '</span><p>' + P.fmt(b.tip) + '</p></div>';
+    // A tip or a trap has no heading for its tier, so the tier goes on the box, where "Only More important" reads it.
+    var imp = b.tier ? ' data-imp="' + P.esc(b.tier) + '"' : '';
+    if (b.trap) return '<div class="callout trap"' + imp + '><span class="label">' + P.esc(b.h || 'Common trap') + '</span><p>' + P.fmt(b.trap) + '</p></div>';
+    if (b.tip) return '<div class="callout tip"' + imp + '><span class="label">' + P.esc(b.h || 'Tip') + '</span><p>' + P.fmt(b.tip) + '</p></div>';
     return '';
   }
   // Questions on a topic, counted as the quiz will show them: this role's, or every role's for another role's section.
@@ -66,12 +68,12 @@
     Array.prototype.forEach.call(root.querySelectorAll('.learn'), function (c) { if (!c.children.length) c.classList.add('hidden'); });
     // "Only More important" hides what carries another tag (data-imp). In a study guide section the tag is a span in the heading
     // of a topic: a card with only that topic is tagged whole, and in a card with several topics the heading and what follows it,
-    // up to the next heading.
+    // up to the next heading. A part with a tag of its own (a tip or a follow-up chain) keeps it.
     Array.prototype.forEach.call(root.querySelectorAll('h3 > .tier-less, h3 > .tier-skip'), function (t) {
       var h = t.parentNode, c = h.parentNode, imp = t.classList.contains('tier-skip') ? 'skip' : 'less';
       if (h.closest('[data-imp]')) return;
-      if (c.classList.contains('card') && c.firstElementChild === h && c.querySelectorAll('h3').length === 1) { c.setAttribute('data-imp', imp); return; }
-      for (var x = h; x && (x === h || !/^H[1-3]$/.test(x.tagName)); x = x.nextElementSibling) x.setAttribute('data-imp', imp);
+      if (c.classList.contains('card') && c.firstElementChild === h && c.querySelectorAll('h3').length === 1 && !c.querySelector('[data-imp="more"]')) { c.setAttribute('data-imp', imp); return; }
+      for (var x = h; x && (x === h || !/^H[1-3]$/.test(x.tagName)); x = x.nextElementSibling) if (!x.hasAttribute('data-imp')) x.setAttribute('data-imp', imp);
     });
   }
   window.Sections = { body: body, finish: finish };

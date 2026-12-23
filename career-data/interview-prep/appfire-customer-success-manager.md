@@ -112,9 +112,10 @@ Typical: six steps on Appfire's join and careers pages (as of 2026-12-23; [2] [3
 Study sheet for the job family: [Implementation, technical account and customer success](../../site/prepare.html?job=implementation)
 
 In order of importance:
-- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: a renewal at risk, many accounts at once, a joint plan with Sales, and the business review and presentation rounds; the posting names renewals, risk and business reviews, and the craft step may be a presentation [inferred from JD].
+- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: a renewal at risk, many accounts at once, a joint plan with Sales, and the business review and presentation rounds; the posting names renewals, risk and business reviews, and the craft step may be a case study ([3]), most likely about an account [inferred from JD].
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: health, adoption, renewals and GRR against NRR are named; its risk part fits the reported question on a struggling customer ([12]).
 - More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: GRR, NRR and ARR are named.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: Appfire's craft step is a case study, a technical assessment or an interview deep-dive, and Appfire says how to prepare ([3]); a case study needs the same planning (moved up on 2026-12-23, review).
 - More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: net revenue retention and renewal talks; the posting names SaaS metrics.
 - More important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`: weekly renewal forecasts and pipeline management are named.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: keeping Salesforce the source of truth is named.
@@ -126,10 +127,10 @@ In order of importance:
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: educating customers on the products is named.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: monitoring account health in Sigma and other analytics tools is named.
 - More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: Data Center to Cloud migrations are named; read its go or no-go, rollback and hypercare parts.
-- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: Appfire lists a craft step whose form is unknown ([2]).
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the struggling-customer question is reported ([12]).
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: "what made you apply" is reported ([12]).
-- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: a first conversation is Appfire's first step ([2]).
+- More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: Appfire's first step is a talk with a Talent Acquisition Partner about the role, your experience and what you want next ([3]).
+- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: that first talk covers your experience and what you want next ([3]); moved up from Less important on 2026-12-23 (review).
 - More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager is Appfire's second step ([2]).
 - More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: the CRO closed one 2026 loop ([12]).
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the form asked for desired pay in fixed bands, and part of the pay is commission ([1]).
@@ -137,9 +138,7 @@ In order of importance:
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: why NRR moved in a quarter [inferred]; no reports either way.
 - Less important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: two options with cost and risk for a customer's leader [inferred]; no reports either way.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a commercial CSM job is new to you ([14]); no reports either way.
-- Less important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: no reports either way, though most first calls start with it.
 - Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: how account manager loops run elsewhere; no reports either way.
-- Less important: [Your questions to them](../../site/subject.html?id=questions) `questions`: no reports either way.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: Atlassian detail you have not used; no reports either way.
 - Can skip: none; no source shows a round that leaves a topic out.
 
@@ -163,9 +162,9 @@ Missing from the site (checked 2026-12-23 with a grep of site/data/subjects.js a
 
 1. Appfire, "Customer Success Manager" posting (requisition 916; Customer Success department), https://job-boards.greenhouse.io/appfire/jobs/4766281005, first published and updated 2026-12-23; read in full through the Greenhouse public API with its form, https://boards-api.greenhouse.io/v1/boards/appfire/jobs/4766281005?questions=true, and with the board's list of 22 postings, https://boards-api.greenhouse.io/v1/boards/appfire/jobs?content=true; saved copy ../jds/202-2026-12-23_appfire_customer-success-manager.md; read 2026-12-23. employer page
 2. Appfire, join page (hiring steps), https://appfire.com/join/, seen as a search summary 2026-12-23; direct reads met HTTP 429 and a "Vercel Security Checkpoint" page, which is bot detection, and it was not bypassed. employer page
-3. Appfire, Careers (values and steps), https://appfire.com/careers, seen as a search summary 2026-12-23. employer page
+3. Appfire, Careers (values, the six hiring steps, what the first conversation covers and the three forms of the craft step), https://appfire.com/careers, seen as search summaries 2026-12-23 (searches restricted to appfire.com; direct reads still return HTTP 429). employer page
 4. Appfire, Culture, https://appfire.com/culture, seen as a search summary 2026-12-23. employer page
-5. PR Newswire, "Appfire appoints Marc Gemassmer as Chief Revenue Officer", https://www.prnewswire.com/news-releases/appfire-appoints-marc-gemassmer-as-chief-revenue-officer-302730817.html, 2026-04-01, read in full 2026-12-23. employer page (release)
+5. PR Newswire, Appfire release on the appointment of its Chief Revenue Officer, 2026-04-01, read in full 2026-12-23; the link is left out because its address contains the officer's name, and the release is listed on [18]. employer page (release)
 6. Appfire newsroom, founder Randall Ward and the board appoint Matt Dircks as CEO, https://appfire.com/newsroom/appfire-founder-randall-ward-and-board-of-directors-appoint-matt-dircks-as-ceo-to-lead-the-company-into-its-next-growth-chapter, dated 2025-01-16, seen as a search summary 2026-12-23. employer page (release)
 7. Appfire, migration page, https://appfire.com/migration, and the Cloud Advantage Alliance launch, https://appfire.com/newsroom/appfire-cloud-advantage-alliance-launch, seen as search summaries 2026-12-23 (the June 2026 blog on migration length came from the same summaries; the research notes give no separate address for it). employer page
 8. Atlassian developer blog, "From Data Center to Cloud: the next chapter for Marketplace apps", https://www.atlassian.com/blog/developer/from-data-center-to-cloud-the-next-chapter-for-marketplace-apps, 2025-09-08, read in full 2026-12-23. news and other (the platform owner's page)
@@ -177,3 +176,6 @@ Missing from the site (checked 2026-12-23 with a grep of site/data/subjects.js a
 14. Evaluation report 202, ../reports/202-appfire-2026-12-23.md, 2026-12-23, read 2026-12-23. local file
 15. Tracker, ../data/applications.md, row 202 (Notes column), read 2026-12-23. local file
 16. Research notes, ../../research_notes/Employer interview cards Acquia to ELLKAY/group-7-deepgram-boomi-databento-cordance-appfire.md, section 6, the search log and the method notes, 2026-12-23. Searches with no result: a 2026 acquisition, layoffs, and Mandarin sources (one search covering Appfire and Cordance returned 1point3acres threads about other companies only; Zhihu and Xiaohongshu were not searched by name for Appfire). Comparably refused automated reads (HTTP 403), so it gave nothing. Blind, Reddit, Indeed and LeetCode Discuss were not searched. local file
+17. Application draft 202, ../application-drafts/202-appfire-2026-12-23.md (the form's questions and the answers given), read 2026-12-23. local file
+18. PR Newswire, "Appfire News and Press Releases" (the list of Appfire releases with their dates, 2023-11-08 to 2026-11-18), https://www.prnewswire.com/news/appfire/, read in full 2026-12-23. employer page (release list)
+19. Reuters, "Appfire's owners explore sale of stake in collaboration software maker, sources say", republished by AOL, https://www.aol.com/news/appfires-owners-explore-sale-stake-184210871.html, 2024-08-16, read in full 2026-12-23. news [2024 source]

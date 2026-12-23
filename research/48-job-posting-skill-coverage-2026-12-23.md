@@ -88,22 +88,22 @@ All 20 were Covered before and are Covered now. The last column is the hand chec
 
 ## The gaps, and what was added
 
-Each row is a skill that 5 or more postings name and that scored Shallow or Missing before, with the counts after the second check. Section titles are the new sections in `site/data/guide/posting-skills.js`.
+Each row is a skill that 5 or more postings name and that scored Shallow or Missing before, with the counts after the review at the end of this note ("Review 2026-12-23"). Section titles are the new sections in `site/data/guide/posting-skills.js`.
 
 | Skill | Postings | Before | After | What was added |
 |---|---|---|---|---|
-| Consulting | 25 | Shallow | Covered | Consulting with customers, and feedback to the product team (5 topics), new subject |
+| Consulting | 34 | Shallow | Covered | Consulting with customers, and feedback to the product team (5 topics), new subject |
+| Product feedback and voice of the customer | 27 | Shallow | Covered | The consulting section: topics "Feedback you brought to the product team" and "A big customer demands a feature" |
 | Healthcare | 24 | Shallow | Covered | Healthcare data and privacy rules (5 topics), new subject of the same name, 5 term cards |
+| AI coding tools (Claude Code, Copilot, Cursor) | 24 | Shallow | Covered | AI coding agents at work (4 topics), in the subject AI tools, in the interview and at work |
 | Google Cloud | 20 | Shallow | Covered | Google Cloud for an AWS person (4 topics), new subject |
-| AI coding tools (Claude Code, Copilot, Cursor) | 20 | Shallow | Covered | AI coding agents at work (4 topics), in the subject AI tools, in the interview and at work |
-| Product feedback and voice of the customer | 18 | Shallow | Covered | The consulting section: topics "Feedback you brought to the product team" and "A big customer demands a feature" |
 | Java | 18 | Shallow | Covered | Languages in the posting that you do not use yet (5 topics), new subject |
-| Code review | 15 | Shallow | Covered | Code review: giving it, taking it, and AI-written code (3 topics), in Read and repair code you did not write |
+| Code review | 17 | Shallow | Covered | Code review: giving it, taking it, and AI-written code (3 topics), in Read and repair code you did not write |
 | Jira | 12 | Shallow | Covered | Tools in the posting that you have not used (6 topics), new subject |
-| Data privacy (HIPAA, GDPR) | 10 | Shallow | Covered | The healthcare section: PHI in a ticket or a log, and GDPR and PII |
+| Data privacy (HIPAA, GDPR) | 12 | Shallow | Covered | The healthcare section: PHI in a ticket or a log, and GDPR and PII |
+| Support ticketing tools | 12 | Shallow | Covered | The tools section: Zendesk, Jira Service Management, Freshdesk |
 | Google Sheets and Workspace | 10 | Missing | Shallow | The tools section: Google Sheets: QUERY, XLOOKUP and pivot tables. The Excel subjects teach the same functions. |
 | Slack and Teams | 10 | Shallow | Covered | The tools section |
-| Support ticketing tools | 10 | Shallow | Covered | The tools section: Zendesk, Jira Service Management, Freshdesk |
 | Healthcare data standards (HL7, FHIR) | 9 | Shallow | Covered | The healthcare section: HL7 v2, FHIR, EHRs and claims data, and 3 term cards |
 | Ruby, PHP or Perl | 9 | Shallow | Covered | The languages section: C#, Ruby and the rest |
 | Go (Golang) | 9 | Shallow | Covered | The languages section: Go: goroutines, channels and errors, and a term card |
