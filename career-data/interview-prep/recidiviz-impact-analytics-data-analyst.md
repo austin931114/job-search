@@ -14,7 +14,7 @@
 
 ## The 15-minute version (More important)
 
-- Recidiviz's own order: a 30-minute intro call with people operations; a technical stage (a 45-minute technical interview or a take-home project, plus a follow-up interview); then 3 to 4 video experience interviews, with a decision within a few days after each stage (as of 2026-12-23; [3]). For this job the form says the technical part is live coding in SQL and Python with pandas (as of 2026-12-23; [1] [2]).
+- Recidiviz's own order, which it says varies by role (candidates get some or all of the stages): a 30-minute intro call with people operations; a technical stage (a 45-minute technical interview, or a take-home project with a follow-up interview); then 3 to 4 video experience interviews, with a decision within a few days after each stage (as of 2026-12-23; [3]). For this job the form says the technical part is live coding in SQL and Python with pandas, so it comes after the intro call, not first (as of 2026-12-23; [1] [2]).
 - What decides it: correct data work done live, then careful impact claims. The job builds statistical models in Python and SQL that measure past impact and estimate future impact, defines usage and impact metrics in Recidiviz's aggregated metrics framework and Looker, and helps design experimental and quasi-experimental rollouts; the one-year goal is a model of Recidiviz's impact over the next several years (as of 2026-12-18; [1]).
 - The one exercise, in SQL and then in pandas: "For people released in a given year, what share returned to prison within 12 months?" Define a return, leave out people released too recently to have 12 months of follow-up, handle people with several releases, and check the denominator; in pandas, check row counts after every merge [inferred from JD].
 - Biggest gap and answer: pandas is not on your CV, and forecasting and causal inference are missing (as of 2026-12-18; [2]). Say: "My daily tools are Python, SQL and Spark, and pandas uses the same group, join and reshape steps. For impact, I would compare states that launched with states that had not launched yet, check that their trends matched before launch, and report a range, not one number."
@@ -30,11 +30,11 @@ Typical: the June 2026 Policy/Data Analyst counted seven interviews, all one-on-
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Introduction | 30-minute call | A member of the people operations team | Fit, the fixed pay, remote work, logistics [inferred] | [3] |
 | 2 | Technical interview | 45 minutes, or a take-home project; for this job, live coding in SQL and pandas | Not reported | SQL on large data; pandas analysis and charts | [3] [2]; [8] [candidate reports only] |
-| 3 | Follow-up interview | After the technical stage; length not reported | Not reported | Likely your code or take-home, explained [inferred] | [3] |
+| 3 | Follow-up interview | After a take-home project, per the careers page; length not reported | Not reported | Likely your take-home, explained [inferred] | [3] |
 | 4 | Experience interviews | 3 to 4 video interviews; structured questions, objective grading | Several decision makers | Past work, values, working with government partners | [3] |
 | 5 | Decision | Within a few days after each stage; an answer within a week after interviews | No meeting | Not applicable | [3] |
 
-Note: the study site's analyst guide calls live SQL and pandas Recidiviz's "first gate". Recidiviz's own order, above, puts the people operations call first, and offers a take-home as an alternative to the live technical interview (as of 2026-12-23; [3]).
+Note: the live SQL and pandas round is the technical stage, after the people operations call, not the first step; other roles may get a take-home instead (as of 2026-12-23; [3]). The study site's analyst guide gives the same order since its correction on 2026-12-23.
 
 ## What each round tests, and how to prepare (More important)
 
