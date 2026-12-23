@@ -547,7 +547,7 @@ Where things stand now:
 
 ## 6. Final, after the second pass (2026-12-23)
 
-The analytics guide had a second pass after section 5. It now has 37 topics and 61 drills; the seven new drills are added at the end, as analytics#p54 to analytics#p60, so the earlier drill numbers still hold. Everything that changed in `site/data/interview/analytics-*.js` since section 5 was read in full.
+The analytics guide had a second pass after section 5. It now has 37 topics and 61 drills; the seven new drills are added at the end, as analytics#p55 to analytics#p61, so the earlier drill numbers still hold. Everything that changed in `site/data/interview/analytics-*.js` since section 5 was read in full.
 
 How this pass was scored:
 
@@ -577,20 +577,20 @@ All 17 are now Covered: 15 by the second pass of the analytics guide, and ST-019
 | ST-014 | Shallow | Covered | analytics#st-bayes: the formula, with prior, posterior and likelihood, worked on the fraud table |
 | ST-019 | Shallow | Covered | ana-m07: Bayes read off a drawn bar chart (share of applications and approval rate by channel), with the trap of a share against a rate; analytics#c-ev |
 | ST-021 | Shallow | Covered | analytics#st-regression: hour of day as bands or a piecewise line, and the plot of the residuals against the hour that shows the problem |
-| ST-029 | Shallow | Covered | analytics#p54 (sketch from the signs of f' and f''), analytics#p40 |
-| ST-032 | Shallow | Covered | analytics#p39: what each part of ARIMA does, when it fits, and what a random forest is good and bad at |
+| ST-029 | Shallow | Covered | analytics#p55 (sketch from the signs of f' and f''), analytics#p41 |
+| ST-032 | Shallow | Covered | analytics#p40: what each part of ARIMA does, when it fits, and what a random forest is good and bad at |
 | ST-042 | Shallow | Covered | analytics#ab-design: ads ranking checked offline (AUC, calibration), then online with metrics for users, advertisers and the platform, plus the shared-budget catch |
 | ST-052 | Shallow | Covered | analytics#ab-network: the ICC from past data with a one-way ANOVA (worked), and a contamination check |
 | ST-059 | Shallow | Covered | analytics#pr-notest: recommendations checked on past data, a popular list for new users, and a holdout |
 | ST-080 | Shallow | Covered | analytics#pr-case: say first whether you judge one feature, one screen or the whole app, with a main metric for each |
 | ST-088 | Shallow | Covered | analytics#pr-case, follow-up 3: pick the goal from where non-subscribers meet the feature |
-| ST-094 | Shallow | Covered | ana-m08: a weighted average from a drawn chart of segment shares and a table of spend per card, with the mix shift; analytics#c-ev, analytics#p55 |
-| ST-099 | Shallow | Covered | analytics#c-cannibal: keep both burgers or replace beef (worked), and a price for a target margin; analytics#p59 |
+| ST-094 | Shallow | Covered | ana-m08: a weighted average from a drawn chart of segment shares and a table of spend per card, with the mix shift; analytics#c-ev, analytics#p56 |
+| ST-099 | Shallow | Covered | analytics#c-cannibal: keep both burgers or replace beef (worked), and a price for a target margin; analytics#p60 |
 | ST-104 | Shallow | Covered | analytics#c-return: when the buyer is a government, and the lowest contract price that still earns 10% |
-| ST-107 | Shallow | Covered | analytics#c-income: season pass holders against single visitors, and whether to sell more passes; analytics#p60 |
-| ST-108 | Shallow | Covered | analytics#c-capacity: what one ride-sharing trip earns, and driver utilization; analytics#p56 |
-| ST-111 | Shallow | Covered | analytics#c-ev: the lowest price at which to sell; analytics#p58 |
-| ST-114 | Shallow | Covered | analytics#c-capacity: what one grocery order earns, prices by region, and growth; analytics#p57 |
+| ST-107 | Shallow | Covered | analytics#c-income: season pass holders against single visitors, and whether to sell more passes; analytics#p61 |
+| ST-108 | Shallow | Covered | analytics#c-capacity: what one ride-sharing trip earns, and driver utilization; analytics#p57 |
+| ST-111 | Shallow | Covered | analytics#c-ev: the lowest price at which to sell; analytics#p59 |
+| ST-114 | Shallow | Covered | analytics#c-capacity: what one grocery order earns, prices by region, and growth; analytics#p58 |
 
 **The two chart rows.** ana-m07 draws two bar series that measure different things: each channel's share of applications (they add up to 100%) and the approval rate inside each channel (they do not). It asks the chance that an approved application came through a branch: 25 x 0.60 = 15 of 40.5 approvals per 100 applications, about 37%. Its wrong options are the usual misreadings, 60% (the reverse condition) and 25% (the share alone). ana-m08 draws segment shares for two years beside a table of spend per card. Every segment's spend rose, yet the average fell from $1,171 to $1,020. At the 2025 mix, 2026 spend would average $1,230, so the fall comes from the mix. Both were checked by hand. Both are tagged analyst only, which fits: the site files data scientist jobs under the analyst role (section 5).
 
@@ -617,5 +617,5 @@ All 17 are now Covered: 15 by the second pass of the analytics guide, and ST-019
   - the MDE (1.2 and 0.6 points, and 29% power at half the MDE);
   - the ICC (mean square 4.58 between cities, 0.42, ICC about 0.14);
   - the sample standard deviations (0.76 and 7.3);
-  - drills p54 to p60 (x^3 - 3x; 4.5% and 44%; $32 and 67%; $1.60 and a $6.40 fee; $4.8M; $12; 500,000 visit days and $20.4M).
+  - drills p55 to p61 (x^3 - 3x; 4.5% and 44%; $32 and 67%; $1.60 and a $6.40 fee; $4.8M; $12; 500,000 visit days and $20.4M).
 - **Source checked:** the CFPB page on disputing a credit report says the company that supplied the information generally must investigate and respond within 30 days, as analytics#pr-success says.

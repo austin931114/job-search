@@ -150,6 +150,10 @@ window.INTERVIEW = window.INTERVIEW || {};
       ca_ads: { g: FIRM, t: "Mayer Brown: California's rules on AI in hiring, in force October 1, 2025 (August 2025)", u: "https://www.mayerbrown.com/en/insights/publications/2025/08/california-adopts-new-employment-ai-regulations-effective-october-1-2025" },
       co_ai: { g: FIRM, t: "Proskauer: Colorado's AI law gets a major rewrite (May 26, 2026)", u: "https://www.proskauer.com/blog/colorados-ai-law-gets-major-rewrite-what-now-for-employers" },
       nyc144: { g: LAW, t: "New York City: automated employment decision tools (Local Law 144)", u: "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page" },
+      co_sb189: { g: LAW, t: "Colorado General Assembly: SB 26-189, the rewritten AI law, in force January 1, 2027, and its fiscal note on the court order", u: "https://leg.colorado.gov/bills/sb26-189" },
+      eeoc_nep: { g: LAW, t: "EEOC: national enforcement plan, which drops disparate impact cases (June 4, 2026)", u: "https://www.eeoc.gov/sites/default/files/2026-06/NEP_-_signed.pdf" },
+      eo14365: { g: LAW, t: "Executive Order 14365 on state AI laws (December 11, 2025), full text from the Federal Register", u: "https://www.federalregister.gov/documents/full_text/text/2025/12/16/2025-23092.txt" },
+      doj_co: { g: LAW, t: "Justice Department: it joins the lawsuit against Colorado's AI law (April 24, 2026)", u: "https://www.justice.gov/opa/pr/justice-department-intervenes-xai-lawsuit-challenging-colorados-algorithmic-discrimination" },
       // Surveys and research
       ashby: { g: SURV, t: "Ashby: recruiting benchmarks from 54 million applications (Talent Trends report)", u: "https://www.ashbyhq.com/talent-trends-report/reports/recruiting-operations-benchmarks-talent-trends?view=full" },
       rgtrends: { g: SURV, t: "Resume Genius: 2026 hiring trends, a survey of 1,500 US hiring managers (July 30, 2026)", u: "https://resumegenius.com/blog/job-hunting/hiring-trends-report-2026" },

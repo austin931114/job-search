@@ -90,7 +90,7 @@
       terms: ["neocloud", "take-or-pay", "colo-pricing", "flat-rate-power", "cross-connect", "vacancy", "ana-rpo"],
       see: "support#t-y-product se#t-why",
       what: "Everyone here sells scarce capacity that is slow to build, mostly on long contracts: power in a building (CoreSite, Vantage), GPUs (Vultr, Nebius), cloud servers and storage (OVHcloud, Backblaze), fiber (Lumen), and memory and electrical equipment (Micron, Legrand). The **hyperscalers**, the largest cloud companies, such as Amazon and Microsoft, set the pace.",
-      why: "This group has 11 employers and 14 applications in the tracker, including the AWS Support Engineer II interview. Of its 15 saved postings, 10 name AI, 10 data centers, 8 Python, 6 supply chain, 5 SQL, 5 capacity and 4 GPUs, and none names a standard. So the industry question here is about the business: who pays whom, and what limits growth. [[count]]",
+      why: "This group has 11 employers in the tracker, including the AWS Support Engineer II interview. Of its 15 saved postings, 10 name AI, 10 data centers, 8 Python, 6 supply chain, 5 SQL, 5 capacity and 4 GPUs, and none names a standard. So the industry question here is about the business: who pays whom, and what limits growth. [[count]]",
       table: {
         head: ["Metric", "Formula or meaning", "A real number, with its date"],
         rows: [
@@ -111,7 +111,7 @@
           rows: [
             ["CoreSite", "Colocation and interconnection, 11 US markets", "\"At CoreSite, customers stay for interconnection, the cross connects and cloud on-ramps inside the building, and data center revenue grew 17% in the third quarter of 2026.\" [[dc_amt]]"],
             ["Vantage", "Hyperscale campuses, 64 MW to over 1 GW [[dc_vantage]]", "\"At Vantage, campuses of hundreds of megawatts are leased to hyperscalers, so accurate meter data and monthly power bills are the core of the customer relationship.\" [[dc_jobvantage]]"],
-            ["Vultr (2 applications)", "Cloud servers and GPUs, 33 locations", "\"At Vultr, strategic customers run thousands of GPUs, so catching a failing GPU node within minutes is what keeps them.\" [[dc_jobvultr]]"],
+            ["Vultr", "Cloud servers and GPUs, 33 locations", "\"At Vultr, strategic customers run thousands of GPUs, so catching a failing GPU node within minutes is what keeps them.\" [[dc_jobvultr]]"],
             ["Nebius", "GPU hours and dedicated clusters [[dc_nbprice]]", "\"At Nebius, a deal like the 17.4 billion dollar Microsoft contract depends on getting hardware from Taiwan to the right site in the right week.\" [[dc_nbms dc_jobnebius]]"],
             ["OVHcloud US", "Private cloud, public cloud, web hosting", "\"At OVHcloud, public cloud grew 18.9% in fiscal 2026 with solid traction in the US, and prices were adjusted for rising memory and storage costs.\" [[dc_ovh]]"],
             ["Lumen", "Fiber networks for business customers [[dc_lumen]]", "\"At Lumen, since it sold its consumer fiber business to AT&T, growth comes from fiber routes for cloud and AI companies, with over 13.5 billion dollars of deals signed.\" [[dc_lumensale dc_lumen]]"],
@@ -151,7 +151,7 @@
       terms: ["minimum-demand-charge", "capacity-auction", "contracted-capacity", "tier", "pue", "soc-2-report"],
       see: "hire#t-citizen",
       what: "Rules matter in this order: first Northern Virginia's power and land rules, which decide when capacity can be sold and what reserved power costs; then the audit reports customers ask for, such as SOC 2; then facility words, such as Uptime tiers. The last two need only two sentences each.",
-      why: "None of the 15 saved postings for the 11 employers (14 applications) in this group names a standard, while 10 name data centers, 5 capacity and 4 electrical power. So study time goes to the power and land rules, which change every few months, and the standards get two sentences each. [[count]]",
+      why: "None of the 15 saved postings for the 11 employers in this group names a standard, while 10 name data centers, 5 capacity and 4 electrical power. So study time goes to the power and land rules, which change every few months, and the standards get two sentences each. [[count]]",
       table: {
         head: ["Rule", "What it is, as of December 2026", "What it means for you"],
         rows: [
@@ -203,7 +203,7 @@
       title: "What changed: AI money, memory and power, 2025 to 2026",
       terms: ["hbm", "capacity-auction", "minimum-demand-charge", "hts"],
       what: "Three things changed in 2025 and 2026: AI spending kept climbing, memory became a bottleneck, and power became the hard limit in Northern Virginia, where approvals slowed and reserved power began to cost money. Tariffs and a few deals changed costs and some employers.",
-      why: "These changes reach all 11 employers and 14 applications in this group: the clouds buy memory and power, the landlords sell power, and the suppliers ship into the build-out. AI is named in 10 of the 15 saved postings and supply chain in 6, so have one change ready, with its date and what it means for the employer. [[count]]",
+      why: "These changes reach all 11 employers in this group: the clouds buy memory and power, the landlords sell power, and the suppliers ship into the build-out. AI is named in 10 of the 15 saved postings and supply chain in 6, so have one change ready, with its date and what it means for the employer. [[count]]",
       table: {
         head: ["Date", "What changed", "What it means"],
         rows: [

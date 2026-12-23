@@ -108,7 +108,7 @@ Free places to practice, each one opened on 2026-12-22: SadServers, Command Chal
 - **Much of it is writing and testing.** At [MongoDB][mdb] engineers take cases from a queue and rebuild the customer's problem. At [Sonar][sonar] most contact is in writing. [Redgate][redgate] counted about 25 calls and 100 emails a month for each person in 2017.
 - **Urgent cases can turn into a live call at once,** and shifts can include weekends ([AWS support in Taipei, 2024][leo]).
 - **New people get pulled onto cases that need a quick reply,** and then have too little time for any single one. Many of their customers mark a case as more urgent than it is ([one AWS support engineer, 2023, in Chinese][eason5]).
-- **Not everybody stays.** The engineer in Taipei left after about 15 months, because it felt closer to a service job than to solving interesting problems ([2024][leo]). Others moved from development to support and like it: [GitLab][gldev], [Sonar][sonar], [CircleCI][circle].
+- **Not everybody stays.** The engineer in Taipei left after about 15 months, because it felt closer to a service job than to solving interesting problems ([2024][leo]). Others moved from development to support and like it: [GitLab][gldev], [Sonar][sonar], and a CircleCI support engineer's personal blog on write.as (2023). Its address was removed on 2026-12-23, because it holds the engineer's handle and this public repository names no staff below the CEO and the founders.
 
 ## What this changed on the site
 
@@ -202,7 +202,6 @@ Glassdoor, Reddit, Medium, LeetCode, Quora, Zhihu, Dcard, PTT, Naukri and Taro r
 [redgate]: https://www.red-gate.com/blog/working/a-day-in-the-life-of-a-product-support-engineer/
 [leo]: https://leozzmc.github.io/en/posts/c0ef3a5f.html
 [gldev]: https://about.gitlab.com/blog/working-for-gitlab-a-support-engineers-perspective/
-[circle]: https://write.as/kelvintaywl/reflections-from-software-engineering-to-technical-support
 [labs]: https://jacobian.org/2021/dec/24/wst-labs/
 [school]: https://news.ycombinator.com/item?id=33360114
 [phcs]: https://posthog.com/handbook/people/hiring-process/sales-cs-hiring
