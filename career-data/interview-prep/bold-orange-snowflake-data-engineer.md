@@ -5,7 +5,7 @@
 **Report:** [084](../reports/084-bold-orange-2026-12-22.md)
 **Tracker:** #84, score 3.5/5, status Applied (applied 2026-12-22; as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews with content (read as search summaries; only the titles of 3 reports for non-engineering roles were seen), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 7 employer pages, 2 news and other (1 press release, 1 Glassdoor statistics page), plus the local evaluation report (0 candidate reports with content)
+**Sources:** 0 Glassdoor reviews with content (read as search summaries; only the titles of 3 reports for non-engineering roles were seen), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 7 employer pages, 2 news and other (1 press release, 1 Glassdoor statistics page), plus the local evaluation report (0 candidate reports with content)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, client-style presentation
 **Evidence strength:** Weak: Bold Orange publishes no interview steps and no candidate report exists for any engineering role; only the posting's duties and its no-AI rule are firm.
 

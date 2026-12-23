@@ -971,5 +971,213 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "aws-support-prep:net-40"
     ]
+  },
+  {
+    "id": "net-41",
+    "t": "networking",
+    "topics": [
+      "networking"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A laptop that has no IP address yet sends its first DHCP message. Which source and destination IP addresses does that packet carry?",
+    "o": [
+      "From 0.0.0.0 to 255.255.255.255",
+      "From 169.254.1.1 to the DHCP server's address",
+      "From the router's address to 255.255.255.255",
+      "From 127.0.0.1 to the router's address"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The laptop has no address and does not know where the DHCP server is. So it sends from 0.0.0.0, which means \"no address yet\", to 255.255.255.255, the broadcast for the local network. The message is UDP to port 67, the server's port, and the server answers to port 68.",
+    "w": [
+      "",
+      "A 169.254 address is what the laptop gives itself after no server answered, not what it uses for its first question. And it does not know the server's address yet.",
+      "The router's address belongs to the router. A laptop never sends with another device's address as its own.",
+      "127.0.0.1 never leaves the machine, so no DHCP server could hear it."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc2131.html",
+    "from": [
+      "question-bank-2026-12-23:net-41"
+    ]
+  },
+  {
+    "id": "net-42",
+    "t": "networking",
+    "topics": [
+      "networking"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A Windows user says they have no internet. Which command shows, in one output, the IP address, the default gateway, the DNS servers and whether the address came from DHCP?",
+    "o": [
+      "`ipconfig /all`",
+      "`ipconfig /flushdns`",
+      "`ping 8.8.8.8`",
+      "`tracert example.com`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "`ipconfig` without options shows the address, the mask and the gateway of each adapter. With `/all` it shows the full setup: the DHCP server, the lease, the DNS servers and the hardware address too. An address that starts with 169.254 there means that no DHCP server answered.",
+    "w": [
+      "",
+      "`/flushdns` empties the saved DNS answers. It changes something and shows no settings.",
+      "A ping tests whether one address answers. It shows none of the laptop's own settings.",
+      "`tracert` lists the routers on the way to a target. It does not show the laptop's settings."
+    ],
+    "s": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig",
+    "from": [
+      "question-bank-2026-12-23:net-42"
+    ]
+  },
+  {
+    "id": "net-43",
+    "t": "networking",
+    "topics": [
+      "networking"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "devops": "less",
+      "support": "more"
+    },
+    "q": "During a traceroute, a probe's TTL reaches zero at the third router. What does that router send back, which gives traceroute its third line?",
+    "o": [
+      "An ICMP Time Exceeded message",
+      "An ICMP Echo Reply",
+      "A TCP reset",
+      "An ICMP Port Unreachable message"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Each router lowers the TTL by one. A router that brings it to zero drops the packet and reports back with ICMP Time Exceeded, so its address appears as one line. traceroute raises the TTL by one for each step. On Linux, the target itself answers with Port Unreachable, because the probes go to unlikely UDP ports, and that ends the trace.",
+    "w": [
+      "",
+      "An Echo Reply is the answer to a ping. With Windows `tracert`, only the target sends it, not the routers on the way.",
+      "A router that drops a packet for its TTL does not answer for the target's port. A reset comes from the target, with `traceroute -T`.",
+      "Port Unreachable comes from the target at the end of the trace, not from a router in the middle."
+    ],
+    "s": "https://man7.org/linux/man-pages/man8/traceroute.8.html",
+    "from": [
+      "question-bank-2026-12-23:net-43"
+    ]
+  },
+  {
+    "id": "net-44",
+    "t": "networking",
+    "topics": [
+      "networking"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A PC with the address 10.0.1.20/24 pings 10.0.2.30. Which MAC address does the PC write as the destination of the frame that carries the ping?",
+    "o": [
+      "The MAC address of its default gateway, the router",
+      "The MAC address of 10.0.2.30",
+      "The broadcast address ff:ff:ff:ff:ff:ff",
+      "No MAC address, because ping works at the IP layer"
+    ],
+    "a": [
+      0
+    ],
+    "e": "10.0.2.30 is not in the PC's own /24, so the PC hands the packet to its router. It uses ARP to learn the router's MAC address and puts that on the frame. The IP destination stays 10.0.2.30. Each router on the way writes new MAC addresses for the next link, and the last one uses ARP for the target.",
+    "w": [
+      "",
+      "The PC cannot learn that address with ARP, because ARP works only inside its own network, and the target is in another one.",
+      "Broadcast is used for the ARP question, not for the ping itself.",
+      "Every IP packet on Ethernet travels inside a frame, and the frame needs a destination MAC address."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc1122.html",
+    "from": [
+      "question-bank-2026-12-23:net-44"
+    ]
+  },
+  {
+    "id": "net-45",
+    "t": "networking",
+    "topics": [
+      "networking"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "devops": "less",
+      "support": "more"
+    },
+    "q": "A team builds a live video call feature. Which transport fits the audio and video best, and why?",
+    "o": [
+      "UDP, because a late packet is useless and waiting for a resend would freeze the picture",
+      "TCP, because every frame of the call must arrive",
+      "UDP, because it encrypts the media and TCP does not",
+      "TCP, because it has less overhead than UDP"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Live media usually runs as RTP on top of UDP. A small loss shows as a short glitch, while TCP would hold all later data until the lost piece arrives again, which a person hears as a freeze. Recorded video is different: players fetch it in pieces over HTTP, so it rides on TCP or QUIC.",
+    "w": [
+      "",
+      "For a live call, a frame that arrives late is worth nothing. Waiting for it delays every frame after it.",
+      "UDP itself encrypts nothing. Encryption is added on top, with either transport.",
+      "TCP has more overhead than UDP: a handshake, acknowledgements and resends."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc3550.html",
+    "from": [
+      "question-bank-2026-12-23:net-45"
+    ]
+  },
+  {
+    "id": "net-46",
+    "t": "networking",
+    "topics": [
+      "networking"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "One user's Windows laptop drops off the Wi-Fi every few minutes. Colleagues in the same room on the same network have no trouble. Which first step fits best?",
+    "o": [
+      "Check that laptop's Wi-Fi adapter: its power saving setting and its driver",
+      "Restart the office access point for everyone",
+      "Ask the internet provider to check the line",
+      "Change the DNS servers for the whole office"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The network works for everyone else, so start with what is different: this one device. Power saving can switch the Wi-Fi adapter off, and an old driver can drop the link. Microsoft's own list also suggests forgetting the network and joining again, and trying the other band, 2.4 or 5 GHz.",
+    "w": [
+      "",
+      "The access point serves the colleagues well. Restarting it interrupts everyone and does not touch the laptop.",
+      "The line is shared by the whole room, and the others have no trouble.",
+      "DNS turns names into addresses. It does not make a laptop lose the Wi-Fi link."
+    ],
+    "s": "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3b-65a6-4d78-7f07eee84d2c",
+    "from": [
+      "question-bank-2026-12-23:net-46"
+    ]
   }
 ]);

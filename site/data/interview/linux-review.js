@@ -189,7 +189,10 @@
       { imp: "more", q: "What is the difference between a process and a thread?", m: "A process is a running program with its own memory. Threads are lines of work inside one process, and they share its memory.", s: "n-pthreads" },
       { imp: "more", q: "What is a zombie?", m: "A process that has ended, but its parent did not ask for the exit code yet. It uses no CPU and no memory, only a place in the process list.", s: "m-wait" },
       { imp: "more", q: "What is the difference between SIGTERM and SIGKILL?", m: "SIGTERM asks the program to end, so it can clean up. SIGKILL ends it at once, and the program can't catch it.", s: "m-signal" },
-      { imp: "less", q: "What is a system call?", m: "The way in which a program asks the kernel for something, for example to open a file or to send data.", s: "n-syscalls" }
+      { imp: "more", q: "What is a system call?", m: "The way in which a program asks the kernel for something, for example to open a file or to send data.", s: "n-syscalls" },
+      { imp: "more", q: "What is the difference between a zombie and an orphan?", m: "A zombie has ended, and its parent has not read the exit status. An orphan still runs, but its parent has ended, so PID 1 or a subreaper becomes its new parent.", s: "m-wait" },
+      { imp: "more", q: "Which signals can't be caught, blocked or ignored?", m: "SIGKILL and SIGSTOP. A blocked signal waits until it is unblocked; an ignored one is thrown away.", s: "m-signal" },
+      { imp: "less", q: "Show the last five logins.", c: "last -n 5", m: "Reads the history of logins. On Ubuntu 26.04 it comes from the package wtmpdb.", s: "m-last u-wtmpdb" }
     ] },
     { title: "Files, rights and disks", rows: [
       { imp: "more", q: "What do the columns of `ls -l` mean?", m: "Type and rights, number of hard links, owner, group, size in bytes, time of the last change, and the name.", s: "f-lsposix" },

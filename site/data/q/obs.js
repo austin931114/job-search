@@ -440,5 +440,77 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "solutions-prep:obs-14"
     ]
+  },
+  {
+    "id": "obs-15",
+    "t": "obs",
+    "topics": [
+      "obs"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "more",
+      "devops": "less"
+    },
+    "q": "A customer set up Datadog's PostgreSQL integration, but `datadog-agent status` doesn't list a postgres check at all. The only file in conf.d/postgres.d/ is conf.yaml.example, with their settings in it. What's wrong?",
+    "o": [
+      "The Agent reads conf.yaml, so the file has to be copied or renamed",
+      "The datadog user lacks the pg_monitor role",
+      "The API key is wrong, so the check can't start",
+      "Log collection is off in datadog.yaml"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Each integration's settings go in conf.d/NAME.d/conf.yaml. The .example file is only a template, so the Agent never loads it and the check doesn't appear. After renaming it, restart the Agent and run `datadog-agent configcheck` to see what it loaded.",
+    "w": [
+      "",
+      "A missing role makes the check fail with an error, but it would still be listed.",
+      "A wrong key stops data from arriving at Datadog. The check would still be listed in status.",
+      "Logs are a separate switch. Metrics checks run without it."
+    ],
+    "s": "https://docs.datadoghq.com/agent/configuration/agent-configuration-files/",
+    "from": [
+      "devops:obs-15"
+    ]
+  },
+  {
+    "id": "obs-16",
+    "t": "obs",
+    "topics": [
+      "obs"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "less",
+      "devops": "less"
+    },
+    "q": "A Splunk forwarder skips a new log file. Every file of this app starts with the same 300-byte header. Why?",
+    "o": [
+      "The forwarder knows a file by a checksum of its first 256 bytes, so it takes the new file for one it already read",
+      "Files with a header need a sourcetype before they can be read",
+      "The forwarder reads only files that are smaller than 256 bytes",
+      "The index is full, so new files wait"
+    ],
+    "a": [
+      0
+    ],
+    "e": "By default the checksum (CRC) covers the first 256 bytes, and the fishbucket keeps it with how far the file was read. Same start, same checksum. A larger initCrcLength or crcSalt = <SOURCE> tells the files apart, but both change the checksums, so data can be indexed again.",
+    "w": [
+      "",
+      "A sourcetype affects how events are parsed, not whether the file is read.",
+      "The 256 bytes are only what the checksum covers. Files of any size are read.",
+      "Nothing here says the index is full. The header explains it."
+    ],
+    "s": "https://lantern.splunk.com/Manage_Performance_and_Health/Understanding_file_monitoring_on_Splunk_Forwarders%3A_The_basics_of_fishbucket_and_CRC",
+    "from": [
+      "devops:obs-16"
+    ]
   }
 ]);

@@ -5,7 +5,7 @@
 **Report:** [008](../reports/008-backblaze-2026-12-16.md)
 **Tracker:** #8, score 4.3/5, status Applied (applied 2026-12-16 to req 342; as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 1 Glassdoor review (read as search summaries, none read in full; role and date not shown), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 7 employer pages, 14 news and other (4 investor relations releases, 9 news, research and legal pages, 1 employee review), plus the local evaluation report and research note (1 candidate report in all; its date is not shown)
+**Sources:** 1 Glassdoor review (read as search summaries, none read in full; role and date not shown), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 7 employer pages, 14 news and other (4 investor relations releases, 9 news, research and legal pages, 1 employee review), plus the local evaluation report and research note (1 candidate report in all; its date is not shown)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Medium: the employer prints the four conversations and what they ask, but no candidate report exists for any Backblaze solutions engineer role.
 

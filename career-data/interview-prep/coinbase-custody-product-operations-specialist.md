@@ -5,7 +5,7 @@
 **Report:** [138](../reports/138-coinbase-custody-ops-2026-12-22.md)
 **Tracker:** #138, score 3.4/5, status Applied, applied 2026-12-23 (as of 2026-12-23; [2] [17])
 **Researched:** 2026-12-23
-**Sources:** 1 Glassdoor review, 1 Blind post, 0 Reddit threads, 0 LeetCode Discuss posts, 1 other candidate report, 8 employer pages, 3 news and other (3 candidate reports in all, 3 of them from 2025 or 2026). Glassdoor refused every direct read, so the one Glassdoor review was read as a search summary; the Blind post and the prachub report were read in full. The Blind post shows no year; an earlier run dated it 2026. None of the 3 is for this team. coinbase.com and its Help Center refused direct reads, so Coinbase pages were read through Wayback Machine copies, and the Help Center only as a search summary. Reddit could not be searched.
+**Sources:** 1 Glassdoor review, 1 Blind post, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 1 other candidate report, 8 employer pages, 3 news and other (3 candidate reports in all, 3 of them from 2025 or 2026). Glassdoor refused every direct read, so the one Glassdoor review was read as a search summary; the Blind post and the prachub report were read in full. The Blind post shows no year; an earlier run dated it 2026. None of the 3 is for this team. coinbase.com and its Help Center refused direct reads, so Coinbase pages were read through Wayback Machine copies, and the Help Center only as a search summary. Reddit could not be searched.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Coinbase publishes the six steps that non-engineering roles like this one follow (2024 guide, still linked in December 2026), but no candidate report covers this team, so what each round asks is inferred from the posting.
 
@@ -37,20 +37,24 @@ Typical: about 5 steps after the application review (Coinbase says only about 5%
 - Likely [inferred from JD]: why custody operations; what you know about institutional crypto; the quarterly in-person sessions ([1]).
 - Ask here whether there is a work trial for this role, and what kind of scenario to expect ([4]).
 - Pay: the posted base is $95,030 to $111,800 plus equity and bonus eligibility ([1]). Decide your answer before the call.
+- Follow-up depth: not reported.
 - A strong answer: one minute on leading a 4-engineer team as technical lead and product owner on a financial modeling platform, your habit of verifying output, and automation with a person in control; then one honest sentence on crypto.
 
 ### Online assessment (Less important)
 - A short reasoning and culture test, scored against internal benchmarks ([4]). One 2026 report describes more questions than anyone can finish ([15]) [candidate reports only].
+- Follow-up depth: not reported (a timed test).
 - Prepare: one timed reasoning practice set, so the speed does not surprise you.
 
 ### The 1:1 interviews (More important)
 - Not reported for this team. A 2025 posting for a Senior Associate on the same team listed workflows for product operations and support teams, launch support (asset management, internal readiness, client experience), procedures, internal databases and triage of feature requests (removed 2025-11-24; [9]).
 - Likely questions [inferred from JD]: assess the client and internal impact of a change; write a procedure or a client notice; track dependencies to a documented close; say when you stop and escalate; reconcile supported-asset data by entity against approved sources; use AI or automation that cuts manual work without weakening a control.
+- Follow-up depth: not reported.
 - A strong answer: [Leadership] Technical lead and product owner at Proptimal for owners and handoffs; [Finance] Excel export for a financial modeling platform for evidence (verified against IronCalc recalculation, workbook builds 35% faster). Report 138 also suggests a time you stopped an automated step because a check failed ([2]); no story-bank story has that exact shape, so use it only if you have a true one.
 
 ### Work trial (More important)
 - Format: a scenario, a solution and 10 to 15 minutes of presenting to the panel ([4]) [2024 source].
 - Plausible scenarios [inferred from JD]: a readiness plan for a Vault feature launch; a plan to delist or migrate an asset; reconciling a supported-asset list across entities.
+- Follow-up depth: about 10 to 15 minutes of presenting leaves the rest of the 30-minute call for the panel's questions ([4]) [2024 source]. How hard they push is not reported.
 - A strong answer: one page with named owners, the impact on clients and on internal teams, testing and approvals, Legal and Compliance checkpoints, a client notice with cut-off times, go-live monitoring, an escalation or rollback step, and a decision record. Keep the presentation inside 10 to 15 minutes and leave time for questions.
 
 ## Values and the behavioral round (More important)
@@ -102,15 +106,15 @@ In order of importance:
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: supported-asset data reconciled against approved sources.
 - More important: [Find risks before they hurt](../../site/subject.html?id=ready) `ready`: name the biggest risks in a launch plan.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: AI or automation without weakening controls.
-- Less important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: mission, tenets and crypto interest.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why custody, honestly.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the gaps are launch coordination and custody; report 138 calls it the right level with the wrong background so far.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the tenet questions.
 - Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: client impact for non-technical partners.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: client updates during a disruption.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`: trackers and spreadsheets are required; already a strength.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`: the reasoning assessment.
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how operations and program loops run.
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: report 138 expects no coding test, and Coinbase gives CodeSignal only to Product, Engineering and Design ([2] [4]).
+- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer says so. Coinbase's guide gives coding tests (CodeSignal, live coding) only to Product, Engineering and Design roles, and other roles get a work trial ([4]); report 138 also expects no coding test ([2]).
 
 Missing from the site:
 - Institutional crypto custody basics: qualified custodian, hot and cold wallets, multi-party approval (quorum), staking, stablecoins such as USDC, and what a SOC 1 Type II report on a custodian's controls means: no match for custodian, cold wallet, staking, stablecoin or SOC 1 (the only "custody" pages are about data center drives, and "quorum" appears only for Kafka).

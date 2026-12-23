@@ -468,5 +468,41 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "devops:sre-13"
     ]
+  },
+  {
+    "id": "sre-14",
+    "t": "sre",
+    "topics": [
+      "sre"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "less",
+      "devops": "more"
+    },
+    "q": "A Datadog monitor on a cloud metric keeps sending No Data alerts, but the graph fills in a few minutes later. What's the fix?",
+    "o": [
+      "Add an evaluation delay, so the monitor waits for late data",
+      "Set the monitor to treat no data as zero",
+      "Turn off the no-data notification for this monitor",
+      "Lower the threshold, so the alert fires less often"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The data isn't missing, it's late, which is common for metrics backfilled from a cloud provider. An evaluation delay makes the monitor look at a window that has filled in. Datadog suggests 15 minutes (900 seconds) for such metrics.",
+    "w": [
+      "",
+      "Counting late data as zero turns a delay into a false drop.",
+      "Then a host that really stops sending goes unnoticed.",
+      "The threshold isn't the problem. The data simply isn't there yet when the monitor checks."
+    ],
+    "s": "https://docs.datadoghq.com/monitors/configuration/",
+    "from": [
+      "devops:sre-14"
+    ]
   }
 ]);

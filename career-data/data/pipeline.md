@@ -163,6 +163,52 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 
 
 
+- [ ] https://jobs.ashbyhq.com/stuut-ai/95105e73-a609-4084-9ff8-343c4a296f7c | stuut-ai | Sales Engineer | Remote · New York City · United States | 200000-240000 USD | posted: 2026-12-23
+- [ ] https://jobs.ashbyhq.com/omni/2c10b34f-3274-48e9-8ff4-a0d3a0682c9f | omni | AI Engineer | Remote - US · United States | 160000-270000 USD | posted: 2026-12-23
+- [ ] https://jobs.ashbyhq.com/workyard/57145b03-30c4-4b2a-8be5-8f7f2609450b | workyard | Software Implementation Specialist (United States) | United States - Remote · San Francisco Bay Area | posted: 2026-12-23
+- [ ] https://frontlinecallcenter.bamboohr.com/careers/224 | frontlinecallcenter | Remote - Bilingual Call Center Representative (FL,GA,MI,NC,PA,SC,TX,VA ONLY) | Charleston, South Carolina, United States, Remote | posted: 2026-12-23
+- [ ] https://frontlinecallcenter.bamboohr.com/careers/225 | frontlinecallcenter | Remote - Bilingual Call Center Representative (FL,GA,MI,NC,PA,SC,TX,VA ONLY) | Dallas, Texas, United States, Remote | posted: 2026-12-23
+- [ ] https://frontlinecallcenter.bamboohr.com/careers/226 | frontlinecallcenter | Bilingual (REMOTE) Customer Representative | Miami, Florida, United States, Remote | posted: 2026-12-23
+- [ ] https://frontlinecallcenter.bamboohr.com/careers/227 | frontlinecallcenter | Work from home opportunity: Bilingual Customer Service Representative | El Paso, Texas, United States, Remote | posted: 2026-12-23
+- [ ] https://orases.bamboohr.com/careers/82 | orases | Digital Project Coordinator | Frederick, Maryland, United States, Remote | posted: 2026-12-23
+- [ ] https://wambi.bamboohr.com/careers/90 | wambi | DevOps Engineer | United States, Remote | posted: 2026-12-23
+- [ ] https://wambi.bamboohr.com/careers/91 | wambi | DevOps Engineer - Contract, Remote | United States, Remote | posted: 2026-12-23
+- [ ] https://jobs.ashbyhq.com/runetech/5fd4436c-5a86-41a3-9951-891baee9a291 | runetech | Backend Software Engineer-SAGA | Rosslyn, VA · Arlington · United States | 190000-230000 USD | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/meridianlink/1deaeb67-7eba-4e1f-80be-0ecffd7e6f5e | meridianlink | Software Engineer (L2)- Tazworks OBS | US Remote · United States | 92960-146800 USD | posted: 2026-12-22
+- [ ] https://recruiting.paylocity.com/Recruiting/Jobs/Details/4752338 | Central BDC Enterprises LLC | Bilingual Service BDC Agent (Inbound) – Remote | United States, Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/sardine/aabc3a3d-b468-4b08-bad5-11cb31175a09 | sardine | Fraud Ops Analyst | North America · United States · Remote | 130000-165000 CAD | posted: 2026-12-22
+- [ ] https://recruiting.paylocity.com/Recruiting/Jobs/Details/4717540 | Classlink Inc | Agentic Data Engineer, IC3 | United States, Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/talkiatry/72a1a9f0-8748-41b4-a921-ccd553c0e49e | talkiatry | Clinical AI Lead | Remote · United States | posted: 2026-12-22
+- [ ] https://jobs.lever.co/agile-defense/89a54c17-fa37-4892-8d0c-cd8232c08797 | agile-defense | AI Technical Lead | New Orleans, LA; Remote | posted: 2026-12-22
+- [ ] https://recruiting.paylocity.com/Recruiting/Jobs/Details/4751703 | Mindray North America | Associate Install Project Manager | Based Anywhere in U.S., Remote | posted: 2026-12-22
+- [ ] https://jobs.lever.co/proof/59e3d3fa-0c31-4a62-b1c2-c6e56c3c56fd | proof | Enterprise Customer Success Manager | United States; Remote | 150000-225000 USD | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/2c767bfe-1620-4ba5-aa4c-da93d66d91d6 | bjakcareer | Mobile Application Developer - AI Finance Agent | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/9aa136eb-bc3e-49a1-9219-ecc871a5b439 | bjakcareer | Mobile Developer - AI Finance Agent | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/c10ae2b7-062d-4ff3-ac8d-8d04b7c4be56 | bjakcareer | Mobile Engineer - AI Finance Agent | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/c223b948-9010-41d4-9b72-7eb589e05270 | bjakcareer | Product Engineer - AI Neobank | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/15208263-3224-4298-98f0-a1606544afda | bjakcareer | Product Manager - AI Neobank App | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/12bc7213-c111-4409-8981-692397684bdc | bjakcareer | Product Manager - AI Finance | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/f479c65b-d0e9-440c-b9dc-2e74e4f81814 | bjakcareer | Product Owner, Technical - AI Stockbroking | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/e920c25a-5f84-43a6-8190-a09df0f5e02e | bjakcareer | Product Owner, Technical - AI Investing | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/31ee3ad8-8846-4a58-821e-60acdfcbd4af | bjakcareer | Product Engineer - AI Investing | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/df9752dd-fc29-4da6-86e1-9107b8f78f5d | bjakcareer | Product Owner, Technical - AI Neobank | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/c006d982-419a-41f1-b678-167afa936700 | bjakcareer | Product Lead - AI Finance | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/c44ad886-0bc7-407a-8e8f-d7d359da269a | bjakcareer | Product Lead - AI Stockbroking | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/4f5d70f6-1d66-44b3-9e45-d80bbf223c2d | bjakcareer | Product Manager - AI Investing | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/b89cc741-b81b-4bcc-89e3-ba747afa5707 | bjakcareer | Product Engineer - AI Finance | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/609083d0-0de9-4266-98ea-e48d3ba15fcd | bjakcareer | Product Manager - AI Stockbroking | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/425e4ad4-76be-4965-b611-504b5569f602 | bjakcareer | Product Lead - AI Investing | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/b84ad6ef-1eb3-494a-b7aa-92d7f696aa9f | bjakcareer | Product Owner, Technical - AI Finance | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/cb3fc4c9-0df6-4e09-8d2a-34b3552eb1d9 | bjakcareer | Product Engineer - AI Stockbroking | United States · Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/bjakcareer/a2067546-150b-4858-a60a-c0976be87a00 | bjakcareer | Product Lead - AI Neobank App | United States · Remote | posted: 2026-12-22
+- [ ] https://comeandsee.bamboohr.com/careers/88 | comeandsee | Global Content Project Manager - Temp FT | Colorado Springs, Colorado, United States, Remote | posted: 2026-12-22
+- [ ] https://lightingmaintenance.bamboohr.com/careers/404 | lightingmaintenance | Project Manager/ Estimator | Alexandria, Virginia | posted: 2026-12-22
+- [ ] https://pulselearning.bamboohr.com/careers/225 | pulselearning | AI Learning Transformation Lead | Dallas, Texas, United States, Remote | posted: 2026-12-22
+- [ ] https://pulselearning.bamboohr.com/careers/226 | pulselearning | AI Learning Transformation Lead | Orlando, Florida, United States, Remote | posted: 2026-12-22
+- [ ] https://pulselearning.bamboohr.com/careers/227 | pulselearning | AI Learning Transformation Lead | Atlanta, Georgia, United States, Remote | posted: 2026-12-22
+- [ ] https://sans.bamboohr.com/careers/618 | sans | Event Planner, Internal Meetings & Engagements | United States, Remote | posted: 2026-12-22
+- [ ] https://jobs.ashbyhq.com/cruxclimate/b33685ab-230d-472e-9732-0335af9072e6 | cruxclimate | AI Operator Lead | Remote (US) · United States | posted: 2026-12-21
+
 ## Processed
 
 - [x] #156 | https://job-boards.greenhouse.io/telnyx54/jobs/8240985003 | Telnyx | Forward Deployed Engineer, GTM (RevOps) | 4.2/5 | PDF ✅

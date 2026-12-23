@@ -556,5 +556,375 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "dc-it-2026-12-23:foia"
     ]
+  },
+  {
+    "id": "stop-code",
+    "term": "Stop code",
+    "full": "Windows stop error (blue screen)",
+    "topic": "itsupport",
+    "match": [
+      "stop code",
+      "stop error",
+      "blue screen",
+      "BSOD"
+    ],
+    "short": "The name or number on a Windows blue screen that says what kind of failure stopped the system.",
+    "more": "Microsoft says about 70 percent of stop errors come from drivers made by other companies, about 10 percent from hardware and about 5 percent from Microsoft's own code. Write the code down, then ask what changed.",
+    "ex": "A blue screen started after a new docking station driver; rolling the driver back stops it.",
+    "test": "Know the first steps: stop code, what changed, Event Viewer, updates, Safe Mode, the dump file.",
+    "see": [
+      "minidump",
+      "clean-boot"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:stop-code"
+    ]
+  },
+  {
+    "id": "minidump",
+    "term": "Memory dump",
+    "full": "Windows memory dump file",
+    "topic": "itsupport",
+    "local": true,
+    "match": [
+      "minidump",
+      "memory dump",
+      "dump file",
+      "dump files"
+    ],
+    "short": "A file in which Windows saves what was in memory when it stopped, so a debugger can find the cause.",
+    "more": "A small memory dump, 256 KB, goes to `%SystemRoot%\\Minidump`; a kernel or complete dump to `%SystemRoot%\\MEMORY.DMP`. In WinDbg, `!analyze -v` names the likely driver. For an app that crashes, Windows Error Reporting can keep dumps in `%LOCALAPPDATA%\\CrashDumps` once an admin turns that on.",
+    "ex": "The help desk collects the minidump and the stop code and attaches them to the ticket for the next level.",
+    "test": "Know where the small dump goes and what reads it.",
+    "see": [
+      "stop-code"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:minidump"
+    ]
+  },
+  {
+    "id": "clean-boot",
+    "term": "Clean boot",
+    "topic": "itsupport",
+    "match": [
+      "clean boot"
+    ],
+    "short": "Starting Windows without other companies' services and startup apps, to find a program that conflicts with another.",
+    "more": "In `msconfig`, on the Services tab, select Hide all Microsoft services and Disable all; turn off the startup apps in Task Manager; restart. If the problem is gone, turn half of them back on at a time until it returns.",
+    "ex": "An app that crashes at launch works after a clean boot, so a background program conflicts with it.",
+    "vs": "Safe Mode also leaves out drivers; a clean boot keeps Windows' own services and drivers.",
+    "test": "Know the steps and how to find the culprit by halves.",
+    "see": [
+      "stop-code",
+      "system-file-checker"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:clean-boot"
+    ]
+  },
+  {
+    "id": "system-file-checker",
+    "term": "System File Checker",
+    "full": "SFC, with DISM",
+    "topic": "itsupport",
+    "match": [
+      "System File Checker",
+      "sfc /scannow"
+    ],
+    "short": "A Windows tool, `sfc /scannow`, that checks the system files and replaces damaged ones.",
+    "more": "Microsoft suggests running `DISM.exe /Online /Cleanup-image /Restorehealth` first, which repairs the store of good files, then SFC, both from an administrator command prompt. SFC writes its findings to `%windir%\\Logs\\CBS\\CBS.log`.",
+    "ex": "Windows tools crash at random after a failed update; DISM and then SFC repair the files.",
+    "test": "Know the order: DISM, then SFC.",
+    "see": [
+      "clean-boot"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:system-file-checker"
+    ]
+  },
+  {
+    "id": "recoverable-items",
+    "term": "Recoverable Items",
+    "full": "Exchange Online Recoverable Items folder",
+    "topic": "itsupport",
+    "match": [
+      "Recoverable Items",
+      "Recover Deleted Items"
+    ],
+    "short": "A hidden folder in each Exchange mailbox that keeps mail deleted from Deleted Items for a time.",
+    "more": "Exchange Online keeps it there for 14 days by default, and up to 30 if an admin sets it. Users restore it with Recover Deleted Items in Outlook or Outlook on the web. After they purge it, only an admin can find it, with eDiscovery, if single item recovery or a hold is on.",
+    "ex": "A user emptied Deleted Items on Monday and restores the message on Thursday without calling IT.",
+    "test": "Know the 14-day default and what the user can do alone.",
+    "see": [
+      "cached-exchange-mode"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:recoverable-items"
+    ]
+  },
+  {
+    "id": "cached-exchange-mode",
+    "term": "Cached Exchange Mode",
+    "topic": "itsupport",
+    "match": [
+      "Cached Exchange Mode",
+      "cached mode"
+    ],
+    "short": "An Outlook setting that keeps a copy of the mailbox on the computer, so the user can work when the network is slow or down.",
+    "more": "By default 12 months of mail are kept offline. It is set under File, Account Settings, Change, and Outlook must restart. In online mode, Outlook works only with the server's copy. The new Outlook for Windows does not have it.",
+    "ex": "A user who travels gets Cached Exchange Mode so mail works on a bad connection.",
+    "vs": "Online mode needs the connection all the time.",
+    "test": "Know what it keeps, where it is set, and the 12-month default.",
+    "see": [
+      "autodiscover"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:cached-exchange-mode"
+    ]
+  },
+  {
+    "id": "autodiscover",
+    "term": "Autodiscover",
+    "topic": "itsupport",
+    "match": [
+      "Autodiscover"
+    ],
+    "short": "The Exchange service that tells Outlook where the mailbox is and how to connect, from only the email address and password.",
+    "more": "Domain-joined computers find it through a service connection point in Active Directory; from outside, through DNS, usually a CNAME record for autodiscover. It also gives Outlook the addresses for free/busy, the offline address book and Out of Office. The Microsoft Remote Connectivity Analyzer tests it.",
+    "ex": "After a mailbox moves, Outlook asks Autodiscover again and updates its profile by itself.",
+    "test": "Know what breaks without the DNS record.",
+    "see": [
+      "free-busy",
+      "cached-exchange-mode"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:autodiscover"
+    ]
+  },
+  {
+    "id": "free-busy",
+    "term": "Free/busy",
+    "topic": "itsupport",
+    "match": [
+      "free/busy"
+    ],
+    "short": "Whether a person is free or busy at each time, as their calendar shows it, so others can find a meeting time.",
+    "more": "Sharing it with another organization needs an organization relationship set up by admins. Sharing policies decide what a user may share outside: time only; time, subject and location; or all details.",
+    "ex": "Booking a meeting shows a colleague's busy hours without the meeting titles.",
+    "test": "Know the difference between an organization relationship and a sharing policy.",
+    "see": [
+      "autodiscover"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:free-busy"
+    ]
+  },
+  {
+    "id": "mfa-fatigue",
+    "term": "MFA fatigue",
+    "full": "Repeated MFA approval prompts",
+    "topic": "itsupport",
+    "match": [
+      "MFA fatigue",
+      "number matching"
+    ],
+    "short": "An attack in which someone with a stolen password sends approval prompt after prompt until the user approves one.",
+    "more": "Number matching, on for all Microsoft Authenticator push prompts, makes the user type a number from the sign-in screen, which the user does not see if they did not start the sign-in. Users should deny the prompts and report them; with Report suspicious activity on, the user is marked high risk.",
+    "ex": "A user's phone buzzes at night with sign-in requests they never made.",
+    "test": "Know why the password must change and the sessions be revoked.",
+    "see": [
+      "revoke-sessions",
+      "mfa"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:mfa-fatigue"
+    ]
+  },
+  {
+    "id": "revoke-sessions",
+    "term": "Revoke sessions",
+    "topic": "itsupport",
+    "match": [
+      "Revoke sessions",
+      "revoke the sessions",
+      "Revoke-MgUserSignInSession"
+    ],
+    "short": "Making a user's existing sign-in tokens invalid, so that every app has to sign in again.",
+    "more": "A password reset stops new sign-ins, but access tokens last an hour by default and refresh tokens get new ones. Revoke sessions on the user's page in the Microsoft Entra admin center, or run `Revoke-MgUserSignInSession`.",
+    "ex": "After a stolen sign-in: new password, revoke sessions, then check the sign-in logs.",
+    "test": "Say why a password reset alone is not enough.",
+    "see": [
+      "mfa-fatigue",
+      "refresh-token"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:revoke-sessions"
+    ]
+  },
+  {
+    "id": "compliance-policy",
+    "term": "Compliance policy",
+    "full": "Intune device compliance policy",
+    "topic": "itsupport",
+    "match": [
+      "compliance policy",
+      "compliance policies"
+    ],
+    "short": "Rules in Intune that a device must meet to count as compliant, such as a minimum OS version.",
+    "more": "A device that fails is marked noncompliant, and actions can follow: an email to the user, a remote lock, or marking it for retirement. Conditional Access can block work resources on noncompliant devices. By default, a device with no compliance policy counts as compliant.",
+    "ex": "A laptop on an old Windows version loses access to email until it updates.",
+    "vs": "Configuration policies set features and settings; compliance policies check them.",
+    "test": "Know the default for devices without a policy.",
+    "see": [
+      "intune",
+      "conditional-access"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:compliance-policy"
+    ]
+  },
+  {
+    "id": "quick-assist",
+    "term": "Quick Assist",
+    "topic": "itsupport",
+    "match": [
+      "Quick Assist"
+    ],
+    "short": "Windows' built-in tool for letting a helper see, and with permission control, a user's screen.",
+    "more": "The helper signs in, selects Help someone and gets a time-limited code, which the user enters. The user then allows screen sharing, and allows control if the helper asks. Microsoft suggests Remote Help instead inside one organization.",
+    "ex": "Ctrl + Windows + Q opens it.",
+    "vs": "Remote Help adds work accounts on both sides, roles, compliance warnings and audit logs.",
+    "test": "Know who makes the code and what the user must allow.",
+    "see": [
+      "remote-help"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:quick-assist"
+    ]
+  },
+  {
+    "id": "remote-help",
+    "term": "Remote Help",
+    "full": "Microsoft Intune Remote Help",
+    "topic": "itsupport",
+    "match": [
+      "Remote Help"
+    ],
+    "short": "Intune's remote support tool, used inside one organization, with work accounts on both sides.",
+    "more": "Admins decide who may help whom and with which actions; the helper sees a warning if the device is not compliant; sessions are kept in reports and audit logs. With elevation allowed, the helper can answer User Account Control prompts.",
+    "ex": "A help desk uses Remote Help to install a printer driver that needs an administrator.",
+    "vs": "Quick Assist needs no setup, but has no roles or audit of its own.",
+    "test": "Name two things it adds over Quick Assist.",
+    "see": [
+      "quick-assist",
+      "intune"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:remote-help"
+    ]
+  },
+  {
+    "id": "phishing",
+    "term": "Phishing",
+    "topic": "itsupport",
+    "match": [
+      "phishing"
+    ],
+    "short": "A message that pretends to come from someone trusted, to steal a password or money, or to plant malware.",
+    "more": "CISA's signs: a sender address that imitates a known one, a false sense of urgency, a request for account details, a link whose real address does not match its text, and an unexpected attachment. Check through a channel you already know, and report it.",
+    "ex": "\"Your mailbox is full, sign in here within an hour\", with a link to a look-alike domain.",
+    "test": "Name three signs, and what to do if the user already typed a password.",
+    "see": [
+      "mfa-fatigue",
+      "revoke-sessions"
+    ],
+    "topics": [
+      "itsupport"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:phishing"
+    ]
   }
 ]);

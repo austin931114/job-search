@@ -5,7 +5,7 @@
 **Report:** [062](../reports/062-bjak-2026-12-21.md)
 **Tracker:** #62, score 3.8/5, status Applied (applied 2026-12-22; as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** about 9 Glassdoor reviews (read as search summaries, none read in full; some may overlap), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 5 employer pages, 7 news and other (4 news, 1 set of employee reviews, 2 job aggregators), plus the local evaluation reports (about 9 candidate reports in all, all of them from 2025 or 2026)
+**Sources:** about 9 Glassdoor reviews (read as search summaries, none read in full; some may overlap), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 5 employer pages, 7 news and other (4 news, 1 set of employee reviews, 2 job aggregators), plus the local evaluation reports (about 9 candidate reports in all, all of them from 2025 or 2026)
 **Audiences covered:** online-test, peer-tech, founder-or-CEO (an HR call shows up in some candidate reports)
 **Evidence strength:** Medium: the posting prints the three steps; about 9 candidate reports exist, all Glassdoor search summaries for other titles and mostly other regions, none from a US Applied AI Engineer.
 
@@ -37,18 +37,20 @@ No report covers a US Applied AI Engineer. The test and interview details come f
 - What they probe: build a heap from scratch and solve a shortest-path problem on a graph (AI Engineer); hard LeetCode-style problems, system design and AI and ML multiple choice in 3 hours (computer vision); two LeetCode-style problems plus two tests on ML and PyTorch (AI and ML); generic question banks not tied to the job (AI Engineer Intern); one hard problem in 45 minutes with no hints (fullstack) [candidate reports only, 5 of about 9] (as of 2025 to 2026; [10] to [14]).
 - After the test, one AI Engineer candidate heard nothing on the result, and a booked HR interview did not happen [candidate reports only] ([10] [11]).
 - Which kind this role gets (a test or a practical build), how long it is, and whether AI tools are allowed: not reported. Ask the recruiter.
+- Follow-up depth: not reported. One fullstack candidate got a single hard problem in 45 minutes with no hints [candidate reports only] ([14]).
 - What a strong answer shows:
   - Python solutions explained as you go: the plan, the code, then the time and space cost. Know how a heap works inside (push, pop, heapify) and when to reach for `heapq`; breadth-first search for unweighted paths, Dijkstra with a heap for weighted ones [inferred from candidate reports].
   - ML in plain words (overfitting, precision and recall, train and test splits). PyTorch is in your CV skills list, so refresh tensors, a training loop, the loss and the optimizer (cv.md).
   - If it is a practical task: something small that works, with a few test cases and a note on what it does not do, since the posting rejects AI treated as demos (as of 2026-12-21; [1]).
 
 ### Technical interview (More important)
-- What they probe: live coding and a system design discussion; one candidate was asked to open their own project code and show they understood async functions [candidate reports only] ([13]). How far the follow-ups went: not reported.
+- What they probe: live coding and a system design discussion [candidate reports only] ([13]).
 - Language: the posting asks for strong coding in Python, TypeScript, JavaScript or a similar stack (as of 2026-12-21; [1]), and the application form asked whether you used Node.js at work ([18]). One AI and ML candidate asked why the interview turned to Node.js rather than Python [candidate reports only] ([11]).
 - Likely questions [inferred from JD]:
   - Design an onboarding or KYC review agent: retrieval over policy documents, tool calls, an evaluation set, guardrails and a hand-off to a person.
   - How do you keep a wrong number or an invented fact away from a user, and what are your latency and cost budgets per call?
   - Which step of a workflow should stay a rule or a human review? The posting asks for good judgement on what should not be automated (as of 2026-12-21; [1]).
+- Follow-up depth: not reported, except one candidate who was asked to open their own project code and show they understood its async functions [candidate reports only] ([13]).
 - What a strong answer shows:
   - Evidence instead of claims: the posting rules out people who "overclaim AI impact without evidence" ([1]). Give the number and how you measured it.
   - Your own code, ready on screen: the Proptimal agent's streaming (SSE), tool calls and approval step, and why a deterministic engine computes every number (cv.md; [18]).
@@ -58,6 +60,7 @@ No report covers a US Applied AI Engineer. The test and interview details come f
 - What it asks: not reported. One summary says only that the last round was with the CEO [candidate reports only] ([13]).
 - Which CEO: BJAK's founder is Wei Low (Bloomberg calls him founder; another outlet calls him founder and chief executive) (as of 2025-12; [6] [9]); BJAK Malaysia has its own CEO, Ronald Lim, per a November 2025 press release ([8]); and the US board lists open CEO seats for AI Finance, AI Investing, AI Neobank and AI Stockbroking (as of 2026-12-23; [3]). It may be the founder or a business-line CEO not yet hired [inferred from [3]]. Ask the recruiter.
 - Likely focus [inferred from JD and [4]]: the posting's section called The Bar, a career highlight where you personally helped build, ship or scale a serious system (as of 2026-12-21; [1]); speed; directness; honesty about what AI cannot do.
+- Follow-up depth: not reported.
 - What a strong answer shows: one highlight in two minutes (the problem, your own part, the number, what you would change), and short, direct answers on results, cost and risk.
 
 ## Values and the behavioral round (Less important)
@@ -105,12 +108,13 @@ In order of importance:
 - Less important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: candidates describe a system design talk in the technical interview.
 - Less important: [Machine learning basics](../../site/subject.html?id=ml) `ml`: ML and PyTorch questions in one AI test report.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: if the first step is a practical task.
-- Less important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: its page holds JavaScript basics (one thread, promises, fetch), and Node.js came up for one candidate.
+- Less important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: TypeScript and JavaScript are named and Node.js came up for one candidate, while cv.md lists Next.js and React but not the languages; answer at your true level.
 - Less important: [Why did you build it that way?](../../site/subject.html?id=why-that) `why-that`: defend the design of your own agent.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: for KYC and banking questions beyond your experience.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: if the practical task is a longer build.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: ask the rules before the test.
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: it has a row on BJAK's printed steps.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: no US posting shows pay, and the report says it may be below US norms; ask for the range first.
 
 Missing from the site:
 - KYC and AML basics for an agent (identity and document checks, sanctions screening, an audit trail, and which steps need a person): the posting names KYC and risk review, and no subject mentions KYC.
@@ -120,10 +124,10 @@ Missing from the site:
 
 ## Gaps and how to answer them (Less important)
 
-- Evaluations and guardrails (partial in the report; [18]): "I measured every AI feature I shipped, for example patent classification accuracy from 62% to 71% and extraction checked row by row, but my CV names no evaluation framework. Here is the test set I would build for a KYC reviewer." If your form answer on AI evaluation frameworks comes up, name only a tool you really used.
+- Evaluations and guardrails (partial in the report; [18]): "I measured every AI feature I shipped, for example patent classification accuracy from 62% to 71% and extraction checked row by row, but my CV names no evaluation framework. Here is the test set I would build for a KYC reviewer."
 - The coding test (risk in the report; [18]): there is no shortcut. Practice timed problems in Python; if stuck, write a correct slower version first and say how you would improve it.
 - KYC, fraud and banking: the report rates your fintech fit strong through the Proptimal financial modeling agent, a crypto market-data agent and support automation ([18]), but none of it is KYC. Say so, and point to the same pattern: documents in, checks, a person approves.
-- Node.js and TypeScript: the form asked about Node.js, and the report lists Next.js and React for you ([18]). Be ready to read and fix a small async function in JavaScript or TypeScript.
+- Form answers that cv.md does not show (report 062; [18]): the form asked about Node.js at work and about AI evaluation frameworks, and the report notes that cv.md backs neither answer. Be ready with one true example of each, name only tools you really used, and say plainly where your experience ends. Expect to read a small async function in JavaScript or TypeScript; the report lists Next.js and React for you.
 - Pay is not posted ([1] [18]): the form did not ask for pay. If the recruiter asks, use your standing answer (see the evaluation report, Block D) and ask for their range first.
 - Mass posting and two applications (risk in the report; [18]): if asked, say both postings fit your agent and finance work, and ask which team fits you best.
 

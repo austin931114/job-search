@@ -5,7 +5,7 @@
 **Report:** [139](../reports/139-beam-2026-12-22.md)
 **Tracker:** #139, score 3.5/5, status Applied (applied 2026-12-23; as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews (none found; search results were read as search summaries, and one "Beam (UK)" page surfaced but was not read and may be another company), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 6 employer pages, 7 news and other (1 news report, 2 job board copies of older Beam postings, 1 set of UK public contract notices, 1 funding profile, 1 podcast listing, 1 unread Glassdoor page), plus the local evaluation report (0 candidate reports in all)
+**Sources:** 0 Glassdoor reviews (none found; search results were read as search summaries, and one "Beam (UK)" page surfaced but was not read and may be another company), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 6 employer pages, 7 news and other (1 news report, 2 job board copies of older Beam postings, 1 set of UK public contract notices, 1 funding profile, 1 podcast listing, 1 unread Glassdoor page), plus the local evaluation report (0 candidate reports in all)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed, founder
 **Evidence strength:** Medium: Beam publishes its four stages and its other US postings print concrete steps, but no candidate report exists for any Beam role.
 

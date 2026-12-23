@@ -432,5 +432,41 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "devops:dkr-12"
     ]
+  },
+  {
+    "id": "dkr-13",
+    "t": "docker",
+    "topics": [
+      "docker"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "less",
+      "devops": "more"
+    },
+    "q": "In Compose, the app has `depends_on: [db]`, yet it still fails at start because the database isn't ready. What fixes the start order?",
+    "o": [
+      "A healthcheck on db, and `condition: service_healthy` under the app's depends_on",
+      "A restart policy of `always` on the database",
+      "Putting db first in compose.yaml",
+      "A user-defined network between the two services"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Plain depends_on waits only until the database container is running, not until it's ready. With a healthcheck and the condition service_healthy, Compose starts the app once the database reports healthy. The app should still retry, because the database can go away later.",
+    "w": [
+      "",
+      "A restart policy acts after a container stops. It doesn't make the app wait.",
+      "The order in the file doesn't decide the start order.",
+      "Compose already puts both on one network. Reaching the database isn't the problem."
+    ],
+    "s": "https://docs.docker.com/compose/how-tos/startup-order/",
+    "from": [
+      "devops:dkr-13"
+    ]
   }
 ]);

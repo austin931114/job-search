@@ -1069,5 +1069,369 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "from": [
    "support-reports:scr-29"
   ]
+ },
+ {
+  "id": "scr-30",
+  "t": "scripts",
+  "topics": [
+   "scripts"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "more",
+   "devops": "more"
+  },
+  "q": "This crontab line runs a cleanup every 5 minutes. Some runs take 12 minutes. What does `flock -n` change?",
+  "x": "*/5 * * * * flock -n /var/lock/cleanup.lock /usr/local/bin/cleanup.sh",
+  "o": [
+   "A new run that finds the lock taken gives up at once, so two cleanups never run at the same time",
+   "A new run waits until the old one ends, and then starts",
+   "Nothing: cron already skips a run while the last one is still going",
+   "The old run is stopped, so that the new one can start"
+  ],
+  "a": [
+   0
+  ],
+  "e": "`flock -n` takes the lock or fails at once (exit code 1 by default) instead of waiting. Without it, cron starts another copy every 5 minutes, and two cleanups may work on the same files. `*/5` in the first field means every 5 minutes. cron mails a job's output to its owner, or to `MAILTO`, so send the output to a log file if nobody reads that mail.",
+  "w": [
+   "",
+   "That is `flock` without `-n`: it waits. The runs would pile up one behind the other.",
+   "cron starts the job on time, whatever the last run is doing.",
+   "`flock` never stops the process that holds the lock."
+  ],
+  "s": "https://man7.org/linux/man-pages/man1/flock.1.html",
+  "from": [
+   "support-infra-2026-12-23:scr-30"
+  ]
+ },
+ {
+  "id": "scr-31",
+  "t": "scripts",
+  "topics": [
+   "scripts"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "more",
+   "devops": "more"
+  },
+  "q": "A service dies a few times a week. A colleague wants a cron job that checks it every minute and restarts it. What is the better answer?",
+  "o": [
+   "Let systemd restart it, with `Restart=on-failure` in the unit, and find out from the journal why it dies",
+   "The cron job is right, because systemd can't restart a service by itself",
+   "`Restart=always`, so that it can never stay down",
+   "Reboot the server every night"
+  ],
+  "a": [
+   0
+  ],
+  "e": "systemd watches the process itself and restarts it at once. `on-failure` covers an exit code that isn't 0, a signal, a timeout and the watchdog. The default is `no`. Restarts are limited by `StartLimitIntervalSec` and `StartLimitBurst`, so a service that crashes at start doesn't loop forever. A cron check finds the failure up to a minute late. Either way, a restart hides the cause, so read `journalctl -u` for the unit. If the interviewer insists on a script: `systemctl is-active --quiet` exits with 0 only when the unit is active.",
+  "w": [
+   "",
+   "It can: that is what `Restart=` is for.",
+   "`always` also restarts after a clean exit, and the start limits still apply. It hides a crash loop instead of fixing it.",
+   "A reboot doesn't help a service that dies at noon, and it takes everything else down too."
+  ],
+  "s": "https://man7.org/linux/man-pages/man5/systemd.service.5.html",
+  "from": [
+   "support-infra-2026-12-23:scr-31"
+  ]
+ },
+ {
+  "id": "scr-32",
+  "t": "scripts",
+  "topics": [
+   "scripts"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "more",
+   "devops": "more"
+  },
+  "q": "This check should raise an alert when the log has no `ready` line. What does it do when the log file is missing?",
+  "x": "if grep -q 'ready' /var/log/app/start.log; then\n  echo ok\nelse\n  echo 'ALERT: app never became ready'\nfi",
+  "o": [
+   "It prints the alert. grep exits with 2, and `if` treats every code but 0 as false, so a missing file looks like a missing line",
+   "It prints ok, because grep found nothing wrong",
+   "The script stops with an error before the `if`",
+   "It prints nothing, because grep exits with 1 and `else` only runs for 2"
+  ],
+  "a": [
+   0
+  ],
+  "e": "grep exits with 0 if a line matched, 1 if none matched, and 2 on an error such as a missing file. `if` only asks: zero or not? To tell the two cases apart, keep `$?` and test for 1 and 2, or check that the file exists first. That difference is a common follow-up.",
+  "w": [
+   "",
+   "ok only prints on exit code 0, which needs a match.",
+   "The missing file makes grep fail, not bash. The script goes on.",
+   "`else` runs for every exit code that isn't 0."
+  ],
+  "s": "https://man7.org/linux/man-pages/man1/grep.1.html",
+  "from": [
+   "support-infra-2026-12-23:scr-32"
+  ]
+ },
+ {
+  "id": "scr-33",
+  "t": "scripts",
+  "topics": [
+   "scripts"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "more"
+  },
+  "q": "Your script has counted 5 million different words and must print the top 10. A colleague sorts all of them. What does `heapq.nlargest(10, ...)` change?",
+  "o": [
+   "Less work: about u log 10 steps for u words, where sorting all of them is about u log u. The result is the same",
+   "It reads only the first 10 words of the file, so it is faster",
+   "It gives a different answer, because a heap loses ties",
+   "Nothing: both sort the whole list"
+  ],
+  "a": [
+   0
+  ],
+  "e": "The heapq docs say that `nlargest(n, ...)` gives the same as `sorted(..., reverse=True)[:n]`, and that it works best for small n. For larger n, `sorted()` is more efficient, and for n = 1, use `max()`. Say both costs out loud: it is the usual follow-up after a top N task.",
+  "w": [
+   "",
+   "Both see every word. The counting pass reads the whole file either way.",
+   "The docs say it is equivalent to sorting and taking the first n.",
+   "A heap of 10 never sorts the other words."
+  ],
+  "s": "https://docs.python.org/3/library/heapq.html",
+  "from": [
+   "support-infra-2026-12-23:scr-33"
+  ]
+ },
+ {
+  "id": "scr-34",
+  "t": "scripts",
+  "topics": [
+   "scripts"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "more"
+  },
+  "q": "A script counts sessions (a gap of more than 30 minutes starts a new one) by walking through the log once, in file order. The log was put together from three servers. What goes wrong?",
+  "o": [
+   "The lines are not in time order, so the gaps come out wrong, and the counts are wrong without any error",
+   "Nothing: log lines are always in time order",
+   "The script crashes on the first line from the second server",
+   "It counts each user three times"
+  ],
+  "a": [
+   0
+  ],
+  "e": "Each server writes in its own order, and files put together are not sorted by time. Sort each user's times before you count the gaps, or sort the whole file by user and time first. Times written in different time zones need converting to UTC before that.",
+  "w": [
+   "",
+   "Only the lines of one server are in order. Put three together, and they aren't.",
+   "Nothing in the lines is broken. That is why the mistake goes unnoticed.",
+   "A user is counted where their lines are. The problem is the order, not the number of copies."
+  ],
+  "s": "https://docs.python.org/3/library/datetime.html",
+  "from": [
+   "support-infra-2026-12-23:scr-34"
+  ]
+ },
+ {
+  "id": "scr-35",
+  "t": "scripts",
+  "topics": [
+   "scripts"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "less"
+  },
+  "q": "Which command prints, once each, the lines that appear more than once in `ids.txt`?",
+  "o": [
+   "`sort ids.txt | uniq -d`",
+   "`uniq -d ids.txt`",
+   "`sort -u ids.txt`",
+   "`uniq -c ids.txt | sort -rn`"
+  ],
+  "a": [
+   0
+  ],
+  "e": "`uniq` compares each line only with the line before it, so sort first. `-d` prints one copy of each line that repeats. In Python: a set of the lines seen so far, and a second set for the repeats.",
+  "w": [
+   "",
+   "Without the sort, repeats that aren't next to each other are missed.",
+   "`sort -u` prints every line once, the repeated ones and all the others.",
+   "That counts every line, and still misses repeats that aren't next to each other."
+  ],
+  "s": "https://man7.org/linux/man-pages/man1/uniq.1.html",
+  "from": [
+   "support-infra-2026-12-23:scr-35"
+  ]
+ },
+ {
+  "id": "scr-36",
+  "t": "scripts",
+  "topics": [
+   "scripts"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "less"
+  },
+  "q": "An app writes one JSON object per line, with a time `ts` and a `level`. Which pandas code counts the ERROR lines per minute?",
+  "x": "{\"ts\": \"2026-12-22T10:00:05Z\", \"level\": \"INFO\", \"msg\": \"start\"}\n{\"ts\": \"2026-12-22T10:00:41Z\", \"level\": \"ERROR\", \"msg\": \"db timeout\"}",
+  "o": [
+   "`df = pd.read_json(\"app.jsonl\", lines=True)`, then `df[\"ts\"] = pd.to_datetime(df[\"ts\"])`, then `df[df.level == \"ERROR\"].resample(\"1min\", on=\"ts\").size()`",
+   "`df = pd.read_json(\"app.jsonl\")`, then `df.groupby(\"level\").size()`",
+   "`df = pd.read_csv(\"app.jsonl\")`, then `df.resample(\"1min\").sum()`",
+   "`df = pd.read_json(\"app.jsonl\", lines=True)`, then `df.resample(\"1min\").size()`"
+  ],
+  "a": [
+   0
+  ],
+  "e": "`lines=True` reads one JSON object per line. `resample` needs a time index, or a time column named with `on=`. Make sure the column is a real time with `pd.to_datetime`, filter the errors first, then count per minute. For a file too big for memory, `chunksize` (only with `lines=True`) reads it in pieces.",
+  "w": [
+   "",
+   "Without `lines=True`, pandas expects one JSON document for the whole file. And this counts levels, not minutes.",
+   "It is not a CSV file, and `resample` has no time index to work on.",
+   "There is no time index and no `on=`, so pandas doesn't know which column is the time. And it would count every line, not the errors."
+  ],
+  "s": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.resample.html",
+  "from": [
+   "support-infra-2026-12-23:scr-36"
+  ]
+ },
+ {
+  "id": "scr-37",
+  "t": "scripts",
+  "topics": [
+   "scripts"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "less"
+  },
+  "q": "A bucket holds 3,500 objects. What does `aws s3api list-objects-v2 --bucket logs` return with the default settings?",
+  "o": [
+   "All 3,500. The CLI makes several calls of up to 1,000 each and joins the results",
+   "The first 1,000 only, and you must loop yourself",
+   "All 3,500 in one call, because the CLI has no page size",
+   "An error, because the bucket holds more than 1,000 objects"
+  ],
+  "a": [
+   0
+  ],
+  "e": "By default the AWS CLI fetches every page for you. For S3 a page holds up to 1,000 objects, so 3,500 take four calls. `--page-size` makes the calls smaller without changing the output, `--max-items` limits the output and prints a `NextToken`, and `--no-paginate` gets the first page only. In Python, boto3 gives you a paginator for the same job: `client.get_paginator(\"list_objects_v2\")`.",
+  "w": [
+   "",
+   "That is what `--no-paginate` does, not the default.",
+   "S3 returns at most 1,000 in one call, so the CLI makes several.",
+   "Large listings are normal. Pages are how they work."
+  ],
+  "s": "https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html",
+  "from": [
+   "support-infra-2026-12-23:scr-37"
+  ]
+ },
+ {
+  "id": "scr-38",
+  "t": "scripts",
+  "topics": [
+   "scripts"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "less",
+   "devops": "less"
+  },
+  "q": "You want the IDs of the EBS volumes that are not attached. What is the difference between these two commands?",
+  "x": "aws ec2 describe-volumes --filters Name=status,Values=available --query 'Volumes[].VolumeId'\naws ec2 describe-volumes --query 'Volumes[?State==`available`].VolumeId'",
+  "o": [
+   "The first filters in AWS, so only the matching volumes come back. The second gets every volume and filters on your computer",
+   "None: `--query` is sent to AWS too",
+   "The second is faster, because the query runs inside AWS",
+   "The first fails, because `--filters` and `--query` can't be used together"
+  ],
+  "a": [
+   0
+  ],
+  "e": "Server-side filters (`--filters`) run in AWS and send back only what matches. `--query` is a JMESPath expression that the CLI applies on your side, after the response has come back. In a large account, filter in AWS, and use `--query` to pick the fields you want.",
+  "w": [
+   "",
+   "Only `--filters` goes to AWS. `--query` works on the answer.",
+   "The query runs in the CLI, after the data has arrived.",
+   "They work together: filter in AWS, then shape the output."
+  ],
+  "s": "https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html",
+  "from": [
+   "support-infra-2026-12-23:scr-38"
+  ]
+ },
+ {
+  "id": "scr-39",
+  "t": "scripts",
+  "topics": [
+   "scripts"
+  ],
+  "roles": [
+   "support",
+   "devops"
+  ],
+  "imp": {
+   "support": "more",
+   "devops": "more"
+  },
+  "q": "Your script takes a file name on the command line. The file doesn't exist. What should the script do?",
+  "o": [
+   "Print a message to stderr that names the file and the reason, and exit with a code that isn't 0",
+   "Print nothing and exit with 0, because there is nothing to count",
+   "Let Python print the traceback, because that has the most detail",
+   "Create an empty file with that name and go on"
+  ],
+  "a": [
+   0
+  ],
+  "e": "A calling script or cron only sees the exit code, and a person only reads stderr. Catch `OSError` around `open`: it covers a missing file, a folder and a file you may not read. Print its `filename` and `strerror`. `argparse` exits with 2 for wrong arguments, so 1 is a common choice for a file problem.",
+  "w": [
+   "",
+   "Then a wrong path looks like an empty file, and nobody finds out.",
+   "A traceback is for the programmer, and it is easy to miss which file was the problem.",
+   "That hides a typing mistake in the path, and may write where it shouldn't."
+  ],
+  "s": "https://docs.python.org/3/library/exceptions.html",
+  "from": [
+   "support-infra-2026-12-23:scr-39"
+  ]
  }
 ]);

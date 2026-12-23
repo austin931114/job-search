@@ -1058,5 +1058,73 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "from": [
    "support-reports:web-33"
   ]
+ },
+ {
+  "id": "web-34",
+  "t": "webbase",
+  "topics": [
+   "webbase"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "q": "A site sends its pages in English or German, depending on the `Accept-Language` header of the request. A shared cache in front of it sometimes serves German pages to English users. What is missing from the replies?",
+  "o": [
+   "`Vary: Accept-Language`",
+   "`Cache-Control: immutable`",
+   "An `ETag` on each page",
+   "`Content-Type: text/html; charset=utf-8`"
+  ],
+  "a": [
+   0
+  ],
+  "e": "`Vary` names the request headers that changed the reply. With `Vary: Accept-Language`, a cache keeps one copy per language and gives each user the matching one. Without it, the cache treats both languages as one page and serves whichever copy it stored first.",
+  "w": [
+   "",
+   "`immutable` says that the copy never changes. It would make the wrong language stick longer, not split the copies.",
+   "An `ETag` lets a cache ask whether its copy is still current. It does not keep the languages apart.",
+   "The character set tells the browser how to read the text. It plays no part in which copy a cache serves."
+  ],
+  "s": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary",
+  "from": [
+   "question-bank-2026-12-23:web-34"
+  ]
+ },
+ {
+  "id": "web-35",
+  "t": "webbase",
+  "topics": [
+   "webbase"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "q": "A site behind Cloudflare shows Cloudflare's error 522 to every visitor. The origin server's own monitoring says the web server runs. What should you check first?",
+  "o": [
+   "Whether a firewall on the origin blocks Cloudflare's IP address ranges",
+   "Whether the visitors' DNS resolvers still hold an old answer",
+   "Whether the certificate on the origin has expired",
+   "Whether the app's code throws an exception on the home page"
+  ],
+  "a": [
+   0
+  ],
+  "e": "522 means that Cloudflare could not finish a connection to the origin in time: for example, no SYN-ACK came back within 19 seconds. Cloudflare names a firewall that blocks its address ranges as the most common cause. Other causes are an overloaded origin and a DNS record in Cloudflare that points to an old origin address.",
+  "w": [
+   "",
+   "The visitors reach Cloudflare, which writes the error page, so their DNS answers work.",
+   "A certificate problem at the origin shows as 525 or 526, after the connection is made.",
+   "An exception in the app would come back as an HTTP answer, such as a 500. A 522 means no connection was made at all."
+  ],
+  "s": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/",
+  "from": [
+   "question-bank-2026-12-23:web-35"
+  ]
  }
 ]);

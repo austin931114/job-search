@@ -393,7 +393,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "External Models bring models already deployed on SageMaker, Azure Machine Learning, Vertex AI, or Databricks into Dataiku as saved models without redeploying them. Teams can then score with them, evaluate them on labeled data, compare versions, and analyze drift. They cannot be added to an API package or exported.",
+    "e": "External Models bring models already deployed on SageMaker, Azure Machine Learning, Vertex AI, or Databricks into Dataiku as saved models without redeploying them. Teams can then score with them, evaluate them on labeled data, compare versions, and analyze drift. They cannot be added to an API package or exported. Google now delivers Vertex AI through the Gemini Enterprise Agent Platform (April 2026); Dataiku's feature still uses the name Vertex AI.",
     "w": [
       "Plugin recipes add custom components; they do not convert or import deployed cloud models.",
       "",

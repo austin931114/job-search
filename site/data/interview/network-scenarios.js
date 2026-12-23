@@ -279,7 +279,7 @@
         "Was it validated by email? Then the owner of the domain must click a link for every renewal. After September 30, 2027, ACM will not renew these at all, so switch them to DNS validation before.",
         "Check every Region. Each one has its own certificate."
       ],
-      fix: "ACM does not renew an expired certificate. Request a new one with DNS validation, add the CNAME record, and put the new certificate on the load balancer. Leave the record in place. A public certificate from ACM is now valid for 198 days. Until February 2026 it was 395. So a broken renewal shows sooner.",
+      fix: "ACM does not renew an expired certificate. Request a new one with DNS validation, add the CNAME record, and put the new certificate on the load balancer. Leave the record in place. As of December 2026, a public certificate from ACM is valid for 198 days. Until February 2026 it was 395. So a broken renewal shows sooner.",
       s: "acm-managed-renewal acm-troubleshooting-renewal acm-dns-validation acm-email-to-dns-migration man-acmemail man-acm198"
     },
     {

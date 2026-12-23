@@ -2825,5 +2825,141 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-reports:nd-84"
     ]
+  },
+  {
+    "id": "nd-85",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "In IPv6, which messages do the job that ARP does in IPv4?",
+    "o": [
+      "Neighbor Solicitation and Neighbor Advertisement, which are ICMPv6 messages",
+      "ARP requests sent to the all-nodes address FF02::1",
+      "DHCPv6 requests and replies",
+      "DNS lookups for AAAA records"
+    ],
+    "a": [
+      0
+    ],
+    "e": "IPv6 replaces ARP with Neighbor Discovery. A host sends a Neighbor Solicitation to a multicast address made from the target's address, and the target answers with a Neighbor Advertisement that carries its hardware address. The same protocol also has Router Solicitation and Router Advertisement, which let a host find its router.",
+    "w": [
+      "",
+      "IPv6 has no ARP at all. And a solicitation goes to a small multicast group, not to every node.",
+      "DHCPv6 hands out addresses and settings. It does not map an address to a hardware address.",
+      "An AAAA record turns a name into an IPv6 address. It says nothing about which hardware address on the local link owns it."
+    ],
+    "s": "https://www.rfc-editor.org/rfc/rfc4861.html",
+    "from": [
+      "question-bank-2026-12-23:nd-85"
+    ]
+  },
+  {
+    "id": "nd-86",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Under heavy load, new clients of a Linux server sometimes get \"connection refused\" or must try again, while existing users are fine and the CPU is calm. The app takes new connections from its socket slowly. What is the likely cause?",
+    "o": [
+      "The queue of connections waiting for the app to accept them is full",
+      "A security group blocks the new clients",
+      "The DNS record of the server has too long a TTL",
+      "The MTU on the server's network card is too small"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A listening socket keeps a queue of connections that finished the handshake but that the app has not accepted yet. Its length is the backlog that the app passes to `listen`, capped by `net.core.somaxconn`. When the queue is full, a new client may get \"connection refused\", or its request is ignored so that a retry may succeed. The lasting fix is an app that accepts faster, then a larger backlog.",
+    "w": [
+      "",
+      "A blocking rule would stop the clients every time, not only under load, and it would cause a timeout, not \"refused\".",
+      "A TTL decides how long others keep the DNS answer. The clients already reached the server.",
+      "An MTU problem makes large packets vanish. It does not depend on how many clients connect at once."
+    ],
+    "s": "https://man7.org/linux/man-pages/man2/listen.2.html",
+    "from": [
+      "question-bank-2026-12-23:nd-86"
+    ]
+  },
+  {
+    "id": "nd-87",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "Requests to a service take anywhere from 10 milliseconds to 30 seconds. With round robin, some servers pile up long requests while others sit idle. Which balancing method fits better?",
+    "o": [
+      "Least connections: send each new request to the server with the fewest open connections",
+      "Round robin with equal weights on every server",
+      "A hash on the client's IP address",
+      "More servers behind the same round robin"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Round robin hands out requests in turn and does not look at how busy a server is. Least connections counts the open connections, so a server stuck with long requests gets fewer new ones. nginx offers it as `least_conn`, and it still respects the weights.",
+    "w": [
+      "",
+      "Equal weights are what round robin already does here. It still ignores how long each request takes.",
+      "A hash keeps each client on one server. It helps with sessions, not with uneven request lengths.",
+      "More servers spread the load thinner, but round robin still sends work to a server that is already full."
+    ],
+    "s": "https://nginx.org/en/docs/http/ngx_http_upstream_module.html",
+    "from": [
+      "question-bank-2026-12-23:nd-87"
+    ]
+  },
+  {
+    "id": "nd-88",
+    "t": "netdeep",
+    "topics": [
+      "netdeep"
+    ],
+    "roles": [
+      "support"
+    ],
+    "imp": {
+      "support": "less"
+    },
+    "q": "A Client VPN endpoint uses split tunnel. Users reach servers in 10.1.0.0/16, but not those in 10.2.0.0/16, which sits behind the same VPC. Their internet works. What is the most likely cause?",
+    "o": [
+      "The endpoint's route table has no route for 10.2.0.0/16, so that traffic does not enter the tunnel",
+      "Split tunnel sends all traffic into the tunnel, so the internet should fail too",
+      "The users' DNS cache still holds old answers",
+      "The VPN tunnel is down"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With split tunnel, the endpoint pushes only the routes in its route table to the clients, and only traffic for those networks goes through the tunnel. A network that is missing from the table goes out over the user's normal internet connection and never arrives. Add the route to the endpoint's route table. Note that a change to that table resets the users' connections.",
+    "w": [
+      "",
+      "That is the default without split tunnel. With split tunnel, only the listed networks go through the tunnel.",
+      "Old DNS answers would hit single names. Here a whole address range fails while its neighbour works, which points to a route.",
+      "Servers in 10.1.0.0/16 still answer through the same tunnel."
+    ],
+    "s": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/split-tunnel-vpn.html",
+    "from": [
+      "question-bank-2026-12-23:nd-88"
+    ]
   }
 ]);

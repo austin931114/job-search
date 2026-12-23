@@ -627,7 +627,7 @@ No posting names any of these, so know each in two sentences and spend your stud
   - Applications accepted before February 12, 2025 may continue without a special exception ([Loudoun, Data Center Standards](https://www.loudoun.gov/datacenterstandards); [Loudoun, Land Use](https://www.loudoun.gov/6410/Data-Centers-Land-Use)).
   - The county says it cannot impose a moratorium, because state law requires each application to be considered on its merits ([Loudoun, Land Use](https://www.loudoun.gov/6410/Data-Centers-Land-Use)). The November 2026 pause below works inside that rule: it delays votes within the one year the law allows for a decision.
 - **Who it applies to:** new data centers and substations in Loudoun.
-- **What it means for these roles:** new capacity now has a public approval step, which adds time to every site plan and capacity forecast. With the pause, few new Loudoun approvals can come before summer 2027.
+- **What it means for these roles:** new capacity now has a public approval step, which adds time to every site plan and capacity forecast. With the pause, few new Loudoun approvals can come before summer 2027 (my reading).
 - **Status, December 2026:** votes are paused while Phase 2 is written.
   - **On November 17, 2026, the Board paused action on legislative data center and electrical substation applications for up to 12 months**, the most Virginia law allows, retroactive to September 15, 2026. It could affect 33 active applications. It does not cover the Route 28 Tax District or applications that follow administrative (staff) processes, and exceptions may be made for grid reliability or an expiring decision deadline. Developers can still apply, staff keep reviewing, and Planning Commission hearings go on. The pause ends when the Board adopts the Data Center Standards and Locations amendments, expected in summer 2027 ([Loudoun News Flash, November 18, 2026](https://www.loudoun.gov/m/newsflash/Home/Detail/10993)).
   - Phase 2 covers policy guidance and use-specific zoning standards for data centers and substations.
@@ -874,7 +874,7 @@ Three things changed the industry in 2025 and 2026:
 
 **Dominion's GS-5 rate class** (**More important**)
 - March 2025: Dominion filed its biennial review with the large-load proposal; the SCC ordered notice and a hearing on April 24, 2025.
-- The SCC's final order (date not given in the court opinion) approved Rate Schedule GS-5 effective January 1, 2027: 25 MW or more at a 75% load factor, minimum demand charges, and 14-year contracts for new customers.
+- The SCC's final order (date not given in the court opinion) approved Rate Schedule GS-5 effective January 1, 2027: 25 MW or more at a load factor of 75% or more, minimum demand charges, and 14-year contracts for new customers.
 - December 23, 2026: the Supreme Court of Virginia affirmed the order ([opinion](https://www.vacourts.gov/opinions/opnscvwp/1260277.pdf)). Details are in section 3.5.
 
 **Loudoun Phase 1, then a pause** (**More important**)

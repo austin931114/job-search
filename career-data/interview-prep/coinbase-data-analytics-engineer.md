@@ -5,7 +5,7 @@
 **Report:** [051](../reports/051-coinbase-dae-2026-12-18.md)
 **Tracker:** #51, score 4.0/5, status Applied, applied 2026-12-18 (as of 2026-12-23; [2] [16])
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews, 2 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 2 other candidate reports, 7 employer pages, 3 news and other (4 candidate reports in all, 3 of them from 2025 or 2026). Glassdoor refused every direct read, and the search summaries showed no Glassdoor report or statistic for this role. The two Blind posts and the prachub report were read in full; one prep-site retelling was read as a search summary by an earlier run. The Blind posts show no year; an earlier run dated them 2026. Reddit could not be searched. coinbase.com refused direct reads, so its pages were read through Wayback Machine copies.
+**Sources:** 0 Glassdoor reviews, 2 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 2 other candidate reports, 7 employer pages, 3 news and other (4 candidate reports in all, 3 of them from 2025 or 2026). Glassdoor refused every direct read, and the search summaries showed no Glassdoor report or statistic for this role. The two Blind posts and the prachub report were read in full; one prep-site retelling was read as a search summary by an earlier run. The Blind posts show no year; an earlier run dated them 2026. Reddit could not be searched. coinbase.com refused direct reads, so its pages were read through Wayback Machine copies.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Coinbase publishes its six-stage hiring process (2024 guide, still linked in December 2026), and 3 recent candidate reports cover nearby roles (Senior and Manager analytics engineering, and a software engineer), none for this title or team.
 
@@ -38,24 +38,29 @@ Typical: 5 to 6 stages after the application review; Coinbase says about 60 days
 - The application form required you to accept that Coinbase may use AI tools in hiring (as of 2026-12-18; [2]). Expect a possible AI-run first screen ([8] [12]).
 - Likely [inferred from JD]: "Walk me through a dbt project you built"; how you structure an Airflow job with retries and backfills (report 051's listed risks; [2]); the quarterly in-person sessions.
 - Pay: the form had no salary question. Report 051 suggests saying "within your posted range" if asked; the owner decides ([2]).
+- Follow-up depth: not reported.
 - A strong answer: one minute on production ETL into cloud warehouses (Spark into Azure Synapse at Stampin' Up!, automated SQL Server ETL at Yatta Ops with a 20% warehouse performance gain), then one honest sentence on crypto and on dbt.
 
 ### Online assessment (Less important)
 - A short reasoning and culture test from a vendor; scored against internal benchmarks ([4]). One 2026 report describes it as more questions than anyone can finish ([14]) [candidate reports only].
+- Follow-up depth: not reported (a timed test).
 - Prepare: one timed reasoning practice set, so the speed does not surprise you. Ask the recruiter which test comes.
 
 ### SQL and Python technical screen (More important)
 - Reported: 4 SQL and 2 Python questions at Senior level ([12]); at Manager level, complex queries, tuning them, and practical data problems ([13]) [candidate reports only, 2 reports]. A prep-site retelling, read as a search summary, describes a Coinbase data engineer SQL round about reconciling messy data with duplicates, and a Python round that felt hard in 35 to 40 minutes ([15]) [candidate reports only].
 - The posting asks for SQL "for complex transformations and query optimization" and Python for scripting and automation ([1]).
+- Follow-up depth: not reported.
 - A strong answer: remove duplicates with a window function and say how you checked the total; explain a slow query's plan; in Python, read, join and count a messy file while talking. Tie it to [Data Accuracy] Lost rows in the Proptimal extraction pipeline (compare record counts against the source) and [Performance] Warehouse performance at Yatta Ops.
 
 ### Data modeling and design presentation (More important)
 - Reported: a Manager-level modeling round asked for tables built for speed and for analysts, and also so that LLMs can answer business questions from them, discussed while sharing a screen ([13]) [candidate reports only]. The Senior design round was a prepared slide deck, not a live whiteboard ([12]) [candidate reports only].
 - Likely [inferred from JD]: a star schema for an IT or employee domain (a fact table at a clear grain, conformed dimensions, a slowly changing dimension); dbt model layers and tests; a leadership metric traced back to its source; documenting a data flow nobody wrote down.
+- Follow-up depth: the Manager modeling round discussed trade-offs while you share your screen ([13]), and the Senior design presentation gave about 20 minutes of questions after about 25 minutes of slides ([12]) [candidate reports only]. How deep the questions went is not reported.
 - A strong answer: report 051's worked example, a fact table at a clear grain with an employee dimension that keeps history (type 2), tied to the Yatta Ops warehouse work without claiming schema names your CV does not show ([2]).
 
 ### Work trial or engineering path (Less important)
 - Which path this role takes is the open question: a work trial presentation, or the engineering path with live coding ([4]).
+- Follow-up depth: in a work trial, about 10 to 15 minutes of presenting leaves the rest of the 30-minute call for questions ([4]) [2024 source]. How hard the panel pushes is not reported.
 - If it is the engineering path: since March 2026 Coinbase's engineering loops look for AI use at every stage, with an "AI Fluency" rubric of Usage, Application and Understanding Limits (privacy, security, human judgment). Rounds: debugging in a real code base with AI tools, system design with AI, and a behavioral round that asks how you use AI at work. Coinbase says it added no rounds (2026-07-13; [5]). A May 2026 software engineer had one CodeSignal problem and an AI-assisted coding round judged on prompting, checking output and choosing what to keep ([14]) [candidate reports only].
 
 ## Values and the behavioral round (More important)
@@ -105,6 +110,7 @@ In order of importance:
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: reconciling messy data and leadership numbers.
 - Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: the datasets behind dashboards.
 - Less important: [Git](../../site/subject.html?id=git) `git`: pull requests and CI/CD are required.
+- Less important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the gaps are tools you have not used: dbt, Airflow and Snowflake.
 - Less important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: the AI questions and the AI-assisted round.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`: the reasoning assessment.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the work trial, if this role gets one.

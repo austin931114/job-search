@@ -502,5 +502,41 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "support-deploy:iac-14"
     ]
+  },
+  {
+    "id": "iac-15",
+    "t": "iac",
+    "topics": [
+      "iac"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "less",
+      "devops": "more"
+    },
+    "q": "Five servers come from `for_each` over a map of names to sizes. You remove the entry `api` from the map. What does the next plan do?",
+    "o": [
+      "Destroys only `aws_instance.app[\"api\"]`",
+      "Destroys the last server in the list and renames the others",
+      "Replaces all five, because the map changed",
+      "Nothing, until you also run `terraform state rm`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "With for_each, each instance has an address by its key, such as aws_instance.app[\"api\"], and each.key and each.value give its name and size. Taking a key out of the map removes only that instance.",
+    "w": [
+      "",
+      "With for_each the addresses are keys, not positions, so nothing moves.",
+      "Only the instance whose key is gone changes.",
+      "A plan compares the code with the state by itself. Removing the key is enough."
+    ],
+    "s": "https://developer.hashicorp.com/terraform/language/meta-arguments/for_each",
+    "from": [
+      "devops:iac-15"
+    ]
   }
 ]);

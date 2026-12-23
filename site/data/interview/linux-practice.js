@@ -126,6 +126,6 @@
     { level: "hard", imp: "less", q: "The volume group is full, and the file system you want to shrink is XFS. What now?",
       a: "XFS can grow but in practice not shrink. Make a new, smaller volume, copy the data over, and remove the old one, or add space to the group. ext4 could shrink with `lvreduce -r`, while it is not mounted. [[m-xfsgrowfs m-lvreduce]]" },
     { level: "medium", imp: "less", q: "How do you see the last five logins on a server?",
-      a: "`last -n 5` reads the login history from wtmp. `who` shows who is logged in now. On Ubuntu 26.04, `last` comes from the package wtmpdb. [[m-last u-wtmpdb]]" }
+      a: "`last -n 5` reads the history of logins and logouts and shows the newest five. On Ubuntu 26.04, util-linux no longer brings `last`; it comes from the package wtmpdb. [[m-last u-last u-wtmpdb]]" }
   ];
 })();

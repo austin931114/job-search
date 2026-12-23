@@ -702,7 +702,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A Service has `clusterIP: None`. What does a DNS lookup of its name return?",
     "o": [
-      "The IP addresses of the ready Pods behind it",
+      "The IP addresses of the Pods behind it",
       "One virtual IP that kube-proxy sends on to a Pod",
       "A CNAME to a name outside the cluster",
       "Nothing, because a Service without a cluster IP has no DNS name"

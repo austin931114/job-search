@@ -500,8 +500,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "code envs"
     ],
     "short": "A self-contained Python or R setup with its own interpreter version and packages, chosen per recipe, notebook, or project.",
-    "more": "Separate environments let teams use different package versions without conflicts, for example one on Python 3.8 and one on Python 3.9. Bundles list the code environments they need, and the Automation node can preload and version them before activation.",
-    "ex": "Code env `py39_xgb` pins `xgboost` and `pandas`; the training recipe and the notebook both select it.",
+    "more": "Separate environments let teams use different package versions without conflicts, for example one on Python 3.12 and one on Python 3.13. Bundles list the code environments they need, and the Automation node can preload and version them before activation.",
+    "ex": "Code env `py312_xgb` pins `xgboost` and `pandas`; the training recipe and the notebook both select it.",
     "test": "Code environments are the answer to it works on my laptop: the same packages travel from Design to production.",
     "see": [
       "recipe",
@@ -800,7 +800,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "external models"
     ],
     "short": "A model already deployed on SageMaker, Azure Machine Learning, Vertex AI, or Databricks, surfaced in Dataiku as a saved model.",
-    "more": "Teams can score with it, evaluate it on labeled data, compare versions, and analyze drift without redeploying it. Because cloud endpoints can return arbitrary data, not every advanced feature is guaranteed. External models cannot be added to an API package or exported.",
+    "more": "Teams can score with it, evaluate it on labeled data, compare versions, and analyze drift without redeploying it. Because cloud endpoints can return arbitrary data, not every advanced feature is guaranteed. External models cannot be added to an API package or exported. Google now delivers Vertex AI through the Gemini Enterprise Agent Platform (April 2026); Dataiku's feature still uses the name Vertex AI.",
     "ex": "The SageMaker endpoint `churn-xgb-prod` is added as an external model, then evaluated monthly into a model evaluation store.",
     "test": "Use it for the we already have a cloud ML service objection: keep the models where they are and add monitoring and governance on top.",
     "see": [

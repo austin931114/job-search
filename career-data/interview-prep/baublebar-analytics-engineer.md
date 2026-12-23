@@ -5,7 +5,7 @@
 **Report:** [061](../reports/061-baublebar-2026-12-21.md)
 **Tracker:** #61, score 4.1/5, status Applied (applied 2026-12-22; as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 2 Glassdoor reviews (read as search summaries, none read in full; older, for non-data roles), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 3 employer pages, 7 news and other (1 news article, 2 interview statistics pages, 1 employee ratings page, 2 company profiles, 1 job site), plus the local evaluation report (2 candidate reports in all, 0 of them from 2025 or 2026)
+**Sources:** 2 Glassdoor reviews (read as search summaries, none read in full; older, for non-data roles), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 3 employer pages, 7 news and other (1 news article, 2 interview statistics pages, 1 employee ratings page, 2 company profiles, 1 job site), plus the local evaluation report (2 candidate reports in all, 0 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: no candidate report exists for an analytics or data role at BaubleBar, the posting prints no steps, and the two reports seen are old summaries for other roles.
 

@@ -5,7 +5,7 @@
 **Report:** [076](../reports/076-bjak-2026-12-22.md)
 **Tracker:** #76, score 3.7/5, status Applied (applied 2026-12-22; as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** about 9 Glassdoor reviews (read as search summaries, none read in full; some may overlap), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 5 employer pages, 7 news and other (4 news, 1 set of employee reviews, 2 job aggregators), plus the local evaluation reports (about 9 candidate reports in all, all of them from 2025 or 2026)
+**Sources:** about 9 Glassdoor reviews (read as search summaries, none read in full; some may overlap), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 5 employer pages, 7 news and other (4 news, 1 set of employee reviews, 2 job aggregators), plus the local evaluation reports (about 9 candidate reports in all, all of them from 2025 or 2026)
 **Audiences covered:** online-test, peer-tech, founder-or-CEO (an HR call shows up in some candidate reports)
 **Evidence strength:** Medium: the posting prints the three steps; about 9 candidate reports exist, all Glassdoor search summaries for other titles and mostly other regions, none for an AI Finance Agent role or from the US.
 
