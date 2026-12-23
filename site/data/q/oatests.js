@@ -1493,7 +1493,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "Rules differ round by round, and employers split: Karat's survey of 400 engineering leaders found 62% prohibit AI in interviews, while 38% of US organizations allow it in live interviews. One written question settles it and leaves a record: may I use AI tools, and if so only the platform's assistant or my own; are web search and documentation allowed; will the platform use a webcam, screen recording or a locked browser; and would you like a note on any AI use in the take-home?",
+  "e": "Rules differ round by round, and employers split: Karat's survey of 400 engineering leaders found 62% of organizations prohibit AI in technical interviews, while in the US 38% allow it in live ones. One written question settles it and leaves a record: may I use AI tools, and if so only the platform's assistant or my own; are web search and documentation allowed; will the platform use a webcam, screen recording or a locked browser; and would you like a note on any AI use in the take-home?",
   "w": [
    "Asking is normal when rules differ by round, and it removes the risk.",
    "A call leaves no record you can point to if the rules are questioned later.",

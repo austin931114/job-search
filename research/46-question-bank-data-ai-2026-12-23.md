@@ -160,7 +160,7 @@ A row can count under several topics, so the row counts add up to more than 594.
 
 **10. Data pipeline and system design.** Batch and streaming loads, backfills (rerunning past days) and monitoring. Covered: all 26 scored rows.
 - **Where:** [the data engineering guide](../site/interview.html?guide=dataeng): `dataeng#answer` (the data system design answer, step by step), `airflow`, `cumulative`, `kafka`, `monitor`, `flaky`, `docs`, `cdc`, `sfchange`, `clicks`, `trending`, `active`, `platform`, `lakehouse`, `spark`.
-- **Follow-ups:** the volume, then failure cases, then batch against streaming and late data. Idempotency (a rerun gives the same result, with no duplicates) comes up inside designs, not as its own question ([data-engineering][b-de]).
+- **Follow-ups:** the volume, then failure cases, then batch against streaming and late data. Idempotency (a rerun gives the same result, with no duplicates) comes up mostly inside designs; one 2026 Amazon ETL round asked it directly, together with change data capture (DE-050) ([data-engineering][b-de]).
 
 **11. LLM system design, cost and latency.** 21 of 26 scored rows Covered. 5 are Shallow, all lab only:
 - **AI-052, quantization:** why storing weights in fewer bytes speeds up each token, and how numbers map to integers.
@@ -197,9 +197,9 @@ The full list is in [site-changes][changes]. Four new interview guides:
 |---|---|---|---|---|---|---|
 | analytics, "Statistics, tests and cases" | [guide=analytics](../site/interview.html?guide=analytics) | 41 | 63 | 87 | analyst, data-ai | cases, ab, stats, product, ba, rounds |
 | coding, "SQL and Python rounds" | [guide=coding](../site/interview.html?guide=coding) | 38 | 87 | 157 | analyst, bi-ae, data-ai | sql, pydata, patterns, practical |
-| dataeng, "Data engineering" | [guide=dataeng](../site/interview.html?guide=dataeng) | 34 | 54 | 133 | data-ai, bi-ae | model, pipes, tools, design, takehome |
+| dataeng, "Data engineering" | [guide=dataeng](../site/interview.html?guide=dataeng) | 34 | 54 | 136 | data-ai, bi-ae | model, pipes, tools, design, takehome |
 | aieng, "Applied AI engineering" | [guide=aieng](../site/interview.html?guide=aieng) | 39 | 52 | 138 | data-ai, analyst | agents, rag, evals, design, basics, product |
-| **Total** | | **152** | **256** | **515** | | |
+| **Total** | | **152** | **256** | **518** | | |
 
 - **Every topic** has an opening question, a spoken model answer of 75 to 225 words, and a chain of 2 to 4 follow-ups with short answers.
 - **What was run.**
@@ -440,9 +440,9 @@ Source sites ([counts][counts]):
 - OPM: [structured interviews][opm]
 - Freddie Mac: [values and competencies][fmac] (the competencies named here; its recruitment process article showed no text when checked on 2026-12-23)
 
-**Official documentation the four new guides cite.** The guides hold 515 sources. The main families:
+**Official documentation the four new guides cite.** The guides hold 518 sources. The main families:
 - **coding:** the Python docs (26 links), PostgreSQL (17), pandas (7), Spark, Snowflake, Apache Hive, MDN, NumPy, FastAPI, pytest, Oracle, SQLite, the RFC editor, Pydantic, Stripe's docs, dbt, Apache Arrow, Starlette, Google's API design guide and NIST.
-- **dataeng:** Spark (17), dbt (7), Kafka (6), Temporal (4), Databricks, AWS, Airflow, the Kimball Group, Ruff, Snowflake, Microsoft Learn, Great Expectations, Confluent, Debezium, the Python docs, pytest, SQLite and USENIX.
+- **dataeng:** Snowflake (30), Spark (19, 2 of them its source code), Airflow (9), Kafka (8), dbt (7), the Kimball Group (7), Temporal (4), Databricks, AWS, Ruff, Microsoft Learn, Great Expectations, Confluent, Debezium, the Python docs, pytest, SQLite and USENIX.
 - **aieng:** Microsoft Learn (4), Google's developer docs (4), NIST, the Model Context Protocol docs, Hugging Face, the Python docs, scikit-learn, Google Research, Anthropic's platform docs and site, OpenAI's developer docs, the OWASP GenAI project, Ragas, LangChain, LlamaIndex, FastAPI, nginx, New York City's Local Law 144, Cornell's Legal Information Institute, AWS, MDN and arXiv papers.
 - **analytics:** Atlassian, Capital One's careers pages, NIST, Evan Miller's A/B test tools, the Agile Alliance, arXiv, PubMed Central, SAS, the Scrum Guide, SAFe, scikit-learn, Penn State's statistics courses, Columbia public health, OPM, Microsoft Learn, the CFPB, the SEC, Fairfax County, the American Statistical Association and Google's developer docs.
 - **The BI guide's new follow-ups:** Microsoft Learn (Power BI, Fabric and Power Query), Tableau's help pages and blog, and Microsoft Support (Excel).
