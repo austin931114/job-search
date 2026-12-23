@@ -218,41 +218,41 @@
       group: "mandarin",
       imp: "less",
       title: "Mandarin terms for your field",
-      what: "Most core software, data and AI words differ between Taiwan and the mainland, and so do some everyday work words that matter in an interview, such as project, support, quality and user. [[cg_it]] Many supply chain and data center words are the same word in both places, in a different script. AI words are still settling: since March 2026, mainland standards recommend 词元 (cíyuán) for an LLM token, and mainland usage favors 智能体 (zhìnéngtǐ) for an agent. [[gmw]] With a mainland team, a speaker from Taiwan is understood with Taiwan words, but switching the top pairs sounds natural and avoids small confusions.",
+      what: "Most core software, data and AI words differ between Taiwan and the mainland, and so do some everyday work words that matter in an interview, such as project, support, quality and user. [[cg_it]] Many supply chain and data center words are the same word in both places, in a different script. AI words are still settling: in March 2026 the mainland's terminology committee released 词元 (cíyuán) for trial use as the name for an LLM token [[gmw]], and its published term for an agent is 智能体 (zhìnéngtǐ). [[termonline]] In Taiwan a token is often just \"token\"; Taiwan's term database lists 符記 (fújì) among several forms. [[naer]] The Note column marks the mainland words that Taiwan does not use. With a mainland team, a speaker from Taiwan is understood with Taiwan words, but switching the top pairs sounds natural and avoids small confusions.",
       table: {
         head: ["English", "Taiwan (Traditional)", "Mainland (Simplified)", "Note"],
         rows: [
-          ["data; database", "資料 zīliào; 資料庫 zīliàokù", "数据 shùjù; 数据库 shùjùkù", "Comes up in almost every answer"],
-          ["program; code", "程式 chéngshì; 程式碼 chéngshìmǎ", "程序 chéngxù; 代码 dàimǎ", ""],
-          ["software; hardware", "軟體 ruǎntǐ; 硬體 yìngtǐ", "软件 ruǎnjiàn; 硬件 yìngjiàn", ""],
-          ["algorithm", "演算法 yǎnsuànfǎ", "算法 suànfǎ", ""],
-          ["server", "伺服器 sìfúqì", "服务器 fúwùqì", ""],
-          ["network", "網路 wǎnglù", "网络 wǎngluò", ""],
-          ["cloud computing", "雲端運算 yúnduān yùnsuàn", "云计算 yún jìsuàn", ""],
-          ["data warehouse", "資料倉儲 zīliào cāngchǔ", "数据仓库 shùjù cāngkù", ""],
-          ["API", "應用程式介面", "应用程序接口", "Usually just said as API"],
-          ["debugging; log file", "除錯 chúcuò; 紀錄檔 jìlùdǎng", "调试 tiáoshì; 日志 rìzhì", "Support and DevOps answers"],
-          ["artificial intelligence", "人工智慧 réngōng zhìhuì", "人工智能 réngōng zhìnéng", ""],
-          ["large language model", "大型語言模型 dàxíng yǔyán móxíng", "大语言模型, or 大模型 dà móxíng", ""],
-          ["AI agent", "AI 代理 AI dàilǐ, or 代理程式", "智能体 zhìnéngtǐ", "Still settling in both places"],
-          ["chip", "晶片 jīngpiàn", "芯片 xīnpiàn", "Chip and server makers"],
-          ["technical support", "技術支援 jìshù zhīyuán", "技术支持 jìshù zhīchí", ""],
-          ["project", "專案 zhuān'àn", "项目 xiàngmù", ""],
-          ["quality; quality control", "品質 pǐnzhí; 品管 pǐnguǎn", "质量 zhìliàng; 质量控制", ""],
-          ["information; user", "資訊 zīxùn; 使用者 shǐyòngzhě", "信息 xìnxī; 用户 yònghù", ""],
-          ["document; file", "文件 wénjiàn; 檔案 dǎng'àn", "文档 wéndàng; 文件 wénjiàn", "文件 means document in Taiwan, but file on the mainland"],
-          ["optimize; access permissions", "最佳化 zuìjiāhuà; 存取權限 cúnqǔ quánxiàn", "优化 yōuhuà; 访问权限 fǎngwèn quánxiàn", ""],
+          ["data; database", "資料 zīliào; 資料庫 zīliàokù", "数据 shùjù; 数据库 shùjùkù", "Comes up in almost every answer. 數據 is said in Taiwan too, as in 大數據 (big data); 数据库 is mainland only"],
+          ["program; code", "程式 chéngshì; 程式碼 chéngshìmǎ", "程序 chéngxù; 代码 dàimǎ", "Mainland only. In Taiwan 程序 means a procedure, and 代碼 a code number"],
+          ["software; hardware", "軟體 ruǎntǐ; 硬體 yìngtǐ", "软件 ruǎnjiàn; 硬件 yìngjiàn", "Mainland only"],
+          ["algorithm", "演算法 yǎnsuànfǎ", "算法 suànfǎ", "Mostly mainland"],
+          ["server", "伺服器 sìfúqì", "服务器 fúwùqì", "Mainland only"],
+          ["network", "網路 wǎnglù", "网络 wǎngluò", "Mainland only, in the computer sense"],
+          ["cloud computing", "雲端運算 yúnduān yùnsuàn", "云计算 yún jìsuàn", "Mainland only"],
+          ["data warehouse", "資料倉儲 zīliào cāngchǔ", "数据仓库 shùjù cāngkù", "Mainland only"],
+          ["API", "應用程式介面 yìngyòng chéngshì jièmiàn", "应用程序接口 yìngyòng chéngxù jiēkǒu", "Usually just said as API. Taiwan's formal term is 應用程式設計介面"],
+          ["debugging; log file", "除錯 chúcuò; 記錄檔 jìlùdǎng or 日誌檔 rìzhìdǎng", "调试 tiáoshì; 日志文件 rìzhì wénjiàn", "Support and DevOps answers. A log is 日誌 or 日志 in both places"],
+          ["artificial intelligence", "人工智慧 réngōng zhìhuì", "人工智能 réngōng zhìnéng", "Mainland only (Hong Kong says it too)"],
+          ["large language model", "大型語言模型 dàxíng yǔyán móxíng", "大语言模型 dà yǔyán móxíng, or 大模型 dà móxíng", "Common usage, not yet in the mainland's term database"],
+          ["AI agent", "AI 代理 AI dàilǐ, AI 代理人 or 代理程式 dàilǐ chéngshì (formal: 智慧型代理)", "智能体 zhìnéngtǐ", "Mainland only. Still settling in Taiwan"],
+          ["chip", "晶片 jīngpiàn", "芯片 xīnpiàn", "Mainland only. Chip and server makers"],
+          ["technical support", "技術支援 jìshù zhīyuán", "技术支持 jìshù zhīchí", "Mainland only. In Taiwan 支持 means backing someone"],
+          ["project", "專案 zhuān'àn", "项目 xiàngmù", "Mainland only in this sense: 項目 means an item in Taiwan"],
+          ["quality; quality control", "品質 pǐnzhí; 品管 pǐnguǎn", "质量 zhìliàng; 质量控制 zhìliàng kòngzhì", "Mainland only: 質量 means mass in Taiwan"],
+          ["information; user", "資訊 zīxùn; 使用者 shǐyòngzhě or 用戶 yònghù", "信息 xìnxī; 用户 yònghù", "信息 is mainland only; 用戶 is said in both places"],
+          ["document; file", "文件 wénjiàn; 檔案 dǎng'àn", "文档 wéndàng; 文件 wénjiàn", "文件 means a document in Taiwan; on the mainland it usually means a computer file, though official papers are also 文件"],
+          ["optimize; access permissions", "最佳化 zuìjiāhuà or 優化 yōuhuà; 存取權限 cúnqǔ quánxiàn", "优化 yōuhuà; 访问权限 fǎngwèn quánxiàn", "優化 is common in Taiwan too. 访问权限 is mainland only: in Taiwan 訪問 means a visit"],
           ["stakeholder", "利害關係人 lìhài guānxìrén", "利益相关者 lìyì xiāngguānzhě", "Program and supply chain roles"],
-          ["data center; rack", "資料中心 zīliào zhōngxīn; 機櫃 jīguì", "数据中心 shùjù zhōngxīn; 机柜 jīguì", "Data center roles"],
-          ["UPS; cooling", "不斷電系統 bùduàndiàn xìtǒng; 散熱 sànrè", "不间断电源 bùjiànduàn diànyuán; 制冷 zhìlěng", "Data center roles"],
-          ["Same word in both: machine learning, RAG, fine-tuning, root cause analysis, lead time, procurement, milestone", "機器學習, 檢索增強生成, 微調, 根本原因分析, 前置時間, 採購, 里程碑", "机器学习, 检索增强生成, 微调, 根本原因分析, 前置时间, 采购, 里程碑", "Only the script changes"]
+          ["data center; rack", "資料中心 zīliào zhōngxīn; 機櫃 jīguì", "数据中心 shùjù zhōngxīn; 机柜 jīguì", "Data center roles. 数据中心 is mainland only; 機櫃 is the same word in both (formally a cabinet; Taiwan's term database gives 架 for a rack)"],
+          ["UPS; cooling", "不斷電系統 bùduàndiàn xìtǒng; 冷卻 lěngquè or 散熱 sànrè", "不间断电源 bùjiànduàn diànyuán; 冷却 lěngquè or 散热 sànrè", "Data center roles. 散熱 means heat removal in both places; 制冷 zhìlěng is refrigeration, such as chillers"],
+          ["Same word in both: machine learning, RAG, fine-tuning, root cause analysis, lead time, procurement, milestone", "機器學習, 檢索增強生成, 微調, 根本原因分析, 前置時間, 採購, 里程碑", "机器学习, 检索增强生成, 微调, 根本原因分析, 前置时间, 采购, 里程碑", "Only the script changes, and one tone: 微 is wéi in Taiwan, wēi on the mainland"]
         ]
       },
       more: [
         "**English inside a Mandarin sentence is safe.** API, pipeline, deploy, RAG and SLA are commonly said in English in both places.",
         "**Default to Taiwan words with a Taiwanese firm.** With TSMC, Foxconn, Quanta, Wistron or Delta, Taiwan wording is the natural default. With a team run from the mainland, switching the words in this table is enough; you don't need a mainland accent.",
-        "**Some pairs are tendencies, not rules.** The shared Wikipedia list itself notes that 文件 and 檔案 are used interchangeably in practice. [[cg_it]]",
-        "**Where the pairs come from.** Chinese Wikipedia's shared list of IT terms, a few company pages and one mainland news report. Taiwan's official term databases were not checked, so look a word up there before you rely on it in writing.",
+        "**Some pairs are tendencies, not rules.** A comment in Chinese Wikipedia's IT conversion list warns that 文件 and 檔案 are easy to over-convert, because in practice each is sometimes used for the other. [[cg_it]]",
+        "**Where the pairs come from.** Chinese Wikipedia's shared list of IT terms, checked in December 2026 against Taiwan's NAER term database and the Ministry of Education dictionary, and in part against the mainland's termonline. [[cg_it naer termonline]] Look a word up there before you rely on it in writing.",
         "**Many term cards on this site have Mandarin too.** The terms page shows the Taiwan and mainland forms on those cards, and has a Mandarin recall mode."
       ],
       breaks: [
@@ -267,9 +267,9 @@
         { q: "You hear 智能体 in a question from a mainland team.", a: "It means an AI agent. In Taiwan you would more often say AI 代理 or 代理程式." }
       ],
       q: "Describe one of your projects in Mandarin, with Taiwan words.",
-      a: "Taiwan words: 我之前負責一個專案，目標是把每天的報表從手動改成自動化。我負責設計資料流程和寫程式，最後把處理時間縮短了一半。 Pinyin: Wǒ zhīqián fùzé yí ge zhuān'àn, mùbiāo shì bǎ měitiān de bàobiǎo cóng shǒudòng gǎichéng zìdònghuà. Wǒ fùzé shèjì zīliào liúchéng hé xiě chéngshì, zuìhòu bǎ chǔlǐ shíjiān suōduǎn le yíbàn. In English: I led a project to turn the daily reports from manual work into an automated process. I designed the data flow and wrote the code, and in the end we cut the processing time in half. With a mainland team, say 项目, 数据 and 代码 instead of 專案, 資料 and 程式.",
+      a: "Taiwan words: 我之前帶過一個專案，目標是把每天的報表從手動改成自動化。我負責設計資料流程和寫程式，最後我們把處理時間縮短了一半。 Pinyin: Wǒ zhīqián dàiguò yí ge zhuān'àn, mùbiāo shì bǎ měitiān de bàobiǎo cóng shǒudòng gǎichéng zìdònghuà. Wǒ fùzé shèjì zīliào liúchéng hé xiě chéngshì, zuìhòu wǒmen bǎ chǔlǐ shíjiān suōduǎn le yíbàn. In English: I led a project to turn the daily reports from manual work into an automated process. I designed the data flow and wrote the code, and in the end we cut the processing time in half. With a mainland team, say 项目, 数据 and 代码 instead of 專案, 資料 and 程式.",
       basis: "sample",
-      s: "cg_it gmw"
+      s: "cg_it gmw naer termonline"
     }
   ]);
 })();

@@ -37,7 +37,7 @@
     { level: "easy", imp: "less", q: "A posting says Mandarin is \"a plus\". Is it a requirement?",
       a: "No. It helps, but the job is judged on its main skills. Mention it in one line, and be ready to switch to Mandarin for a few minutes if they check it." },
     { level: "easy", imp: "less", q: "On the ILR scale, what does level 3 mean?",
-      a: "Professional working proficiency. The US government scale runs from 0 to 5: 2 is limited working, 4 is full professional, and 5 is native or bilingual." },
+      a: "General Professional Proficiency. The US government scale runs from 0 to 5: 2 is Limited Working, 4 is Advanced Professional, and 5 is Functionally Native. LinkedIn's Professional working, Full professional and Native or bilingual are usually matched to 3, 4 and 5." },
     // ------------------------------------------------------------ medium
     { level: "medium", imp: "more", q: "\"Why did you leave your last job?\" Your role ended in a restructuring, and you have done contract work since. Give the short version.",
       a: "\"My role ended in [month], when the company cut a group of roles. Since then I've done contract work as [your contract title] on [the kind of project], about [true hours] a week. Now I want a full-time team again, and this role fits because it centers on [the work you've done most].\" Keep every part true; drop the hours if you can't say them." },

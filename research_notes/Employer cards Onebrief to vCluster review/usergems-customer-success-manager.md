@@ -2,7 +2,7 @@
 
 Card: `career-data/interview-prep/usergems-customer-success-manager.md`. Notes: `research_notes/Employer cards Onebrief to vCluster/usergems.md`, `research_notes/Employer cards Onebrief to vCluster/usergems-followup.md`.
 Tracker match: #141, UserGems, Customer Success Manager, 3.5/5, Applied 2026-12-23 (batch 4), remote, $100K to $125K: matches the card. The Greenhouse posting (first published 2024-10-13, updated 2026-12-18) was still open, with the same pay, on 2026-12-23.
-Counts: 27 facts checked, 2 wrong, 2 fixed, 10 could not be re-read.
+Counts: 28 facts checked, 3 wrong, 3 fixed, 10 could not be re-read.
 Evidence strength: Medium to Medium: three CSM reports from 2024 to 2026 give the same shape; search summaries confirm two of them and their two questions, but not the work sample.
 
 | # | Claim (short) | Source | Verdict | Fix |
@@ -34,6 +34,7 @@ Evidence strength: Medium to Medium: three CSM reports from 2024 to 2026 give th
 | 25 | CEO Christian Kletzl, who built the company with his twin brother | [6], [9], read 2026-12-23 | right | none |
 | 26 | Legal name ShelfFlip, inc. dba UserGems, Miami address | [7], read 2026-12-23 | right | none |
 | 27 | Evidence strength: the CSM reports give "one question" | [13]; search summaries, 2026-12-23 | partly wrong | they give two (customer success experience; what you would change in a CS team); now "two questions", and "three CSM reports" is kept |
+| 28 | This CSM owns adoption, retention, renewals and upsell (coordinator check, after a note from the parent session) | [1] CSM posting and [20] Account Manager- Expansion posting (job 6266158004), both read 2026-12-23 | partly wrong | the CSM posting asks the CSM to identify upsell and whitespace and to hit a net retention target; the expansion posting says CS owns adoption and health and the account manager owns the expansion pipeline and closes. Fixed in Biggest risk, the 15-minute version, the team section, question 3, the study list and the notes; [20] added; the index row synced |
 
 Public repository fixes: removed a non-founder executive's name from the leaders line in `usergems.md` (the legal name now cites the Gem-E release), and the name of the CEO's twin brother from `usergems-followup.md`; the card keeps "his twin brother".
 Study list fixes: added [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video` as Less important for the recorded video screen ("no reports either way for this job").

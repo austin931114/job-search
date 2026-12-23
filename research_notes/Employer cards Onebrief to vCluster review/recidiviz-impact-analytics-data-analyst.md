@@ -1,7 +1,7 @@
 # Review: Recidiviz, Impact Analytics Data Analyst (2026-12-23)
 Card: `career-data/interview-prep/recidiviz-impact-analytics-data-analyst.md`. Notes: `research_notes/Employer cards Onebrief to vCluster/recidiviz.md`, `research_notes/Employer cards Onebrief to vCluster/recidiviz-followup.md`.
 Tracker match: row #35 matches the card (Applied 2026-12-18, score 3.6/5, fixed $97,000). The live posting, read 2026-12-23 through Greenhouse's public API, is still open ("Remote, New York City, or Oakland"), with the same text, pay and form.
-Counts: 29 facts checked, 2 wrong, 2 fixed, 3 could not be re-read.
+Counts: 32 facts checked, 4 wrong, 4 fixed, 3 could not be re-read.
 Evidence strength: Medium to Medium: Recidiviz's own stages and the form's live coding line still hold, and a search summary confirms the June 2026 report.
 
 | # | Claim (short) | Source | Verdict | Fix |
@@ -35,6 +35,9 @@ Evidence strength: Medium to Medium: Recidiviz's own stages and the form's live 
 | 27 | Interview Query: 3 to 5 weeks | [10], search summary | right | none |
 | 28 | Interview Query case themes: criminal justice trends, ETL design | [10] | not re-read: blocked | none |
 | 29 | Tracker #35: Applied 2026-12-18, score 3.6/5 | [13] | right | none |
+| 30 | Stage order: the people operations call, then the technical stage, then 3 to 4 video interviews; the live coding is not first (coordinator check, after a note from the parent session) | [3] careers page, read 2026-12-23 | right | the card and notes already gave this order; both now also say that the stages vary by role (candidates get some or all of them) and that the live coding comes after the intro call |
+| 31 | A follow-up interview after the technical stage | [3] careers page, read 2026-12-23 | partly wrong | the page pairs the follow-up interview with the take-home project (a 45-minute technical interview, or a take-home and a follow-up interview); fixed in the card's 15-minute version and rounds table and in `recidiviz.md` |
+| 32 | Note: the study site's analyst guide calls live SQL and pandas Recidiviz's "first gate" | `site/data/guide/analyst.js` after commit 14ebed9 (2026-12-23) | wrong (out of date) | the guide was corrected the same day and now puts the coding after a 30-minute intro call; the note in the card and the disagreement line in `recidiviz.md` were rewritten |
 
 Public repository fixes:
 - `recidiviz.md`: removed two clauses that tied the visa line and a possible background check to the reader's own status; the background check line is now a neutral question for the recruiter.
