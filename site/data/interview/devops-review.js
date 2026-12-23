@@ -208,6 +208,7 @@
     { id: "helm", title: "Helm and GitOps" },
     { id: "cicd", title: "Pipelines" },
     { id: "iac", title: "Terraform, CloudFormation and Ansible" },
+    { id: "cloud", title: "Azure and Windows" },
     { id: "ops", title: "Monitoring and incidents" },
     { id: "live", title: "Real reports, scripts, tickets and AI tools" }
   ];

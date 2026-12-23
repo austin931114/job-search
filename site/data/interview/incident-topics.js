@@ -299,7 +299,7 @@
         { q: "Can one choice help two pillars at once?",
           a: "Yes. Turning off what nobody uses saves money and energy. Those two usually go together. [[wa_costt]]" }
       ] },
-    { id: "res-area", group: "survive", imp: "more", title: "One zone, several zones or several Regions",
+    { id: "res-area", group: "survive", imp: "more", title: "One zone, several zones or several Regions", terms: ["availability-zone", "region", "static-stability", "single-point-of-failure"],
       what: "An Availability Zone is one or more separate data centers in a Region, so a system in two or three zones survives the loss of one. A second Region protects against a rarer and bigger failure, and it makes everything harder, the data most of all. [[az_def wa_multi]]",
       table: { head: ["Design", "Survives", "What it costs you"],
         rows: [
@@ -326,7 +326,7 @@
         { q: "Why keep spare capacity, when you can start servers on demand?",
           a: "Because on the bad day, everyone else is starting servers too, and the part of AWS that creates things may be slow. Capacity that's already running doesn't depend on that. [[wa_static wa_data]]" }
       ] },
-    { id: "res-dr", group: "survive", imp: "more", title: "Disaster recovery: how fast, and how much data",
+    { id: "res-dr", group: "survive", imp: "more", title: "Disaster recovery: how fast, and how much data", terms: ["rto", "rpo", "backup-and-restore", "pilot-light", "warm-standby"],
       what: "RTO is how long you may be down, and RPO is how much recent data you may lose. The two answers decide which of four plans you need, and the faster ones cost more. [[wa_rto wa_dr]] Sources for the table: [[wa_dr]]",
       table: { head: ["Plan", "What's ready in the second place", "Data loss (RPO)", "Time down (RTO)"],
         rows: [
@@ -357,7 +357,7 @@
         { q: "How do you test it without hurting users?",
           a: "Start with a restore into an empty place and check the data. Then switch over a test system. Then practice the real switch at a quiet hour." }
       ] },
-    { id: "res-protect", group: "survive", imp: "more", title: "Keep one slow part from taking down the rest",
+    { id: "res-protect", group: "survive", imp: "more", title: "Keep one slow part from taking down the rest", terms: ["circuit-breaker", "exponential-backoff", "load-shedding", "graceful-degradation"],
       what: "When one service gets slow, its callers wait, fill up and fail too. Timeouts, a few careful retries and a plan B keep the failure small. [[wa_timeout wa_retry wa_degrade]]",
       table: { head: ["Protection", "What it does", "Without it"],
         rows: [
@@ -425,7 +425,7 @@
       q: "The new product launched, and after an hour some requests failed. No server was busy. What do you check?",
       a: "Nothing is busy, but requests fail. That sounds like a limit and not like a lack of power. So I'd look at the error itself. Words like \"throttled\", \"rate exceeded\" or a 429 would confirm it. Then I'd find out which limit. I'd follow one request through each service and compare the use with the quota. The metric that goes flat at a round number, like exactly 1,000, is usually the one. For now I'd slow the callers down, or move less important work to later. I'd ask for a higher quota at the same time, because that can take a while. After that, I'd set an alarm at 80 percent, and put quotas on the checklist for the next launch. It's a good habit to ask, for each service on the path: how many calls can we make, and what happens at the limit?",
       basis: "know" },
-    { id: "pre-game", group: "ready", imp: "more", title: "Game days and fault tests",
+    { id: "pre-game", group: "ready", imp: "more", title: "Game days and fault tests", terms: ["game-day", "chaos-engineering", "operational-readiness-review"],
       what: "A game day is a planned practice: the team handles a made-up failure with the real people, tools and steps. A fault test, also called chaos engineering, breaks one part on purpose to check that the system survives it. [[wa_game wa_fis]]",
       table: { head: ["Step", "What happens"],
         rows: [
@@ -495,7 +495,7 @@
         { q: "When is a script better than a page?",
           a: "When the steps are always the same and mistakes are costly. Keep the page as well, for the day when the script fails." }
       ] },
-    { id: "ai-work", group: "ready", imp: "more", title: "AI in daily support work",
+    { id: "ai-work", group: "ready", imp: "more", title: "AI in daily support work", terms: ["hallucination", "ai-overreliance", "human-approval", "log-redaction", "ops-agent"],
       what: "AI is good at the slow parts of this job, such as reading long logs, writing queries and drafting answers. What it says is a proposal, so check it against real data before anybody acts on it. [[wa_ai]]",
       breaks: [
         "**It sounds sure, and it's wrong.** It can name a setting that doesn't exist.",
