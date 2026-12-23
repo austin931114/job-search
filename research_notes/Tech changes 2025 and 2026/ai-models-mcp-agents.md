@@ -26,7 +26,7 @@ Line numbers are as of 2026-12-23, about 12:30. Another session is editing the A
 | Retired models; calls to them fail:<br>- Claude 2.0, Claude 2.1 and Sonnet 3: 2025-07-21.<br>- Sonnet 3.5, both versions: 2025-10-28.<br>- Opus 3: 2026-01-05.<br>- Sonnet 3.7 and Haiku 3.5: 2026-02-19.<br>- Haiku 3: 2026-04-20.<br>- Sonnet 4 and Opus 4: 2026-06-15.<br>- Opus 4.1: 2026-08-05.<br>- Sonnet 4.5: 2026-11-30, except on Bedrock's bedrock-runtime endpoint.<br>Opus 4.5 is deprecated and retires 2027-01-22. | 2025 to 2027 | https://platform.claude.com/docs/en/about-claude/model-deprecations (docs tool) | More important |
 | API version `2026-10-21` removes `temperature`, `top_p` and `top_k`; sending them returns a 400 error. On older API versions, Opus 4.7 and later already return 400 for values other than the default. | 2026-10-21 | Release notes (docs tool) | More important |
 | Adaptive thinking (`thinking: {type: "adaptive"}`) plus the effort setting replaces manual thinking budgets (`budget_tokens`). Manual budgets are deprecated on Opus 4.6 and return 400 on the newest models, such as Fable 5 and Haiku 5.5. Effort no longer needed a beta header from the same day. | 2026-02-05 (with Opus 4.6) | Release notes (docs tool) | More important |
-| Prefilling the assistant message (writing the start of Claude's reply yourself, an old trick to force JSON) is not supported from Opus 4.6 on. It returns 400 on Fable 5, Mythos 5 and Haiku 5.5. Structured outputs do that job now. | 2026-02-05 | Release notes (docs tool) | More important |
+| Prefilling the assistant message (writing the start of Claude's reply yourself, an old trick to force JSON) is not supported on Opus 4.6. It also returns 400 on Fable 5, Mythos 5 and Haiku 5.5. Structured outputs do that job now. | 2026-02-05 (Opus 4.6) | Release notes (docs tool) | More important |
 | Structured outputs (output held to a JSON Schema) launched in beta. | 2025-11-14 | Release notes (docs tool) | More important |
 | Prompt caching:<br>- The 1-hour cache became generally available. Writes cost 2x input, against 1.25x for the 5-minute cache.<br>- Automatic caching: one top-level `cache_control` field, and Claude moves the breakpoint forward as a chat grows. It is not available on Bedrock's bedrock-runtime endpoint.<br>- Cache reads cost 0.1x input on most models, 0.05x on Opus 5.5 and 5.6 and Sonnet 5.5 and 5.6, and 0.025x on Fable and Mythos 5.1 and 5.2.<br>- The smallest prompt that can be cached is 512 to 4,096 tokens, depending on the model.<br>- The 5-minute cache is refreshed free on each hit. | 1-hour cache GA: 2025-08-13. Automatic caching: 2026-02-19 | https://platform.claude.com/docs/en/build-with-claude/prompt-caching (docs tool); release notes (docs tool) | More important |
 | Batches: half price, up to 100,000 requests or 256 MB per batch. Most finish within 1 hour, and requests still unfinished after 24 hours expire. | Current rule | https://platform.claude.com/docs/en/build-with-claude/batch-processing (docs tool) | More important |
@@ -157,7 +157,7 @@ Topics the AI pages do not cover yet, which interviews for these roles may ask a
 - More important:
   - Amazon Bedrock AgentCore and Strands Agents. No card names them, and they are AWS's agent platform.
   - The tools people name for evals: Promptfoo (now OpenAI's), Langfuse (now ClickHouse's), LangSmith, Ragas and DeepEval. The site teaches the method but names no tool.
-  - No item says that prefilling the assistant reply stopped working on new Claude models. That is a common old prompt trick.
+  - No item says that several new Claude models reject a prefilled assistant reply. Prefilling is a common old prompt trick.
 - Less important:
   - MCP sign-in changes: resource indicators (2025-06-18), and Client ID Metadata Documents in place of Dynamic Client Registration (2025-11-25 and 2026-07-28).
   - S3 Vectors full-text and hybrid search.
@@ -284,7 +284,7 @@ Need a date or a note, Google:
 ### Data for AI tools, and AI-written SQL (`aidata`)
 
 - Less important: MCP servers are the usual way to give an agent data tools. Tool annotations such as read-only are only hints. Since 2025-11-25, input errors come back as tool results with `isError`, so the model can correct its call.
-- Less important: Claude added structured outputs (beta 2025-11-14), and OpenAI's strict JSON Schema mode did not change. Prefilling the reply is gone on new Claude models, so use structured outputs to get JSON.
+- Less important: Claude added structured outputs (beta 2025-11-14), and OpenAI's strict JSON Schema mode did not change. Several new Claude models (Opus 4.6, Fable 5, Mythos 5, Haiku 5.5) reject a prefilled reply, so use structured outputs to get JSON.
 - Less important: Google's Gemini Enterprise Agent Platform and Microsoft's Foundry IQ both package retrieval over company data as a managed service.
 
 ### What changed at AWS lately (`aws-news`), AI parts only
@@ -330,7 +330,7 @@ Results:
 - Flatly wrong: 0.
 - Fixes needed: 2. Both are incomplete rather than wrong: the Bedrock endpoints, and the MCP deprecations.
 - Optional changes: 4 (wording, precision or an added fact).
-- Correct but should carry a date: about 40 places, of which 9 already have one.
+- Correct but should carry a date: about 40 places, of which 10 already have one.
 - Site items not checked: 7, listed under Gaps.
 
 ## Gaps and cautions

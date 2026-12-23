@@ -13,7 +13,7 @@
 **Closing date:** not stated. Posted 2026-12-22; open on 2026-12-23.
 **PDF:** output/162-keeper-implementation-cv-yong-nan-chang-2026-12-23.pdf
 **Batch ID:** 162
-**Status:** Evaluated 2026-12-23; not submitted yet.
+**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Greenhouse
 
 **Apply, borderline.** A customer-facing rollout job for Keeper's security platform: discovery with customers, product configuration, and troubleshooting with Bash, Docker, APIs and JSON while reading Python code on GitHub. Those tools fit you. The posting also requires 4+ years in SaaS implementation, support or systems administration, PowerShell, Windows and macOS administration, and Active Directory, LDAP and DNS knowledge, which cv.md does not show. A required screening question asks whether you have personally led an enterprise SaaS implementation; an honest "No" may end the application.
 
