@@ -90,7 +90,6 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [ ] https://hambletonhandyman.bamboohr.com/careers/95 | Hambleton Handyman | Business Operations Analyst | Manassas, VA, office | posted: 2026-12-18 | yrs: 3+ data or BI | note: triage PASS 3.9 (2026-12-21): $65,000-$80,000; tops out at the floor; src: Built In, job-site search 2026-12-21
 - [ ] https://agilent.wd5.myworkdayjobs.com/en-US/Agilent_Careers/job/US-CA-Santa-Clara/Procurement-Buyer---Genomics-Materials_4041210 | Agilent | Procurement Buyer - Genomics Materials (4041210) | Santa Clara or remote US | posted: 2026-12-17 | yrs: 4+ procurement | note: triage PASS 3.8 (2026-12-21): $82,480-$154,650; years gap; src: Built In, job-site search 2026-12-21
 - [ ] https://lendistry.wd108.myworkdayjobs.com/en-US/Careers_Join_Us/job/Hybrid---Dallas-TX/AI-Agentic-Engineer_JR100208-1 | Lendistry | AI Agentic Engineer (JR100208) | Hybrid Dallas, TX or Remote | posted: 2026-12-18 | yrs: 4+ incl. 2+ LLM apps | note: triage PASS 3.7 (2026-12-21): $126,300-$144,100; likely coding test; apply as remote; src: Built In, job-site search 2026-12-21
-- [ ] https://job-boards.greenhouse.io/acquia/jobs/8488139 | Acquia | Cloud Financial Analyst (FinOps) | Remote, US | posted: 2026-12-18 | yrs: 3-4 finance or FinOps | note: triage PASS 3.6 (2026-12-21): $90,000-$100,000; cloud cost analysis, finance-heavy; src: Built In, job-site search 2026-12-21
 - [ ] https://jobs.smartrecruiters.com/NielsenIQ/744000168041639-pre-sales-consultant-gdsn-specialist | NielsenIQ | Pre-Sales Consultant - GDSN Specialist | US Remote | posted: 2026-12-20 | yrs: 3-6+ FMCG | note: triage MARGINAL 3.4 (2026-12-21): $69,800-$90,000; FMCG and GDSN gap; src: Built In, job-site search 2026-12-21
 - [ ] https://jobs.lever.co/bluesight/526f6c08-8e2c-4760-8f06-f0f54f89283d | Bluesight | Implementation Specialist - Procurement Solutions | US Remote | posted: 2026-12-16 | yrs: 5+ hospital pharmacy purchasing | note: triage MARGINAL 3.4 (2026-12-21): $75,000-$85,000; big domain gap; src: Built In, job-site search 2026-12-21
 - [ ] https://eosits.com/company/careers/?gh_jid=8992869002 | EOS IT Solutions | Inventory Analyst | Ashburn, VA, on-site | posted: 2026-12-18 | yrs: 2-4 inventory or supply chain | note: triage MARGINAL 3.3 (2026-12-21): pay not posted; data center hardware logistics; src: Built In, job-site search 2026-12-21
@@ -178,6 +177,7 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 
 ## Processed
 
+- [x] #148 | https://job-boards.greenhouse.io/acquia/jobs/8488139 | Acquia | Cloud Financial Analyst (FinOps) | 3.5/5 | PDF ✅
 - [x] #147 | https://job-boards.greenhouse.io/affirm/jobs/8219403003 | Affirm | Client Success Support Specialist II | 3.5/5 | PDF ✅
 - [x] #151 | https://job-boards.greenhouse.io/pingidentity/jobs/8912619002 | Ping Identity | Customer Success Manager | 3.5/5 | PDF ✅
 - [x] #141 | https://job-boards.greenhouse.io/usergems/jobs/5353624004 | UserGems | Customer Success Manager | 3.5/5 | PDF ✅
