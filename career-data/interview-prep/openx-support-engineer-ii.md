@@ -56,7 +56,7 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
   - "A deal is not delivering": the checks in the 15-minute version; `private_auction` set to 1 accepts only deal bids (as of 2026-12-23; [17]).
   - "204s and timeouts from the exchange": a 204 is a no-bid; late bids are dropped, so check `tmax` and the Prebid timeout, then the adapter's `unit` and `delDomain` (as of 2026-12-23; [15] to [17]).
   - "Find the bug in this ad tag": read the console error, find the line, check that the target element exists.
-- Follow-up depth: not reported for support. Timed algorithm test: no reports either way for 2025 or 2026; a 2016 engineering online test had 4 easy problems in 90 minutes (format only, older source; [24]) [candidate reports only].
+- Follow-up depth: not reported for support. Timed algorithm test: no reports either way since 2016, when an engineering online test had 4 easy problems in 90 minutes (format only; [24]) [candidate reports only].
 - What a strong answer shows: hypothesis, check, what it rules out, a figure on each cause, and what you tell the partner.
 
 ### Partner email or mock call (Less important)
@@ -84,8 +84,8 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
 ## Five questions to ask (More important)
 
 1. The new Global Head will be measured by net revenue and cloud cost. How is Support Engineering measured today, and will that change? [3]
-2. That posting names gaps in discrepancy and reporting tools. What do you use today to investigate a discrepancy, and what would you build first? [1], [3]
-3. How does the queue split between publisher integrations (Prebid, server-to-server OpenRTB, VAST and CTV) and buyer or curation work such as OpenXSelect deals? Have OpenXBuild and OpenX IQ brought new tickets? [13], [14]
+2. That posting names gaps in discrepancy and reporting tools. What do you use today, and what would you build first? [1], [3]
+3. How does the queue split between publisher integrations (Prebid, OpenRTB, VAST and CTV) and buyer work such as OpenXSelect deals? Have OpenXBuild and OpenX IQ brought new tickets? [13], [14]
 4. What hours does the US remote engineer keep, and is there weekend or incident duty? [1], [3] [inferred from JD]
 5. Your docs list an MCP server with a "Troubleshoot a Deal" skill. How are AI-written answers checked before they reach a partner? [1], [14]
 
@@ -118,7 +118,7 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - Support years: "My titles were engineering, but much of the work was support: a classifier that cut support processing time 90% and a support chatbot at Volvo Cars, and data problems I chased until the numbers matched."
-- Ad tech: "Not yet in a job. I have read the OpenRTB 2.6 spec, Prebid's docs and the OpenX adapter page." Say only what you have read.
+- Ad tech: "Not yet in a job. I have read the OpenRTB 2.6 spec and Prebid's OpenX adapter page." Say only what you read.
 - JavaScript: "I read JavaScript more often than I write it. I start from the console error and find the line."
 - Salesforce, Jira, Confluence, Charles, Looker Studio: none is in your CV. Say so, and tie each to a tool you have used.
 

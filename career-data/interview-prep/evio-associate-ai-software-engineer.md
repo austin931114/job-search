@@ -9,41 +9,41 @@
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Evio publishes no interview steps, and the only candidate report is undated and may be for another company named EVIO; the round notes rest on the posting.
 
-**Timing (read first):** Evio accepts applications until January 4 and reviews them in the first week of January (as of 2026-12-17; [1]). The posting gives no year; it was published 2026-12-17, so expect any reply in January 2027. It was still open on 2026-12-23 ([2]). Evio never interviews by text message only, and its real mail comes only from @evio.com addresses ([1], [3]).
+**Timing (read first):** Evio accepts applications until January 4 and reviews them in the first week of January (as of 2026-12-17; [1]). The posting gives no year; it was published 2026-12-17, so expect any reply in January 2027. It was still open on 2026-12-23 ([2]). Evio never interviews by text message only, and its real mail comes only from @evio.com addresses (as of 2026-12-23; [1], [3]).
 
 ## The 15-minute version (More important)
 
 - What decides this loop [inferred from JD]: practical, checked work, not puzzles. The posting asks for Python REST APIs on Lambda behind API Gateway, parameterized read-only SQL validated against expected results, unit and integration tests for missing data and error responses, allowed and denied access tests at the API, and AI workflows tested against known answers (as of 2026-12-17; [1]). How Evio tests coding is not reported; no reports either way.
 - The one thing to practice [inferred from JD]: a small Python endpoint that takes a drug code and a date, runs a parameterized SQL query, and returns the price in effect with its source and effective date as JSON. Write tests for a good call, a missing drug, a date with no price, a bad parameter, a caller with the wrong role (403) and a caller with no sign-in (401).
-- AI in this job means tools and their tests: connecting approved APIs to enterprise AI tools, checking that answers contain only approved data fields, and reviewing code from Codex before it goes to review ([1]). Have one example of each from your own work.
-- Biggest gap: no healthcare data or PHI work, and no API Gateway or Redshift in production (report 049). Honest answer: say so, then show the habits the posting asks for: synthetic or approved non-PHI data in AI tests and PHI only in approved AWS environments ([1]), and only the data a task needs, which is HIPAA's minimum necessary standard ([18]).
-- Why us: Evio is owned by six Blue Cross plans and works on the cost of specialty drugs ([8]). Blue Cross Blue Shield of Michigan says its biosimilar work with Evio moved about 99% of members on Humira and Stelara to biosimilars and saved $80 million in 2025 (as of 2026-02-17; [15]). The posting's drug pricing tools, with sources and effective dates, serve that work ([1]).
+- AI in this job means tools and their tests: connecting approved APIs to enterprise AI tools, checking that answers contain only approved data fields, and reviewing code from Codex before it goes to review (as of 2026-12-17; [1]). Have one example of each from your own work.
+- Biggest gap: no healthcare data or PHI work, and no API Gateway or Redshift in production (report 049). Honest answer: say so, then show the habits the posting asks for: synthetic or approved non-PHI data in AI tests and PHI only in approved AWS environments (as of 2026-12-17; [1]), and only the data a task needs, which is HIPAA's minimum necessary standard ([18]).
+- Why us: Evio is owned by six Blue Cross plans and works on the cost of specialty drugs (as of 2026-12-23; [8]). Blue Cross Blue Shield of Michigan says its biosimilar work with Evio moved about 99% of members on Humira and Stelara to biosimilars and saved $80 million in 2025 (as of 2026-02-17; [15]). The posting's drug pricing tools, with sources and effective dates, serve that work (as of 2026-12-17; [1]).
 
 ## Interview steps, in order (More important)
 
-Typical: not published. One undated Glassdoor report under the profile "EVIO" describes 3 rounds: a technical round, a technical and personal round with a VP, and an HR round ([17]) [candidate reports only, 1 of 1]. Evio's team page lists no VP, so that report may be for another company named EVIO ([10]). Time to offer: not reported. No report covers this exact title.
+Typical: not published. One undated Glassdoor report under the profile "EVIO" describes 3 rounds: a technical round, a technical and personal round with a VP, and an HR round (as of 2026-12-23, date read; [17]) [candidate reports only, 1 of 1]. Evio's team page lists no VP, so that report may be for another company named EVIO (as of 2026-12-23; [10]). Time to offer: not reported. No report covers this exact title.
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Application review | Automated or AI-assisted tools may help review applications and detect fraud, with people involved; review in the first week of January | Recruiting team | Fit to the posting | [1] employer page |
-| 2 | Recruiter or HR call | Phone or video, never text only; length not reported | Recruiter or HR | Fit, level, timing | [1] [3] employer page; [17] candidate report (HR came last there) |
-| 3 | Technical round | Not reported: platform, length, and live or take-home are unknown | Engineers | Not reported; the posting points to Python, SQL, APIs and tests | [17] candidate report |
-| 4 | Technical and personal round | Not reported | A VP in the one report; Evio's team page lists a Head of Technology and no VP | Not reported | [17] candidate report; [10] employer page |
+| 1 | Application review | Automated or AI-assisted tools may help review applications and detect fraud, with people involved; review in the first week of January | Recruiting team | Fit to the posting | employer page (as of 2026-12-17; [1]) |
+| 2 | Recruiter or HR call | Phone or video, never text only; length not reported | Recruiter or HR | Fit, level, timing | employer pages (as of 2026-12-23; [1] [3]); candidate report, undated (as of 2026-12-23, date read; [17]); HR came last there |
+| 3 | Technical round | Not reported: platform, length, and live or take-home are unknown | Engineers | Not reported; the posting points to Python, SQL, APIs and tests | candidate report, undated (as of 2026-12-23, date read; [17]) |
+| 4 | Technical and personal round | Not reported | A VP in the one report; Evio's team page lists a Head of Technology and no VP | Not reported | candidate report, undated (as of 2026-12-23, date read; [17]); employer page (as of 2026-12-23; [10]) |
 | 5 | Online test or take-home | Not reported | | | No source |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter or HR call (More important)
-- What they probe: not reported for Evio. In the one report, HR came last ([17]) [candidate reports only, 1 of 1].
+- What they probe: not reported for Evio. In the one report, HR came last (undated; as of 2026-12-23, date read; [17]) [candidate reports only, 1 of 1].
 - Likely questions [inferred from JD]: Why Evio, and why drug costs? What have you built in Python and SQL? Have you used Lambda and API Gateway? How do you use AI coding tools, and how do you check what they write? This is an early-career role; why this level?
 - Follow-up depth: not reported.
 - What a strong answer shows:
   - A one-minute pitch that joins Python services, SQL that you check, and testing AI tools: the three things the posting leads with ([1]).
-  - On level: the posting describes an early-career engineer who works with senior engineers ([1]). Say you want to ship tested code quickly in a small team, and ask what the step up to Software Engineer (AWS / Python) needs; that role asks for 5+ years ([5]).
+  - On level: the posting describes an early-career engineer who works with senior engineers (as of 2026-12-17; [1]). Say you want to ship tested code quickly in a small team, and ask what the step up to Software Engineer (AWS / Python) needs; that role asks for 5+ years (as of 2026-12-22; [5]).
   - If pay comes up: the posted base is $85,000 to $100,000 plus variable pay (as of 2026-12-17; [1]). The form had no salary question; use the pay plan in report 049.
 
 ### Technical round (More important)
-- What they probe [inferred from JD]: Python REST APIs and Lambda functions behind API Gateway; SQL with joins and filters on Redshift or PostgreSQL, parameterized and read-only, checked against expected results; unit and integration tests, including missing data and error responses; HTTP, REST, JSON and Git; logs and monitoring when something fails ([1]). No reports either way on the format.
+- What they probe [inferred from JD]: Python REST APIs and Lambda functions behind API Gateway; SQL with joins and filters on Redshift or PostgreSQL, parameterized and read-only, checked against expected results; unit and integration tests, including missing data and error responses; HTTP, REST, JSON and Git; logs and monitoring when something fails (as of 2026-12-17; [1]). No reports either way on the format.
 - Likely questions [inferred from JD and report 049]:
   - Build an endpoint that returns a drug's price in effect on a given date, with its source. How do you keep the query safe from SQL injection?
   - Which tests would you write for it, and what does each one prove?
@@ -57,7 +57,7 @@ Typical: not published. One undated Glassdoor report under the profile "EVIO" de
   - Stories: [Data Accuracy] Lost rows in the Proptimal extraction pipeline; [Automation] Validation automation at Stampin' Up!
 
 ### Technical and personal round with a leader (More important)
-- What they probe: the one report mixed technical and personal questions with a VP; its questions were cut off in the summary ([17]) [candidate reports only, 1 of 1].
+- What they probe: the one report mixed technical and personal questions with a VP; its questions were cut off in the summary (undated; as of 2026-12-23, date read; [17]) [candidate reports only, 1 of 1].
 - Likely questions [inferred from JD]:
   - How would you test an AI-assisted workflow before people rely on it?
   - How do you keep protected health information out of an AI tool?
@@ -65,18 +65,18 @@ Typical: not published. One undated Glassdoor report under the profile "EVIO" de
   - Explain a technical choice you made to someone who is not an engineer.
 - Follow-up depth: not reported.
 - What a strong answer shows:
-  - A known-answer test set: real questions with checked answers, a score, a pass line that blocks a release, and a check that each answer holds only approved fields ([1]).
-  - Synthetic or approved non-PHI data for AI tests; PHI stays in approved AWS environments ([1]); share only the minimum a task needs ([18]).
+  - A known-answer test set: real questions with checked answers, a score, a pass line that blocks a release, and a check that each answer holds only approved fields (as of 2026-12-17; [1]).
+  - Synthetic or approved non-PHI data for AI tests; PHI stays in approved AWS environments (as of 2026-12-17; [1]); share only the minimum a task needs ([18]).
   - Stories: [Agentic] Human-in-the-loop LLM agent at Proptimal; [Deployment] Cancer-detection model on AWS.
 
 ### Online test or take-home (Less important)
-- No source mentions one at Evio, and the posting names none; no reports either way ([1], [17]). If the recruiter names a platform, practice that kind of task (the `tests` subject).
+- No source mentions one at Evio, and the posting names none; no reports either way (as of 2026-12-23; [1], [17]). If the recruiter names a platform, practice that kind of task (the `tests` subject).
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)
 
-- Stated values: Empathy, Diversity, Adventure, Relentless, Transparency, Excellence (as of 2026-12-23; [1], [8]). Evio explains Adventure as staying flexible in ambiguity, failing fast and changing course, and Relentless as challenging the usual way with evidence and data ([8]).
-- What the round looks for: not published. The posting asks you to explain technical choices, raise blockers early and take review feedback ([1]); the team page says Evio celebrates people who show the values ([10]). Style: not reported; use short STAR answers with a number.
+- Stated values: Empathy, Diversity, Adventure, Relentless, Transparency, Excellence (as of 2026-12-23; [1], [8]). Evio explains Adventure as staying flexible in ambiguity, failing fast and changing course, and Relentless as challenging the usual way with evidence and data (as of 2026-12-23; [8]).
+- What the round looks for: not published. The posting asks you to explain technical choices, raise blockers early and take review feedback (as of 2026-12-17; [1]); the team page says Evio celebrates people who show the values (as of 2026-12-23; [10]). Style: not reported; use short STAR answers with a number.
 - Stories to have ready:
   - [Agentic] Human-in-the-loop LLM agent at Proptimal: AI output checked by a person (Excellence, Transparency).
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: evidence before conclusions (Relentless).
@@ -85,11 +85,11 @@ Typical: not published. One undated Glassdoor report under the profile "EVIO" de
 
 ## Company facts (Less important; first three bullets More important)
 
-- (More important) What it sells: help with high-cost drugs for health plans: claims analytics (Evio Insights and Evio Compass, run on the Aetion Evidence Platform), contracts with drug makers (direct purchase and value-based), Evio Connect advice inside the prescriber's EHR, and Evio Engage outcome, rebate and warranty reporting (as of 2026-12-23; [9]). Owned by six Blue Cross plans: Blue Cross Blue Shield of Massachusetts, Blue Cross Blue Shield of Michigan, Blue Shield of California, Highmark, Independence Blue Cross and Wellmark ([8]). Based in Denver; LinkedIn shows the 11 to 50 size band, with about 80 people listed (as of 2026-12-23; [16]).
-- (More important) The team: the technology team builds cloud apps and AI-enabled tools in Python, SQL and AWS ([1]); the team page lists a Head of Technology and no CTO ([10]). Technology is hiring three roles at once: this one, Software Engineer (AWS / Python) and Systems Analyst (as of 2026-12-23; [4]). The sister engineer role works with Lambda, Step Functions, API Gateway, Glue, Redshift, S3 and Kinesis over HL7, medical claims and pharmacy claims, under HIPAA (as of 2026-12-22; [5]); it is #186 in the tracker, evaluated at 2.8/5.
-- (More important) News: Evio Access for drug makers launched (2025-02; [11]). Wellmark joined as the sixth owner, the first new investor in four years (2025-03; [13]). Owner-plan members gained access to an adalimumab biosimilar in January 2025 under a direct purchase deal announced in October 2024 ([14]) [2024 source, fact unchanged]. Blue Cross Blue Shield of Michigan credited Evio in its 2025 biosimilar savings (2026-02; [15]). The Systems Analyst posting says direct contracting with drug makers is growing (2026-10; [6]). Layoffs, new funding or acquisitions: none found.
-- Drug data words you may hear: NDC and HCPCS codes, rebates and contract rules (Systems Analyst posting; [6]); NCPDP standards for e-prescribing, prior authorization and formularies, plus HL7 and FHIR (Product Analyst posting; [7]).
-- Evio's public pages never say AI; they describe the analytics as data science algorithms and cloud dashboards (as of 2026-12-23; [8], [9], [12]). The AI work in this role is internal tools and their tests ([1]).
+- (More important) What it sells: help with high-cost drugs for health plans: claims analytics (Evio Insights and Evio Compass, run on the Aetion Evidence Platform), contracts with drug makers (direct purchase and value-based), Evio Connect advice inside the prescriber's EHR, and Evio Engage outcome, rebate and warranty reporting (as of 2026-12-23; [9]). Owned by six Blue Cross plans: Blue Cross Blue Shield of Massachusetts, Blue Cross Blue Shield of Michigan, Blue Shield of California, Highmark, Independence Blue Cross and Wellmark (as of 2026-12-23; [8]). Based in Denver; LinkedIn shows the 11 to 50 size band, with about 80 people listed (as of 2026-12-23; [16]).
+- (More important) The team: the technology team builds cloud apps and AI-enabled tools in Python, SQL and AWS (as of 2026-12-17; [1]); the team page lists a Head of Technology and no CTO (as of 2026-12-23; [10]). Technology is hiring three roles at once: this one, Software Engineer (AWS / Python) and Systems Analyst (as of 2026-12-23; [4]). The sister engineer role works with Lambda, Step Functions, API Gateway, Glue, Redshift, S3 and Kinesis over HL7, medical claims and pharmacy claims, under HIPAA (as of 2026-12-22; [5]); it is #186 in the tracker, evaluated at 2.8/5 (as of 2026-12-23).
+- (More important) News: Evio Access for drug makers launched (2025-02; [11]). Wellmark joined as the sixth owner, the first new investor in four years (2025-03; [13]). Owner-plan members gained access to an adalimumab biosimilar in January 2025 under a direct purchase deal announced in October 2024 (as of 2024-10-01; [14]) [2024 source, fact unchanged]. Blue Cross Blue Shield of Michigan credited Evio in its 2025 biosimilar savings (2026-02; [15]). The Systems Analyst posting says direct contracting with drug makers is growing (2026-10; [6]). Layoffs, new funding or acquisitions: none found (as of 2026-12-23).
+- Drug data words you may hear: NDC and HCPCS codes, rebates and contract rules (Systems Analyst posting, as of 2026-10-26; [6]); NCPDP standards for e-prescribing, prior authorization and formularies, plus HL7 and FHIR (Product Analyst posting, as of 2026-12-23; [7]).
+- Evio's public pages never say AI; they describe the analytics as data science algorithms and cloud dashboards (as of 2026-12-23; [8], [9], [12]). The AI work in this role is internal tools and their tests (as of 2026-12-17; [1]).
 
 ## Five questions to ask (More important)
 
@@ -134,8 +134,8 @@ Missing from the site:
 - Lambda and API Gateway in production (report 049): "I have built Python APIs and put a model behind an API on AWS; API Gateway itself I know from study, not from production." Then walk through the request path and the 502 checks. Do not claim API Gateway work.
 - Redshift (report 049): "Redshift is based on PostgreSQL. The work here is read-only queries checked against expected results, and checking results is my habit": counts, nulls, duplicates and a known answer.
 - Role-based access and PHI (report 049): describe the allowed and denied tests and synthetic test data; point to the human approval step in the [Agentic] story as careful handling of data.
-- TypeScript: a plus, not required ([1]). Say plainly that you have not shipped TypeScript (report 049).
-- Healthcare: none yet. The posting calls an interest in healthcare or pharmacy a plus ([1]); learn the drug data words above and the Michigan biosimilar result ([15]).
+- TypeScript: a plus, not required (as of 2026-12-17; [1]). Say plainly that you have not shipped TypeScript (report 049).
+- Healthcare: none yet. The posting calls an interest in healthcare or pharmacy a plus (as of 2026-12-17; [1]); learn the drug data words above and the Michigan biosimilar result ([15]).
 - Early-career title: one band below the level that report 049 estimates for you. Say you want depth in a small team, and ask what the next rung needs ([5]).
 
 ## Sources (Can skip)
