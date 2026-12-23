@@ -200,7 +200,7 @@ No source says how many hours of preparation are enough. Treat every number abou
 | [Google][google] | Not allowed during interviews, says its hiring page. In May 2026 Google said that it would test Gemini in one round for some software engineers ([Entrepreneur][google_pilot]). Whether the test has started is not confirmed |
 | [Anthropic][anth_ai] | Not in live interviews and not in take-homes, unless they say so |
 | [Snowflake][snow_ai] | Not live, not in take-homes, and not for the answers on its application form |
-| Amazon, Palantir | Not allowed, say two prep guides ([Amazon][ac_aws], [Palantir][ac_pal]). Palantir publishes no rule of its own. Since January 2026, [Amazon's][amz_ai] online coding test for software development engineers comes with an AI assistant, so ask what your own round allows |
+| Amazon, Palantir | Not allowed, say two prep guides ([Amazon][ac_aws], [Palantir][ac_pal]). Palantir publishes no rule of its own. In January 2026, [Amazon][amz_ai] said its technical assessments for software development engineers now let candidates work with an AI assistant, so ask what your own round allows |
 | [Datadog][dd_ai] | Not live, except in AI coding interviews that they announce. For a take-home, research and structure are fine. Hidden use can end the application |
 | [OpenAI][openai] | Depends on the interview |
 | [Stripe][ac_stripe], forward deployed | Allowed in the last coding round, says a prep guide |

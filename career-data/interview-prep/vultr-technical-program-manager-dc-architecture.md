@@ -36,7 +36,7 @@ Vultr prints no interview steps on its careers page or in the posting (read 2026
 | - | Case or written exercise | No reports either way; an intake and tracking plan is the likely topic if one appears | None | None | [12] [inferred from JD] |
 | 5 | Background check | Only after an accepted offer | None | Not a test | [2] [14] |
 
-Typical: 4 interviews in about 2 weeks (January 2026); about 3 weeks in a 2023 report (older source, 2023, used only for length); a March 2026 candidate was disappointed with the professionalism of the process [candidate reports only] (search summaries, read 2026-12-23; [11]). The posting went up on 2026-11-11 and was still listed on 2026-12-23 ([2]).
+Typical: 4 interviews in about 2 weeks (January 2026); about 3 weeks in a 2023 report (older source, 2023, used only for length); a March 2026 candidate was disappointed with the professionalism of the process [candidate reports only] (search summaries, read 2026-12-23; [11]). The posting went up on 2026-11-11 and was still listed on 2026-12-23 ([1] [2]).
 
 ## What each round tests, and how to prepare (More important)
 

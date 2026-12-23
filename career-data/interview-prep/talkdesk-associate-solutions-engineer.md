@@ -34,7 +34,7 @@
 | 6 | Offer | A verbal offer from the recruiter, then a written offer | Recruiter | Not a test | [2] |
 | - | Online test or coding | Not reported in any account from 2023 to 2026 | None | None | [12] [13] [14] [candidate reports only] |
 
-Typical: 4 to 5 conversations. Time to offer: 4 weeks in April 2023 ([12]) to more than 2 months in an undated account, which ended in a cancellation over headcount; another reviewer waited a long time after "hours of work" on a panel demo [candidate reports only] (search summaries, read 2026-12-23; [13]). Talkdesk's page gives no timelines (read 2026-12-23; [2]).
+Typical: 4 to 5 conversations. Time to offer: 4 weeks in April 2023 ([12]) to more than 2 months in an undated account, which ended in a cancellation over headcount; another reviewer waited a long time after "hours of work" on a panel demo [candidate reports only] (search summaries, read 2026-12-23; [13]). Talkdesk's page gives no timelines (read 2026-12-23; [2]), and Blind holds no Talkdesk interview detail (read 2026-12-23; [15]).
 
 ## What each round tests, and how to prepare (More important)
 

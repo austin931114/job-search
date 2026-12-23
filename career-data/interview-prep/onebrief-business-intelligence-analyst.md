@@ -18,9 +18,9 @@
 - The process for this job is unknown. Engineering candidates had a recruiter call on role and pay, then live coding in CoderPad (as of 2026-12-23; [7]) [candidate reports only]. Ask what the technical step is and whether AI assistants are allowed in it, since the job expects them ([1]).
 - The one exercise: 45 minutes of SQL in a plain editor: monthly active users per customer organization with the change from last month (a CTE and a window function), a query whose totals are too high (a join that repeats rows), and how you would check an AI-written version [inferred from JD].
 - Biggest gap: ARR, retention and unit economics are required, and your CV shows no SaaS metrics work (as of 2026-12-22; [1] [2]). Say: "I have not owned SaaS finance metrics. I build numbers from source tables and tie them to an independent total, as with the Excel export I verified against a separate recalculation engine. For a contract business I would define ARR from contract dates first and reconcile it to what Finance books."
-- Clearance: only preferred; no citizenship line; the form notes that not all roles need one (as of 2026-12-22; [1] [2]). You are a U.S. person under the export rules but cannot hold a clearance (as of 2026-12-23; [18] [21]), so answer the clearance question with a plain no. Postings that say "U.S. citizen required" or need a clearance stay closed to you.
+- Clearance: only preferred; no citizenship line; the form notes that not all roles need one (as of 2026-12-22; [1] [2]). You are a U.S. person under the export rules but cannot hold a clearance (as of 2026-12-23; [18] [21]), so answer that question with a plain no. Jobs that say "U.S. citizen required" or need a clearance stay closed to you.
 - Why Onebrief: the Army chose its planning software for Next Generation Command and Control (NGC2) work in 2026, after a $200 million Series D at a $2.15 billion valuation and the purchase of the simulation startup Battle Road Digital in January (as of 2026-10-20; [12] [13]). Fast growth plus an acquisition is why teams count "active user" and "ARR" differently, which this job fixes [inferred].
-- Work setting: all-remote, with company-wide meetings, all-hands and team offsites; office use is optional (as of 2025-12-09; [5]). Ask how often people meet in person.
+- Work setting: all-remote, with company-wide meetings, all-hands and team offsites; office use is optional (as of 2025-12-09; [5]). Ask how often people meet.
 
 ## Interview steps, in order (More important)
 
@@ -38,19 +38,19 @@ Typical [inferred from JD]: about 4 to 5 rounds; time to offer for business role
 
 ### Recruiter call (More important)
 - Reported (2 engineering reports, 2025 or 2026): the role and pay expectations; your experience with testing; follow-ups: not reported (as of 2026-12-23; [7] [9]) [candidate reports only].
-- Likely [inferred from JD]: Why defense software? Do you hold an active clearance? Which SQL dialects and BI tools? How do you check SQL that an AI assistant wrote?
+- Likely [inferred from JD]: Why defense software? An active clearance? Which SQL dialects and BI tools? How do you check AI-written SQL?
 - Your angle: pay is posted ($126,000 to $154,000 plus equity) and the form asked no salary question (as of 2026-12-22; [1] [22]); stay inside the range. For "testing", talk about data tests: row counts, uniqueness, totals tied to finance. On clearance: "I am a permanent resident, so I am a U.S. person for export control, and I cannot hold a clearance. Does any part of this job need classified access?"
 
 ### Fit or situational round (Less important)
 - Reported: a first round that mostly checked personality fit, and situational questions with no feedback; follow-ups: not reported (years not visible; [8] [9]) [candidate reports only]. Have a two-minute "why Onebrief" and two values stories ready.
 
 ### Technical step (More important)
-- Reported for engineers (live rounds): find and fix the bug in a short function that checks whether two words are anagrams (Full Stack Developer, CoderPad); turn numbers from an array into their written form (Senior Software Engineer, May 2025), which the candidate called unrelated to the job; follow-ups: not reported (as of 2025-05-01; [7] [10]) [candidate reports only].
+- Reported for engineers (live rounds): fix the bug in a short function that checks whether two words are anagrams (Full Stack Developer, CoderPad); turn numbers from an array into written form (May 2025), which the candidate called unrelated to the job; follow-ups: not reported (as of 2025-05-01; [7] [10]) [candidate reports only].
 - For this job: no reports either way. The posting names joins, aggregations, window functions and CTEs, plus reading, debugging and speeding up other people's queries (as of 2026-12-22; [1]).
 - Chains to prepare [inferred from JD]:
   - "Monthly active users per customer organization, with the change from last month." Follow-ups: what counts as active; a user in two units counted twice; proving the total by row counts and one customer traced by hand.
   - "Someone else's query gives totals that look high." Follow-ups: the grain of each table; a join that repeats rows; a WHERE filter that turns a LEFT JOIN into an inner join; the test you would add.
-  - "An AI assistant wrote this SQL. Would you ship it?" Follow-ups: what you check by hand; which sample you compare; which data you never paste into a tool.
+  - "An AI assistant wrote this SQL. Would you ship it?" Follow-ups: what you check by hand; which data you never paste into a tool.
 - If this step copies the engineering format, a small algorithm question is possible; no reports either way. Practice one easy string function out loud.
 
 ### Hiring manager, Business Operations (More important)
@@ -82,9 +82,7 @@ Typical [inferred from JD]: about 4 to 5 rounds; time to offer for business role
 2. "How do you count usage from deployments on classified or cut-off networks, where tracking data may never reach the warehouse?" ([4] [15])
 3. "How do purchase orders, enterprise contracts and orders under the Air Force IDIQ become ARR and renewals in finance reporting, and where does that matching break?" ([13] [15] [16])
 4. "What is the stack (warehouse, BI tool, event tracking), and which AI assistants are approved for internal data? May I use one in the technical round?" ([1])
-5. "Beyond the catalog, what would make the first six months a success, and how does this role work with Finance and Sales on pricing and packaging?" ([1])
-
-Spare: "How often does the company meet in person, and what travel does that mean?" ([5])
+5. "Beyond the catalog, what would make the first six months a success, and how does this role support pricing and packaging?" ([1])
 
 ## Site topics to study for this job (More important)
 
@@ -113,7 +111,7 @@ Missing from the site:
 - SaaS metrics (required, partial): use the 15-minute answer; learn ARR, gross and net revenue retention and cohorts first.
 - Clearance (preferred, missing): "A green card holder is a U.S. person under the ITAR (22 CFR 120.62) and is not a foreign person under the EAR (15 CFR 772.1), so the deemed export rule does not apply (BIS FAQ A.6). Clearances are separate: the NISPOM keeps non-citizens out of classified work except for rare Limited Access Authorizations (32 CFR 117.10(k))" (as of 2026-12-23; [18] [19] [20] [21]). Work inside the classified deployments is closed to you; internal business data normally needs no clearance [inferred].
 - Defense domain (preferred, missing): "I have not worked in defense. I learn a domain by tracing one record from source to report; here, how a deployment becomes a license, a contract line and a usage count."
-- Level: the pay is above your usual target, so the bar may be higher (as of 2026-12-22; [2]). In live coding, say your plan, write the simple version first, and test it on a tiny example.
+- Level: the pay is above your usual target, so the bar may be higher (as of 2026-12-22; [2]). In live coding, say your plan, write the simple version, and test it on a tiny example.
 
 ## Sources (Can skip)
 

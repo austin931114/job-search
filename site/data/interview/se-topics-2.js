@@ -170,7 +170,7 @@
         head: ["The rule", "Who"],
         rows: [
           ["Not in live interviews and not at home", "Anthropic, unless it says otherwise [[anth_ai]]. Snowflake, also not in the answers on its form [[snow_ai]]"],
-          ["Not in interviews", "Google [[google]]. Two prep guides say the same about Amazon and Palantir [[ac_aws ac_pal]]. Since January 2026, Amazon's online coding test for software development engineers comes with an AI assistant [[amz_ai]], so ask what your own round allows"],
+          ["Not in interviews", "Google [[google]]. Two prep guides say the same about Amazon and Palantir [[ac_aws ac_pal]]. In January 2026, Amazon said its technical assessments for software development engineers now let candidates work with an AI assistant [[amz_ai]], so ask what your own round allows"],
           ["Not live, unless the interview is announced as AI coding", "Datadog [[dd_ai]]"],
           ["It depends on the round", "OpenAI's notes say which [[openai]]. Stripe allows them in the last coding round, says a prep guide [[ac_stripe]]"],
           ["Expected, and judged", "Provectus, when you plan a solution for 90 minutes [[provectus]]"],

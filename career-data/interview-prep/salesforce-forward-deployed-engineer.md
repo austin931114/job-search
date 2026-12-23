@@ -43,7 +43,7 @@ Typical: 4 to 5 rounds. One Glassdoor FDE report lists 5 rounds including Hacker
 ### Recruiter call (More important)
 - What they probe: background, fit and interest in customer work (prep guide, as of 2026-10-28; [22]); the role, the process and why Salesforce (as of 2026-12-23; [4]). No reported questions for FDE.
 - Likely: why forward deployed work and why Salesforce; technical delivery you did in front of a customer, which the posting calls "a requirement, not a nice-to-have" [inferred from JD] (as of 2026-12-16; [1]).
-- Your angle: get four answers here: the level, which test this requisition uses, which office hosts the on-site, and the travel pattern. The posted base is $88,970 to $287,910, or $97,860 to $316,750 in the DC metro (as of 2026-12-16; [1]); the draft's prepared answer was $110,000 to $130,000 ([37]), so check what the form recorded and stay consistent.
+- Your angle: get four answers here: the level, which test this requisition uses, which office hosts the on-site (the posting lists Herndon and Mclean; whether the on-site can be there is not known), and the travel pattern. The posted base is $88,970 to $287,910, or $97,860 to $316,750 in the DC metro (as of 2026-12-16; [1]); the draft's prepared answer was $110,000 to $130,000 ([37]), so check what the form recorded and stay consistent.
 
 ### Hiring manager (More important)
 - What they probe: one AI delivery end to end: the business problem, design decisions, testing, production issues and results (as of 2026-10-28; [22]); your background, how you approach challenges and how you work with others (as of 2026-12-23; [3]).
@@ -60,7 +60,7 @@ Typical: 4 to 5 rounds. One Glassdoor FDE report lists 5 rounds including Hacker
 - What they probe (2 reports): a one-hour round that replies said to prepare with a RAG system you built, Agentforce, consulting work on customer queries, RAG pipelines and vector databases (2025-12; [15]); in 2026, two managers who "grill you over past experience" and the technical side of agentic AI and the Salesforce platform, marked "important" ([13]). Follow-ups: not reported [candidate reports only].
 - Reported (1 report, October 2025): what do you do if the client insists on a different large language model than the one you proposed? Follow-ups: not reported [candidate reports only] ([13]). A likely chain: why your model first; cost, speed and quality if you switch; how you prove the difference on the customer's own test set; what the trust and data rules allow [inferred from JD].
 - Reported (1 report, March 2026): a question about LangChain; that process ended without an offer [candidate reports only] ([13]).
-- Platform topics, from a prep guide (not candidates): the data model and permissions, agent design, Apex and Flow, governor limits (Salesforce's per-transaction caps), integration patterns, testing and guardrails (as of 2026-10-28; [22]). Nearby platform roles in 2025 were asked which governor limits they hit most and, as a follow-up on moving a client to Salesforce, "what if the client resists changing how they work?" [candidate reports only] ([19] [20]).
+- Platform topics from a prep guide, not candidates: the data model and permissions, Apex and Flow, governor limits (Salesforce's per-transaction caps), integration and guardrails (as of 2026-10-28; [22]). Nearby platform roles in 2025 got governor limit questions and the follow-up "what if the client resists changing how they work?" [candidate reports only] ([19] [20]).
 - Likely: design an agent that takes real actions in a customer's system (instructions, tool calls, the integration, what must stay deterministic); check AI output before a customer depends on it; load data into Data 360, Snowflake or Databricks and validate it [inferred from JD] (as of 2026-12-16; [1]).
 - Your angle: the engineering roadmap treats LLMs, MCP, RAG and prompting as a baseline (as of 2026-12-23; [3]); that is your strongest ground. For data, use the Proptimal extraction pipeline ([Data Accuracy]: 40 rows to all 301).
 
@@ -70,13 +70,10 @@ Typical: 4 to 5 rounds. One Glassdoor FDE report lists 5 rounds including Hacker
 - Likely: a seller promised something the platform cannot do yet; the posting asks FDEs to surface platform gaps to product [inferred from JD] (as of 2026-12-16; [1]).
 - Your angle: practice the five questions, the metric check and a one-paragraph summary back to the business; use the Volvo Cars support story ([Efficiency]: processing time cut 90%) as the customer problem you solved.
 
-### On-site at a Salesforce office (Less important)
-- Required before any offer, with no exceptions listed (as of 2026-12-23; [2]); its FDE content is not reported. The posting lists Virginia - Herndon and Virginia - Mclean among its locations (as of 2026-12-16; [1]); whether the on-site can be there: not found, so ask.
-
 ## Values and the behavioral round (More important)
 
 - The five values are Trust, Customer Success, Innovation, Equality and Sustainability; Trust is called the #1 value (read 2026-12-23; [5]). Questions are behavioral, competency-based or situational (as of 2026-12-23; [2]); an older page still tells candidates to expect "Tell us about a time when..." (older source, same style as the 2026 pages; [6]).
-- The 2026 engineering roadmap asks for STAR answers and 3 to 5 story types: a complex technical challenge, an innovation, cross-team work, quality or operational rigor, and ambiguity (as of 2026-12-23; [3]). The sales roadmap asks for an AI story and lets you describe the AI tools you used to prepare (as of 2026-12-23; [4]). Salesforce's people chief said hiring looks for "builder archetypes" (as of 2026-09-18; [32]).
+- The 2026 engineering roadmap asks for STAR answers and 3 to 5 story types: a hard technical challenge, an innovation, cross-team work, quality, and ambiguity (as of 2026-12-23; [3]); the sales roadmap asks for an AI story (as of 2026-12-23; [4]). Salesforce's people chief said hiring looks for "builder archetypes" (as of 2026-09-18; [32]).
 
 Stories to have ready:
 - Trust: the approval step you kept on an AI action before it touched customer data ([Agentic]).
@@ -91,7 +88,7 @@ Stories to have ready:
 - The product: Dreamforce in October 2025 launched Agentforce 360, renamed Data Cloud to Data 360, and introduced Agentforce Builder (then a pilot) with Agent Script, a way to control an agent in code (search summaries, as of 2025-10; [24] [25]). Early FDE feedback shaped Agentforce Observability (as of 2025-11-19; [7]).
 - Latest numbers: in the quarter that ended 2026-10-31, revenue was $11.6 billion, up 13%, including $470 million from Informatica (bought 2025-11-18; [12]); Data 360 took in 177 trillion records; Salesforce counted 15.2 billion Agentic Work Units (its measure of tasks done by agents); the release gave no Agentforce ARR figure (as of 2026-12-02; [11] [33]). A year earlier, Agentforce ARR had passed $500 million (as of 2025-12-03; [10]).
 - Jobs: CEO Marc Benioff said support headcount fell from about 9,000 to about 5,000 as AI agents took on work (search summaries, as of 2025-09-02; [26] [27]). About 1,000 roles were reported cut in February 2026, including some on the Agentforce AI team, and about 86 in June 2026; Salesforce announced neither (search summaries; [28] [29] [30] [31]). Almost 20,000 employees are in roles that did not exist a year earlier (as of 2026-09-18; [32]).
-- This team: from one large strategic customer to several accounts at once; 35 US locations including Virginia - Remote, Herndon and Mclean; sibling FDE postings for Agentforce Orchestration and for Public Sector, Nonprofit and Education (as of 2026-12-16; [1]).
+- This team: from one large strategic customer to several accounts at once, across 35 US locations including Virginia - Remote (as of 2026-12-16; [1]).
 - Application limit: at most 3 Salesforce applications in 12 months; this one used 1 (as of 2026-12-17; [36]).
 
 ## Five questions to ask (More important)
@@ -113,8 +110,8 @@ Study sheet for the job family: [Forward deployed engineer](../../site/prepare.h
 - More important: [Online tests](../../site/subject.html?id=tests) `tests` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the HackerRank step; confirm the test with the recruiter before spending much time.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data` and [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: integration code; the design topic holds the site's notes on Salesforce API limits.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: a reported prep tip, and the STAR rounds.
-- Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend` (the model-choice scenario), [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`, [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`.
-- Less important: [Data modeling](../../site/subject.html?id=model) `model`, [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Snowflake, Databricks), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`.
+- Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`, [Pushback, changes and proof](../../site/subject.html?id=design-defend) `design-defend` (the model-choice scenario), [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Explain it in plain words](../../site/subject.html?id=explain) `explain`, [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`.
+- Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Snowflake, Databricks), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`, [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Your questions to them](../../site/subject.html?id=questions) `questions`, [Pay, references and the offer](../../site/subject.html?id=offer) `offer`.
 - Can skip: none. No source shows a round that leaves out a listed topic. Networking, Linux and data center topics are left off because the posting does not ask for them; there are no reports either way.
 
@@ -126,14 +123,13 @@ Missing from the site:
 - MuleSoft and Informatica, one paragraph each: the integration and data products in the same family.
 - Agentic Work Units: the agent metric Salesforce now reports.
 
-Where the site differs: the `rounds-fde` text counts Salesforce among FDE employers with a timed coding test on the strength of one report; Salesforce's 2026 engineering roadmap supports the warning ([3]), but the FDE evidence is still that report plus one 2026 report ([13]). The site also does not say that Salesforce requires an on-site before any offer ([2]).
+Where the site differs: `rounds-fde` lists Salesforce's timed coding test on one report; the 2026 engineering roadmap supports it ([3]), but the FDE evidence is still two reports ([13]). The site does not say that an on-site is required before any offer ([2]).
 
 ## Gaps and how to answer them (Less important)
 
 - No Salesforce platform work (report 017, section B; [35]). Answer: "I have not built on Salesforce yet. Agentforce actions are tools with permissions, which is what I built at Proptimal; here is how I would map it."
 - The senior bar in the same loop: one requisition covers both levels and requires customer-facing delivery (as of 2026-12-16; [1]). Answer with components you owned and customer work, and ask for the mid level by name.
 - Snowflake and Databricks not used: tie them to your warehouse work at Yatta Ops ([Performance]: 20% faster) and say what you would check first [inferred from JD].
-- Travel at your 25% limit and possible on-site weeks with one client ([7] [1]): ask for the pattern before the final, not after the offer.
 
 ## Sources (Can skip)
 

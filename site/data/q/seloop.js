@@ -198,7 +198,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "On-target earnings are the base pay plus the variable part at 100% of the target. 75% of 190,000 is 142,500. For pre-sales jobs, 70/30, 75/25 and 80/20 are common splits. Ask what the variable part depends on (your own number, the team's, or the company's), and how many people reached it last year.",
+    "e": "On-target earnings are the base pay plus the variable part at 100% of the target. 75% of 190,000 is 142,500. For pre-sales jobs, 70/30, 75/25 and 80/20 are common splits. Ask what the variable part depends on (your own number, the team's, or the company's), and how the team did against its targets this year and last.",
     "w": [
       "",
       "The total already contains the variable part.",

@@ -1,0 +1,157 @@
+# Interview Intel: Quest Analytics, Product Operations Manager
+
+**URL:** https://jobs.lever.co/questanalytics/2e79439f-d92b-4977-aaad-76c1844df445
+**Legitimacy:** High Confidence
+**Report:** [200](../reports/200-quest-analytics-2026-12-23.md)
+**Tracker:** #200, score 3.4/5, status Applied (as of 2026-12-23); applied 2026-12-23 ([2] [3])
+**Researched:** 2026-12-23
+**Sources:** 5 Glassdoor reviews of Quest (read only as search summaries; Glassdoor blocks direct reading), 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched), 0 1point3acres or other Mandarin posts ("Quest Analytics 面经" searched once; the one result was a Chinese summary of the same Glassdoor reports), 2 other candidate reports (product operations interviews at other employers, from a Glassdoor question collection), 5 employer pages, 9 news and other (7 candidate reports in all, 3 of them from 2025 or 2026; none for a product role at Quest). Not searched: Blind, Reddit, LeetCode Discuss, Indeed, Comparably. Also 4 local files and checks.
+**Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
+**Evidence strength:** Medium: Quest prints its interview steps in the posting, and 3 of its 5 candidate reports are from 2025 or 2026, but none is for a product role, so what each round asks is inferred from the posting.
+**Process in one line:** printed in the posting: recruiter video interview, hiring manager video interview, team or panel interviews, an assessment, presentation or case study "if applicable", reference checks through SkillSurvey, then a final with executive leadership; for this role the interviews are in person in Overland Park, Kansas.
+**Study first:** [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm), [Scope, schedule and critical path](../../site/subject.html?id=plan), [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot), [Healthcare data and privacy rules](../../site/subject.html?id=health)
+**Biggest risk:** the application form says this remote role "requires in-person attendance in Overland Park, KS for interviews, orientation, and quarterly meetings", so it is not fully remote; ask on the first call which steps are in person, who pays for travel, and how long the quarterly visits are (as of 2026-12-23; [2]).
+
+## The 15-minute version (More important)
+
+- Travel first: the posting calls the role remote, with Virginia among its preferred states, but the form says it "requires in-person attendance in Overland Park, KS for interviews, orientation, and quarterly meetings" (as of 2026-12-23; [1] [2]). That is more than your Northern Virginia or fully remote rule allows. Ask the recruiter which steps are in person, who pays for travel, and how long the quarterly visits are, and decide before the later rounds.
+- Cameras and AI: cameras must be on in all virtual interviews, and candidates who cannot or will not "may not be considered"; Quest may use resume matching and "AI-generated interview summaries", with people making the decisions (as of 2026-12-11; [1]). Answer in short, complete sentences that survive a summary.
+- What decides it: whether you can run the product team's operating system for the Chief Product Officer: "operational excellence and continuous improvement across the Product Development Life Cycle (PDLC)", planning, portfolio reviews, prioritization, operating metrics, and AI automation of the team's own work, "without introducing unnecessary processes or bureaucracy" (as of 2026-12-11; [1]).
+- How Quest tests: six printed steps that "may vary by role" ([1]). For other Quest roles, one 2025 candidate had at least 6 remote group rounds with much the same questions, and a 2026 candidate had many rounds and found them easy (as of 2026-12-23; [16]) [candidate reports only].
+- The one exercise to practice: a quarterly planning and prioritization cycle in 10 minutes. Inputs (the CPO's strategy, client requests, CMS and state deadlines); a simple score (value, effort, deadline, risk); who decides and how you say no; a one-page portfolio review; three operating metrics (idea-to-release cycle time, share of the roadmap delivered as planned, adoption after launch); one place AI automates the reporting and one place it should not decide [inferred from JD].
+- Biggest gap: healthcare experience is required and missing, and the form asks about it twice; 3+ years in product, operations or program roles and business cases are partial (as of 2026-12-23; [2]). Lead with the Proptimal product owner work, then give the one-minute network adequacy answer: "CMS sets, for each specialty and county type, how far members may travel and how many providers a plan needs. Plans upload their networks, CMS checks them, and Quest runs the same measures so gaps show first."
+- Why Quest: "90% of America's health plans use our tools, including the eight largest" ([1]); CMS renewed Quest's network adequacy contract for five years on 2025-12-02 ([8]); a new owner (2025-11-10) and a new Chief Product Officer (2026-05-12) with a mandate for AI-powered solutions explain why this role exists (as of 2026-12-23; [9] [10]).
+
+## Interview steps, in order (More important)
+
+Typical: six printed steps; reports for other Quest roles run from about 3 weeks (intern, November 2025) to "Very lengthy with a lot of people" (June 2025) (as of 2026-12-23; [1] [16]) [candidate reports only for the timing]. References come before the final, so line them up early.
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Application | Lever form: work authorization (citizen or green card), healthcare background (asked twice), the in-person requirement | Nobody | Fit, healthcare | [1] [2] |
+| 2 | Recruiter video interview | Video, cameras on; length not stated | A recruiter | Fit, logistics | [1] |
+| 3 | Hiring manager video interview | Video, cameras on | Probably the Chief Product Officer, whom the role reports to | Fit with the CPO's plans | [1]; [inferred from JD] |
+| 4 | Team and/or panel interviews | Possibly in Overland Park | Product managers, perhaps Engineering, Commercial and Client Services | Collaboration, influence | [1] [16] |
+| 5 | Assessment, presentation or case study, "if applicable" | Not stated | Not stated | Structure, business sense | [1] |
+| 6 | Reference checks via SkillSurvey | An online survey your references fill in | Your references | Track record | [1] |
+| 7 | Final interview with executive leadership | Not stated | Executives | Judgment, fit | [1] |
+
+## What each round tests, and how to prepare (More important)
+
+### Recruiter video interview (More important)
+- What they probe: fit and logistics. Reported (Data Engineer, 2019, older): a senior technical recruiter call; depth not described ([16]) [candidate reports only].
+- Likely questions [inferred from JD]: your healthcare background; whether you accept the in-person requirement; pay (not posted: "Competitive salary and success sharing bonus") ([1]).
+- Your angle: ask the travel questions here; give the same answers as on the form ([3]).
+
+### Hiring manager video interview (More important)
+- Reported (Data Engineer, 2019, older): the future manager talked about the business model and tools ([16]) [candidate reports only].
+- Likely question [inferred from JD]: "Walk me through how you would run quarterly product planning here." Likely chain: inputs; the scoring method; who decides; how you say no; how you report progress; then "what metric tells you planning got better?"
+- Likely question [inferred from JD]: "Which operating metrics would you track for a product organization?" Likely chain: cycle time from idea to release; roadmap delivered as planned; time to answer client requests; adoption after launch; how you would automate the reporting with AI, and where AI should not decide.
+- Your angle: [Leadership] Technical lead and product owner at Proptimal (requirements into specs for 4 engineers) and [Agentic] Human-in-the-loop LLM agent at Proptimal (automation with a person's approval).
+
+### Team and panel interviews (More important)
+- Reported: "How do you prioritize multiple tasks" (Jr. DevOps Engineer, February 2026), and "Describe a time that you dealt with a difficult client. How did you diffuse the situation?" (Client Services, June 2025), where much the same questions came back across at least 6 group rounds ([16]) [candidate reports only].
+- Likely question [inferred from JD]: "Two product managers both say their project is first. What do you do?" Likely chain: make the trade-off visible (impact, effort, deadline, risk); escalate with a recommendation; record the decision.
+- Your angle: have two versions of the difficult-stakeholder story, since the same question may come back.
+
+### Assessment, presentation or case study (More important)
+- Printed as "if applicable" ([1]). Product operations loops elsewhere: a 45-minute live case run by the hiring manager on making software delivery more predictable, "with follow up questions", and "How do you prioritize one feature over another?" (dates not shown; [17]) [candidate reports only; other employers].
+- Likely prompt [inferred from JD]: "Build a business case for a new product idea for health plans." Likely chain: who buys and why; market size; cost to build; price; payback period; what you would test first.
+- Likely prompt [inferred from JD]: "What do you know about network adequacy?" Likely chain: time and distance standards, minimum provider counts, CMS reviews, provider data accuracy, and where Quest's products fit (see Company facts).
+- Your angle: the planning exercise from the 15-minute version.
+
+### Final with executive leadership (Less important)
+- Printed as the last step, after references ([1]); no report describes it.
+- Your angle: why product operations, why healthcare, why now (a new owner, a new CPO, the AI mandate).
+
+## Values and the behavioral round (Less important)
+
+- "WHAT IS A QUESTER?" (careers page modified 2026-11-16; [4]):
+  - Client Focused: "Our goal is to help our clients succeed."
+  - Innovative: "We have the courage to challenge the status quo and reinvent the wheel."
+  - Collaborative: "We are one unified team and promote collaboration to achieve success."
+  - Exacting: "We strive for excellence in all that we do".
+  - Driven: "Ideas are valuable, but in the end, it's all about execution."
+  - Empowering: "We trust each other. We empower everyone to take a lead, make mistakes and learn."
+- The posting's eight success traits: continuous improvement mindset; creative and lateral thinking; self-starter mentality; critical thinking; operational discipline; collaborative influence; business and customer focus; growth mindset (as of 2026-12-11; [1]). No report describes a values rubric ([16]).
+- Stories to have ready (story bank): [Leadership] Technical lead and product owner at Proptimal (collaborative influence); [Automation] Validation automation at Stampin' Up! (continuous improvement); [Community] Guiding the Aden/Hive open-source project (influence without authority); [Efficiency] Support processing time at Volvo Cars (customer focus, measured); [Agentic] Human-in-the-loop LLM agent at Proptimal (AI in a team's work).
+
+## Company facts (Less important; the first three bullets More important)
+
+- (More important) What it sells: provider network software for health plans and regulators: Quest Enterprise Services (QES), QES for Regulators, BetterDoctor, Network Compliance ("The industry standard for network adequacy assessment") and Data Integrity, among others; "over 400 organizations" and "more than 30 state regulatory departments" (about page modified 2026-11-23; [5]). "For more than 20 years" ([1]). Since 2007 Quest has supported CMS's Medicare Advantage network reviews; it manages 7K+ provider networks and processes 150B+ provider records a month (as of 2025-12-02; [8]).
+- (More important) Network adequacy, the rule its software measures: Medicare Advantage standards are in 42 CFR 422.116. CMS guidance lists 29 provider and 13 facility types, each with a maximum travel time and distance and a minimum count by county type; plans upload Health Service Delivery (HSD) tables, and CMS reviews at application, every three years and after events such as a big contract ending (as of 2023-12, older guidance, so confirm current figures; [13]). A 2024 Medicaid rule adds wait-time limits (15 business days for routine primary care and OB/GYN, 10 for outpatient mental health and substance use care) from rating periods starting on or after 2027-07-09, and secret shopper surveys from 2028-07-10 (as of 2024; [14] [15]).
+- (More important) Leaders and team: CEO Steve Levin ([5]); this role reports to the Chief Product Officer, appointed 2026-05-12 with a mandate covering the product portfolio and AI-powered solutions for health plans ([1] [9]). The careers page says "300+ PEOPLE, 1 SHARED MISSION" (as of 2026-12-23; [4]). No founders are named on Quest's pages.
+- Ownership: Vestar Capital Partners completed the sale of Quest on 2025-11-10, without naming the buyer ([10]); a database names UFS Technology, but UFS bought a different Quest Analytics, a bank software company, so treat the buyer as unknown (as of 2026-12-23; [11]).
+- Products: QES Affiliation Insights, a view of provider affiliations (2025-06-17; [7]); an aggregator lists a conversational assistant named "Quinn" for QES data in May 2026 (unverified; [12]).
+- Hiring: 6 jobs on the Lever board, including a SaaS Product Designer and a Cloud DBA for Snowflake and Databricks (as of 2026-12-23; [6]).
+- Fraud warning: the posting says Quest contacts candidates only through its own website, its questanalytics.com domain and verified social accounts (as of 2026-12-11; [1]).
+- Not found: revenue, and the product team's size (searched 2026-12-23).
+
+## Five questions to ask (More important)
+
+1. For the recruiter: which interview steps are in person in Overland Park, who pays for travel, and how many days do the quarterly meetings take? [the form; [2]]
+2. What did the new Chief Product Officer change first, and what is the product team's biggest operating problem today? [[1] [9]]
+3. How does the PDLC run now, from discovery to commercialization, and where does it break? [[1]]
+4. How are CMS and state regulatory deadlines built into product planning? [[8]]
+5. Which exploratory initiative would I own first, and how will success be judged? [the posting's "product ownership for assigned initiatives"; [1]]
+- Spare: how does the product team use AI today, and where do you want automation in its own work? [[1] [12]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Program or project manager](../../site/prepare.html?job=pm) is the closest; [Business, sales or revenue operations](../../site/prepare.html?job=bizops) is second. No sheet covers product operations ([19]).
+
+- More important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: the closest loop on the site.
+- More important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`, [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk` and [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: planning, risks, influence and status reports.
+- More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: the PDLC and requirements; it holds the MoSCoW term ([19]).
+- More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: "bringing structure to ambiguity".
+- More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot` and [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: business cases are required.
+- More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` and [Improve a dashboard](../../site/subject.html?id=dash) `dash`: operating metrics.
+- More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: healthcare is required; the subject covers HIPAA and data standards.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a case or presentation is in the printed process.
+- More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` and [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: "agentic AI" is required.
+- More important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`: the CPO, the executive final and the repeated behavioral questions.
+- Less important: [Pay, references and the offer](../../site/subject.html?id=offer) `offer` and [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: SkillSurvey references come before the final.
+- Less important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise` and [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: client requests feed the roadmap.
+- Less important: [Excel](../../site/subject.html?id=excel) `excel`, [Statistics and experiments](../../site/subject.html?id=stats) `stats` and [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: case numbers, and the move from engineering into product operations.
+- Can skip: none. No report shows that a Quest round leaves any of these out.
+
+Missing from the site (site search, 2026-12-23; [20]):
+- Product operations as a job: running the systems and processes that support product managers ([18]), such as planning cadence, tools, product data, roadmap communication and intake of client requests. The phrase appears nowhere.
+- The PDLC with stage gates: discovery, opportunity assessment, build, commercialization, post-launch review.
+- Prioritization beyond MoSCoW: RICE, WSJF (weighted shortest job first) and cost of delay.
+- Portfolio reviews, quarterly planning and OKRs.
+- Network adequacy and provider data: time and distance standards, HSD tables, triennial reviews, Medicaid wait-time rules, provider directory accuracy.
+- Product investment math: NPV is explained only in the interview guide `site/interview.html?guide=analytics` (topic "A required return, payback and NPV"), which no subject page shows; `pilot` covers payback.
+
+## Gaps and how to answer them (Less important)
+
+- Healthcare (required; missing; [2]): "My healthcare work is one freelance cancer-detection model. I have learned how network adequacy works, and I learn regulated domains fast." Then the one-minute answer.
+- 3+ years in product, operations or program roles (required; partial; [2]): product owner and technical lead at Proptimal, ML engineering consultant for UC Berkeley Haas, solution engineer for Aden.
+- Business cases (required; partial; [2]): the AI financial modeling platform and its Excel export, and the IEOR degree; practice one payback calculation aloud.
+- Product management and the PDLC (required; partial; [2]): you turned requirements into specs and reviewed code as product owner; describe the gates you would add.
+- Strengths to lead with ([2]): AI automation (the multi-agent LangGraph chatbot at Volvo Cars, a GPT classifier that cut support processing time 90%), influence without authority (11,000+ star open-source project), KPI dashboards, presenting to executives.
+
+## Sources (Can skip)
+
+1. Quest Analytics, "Product Operations Manager" posting, Lever job 2e79439f-d92b-4977-aaad-76c1844df445, https://jobs.lever.co/questanalytics/2e79439f-d92b-4977-aaad-76c1844df445, posted 2026-12-11, read 2026-12-23; saved copy ../jds/200-2026-12-23_quest-analytics_product-operations-manager.md. employer page
+2. Evaluation report 200, ../reports/200-quest-analytics-2026-12-23.md, 2026-12-23, read 2026-12-23 (it quotes the in-person line from the Lever application form). local file
+3. Tracker, ../data/applications.md, row 200, read 2026-12-23. local file
+4. Quest Analytics, Careers, https://questanalytics.com/careers/, modified 2026-11-16, read 2026-12-23. employer page
+5. Quest Analytics, About us, https://questanalytics.com/about-us/, modified 2026-11-23, read 2026-12-23. employer page
+6. Quest Analytics Lever board, https://jobs.lever.co/questanalytics, read 2026-12-23. employer page
+7. Quest Analytics, "Quest Analytics launches QES Affiliation Insights", https://questanalytics.com/news/quest-analytics-launches-qes-affiliation-insights/, 2025-06-17, read 2026-12-23. employer page
+8. PR Newswire, Quest Analytics receives renewed CMS contract to measure network adequacy, https://www.prnewswire.com/news-releases/quest-analytics-receives-renewed-cms-contract-to-measure-network-adequacy-for-medicare-advantage-pharmacy-plans-302629753.html, 2025-12-02, read 2026-12-23. news (employer release)
+9. Quest Analytics release on the appointment of a new Chief Product Officer, distributed by PR Newswire, 2026-05-12, read 2026-12-23; the link is left out because its address contains the officer's name. news (employer release)
+10. Vestar Capital Partners, "Vestar completes the sale of Quest Analytics", https://www.vestarcapital.com/vestar-completes-the-sale-of-quest-analytics/, 2025-11-10, read 2026-12-23. news
+11. Retail Banker International, "UFS purchases Quest Analytics" (a different company), https://www.retailbankerinternational.com/news/ufs-purchases-quest-analytics/, 2025-06, read 2026-12-23. news
+12. YesPress, Quest Analytics timeline (aggregator, unverified), https://yespress.io/quest-analytics-llc.md, read 2026-12-23. other
+13. CMS, "Medicare Advantage and Section 1876 Cost Plan Network Adequacy Guidance", https://CMS.gov/files/document/medicare-advantage-and-section-1876-cost-plan-network-adequacy-guidance12-12-2023.pdf, 2023-12-12, read 2026-12-23 (older source; later CMS updates were not checked). other (agency guidance)
+14. Medicaid.gov, managed care rule applicability date chart, https://medicaid.gov/medicaid/managed-care/downloads/applicability-date-chart-mc.pdf, 2024, read 2026-12-23. other (agency)
+15. Georgetown University Center for Children and Families, "A closer look at the access provisions in final Medicaid managed care rule", https://ccf.georgetown.edu/2024/05/15/a-closer-look-at-the-access-provisions-in-final-medicaid-managed-care-rule/, 2024-05-15, read 2026-12-23. other
+16. Glassdoor, Quest Analytics interview reviews, 5 reports (2026: 1, Jr. DevOps Engineer; 2025: 2, Data Analyst Intern and Client Services Consultant; 2019: 2, Data Engineer), read only as search summaries 2026-12-23, so the review behind each summary is not confirmed; pages include https://fr.glassdoor.ca/Entretien/Quest-Analytics-Entretien-E772477-RVW102970423.htm, https://www.glassdoor.co.in/Interview/Quest-Analytics-Interview-E772477-RVW98015860.htm and https://www.glassdoor.co.in/Interview/Quest-Analytics-Data-Engineer-Interview-Questions-EI_IE772477.0,15_KO16,29.htm. candidate reports
+17. Glassdoor, product operations manager interview questions at other employers, https://clear.glassdoor.nl/Interview/product-operations-manager-interview-questions-SRCH_KO0,26_IP19.htm, 2 items, dates not shown, read 2026-12-23. candidate reports (other employers)
+18. ProductPlan, "11 illuminating product operations interview questions", https://www.productplan.com/learn/11-illuminating-product-operations-interview-questions, read 2026-12-23 (describes product operations as running the systems and processes that support product managers). other
+19. Study site data: `site/data/paths.js` (sheets `pm` and `bizops`), the MoSCoW term in `site/data/t/ba.js`, and the topic "A required return, payback and NPV" in `site/data/interview/analytics-topics-1.js`, read 2026-12-23. local file
+20. Search of the study site's data files (site/data/) for product operations, PDLC, OKR, portfolio review, RICE, WSJF, cost of delay, network adequacy and NPV, 2026-12-23. local check
+
+Searches with no result (2026-12-23): no candidate report for any Quest product role; which steps are in person and whether a case applies to this role are not stated; the 2025 buyer is not confirmed; "Quest Analytics 面经" found no 1point3acres posts.

@@ -136,7 +136,7 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "order": 8,
     "from": "analyst-prep/guide.html#sales",
-    "sub": "The Cisco posting (closed to new applications by 2026-12-23) stressed sales operations, process optimization, program execution, and licensing and order support.",
+    "sub": "The Cisco posting (closed to new applications by 2026-12-23) stressed sales operations, process optimization, program execution, software licensing, building quotes, and tracking orders.",
     "when": "About 25 minutes with the quiz",
     "tag": "<span class=\"tag src-advice\">Documented</span>",
     "sources": 0,

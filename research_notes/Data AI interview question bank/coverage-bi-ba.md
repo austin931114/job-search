@@ -659,3 +659,130 @@ No other item that names a Power BI, Fabric, Tableau or Excel feature, limit or 
 - **Process rows, `gov-panel` (8):** BI-056, 057, 059, 060, 061, 062, 063, 064.
 
 Together with the 105 scored rows, that accounts for all 160.
+
+## 5. After the new guides (2026-12-23)
+
+### What was checked
+
+- **New since the first pass:**
+  - The interview guide `analytics` (roles analyst and data-ai): its ba group (ba-story, ba-epic, ba-jira, ba-scrum, ba-uat), its rounds group (rd-capone, rd-gov, rd-takehome), its cases group (c-breakeven, c-card, c-income, c-cannibal and the rest), the product topics (pr-success, pr-north, pr-case, pr-drop) and its practice items.
+  - The interview guide `aieng` (roles data-ai and analyst): ps-intake, ps-nollm, ps-govern, ps-rollout, ps-prompt and ps-metrics.
+  - Two more new guides in the updated inventory, `coding` and `dataeng`, were searched as well, because they can answer modeling rows.
+- **Method:** every row scored Shallow or Missing was scored again with the same strict rules, after reading each candidate topic in full (q, a, next, more and deep).
+- **Covered rows:** no item id was removed between the two inventories, so every row that was Covered stays Covered.
+- **Unchanged:** Excel and Power BI items. All but one of the rows still open in those areas are unchanged; BI-087 closed through the dataeng guide.
+
+### Rows whose score changed (17)
+
+| Q-ID | Before | After | Items that answer it now |
+|---|---|---|---|
+| BI-029 | Shallow | Covered | IT analytics#pr-north (why not daily active users, secondary metrics per active user, cohort check), IT analytics#pr-success (reach, adoption, repeat use in week 4) |
+| BI-087 | Shallow | Covered | IT dataeng#supply (one row per order line per shipment, and the trap of summing ordered units after the join, tested) |
+| BI-114 | Shallow | Covered | IT analytics#ba-epic (thin slices; a vague request turned into a story and confirmed), IT analytics#ba-story |
+| BI-116 | Shallow | Covered | IT analytics#ba-story (the blocked transfer: happy path, block, boundary, pending debit) |
+| BI-117 | Missing | Covered | IT analytics#ba-epic (the place-an-order epic in six slices; why not by layer) |
+| BI-118 | Shallow | Covered | IT analytics#ba-uat (next: a real example, criteria with numbers, written confirmation), IT analytics#ba-epic (next) |
+| BI-119 | Missing | Shallow | IT analytics#ba-jira (what a BRD holds, common mistakes, sign-off, walking the team through it). Still missing: how you gather it (interviews, workshops, observing the work). |
+| BI-121 | Missing | Covered | IT analytics#ba-scrum (next: the analyst in SAFe, PI Planning every 8 to 12 weeks, preparing features) |
+| BI-123 | Shallow | Covered | IT analytics#ba-scrum (a table of each event and the analyst's part) |
+| BI-132 | Shallow | Covered | IT analytics#ba-uat (entry and exit criteria, scripts from the criteria, defect severity and priority, change requests) |
+| BI-134 | Shallow | Covered | IT analytics#c-income (which line to grow first by gross profit), IT analytics#c-cannibal (a discount on a thin margin needs 4 times the volume), IT analytics#rd-takehome (answer first), T mix-shift |
+| BI-149 | Shallow | Covered | IT analytics#rd-takehome (answer first, rows removed and one total checked, limits, one slide per part) |
+| BI-156 | Shallow | Covered | IT analytics#ba-story (Definition of Ready against Definition of Done), IP analytics#p42 |
+| BI-157 | Shallow | Covered | IT analytics#ba-story (next: a story and criteria for checking insurance before a visit) |
+| BI-158 | Missing | Covered | IT analytics#ba-jira (epic, story, task, bug, subtask; levels above epic on Premium and Enterprise), IP analytics#p11 |
+| BI-159 | Missing | Shallow | IT analytics#ba-jira (next: board columns, one work type per kind of item, one priority rule). Still missing: setting up a workflow, and using capacity with velocity to choose sprint work. G pm-delivery covers velocity only, for pm. |
+| BI-160 | Missing | Covered | IT analytics#ba-epic (a table comparing a user story and a use case) |
+
+**Read again, unchanged:**
+
+- **BI-079:** IT dataeng#bridge now covers bridge tables and double counting in the warehouse. The Power BI side is still missing: the many-to-many relationship setting, the missing blank row, two-way filters.
+- **BI-120:** IT aieng#ps-intake now teaches scoring by value, effort and risk, and what to say to a team that insists its idea is urgent. Cost of delay is still missing.
+- **BI-122:** IT analytics#ba-uat now gives the options pattern for an open defect before go-live. Late client sign-off itself is still not addressed.
+- **BI-124:** IT analytics#rd-takehome gives "answer first" for a five-minute talk, but not a one-slide board recommendation with the main risk.
+- **BI-128:** the A/B and difference-in-differences topics cover comparing results, but there is still no method for finding where a process loses time.
+- **BI-090 and BI-125:** they stay Shallow.
+
+The Capital One rows (BI-001, 002, 010) were already Covered. They now also have analyst-tagged IT analytics#c-breakeven, IT analytics#c-card and IT analytics#rd-capone.
+
+**Role tags that changed:**
+
+| Rows | Before | After | Why |
+|---|---|---|---|
+| BI-118, 123, 126, 134, 145, 154 | analyst | none | Their best items are now in the analyst-tagged analytics or aieng guides |
+| BI-087 | none | analyst | Its best item, IT dataeng#supply, is tagged data-ai and bi-ae |
+| The six rows that were Missing and are no longer (117, 119, 121, 158, 159, 160) | n/a | none | They now have analyst-tagged items |
+
+After: 38 rows lack the analyst tag (43 before), 62 need no change (51 before), and 5 are n/a (11 before).
+
+### Counts after
+
+| Score | Before | After |
+|---|---|---|
+| Covered | 50 (48%) | 65 (62%) |
+| Shallow | 46 (44%) | 37 (35%) |
+| Missing | 9 (9%) | 3 (3%) |
+
+The three rows still Missing are BI-082 (calculation groups), BI-083 (DAX measure against a PivotTable calculated field) and BI-109 (two-criteria lookup).
+
+| Topic tag | Rows | Covered | Shallow | Missing | Change |
+|---|---|---|---|---|---|
+| excel | 11 | 2 | 8 | 1 | none |
+| bi-powerbi-model | 9 | 5 | 4 | 0 | BI-087 Covered |
+| bi-powerbi-dax | 9 | 4 | 3 | 2 | none |
+| ba-user-stories | 9 | 9 | 0 | 0 | all 6 open rows Covered |
+| stakeholder-pushback | 7 | 2 | 5 | 0 | none |
+| bi-numbers-disagree | 7 | 7 | 0 | 0 | none |
+| agile-jira | 7 | 6 | 1 | 0 | 3 Missing and 1 Shallow resolved |
+| analysis-framing | 5 | 5 | 0 | 0 | BI-134 Covered |
+| new:data-quality | 5 | 4 | 1 | 0 | none |
+| bi-dashboard-design | 5 | 3 | 2 | 0 | none |
+| new:metrics | 4 | 4 | 0 | 0 | BI-029 Covered |
+| bi-rls-governance | 4 | 2 | 2 | 0 | none |
+| stakeholder-explain | 4 | 1 | 3 | 0 | BI-149 Covered |
+| new:biz-case | 3 | 3 | 0 | 0 | none |
+| bi-tableau | 3 | 0 | 3 | 0 | none |
+| ba-requirements | 3 | 2 | 1 | 0 | BI-118 and 132 Covered, BI-119 Missing to Shallow |
+| new:powerbi-perf | 3 | 1 | 2 | 0 | none |
+| ba-process-mapping | 2 | 1 | 1 | 0 | none |
+| new:sql | 1 | 1 | 0 | 0 | none |
+| bi-chart-critique | 1 | 1 | 0 | 0 | none |
+| new:powerbi-service | 1 | 0 | 1 | 0 | none |
+| ai-ba-usecase | 1 | 1 | 0 | 0 | none (role tag now none) |
+| project-deep-dive | 1 | 1 | 0 | 0 | none |
+| **Total** | **105** | **65** | **37** | **3** | |
+
+### Gaps that remain, ranked
+
+Ranked by Missing plus Shallow rows, with ties broken by Missing rows. The chains, answers and target files in the gap list above still apply to every gap named here.
+
+| Rank | Topic tag | Open rows | Rows | What closes it |
+|---|---|---|---|---|
+| 1 | excel | 9 (8 Shallow, 1 Missing) | BI-103, 104, 106, 107, 108, 109, 110, 112, 113 | Excel items |
+| 2 | bi-powerbi-dax | 5 (3 Shallow, 2 Missing) | BI-075, 082, 083, 084, 085 | Power BI items. BI-083 also needs an Excel PivotTable item |
+| 3 | stakeholder-pushback | 5 Shallow | BI-091, 120, 122, 130, 144 | Stakeholder items: cost of delay, late sign-off, a KPI the data cannot support, conflicting dashboard requests, the case for moving from Excel to Power BI |
+| 4 | bi-powerbi-model | 4 Shallow | BI-066, 071, 079, 080 | Power BI items |
+| 5 | bi-tableau | 3 Shallow | BI-043, 102, 141 | Tableau items in IT bi#tableau, plus the Tableau to Power BI mapping in IT bi#service |
+| 6 | stakeholder-explain | 3 Shallow | BI-090, 124, 125 | Stakeholder items: present a dashboard to leaders, one slide for a board, a CEO's decision |
+| 7 | bi-rls-governance | 2 Shallow | BI-072, 097 | Power BI items |
+| 8 | new:powerbi-perf | 2 Shallow | BI-099, 100 | Power BI items |
+| 9 | bi-dashboard-design | 2 Shallow | BI-140, 148 | BI-140 needs an Excel item, BI-148 a Power BI item |
+| 10 | new:powerbi-service | 1 Shallow | BI-077 | Power BI item: gateway setup |
+| 11 | new:data-quality | 1 Shallow | BI-137 | A behavioral prompt in `site/data/behavioral.js` |
+| 12 | ba-requirements | 1 Shallow | BI-119 | Add gathering techniques to IT analytics#ba-jira |
+| 13 | agile-jira | 1 Shallow | BI-159 | Add a workflow line and capacity with velocity to IT analytics#ba-jira |
+| 14 | ba-process-mapping | 1 Shallow | BI-128 | Add a method for finding inefficiencies to the analytics ba group |
+
+**By kind of item needed:**
+
+- **Excel items:** 11 rows: the 9 excel rows, BI-140 and BI-083.
+- **Power BI items:** 15 rows: bi-powerbi-dax 5, bi-powerbi-model 4, bi-rls-governance 2, new:powerbi-perf 2, BI-077 and BI-148. BI-083 is counted under both Excel and Power BI.
+- **Stakeholder items:** 8 rows, plus BI-137, which needs a story prompt.
+- **Tableau:** 3 rows.
+- **Business analyst additions:** 3 small additions to the new analytics topics (BI-119, 128, 159).
+
+**Earlier gap entries now closed:**
+
+- Closed in full: section 2 (ba-user-stories), the BI-029 part of section 13 (new:metrics) and its BI-134 part (analysis-framing).
+- Closed except BI-159: section 6 (agile-jira).
+- Closed except BI-119: section 8 (ba-requirements).
