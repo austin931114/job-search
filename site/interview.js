@@ -102,18 +102,58 @@
       var links = (keys || '').split(/\s+/).filter(Boolean).map(page.place || place).filter(Boolean).map(function (x) { return '<a href="' + esc(x.href) + '">' + fmt(x.title) + '</a> (' + esc(x.guide) + ')'; });
       return links.length ? '<p class="srcs also"><b>More on this site:</b> ' + links.join(', ') + '</p>' : '';
     }
+    // ---------------- the two study modes (page.mode, set by subject.html): quick review and deep dive
+    // A question to answer out loud first: a timer, then the answer on a tap, then the points to tick (when there are any)
+    // and a rating. wire() runs the timer and keeps the rating in this browser (s.said[key]).
+    function recall(key, q, inside, points) {
+      return '<div class="recall" data-say="' + esc(key) + '"><p class="ask"><span class="lbl">They ask</span> ' + fmt(q) + '</p>' +
+        '<div class="say-row"><button type="button" class="btn small" data-timer>Start the timer</button><span class="small muted">Say your answer out loud, then open it.</span></div>' +
+        '<details class="model reveal"><summary>Show the answer</summary>' + inside +
+        (has(points) ? '<p class="small"><b>Tick what you said:</b></p><ul class="points">' + points.map(function (p, i) {
+          return '<li><label class="check"><input type="checkbox" data-pt="' + i + '"><span>' + txt(p) + '</span></label></li>';
+        }).join('') + '</ul>' : '') +
+        '<div class="rate" role="group" aria-label="How did you do?"><span class="small">How did you do?</span>' +
+        '<button type="button" class="btn small" data-r="got" aria-pressed="false">Got it</button><button type="button" class="btn small" data-r="partly" aria-pressed="false">Partly</button>' +
+        '<button type="button" class="btn small" data-r="missed" aria-pressed="false">Missed</button><span class="small muted" data-rated></span></div></details></div>';
+    }
+    // The first sentence of an answer, the one line to say; the rest stays closed.
+    function oneLine(a) {
+      var m = String(a).match(/^.+?[.!?]["\])]*(?=\s+["\[A-Z`]|$)/);
+      var first = m ? m[0] : String(a), rest = String(a).slice(first.length).replace(/^\s*(\[\[[^\]]+\]\]\s*)+/, function (x) { first += x; return ''; }).trim();
+      return '<p>' + txt(first) + '</p>' + (rest ? '<details class="model more"><summary>More</summary><p>' + txt(rest) + '</p></details>' : '');
+    }
+    // Follow-up questions, each closed until tapped.
+    function follows(next, head) {
+      return has(next) ? '<h4>' + fmt(head || say('next', 'Then they ask')) + '</h4><ol class="rows follow">' + next.map(function (x) {
+        return '<li class="item"><details class="model"><summary>' + fmt(x.q) + '</summary>' + oneLine(x.a) + '</details></li>';
+      }).join('') + '</ol>' : '';
+    }
+    // Traps: the first three, the rest closed.
+    function traps(items, head) {
+      if (!has(items)) return '';
+      return '<h4>' + fmt(head || 'Traps') + '</h4>' + list(items.slice(0, 3)) + (items.length > 3 ? '<details class="model more"><summary>' + (items.length - 3) + ' more</summary>' + list(items.slice(3)) + '</details>' : '');
+    }
+    function stateChip() { return '<span class="state" data-state></span>'; }
     function topic(t) {
       // The likely question with its answer. It comes last, or right after the first line in a guide with levels (G.answerFirst).
       var qa = '<h4>' + fmt(say('ask', 'Likely question')) + '</h4><p class="ask">' + fmt(t.q) + '</p>' + answer(t);
-      var head = '<article class="card item" id="' + pre + 't-' + t.id + '" data-imp="' + t.imp + '"><div class="ih"><h3>' + fmt(t.title) + '</h3>' + tag(t.imp) + '</div>';
+      var head = '<article class="card item' + (page.mode ? ' mode-' + page.mode : '') + '" id="' + pre + 't-' + t.id + '" data-imp="' + t.imp + '"><div class="ih"><h3>' + fmt(t.title) + '</h3>' + (page.mode ? stateChip() : '') + tag(t.imp) + '</div>';
       // Sources are numbered in the order their texts are drawn, so the parts are drawn in the order they appear.
       function why() { return t.why ? '<details class="why"><summary>Why this tag</summary><p>' + txt(t.why) + '</p></details>' : ''; }
-      // The short view (page.short, for a step of a short plan): the short answer first (short, or else what), then the likely
-      // question with its answer, and every other part closed under Details. What they ask next is left to the page, which
-      // puts it in its own part for saying out loud.
-      if (page.short) {
-        var first = '<p class="what">' + txt(t.short || t.what) + '</p>', rest = why() + keyTerms(t.terms) + parts(t) + (has(t.deep) ? '<h4>' + fmt(say('deep', 'Go deeper')) + '</h4>' + list(t.deep) : '') + alsoSee(t.see);
-        return head + first + qa + (rest ? '<details class="model more"><summary>Details <span class="how">open them only if you missed</span></summary>' + rest + '</details>' : '') + '</article>';
+      var key = G.id + '#t-' + t.id, short = t.short ? '<div class="callout"><span class="label">In 30 seconds</span><p>' + txt(t.short) + '</p></div>' : '';
+      // Quick review: the question first; the 30-second answer and the full one on a tap; what they ask next, each closed;
+      // the traps; and the deep dive of this topic closed at the end, one tap away.
+      if (page.mode === 'quick') {
+        var deep = '<p class="what">' + txt(t.what) + '</p>' + why() + keyTerms(t.terms) + parts(t, true) + (has(t.deep) ? '<h4>' + fmt(say('deep', 'Go deeper')) + '</h4>' + list(t.deep) : '') + alsoSee(t.see);
+        return head + recall(key, t.q, (short || '<p class="what">' + txt(t.what) + '</p>') + answer(t, 'The full answer'), t.points) + follows(t.next) + traps(t.breaks) +
+          '<details class="model more"><summary>Deep dive <span class="how">what it is, how it works, examples</span></summary>' + deep + '</details></article>';
+      }
+      // Deep dive: teach first (what it is, why it is asked, the terms, how it works, examples, what breaks, deeper points),
+      // then test: the question out loud with its answer on a tap, then what they ask next, each closed.
+      if (page.mode === 'deep') {
+        return head + '<p class="what">' + txt(t.what) + '</p>' + (t.why ? '<p class="whyjob"><b>Why it is asked:</b> ' + txt(t.why) + '</p>' : '') + keyTerms(t.terms) + parts(t) +
+          (has(t.deep) ? '<h4>' + fmt(say('deep', 'Go deeper')) + '</h4>' + list(t.deep) : '') + alsoSee(t.see) +
+          '<div class="test-after"><h4>Now test yourself</h4>' + recall(key, t.q, short + answer(t, 'The answer'), t.points) + follows(t.next) + '</div></article>';
       }
       return head + '<p class="what">' + txt(t.what) + '</p>' + why() + keyTerms(t.terms) + (G.answerFirst ? qa : '') + parts(t) +
         // Two more parts a topic may have: what they ask next, with short answers, and a deeper level that stays closed until tapped.

@@ -27,7 +27,7 @@ The employer cards of 2026-12-23 end with a list "Missing from the site", and th
   - HR and benefits data.
   
   How to finish them is at the end of this note.
-- **Checks:** every draft passed a shape and writing check. Every link was fetched. Every SQL answer and every number was run again. `node check-data.js` printed "No problems found", and `node tests/serve-test.js` passed 47 of 47. In a browser, the 5 subject pages and 17 changed study sheet rounds loaded with no console errors and no broken links, and "Only More important" hid every Less important part.
+- **Checks:** every draft passed a shape and writing check. Every link was fetched. Every SQL answer and every number was run again. `node check-data.js` printed "No problems found", and `node tests/serve-test.js` passed 47 of 47. In a browser, the 5 subject pages and the 16 changed study sheet rounds loaded with no console errors and no broken links, and "Only More important" hid every Less important part.
 
 ## Ranking: open applications that need each topic
 
