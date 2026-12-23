@@ -11,7 +11,7 @@
 
 ## The 15-minute version (More important)
 
-- The evidence is thin. Appspace's careers page describes its general steps: a pre-screen with a Talent Acquisition Specialist, Google Meet interviews with the hiring manager, a team leader, a peer or a stakeholder, and for some specialty roles a skills assessment, a mock demo or an in-person lunch (read 2026-12-23; [2]). After two searches, no candidate has reported a sales engineer loop ([10]) [candidate reports only]. Customer success reports add a planning question, a "who are our clients?" question and a 30-minute final video call with two hiring managers ([10], [11], [12]) [candidate reports only]. The rest of the round content is inferred from the posting.
+- The evidence is thin. Appspace's careers page describes its general steps: a pre-screen with a Talent Acquisition Specialist, Google Meet interviews with the hiring manager, a team leader, a peer or a stakeholder, and for some specialty roles a skills assessment, a mock demo or an in-person lunch (read 2026-12-23; [2]). After two searches, no candidate has reported a sales engineer loop ([10]) [candidate reports only]. Customer success reports add a planning question, a question on who Appspace's clients are, and a 30-minute final video call with two hiring managers ([10], [11], [12]) [candidate reports only]. The rest of the round content is inferred from the posting.
 - What decides it: a discovery-first mock demo. The careers page names a mock demo as a possible step for specialty roles ([2]), and demos are the core of the job ([1]) [inferred from JD].
 - The one thing to practice: a 15-minute demo of one of your own builds in discovery-first form, as the evaluation suggests: the Proptimal agent where the model proposes edits and a deterministic engine computes every number. Ask the "customer" three discovery questions, show only what answers them, and close with how you would run a proof of concept ([15]).
 - Biggest gap: no technical support, customer success or pre-sales title, and no demos or RFPs on the record ([15]). Honest answer: "Pre-sales is new as a title. I have worked as a solution engineer for a client since October 2024, turned client requirements into specs as product owner, and presented to executives. I want to do this work full time, and a junior seat is the right way to learn it properly."
@@ -36,6 +36,7 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
 
 ### Recruiter screen (More important)
 - What they probe: in one report for another role, the first step was with a Talent Acquisition Specialist and opened with "walk through your background" ([11]) [candidate reports only]. The posting says a pay range may be shared early ([1]), so expect a check that your expectations fit a junior range [inferred from JD].
+- A prep site's Appspace Solutions Consultant guide lists two opening questions: your current role and duties, and what made you apply to Appspace ([18]) [prep-site claim; gated, may be machine-written, and cites no candidate report].
 - Likely questions [inferred from JD]: why move from engineering into pre-sales, and why at junior level; how much travel you can do (the posting states none).
 - Follow-up depth: not reported.
 - A strong answer shows:
@@ -49,14 +50,18 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
 ### Hiring manager and team interviews (More important)
 - What they probe: the duties in the posting: discovery, technical qualification, demos, solution design, proofs of concept, RFP answers, testing configurations and investigating unexpected behavior, with Sales, Product, Engineering, Support, Customer Success and Implementation (as of 2026-12-18; [1]).
 - Reported for other roles [candidate reports only]: Customer Success Manager loops were mostly talks with prospective managers, with no presentations; one Customer Success Manager candidate was turned down in the final round because they wanted more experience ([12]).
+- Added 2026-12-23 [candidate reports only]: how you structure customer success planning (Customer Success Manager, date not shown; [12]); "Who are our clients?" (role not shown, among customer success results; the summary dated it 2026, but that date is uncertain; [11]).
+- Prep sites [prep-site claims; gated, may be machine-written]: a Customer Success Engineer guide asks how you used SQL aggregations and simple trends to help a customer decide, and how you would use SQL to investigate a customer issue and explain the findings ([17]); a Solutions Consultant guide lists pre-sales solutioning, implementation consulting, client-facing communication, solution fit and technical requirements discovery as the skills tested ([18]).
 - Likely questions [inferred from JD]:
   - Explain single sign-on, an API integration, or how content reaches a signage screen, to a non-technical buyer.
   - The docs don't answer a prospect's question and the demo breaks. What do you do?
   - How would you answer an RFP security question you are unsure of?
   - A time you learned a product fast and taught it to someone else.
   - An account executive wants to promise a feature that does not exist. How do you handle it?
-- Follow-up depth: not reported.
+- Follow-up depth: none reported. The customer success reports describe single questions (planning, the client base) and short video rounds; none describes chains of why or what if follow-ups, a whiteboard or a request for numbers ([10], [11], [12]) [candidate reports only].
 - A strong answer shows:
+  - Who the customers are, in a few sentences, from the "why us" bullet above ([3], [8]).
+  - One short story where data or SQL helped you find a customer's or a user's problem, if you have a true one; a prep site centers its Customer Success Engineer guide on that ([17]) [inferred from a prep site; weak].
   - A plain explanation first, then one level of detail if they ask.
   - Honesty under pressure: "I don't know yet; I will test it and come back by Thursday."
   - Adjacent experience told concretely (who the client was, what you built, how you explained it), since a lack of experience sank one final round ([12]).
@@ -76,6 +81,7 @@ Typical: 4 to 5 steps [inferred from JD and the careers page]. Time: no data for
 
 ### Panel or final round (Less important)
 - Some specialty roles add an in-person "get to know you" lunch ([2]). Reports for other roles end with senior managers and someone in sales ([10]), or with the CTO for a developer ([14]) [candidate reports only].
+- Added 2026-12-23: a customer success final round was a 30-minute video interview with two hiring managers from two different customer success teams (date not shown; [10]) [candidate reports only]. That fits the Google Meet step on the careers page ([2]) and is covered by the hiring manager round above, so this round stays Less important.
 - Follow-up depth: not reported.
 
 ## Values and the behavioral round (More important)

@@ -166,7 +166,7 @@ Missing from the site:
 - Credit card domain (meaningful, missing; [3]): learn card revenue (interest, interchange, fees), losses (charge-offs), response rate in marketing, approval rate in acquisitions, and fraud precision against customer friction.
 - Engineering titles, not data science (likely question; [3]): "My model work is data science work: three classifiers and a segmentation model deployed on AWS. I want more of my time on modeling and its business use."
 - Why Associate (likely question; [3]): "It matches the work in the posting and my goal of modeling full time, and the pay range fits." `hire-fit` covers this question and the one above.
-- A likely coding round (flag; [3]): practice 10 to 15 easy and medium Python and SQL problems under a timer, plus the pandas drills above.
+- A coding round (flag; [3]), now reported: live SQL and Python in a March 2026 Power Day ([37]). Practice 10 to 15 easy and medium Python and SQL problems under a timer, with window functions and joins, plus the pandas drills above.
 - Office days (flag; [3]): the report calls the commute borderline. Settle your answer on three days a week in McLean before the screen.
 
 ## Sources (Can skip)
