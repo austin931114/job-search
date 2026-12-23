@@ -1,4 +1,4 @@
-Not submitted yet (prepared 2026-12-22 for the owner's no-cap batch 3).
+Skipped 2026-12-22: the owner chose not to apply (3 named references required).
 
 # Application draft: George Mason University, Consultant (University Business Consulting)
 

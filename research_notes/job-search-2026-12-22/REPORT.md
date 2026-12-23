@@ -268,3 +268,32 @@ Each one is recorded in the tracker (`career-data/data/applications.md`, status 
 - Microsoft, Lumen and other Eightfold sites end the session after about an hour, so the owner should answer those forms quickly.
 
 Running total: 42 before this batch + 19 = 61 applications.
+
+## 9. Batch 3 (another session, evening)
+
+The owner asked whether anything else should be applied to and chose "only 3.8 and up" from the triage scores. That gave 16 jobs from the 2026-12-21 and 2026-12-22 lists (101 to 116). Helpers read each posting in full and built a report, a tailored CV and a form draft. After the full read, several scored lower; the owner chose to keep all of those except Wildix.
+
+### 9.1 Submitted (3)
+
+| # | Company | Role | Score | Where | Pay | New answers the owner approved |
+|---|---|---|---|---|---|---|
+| 101 | Canvas Medical | Technical Support Specialist | 4.2 | Remote US | $80K-$100K (estimated) | none (name, email and resume only) |
+| 110 | Alarm.com | DevOps Engineer | 3.8 | Tysons, office 4 days | $90K-$135K | Office 4 days Yes; pay band $100K-$110K. The second opening (8828043002) is the same job, so it was not sent twice |
+| 106 | EverHealth (EverCommerce) | Data Engineer (Remote, US) | 3.7 | Remote US | $130K-$150K | Two essays (company values; definition of success); salary within range Yes ($130,000); terms consent (calls and emails, privacy policy, E-Verify) |
+
+### 9.2 Ready, waiting on the owner (5)
+
+- 108 Hambleton Handyman, Business Operations Analyst (3.8, Manassas office, $65K-$80K): the form is filled in Chrome. It needs the "I'm not a robot" box ticked right before submitting; the box expired or was not registered twice.
+- 102 Elliott Davis, Associate Data Engineer (3.8), 103 TTM Technologies, Procurement Buyer (3.6), and 115 Agilent, Procurement Buyer (3.5): each needs a Workday account the owner creates. Answers are approved (salaries $100K-$125K, $85,000 and $100,000). Agilent accepts applications until at least 2026-12-24.
+- 107 Prince William County, IT Analyst (3.7, Woodbridge hybrid, closes 2027-01-06): needs a governmentjobs.com sign-in. Approved: SQL reporting "1-2" years; driver's license Yes.
+
+### 9.3 Held until M.C. Dean's application site is back (5)
+
+M.C. Dean's iCIMS site was offline on 2026-12-22 (the same iCIMS outage that blocks PenFed). The owner said to hold all five: 104 Scheduler Ashburn (3.9), 105 Scheduler Manassas (3.9), 109 Procurement Agent 2 (3.7), 113 Project Scheduler 2 (3.6) and 112 Project Controls Engineer 2 in Aldie (3.5; its body calls it "Project Controls, Staff").
+
+### 9.4 Not applied (2)
+
+- 114 George Mason University, Consultant (3.7): owner skipped; the form requires 3 named references.
+- 116 Wildix, Sales Engineer (3.3 after the full read): telecom pre-sales, VoIP and PBX experience required.
+
+Each job has a tracker row (`Applied`, `Evaluated` with a note on what it waits for, or `SKIP`). Running total: 61 + 3 = 64 applications.

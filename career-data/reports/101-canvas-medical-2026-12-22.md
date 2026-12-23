@@ -13,7 +13,7 @@
 **Closing date:** not stated. Posted 2026-12-22 (today).
 **PDF:** output/101-canvas-medical-tech-support-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 101
-**Status:** Evaluated 2026-12-22; not submitted yet.
+**Status:** Applied 2026-12-22 (owner approved in chat, 2026-12-22 no-cap batch 3). Ashby form: name, email, resume only
 
 **Apply.** A hands-on technical support role: triage tickets, query databases with SQL, read logs in Sentry and Elastic, read code with AI co-pilots, and guide developers through a FHIR API and Python SDK. Your support automation, SQL, Python, REST API and AI coding agent work match well. Healthcare (EMR, FHIR, billing) is the main gap.
 

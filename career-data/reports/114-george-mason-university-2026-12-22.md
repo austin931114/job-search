@@ -13,7 +13,7 @@
 **Closing date:** January 11, 2027, 23:55 EST. Opened December 14, 2026. Not open until filled.
 **PDF:** output/114-gmu-consultant-cv-yong-nan-chang-2026-12-22.pdf
 **Batch ID:** 114
-**Status:** Evaluated 2026-12-22; not submitted yet.
+**Status:** Skipped 2026-12-22: the owner chose not to apply (3 named references required).
 
 **Apply.** An internal consultant for George Mason's University Business Consulting team: research and analysis, process improvement, recommendations for leaders, and project coordination across several engagements. Your IEOR master's, consulting for UC Berkeley Haas, technical lead work and dashboards match. Formal project management and change management methods are the gap. The application needs 3 professional references and a cover letter.
 
