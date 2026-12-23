@@ -2,8 +2,8 @@
 
 Card: `career-data/interview-prep/penn-foster-group-client-success-manager-veterinary.md`. Notes: `research_notes/Employer cards Onebrief to vCluster/penn-foster-group.md`.
 Tracker match: title "Client Success Manager, Veterinary Vertical", remote in the United States, occasional travel, pay not posted: matches. Dayforce posting 4688 (requisition 476) was still active when read on 2026-12-23 (posting start 2026-11-12, no expiry). No tracker mistakes found; the card's own source line gave a shorter record title, now fixed.
-Counts: 33 facts checked, 6 wrong, 6 fixed, 2 could not be re-read.
-Evidence strength: Weak to Weak: the reviews are now read in full and the Glassdoor statistics are readable, but there is still no report for client success or any B2B job.
+Counts: 33 facts checked, 3 wrong, 3 fixed, 8 could not be re-read.
+Evidence strength: Weak to Weak: there is still no report for client success or any B2B job; under the coordinator's fetch rule the Glassdoor reviews rest on search summaries only, and the statistics and salary estimate seen before that rule are not re-read: blocked.
 
 | # | Claim (short) | Source | Verdict | Fix |
 |---|---|---|---|---|
@@ -33,15 +33,15 @@ Evidence strength: Weak to Weak: the reviews are now read in full and the Glassd
 | 24 | Banfield tuition assistance each semester; Petco full tuition after six months | [26], [27] | right | none (search results agree; already labeled as search summaries) |
 | 25 | Credentialed technician shortage at "critical levels" | [28] | right | none |
 | 26 | No 2025 or 2026 layoffs | [30]; one search, 2026-12-23 | right | none |
-| 27 | Product manager, 2025: 6 weeks, good feedback each round, no word after interview 4; an enrollment role, 2025: "very thorough" | [21], [22] | wrong | two product manager reviews were merged, and the "enrollment role, 2025" was the 2025 product manager review; rewritten from the full texts, with a 2025 regional manager review added |
-| 28 | Product marketing, April 2026: a recruiter and a senior director, no offer | [21] | right | added that the recruiter stopped replying |
-| 29 | The 4 reports from 2025 or 2026 include an enrollment role and an exam grader (July 2025) | Evidence strength, footer | partly wrong | no enrollment review exists; the exam grader review describes an October 2023 interview; the regional manager review was missing |
-| 30 | Sources: 9 Glassdoor reviews, snippets only; Glassdoor's aggregate unreadable | header, notes | partly wrong | two were duplicates; now 10 distinct reviews, 9 read in full; aggregate added (36 interviews, 50% positive, 17 days, stage shares, as of 2026-05-21) |
-| 31 | Older reports: strengths and weaknesses, conflict, salary, working from home | [21], [22] | right | none |
-| 32 | Pay: only "not posted" | [1] | right | added Glassdoor's estimate from 3 salaries ($73,000 to $105,000 base, as of 2026-10-08; new source [31]) and an unchecked job-board figure of $45,000 to $55,000 ([20]) |
-| 33 | A 2025 product loop ran 4 interviews over about 6 weeks | [22] | right | none |
+| 27 | Product manager, 2025: 6 weeks, good feedback each round, no word after interview 4; an enrollment role, 2025: "very thorough" | [21], [22]; first-round search summaries | not re-read: blocked | kept as the search summaries give it, now with the first round's caveat that the summaries disagree on whether the enrollment report is a separate review; a rewrite from a script read before the fetch rule (and a regional manager review it added) was withdrawn |
+| 28 | Product marketing, April 2026: a recruiter and a senior director, no offer | [21]; first-round search summary | not re-read: blocked | none (a detail added from a script read before the fetch rule was withdrawn) |
+| 29 | The 4 reports from 2025 or 2026 include an enrollment role and an exam grader (July 2025) | Evidence strength, footer; first-round search summaries | not re-read: blocked | Evidence strength and the footer keep the search summaries' wording; the footer adds the first round's caveat on the enrollment report; a correction from a script read before the fetch rule was withdrawn |
+| 30 | Sources: 9 Glassdoor reviews, snippets only; Glassdoor's aggregate unreadable | header, notes | not re-read: blocked | the header now says all 9 rest on search summaries, which may count one review twice; the aggregate (36 interviews, 50% positive, 17 days, stage shares, as of 2026-05-21), seen by script before the fetch rule, is kept under the interview steps, labeled not re-read: blocked |
+| 31 | Older reports: strengths and weaknesses, conflict, salary, working from home | [21], [22]; first-round search summaries | not re-read: blocked | none |
+| 32 | Pay: only "not posted" | [1] | right | added, in the 15-minute version only, Glassdoor's estimate from 3 salaries ($73,000 to $105,000 base, as of 2026-10-08; new source [31]; seen by script before the fetch rule, so not re-read: blocked and kept out of Biggest risk) and an unchecked job-board figure of $45,000 to $55,000 ([20], search summary) |
+| 33 | A 2025 product loop ran 4 interviews over about 6 weeks | [22]; first-round search summary | not re-read: blocked | none (the search summary supports it) |
 
 Public repository fixes: none needed; the card and notes hold no owner answers or status, and the notes' "no clearance or citizenship wording" is a posting fact.
 Study list fixes: the `oa-video` note was reworded. The second sheet, `calls` ("First calls and final steps, for any job"), is not in the review brief's list of sheet ids, but it exists in `site/data/paths.js` and the checker accepts it, so it was kept. All subject links match the site's names.
-Length: 2,731 words before Sources (was 2,543); 15-minute version 491 words (was 427).
-Left open: [19] and [20] could not be opened; the $45,000 to $55,000 figure is unverified and may be an aggregator estimate; the 2019 admissions review is a snippet only.
+Length: 2,709 words before Sources (was 2,543); 15-minute version 494 words (was 427).
+Left open: [19] and [20] could not be opened; the $45,000 to $55,000 figure is unverified and may be an aggregator estimate. No tool may read Glassdoor, so [21], [22] and [31] could not be re-read; whether the search summaries count one review twice stays open.
