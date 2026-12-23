@@ -352,7 +352,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "topic": "networking",
     "match": [
       "packet",
-      "segment",
+      "TCP segment",
       "datagram"
     ],
     "short": "A small unit of data sent across a network: a header with the addresses, then the data.",
@@ -696,6 +696,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "Zone apex",
     "full": "The bare domain, such as example.com",
     "topic": "networking",
+    "local": true,
     "match": [
       "zone apex",
       "apex"
@@ -711,7 +712,8 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "soa-record"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep"
     ],
     "roles": [
       "support",
@@ -1094,6 +1096,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "connection-refused",
     "term": "Connection refused",
     "topic": "networking",
+    "local": true,
     "match": [
       "connection refused",
       "refusal"
@@ -1110,7 +1113,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "process"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep",
+      "linux",
+      "k8s",
+      "databases",
+      "customers",
+      "webbase",
+      "web"
     ],
     "roles": [
       "support",
@@ -1536,6 +1546,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "term": "HTTP 500",
     "full": "Internal Server Error",
     "topic": "networking",
+    "local": true,
     "match": [
       "500",
       "HTTP 500"
@@ -1552,7 +1563,18 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "cloudwatch"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep",
+      "webbase",
+      "web",
+      "serverless",
+      "scripts",
+      "websec",
+      "deploy",
+      "deploytrouble",
+      "customers",
+      "livecoding",
+      "api"
     ],
     "roles": [
       "support",
@@ -2218,6 +2240,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "id": "stateful-firewall",
     "term": "Stateful firewall",
     "topic": "networking",
+    "local": true,
     "match": [
       "stateful firewall",
       "stateless firewall",
@@ -2236,7 +2259,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "firewall"
     ],
     "topics": [
-      "networking"
+      "networking",
+      "netdeep",
+      "aws-core",
+      "linux",
+      "ops"
     ],
     "roles": [
       "support",

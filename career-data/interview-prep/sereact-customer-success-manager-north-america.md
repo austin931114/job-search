@@ -78,11 +78,11 @@ Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: Cortex, an AI model that runs robot arms for piece picking and returns handling on other makers' hardware; Cortex 2.0 adds a world model that predicts a movement's outcome before acting. Over 200 systems run in Europe, with over 1 billion production picks, and about 1 request in 53,000 needs remote human help (as of 2026-04-27; [11]). Sereact claims over 99% first-grasp success and up to 600 units an hour, connects to customers' warehouse management and control systems (WMS and WCS), and partners with AutoStore (as of 2026-06-12; [12]).
+- (More important) What it sells: Cortex, an AI model that runs robot arms for piece picking and returns handling on other makers' hardware; Cortex 2.0 adds a world model that predicts a movement's outcome before acting (as of 2026-10-21; [11], [13]). Over 200 systems run in Europe, with over 1 billion production picks, and about 1 request in 53,000 needs remote human help (as of 2026-04-27; [11]). Sereact claims over 99% first-grasp success and up to 600 units an hour, connects to customers' warehouse management and control systems (WMS and WCS), and partners with AutoStore (as of 2026-06-12; [12]).
 - (More important) Customers: BMW, Daimler Truck, PepsiCo, Bol and Active Ants (as of 2026-04-27; [11]); Rohlik and the 3PL DeltiLog (as of 2026-06-12; [12]); Zalando returns with CEVA Logistics in Germany and Poland (as of 2026-10-21; [13]). Recent: MS Direct and BESTSECRET start returns handling, part of a planned 25-station rollout (2026-11-30); Paxon grows to 10 robots (2026-12-15) (as of 2026-12-23; [7]). No North American customer site is public ([7]).
 - (More important) The team: department G2M (go-to-market), team Sales; the posting calls it Customer Success, working with Sales, Deployment, Solutions, Product and Engineering, and asks you to help build its North American processes, playbooks and reporting (as of 2026-12-22; [1]). Other North America openings include an Account Executive, a Business Development Representative (whose posting names HubSpot as the CRM) and a Senior Support Engineer who is the sites' main technical contact, with on-call, evenings and weekends (as of 2026-12-23; [5]).
 - US expansion: the Charlestown headquarters opened in June 2026 with about $40M for North America; it handles delivery, demonstrations, support and customer testing, while product development stays mostly in Germany (as of 2026-06-12; [12]). A Teradyne Robotics partnership (Universal Robots, MiR), announced 2026-10-21, runs Cortex on UR arms and is to reach North America through Boston ([13]).
-- Funding: about €25M Series A led by Creandum (January 2025; search-result text; [14]); $110M Series B led by Headline, over $140M raised in all (as of 2026-04-27; [11]); Zalando reportedly joined, taking the round to $116M (July 2026; search summary only; [15]).
+- Funding: about €25M Series A led by Creandum (January 2025; search-result text; [14]); $110M Series B led by Headline, over $140M raised in all (as of 2026-04-27; [11]); Zalando joined as a strategic investor, taking the round to $116M and total funding past $145M (as of 2026-07-20; [15]).
 - Business model: a finance posting names Robotics-as-a-Service and equipment leasing among Sereact's models (as of 2026-05-05; [5]).
 - No layoffs or leadership changes were found in one news search (as of 2026-12-23; [16]).
 
@@ -92,7 +92,7 @@ Typical: about 4 steps after the application; plan for 5 to 8 weeks. Glassdoor's
 2. "Which KPIs and service levels are in the contracts (picks per hour, uptime, interventions per thousand picks), and where does the CSM see that data?" [posting; [1]]
 3. "Are most customers on Robotics-as-a-Service or a purchase, and how do renewals and the KPI bonus work for this role?" [finance posting; [5]; pay line; [1]]
 4. "During go-live and ramp-up, where does Deployment's work end and mine begin, and how do I work with the Senior Support Engineer on incidents?" [North America postings; [5]]
-5. "What share of my time is on customer sites, and is the role expected in the Charlestown office some days?" [posting; [1]; similar jobs near 50%; [5]]
+5. "What share of my time is on customer sites, and is the role expected in the Charlestown office some days?" [posting; [1]; Europe-based customer jobs near 50%; [5]]
 
 ## Site topics to study for this job (More important)
 
@@ -130,7 +130,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer cards Onebrief to vCluster/sereact.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor list pages sat behind a sign-in wall; one review page and the statistics were read without signing in.
+Compiled from research_notes/Employer cards Onebrief to vCluster/sereact.md (researched 2026-12-23). All pages read 2026-12-23 unless noted. Glassdoor list pages sat behind a sign-in wall; one review page and the statistics were read without signing in. On 2026-12-23 a review check read the five newest reviews in the list page's own data and the Imitation Learning Researcher review in full.
 
 1. Sereact, Customer Success Manager, North America (Ashby posting), https://jobs.ashbyhq.com/sereact/6b930054-a810-4321-8709-5863474c2ba0, published 2026-12-22, read through [2]. employer page
 2. Repository file: career-data/jds/169-2026-12-23_sereact_customer-success-manager-north-america.md (saved copy of [1]).
@@ -139,14 +139,14 @@ Compiled from research_notes/Employer cards Onebrief to vCluster/sereact.md (res
 5. Sereact job board, Ashby public posting API (47 postings, 18 with an interview plan), https://api.ashbyhq.com/posting-api/job-board/sereact?includeCompensation=true. employer page
 6. Sereact, careers page, https://sereact.ai/careers. employer page
 7. Sereact, news, https://sereact.ai/news. employer page
-8. Glassdoor, Sereact interview questions (23 interviews, updated 2026-12-01, with two search summaries), https://www.glassdoor.com/Interview/Sereact-GmbH-Interview-Questions-E10527786.htm. news and other
+8. Glassdoor, Sereact interview questions (23 interviews, updated 2026-12-01; two search summaries, and five 2026 reviews read in full in the page data on 2026-12-23), https://www.glassdoor.com/Interview/Sereact-GmbH-Interview-Questions-E10527786.htm. news and other
 9. Glassdoor review, Control Engineer, 2026-05-26, https://www.glassdoor.com/Interview/Sereact-GmbH-Interview-E10527786-RVW104129834.htm. candidate report
-10. Glassdoor review page, Imitation Learning Researcher (interviewed February 2025), search summary only, https://www.glassdoor.com/Interview/Sereact-GmbH-Interview-E10527786-RVW97145890.htm. candidate report
+10. Glassdoor review, Imitation Learning Researcher, Stuttgart, interviewed January 2025, dated 2025-05-06, read in full 2026-12-23, https://www.glassdoor.com/Interview/Sereact-GmbH-Interview-E10527786-RVW97145890.htm. candidate report
 11. SiliconANGLE, Sereact raises $110M Series B, https://siliconangle.com/2026/04/27/sereact-raises-110m-scale-ai-robotic-brain-expand-us/, 2026-04-27. news
 12. MassRobotics, Sereact opens its US headquarters, https://www.massrobotics.org/sereact-opens-massachusetts-headquarters-in-u-s-expansion/, 2026-06-12. news and other
 13. Universal Robots, Teradyne Robotics and Sereact partnership, https://universal-robots.com/news-and-media/news-center/teradyne-robotics-and-sereact-partner-to-scale-physical-ai-solutions-for-retail-and-logistics/, 2026-10-21. news and other
 14. tech.eu, Sereact's €25M Series A, https://tech.eu/2025/01/20/sereact-s-25m-series-a-raise-boosts-ai-robotics-zero-shot-visual-reasoning/, 2025-01-20, search-result text only. news
-15. Vestbee, "Zalando joins Sereact's $116M Series B", https://www.vestbee.com/insights/articles/zalando-joins-sereact-s-116-m-series-b, July 2026, search summary only. news
+15. Vestbee, "Zalando joins Sereact's $116M Series B", https://www.vestbee.com/insights/articles/zalando-joins-sereact-s-116-m-series-b, 2026-07-20. news
 16. Repository file: research_notes/Employer cards Onebrief to vCluster/sereact.md (the searches run and what they did not find).
 
-The 3 reports from 2025 or 2026: [9], [10] and the April 2026 summary on [8]. The fourth, a German-language engineering review of unknown date ([8]), called the process less structured than expected and the interviewers friendly.
+The 8 reports from 2025 or 2026: [9], [10], the April 2026 summary on [8], and five 2026 reviews read on [8] (Robotics Teleoperator, an online test steering a virtual robot arm; Electrical Engineer, Boston; Mechanical Design Engineer, Stuttgart; Teleoperation Intern, Stuttgart, an on-site task and a team meet-and-greet; Software Engineer, United States, constant rescheduling and in the end no hire). The ninth, a German-language engineering review of unknown date ([8]), called the process less structured than expected and the interviewers friendly.

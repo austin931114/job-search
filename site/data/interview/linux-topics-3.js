@@ -31,13 +31,13 @@
       breaks: [
         "A service does not react to SIGTERM, so every stop waits for the timeout. systemd sends SIGTERM to the processes of the service, waits `TimeoutStopSec=`, and then sends SIGKILL. [[m-systemdkill]]",
         "You send SIGHUP to make a program read its settings again, and it ends instead. It has no handler for SIGHUP, and the default action of SIGHUP is to end the process. Check `SigCgt` in `/proc/PID/status` first. [[m-signal n-pstatus]]",
-        "A program blocked a signal and never unblocked it, so the signal waits as pending and nothing seems to happen. `SigBlk` and `SigPnd` in `/proc/PID/status` show it. [[n-pstatus m-signal]]",
+        "A program blocked a signal and never unblocked it, so the signal waits as pending and nothing seems to happen. In `/proc/PID/status`, `SigBlk` shows the blocked signals and `ShdPnd` the ones pending for the whole process, which is where a signal from `kill` waits. `SigPnd` lists only those sent to one thread. [[n-pstatus m-signal]]",
         "A handler calls `printf` or allocates memory, and the program hangs or crashes now and then. Only functions that are async-signal-safe may run in a handler. [[n-sigsafety]]"
       ],
       cmds: [
-        { c: "kill -l", m: "The names and numbers of all signals. [[m-kill]]" },
+        { c: "kill -L", m: "The names and numbers of all signals, as a table. `kill -l` lists the names; the bash built-in `kill` treats `-L` the same as `-l`. [[m-kill m-bash]]" },
         { c: "kill -s HUP PID", m: "Sends one signal by name. Without `-s`, `kill` sends SIGTERM. [[m-kill]]" },
-        { c: "grep -E 'Sig(Pnd|Blk|Ign|Cgt)' /proc/PID/status", m: "Pending, blocked, ignored and caught signals, as hex masks. Bit N-1 stands for signal N, so SIGTERM (15) is `0x4000`. [[n-pstatus]]" },
+        { c: "grep -E 'ShdPnd|Sig(Pnd|Blk|Ign|Cgt)' /proc/PID/status", m: "Pending (`ShdPnd` for the whole process, `SigPnd` for this thread), blocked, ignored and caught signals, as hex masks. Bit N-1 stands for signal N, so SIGTERM (15) is `0x4000`. [[n-pstatus]]" },
         { c: "trap 'echo stopping; exit 1' TERM", m: "In a shell script: run this text when SIGTERM arrives. `trap '' HUP` ignores the signal, for the script and the commands it starts. [[m-bash]]" },
         { c: "cat /proc/interrupts", m: "Hardware interrupts, counted per CPU and per device. [[n-interrupts]]" }
       ],

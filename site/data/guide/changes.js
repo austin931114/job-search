@@ -1406,7 +1406,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "Premium per capacity (P1 to P5) retires at each customer's renewal, with P1 mapping to F64 (as of December 2026). On Fabric capacity, free viewers need F64 or larger; on F2 to F32 every viewer still needs Pro or PPU (Premium Per User).",
           "Copilot in Power BI needs a paid capacity of F2 or larger, or P1, where it used to need F64. A Pro or PPU license alone is not enough, and trial capacities don't count (as of December 2026). Microsoft plans to retire standalone Copilot and Copilot in apps by the end of January 2027, and Q&A in February 2027, per its pages.",
           "Direct Lake now has two kinds. Direct Lake on OneLake (generally available in March 2026) reads several Fabric sources and never falls back to DirectQuery: if a table passes the capacity's size limits (guardrails), refresh fails until the tables are made smaller or optimized. Direct Lake on SQL falls back to DirectQuery for SQL views, SQL-based security or a passed guardrail, if fallback is on, and then answers more slowly.",
-          "PL-300's skills list of April 20, 2026 adds Copilot tasks, visual calculations, calculation groups and the choice between Direct Lake, DirectQuery and Import; its weights are in \"Power BI: data models and DAX\"."
+          "PL-300's skills list of April 20, 2026 includes Copilot tasks, visual calculations, calculation groups and the choice between Direct Lake, DirectQuery and Import; its weights are in \"Power BI: data models and DAX\"."
         ],
         "tier": "more"
       },
@@ -1417,7 +1417,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "TMDL view (the model as editable text, September 2025), visual calculations (May 2026) and DAX user-defined functions (June 2026) became generally available; PBIP is in \"Power BI service, Power Query and Excel\"."
+          "TMDL view (the model as editable text, September 2025), visual calculations (May 2026) and DAX user-defined functions (June 2026) became generally available; PBIP is in \"Power BI service, Power Query and Excel\".",
+          "Power BI Pro costs $14 and PPU $24 per user per month, paid yearly, since April 1, 2025, up from $10 and $20 (as of December 2026). The Microsoft 365 price rise of July 1, 2026 did not list Power BI."
         ],
         "tier": "less"
       }
@@ -1430,7 +1431,10 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "sources": [
       { "title": "Power BI Premium migration FAQ", "url": "https://learn.microsoft.com/en-us/power-bi/support/premium-migration-faq", "why": "P SKU retirement, the F mapping and free viewers." },
-      { "title": "Copilot in Power BI", "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction", "why": "The capacity Copilot needs." },
+      { "title": "Copilot in Power BI", "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction", "why": "The capacity Copilot needs, and that Pro or PPU alone is not enough." },
+      { "title": "What's new in Power BI", "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new", "why": "The planned end of standalone Copilot and Copilot in apps." },
+      { "title": "Power BI pricing", "url": "https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing", "why": "Pro at $14 and PPU at $24 per user per month." },
+      { "title": "Power BI blog: Important update to Power BI pricing", "url": "https://powerbi.microsoft.com/en-us/blog/important-update-to-microsoft-power-bi-pricing/", "why": "The rise from April 1, 2025." },
       { "title": "Power BI Q&A", "url": "https://learn.microsoft.com/en-us/power-bi/natural-language/q-and-a-intro", "why": "The retirement in February 2027." },
       { "title": "Direct Lake overview", "url": "https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview", "why": "The two kinds of Direct Lake." },
       { "title": "PL-300 study guide", "url": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300", "why": "The skills list of April 20, 2026." },

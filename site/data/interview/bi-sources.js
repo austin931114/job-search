@@ -357,7 +357,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       "pbi-gw-install": { g: DOC, t: "Microsoft, gateway install: Install an on-premises data gateway", u: "https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-install" },
       "pbi-gw-source": { g: DOC, t: "Power BI, gateway connections: Add or remove a gateway data source", u: "https://learn.microsoft.com/en-us/power-bi/connect-data/service-gateway-data-sources" },
       "pbi-incr-xmla": { g: DOC, t: "Power BI, partitions: Advanced incremental refresh with the XMLA endpoint", u: "https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-xmla" },
-      "pbi-storage": { g: DOC, t: "Power BI, storage mode: Manage storage mode in Power BI Desktop", u: "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode" },
+      "pbi-storage": { g: DOC, t: "Power BI, storage mode: Table storage mode in Power BI semantic models", u: "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-storage-mode" },
       "pbi-composite": { g: DOC, t: "Power BI, composite models: Use composite models in Power BI Desktop", u: "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-composite-models" },
       "tab-pct": { g: DOC, t: "Tableau, VizQL Data Service: Custom table calculations (percent change from the previous value)", u: "https://help.tableau.com/current/api/vizql-data-service/en-us/docs/vds_table_calcs_custom.html" },
       "tab-quick": { g: DOC, t: "Tableau, quick table calculations: Quick table calculations", u: "https://help.tableau.com/current/pro/desktop/en-us/calculations_tablecalculations_quick.htm" },
@@ -365,7 +365,10 @@ window.INTERVIEW = window.INTERVIEW || {};
       "pbi-interact": { g: DOC, t: "Power BI, visual interactions: Change how visuals interact in a report", u: "https://learn.microsoft.com/en-us/power-bi/create-reports/service-reports-visual-interactions" },
       "pbi-slicers": { g: DOC, t: "Power BI, slicers: Overview of slicers in Power BI", u: "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers" },
       "xl-slicers": { g: DOC, t: "Excel, slicers: Use slicers to filter data", u: "https://support.microsoft.com/en-us/office/use-slicers-to-filter-data-249f966b-a9d5-4b0f-b31a-12651785d29d" },
-      "xl-details": { g: DOC, t: "Excel, PivotTable details: Expand, collapse, or show details in a PivotTable or PivotChart", u: "https://support.microsoft.com/en-us/office/expand-collapse-or-show-details-in-a-pivottable-or-pivotchart-d70d7e70-d230-4d45-81db-1f5e39bcb394" }
+      "xl-details": { g: DOC, t: "Excel, PivotTable details: Expand, collapse, or show details in a PivotTable or PivotChart", u: "https://support.microsoft.com/en-us/office/expand-collapse-or-show-details-in-a-pivottable-or-pivotchart-d70d7e70-d230-4d45-81db-1f5e39bcb394" },
+      "tab-box": { g: DOC, t: "Tableau, box plots: Build a box plot", u: "https://help.tableau.com/current/pro/desktop/en-us/buildexamples_boxplot.htm" },
+      "pbi-visuals": { g: DOC, t: "Power BI, built-in visuals: Overview of visualizations in Power BI", u: "https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-overview" },
+      "pbi-custom": { g: DOC, t: "Power BI, custom visuals: Main sources for acquiring Power BI custom visuals", u: "https://learn.microsoft.com/en-us/power-bi/developer/visuals/power-bi-custom-visuals" }
     }
   };
 })();

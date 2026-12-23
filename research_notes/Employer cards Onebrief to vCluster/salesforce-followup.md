@@ -88,7 +88,32 @@ Soften the coding-test risk a little, add requirements gathering to the round de
 - Coverage line for the card: Blind 3 (1 from round one plus 2 new), 1point3acres 0 (searched twice), LeetCode Discuss 0 for FDE (searched), Reddit and Indeed not searched (blocked).
 
 ### Inferences
-- "Salesforce platform knowledge (important)" in the 2026 report backs the first round's list of missing site topics (Agentforce building blocks, Data 360, Apex and Flow): keep them as More important.
+- Two 2026 reports in which the final interviewer wanted prior Salesforce experience (section 6) back the first round's list of missing site topics (Agentforce building blocks, Data 360, Apex and Flow): keep them as More important. (The "Salesforce platform knowledge (important)" wording came from the withdrawn search summary.)
 
 ### Gaps
 - None beyond those above.
+
+## 6. Review pass (2026-12-23): Glassdoor read directly, posting and on-site rule re-checked
+
+### Takeaway
+Glassdoor's FDE pages could be read directly on 2026-12-23. They hold 8 reviews, 7 of them visible, from 2025-10-21 to 2026-12-16. They confirm HackerRank, an on-site final and the weight on Salesforce experience, and they correct the time to hire.
+
+### Cited Findings
+- Glassdoor's FDE page now averages 29 days to hire across 8 reviews, against 35 days for Salesforce overall; difficulty 2.8 of 5; 25% positive (read 2026-12-23; [Glassdoor FDE interviews](https://www.glassdoor.com/Interview/Salesforce-Forward-Deployed-Engineer-Interview-Questions-EI_IE11159.0,10_KO11,36.htm), pages 1 and 2). This replaces the first round's "60 days against 34", which came from a search summary of 2 reviews.
+- 2025-10-21 (Boston, process 2 months, declined offer): written guidance on how to prepare and how to use AI and how not to; final round mostly on collecting requirements; the different-LLM question; the offer started one level down and below current pay, with no room to negotiate [candidate reports only] ([RVW100783028](https://www.glassdoor.co.in/Interview/Salesforce-Interview-E11159-RVW100783028.htm)).
+- 2026-03-03 (via a recruiter, 4 weeks): 4 rounds, a test and 2 interviews; AI and Salesforce concepts plus hands-on knowledge; "tell me about yourself", background and concept questions [candidate reports only] (Glassdoor FDE page 2).
+- 2026-03-25: 5 rounds including HackerRank; the technical interview was on the generative AI landscape; asked about LangChain; no offer [candidate reports only] ([RVW103300591](https://www.glassdoor.it/Colloquio/Salesforce-Colloquio-E11159-RVW103300591.htm)).
+- 2026-08-27 (Chicago, referral, 4 weeks): technical rounds until a final interviewer who wanted Salesforce experience; questions on general AI development work (tools, use case, outcome) and on Salesforce apps used [candidate reports only] ([RVW105360671](https://www.glassdoor.it/Colloquio/Salesforce-Colloquio-E11159-RVW105360671.htm)).
+- 2026-09-30: a short negative review with no process detail [candidate reports only] (Glassdoor FDE page 1).
+- 2026-12-11 (San Francisco, via a recruiter): five rounds, the final one on site with a demo and a project; no reply after it [candidate reports only] (Glassdoor FDE page 1).
+- 2026-12-16 (interviewed August 2026, rated easy): recruiter screen; a HackerRank test called relatively easy, in four parts (an easy coding question on heaps, an email to a customer, multiple-choice system design, an AI-assisted coding exercise); a lead FDE reviewed the coding solution, then asked STAR questions; the final interviewer preferred prior Salesforce experience, and rejection feedback cited too little shipped work and no formal leadership [candidate reports only] (Glassdoor FDE page 1). Format and topics only; no test items are recorded here.
+- Blind, September 2025 thread ([Blind](https://www.teamblind.com/post/salesforce-forward-deployed-engineer-interview-hvwc5kcr), read 2026-12-23): a reply labeled Salesforce says to make sure your HackerRank is good (2025-09-04); later replies ask about the "onsite" final round (September to November 2025) [candidate reports only].
+- The posting, re-read 2026-12-23 through Workday's job feed: open, start date 2026-11-02, end date 2027-03-31, same title, 35 locations, Office - Flexible, travel about 25%, base $88,970 to $287,910 (DC metro and other listed metros $97,860 to $316,750); the text says nothing about interviews or offices.
+- How we hire: the on-site line ("an on-site interview at a Salesforce office will be required prior to receiving an offer") is absent from Wayback Machine copies of 2025-08-10, 2026-07-14 and 2026-08-19 and present from 2026-09-07 on ([2026-09-07 copy](https://web.archive.org/web/20260907005343/https://www.salesforce.com/company/careers/culture/how-we-hire/?bc=WA)). The 2026 Trailhead sales roadmap says the same; the 2026 engineering roadmap says every engineering candidate, even for remote roles, has an on-site, with travel paid.
+- Salesforce's hybrid work guidelines are dated 2024-07-09: Office-Flex means three days a week in person, or 10 days a quarter for some engineering teams ([Salesforce](https://www.salesforce.com/news/stories/hybrid-work-guidelines/)).
+
+### Inferences
+- With an on-site final in a December 2026 FDE review and no exception on Salesforce's page, plan on travel to an office before any offer.
+
+### Gaps
+- The eighth Glassdoor FDE review is hidden behind sign-in. Taro pages returned HTTP 429 on 2026-12-23 and were not re-read.

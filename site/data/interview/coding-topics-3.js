@@ -397,7 +397,7 @@
         { q: "The running median of a stream.",
           a: "Two heaps: a max-heap of the lower half, stored as negatives, and a min-heap of the upper half, kept within one item in size. For 5, 2, 8, 1 the medians were 5, 3.5, 5, 3.5 (tested)." },
         { q: "The k most frequent words, ties in alphabetical order.",
-          a: "`Counter`, then `heapq.nsmallest(k, counts.items(), key=lambda kv: (-kv[1], kv[0]))`. a and b on the example (tested)." }
+          a: "`Counter`, then `heapq.nsmallest(k, counts.items(), key=lambda kv: (-kv[1], kv[0]))`. On the words b, a, c, a, b, d with k of 2, it gave a and b, each seen twice (tested)." }
       ],
       q: "Items have an id, a category and a rating. Return the top 2 ids in each category; on a tie, the smaller id wins.",
       a: "I keep one small min-heap per category, in a dict. Each heap holds at most k entries, and its smallest entry sits at index 0. For each item, if its heap has fewer than k entries I push it; otherwise, if it beats the smallest, I replace the smallest with heapreplace. The tie rule goes into the key: I push the tuple of the rating and minus the id. A higher rating is bigger, and for equal ratings the smaller id gives the bigger minus id, so it wins. Tuples compare from left to right. That is n log k time and memory for k items per category. At the end I sort each heap from best to worst. For books rated 4.5, 4.9, 4.5 and 3.0 it returns ids 2 and 1. If the data fits in memory, sorting by category and rating also works and reads more easily; I would say that and let them choose.",

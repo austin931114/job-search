@@ -28,29 +28,30 @@ Typical: 3 to 4 steps after the application (sometimes a recorded video, a recru
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recorded video screen (some jobs) | One-way video (HireVue in three reports); 3 to 6 questions; about 1 minute to prepare, 1 to 3 minutes per answer; due within 7 days of the link in one report | No live person | Motivation, behavioral basics, how you speak | candidate reports, 4 of 9 (as of 2023 to 2025 and undated; [4] [7]); a fifth describes a video screen that may have been live (as of 2025 or 2026; [6]); Hilton's tips do not mention it (as of 2023-01-24; [2]) |
+| 1 | Recorded video screen (some jobs) | One-way video (HireVue in three reports); 3 to 6 questions; about 1 minute to prepare, 1 to 3 minutes per answer; due within 7 days of the link in one report, about 3 days in several reports for other Hilton jobs | No live person | Motivation, behavioral basics, how you speak | candidate reports, 4 of 9 (as of 2023 to 2025 and undated; [4] [7]); a fifth describes a video screen that may have been live (date unclear; [6]); reports for other Hilton jobs, mostly 2016 ([18]); Hilton's tips do not mention it (as of 2023-01-24; [2]) |
 | 2 | Recruiter screen | Phone or video, 20 to 30 minutes | Recruiter | Resume, why Hilton, why hospitality, salary expectations | employer page (as of 2023-01-24; [2]); candidate reports (as of 2020 to 2026; [6] [7]) |
 | 3 | Hiring manager interview | Video or in person; 30 minutes in one report | Hiring manager; the role reports to the Director, HR Analytics & Forecasting (as of 2026-12-23; [1]) | Past data work, tools, behavioral examples | employer page (as of 2023-01-24; [2]); candidate reports (as of 2020 to 2026; [6] [7]) |
-| 4 | Case or exercise with the team | A small data set analyzed and presented (PowerPoint; Power BI in one HR report), then follow-up questions | The wider team, or the group's leaders | Analysis, data checks, a clear story | candidate reports, 4 of 9 (as of 2023 to 2025; [4] [5] [6] [7]) |
-| 5 | Online Excel or SQL test | not reported by candidates; one undated third-party prep site describes a 45-minute SQL and Excel video round | not reported | Excel and SQL | other, unverified (as of 2026-12-23, date read; [8]) |
+| 4 | Case or exercise with the team | A small data set analyzed and presented (PowerPoint; Power BI in one HR report), then follow-up questions | The wider team, or the group's leaders | Analysis, data checks, a clear story | candidate reports, 4 of 9 (as of 2023 to 2026; [4] [5] [6] [7]) |
+| 5 | Online Excel or SQL test | not reported by candidates; a third-party prep site's AI-generated practice page, which says it is not a verified candidate account, mentions on-the-spot problem solving with complex data sets and gives no length or platform | not reported | Excel and SQL | other, unverified (as of 2025-06-04; [8]) |
 | 6 | Offer | Recruiters give feedback; status shows in the Oracle candidate profile | Recruiter | | employer pages (as of 2023-01-24; [2]) (as of 2026-12-23, date read; [3]) |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recorded video screen (More important)
 - What they probe: motivation and basic behavioral examples [candidate reports only, 4 of 9] (as of 2023 to 2025 and undated; [4] [7]).
-- Questions reported: five recorded questions in the 2023 LAUNCH analytics screen, wording not given (as of 2023-11; [4]); three questions in a McLean intern screen (as of 2023 to 2025; [7]); general personality questions in a 2025 or 2026 analyst video screen that may have been live (as of 2025 or 2026; [6]) [candidate reports only].
+- Questions reported: five recorded questions in the 2023 LAUNCH analytics screen, wording not given (as of 2023-11; [4]); three questions in a McLean intern screen (as of 2023 to 2025; [7]); general personality questions in an analyst video screen that may have been live (date unclear: search summaries disagree; [6]); for other Hilton jobs, 3 to 8 questions with about 30 seconds to prepare and up to 2 to 3 minutes per answer, some answered in writing (mostly 2016; [18]) [candidate reports only].
 - Follow-up depth: none; the video is one-way.
 - What a strong answer shows:
+  - Record it within 3 days of the link: several reports for other Hilton jobs give about 3 days, and one report gives 7 (mostly 2016; [4] [7] [18]) [candidate reports only].
   - 60 to 90 seconds per answer: the situation in one sentence, what you did, one number, the result.
-  - Practice on camera with a timer; the screen allows up to 3 attempts per question in one report (as of 2023-11; [4]).
+  - Practice on camera with a timer; the screen allows up to 3 attempts per question in one report (as of 2023-11; [4]), and 2 tries or no redo in others (mostly 2016; [18]).
 
 ### Recruiter screen (More important)
 - What they probe: your background, why you applied, why hospitality; some candidates were asked for salary expectations early [candidate reports only] (as of 2020 to 2026; [6] [7]).
 - Questions reported: walk me through your resume and past experience (McLean, Aug 2026); a question about hospitality (Nov 2025); why you applied (as of 2020 to 2026; [6] [7]) [candidate reports only].
 - Follow-up depth: not reported.
 - What a strong answer shows:
-  - On pay, give the same number you gave on the form (see the tracker note).
+  - On pay, give the same number you gave on the form (see the tracker note). The posted range is $67,500 to $95,000 a year plus the Hilton Annual Incentive (Bonus) Plan (as of 2026-12-23; [1]).
   - Ask which rounds come next, whether there is an Excel task or a case, and how many days a week are in the McLean office (the posting says hybrid without a number; report 068).
 
 ### Hiring manager interview (More important)

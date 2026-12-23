@@ -368,7 +368,7 @@ Appspace's own careers page describes the process. A pre-screen with a Talent Ac
 ## 5. ArmorCode: Forward Deployed Engineer (US) (Greenhouse 5312352007; tracker row 140, score 3.4 Consider, applied 2026-12-23)
 
 ### Takeaway
-No report exists for the forward deployed or solutions roles. Reports for support, security and engineering roles (2024) describe 3 to 5 rounds, mostly technical, plus an HR round. Topics included AppSec, operating systems, networking, Linux and security. A task came in the last technical round, and one round was with the CEO. A 2026 report for a Director, Customer Success role describes an informal process (hiring manager, an outside consultant, then the CEO) and poor communication. Expect a hands-on build exercise (Python, REST APIs, webhooks, JSON, SQL, maybe an LLM agent), AppSec concept checks (SAST, DAST, SCA, CSPM, ASPM), a customer-facing scenario, and a leadership round [inferred from JD]. The biggest risk is the 7+ years requirement: the application answered No to that screener.
+No report exists for the forward deployed or solutions roles. Reports for support, security and engineering roles (2024) describe 3 to 5 rounds, mostly technical, plus an HR round. Topics included AppSec, operating systems, networking, Linux and security. A task came in the last technical round, and one round was with the CEO. A 2026 report for a Director, Customer Success role describes an informal process (hiring manager, an outside consultant, then the CEO) and poor communication. Expect a hands-on build exercise (Python, REST APIs, webhooks, JSON, SQL, maybe an LLM agent), AppSec concept checks (SAST, DAST, SCA, CSPM, ASPM), a customer-facing scenario, and a leadership round [inferred from JD]. The biggest risk is the 7+ years requirement, which the form asks as a required Yes or No question (the answer is in the tracker note).
 
 ### Cited Findings
 
@@ -385,7 +385,7 @@ No report exists for the forward deployed or solutions roles. Reports for suppor
   - Travel up to 25%.
   ([S47](https://job-boards.greenhouse.io/armorcode/jobs/5312352007))
 - Success measures: time to first value and to production, customer health and CSAT or NPS, net revenue retention and expansion, reusable integrations and playbooks, and field builds hardened into product ([S47](https://job-boards.greenhouse.io/armorcode/jobs/5312352007)).
-- Gaps the evaluation report found: the 7+ years requirement (the application answered No to the screener), no AppSec scanners, no Jira, ServiceNow or Jenkins, pay not posted, 25% travel. Strengths: Python, REST APIs, LLM agents, and a cybersecurity internship with CVE data ([S55](https://github.com/austin931114/job-search/blob/main/career-data/reports/140-armorcode-2026-12-22.md), as of 2026-12-23).
+- Gaps the evaluation report found: the 7+ years requirement (a required Yes or No question on the form; the answer is in the tracker note), no AppSec scanners, no Jira, ServiceNow or Jenkins, pay not posted, 25% travel. Strengths: Python, REST APIs, LLM agents, and a cybersecurity internship with CVE data ([S55](https://github.com/austin931114/job-search/blob/main/career-data/reports/140-armorcode-2026-12-22.md), as of 2026-12-23).
 
 **Steps in order**
 - Applicant tracking system: Greenhouse ([S47](https://job-boards.greenhouse.io/armorcode/jobs/5312352007)).
@@ -420,8 +420,8 @@ No report exists for the forward deployed or solutions roles. Reports for suppor
 **Company facts**
 - What it sells: an "Agentic Control Plane for Unified Exposure Management". It ingests findings from 400+ security tools, links them to business context in its Context Risk Graph, and uses Anya AI agents to prioritize, route and verify fixes. The posting claims more than 400 billion findings a year and names Visa, PayPal, Volvo Group and Johnson Controls as users ([S47](https://job-boards.greenhouse.io/armorcode/jobs/5312352007), as of 2026-11-30). The May 2026 release said "over 200 billion findings per year", so the figure grew or the wording changed ([S50](https://www.armorcode.com/news/introducing-anya-agents)).
 - Founded 2020, headquartered in Palo Alto ([S53](https://www.cbinsights.com/company/armorcode), snippet only). Gartner Peer Insights lists 51 to 200 employees, a 4.6 rating from 84 ASPM reviews, and a 2026 Customers' Choice badge ([S52](https://www.gartner.com/reviews/market/application-security-posture-management-aspm-tools/vendor/armorcode), snippet only).
-- Funding: on 2026-03-03, $16M in new strategic funding led by Cheyenne Ventures, for $81M raised in total. Revenue doubled year over year (no figure). Phil Venables, former CISO of Google Cloud and Goldman Sachs, joined the board. The money is for the agentic platform, sales and channel growth in North America and EMEA, AI Exposure Management, and scaling customer success with more solution architects and AI security specialists. Founder and CEO: Nikhil Gupta ([S49](https://www.armorcode.com/news/armorcode-doubles-growth-new-funding-and-board-appointment)).
-- Product: on 2026-05-19, Anya Agents launched: Remediation, Zero-Day Exposure Hunting, Finding Overview and Risk Analyzer. They run inside ArmorCode or outside it through APIs and MCP servers, and customers can build custom agents. Two US patents were announced. The Chief Product Officer is Mark Lambert ([S50](https://www.armorcode.com/news/introducing-anya-agents)).
+- Funding: on 2026-03-03, $16M in new strategic funding led by Cheyenne Ventures, for $81M raised in total. The release says ArmorCode "has doubled year over year" without saying what doubled (no figure). A former CISO of Google Cloud and Goldman Sachs joined the board. The money is for the agentic platform, sales and channel growth in North America and EMEA, AI Exposure Management, and scaling customer success with more solution architects and AI security specialists. Founder and CEO: Nikhil Gupta ([S49](https://www.armorcode.com/news/armorcode-doubles-growth-new-funding-and-board-appointment)).
+- Product: on 2026-05-19, Anya Agents launched: Remediation, Zero-Day Exposure Hunting, Finding Overview and Risk Analyzer. They run inside ArmorCode or outside it through APIs and MCP servers, and customers can build custom agents. Two US patents were announced ([S50](https://www.armorcode.com/news/introducing-anya-agents)).
 - Recognition: named a Leader in the IDC MarketScape for ASPM in September 2025 ([S51](https://armorcode.com/news/idc-marketscape-aspm-2025-vendor-assessment), snippet only).
 - Acquisitions or layoffs: none found (snippet-level search only).
 
@@ -439,7 +439,7 @@ No report exists for the forward deployed or solutions roles. Reports for suppor
 
 ### Inferences
 - Several reports mention a CEO round at this 51 to 200 person company, so leadership will likely judge fit directly. The 5H values are the vocabulary to use.
-- Given the 7+ years ask and the No answer on the screener, the first conversation will probably test whether 4 years with strong agent and API work can stand in for years in customer-facing roles. Prepare a crisp answer.
+- Given the 7+ years ask and a CV with 4+ years in all, the first conversation will probably test whether 4 years with strong agent and API work can stand in for years in customer-facing roles. Prepare a crisp answer.
 - Reports of slow or missing communication suggest polite follow-ups after each round are normal here [candidate reports only].
 
 ### Gaps

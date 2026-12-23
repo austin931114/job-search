@@ -11,11 +11,11 @@
 
 **Citizenship, background investigation and residency (read first, More important):**
 - The posting does not say that this role needs US citizenship. Every one of Oddball's 21 open postings carries the same line: "certain roles may also require U.S. citizenship" and the ability to obtain a federal background investigation or a clearance (as of 2026-12-23; [1] [2]).
-- The work is CMS's Common Working File (CWF), the Medicare Part A and B claims check system, on Oddball's own task orders; the federal award record lists no staff rules (as of 2026-11-25; [7] [8]).
-- CMS policy requires background checks for everyone who has access to CMS information systems, contractors included, at a level set by each position's sensitivity (policy last reviewed 2026-07-02; [9]). By federal rule, positions designated moderate or high risk are public trust positions (as of 2026-12-23; [10]).
+- The work is most likely on CMS's Common Working File (CWF), the Medicare Part A and B claims check system: Oddball holds the CWF task orders, and a COBOL and CWF business rules expert role is open on the same team. The posting names no contract, and three other postings for this team speak of working with "the prime" (contractor) as a separate party, so this work may sit under another firm's prime contract (as of 2026-12-23; [1] [2] [7] [8]). The federal award record lists no staff rules (as of 2026-11-25; [8]).
+- CMS policy requires background checks for all individuals that system owners identify as having access to CMS information systems, contractors included, at a level set by each position's sensitivity (policy last reviewed 2026-07-02; [9]). By federal rule, positions designated moderate or high risk are public trust positions (as of 2026-12-23; [10]).
 - Not found in any readable source: whether CMS requires US citizenship or a minimum number of years of US residency for this contract. The HHS personnel security handbook that CMS cites could not be read (as of 2026-12-23; [9]).
 - Likely, since the role maps and loads CMS claims files: a background investigation; whether at a public trust level is unknown [inferred from JD].
-- Ask at the first call: (1) Does this role need a CMS background investigation, and at what risk level? (2) Is US citizenship required? (3) Is there a minimum period of US residency? If the answer to (1) is a public trust position, or to (2) is yes, withdraw, per Hard Limit 2 in `career-data/modes/_profile.md` and the tracker note. A residency rule is not covered by Hard Limit 2; bring its exact wording back to the owner.
+- Ask at the first call: (1) Does this role need a CMS background investigation, and at what risk level? (2) Is US citizenship required? (3) Is there a minimum period of US residency? Bring the exact answers back before preparing further; the tracker note says what each one means for this application.
 
 ## The 15-minute version (More important)
 
@@ -24,7 +24,7 @@
 - Expect four steps within a few weeks (as of 2026-12-23; [3]). Other Oddball roles reported hands-on questions and fault cases (an AWS server, an app in Docker) and, for a software engineer, a skills test (dates not shown; [5]) [candidate reports only, 2 of 4]. Dated reports for other roles: a DevOps loop went from an HR screen to a Zoom interview with developers to the direct manager, over about 2 months, and a 2023 loop had a phone technical screen, pair programming and a final talk with a VP (as of 2023 to 2025-06; [16]) [candidate reports only, 2 of 4].
 - Practice: a small Python job that reads a claims-like file, checks and maps each field, loads it, and reports rejected rows with reasons; then expose the result through a small REST API with tests [inferred from JD].
 - Biggest gaps: no health care or claims data, and no Java, COBOL or mainframe work (report 130). Honest answer: "I have not worked with claims data. I have mapped messy files into clean tables and accounted for every row, which is the core of this job."
-- Why Oddball: it is the prime contractor on CWF and won a new CWF task order that started on 2026-12-01 (as of 2026-11-25; [8]).
+- Why Oddball: it holds the CWF task orders, including a new one that started on 2026-12-01 (as of 2026-11-25; [8]). Other postings for this team mention a separate prime contractor, so ask how the work is split (as of 2026-12-23; [2]).
 
 ## Interview steps, in order (More important)
 
@@ -45,7 +45,7 @@ Typical: four interview steps, "measured in weeks, not months" (as of 2026-12-23
 ### Recruiter screen (More important)
 - Not reported for this title. Likely: work authorization and the citizenship and background investigation question the posting raises; remote Agile work; AI tools in your work (as of 2026-12-23; [1]) [inferred from JD].
 - Follow-up depth: not reported.
-- Pay: give the same number you gave on the form (see the tracker note). The posted range is $100,000 to $130,000 (as of 2026-12-23; [1]).
+- Pay: the form did not ask (report 130). If the recruiter asks, use the standing answer in `career-data/modes/_profile.md` (Salary expectations). The posted range is $100,000 to $130,000 (as of 2026-12-23; [1]).
 
 ### Technical interview: integrations, REST and data files (More important)
 - No reports either way for this title. The posting names REST API design, data mapping and ingestion of CMS data files, ETL, pipelines on AWS, and troubleshooting data and interoperability issues during testing (as of 2026-12-23; [1]).
