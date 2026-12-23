@@ -1,0 +1,323 @@
+#!/usr/bin/env node
+// Counts the skills that the saved job postings ask for, and how well the study site covers each one.
+// Run from anywhere:  node tools/jd-skill-coverage.mjs [--top 100] [--min 5] [--family data-eng] [--gaps] [--json]
+//   --top N      rows to print (default 100)          --min N    only skills named in at least N postings
+//   --family ID  count only postings of one job family (ids in site/data/paths.js, or "other")
+//   --gaps       only skills scored Shallow or Missing  --json     print the rows as JSON instead of a table
+// Reads career-data/jds/*.md and *.pdf (a PDF needs pdftotext), career-data/data/applications.md and every site data file.
+//   Postings   a posting counts a skill once. "Req" counts postings that name it outside a list of preferred skills.
+//              "Wt" weighs each posting 2 if the tracker says Applied, Assessment or Interview, else 1.
+//   Family     the first job family of site/data/paths.js whose title pattern matches the tracker's role (else the posting's title).
+//   Coverage   Covered  the skill has a subject, a heading on the site names it, and at least 5 site items mention it
+//              Shallow  some site text mentions it, but not all three of the above
+//              Missing  no site text mentions it
+//   A site item is one guide topic or h3 block, term, question, exercise or subject. The site pattern (4th field) is the
+//   posting pattern unless given. To add a skill, add one line to SKILLS. research/48-job-posting-skill-coverage-2026-12-23.md
+//   explains the method and has the first results.
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+// [name, posting pattern, subject ids in site/data/subjects.js (space separated, '' for none), site pattern]
+const SKILLS = [
+  // ------------------------------------------------ languages and code
+  ['Python', /\bpython\b/i, 'code-data'],
+  ['SQL', /\bSQL\b/, 'sql'],
+  ['Java', /\bJava\b(?!Script)/, ''],
+  ['JavaScript or TypeScript', /JavaScript|TypeScript|\bJS\b/, 'browser'],
+  ['Go (Golang)', /\bGolang\b|\bGo\b(?=\s*[,/)]|\s+(or|and)\s+[A-Z]|\s+(language|programming))/, ''],
+  ['C# or .NET', /C#|\.NET\b/, ''],
+  ['C or C++', /\bC\+\+|\bC\/C\+\+|\bC(?=\s*,\s*(C\+\+|Python|Java))/, ''],
+  ['Scala', /\bScala\b/, ''],
+  ['R (language)', /(?<!\()\bR\b(?=\s*[,/)]|\s+(or|and)\s+(Python|SQL|SAS|Stata)|\s+programming)|\bRStudio\b/, 'stats', /\bR\b(?=\s*[,/)]|\s+(or|and)\s)|\bRStudio\b|\bdplyr\b/],
+  ['Bash and shell scripting', /\bbash\b|shell script|\bshell\b(?! company)/i, 'scripts'],
+  ['PowerShell', /powershell/i, 'scripts'],
+  ['Scripting and automation', /scripting|automat(e|ion|ing) (tasks|workflows|processes|repetitive|manual)|automation scripts?/i, 'scripts'],
+  ['HTML and CSS', /\bHTML\b|\bCSS\b/, 'browser'],
+  ['React', /\bReact\b(?![ -]?Native)/, ''],
+  ['Node.js', /Node\.?js\b/i, ''],
+  ['Python web frameworks (Django, Flask, FastAPI)', /Django|Flask|FastAPI/, ''],
+  ['pandas and notebooks', /pandas|numpy|jupyter|notebooks?\b/i, 'code-data'],
+  ['Software testing', /unit test|integration test|automated test|test automation|\bQA\b|quality assurance|pytest|testing frameworks?|software testing/i, 'code-read'],
+  ['Code review', /code reviews?/i, 'code-read'],
+  ['Debugging', /debug/i, 'code-read'],
+  ['Git and version control', /\bGit(Hub|Lab)?\b|version control|source control/i, 'git'],
+  ['Algorithms and data structures', /algorithms?|data structures/i, 'code-puzzle'],
+  ['Object-oriented and software design', /object[- ]oriented|design patterns|software (design|architecture)|clean code/i, 'code-read'],
+  ['Microservices', /micro-?services/i, 'design-blocks'],
+  // ------------------------------------------------ cloud
+  ['AWS', /\bAWS\b|Amazon Web Services/, 'aws-core'],
+  ['Azure', /\bAzure\b/, 'azure'],
+  ['Google Cloud', /\bGCP\b|Google Cloud/, ''],
+  ['Oracle Cloud or OCI', /\bOCI\b|Oracle Cloud/, ''],
+  ['Cloud platforms in general', /cloud (platforms?|services|infrastructure|environments?|computing|technologies)|public cloud|multi-?cloud/i, 'aws-core'],
+  ['AWS S3', /\bS3\b/, 'hosting'],
+  ['AWS EC2', /\bEC2\b/, 'compute'],
+  ['AWS Lambda and serverless', /\bLambda\b|serverless|Azure Functions|Cloud Functions/, 'lambda'],
+  ['AWS networking (VPC, Route 53, CloudFront)', /\bVPC\b|Route 53|CloudFront|Transit Gateway|Direct Connect/, 'vpc'],
+  ['AWS data services (Glue, Athena, Kinesis, EMR)', /\bGlue\b|Athena|Kinesis|\bEMR\b(?! system)|Lake Formation/, 'stream'],
+  ['AWS Bedrock or SageMaker', /Bedrock|SageMaker/, 'aicost'],
+  ['AWS CloudWatch', /CloudWatch/, 'watch'],
+  ['IAM and access control', /\bIAM\b|access control|access management|least privilege|role-based access|RBAC|permissions/i, 'iam'],
+  ['Cloud cost and FinOps', /FinOps|cloud cost|cost optimi[sz]|Savings Plans|Reserved Instances|cost explorer/i, 'warehouse aicost'],
+  ['Cloud certifications', /(AWS|Azure|Google Cloud|GCP)[^.\n]{0,30}certif|certified (cloud|solutions architect)|Solutions Architect[- ]Associate|Cloud Practitioner|AZ-\d{3}/i, 'aws-core', /certif/i],
+  // ------------------------------------------------ infrastructure and operations
+  ['Linux', /Linux|Unix|Ubuntu|RHEL|Red Hat/, 'linux-short'],
+  ['Windows and Windows Server', /\bWindows\b/, 'it-desk'],
+  ['macOS', /mac ?OS|\bMac\b/, 'it-desk'],
+  ['Active Directory and Microsoft Entra', /Active Directory|\bEntra\b|Azure AD|Group Policy/i, 'it-desk'],
+  ['Kubernetes', /Kubernetes|\bk8s\b|\bEKS\b|\bAKS\b|\bGKE\b|OpenShift/i, 'k8s'],
+  ['Docker and containers', /Docker|containers?\b(?! ship)|containeri[sz]/i, 'docker'],
+  ['Helm', /\bHelm\b/, 'k8s'],
+  ['Terraform', /Terraform/i, 'terraform'],
+  ['Infrastructure as code', /infrastructure[- ]as[- ]code|\bIaC\b|CloudFormation|Pulumi|\bCDK\b|Bicep|Crossplane/, 'terraform cfn'],
+  ['Ansible and configuration management', /Ansible|Puppet|\bChef\b|configuration management/i, ''],
+  ['CI/CD', /CI\/CD|continuous integration|continuous (delivery|deployment)|GitHub Actions|Jenkins|GitLab CI|CircleCI|Argo ?CD|build pipelines?|deployment pipelines?/i, 'pipeline'],
+  ['DevOps practices', /DevOps|DevSecOps/i, 'pipeline rounds-devops'],
+  ['Monitoring and observability', /observability|monitoring (tools|systems|platforms|and alert)|alerting|telemetry|OpenTelemetry/i, 'monitoring'],
+  ['Datadog', /Datadog/i, 'monitoring'],
+  ['Prometheus and Grafana', /Prometheus|Grafana/i, 'monitoring'],
+  ['Splunk or ELK', /Splunk|\bELK\b|Elasticsearch|Kibana|OpenSearch|Logstash/i, 'monitoring linux-logs'],
+  ['SRE practices (SLOs, error budgets)', /\bSRE\b|site reliability|\bSLOs?\b|\bSLIs?\b|error budget/i, 'monitoring'],
+  ['On-call', /on-?call/i, 'incident'],
+  ['Incident management', /incident (management|response|command|handling|resolution)|incidents\b|outages?/i, 'incident'],
+  ['Root cause analysis and postmortems', /root[- ]cause|\bRCAs?\b|post-?mortems?|post-incident/i, 'postmortem'],
+  ['Runbooks and playbooks', /runbooks?|playbooks?|standard operating procedures|\bSOPs?\b/i, 'incident ready'],
+  ['Log analysis', /\blogs?\b(?! in)|log (analysis|files)/i, 'linux-logs scripts'],
+  ['Troubleshooting', /troubleshoot/i, 'method'],
+  ['Networking basics (TCP/IP)', /TCP\/IP|\bTCP\b|\bUDP\b|network(ing)? (fundamentals|protocols|concepts|troubleshooting)|OSI|subnet|routing and switching/i, 'tcp ip'],
+  ['DNS', /\bDNS\b/, 'dns'],
+  ['HTTP and TLS', /\bHTTPS?\b|\bTLS\b|\bSSL\b|certificates?\b/, 'http tls'],
+  ['Load balancers and proxies', /load balanc|reverse prox|\bproxy\b|\bproxies\b|\bnginx\b|HAProxy/i, 'lb'],
+  ['Firewalls and VPN', /firewall|\bVPNs?\b|WireGuard|zero trust/i, 'firewalls hybrid'],
+  ['BGP and routing', /\bBGP\b|\bOSPF\b|routing protocols?/, 'hybrid'],
+  ['Security and vulnerability management', /vulnerabilit|\bCVEs?\b|patch(ing|es)\b|security (best practices|controls|posture|operations|tools)|cybersecurity|hardening/i, 'websec'],
+  ['Compliance frameworks (SOC 2, ISO, FedRAMP, NIST)', /SOC ?2|ISO ?27001|FedRAMP|\bNIST\b|\bCMMC\b|PCI|compliance frameworks?/i, 'design-access'],
+  ['SSO, OAuth and SAML', /\bSSO\b|single sign-on|OAuth|\bSAML\b|OpenID|\bOIDC\b|Okta/i, 'signin'],
+  ['Data privacy (HIPAA, GDPR)', /HIPAA|GDPR|CCPA|\bPII\b|\bPHI\b|data privacy|privacy (laws|regulations)/i, ''],
+  ['ITIL and IT service management', /\bITIL\b|\bITSM\b|service management|change advisory|service desk|help ?desk/i, 'it-desk'],
+  ['ServiceNow', /ServiceNow/i, 'it-desk'],
+  ['IT hardware and end-user support', /desktops?|laptops?|printers?|end[- ]user|hardware (support|troubleshooting)|imaging|peripherals/i, 'it-desk hw'],
+  ['Server hardware and data center operations', /data cent(er|re)|\bservers?\b|\bracks?\b|cabling|\bRAID\b/i, 'dc-basics hw'],
+  ['Power and cooling (electrical, mechanical)', /\bUPS\b|generators?|switchgear|cooling|\bHVAC\b|electrical|mechanical systems|chillers?|\bMEP\b/, 'dc-power'],
+  // ------------------------------------------------ web and integration
+  ['REST APIs', /\bREST(ful)?\b|\bAPIs?\b/, 'api'],
+  ['Webhooks', /webhooks?/i, 'api'],
+  ['JSON and XML', /\bJSON\b|\bXML\b|\bYAML\b/, 'api'],
+  ['GraphQL', /GraphQL/i, 'api'],
+  ['Postman and API testing tools', /Postman|curl\b|API testing/i, 'api-fault'],
+  ['Integrations between systems', /integrations?\b|connectors?\b|\biPaaS\b|MuleSoft|Boomi|Workato/i, 'design-connect'],
+  ['File transfer and EDI (SFTP, CSV feeds)', /\bSFTP\b|\bFTP\b|\bEDI\b|flat files?|CSV/, ''],
+  ['Healthcare data standards (HL7, FHIR)', /\bHL7\b|\bFHIR\b|\bEHRs?\b|\bEMRs?\b(?! cluster)|DICOM|clinical data|claims data/, ''],
+  ['Mobile apps (iOS, Android)', /\biOS\b|Android|mobile (app|SDK|development)/, 'mobile'],
+  ['Browser developer tools', /DevTools|developer tools|browser|HAR file|Charles Proxy/i, 'browser'],
+  // ------------------------------------------------ data
+  ['Data pipelines and ETL/ELT', /\bETL\b|\bELT\b|data pipelines?|pipelines? (for|of) data|data ingestion|ingest/i, 'pipes'],
+  ['Airflow and orchestration', /Airflow|Dagster|Prefect|orchestrat/i, 'pipes'],
+  ['dbt', /\bdbt\b/i, 'dbt'],
+  ['Spark and PySpark', /\bSpark\b|PySpark/, 'stream'],
+  ['Kafka and streaming', /Kafka|Kinesis|Flink|streaming (data|pipelines|platform)|real-time (data|pipelines|streaming)|event streaming/i, 'stream'],
+  ['Hadoop and Hive', /Hadoop|\bHive\b|HDFS|\bYARN\b/, 'stream'],
+  ['Databricks', /Databricks|Delta Lake|Unity Catalog/i, 'warehouse stream'],
+  ['Snowflake', /Snowflake/i, 'warehouse'],
+  ['BigQuery', /BigQuery/i, 'warehouse'],
+  ['Redshift', /Redshift/i, 'warehouse'],
+  ['Data warehouses and lakehouses', /data ?warehous|lakehouse|data lakes?|warehouse (design|modeling)|cloud data platforms?/i, 'warehouse'],
+  ['PostgreSQL', /Postgre(SQL|s)/i, 'db-choose db-slow'],
+  ['MySQL', /MySQL|MariaDB/i, 'db-choose db-slow'],
+  ['SQL Server', /SQL Server|T-SQL|\bSSIS\b|\bSSRS\b|\bMSSQL\b/i, 'db-choose'],
+  ['Oracle Database', /Oracle (Database|DB|SQL)|PL\/SQL|\bOracle\b(?! Cloud| Fusion| ERP| NetSuite)/, 'db-choose'],
+  ['NoSQL databases (MongoDB, DynamoDB, Cassandra)', /NoSQL|MongoDB|DynamoDB|Cassandra|Redis|Cosmos ?DB/i, 'dynamo db-choose'],
+  ['Relational databases', /relational databases?|\bRDBMS\b|database (administration|management|design|systems)/i, 'db-choose'],
+  ['Query tuning and indexes', /query (optimi[sz]ation|performance|tuning)|performance tuning|indexing|execution plans?|optimi[sz](e|ing) (queries|SQL)/i, 'db-slow'],
+  ['Advanced SQL (window functions, CTEs, stored procedures)', /window functions?|\bCTEs?\b|stored procedures?|complex (SQL|queries)|advanced SQL/i, 'sql'],
+  ['Data modeling', /data model|dimensional model|star schema|\bKimball\b|schema design|data vault/i, 'model'],
+  ['Data quality and validation', /data quality|data validation|data integrity|validat(e|ing) data|data accuracy|data cleans|data hygiene/i, 'quality'],
+  ['Data governance, lineage and catalogs', /data governance|lineage|data catalog|metadata|Collibra|Alation|master data/i, 'quality'],
+  ['Data migration and mapping', /data migration|data mapping|migrat(e|ing) data|data conversion/i, 'db-change'],
+  ['Reconciliation and audits of numbers', /reconcil/i, 'reconcile'],
+  ['Excel', /\bExcel\b|spreadsheets?|pivot tables?|VLOOKUP|XLOOKUP/, 'excel'],
+  ['Excel automation (VBA, Power Query, macros)', /\bVBA\b|Power Query|macros?\b/i, 'excel'],
+  ['Google Sheets and Workspace', /Google (Sheets|Workspace|Docs|Suite)|G Suite|Apps Script/i, 'excel'],
+  ['Dashboards and reporting', /dashboards?|reporting|reports?\b/i, 'dash'],
+  ['Data visualization', /data visuali[sz]|visuali[sz]ations?/i, 'dash'],
+  ['Power BI', /Power ?BI|\bDAX\b/i, 'powerbi'],
+  ['Tableau', /Tableau/i, 'looker'],
+  ['Looker', /\bLooker\b|LookML/, 'looker'],
+  ['Other BI tools (Sigma, Domo, Qlik, Metabase)', /\bSigma\b(?<!Six Sigma)|\bDomo\b|\bQlik|Metabase|ThoughtSpot|Mode Analytics|Hex\b/i, 'looker'],
+  ['Data analysis', /data analy|analy[sz]e data|analyz(e|ing) (trends|large)|analytical|insights?\b/i, 'bizcase'],
+  ['Statistics', /statistic|regression|hypothesis|probabilit|significance/i, 'stats'],
+  ['A/B testing and experiments', /A\/B|experiment(s|ation|al design)?\b/i, 'stats'],
+  ['Forecasting', /forecast/i, 'salesops dc-forecast'],
+  ['Metrics and KPIs', /\bKPIs?\b|metrics?\b|key performance/i, 'metrics'],
+  ['SaaS business metrics (ARR, churn, retention)', /\bARR\b|\bMRR\b|churn|\bNRR\b|net revenue retention|unit economics|\bLTV\b|\bCAC\b|bookings/i, 'metrics'],
+  ['Financial analysis and modeling', /financial (analysis|model|reporting|statements)|\bFP&A\b|budget(s|ing)?\b|\bP&L\b|variance analysis|accounting|GAAP/i, 'pm-budget capex'],
+  // ------------------------------------------------ AI and machine learning
+  ['LLMs (large language models)', /\bLLMs?\b|large language models?|foundation models?|GPT|Claude\b|Gemini|OpenAI|Anthropic/, 'aicost rag'],
+  ['Generative AI', /generative AI|GenAI|Gen AI/i, 'rag agents'],
+  ['AI agents and agentic workflows', /\bagents?\b|agentic/i, 'agents', /\bagents?\b|agentic/],
+  ['RAG and vector search', /\bRAG\b|retrieval[- ]augmented|vector (databases?|search|stores?)|embeddings?|semantic search|Pinecone|pgvector/i, 'rag'],
+  ['Prompt engineering', /prompt(s|ing| engineering| design)?\b/i, 'aieval rag'],
+  ['LLM evaluation and testing', /\bevals?\b|evaluation (of|for) (AI|LLM|models)|LLM evaluation|model evaluation|evaluat(e|ing) (AI|LLM|model)|hallucination|faithfulness/i, 'aieval'],
+  ['AI frameworks (LangChain, LangGraph, LlamaIndex)', /LangChain|LangGraph|LlamaIndex|CrewAI|AutoGen|DSPy|Semantic Kernel/i, 'agents'],
+  ['MCP and tool calling', /\bMCP\b|Model Context Protocol|tool[- ]calling|function[- ]calling|tool use/i, 'agents'],
+  ['AI guardrails, safety and governance', /guardrails?|responsible AI|AI (governance|safety|ethics|risk)|model risk/i, 'agents aieval'],
+  ['AI coding tools (Claude Code, Copilot, Cursor)', /Claude Code|Copilot|Cursor\b|Codex|AI[- ](coding|assisted (coding|development))|Windsurf/, 'ai-tools'],
+  ['AI tools at work', /AI tools|AI-(first|native|powered|enabled|driven)|ChatGPT|use of AI|leverag(e|ing) AI|AI (adoption|literacy|assistants?)/i, 'ai-tools'],
+  ['Machine learning', /machine learning|\bML\b|predictive model|classification|clustering|scikit|XGBoost/, 'ml'],
+  ['Deep learning frameworks (PyTorch, TensorFlow)', /PyTorch|TensorFlow|Keras|Hugging ?Face|transformers\b/i, 'ml'],
+  ['MLOps and model deployment', /MLOps|model (deployment|serving|monitoring)|MLflow|Kubeflow|feature store/i, 'ml aicost'],
+  ['Fine-tuning', /fine[- ]tun/i, 'aicost'],
+  ['NLP and text analytics', /\bNLP\b|natural language processing|text (analytics|classification|mining)/i, 'ml'],
+  ['GPU and AI infrastructure', /\bGPUs?\b|\bCUDA\b|NVIDIA|AI infrastructure|inference (infrastructure|serving)|\bvLLM\b/i, 'aicost'],
+  // ------------------------------------------------ business tools
+  ['Salesforce', /Salesforce|\bSFDC\b|Sales Cloud|Service Cloud/i, 'crm-data'],
+  ['HubSpot', /HubSpot/i, 'crm-data'],
+  ['CRM systems in general', /\bCRMs?\b/, 'crm-data'],
+  ['Support ticketing tools (Zendesk, Jira Service Management)', /Zendesk|Freshdesk|Intercom|Jira Service|ticketing (system|tool|platform)s?|help desk software/i, 'reply'],
+  ['Jira', /\bJira\b/i, 'pm-agile'],
+  ['Confluence and wikis', /Confluence|wikis?\b|Notion\b/i, 'writing'],
+  ['Slack and Teams', /\bSlack\b|Microsoft Teams|MS Teams/, ''],
+  ['Microsoft Office and 365', /Microsoft (Office|365)|MS Office|Office 365|\bM365\b|PowerPoint|\bWord\b|Outlook/, 'excel'],
+  ['SharePoint and Power Platform', /SharePoint|Power Automate|Power Apps|Power Platform|Dataverse|Copilot Studio/i, 'powerbi'],
+  ['Project tools (Smartsheet, MS Project, Asana, Monday)', /Smartsheet|MS Project|Microsoft Project|\bAsana\b|monday\.com|Monday\b|Wrike|Airtable/, 'plan'],
+  ['ERP systems (SAP, Oracle, NetSuite, Workday)', /\bERP\b|\bSAP\b|NetSuite|Oracle (ERP|Fusion|EBS)|Workday|Dynamics 365|Epicor|Deltek/, 'mrp products'],
+  ['Customer success tools (Gainsight, ChurnZero)', /Gainsight|ChurnZero|Totango|Vitally|Catalyst\b/, 'onboarding'],
+  ['No-code automation (Zapier, Make, n8n, Clay)', /Zapier|\bMake\.com|\bn8n\b|\bClay\b|Workato|no-code|low-code/i, 'gtm-build'],
+  ['Procore, P6 and construction software', /Procore|Primavera|\bP6\b|CxAlloy|AutoCAD|Bluebeam|Revit/, 'procore p6'],
+  ['CMMS and DCIM tools', /\bCMMS\b|\bDCIM\b|maintenance management system|asset management (system|tool|software)/i, 'dc-capacity'],
+  // ------------------------------------------------ customer work
+  ['Technical support and customer issue resolution', /technical support|customer support|support (tickets|cases|queue|engineer)|resolv(e|ing) (customer|technical|issues)|customer issues/i, 'reply rounds-support'],
+  ['Escalation management', /escalat/i, 'reply incident'],
+  ['SLAs and response times', /\bSLAs?\b|service level|response times?/i, 'reply'],
+  ['Customer communication', /customer(-| )(facing|communication)|client(-| )facing|communicat\w* with (customers|clients)|customer interactions?/i, 'reply roleplay'],
+  ['Customer onboarding and implementation', /onboard|implementation|go-?live|rollout|deploy(ment)? (for|of|at) (customers|clients)/i, 'onboarding'],
+  ['Customer success, retention and renewals', /customer success|client success|retention|renewals?|churn|customer health|adoption/i, 'onboarding'],
+  ['Account management, upsell and QBRs', /account (management|manager|planning)|upsell|cross-sell|expansion|\bQBRs?\b|business reviews?/i, 'onboarding'],
+  ['Customer training and enablement', /training|enablement|workshops?|webinars?|teach/i, 'explain onboarding'],
+  ['Product demos and presentations', /\bdemos?\b|demonstrat|presentations?|present(ing)? (to|findings)/i, 'demo'],
+  ['Discovery and requirements gathering', /discovery|requirements? (gathering|elicitation|analysis)|gather(ing)? requirements|business requirements|user stories/i, 'discovery pm-agile'],
+  ['Proofs of concept and pilots', /proofs? of (concept|value)|\bPOCs?\b|\bPOVs?\b|pilots?\b|prototyp/i, 'pilot'],
+  ['RFPs and security questionnaires', /\bRFPs?\b|\bRFIs?\b|security questionnaires?|proposals?\b/i, 'pilot'],
+  ['Product feedback and voice of the customer', /product feedback|voice of the customer|feature requests?|feedback (to|loop)/i, 'onboarding'],
+  ['Sales engineering and pre-sales', /pre-?sales|sales engineer|solutions? engineer|technical (win|sales)/i, 'rounds-solutions demo'],
+  ['Sales and revenue operations', /revenue operations|\bRevOps\b|sales operations|sales ops|\bGTM\b|go-to-market|pipeline (management|reviews?|hygiene)|territor|quota/i, 'salesops routing'],
+  ['Consulting', /consult(ing|ative)/i, 'discovery vague'],
+  // ------------------------------------------------ communication and work habits
+  ['Written and verbal communication', /communicat/i, 'explain writing', /communicat|plain words|explain/i],
+  ['Technical writing and documentation', /documentation|document(ing)? (processes|procedures|solutions|findings|issues)|technical writ|knowledge base|help (center|articles)|\bFAQs?\b/i, 'writing'],
+  ['Explaining technical ideas to non-technical people', /non-?technical|technical concepts|translat(e|ing) (technical|complex)|complex (technical )?(concepts|ideas|topics)/i, 'explain'],
+  ['Executive communication', /executives?|leadership (teams?|updates)|senior (leaders|stakeholders)|C-?(level|suite)/i, 'leader risk'],
+  ['Stakeholder management', /stakeholders?/i, 'pm-people'],
+  ['Cross-functional collaboration', /cross-?functional|collaborat|partner(ing)? (with|closely)/i, 'pm-people stories', /cross-?functional|collaborat/i],
+  ['Problem solving', /problem[- ]solv|solve (complex|problems)|analytical (thinking|skills)|critical thinking/i, 'method vague', /problem[- ]solv|critical thinking|break (it )?down/i],
+  ['Attention to detail', /attention to detail|detail[- ]oriented|accuracy|meticulous/i, 'quality stories', /detail|accura/i],
+  ['Prioritization and time management', /prioriti[sz]|time management|multi-?task|organi[sz]ation(al)? skills|manage (multiple|competing)|deadlines/i, 'stories pm-people', /prioriti|deadline|several tasks|multi-?task/i],
+  ['Working with ambiguity and fast pace', /ambigu|fast-?paced|startup|self-?starter|autonom|independent(ly)?/i, 'vague stories', /ambigu|startup|vague/i],
+  ['Ownership and initiative', /ownership|own(ing)? (the|outcomes|projects)|initiative|proactive|bias for action/i, 'stories', /ownership|initiative|bias for action/i],
+  ['Mentoring and coaching', /mentor|coach/i, 'stories'],
+  ['Customer empathy and relationship building', /empath|relationships?\b|rapport|trust(ed)? (advisor|partner)/i, 'roleplay angry', /empath|relationship|rapport|trust/i],
+  ['Facilitation and running meetings', /facilitat|run(ning)? meetings|workshops?/i, 'pm-people'],
+  ['Negotiation and influence', /negotiat|influenc/i, 'negotiate objections'],
+  // ------------------------------------------------ projects, programs and operations
+  ['Project management', /project management|manag(e|ing) projects|project (plans?|coordination|delivery|lifecycle)/i, 'plan'],
+  ['Program management', /program management|manag(e|ing) programs|programs? (delivery|governance)/i, 'plan pm-people'],
+  ['Agile and Scrum', /Agile|Scrum|Kanban|sprints?\b/i, 'pm-agile'],
+  ['Risk management', /risk (management|assessment|mitigation|register|identification)|manag(e|ing) risks?|mitigat/i, 'pm-risk'],
+  ['Change management', /change management|change control|change requests?|organizational change/i, 'pm-risk changes'],
+  ['Scheduling and critical path', /schedul|critical path|\bCPM\b|milestones?|timelines?/i, 'plan p6'],
+  ['Budget and cost tracking', /budgets?|cost (tracking|control|reports?|management|estimat)|earned value|\bEVM\b|capex|opex/i, 'pm-budget capex'],
+  ['Process improvement, Lean and Six Sigma', /process improvement|continuous improvement|Lean\b|Six Sigma|Kaizen|streamlin|optimi[sz](e|ing) (processes|workflows|operations)/i, 'ie'],
+  ['Business analysis and process mapping', /business analy|process (mapping|flows?|documentation|design)|workflow (design|analysis)|current[- ]state|future[- ]state|\bBPMN\b/i, 'pm-agile it-analyst'],
+  ['Vendor management and procurement', /vendors?|suppliers?|procure|purchas|sourcing|contracts?\b/i, 'vendors negotiate'],
+  ['Supply chain, inventory and logistics', /supply chain|inventory|logistics|freight|warehous(e|ing) operations|demand planning|\bMRP\b/i, 'mrp dc-supply freight'],
+  ['Capacity planning', /capacity (planning|management|forecast)/i, 'dc-capacity'],
+  ['PMP or project certifications', /\bPMP\b|\bCAPM\b|\bPMI\b|Certified Scrum|\bCSM\b|PMI-ACP|\bSAFe\b/, 'plan', /PMP|PMI|certif/],
+  ['IT certifications (CompTIA, CCNA)', /CompTIA|\bA\+|Network\+|Security\+|\bCCNA\b|\bCCNP\b|\bMCSA\b|\bRHCSA\b|\bCKA\b|\bCISSP\b/, 'it-desk', /CompTIA|CCNA|certif/],
+  // ------------------------------------------------ domains
+  ['SaaS and B2B software', /\bSaaS\b|B2B software|enterprise software/i, 'metrics'],
+  ['Healthcare', /health ?care|clinical|patients?\b|hospital|medical|pharma|payer|provider/i, ''],
+  ['Financial services and banking', /financial services|banking|\bbanks?\b|fintech|lending|credit (cards?|risk)|mortgage|capital markets/i, 'credit payments'],
+  ['Payments', /payments?\b|card network|acquir(er|ing)|issuer|\bPCI\b|checkout|billing/i, 'payments'],
+  ['Advertising technology', /ad tech|adtech|programmatic|header bidding|\bDSP\b|\bSSP\b|ad (serving|server|exchange)|impressions/i, ''],
+  ['Government and public sector', /public sector|government|federal|county|state agenc|\bFOIA\b/i, 'gov rounds-it'],
+  ['Construction and data center builds', /construction|commissioning|general contractor|subcontract|change orders?/i, 'dc-build bids changes'],
+  ['Manufacturing and semiconductors', /manufactur|semiconductor|\bfab\b|wafer|yield/i, 'fab ie'],
+  ['Ecommerce and retail', /e-?commerce|retail|Shopify|merchant/i, ''],
+  ['Cybersecurity products', /cybersecurity|security (products|vendor|company)|threat|SIEM|EDR|identity (security|management)/i, 'websec']
+];
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const JDS = path.join(ROOT, 'career-data', 'jds'), SITE = path.join(ROOT, 'site');
+const argv = process.argv.slice(2), flag = (k) => argv.includes('--' + k), opt = (k, d) => (argv.includes('--' + k) ? argv[argv.indexOf('--' + k) + 1] : d);
+const TOP = Number(opt('top', 100)), MIN = Number(opt('min', 1)), FAMILY = opt('family', '');
+
+// ------------------------------------------------ the site: subjects, job families, and every text a reader sees
+const ctx = vm.createContext({ window: {}, console });
+const load = (rel) => vm.runInContext(fs.readFileSync(path.join(SITE, rel), 'utf8'), ctx, { filename: rel });
+load('data/files.js');
+Object.values(ctx.window.DATA_FILES).flat().forEach(load);
+const W = ctx.window;
+const subjects = new Map([].concat(...W.SUBJECTS.map((g) => g.list)).map((s) => [s.id, s]));
+const families = W.PATHS.jobs.map((j) => ({ id: j.id, re: new RegExp(j.match, 'i') }));
+const plain = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\[\[[^\]]*\]\]/g, ' ');
+const items = [];
+const add = (head, body) => items.push({ head: plain(head), text: plain(head) + ' ' + plain(typeof body === 'string' ? body : JSON.stringify(body)) });
+W.GUIDE.forEach((g) => (g.html || JSON.stringify(g.blocks || '')).split(/<h3[^>]*>/).forEach((part, i) => add(i ? part.split('</h3>')[0] : g.title, part)));
+Object.values(W.INTERVIEW).forEach((G) => ['topics', 'patterns', 'scenarios'].forEach((k) => (G[k] || []).forEach((t) => add(t.title || t.name, t))));
+W.GLOSSARY.forEach((t) => add(t.term + ' ' + (t.full || ''), t));
+W.QUESTIONS.forEach((q) => add('', [q.q, q.o, q.e]));
+W.SCEN.forEach((s) => add(s.title, s));
+subjects.forEach((s) => add(s.name + '. ' + s.can, ''));
+
+// ------------------------------------------------ the postings
+const weightOf = { Applied: 2, Assessment: 2, Interview: 2 };
+const tracker = new Map();
+fs.readFileSync(path.join(ROOT, 'career-data', 'data', 'applications.md'), 'utf8').split('\n').forEach((l) => {
+  const c = l.split('|').map((x) => x.trim());
+  if (/^\d+$/.test(c[1] || '')) tracker.set(Number(c[1]), { role: c[4], status: c[6] });
+});
+const textOf = (f) => (f.endsWith('.pdf') ? execFileSync('pdftotext', ['-layout', path.join(JDS, f), '-'], { encoding: 'utf8' }) : fs.readFileSync(path.join(JDS, f), 'utf8'));
+const titleOf = (t, f) => (t.match(/^\W*Title:\**\s*(.+)$/m) || t.match(/^#\s*(.+?):\s/m) || [0, f.split('_')[2].replace(/-/g, ' ')])[1];
+const HEAD = /^\W*(Source|URL|Apply|Retrieved|Fetched|Read|Posted|Pay|Salary|Location|Job ID|Conditions|Employer|Hiring organization)\b[^:]*:/i;
+const PREF = /prefer|nice[ -]to[ -]have|bonus|\ba plus\b|desired|ideal(ly)?|good to have|stand out|extra credit/i;
+const postings = fs.readdirSync(JDS).filter((f) => /\.(md|pdf)$/.test(f)).sort().map((f) => {
+  const raw = textOf(f), row = tracker.get(Number(f.slice(0, 3))) || {};
+  const title = row.role || titleOf(raw, f), fam = (families.find((x) => x.re.test(title)) || { id: 'other' }).id;
+  let pref = false; // a line is preferred if it says so, or if the last short heading above it did
+  const lines = raw.split('\n').filter((l) => !HEAD.test(l)).map((l) => {
+    const t = l.trim(), heading = t && t.length < 80 && !/[.;,]$/.test(t);
+    if (heading) pref = PREF.test(t);
+    return { l, pref: pref || PREF.test(t) };
+  });
+  return { f, title, fam, status: row.status || 'not tracked', w: weightOf[row.status] || 1, lines };
+}).filter((p) => !FAMILY || p.fam === FAMILY);
+
+// ------------------------------------------------ count and score
+const rows = SKILLS.map(([name, re, subj, siteRe = re]) => {
+  const r = { name, n: 0, req: 0, wt: 0, fam: {}, subj: subj.split(' ').filter(Boolean) };
+  postings.forEach((p) => {
+    const hit = p.lines.filter((x) => re.test(x.l));
+    if (!hit.length) return;
+    r.n++; r.wt += p.w; r.fam[p.fam] = (r.fam[p.fam] || 0) + 1;
+    if (hit.some((x) => !x.pref)) r.req++;
+  });
+  const missingSubj = r.subj.filter((s) => !subjects.has(s));
+  if (missingSubj.length) console.error('warning: ' + name + ' names unknown subject ' + missingSubj.join(' '));
+  r.items = items.filter((x) => siteRe.test(x.text)).length;
+  r.heads = items.filter((x) => siteRe.test(x.head)).length;
+  r.score = r.subj.length && !missingSubj.length && r.heads && r.items >= 5 ? 'Covered' : r.items ? 'Shallow' : 'Missing';
+  return r;
+}).filter((r) => r.n >= MIN && (!flag('gaps') || r.score !== 'Covered')).sort((a, b) => b.n - a.n || b.wt - a.wt || a.name.localeCompare(b.name));
+
+if (flag('json')) { console.log(JSON.stringify(rows.slice(0, TOP), null, 1)); process.exit(0); }
+const fams = (r) => Object.entries(r.fam).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => k + ' ' + v).join(', ');
+const applied = postings.filter((p) => p.w > 1).length;
+console.log('Postings: ' + postings.length + (FAMILY ? ' in family ' + FAMILY : '') + ' (' + applied + ' Applied, Assessment or Interview). Site items searched: ' + items.length + '.');
+const all = rows.length, by = (s) => rows.filter((r) => r.score === s).length;
+console.log('Skills listed: ' + all + '. Covered ' + by('Covered') + ', Shallow ' + by('Shallow') + ', Missing ' + by('Missing') + '.\n');
+console.log('| # | Skill | Postings | Req | Wt | Top families | Subject | Site items | Headings | Coverage |');
+console.log('|---|---|---|---|---|---|---|---|---|---|');
+rows.slice(0, TOP).forEach((r, i) => console.log(['', i + 1, r.name, r.n, r.req, r.wt, fams(r), r.subj.join(' ') || '-', r.items, r.heads, r.score, ''].join(' | ').trim()));

@@ -444,7 +444,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "MCP servers expose three core primitives. Tools are executable functions (`tools/list`, `tools/call`). Resources are data sources that give context (`resources/read`). Prompts are reusable interaction templates (`prompts/get`). The MCP host creates one MCP client per server, and the transports are stdio for local servers and Streamable HTTP for remote ones.",
+    "e": "MCP servers expose three core primitives. Tools are executable functions (`tools/list`, `tools/call`). Resources are data sources that give context (`resources/read`). Prompts are reusable interaction templates (`prompts/get`). The MCP host creates one MCP client per server, and the transports are stdio for local servers and Streamable HTTP for remote ones. In protocol version 2026-07-28, MCP is stateless: there is no opening handshake, every request carries its protocol version and client capabilities in `_meta`, and every server must answer `server/discover`. On the client side, elicitation, which lets a server ask the user for input, remains; roots and sampling are deprecated.",
     "w": [
       "",
       "A resource is data the client reads. Running a query is an action, which is a tool.",

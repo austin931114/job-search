@@ -866,5 +866,42 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "aws-support-prep:ml-30"
     ]
+  },
+  {
+    "id": "ml-31",
+    "t": "aiml",
+    "topics": [
+      "aiml"
+    ],
+    "roles": [
+      "data-ai",
+      "support"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "support": "less"
+    },
+    "q": "A fraud model gives the results in the exhibit. A teammate says the ROC AUC of 0.97 shows that the model is ready. What is the best reply?",
+    "x": "test set                 100,000 card payments\nfraud among them         500 (0.5 percent)\nROC AUC                  0.97\naverage precision (AP)   0.31\nat the chosen threshold  2,000 flagged, 400 of them fraud",
+    "o": [
+      "The false positive rate divides the 1,600 false alarms by 99,500 honest payments, so it stays near 0.016 and the ROC curve looks strong. Precision shows that 4 of every 5 flags are wrong. With so few positives, judge the model by the precision-recall curve and AP.",
+      "An ROC AUC of 0.97 means that 97 percent of the flagged payments are fraud, so the model is ready.",
+      "Report accuracy instead, which is 98.3 percent here and easier for managers to read.",
+      "Rebuild the test set with equal numbers of fraud and honest payments, then report ROC AUC again."
+    ],
+    "a": [
+      0
+    ],
+    "e": "The ROC curve plots the true positive rate (recall, the share of fraud caught) against the false positive rate (the share of honest payments flagged) at every threshold, the score above which a payment is flagged. ROC AUC is the area under that curve: the chance that the model scores a random fraud case above a random honest one. Here recall is 400 / 500 = 0.80 and the false positive rate is 1,600 / 99,500 = 0.016. With 199 honest payments for each fraud case, that small rate still means 1,600 false alarms, and precision, the share of flags that are fraud, is 400 / 2,000 = 0.20. Saito and Rehmsmeier (PLOS ONE, 2015) showed that ROC plots stay the same when the class ratio changes, while the precision-recall curve changes with it. A model that guesses at random has a flat precision-recall curve at the share of positives, P / (P + N), here 0.005. Average precision (AP) sums up the precision-recall curve in one number, so 0.31 is far above chance but still means many false alarms. Google's Machine Learning Crash Course gives the same advice: on imbalanced data, precision-recall curves and the area under them may compare models better.",
+    "w": [
+      "",
+      "ROC AUC is a ranking measure: the chance that a random fraud case scores above a random honest one. The share of flags that are fraud is precision, 0.20 here.",
+      "A model that flags nothing scores 99.5 percent accuracy here, higher than this model. Accuracy hides the rare class.",
+      "ROC barely changes with the class ratio, and a balanced test set makes precision look far better than in real traffic: about 0.98 instead of 0.20 at the same rates."
+    ],
+    "s": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432",
+    "from": [
+      "data-ai-verify:ml-31"
+    ]
   }
 ]);
