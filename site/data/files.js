@@ -197,7 +197,10 @@ window.DATA_FILES = {
     "data/q/saas.js",
     "data/q/looker.js",
     "data/q/aidata.js",
-    "data/q/design.js"
+    "data/q/design.js",
+    "data/q/chains-deploy.js",
+    "data/q/chains-web.js",
+    "data/q/chains-base.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -321,7 +324,10 @@ window.DATA_FILES = {
     "data/guide/solutions-rounds.js",
     "data/guide/devops.js",
     "data/guide/bi-ae.js",
-    "data/guide/ai-rounds.js"
+    "data/guide/ai-rounds.js",
+    "data/guide/support-chains-deploy.js",
+    "data/guide/support-chains-web.js",
+    "data/guide/support-chains-base.js"
   ],
   "diagrams": [
     "data/diagrams.js"
