@@ -38,7 +38,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "coverage ratio"
     ],
     "short": "Open pipeline divided by the revenue target for the period. Partway through a period, some teams divide by the part of the quota still left to close, so say which one you use.",
-    "ex": "$9.6 million of pipeline against a $2.4 million gap is 4x coverage.",
+    "ex": "$9.6 million of open pipeline against $2.4 million of quota still left to close is 4x coverage of what is left.",
     "vs": "Coverage counts dollars; it does not weight by likelihood.",
     "test": "The coverage you need is about 1 / win rate.",
     "see": [
