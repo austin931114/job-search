@@ -5241,3 +5241,11 @@ job_boards:
       scope: remote
     enabled: true
     notes: "National board. robots.txt blocks keyword search, city pages and the mid-level filter, so this reads remote category lists only (3 pages of 25 per category)."
+
+  # ── Added 2026-12-23 at the owner's request ──
+  # From research_notes/job-search-2026-12-23/NEW-SOURCES.md (section 4).
+
+  - name: Hacker News "Who is hiring?"
+    provider: hackernews
+    enabled: true
+    notes: "Reads the newest monthly thread through Algolia's HN Search API (no key). Each top-level comment is one post. On 2026-12-23: 227 posts, 10 passed title and location, 1 or 2 may fit. Many posts name no pay or place; confirm each one on the employer's own page."
