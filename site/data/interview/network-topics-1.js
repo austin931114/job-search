@@ -20,6 +20,7 @@
       group: "found",
       imp: "more",
       title: "What happens when you open a website",
+      terms: ["dns", "default-gateway", "handshake", "tls", "http-request", "http-status-code"],
       diagram: "net-request",
       what: "The browser needs an address, a connection, a secure channel and then the page, in this order. Interviewers like this question, because they can stop you at any step and ask for more.",
       table: {
@@ -53,6 +54,7 @@
       group: "found",
       imp: "more",
       title: "Network layers (OSI and TCP/IP)",
+      terms: ["osi-model", "ip-address", "port", "connection-timed-out", "connection-refused", "http-status-code"],
       what: "A layer model splits a connection into steps, and each step has its own job. The OSI model has seven layers and the TCP/IP model has four, but for troubleshooting you only need their order.",
       table: {
         head: ["Layer", "It handles", "Test it with"],
@@ -79,6 +81,7 @@
       group: "found",
       imp: "more",
       title: "IP addresses, private and public",
+      terms: ["ip-address", "private-ip-range", "public-ip", "elastic-ip", "internet-gateway", "link-local-address"],
       what: "An IP address is the number that packets are sent to, such as 10.0.1.20. Private addresses work only inside private networks, and public addresses work on the whole internet.",
       more: ["The private ranges are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16."],
       breaks: [
@@ -100,6 +103,7 @@
       group: "found",
       imp: "more",
       title: "CIDR and subnet math",
+      terms: ["cidr", "subnet-mask", "subnet", "private-ip-range", "vpc-peering"],
       what: "CIDR writes an address range as a start and a number, such as 10.0.0.0/16. The number says how many of the 32 bits are fixed, so a bigger number means a smaller range.",
       table: {
         head: ["Range", "Addresses", "You can use in AWS"],
@@ -139,6 +143,7 @@
       group: "found",
       imp: "more",
       title: "TCP and UDP",
+      terms: ["tcp", "udp", "handshake", "connection-refused", "connection-timed-out", "dns"],
       what: "TCP first sets up a connection, and then makes sure that all data arrives in the right order. UDP just sends packets without setup or checks, so it starts faster but can lose data.",
       breaks: [
         "TCP tells you that it failed: refused or timeout. With UDP you often hear nothing at all.",
@@ -156,6 +161,7 @@
       group: "found",
       imp: "more",
       title: "The TCP handshake",
+      terms: ["handshake", "tcp-reset", "connection-refused", "connection-timed-out", "security-group", "network-acl"],
       diagram: "net-triage",
       what: "Before any data flows, the client sends **SYN**, the server answers **SYN-ACK**, and the client sends **ACK**. After these three steps, the **three-way handshake**, both sides know that the other one is there.",
       breaks: [
@@ -205,6 +211,7 @@
       group: "found",
       imp: "more",
       title: "Ports and ephemeral ports",
+      terms: ["port", "ephemeral-port", "stateful-firewall", "security-group", "network-acl"],
       what: "A port is a number that tells a machine which program gets the packet. The client uses a temporary port for itself, the ephemeral port, and the reply goes back to that one.",
       breaks: [
         "The app listens only on 127.0.0.1, which means \"this machine only\". Nobody else can reach it.",
@@ -270,6 +277,7 @@
       group: "found",
       imp: "more",
       title: "DHCP: how a device gets its address",
+      terms: ["dhcp", "subnet-mask", "default-gateway", "arp", "link-local-address"],
       what: "DHCP gives a device its network settings when it joins a network: an IP address, the mask, the router and the DNS server. The device and the server exchange four messages: **discover**, **offer**, **request** and **acknowledge**.",
       table: {
         head: ["Step", "What happens"],
@@ -329,6 +337,7 @@
       group: "found",
       imp: "more",
       title: "When they stop you and go deeper",
+      terms: ["handshake", "ephemeral-port", "round-trip-time", "sni", "cipher-suite", "time-to-first-byte"],
       what: "After \"what happens when you open a website\", the interviewer often picks one step and asks for more. They ask until you no longer know, and that is normal. Practice the main answer in three lengths: one minute, three minutes with one detail for each step, and one step in depth.",
       table: {
         head: ["They ask", "Short answer"],
@@ -370,6 +379,7 @@
       group: "web",
       imp: "more",
       title: "DNS: from a name to an address",
+      terms: ["dns", "recursive-resolver", "root-server", "tld", "authoritative-name-server", "ttl"],
       what: "DNS turns a name such as www.example.com into an IP address. Your device asks a **resolver**, and the resolver asks the root servers, then the servers for .com, and then the name servers of example.com.",
       more: [
         "The name servers that hold the real records are called **authoritative**. A resolver only keeps copies.",
@@ -422,6 +432,7 @@
       group: "web",
       imp: "more",
       title: "DNS TTL and caching",
+      terms: ["ttl", "dns-record", "a-record", "recursive-resolver", "curl"],
       what: "TTL (time to live) is the number of seconds for which others may keep a DNS answer. Until it runs out, resolvers, devices and browsers can go on with the old answer.",
       breaks: [
         "After a change, some users reach the old address until the TTL has run out.",
@@ -457,6 +468,7 @@
       group: "web",
       imp: "more",
       title: "TLS and certificates",
+      terms: ["tls", "certificate", "certificate-authority", "certificate-chain", "subject-alternative-name", "cname"],
       what: "TLS encrypts the connection and proves that the server is the one you asked for. The proof is a **certificate**: a file with the server's names, signed by an authority that your device trusts.",
       more: [
         "**Why two kinds of keys?** The certificate belongs to a key pair: one key is public, and the other one stays secret on the server. With it, the server proves who it is. This is called **asymmetric**. The data itself is encrypted with one key that both sides share. They agree on it in the handshake. This is called **symmetric**, and it is faster."
@@ -482,6 +494,7 @@
       group: "web",
       imp: "more",
       title: "HTTP, HTTPS and status codes",
+      terms: ["http-status-code", "https", "http-401", "http-403", "http-502", "http-504"],
       what: "HTTP is the language of the web: the client sends a request, and the server sends an answer with a status code. HTTPS is the same language inside an encrypted TLS connection.",
       table: {
         head: ["Code", "Plain meaning", "Look at"],
@@ -515,6 +528,7 @@
       group: "web",
       imp: "more",
       title: "What is inside an HTTP request",
+      terms: ["http-request", "content-type", "bearer-token", "http-status-code", "request-id"],
       what: "An HTTP request has a request line, headers and an empty line, and often a body with data. If you can read these parts, you can explain most failed API calls.",
       table: {
         head: ["Part", "Example"],
@@ -550,6 +564,7 @@
       group: "web",
       imp: "more",
       title: "HTTP methods, and what you may repeat",
+      terms: ["idempotent", "idempotency-key", "cors", "preflight", "web-waf", "http-403"],
       what: "The method says what a request wants to do: read, create, change or delete. In support this matters, because one method can be allowed while another one is blocked.",
       table: {
         head: ["Method", "It means", "May you repeat it?"],
@@ -586,6 +601,7 @@
       group: "web",
       imp: "more",
       title: "Load balancing at layer 4 and layer 7",
+      terms: ["load-balancer", "osi-model", "alb", "network-load-balancer", "http-502"],
       what: "A load balancer spreads traffic over several servers and leaves out the broken ones. At layer 4 it looks only at addresses and ports, and at layer 7 it reads the web request itself.",
       breaks: [
         "Layer 7 makes its own errors: 502, 503 and 504. Layer 4 cannot, so you see a reset or a timeout.",
@@ -621,6 +637,7 @@
       group: "vpc",
       imp: "more",
       title: "The path of a request, said out loud",
+      terms: ["internet-gateway", "network-acl", "security-group", "target-group", "http-502", "http-504"],
       what: "Before your app sees a request, it passes the internet gateway, firewalls and a load balancer. Each stop fails in its own way, so the error tells you how far the request came.",
       table: {
         head: ["Stop", "What happens there", "If it fails, you see"],
@@ -665,6 +682,7 @@
       group: "vpc",
       imp: "more",
       title: "NAT",
+      terms: ["nat", "nat-gateway", "port-address-translation", "elastic-ip", "availability-zone", "ip-allowlist"],
       what: "NAT (network address translation) changes the address on a packet when it passes a gateway. Many private machines can share one public address, because the gateway keeps a table and sends each reply to the right machine.",
       more: [
         "When many machines share one address, the gateway also changes the port. Each connection to the same destination gets its own port on the gateway, and this is how a reply finds the right machine. The usual name for this is **PAT** (port address translation). It is also the reason why a NAT gateway can run out of ports."
@@ -689,6 +707,7 @@
       group: "vpc",
       imp: "more",
       title: "VPC",
+      terms: ["vpc", "availability-zone", "public-subnet", "private-subnet", "nat-gateway", "security-group"],
       diagram: "aws-vpc",
       what: "A VPC (virtual private cloud) is your own private network inside one AWS Region. You choose its address range, cut it into subnets, and decide what goes in and out.",
       more: [
@@ -710,6 +729,7 @@
       group: "vpc",
       imp: "more",
       title: "Subnets, public and private",
+      terms: ["subnet", "public-subnet", "private-subnet", "route-table", "internet-gateway", "public-ip"],
       what: "A subnet is a part of the VPC's address range, and it lives in one Availability Zone. It is public if its route table leads to an internet gateway, and private if it does not.",
       breaks: [
         "\"Public\" is only in the name of the subnet. The route is missing.",
@@ -731,6 +751,7 @@
       group: "vpc",
       imp: "more",
       title: "Route tables",
+      terms: ["route-table", "longest-prefix-match", "blackhole-route", "vpc-peering", "transit-gateway", "bgp"],
       what: "A route table is a list of directions: \"for this address range, send the packet to this target\". Each subnet uses exactly one, and if you do not choose one, it uses the VPC's main route table.",
       breaks: [
         "A smaller range that you forgot takes the traffic. A route for /24 beats one for /16.",
@@ -749,6 +770,7 @@
       group: "vpc",
       imp: "more",
       title: "Internet gateway",
+      terms: ["internet-gateway", "route-table", "public-ip", "security-group", "network-acl", "ephemeral-port"],
       what: "An internet gateway is the door between a VPC and the internet. It also swaps the private address of an instance for its public one, and back again.",
       breaks: ["It exists, but it is not attached to the VPC.", "The subnet has no route 0.0.0.0/0 to it.", "The instance has no public IP address."],
       checks: ["`aws ec2 describe-internet-gateways --filters Name=attachment.vpc-id,Values=vpc-0abc`"],
@@ -762,6 +784,7 @@
       group: "vpc",
       imp: "more",
       title: "NAT gateway",
+      terms: ["nat-gateway", "private-subnet", "public-subnet", "route-table", "elastic-ip", "network-acl"],
       what: "A NAT gateway lets instances in a private subnet open connections to the internet, while nobody on the internet can open one to them. The normal kind lives in one Availability Zone, in a public subnet, and has an Elastic IP (a fixed public address).",
       more: ["There is also a newer **regional** NAT gateway. It covers all zones with one ID and needs no public subnet."],
       breaks: [
@@ -786,6 +809,7 @@
       group: "vpc",
       imp: "more",
       title: "Security groups and network ACLs",
+      terms: ["security-group", "network-acl", "stateful-firewall", "vpc-flow-logs", "reachability-analyzer", "eni"],
       what: "A security group is a stateful firewall on the network card of an instance: it has only \"allow\" rules, and it lets replies through by itself. A network ACL is a stateless firewall around a subnet: it has \"allow\" and \"deny\" rules, and it needs a rule for each direction.",
       table: {
         head: ["", "Security group", "Network ACL"],
@@ -853,6 +877,7 @@
       group: "vpc",
       imp: "more",
       title: "DNS inside a VPC",
+      terms: ["vpc-resolver", "hosted-zone", "dhcp-option-set", "resolver-endpoint", "split-horizon-dns"],
       what: "Every VPC has its own DNS server, the Route 53 VPC Resolver, at 169.254.169.253 and at the VPC's first address plus two, such as 10.0.0.2. Two settings of the VPC control it: DNS support (`enableDnsSupport`) and DNS hostnames (`enableDnsHostnames`).",
       breaks: [
         "One of the two settings is off. Private hosted zones and the private names of endpoints then stop working.",

@@ -14,6 +14,7 @@
   G.topics = [
     // ------------------------------------------------------------ how Linux starts and runs
     { id: "boot", group: "run", imp: "more", title: "Boot: from power on to login", diagram: "linux-boot",
+      terms: ["grub", "initramfs", "kernel-panic", "status-check", "ec2-system-log", "rescue-instance"],
       what: "The boot is the chain of steps that takes a server from power on to a login. The firmware starts GRUB (the boot loader), GRUB loads the kernel (the core of Linux) and the initramfs (a small temporary system that finds the real root disk), and then systemd, the first process, starts the services. [[m-bootup]]",
       breaks: [
         "After a kernel update, the new kernel or its initramfs does not work. The boot log ends with a kernel panic (the kernel stops), often `VFS: Unable to mount root fs on unknown-block`. [[ec2-trouble-inst kc-panic]]",
@@ -41,6 +42,7 @@
       basis: "bridge", s: "ec2-status ec2-stopstart ec2-trouble-inst ec2-serial-access kc-emergency kc-panic" },
 
     { id: "systemd", group: "run", imp: "more", title: "systemd: services and targets",
+      terms: ["systemd", "systemctl", "systemd-target", "daemon", "pid"],
       what: "systemd is the first process that the kernel starts (PID 1), and it starts, stops and watches all services. A unit file describes one unit, mostly a service, but also a timer or a mount; a target is a named group of units, such as `multi-user.target`, the normal state of a server. [[m-bootup m-systemdunit m-systemdspecial]]",
       breaks: [
         "The service was started but never enabled, so it is gone after a reboot. [[m-systemctl]]",
@@ -67,6 +69,7 @@
       basis: "work", s: "m-systemctl m-systemdunit" },
 
     { id: "process", group: "run", imp: "more", title: "Processes, PIDs and signals",
+      terms: ["process", "pid", "signal", "sigterm", "sigkill", "ps"],
       what: "A process is a running program, and its PID is its number. A signal is a short message to a process: SIGTERM (15) asks it to stop, and SIGKILL (9) ends it at once and can't be refused. [[m-signal]]",
       breaks: [
         "The app needs too long to stop. systemd waits 90 seconds by default and Docker waits 10. Then they send SIGKILL, and unfinished work is lost. [[y-sysconf d-stop]]",
@@ -93,6 +96,7 @@
       basis: "work", s: "m-signal m-kill d-stop m-ps" },
 
     { id: "typels", group: "run", imp: "more", title: "What happens when you type a command",
+      terms: ["shell", "path-variable", "fork-exec", "system-call", "exit-status"],
       what: "The shell (the program that reads your commands) finds the program and makes a copy of itself, which is called fork. The copy turns into the new program, which is called exec. [[m-bash n-fork m-execve]]",
       table: { head: ["Step", "What happens", "The error at this step"], rows: [
         ["1. Read", "The shell splits the line into words and fills in aliases, `$NAME` and `*`. [[m-bash]]", "a missing quote"],
@@ -140,6 +144,7 @@
       basis: "bridge", s: "m-wait d-runcli" },
 
     { id: "users", group: "run", imp: "more", title: "Users, groups and sudo",
+      terms: ["linux-group", "sudo", "etc-passwd", "file-permissions"],
       what: "Every process runs as a user, and a group gives several users the same access. `sudo` lets a normal user run a command as root (the user who may do everything), if the rules in `/etc/sudoers` allow it. [[s-sudo s-sudoers]]",
       breaks: [
         "A user was added to a group, but the new group counts only after a new login. [[d-postinstall]]",
@@ -165,6 +170,7 @@
       basis: "work", own: "One real group access case: what the user saw, what was missing, and how you fixed it.", s: "d-postinstall m-id m-pathres" },
 
     { id: "perms", group: "run", imp: "more", title: "File permissions: rwx, 644 and 755", diagram: "linux-perms",
+      terms: ["file-permissions", "chmod", "umask", "sticky-bit", "unprotected-private-key"],
       what: "Every file has an owner, a group and three sets of rights: for the owner, for the group and for all others. Read counts 4, write 2 and execute 1, so 644 means that the owner reads and writes and all others only read, and 755 also lets everybody run the program or enter the folder. [[m-chmod]]",
       breaks: [
         "The file is fine, but one folder above it has no `x` for this user. [[m-pathres]]",
@@ -248,6 +254,7 @@
       basis: "know", s: "n-symlink n-link2 m-unlink" },
 
     { id: "fstab", group: "disk", imp: "more", title: "Mounts and /etc/fstab",
+      terms: ["fstab", "mount", "uuid", "systemd-target", "ec2-serial-console", "rescue-instance"],
       what: "Mounting connects the file system of a disk to a folder. `/etc/fstab` is the list of mounts that Linux does at every boot. [[m-mount m-fstab]]",
       ex: { label: "A safe line for an extra disk", code: "UUID=YOUR-UUID  /data  xfs  defaults,nofail  0  2",
         note: "In order: the UUID of the file system (from `lsblk -f`, not the volume ID that starts with `vol-`), the folder, the file system type, the options, the backup flag (leave it 0) and the check order at boot (0 never, 1 root disk, 2 other disks). [[ebs-using m-fstab]]" },
@@ -274,6 +281,7 @@
       basis: "bridge", s: "kc-emergency kc-status ebs-using m-systemdmount m-mount" },
 
     { id: "full", group: "disk", imp: "more", title: "Disk full and inodes full",
+      terms: ["no-space-left", "inode", "df", "du", "lsof", "rm"],
       what: "A file system can run out of space, or out of inodes, the small records that every file needs. Both give the same message: `No space left on device`. [[m-df m-open m-inode]]",
       breaks: [
         "Logs or old container images grow until the space is gone. [[al-fsvar d-prune]]",
@@ -296,6 +304,7 @@
       basis: "know", s: "m-unlink m-lsof m-df m-du m-mount" },
 
     { id: "newdisk", group: "disk", imp: "more", title: "A new disk: from empty to reboot safe",
+      terms: ["ebs", "lsblk", "mkfs", "mount", "fstab", "uuid"],
       what: "A new EBS volume is an empty disk. You put a file system on it with `mkfs`, mount it (connect it to a folder), and add a line to `/etc/fstab`, so that it comes back after a reboot. [[ebs-using]]",
       ex: { label: "The steps for an empty disk", code: "lsblk -f                        # the new disk has no FSTYPE\nsudo file -s /dev/nvme1n1       # \"data\" means: no file system\nsudo mkfs -t xfs /dev/nvme1n1   # ERASES the disk\nsudo mkdir /data\nsudo mount /dev/nvme1n1 /data\nsudo blkid /dev/nvme1n1         # shows the UUID\n\n# the new line in /etc/fstab\nUUID=THE-UUID  /data  xfs  defaults,nofail  0  2",
         note: "Then test the line without a reboot: `sudo umount /data`, `sudo mount -a`, `findmnt /data`. [[ebs-using m-mount m-findmnt]]" },
@@ -323,6 +332,7 @@
       basis: "bridge", s: "ebs-using n-ec2mount ebs-nvme m-findmnt" },
 
     { id: "ebs", group: "disk", imp: "more", title: "EBS volumes: make a disk bigger",
+      terms: ["ebs", "lsblk", "growpart", "xfs-ext4", "ebs-snapshot", "config-drift"],
       what: "An EBS volume is a network disk for an EC2 instance. After you make it bigger, the layers inside must grow too: first the partition (a section of the disk), if there is one, and then the file system. [[ebs-extend]]",
       ex: { label: "The three steps, after you change the size in AWS", code: "lsblk                              # disk 100G, partition still 50G\nsudo growpart /dev/nvme0n1 1       # grow partition 1 (mind the space)\nsudo xfs_growfs -d /               # XFS: give the folder\nsudo resize2fs /dev/nvme0n1p1      # ext4: give the partition",
         note: "Use only one of the last two lines. `df -hT` shows the file system type. Does `lsblk` show no partition, as on many extra data disks? Then skip `growpart`, and give `resize2fs` the disk name. Take a snapshot first. [[ebs-extend]]" },
@@ -368,6 +378,7 @@
 
     // ------------------------------------------------------------ CPU and memory
     { id: "load", group: "cpu", imp: "more", title: "Load average, CPU use and steal time",
+      terms: ["load-average", "top", "iowait", "iostat", "steal-time", "cpu-credits"],
       what: "Load average is the number of tasks that run, wait for a CPU, or are stuck waiting for the disk, as an average over 1, 5 and 15 minutes. Steal time (`st`) is CPU time that your virtual server wanted but the host gave to somebody else. [[m-uptime m-top]]",
       breaks: [
         "The load stays above the number of CPUs: tasks have to wait. [[m-uptime]]",
@@ -416,6 +427,7 @@
       basis: "know", s: "n-sar n-kcatop ec2-metrics cwagent m-journalctl" },
 
     { id: "memory", group: "cpu", imp: "more", title: "Memory, cache and swap",
+      terms: ["free", "available-memory", "swap", "vmstat", "oom-killer"],
       what: "Linux uses spare memory to keep copies of files (the cache), because memory is much faster than a disk, and it gives this memory back when programs need it. Swap is disk space that is used when memory is short, and it is slow. [[m-free k-oom]]",
       breaks: [
         "People see a low `free` value and worry. The important value is `available`: the memory that new programs can still get without swap. [[m-free]]",
@@ -442,6 +454,7 @@
       basis: "work", s: "m-free m-vmstat k-oom cwagent" },
 
     { id: "oom", group: "cpu", imp: "more", title: "The OOM killer",
+      terms: ["oom-killer", "sigkill", "journalctl", "dmesg", "rss", "memory-leak"],
       what: "OOM means out of memory. When the kernel can't get enough memory, its OOM killer chooses a process and ends it, to save the rest of the system. [[k-oom]]",
       breaks: [
         "The app is gone, and its own log shows no error. The kernel used SIGKILL, so the app had no time to write a last line. [[m-signal y-oomkill]]",

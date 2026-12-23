@@ -3631,5 +3631,109 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "linux-interview:background-job"
     ]
+  },
+  {
+    "id": "systemd-resolved",
+    "term": "systemd-resolved",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "more",
+      "devops": "less"
+    },
+    "match": [
+      "systemd-resolved",
+      "resolvectl"
+    ],
+    "short": "A local service on many Linux systems, such as Ubuntu, that answers the DNS questions of programs and passes them on to the real DNS servers.",
+    "more": "It listens on `127.0.0.53`. In the setup that its manual recommends, `/etc/resolv.conf` is a link to a file that the service keeps, and that file names only this local address. `resolvectl status` shows the DNS settings in use for each network interface.",
+    "ex": "`resolvectl query db.example.com` asks through the service. `dig @169.254.169.253 db.example.com` asks the VPC's DNS server directly, without the service.",
+    "vs": "`/etc/resolv.conf` is only the file that programs read. When the service keeps it, change the DNS settings of the network, not the file.",
+    "test": "`/etc/resolv.conf` shows only `127.0.0.53`, so it does not tell you the real DNS server: run `resolvectl status`.",
+    "see": [
+      "resolv-conf",
+      "dig",
+      "etc-hosts",
+      "vpc-resolver"
+    ],
+    "from": [
+      "linux-interview:systemd-resolved"
+    ]
+  },
+  {
+    "id": "linux-group",
+    "term": "Group (Linux)",
+    "topic": "linux",
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "more",
+      "devops": "less"
+    },
+    "match": [
+      "supplementary group",
+      "group membership",
+      "Linux group"
+    ],
+    "short": "A named set of users. Every file has one owner and one group, and the rights of the group apply to all its members.",
+    "more": "A process inherits its groups from the process that started it, and the list is read when the user logs in. So after `usermod -aG`, a session that is already open keeps the old list.",
+    "ex": "`id alice` shows the new group, but `id` in the open session of that user does not. A new login, or `newgrp devs` in that shell, gives the new group.",
+    "vs": "The primary group is the one in `/etc/passwd`. The other groups of a user are called supplementary groups.",
+    "test": "`usermod -G` without `-a` takes the user out of every group that is not in the list. Use `usermod -aG GROUP USER`.",
+    "see": [
+      "file-permissions",
+      "etc-passwd",
+      "sudo",
+      "chmod"
+    ],
+    "from": [
+      "linux-interview:linux-group"
+    ]
+  },
+  {
+    "id": "shell",
+    "term": "Shell",
+    "topic": "linux",
+    "local": true,
+    "topics": [
+      "linux"
+    ],
+    "roles": [
+      "support",
+      "devops"
+    ],
+    "imp": {
+      "support": "more",
+      "devops": "more"
+    },
+    "match": [
+      "shell",
+      "login shell"
+    ],
+    "short": "The program that reads the commands you type and starts them, such as `bash`.",
+    "more": "For a name without a slash, bash looks for a function, then for a built-in command such as `cd`, and then in each folder of `PATH`. Aliases are replaced before that, when the line is read. A program then runs in a new process, and the shell waits for its exit status.",
+    "ex": "`type cd` prints `cd is a shell builtin`. `type python3` prints `python3 is /usr/bin/python3`.",
+    "vs": "The terminal is the window that shows the text. The shell is the program inside it that reads your commands.",
+    "test": "Exit status 127: the shell did not find the command. 126: it found the file but can't run it, for example because the file has no execute right.",
+    "see": [
+      "path-variable",
+      "fork-exec",
+      "exit-status",
+      "special-parameters"
+    ],
+    "from": [
+      "linux-interview:shell"
+    ]
   }
 ]);

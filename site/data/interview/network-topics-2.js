@@ -7,6 +7,7 @@
       group: "conn",
       imp: "more",
       title: "Gateway endpoints for S3 and DynamoDB",
+      terms: ["vpc-endpoint", "route-table", "s3", "bucket-policy", "iam-policy", "nat-gateway"],
       what: "A gateway endpoint is a private way from a VPC to S3 (file storage) or DynamoDB (a database), without a NAT gateway and without the internet. It works as a route in the route tables that you select, and it costs nothing.",
       breaks: [
         "The subnet's route table was not selected.",
@@ -29,6 +30,7 @@
       group: "conn",
       imp: "more",
       title: "Interface endpoints and PrivateLink",
+      terms: ["vpc-endpoint", "privatelink", "eni", "endpoint-private-dns", "security-group"],
       what: "An interface endpoint puts a network interface with a private address into your subnet, and that address leads to one service. **AWS PrivateLink** is the technology behind it, and you can also use it to offer your own service to other VPCs without joining the networks.",
       breaks: [
         "The endpoint's security group does not allow port 443 from the clients: a timeout.",
@@ -51,6 +53,7 @@
       group: "conn",
       imp: "more",
       title: "VPC peering",
+      terms: ["vpc-peering", "transit-gateway", "route-table", "cidr"],
       what: "VPC peering is a direct private link between two VPCs, also between accounts and Regions. Both sides must agree and add a route, and the link does not pass traffic on to a third network.",
       breaks: [
         "The route is missing on one side.",
@@ -104,6 +107,7 @@
       group: "conn",
       imp: "more",
       title: "Site-to-Site VPN",
+      terms: ["ipsec-vpn", "virtual-private-gateway", "customer-gateway", "transit-gateway", "bgp"],
       what: "AWS Site-to-Site VPN connects an office or a data center to AWS through two encrypted tunnels over the internet. On the AWS side it ends at a **virtual private gateway** (for one VPC) or at a transit gateway (for many).",
       breaks: [
         "The tunnel is down: wrong key, different settings, a closed firewall or no traffic for a while.",
@@ -231,6 +235,7 @@
       group: "conn",
       imp: "more",
       title: "The tunnel is up, but no traffic flows",
+      terms: ["ipsec-vpn", "route-table", "bgp", "vpn-traffic-selector", "asymmetric-routing", "vpc-flow-logs"],
       what: "With fixed routes, \"up\" only means that the two devices agreed on keys, and with BGP it also means that BGP works. Traffic still needs a route on each side, open firewalls and matching address ranges.",
       table: {
         head: ["Step", "What happens"],
@@ -391,6 +396,7 @@
       group: "lb",
       imp: "more",
       title: "ALB, NLB and GWLB",
+      terms: ["load-balancer", "alb", "network-load-balancer", "gateway-load-balancer", "cross-zone", "privatelink"],
       what: "Elastic Load Balancing has three main types. The Application Load Balancer (ALB) reads web requests at layer 7, the Network Load Balancer (NLB) forwards connections at layer 4, and the Gateway Load Balancer (GWLB) sends traffic through firewall machines at layer 3.",
       table: {
         head: ["", "ALB", "NLB", "GWLB"],
@@ -417,6 +423,7 @@
       group: "lb",
       imp: "more",
       title: "Target groups and health checks",
+      terms: ["target-group", "health-check", "health-check-reason-code", "loopback-address", "security-group", "published-port"],
       what: "A target group is the list of servers, containers or functions that a load balancer sends requests to. The load balancer tests each one with a **health check**, and it sends traffic only to the healthy ones.",
       breaks: [
         "`Target.Timeout`: no answer in time. Security group, port or a slow app.",
@@ -439,6 +446,7 @@
       group: "lb",
       imp: "more",
       title: "502, 503 and 504 from an ALB",
+      terms: ["http-502", "http-503", "http-504", "alb-idle-timeout", "target-group", "upstream"],
       what: "These three codes usually mean that the load balancer itself wrote the error page, because something behind it went wrong. The app can send them too, so first check who wrote it, and then read the number.",
       breaks: [
         "**502**: the target refused the connection, closed it too early, sent a broken answer, or the TLS handshake failed.",
@@ -460,6 +468,7 @@
       group: "lb",
       imp: "more",
       title: "CloudFront",
+      terms: ["cloudfront", "cdn", "cloudfront-origin", "cloudfront-invalidation", "cache-control"],
       what: "CloudFront is the CDN of AWS, a content delivery network that keeps copies of your files in many places near your users. If it has no fresh copy, it asks your **origin**, the server or S3 bucket behind it.",
       breaks: [
         "Old content after a deployment. A copy is kept for 24 hours by default.",
@@ -495,6 +504,7 @@
       group: "lb",
       imp: "more",
       title: "API Gateway and its network",
+      terms: ["api-gateway", "vpc-endpoint", "endpoint-private-dns", "alias-record", "cname", "hosted-zone"],
       what: "API Gateway is the front door for APIs in AWS: it takes the HTTP request, checks it, and passes it on to Lambda or to another server. An API can be public, or it can be **private**, and then only a VPC with an interface endpoint can reach it.",
       table: {
         head: ["Answer", "What it often means"],

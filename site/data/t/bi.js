@@ -28,6 +28,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst-prep:fact-table"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -58,6 +59,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst-prep:dimension-table"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -89,6 +91,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst-prep:measure"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -118,6 +121,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst-prep:calculate"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "more"
     }
   },
@@ -146,6 +150,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst-prep:filter-context"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "more"
     }
   },
@@ -178,6 +183,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst-prep:lod"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -190,6 +196,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "RLS"
     ],
     "short": "Filters that restrict which rows each user can see in a Power BI semantic model.",
+    "more": "Tableau reaches the same goal with user filters, a filter on a security field in the data, or data policies on virtual connections (which need Data Management).",
     "ex": "A role filters Region = the user's region, so each manager sees only their own data.",
     "vs": "Hiding a page does not secure the data behind it.",
     "test": "Test each role with View as before publishing.",
@@ -205,6 +212,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "analyst-prep:rls"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "less"
     }
   },
@@ -445,12 +453,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "excel"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "from": [
       "bi-ae:t-power-query"
     ],
     "imp": {
+      "analyst": "less",
       "bi-ae": "more"
     }
   },

@@ -4,6 +4,7 @@
   G.topics = G.topics.concat([
     // ------------------------------------------------------------ networking on the server
     { id: "ip", group: "net", imp: "more", title: "IP addresses, interfaces and routes",
+      terms: ["ip-address", "ip-link", "default-gateway", "route-table", "docker-bridge", "public-ip"],
       what: "An interface is a network card, real or virtual, and it has one or more IP addresses. The route table of the server decides which interface and which gateway (the next step) each packet uses. [[m-ipaddress m-iproute]]",
       breaks: [
         "There is no default route, so the server reaches only its own subnet (its part of the network). [[m-iproute]]",
@@ -27,6 +28,7 @@
       basis: "work", s: "m-iproute d-network t-routes" },
 
     { id: "dns", group: "net", imp: "more", title: "DNS: names and /etc/resolv.conf",
+      terms: ["resolv-conf", "systemd-resolved", "etc-hosts", "dig", "vpc-resolver", "dhcp-option-set"],
       what: "DNS turns a name such as `db.example.com` into an IP address. The file `/etc/resolv.conf` tells programs which DNS server to ask; on Amazon Linux 2023 and Ubuntu, a local service called systemd-resolved manages it. [[m-resolvconf kc-dns]]",
       breaks: [
         "The DNS server in the settings is wrong or not reachable. All names fail, but IP addresses work. [[m-resolvconf]]",
@@ -51,6 +53,7 @@
       basis: "work", s: "kc-dns vpc-dns u-dig2 m-resolvectl" },
 
     { id: "ports", group: "net", imp: "more", title: "Ports and listening services",
+      terms: ["port", "socket", "ss", "loopback-address", "connection-refused", "host-firewall"],
       what: "A port is a number that says which program on a server gets the traffic. The program must listen on the port, and on the right address: `127.0.0.1` takes only local connections, and `0.0.0.0` takes connections on every IPv4 address of the server. [[m-ip7 m-ss]]",
       breaks: [
         "The app listens only on `127.0.0.1`. It works on the server, and everybody else gets `Connection refused`. [[m-ip7 m-connect]]",
@@ -126,6 +129,7 @@
 
     // ------------------------------------------------------------ logs and scheduled jobs
     { id: "logs", group: "logs", imp: "more", title: "Logs: journalctl, /var/log and app logs",
+      terms: ["journald", "journalctl", "dmesg", "oom-killer", "kernel-panic", "tail-follow"],
       what: "systemd collects the messages of the kernel and of all services in the journal, and you read it with `journalctl`. Many programs also write files in `/var/log`, and your own app may log somewhere else. [[x-journaldsvc m-journalctl m-hier]]",
       breaks: [
         "You look for `/var/log/messages`, but Amazon Linux 2023 does not have it by default. Use `journalctl`. [[al-journald]]",
@@ -161,6 +165,7 @@
       basis: "work", own: "What the first useful log line said, what the cause was, and what you changed so it does not come back.", s: "m-journalctl k-oom" },
 
     { id: "textlogs", group: "logs", imp: "more", title: "Find the pattern in a big log",
+      terms: ["grep", "awk", "sort-uniq", "regular-expression", "zgrep", "logrotate"],
       what: "A big log is too long to read. You filter lines with `grep`, take out one column with `awk`, and count equal values with `sort` and `uniq -c`. [[m-grep n-gawk n-uniq]]",
       ex: { label: "Two lines worth remembering, for the log of a web server", code: "# the 10 addresses with the most requests\nawk '{print $1}' access.log | sort | uniq -c | sort -rn | head\n\n# errors with 5xx per minute (column 9 is the status code)\nawk '$9 ~ /^5/ {print substr($4, 2, 17)}' access.log | sort | uniq -c",
         note: "The column numbers fit the default log format of nginx. `sort` must come before `uniq`, because `uniq` compares only neighbours. [[n-ngxlog n-uniq]]" },
@@ -203,6 +208,7 @@
       basis: "bridge", s: "m-logrotate m-systemctl m-journalctl" },
 
     { id: "cron", group: "logs", imp: "more", title: "Scheduled jobs: cron and systemd timers",
+      terms: ["cron", "systemd-timer", "path-variable", "environment-variable", "redirection", "shell"],
       what: "Cron runs commands at fixed times from a list called a crontab. systemd timers do the same job, and Amazon Linux 2023 uses them by default instead of cron. [[m-crontab5 m-systemdtimer al-crontimers]]",
       ex: { label: "A cron line that you can debug", code: "0 2 * * *  /opt/jobs/backup.sh >> /var/log/backup.log 2>&1",
         note: "Minute, hour, day of month, month, day of week. This one runs at 02:00 every day and writes normal output and errors to one log. [[m-crontab5]]" },
@@ -253,6 +259,7 @@
 
     // ------------------------------------------------------------ Linux on EC2
     { id: "checks", group: "ec2", imp: "more", title: "EC2 status checks: system or instance",
+      terms: ["status-check", "system-status-check", "instance-status-check", "stop-and-start", "instance-store", "ec2-system-log"],
       what: "AWS tests every running instance once a minute. The system check looks at the AWS side (the host, its power and its network), and the instance check looks at your side: does the operating system answer on the network? [[ec2-status]]",
       breaks: [
         "System check failed: a problem on the AWS host. Wait for AWS, or stop and start an EBS-backed instance to move it. [[ec2-status]]",
@@ -277,6 +284,7 @@
       basis: "know", s: "ec2-status ec2-trouble-inst ec2-lifecycle" },
 
     { id: "ways", group: "ec2", imp: "more", title: "Four ways into an instance",
+      terms: ["ssh-key", "ec2-instance-connect", "session-manager", "ec2-serial-console", "rescue-instance", "instance-profile"],
       what: "You can log in with SSH and a key, with EC2 Instance Connect (AWS adds a temporary key), with Session Manager (through an agent, no open port) or with the EC2 serial console (works without any network). Each one needs different things, so if one fails, try the next. [[ec2-connecting ec2-eic-pre ssm-sm ec2-serial]]",
       table: { head: ["Way in", "Needs", "Best when"], rows: [
         ["SSH", "Port 22 open for you, the right user name, your private key [[ec2-connecting]]", "The normal case"],
@@ -306,6 +314,7 @@
       basis: "bridge", s: "ssm-prereq ec2-eic-methods ec2-serial ec2-serial-access" },
 
     { id: "pubkey", group: "ec2", imp: "more", title: "\"Permission denied (publickey)\" and a lost key",
+      terms: ["ssh-permission-denied", "ssh-key", "authorized-keys", "session-manager", "ec2-instance-connect", "rescue-instance"],
       what: "This message means that you reached the SSH server, but it did not accept your key. SSH uses a pair: the private key stays with you, and the public key is in the file `~/.ssh/authorized_keys` on the server. [[ec2-connecting m-sshd]]",
       breaks: [
         "Wrong user name. Amazon Linux uses `ec2-user`, Ubuntu uses `ubuntu`, Debian uses `admin`. [[ec2-connecting]]",
@@ -331,6 +340,7 @@
       basis: "work", s: "kc-key ssm-runbook-reset ec2-connecting" },
 
     { id: "userdata", group: "ec2", imp: "more", title: "User data and cloud-init",
+      terms: ["user-data", "cloud-init", "shebang", "instance-profile", "nat-gateway"],
       what: "User data is a script that you give an EC2 instance at launch. cloud-init, a program in the image, runs it as root, by default only at the first boot. [[ec2-userdata]]",
       breaks: [
         "The script fails in the middle, and the instance still shows as running. The reason is in `/var/log/cloud-init-output.log`. [[ec2-userdata]]",
@@ -375,6 +385,7 @@
       basis: "work", s: "ec2-imds-new ec2-imds-options al-imds ec2-imds-access" },
 
     { id: "distros", group: "ec2", imp: "more", title: "Amazon Linux or Ubuntu: what matters",
+      terms: ["systemd", "package-manager", "ssh-permission-denied", "selinux", "apparmor", "journald"],
       what: "Both use the Linux kernel and systemd, so most commands are the same. The differences that cause support cases are the names, the package tools and the default settings.",
       table: { head: ["What", "Amazon Linux 2023", "Ubuntu 24.04 and 26.04"], rows: [
         ["Login user", "`ec2-user` [[ec2-connecting]]", "`ubuntu` [[ec2-connecting]]"],
@@ -403,6 +414,7 @@
 
     // ------------------------------------------------------------ containers
     { id: "container", group: "box", imp: "more", title: "What a container really is",
+      terms: ["linux-namespace", "cgroup", "kernel", "hypervisor", "container-image", "docker-volume"],
       what: "A container is a normal Linux process that the kernel keeps apart from the others. Namespaces limit what it can see (processes, network, files), and cgroups limit how much memory and CPU it can use. [[m-namespaces m-cgroups d-overview]]",
       breaks: [
         "The container uses the kernel of the host. An image for another CPU type fails with `exec format error`. [[d-multiplat m-execve]]",
@@ -443,6 +455,7 @@
       basis: "work", s: "d-image d-overview d-storage" },
 
     { id: "exits", group: "box", imp: "more", title: "Why a container exits: ps, logs, exec",
+      terms: ["exit-status", "sigkill", "oomkilled", "restart-policy", "dockerfile", "environment-variable"],
       what: "A container runs only as long as its main process runs. When this process ends, the container exits, and the exit code tells you how. [[d-run]]",
       table: { head: ["Exit code", "Meaning", "Look at"], rows: [
         ["0", "The command finished normally. Maybe it was never a long-running service", "The start command"],

@@ -23,12 +23,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "metrics"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "from": [
       "bi-ae:t-metric-definition"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -90,12 +92,14 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "metrics"
     ],
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "from": [
       "bi-ae:t-ratio-metric"
     ],
     "imp": {
+      "analyst": "more",
       "bi-ae": "more"
     }
   },
@@ -190,6 +194,132 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "bi-ae": "less"
+    }
+  },
+  {
+    "id": "funnel-conversion",
+    "term": "Funnel conversion",
+    "full": "",
+    "topic": "metrics",
+    "match": [
+      "funnel conversion",
+      "step conversion",
+      "open funnel",
+      "closed funnel"
+    ],
+    "short": "The share of users who go from one step of a process to the next (step conversion), or from the first step to the last (overall conversion).",
+    "more": "In a closed funnel, users must enter at the first step, so each step can only shrink. In an open funnel, users can enter at any step.",
+    "ex": "8,000 started and 3,200 submitted: step conversion 40%. 1,200 funded out of 50,000 visits: overall 2.4%.",
+    "vs": "Overall conversion says that something got worse. Step conversion says where.",
+    "test": "When the end number falls, divide each step by the one before it to find the step that broke, then check the tracking for that step.",
+    "see": [
+      "metric-tree",
+      "ratio-metric"
+    ],
+    "topics": [
+      "metrics",
+      "case"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-interview:funnel-conversion"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "cohort-retention",
+    "term": "Cohort retention",
+    "full": "",
+    "topic": "metrics",
+    "match": [
+      "cohort retention",
+      "retention rate"
+    ],
+    "short": "The share of a group that started together, such as everyone who signed up in January, that is still active after a set time.",
+    "ex": "300 of 1,000 January sign-ups active in April: 30% month-3 retention.",
+    "vs": "Total active users mix in everyone who joined later, so a growing total can hide falling retention.",
+    "test": "Compare cohorts at the same age: month 3 for January against month 3 for February.",
+    "see": [
+      "ratio-metric",
+      "vintage"
+    ],
+    "topics": [
+      "metrics"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-interview:cohort-retention"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "separations",
+    "term": "Separations",
+    "full": "Quits, layoffs and discharges, and other separations",
+    "topic": "metrics",
+    "match": [
+      "separations",
+      "quits",
+      "layoffs and discharges",
+      "other separations"
+    ],
+    "short": "Every exit from an employer. The Bureau of Labor Statistics splits them into quits (voluntary, started by the employee), layoffs and discharges (involuntary, started by the employer) and other separations.",
+    "ex": "A resignation is a quit, a firing for cause is a discharge, and a retirement or a transfer to another location of the same firm is an other separation.",
+    "vs": "Voluntary turnover counts quits only, so a retirement filed as a quit makes it look worse.",
+    "test": "Classify each exit before you compute a rate, and say which kinds the rate includes.",
+    "see": [
+      "turnover-rate"
+    ],
+    "topics": [
+      "metrics"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-interview:separations"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "turnover-rate",
+    "term": "Turnover rate",
+    "full": "",
+    "topic": "metrics",
+    "match": [
+      "turnover rate",
+      "turnover",
+      "headcount"
+    ],
+    "short": "Separations in a period divided by employment, times 100. Headcount means the number of employees at a point in time.",
+    "ex": "7 exits in June with headcount 200 on June 1 and 220 on June 30: 7 / 210 average = 3.3%. 7 / 200 = 3.5% and 7 / 220 = 3.2%.",
+    "vs": "The same exits give different rates with a different denominator, so the denominator is part of the definition.",
+    "test": "Name the denominator (start, end or average headcount) and use the same one every month.",
+    "see": [
+      "separations",
+      "metric-definition"
+    ],
+    "topics": [
+      "metrics"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "from": [
+      "analyst-interview:turnover-rate"
+    ],
+    "imp": {
+      "analyst": "less"
     }
   }
 ]);

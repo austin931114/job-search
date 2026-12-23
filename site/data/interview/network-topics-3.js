@@ -7,6 +7,7 @@
       group: "run",
       imp: "more",
       title: "Lambda in a VPC",
+      terms: ["lambda", "eni", "private-subnet", "public-subnet", "nat-gateway", "vpc-endpoint"],
       what: "AWS Lambda runs your code on demand, without a server that you manage. If you connect a function to your VPC, all its traffic goes through the VPC, and it has no internet unless the subnet gives it a way out.",
       breaks: [
         "The subnet has no route to a NAT gateway, and there is no VPC endpoint. Calls time out.",
@@ -29,6 +30,7 @@
       group: "run",
       imp: "more",
       title: "Docker networks and published ports",
+      terms: ["docker-bridge", "published-port", "loopback-address", "security-group", "connection-refused", "connection-timed-out"],
       what: "Docker normally puts a container into a private network inside the machine, the **bridge** network. Nobody outside can reach it there, until you **publish** a port: `-p 8080:80` connects port 8080 of the machine with port 80 of the container.",
       table: {
         head: ["Network mode", "Address of the container", "How users reach it"],
@@ -61,6 +63,7 @@
       group: "run",
       imp: "more",
       title: "Containers in a VPC (ECS and EKS)",
+      terms: ["ecs", "awsvpc-mode", "pod", "target-group", "health-check-grace-period", "stopped-reason"],
       what: "In ECS, the AWS container service, a **task** is a group of containers that run together, and with the network mode `awsvpc` each task has its own private address and security group. In EKS, the AWS service for Kubernetes, each **pod** also gets its own address from the VPC.",
       breaks: [
         "The app starts slowly, and the health check stops it before it is ready. The **grace period** for new tasks is 0 seconds by default.",
@@ -84,6 +87,7 @@
       group: "run",
       imp: "more",
       title: "How traffic gets into a Kubernetes cluster",
+      terms: ["pod", "k8s-service", "k8s-ingress", "readiness-probe", "label-selector", "k8s-network-policy"],
       what: "A pod gets a new address each time it is replaced, so nobody should call it directly. Clients call a **Service**, which is one fixed name and address in front of a group of pods.",
       table: {
         head: ["Piece", "What it does"],
@@ -124,6 +128,7 @@
       group: "run",
       imp: "more",
       title: "The network that a deployment needs",
+      terms: ["route-table", "nat-gateway", "vpc-endpoint", "security-group", "codedeploy-agent", "cannot-pull"],
       what: "Most deployment tools work from the inside out: a new machine or container must reach an AWS service before anything can be installed. If the subnet has no way out, the deployment hangs or fails, and the message often does not mention the network.",
       table: {
         head: ["Tool", "It must reach", "What you see if it cannot"],
@@ -157,6 +162,7 @@
       group: "see",
       imp: "more",
       title: "VPC Flow Logs, and how to read a line",
+      terms: ["vpc-flow-logs", "network-acl", "security-group", "stateful-firewall", "ephemeral-port", "eni"],
       what: "Flow logs record which connections were accepted or rejected at a network interface, a subnet or a whole VPC. They show addresses, ports and the decision, but never the content.",
       table: {
         head: ["Part of the line", "Meaning"],
@@ -264,6 +270,7 @@
       group: "see",
       imp: "more",
       title: "Look for risks before something breaks",
+      terms: ["well-architected", "single-point-of-failure", "availability-zone", "trusted-advisor", "service-quota", "game-day"],
       what: "The job posting asks for this too: you check a customer's setup before there is a problem. AWS has a list of best practices for it, the **Well-Architected Framework**, and one part of it is about networks.",
       table: {
         head: ["Ask the customer", "The risk if not"],
@@ -338,6 +345,7 @@
       group: "tools",
       imp: "more",
       title: "curl -v",
+      terms: ["curl", "time-to-first-byte", "round-trip-time", "name-resolution-error", "connection-timed-out", "connection-refused"],
       what: "curl sends a web request from the command line. With `-v` it shows every step, so one command tests the name, the port, the certificate and the answer.",
       more: ["The wording differs a little between versions. What matters is **the last step that you see**."],
       ex: {
@@ -365,6 +373,7 @@
       group: "tools",
       imp: "more",
       title: "dig",
+      terms: ["dig", "nxdomain", "servfail", "negative-caching", "authoritative-name-server", "split-horizon-dns"],
       what: "dig asks a DNS server a question and shows the full answer. You can choose the server that you ask, so you can compare two of them.",
       more: ["Read three things: the **status**, the **TTL** (here 300 seconds) and the **server** that answered."],
       ex: {
@@ -391,6 +400,7 @@
       group: "tools",
       imp: "more",
       title: "nc and telnet",
+      terms: ["nc", "telnet", "connection-refused", "connection-timed-out", "name-resolution-error", "security-group"],
       what: "nc (netcat) opens a connection to a port and tells you if it worked. Telnet can do the same on machines that have no nc.",
       ex: { label: "Example", code: "$ nc -vz 10.0.2.15 5432\nConnection to 10.0.2.15 5432 port [tcp/postgresql] succeeded!" },
       breaks: [
@@ -414,6 +424,7 @@
       group: "tools",
       imp: "more",
       title: "ss",
+      terms: ["ss", "socket", "loopback-address", "health-check", "security-group", "published-port"],
       what: "ss shows the network connections of a Linux machine and the ports on which programs wait. It answers the question: is my app really listening, and for whom?",
       more: [
         "0.0.0.0 means \"for everyone\". 127.0.0.1 means \"for this machine only\". So the program on 8080 cannot be reached from outside. (The output is shortened.)"
@@ -458,6 +469,7 @@
       group: "tools",
       imp: "more",
       title: "traceroute and mtr",
+      terms: ["traceroute", "mtr", "icmp", "ttl", "ping"],
       what: "traceroute lists the routers on the way to a target, one line for each. The tool mtr does the same again and again, and it shows the loss and the delay for each line.",
       more: [
         "How it works: every packet carries a small number, the TTL, and each router lowers it by one. (This is not the TTL of DNS.) traceroute first sends packets with the number 1. The first router throws them away and reports back. Then it sends the number 2, and so on. So each line is one step of the way. An address in the line means that this step reported back."
@@ -564,6 +576,7 @@
       group: "talk",
       imp: "more",
       title: "\"My website is down\"",
+      terms: ["curl", "name-resolution-error", "connection-timed-out", "connection-refused", "http-502", "http-504"],
       what: "This is the classic first question in support. It shows if you work in a fixed order and talk to the customer while you do it.",
       breaks: [
         "You start with a guess and not with questions.",
@@ -581,6 +594,7 @@
       group: "talk",
       imp: "more",
       title: "Explaining a problem to a customer",
+      terms: ["ttl", "recursive-resolver", "dns-record"],
       what: "In support you explain as much as you repair. A good explanation has no special words, one clear step for the customer, and a time for the next message.",
       breaks: [
         "You explain the technology and not what it means for the customer.",
@@ -601,6 +615,7 @@
       group: "talk",
       imp: "more",
       title: "\"It always fails after the same time\"",
+      terms: ["alb-idle-timeout", "http-504", "api-gateway", "nat-gateway", "tcp-keepalive", "resolv-conf"],
       what: "Many failures come after the same number of seconds, again and again. That number is a limit that somebody has set, and a few of these numbers name the cause.",
       table: {
         head: ["Number", "What it points to"],
@@ -631,6 +646,7 @@
       group: "talk",
       imp: "more",
       title: "The interviewer plays the customer",
+      terms: ["support-case", "connection-timed-out", "http-status-code", "root-cause", "mitigation"],
       what: "In some interviews you do not answer a question, you work a case: the interviewer plays a customer and gives you a fact only when you ask for it. It shows how you ask, how you sort the facts, and how you talk to a person who has a problem.",
       breaks: [
         "You name a solution before you know the error.",
@@ -652,6 +668,7 @@
       group: "talk",
       imp: "more",
       title: "You reach the end of what you know",
+      terms: ["certificate", "certificate-authority", "digital-signature", "connection-timed-out"],
       what: "Interviewers at AWS often start with an easy question and go deeper until you no longer know, as a support candidate with an offer reported in 2024. This is normal, and an honest \"I do not know\" is much better than a wrong answer that sounds sure. [[man-cse2024 man-awsinterviewer]]",
       breaks: [
         "You make something up. The next question shows it.",
@@ -672,6 +689,7 @@
       group: "talk",
       imp: "more",
       title: "\"Tell me everything you know about load balancers\"",
+      terms: ["load-balancer", "alb-listener", "target-group", "health-check", "alb", "network-load-balancer"],
       what: "Some interviewers ask a very wide question and listen to where you go. A fixed order keeps your answer short and complete: what it is, how it works, how it breaks, how you check it.",
       breaks: [
         "You tell everything you know, without an order, for five minutes.",
@@ -689,6 +707,7 @@
       group: "talk",
       imp: "more",
       title: "They test your own examples",
+      terms: ["security-group", "network-acl", "cidr", "port", "firewall"],
       what: "Follow-up questions often go into your own stories. A candidate who was hired in 2025 was asked for the exact command and for the name of a setting from their own example. [[man-cse2025]]",
       table: {
         head: ["Write down for each story", "Why"],
