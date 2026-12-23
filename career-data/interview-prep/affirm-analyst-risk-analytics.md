@@ -88,8 +88,8 @@ Before any call, AI tools help review applications (Greenhouse Talent Matching, 
 
 ### Case and take-home (More important)
 - Reported ([12]) [candidate reports only]:
-  - Toronto (date not shown): name three metrics that measure a company's health, then say which one best captures Affirm's success and how to measure it. A Toronto summary in the second search describes a technical case with an analytics manager on how you would track user engagement in the Affirm app, probably the same report [inferred].
-  - Take-homes: SQL exercises plus data analysis in 48 hours (June 2024); or a 24-hour turnaround followed by presenting the findings one to one, which a summary in the second search describes as mostly data analysis in Python in a Jupyter notebook with a short presentation (probably the same report [inferred]).
+  - Toronto (October 2025 in one search summary seen in review; date not shown in the others): name three metrics that measure a company's health, then say which one best captures Affirm's success and how to measure it. A Toronto summary in the second search describes a technical case with an analytics manager on how you would track user engagement in the Affirm app, probably the same report [inferred].
+  - Take-homes: SQL exercises plus data analysis in 48 hours (June 2024); a 48-hour take-home after the hiring manager round, with no hard data cleaning or modeling (Senior Analyst, 2024; [28]); or a 24-hour turnaround followed by presenting the findings one to one, which a summary in the second search describes as mostly data analysis in Python in a Jupyter notebook with a short presentation (date not shown; probably the same report [inferred]).
   - December 2024: a use case presented to a panel, with the question of how you would get the data you need.
   - One Senior Risk Analyst spent two days on a case deck and was turned down without feedback.
 - Interview Query also reports a 48-hour take-home with SQL and data analysis for nearby analyst titles ([26]) [prep-site retelling].
@@ -99,9 +99,9 @@ Before any call, AI tools help review applications (Greenhouse Talent Matching, 
 - A strong answer ends with one recommendation and the number behind it, and names the trade-off between conversion and fraud loss. Keep a take-home small and finished rather than large.
 
 ### Panel (More important)
-- Reported: a virtual panel after the take-home (Data Analyst, May 2026); and a December 2024 loop of 1 HR interview, 1 hiring manager interview and 1 take-home, then 4 panel interviews on the same day, perhaps the same loop as the use case above [inferred] ([12]) [candidate reports only].
+- Reported: a virtual panel after the take-home (Data Analyst; May 2026 in one search summary, 2025 in another), in a loop the candidate called not very hard but with many follow-up questions; and a December 2024 loop of 1 HR interview, 1 hiring manager interview and 1 take-home, then 4 panel interviews on the same day, perhaps the same loop as the use case above [inferred] ([12]) [candidate reports only].
 - Likely questions [inferred from JD]: present a recommendation to a non-technical product partner; how you would work with ML on fraud strategies for new products, markets and user segments ([1]).
-- Follow-up depth: after the December 2024 use case, the panel asked how you would get the data you need; nothing else reported ([12]) [candidate reports only].
+- Follow-up depth: after the December 2024 use case, the panel asked how you would get the data you need, and the virtual panel loop had many follow-up questions, which were not described ([12]) [candidate reports only].
 - A strong answer uses one slide, one recommendation and the trade-off in plain words, and names where each number comes from.
 
 ## Values and the behavioral round (More important)

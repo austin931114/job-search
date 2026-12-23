@@ -71,10 +71,10 @@ Typical [inferred from JD]: about 4 to 5 rounds; time to offer for business role
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: collaboration and AI workflow software for military planning, joining planning, collaboration, simulation and AI; founded 2019; valued at more than $2 billion (as of 2026-12-22; [1]). Products: the Onebrief platform, Onebrief AI and Onebrief Connect (as of 2026-01-23; [4]).
+- (More important) What it sells: collaboration and AI workflow software for military planning, joining planning, collaboration, simulation and AI; founded 2019; valued at more than $2 billion (as of 2026-12-22; [1]). Products: the Onebrief platform, Onebrief AI and Onebrief Connect (as of 2026-12-23; [4], site menu).
 - (More important) The team: Business Operations, partnering with Product, Engineering, Finance, Customer Relations and Sales; some staff work remotely and others beside customers in operational settings (as of 2026-12-22; [1]). Offices in Orlando, Seattle, New York, the Bay Area and DC are optional (as of 2025-12-09; [5]).
 - (More important) Leaders and money: Grant Demaree is co-founder and CEO (as of 2026-10-20; [13]). On 2026-01-13 it raised a $200 million Series D at $2.15 billion after the money, led by Battery Ventures and Sapphire Ventures, and bought Battle Road Digital, whose AtomEngine simulation the Army chose for its Next Generation Constructive program and which Onebrief plans to run on classified and coalition networks too (as of 2026-01-23; [4] [12]). A new CTO, formerly of Google and Meta, joined in February 2026 to grow the AI features (as of 2026-02-04; [17]).
-- Contracts: an Air Force IDIQ (FA440723D0003) with a $16.5 million ceiling, about $12.5 million obligated, ordering from 2023-09-20 to 2028-09-20, for licenses across the NIPR, CUI, SIPR and JWICS networks (as of 2026-12-23; [15]). An Army Forces Command purchase order of up to $7,462,493 (as of 2026-03; [16]). An Army enterprise contract in September 2026, whose ceiling the Army raised weeks later for NGC2 (no amount is public), then an NGC2 award for I Corps after about a year of trials with the 4th Infantry Division (as of 2026-10-23; [13] [14]).
+- Contracts: an Air Force IDIQ (FA440723D0003) with a $16.5 million ceiling, about $12.5 million obligated, ordering from 2023-09-20 to 2028-09-20, for licenses across the NIPR, CUI, SIPR and JWICS networks (as of 2026-12-23; [15]). An Army Forces Command purchase order for collaboration licenses, up to $7,462,493 over two years, about $2.5 million obligated (as of 2026-12-23; [16]). An Army enterprise contract in September 2026, whose ceiling the Army raised weeks later for NGC2 (no amount is public), then an NGC2 award for I Corps after about a year of trials with the 4th Infantry Division (as of 2026-10-23; [13] [14]).
 
 ## Five questions to ask (More important)
 
@@ -131,6 +131,6 @@ Missing from the site:
 13. Intelligence Community News, Onebrief secures Army NGC2 contract, https://intelligencecommunitynews.com/onebrief-secures-army-ngc2-contract/, 2026-10-20. news
 14. The Defense Post, Onebrief software for the Army's NGC2, https://thedefensepost.com/2026/10/23/onebrief-software-us-army-ngc2/, 2026-10-23. news
 15. HigherGov, Air Force IDIQ FA440723D0003, https://www.highergov.com/idv/FA440723D0003, accessed 2026-12-23. other
-16. HigherGov, Army purchase order W56ZLW26P0006, https://www.highergov.com/contract/W56ZLW26P0006/, 2026-03, search summary. other
+16. HigherGov, Army purchase order W56ZLW26P0006, https://www.highergov.com/contract/W56ZLW26P0006/, 2026-03, accessed 2026-12-23. other
 17. Built In, Onebrief hires a CTO, https://builtin.com/articles/onebrief-hires-cto-20260204, 2026-02-04. news
 18. Tracker row #78, [../data/applications.md](../data/applications.md), accessed 2026-12-23. repository file
