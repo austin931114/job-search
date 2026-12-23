@@ -148,7 +148,7 @@
         { q: "\"What does it cost?\"", a: "Give time and memory in words: \"One pass over the orders, and one entry for each customer in memory.\"" },
         { q: "\"What if there are a hundred million rows?\"", a: "Ask if they fit into memory. If not, read them in order and keep only a little, or let a database sort them first." },
         { q: "\"Group these words: the ones that use the same letters go together.\"", a: "Give each word a key that is the same for all words with the same letters: its letters in sorted order, or a count of each of the 26 letters. Put the words in a dictionary of lists under that key. Sorting costs n times k log k for n words of length k. Counting costs n times k. [[qb2_tennr qb2_tennr2]]" },
-        { q: "\"Are there other ways? Which one would you pick?\"", a: "Comparing every pair of words works, but it costs n times n comparisons. Of the two keys, sorting is shorter to write and fine for short words. The 26 counts, kept as a tuple so that they can be a key, win for long words. Pick one, and say why. [[qb2_tennr2]]" },
+        { q: "\"Are there other ways? Which one would you pick?\"", a: "In one report this came before the code was finished, so have two ready. Comparing every pair of words works, but it costs n times n comparisons. Sorting each word is short to write and fine for short words. The 26 counts, kept as a tuple so that they can be a key, win for long words. Pick one, and say why. [[qb2_tennr2]]" },
         { q: "\"This one is hard, and the timer says 70 minutes.\"", a: "Five minutes on small examples. Then the slow version that passes them, and keep those tests. Then name the family: a shortest path where steps cost different amounts, dynamic programming over a grid or a text, or a heap over intervals. In a test that hidden cases decide, a slow answer that passes some of them is worth more than a fast one that does not run. [[c_scale qb2_pal_hr]]" }
       ],
       q: "You get a problem that you have never seen. Talk me through your first minutes.",
@@ -159,7 +159,9 @@
         "**Count the steps, not the seconds.** For 100,000 rows, one pass is 100,000 steps, sorting is about 1.7 million, and every pair is 5 billion. Only the last one is a problem.",
         "Palantir asks you to know what your code costs, in memory as well as in time. It also asks what a faster version would change in real life. [[pal_eff]]",
         "Its page on problems says that a new problem is rarely unique: take away the details, and it is often one that you have solved before. So the story in the task is there to be taken off. [[pal_solve]]",
-        "One person with a Palantir loop behind them gives this advice: a working solution first, not a clever one that is unfinished. [[c_palfde]]"
+        "One person with a Palantir loop behind them gives this advice: a working solution first, not a clever one that is unfinished. [[c_palfde]]",
+        "**One hard case, walked through.** The fewest steps across a grid, where some cells cost two steps instead of one. Plain breadth-first search counts moves, not cost, so it gives a wrong answer here. Keep a heap of pairs, the cost so far and the cell, and always take the cheapest pair next. The first time you take the goal, its cost is the answer. This is Dijkstra's method. A heap always gives back its smallest item first. [[qb2_heapq]] A grid of r rows and c columns costs about r times c times log(r times c) steps.",
+        "**When a queue and when a heap.** Steps that all cost the same: a queue, in Python a `deque`, which adds and takes at both ends in about the same short time. [[qb2_deque]] Steps with different costs, or \"the ten largest\" as items stream in: a heap. [[qb2_heapq]]"
       ]
     },
     {

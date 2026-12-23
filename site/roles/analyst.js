@@ -106,6 +106,7 @@ window.ROLES.push({
       "name": "Metric definitions and workforce numbers",
       "tier": "less",
       "minutes": 15,
+      "guide": "ae-met",
       "who": "Recidiviz, Onebrief, Hilton"
     }
   ],

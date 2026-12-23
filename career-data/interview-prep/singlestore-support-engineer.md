@@ -2,7 +2,7 @@
 
 **URL:** https://job-boards.greenhouse.io/singlestore/jobs/8230462
 **Legitimacy:** High Confidence
-**Report:** [10](../reports/011-singlestore-2026-12-16.md)
+**Report:** [011](../reports/011-singlestore-2026-12-16.md)
 **Tracker:** #11, score 4.0/5, status Applied (as of 2026-12-23); applied 2026-12-16
 **Researched:** 2026-12-23
 **Sources:** 17 Glassdoor reviews (search summaries: 7 support reports from 2017 to 2023, 10 for engineering, SRE, solutions and customer success roles), 0 Blind posts, 0 Reddit threads, 4 LeetCode Discuss posts (engineering, dates not read), 0 1point3acres or other Mandarin posts (two searches, none found), 0 other candidate reports, 16 employer pages, 4 news and other (21 candidate reports in all, 2 to 3 of them from 2025 or 2026, all engineering). Not reachable: Reddit, Indeed, AmbitionBox, full Glassdoor and LeetCode text.

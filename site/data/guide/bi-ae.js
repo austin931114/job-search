@@ -696,7 +696,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     "id": "ae-met",
     "title": "Metric definitions and semantic layers",
     "roles": [
-      "bi-ae"
+      "bi-ae",
+      "analyst"
     ],
     "topics": [
       "metrics"

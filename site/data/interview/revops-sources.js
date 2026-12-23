@@ -72,7 +72,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       sf_soql: { g: DOCS, t: "Salesforce: SOQL relationship queries", u: "https://developer.salesforce.com/docs/platform/salesforce-soql-sosl/guide/sforce-api-calls-soql-relationships.html" },
       hs_dedupe: { g: DOCS, t: "HubSpot: deduplication of records", u: "https://knowledge.hubspot.com/records/deduplication-of-records" },
       hs_merge: { g: DOCS, t: "HubSpot: merge records", u: "https://knowledge.hubspot.com/records/merge-records" },
-      sf_terr: { g: DOCS, t: "Salesforce Help: Sales Territories, formerly Enterprise Territory Management", u: SF + "sales.tm2_territory_mgmt_overview.htm&type=5" },
+      sf_terr: { g: DOCS, t: "Salesforce Help: Sales Territories Concepts", u: SF + "sales.tm2_territory_mgmt_overview.htm&type=5" },
       th_terr: { g: DOCS, t: "Trailhead: manage territories", u: "https://trailhead.salesforce.com/content/learn/modules/sales-territories-and-forecasting/manage-territories-and-crush-your-sales-goals" },
       sf_assign: { g: DOCS, t: "Salesforce Help: guidelines for assignment rules", u: SF + "service.customize_leadrules.htm&type=5" },
       hs_rotate: { g: DOCS, t: "HubSpot: assign and rotate record owners with workflows", u: "https://knowledge.hubspot.com/workflows/assign-and-rotate-record-owners-using-workflows" },

@@ -467,7 +467,7 @@
           ["White Hat", "Lessons learned, and changes to the process"]
         ]
       },
-      why: "Color teams are named in 2 of 8 growth operations postings. In one, the analyst schedules the reviews and tracks the action items; in the other, the analyst supports them with content reviews and input coordination. [[count capture_job]] Who leads them differs by company. Know the words, but don't spend long on them.",
+      why: "Color teams are named in 2 of 8 growth operations postings. In one, the analyst schedules the reviews and tracks the action items; in the other, the analyst supports them with content reviews and input coordination. [[count capture_job]] Neither posting says who leads them. Know the words, but don't spend long on them.",
       breaks: [
         "Reviews scheduled too late to make the changes.",
         "Findings from Red that nobody checks at Gold."

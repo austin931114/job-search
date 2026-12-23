@@ -58,7 +58,7 @@
           ["4 small wins of $50K, 1 large loss of $1M", "4 / 5 = 80%", "$200K / $1.2M = 16.7%"]
         ]
       },
-      why: "Win rate sits inside most cases, and it is the number behind pipeline coverage and capacity plans. Pipeline reviews, with numbers such as bookings, awards and win rate, are named in 6 of 8 growth operations postings. [[count]] Salesforce calls 20% to 30% a good baseline for qualified opportunities, but gives no source, so use it as a rule of thumb only. [[sf_winrate]]",
+      why: "Win rate sits inside most cases, and it is the number behind pipeline coverage and capacity plans. Pipeline reviews, with numbers such as bookings, awards and win rate, are named in 7 of 8 growth operations postings. [[count]] Salesforce calls 20% to 30% a good baseline for qualified opportunities, but gives no source, so use it as a rule of thumb only. [[sf_winrate]]",
       more: [
         "**Decide what counts as a loss.** A deal closed as \"no decision\" or dropped by our side is a loss in some companies and left out in others. Write down the rule.",
         "**Measure it on deals that reached the same stage.** A win rate from first meeting and one from proposal are both right, but they answer different questions."
@@ -370,11 +370,11 @@
       imp: "less",
       title: "Territories and fair account distribution",
       terms: ["territory", "account-hierarchy"],
-      what: "A **territory** is a set of accounts, defined by rules such as region, industry or company size, plus the sellers who work them. Good territories are balanced: each has about the same chance of reaching its quota. In Salesforce the feature is called Sales Territories (as of December 2026), formerly Enterprise Territory Management. [[sf_terr]]",
+      what: "A **territory** is a set of accounts, defined by rules such as region, industry or company size, plus the sellers who work them. Good territories are balanced: each has about the same chance of reaching its quota. In Salesforce the feature is called Sales Territories (as of December 2026), formerly Enterprise Territory Management. [[th_terr sf_terr]]",
       table: {
         head: ["Split by", "Example rule", "Risk"],
         rows: [
-          ["Region", "Billing state in CA, OR or WA goes to West [[th_terr]]", "One big state outweighs three small ones"],
+          ["Region", "Billing state in CA, OR or WA goes to West", "One big state outweighs three small ones"],
           ["Size", "Revenue under $50M is small business, above is enterprise", "Sizes in the data are wrong or missing"],
           ["Industry", "Hospitals to one team, clinics to another", "An account fits two industries"],
           ["Named accounts", "A list of large accounts per seller", "The list goes stale"]
@@ -419,7 +419,7 @@
       why: "Routing is the case in none of the 21 descriptions, [[count]] but Clipboard names account distribution among the systems its analysts own. [[clip_job]] If you apply there, give it more time.",
       more: [
         "**HubSpot** can rotate records to owners in a workflow, with load balanced, round robin or random spreading, and can skip sellers who are set to away. [[hs_rotate]]",
-        "**Weighted shares** are weight divided by the sum of weights: weights 1, 1 and 0.5 give 40%, 40% and 20%. [[revhero]]",
+        "**Weighted shares** are weight divided by the sum of weights: weights 1, 1 and 0.5 give 40%, 40% and 20%.",
         "**Speed to lead.** Research in Harvard Business Review found that most companies answer online leads too slowly. [[hbr_leads]] A routing vendor says a reply within five minutes greatly improves the chance of reaching the person, compared with 30 minutes or more. [[leandata]] So set a target in minutes for working hours."
       ],
       breaks: [
@@ -459,7 +459,7 @@
           ["5. Recommend", "One action, its expected effect, its risk, and how you'd measure it"]
         ]
       },
-      why: "A case of some kind is in 16 of 21 descriptions, and 5 of 21 ask you to analyze go-to-market data and recommend. [[count]] Rippling's case asked for bottlenecks in go-to-market data. [[count g_rippling]] Advice from a sales strategy case: focus on structure, thought process and data mindset. [[b_linkedin]]",
+      why: "A case of some kind is in 16 of 21 descriptions, and 5 of 21 ask you to analyze go-to-market data and recommend. [[count]] A candidate's report, which we read only as a Glassdoor search summary, says Rippling's case asked for bottlenecks in go-to-market data. [[count g_rippling]] A reply on Blind about preparing for LinkedIn's sales strategy and operations case advises structure, thought process and data mindset. [[b_linkedin]]",
       more: [
         "**Start with the answer.** Open the presentation with your recommendation and the one number behind it. Then show how you got there.",
         "**Data traps are part of the test.** Duplicates that inflate counts, deals with close dates in the past, renamed stages, and a period that is not complete yet. Name the ones you found and what you did."
@@ -497,11 +497,11 @@
           ["Win rate by segment", "Count won and lost per segment with conditional sums; leave open deals out"],
           ["Possible duplicate accounts", "Group by a cleaned-up key, such as lower-case name plus ZIP, and keep groups with more than one row"],
           ["Latest stage of each deal", "Number the history rows per deal, newest first, and keep row 1"],
-          ["Accounts with no owner", "Left join accounts to active users and keep the ones with no match"]
+          ["Accounts with no active owner", "Left join accounts to active users and keep the ones with no match"]
         ]
       },
       ex: { label: "Win rate by segment", code: "SELECT segment,\n       SUM(CASE WHEN stage = 'Closed Won' THEN 1 ELSE 0 END) AS won,\n       SUM(CASE WHEN stage = 'Closed Lost' THEN 1 ELSE 0 END) AS lost,\n       1.0 * SUM(CASE WHEN stage = 'Closed Won' THEN 1 ELSE 0 END)\n         / NULLIF(SUM(CASE WHEN stage IN ('Closed Won', 'Closed Lost') THEN 1 ELSE 0 END), 0) AS win_rate\nFROM opportunities\nGROUP BY segment;", note: "NULLIF stops a division by zero in a segment with no decided deals. 1.0 makes the division a decimal." },
-      why: "SQL is named in 2 of 3 postings: a strong plus at Clipboard and required at Kin. [[clip_job kin_job]] An older Clipboard posting asked for joins, CTEs and window functions. [[count]] Only 1 of 21 descriptions has a timed SQL or Excel test, so expect SQL inside a case more than as a test.",
+      why: "SQL is named in 2 of 3 postings: a strong plus at Clipboard, and basic SQL is on Kin's list of what you'll bring. [[clip_job kin_job]] An older Clipboard posting asked for joins, CTEs and window functions. [[count]] Only 1 of 21 descriptions has a timed SQL or Excel test, so expect SQL inside a case more than as a test.",
       more: [
         "**SOQL** is Salesforce's own query language. It has no JOIN: a query starts from one object and reaches related records through their relationships. [[sf_soql]] Clipboard names it as a nice-to-have. [[clip_job]]",
         "**Count after merges with the survivor map.** If activity rows still point to merged-away accounts, map each to its survivor first, then count distinct survivors."

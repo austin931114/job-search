@@ -213,7 +213,7 @@
       imp: "more",
       title: "Why this job, why us, why now",
       terms: ["solutions-engineer", "forward-deployed-engineer"],
-      see: "support#t-y-why support#t-y-product",
+      see: "support#t-y-why support#t-y-product hire#t-switch hire#t-citizen",
       what: "These are three questions, and each needs its own answer. Pre-sales managers gave motivation 9.3 out of 10 for importance, and technical skills that a person already has on the first day 6.1. [[survey]] That does not make technical skill optional. The same managers gave demos 9.1.",
       table: {
         head: ["Question", "A strong answer has", "A weak answer has"],
@@ -224,7 +224,9 @@
         ]
       },
       more: ["**Why this tag.** Besides the survey, values, behavior or motivation is a real part of at least 21 of the 76 reports. In 6 of them, \"why this company or role\" was pressed hard. [[tally]] Baseten's lead looks for people who choose this job on purpose, over another technical one. [[baseten]]",
-        "**What people say who made this move.** They had been the customer first. A DevOps engineer had run a rival product for years, and now hears customers describe problems that they know from their own work. [[infisical]] An engineering manager had bought such a product before, and the company loved that. [[hn_move]] So start with the vendors whose products you have used."],
+        "**What people say who made this move.** They had been the customer first. A DevOps engineer had run a rival product for years, and now hears customers describe problems that they know from their own work. [[infisical]] An engineering manager had bought such a product before, and the company loved that. [[hn_move]] So start with the vendors whose products you have used.",
+        "**What our question bank adds.** Of 417 questions reported from 2024 to 2026, \"why this job, this company, this kind of work\" is the largest group, with 32 rows. Questions about what the employer sells or does add 12 more. [[qb1_tally]] Palantir asks why Palantir and what you believe in, in at least three reports. [[c_palds c_palwhy qb1_pal_why]] It has also asked whether you are comfortable with all of its work, and why you want to work for the government. [[qb1_pal_all qb1_pal_gov c_palinf]] One Anthropic HR screen was mostly about AI safety and ethics. The writer, who got the offer, advises reading the CEO's essays. That rests on one report. [[qb1_anth]]",
+        "**Questions about the company and the job.** OpenAI's screens for solutions architects asked how the company started and what sets it apart, whether you still code, and how you keep up, in reports from October 2025 to July 2026. [[qb1_oai1 qb1_oai2]] Databricks and Sierra asked what you look for in your next role in the first call, and so did a Palantir screen. [[qb1_dbx_next qb1_sierra qb1_pal_next]] A Google sales engineer was asked how long they would stay. That comes from a list of users' questions. [[qb1_pf_se]] A MongoDB candidate was asked what matters most in presales, and a Salesforce operations candidate what the company's main challenges would be over five years. Both come from search summaries of single reviews. [[qb1_mongo qb1_sfops]]"],
       breaks: [
         "One answer for all three questions.",
         "Praise that fits any company. If a competitor's name fits just as well, start again.",
@@ -234,18 +236,36 @@
         "Use the product for 30 minutes, and write down where you got stuck.",
         "Read one customer story and one page of the documentation.",
         "Read two postings from the same team, and mark the words that come up in both.",
-        "Write each answer in three sentences. Say each one in under 45 seconds."
+        "Write each answer in three sentences. Say each one in under 45 seconds.",
+        "Read the pages on the mission and on the customers, including customers that people argue about, and one critic. Then write down where you stand, in two sentences.",
+        "For a public company, read the risk factors in the last annual report and a summary of the last earnings call. Note two challenges, and what you would do about one of them in this job. [[qb1_sfops]]",
+        "To learn a product fast, read the getting started guide, the price page, one customer story and the last two release notes. Then say in three sentences what it sells, to whom, and how it differs."
       ],
       next: [
-        { q: "Why not stay in engineering?", a: "Say what you will miss, and why the trade is worth it. An answer with only good sides is hard to believe." },
+        { q: "\"What do you care about, and why does it lead here and not to a normal software company?\"", a: "Name one belief that already changed a choice at work, such as \"software only counts when people use it\". Tie it to one line on their own mission page. Then give the example in two sentences." },
+        { q: "And \"Some of our customers are ones that people argue about. Would you work on their accounts?\"", a: "Read their own statement and one critic before the call. Say where you stand and why, in two sentences, and never give a yes that you do not mean. If one kind of work is a no for you, say so now, not after the offer." },
+        { q: "And \"What do you think about AI safety?\"", a: "Name one risk that you take seriously in a product like theirs, such as a confident wrong answer. Say what you once did about it, such as a test set or a launch that you held back. Then connect it to what the employer itself has published on safety." },
+        { q: "\"Tell me what you know about us.\"", a: "In under a minute: what they sell and to whom, one customer story with its result, and one thing that you tried yourself. Homework on the product, in the support guide, has a frame for it." },
+        { q: "And \"How did we start, and what makes us different?\"", a: "Two sentences of the founding story, from their own About page or the founder's posts. Then one difference that you can explain and check, such as how they price or how they deploy. \"Better technology\" is not one." },
         { q: "What do you not like about our product?", a: "Name one real thing that you noticed, and who it would trouble. Then ask how the team thinks about it." },
-        { q: "Where do you want to be in three years?", a: "Name a direction that this job leads to, such as harder customers, one industry, or teaching others." }
+        { q: "And \"What will be hardest for us over the next five years?\"", a: "Name two challenges from their annual report or from their competitors, and say what you would do about one of them in this job. For a private company, use its blog, its rivals' pages and its customers' complaints." },
+        { q: "\"What are you looking for in your next role?\"", a: "Three must-haves, each with a reason, such as a share of time with customers, code that runs in production, and a field that you care about. Then one thing that you can live without, and how this job matches." },
+        { q: "And \"Why that?\", two or three times", a: "Each answer goes one level down, to a real event: the project where you learned it. If the third answer is \"I don't know\", the must-have was not really yours. Practice with a friend who asks why three times." },
+        { q: "Where do you want to be in three years?", a: "Name a direction that this job leads to, such as harder customers, one industry, or teaching others." },
+        { q: "And \"If we hired you, how long would you stay?\"", a: "Say what you want to learn and do there over two or three years, and what would keep you longer. Do not promise a number of years." },
+        { q: "Why not stay in engineering?", a: "Say what you will miss, and why the trade is worth it. An answer with only good sides is hard to believe." },
+        { q: "\"Which part of presales matters most?\"", a: "Pick one and defend it. Trust is a good pick: pre-sales managers rated building trust 9.4 out of 10, above discovery at 8.4. [[survey]] Then say how you earn it: honest limits, and doing what you promised by the date." },
+        { q: "\"This team works for government agencies. Why would you want that?\"", a: "One real reason, such as work at public scale or rules that make it matter, and any work that you did with public bodies. Ask early whether the work needs US citizenship or a clearance. \"Are you a US citizen?\" Clearances and Northern Virginia, in the hiring guide, says how." }
       ],
       q: "You are an engineer. Why do you want to spend your day with customers?",
       a: "Because the part I like best is finding out what the problem really is. On [a project], I [spent time with the people who used it], and I learned [something that no ticket had said]. It changed what we built, and [the result]. I want to do that every week, not twice a year. I know what I give up. I'll write less code, and some things I start will be finished by others. I'm fine with that, because [your true reason]. I've also tested it a little. I [gave a demo, answered support questions, taught a class, or ran a workshop], and I noticed that [what you learned about yourself]. What I still have to learn is [a gap, such as how a deal is run from start to end]. So in my first weeks I'd ask to sit in on as many customer calls as I can.",
       basis: "frame",
       own: "The third blank decides this answer. If you cannot fill it yet, give one demo or teach one short class this week, and then write it.",
-      s: "survey kore1"
+      s: "survey kore1",
+      deep: [
+        "**A product map, with Databricks as the example.** Its own guide for field engineering, from April 2025, says that the hiring manager may ask what you know of its products, and how deep your data and AI knowledge is. [[dbx_pdf]] Its platform page in December 2026 gives the map to learn. Data sits in open table formats, Delta Lake and Apache Iceberg, so other tools can read the same files. Unity Catalog decides who may see what, and records where data came from. Then come a SQL warehouse, Lakeflow for loading data and running pipelines, Agent Bricks for building and testing AI agents, Lakebase, a managed Postgres database for apps, and Genie, which answers business questions asked in plain words. [[qb1_dbx_plat]] Write five such lines for each employer, from its own pages.",
+        "**Why these questions go deep at some employers.** Palantir's screens probe \"why us\" hard, and one forum report says that an HR round there was mostly the resume and why Palantir. [[c_palwhy qb1_tally]] Prepare the second and third \"why\" before the call, not only the first answer."
+      ]
     },
     {
       id: "stories",
