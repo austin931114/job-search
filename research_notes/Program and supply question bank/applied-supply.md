@@ -2,7 +2,7 @@
 
 Status: done. Inputs: `coverage-supply.md` (ranked gaps 1 to 14) and the data center rows of `coverage-pm-controls.md` (C75, C79, C88, C92, C97, R02, O02). Facts were checked against the sources each block cites; every number in a worked example, quiz item and exercise was worked out again in Node.
 
-What was not touched: `site/data/guide/pm.js`, `site/data/guide/pm-rounds.js`, `site/data/behavioral.js`, `career-data/`, the term card files in `site/data/t/`, and gap 10 (Amazon in the behavioral employer list), which another session has.
+What was not touched: `site/data/guide/pm.js`, `site/data/guide/pm-rounds.js`, `site/data/behavioral.js`, `career-data/`, the term card files in `site/data/t/`, and gap 10 (Amazon in the behavioral employer list), which another session has. A second request from the coordinator added a buyer ethics block and an Amazon loop block; see section 4.
 
 ## 1. Change log
 
@@ -203,7 +203,7 @@ Behavioral rows scored against `behavioral.js` (Q17 and similar) stay where they
 | U51 | Shallow | Shallow | dcc-case 'Practice case 3: damaged packages' covers damage; customs holds are unchanged |
 | U52 | Shallow | Covered | dcc-ie 'Lean tools, by what each one fixes'; quiz fab-16, fab-17 |
 
-Not addressed in this pass: Q3, Q4, Q12, Q23, Q46 to Q48, Q53, Q56, Q63 to Q65, Q69, Q73, Q78, Q81, Q83, Q85 to Q90, Q95, U4, U5, U10, U12, U19, U25, U27, U28, U36, U39, U48, U53, U54, U56, U57. U10 (CIF from the seller's side) was left because no ICC page with the rule text was opened and checked.
+Not addressed in this pass: Q4, Q12, Q23, Q46 to Q48, Q56, Q63 to Q65, Q69, Q73, Q81, Q85 to Q90, Q95, U4, U5, U10, U12, U25, U27, U28, U36, U39, U48, U53, U54, U56, U57. U10 (CIF from the seller's side) was left because no ICC page with the rule text was opened and checked.
 
 ### coverage-pm-controls.md, data center rows
 
@@ -230,3 +230,38 @@ C91, R11 and R19 sit in files this pass did not own (dct-safe, pm-dcbuild) and w
 - `node check-data.js`: problems only in other sessions' work in progress (data/interview files for aieng, coding, dataeng and analytics not yet in files.js, data/guide/changes.js, and analytics#... topics with no subject). None names a file or id from this pass. On a copy of the site with those unlisted files removed, the full check, including subject membership, reported no problems.
 - `node tests/serve-test.js`: 42 passed, 0 failed.
 - The new sections were opened in the browser at tablet width (768 px): no element wider than the page outside the scrolling tables, and no console errors.
+
+## 4. Second request: buyer ethics and Amazon loops (2026-12-23)
+
+The coordinator asked for two more blocks in `site/data/guide/dc-capacity.js`. Both were added; `behavioral.js` was not touched (the Amazon values stay in the behavioral drill, which the new block links to).
+
+### Change log
+
+site/data/guide/dc-capacity.js | dcc-proc | Ethics: quotes, gifts and conflicts of interest | new block, tagged less (counts: 0 dated reports, 1 undated, 2 vendor lists): skipping quotes, gifts and meals, conflicts of interest, meeting off site, being asked to bend a rule; 60 second answer; key terms | Q78, Q83, U19 | added section
+site/data/guide/dc-capacity.js | dcc-proc | Ethics: quotes, gifts and conflicts of interest | sources: ISM Principles and Standards of Ethical Supply Chain Conduct with Guidelines (2026 edition, PDF opened and read), FAR 3.101-1, FAR 3.101-2, FAR 6.303-1 | Q78, Q83, U19 | source
+site/data/guide/dc-capacity.js | dcc-proc | (section) | 1 more recall check | Q78 | deepened
+site/data/guide/dc-capacity.js | dcc-interview | In one minute | first line now names Amazon among the employers that publish how they interview | Q3, Q53 | deepened
+site/data/guide/dc-capacity.js | dcc-interview | What is published | Amazon row added to the employer table | Q3, Q53 | deepened
+site/data/guide/dc-capacity.js | dcc-interview | Amazon supply chain and procurement loops | new block, tagged more: what Amazon publishes, the Bar Raiser, what 2025 and 2026 candidate reports describe, follow-ups; links to the behavioral drill with employer Amazon for the Leadership Principles instead of repeating them | Q3, Q53 | added section
+site/data/guide/dc-capacity.js | dcc-interview | Follow-up chain: why this Amazon org | new block, tagged more (3 steps) | Q3, Q53 | chain
+site/data/guide/dc-capacity.js | dcc-interview | Amazon supply chain and procurement loops | sources: Amazon's interview guide (aboutamazon.com, 2025, already cited elsewhere on the site) and Amazon's "6 things every candidate should know" (2025), both opened | Q3, Q53 | source
+site/data/guide/dc-capacity.js | dcc-interview | (section) | 1 more recall check | Q3 | deepened
+
+### Re-scores
+
+| Id | Old score | New score | Site item that now answers it |
+|---|---|---|---|
+| Q78 | Missing | Covered | dcc-proc 'Ethics: quotes, gifts and conflicts of interest' (skipping quotes row and 60 second answer) |
+| Q83 | Missing | Covered | dcc-proc ethics block (gifts and meals row) |
+| U19 | Missing | Covered | dcc-proc ethics block (meeting off site row) |
+| Q3 | Shallow | Covered | dcc-interview 'Amazon supply chain and procurement loops' and 'Follow-up chain: why this Amazon org'; prompt all-b04 and the Amazon values in the behavioral drill |
+| Q53 | Shallow | Covered | as Q3 |
+
+### Counts and checks
+
+- 2 new tagged blocks and 1 new follow-up chain, so the file now has 55 new tagged blocks and 25 new chains from this pass, plus an Amazon row in the employer table.
+- Re-scores across both requests: 58 rows of coverage-supply.md addressed, 56 now Covered, 2 still Shallow (Q17, U51).
+- `node tools/subject-picks.js`: wrote site/data/picks.js, 208 subjects.
+- `node check-data.js`: 81 problems, none from this pass. They are other sessions' work in progress: 79 unused `qb2_` sources in interview guide se, `data/guide/changes.js` not in files.js, and `linux#kernel` with no subject. On a copy of the site with the unlisted file removed, the only problems left were the same se sources and the linux topic.
+- `node tests/serve-test.js`: 42 passed, 0 failed.
+- In the browser, both blocks render in place, the employer table fits the page, and the link opens the behavioral drill with Amazon selected and its Leadership Principles shown.

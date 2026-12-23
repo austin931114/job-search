@@ -53,7 +53,7 @@ Typical: 4 interviews in about 2 weeks (January 2026); about 3 weeks in a 2023 r
 
 ### Hiring manager and director (More important)
 - Reported (1 report, January 2026, role not named): a question about a conflict you had with another engineer. Follow-ups: not reported [candidate reports only] ([11]).
-- Likely: an issue you owned end to end, "rather than handing them to a queue"; a time you escalated "with clear, complete evidence"; writing the customer update for an outage you are still working on; handing an open issue to the next shift so nothing is lost [inferred from JD] (as of 2026-12-23; [1]).
+- Likely: an issue you owned end to end, "rather than handing them to a queue"; a time you escalated "with clear, complete evidence"; writing the customer update for an outage you are still working on; handing an open issue to the next shift so nothing is lost [inferred from JD] (as of 2026-12-22; [1]).
 - What the manager will be measured on: "response time, MTTR, proactive detection, and coverage metrics" (as of 2026-12-22; [2]). Use those words when you describe your own results.
 - Your angle: the Volvo Cars support story ([Efficiency]: processing time cut 90%) for ownership, and a conflict story with a peer engineer: what you disagreed on, how you settled it with evidence, and what changed after [inferred from JD].
 

@@ -5,7 +5,7 @@
 **Report:** [048](../reports/048-openx-2026-12-18.md)
 **Tracker:** #48, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-18 (batch 1, approved by the owner in chat)
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (search summaries, engineering roles), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 4 1point3acres posts (engineering, 2016 to 2019), 0 other candidate reports, 11 employer pages, 11 news and other (8 candidate reports in all, 4 of them from 2025 or 2026, none for support). Not reachable: Reddit (blocked), Indeed and Comparably (HTTP 403), Taro and Dataford (HTTP 429), full Glassdoor text (sign-in wall).
+**Sources:** 4 Glassdoor reviews (search summaries, engineering roles), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 4 1point3acres posts (engineering, 2016 to 2019), 0 other candidate reports, 11 employer pages, 11 news and other (8 candidate reports in all, 4 of them from 2025 or 2026, none for support). Not reachable: Reddit, Indeed, Comparably, Taro, Dataford, and full Glassdoor text.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: no report exists for any OpenX support, solutions or account role, so the steps are inferred from the posting, two closed 2025 OpenX support postings and the posting for the team's new leader.
 **Process in one line:** inferred: recruiter, hiring manager, one or two technical rounds, perhaps a partner email or mock call, then a senior leader; about 4 to 5 remote conversations, time to offer unknown.
@@ -15,32 +15,32 @@
 ## The 15-minute version (More important)
 
 - What decides this job [inferred from JD]: taking a partner's complaint (missing revenue, a deal that does not deliver, a page with no bids) to root cause on your own with SQL, browser developer tools and HTTP, then writing an email that needs little review (as of 2026-12-18; [1]).
-- No OpenX support interview has been published; the 8 reports found are engineering, so every step here is inferred (as of 2026-12-23; [20] to [24]). Ask the recruiter for the steps, any SQL or browser exercise, and the hours.
-- The one exercise to practice: "A publisher's report shows 15% fewer impressions than their ad server." Agree on the metric and time zone, compare by day, ad unit and demand partner in SQL, then check filtered traffic, timeouts and where each system counts. Then handle "the time zones match" and "you cannot get their logs" [inferred from JD]. The site's `adtech` subject works this case.
+- No OpenX support interview has been published; the 8 reports found are engineering, so every step here is inferred (as of 2026-12-23; [20] to [24]). Ask the recruiter for the steps, any exercise, and the hours.
+- The one exercise to practice: "A publisher's report shows 15% fewer impressions than their ad server." Agree on the metric and time zone, compare by day, ad unit and demand partner in SQL, then check filtered traffic, timeouts and where each system counts; then answer "the time zones match" and "you cannot get their logs" [inferred from JD]. The `adtech` subject works this case.
 - Second exercise: "A deal is not delivering." Check the deal ID setup in the buyer's DSP, the deal floor against the bids, the allowed buyer seats (`wseat`), `private_auction`, and the blocks (`bcat`, `badv`) (as of 2026-12-23; [17]).
-- Biggest gap and the answer: "My titles were engineering, but I built support tooling and chased wrong numbers to their cause. Ad tech is new to me; I have studied the OpenRTB auction, Prebid and deals." Give the same base target as on the form, $100,000 (as of 2026-12-18; [4]).
-- The posting bans "AI slop" in code and in answers to customers (as of 2026-12-18; [1]). Have one story of AI output you checked before anyone relied on it.
-- Why OpenX: a new CEO, Robert Horler, since 2026-11-02, and a new Global Head of Customer Success Engineering, measured on net revenue and cloud cost and asked to build discrepancy and reporting tools (as of 2026-12-23; [3], [8]). This seat helps build them.
+- Biggest gap and the answer: "My titles were engineering, but I built support tooling and chased wrong numbers to their cause. Ad tech is new; I have studied the OpenRTB auction, Prebid and deals." Give the base target you gave on the form, $100,000 (as of 2026-12-18; [4]).
+- The posting bans "AI slop" in code and customer answers (as of 2026-12-18; [1]): have one story of AI output you checked.
+- Why OpenX: a new CEO, Robert Horler, since 2026-11-02, and a new Global Head of Customer Success Engineering asked to build discrepancy and reporting tools (as of 2026-12-23; [3], [8]). This seat helps build them.
 
 ## Interview steps, in order (More important)
 
-Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only OpenX loops on record are engineering: recruiter, manager, one technical round (February 2026); HR call, hiring manager, technical round with coding, 3 weeks (Krakow, February 2025) (as of 2026-12-23; [20], [23]) [candidate reports only, 2 of 8].
+Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only loops on record are engineering: recruiter, manager, one technical round (February 2026); HR, hiring manager, a technical round with coding, 3 weeks (Krakow, February 2025) (as of 2026-12-23; [20], [23]) [candidate reports only].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter screen | Call; length not reported | Recruiter | Support years, ad tech, base target, hours | All four 2025 to 2026 engineering loops opened with one [20] to [23]; topics from the form and posting [1], [4] |
+| 1 | Recruiter screen | Call; length not reported | Recruiter | Support years, ad tech, base target, hours | All 2025 to 2026 engineering loops opened with one [20] to [23]; form [4] |
 | 2 | Hiring manager | Video call | A Support Engineering manager | Queue work against SLAs, a hard case, tools you built | Engineering loops [20], [23]; topics inferred from JD [1] |
-| 3 | Technical round, maybe two | Video call; live SQL, browser or JavaScript work not reported | Support engineers or solutions architects [inferred] | SQL, discrepancies, HTTP, developer tools, ad tech | One technical round with coding in 2025 [23]; JD [1]; 2025 support posting [6] |
+| 3 | Technical round, maybe two | Video call; live SQL or browser work not reported | Support engineers or solutions architects [inferred] | SQL, discrepancies, HTTP, developer tools, ad tech | One coding round in 2025 [23]; JD [1]; 2025 posting [6] |
 | 4 | Partner email or mock call | Not reported | Not reported | Writing and calls with partners | Inferred from JD only [1] |
 | 5 | Final | Not reported | A senior leader [inferred] | Values, ownership, learning speed | Inferred [1], [3] |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- What they probe [inferred from JD]: years in technical support (3 to 5 asked) and in customer-facing work (2 or more); your ad tech knowledge and base target (both asked on the form); hours across offices and time zones (as of 2026-12-18; [1], [4]).
-- Reported: in 2025 and 2026 engineering loops, one recruiter asked only very general questions, and two candidates felt their background was not read (as of 2026-12-23; [20] to [22]) [candidate reports only]. Say your two strongest facts in the first minute.
+- What they probe [inferred from JD]: years in support (3 to 5 asked) and customer-facing work (2 or more); ad tech and base target (both on the form); hours across time zones (as of 2026-12-18; [1], [4]).
+- Reported: in 2025 and 2026 engineering loops, one recruiter asked only general questions, and two candidates felt their background went unread (as of 2026-12-23; [20] to [22]) [candidate reports only]. Say your two best facts first.
 - Follow-up depth: not reported.
-- What a strong answer shows: an honest count of support-like work, then one sentence on what you have learned about the OpenRTB auction and Prebid.
+- What a strong answer shows: an honest count of support-like work, then what you have learned about OpenRTB and Prebid.
 
 ### Hiring manager (More important)
 - What they probe [inferred from JD]: running the queue to root cause without escalation, SLAs and KPIs, tools and dashboards, knowledge base articles (as of 2026-12-18; [1]). The closed 2025 Director posting named the KPIs: response and resolution times, client satisfaction, efficiency (as of 2025-12-01, when removed; [5]).
@@ -54,15 +54,14 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
   - "15% fewer impressions than the ad server": then the SQL, then "the time zones match", then "no ad server logs".
   - "Which join finds impressions with no matching bid?", then "what if the key repeats?", then "how would you spot a Cartesian product?" (mirrors the 2018 chain [24]).
   - "A deal is not delivering": the checks in the 15-minute version; `private_auction` set to 1 accepts only deal bids (as of 2026-12-23; [17]).
-  - "204s and timeouts from the exchange": a 204 is a no-bid; check `tmax` and the Prebid timeout, then the adapter's `unit` and `delDomain` (as of 2026-12-23; [15], [17]).
+  - "204s and timeouts from the exchange": a 204 is a no-bid; late bids are dropped, so check `tmax` and the Prebid timeout, then the adapter's `unit` and `delDomain` (as of 2026-12-23; [15] to [17]).
   - "Find the bug in this ad tag": read the console error, find the line, check that the target element exists.
 - Follow-up depth: not reported for support. Timed algorithm test: no reports either way for 2025 or 2026; a 2016 engineering online test had 4 easy problems in 90 minutes (format only, older source; [24]) [candidate reports only].
 - What a strong answer shows: hypothesis, check, what it rules out, a figure on each cause, and what you tell the partner.
 
 ### Partner email or mock call (Less important)
-- Not reported. The posting wants partner emails with minimal review and troubleshooting calls with limited support (as of 2026-12-18; [1]) [inferred from JD].
+- Not reported; the posting wants partner emails with minimal review and troubleshooting calls (as of 2026-12-18; [1]) [inferred from JD]. Follow-up depth: not reported.
 - Practice an email in four parts (what we saw, what we checked, what we changed, when you hear next) and a call with a publisher losing revenue, since the new leader will own incident response for revenue-impacting issues (as of 2026-12-23; [3]).
-- Follow-up depth: not reported.
 
 ### Final with a senior leader (Less important)
 - Not reported. Expect the values below, ownership, and how fast you learn a new field [inferred from JD]. Follow-up depth: not reported.
@@ -71,12 +70,12 @@ Typical [inferred]: 4 to 5 remote conversations, time to offer unknown. The only
 
 - Five values, named on the careers page (checked 2026-12-23; [7]) and explained in the posting (as of 2026-12-18; [1]): WE ARE ONE (one team, no exceptions); WE ARE CUSTOMER CENTRIC (listen, set expectations honestly); OPENX IS OURS (owners who drive results); WE ARE AN OPEN BOOK (teach and ask); WE EVOLVE FAST (responsible risks, learn from mistakes). Three traits: HUMBLE, DRIVEN, SMART.
 - How the behavioral round runs: not reported. One 2025 engineering loop was friendly and discussion-style (as of 2026-12-23; [23]) [candidate reports only].
-- Stories: We Are One and Humble, [Community] Guiding the Aden/Hive open-source project; Customer Centric and the AI line, [Agentic] Human-in-the-loop LLM agent at Proptimal; OpenX Is Ours, [Data Accuracy] Lost rows in the Proptimal extraction pipeline; Open Book, say plainly that ad tech is new and what you read; Evolve Fast, a mistake of your own and the check you added (the story bank lists this kind as still needed; [27]).
+- Stories: We Are One, [Community] Guiding the Aden/Hive open-source project; Customer Centric and the AI line, [Agentic] Human-in-the-loop LLM agent at Proptimal; OpenX Is Ours, [Data Accuracy] Lost rows in the Proptimal extraction pipeline; Evolve Fast, a mistake of your own and the check you added (still needed in the story bank; [27]).
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells: an independent supply side platform (SSP), "The Intelligent SSP": OpenXExchange (the marketplace), OpenXSelect (curation and deals), OpenXControl (yield), OpenXBuild (APIs) (as of 2026-12-23; [9]). The posting names OpenX Exchange, DSP Connection and OpenAudience across web, mobile, video and CTV (as of 2026-12-18; [1]); the homepage drops the last two, so use the posting's names for the queue.
-- (More important) The team: Technology Operations, US remote, $89,000 to $105,000 base plus bonus and equity, a global support team working with QA, Product, Engineering, Sales, Solutions Architects and Account Management across time zones (as of 2026-12-18; [1]). The new Global Head (posted 2026-10-29) will lead Solutions Architects, Support Engineering and Deal Operations, report to the VP, Commercial Operations, push AI into troubleshooting, and close gaps in discrepancy and reporting tools (as of 2026-12-23; [3]).
+- (More important) What it sells: an independent supply side platform (SSP), "The Intelligent SSP": OpenXExchange, OpenXSelect (curation and deals), OpenXControl (yield), OpenXBuild (APIs) (as of 2026-12-23; [9]). The posting names OpenX Exchange, DSP Connection and OpenAudience across web, mobile, video and CTV (as of 2026-12-18; [1]); the homepage drops the last two.
+- (More important) The team: Technology Operations, US remote, $89,000 to $105,000 base plus bonus and equity, a global support team working with QA, Product, Engineering, Sales, Solutions Architects and Account Management across time zones (as of 2026-12-18; [1]). The new Global Head (posted 2026-10-29) will lead Solutions Architects, Support Engineering and Deal Operations, report to the VP, Commercial Operations, push AI into troubleshooting, and close gaps in discrepancy and reporting tools; it and this job are the only two Technology Operations postings (as of 2026-12-23; [2], [3]).
 - (More important) Leadership: CEO John Gentry died in January 2026; Matt Sattel, named CEO on 2026-02-05, left by mid-2026; the chief legal officer served as interim CEO; Robert Horler became CEO on 2026-11-02 ([8], [10], [12], [13]). Horler founded and sold the agency Diffiniti, ran Dentsu Aegis Network in the US and Northern Europe, led Whalar, and worked at the Financial Times and News Corp; co-founder Tim Cadogan is chairman (as of 2026-11-02; [8]).
 - Launches: OpenXSelect 2025-07-16 and OpenXBuild 2026-01-06; 200,000+ publisher domains (company figures; as of 2026-02-09; [12]); OpenX IQ, a machine learning layer, 2026-06-23 (as of 2026-08; [13]); a CTV attention test claiming 47% lower cost per acquisition (company claim, as of 2026-11-19; [11]). OpenX claims 15 straight quarters of revenue growth (as of 2026-11-02; [8]).
 - OpenX sued Google for antitrust damages on 2025-08-04 in the Eastern District of Virginia (one secondary source; as of 2026-08; [13]).
@@ -104,9 +103,9 @@ In order of importance:
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [First reply, updates and handover](../../site/subject.html?id=reply) `reply` and [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: partner emails and calls.
 - Less important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read` and [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs` (JavaScript's event loop and promises).
 - Less important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`, [Linux in short](../../site/subject.html?id=linux-short) `linux-short`, [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (BigQuery), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools` (Salesforce, Jira, Charles).
-- Less important: [Networking in short](../../site/subject.html?id=net-short) `net-short`: TCP/IP is a nice-to-have, and networking came up in 11 of 15 support accounts elsewhere ([26]). Also `incident`, `angry`, `dash`, and, for the recruiter, manager and final rounds, `recruiter`, `why`, `stories`, `questions` and `offer`.
+- Less important: [Networking in short](../../site/subject.html?id=net-short) `net-short`: TCP/IP is a nice-to-have, and networking came up in 11 of 15 support accounts elsewhere ([26]). Also `incident`, `angry`, `dash`, `recruiter`, `why`, `stories`, `questions` and `offer`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; the posting asks for scripts, not algorithms.
-- Can skip: none with evidence. No source shows an OpenX round that leaves a topic out; subjects the posting does not name (database administration, Kubernetes, cloud infrastructure) are left off.
+- Can skip: none with evidence; no source shows an OpenX round that leaves a topic out. Subjects the posting does not name are left off.
 
 Missing from the site:
 - Why a deal does not deliver: `adtech` names `pmp.deals` and floors only. A deal has an ID, a floor in CPM and a list of allowed buyer seats; `bcat` and `badv` block categories and advertiser domains (as of 2026-12-23; [17]).
@@ -119,10 +118,9 @@ Missing from the site:
 ## Gaps and how to answer them (Less important)
 
 - Support years: "My titles were engineering, but much of the work was support: a classifier that cut support processing time 90% and a support chatbot at Volvo Cars, and data problems I chased until the numbers matched."
-- Ad tech: "Not yet in a job. I have read the OpenRTB 2.6 spec, Prebid's docs and the OpenX adapter page: a 204 is a no-bid, and a deal with `private_auction` set takes only deal bids." Say only what you have read.
-- JavaScript: "I read JavaScript more often than I write it. I start from the console error, find the line, and check that the element the tag writes into exists."
+- Ad tech: "Not yet in a job. I have read the OpenRTB 2.6 spec, Prebid's docs and the OpenX adapter page." Say only what you have read.
+- JavaScript: "I read JavaScript more often than I write it. I start from the console error and find the line."
 - Salesforce, Jira, Confluence, Charles, Looker Studio: none is in your CV. Say so, and tie each to a tool you have used.
-- Hours and on-call: not in the posting (as of 2026-12-18; [1]). Ask in the screen.
 
 ## Sources (Can skip)
 
@@ -156,4 +154,4 @@ All read 2026-12-23 unless stated.
 26. Repository file: research/29-support-interview-experiences-2026-12-22.md. other
 27. Repository file: career-data/interview-prep/story-bank.md. other
 
-Searches with no result (2026-12-23): Glassdoor summaries for OpenX support, technical account, account manager and ad operations roles; 1point3acres "OpenX 面经" and "openx 电面 一亩三分地" (only the four old posts); one LeetCode Discuss search; Blind's OpenX interview search (it returns OpenAI posts). The site's ad tech text is section psk-adtech of site/data/guide/posting-skills.js.
+Searches with no result (2026-12-23): Glassdoor summaries for OpenX support, account and ad operations roles; 1point3acres "OpenX 面经" and "openx 电面 一亩三分地"; LeetCode Discuss; Blind's interview search.
