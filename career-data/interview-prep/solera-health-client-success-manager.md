@@ -1,6 +1,6 @@
 # Interview Intel: Solera Health, Client Success Manager
 
-**URL:** https://job-boards.greenhouse.io/solera/jobs/8508306
+**URL:** https://job-boards.greenhouse.io/solera/jobs/8508306 (posting [1]; saved copy [2])
 **Legitimacy:** High Confidence
 **Report:** [170](../reports/170-solera-health-2026-12-23.md)
 **Tracker:** #170, score 3.2/5, status Applied (as of 2026-12-23); applied 2026-12-23, batch 5 ([4])

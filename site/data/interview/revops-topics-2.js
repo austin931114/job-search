@@ -293,7 +293,7 @@
       imp: "more",
       title: "Bulk changes without breaking production",
       terms: ["upsert", "external-id", "dry-run", "idempotent", "sandbox"],
-      see: "design#t-idempotency design#t-sync",
+      see: "design#t-idempotency design#t-sync se#t-sfdc",
       what: "Changing thousands of records at once is where operations does the most damage. A safe bulk change has a **backup**, a **dry run** that shows what would change, a small first batch, and a way to **undo**. A job that runs every night must give the same result when it runs twice.",
       table: {
         head: ["Step", "What you do", "Why"],
@@ -312,7 +312,7 @@
         "**Moving owners by API moves only the record.** A script that changes 5,000 account owners leaves their contacts and open deals with the old owner unless it moves them too. [[sf_owner]]",
         "**Keep IDs as text.** Codes such as 015009 lose their leading zero when a tool reads them as numbers.",
         "**Large loads.** Salesforce suggests Bulk API 2.0 above 2,000 records, and sending only the fields that change. [[sf_ldv]]",
-        "**Limits per transaction.** Salesforce caps what one transaction can do, and calls the caps governor limits. A trigger, code that runs when records are saved, gets the records in batches of 200, and synchronous Apex, Salesforce's own code, may run 100 SOQL queries and 150 DML calls (inserts, updates and deletes) per transaction. [[qb4_th_bulk]] So an automation that works on one record can fail on a load. A prep site's list for solutions architects asks how you work within these limits. [[qb4_prepfully]]"
+        "**Limits per transaction.** Salesforce caps what one transaction can do, and calls the caps governor limits. A trigger, code that runs when records are saved, gets the records in batches of 200. Apex, Salesforce's own programming language, may run 100 SOQL queries and 150 DML calls (inserts, updates and deletes) per transaction when it runs right away rather than in the background. [[qb4_th_bulk]] So an automation that works on one record can fail on a load. A prep site's list for solutions architects asks how you work within these limits. [[qb4_prepfully]]"
       ],
       breaks: [
         "A job that creates new records on every run, so a rerun doubles them.",

@@ -68,8 +68,12 @@
     var o = stat(id), d = done(id);
     return [o.seen ? o.seen + ' of ' + o.n + ' questions answered, ' + o.right + ' right the last time' : '', d ? 'Done ' + dayName(d) : ''].filter(Boolean).join('. ');
   }
-  // Minutes to read: the parts tagged More important, or all of it when no part has that tag.
-  function minutes(id) { var p = picks(id); return p.more || p.less; }
+  // Minutes to read: the parts tagged More important, or all of it when no part has that tag. For a role that has required
+  // follow-up chains on this subject (drill in picks.js), their More important chains count too, and the whole chains leave the rest.
+  function minutes(id) {
+    var p = picks(id), d = (p.drill || {})[window.Prep && window.Prep.role];
+    return d ? (p.more || p.less - d[1]) + d[0] : p.more || p.less;
+  }
   // The questions of some subjects for one quiz: new ones first, then the ones missed last time, then the ones answered longest ago.
   // Questions that the current role or the subject's own role tags Can skip come last.
   function quizIds(ids, count) {

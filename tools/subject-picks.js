@@ -96,6 +96,18 @@ function cited(x, key, out) {
   else if (x && typeof x === 'object') Object.keys(x).forEach((k) => cited(x[k], Array.isArray(x) ? key : k, out));
   return out;
 }
+// The words of the chains of a drill section that carry one tag: each chain is an element with data-imp="more", "less" or "skip".
+function chainWords(html, imp) {
+  let n = 0, m;
+  const open = new RegExp('<div[^>]*data-imp="' + imp + '"[^>]*>', 'g');
+  while ((m = open.exec(html))) {
+    const tag = /<div\b|<\/div>/g; let depth = 1, t;
+    tag.lastIndex = open.lastIndex;
+    while (depth && (t = tag.exec(html))) depth += t[0] === '</div>' ? -1 : 1;
+    n += words(html.slice(open.lastIndex, t ? t.index : html.length));
+  }
+  return n;
+}
 // One thing to read by its address in subjects.js: "guide#topic", "guide#p-pattern" or a study guide section.
 // at is its place on a page: "guide#t-topic", "guide#p-pattern" or the section's id.
 function find(W, ref) {
@@ -137,8 +149,10 @@ function compute(data) {
   }));
   list.forEach((s) => {
     // Reading time: the parts tagged More important, and the rest. Longer texts (deeper) count as the rest.
+    // A follow-up chain drill (a section with drill: true) that has More important chains is required practice on the subject
+    // pages of its own roles. drill: { role: [minutes of its More important chains, minutes of the whole sections] }.
     let more = 0, less = 0;
-    const need = new Set(), guides = new Set();
+    const need = new Set(), guides = new Set(), drill = {};
     const use = (f) => {
       if (!f) return;
       if (f.kind === 'section') { need.add(from.get(f.x)); return; }
@@ -146,12 +160,17 @@ function compute(data) {
       cited(f.x).forEach((k) => (keys[f.g + ' ' + k] || []).forEach((p) => need.add(p)));
     };
     split(s.read).forEach((r) => { const f = find(W, r); if (!f) return; const n = weigh(f); more += n.more; less += n.less; use(f); });
-    split(s.deeper).forEach((r) => { const f = find(W, r); if (f) less += count(f.x); use(f); });
+    split(s.deeper).forEach((r) => {
+      const f = find(W, r); if (f) less += count(f.x); use(f);
+      const must = f && f.kind === 'section' && f.x.drill ? chainWords(f.x.html || '', 'more') : 0;
+      if (must) (f.x.roles || []).forEach((role) => { const d = drill[role] || (drill[role] = [0, 0]); d[0] += must; d[1] += count(f.x); });
+    });
     split(s.cases).forEach((r) => use(findCase(W, r)));
     guides.forEach((g) => (base[g] || []).forEach((p) => need.add(p)));
     need.forEach((f) => (needs[f] || []).forEach((p) => need.add(p)));
     const o = out[s.id];
     out[s.id] = { more: Math.ceil(more / WORDS_A_MINUTE), less: Math.ceil(less / WORDS_A_MINUTE), cases: split(s.cases).length, q: o.q.join(' '), ex: o.ex.join(' '), term: o.term.join(' '), files: Array.from(need).filter(Boolean).sort((a, b) => place[a] - place[b]).map(short).join(' ') };
+    Object.keys(drill).forEach((role) => { (out[s.id].drill = out[s.id].drill || {})[role] = drill[role].map((w) => Math.ceil(w / WORDS_A_MINUTE)); });
   });
   // Where every part of the guides is: its title, the subject that shows it, and its tag.
   const places = {}, put = (f, id) => { if (f && !places[f.at]) places[f.at] = [f.kind === 'pattern' ? f.x.name.replace(/^\d+\. /, '') : f.x.title, id, f.imp || '']; };
@@ -167,7 +186,8 @@ function draw(res) {
   const lines = (o) => Object.keys(o).map((k) => '  ' + JSON.stringify(k) + ': ' + JSON.stringify(o[k])).join(',\n');
   return '// Written by tools/subject-picks.js. Do not edit by hand: change data/subjects.js, then run node tools/subject-picks.js.\n' +
     '// PICKS, for each subject: minutes to read (more: the parts tagged More important, less: the rest), how many cases, the ids of\n' +
-    '// its questions (q), exercises (ex) and terms (term), and the data files that its page loads.\n' +
+    '// its questions (q), exercises (ex) and terms (term), and the data files that its page loads. drill, for a role whose follow-up\n' +
+    '// chains the page shows as required practice: [minutes of the More important chains, minutes of those sections in all].\n' +
     '// PLACES, for each topic, pattern, case and section: its title, the subject that shows it (empty: only its own guide), and its tag.\n' +
     '// GUIDE_NAMES: the short name of each interview guide.\n' +
     'window.PICKS = {\n' + lines(res.picks) + '\n};\nwindow.PLACES = {\n' + lines(res.places) + '\n};\nwindow.GUIDE_NAMES = ' + JSON.stringify(res.names) + ';\n';

@@ -41,13 +41,17 @@ Prep.ready(function (R) {
       var sec = (window.GUIDE || []).filter(function (y) { return y.id === ref; })[0];
       return sec && { id: ref, imp: '', title: sec.title, from: 'Study guide', topic: (sec.topics || [])[0] || '', html: function () {
         return '<h2 class="sec-title">' + esc(sec.title) + '</h2>' + (sec.sub ? '<p class="muted">' + fmt(sec.sub) + '</p>' : '') + Sections.body(sec, (sec.topics || [])[0], !P.inRole(sec));
-      }, other: !P.inRole(sec) };
+      }, other: !P.inRole(sec), must: !!(sec.drill && R && (sec.roles || []).indexOf(R.id) >= 0 && /data-imp="more"/.test(sec.html || '')) };
     }
     var pattern = x.indexOf('p-') === 0, list = pattern ? IV[g].patterns : IV[g].topics, y = list.filter(function (t) { return (pattern ? 'p-' : '') + t.id === x; })[0];
     return y && { id: g + '-' + (pattern ? x : 't-' + x), imp: pattern ? 'more' : y.imp, title: pattern ? y.name.replace(/^\d+\. /, '') : y.title, from: NAMES[g], topic: IV[g].topic || '', guide: g, html: function () { return pattern ? pen(g).pattern(y) : pen(g).topic(y); } };
   }
   function draw(p) { return '<div class="piece" data-topic="' + esc(p.topic) + '"' + (p.guide ? ' data-guide="' + p.guide + '"' : ' id="' + p.id + '"') + (p.other ? ' data-other="1"' : '') + '>' + p.html() + '</div>'; }
   var read = M.split(s.read).map(part).filter(Boolean), deeper = M.split(s.deeper).map(part).filter(Boolean);
+  // Follow-up chains (a section with drill: true) of the role being studied are practice, not a longer text: when they have More
+  // important chains, they get their own open part after Read. Their other chains stay optional, and "Only More important" hides them.
+  var drill = deeper.filter(function (p) { return p.must; }), dm = drill.length && (k.drill || {})[R.id], rest = k.less - (dm ? dm[1] : 0);
+  deeper = deeper.filter(function (p) { return !p.must; });
   var cases = M.split(s.cases).map(function (ref) {
     var i = ref.indexOf('#'), g = ref.slice(0, i), c = IV[g].scenarios.filter(function (y) { return y.id === ref.slice(i + 1); })[0];
     return { g: g, c: c };
@@ -63,8 +67,12 @@ Prep.ready(function (R) {
   function index(list) {
     return '<ul class="index">' + list.map(function (p) { return '<li' + (p.imp ? ' data-imp="' + p.imp + '"' : '') + '><a href="#' + p.id + '">' + dot(p.imp) + fmt(p.title.split(':')[0]) + '</a></li>'; }).join('') + '</ul>';
   }
-  if (read.length) section('read', 'Read', P.mins(M.minutes(id)) + ' for the important parts' + (k.more && k.less ? ', ' + P.mins(k.less) + ' for the rest' : ''),
+  if (read.length) section('read', 'Read', P.mins(k.more || rest) + ' for the important parts' + (k.more && rest > 0 ? ', ' + P.mins(rest) + ' for the rest' : ''),
     (read.length > 2 ? '<div class="card index-card">' + index(read) + '</div>' : '') + read.map(draw).join(''), read.map(function (p) { return { id: p.id, t: p.title.split(':')[0] }; }));
+  if (drill.length) section('drill', 'Say it out loud: follow-up chains',
+    (dm ? P.mins(dm[0]) + ' for the More important chains' + (dm[1] > dm[0] ? ', ' + P.mins(dm[1] - dm[0]) + ' for the rest' : '') + '. ' : '') +
+    'The interviewer keeps asking until you stop. Answer each opening out loud, then the follow-ups. Less important and Can skip chains are optional.',
+    drill.map(draw).join(''), drill.map(function (p) { return { id: p.id, t: p.title.replace(/^Follow-up chains: |: (a )?follow-up chains?$/i, '') }; }));
   if (cases.length) section('cases', 'Cases', 'Say your order of checks first, then open it.', '<div class="card"><ol class="rows">' + cases.map(function (x) { return pen(x.g).scenario(x.c); }).join('') + '</ol></div>');
   var links = M.split(s.also).map(function (ref) {
     var i = ref.indexOf('#'), key = i < 0 || ref.slice(i + 1).indexOf('p-') === 0 ? ref : ref.slice(0, i) + '#t-' + ref.slice(i + 1), p = PL[key];
@@ -92,7 +100,7 @@ Prep.ready(function (R) {
   function tickBox() { return '<label class="check tick">' + M.box(id) + '<span><b>I can do this</b> <span class="small muted" data-stat></span></span></label>'; }
   var filter = '<button type="button" class="small" data-tool="more" aria-pressed="false">Only More important</button>', tools = '<div class="iv-tools">' + filter + '<button type="button" class="small" data-tool="open" aria-pressed="false">Open all answers</button></div>';
   var top = crumb + '<h1>' + esc(s.name) + '</h1><div class="card goal"><span class="eyebrow">What you should be able to do</span><p class="what">' + esc(s.can) + '</p>' + tickBox() +
-    (practice ? '<p class="small muted">Say it out loud first. If you can do it, go straight to the questions, and read only what you miss.</p><div class="row">' + practice + '</div>' : '') + '</div>' + (read.length > 1 || cases.length ? tools : '');
+    (practice ? '<p class="small muted">Say it out loud first. If you can do it, go straight to the questions, and read only what you miss.</p><div class="row">' + practice + '</div>' : '') + '</div>' + (read.length > 1 || cases.length || drill.length ? tools : '');
   var next = step(pos + 1, 'Next: '), end = '<div class="card goal end">' + tickBox() + '<div class="row">' + (next ? next.replace('<a ', '<a class="btn primary" ') : '') +
     (sh ? '<a class="btn" href="' + esc(M.sheetHref(at.job, at.round)) + '">Back to the study sheet</a>' : '<a class="btn" href="' + esc(P.href('subjects.html#' + G.id)) + '">All subjects</a>') + (practice ? practice.replace(next ? ' primary' : '\u0000', '') : '') + '</div></div>';
   var side = nav.map(function (x, i) {

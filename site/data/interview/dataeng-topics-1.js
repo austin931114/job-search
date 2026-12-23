@@ -1,7 +1,8 @@
 // Data engineer interviews, part 3: data models. The method, five worked product models, bridge tables, SQL on your own
-// model, table layout past 1 TB, type 2 loads, and a cumulative history table.
+// model, table layout past 1 TB, type 2 loads and a star kept fresh within minutes, and a cumulative history table.
 // why: the evidence behind the tag ("our count" is the 74 rows of the data engineering question bank). more: how it works.
-// next: the follow-up chain, in the order an interviewer goes deeper. Every SQL example was run in SQLite on made-up data.
+// next: the follow-up chain, in the order an interviewer goes deeper. Every SQLite example was run on made-up data; the
+// Snowflake task graph in scd2 is checked against the docs, not run.
 (function () {
   var G = window.INTERVIEW.dataeng;
   G.topicGroups = [
@@ -55,7 +56,7 @@
       see: "bi#t-star design#t-datamodel" },
 
     { id: "rides", group: "model", imp: "more", title: "Worked model: ride sharing",
-      why: "The product named most often in our count: Meta three times (DE-020, DE-036, DE-038) and Uber twice (DE-022, DE-074). [[b_dd_meta]] [[b_aced_meta2]] [[b_dd_uber]] The follow-ups named were one driver to many rides, many to many riders and requests, indexes, and bucketing past 1 TB.",
+      why: "The product named most often in our count: Meta three times (DE-020, DE-036, DE-038) and Uber twice (DE-022, DE-074). [[b_dd_meta]] [[b_aced_meta2]] [[b_dd_uber]] The follow-ups named were one driver to many rides, many to many riders and requests, indexes, and bucketing past 1 TB. One Meta round began with a KPI for a product and how to improve it, then the ride model (DE-038).",
       what: "Two processes, two fact tables: ride requests and completed trips. Riders, drivers, vehicles and cities around them, with the vehicle kept as type 2, so a trip shows the car used that day.",
       q: "Design the tables for a ride sharing app: riders, drivers, vehicles, trips and payments.",
       a: "I would separate the two things that happen. A rider asks for a ride, and some requests become trips. So fact_ride_request has one row per request, with the rider, city, time and status, such as completed, cancelled or no driver found. fact_trip has one row per completed trip, with the request id, driver, vehicle, city, start and end times, and the fare. The request id on the trip is unique, so each request has at most one trip, and match rate is trips over requests. Drivers and riders are both people, so one user table holds both, and a driver table adds the driver details. A driver can change cars, so the vehicle table is type 2: a new row with a new surrogate key when the car changes, and the trip stores that key. Then an old trip still shows the car used that day. Shared rides put several riders on one trip, so a trip_rider table links them, with each rider's share of the fare. Payments get their own table, one row per charge or refund, because a tip or refund can come later.",
@@ -84,13 +85,13 @@
       ],
       next: [
         { q: "Top two drivers in each city last week?", a: "Count trips per city and driver, then number them with `row_number() over (partition by city_id order by trips desc, fares desc)` and keep 1 and 2. In the test, city 1 gave driver 10 with 3 trips and $60, then driver 11 with 2 trips and $38 (tested). The second sort column breaks ties the same way on every run." },
-        { q: "Which indexes, or which clustering?", a: "In the app database, index trip on driver_id and request_id. In the warehouse, lay trips out by date first, because almost every question filters on dates, then by city." },
-        { q: "How does it scale past 1 TB?", a: "Partition trips by day, and cluster or bucket by city or driver. The topic Partitioning, clustering and bucketing past 1 TB has the rules." },
-        { q: "Where does surge pricing go?", a: "On the trip, as the multiplier used, because that was true at that moment. A separate table can hold surge by zone and minute for anyone who studies pricing." }
+        { q: "Which indexes or clustering, and what changes past 1 TB?", a: "In the app database, index trip on driver_id and request_id. In the warehouse, partition trips by day, because almost every question filters on dates, then cluster or bucket by city or driver. The topic Partitioning, clustering and bucketing past 1 TB has the rules." },
+        { q: "Where does surge pricing go?", a: "On the trip, as the multiplier used, because that was true at that moment. A separate table can hold surge by zone and minute for anyone who studies pricing." },
+        { q: "Pick one KPI for this app and say how you would improve it.", a: "Take completed trips and split it into its parts: requests, times the share that find a driver, times the share of those not cancelled. Find the part with the most room, say riders who cancel when the pickup estimate passes 10 minutes, and propose one change, such as a more exact estimate. Give a success number and a guardrail, such as driver earnings per hour, and test it by city and hour rather than by rider, because riders in one city share the same drivers. Last, say how the model measures it: ride_request needs the time a driver was found, if it is not there yet." }
       ],
       s: "b_dd_meta b_aced_meta2 b_dd_uber",
       terms: ["surrogate-key", "fact-grain", "scd-type-2"],
-      see: "bi#t-star" },
+      see: "bi#t-star analytics#t-pr-north analytics#t-ab-network" },
 
     { id: "bookings", group: "model", imp: "more", title: "Worked model: property bookings and prices",
       why: "Airbnb, twice in our count (DE-032, DE-033), with follow-ups on keys, normalizing, partitioning for scale, type 2 history for prices, and then SQL on the model. [[b_dd_abnb]]",
@@ -349,8 +350,8 @@
       terms: ["partition-key", "liquid-clustering", "snowflake-clustering-key", "parquet"] },
 
     { id: "scd2", group: "model", imp: "more", title: "Type 2 loads, late changes and early facts",
-      why: "Amazon asked for a type 2 customer dimension tracking address and Prime status, with late records and facts pointing at surrogate keys (DE-017). SCD types came up again in a 2026 Amazon ETL round (DE-049), early arriving facts in another Amazon report (DE-071), and type 2 history for prices at Airbnb (DE-032). [[b_dd_amzn]] [[b_lc_amzn]] [[b_gd_amzn_model]] [[b_dd_abnb]]",
-      what: "The two-step load that closes changed rows and adds new ones, how to make it safe to rerun, and what to do when a change arrives late or a fact arrives before its customer row. The topic Slowly changing dimensions, types 1, 2 and 3 explains the types themselves.",
+      why: "Amazon asked for a type 2 customer dimension tracking address and Prime status, with late records and facts pointing at surrogate keys (DE-017). SCD types came up again in a 2026 Amazon ETL round (DE-049), early arriving facts in another Amazon report (DE-071), and type 2 history for prices at Airbnb (DE-032). Meta asked for a star schema for near real time transaction analytics in a cloud warehouse (DE-068). [[b_dd_amzn]] [[b_lc_amzn]] [[b_gd_amzn_model]] [[b_dd_abnb]] [[b_ph_meta]]",
+      what: "The two-step load that closes changed rows and adds new ones, how to make it safe to rerun, and what to do when a change arrives late or a fact arrives before its customer row, and how the same loads keep a star fresh within minutes. The topic Slowly changing dimensions, types 1, 2 and 3 explains the types themselves.",
       q: "Build a type 2 customer dimension that tracks address and Prime status. How do you load it each day?",
       a: "Each day I compare today's extract with the current rows of the dimension, by customer id. The load has two steps in one transaction. First, an update closes every current row whose tracked columns changed: it sets valid to to today and the current flag to false. Second, an insert adds a new current row for every customer in the extract who now has no current row. That covers both changed and brand new customers, and each new row gets a new surrogate key. The compare must be null safe. If an old value is null, a plain not-equals returns null, not true, and the change is missed, so in Snowflake I use IS DISTINCT FROM. The load is safe to rerun: in my test, the first run ended with six rows, three old and three new, and a second run still left six. Facts look up the surrogate key whose dates cover the order date. So an order from October points to the Herndon address, even though the customer lives in Vienna now.",
       basis: "sample",
@@ -361,13 +362,23 @@
           ["Reston, inserted with new key 7", "2026-10-15", "2026-11-01"],
           ["Vienna, current", "2026-11-01", "(empty)"]
         ] },
-        "After the split, the facts dated October 15 to November 1 are pointed at the new key. Sales by city went from Herndon 65 and Reston 110 to Herndon 40 and Reston 135, and Vienna stayed at 30 (tested). Kimball's rule for a late type 2 change is the same: insert the row, then restate the facts in its date range. [[kb_late]]"
+        "After the split, the facts dated October 15 to November 1 are pointed at the new key. Sales by city went from Herndon 65 and Reston 110 to Herndon 40 and Reston 135, and Vienna stayed at 30 (tested). Kimball's rule for a late type 2 change is the same: insert the row, then restate the facts in its date range. [[kb_late]]",
+        { title: "Near real time: the same loads every few minutes", items: [
+          "Dimensions load first, then facts, so each new fact finds its key. In Snowflake a task graph does this: the root task holds the schedule, and a task created AFTER it runs only when it succeeds. [[sf_graphs]]",
+          "Facts append in small batches and look up the key valid at the event time. A customer not seen yet gets a placeholder, so the sale loads on time. [[kb_late]]",
+          "The dimension load fills placeholders in place before its two steps. Otherwise the two steps see a change from Unknown, close the placeholder and open a new version, and the early facts keep pointing at Unknown.",
+          "Attributes that change rarely, or that no report needs within minutes, can be type 1 and fixed in the nightly batch.",
+          "Dashboard totals sit in a dynamic table with a target lag of at least 60 seconds. The lag is a goal you can state, not a guarantee. [[sf_createdt]]"
+        ] },
+        { title: "Facts with the key valid at the sale time, and placeholders (tested in SQLite)", code: "-- step 1: a placeholder for each customer the dimension has not seen yet\ninsert into dim_customer (customer_id, city, prime, valid_from, valid_to, is_current, is_inferred)\nselect distinct n.customer_id, 'Unknown', null, '1900-01-01', null, 1, 1\nfrom new_sales n\nwhere not exists (select 1 from dim_customer d where d.customer_id = n.customer_id);\n\n-- step 2: append each new sale with the key valid at the sale time\ninsert into fact_sales (sale_id, customer_sk, sold_at, amount)\nselect n.sale_id, d.customer_sk, n.sold_at, n.amount\nfrom new_sales n\njoin dim_customer d\n  on d.customer_id = n.customer_id\n and n.sold_at >= d.valid_from\n and (d.valid_to is null or n.sold_at < d.valid_to)\nwhere not exists (select 1 from fact_sales f where f.sale_id = n.sale_id);\n\n-- the dimension load, step 0: fill placeholders in place, before its two steps\nupdate dim_customer\nset city  = (select s.city  from stg_customer s where s.customer_id = dim_customer.customer_id),\n    prime = (select s.prime from stg_customer s where s.customer_id = dim_customer.customer_id),\n    is_inferred = 0\nwhere is_inferred = 1\n  and customer_id in (select customer_id from stg_customer);", note: "Four sales, one from a customer, C9, that the dimension had not seen. Two runs of the batch left 4 facts worth 140 and one placeholder, not 8 facts, because of the not exists. The October sale got the Herndon key and the November sale the Vienna key. When C9's row arrived, step 0 turned Unknown 60 into Fairfax 60 with no fact reloaded and no new version. Without step 0, the 60 stayed under Unknown (tested)." },
+        { title: "The schedule in Snowflake: dimensions, then facts (checked against the docs, not run)", code: "-- the root task holds the schedule; it runs if either stream has rows\ncreate or replace task load_dims\n  warehouse = transform_wh\n  schedule = '5 MINUTE'\n  when system$stream_has_data('customer_changes')\n    or system$stream_has_data('sales_changes')\nas\n  call load_dim_customer();  -- step 0, then the two steps\n\n-- runs only after load_dims succeeds\ncreate or replace task load_facts\n  warehouse = transform_wh\n  after load_dims\nas\n  call load_fact_sales();  -- begin transaction, the two inserts, commit\n\n-- totals for the dashboard, aiming to stay within 5 minutes of the facts\ncreate or replace dynamic table sales_by_city_hour\n  target_lag = '5 minutes'\n  warehouse = transform_wh\nas\n  select d.city, date_trunc('hour', f.sold_at) as sale_hour,\n         sum(f.amount) as amount\n  from fact_sales f\n  join dim_customer d on d.customer_sk = f.customer_sk\n  group by d.city, date_trunc('hour', f.sold_at);\n\n-- resume the whole graph at once\nselect system$task_dependents_enable('load_dims');", note: "The root task's WHEN tests both streams with OR. If the root is skipped, the rest of the graph does not run, so a test on the customer stream alone would hold back sales whenever no customer changed. [[sf_createtask]] [[sf_graphs]] The fact procedure wraps its two inserts in one explicit transaction, so both read the same rows from the stream, and the stream moves on only when it commits. [[sf_streams]] [[sf_txn]] The topic Snowflake streams, tasks, Snowpipe, Time Travel, clones and sharing explains streams and tasks." }
       ],
       breaks: [
         "A plain `<>` compare, which misses a change from or to null.",
         "Closing the old row and inserting the new one in separate transactions, so a failure leaves a customer with no current row.",
         "Facts that hold only the natural key, so every query needs a date-range join.",
-        "Rebuilding the whole dimension from today's extract, which throws away all history."
+        "Rebuilding the whole dimension from today's extract, which throws away all history.",
+        "Leaving a fact's key empty when its customer has not arrived, which drops the fact from inner joins, so totals fall and nobody notices."
       ],
       checks: [
         "**Natural key**: the source's id (customer_id). **Surrogate key**: the warehouse's id for one version.",
@@ -376,12 +387,12 @@
       ],
       next: [
         { q: "A fact arrives before its customer row. What do you load?", a: "Insert a placeholder customer row with the natural key and unknown attributes, give the fact that surrogate key, and load the fact on time. When the real row arrives, overwrite the placeholder in place, because it was never a real version. [[kb_late]]" },
-        { q: "Why not leave the fact's key empty?", a: "An empty key drops the fact from inner joins, so totals fall and nobody notices. A placeholder keeps totals right and shows up as unknown in reports." },
         { q: "Which columns are type 2?", a: "Only those where the business wants the value at the time, here the address and Prime status. Others, such as a corrected spelling, can be overwritten. [[kb_type2]]" },
-        { q: "How would dbt do it?", a: "A snapshot with the timestamp or check strategy runs the same two steps, and a full refresh does not wipe its history. The topic Snapshots covers its columns and deletes. [[dbt_snap]]" }
+        { q: "How would dbt do it?", a: "A snapshot with the timestamp or check strategy runs the same two steps, and a full refresh does not wipe its history. The topic Snapshots covers its columns and deletes. [[dbt_snap]]" },
+        { q: "Now keep the star fresh within minutes, not daily.", a: "Run the same loads every few minutes in a task graph, dimensions first, then facts. Facts append and look up the key valid at the event time, or a placeholder, and the dimension load fills placeholders in place before its two steps. Rarely changing attributes can be type 1 and fixed nightly, and dashboard totals sit in a dynamic table with a target lag. [[sf_graphs]] [[sf_dt]]" }
       ],
-      s: "kb_type2 kb_late sf_distinct dbt_snap b_dd_amzn b_lc_amzn b_gd_amzn_model b_dd_abnb",
-      terms: ["scd-type-2", "surrogate-key", "natural-key", "late-arriving-fact"],
+      s: "kb_type2 kb_late sf_distinct dbt_snap sf_graphs sf_createtask sf_createdt sf_dt sf_streams sf_txn b_dd_amzn b_lc_amzn b_gd_amzn_model b_dd_abnb b_ph_meta",
+      terms: ["scd-type-2", "surrogate-key", "natural-key", "late-arriving-fact", "snowflake-task", "snowflake-dynamic-table"],
       see: "bi#t-scd bi#t-snapshots" },
 
     { id: "cumulative", group: "model", imp: "less", title: "A cumulative history table",

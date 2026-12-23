@@ -9,26 +9,28 @@
     {
       id: "d-stream", group: "design", imp: "more",
       title: "A streaming chatbot that switches models at a rate limit",
-      why: "Asked as a 45-minute design round at Distyl (stream the answers, and switch to another model when the token rate limit is hit), and as a large-scale streaming feature at OpenAI (AI-016, AI-059) [[distyl_sr]] [[openai_app]]. BJAK's finance agent posting asks for fallback flows [[depth]]. Only 2 rows in our count, but it tests rate limits, retries and streaming in one question, and our coverage check found no design for it on this site [[cov]].",
+      why: "Asked as a 45-minute design round at Distyl (stream the answers, and switch to another model when the token rate limit is hit), and as a large-scale streaming feature at OpenAI (AI-016, AI-059) [[distyl_sr]] [[openai_app]]. BJAK's finance agent posting asks for fallback flows [[depth]]. Only 2 rows in our count, but it tests rate limits, retries and streaming in one question, and our coverage check found no design for it on this site [[cov]]. Designing a model playground, credited to OpenAI in a prep guide (AI-096), reuses the same streaming path [[aced_ai]].",
       what: "Streaming sends the answer to the user piece by piece as the model writes it. A fallback switches to a second model when the first one is rate limited or overloaded. The hard part is when to switch: before the first token it is easy, in the middle it is not.",
       terms: ["tpm-quota", "token-bucket", "retry-after", "exponential-backoff", "model-routing"],
       see: "design#t-ratelimits design#t-retries",
       table: { head: ["Signal", "What it means", "What the app does"], rows: [
         ["429 with a `retry-after` header", "Over a rate limit: requests, input tokens or output tokens per minute", "If the wait is short, wait and retry. Otherwise send the request to the fallback model before streaming starts [[c_rl]]."],
-        ["429 with no `retry-after`, on Claude", "The spend limit was reached", "Retries fail until access resumes, so fall back to another provider or tell the user [[c_rl]]."],
+        ["429 whose `error.details.error_code` is `enforced_spend_limit_reached`, on Claude", "The monthly spend limit was reached. This reply has no `retry-after` header.", "Retries fail until access resumes, so fall back to another provider or tell the user [[c_rl]]."],
+        ["429 whose error code is `ramp_limit_exceeded`, on Claude", "Traffic to one model rose too fast, even under the rate limit", "Wait the `retry-after` time, then raise traffic by at most one step a minute. Moving all traffic to the fallback model at once can cause this [[c_rl]]."],
         ["529 on Claude, 503 on OpenAI", "The provider is overloaded", "Retry with backoff, then fall back [[c_errors]] [[o_rl]]."],
-        ["An error event in the middle of a stream", "The stream broke after some text was sent", "Keep the partial text and mark it incomplete. Continue or resend, but never switch models silently in mid-sentence [[c_stream]]."]
+        ["An error event in the middle of a stream", "The stream broke after some text was sent", "Keep the partial text and mark it incomplete. Continue or resend, but never switch models silently in mid-sentence. With structured outputs or strict tools, always resend [[c_stream]]."]
       ] },
       more: [
         "Claude measures rate limits in requests, input tokens and output tokens per minute for each model class, with a token bucket that refills all the time instead of resetting each minute [[c_rl]].",
         "The fallback is your code. Claude's server-side fallback covers refusals only, and a rate limit, an overload or a server error comes back as usual, with no fallback [[c_fallback]].",
         "Stay under the limit in the first place: count tokens per minute for the whole fleet, queue requests at peaks, cache the fixed part of the prompt (on Claude, cache reads do not count toward the input token limit), and set `max_tokens` to what you need [[c_rl]].",
-        "Claude's streaming docs: an error can arrive as an event in the middle of the stream, such as `overloaded_error`. To recover, keep the partial response, and on Claude 4.6 and later models ask the model to continue from it [[c_stream]]."
+        "Claude's streaming docs: an error can arrive as an event in the middle of the stream, such as `overloaded_error`. To recover, keep the partial response, and on Claude 4.6 and later models ask the model to continue from it. A stream with structured outputs or strict tools is the exception: throw the partial output away and send the request again. Tool use and thinking blocks cannot be partly recovered [[c_stream]]."
       ],
       breaks: [
         "Retrying forever on 429 while the user waits.",
         "Switching models in the middle of a streamed answer, so the second model's text does not match the first.",
         "A fallback model that was never run on the test set. It fails at the worst moment.",
+        "Moving all traffic to the fallback model in one second, which can hit its ramp limit [[c_rl]].",
         "Each server counting its own tokens, so the fleet together goes over the shared limit."
       ],
       checks: [
@@ -42,9 +44,10 @@
       next: [
         { q: "Why switch only before the first token?", a: "Once text is on screen, a second model would continue another model's sentence, in another style and maybe with other facts. Before the first token, the user cannot tell." },
         { q: "How do you count tokens before the call?", a: "Estimate from the text, or use the provider's token counting endpoint, then correct your count from the usage numbers that come back with the reply [[c_ctx]]." },
-        { q: "Do OpenAI and Claude limit you the same way?", a: "Mostly. Both limit requests and tokens per minute and return 429. OpenAI also has daily limits, and may send retry-after on both 429 and 503 [[o_rl]]. Read each provider's page, because the details differ." }
+        { q: "Do OpenAI and Claude limit you the same way?", a: "Mostly. Both limit requests and tokens per minute and return 429. OpenAI also has daily limits, and may send retry-after on both 429 and 503 [[o_rl]]. Read each provider's page, because the details differ." },
+        { q: "How would you design a model playground, where people try prompts on different models?", a: "Use the same streaming path, plus a settings panel built from what each model accepts, since some current models reject temperature outright [[c_sampling]]. Add saved prompts with versions and share links, side-by-side runs on two models, and the tokens and cost of each run. Keep API keys on the server, scoped to a project, with rate limits per user, and offer a button that shows the API call for the current settings." }
       ],
-      s: "c_rl c_errors c_fallback c_stream o_rl distyl_sr"
+      s: "c_rl c_errors c_fallback c_stream o_rl c_sampling distyl_sr aced_ai"
     },
     {
       id: "d-lb", group: "design", imp: "less",
@@ -202,9 +205,10 @@
       basis: "sample",
       next: [
         { q: "How do you show progress?", a: "The job record holds pages done and pages total. The client checks it every few seconds, or listens on a stream." },
-        { q: "What about harmful or broken files?", a: "Scan uploads before parsing, check the file type from its content and not its name, and parse in a sandbox with limits on memory and time." }
+        { q: "What about harmful or broken files?", a: "Scan uploads before parsing, check the file type from its content and not its name, and parse in a sandbox with limits on memory and time." },
+        { q: "The job is video generation on GPUs. What changes?", a: "GPU workers take jobs from a queue with priorities, and a quota per user keeps one user from filling it. Each job gets a cost estimate in GPU seconds before it is accepted, and long jobs save checkpoints. A failed worker's job is retried under the same job id, so it does not run twice. The result goes to object storage, and the user gets a signed link that expires, by checking the job or through a webhook." }
       ],
-      s: "c_ctx c_batch c_models aced_ai"
+      s: "c_ctx c_batch c_models aced_ai openai_app"
     },
     {
       id: "d-cost", group: "design", imp: "more",
@@ -374,6 +378,11 @@
         ["Top-p", "Samples only from the smallest set of tokens whose probabilities add up to p", "Cutting off odd, unlikely tokens"],
         ["Top-k", "Samples only from the k most likely tokens", "The same, with a fixed count"]
       ] },
+      ex: {
+        label: "Greedy and beam search on a made-up model (tested with python3 -I)",
+        code: "import math\n\ndef next_probs(seq):                              # a made-up model: probabilities of the next token\n    table = {(): {\"A\": 0.5, \"B\": 0.4, \"<end>\": 0.1},\n             (\"A\",): {\"x\": 0.4, \"y\": 0.3, \"<end>\": 0.3},\n             (\"B\",): {\"z\": 0.9, \"<end>\": 0.1}}\n    return table.get(tuple(seq), {\"<end>\": 1.0})\n\ndef greedy(max_len=5):\n    seq = []\n    while len(seq) < max_len and (not seq or seq[-1] != \"<end>\"):\n        probs = next_probs(seq)\n        seq.append(max(probs, key=probs.get))     # always the single most likely token\n    return seq\n\ndef beam(width=2, max_len=5, alpha=1.0):\n    beams, done = [([], 0.0)], []                 # (tokens, sum of log probabilities)\n    while beams:\n        grown = [(seq + [t], lp + math.log(p))\n                 for seq, lp in beams for t, p in next_probs(seq).items()]\n        grown.sort(key=lambda b: b[1], reverse=True)\n        beams = []\n        for seq, lp in grown[:width]:             # keep only the best `width`\n            (done if seq[-1] == \"<end>\" or len(seq) == max_len else beams).append((seq, lp))\n    # divide by length ** alpha, so that short answers do not win only for being short\n    return max(done, key=lambda b: b[1] / len(b[0]) ** alpha)\n\nprint(greedy())                                   # ['A', 'x', '<end>']  p = 0.5 * 0.4 = 0.20\nseq, lp = beam()\nprint(seq, round(math.exp(lp), 2))                # ['B', 'z', '<end>'] 0.36",
+        note: "Greedy takes A first, because 0.5 beats 0.4, and ends with a sequence of probability 0.20. Beam search with width 2 keeps B alive and finds B z, probability 0.36. Dividing the summed log probability by the length stops short answers from winning just for being short. A prep site credits Cresta with asking for this design [[ph_llm]]."
+      },
       more: [
         "Check the provider before you set them. On 2026-12-23, Claude's API version 2026-10-21 accepts no temperature, top_p or top_k on any model. On the older version 2023-06-01, Claude 4.7 and later models accept only temperature 1 and top_p 0.99, and sending temperature and top_p together returns an error on every model [[c_sampling]].",
         "Hugging Face's generation docs list greedy search as the default in its library, and note that greedy breaks down on longer text because it starts to repeat itself [[hf_gen]].",
@@ -395,7 +404,7 @@
         { q: "What is the difference between greedy decoding and beam search?", a: "Greedy takes the single most likely token at each step. Beam search keeps several partial answers and picks the one with the highest overall probability, which suits tasks tied closely to the input, such as describing an image or speech recognition [[hf_gen]]." },
         { q: "How would you make output more creative?", a: "Ask for several distinct options, give a style or a persona, show a varied example, and raise the temperature a little where the model allows it. Then judge the results on a small test set." }
       ],
-      s: "c_sampling hf_gen tridiagonal"
+      s: "c_sampling hf_gen tridiagonal ph_llm"
     },
     {
       id: "b-embed", group: "basics", imp: "more",
@@ -543,9 +552,10 @@
       next: [
         { q: "What is LoRA, in one breath?", a: "A cheap way to fine-tune: freeze the weights and learn each change as the product of two small matrices, so you train and store far fewer numbers [[lora]]." },
         { q: "Fine-tuning or synthetic data?", a: "Synthetic data is a way to get examples, for a fine-tune or for a test set. Check a sample by hand, and never test on data made the same way as the training data, or the score misleads you." },
-        { q: "How would you prove a fine-tune was worth it?", a: "The same test set and graders: compare the tuned model with the best prompt-only and RAG versions on score, cost per task and latency. Keep it only if it wins by enough to pay for the upkeep." }
+        { q: "How would you prove a fine-tune was worth it?", a: "The same test set and graders: compare the tuned model with the best prompt-only and RAG versions on score, cost per task and latency. Keep it only if it wins by enough to pay for the upkeep." },
+        { q: "A provider asks you for a strategy for its fine-tuning product. Where do you start?", a: "Start from what changed: OpenAI shut down self-serve fine-tuning on 2026-12-15 and now points customers to few-shot prompting [[o_optim]], so a strategy has to show where tuning still wins. Aim it at narrow, high-volume tasks where a small tuned model matches a large prompted one at lower cost, and build the proof in, with an eval that compares the tuned model with the best prompt on the customer's own test set. Then cover the data rules, since customers send their own data, and price it on the saving." }
       ],
-      s: "o_optim c_promptov lora aced_pm"
+      s: "o_optim c_promptov lora aced_pm aced_ai"
     },
     {
       id: "b-lab", group: "basics", imp: "less",

@@ -1,6 +1,6 @@
 # Interview Intel: Sereact, Customer Success Manager, North America
 
-**URL:** https://jobs.ashbyhq.com/sereact/6b930054-a810-4321-8709-5863474c2ba0
+**URL:** https://jobs.ashbyhq.com/sereact/6b930054-a810-4321-8709-5863474c2ba0 (posting [1]; saved copy [2])
 **Legitimacy:** High Confidence
 **Report:** [169](../reports/169-sereact-2026-12-23.md)
 **Tracker:** #169, score 3.3/5, status Applied (as of 2026-12-23); applied 2026-12-23, batch 5 ([4])

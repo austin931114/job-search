@@ -1,8 +1,9 @@
 // Data engineer interviews, part 5: the tools. Snowflake (a query that slowed as the table grew; streams, tasks, Snowpipe,
 // Time Travel, clones and sharing), dbt incremental models, Spark, Kafka, and the lakehouse with its medallion layers.
 // Vendor facts were checked on the vendors' pages on 2026-12-23. Snowflake, dbt and Spark code was not run.
-// Kept out on purpose (another part of the site covers them): MapReduce, MSK, Dataset against DataFrame against RDD,
-// merge on read against copy on write, and Lake Formation.
+// Kept out on purpose (another part of the site covers them): MapReduce internals, MSK, Dataset against DataFrame
+// against RDD, merge on read against copy on write, and Lake Formation. The one Hadoop follow-up in spark is only about
+// when to choose it. Azure Data Factory gets one follow-up and one term in dbtinc, at awareness level.
 (function () {
   var G = window.INTERVIEW.dataeng;
   G.topics = (G.topics || []).concat([
@@ -85,7 +86,7 @@
         { q: "What happens if nobody reads a stream for weeks?", a: "It goes stale once its offset is older than the table's retention period. Snowflake extends retention for an unread stream, up to 14 days by default; after that the stream must be recreated and the gap reloaded. [[sf_streams]]" },
         { q: "How does Snowpipe avoid loading a file twice?", a: "It keeps load metadata on each file's path and name for 14 days and skips files it has loaded. A file staged again after that can load twice, so the target still needs a dedupe key. [[sf_pipe]]" },
         { q: "Who pays for a share?", a: "The provider pays for storage, and for any reader accounts it creates. The consumer pays only for the compute it uses to query. [[sf_share]]" },
-        { q: "Merge live point of sale sales with history?", a: "Stream the sales in with Snowpipe Streaming or the Kafka connector, keep history in a clustered table, and merge with a stream and a task, or define a dynamic table over both with a target lag. [[sf_dt]]" }
+        { q: "Merge live point of sale sales with history?", a: "Stream the sales in with Snowpipe Streaming or the Kafka connector, keep history in a clustered table, and merge with a stream and a task, or define a dynamic table over both with a target lag. [[sf_dt]] The topic Type 2 loads, late changes and early facts shows the order of loads that keeps a star schema fresh within minutes." }
       ],
       s: "sf_streams sf_tasks sf_atbefore sf_tt sf_pipe sf_clone sf_clonestore sf_share sf_dt sf_spstream sf_kafka b_gd_accenture b_gd_snowcons b_dd_snow",
       terms: ["snowflake-stream", "snowflake-task", "snowflake-time-travel", "snowpipe", "snowflake-zero-copy-clone", "snowflake-dynamic-table", "snowflake-load-metadata"] },
@@ -123,20 +124,21 @@
         "**is_incremental()**: true when the table exists, the model is incremental, and no full refresh was asked for.",
         "**unique_key**: the column or columns that name one row. They must not be null.",
         "**incremental_predicates**: extra filters on the target, so the merge reads less of it.",
-        "**microbatch**: a strategy that processes the data in time batches."
+        "**microbatch**: a strategy that processes the data in time batches.",
+        "**Azure Data Factory**: Microsoft's cloud service that moves and transforms data with pipelines of activities. Microsoft calls Data Factory in Microsoft Fabric its next generation. [[adf_intro]]"
       ],
       next: [
         { q: "merge or delete+insert?", a: "merge updates matching rows and inserts the rest, by key. delete+insert removes the matching keys and inserts the new rows, which can be faster when whole periods change. Both depend on a correct key. [[dbt_strat]]" },
         { q: "How do you rebuild one month without a full refresh?", a: "Pass the start and end dates as variables and use them in the incremental filter, or use the microbatch strategy, which processes the data in time batches. Run it as a backfill with its own limits." },
-        { q: "What problems have you hit?", a: "Pick real ones: late rows lost by a `>` filter, a merge that slowed as the target grew until predicates were added, duplicates from a key with nulls. Say how you found each one." },
+        { q: "What problems have you hit with Data Factory, Snowflake and dbt?", a: "Tell one problem of your own as cause, fix, and the check that now catches it, such as late rows lost by a `>` filter, or a merge that slowed until predicates were added. If Data Factory is in your story, use its words: a pipeline groups activities, a Copy activity moves data, linked services hold the connections, and triggers start runs. If you have not used it, say so plainly, then map it to what you know: a pipeline is close to an Airflow DAG, and an activity to a task. [[adf_intro]]" },
         { q: "How do you test it?", a: "Unique and not null on the key, a unit test with given input rows and the expected output, and a row count compared with the source for recent days. [[dbt_unit]]" }
       ],
-      s: "dbt_inc dbt_strat dbt_unit b_gd_paperless b_gd_tala b_gd_das42",
+      s: "dbt_inc dbt_strat dbt_unit adf_intro b_gd_paperless b_gd_tala b_gd_das42",
       terms: ["dbt-incremental-model", "dbt-unique-key", "dbt-incremental-strategy", "dbt-on-schema-change", "dbt-full-refresh"],
       see: "bi#t-incremental bi#t-snapshots" },
 
     { id: "spark", group: "tools", imp: "more", title: "Spark: shuffles, skew, joins and AQE",
-      why: "Netflix asked about broadcast joins and narrow against wide transformations (DE-028), Uber about skew and partitioning (DE-027), and a 2026 Amazon round about join types, hash and broadcast nested loop, and GROUP BY against window functions (DE-048). Spark is named in 5 of our 8 saved data engineer postings. [[b_dd_nflx]] [[b_dd_uber]] [[b_lc_amzn]]",
+      why: "Netflix asked about broadcast joins and narrow against wide transformations (DE-028), Uber about skew and partitioning (DE-027), and a 2026 Amazon round about join types, hash and broadcast nested loop, and GROUP BY against window functions (DE-048). Google asked when you would use Hadoop instead of PySpark (DE-014). Spark is named in 5 of our 8 saved data engineer postings. [[b_dd_nflx]] [[b_dd_uber]] [[b_lc_amzn]] [[b_aced_list]]",
       what: "A narrow transformation works on each partition alone. A wide one needs rows from many partitions, and causes a shuffle across the network. Most Spark tuning is about shuffles: avoid them, size them, and fix skew.",
       q: "Explain narrow and wide transformations, and how you would speed up a slow join.",
       a: "A narrow transformation, such as a filter or a map, needs only the rows in one partition, so Spark runs a chain of them together on each machine without moving data. A wide transformation, such as a group by or most joins, needs all rows with the same key in one place, so Spark shuffles: every task writes its rows out by key, and the next stage reads them over the network. The shuffle costs disk, serialization and network time, so it is usually where a slow job spends its time. For a slow join, I first check the sizes. If one side is small, a broadcast join sends it whole to every executor and skips the shuffle of the big side. Spark does this on its own below 10 MB, and a BROADCAST hint asks for it. If both sides are big, Spark uses a sort merge join, and then skew matters: one hot key can make one task run for an hour while the others finish in a minute. Adaptive query execution, on by default since Spark 3.2, splits skewed partitions in sort merge joins, and can switch to a broadcast join at run time once it sees the real sizes.",
@@ -151,7 +153,7 @@
         "Without an equality condition, Spark uses a broadcast nested loop join if one side can be broadcast, or a cartesian product for an inner join. [[spark_join_src]]",
         { title: "Hints and settings", items: [
           "Hint priority: `BROADCAST`, then `MERGE`, then `SHUFFLE_HASH`, then `SHUFFLE_REPLICATE_NL`. A hint is a request, not a guarantee, and `BROADCAST` ignores the size limit. [[spark_hints]]",
-          "`spark.sql.autoBroadcastJoinThreshold` is 10 MB by default, and `-1` turns automatic broadcast off. `spark.sql.shuffle.partitions` is 200. [[spark_tune]]"
+          "`spark.sql.autoBroadcastJoinThreshold` is 10 MB by default, and `-1` turns automatic broadcast off. `spark.sql.shuffle.partitions` is 200, and with AQE on, Spark merges small shuffle partitions after each stage using the real sizes, so the setting matters less. [[spark_tune]]"
         ] },
         { title: "Skew: AQE first, salting second", items: [
           "AQE treats a partition as skewed when it is more than 5 times the median and larger than 256 MB, and splits it. [[spark_tune]]",
@@ -176,9 +178,9 @@
         { q: "How do you see a shuffle?", a: "In the Spark UI, each shuffle starts a new stage, with shuffle write and read sizes. In `explain()`, an `Exchange` node marks it. [[spark_tune]]" },
         { q: "One task takes an hour, the others a minute. What is it?", a: "Skew on the join or group key. Count rows by key to find the hot ones, then let AQE split them, broadcast the other side if it is small, or salt the key." },
         { q: "repartition or coalesce?", a: "`repartition` always shuffles all the data to make balanced partitions. `coalesce` is meant for lowering the number of partitions, for example after a filter has made most of them small. [[spark_rdd]]" },
-        { q: "How many shuffle partitions?", a: "The default is 200. With AQE on, Spark merges small shuffle partitions after each stage using the real sizes, so the setting matters less. [[spark_tune]]" }
+        { q: "When would you still pick Hadoop MapReduce over Spark?", a: "Mostly when a team already runs Hive or MapReduce jobs that work, and rewriting them would cost more than it saves. For new batch work Spark is the usual choice: it can keep data in memory between steps, while chained MapReduce jobs write to storage in between, which the paper that introduced Spark names as the cost for iterative and interactive work. Often it is not a choice at all, because Spark uses Hadoop's client libraries for HDFS and YARN and can run on a YARN cluster. [[rdd_paper]] [[spark_overview]]" }
       ],
-      s: "spark_rdd rdd_paper spark_tune spark_hints spark_join_src spark_window_src b_dd_nflx b_dd_uber b_lc_amzn",
+      s: "spark_rdd rdd_paper spark_tune spark_hints spark_join_src spark_window_src spark_overview b_dd_nflx b_dd_uber b_lc_amzn b_aced_list",
       terms: ["spark-shuffle", "spark-data-skew", "spark-salting", "spark-broadcast-join", "spark-sort-merge-join", "adaptive-query-execution"] },
 
     { id: "kafka", group: "tools", imp: "more", title: "Kafka: partitions, consumer groups, lag and delivery",

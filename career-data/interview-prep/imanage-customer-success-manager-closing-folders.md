@@ -1,6 +1,6 @@
 # Interview Intel: iManage, Customer Success Manager, Closing Folders (West Coast)
 
-**URL:** https://job-boards.greenhouse.io/imanage/jobs/4563437009
+**URL:** https://job-boards.greenhouse.io/imanage/jobs/4563437009 (posting [1]; saved copy [2])
 **Legitimacy:** High Confidence
 **Report:** [167](../reports/167-imanage-2026-12-23.md)
 **Tracker:** #167, score 3.2/5, status Applied (as of 2026-12-23); applied 2026-12-23, batch 5 ([4])

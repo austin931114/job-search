@@ -226,6 +226,15 @@ Also at 4 dated rows each: why leaving (4 / 0 / 0, all-b01), strengths and self-
 
 Each fill ran `node tools/subject-picks.js`, `node check-data.js` and `node tests/serve-test.js` (42 passed, 0 failed every time). `check-data.js` reported problems each time, all in files other sessions were still writing, none in this work. The program and rounds passes opened their pages in a browser with a scratch answer log, and the supply pass checked its sections at tablet width (768 px). No console errors were reported. `behavioral.js` has no en dash or em dash.
 
+### 5.4 Fact and arithmetic review
+
+[review-new-content.md][review] checked the new material after the fills:
+- **Read:** all 71 quiz items, the 5 exercises, the 70 chains, the new check questions (9 in `pm.js`, 21 in `pm-rounds.js`, about 30 of the 66 recall checks in `dc-capacity.js`), and the 20 new prompts with the 23 deepened follow-up lists. About 300 calculations were worked out again in Node.
+- **Fixed by the review: 12 items.** The Risk Management Framework steps (Prepare was missing; Rev. 2 has seven steps). Who must give an informal change order (the contracting officer). Two texts that disagreed on correcting overbilling. The order of commissioning tests, in two places. Closed-transition transfer switch wording, in three places (it needs both sources live, so it applies on the return to utility). One z value. The arithmetic of one quiz option (fab-13). Which employers publish how they interview. The source of a question named in the pm-s15 tip.
+- **Fixed after the review by the coordinating session: 3 items.** The `pm-forecast` EAC example and its chain compared a bottom-up figure that included pending change work with earned value forecasts that left it out; both now compare the same scope. A worked example in `pm-changes` (an older block, not added today) now shows the CPI that gives its result.
+- **Listed, not changed: 6 items.** A Microsoft Project default that its source page does not state; claims from a GitLab page that could not be read; a judgment call on an OSHA example; Microsoft Purview data governance, which Microsoft is retiring (maintenance mode until 12 November 2027) and which `pm-techbasics` still names; "invoice" where the FAR clause says "voucher"; and one quiz item's source that was not opened.
+- **Its checks:** `subject-picks.js` wrote 216 subjects; `check-data.js` reported 60 problems, none in the reviewed files; `serve-test.js` passed 42 of 42.
+
 ## 6. Tag changes by frequency, and the rule for Can skip
 
 **4 existing blocks moved from Less important to More important**, all in `pm.js` and all by frequency: "Checking a schedule's health" (`pm-p6`), "Measuring EV honestly" (`pm-cost`), "Cash flow, billing and retainage" (`pm-changes`), and "Measure the impact: a time impact analysis" (`pm-delay`).
@@ -315,7 +324,7 @@ Grouped: **13 behavioral rows** (9 of them now targeted by prompts that await a 
 - **One site behind most behavioral rows.** 95 of the 121 dated behavioral rows come from aced.io, mostly big technology TPM loops. Only 1 row is from a sourcing role.
 - **Employers with no report found:** Alarm.com, Tevora, Hilton capital projects, Vultr, Eaton (program roles), MeridianLink, Fieldguide, ECRS, Keeper Security, TTM (buyer), Agilent (buyer), M.C. Dean (procurement agent), Microsoft (site procurement manager), MWAA, Nebius (logistics planning), Leidos, General Dynamics and Lockheed Martin (procurement), TSMC Arizona and Samsung Austin (industrial engineer), Expeditors, Holder, Vantage, CoreSite (behavioral), and county governments.
 - **Depth evidence.** The depth standard rests on 31 saved postings. They cluster (5 from M.C. Dean, 3 from Verizon), and no ISM primary document on buyer skills was read.
-- **The fact and arithmetic review of the new content is in progress.** `review-new-content.md` was not in the notes folder when this note was written, so nothing here reflects it.
+- **The fact and arithmetic review** checked the new material, not the question banks or the scores. Its results are in [5.4](#54-fact-and-arithmetic-review).
 
 ### 7.5 For other sessions
 
@@ -332,6 +341,7 @@ Grouped: **13 behavioral rows** (9 of them now targeted by prompts that await a 
 - A re-score of the behavioral rows that new prompts now target: 103, 59, C82, C83, P12, P13, P21, P34, P41, P42. Also the strengths, ethics and AI use rows in the behavioral bank.
 - pm-s01 is unchanged; all-b06 now carries the project walkthrough for every role.
 - From note 38: in 54 data center and capacity quiz items the right option is still the longest one. That was not addressed here.
+- The review's 6 listed points (section 5.4). Also check the 60-second answer in `pm-forecast`: the review named it with the EAC scope mix, but the fix table names only the block and the chain.
 
 ### 7.6 Time estimates not updated
 
@@ -358,7 +368,7 @@ All in `research_notes/Program and supply question bank/`:
 | [applied-pm-rounds.md][app-rounds] | Change log and re-scores for `pm-rounds.js` |
 | [applied-supply.md][app-sup] | Change log and re-scores for `dc-capacity.js`, with the second request |
 | [applied-behavioral.md][app-beh] | Change log, type verdicts and re-scores for `behavioral.js`, with the second pass |
-| `review-new-content.md` | The fact and arithmetic review. In progress, not yet in the folder |
+| [review-new-content.md][review] | The fact and arithmetic review of the new material, with the fixes made after it |
 
 [q-pm]: <../research_notes/Program and supply question bank/pm-tpm-questions.md>
 [q-ctrl]: <../research_notes/Program and supply question bank/controls-dc-questions.md>
@@ -375,3 +385,4 @@ All in `research_notes/Program and supply question bank/`:
 [app-rounds]: <../research_notes/Program and supply question bank/applied-pm-rounds.md>
 [app-sup]: <../research_notes/Program and supply question bank/applied-supply.md>
 [app-beh]: <../research_notes/Program and supply question bank/applied-behavioral.md>
+[review]: <../research_notes/Program and supply question bank/review-new-content.md>

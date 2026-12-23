@@ -542,7 +542,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "The three are nested, from the widest to the narrowest: AI, then machine learning, then deep learning, which is built on neural networks. Generative AI, which makes new text, images or code, relies on large foundation models trained on huge amounts of data. Interviews at Elastic and Snowflake asked about these terms, in search summaries of single reviews in our question bank.",
+    "e": "The three are nested, from the widest to the narrowest: AI, then machine learning, then deep learning, which is built on neural networks. Generative AI, which makes new text, images or code, relies on foundation models: large, general models trained on huge amounts of data. Interviews at Elastic and Snowflake asked about these terms, in search summaries of single reviews in our question bank.",
     "w": [
       "Machine learning is one part of AI, not all of it. And deep learning does far more than write text.",
       "",

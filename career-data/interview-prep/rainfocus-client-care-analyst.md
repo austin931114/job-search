@@ -1,6 +1,6 @@
 # Interview Intel: RainFocus, Client Care Analyst (Remote)
 
-**URL:** https://jobs.lever.co/rainfocus/18d7cb7c-61de-4e0d-abc6-03a744006a92
+**URL:** https://jobs.lever.co/rainfocus/18d7cb7c-61de-4e0d-abc6-03a744006a92 (posting [1]; saved copy [2])
 **Legitimacy:** High Confidence
 **Report:** [203](../reports/203-rainfocus-2026-12-23.md)
 **Tracker:** #203, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-23, batch 5 ([4])

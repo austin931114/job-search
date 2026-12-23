@@ -1,6 +1,6 @@
 # Interview Intel: Zero Networks, Customer Success Engineer
 
-**URL:** https://zeronetworks.com/careers/details?uid=F5.778
+**URL:** https://zeronetworks.com/careers/details?uid=F5.778 (posting [1]; saved copy [2])
 **Legitimacy:** High Confidence (confirmed on the employer's own pages on 2026-12-23)
 **Report:** [198](../reports/198-zero-networks-2026-12-23.md)
 **Tracker:** #198, score 3.6/5, status Applied (as of 2026-12-23); applied 2026-12-23, batch 5 ([4])

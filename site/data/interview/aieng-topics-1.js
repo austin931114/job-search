@@ -279,9 +279,10 @@
       next: [
         { q: "What is the difference between direct and indirect prompt injection?", a: "Direct injection is typed by the user. Indirect injection hides in content the model reads, such as a web page, a file or a tool result [[owasp01]]." },
         { q: "Can a better prompt stop injection?", a: "It helps a little, for example by saying which text is only data. It cannot be the defense, because the attack works by changing what the model follows. The defense is limits in code and in permissions." },
-        { q: "The provider says it does not train on API data. Is that enough?", a: "No. You still need to know the retention period, where data is processed, who in your own company can read the logs, and what your contracts say. Legal and security decide, and the engineer gives them the facts." }
+        { q: "The provider says it does not train on API data. Is that enough?", a: "No. You still need to know the retention period, where data is processed, who in your own company can read the logs, and what your contracts say. Legal and security decide, and the engineer gives them the facts." },
+        { q: "How is safety different in a consumer product?", a: "The users are anonymous, some are minors, and some will try to break it on purpose, so the defaults are stricter: careful answers on topics such as self-harm, sign-in, limits per account, and a way to report problems that someone reviews. Red-team it before launch, with inputs from people trying to misuse it [[o_safety]]. Measure wrong refusals as well as harmful answers, because an assistant that refuses too much fails its users too." }
       ],
-      s: "c_inject owasp01 owasp06 presidio c_retention o_data mcp_sec handshake"
+      s: "c_inject owasp01 owasp06 presidio c_retention o_data mcp_sec o_safety handshake"
     },
     {
       id: "a-loop", group: "agents", imp: "more",

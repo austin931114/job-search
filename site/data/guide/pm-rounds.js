@@ -695,7 +695,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Say it in 60 seconds",
         "tier": "more",
-        "tip": "**How do you forecast the final cost of a project?** I build it bottom-up every month. I take the actual cost to date, add the open commitments, then price the work we have not bought yet at today's rates plus escalation. I add the pending change work and the expected cost of the risks left, such as retests. I compare that with the budget plus approved changes, with pending changes shown apart, and check the gap against the contingency left. Then I test my number against the earned value forecasts, CPI and CPI x SPI. If mine is lower, I explain why the rest will go better. If the risk left is larger than the contingency, I report it that month, with options."
+        "tip": "**How do you forecast the final cost of a project?** I build it bottom-up every month. I take the actual cost to date, add the open commitments, then price the work we have not bought yet at today's rates plus escalation. I add the pending change work and the expected cost of the risks left, such as retests. I compare that with the budget plus approved changes, with pending changes shown apart, and check the gap against the contingency left. Then I test my number against the earned value forecasts, CPI and CPI x SPI, on the same scope as the budget. If mine is lower than the CPI forecast, I explain why the rest will go better, or I raise it. If the risk left is larger than the contingency, I report it that month, with options."
       },
       {
         "h": "Key terms",

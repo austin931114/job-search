@@ -45,7 +45,7 @@
     {
       id: "ps-metrics", group: "product", imp: "more",
       title: "Success metrics for an AI feature, and fixing one that users call useless",
-      why: "Asked as how to define success metrics for an AI feature (credited to Perplexity), how to fix a tutor feature that users call useless and how to fix confident wrong answers (credited to Google DeepMind and Google), and how to measure an LLM project's efficiency and quality (NVIDIA) (AI-103, AI-112, AI-107, AI-110) [[aced_ai]] [[aced_pm]]. 9 rows in our count are product sense, most of them for product manager titles [[bank]], and 3 of the 5 AI business postings ask for measuring value [[depth]].",
+      why: "Asked as how to define success metrics for an AI feature (credited to Perplexity), how to fix a tutor feature that users call useless and how to fix confident wrong answers (credited to Google DeepMind and Google), and how to measure an LLM project's efficiency and quality (NVIDIA) (AI-103, AI-112, AI-107, AI-110) [[aced_ai]] [[aced_pm]]. 9 rows in our count are product sense, most of them for product manager titles [[bank]], and 3 of the 5 AI business postings ask for measuring value [[depth]]. Opinion questions come up in the same rounds: Autodesk asked for a candidate's overall vision for AI (AI-045) [[autodesk]], and a prep guide credits Anthropic with asking which generative AI skills will matter next year (AI-104) [[aced_ai]].",
       what: "Pick one success metric that shows the user's job got done, a few guardrail metrics that must not get worse, and the quality and cost numbers under them. When users call a feature useless, find out who and why before you change the model.",
       terms: ["guardrail-metric", "ab-test", "error-analysis"],
       see: "se#t-value",
@@ -73,10 +73,11 @@
       a: "First I would find out who says it and what they were trying to do. I would read thirty or so sessions that ended badly, and split the usage by kind of user and kind of task. Usually \"useless\" is a few specific problems: the feature does the wrong job, it is wrong too often on one kind of question, it is too slow, or people do not know what to ask it.\n\nThen I would define success as the user's job done, not as usage. For a drafting feature, that might be the share of drafts sent with few edits. Next to it go guardrail numbers that must not get worse, such as errors found in review, complaints and response time, and under it the test set pass rate and the cost per successful task.\n\nI fix the biggest problem first, check it on the test set, and then run an A/B test on the success metric. If one group still fails, I would rather narrow the feature to what it does well than widen it.",
       basis: "know",
       next: [
-        { q: "What is your vision for AI in this product?", a: "Keep it concrete: one or two jobs where AI clearly saves users time, how you would prove it, and what you would not automate. A vision question rewards judgment, not hype." },
-        { q: "How do you measure whether an LLM project is efficient?", a: "Cost and time per successful task, not per call, next to quality on the test set. A cheaper model that fails more often can cost more per success." }
+        { q: "What is your vision for AI in this product?", a: "Give one view and tie it to their product. For example: models are moving from answering questions to doing work inside the tools people already use, under a person's control, so the hard part becomes checking that work. Then name one job in their product where that saves users time, how you would prove it, and what you would not automate." },
+        { q: "How do you measure whether an LLM project is efficient?", a: "Cost and time per successful task, not per call, next to quality on the test set. A cheaper model that fails more often can cost more per success." },
+        { q: "Which generative AI skills will matter most next year?", a: "Name three and say why: building evals, because every change needs proof; designing agents and tools with clear limits, because models now take actions; and controlling cost and speed, because usage grows fast. A fourth is the habits of distributed systems, such as timeouts, retries and fallbacks, because model calls are slow and often fail [[elicit]]." }
       ],
-      s: "m365_usage aced_pm aced_ai"
+      s: "m365_usage aced_pm aced_ai autodesk elicit"
     },
     {
       id: "ps-prompt", group: "product", imp: "more",
@@ -125,7 +126,8 @@
       more: [
         "Claude's docs: be clear and direct, as if briefing a brilliant new employee with no context, and use examples that are relevant, varied and wrapped in tags. They suggest 3 to 5 examples for best results [[c_prompt]].",
         "Before you write a prompt, have success criteria, a way to test them, and a first draft. Some problems, such as latency or cost, are easier to fix by choosing another model [[c_promptov]].",
-        "In a live prompt-writing round, say your plan, write the skeleton first, fill in the rules and examples, and end with how you would test it."
+        "In a live prompt-writing round, ask whether they want the plan or the prompt first. If they say \"write it now\", give the plan in one sentence and start typing, in this order: role, rules, output format, examples, then the slot for the input.",
+        "When the prompt itself is graded, spelling and format count. Read it once before you hand it over, and check that tag names and JSON keys are spelled the same everywhere, because a misspelled key breaks the code that reads the answer."
       ],
       breaks: [
         "A wall of text with the rules buried in the middle.",
@@ -144,7 +146,8 @@
       next: [
         { q: "The prompt works on your examples but fails on real emails. Why?", a: "The examples are too alike or too clean. Add real, messy cases to the test set and to the examples, and check each category's accuracy, not the average." },
         { q: "How do you get the model to say it is unsure?", a: "Give it a way out in the format, such as a category for unclear cases with a note, and include an example of an unclear email." },
-        { q: "Would you ask for reasoning before the answer?", a: "For hard judgments it can help. Put the reasoning in a separate field so code can ignore it, and test whether it helps enough to pay for the extra tokens." }
+        { q: "Would you ask for reasoning before the answer?", a: "For hard judgments it can help. Put the reasoning in a separate field so code can ignore it, and test whether it helps enough to pay for the extra tokens." },
+        { q: "The interviewer cuts in: \"Don't explain, just write it.\" What do you do?", a: "Say the plan in one sentence and start typing the skeleton, talking only when you make a choice they may question. Leave two minutes at the end to read it once for spelling, and for names that must match, such as the JSON keys. One reported interviewer marked spelling mistakes down [[tredence]]." }
       ],
       s: "c_prompt c_promptov o_struct servicenow tredence"
     },
