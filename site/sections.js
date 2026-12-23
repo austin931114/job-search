@@ -30,21 +30,74 @@
   function quizHref(topic, other) {
     return P.href('quiz.html', 'topics=' + topic + '&count=all&start=1' + (other ? '&scope=all' : ''));
   }
-  function blocksBody(g, topic, other) {
+  // The questions to answer out loud after a section (check), and its quiz.
+  function checkCard(g, topic, other) {
     var nq = nQuestions(topic, other);
-    return '<div class="card">' + (g.summary && g.summary.length ? '<div class="callout"><span class="label">In one minute</span><ul>' +
-        g.summary.map(function (s) { return '<li>' + P.fmt(s) + '</li>'; }).join('') + '</ul></div>' : '') +
-      (g.blocks || []).map(block).join('') + '</div>' +
-      ((g.check && g.check.length) || nq ? '<div class="card recall"><h3>Check yourself</h3><p class="muted small">Answer out loud first, then open the answer.</p>' +
-        (g.check || []).map(function (c) { return '<details><summary>' + P.fmt(c.q) + '</summary><p class="ans">' + P.fmt(c.a) + '</p></details>'; }).join('') +
-        (nq ? '<div class="row" style="margin-top:0.9rem"><a class="btn primary" href="' + P.esc(quizHref(topic, other)) + '">Quiz me on this (' + nq + ' questions) <span class="arrow" aria-hidden="true">→</span></a></div>' : '') +
-        '</div>' : '') +
-      (Array.isArray(g.sources) && g.sources.length ? '<div class="card learn"><h3 class="part-title">Sources</h3><ul class="refs">' + g.sources.map(function (s) {
-        return '<li><a href="' + P.esc(s.url) + '" target="_blank" rel="noopener"><span class="rt">' + P.esc(s.title) + '</span><span class="rs">' + P.esc(P.sourceLabel(s.url)) + '</span>' + (s.why ? '<span class="rw">' + P.esc(s.why) + '</span>' : '') + '</a></li>';
-      }).join('') + '</ul></div>' : '');
+    return (g.check && g.check.length) || nq ? '<div class="card recall"><h3>Check yourself</h3><p class="muted small">Answer out loud first, then open the answer.</p>' +
+      (g.check || []).map(function (c) { return '<details><summary>' + P.fmt(c.q) + '</summary><p class="ans">' + P.fmt(c.a) + '</p></details>'; }).join('') +
+      (nq ? '<div class="row" style="margin-top:0.9rem"><a class="btn primary" href="' + P.esc(quizHref(topic, other)) + '">Quiz me on this (' + nq + ' questions) <span class="arrow" aria-hidden="true">→</span></a></div>' : '') +
+      '</div>' : '';
   }
-  // The text of a section, without its title. other: it belongs to another role than the current one.
-  function body(g, topic, other) { return g.blocks ? blocksBody(g, topic, other) : (g.html || ''); }
+  function sourcesCard(g) {
+    return Array.isArray(g.sources) && g.sources.length ? '<div class="card learn"><h3 class="part-title">Sources</h3><ul class="refs">' + g.sources.map(function (s) {
+      return '<li><a href="' + P.esc(s.url) + '" target="_blank" rel="noopener"><span class="rt">' + P.esc(s.title) + '</span><span class="rs">' + P.esc(P.sourceLabel(s.url)) + '</span>' + (s.why ? '<span class="rw">' + P.esc(s.why) + '</span>' : '') + '</a></li>';
+    }).join('') + '</ul></div>' : '';
+  }
+  function summaryBox(g) {
+    return g.summary && g.summary.length ? '<div class="callout"><span class="label">In one minute</span><ul>' + g.summary.map(function (s) { return '<li>' + P.fmt(s) + '</li>'; }).join('') + '</ul></div>' : '';
+  }
+  function blocksBody(g, topic, other) {
+    return '<div class="card">' + summaryBox(g) + (g.blocks || []).map(block).join('') + '</div>' + checkCard(g, topic, other) + sourcesCard(g);
+  }
+
+  // ---------------- the two study modes (subject.html passes mode 'quick' or 'deep')
+  // A section in parts (blocks with part: short, points, who, followups, trap and deep; the fields are in the study modes
+  // format note) is drawn by part. Quick review: the short answer as a question to say first, the key points to tick after
+  // it, who asks, the follow-ups closed, the traps, the deep dive closed, then the checks. Deep dive teaches first (the deep
+  // blocks, the short answer, the key points, the traps), then tests: the same question out loud, then the follow-ups.
+  // A section without parts keeps its text: quick review asks for its one-minute version first and closes the rest under
+  // Deep dive; deep dive is the whole section. A section in html is folded the same way by subject.html.
+  function byPart(g) {
+    var o = { short: [], points: [], who: [], followups: [], trap: [], deep: [], other: [] };
+    (g.blocks || []).forEach(function (b) { (o[b.part] || o.other).push(b); });
+    return o;
+  }
+  // "**Question?** answer" items: the question first, the answer on a tap.
+  function followList(bs) {
+    var items = [].concat.apply([], bs.map(function (b) { return b.ul || b.ol || []; }));
+    return items.length ? '<h3>Then they ask</h3><ol class="rows follow">' + items.map(function (x) {
+      var m = /^\*\*(.+?)\*\*\s*(.*)$/.exec(x);
+      return '<li class="item"><details class="model"><summary>' + P.fmt(m ? m[1] : x) + '</summary>' + (m && m[2] ? '<p>' + P.fmt(m[2]) + '</p>' : '') + '</details></li>';
+    }).join('') + '</ol>' : '';
+  }
+  function say(g, askHtml, inside, points) {
+    var IG = window.InterviewGuide;
+    return IG && IG.recallHtml ? IG.recallHtml('sec:' + g.id, askHtml, inside, points || []) : inside;
+  }
+  function modeBody(g, topic, other, mode) {
+    var deep = mode === 'deep';
+    if (!g.blocks) return g.html || '';
+    var o = byPart(g), sh = o.short[0];
+    if (!sh && !o.points.length) {
+      if (deep) return blocksBody(g, topic, other);
+      var traps = g.blocks.filter(function (b) { return b.trap; }), rest = g.blocks.filter(function (b) { return !b.trap; });
+      return '<div class="card">' + (g.summary && g.summary.length ? say(g, 'Say the main points of <b>' + P.esc(g.title) + '</b>', summaryBox(g)) : '<p class="small muted">This section has no one-minute version yet. Open the deep dive.</p>') +
+        traps.map(block).join('') + (rest.length ? '<details class="model more"><summary>Deep dive <span class="how">the whole section</span></summary>' + rest.map(block).join('') + '</details>' : '') + '</div>' +
+        checkCard(g, topic, other) + sourcesCard(g);
+    }
+    var ask = P.fmt(sh && sh.ask ? sh.ask : 'Say it in 30 seconds: ' + g.title), short = sh ? '<div class="callout"><span class="label">In 30 seconds</span><p>' + P.fmt(sh.p || '') + '</p></div>' : '';
+    var points = [].concat.apply([], o.points.map(function (b) { return b.ul || b.ol || []; })).map(P.fmt);
+    if (deep) {
+      return '<div class="card">' + o.deep.map(block).join('') + o.other.map(block).join('') + short + o.points.map(block).join('') + o.who.map(block).join('') + o.trap.map(block).join('') +
+        '<div class="test-after"><h3>Now test yourself</h3>' + (sh ? say(g, ask, short, points) : '') + followList(o.followups) + '</div></div>' + checkCard(g, topic, other) + sourcesCard(g);
+    }
+    return '<div class="card">' + (sh ? say(g, ask, short, points) : o.points.map(block).join('')) + o.who.map(block).join('') + followList(o.followups) + o.trap.map(block).join('') + o.other.map(block).join('') +
+      (o.deep.length ? '<details class="model more"><summary>Deep dive <span class="how">' + o.deep.length + (o.deep.length === 1 ? ' part' : ' parts') + '</span></summary>' + o.deep.map(block).join('') + '</details>' : '') + '</div>' +
+      checkCard(g, topic, other) + sourcesCard(g);
+  }
+  // The text of a section, without its title. other: it belongs to another role than the current one. mode: 'quick' or
+  // 'deep' for the study modes; without it the section is drawn whole, as on the study guide page.
+  function body(g, topic, other, mode) { return mode ? modeBody(g, topic, other, mode) : g.blocks ? blocksBody(g, topic, other) : (g.html || ''); }
   // Plain links inside another role's section open the quiz or the exercises with every role's items.
   function widenLinks(root) {
     Array.prototype.forEach.call(root.querySelectorAll('a[href]'), function (a) {
@@ -76,5 +129,5 @@
       for (var x = h; x && (x === h || !/^H[1-3]$/.test(x.tagName)); x = x.nextElementSibling) if (!x.hasAttribute('data-imp')) x.setAttribute('data-imp', imp);
     });
   }
-  window.Sections = { body: body, finish: finish };
+  window.Sections = { body: body, finish: finish, byPart: byPart };
 })();
