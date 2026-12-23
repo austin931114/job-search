@@ -62,7 +62,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "With a normal tag, a node that has the image doesn't fetch it again. So an expired login or a blocked network often shows up only when a new node needs it. Since version 1.35, a changed login can also make the other nodes pull again. The events have the exact reason.",
+    "e": "With a normal tag, a node that has the image doesn't fetch it again. So an expired login or a blocked network often shows up only on a node that doesn't have the image yet. Since version 1.35, a node also asks the registry again for a private image when a Pod brings a login that the node hasn't used for that image, such as a new pull secret. The events have the exact reason.",
     "w": [
       "",
       "The old Pods run with it.",
@@ -409,8 +409,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "support": "more",
-      "devops": "more"
+      "support": "less",
+      "devops": "less"
     },
     "q": "What does Helm add to a plain `kubectl apply`?",
     "o": [

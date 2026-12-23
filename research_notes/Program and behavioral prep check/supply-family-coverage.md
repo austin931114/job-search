@@ -206,7 +206,7 @@ No report in the sample says an interviewer asked about a certification. Three o
 ## 4. Site comparison: what to add, what to cut or tag Can skip, and the tag for each topic
 
 ### Takeaway
-The site covers data center power, cooling and capacity in depth and the buying cycle well, which suits the capacity analyst and the data center procurement roles. It has almost nothing for the fab industrial engineer beyond cycle time and tool states, and nothing on MRP, negotiation technique, construction bids and subcontracts, freight cost analysis or supply-demand planning. The most reported test, a hands-on Excel task, has reading and quizzes on the site but no timed practice. Power math, cooling classes and colocation lease terms are Can skip for 7 of the 9 role types.
+The site covers data center power, cooling and capacity in depth and the buying cycle well, which suits the capacity analyst and the data center procurement roles. For the fab industrial engineer it has only cycle time, tool qualification, tool states and one queueing model. It has nothing on MRP, negotiation technique, freight cost analysis or supply-demand planning, and only bid leveling and change orders from the construction bid and subcontract cycle. The most reported test, a hands-on Excel task, has reading and quizzes on the site but no timed practice. Power math and colocation lease terms are Can skip for every role type except the capacity analyst, and the cooling class tables are Can skip for all nine.
 
 ### Cited Findings
 - The dc-capacity guide has seven sections: power chain and redundancy, cooling and efficiency, capacity and colocation terms, procurement and sourcing, lead times, inventory and logistics, Excel and SQL, and the interview. [dc-capacity.js](../../site/data/guide/dc-capacity.js)
@@ -284,7 +284,7 @@ Scenario tags, compact: dcc-c01, dcc-c02 and dcc-c04 (circuit, 2N, PUE dollars) 
 14. **paths.js**: the `dc-capacity` job family now gathers nine role types whose interviews differ. Either split it (buying, construction procurement, logistics, fab industrial engineering, data center capacity) or give each round title-specific more and less lists. The IE path should lead with `fab`, `sql` and the new IE subjects, not `dc-power`. Update the "sure" text: reports at other employers show Excel tests (medium), pre-recorded video at Bechtel and an online assessment at Micron (weak).
 
 #### What to cut or tag Can skip
-- For every role type except CAP and SPM: all of dcc-power and dcc-cooling.
+- For every role type except CAP, SPM and AGT: all of dcc-power and dcc-cooling. AGT keeps only the names of the gear in the power path, and SPM keeps those names and how heat leaves the hall (both Less important).
 - For all nine: the ASHRAE class tables, WUE and CUE, cleanroom class numbers, the market vacancy figure, the EOQ formula (keep one line for buyers), and the FAR day counts (L only for AGT and SCS when the project is federal).
 - For all but CAP: SLA credit bands and colocation lease types.
 - For all but IE: the whole of pm-fab.
