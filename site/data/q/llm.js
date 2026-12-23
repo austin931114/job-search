@@ -183,7 +183,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "Semantic ranker is a second-stage (L2) reranker. It takes the top 50 results from BM25 or RRF and rescores them with language models adapted from Bing, giving `@search.rerankerScore` from 0 to 4. It cannot rerun the query over the corpus, so a chunk outside the top 50 never reaches it. Fix first-stage recall instead, for example with hybrid search, and set vector `k` to 50 to give the ranker full input.",
+    "e": "Semantic ranker is a second-stage (L2) reranker. It takes the top 50 results from BM25 or RRF and rescores them with language models adapted from Bing, giving `@search.rerankerScore` from 0 to 4. It cannot rerun the query over the corpus, so a chunk outside the top 50 never reaches it. Fix first-stage recall instead, for example with hybrid search, and set vector `k` to 50 to give the ranker full input. The advice on `k` comes from the Azure AI Search page \"Create a hybrid query\"; this question's source link is the semantic ranker overview.",
     "w": [
       "",
       "It reranks BM25-ranked or RRF-ranked results, including plain text queries.",
@@ -245,7 +245,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Overlap repeats a small amount of text between neighboring chunks so context carries across the boundary. The Azure AI Search chunking guide recommends starting with 512 tokens (about 2,000 characters) and 25 percent overlap, then tuning by content type. Chunking also keeps input under model limits, such as 8,191 tokens for text-embedding-3-small.",
+    "e": "Overlap repeats a small amount of text between neighboring chunks so context carries across the boundary. The Azure AI Search chunking guide recommends starting with 512 tokens (about 2,000 characters) and 25 percent overlap, then tuning by content type. Chunking also keeps input under model limits, such as the roughly 8,000 input tokens of text-embedding-3-small (8,191 in the Azure docs, 8,192 in OpenAI's guide).",
     "w": [
       "Long PDFs exceed embedding input limits, and one vector represents a document with many topics poorly.",
       "",
@@ -418,7 +418,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A prompt is a template. The schema is data, which is a resource.",
       "Sampling was a client feature, not a server primitive, and it is deprecated as of protocol version 2026-07-28."
     ],
-    "s": "https://modelcontextprotocol.io/docs/learn/architecture",
+    "s": "https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture",
     "from": [
       "data-ai-prep:llm-13"
     ]

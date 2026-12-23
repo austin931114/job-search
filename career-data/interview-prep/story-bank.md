@@ -1,4 +1,4 @@
-# Story Bank — Master STAR+R Stories
+# Story Bank: Master STAR+R Stories
 
 Your reusable interview stories. Evaluations (Block F), `interview-prep` and `interview/debrief` add to this file; `npm run star`, `negotiation-roi.mjs` and `story-provenance-check.mjs` read it. Aim for 5-10 deep stories you can bend to almost any behavioral question, not 100 shallow ones.
 
@@ -16,7 +16,7 @@ Every story is a `### ` block in exactly this shape. The readers match it litera
 
 ```markdown
 ### [Theme] Story Title
-**Source:** Report #NNN — Company — Role
+**Source:** Report #NNN, Company, Role
 **S (Situation):** The context, in one line.
 **T (Task):** What you were responsible for.
 **A (Action):** What you did, specifically.

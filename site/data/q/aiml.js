@@ -501,14 +501,14 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "The context window is the most tokens a model can handle in one request: the prompt, the documents and the reply together. On Amazon Bedrock, a Claude request whose input alone is longer than the window is rejected with a 400 validation error (`ValidationException`), so retrying never helps. Chunking with retrieval sends only the relevant passages and keeps the input inside the window.",
+    "e": "The context window is the most tokens a model can handle in one request: the prompt, the documents and the reply together. On Amazon Bedrock, a Claude request whose input alone is longer than the window is rejected with a 400 validation error (`ValidationException` in the API reference; the Bedrock troubleshooting page lists it as ValidationError), so retrying never helps. Chunking with retrieval sends only the relevant passages and keeps the input inside the window.",
     "w": [
       "The window is a hard limit. Input beyond it is refused or dropped, so a longer timeout does not help.",
       "",
       "Answering a request never trains the model. Weights change only in a separate training or fine-tuning job.",
       "A 429 error means too many requests or tokens in a short time, and it can pass after a wait. Input beyond the window is still too long on every retry."
     ],
-    "s": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+    "s": "https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html",
     "from": [
       "aws-support-prep:ml-21"
     ]

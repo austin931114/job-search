@@ -226,7 +226,7 @@ window.SCEN = (window.SCEN || []).concat([
       }
     ],
     "a": 1,
-    "src": "https://learn.microsoft.com/en-us/azure/foundry-classic/openai/how-to/quota",
+    "src": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/quota",
     "from": [
       "data-ai-prep:dbg-s06"
     ]

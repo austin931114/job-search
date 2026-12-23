@@ -181,7 +181,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "A list has four entries as well. What is missing is the cleaning.",
       ""
     ],
-    "s": "https://docs.python.org/3/library/stdtypes.html#str.strip",
+    "s": "https://docs.python.org/3/builtins/stdtypes.html#str.strip",
     "from": [
       "se-fde:lc-05"
     ]
@@ -703,7 +703,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Then you'd see a `MemoryError`, or a very slow computer.",
       "Then the part is in the result twice. That may be wrong, but it ends."
     ],
-    "s": "https://docs.python.org/3/library/exceptions.html#RecursionError",
+    "s": "https://docs.python.org/3/builtins/exceptions.html#RecursionError",
     "from": [
       "se-fde:lc-19"
     ]

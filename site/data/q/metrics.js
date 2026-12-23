@@ -270,12 +270,148 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That matters later. It does not change what the number means.",
       "You can look that up yourself."
     ],
-    "s": "https://getthedataoffer.substack.com/p/inside-the-data-interview-estelle",
+    "s": "https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards-design-tips",
     "from": [
       "bi-ae:ae-met-08"
     ],
     "imp": {
       "bi-ae": "more"
+    }
+  },
+  {
+    "id": "ana-met-01",
+    "t": "metrics",
+    "topics": [
+      "metrics"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "A funnel report shows 3,000 users at \"view offer\" and 4,000 at the next step, \"start application\". Many users reach the form straight from an email link. What explains it, and how do you measure conversion from viewing the offer to starting?",
+    "o": [
+      "The report is broken, because a later step can never have more users",
+      "It is an open funnel, where users can enter at any step. Use a closed funnel, where users must start at the first step, to measure that conversion",
+      "Users who start twice are counted twice, so divide by 2",
+      "Time zones shift users between days, so widen the date range"
+    ],
+    "a": [
+      1
+    ],
+    "e": "Google Analytics explains the two kinds. In a closed funnel, users must enter at the first step, so each step can only shrink. In an open funnel, users can enter at any step, so people who skip \"view offer\" still count at \"start application\". Open funnels show where people join. Closed funnels give step conversion from the start. Say which kind a number comes from.",
+    "w": [
+      "That is true only of a closed funnel. In an open funnel, users can join at a later step.",
+      "",
+      "Funnel reports count users, not events, so a user who starts twice counts once.",
+      "Time zones can move a few users between days. They do not add a thousand users to one step."
+    ],
+    "s": "https://support.google.com/analytics/answer/9327974",
+    "from": [
+      "analyst-interview:ana-met-01"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-met-02",
+    "t": "metrics",
+    "topics": [
+      "metrics"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "In January, 1,000 new customers signed up. In April, 300 of them were still active. Over the same months, total active customers grew from 4,000 to 7,000, mostly from new sign-ups. What is the January group's retention in April, three months after sign-up?",
+    "o": [
+      "30%",
+      "70%",
+      "175%, because active customers grew",
+      "About 4%, which is 300 out of 7,000"
+    ],
+    "a": [
+      0
+    ],
+    "e": "A cohort is a group of users who share a trait, here the month they signed up. Cohort retention is the share of the group still active after a set time: 300 / 1,000 = 30%. Total active customers mix in everyone who joined later, so a growing total can hide falling retention. Compare cohorts at the same age: month 3 for January against month 3 for February.",
+    "w": [
+      "",
+      "70% is the share who left, the churn, not the share who stayed.",
+      "Growth in the total comes mostly from new customers, not from the January group.",
+      "The denominator must be the cohort, the 1,000 who signed up in January."
+    ],
+    "s": "https://support.google.com/analytics/answer/9670133",
+    "from": [
+      "analyst-interview:ana-met-02"
+    ],
+    "imp": {
+      "analyst": "more"
+    }
+  },
+  {
+    "id": "ana-met-03",
+    "t": "metrics",
+    "topics": [
+      "metrics"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "In March, 13 people left a company: 6 resigned, 3 were laid off when a site closed, 1 was fired for cause, 2 retired, and 1 transferred to another location of the company. How do they split under the definitions of the Bureau of Labor Statistics (BLS)?",
+    "o": [
+      "Quits 6, layoffs and discharges 4, other separations 3",
+      "Quits 8, layoffs and discharges 4, other separations 1",
+      "Quits 6, layoffs and discharges 3, other separations 4",
+      "Quits 9, layoffs and discharges 4, other separations 0"
+    ],
+    "a": [
+      0
+    ],
+    "e": "The BLS job openings survey (JOLTS) splits separations three ways. Quits are voluntary separations started by the employee: the 6 resignations. Layoffs and discharges are involuntary separations started by the employer, and a firing for cause counts here: 3 + 1 = 4. Other separations include retirements and transfers to other locations of the same firm: 2 + 1 = 3. A voluntary turnover rate uses quits only, so a misplaced retirement changes it.",
+    "w": [
+      "",
+      "Retirements are other separations under the BLS definitions, not quits.",
+      "A firing for cause is a discharge, so it counts with layoffs.",
+      "Retirements and transfers are other separations, not quits."
+    ],
+    "s": "https://www.bls.gov/jlt/jltdef.htm",
+    "from": [
+      "analyst-interview:ana-met-03"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-met-04",
+    "t": "metrics",
+    "topics": [
+      "metrics"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "In June, 7 employees left. Headcount was 200 on June 1 and 220 on June 30, an average of 210. Your HR team defines monthly turnover as separations divided by average headcount. What do you report?",
+    "o": [
+      "3.5%",
+      "3.2%",
+      "About 3.3%, with the denominator named, because start or end headcount would give 3.5% or 3.2%",
+      "35%"
+    ],
+    "a": [
+      2
+    ],
+    "e": "7 / 210 = 3.3%. The BLS computes its separations rate the same way in outline: separations divided by employment, times 100. The choice of employment figure moves the result, here from 3.2% to 3.5%, so a report should name it, and use the same one every month. Headcount means the number of employees at a point in time, so say which date or average you used.",
+    "w": [
+      "That divides by the June 1 headcount, not the average your team uses.",
+      "That divides by the June 30 headcount, not the average.",
+      "",
+      "That is 7 / 20, the change in headcount, not the headcount itself."
+    ],
+    "s": "https://www.bls.gov/opub/hom/jlt/calculation.htm",
+    "from": [
+      "analyst-interview:ana-met-04"
+    ],
+    "imp": {
+      "analyst": "less"
     }
   }
 ]);

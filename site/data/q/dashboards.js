@@ -191,7 +191,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "The web accessibility rules say color must not be the only way to give information. About 1 in 12 men have some form of color blindness. A word such as \"Late\" also survives a black-and-white print.",
+    "e": "The web accessibility rules say color must not be the only way to give information. MedlinePlus, the US National Library of Medicine's health site, says about 1 in 12 men of Northern European ancestry have red-green color vision deficiency. A word such as \"Late\" also survives a black-and-white print.",
     "w": [
       "Size does not help someone who cannot tell the two colors apart.",
       "Brighter colors can still look alike to a color-blind reader.",
@@ -259,7 +259,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       2
     ],
-    "e": "Look at use by person and at what they do next. A good sign is that they stop asking you for the number by email. Retire pages nobody has opened in a quarter, after you tell the owner. Power BI's own usage report covers only the last 30 days, so write the numbers down every month.",
+    "e": "Look at use by person and at what they do next. A good sign is that they stop asking you for the number by email. Retire pages nobody has opened in a quarter, after you tell the owner. Power BI's own usage report covers only the last 30 days (Microsoft page updated 2026-11-20, checked 2026-12-23), so write the numbers down every month.",
     "w": [
       "Views can come from one person refreshing a page.",
       "More metrics often mean less use.",

@@ -14,7 +14,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "short": "The smallest unit of text a language model reads and writes: a word, part of a word, a character, or a byte.",
     "more": "Prompts are encoded into tokens before the model processes them, and limits, quotas, and prices are counted in tokens. The characters per token depend on the model and the language. Use the provider's token counting to get exact numbers.",
-    "ex": "Azure docs estimate about four characters per token for common OpenAI models, so the 8,191-token limit of text-embedding-3-small is roughly 6,000 words.",
+    "ex": "Azure docs estimate about four characters per token for common OpenAI models, so the roughly 8,000-token limit of text-embedding-3-small is about 6,000 words.",
     "vs": "A word: one word can be several tokens, and token counts differ between tokenizers.",
     "test": "Say that context windows, rate limits, and cost are all counted in tokens, and that you measure with the model's own tokenizer.",
     "see": [

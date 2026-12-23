@@ -320,5 +320,110 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "from": [
       "pm-prep:deliv-10"
     ]
+  },
+  {
+    "id": "ana-dl-01",
+    "t": "delivery",
+    "topics": [
+      "delivery",
+      "ba"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "You are the business analyst on a Scrum team. A stakeholder asks when the \"refinement meeting\" is, so that they can bring new requests. What does the Scrum Guide say about refinement?",
+    "o": [
+      "It is one of the Scrum events, and it lasts at most two hours",
+      "It is an ongoing activity: breaking Product Backlog items into smaller, more precise items and adding detail such as a description, order and size",
+      "Only the Scrum Master may refine items",
+      "It happens only during Sprint Planning"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The Scrum Guide (the November 2020 edition, still current in December 2026) calls refinement an ongoing activity, not an event. The five events are the Sprint, Sprint Planning, the Daily Scrum, the Sprint Review and the Sprint Retrospective. The Developers who will do the work size the items, and the Product Owner orders the Product Backlog. A business analyst often helps by writing stories and acceptance criteria before and during refinement, so tell the stakeholder to bring requests to the Product Owner at any time.",
+    "w": [
+      "Refinement is not one of the five Scrum events, and the guide sets no time limit for it.",
+      "",
+      "The Developers who will do the work size the items. The Scrum Master does not own refinement.",
+      "Work is refined before and during Sprint Planning, not only in it."
+    ],
+    "s": "https://scrumguides.org/scrum-guide.html",
+    "from": [
+      "analyst-interview:ana-dl-01"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-dl-02",
+    "t": "delivery",
+    "topics": [
+      "delivery",
+      "ba"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "In the 2020 Scrum Guide, each artifact has a commitment that gives it a goal or standard. Which pairing is right?",
+    "o": [
+      "Product Backlog: Product Goal. Sprint Backlog: Sprint Goal. Increment: Definition of Done.",
+      "Product Backlog: Definition of Done. Sprint Backlog: Product Goal. Increment: Sprint Goal.",
+      "Product Backlog: Sprint Goal. Sprint Backlog: Definition of Done. Increment: Product Goal.",
+      "Only the Increment has a commitment, the Definition of Done."
+    ],
+    "a": [
+      0
+    ],
+    "e": "The Product Goal is the long-term aim the Product Backlog works toward. The Sprint Goal is the single aim of one Sprint. The Definition of Done is the quality standard every Increment must meet. For an analyst, the difference matters: acceptance criteria are written for one item, while the Definition of Done applies to every item.",
+    "w": [
+      "",
+      "Each commitment sits with a different artifact. The Definition of Done belongs to the Increment.",
+      "The Sprint Goal belongs to the Sprint Backlog, and the Product Goal to the Product Backlog.",
+      "The 2020 edition gives all three artifacts a commitment."
+    ],
+    "s": "https://scrumguides.org/scrum-guide.html",
+    "from": [
+      "analyst-interview:ana-dl-02"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
+  },
+  {
+    "id": "ana-dl-03",
+    "t": "delivery",
+    "topics": [
+      "delivery",
+      "ba"
+    ],
+    "roles": [
+      "analyst"
+    ],
+    "q": "At the Sprint Review, a stakeholder says the new branch report needs a filter by region. What should happen?",
+    "o": [
+      "The team presents slides, and stakeholders sign off on the Sprint as a gate before release",
+      "The team and stakeholders discuss it in the working session, and the Product Backlog may be adjusted to add the filter",
+      "Save the comment for the Sprint Retrospective",
+      "The Developers add the filter to the current Sprint at once, without the Product Owner"
+    ],
+    "a": [
+      1
+    ],
+    "e": "The Scrum Guide calls the Sprint Review a working session, and says the team should avoid limiting it to a presentation. The team and stakeholders review what was done and what has changed, then decide together what to do next, and the Product Backlog may be adjusted. The Sprint Retrospective is different: it is about how the team works, not about the product.",
+    "w": [
+      "The guide says to avoid limiting the review to a presentation, and the Sprint Review is not a gate.",
+      "",
+      "The Retrospective looks at how the team works. Feedback on the product belongs in the review and the Product Backlog.",
+      "The Product Owner orders the Product Backlog. New work goes there first."
+    ],
+    "s": "https://scrumguides.org/scrum-guide.html",
+    "from": [
+      "analyst-interview:ana-dl-03"
+    ],
+    "imp": {
+      "analyst": "less"
+    }
   }
 ]);

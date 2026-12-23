@@ -584,7 +584,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       3
     ],
-    "e": "After four failures in a row, the scheduled refresh is switched off. Fix the cause, then turn the schedule on again, and tell readers how old the data was. An error such as an expired password can turn it off at once.",
+    "e": "After four failures in a row, the scheduled refresh is switched off (Microsoft page updated 2026-05-06, checked 2026-12-23). Fix the cause, then turn the schedule on again, and tell readers how old the data was. An error such as an expired password can turn it off at once.",
     "w": [
       "It does not check that first.",
       "Publishing is not needed.",
