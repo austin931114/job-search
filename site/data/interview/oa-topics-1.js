@@ -26,17 +26,17 @@
       table: {
         head: ["Rank and test", "Employers behind it", "Practice first"],
         rows: [
-          ["1. A take-home or work task", "Clipboard has invited you [[clip_job]]. Carrot, Hologram, BJAK, Capital One, Recidiviz, Shopify, Kin, vCluster, Talkdesk and OVHcloud print one. Honeycomb and Dataiku by report", "A task of 1 to 2 hours with a README, tests and a note on AI use, then a 30-minute walkthrough with a small live change"],
+          ["1. A take-home or work task", "Clipboard has invited you [[clip_job]]. Carrot, Hologram, BJAK, Capital One, Recidiviz, Shopify, Kin, vCluster, Talkdesk and OVHcloud print one. Honeycomb and Dataiku by report", "A task of 1 to 2 hours with a README, tests and a note on AI use, then a walkthrough with a small live change. Where an invitation gives its own window or walkthrough, the invitation wins"],
           ["2. HackerRank coding and SQL", "Twilio and Exiger name it [[twilio_res exiger_job]]. Comcast, Affirm, Salesforce and Micron by report", "SQL with exact output (joins, window functions, CTEs) at 15 to 30 minutes a question, and easy or medium Python with edge cases"],
-          ["3. A CodeSignal test", "Capital One names it [[c1_aiml]]. Coinbase names it for engineering. ElevenLabs by one prep site", "For Capital One: pandas, feature engineering and a classifier judged by precision and recall, in 90 minutes. For others: the first two GCA tasks, done cleanly"],
+          ["3. A CodeSignal test", "Capital One names it [[c1_aiml]]. Coinbase named it in 2024 [[cb_blog]], but since March 2026 its engineering test is an AI-assisted coding test on a platform it doesn't name [[cb_blog_ai]]. ElevenLabs by one prep site", "For Capital One: pandas, feature engineering and a classifier judged by precision and recall, in 90 minutes. For others: the first two GCA tasks, done cleanly"],
           ["4. A recorded video, mostly HireVue", "UnitedHealth Group describes it [[uhg_video]]. Hilton in about 6 reports. Sovos lists a video step", "Eight true stories of 90 seconds to 2 minutes, each tied to a must-have in the posting"],
-          ["5. A speed reasoning test of 12 to 15 minutes", "Coinbase describes one for all roles [[cb_blog]]. Sovos names Criteria [[sovos_privacy]]. Keeper by reports", "Timed mixed sets at about 18 seconds an item, verbal items first, and a guess on every blank"]
+          ["5. A speed reasoning test, 12 to 15 minutes for the reasoning part", "Sovos names Criteria [[sovos_privacy]], and an April 2026 applicant describes about 30 minutes with a personality part [[sovos_gd]]. Keeper in one 2025 report [[keeper_gd]]. In 2024 Coinbase described a test of about 30 minutes on cognitive ability and culture fit, vendor not named [[cb_blog]]", "Timed mixed sets at about 18 seconds an item, verbal items first, and a guess on every blank"]
         ]
       },
       why: "The order counts employers, not reports, and it leans on what employers print. About 35 employers from A to E were never searched, because the shared search allowance ran out, so any of them may still send a test.",
       more: [
         "**Just outside the five:** Amazon's work style survey and work simulation, if the delivery consultant application moves on [[aws_hire]]; the exercise that a county panel may add, at Fairfax, Loudoun and Prince William [[ffx_board]]; and Karat, which Exiger names [[exiger_job]].",
-        "**One skill runs through most of them: SQL with exact output, under time.** Capital One's analyst test, Affirm's SQL round, Recidiviz's live SQL, a Snowflake support test and Coinbase's analytics screen all use it, and HackerRank scores a SQL answer all or nothing by default. [[hr_db]]",
+        "**One skill runs through most of them: SQL with exact output, under time.** Capital One's analyst test, Affirm's SQL round, Recidiviz's live SQL [[recid_post]], a Snowflake support test and Coinbase's analytics screen all use it, and HackerRank scores a SQL answer all or nothing by default. [[hr_db]]",
         "**Your weak spot costs less than you think.** Puzzle-style algorithms decide results mainly in the second half of CodeSignal's general test and in HackerRank tests for engineering titles. The data versions of the same platforms test pandas, SQL and models, which you know. [[cs_ds cs_sql]]"
       ],
       breaks: [
@@ -196,18 +196,18 @@
       table: {
         head: ["Employer and role", "What the employer or reports say", "Length"],
         rows: [
-          ["Clipboard, Sales Operations Analyst (invited)", "A made-up company with a mock website and a CRM, AI tools encouraged, then a 30-minute walkthrough with a small live change, then a 30-minute manager interview [[clip_job]]", "About 2 hours, within 48 hours"],
+          ["Clipboard, Sales Operations Analyst (invited)", "The posting: a made-up company with a mock website and a CRM, AI tools encouraged, then a 30-minute walkthrough with a small live change, then a 30-minute manager interview, and for some an executive talk [[clip_job]]. The invitation you received sets its own window and walkthrough, and it wins over the posting", "About 2 hours, within 48 hours, in the posting"],
           ["Carrot, BI Analytics Engineer", "A performance task after the recruiter, manager and panel rounds [[carrot_job]]", "60 minutes"],
           ["Hologram, Solutions Engineer I", "A take-home technical assessment, then a 60-minute technical interview with a peer [[hologram_job]]", "45 to 60 minutes"],
           ["BJAK, Applied AI Engineer", "An online assessment or a practical task. Candidates who finish fast are moved up [[bjak_job]]", "Not stated"],
           ["Capital One, Associate Data Scientist", "A take-home Data Science Challenge before the Power Day, the final round [[c1_expect]]", "Not stated"],
-          ["Recidiviz, Impact Analytics Data Analyst", "Live SQL and pandas interviews, and a 45-minute technical interview or a take-home [[recid_job]]", "45 minutes, or a take-home"],
+          ["Recidiviz, Impact Analytics Data Analyst", "Live SQL and pandas interviews [[recid_post]], and a 45-minute technical interview or a take-home [[recid_job]]", "45 minutes, or a take-home"],
           ["Honeycomb, Forward Deployed Engineer", "Reports of a take-home, then a live review with two engineers [[honeycomb_tp]]", "1 to 3 hours, within 48 hours"]
         ]
       },
       why: "About a dozen employers you applied to describe a work task in their own words, more than name any one test vendor.",
       more: [
-        "**The others that print one:** Shopify starts its partner solutions architect process with an online assessment and then a craft assessment [[shopify_job]]. Kin names a skills assessment where relevant [[kin_job]], vCluster a step called The Challenge [[vcluster]], Talkdesk a challenge or a panel [[talkdesk]], and OVHcloud a practical assessment if relevant [[ovh_faq]]. Dataiku reports describe a prepared role-play demo [[dataiku_df]].",
+        "**The others that print one:** Shopify's partner solutions architect process starts with a Life Story interview, then an online assessment and a craft assessment, then craft interviews [[shopify_job]]. Kin names a skills assessment where relevant [[kin_job]], vCluster a step called The Challenge [[vcluster]], Talkdesk a challenge or a panel [[talkdesk]], and OVHcloud a practical assessment if relevant [[ovh_faq]]. Dataiku reports describe a prepared role-play demo [[dataiku_df]].",
         "**The AI rule flips by employer.** Clipboard encourages AI tools in its take-home [[clip_job]]. Snowflake bans it in interviews, in take-homes and even in application answers [[snow_ai]]. Ask before you start.",
         "**The follow-up is the integrity check.** Clipboard adds a live change, Honeycomb a review with two engineers, and Codility's take-homes can add three AI follow-up questions about your code, two minutes each. [[cod_followup]]"
       ],
@@ -221,7 +221,7 @@
         "Get the rules in writing before you start: allowed tools, AI, data, and the time it should take.",
         "Start early where speed counts, as BJAK says it does.",
         "Build for the walkthrough: small functions, clear names, and a README that says how to run it, so that a live change takes minutes.",
-        "Show your checks: tests, row counts and one data validation step. The AI-allowed rounds that Meta and Canva describe judge how you read, test and fix output. [[canva meta_hi]]",
+        "Show your checks: tests, row counts and one data validation step. The AI-allowed rounds that Meta and Canva describe (Canva calls its round a pilot) judge how you read, test and fix output. [[canva meta_hi]]",
         "Where AI was allowed, add a short section on how you used it, as in the topic \"How to state your AI use honestly\"."
       ],
       next: [

@@ -324,7 +324,7 @@
     // ---------------------------------------------------------------- added from the question bank map (2026-12-23)
     { id: "azvm", group: "cloud", imp: "less", title: "An Azure VM: create it, and get in when Remote Desktop fails",
       terms: ["rdp", "network-security-group", "managed-identity"],
-      why: "Less important for most DevOps jobs. Two reported Microsoft support interviews from 2024 asked how to deploy a VM and how to troubleshoot one you can't reach over Remote Desktop. Make it More important for an Azure support or cloud operations job.",
+      why: "Less important for most DevOps jobs. Two questions in Microsoft support interview reports from April 2024, possibly from one interview, asked how to deploy a VM and how to troubleshoot one you can't reach over Remote Desktop. Make it More important for an Azure support or cloud operations job.",
       what: "A VM in Azure lives in a resource group, with a network interface (NIC), a private and usually a public IP address, and a **network security group** (NSG): the firewall rules on the NIC or the subnet. `az vm create` builds the VM and these parts in one step. On a new Windows VM, only Remote Desktop (RDP, port 3389) is open from outside. [[az-vmcli az-rdp]]",
       breaks: [
         "**Connect is grayed out in the portal.** The VM has no public IP, and there's no VPN or ExpressRoute into its network. [[az-rdp]]",

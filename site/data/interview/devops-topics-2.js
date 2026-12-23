@@ -221,7 +221,7 @@
       basis: "know", s: "k-mem k-res spark-k8s" },
 
     { id: "scale", group: "k8s", imp: "more", title: "Autoscaling: more Pods, bigger Pods, more nodes",
-      why: "More important: four reported interviews from 2025 and 2026 ask about it, from the Cluster Autoscaler to Pods that start too slowly at the peak, and the CKA exam lists autoscaling.",
+      why: "More important: three reported interviews and one interview guide, all from 2025, ask about it, from the Cluster Autoscaler to Pods that start too slowly at the peak, and the CKA exam lists workload autoscaling.",
       what: "**HPA** (Horizontal Pod Autoscaler) changes the number of Pods. **VPA** (Vertical Pod Autoscaler) changes their requests and limits, and you install it separately. A **node autoscaler** adds machines when Pods don't fit. [[k-hpa k-vpa]] **The HPA's sum:** Pods wanted = Pods now x measured / target, rounded up. 4 Pods at 90% with a target of 60% gives 6. [[k-hpa]]",
       breaks: [
         "**`<unknown>` in place of a number.** metrics-server doesn't work, or a container has no CPU request, so there's no percentage. [[k-hpa k-metrics]]",

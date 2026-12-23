@@ -8,6 +8,9 @@
 **Sources:** 10 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 2 1point3acres or other Mandarin posts, 2 other candidate reports, 7 employer pages, 6 news and other (14 candidate reports in all, 6 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Micron publishes interview tips for students and new graduates; 14 reports (read as search summaries or the visible part of a page) cover Micron IE, planning, manufacturing and process roles, 4 of them at Manassas, plus 2 from other fabs; none for this exact title.
+**Process in one line:** a recruiter screen, an online assessment (reported in 2 Micron IE reports; platform not confirmed), a manager round, then a team panel or a director round; about 4 weeks to an offer in one Manassas report (candidate reports only; none for this title).
+**Study first:** [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit), [Industrial engineering: bottlenecks, dispatching, lean and SPC](../../site/subject.html?id=ie), [Online tests](../../site/subject.html?id=tests)
+**Biggest risk:** Micron publishes no graduation window for new college grad roles, so the recruiter may decide that your graduation date and work years put you outside the program.
 
 ## The 15-minute version (More important)
 
@@ -19,7 +22,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: an online assessment, then 2 interviews (managers, then a director, in one IE report) or a manager round and then a team panel (a Manassas planning engineer); about 4 weeks in one Manassas report and 15 to 22 days in Glassdoor's averages by role (as of 2025-04; [15] [17] [18]) [candidate reports only]. Micron recruits new college grads all year; the August to March window on its page is for internships (as of 2026-11-25; [2]).
+Typical: an online assessment, then 2 interviews (managers, then a director, in one IE report) or a manager round and then a team panel (a Manassas planning engineer); about 4 weeks in one Manassas report (date not shown; [18]); and 15 to 21 days in Glassdoor's averages, with 19 days across 55 Engineer interviews and no average for industrial engineers (date not shown; Glassdoor pages read 2026-12-23 as a search summary) (as of 2025-04 for the planning engineer; [15] [17] [18]) [candidate reports only]. Micron recruits new college grads all year; the August to March window on its page is for internships (as of 2026-11-25; [2]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -32,15 +35,15 @@ Typical: an online assessment, then 2 interviews (managers, then a director, in 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- Reported at Manassas: the first round was one interviewer on fit, in person at the site, about 4 weeks in all (date not shown; [18]); a recruiter made first contact (as of 2025-02; [21]) [candidate reports only, 2 of 14].
+- Reported at Manassas: the first round was one interviewer on fit, in person at the site, about 4 weeks in all (date not shown; [18]); a recruiter made first contact (as of 2025-02; [21]) [candidate reports only, 2 of 14; [21] may be a copy of the same interview as [18]].
 - Likely questions [inferred from JD]: are you ready for on-call rotations on systems that run 24/7; why scheduling and analytics; can you work on site in Manassas.
-- Your questions: the graduation window and the level (the posting's job profile is Industrial Engineer 2; as of 2026-12-07; [1]); the online test's platform, length and topics.
+- Your questions: the graduation window and the level (the copy of the posting saved on 2026-12-18 for report 046 names the job profile Industrial Engineer 2; the live record no longer shows a profile, as of 2026-12-23; [1]); the online test's platform, length and topics.
 - Follow-up depth: not reported.
 
 ### Online assessment (More important)
 - Reported: reasoning questions of the IQ test kind plus some industrial engineering problems (Boise area; date not shown; [15]); a test of core engineering fundamentals before 1 to 2 technical rounds (process engineer, Singapore; date not shown; [20]) [candidate reports only, 2 of 14].
 - Micron's advice to students: brush up on "coding, reasoning or core concepts", depending on the role (as of 2026-11-25; [2]).
-- Platform and length: HackerRank for 60 to 90 minutes for North American early-career roles, per a prep site ([11]); SHL, per a test-prep vendor ([12]). Micron confirms neither.
+- Platform and length: HackerRank for 60 to 90 minutes for North American early-career roles, per a prep site ([11]); SHL, per a test-prep vendor ([12]). Micron confirms neither. The same prep site says AI coding assistants are not allowed in the test (date not shown; [11]).
 - Follow-up depth: not applicable.
 - Prepare: timed number and logic questions; IE arithmetic (utilization, tools needed, Little's Law); SQL and Python basics, which the posting requires (as of 2026-12-07; [1]).
 

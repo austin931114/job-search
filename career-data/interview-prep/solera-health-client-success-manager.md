@@ -54,7 +54,7 @@ Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health avera
 - Stories: [Reporting] KPI dashboards for Aden; [Leadership] Technical lead and product owner at Proptimal.
 
 ### Second leader or panel (Less important)
-- Reported: background, skills and fit across functions with "some tough questions" (Sr. Director, 2026; [13]); behavioral and role-specific questions in two video interviews (PCC Team Lead, 2026, possibly misfiled; [14]); a conversational process on experience and personality fit (Regional Sales Director, 2025; [15]) [candidate reports only].
+- Reported: background, skills and fit across functions, with "some tough moments with thoughtful questions" (Sr. Director, 2026; [13]); behavioral and role-specific questions in two video interviews (PCC Team Lead, 2026, possibly misfiled; [14]); a conversational process on experience and personality fit (Regional Sales Director, 2025; [15]) [candidate reports only].
 - Reported questions: where you see yourself in a few years (2025; [15]); your experience with revenue cycle management, the billing work from claim to payment (a senior partnerships job, 2026; [13]) [candidate reports only]. Follow-up depth: not reported.
 
 ### Possible skills test (Less important)

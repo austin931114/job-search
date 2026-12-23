@@ -504,7 +504,7 @@ Five value names circulate, but only on a third-party page that may be machine-w
 Carrot sells fertility and family care benefits to employers and health plans in 195+ countries. It has more than 500 staff in eight countries. Its 2025 to 2026 news is a run of new benefits and AI launches: Carrot Intelligence in April 2026, and the Good Answers agent in December 2026. No funding round, acquisition or layoff was found for 2025 to 2026.
 
 #### Cited Findings
-- **What it sells and to whom:** fertility, pregnancy, hormonal health (menopause, low testosterone), adoption and surrogacy support, sold to employers and large health plans. Founded in 2016 by CEO Tammy Sun. COO Brooke Quinn has held the role since 2023 (as of 2026-03-16) [S52].
+- **What it sells and to whom:** fertility, pregnancy, hormonal health (menopause, low testosterone), adoption and surrogacy support, sold to employers and large health plans. Founded in 2016 by CEO Tammy Sun. The current COO has held the role since 2023 (as of 2026-03-16) [S52].
 - **Size:** care in 195+ countries [S50][S52]; more than 500 employees in eight countries (2026-03-16) [S52]; staff in 40+ US states and dozens of countries (careers page, 2026-12-23) [S66].
 - **Customers:** "More than a thousand" multinational employers, health plans and health systems (posting, 2026-11-19) [S50]. Carrot's 2026 launch materials say more than 1,500 (search-result text) [S54]. The two figures conflict, which suggests either growth or different counting.
 - **Funding:** about $114.9M in total through a Series C, per CB Insights (aggregator) [S65]. Healthcare Brew says "tens of millions" [S52]. No 2025 to 2026 round was found.

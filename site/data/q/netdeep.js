@@ -1971,7 +1971,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "It is the other way around, and it is about the server. A normal website does not check who the client is with a key.",
       "Every TLS connection to a website uses both."
     ],
-    "s": "https://www.rfc-editor.org/rfc/rfc8446.html#section-2",
+    "s": "https://www.rfc-editor.org/rfc/rfc9846.html#section-2",
     "from": [
       "support-interview:nd-58"
     ]
@@ -2617,7 +2617,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "That leaves out the handshake of TCP or of TLS. Only HTTP/3 does both in one trip.",
       "That would be six trips. TLS 1.3 needs fewer."
     ],
-    "s": "https://www.rfc-editor.org/rfc/rfc8446.html",
+    "s": "https://www.rfc-editor.org/rfc/rfc9846.html",
     "from": [
       "support-reports:nd-77"
     ]

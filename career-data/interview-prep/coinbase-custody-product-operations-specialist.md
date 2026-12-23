@@ -44,13 +44,13 @@ Typical: about 5 steps after the application review (Coinbase says only about 5%
 ### Recruiter screen (More important)
 - What they probe: your experience and the role, how the mission resonates with you, your fit with the tenets, and your crypto experience or interest; the recruiter shares level and pay (2024 guide; [4]).
 - Likely [inferred from JD]: why custody operations; what you know about institutional crypto; the quarterly in-person sessions ([1]).
-- Ask here whether there is a work trial for this role, which format it takes (one scenario in a call, several scenarios, a take-home or a same-day case), and whether an interview follows it ([4] [13] [18] [19] [20] [21]).
+- Ask here whether there is a work trial for this role, which format it takes (one scenario in a call, several scenarios, a take-home, a data set to analyze or a case worked on the day), and whether an interview follows it ([4] [13] [18] [19] [20] [21] [22]).
 - Pay: the posted base is $95,030 to $111,800 plus equity and bonus eligibility ([1]). Decide your answer before the call.
 - Follow-up depth: not reported.
 - A strong answer: one minute on leading a 4-engineer team as technical lead and product owner on a financial modeling platform, your habit of verifying output, and automation with a person in control; then one honest sentence on crypto.
 
 ### Online assessment (More important)
-- A short reasoning and culture test, scored against internal benchmarks ([4]). One 2026 report describes more questions than anyone can finish ([15]), and a 2025 Senior Operations Associate's loop included personality assessments ([13]) [candidate reports only]. Topics only: logical, spatial, verbal and math reasoning, and culture fit.
+- A short reasoning and culture test, scored against internal benchmarks ([4]). One 2026 report describes more questions than anyone can finish ([15]), and a 2025 Senior Operations Associate's loop included personality assessments ([13], read as a search summary) [candidate reports only]. Topics only: logical, spatial, verbal and math reasoning, and culture fit.
 - Follow-up depth: not reported (a timed test).
 - Prepare: one timed reasoning practice set, so the speed does not surprise you.
 
@@ -62,15 +62,16 @@ Typical: about 5 steps after the application review (Coinbase says only about 5%
 - A strong answer: [Leadership] Technical lead and product owner at Proptimal for owners and handoffs; [Finance] Excel export for a financial modeling platform for evidence (verified against IronCalc recalculation, workbook builds 35% faster). Report 138 also suggests a time you stopped an automated step because a check failed ([2]); no story-bank story has that exact shape, so use it only if you have a true one.
 
 ### Work trial (More important)
-- Coinbase's format: a scenario, a solution and 10 to 15 minutes of presenting to the panel; a snippet of the live guide says the presentation should take no more than half the time, to leave room for questions ([4]) [2024 source].
-- Reported formats [candidate reports only]: several scenarios and a presentation (role not shown, Los Angeles, March 2025; [19]); a take-home case study with a presentation (Strategy and Operations Associate, date not shown; [20]); an interviewer explained the problem for about 30 minutes, the candidate worked on it for about two hours, then gave a 30-minute presentation to the panel (product manager, September 2021; [21]) [2021 source].
+- Coinbase's format: a scenario, a solution and 10 to 15 minutes of presenting to the panel; the guide says the presentation should take no more than half the time, to leave room for questions ([4]) [2024 source].
+- Reported formats [candidate reports only]: several scenarios and a presentation (role not shown, Los Angeles, March 2025; [19], read as a search summary); a take-home case study with a presentation (Strategy and Operations Associate, date not shown; [20], read as a search summary); an interviewer explained the problem for about 30 minutes, the candidate worked on it for about two hours, then presented the solution to the panel, length not given (product manager, posted September 2021, update January 2022; [21]) [2021 source]; a prompt that matched the posting, answered with slides and then questions, and for an operations role a data set to turn into recommendations, with a script of points to cover (three replies, October and November 2021; [22]) [2021 source].
+- Corrected on 2026-12-23 (review): the product manager's update does not give the presentation's length; the 30 minutes came from a guess posted before the interview ([21]).
 - Prep-site retellings: scenarios tie to live products such as trading, custody, staking and stablecoins; state your assumptions aloud; any stage can end the candidacy ([24]) [prep-site retelling].
 - Plausible scenarios [inferred from JD]: a readiness plan for a Vault feature launch; a plan to delist or migrate an asset; reconciling a supported-asset list across entities.
-- Follow-up depth: about 10 to 15 minutes of presenting leaves the rest of the 30-minute call for the panel's questions ([4]) [2024 source]. How hard the panel pushes is not reported in any report ([13] [18] [19] [20] [21]).
+- Follow-up depth: about 10 to 15 minutes of presenting leaves the rest of the 30-minute call for the panel's questions ([4]) [2024 source]. How hard the panel pushes is not reported in any report ([13] [18] [19] [20] [21] [22]).
 - A strong answer: one page with named owners, the impact on clients and on internal teams, testing and approvals, Legal and Compliance checkpoints, a client notice with cut-off times, go-live monitoring, an escalation or rollback step, and a decision record. Keep the presentation to half the time or less, and leave time for questions.
 
 ### One more interview after the work trial (More important)
-- Reported: one more interview after a work trial that the candidate had been told was the last step (Senior Operations Associate, October 2025; [13]); a second manager interview after the case and presentation (Analyst, July 2025; [18]) [candidate reports only]. What either covered is not reported.
+- Reported: one more interview after a work trial that the candidate had been told was the last step (Senior Operations Associate, October 2025; [13]); a second manager interview after the case and presentation (Analyst, July 2025; [18]) [candidate reports only, 2, both read as search summaries]. What either covered is not reported.
 - Follow-up depth: not reported.
 - Prepare [inferred from JD]: a short "why this team", one story about a launch or handoff you coordinated, and two questions for a manager from the list below.
 
@@ -89,7 +90,7 @@ Typical: about 5 steps after the application review (Coinbase says only about 5%
 
 ## Company facts (Less important)
 
-- (More important) What it sells: retail trading, staking and USDC rewards; for institutions, Prime (trading and financing, custody, staking, an onchain wallet), the Exchange and a Derivatives Exchange; for developers, payments, wallets and stablecoins (as of 2026-12-14; [6]). The postings call Coinbase one place to trade crypto, equities, derivatives and prediction markets (as of 2026-12-22; [1]).
+- (More important) What it sells: retail trading, staking and USDC rewards; for institutions, Prime (trading and financing, custody, staking, an onchain wallet), the Exchange and a Derivatives Exchange; for developers, payments, wallets and stablecoins (as of 2026-12-14; [6]). Coinbase is a public company that reports quarterly results ([10]). The postings call Coinbase one place to trade crypto, equities, derivatives and prediction markets (as of 2026-12-22; [1]).
 - (More important) The team keeps Coinbase's institutional custody products running across Prime Custody, Vault and asset changes. It owns readiness for Vault launches and runs asset migrations, disablements and delistings. Partners: Product, Engineering, Prime Client Services, Account Management, Legal, Compliance and Communications. Remote US with quarterly in-person sessions; posted 2026-12-11 (as of 2026-12-22; [1]); still listed on 2026-12-23 ([3]).
 - (More important) Vault and Prime Custody, from the Help Center (read as a search summary; as of 2026-12-23; [8]):
   - Prime Vault is custody only: assets sit in cold storage, can be staked without leaving the Vault, and must be swept out before trading.

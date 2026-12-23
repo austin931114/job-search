@@ -275,6 +275,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       hilton_gd: { g: CAND, t: "Glassdoor: Hilton analytics program interview reports", u: "https://www.glassdoor.co.in/Interview/Hilton-LAUNCH-Program-Analytics-Previous-Rotational-Analyst-Interview-Questions-EI_IE330.0,6_KO7,59.htm" },
       snow_gd: { g: CAND, t: "Glassdoor: a Snowflake cloud support report of a HackerRank SQL test", u: "https://www.glassdoor.com/Interview/Snowflake-Interview-RVW87694935.htm" },
       ms_blind: { g: CAND, t: "Blind: Microsoft's Codility test for software engineers", u: "https://www.teamblind.com/post/microsoft-codility-test-for-senior-swe-gejqpvoc" },
+      sovos_gd: { g: CAND, t: "Glassdoor: a Sovos analytics engineer applicant on the timed test and the video step (April 2026, read as a search snippet)", u: "https://www.glassdoor.com.au/Interview/Sovos-Interview-E972182-RVW102124233.htm" },
       keeper_gd: { g: CAND, t: "Glassdoor: Keeper Security interview reports", u: "https://www.glassdoor.co.nz/Interview/Keeper-Security-Senior-Software-Engineer-Interview-Questions-EI_IE748901.0,15_KO16,40.htm" },
       leidos_us: { g: CAND, t: "Glassdoor: a Leidos interview report in the US", u: "https://www.glassdoor.sg/Interview/Leidos-Interview-E730545-RVW95108249.htm" },
       leidos_au: { g: CAND, t: "Glassdoor: Leidos graduate interview reports in Australia", u: "https://www.glassdoor.sg/Interview/Leidos-Graduate-Systems-Engineer-Interview-Questions-EI_IE730545.0,6_KO7,32.htm" },

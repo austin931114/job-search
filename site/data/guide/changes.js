@@ -20,9 +20,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "The 30-minute limit (November 2026), the name Event Functions for ordinary functions (June 2026) and Web Functions (October 2026) are explained in \"Timeout and memory\", \"How Lambda runs your code\" and \"Lambda Web Functions: a whole web app on Lambda\".",
-          "New kinds of compute: Managed Instances (November 2025) run functions on EC2 capacity that Lambda manages, durable functions (January 2026) save a checkpoint after each step of long work, and MicroVMs (July 2026) run for up to 8 hours (as of December 2026). Limits differ by kind, so ask which one the customer runs before you quote a number.",
+          "New kinds of compute: Managed Instances (November 2025) run functions on EC2 capacity that Lambda manages, durable functions (December 2025) save a checkpoint after each step of long work, and MicroVMs (June 2026) run for up to 8 hours (as of December 2026). Limits differ by kind, so ask which one the customer runs before you quote a number.",
           "Node.js 20 (April 2026), provided.al2 (July 2026), Python 3.10 (October 2026) and .NET 8 (November 2026) are deprecated, and the newest runtimes are Node.js 26, Python 3.15, Java 25, .NET 10 and Ruby 4.0 (as of December 2026). A deprecated runtime gets no security patches, so a function on it is a finding to raise with the customer.",
-          "AWS announces a deprecation at least 180 days ahead, then blocks creating functions on that runtime at least 30 days after it and updating them at least 60 days after it. For most runtimes deprecated in 2025 and 2026, the runtimes page sets those blocks for July 29, 2027 and August 31, 2027 (as of December 2026)."
+          "AWS announces a deprecation at least 180 days ahead, then blocks creating functions on that runtime at least 30 days after it and updating them at least 60 days after it. For most runtimes deprecated in 2025 and 2026, the deprecation policy page sets those blocks for July 29, 2027 and August 31, 2027 (as of December 2026)."
         ],
         "tier": "more"
       },
@@ -187,7 +187,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "The root user of every account type (standalone, management and member) must register MFA within 14 days of the first console sign-in attempt (as of December 2026). AWS recommends passkeys or security keys.",
           "`aws login` (November 2025, AWS CLI 2.32.0 or later) turns a console sign-in into temporary CLI credentials, refreshed every 15 minutes, for a session of up to 12 hours (as of December 2026). An IAM user or role needs the `SignInLocalDevelopmentAccess` managed policy for it. IAM Identity Center users still run `aws sso login`, and neither needs long-lived access keys on a laptop.",
           "Since June 2025, trust policies for shared OIDC providers such as GitHub Actions must check specific token claims, and since May 2026 GitHub Actions roles may check `job_workflow_ref` in place of `sub`. OIDC (OpenID Connect) lets a pipeline trade its own token for AWS credentials, and the provider is shared by everyone on GitHub, so a policy must name the repository. Creating or editing a role whose trust policy lacks those checks fails with MalformedPolicyDocument; roles that already existed keep working until someone edits them.",
-          "S3 Access Denied (403) messages name the policy type and the reason for requests from the same account (since 2024) and from the same AWS Organization (since June 2025). Since August 2026, for an explicit deny they also give the ARN of the policy: a service or resource control policy, an identity-based or session policy, or a permissions boundary. \"AccessDenied in an app (IAM)\" shows how to read them."
+          "S3 Access Denied (403) messages name the policy type and the reason for requests from the same account (since 2024) and from the same AWS Organization (since June 2025). Since August 2026, for an explicit deny they also give the policy's ARN (its full AWS name), whether it is an organization's service or resource control policy, an identity-based or session policy, or a permissions boundary. \"AccessDenied in an app (IAM)\" shows how to read them."
         ],
         "tier": "more"
       },
@@ -210,6 +210,9 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "IAM: MFA for the root user", "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html", "why": "The MFA requirement and the 14 days." },
       { "title": "AWS CLI: sign in with console credentials", "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html", "why": "`aws login`, its version and session length." },
       { "title": "IAM document history", "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/document-history.html", "why": "OIDC claim checks, `job_workflow_ref`, internal access analyzers and agent identity." },
+      { "title": "IAM: controls for shared OIDC providers", "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc_secure-by-default.html", "why": "The required claims, MalformedPolicyDocument, and roles that already existed." },
+      { "title": "AWS CLI changelog", "url": "https://github.com/aws/aws-cli/blob/v2/CHANGELOG.rst", "why": "`aws login` arrived in version 2.32.0 (November 2025)." },
+      { "title": "Amazon S3 document history", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html", "why": "Fuller 403 messages for the same account (2024) and the same organization (June 2025)." },
       { "title": "AWS What's New: more policy details in S3 Access Denied errors", "url": "https://aws.amazon.com/about-aws/whats-new/2026/08/s3-additional-policy-details-access-denied-error-messages/", "why": "403 messages that name the policy, August 2026." }
     ]
   },
