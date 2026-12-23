@@ -340,7 +340,7 @@
       terms: ["edge-case", "big-o"],
       see: "web#t-code-cs",
       what: "This is a test that you take alone, before or after the first call. It can be a personality test, work situations, multiple choice about the cloud, or timed code. Most of the ones we found are at a few employers.",
-      why: "19 of the 76 reports have one, and 8 of those are at Amazon or AWS. [[tally]] For forward deployed jobs, 3 of 10 named employers use a timed coding test: ElevenLabs, Palantir and Salesforce. [[tally_fde]] None of the 20 solutions engineer loops that print their steps has one, but Veeva requires a personality test in all 22 of its presales postings that print their steps. [[tally_se veeva]] So it stays Less important in general. If you apply to one of these employers, treat it as More important.",
+      why: "19 of the 76 reports have one, and 8 of those are at Amazon or AWS. [[tally]] For forward deployed jobs, 3 of 10 named employers use a timed coding test: ElevenLabs, Palantir and Salesforce. [[tally_fde]] None of the 20 solutions engineer loops that print their steps has one. But Veeva requires a personality test in all 22 of its presales consultant postings that print their steps. [[tally_se veeva]] So it stays Less important in general. If you apply to one of these employers, treat it as More important.",
       table: {
         head: ["Kind", "What it checks", "Where we saw it"],
         rows: [

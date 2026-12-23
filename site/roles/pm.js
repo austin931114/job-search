@@ -375,7 +375,7 @@ window.ROLES.push({
     "ba"
   ],
   "planTitle": "Study plan",
-  "planIntro": "Work down the list and stop when you run out of time. For each topic: skim its terms (about 5 minutes), take its quiz from memory first, then read the guide only for what you missed. Times assume about a minute per question. Before a specific interview, use its study sheet above (Program and project manager, or Project controls and scheduling) and read that employer's card below, if it has one.",
+  "planIntro": "Work down the list and stop when you run out of time. For each topic: skim its terms (about 5 minutes), take its quiz from memory first, then read the guide only for what you missed. Times assume about a minute per question. Before a specific interview, use its study sheet above (Program or project manager, or Project controls and scheduling) and read that employer's card below, if it has one.",
   "plan": [
     {
       "key": "hiring",
@@ -512,7 +512,7 @@ window.ROLES.push({
       "why": "Google tests problem solving with \"Imagine if...\" questions. These items practice the same moves: protect the critical path, surface bad news early, read a schedule or a capacity report.",
       "links": [
         [
-          "Practice, 17 items",
+          "Practice",
           "scenarios.html?types=judge,mc,rank"
         ]
       ],
@@ -661,7 +661,7 @@ window.ROLES.push({
       "why": "Amazon sends a writing assessment before the loop, and GitLab works mostly in writing. Write each one, then compare with the model answer.",
       "links": [
         [
-          "Practice, 4 items",
+          "Practice",
           "scenarios.html?types=write"
         ]
       ],
