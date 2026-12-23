@@ -151,22 +151,135 @@
     return out;
   }
 
+  // ------------------------------------------------------------ quick review or deep dive, for each subject of a plan
+  // A plan of 1 or 4 hours reviews every subject quickly: there is no time to learn something new in depth. A plan of a
+  // day or more, or with no limit, gives a deep dive to a subject that is new to you or that you missed last time, and a
+  // quick review to one you answer right. The answers are read once, when the plan is first opened (planState), so the
+  // blocks do not move while you work through them. A tap on a subject changes its mode in this plan (planMode). For a
+  // tool, o.modes sets the mode: 'quick', 'deep', or { id: mode }.
+  function modeOf(o, id) {
+    if (o.modes) return (typeof o.modes === 'string' ? o.modes : o.modes[id]) === 'deep' ? 'deep' : 'quick';
+    var s = stored(), k = key(o), over = ((s.planMode || {})[k] || {})[id];
+    if (over) return over;
+    var T = time(o.time) || time('1d');
+    if (!T.days && !T.all) return 'quick';
+    var st = (((s.planState || {})[k] || {}).st || {})[id];
+    return st === 'got' || st === 'learning' ? 'quick' : 'deep';
+  }
+  function setMode(o, id, m) {
+    P().update(function (s) { var a = s.planMode = s.planMode || {}, x = a[key(o)] = a[key(o)] || {}; if (m) x[id] = m; else delete x[id]; });
+  }
+  // All subjects of a plan in one mode, or (m empty) back to the modes from the answer log.
+  function setModes(o, m, ids) {
+    P().update(function (s) { var a = s.planMode = s.planMode || {}; if (!m) { delete a[key(o)]; return; } var x = a[key(o)] = a[key(o)] || {}; ids.forEach(function (id) { x[id] = m; }); });
+  }
+  // The keys under which the answers said out loud are kept (interview.js), for the read items of a subject.
+  function saidKeys(id) {
+    var s = SM().subject(id);
+    return split(s && s.read).map(function (ref) { var i = ref.indexOf('#'); return i < 0 ? 'sec:' + ref : ref.slice(i + 1).indexOf('p-') === 0 ? '' : ref.slice(0, i) + '#t-' + ref.slice(i + 1); }).filter(Boolean);
+  }
+  // The state of a subject from the answer log (learn/review.js, the rules of the Study next page) and the answers said out
+  // loud: new (nothing yet), missed (a question missed last time, or an answer rated Partly or Missed last time), learning
+  // (right, but on fewer than 3 of its questions), got (right on at least 3, or on all if it has fewer, and nothing missed).
+  // A right answer with "I'm guessing" counts as a miss.
+  function stateOf(id, st, said) {
+    var L = window.Learn, qids = split(SM().picks(id).q), l = L ? L.lists(st || {}, qids) : { missed: [], learning: [], mastered: [] };
+    var right = l.learning.length + l.mastered.length, rated = saidKeys(id).map(function (k) { var x = (said || {})[k]; return x && x.length ? x[x.length - 1] : null; }).filter(Boolean);
+    var bad = rated.some(function (r) { return r.r !== 'got'; }), good = rated.length - rated.filter(function (r) { return r.r !== 'got'; }).length;
+    if (!right && !l.missed.length && !rated.length) return 'new';
+    if (l.missed.length || bad) return 'missed';
+    return (qids.length ? right >= Math.min(3, qids.length) : good > 0) ? 'got' : 'learning';
+  }
+  // states(log): { subject id: state } for every subject that is not new.
+  function states(log) {
+    var s = stored(), st = window.Learn ? window.Learn.states(log, { qstats: s.qstats }) : {}, out = {};
+    allSubjects().forEach(function (id) { var x = stateOf(id, st, s.said); if (x !== 'new') out[id] = x; });
+    return out;
+  }
+  var STATE = { new: 'New', missed: 'Learning', learning: 'Learning', got: 'Got it' };
+  // prepare(o, cb): reads the answer log once for this plan, then cb(). Every page of a plan calls it before build().
+  function prepare(o, cb) {
+    var k = key(o);
+    if ((stored().planState || {})[k] || !P() || !P().answers) { cb(); return; }
+    P().answers(function (log) {
+      var st = states(log);
+      P().update(function (s) { s.planState = s.planState || {}; s.planState[k] = { at: Date.now(), st: st }; });
+      cb();
+    });
+  }
+  // Read the answers again (the button "Update from my answers").
+  function refresh(o, cb) { P().update(function (s) { if (s.planState) delete s.planState[key(o)]; }); prepare(o, cb); }
+  function stateIn(o, id) { return ((((stored().planState || {})[key(o)] || {}).st) || {})[id] || 'new'; }
+
+  // ------------------------------------------------------------ mixes
+  function mixes() { return stored().mixes || {}; }
+  function mixOf(name) { var m = mixes()[name]; return m ? m : null; }
+  // A free name like "ElevenLabs FDE" or "My mix 2".
+  function freeName(base) { var all = mixes(), n = base, i = 2; while (all[n]) n = base + ' ' + i++; return n; }
+  // Save a mix: m = { name, card, job, kind, add: [ids], drop: [ids] }. old: the name it had, if it is renamed.
+  function saveMix(m, old) {
+    P().update(function (s) {
+      var all = s.mixes = s.mixes || {};
+      if (old && old !== m.name) {
+        delete all[old];
+        ['planDone', 'planMode', 'planState'].forEach(function (f) { if (s[f] && s[f]['mix:' + old]) { s[f]['mix:' + m.name] = s[f]['mix:' + old]; delete s[f]['mix:' + old]; } });
+        if (s.planPick && s.planPick.mix === old) s.planPick.mix = m.name;
+      }
+      all[m.name] = { name: m.name, card: m.card || '', job: m.job || '', kind: m.kind || '', add: m.add || [], drop: m.drop || [], at: P().today() };
+    });
+  }
+  function dropMix(name) { P().update(function (s) { if (s.mixes) delete s.mixes[name]; ['planDone', 'planMode', 'planState'].forEach(function (f) { if (s[f]) delete s[f]['mix:' + name]; }); }); }
+  // The family whose sheets list a subject first, for a mix that started from nothing.
+  var HOME = null;
+  function homeJob(id) {
+    if (!HOME) { HOME = {}; SM().jobs().forEach(function (j) { (j.rounds || []).forEach(function (r) { var sh = SM().sheet(j.id, r.id); (sh ? sh.items : []).forEach(function (x) { if (!HOME[x.id]) HOME[x.id] = j; }); }); }); }
+    return HOME[id] || null;
+  }
+  // How many job families tag a subject More important on some sheet: added subjects that more families call important come first.
+  var MORE = null;
+  function moreCount(id) {
+    if (!MORE) { MORE = {}; SM().jobs().forEach(function (j) { var seen = {}; (j.rounds || []).forEach(function (r) { var sh = SM().sheet(j.id, r.id); (sh ? sh.items : []).forEach(function (x) { if (x.tier === 'more' && !seen[x.id]) { seen[x.id] = true; MORE[x.id] = (MORE[x.id] || 0) + 1; } }); }); }); }
+    return MORE[id] || 0;
+  }
+  // The subjects of a mix: what its start gives (without the dropped ones), then the added ones, those in the start's ranking
+  // first (in its order), then those that more families tag More important, then in the order added.
+  function mixRanked(m, fam, k, text) {
+    var base = fam && k ? ranked(fam, k, text) : { more: [], from: {}, less: [] }, drop = {}, have = {};
+    (m.drop || []).forEach(function (id) { drop[id] = true; });
+    var more = base.more.filter(function (id) { return !drop[id]; }), from = base.from;
+    more.forEach(function (id) { have[id] = true; });
+    var order = fam && k ? split((PL().rank[fam] || {})[k] || (PL().rank._any || {})[k]) : [];
+    var add = (m.add || []).filter(function (id, i, a) { return !have[id] && !drop[id] && a.indexOf(id) === i && SM().subject(id); });
+    add = add.map(function (id, i) { return { id: id, i: i, r: order.indexOf(id), n: moreCount(id) }; }).sort(function (a, b) {
+      return ((a.r < 0) - (b.r < 0)) || (a.r - b.r) || (b.n - a.n) || (a.i - b.i);
+    }).map(function (x) { from[x.id] = 'mix'; return x.id; });
+    more = more.concat(add);
+    var inMore = {}; more.forEach(function (id) { inMore[id] = true; });
+    return { more: more, from: from, less: base.less.filter(function (id) { return !inMore[id] && !drop[id]; }) };
+  }
+
   // ------------------------------------------------------------ one plan
-  // o: { card: id } or { job: family id }, with kind and time. The card's text (data/card/<id>.js) must be loaded first.
+  // o: { card: id } or { job: family id }, with kind and time, or { mix: name } with time. The card's text
+  // (data/card/<id>.js) must be loaded first. With time 'all' (no limit) the plan has every More important subject, then
+  // the Less important ones, a day at a time, and no morning of the interview.
   function build(o) {
-    var c = o.card ? card(o.card) : null, fam = c ? c.job : o.job, J = SM().job(fam), K = kind(o.kind) || kind('tech'), T = time(o.time) || time('1d');
-    if (!J || !K || !T || (o.card && !c)) return null;
-    var S = PL().set, text = c ? cardText(c.id) : null, r = ranked(fam, K.id, text), all = [];
-    r.more.forEach(function (id) { all = all.concat(pieces(id, J.role)); });
+    var m = o.mix ? mixOf(o.mix) : null;
+    if (o.mix && !m) return null;
+    var cid = m ? m.card : o.card, c = cid ? card(cid) : null, fam = c ? c.job : m ? m.job : o.job, J = fam ? SM().job(fam) : null;
+    var K = kind(m ? m.kind : o.kind) || (m ? null : kind('tech')), T = time(o.time) || time('1d');
+    if (!T || (cid && !c) || (!m && (!J || !K)) || (fam && !J)) return null;
+    var S = PL().set, text = c ? cardText(c.id) : null, r = m ? mixRanked(m, J && J.id, K && K.id, text) : ranked(fam, K.id, text), all = [];
+    var role = J ? J.role : ((homeJob(r.more[0]) || {}).role || 'support'), list = T.all ? r.more.concat(r.less) : r.more;
+    list.forEach(function (id) { all = all.concat(pieces(id, role, modeOf(o, id))); });
     var learn = pack(all), next = 0, days = [], taken = {};
-    var head = text ? { type: 'card', key: 'card', minutes: S.card } : { type: 'intro', key: 'intro', minutes: S.intro };
+    var head = text ? { type: 'card', key: 'card', minutes: S.card } : J && K ? { type: 'intro', key: 'intro', minutes: S.intro } : null;
     function blockFits(room) { return next < learn.length && learn[next].minutes <= room; }
     function takeBlock(list) { var b = learn[next++]; b.pieces.forEach(function (p) { taken[pieceKey(p)] = true; }); list.push(b); return b; }
     // A day of blocks: breaks between them (a long one after every third), until study minutes (breaks not counted) reach day.
     // No break comes before the first block, so the first hour is the same as in the shorter plans.
     function day(list, endKey) {
       var study = list.reduce(function (a, b) { return a + b.minutes; }, 0), n = 0, room = S.day - S.review;
-      while (blockFits(room - study)) {
+      while (blockFits(room - study) || (!n && !study && next < learn.length)) {
         if (n) list.push(n % 3 === 0 ? { type: 'break', key: '', minutes: S.breakLong, long: true } : { type: 'break', key: '', minutes: S.breakShort });
         study += takeBlock(list).minutes; n++;
       }
@@ -176,29 +289,31 @@
       list.push({ type: 'review', key: 'review:' + endKey, minutes: S.review });
       return list;
     }
+    var first = head ? [head] : [];
     if (T.id === '1h' || T.id === '4h') {
       // An hour has no break inside it. 4 hours have a short one between blocks.
-      var list = [head], pause = T.id === '1h' ? 0 : S.breakShort, end = T.id === '1h' ? [{ type: 'before', key: 'before', minutes: S.before }] : [{ type: 'break', key: '', minutes: S.breakShort }, { type: 'review', key: 'review:1', minutes: S.reviewShort, short: true }, { type: 'before', key: 'before', minutes: S.before }];
-      var room = T.study - head.minutes - end.reduce(function (a, b) { return a + b.minutes; }, 0), n = 0;
+      var list1 = first.slice(), pause = T.id === '1h' ? 0 : S.breakShort, end = T.id === '1h' ? [{ type: 'before', key: 'before', minutes: S.before }] : [{ type: 'break', key: '', minutes: S.breakShort }, { type: 'review', key: 'review:1', minutes: S.reviewShort, short: true }, { type: 'before', key: 'before', minutes: S.before }];
+      var room = T.study - (head ? head.minutes : 0) - end.reduce(function (a, b) { return a + b.minutes; }, 0), n = 0;
       while (blockFits(room - (n ? pause : 0))) {
-        if (n && pause) { list.push({ type: 'break', key: '', minutes: pause }); room -= pause; }
-        room -= takeBlock(list).minutes; n++;
+        if (n && pause) { list1.push({ type: 'break', key: '', minutes: pause }); room -= pause; }
+        room -= takeBlock(list1).minutes; n++;
       }
       // Time left, but not enough for the next block: the first subjects of that block that fit, as a smaller block, with a
       // shorter quiz and less to say if need be (at least 3 questions and 3 minutes).
       var gap = room - (n ? pause : 0), cut = [];
       if (n && next < learn.length && gap >= S.fill) learn[next].pieces.some(function (p) { if (shrink(size(cut.concat(p)), gap).minutes > gap) return true; cut.push(p); return false; });
       if (cut.length) {
-        if (pause) list.push({ type: 'break', key: '', minutes: pause });
+        if (pause) list1.push({ type: 'break', key: '', minutes: pause });
         cut.forEach(function (p) { taken[pieceKey(p)] = true; });
-        list.push(shrink(size(cut), gap));
+        list1.push(shrink(size(cut), gap));
       }
-      if (T.id === '1h' && !n && learn.length) takeBlock(list); // never a plan without one block, even if it runs over
-      days.push({ n: 1, blocks: list.concat(end) });
+      if (!n && learn.length) takeBlock(list1); // never a plan without one block, even if it runs over
+      days.push({ n: 1, blocks: list1.concat(end) });
     } else {
-      days.push({ n: 1, blocks: day([head], '1') });
-      if (T.days > 1) days.push({ n: 2, blocks: day([{ type: 'second', key: 'second', minutes: S.second }], '2') });
-      days.push({ n: 0, morning: true, blocks: [{ type: 'morning', key: 'morning', minutes: S.morning }] });
+      days.push({ n: 1, blocks: day(first, '1') });
+      var dn = 1;
+      while ((T.days > dn || T.all) && (dn < 2 || next < learn.length) && dn < 60) { dn++; days.push({ n: dn, blocks: day([{ type: 'second', key: dn === 2 ? 'second' : 'second:' + dn, minutes: S.second }], String(dn)) }); if (T.all && next >= learn.length) break; }
+      if (!T.all) days.push({ n: 0, morning: true, blocks: [{ type: 'morning', key: 'morning', minutes: S.morning }] });
     }
     // Number the blocks, and give every review the subjects learned before it.
     var num = 0, sofar = [], dayOf = [];
@@ -208,21 +323,23 @@
         if (b.type !== 'break') b.num = ++num;
         if (b.type === 'learn') { today = today.concat(b.subjects); sofar = sofar.concat(b.subjects); }
         if (b.type === 'review' || b.type === 'again') b.subjects = uniq(b.type === 'again' ? sofar : today);
-        if (b.type === 'second') b.subjects = uniq(dayOf[1] || []);
+        if (b.type === 'second') b.subjects = uniq(dayOf[d.n - 1] || []);
         if (b.type === 'morning') b.subjects = uniq(sofar);
       });
       dayOf[d.n] = today;
     });
-    var used = r.more.filter(function (id) { return all.some(function (p) { return p.id === id && taken[pieceKey(p)]; }); });
+    var used = list.filter(function (id) { return all.some(function (p) { return p.id === id && taken[pieceKey(p)]; }); });
     var part = used.filter(function (id) { return all.some(function (p) { return p.id === id && !taken[pieceKey(p)]; }); });
     var blocks = [].concat.apply([], days.map(function (d) { return d.blocks; }));
+    var modes = {}; list.forEach(function (id) { modes[id] = modeOf(o, id); });
     return {
-      card: c, text: text, job: J, kind: K, time: T, days: days, blocks: blocks, from: r.from,
-      more: r.more, used: used, part: part, left: r.more.filter(function (id) { return used.indexOf(id) < 0 && pieces(id, J.role).length; }),
-      empty: r.more.filter(function (id) { return !pieces(id, J.role).length; }), less: r.less,
+      card: c, text: text, job: J, kind: K, time: T, mix: m, role: role, days: days, blocks: blocks, from: r.from, modes: modes,
+      more: r.more, used: used.filter(function (id) { return r.more.indexOf(id) >= 0; }), usedLess: used.filter(function (id) { return r.more.indexOf(id) < 0; }), part: part,
+      left: r.more.filter(function (id) { return used.indexOf(id) < 0 && pieces(id, role, modes[id]).length; }),
+      empty: r.more.filter(function (id) { return !pieces(id, role).length; }), less: T.all ? [] : r.less,
       study: blocks.filter(function (b) { return b.type !== 'break'; }).reduce(function (a, b) { return a + b.minutes; }, 0),
       breaks: blocks.filter(function (b) { return b.type === 'break'; }).reduce(function (a, b) { return a + b.minutes; }, 0),
-      allMore: learn.reduce(function (a, b) { return a + b.minutes; }, 0)
+      allMore: pack([].concat.apply([], r.more.map(function (id) { return pieces(id, role, modes[id] || modeOf(o, id)); }))).reduce(function (a, b) { return a + b.minutes; }, 0)
     };
   }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
