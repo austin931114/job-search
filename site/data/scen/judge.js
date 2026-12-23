@@ -1742,19 +1742,19 @@ window.SCEN = (window.SCEN || []).concat([
     "scenario": "A customer's shop has been frozen for six minutes. The database is MySQL. You see one session of the user `finance_batch` that blocks everyone. It has been changing rows for 50 minutes. The customer's junior developer writes: \"Just kill it, please, quickly!\"",
     "options": [
       {
-        "t": "Say what it is and what ending it would undo, ask for the person who can decide, and give them two minutes before you go to the next name on the list.",
-        "why": "Best. Ending it throws away 50 minutes of finance work, and the way back can take long. Someone who may decide that has to say yes, and a short deadline keeps the shop in mind."
+        "t": "Say what ending it would undo, and give someone who may decide two minutes.",
+        "why": "Best. Ending it throws away 50 minutes of finance work, and the way back can take long. Someone who may decide that has to say yes, and a short deadline keeps the shop in mind. If nobody answers in time, go to the next name on the list."
       },
       {
         "t": "End the session at once, because the shop is down and the customer asked for it.",
         "why": "It may be right in the end, but a junior developer may not know what finance is doing. Undoing 50 minutes of changes can take just as long, and the shop would stay frozen."
       },
       {
-        "t": "Restart the database, so that all locks are gone.",
+        "t": "Restart the database, so that all locks are gone and the shop can sell again.",
         "why": "It ends everyone's sessions and deletes the evidence. MySQL has to undo the same work anyway, and goes on with it after the start. It is the biggest step with no advantage."
       },
       {
-        "t": "Wait until the batch is done, so that nothing gets lost.",
+        "t": "Wait until the batch is done, so that none of its changes get lost.",
         "why": "Nobody knows how long that takes, and the customer hears nothing in the meantime."
       }
     ],
@@ -1779,15 +1779,15 @@ window.SCEN = (window.SCEN || []).concat([
     "scenario": "Before a reply goes out, you read it once more:\n\n\"Hi, we checked the database and everything is fine on our side. Please check your query. Kind regards\"\n\nThe customer had written that their order page has needed 20 seconds since this morning. Which change helps the most?",
     "options": [
       {
-        "t": "Say what you measured and when, what it means, and what comes next: \"At 14:05, your query needed 19 seconds, because it read the whole orders table. What was released this morning? I will write again at 15:00.\"",
-        "why": "Best. The customer sees that someone really looked, learns where the time goes, gets one clear question, and knows when the next message comes."
+        "t": "Say what you measured, what it means, and when you will write again.",
+        "why": "Best. For example: \"At 14:05, your query needed 19 seconds, because it read the whole orders table. What was released this morning? I will write again at 15:00.\" The customer sees that someone really looked, learns where the time goes, gets one clear question, and knows when the next message comes."
       },
       {
         "t": "Attach the complete query plan, so that they can see it for themselves.",
         "why": "A plan can help a database engineer as an attachment. As the answer itself, it leaves the customer with the same question as before."
       },
       {
-        "t": "Start with \"We are very sorry for the inconvenience\".",
+        "t": "Keep the text, but start with \"We are very sorry for the inconvenience\".",
         "why": "It is kind, but the reply still does not say what was checked, or what happens next."
       },
       {

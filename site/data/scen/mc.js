@@ -1823,19 +1823,19 @@ window.SCEN = (window.SCEN || []).concat([
     "exhibit": "Source 1, statement totals, last hour\n calls     | mean     | query\n 9,000,000 |     3 ms | SELECT ... FROM prices LEFT JOIN discounts ... WHERE sku = $1\n         0 | 40000 ms | (nightly report, runs once at 02:00)\n\nSource 2, the same hour last week\n calls     | mean     | query\n   200,000 |     3 ms | SELECT ... FROM prices LEFT JOIN discounts ... WHERE sku = $1\n\nSource 3, release notes, Tuesday\n - new product page\n - price cache removed, prices are now always fresh\n\nSource 4, the server\n - 8 cores\n - index on prices.sku: exists, and this query uses it",
     "options": [
       {
-        "t": "Suggest an index for the nightly report.",
+        "t": "Suggest an index for the nightly report, because it is the slowest query.",
         "why": "It runs once at 02:00 and takes 40 seconds. It cannot fill the CPU all day."
       },
       {
-        "t": "Suggest an index on `prices.sku`.",
+        "t": "Suggest an index on `prices.sku`, because the lookup searches by it.",
         "why": "The index is already there and in use. The lookup takes 3 ms, as before. There are just 45 times more of them."
       },
       {
-        "t": "Show that the price lookup runs 45 times more often since the release that removed the cache, and suggest to put the cache back.",
-        "why": "Correct. 9 million times 3 ms is 7.5 hours of work in every hour. On 8 cores that is about 94%, which fits the CPU, and the date fits the release."
+        "t": "Show the jump in price lookups, and suggest to put the cache back.",
+        "why": "Correct. The lookup runs 45 times more often since the release that removed the cache. 9 million times 3 ms is 7.5 hours of work in every hour. On 8 cores that is about 94%, which fits the CPU."
       },
       {
-        "t": "Suggest a server with twice the CPU.",
+        "t": "Suggest a server with twice the CPU, because 96% leaves no room.",
         "why": "It hides the reason and costs money every month. It can help for a day while they prepare the fix, but it is not the answer."
       }
     ],
@@ -1860,19 +1860,19 @@ window.SCEN = (window.SCEN || []).concat([
     "exhibit": "metric                    18:00      19:00      20:00\nCDCLatencySource          4 s        6 s        5 s\nCDCLatencyTarget          3 h 10 m   3 h 25 m   3 h 41 m\nDMS instance CPU          14%        15%        14%\nnew database, CPU         97%        98%        98%\nnew database, indexes on orders: none, dropped for the full load\nold database, indexes on orders: 6",
     "options": [
       {
-        "t": "Order the bigger DMS instance.",
+        "t": "Order the bigger DMS instance, so that the task writes faster.",
         "why": "DMS uses 14% of its CPU. It waits for the new database."
       },
       {
-        "t": "Look for a long transaction on the old database.",
+        "t": "Look for a long transaction on the old database, and ask its owner.",
         "why": "Then the source latency would grow. It stays at 5 seconds."
       },
       {
-        "t": "Create the primary key and the other indexes on the new database, watch if the delay falls, and postpone the switch if it does not.",
-        "why": "Correct. Reading is quick and writing is slow. Without a key, DMS reads the whole table for each update, which fits the 98% CPU."
+        "t": "Create the primary key and the other indexes on the new database.",
+        "why": "Correct. Reading is quick and writing is slow. Without a key, DMS reads the whole table for each update, which fits the 98% CPU. Watch if the delay falls, and postpone the switch if it does not."
       },
       {
-        "t": "Start the full load again.",
+        "t": "Start the full load again, so that all rows are fresh.",
         "why": "All rows would be copied again, and the same delay would come back, because the indexes would still be missing."
       }
     ],

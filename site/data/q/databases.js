@@ -864,9 +864,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "The app hangs for everyone, and CPU is at 3%. Which session started it?",
     "x": " pid  | state               | waiting_for | open_for | query\n 4412 | idle in transaction | {}          | 00:24:10 | UPDATE customers SET ...\n 4530 | active              | {4412}      | 00:19:02 | ALTER TABLE customers ...\n 4541 | active              | {4530}      | 00:18:55 | SELECT * FROM customers ...\n 4542 | active              | {4530}      | 00:18:51 | SELECT * FROM customers ...",
     "o": [
-      "4412, because it waits for nobody and has an open transaction",
-      "4530, because the two others wait for it",
-      "4541, because it is the oldest waiting `SELECT`",
+      "4412, the one with the `UPDATE`",
+      "4530, the one with the `ALTER TABLE`",
+      "4541, the `SELECT` that has waited longest",
       "None of them, because the CPU is not busy"
     ],
     "a": [
@@ -900,9 +900,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "x": "Nested Loop  (cost=0.43..8.46 rows=1 width=12) (actual time=0.03..41250.7 rows=200000 loops=1)\n  ->  Index Scan using events_day_idx on events  (rows=1) (actual rows=200000 loops=1)\n  ->  Index Scan using users_pkey on users  (rows=1) (actual rows=1 loops=200000)",
     "o": [
       "Run `ANALYZE events`, and look at the plan again",
-      "Add an index on `users`",
-      "Move to a bigger server",
-      "Rewrite the join as a subquery"
+      "Add an index on `users`, so that the lookup gets faster",
+      "Move the database to a server with more memory",
+      "Rewrite the join as a subquery in the `WHERE`"
     ],
     "a": [
       0
@@ -971,8 +971,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "An index on `(account_id, created_at)`",
       "An index on `(created_at, account_id)`",
-      "A smaller `LIMIT`",
-      "`VACUUM FULL` on the table"
+      "A smaller `LIMIT`, such as 10 and not 20",
+      "`VACUUM FULL`, to make the table smaller"
     ],
     "a": [
       0
@@ -1073,10 +1073,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "You run `SELECT pg_cancel_backend(4412);` on the session that blocks everyone. It returns true, but everyone still waits. Why?",
     "o": [
-      "The session was idle in a transaction, so there was no running statement to cancel",
+      "The session was idle in a transaction and ran no statement",
       "The function only marks the session, and it ends after a minute",
       "You need to run `VACUUM` before the lock is released",
-      "The function works only on replicas"
+      "The function works only on a replica, not on the primary"
     ],
     "a": [
       0
@@ -1109,10 +1109,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A shop needs a new index on its largest PostgreSQL table, on a weekday. Orders must keep coming in. What do you suggest?",
     "o": [
-      "`CREATE INDEX CONCURRENTLY`, then check that the index is valid",
+      "`CREATE INDEX CONCURRENTLY`, then check the result",
       "`CREATE INDEX`, because it only reads the table",
       "Copy the table, add the index, and swap the names",
-      "`REINDEX TABLE` during lunch"
+      "`REINDEX TABLE` at lunch, when fewer orders come in"
     ],
     "a": [
       0
@@ -1145,10 +1145,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An app runs in 10 containers with 4 worker processes each. Each process has its own pool: size 5, overflow 10. PostgreSQL allows 500 connections. What can happen at a peak?",
     "o": [
-      "The app can ask for up to 600 connections, so some are refused",
-      "Nothing, because 10 containers need 150 connections at most",
-      "Nothing, because overflow connections do not count",
-      "The app can open 200 connections at most"
+      "It needs up to 600 connections, so some are refused",
+      "It needs up to 150 connections, so there is enough room",
+      "It needs up to 200 connections, so there is enough room",
+      "It needs up to 600, but overflow does not count for the limit"
     ],
     "a": [
       0
@@ -1157,8 +1157,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "That leaves out the 4 processes per container.",
-      "An overflow connection is a normal connection for the database.",
-      "That counts only the pool size of 5 and leaves out the overflow."
+      "That counts only the pool size of 5 and leaves out the overflow.",
+      "For the database, an overflow connection is a normal connection."
     ],
     "s": "https://docs.sqlalchemy.org/en/21/core/pooling.html",
     "from": [
@@ -1183,9 +1183,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "x": "TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00",
     "o": [
       "What the app does while it holds a connection",
-      "The security group of the database",
-      "`max_connections` of the database",
-      "The password in the app's settings"
+      "The security group between the app and the database",
+      "Whether `max_connections` of the database is too low",
+      "The user and the password in the app's settings"
     ],
     "a": [
       0
@@ -1219,9 +1219,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A dashboard reads from a replica and is 40 minutes behind. What does this row from the primary tell you?",
     "x": " application_name | state     | current_lsn | sent_lsn    | flush_lsn   | replay_lsn\n replica1         | streaming | 9F/C4000000 | 9F/C4000000 | 9F/C4000000 | 9F/02000000",
     "o": [
-      "The replica has received everything, but it applies the changes too slowly or is blocked",
-      "The network between the two is too slow",
-      "The primary does not send any changes",
+      "The changes arrive, but the replica is slow to apply them",
+      "The network between the two is too slow for the changes",
+      "The primary waits before it sends the changes",
       "Replication has stopped, and the replica must be built again"
     ],
     "a": [
@@ -1254,10 +1254,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A long report on a PostgreSQL replica stops with this error. What is the reason?",
     "x": "ERROR:  canceling statement due to conflict with recovery\nDETAIL:  User query might have needed to see row versions that must be removed.",
     "o": [
-      "The replica had to apply a cleanup from the primary, and the report still needed those old rows",
-      "The replica lost its connection to the primary",
-      "The report ran into `statement_timeout`",
-      "Two reports on the replica had a deadlock"
+      "The replica had to remove old rows that the report still needed",
+      "The replica lost its connection to the primary, so it stopped all queries",
+      "The report ran longer than `statement_timeout` allows",
+      "Two long reports on the replica blocked each other in a deadlock"
     ],
     "a": [
       0
@@ -1325,10 +1325,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A shop moved to a new PostgreSQL server with logical replication. All rows are there. The first new order fails with this error. What is missing?",
     "x": "ERROR:  duplicate key value violates unique constraint \"orders_pkey\"\nDETAIL:  Key (id)=(1) already exists.",
     "o": [
-      "The current value of the sequence that gives out order numbers",
-      "The primary key on `orders`",
-      "The last few orders",
-      "The right to insert into `orders`"
+      "The current value of the sequence for the IDs",
+      "The primary key on the new `orders` table",
+      "The last few orders, which are still on the old server",
+      "The right to insert rows into `orders`"
     ],
     "a": [
       0
@@ -1359,10 +1359,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "An AWS DMS task finished its full load. Now it is hours behind: `CDCLatencySource` is 5 seconds, `CDCLatencyTarget` is 4 hours. Where do you look?",
     "o": [
-      "At the new database: missing indexes, triggers, or a server that is too small",
-      "At the old database: a long transaction",
+      "At the new database, which writes too slowly",
+      "At the old database, for a long transaction",
       "At the network between the old database and DMS",
-      "At the retention time of the binary log"
+      "At how long the old server keeps its binary log"
     ],
     "a": [
       0
@@ -1395,7 +1395,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Secondary indexes",
       "Foreign keys",
-      "Tables",
+      "The tables themselves",
       "Primary keys"
     ],
     "a": [
@@ -1466,9 +1466,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "x": " slot_name | active | kept_log\n cdc_trial | f      | 760 GB\n replica1  | t      | 16 MB",
     "o": [
       "An unused slot makes the server keep 760 GB of change log",
-      "The replica is 760 GB behind",
-      "The table files need `VACUUM FULL`",
-      "The backups are stored on the same disk"
+      "The replica `replica1` is 760 GB behind the primary",
+      "The tables are full of dead rows and need `VACUUM FULL`",
+      "The backups are stored on the same disk as the data"
     ],
     "a": [
       0
@@ -1500,20 +1500,20 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Two requests use credits at the same moment: 30 and 50, from a balance of 100. The balance ends at 50. How do you prevent it?",
     "x": "-- what the app does\nSELECT credits FROM wallet WHERE id = 1;      -- both read 100\n-- the app subtracts\nUPDATE wallet SET credits = 50 WHERE id = 1;  -- the other one wrote 70",
     "o": [
-      "`UPDATE wallet SET credits = credits - 50 WHERE id = 1 AND credits >= 50;`",
-      "Run the `SELECT` a second time before the `UPDATE`",
-      "Add an index on `wallet.id`",
-      "Turn on autocommit"
+      "Let one `UPDATE` subtract: `credits = credits - 50`",
+      "Run the `SELECT` a second time, just before the `UPDATE`",
+      "Put the `SELECT` and the `UPDATE` into one transaction",
+      "Add an index on `wallet.id`, so that each step is faster"
     ],
     "a": [
       0
     ],
-    "e": "Both read the old balance, and the second write replaced the first one. This is called a lost update. If the database does the subtraction in one statement, it waits for the first one and uses the new balance. If no row changes, there was not enough credit. `SELECT ... FOR UPDATE` works too.",
+    "e": "Both read the old balance, and the second write replaced the first one. This is called a lost update. If the database does the subtraction in one statement, it waits for the first one and uses the new balance: `UPDATE wallet SET credits = credits - 50 WHERE id = 1 AND credits >= 50;`. If no row changes, there was not enough credit. `SELECT ... FOR UPDATE` works too.",
     "w": [
       "",
       "It makes the gap smaller, but another request can still come in between.",
-      "It makes the statements faster. The two can still overlap.",
-      "It changes nothing. Even inside one transaction, both requests can read 100 first."
+      "With the default settings, both transactions can still read 100 first, and the later write wins.",
+      "It makes the statements faster. The two can still overlap."
     ],
     "s": "https://www.postgresql.org/docs/current/transaction-iso.html",
     "from": [
@@ -1534,12 +1534,12 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "support": "more",
       "devops": "less"
     },
-    "q": "A PostgreSQL table with 200 million old log rows fills the disk. Nobody needs any of them, so the customer runs `DELETE FROM logs;`. It takes hours, and afterwards the disk is just as full. What fits better?",
+    "q": "A PostgreSQL table with 200 million old log rows fills the disk. Nobody needs any of them, but the app still writes to the table. The customer runs `DELETE FROM logs;`. It takes hours, and afterwards the disk is just as full. What fits better?",
     "o": [
-      "`TRUNCATE logs;`, because it empties the table at once and gives the space back",
-      "`DROP TABLE logs;`, because the app will create it again",
-      "`DELETE` in small steps, because each step frees some disk space",
-      "`ANALYZE logs;`, because it removes the deleted rows from the disk"
+      "`TRUNCATE logs;`",
+      "`DROP TABLE logs;`",
+      "`DELETE` in small steps",
+      "`ANALYZE logs;` after the `DELETE`"
     ],
     "a": [
       0
@@ -1571,10 +1571,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A PostgreSQL table gets bigger and slower every day. Autovacuum ran two minutes ago. What is the likely reason?",
     "x": " relname | n_live_tup | n_dead_tup | last_autovacuum\n orders  |  2,000,000 | 11,400,000 | 2 minutes ago\n\n application_name | state               | open_for     | backend_xid\n notebook         | idle in transaction | 3 days 02:14 | 918277",
     "o": [
-      "The old open transaction may still need the dead rows, so vacuum cannot remove them",
-      "Autovacuum is turned off",
-      "The table needs more indexes",
-      "The disk is too slow for vacuum"
+      "The old open transaction holds back the cleanup",
+      "Autovacuum is turned off for this table",
+      "The table needs more indexes for its queries",
+      "The disk is so slow that vacuum never ends"
     ],
     "a": [
       0
@@ -1608,10 +1608,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "An app gets this error. What do you know for sure?",
     "x": "FATAL:  no pg_hba.conf entry for host \"10.0.4.17\", user \"app\", database \"shop\", no encryption",
     "o": [
-      "The network path works, and PostgreSQL itself refused this kind of connection",
-      "A firewall drops the packets",
-      "The password is wrong",
-      "The database `shop` does not exist"
+      "PostgreSQL itself refused the connection",
+      "A firewall between the two drops the packets",
+      "The password of the user `app` is wrong",
+      "The database `shop` does not exist on this server"
     ],
     "a": [
       0
@@ -1642,10 +1642,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A project page takes 3 seconds for a customer with 1,200 projects. No query takes longer than 0.1 ms. The way to the database and back takes 2.4 ms. What is going on?",
     "o": [
-      "The page runs one query per project, and the way back and forth adds up",
-      "The database needs more CPU",
+      "The page runs one query for each project",
+      "The database needs more CPU for this page",
       "An index is missing on the project ID",
-      "The connection pool is empty"
+      "All connections of the pool are in use"
     ],
     "a": [
       0
@@ -1678,10 +1678,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A migration has three `ALTER TABLE` steps in one transaction. Step 3 fails. What is left of steps 1 and 2?",
     "o": [
-      "In PostgreSQL nothing is left. In MySQL, steps 1 and 2 stay",
-      "In both databases nothing is left",
-      "In both databases steps 1 and 2 stay",
-      "In MySQL nothing is left. In PostgreSQL, steps 1 and 2 stay"
+      "PostgreSQL: nothing. MySQL: both stay",
+      "MySQL: nothing. PostgreSQL: both stay",
+      "PostgreSQL and MySQL: nothing is left",
+      "PostgreSQL and MySQL: both stay"
     ],
     "a": [
       0
@@ -1689,9 +1689,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "e": "MySQL commits before and after each `ALTER TABLE`, so there is no way back with a rollback. PostgreSQL can undo most schema changes together with the transaction. So after a failed migration on MySQL, compare the real tables with the script before you run it again.",
     "w": [
       "",
+      "It is the other way round.",
       "MySQL has already committed the first two.",
-      "PostgreSQL undoes them with the transaction.",
-      "It is the other way round."
+      "PostgreSQL undoes them with the transaction."
     ],
     "s": "https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/implicit-commit.html",
     "from": [
@@ -1714,9 +1714,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "x": " name | recovery_model_desc | log_reuse_wait_desc\n shop | FULL                | LOG_BACKUP",
     "o": [
       "Take a log backup now, and then regularly",
-      "Take a full backup more often",
-      "Restart SQL Server",
-      "Delete the log file"
+      "Take a full backup now, and every night",
+      "Restart SQL Server to empty the log",
+      "Stop SQL Server and delete the log file"
     ],
     "a": [
       0
@@ -1748,10 +1748,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "Two servers do the same number of writes. Which one has a problem, and where?",
     "x": "server A   w/s 820   w_await  1.1   aqu-sz   0.9   %util 71\nserver B   w/s 810   w_await 41.0   aqu-sz  33.2   %util 99",
     "o": [
-      "Server B: each write waits about 40 times longer, and a queue builds up at the disk",
+      "Server B: its disk cannot keep up with the writes",
       "Server A: it is at 71% although its queue is short",
-      "Both: more than 70% is always too much",
-      "Neither: they do the same number of writes"
+      "Both: a disk above 70% is always overloaded",
+      "Neither: both do about 800 writes per second"
     ],
     "a": [
       0
@@ -1782,10 +1782,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A SQL Server query took 30 seconds. Its CPU time was 0.2 seconds. What does that mean?",
     "o": [
-      "It waited for almost the whole time, so look at its wait type and at blocking",
-      "Its plan reads too many rows",
-      "The server needs more CPU cores",
-      "The statistics are old"
+      "It waited for something almost the whole time",
+      "Its plan reads far more rows than it returns",
+      "The server has too few CPU cores for it",
+      "The statistics are old, so the plan is bad"
     ],
     "a": [
       0
@@ -1817,10 +1817,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "q": "A MongoDB query is slow. What do these numbers from `explain(\"executionStats\")` say?",
     "x": "stage: COLLSCAN\nnReturned: 20\ntotalKeysExamined: 0\ntotalDocsExamined: 1900000\nexecutionTimeMillis: 1450",
     "o": [
-      "It read 1.9 million documents to return 20, without an index",
+      "It read the whole collection to find 20 documents",
       "It used an index, but the index is too big",
-      "It returned 1.9 million documents",
-      "It waited for a lock"
+      "It returned 1.9 million documents to the app",
+      "It waited 1,450 milliseconds for a lock"
     ],
     "a": [
       0
@@ -1851,10 +1851,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "PostgreSQL reports `invalid page in block 0` for one table. The other tables work. What do you do first?",
     "o": [
-      "Take a copy or a snapshot, then find out how much is damaged",
+      "Take a copy or a snapshot of what is there",
       "Run a repair that deletes the bad page",
       "Restore last night's backup over the live database",
-      "Run `VACUUM FULL` on the table"
+      "Run `VACUUM FULL` to write the table again"
     ],
     "a": [
       0
@@ -1885,10 +1885,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     },
     "q": "A user's request ended with \"504 Gateway Timeout\" after 60 seconds. They try again and again. The database gets slower each time. Why?",
     "o": [
-      "The web server gave up, but the database may still run every one of those queries",
+      "The old queries may still run in the database",
       "Each error adds a row to the error table",
       "The database locks the user after five errors",
-      "A 504 restarts the database"
+      "A 504 restarts the database, and its memory is empty"
     ],
     "a": [
       0
