@@ -42,7 +42,8 @@
       next: [
         { q: "\"Was it about performance?\"", a: "Only if it is true: \"No. My whole team was affected, and my manager there will be a reference.\"" },
         { q: "\"Why haven't you found something yet?\"", a: "\"I've kept doing contract work, and I've been choosing carefully which full-time roles to go after. This one is a close fit because...\" Then name one must-have from the posting." },
-        { q: "\"Have you been working at all?\"", a: "The true answer, with hours and one result. If not, say what you studied or built, and stop there." }
+        { q: "\"Have you been working at all?\"", a: "The true answer, with hours and one result. If not, say what you studied or built, and stop there." },
+        { q: "You still have a job. \"Why are you looking?\"", a: "Point forward, not back: \"I've learned a lot at [employer], and now I'm looking for [more scope / a team that does X / work closer to customers], which is what this role offers.\" Don't criticize your current employer, and keep the search confidential: you can ask them not to contact your employer before an offer." }
       ],
       q: "\"I see your last full-time role ended this year. What happened, and what have you been doing since?\"",
       a: "My full-time role at [employer] ended in [month and year], when [the company cut a group of roles in a restructuring]. [Only if true: it wasn't about performance, and my manager there is one of my references.] Since then I've kept working as [your contract title], about [true hours] a week, mostly [the kind of work]. The project I'd point to is [one project], where [the result, with its number]. I've also been [a course, a certificate or a project] to get ready for [this kind of role]. I've been choosing carefully which full-time roles to go after, and this one stands out because [one must-have from the posting that matches your work]. I can start [your true start date].",
@@ -330,7 +331,7 @@
         rows: [
           ["Thank them", "\"Thank you. I'm excited about the role.\" Ask for the offer in writing before you discuss details."],
           ["Base first", "\"Based on the range of A to B and the scope we discussed, I was hoping for X. Is there room?\""],
-          ["If base is fixed", "A sign-on bonus, an early review with a set raise, a remote day, more PTO, or a later start date"],
+          ["If base is fixed", "A sign-on bonus, an early review with a set raise, a higher title or level, a training or equipment budget, a remote day, more PTO, or a later start date. With stock options: more of them, or a longer window to buy them after you leave"],
           ["Close", "\"Could you send the updated offer in writing, with the start date, the level and the sign-on terms?\""]
         ]
       },

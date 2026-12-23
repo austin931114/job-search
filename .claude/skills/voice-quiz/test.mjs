@@ -1,0 +1,117 @@
+#!/usr/bin/env node
+// Checks for site/learn/review.js and quiz.mjs. Run from anywhere: node .claude/skills/voice-quiz/test.mjs
+// It starts serve.js on a free port with a temporary answer log, so private/ is never touched.
+import assert from 'node:assert';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import net from 'node:net';
+import { spawn, spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..', '..', '..');
+const Learn = createRequire(import.meta.url)(path.join(ROOT, 'site', 'learn', 'review.js'));
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'voice-quiz-test-'));
+let passed = 0;
+function ok(name, fn) { fn(); passed++; console.log('ok  ' + name); }
+
+// ---------------------------------------------------------------- review.js
+const MIN = 60e3, H = 60 * MIN, D = 24 * H, now = new Date('2026-12-23T15:00:00').getTime();
+let n = 0;
+const e = (id, at, right, extra) => Object.assign({ kind: 'quiz', id, at: new Date(at).toISOString(), ok: right, uid: 'u' + n++ }, extra || {});
+
+ok('the days schedule has the numbers of study.html', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'site', 'study.html'), 'utf8');
+  const mastery = Number((page.match(/masteryDays:\s*(\d+)/) || [])[1]);
+  const schedule = JSON.parse((page.match(/schedule:\s*(\[[^\]]*\])/) || [])[1] || 'null');
+  assert.strictEqual(Learn.SETTINGS.days.masteryDays, mastery);
+  assert.deepStrictEqual(Learn.SETTINGS.days.schedule, schedule);
+});
+ok('status and due follow the rules of study.html', () => {
+  const st = (es, t) => Learn.state(es, { now: t || now });
+  assert.strictEqual(st([e('a', now - H, false)]).status, 'missed');
+  assert.strictEqual(st([e('a', now - H, true, { guess: true })]).status, 'missed', 'a guessed right answer is missed');
+  assert.strictEqual(st([e('a', now - 2 * D, false), e('a', now - D, true)]).status, 'learning');
+  assert.strictEqual(st([e('a', now - D, true)]).due, true, 'due 1 day after the first right day');
+  assert.strictEqual(st([e('a', now - H, true)]).due, false);
+  assert.strictEqual(st([e('a', now - 3 * D, true), e('a', now - D, true)]).status, 'mastered');
+  assert.strictEqual(st([e('a', now - H, false), e('a', now - H + MIN, true, { repeat: true })]).status, 'missed', 'a repeat in the same session does not count');
+});
+ok('short schedule: 10 minutes, 1 hour, 4 hours, then done after 3 right', () => {
+  const at = now + 20 * H, t0 = now - 30 * MIN, sh = (es, t) => Learn.state(es, { now: t, interviewAt: at }).short;
+  assert.strictEqual(sh([e('a', t0, false)], t0 + 5 * MIN).due, false);
+  assert.strictEqual(sh([e('a', t0, false)], t0 + 11 * MIN).due, true);
+  assert.strictEqual(sh([e('a', t0, false), e('a', t0 + 8 * MIN, true, { repeat: true })], t0 + 70 * MIN).due, true);
+  assert.strictEqual(sh([e('a', t0, false), e('a', t0 + 8 * MIN, true), e('a', t0 + 70 * MIN, true), e('a', t0 + 6 * H, true)], t0 + 7 * H).done, true);
+  assert.strictEqual(sh([e('b', t0, true)], t0 + 3 * H).nextDue, t0 + 4 * H);
+  const fin = sh([e('c', t0, false), e('c', t0 + 8 * MIN, true), e('c', t0 + 70 * MIN, true), e('c', t0 + 6 * H, true)], at - 2 * H);
+  assert.strictEqual(fin.due && fin.final, true, 'the final review brings back what was missed');
+  assert.strictEqual(sh([e('c', t0, false)], at + H).due, false, 'nothing is due after the interview');
+});
+ok('redo puts wrong answers given as sure first', () => {
+  const at = now + 20 * H, log = [e('m1', now - H, false, { conf: 'sure' }), e('m2', now - H, false), e('k', now - 2 * D, true)];
+  const st = Learn.states(log, { now, interviewAt: at });
+  assert.deepStrictEqual(Learn.redo(st, ['m2', 'm1', 'k', 'new'], { now, interviewAt: at }), ['m1', 'm2', 'k']);
+  assert.deepStrictEqual(Learn.lists(st, ['m2', 'm1', 'k', 'new']).unseen, ['new']);
+});
+ok('interleave alternates keys and keeps the order inside each', () => {
+  assert.deepStrictEqual(Learn.interleave(['a1', 'a2', 'a3', 'b1', 'b2', 'c1'], (x) => x[0]), ['a1', 'b1', 'c1', 'a2', 'b2', 'a3']);
+});
+
+// ---------------------------------------------------------------- quiz.mjs against a real serve.js
+function freePort() { return new Promise((res) => { const s = net.createServer(); s.listen(0, () => { const p = s.address().port; s.close(() => res(p)); }); }); }
+function quiz(args, env) {
+  const r = spawnSync(process.execPath, [path.join(HERE, 'quiz.mjs')].concat(args), { cwd: ROOT, env: Object.assign({}, process.env, env), encoding: 'utf8' });
+  return r.stdout + r.stderr;
+}
+function lines(file) { try { return fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch (err) { return []; } }
+
+const port = await freePort(), served = path.join(TMP, 'served.jsonl');
+const server = spawn(process.execPath, [path.join(ROOT, 'serve.js'), String(port)], { cwd: ROOT, env: Object.assign({}, process.env, { ANSWERS_FILE: served }), stdio: 'ignore' });
+try {
+  for (let i = 0; i < 50; i++) { try { const r = await fetch('http://localhost:' + port + '/api/answers', { method: 'HEAD' }); if (r.ok) break; } catch (err) { /* not yet */ } await new Promise((r) => setTimeout(r, 100)); }
+  const env = { QUIZ_SERVER: 'http://localhost:' + port, QUIZ_SESSION: path.join(TMP, 's1.json'), ANSWERS_FILE: '' };
+  ok('start shows the stem before the options and no answer key', () => {
+    const out = quiz(['start', '--subjects', 'dns', '--count', '2'], env);
+    assert.match(out, /ASK FIRST, WITHOUT THE OPTIONS:/);
+    assert.ok(out.indexOf('ASK FIRST') < out.indexOf('THEN THE OPTIONS'), out);
+    assert.doesNotMatch(out, /^Answer:/m);
+  });
+  ok('answers go to the server log with mode voice, and a miss comes back once', () => {
+    assert.match(quiz(['answer', 'A', '--sure'], env), /^(RIGHT|WRONG)/m);
+    assert.match(quiz(['next'], env), /recorded on the server/);
+    assert.match(quiz(['answer', 'B', '--guess'], env), /counts as missed|WRONG/);
+    quiz(['next'], env);
+    for (let i = 0; i < 4; i++) { const out = quiz(['answer', 'A'], env); if (/No question is waiting/.test(out)) break; quiz(['next'], env); }
+    assert.match(quiz(['end'], env), /^Done: /m);
+    const log = lines(served);
+    assert.ok(log.length >= 3, 'two first answers and at least one repeat: ' + log.length);
+    log.forEach((x) => { assert.strictEqual(x.kind, 'quiz'); assert.strictEqual(x.mode, 'voice'); assert.strictEqual(x.role, 'all'); assert.ok(x.uid && x.at); });
+    assert.ok(log.some((x) => x.repeat === true), 'the guess came back as a repeat');
+    assert.ok(log.some((x) => x.guess === true), 'the guess is recorded as one');
+    const st = Learn.states(log);
+    assert.ok(Object.values(st).some((x) => x.status === 'missed'), 'the guessed question is missed for the site');
+  });
+} finally { server.kill(); }
+
+ok('with no server it writes to ANSWERS_FILE, and a dry run writes nothing', () => {
+  const file = path.join(TMP, 'file.jsonl');
+  const env = { QUIZ_SERVER: 'http://localhost:9', QUIZ_SESSION: path.join(TMP, 's2.json'), ANSWERS_FILE: file };
+  assert.match(quiz(['start', '--subjects', 'dns', '--count', '1'], env), /written to /);
+  quiz(['answer', 'C'], env); quiz(['end'], env);
+  assert.strictEqual(lines(file).length, 1);
+  assert.ok(!('conf' in lines(file)[0]) || /\bconf:/.test(fs.readFileSync(path.join(ROOT, 'serve.js'), 'utf8')), 'keeps only the fields serve.js keeps');
+  const dry = Object.assign({}, env, { QUIZ_SESSION: path.join(TMP, 's3.json') });
+  assert.match(quiz(['start', '--subjects', 'dns', '--count', '1', '--dry-run'], dry), /not recorded \(dry run\)/);
+  quiz(['answer', 'C'], dry); quiz(['end'], dry);
+  assert.strictEqual(lines(file).length, 1, 'the dry run added nothing');
+});
+ok('find maps words to subject and job ids', () => {
+  const out = quiz(['find', 'forward', 'deployed'], {});
+  assert.match(out, /Job families \(--job, --round\): fde /);
+});
+
+fs.rmSync(TMP, { recursive: true, force: true });
+console.log(passed + ' checks passed');

@@ -26,8 +26,8 @@
         head: ["They check", "What makes it a no", "Give them"],
         rows: [
           ["Your background", "Vague or generic descriptions of past work: a red flag for 42% of hiring managers in one vendor's poll [[rg2026]]", "60 to 90 seconds, with one result and its number"],
-          ["Why you are looking", "Speaking badly of a past employer: a top mistake for 32% [[li_mistakes]]", "One sentence about what you want next"],
-          ["Why this company", "No research: a top mistake for 21% [[li_mistakes]]", "One thing about the product and one about the team"],
+          ["Why you are looking", "Speaking badly of a past employer: a top mistake for 32% in a 2024 LinkedIn survey reported by CNBC [[li_mistakes]]", "One sentence about what you want next"],
+          ["Why this company", "No research: a top mistake for 21% in the same survey [[li_mistakes]]", "One thing about the product and one about the team"],
           ["Pay", "A number far outside their range", "The posted range, or a range where both ends are fine for you"],
           ["Place, onsite days, work authorization", "A no on a must-have", "A clear yes or no"],
           ["Short jobs and gaps", "Job hopping: a red flag for 65%. A long or unexplained gap: 43% [[rg2026]]", "One calm sentence for each"]
@@ -46,7 +46,7 @@
         "\"I'm flexible on pay\" with no range, and then a no weeks later because the numbers were far apart.",
         "Not knowing what the company sells.",
         "A yes to onsite days or a start date that you can't keep.",
-        "No questions at the end: a top mistake for 25% of hiring managers. [[li_mistakes]]"
+        "No questions at the end: a top mistake for 25% of hiring managers in the same LinkedIn survey. [[li_mistakes]]"
       ],
       checks: [
         "Read the posting twice. Write down the pay range, the place, the onsite days and the must-haves.",
@@ -176,12 +176,13 @@
       more: [
         "**Why this tag.** It is in almost every process, and the manager's view often carries the most weight, by recruiters' accounts rather than data. At Amazon, the rounds after the phone screens have 2 to 7 interviewers. [[amz]] Booz Allen asks candidates to prepare stories about solving problems and choosing tools, and to ask questions back. [[booz]]",
         "**Each interviewer writes a separate scorecard.** In Ashby's data, 38% of pairs of scorecards for the same candidate differ by one point or more. [[ashby]] Don't assume that a story you told the recruiter reached the manager.",
-        "**Details only you would know.** In Greenhouse's 2025 survey, 74% of US hiring managers were more concerned about fake credentials, deepfakes or misrepresented experience than a year before. [[gh_2025]] The small details of your own project are the best proof that it is yours."
+        "**Details only you would know.** In Greenhouse's 2025 survey, 74% of US hiring managers were more concerned about fake credentials, deepfakes or misrepresented experience than a year before. [[gh_2025]] The small details of your own project are the best proof that it is yours.",
+        "**How you work.** Managers also ask how you set priorities, handle an unclear task, work with customers and other teams, disagree and then commit, and learn a new tool fast. Have one real example for each, and for support or cloud roles one problem you solved step by step. The study subject \"Stories: mistakes, conflict, bad news\" helps you build them."
       ],
       breaks: [
         "A project story that says \"we\" all the way through, so the manager can't find your part.",
-        "Appearing unprepared for basic questions: a top mistake for 38% of hiring managers. [[li_mistakes]]",
-        "Appearing uninterested: 51%, the third most named mistake. [[li_mistakes]]",
+        "Appearing unprepared for basic questions: a top mistake for 38% of hiring managers in a 2024 LinkedIn survey reported by CNBC. [[li_mistakes]]",
+        "Appearing uninterested: 51% in the same survey, the third most named mistake. [[li_mistakes]]",
         "Talking only about the company, and not about this team's work."
       ],
       checks: [
