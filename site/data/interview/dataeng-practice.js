@@ -70,6 +70,8 @@
       a: "600,000,000 divided by 86,400 is about 7,000 a second on average. Plan for peaks several times that." },
     { level: "medium", imp: "more", q: "In a take-home pipeline, where should the database code live, and why?",
       a: "Only in the load step, in one transaction. The transform functions take rows in and give rows out, so their tests need no database and run fast." },
+    { level: "medium", imp: "less", q: "You ran REVOKE SELECT on fct_orders from role analyst_ro, but one analyst can still read it. Where can the right still come from, and how do you find it?",
+      a: "From another role the analyst holds or that inherits it, from a grant to PUBLIC, from a role that owns the table, or from a future grant that gave the right again when the table was rebuilt. SHOW GRANTS ON TABLE lists every role with a right on it, and SHOW GRANTS TO USER lists the analyst's roles, except PUBLIC. [[sf_showgrants]] [[sf_acl]] [[sf_revoke]]" },
     { level: "medium", imp: "more", q: "Your PySpark job reads JSON without a schema. Name two reasons to declare one.",
       a: "Without a schema, Spark reads the input once just to work out the types, and the types can change when the data does. A declared schema also lets bad lines keep their text in a corrupt record column. [[spark_readjson]] [[spark_json]]" },
     { level: "medium", imp: "less", q: "A document pipeline stores the extractor's version as text, such as 'v9' and 'v10'. What goes wrong?",

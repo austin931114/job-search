@@ -84,6 +84,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       b_dd_dbx: { g: VEND, t: "DataDriven: Databricks data engineer interview questions (updated September 23, 2026)", u: "https://datadriven.io/companies/databricks/interview" },
       b_dd_dash: { g: VEND, t: "DataDriven: DoorDash data engineer interview questions (updated September 23, 2026)", u: "https://datadriven.io/companies/doordash/interview" },
       b_dd_stripe: { g: VEND, t: "DataDriven: Stripe data engineer interview questions (updated September 23, 2026)", u: "https://datadriven.io/companies/stripe/interview" },
+      b_ph_amzn_sql: { g: CAND, t: "PracHub: an Amazon data engineer online SQL test, Q1 2026 (published December 4, 2026)", u: "https://prachub.com/interview-experiences/amazon-data-engineer-interview-on-sql-scenarios-and-a-leadership-principles-panel-101" },
       b_ph_meta: { g: VEND, t: "PracHub: Meta data engineer questions (listed March 2025 to December 2026)", u: "https://prachub.com/companies/meta/positions/data-engineer" },
       // Snowflake documentation
       sf_micro: { g: SF, t: "Snowflake: micro-partitions and data clustering", u: SFD + "user-guide/tables-clustering-micropartitions" },
@@ -108,6 +109,12 @@ window.INTERVIEW = window.INTERVIEW || {};
       sf_graphs: { g: SF, t: "Snowflake: task graphs (the root task, AFTER, a skipped root, resuming the graph)", u: SFD + "user-guide/tasks-graphs" },
       sf_createtask: { g: SF, t: "Snowflake: CREATE TASK (WHEN with AND or OR, AFTER, CALL)", u: SFD + "sql-reference/sql/create-task" },
       sf_createdt: { g: SF, t: "Snowflake: CREATE DYNAMIC TABLE (TARGET_LAG of at least 60 seconds)", u: SFD + "sql-reference/sql/create-dynamic-table" },
+      sf_revoke: { g: SF, t: "Snowflake: REVOKE privilege (RESTRICT, CASCADE, future grants)", u: SFD + "sql-reference/sql/revoke-privilege" },
+      sf_showgrants: { g: SF, t: "Snowflake: SHOW GRANTS (ON, TO ROLE, OF ROLE, TO USER, FUTURE GRANTS)", u: SFD + "sql-reference/sql/show-grants" },
+      sf_acl: { g: SF, t: "Snowflake: overview of access control (PUBLIC, role hierarchy, ownership, secondary roles)", u: SFD + "user-guide/security-access-control-overview" },
+      sf_secroles: { g: SF, t: "Snowflake: USE SECONDARY ROLES", u: SFD + "sql-reference/sql/use-secondary-roles" },
+      sf_grantpriv: { g: SF, t: "Snowflake: GRANT privilege, future grants", u: SFD + "sql-reference/sql/grant-privilege" },
+      sf_grantown: { g: SF, t: "Snowflake: GRANT OWNERSHIP (ownership cannot be revoked)", u: SFD + "sql-reference/sql/grant-ownership" },
       sf_txn: { g: SF, t: "Snowflake: transactions, including inside stored procedures", u: SFD + "sql-reference/transactions" },
       // dbt documentation
       dbt_inc: { g: DBT, t: "dbt: configure incremental models", u: "https://docs.getdbt.com/docs/build/incremental-models" },

@@ -49,7 +49,7 @@
       see: "bi#t-speed" },
 
     { id: "sfchange", group: "tools", imp: "more", title: "Snowflake streams, tasks, Snowpipe, Time Travel, clones and sharing",
-      why: "A Snowflake developer was asked to write a query using Time Travel, a stream and a task (DE-055). A Snowflake basics round covered tasks, streams, cloning, Time Travel, data sharing, COPY and Snowpipe (DE-073). Snowflake, the company, asked for a pipeline merging live sales with history (DE-005). [[b_gd_accenture]] [[b_gd_snowcons]] [[b_dd_snow]]",
+      why: "A Snowflake developer was asked to write a query using Time Travel, a stream and a task (DE-055). A Snowflake basics round covered tasks, streams, cloning, Time Travel, data sharing, COPY and Snowpipe (DE-073). Snowflake, the company, asked for a pipeline merging live sales with history (DE-005). An Amazon online SQL test asked to remove rights that roles should not have (SQL-018, one row, so the part on taking rights away is Less important). [[b_gd_accenture]] [[b_gd_snowcons]] [[b_dd_snow]] [[b_ph_amzn_sql]]",
       what: "Snowpipe loads files as they land. A stream shows what changed in a table since it was last consumed. A task runs SQL on a schedule, or when a stream has data. Time Travel reads old versions, a clone copies a table without copying its storage, and a share gives another account read access with nothing copied.",
       q: "Write a Snowflake flow that uses a stream, a task and Time Travel.",
       a: "Say raw orders land in a table through Snowpipe, and I want a clean orders table kept up to date. I create a stream on the raw table. A stream stores only an offset, a point in the table's history, and shows the rows changed since then, with columns that say whether each row was inserted or deleted and whether it is part of an update. Then a task runs every five minutes, but only when the stream has data, using SYSTEM$STREAM_HAS_DATA in its WHEN clause. The task's MERGE reads the stream into the clean table. Because the MERGE is a DML statement that reads the stream, the offset moves forward when it commits; a plain SELECT would not move it. Tasks are created suspended, so I resume the task. Time Travel is my safety net. If a bad MERGE runs, I can query the table as it was before that statement, with BEFORE and the statement's query id, or clone it at that point and swap it in. The default retention is one day, so for important tables I would set a longer one, where the edition allows.",
@@ -68,7 +68,15 @@
           ["Secure Data Sharing", "Another account queries your data, read-only, with nothing copied", "A direct share works within one region. Use a listing across regions"],
           ["Dynamic table", "A table defined by a query, refreshed to a target lag", "The lag is a goal, not a guarantee"]
         ] },
-        "Sources for the table: [[sf_pipe]] [[sf_clone]] [[sf_clonestore]] [[sf_share]] [[sf_dt]]. For rows instead of files, Snowpipe Streaming writes rows straight into tables, and the Kafka connector can use Snowpipe or Snowpipe Streaming. [[sf_spstream]] [[sf_kafka]]"
+        "Sources for the table: [[sf_pipe]] [[sf_clone]] [[sf_clonestore]] [[sf_share]] [[sf_dt]]. For rows instead of files, Snowpipe Streaming writes rows straight into tables, and the Kafka connector can use Snowpipe or Snowpipe Streaming. [[sf_spstream]] [[sf_kafka]]",
+        { title: "Less important: taking rights away (checked against the docs, not run)", code: "-- who holds what\nshow grants on table sales.mart.fct_orders;  -- every role with a right on it\nshow grants to role analyst_ro;              -- what this role holds\nshow grants of role analyst_ro;              -- users and roles that hold it\nshow grants to user pat;                     -- roles granted to pat, not PUBLIC\nshow future grants in schema sales.mart;     -- rights that new tables will get\n\n-- take the rights away from the role, not from each user\nrevoke insert, delete on all tables in schema sales.mart from role analyst_ro;\nrevoke insert, delete on future tables in schema sales.mart from role analyst_ro;", note: "Revoke from the role, then test as a user who holds only that role. `ON ALL TABLES` covers the tables that exist now, and the `FUTURE` line stops new tables getting the rights. [[sf_revoke]] [[sf_showgrants]]" },
+        { title: "Why someone can still read after a REVOKE", items: [
+          "Another role. Privileges pass up a role hierarchy, and a user's active secondary roles add theirs to most statements. `SHOW GRANTS TO ROLE ... INCLUDE HIERARCHY` lists what every role below holds. [[sf_acl]] [[sf_secroles]] [[sf_showgrants]]",
+          "PUBLIC. It is granted to every user and every role, so a right given to PUBLIC reaches everyone. `SHOW GRANTS TO USER` leaves PUBLIC out, so run `SHOW GRANTS TO ROLE PUBLIC` too. [[sf_acl]] [[sf_showgrants]]",
+          "Ownership. The owner role has all privileges on the object, and ownership cannot be revoked, only moved to another role with GRANT OWNERSHIP. [[sf_acl]] [[sf_grantown]]",
+          "A future grant. Revoking it keeps the rights already given on existing tables, and while it stands, every table created later gets the right, including one rebuilt with CREATE OR REPLACE. Revoke both. [[sf_revoke]] [[sf_grantpriv]]",
+          "Drill: an analyst still reads `fct_orders` after `REVOKE SELECT ... FROM ROLE analyst_ro`. Run `SHOW GRANTS ON TABLE sales.mart.fct_orders` and `SHOW GRANTS TO USER` for the analyst, and name the path before you remove it. The practice question on the same case has an answer."
+        ] }
       ],
       breaks: [
         "Reading a stream with SELECT and expecting the offset to move.",
@@ -80,7 +88,8 @@
         "**Stream**: an offset on a table that shows the rows changed since it was last consumed.",
         "**Task**: SQL that runs on a schedule, after another task, or when a stream has data.",
         "**Time Travel**: reading or restoring data as it was at an earlier point.",
-        "**Zero-copy clone**: a copy that shares storage with the original until changed."
+        "**Zero-copy clone**: a copy that shares storage with the original until changed.",
+        "**REVOKE**: removes a privilege from a role. With CASCADE it also removes the grants that role passed on; with RESTRICT the revoke fails if there are any. [[sf_revoke]]"
       ],
       next: [
         { q: "What happens if nobody reads a stream for weeks?", a: "It goes stale once its offset is older than the table's retention period. Snowflake extends retention for an unread stream, up to 14 days by default; after that the stream must be recreated and the gap reloaded. [[sf_streams]]" },
@@ -88,8 +97,8 @@
         { q: "Who pays for a share?", a: "The provider pays for storage, and for any reader accounts it creates. The consumer pays only for the compute it uses to query. [[sf_share]]" },
         { q: "Merge live point of sale sales with history?", a: "Stream the sales in with Snowpipe Streaming or the Kafka connector, keep history in a clustered table, and merge with a stream and a task, or define a dynamic table over both with a target lag. [[sf_dt]] The topic Type 2 loads, late changes and early facts shows the order of loads that keeps a star schema fresh within minutes." }
       ],
-      s: "sf_streams sf_tasks sf_atbefore sf_tt sf_pipe sf_clone sf_clonestore sf_share sf_dt sf_spstream sf_kafka b_gd_accenture b_gd_snowcons b_dd_snow",
-      terms: ["snowflake-stream", "snowflake-task", "snowflake-time-travel", "snowpipe", "snowflake-zero-copy-clone", "snowflake-dynamic-table", "snowflake-load-metadata"] },
+      s: "sf_streams sf_tasks sf_atbefore sf_tt sf_pipe sf_clone sf_clonestore sf_share sf_dt sf_spstream sf_kafka sf_revoke sf_showgrants sf_acl sf_secroles sf_grantpriv sf_grantown b_gd_accenture b_gd_snowcons b_dd_snow b_ph_amzn_sql",
+      terms: ["snowflake-stream", "snowflake-task", "snowflake-time-travel", "snowpipe", "snowflake-zero-copy-clone", "snowflake-dynamic-table", "snowflake-load-metadata", "snowflake-access-control", "snowflake-future-grant"] },
 
     { id: "dbtinc", group: "tools", imp: "more", title: "dbt incremental models in depth",
       why: "What a dbt incremental model is (DE-056) and experience with them (DE-057) were asked directly, and a consultancy asked about problems hit with Data Factory, Snowflake and dbt (DE-054). dbt is named in 6 of our 8 saved data engineer postings. [[b_gd_paperless]] [[b_gd_tala]] [[b_gd_das42]]",

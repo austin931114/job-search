@@ -107,6 +107,8 @@ The 3 problems of check-data.js, each with the file it names and its owner:
 - `role analyst: topic python has no question for this role`. Another session's: `site/roles/analyst.js` lists the topic, and `site/data/q/python.js` was changed by another session at 14:44 and synced at 14:45, while the coding guide grew from 33 to 38 topics. It was not there before the first edit, and none of this work touches python questions or the analyst role's topics.
 - `subjects: se#sfdc belongs to no subject`. Another session's, the solutions and GTM question bank session: topic sfdc in `site/data/interview/se-topics-2.js`, which no subject in `site/data/subjects.js` reads yet. It was already there before the first edit.
 
+A second run of `node check-data.js`, after this log was first written, found 1 problem: `subjects: se#sfdc belongs to no subject`. The other two had been cleared by the sessions that own them. The saved output above is from the first run.
+
 No problem names a text or key changed by the second review. The run before the first edit had 7 problems: the first and the third above, and design#llmwork, design#mlsystem, design#s-feed, design#s-pos and revops#sheettest belonging to no subject. Other sessions cleared those five during this work.
 
 My own checks on the two guides after the edits: every [[key]] resolves (0 missing in revops, 0 in se); no table has more than 4 columns, a key in its heading row, or rows of different lengths; every model answer has 75 to 225 words (the enablement answer keeps 176); no text has an em or en dash.
