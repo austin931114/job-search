@@ -1,0 +1,165 @@
+# Interview Intel: Backblaze, Solutions Engineer
+
+**URL:** https://job-boards.greenhouse.io/backblaze/jobs/5456407008
+**Legitimacy:** High Confidence (evaluation report, Block G): the employer's own Greenhouse board, posted pay, and a printed interview loop; a second req (370) with the same text is explained in the report ([23]).
+**Report:** [008](../reports/008-backblaze-2026-12-16.md)
+**Tracker:** #8, score 4.3/5, status Applied (applied 2026-12-16 to req 342; as of 2026-12-23)
+**Researched:** 2026-12-23
+**Sources:** 1 Glassdoor review (read as search summaries, none read in full; role and date not shown), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 7 employer pages, 14 news and other (3 investor relations releases, 10 news, filings and legal pages, 1 employee review), plus the local evaluation report and research note (1 candidate report in all; its date is not shown)
+**Audiences covered:** recruiter-screen, hiring-manager, peer-tech
+**Evidence strength:** Medium: the employer prints the four conversations and what they ask, but no candidate report exists for any Backblaze solutions engineer role.
+
+## The 15-minute version (More important)
+
+- What decides this loop: one proof of concept you ran, told well. The posting says all four conversations will ask you to walk through a PoC, including a result the customer did not hope for and how you reported it, plus a technical problem you dug into yourself and how you work with customers and Account Executives (as of 2026-11-18; [1]).
+- The one thing to practice: the Proptimal extraction fix told as a PoC. Success criterion: every row read. Test: a 300-unit rent roll and a 22-page file. Result, reported plainly: 40 of 301 rows at first, then all 301, and 87 seconds down to 29 ([23]). For the result the customer did not hope for, use only a case you really remember; never invent one ([23]).
+- Biggest gap: cv.md has no vendor PoC and no pre-sales title ([23]). Honest answer: "I have not run a vendor PoC. I have run tests for clients that proved or disproved a fix, and I reported the numbers plainly, including the bad ones." Then tell the story.
+- Why Backblaze: B2 revenue grew 47% in Q3 2026 and B2 ARR 53%; three of four large deals were for AI workloads; the CEO calls B2 the "capacity tier for AI infrastructure companies and AI builders" (as of 2026-11-02; [8]). This seat focuses on AI and application storage customers ([1]).
+- No coding round, demo, presentation or take-home is named ([1]). The role reports to the SE Manager, or to the VP of Solutions Engineering until the manager is hired, and both seats are open (as of 2026-12-23; [1] [3] [4]), so your hiring manager may change during the process [inferred from [3] [4]].
+- Where the evidence is thin: no candidate report exists for any Backblaze SE role; the one report is a company-wide Glassdoor summary with role and date not shown ([20]). Which conversation covers which topic is [inferred from JD].
+
+## Interview steps, in order (More important)
+
+Typical: 4 conversations (as of 2026-11-18; [1]); about 25 days on average across all Backblaze roles, unverified, seen in a search snippet (as of 2026-10; [20]).
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Recruiter screen | not reported | Recruiter | not reported; likely why Backblaze, why SE, which req fits, pay and travel [inferred from JD] | [1] employer page |
+| 2 | Hiring manager | not reported | The SE Manager, or the VP of Solutions Engineering until the manager is hired (both seats open) | The PoC walkthrough and how you work with AEs [inferred from JD] | [1] [3] [4] employer pages |
+| 3 | Principal solutions architect | not reported | The principal solutions architect | Technical depth: where storage sits in an AI data pipeline [inferred from JD] | [1] employer page |
+| 4 | Solutions Engineering team member | not reported | A member of the SE team | Daily work: hands-on tests, write-ups, customer channels [inferred from JD] | [1] employer page |
+
+- The posting names who you meet and three topics: a PoC you ran (with the unwelcome result), a technical problem you dug into, and how you work with customers and AEs ([1]). Length and platform of each conversation: not reported.
+- Other Backblaze postings print a panel or a take-home when the employer wants one: AE Neocloud UK (a pursuit walkthrough, talks with the Sales Engineer and the Field CTO, then a panel); customer success roles (talent acquisition intro, hiring manager, panel, final); an account-based marketing role (take-home and panel) (as of 2026-12-23; [5]). The SE Manager loop, for comparison: recruiter, VP of Solutions Engineering, principal solutions architect, and a sales manager from the AE team ([3]).
+- Glassdoor statistics across all roles: about 71% positive across 17 interviews, difficulty about 2.7 of 5, a presentation in about 9% of reported processes; unverified, seen in a search snippet (as of 2026-10; [20]).
+
+## What each round tests, and how to prepare (More important)
+
+### Recruiter screen (Less important)
+- What they probe: not reported. Likely: why Backblaze, why SE, which of reqs 342 and 370 fits you, pay, and travel for events [inferred from JD].
+- Req 342 (the one you applied to) posts base pay of $99,000 to $108,000; req 370 has the same text at $128,000 to $144,000, and both were live on 2026-12-23 ([1] [2]). Variable pay and RSUs are named, amounts not stated ([1]).
+- What a strong answer shows: for pay, give the same number you gave on the form (see the tracker note). The posting mentions events and gives no travel percentage ([1]); answer with your own limit (see the evaluation report).
+
+### Hiring manager (More important)
+- What they probe (from the posting): how you defined success with the customer, tested against what they run today, and reported the results plainly, including ones they did not hope for; how you join discovery with the AE from the first call; how you stay engaged after the sale (as of 2026-11-18; [1]).
+- Who: the SE Manager seat (posted 2026-11-18) and the VP of Solutions Engineering seat (posted 2026-12-11, reports to the Chief Revenue Officer) are both open ([3] [4]). The manager will cover AI and Enterprise SEs, review recorded calls in Gong, and own team pipeline in Salesforce ([3]).
+- Likely questions [inferred from JD]:
+  - Walk me through a proof of concept you ran. What did success mean, and which result did the customer not hope for?
+  - How do you work with an Account Executive from the first call? What do you ask in discovery?
+  - The posting rules out people who stay at the demo layer, wait for an AE to ask before engaging, or see the job as finished at signature ([1]). Expect a question on each.
+- What a strong answer shows:
+  - The extraction story as a PoC: the success test you set first, the test itself, and the numbers ([23]).
+  - Discovery built on the three items the posting names: the customer's workload, success criteria and timeline ([1]).
+  - MEDDPICC named as something you have read about, not used ([23]).
+
+### Principal solutions architect (More important)
+- What they probe (from the posting): curiosity, which the posting calls "the trait that matters most"; programming fluency in any language, used to script tests and automate work; how compute, storage and networking fit into an AI data pipeline and where a storage layer sits. Any cloud counts, CoreWeave included, and you need not have built it yourself ([1]).
+- Likely questions [inferred from JD]:
+  - Where does storage sit in model training and in inference: data loading, checkpoints, model artifacts?
+  - What do multipart upload, presigned URLs, lifecycle rules and egress mean for a customer moving off AWS S3?
+  - How would you design a fair throughput test of B2 against what the customer runs today?
+- What a strong answer shows:
+  - A pipeline you built, drawn as compute, network and storage boxes: Spark ETL into Azure Synapse and Azure Data Lake Storage, and the Azure Spark platform you designed with Terraform ([23]).
+  - Training and inference you did: QLoRA fine-tuning and local LLM inference on long patent texts, and where those jobs read and write large files ([23]).
+  - AWS S3 is in your skills list; describe only what you actually did with it ([23]).
+
+### Solutions Engineering team member (Less important)
+- What they probe: not reported. Likely the daily work: shared customer channels, scripting a test, writing up what you found [inferred from JD].
+- The team's work, from the posting: join at the first discovery call; run the PoC; lead through the technical win, then step back so the AE can negotiate; answer questions in shared customer channels after the sale; help adoption; work with the AE on expansion; carry gaps to Product with evidence; contribute benchmarks, technical content and events ([1]).
+- What a strong answer shows: hands-on habits with numbers, such as the parallel validation scripts and Great Expectations checks that cut validation time 50% ([23]). Report 008 suggests a short practice run before the loop: a Python script that uploads and reads files against an S3-compatible bucket, timed, with a one-page write-up. Present it only as practice ([23]).
+
+## Values and the behavioral round (More important)
+
+- Stated values on the careers page: Fair & good; Sustainable business; Focus on easy; Open communication; Cleverly unconventional. Mission: make customers unstoppable by solving their toughest data storage challenges. Backblaze says it operates as a remote company (as of 2026-12-23; [6]).
+- An older jobs page, seen only as a search summary, lists a different set (Be good; Trust is paramount; Build a good product; Charge fairly; Be open, honest, and accepting with customers and each other). Use the careers page list as current ([7]).
+- Every posting ends by saying Backblaze values being fair and good to customers, partners and employees ([1]).
+- What the behavioral side looks for, from the posting: honesty when a test goes against you, curiosity, testing things yourself and writing down what you find, listening, working with the AE from the first call, and staying with the customer after the sale ([1]). The PoC question fits Fair & good and Open communication: tell the bad result plainly and show how you reported it [inferred from [1] and [6]].
+- Style of the behavioral questions: not reported (no SE reports).
+- Stories to have ready:
+  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: the PoC walkthrough and the problem you dug into yourself.
+  - [Automation] Validation automation at Stampin' Up!: scripting tests and automating work.
+  - [Efficiency] Support processing time at Volvo Cars: a technical result explained by its business number.
+  - [Community] Guiding the Aden/Hive open-source project: close to answering customers in shared channels.
+  - [Fine-Tuning] Patent classification at UC Berkeley Haas: training and inference, where storage matters.
+
+## Company facts (Less important; first three bullets More important)
+
+- (More important) What it sells: B2 Cloud Storage (S3-compatible object storage with predictable pricing, free egress and no lock-in); B2 Overdrive (high-throughput object storage for AI infrastructure, GPU workloads and large data pipelines); B2 Neo (white-label storage for neocloud platforms for AI, HPC and media); and Computer Backup. 500,000+ customers in 175 countries; Nasdaq: BLZE (as of 2026-11-18; [1]). Named customers include generative AI media startups such as HeyGen and Mecka, and neocloud providers such as CoreWeave (as of 2026-12-11; [4]).
+- (More important) Q3 2026 results: revenue $46.7M, up 26%; B2 $30.5M, up 47%; Computer Backup $16.2M, down 2%; ARR $190.7M, up 29% (B2 ARR up 53%); B2 net revenue retention 115%; customers above $50K ARR up 57% to 254; four large agreements, three for AI workloads, including a $4M AI builder expansion; record new self-serve B2 customers; a B2 MCP server for AI agents in developer tools; net loss $2.4M; full-year guidance raised to $177.8M to $178.2M (as of 2026-11-02; [8]). CEO and co-founder: Gleb Budman ([8]).
+- (More important) The team: SEs join deals before they are qualified, and this seat covers AI and application storage customers ([1]). The VP will set presales strategy across enterprise, strategic, AI Builder, NeoCloud and partner deals, and decide where to use generalist and specialist SEs ([4]).
+- Q2 2026: revenue $42.7M, up 18%; a CoreWeave agreement of 5+ years and $335M, with warrants worth about $22M; the largest B2 Overdrive deal so far, seven-figure ARR with a leading AI model developer; new SDKs, AI agent tools and a generative media hackathon (as of 2026-08-03; [9]). The CoreWeave deal, announced 2026-06-23, puts B2 in Backblaze's data centers plus managed storage inside CoreWeave's, and is the largest contract in Backblaze's history; its final value depends on usage ([12] [13]).
+- Products news: B2 Neo launched in late February 2026, per one news summary ([13]). B2 Overdrive launched 2025-04-29 from $15 per TB, with one rate for storage, reads, writes and egress, and private networking to GPU clouds ([14]).
+- Leadership: a new Chief Revenue Officer was appointed 2026-04-13, and the previous one became chief enterprise sales officer; an SVP of Engineering joined in January 2026 and an SVP of Product in February 2026; in 2025, B2 grew 26% and signed its first eight-figure contract ([10] [11]).
+- Restructuring and risk: about 12% of staff cut in November 2024 [2024 source, kept for context] ([16]); a new plan on 2025-11-06 with $4.4M to $6.0M of charges ([15]); a May 2026 employee review says layoffs hurt trust ([21]). A short seller, Morpheus Research, alleged accounting problems on 2025-04-24, and Backblaze called the claims inaccurate and misleading; a securities class action covers 2020-04-25 to 2025-04-25, and two former employees sued in October 2024 ([17] [18] [19]).
+- Pricing: a third-party summary of the Q3 call says a May 1 price increase added about 12 points to B2 growth; unverified ([22]).
+
+## Five questions to ask (More important)
+
+1. Reqs 342 and 370 share one text and have different bands. What separates them, and which fits my background? [the two reqs, [1] [2]]
+2. With the VP of Solutions Engineering posted on December 11 and the manager seat open, who is my hiring manager in this loop, and who would I report to on day one? [the open seats, [3] [4]]
+3. The VP posting splits presales into enterprise, strategic, AI Builder, NeoCloud and partner. Which of those does this seat cover? [the VP posting, [4]]
+4. Q3 had four large agreements, three for AI workloads. What does a typical AI builder proof of concept measure, and does the team reuse a standard test harness? [the Q3 results, [8]]
+5. The manager posting mentions Gong reviews and Salesforce pipeline. How is an SE's work measured: technical wins, PoC conversion, or something else? [the manager posting, [3]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job=solutions)
+
+In order of importance:
+- More important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: the PoC walkthrough runs through every conversation.
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the result the customer did not hope for, and how you reported it.
+- More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: you join discovery with the AE from the first call; its page also explains MEDDPICC.
+- More important: [The technical talk without code](../../site/subject.html?id=tech-talk) `tech-talk`: the principal solutions architect will ask how compute, storage and networking fit together.
+- More important: [Walk me through your project](../../site/subject.html?id=project) `project`: a technical problem you dug into yourself.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a technical result for an engineer or an executive.
+- More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: it names Backblaze's four conversations and the missing demo round.
+- Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: for the recruiter and the hiring manager.
+- Less important: [S3, Amplify and email from an app](../../site/subject.html?id=hosting) `hosting`: presigned URLs and multipart uploads, for the S3 API questions.
+- Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: where a storage layer sits in a pipeline.
+- Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: your Spark platform is the pipeline you can draw.
+- Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core`: customers are replacing AWS S3 and similar stores.
+- Less important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: adoption and expansion after the sale.
+- Less important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: working with AEs, and the comparison with AWS and Google.
+- Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: a test script you can describe out loud.
+- Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: no demo round is named; read it only if the recruiter adds one.
+- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: the employer prints its loop with no coding round, and the study sheet marks puzzles to skip for this family.
+
+Missing from the site:
+- Storage in AI training and inference pipelines (how data reaches GPUs, checkpoints during training, where model artifacts live): the posting asks where a storage layer sits and lists checkpointing as a plus; no subject covers it.
+- A fair storage throughput test (object sizes, parallel requests, part size, time to first byte against total time, cost per TB): PoCs and benchmarks are the core duty, and no subject covers a storage benchmark.
+- S3-compatible storage from another provider (pointing an SDK at a non-AWS endpoint, egress pricing, what differs from AWS S3): B2 is sold as S3-compatible with free egress, and no subject covers it.
+
+## Gaps and how to answer them (Less important)
+
+- Proofs of concept (critical, partial; [23]): no vendor PoC in cv.md. Tell the extraction story as a PoC, and use a real unwelcome result only if you remember one. If you do not, say so and explain how you would report one.
+- Customer-facing experience (high, partial; [23]): you have the Aden solution engineer role, the UC Berkeley Haas consulting work and freelance client work since 2023, but no support, TAM or pre-sales title. Lead with the client roles and executive presentations; the posting says a sales background is not required ([1]).
+- Discovery with AEs and post-sale expansion (high, partial; [23]): no AE partnership or sales cycle in cv.md. Map your requirements-to-specs work onto discovery (workload, success criteria, timeline), and ask how the SE team splits work with AEs.
+- Object storage, the S3 API and GPU workloads (preferred, partial; [23]): AWS S3 in your skills, Azure Data Lake Storage, local LLM inference and QLoRA fine-tuning; no S3 API work, GPU tuning or checkpointing. Say what you did, then place storage in a training pipeline.
+- Whole-deal experience at a smaller company and MEDDPICC (preferred, missing; [23]): say you have not used MEDDPICC and name what each letter asks.
+- "You have not been a Solutions Engineer. Why you?" (red-flag question in the report; [23]): client-facing work, hands-on testing habits, and the cloud and data pipeline depth the posting asks for.
+
+## Sources (Can skip)
+
+1. Backblaze, "Solutions Engineer" req 342, Greenhouse, https://job-boards.greenhouse.io/backblaze/jobs/5456407008, first published 2026-11-18, live 2026-12-23, read 2026-12-23 (text archived in report 008). Employer page.
+2. Backblaze, "Solutions Engineer" req 370, Greenhouse, https://job-boards.greenhouse.io/backblaze/jobs/5482299008, first published 2026-11-18, live 2026-12-23, read 2026-12-23. Employer page.
+3. Backblaze, "Manager, Solutions Engineer", Greenhouse, https://job-boards.greenhouse.io/backblaze/jobs/5469723008, first published 2026-11-18, read 2026-12-23. Employer page.
+4. Backblaze, "VP, Solutions Engineering", Greenhouse, https://job-boards.greenhouse.io/backblaze/jobs/5509255008, first published 2026-12-11, read 2026-12-23. Employer page.
+5. Backblaze, Greenhouse board API with posting text (32 jobs), https://boards-api.greenhouse.io/v1/boards/backblaze/jobs?content=true, read 2026-12-23. Employer page.
+6. Backblaze, careers page (values, mission, teams), https://www.backblaze.com/careers, read 2026-12-23. Employer page.
+7. Backblaze, jobs page (older values list), https://www.backblaze.com/company/jobs, undated, read as a search summary 2026-12-23. Employer page.
+8. Backblaze, Q3 2026 results, SEC 8-K exhibit 99.1, https://www.sec.gov/Archives/edgar/data/1462056/000162828026068866/ex991blze20260930earningsp.htm, 2026-11-02, read 2026-12-23. Investor relations.
+9. Backblaze, "Backblaze Announces Second Quarter 2026 Financial Results", https://ir.backblaze.com/news/news-details/2026/Backblaze-Announces-Second-Quarter-2026-Financial-Results/default.aspx, 2026-08-03, read 2026-12-23. Investor relations.
+10. Backblaze, release on the new Chief Revenue Officer (title shortened), https://ir.backblaze.com/news/news-details/2026/Backblaze-Appoints-Anuj-Kumar-as-Chief-Revenue-Officer/default.aspx, 2026-04-13, read as a search summary 2026-12-23. Investor relations.
+11. Blocks and Files, "Backblaze doubles up on sales chiefs to chase AI storage demand", https://www.blocksandfiles.com/public-cloud/2026/04/15/backblaze-doubles-up-on-sales-chiefs-to-chase-ai-storage-demand/5217702, 2026-04-15, read as a search summary 2026-12-23. News.
+12. Blocks and Files, "Backblaze gets $335 million CoreWeave bonanza", https://www.blocksandfiles.com/public-cloud/2026/06/23/backblaze-gets-335-million-coreweave-bonanza/5260288, 2026-06-23, read as a search summary 2026-12-23. News.
+13. SDxCentral, "CoreWeave enlists Backblaze for massive cloud storage expansion", https://www.sdxcentral.com/news/coreweave-enlists-backblaze-for-massive-cloud-storage-expansion/, 2026-06, read as a search summary 2026-12-23. News.
+14. Backblaze, "Backblaze Launches B2 Overdrive to Accelerate AI/ML and HPC Workloads with Terabit Speed Throughput", https://ir.backblaze.com/news/news-details/2025/Backblaze-Launches-B2-Overdrive-to-Accelerate-AIML-and-HPC-Workloads-with-Terabit-Speed-Throughput/default.aspx, 2025-04-29, read as a search summary 2026-12-23. Investor relations.
+15. TipRanks, "Backblaze initiates restructuring plan to boost efficiency", https://www.tipranks.com/news/company-announcements/backblaze-initiates-restructuring-plan-to-boost-efficiency, 2025-11-06, read 2026-12-23. News.
+16. Panabee, "Backblaze Announces 12% Workforce Reduction Amid Efficiency Push", https://www.panabee.com/news/backblaze-q4-earnings-2024, 2024-11, read as a search summary 2026-12-23. News.
+17. The Register, "Backblaze denies 'sham accounting' claims as short sellers circle", https://www.theregister.com/2025/04/29/backblaze_sham_accounting_claims/, 2025-04-29, read as a search summary 2026-12-23. News.
+18. Morpheus Research, report on Backblaze (a short seller, so one-sided), https://www.morpheus-research.com/backblaze/, 2025-04-24, read as a search summary 2026-12-23. Research report.
+19. Rosen Law Firm, Backblaze case page, https://rosenlegal.com/cases/backblaze-inc, 2025, read as a search summary 2026-12-23. Legal notice.
+20. Glassdoor, Backblaze interviews, https://www.glassdoor.com/Interview/Backblaze-Interview-Questions-E1197085.htm and https://www.glassdoor.co.in/Interview/Backblaze-Interview-Questions-E1197085.htm, page dated 2026-10, read as search summaries 2026-12-23. Candidate report and statistics.
+21. Glassdoor, Backblaze employee review on layoffs, https://www.glassdoor.com/Reviews/Employee-Review-Backblaze-E1197085-RVW97996867.htm, 2026-05, read as a search summary 2026-12-23. Employee review.
+22. TradingKey, "Backblaze (BLZE) Q3 2026 Earnings Call: B2 Growth Accelerates to 47%", https://www.tradingkey.com/news/transcripts/262266233-, 2026-11, read as a search summary 2026-12-23. News.
+23. Local: career-data/reports/008-backblaze-2026-12-16.md (2026-12-16) and research/31-solutions-and-forward-deployed-interviews-2026-12-22.md (2026-12-22), read 2026-12-23. Local file.

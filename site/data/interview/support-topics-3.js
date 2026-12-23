@@ -193,7 +193,8 @@
       ],
       basis: "know" },
 
-    { id: "u-queue", group: "customer", imp: "less", title: "Several tickets at once",
+    { id: "u-queue", group: "customer", imp: "more", title: "Several tickets at once",
+      why: "More important since 2026-12-23. Prioritizing is asked in reports from Microsoft, Atlassian, Salesforce, ServiceNow, MongoDB and IT panels, ServiceNow gives it a discussion of its own, and 14 of 32 saved postings ask for it. [[r_qtsea r_qtam r_depth]]",
       what: "Sort by damage first, then by the promise you've made, then by age. Loud isn't the same as urgent. Teams set targets: PostHog aims for a first reply in 8 hours for its largest customers and 72 for the smallest. [[j_ph]] GitLab aims to answer at least 95% of priority tickets in time. [[j_glresp]]",
       breaks: [
         "You start with the easiest, because it feels good.",
@@ -210,7 +211,9 @@
       a: "I ask the same three questions about each. Can they still work? How many people are affected? Is there a way around it? A shop that can't take payments comes before a report that looks wrong, even if the report's owner writes in capital letters. If two are equally bad, I take the one whose deadline is closer. Before I go deep into the first, I send the other two a short message: I've read it, this is what I think, and you'll hear from me by eleven. That takes four minutes, and it saves two more emails. I also check whether the three are the same problem. If they are, it's one incident, and I say so to my team at once. And if I see that I can't do all three in time, I ask a colleague now, not five minutes before the deadline.",
       next: [
         { q: "\"They're all urgent.\"", a: "\"Then I compare the damage. Who can't work at all right now?\"" },
-        { q: "You promised an update at ten, and you're in an outage call.", a: "\"I ask a colleague to send two sentences for me. The promise counts, not who types.\"" }
+        { q: "You promised an update at ten, and you're in an outage call.", a: "\"I ask a colleague to send two sentences for me. The promise counts, not who types.\"" },
+        { q: "How do you handle the pressure?", a: "Say what you do, not how you feel: \"I write the list, decide the order out loud, and tell each person when they'll hear from me. Then I work on one thing at a time.\" Add one real day when that worked, and one thing you stopped doing, such as reading every new message the moment it comes in." },
+        { q: "Here are six tickets. Rank them out loud.", a: "Read all six first. Then sort by damage: an outage or a security report first, then whoever can't work, then deadlines, then questions and feature requests. Say what each one hears from you while it waits. ServiceNow has run a separate prioritization discussion with priority 1 and priority 2 cases. [[r_qtsea]]" }
       ],
       deep: [
         "PostHog's targets, first and next replies alike: 8, 24, 48 or 72 hours, by plan, on weekdays. [[j_ph]]",
@@ -329,7 +332,8 @@
       ],
       basis: "frame" },
 
-    { id: "g-how", group: "ready", imp: "less", title: "How people who were hired prepared",
+    { id: "g-how", group: "ready", imp: "more", title: "How people who were hired prepared",
+      why: "More important since 2026-12-23, for its question: how you learn and keep up is asked in reports from Atlassian, Elastic and IT panels, and 9 of 32 saved postings ask for it. The table of how people prepared is background. [[r_qtsea r_qtam r_depth]]",
       what: "Seven people who got the job wrote down what they did. Four of them practiced their answers, and three of those did it with other people. A fifth tells you to practice out loud, in front of a mirror.",
       table: { head: ["Who", "What they did"],
         rows: [
@@ -357,7 +361,9 @@
       a: "I start with what I have to be able to do at the end, not with page one of a book. For [topic], that was [the concrete task]. Then I look for the smallest real thing that I can build or break, and I do it on the first day, even if I don't understand all of it yet. Every place where I get stuck goes on a list, and that list is my plan. In the evening I explain to [someone] what I learned, or I record it, because I hear the gaps as soon as I speak. One example: in [role] I had [number] days for [tool]. By [when] I could [result]. What I still couldn't do was [gap], and I told the team so. What I don't do is read for a week before I touch anything. And I learn a list by heart only if I need it while somebody is waiting.",
       next: [
         { q: "How do you know that you've understood it?", a: "\"When I can answer the second question about it, or repair it after I've broken it.\"" },
-        { q: "What have you learned in the last month?", a: "One thing, what for, and what you can do with it now." }
+        { q: "What have you learned in the last month?", a: "One thing, what for, and what you can do with it now." },
+        { q: "How do you keep up with changes in this field?", a: "Two habits that you really have, and one thing they taught you lately: the release notes of a product you use, a status page or a newsletter you read, a lab you rebuild. Then one time you used it at work. A long list of sources sounds as if nobody reads them." },
+        { q: "What do you think of [a recent change in the industry]?", a: "Say what changed in one sentence, and only what you've checked. Then who it affects, what their customers would ask, and your view in one sentence. If you don't know the change, say so, and ask what they see from inside. An IT panel asked about VMware after Broadcom bought it, and Elastic asked how customer expectations are changing. [[r_qit r_qtam]]" }
       ],
       deep: [
         "Look at who's telling the story. The AWS account of 2025 is published by someone who sells interview coaching, and the person had taken that course. [[c_tamloop]] The hours of practice are real. The praise for the course is also an advertisement. The Meta story has no name on it, and that newsletter passes on stories from several people. [[c_meta]]",
@@ -403,7 +409,8 @@
       basis: "frame",
       own: "Choose a real gap that the posting mentions. A made-up one is easy to hear." },
 
-    { id: "g-day", group: "ready", imp: "less", title: "What the day looks like",
+    { id: "g-day", group: "ready", imp: "more", title: "What the day looks like",
+      why: "More important since 2026-12-23. The typical day, shifts, onsite work and how you'd help the team are asked in reports from Atlassian, Zendesk, Bloomberg and IT employers, and 12 of 32 saved postings name shifts, weekends or on-call. [[r_qtsea r_qsre r_depth]]",
       what: "Knowing the job helps with \"why support?\" and with your own decision. At MongoDB, engineers take cases from a queue, and most of the skill is in reproducing the customer's problem. [[j_mdb]] At Sonar, engineers assign tickets to themselves, and most contact is in writing, not in calls. [[j_sonar]] Redgate counted about 25 calls and 100 emails a month for each person, in 2017. [[j_redgate]] A former web developer at GitLab picked one part of the product to become the expert for. [[j_gldev]]",
       breaks: [
         "You picture a help desk with a script to read from. In AWS support it's closer to consulting: you may sit in a customer's meeting, one of you and ten of them. [[i_eason]]",
@@ -418,7 +425,10 @@
       q: "What do you think you'd do here on a normal Tuesday?",
       a: "I'd expect most of it to be writing and testing, not talking. In the morning I'd look at what came in overnight, take over what a colleague in another time zone left for me, and answer the ones that are waiting for a word from us. Then I'd pick one hard case and try to rebuild the customer's problem on a test system, because I can't explain what I can't repeat. Somewhere in between there'd be a call with a customer who's stuck, and a question to an engineer about something I can't see from outside. In the afternoon I'd write up what I found, perhaps correct a page in the documentation, and hand over what's still open. What I can't judge from outside is the amount. How many cases does one person have open here, and how many of them are new problems?",
       next: [
-        { q: "How do you feel about shifts and weekends?", a: "Decide before the interview. \"Weekends in turn are fine. Nights for months aren't.\" A clear answer is worth more than a brave one." }
+        { q: "How do you feel about shifts and weekends?", a: "Decide before the interview. \"Weekends in turn are fine. Nights for months aren't.\" A clear answer is worth more than a brave one." },
+        { q: "Can you work onsite, or travel?", a: "Know your answer before the call, and say it plainly, with your limit: \"Onsite three days a week is fine. Travel for a few days a month works.\" IT employers ask this early, often in the first call. [[r_qit]]" },
+        { q: "How would you help your team?", a: "Name what you'd do in the first months that saves others time: write up each new case so that the next person finds it, take the cases nobody likes, pair with a new colleague. Zendesk asked this as a situational question in 2025. [[r_qtsea]]" },
+        { q: "What's your working style?", a: "Two or three true habits, each with an example: how you plan the day, how you write things down, when you ask for help. Then one way it fits a support team, such as updates sent at the time you named. Bloomberg asked this together with how you explain technical ideas. [[r_qsre]]" }
       ],
       deep: [
         "At AWS support in Taipei, shifts include weekends, and open cases move on to Dublin and then Seattle. An urgent case can turn into a live call at once, with the customer's screen in front of you. [[j_leo]]",

@@ -134,3 +134,75 @@ Status: in progress. Part 1 (the pm-tpm table) is written. The controls table, r
 | 104 | A time you failed; about three follow-ups per answer (B) | Failure | TPM, CR | pm-s09; sef-p05 | Covered | Flag: no follow-up ladder for a 20-minute deep dive |
 | 105 | A time you disagreed with leadership (B) | Conflict | TPM, VC (Amazon) | pm-s04; dcc-b13 | Covered | |
 | 106 | A time you influenced a technical decision (B) | Stakeholders | TPM, VC (Amazon) | pm-s03; pm-s04 | Covered | |
+
+### Undated and older pm-tpm items (scored, not counted in the roll-ups)
+
+One row per item in the "Undated or older" lists of `pm-tpm-questions.md`, sections 1 and 2. They are scored the same way but kept out of every count below.
+
+| Item | Short question | Topic | Best site item | Score | What is missing |
+|---|---|---|---|---|---|
+| U01 | Google TPM: design Street View with 1,000 cars | System design | design: structure, numbers, batch | Shallow | Method only |
+| U02 | Google TPM: doctors upload X-rays and get ML results | System design | design: aieval, guardrails, security | Shallow | No worked medical-image flow |
+| U03 | Google TPM: build metrics for a project and measure success | Metrics and data | pm-cost (Choosing KPIs) | Covered | |
+| U04 | Google TPM: plan the rollout of an ML feature | Launch | design: golive, aieval | Covered | |
+| U05 | Google TPM: an ambiguous problem trading scale, cost and reliability | System design | design: structure, numbers, pushback | Covered | |
+| U06 | Google TPM: walk through a program's life cycle | Life cycle | pm-delivery (Program, project and life cycle) | Covered | |
+| U07 | Google TPM: explain a technical topic to an executive | Status and communication | pm-stakeholders (Writing for executives); dcc-b22 | Covered | |
+| U08 | Google TPM: upgrade software across a fleet of machines | System design | release subject; design: golive | Covered | |
+| U09 | Meta TPM: replace faulty parts in a data center | System design | as row 20 | Shallow | As row 20 |
+| U10 | Meta TPM: your product's architecture, then its analytics | Technical retrospective | design: ownproject | Covered | |
+| U11 | Meta TPM: design Instagram | System design | design: app, cache, datamodel | Shallow | No photo upload and feed example |
+| U12 | Meta TPM: requirements change mid-design | Scope and change | pm-risk (Change control) | Covered | |
+| U13 | Microsoft TPM: scale security work without more people; a threat model exercise | Security | design: security | Missing | No threat modeling anywhere |
+| U14 | Microsoft TPM: IaaS, PaaS and SaaS | Technical fundamentals | none (IaaS has no hit; SaaS appears only in other contexts) | Missing | No cloud service model item |
+| U15 | Microsoft TPM: design a kitchen | System design | design: clarify | Shallow | Method only |
+| U16 | Microsoft PM: an elevator, then where three idle cars should wait | System design | design: clarify | Shallow | As row 24 |
+| U17 | Capital One TPM: security risks and a threat analysis framework | Security | design: security | Missing | As U13 |
+| U18 | Capital One TPM: infrastructure for an online university | System design | design: app, signin | Shallow | Method only |
+| U19 | Capital One TPM: the payments industry and the employer's place in it | Domain | analyst and support-interviews guides (card networks) | Shallow | Not on the pm path |
+| U20 | Capital One TPM: design a metrics dashboard | Metrics and data | bi guide | Shallow | Not on the pm path |
+| U21 | Accenture PM: MS Project best practices | Tools | none (named once in behavioral.js employer notes) | Missing | No MS Project item |
+| U22 | JPMorgan PM: the agile development process | Agile and process | pm-delivery (Scrum events; Kanban basics) | Covered | |
+| U23 | JPMorgan PM: a project fell behind, what you did | Delay and recovery | pm-delay (Recover the time) | Covered | |
+| U24 | Implementation: have you worked on data migration | Migration | design: migrate; t/deploy term | Shallow | Mapping and cleansing not taught |
+| U25 | Implementation: projects that did not turn out well | Failure | pm-s09 | Covered | |
+| U26 | Implementation: your first 30, 60 and 90 days | Onboarding to a job | hire-topics-1 (90-day questions to ask); se-topics-2 | Shallow | No 30-60-90 plan for a PM |
+| U27 | Implementation lists: your end-to-end method for a B2B SaaS rollout | Implementation | onboarding subject (sol-cs) | Covered | |
+| U28 | Implementation lists: you inherited a troubled implementation | Ownership | pm-r01 | Covered | |
+| U29 | Implementation lists: the CRM integration fails in UAT a week before go-live | Launch | sol-j07; ana-j03; design: crm | Covered | |
+| U30 | Implementation lists: change requests mid-sprint threaten go-live | Scope and change | pm-j04 | Covered | |
+| U31 | Implementation lists: a hard go-live date or exit criteria | Launch | design: golive; sef-j04 | Covered | |
+| U32 | Implementation lists: data migration takes twice as long against a hard date | Migration | design: migrate | Shallow | No re-plan for a slow migration (trial loads, cut scope, phased cutover) |
+| U33 | Implementation lists: map, cleanse, validate and cut over data | Migration | design: migrate, reconcile | Shallow | Mapping and cleansing steps missing |
+| U34 | Implementation lists: agree outcomes, timeline and SOW up front | Vendor management | pm-vendors (What a statement of work contains) | Covered | |
+| U35 | PM pages: manage scope creep | Scope and change | pm-stakeholders (Saying no or negotiating scope) | Covered | |
+| U36 | PM pages: a project behind schedule | Delay and recovery | pm-delay | Covered | |
+| U37 | PM pages: a project not on time, budget or scope (B) | Failure | pm-s02 | Covered | |
+| U38 | Older: Microsoft TPM 30, 60 and 90 day ramp plan | Onboarding to a job | as U26 | Shallow | As U26 |
+| U39 | Older: Microsoft TPM, how you organize your work and your team | Leadership | none | Missing | No leadership or management style item |
+| U40 | Older: Microsoft TPM, design a product feature | Product sense | none | Missing | As row 15 |
+| U41 | Older: Microsoft and Meta TPM technical deep dive or retrospective | Technical retrospective | design: ownproject | Covered | |
+| U42 | Google TPM: joined at 25 percent done with 75 percent of resources spent | Budget and cost | pm-cost (Formulas; Other EAC forms and TCPI) | Covered | |
+| U43 | Google TPM: found an inefficiency midway (B) | Agile and process | pm-s08 | Covered | |
+| U44 | Google TPM: a project lacked key information (B) | Ambiguity | pm-s10 | Covered | |
+| U45 | Google TPM: a release that hurt another team (B) | Failure | pm-s09; pm-r03 | Covered | |
+| U46 | Google TPM: run a remote project without meeting the team | Status and communication | pm-stakeholders (Communication plan) | Shallow | As row 34 |
+| U47 | Google TPM: a project missed the client's expectations (B) | Customer expectations | p05 | Covered | Flag: solutions prompt |
+| U48 | Meta TPM: restructure a program after many changes | Ownership | pm-r01 | Covered | |
+| U49 | Meta TPM: forced to prioritize several projects (B) | Prioritization | dcc-b15 | Covered | Flag: dc-capacity prompt |
+| U50 | Microsoft TPM: a calculated risk when speed mattered (B) | Risk | pm-p03; pm-s07 | Covered | |
+| U51 | Microsoft TPM: an end-to-end program you managed (B) | Program walkthrough | pm-s01 | Covered | |
+| U52 | Capital One TPM: a big delay comes up | Delay and recovery | pm-delay | Covered | |
+| U53 | Capital One TPM: how you managed technical risks | Risk | pm-risk | Covered | |
+| U54 | Capital One TPM: running several cross-functional teams at once | Resources and capacity | pm-delivery (A release plan across several teams) | Covered | |
+| U55 | Verizon: a tough situation with stakeholders (B) | Stakeholders | pm-s03 | Covered | |
+| U56 | Verizon: a difficult co-worker (B) | Conflict | ana-b13; cc-03 | Covered | Flag: other roles' prompts |
+| U57 | Verizon, older: went over a budget and what you learned (B) | Budget and cost | dcc-b09; pm-capex | Covered | |
+| U58 | Verizon, older: timelines with constrained resources | Resources and capacity | pm-j02 | Covered | |
+| U59 | Verizon, older: two teams struggling to deliver a feature | Stakeholders | pm-j02; pm-s03 | Covered | |
+| U60 | JPMorgan: a team member who is not engaged | People problems | pm-stakeholders (team conflict) | Shallow | As row 41 |
+| U61 | JPMorgan: difficult team members | People problems | as U60 | Shallow | As row 41 |
+| U62 | SAIC: conflict between the design team and contractors | Conflict | pm-stakeholders (team conflict); pm-changes (From event to change order) | Covered | |
+| U63 | Booz Allen, older: project demands against client expectations | Stakeholders | pm-stakeholders (Saying no or negotiating scope) | Covered | |
+| U64 | Meta PM: about to miss a deadline (B) | Delay and recovery | pm-s02 | Covered | |
+| U65 | Meta PM: pushback from a team | Stakeholders | pm-s03; pm-j06 | Covered | |
