@@ -24,7 +24,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: a February 2025 referral called it a standard four-round process: HR call, a technical round, the hiring manager, then a take-home presented to a panel; in the newest data scientist report (September 2026) the hiring manager came right after the recruiter, with a project promised to those who passed; a guide lists six stages, all unconfirmed; Glassdoor's average for data scientists is 26 days (10 reports); a Senior Data Scientist was promised a reply within 72 hours and got none (January 2025); an Associate Machine Learning Engineer's process took 4 days (August 2025) (as of 2026-12-23; [7] [8] [11]) [candidate reports only]. Socure's application form asks for consent to identity verification and to keeping contact data for 5 years, so expect an identity check during hiring (as of 2026-12-22; [18]).
+Typical: a February 2025 referral described four rounds: HR call, a technical round, the hiring manager, then a take-home presented to a panel; in September 2026 the hiring manager came right after the recruiter, with a project promised to those who passed; Glassdoor's data scientist average is 26 days (10 reports); a Senior Data Scientist was promised a reply within 72 hours and got none (January 2025); an Associate Machine Learning Engineer's process took 4 days (August 2025); a guide lists six unconfirmed stages (as of 2026-12-23; [7] [8] [11]) [candidate reports only]. Socure's application form asks for consent to identity verification and to keeping contact data for 5 years, so expect an identity check during hiring (as of 2026-12-22; [18]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -32,18 +32,17 @@ Typical: a February 2025 referral called it a standard four-round process: HR ca
 | 2 | Technical screen | Live, about 60 minutes (a guide's estimate); platform not named | A data scientist | Two window-function SQL questions, one medium Python problem, PySpark at times | [7] [candidate reports only]; length [12] |
 | 3 | Hiring manager | Length not reported | The hiring manager | Fit, ML basics, past work | [7] [candidate reports only] |
 | 4 | Take-home | Length not reported for data scientists; a guide budgets 3 to 6 hours (its own estimate) | Done alone | Compare classification models, or model a fraud-like data set and justify the metrics; prepare data; business case; slides | [7] [11] [candidate reports only] |
-| 5 | Panel presentation | Panels of 4 (May 2024) and 5 (January 2024) | Data scientists; the hiring manager, a VP and a senior data lead (February 2025); sales staff possible [inferred] | Defend your approach and reasoning | [7] [candidate reports only] |
-| 6 | VP or leader | Length not reported | A VP | Explaining work to non-technical people (May 2024); billed as behavioral, it became ML case studies (June 2025) | [7] [candidate reports only] |
+| 5 | Panel presentation | A panel of 4 or 5 (2024) | Data scientists, or the hiring manager, a VP and a data lead (2025); sales staff possible [inferred] | Defend your approach | [7] [candidate reports only] |
+| 6 | VP or leader | Length not reported | A VP | Plain explanations (2024); ML cases in a "behavioral" final (2025) | [7] [candidate reports only] |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter call (Less important)
 - Reported: end-to-end projects you owned, quantified impact, ambiguous problems, trade-offs, and how you use AI in daily work (PracHub, October 2026); a basic ML question (May 2024); a 2022 HR call turned into p-value and regression questions without warning (older) (as of 2026-12-23; [7] [11]) [candidate reports only].
 - Likely [inferred from JD]: you must live near a hub; 30 percent travel; the commission; why client-facing data science ([1]).
-- Ask: the screen's topics and platform, whether PySpark is in scope, and the take-home's time limit and AI rule.
 
 ### Technical screen: SQL, Python and maybe PySpark (More important)
-- Reported (6 reports, 2024 to 2025): two hard SQL questions and one LeetCode-medium problem (January 2024); two PARTITION BY SQL questions and one medium Python problem (April or May 2024); two SQL ranking questions and LeetCode easy-to-medium Python (Senior Data Scientist, March or April 2024); two SQL and one Python, both medium (Senior Data Scientist, July 2024); PySpark without notice (Senior Data Scientist, January 2025); one LeetCode-medium problem, PySpark and SQL (February 2025) (as of 2025-03-22; [7]) [candidate reports only]. The PracHub guide suggests pandas-style practice (duplicates, running totals, period-over-period change, cohort retention); that is its advice, not a report ([11]).
+- Reported (6 reports, 2024 to 2025): two hard SQL questions and one LeetCode-medium problem (January 2024); two PARTITION BY SQL questions and one medium Python problem (April or May 2024); two SQL ranking questions and LeetCode easy-to-medium Python (Senior Data Scientist, March or April 2024); two SQL and one Python, both medium (Senior Data Scientist, July 2024); PySpark without notice (Senior Data Scientist, January 2025); one LeetCode-medium problem, PySpark and SQL (February 2025) (as of 2025-03-22; [7]) [candidate reports only]. The PracHub guide suggests pandas-style practice (duplicates, running totals); that is its advice, not a report ([11]).
 - Follow-up depth: not recorded for the live rounds.
 - Prepare: ROW_NUMBER, RANK, LAG and running sums over PARTITION BY; one medium Python problem in 25 minutes, talking as you go; PySpark DataFrame basics (select, filter, groupBy, join, a window).
 
@@ -69,7 +68,7 @@ Typical: a February 2025 referral called it a standard four-round process: HR ca
 
 ## Values and the behavioral round (Less important)
 
-Socure's eight values, with each meaning in short (careers page updated 2026-12-12, read 2026-12-23; [3]):
+Socure's eight values (careers page updated 2026-12-12, read 2026-12-23; [3]):
 - Impact more than effort: count fraud stopped and customers won, not hours.
 - Never stop learning: learn faster than fraudsters do.
 - Act like the owner: own your outcomes and the company's.
@@ -86,21 +85,21 @@ Stories from your story bank ([22]):
 - Customer obsessed: [Efficiency] Volvo Cars support classifier (cut 90 percent).
 - Details matter, Be candid: [Data Accuracy] Lost rows in the Proptimal pipeline.
 - Never stop learning: [Standards] CrowdStrike threat data, your bridge to fraud.
-- Act like the owner: [Automation] Validation automation (cut 50 percent); the posting asks for tools that speed up analysis ([1]).
+- Act like the owner: [Automation] Validation automation (cut 50 percent).
 
 ## Company facts (Less important; the first three bullets More important)
 
 - (More important) What it sells: identity verification and fraud scores, document verification (DocV Omega), and the RiskOS decision platform (the former Effectiv), plus RiskOS_Agents from Fravity (as of 2026-10-15; [4] [13]). New customers in 2026 included Binance.US, SoFi, Circle and Stellar; 180 public sector organizations use it (as of 2026-10-15; [13]).
-- (More important) The team: Data Science, Client Analysis, listed under the Commercial department while Socure's other data scientist jobs sit under AI and Data (as of 2026-12-23; [2]). It analyzes client data sets, helps clients build risk policies, automates analysis and sometimes builds models. Named tools: PySpark, pandas, H2O, SHAP, SQL, Redshift, Snowflake, Databricks, EMR, Airflow, SFTP and PGP files, webhooks, Tableau, Looker; and backtesting, out-of-time analysis, threshold tuning and model and rule QA (as of 2026-12-22; [1]). The team posted roles at least three times: a senior one (removed 2025-11-24), a DS II (removed 2026-06-17) and this one (as of 2026-12-23; [17]).
+- (More important) The team: Data Science, Client Analysis, listed under the Commercial department while Socure's other data scientist jobs sit under AI and Data (as of 2026-12-23; [2]). It analyzes client data sets, helps clients build risk policies, automates analysis and sometimes builds models. Named tools include PySpark, pandas, H2O, SHAP, Snowflake, Databricks, Airflow, SFTP files and Tableau, plus backtesting, out-of-time analysis and threshold tuning (as of 2026-12-22; [1]). The team posted roles at least three times: a senior one (removed 2025-11-24), a DS II (removed 2026-06-17) and this one (as of 2026-12-23; [17]).
 - (More important) Growth: the August 2026 investment at a $5.2 billion valuation was led by Summit Partners with Goldman Sachs Alternatives, Wells Fargo, Docusign and others, mixing new capital with an employee share tender; Socure gave no size, and two outlets report $156 million (as of 2026-08-27; [4] [15]). Q3 2026: $42.7 million new bookings, $34.2 million renewed across 75 customers, logo churn 0.4 percent, tracking toward about $450 million ARR at year end (as of 2026-10-15; [13]).
-- Deals: Qlarifi, a real-time buy now, pay later credit database, used with the Identity Graph and RiskOS to spot loan stacking and first-party fraud (2025-12-05; [5]); Effectiv for $136 million (agreed 2024-10-24; older source, still true; [6]).
+- Deals: Qlarifi, buy now, pay later credit data used to spot loan stacking and first-party fraud (2025-12-05; [5]); Effectiv for $136 million (agreed 2024-10-24; older source; [6]).
 - Layoffs: about 13 percent in mid-2022 and another cut in January 2023 (older sources; [16]); none found for 2025 or 2026 (as of 2026-12-23; [20]).
-- How results are sold: a card issuer re-ran a year of data against its legacy vendor, and one study covered 8.5 million records (search summary; as of 2026-12-23; [14]). SentiLink's public retrostudy guide shows the same method ([10]).
+- How results are sold: a card issuer re-ran a year of data against its legacy vendor (search summary; as of 2026-12-23; [14]); SentiLink's retrostudy guide shows the same method ([10]).
 - Leader: Johnny Ayers, founder and CEO; Socure was founded in 2012 (as of 2026-12-23; [3]).
 
 ## Five questions to ask (More important)
 
-1. Walk me through a typical prospect analysis: what the client sends, how long from file to readout, and who presents it? [the posting's SFTP and reporting tools; [1]]
+1. Walk me through a typical prospect analysis: what the client sends, how long from file to readout, and who presents it? [[1]]
 2. Which result moves a deal most: fraud caught at the same approval rate, fewer manual reviews, or dollars saved? How do you handle a client whose fraud labels are weak? [[1]]
 3. How is the $75,000 commission earned: new deals supported, renewals or upsell? [[1]]
 4. With RiskOS_Agents and Qlarifi's data in the platform, what new client analyses will the team run in 2027? [[4] [5]]
@@ -119,22 +118,21 @@ Study sheet for the job family: [Data scientist](../../site/prepare.html?job=dat
 - More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: p-value questions.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the take-home and panel; "explain AUC to a non-technical person" was asked ([7]).
 - More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: "What do you know about our industry?", KYC and CIP, synthetic identity fraud, and fraud capture at a review rate (added 2026-12-23).
-- Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot` (close to a client readout); [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`; [Tableau and Looker](../../site/subject.html?id=looker) `looker` and [Improve a dashboard](../../site/subject.html?id=dash) `dash`; [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (Snowflake, Redshift); [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` (Airflow, SFTP files); [Data quality](../../site/subject.html?id=quality) `quality`; [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` (agentic workflows in the posting); [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (asked by the recruiter, [11]); [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` (no reports either way of a mock client); [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (the VP final); [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the range differs by hub, [1]); [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` (the form asks consent to an identity check, [18]); [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
+- Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`; [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`; [Tableau and Looker](../../site/subject.html?id=looker) `looker` and [Improve a dashboard](../../site/subject.html?id=dash) `dash`; [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (Snowflake, Redshift); [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` (Airflow, SFTP files); [Data quality](../../site/subject.html?id=quality) `quality`; [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` (named in the posting); [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (asked by the recruiter, [11]); [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay` (no reports either way of a mock client); [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader` (the VP final); [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay` (the range differs by hub, [1]); [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks` (the form asks consent to an identity check, [18]); [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
 - Can skip: none. No source shows a round that leaves a topic out.
 
-Missing from the site (`ind-fin` now covers KYC, CIP, synthetic identity fraud, fraud capture at a review rate, scoring as of the application date, and SHAP in a few words; [21]):
+Missing from the site (beyond what `ind-fin` covers; [21]):
 - How document verification works, and first-party fraud (only named).
 - KS, Gini and score band tables.
 - Retro study design: label quality, seasoning and rejected applications.
 - Reading SHAP output and explaining it to a client.
-- Graph analytics and entity resolution, both named in the posting ([1]); entity resolution appears only as matching one person's records across two systems, in "Prove that two systems agree: matching and reconciliation" (`design-connect`).
+- Graph analytics, and entity resolution beyond matching records across two systems (`design-connect`), both named in the posting ([1]).
 
 ## Gaps and how to answer them (Less important)
 
 - Identity verification and fraud prevention (strongly preferred; missing; [18]): "This is new to me. The closest work is a Llama threat classifier and a CVE database at CrowdStrike."
-- Unsupervised learning (required with supervised; partial, no clustering on the CV; [18]): say what you have shipped (supervised classifiers) and what you have not, then how you would use clustering on a client file.
+- Unsupervised learning (required; partial, no clustering on the CV; [18]): say what you shipped (supervised classifiers), then how you would cluster a client file.
 - Databricks and Snowflake (missing), backtesting, threshold tuning and SHAP (partial; [18]): Spark ETL on Azure is the nearest; learn the out-of-time split and a score band table first.
-- Travel up to about 30 percent: ask how it is spread across the year ([1]).
 
 ## Sources (Can skip)
 

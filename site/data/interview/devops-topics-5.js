@@ -46,7 +46,7 @@
       table: { head: ["Where", "What came up", "Get ready with"], rows: [
         ["Google, SRE and technical support: 11 puzzles, 5 scripts","Merge sorted lists, a wildcard pattern with follow-ups that end on many machines, a graph, an LRU cache. A file to parse, then an empty file, a huge file and broken lines [[r-goog-dub r-pf-goog r-aced-gq]]", "Ten puzzles for SRE screens, and Too big for one machine"],
         ["Meta, mostly production engineer: 8 puzzles, 9 scripts","Top N words with arguments and errors, words shared by several files, two CSV files joined, top stories above a cutoff. A grid, a palindrome, a sentence rewritten by rules [[r-meta-int r-meta-pe r-meta-e5 r-pf-meta]]", "File tasks that grow"],
-        ["Apple and Bloomberg SRE", "Easy and medium puzzles: two pointers, breadth-first or depth-first search, compression, a store for IP addresses. Then how Python works inside [[e-apple1 e-blind e-bb]]", "Ten puzzles for SRE screens"],
+        ["Apple and Bloomberg SRE", "Easy and medium puzzles: two pointers, breadth-first or depth-first search, compression, a store for IP addresses. Then how Python works inside [[e-apple1 e-apple2 e-blind e-bb]]", "Ten puzzles for SRE screens"],
         ["Other employers, DevOps and support", "A log parser in shell and then Python, a restart script and how to schedule it, AWS tasks in Python, a grep of your own, a small TCP server [[e-etsy e-te r-medianet]]", "File tasks that grow, and From a key-value server to a load balancer"]
       ] },
       breaks: [
@@ -57,7 +57,7 @@
       checks: ["Is it a puzzle, a script or a small tool? Ask the recruiter.", "Which language, and only the standard library?", "Will tests run my code, or will the interviewer read it?", "Is there a follow-up about size?"],
       q: "Do you prefer a coding puzzle or a practical task? How do you get ready for each?",
       a: "I get ready for both, because I don't get to choose. Practical tasks are home ground for me: I write Python and SQL all the time, so reading a log, joining two files or counting something is a matter of care, not tricks. There I practice the follow-ups: an empty file, a broken line, a wrong argument, a file that doesn't fit in memory. For puzzles I don't try to learn hundreds of problems. I learned about ten patterns: count with a dictionary, sort first, two pointers, a queue for the nearest things first, a heap for the top few, halving a sorted list. With a new problem I ask which of those it looks like. I say the simple version first, with its cost, and then I improve it. And I say the cost out loud before anyone asks.",
-      basis: "frame", s: "r-goog-dub r-meta-int r-meta-pe r-meta-e5 r-pf-goog r-pf-meta r-aced-gq e-apple1 e-blind e-bb e-etsy e-te r-medianet",
+      basis: "frame", s: "r-goog-dub r-meta-int r-meta-pe r-meta-e5 r-pf-goog r-pf-meta r-aced-gq e-apple1 e-apple2 e-blind e-bb e-etsy e-te r-medianet",
       see: "devops#t-coding se#t-algo",
       next: [
         { q: "Why did you choose a dictionary here?", a: "Because I look things up by a key, and a lookup takes about the same time however big the dictionary gets. Python's FAQ says dictionaries are hash tables, with O(1) lookups when the keys hash to different values. [[py-faq]]" },
@@ -281,7 +281,7 @@
       ] },
 
     { id: "sre-metricsys", group: "rounds-sre", imp: "more", title: "Design metrics and alerting",
-      why: "Observability was the focus of an Apple design round and part of Etsy's platform design, and a Datadog SRE design round asked for a metrics and alerting system, with a follow-up on missing and late metrics.",
+      why: "Observability was one focus of an Apple design round and part of Etsy's platform design, and a Datadog SRE design round asked for a metrics and alerting system, with a follow-up on missing and late metrics.",
       terms: ["cardinality", "high-cardinality", "metric-counter", "p99"],
       what: "When the design is a monitoring system, or the monitoring part of a bigger design, four questions carry it: how the numbers get in, how many series there are, how you tell a dead source from a quiet one, and how alerts reach a person without a flood. [[e-blind e-etsy]] What to measure and when to wake someone are in the topics What to measure: four signals, and Alerts that are worth waking up for. This topic is the system underneath.",
       table: { head: ["Question", "One answer", "The fact behind it"], rows: [

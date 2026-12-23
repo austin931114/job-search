@@ -18,13 +18,13 @@
 - The one exercise to practice [inferred from JD]: "Replication lag is climbing on one node." Ask which tablets and where their leaders are; when disk and CPU look fine, check the network between nodes, clock skew and compaction; when the customer will not allow a restart, decide what you can still do; then write the escalation for database engineering. Say each step out loud, then write the note.
 - Know the product's shape, not its code: a PostgreSQL 15 based query layer (YSQL, plus Cassandra-style YCQL) on DocDB, which splits tables into tablets, replicates each tablet with Raft (one leader, a majority to commit) and orders transactions with hybrid logical clocks (as of 2026-12-23; [15] to [18]). The study site has none of this.
 - Biggest gap and the answer: no support title and no distributed database work. The posting accepts a technical background in any discipline and treats support experience as a plus ([1]). "My titles were engineering. I have worked in PostgreSQL and SQL Server and run Kubernetes services with logging and metrics, and I write down what I found, what I tried and what comes next."
-- On-call is possible, not probable: the current posting says Monday to Friday and hands overnight issues to offshore teams (as of 2026-12-23; [1]), but the 2025 US posting required a global rotation with after-hours and weekend support (as of 2025-11-19; [5]), the live India posting names a global on-call rotation (as of 2026-09-03; [6]), and a job-board copy of the current posting mentions weekends (as of 2026-12-23; [4]). Ask the recruiter in the first call.
-- Timed coding: Yugabyte's engineering and testing loops in India use HackerRank and LeetCode-hard problems (2025; [26]) [candidate reports only]; for US support there are no reports either way. Ask; if the recruiter names a test, practice easy and medium problems.
+- Hours, place and pay: remote in the Americas, Central Time preferred, Monday to Friday, with overnight issues handed to offshore teams; USD 90,000 to 120,000, which includes variable pay for some roles, so ask for the base (as of 2026-12-23; [1]). On-call is possible, not probable: the 2025 US posting required a global rotation with after-hours and weekend support (as of 2025-11-19; [5]), and the live India posting names one (as of 2026-09-03; [6]). Built In's machine-written summary of the current posting mentions weekends, but Yugabyte's own text does not (as of 2026-12-23; [4]). Ask the recruiter in the first call.
+- Timed coding: no reports either way for US support. Other roles had live coding: an unannounced pair-programming interview with a director for a US site reliability engineer (2023), a hard LeetCode-style puzzle for a Sunnyvale software engineer (2026), and HackerRank tests in India testing loops (2025) ([26], [33]) [candidate reports only]. Ask the recruiter for the format; if they name a test, practice easy and medium problems.
 - Why Yugabyte: support engineers are the incident commanders, run customer calls and write escalations straight to database engineering (as of 2026-12-23; [1]), and the company reports its strongest first half yet in 2026 (company claim, as of 2026-09-17; [11]).
 
 ## Interview steps, in order (More important)
 
-Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own numbers (as of 2026-12-23; [3]), not from a report. Rounds are inferred from the 2021 support report ([25]), the Cockroach Labs peer ([28], [29]) and the posting ([1]).
+Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own numbers (as of 2026-12-23; [3]); Glassdoor's average for all Yugabyte roles is 26 days from 33 interviews (as of 2026-10-18; [33]). Rounds are inferred from the 2021 support report ([25]), the Cockroach Labs peer, whose 2026 support loop was a screen, the hiring manager, two technical rounds and a director ([28], [29]), and the posting ([1]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -32,13 +32,13 @@ Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own nu
 | 2 | Behavioral or hiring manager | Video | Support manager [inferred] | Ownership, asking for help, notes | 2021 report: behavioral first [25] |
 | 3 | Troubleshooting, 1 or 2 rounds | Video; a live lab is not reported | Support engineers [inferred] | Logs, find and grep, SQL, replication, certificates | 2021 report: technical second [25]; peer scenario [28] |
 | 4 | Written exercise, maybe | Unconfirmed; peer: 3 SQL support questions | None during the work | Notes, an escalation, SQL | Peer 2020 [28]; posting [1] |
-| 5 | Final | Not reported | A support leader or executive [inferred] | Fit, judgment | A VP round in a 2025 SDET loop [26] (other role) |
+| 5 | Final | Not reported | A support leader or executive [inferred] | Fit, judgment | A director in the 2026 peer loop [28]; a VP round in a 2025 SDET loop [26] (other role) |
 
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter screen (More important)
-- Reported (2021, older source): motivation for joining Yugabyte, "tell me about yourself", and a project you are proud of; the reviewer advised reading the job description closely ([25]) [candidate reports only]. Follow-up depth: not reported.
-- What they probe [inferred from JD]: why support after engineering; Central Time preference and the Monday to Friday shift; pay of USD 90,000 to 120,000, which includes variable pay for some roles (as of 2026-12-23; [1]). The posting has no citizenship or clearance wording, and its sponsorship paragraph covers only new H-1B visas ([1]).
+- Reported (2021, older source): motivation for joining Yugabyte, "tell me about yourself", and a project you are proud of; the reviewer advised reading the job description closely ([25]) [candidate reports only]. In 2026, other roles were asked why Yugabyte and why a startup, and what Yugabyte does, in depth ([33]) [candidate reports only]. Follow-up depth: not reported.
+- What they probe [inferred from JD]: why support after engineering; Central Time preference and the Monday to Friday shift; pay of USD 90,000 to 120,000, which includes variable pay for some roles (as of 2026-12-23; [1]). The posting has no citizenship or clearance wording, and its sponsorship paragraph covers only new H-1B visas ([1]); settle work authorization at the first call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`). Built In's copy lists "Bilingual in English and Spanish" under skills, which Yugabyte's own text does not (as of 2026-12-23; [1], [4]); raise it only if the recruiter does.
 - A strong answer: a proud project in the posting's note shape: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read to all 301).
 
 ### Behavioral or hiring manager (More important)
@@ -48,21 +48,21 @@ Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own nu
 
 ### Troubleshooting rounds (More important)
 - What they probe: the posting's live cases, distributed systems behaving unexpectedly, replication lag climbing and certificates expiring in production; also find and grep, documented repros, escalations engineering can act on, and reading source code to see why a validation fails (as of 2026-12-23; [1]).
-- Reported, peer only: Cockroach Labs support candidates got a scenario with missing records while the SQL tools could not connect, and in one case a take-home of 3 support questions on SQL and database issues (2020, older source; [28]) [candidate reports only]. Follow-up depth at Yugabyte: not reported.
+- Reported, peer only: Cockroach Labs support candidates got a scenario with missing records while the SQL tools could not connect, and in one case a take-home of 3 support questions on SQL and database issues (2020, older source; [28]); in 2026 a peer candidate was asked to describe a very hard issue and how they found and fixed it ([28]) [candidate reports only]. Follow-up depth at Yugabyte: not reported.
 - Likely chains [inferred from JD]:
   - "Clients cannot connect after the weekend": prove it is the certificate (the error text, the expiry shown on the universe Health tab; alerts start 30 days ahead); node to node or client to node; can it rotate without downtime on this version ([22]).
   - "Find every log file changed in the last hour that holds this error": then count per node; then the logs rotated, so look in the support bundle and the `.out` and `.err` files ([21]).
   - "A customer sees a read restart error": what it means; why clock skew causes it; what to change ([18]).
   - "A write timed out. Did it commit?": how the Raft leader decides; what in the logs proves it; what you tell the customer before you know (from an editor-written guide, not counted; [30]).
-- Timed algorithm test: no reports either way for US support. Engineering and testing loops, format only: in India in 2025, a 1-hour test with 2 data structures problems, LeetCode-hard problems on HackerRank, up to 4 coding rounds ([26]); hour-long coding rounds for an SDE 2 (about 2024; [24]); a frontend exercise (2022; [27]) [candidate reports only]. The 2025 US posting asked for Python, Bash or Java ([5]).
+- Timed algorithm test: no reports either way for US support. Engineering and testing loops, format only: in India in 2025, a 1-hour test with 2 data structures problems, hard LeetCode-style problems on HackerRank, up to 4 coding rounds ([26]); in the US, an unannounced pair-programming interview with a director, then a task to finish afterwards (site reliability engineer, 2023), and a hard dynamic programming problem (software engineer, 2026) ([33]); hour-long coding rounds for an SDE 2 (2024-05-31; [24]); a frontend exercise (2022; [27]) [candidate reports only]. The 2025 US posting asked for Python, Bash or Java ([5]).
 
 ### Written exercise, maybe (Less important)
-- Unconfirmed: an earlier repository note recorded a take-home of several hours in the 2021 report, but the summary read on 2026-12-23 did not show it ([25]) [candidate reports only]. The posting calls notes the job ([1]).
+- Unconfirmed: the 2021 support review, read in full on 2026-12-23, mentions no take-home; its stage tags list a phone interview, a one-on-one interview, a presentation, an "IQ intelligence test" and a background check ([25]) [candidate reports only]. An earlier repository note's take-home of several hours is not in it. The posting calls notes the job ([1]).
 - Practice: the internal note after your first hour on a case, and a customer escalation (CE) to database engineering.
 - Follow-up depth: not reported.
 
 ### Final (Less important)
-- Not reported for support; a 2025 SDET loop in India included a VP discussion ([26]) [candidate reports only, other role]. Follow-up depth: not reported.
+- Not reported for support; a 2025 SDET loop in India included a VP discussion ([26]), and a director closed the 2026 Cockroach Labs support loop ([28]) [candidate reports only, other employer or role]. Follow-up depth: not reported.
 
 ## Values and the behavioral round (Less important)
 
@@ -100,11 +100,13 @@ In order of importance:
 - More important: [Replicas, failover and backups](../../site/subject.html?id=db-copies) `db-copies`, [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`, [Connections: refused, timed out, too many](../../site/subject.html?id=db-connect) `db-connect` and [SQL](../../site/subject.html?id=sql) `sql`: replication lag, PostgreSQL plans (YSQL reuses PostgreSQL's query layer), connection tickets.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`, [Linux in short](../../site/subject.html?id=linux-short) `linux-short` and [TLS and certificates](../../site/subject.html?id=tls) `tls`: find, grep, large logs, expiring certificates.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`.
-- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names Yugabyte among software for developers and data, where pricing follows use and the job is value without surprise charges, with NRR and GRR medians for "What do you know about our industry?" (added to the site 2026-12-23).
-- Less important: [Locks and transactions](../../site/subject.html?id=db-locks) `db-locks` (isolation levels), [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change` (Voyager, PostgreSQL 11 to 15), [Database products: Redis and MongoDB](../../site/subject.html?id=db-products) `db-products` (the site's only shard key text is MongoDB's), `db-choose`, `db-server`, `disk`, `load`, `process`.
+- More important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: it names Yugabyte, with NRR and GRR medians for "What do you know about our industry?".
+- More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the range includes variable pay for some roles, so ask for the base.
+- Less important: [Locks and transactions](../../site/subject.html?id=db-locks) `db-locks` (isolation levels), [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change` (Voyager, PostgreSQL 11 to 15), [Database products: Redis and MongoDB](../../site/subject.html?id=db-products) `db-products`, `db-choose`, `db-server`, `disk`, `load`, `process`.
 - Less important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad` (crashing pods), [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive` (multi-region), `net-short`, `tcp`, `linux-net`, `firewalls` (port checks between nodes), `aws-core`.
-- Less important: `postmortem`, `angry`, `explain`, `roleplay`, `scripts`, `recruiter`, `limit`, `questions`, `offer`, `hire-pay`.
-- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way for US support; one light session, more if the recruiter names HackerRank.
+- Less important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro` (asked in 2021), [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit` (support after engineering titles), `hire-auth` (the H-1B paragraph), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (a 2026 intern was accused of using AI in a live round; [33]).
+- Less important: `postmortem`, `angry`, `explain`, `roleplay`, `scripts`, `recruiter`, `limit`, `questions`, `offer`.
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: no reports either way for US support; one light session, more if the recruiter names HackerRank.
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
 Missing from the site:

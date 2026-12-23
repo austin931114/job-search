@@ -253,7 +253,7 @@
       s: "did-cu pc-headway pc-meta-l5 aced-st pc-chime" },
 
     { id: "ab-defend", group: "ab", imp: "less", title: "Defend a test you ran",
-      why: "Row ST-034 (tell us about an A/B test you designed, at Home Depot) and ST-053 (defend one of your own experiments: which test, and why, at Kikoff). Our count: 2 rows, but any data scientist loop can ask it after the design question. Less important by count; prepare it if your work had any test or before-and-after comparison. [[aced-hd pc-kikoff4]]",
+      why: "Rows ST-034 (tell us about an A/B test you designed, at Home Depot) and ST-053 (defend one of your own experiments: which test, and why, at Kikoff). Our count: 2 rows, but any data scientist loop can ask it after the design question. Less important by count; prepare it if your work had any test or before-and-after comparison. [[aced-hd pc-kikoff4]]",
       what: "Tell one test you ran as a short story with the statistics inside: the goal, the metric, the unit, the size, the test you used and why, the result with its range, and what was decided.",
       more: [
         { title: "Which test to name", head: ["Your outcome per user", "Test", "Why it fits"], rows: [

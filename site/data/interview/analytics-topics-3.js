@@ -47,7 +47,7 @@
       s: "asa-p psu-twoprop psu-ci psu-se aced-st pc-kikoff pc-nda pc-cap-da" },
 
     { id: "st-errors", group: "stats", imp: "less", title: "Type I and Type II errors, and power",
-      why: "Row ST-007 (in a product case, which mistake costs more, at Meta) and ST-002 (power, in an email test, at Kikoff). Our count: 2 rows. Less important by count, but it is the usual second question after a p-value. [[gd-meta pc-kikoff]]",
+      why: "Rows ST-007 (in a product case, which mistake costs more, at Meta) and ST-002 (power, in an email test, at Kikoff). Our count: 2 rows. Less important by count, but it is the usual second question after a p-value. [[gd-meta pc-kikoff]]",
       what: "A Type I error is a false alarm: rejecting the null hypothesis when it is true. Its chance is alpha, the significance level. A Type II error is a miss: not rejecting it when it is false. Its chance is beta, and power is 1 - beta. [[psu-test]]",
       more: [
         { head: ["", "No real effect", "A real effect"], rows: [
@@ -270,7 +270,7 @@
       s: "psu-bayes psu-binom aced-st pc-kikoff pc-cap-stat gd-cap-sda" },
 
     { id: "st-causal", group: "stats", imp: "less", title: "Correlation and causation, and a correlation in SQL",
-      why: "Row ST-028 (calculate a correlation from scratch in SQL, at Meta) and ST-062 (decide from imperfect past data, at OpenAI). Our count: 2 rows, but \"is that cause or only correlation?\" follows many case answers. [[gd-meta aced-st]]",
+      why: "Rows ST-028 (calculate a correlation from scratch in SQL, at Meta) and ST-062 (decide from imperfect past data, at OpenAI). Our count: 2 rows, but \"is that cause or only correlation?\" follows many case answers. [[gd-meta aced-st]]",
       what: "Correlation measures how closely two numbers move together along a straight line, from -1 to 1. It does not show cause: the cause can run the other way, a third factor can drive both, or it can be chance. A randomized experiment is what lets you conclude cause. [[psu-corr]]",
       more: [
         { title: "Why two things move together [[psu-corr]]", items: [

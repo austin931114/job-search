@@ -62,7 +62,7 @@
           ["Browse to order", "12.6%", "10.1%"]
         ] },
         "All of the drop is at the last step, so look at checkout: payment errors, a new fee, an app release, one payment method.",
-        "**Many entry points with uneven traffic.** For each entry point, multiply its change in rate by its share of traffic. That product is its contribution to the total change, so a big swing in a tiny entry point matters little. Sort by contribution and explain the top few.",
+        "**Many entry points with uneven traffic.** For each entry point, multiply its change in rate by its share of traffic. That product is its contribution to the total change, so a big swing in a tiny entry point matters little. Sort by contribution and explain the top few. This holds while the traffic shares stay about the same; if the shares moved too, the rest of the change is a mix shift.",
         "**A drop that may be fine.** Calls per user fell after messaging got better: if messages rose and people still reach the people they wanted, fewer calls may mean the need is met faster. Check a metric of the goal, not the activity."
       ],
       breaks: [
@@ -90,7 +90,7 @@
       s: "blind-meta pc-pa aced-st pc-meta-pa" },
 
     { id: "pr-north", group: "product", imp: "less", title: "North star metrics and guardrails",
-      why: "Row ST-036 (propose North Star, guardrail and secondary metrics, then design a test, at Meta), ST-069 (the one metric that best shows the company is succeeding, at Affirm) and ST-067 and ST-074 (Meta product cases that need it). Our count: 4 rows. Less important as a topic of its own; it is the start of many product cases. [[gd-meta2 gd-affirm blind-meta]]",
+      why: "Rows ST-036 (propose North Star, guardrail and secondary metrics, then design a test, at Meta), ST-069 (the one metric that best shows the company is succeeding, at Affirm) and ST-067 and ST-074 (Meta product cases that need it). Our count: 4 rows. Less important as a topic of its own; it is the start of many product cases. [[gd-meta2 gd-affirm blind-meta]]",
       what: "A north star metric is the one number that best shows users getting the product's core value, in a way that leads to revenue. Guardrails are metrics that must not get worse while you push it up.",
       more: [
         { title: "What makes a good north star", items: [
@@ -173,7 +173,7 @@
       s: "aced-meta pc-meta-pa pc-kikoff4 pc-nda pc-da aced-st" },
 
     { id: "pr-notest", group: "product", imp: "less", title: "Recommending without a test",
-      why: "Row ST-059 (recommend content when no experiment can be run, at Meta), ST-062 (decide with imperfect or past data when you cannot run many experiments, at OpenAI) and ST-089 (choose between strategies). Our count: 3 rows. Less important by count; it is the natural follow-up when you answer \"I would run a test\". In ST-059 the task is to build the recommendations themselves, not to measure a launch. [[pc-meta-l5 aced-st pc-da]]",
+      why: "Rows ST-059 (recommend content when no experiment can be run, at Meta), ST-062 (decide with imperfect or past data when you cannot run many experiments, at OpenAI) and ST-089 (choose between strategies). Our count: 3 rows. Less important by count; it is the natural follow-up when you answer \"I would run a test\". In ST-059 the task is to build the recommendations themselves, not to measure a launch. [[pc-meta-l5 aced-st pc-da]]",
       what: "When you cannot test, use the best comparison you have, say how strong the evidence is, and make the decision easy to undo: a staged rollout, a holdout, or a natural experiment.",
       more: [
         { title: "From the strongest evidence to the weakest", head: ["Method", "What it rules out", "What can still fool you"], rows: [
@@ -214,7 +214,7 @@
 
     { id: "rd-capone", group: "rounds", imp: "more", title: "Capital One's case and statistics rounds",
       why: "Capital One is 48 of the 128 rows by our count, the biggest employer in the bank, and some of its reports are for jobs in McLean, Virginia (ST-019, ST-094). Its own pages describe the case rounds. Candidates describe a statistics round built on reading and critiquing a model (ST-020 to ST-025) and a Power Day with four separate cases (ST-113). [[cap-ba cap-expect pc-cap-stat pc-cap-ab gd-cap-sda]]",
-      what: "Capital One's analyst process uses cases with numbers read aloud and an answer in the form of a recommendation. Its data science process adds a take-home before the Power Day. Candidates also report a statistics round on explaining and critiquing a model; Capital One's pages do not describe that one.",
+      what: "Capital One's analyst process uses cases with a good deal of math and an answer in the form of a recommendation; a candidate reports the numbers read aloud. Its data science process adds a take-home before the Power Day. Candidates also report a statistics round on explaining and critiquing a model; Capital One's pages do not describe that one.",
       more: [
         { title: "What Capital One's own pages say", head: ["Part", "What the page says"], rows: [
           ["Mini case", "About 30 minutes; for business analyst, product manager, finance and campus roles [[cap-expect]]"],
@@ -238,18 +238,18 @@
         "Ask the recruiter which rounds your role has, and whether there is a take-home."
       ],
       q: "How would you prepare for Capital One's case and statistics rounds?",
-      a: "For the cases, I would practice profit math out loud with numbers read to me, because that is how the round works: break-even, a discount on a thin margin, a required return, a voucher deal and a card portfolio. I would write each number down as I hear it, say my plan before the math, and end every case with a recommendation and the main risk, which is what Capital One's own pages ask for. For the statistics part, I would practice reading model output to someone without statistics: what a coefficient means in dollars, what the p-value and R-squared do and do not say, and odds in a logistic regression. Candidates also report being asked what is wrong with a model, so I would prepare a short list: leakage from the future, correlated inputs, a target that is not the business goal, and results checked only on training data. Then I would ask the recruiter which rounds my role has.",
+      a: "For the cases, I would practice profit math out loud with numbers read to me, because candidates report the numbers being read aloud: break-even, a discount on a thin margin, a required return, a voucher deal and a card portfolio. I would write each number down as I hear it, say my plan before the math, and end every case with a recommendation and the main risk, which is what Capital One's own pages ask for. For the statistics part, I would practice reading model output to someone without statistics: what a coefficient means in dollars, what the p-value and R-squared do and do not say, and odds in a logistic regression. Candidates also report being asked what is wrong with a model, so I would prepare a short list: leakage from the future, correlated inputs, a target that is not the business goal, and results checked only on training data. Then I would ask the recruiter which rounds my role has.",
       basis: "points",
       next: [
         { q: "What do they score in a case?", a: "Their pages name strategic thinking, analytical and quantitative skills, thinking out loud, asking clarifying questions and staying organized, and an answer in the form of a recommendation. [[cap-expect cap-ba cap-tips]]" },
-        { q: "Are the numbers shown on a screen?", a: "Candidates report them read aloud with nothing shown, and the employer's page warns about losing track of numbers. Ask the recruiter what you may use, such as paper. [[cap-ba]]" },
+        { q: "Are the numbers shown on a screen?", a: "One candidate reported them read aloud with nothing shown [[aced-cap-ba]], and the employer's page warns about losing track of numbers. Ask the recruiter what you may use, such as paper. [[cap-ba]]" },
         { q: "What would you say is wrong with a model in the critique?", a: "Check the target against the business goal, inputs that would not be known at prediction time, correlated inputs, how it was tested, and whether its errors cost the same both ways." }
       ],
-      s: "cap-ba cap-expect cap-tips pc-cap-stat pc-cap-ab aced-cap-ds gd-cap-sda" },
+      s: "cap-ba cap-expect cap-tips pc-cap-stat pc-cap-ab aced-cap-ds aced-cap-ba gd-cap-sda" },
 
     { id: "rd-gov", group: "rounds", imp: "less", title: "Government statistics panels: Census and county jobs",
       why: "Rows ST-008, ST-009 and ST-010 (US Census Bureau mathematical statistician: explain standard deviation to a beginner, and which SAS procedure counts frequencies) and ST-127 (a data task sent before a Fairfax County panel, which the panel never discussed). Our count: 4 rows. Less important unless you apply to a county or federal statistics job. [[gd-census gd-fairfax]]",
-      what: "Government interviews are structured: every candidate gets the same questions, scored against benchmarks, usually by a panel. A county may add a job-related exercise or a written test. [[opm fairfax]]",
+      what: "Government interviews are usually structured: every candidate gets the same questions, scored against benchmarks, usually by a panel. A county may add a job-related exercise or a written test. [[opm fairfax]]",
       more: [
         { title: "Fairfax County's process, from its own page [[fairfax]]", items: [
           "Screening takes about 10 business days. The list sent to the hiring manager usually has 10 to 15 names, and at least half plus one are interviewed.",
@@ -280,7 +280,7 @@
       s: "opm fairfax sas-freq gd-census gd-fairfax" },
 
     { id: "rd-takehome", group: "rounds", imp: "less", title: "Presenting a take-home analysis",
-      why: "Row ST-030 (a data task comparing outcome rates between groups, at Capital One), ST-127 (a data task before a Fairfax County panel) and ST-128 (a case tied to the job, given by a Prosper hiring manager). Capital One's own page describes the Data Science Challenge. Our count: 3 rows. Formats and grading are in Take-homes: formats and grading in the BI guide; this topic is the five-minute talk. [[cap-expect pc-cap-da gd-fairfax aced-prosper]]",
+      why: "Rows ST-030 (a data task comparing outcome rates between groups, at Capital One), ST-127 (a data task before a Fairfax County panel) and ST-128 (a case tied to the job, given by a Prosper hiring manager). Capital One's own page describes the Data Science Challenge. Our count: 3 rows. Formats and grading are in Take-homes: formats and grading in the BI guide; this topic is the five-minute talk. [[cap-expect pc-cap-da gd-fairfax aced-prosper]]",
       what: "Present a take-home the way you would present to the business: the answer first, then the data and the checks, the method, the result with its range, and what you would do with more time.",
       more: [
         { title: "Five minutes (the times are a suggestion)", head: ["Part", "Say", "Time"], rows: [

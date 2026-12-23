@@ -461,6 +461,8 @@ window.INTERVIEW.linux = {
     // Added by the review of 2026-12-23. Each page was opened and checked that day.
     "m-sigaction": { t: "man page: sigaction(2) (SEGV_MAPERR and SEGV_ACCERR)", u: "https://man7.org/linux/man-pages/man2/sigaction.2.html" },
     "u-aptfile": { t: "Ubuntu man page: apt-file(1)", u: "https://manpages.ubuntu.com/manpages/noble/en/man1/apt-file.1.html" },
-    "gl-arch": { t: "GitLab docs: GitLab architecture overview (GitLab Shell asks the GitLab API)", u: "https://docs.gitlab.com/development/architecture/" }
+    "gl-arch": { t: "GitLab docs: GitLab architecture overview (GitLab Shell asks the GitLab API)", u: "https://docs.gitlab.com/development/architecture/" },
+    "x-shim": { t: "shim: README of the first-stage UEFI boot loader", u: "https://github.com/rhboot/shim/blob/main/README.md" },
+    "ms-sbcerts": { t: "Microsoft: Windows Secure Boot certificate expiration and CA updates (KB5062710)", u: "https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/windows-secure-boot-certificate-expiration-and-ca-updates" }
   }
 };

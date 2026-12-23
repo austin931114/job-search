@@ -3559,7 +3559,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         }
       },
       {
-        "p": "**A change for conditions nobody foresaw** gets the same checks, with more weight on the records. In federal construction contracts, FAR 52.236-2 covers two kinds of differing site conditions: hidden physical conditions at the site that differ materially from those shown in the contract, and unknown physical conditions of an unusual nature that differ materially from those ordinarily met in that kind of work. The contractor must give written notice promptly and before the conditions are disturbed; the contracting officer investigates, and if cost or time changes, the contract price or time is adjusted. Without that notice, no adjustment is allowed, unless the contracting officer extends the time. So compare the condition with the contract documents and the site data, such as the soil report, check the notice date against when the area was dug or opened, ask for photos and daily reports, and price it yourself. Other contracts have their own clause; read it."
+        "p": "**A change for conditions nobody foresaw** gets the same checks, with more weight on the records. In federal construction contracts, FAR 52.236-2 covers two kinds of differing site conditions: hidden physical conditions at the site that differ materially from those shown in the contract, and unknown physical conditions of an unusual nature that differ materially from those ordinarily met in that kind of work. The contractor must give written notice promptly and before the conditions are disturbed; the contracting officer investigates, and if cost or time changes, the contract price or time is adjusted. Without that notice, no adjustment is allowed. So compare the condition with the contract documents and the site data, such as the soil report, check the notice date against when the area was dug or opened, ask for photos and daily reports, and price it yourself. Other contracts have their own clause; read it."
       },
       {
         "h": "Value engineering when the client wants to cut cost",
@@ -3714,7 +3714,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "q": "On a federal job the contractor dug through rock not shown in the soil report and asks for a change order a month later. What do you check first?",
-        "a": "Whether written notice was given promptly and before the condition was disturbed, as FAR 52.236-2 requires, then whether the rock differs materially from the contract documents and site data, with photos and daily reports. Without notice, no adjustment is allowed unless the contracting officer extends the time."
+        "a": "Whether written notice was given promptly and before the condition was disturbed, as FAR 52.236-2 requires, then whether the rock differs materially from the contract documents and site data, with photos and daily reports. Without that notice, no adjustment is allowed."
       }
     ],
     "sources": [

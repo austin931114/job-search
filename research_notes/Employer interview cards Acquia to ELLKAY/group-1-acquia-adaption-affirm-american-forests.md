@@ -6,7 +6,7 @@ How to read these notes:
 - `[S#](link)` points to the numbered source list at the end, which gives each source's date and whether it was read in full.
 - "read" means the page itself was fetched and read on 2026-12-23. "snippet" means only search-result text was seen. Glassdoor, Comparably, ProPublica, Morningstar and American Banker refused automated reads (HTTP 403 or a rate limit). Nothing was signed into.
 - `[candidate reports only]` marks a claim that rests only on candidate reports. `[inferred from JD]` marks my reading of the posting, not a reported fact.
-- Names of recruiters, interviewers and likely hiring managers are left out on purpose, including Acquia's FP&A director and American Forests' Vice President of Data Science & Innovation. Only CEOs, founders and a CFO are named.
+- Names of recruiters, interviewers and likely hiring managers are left out on purpose, including Acquia's FP&A director and American Forests' Vice President of Data Science & Innovation. Only CEOs and founders are named; the Affirm CFO's name was removed on 2026-12-23 in review.
 - No online test question was copied, and no post that holds another candidate's take-home submission is linked.
 
 ---
@@ -495,6 +495,8 @@ Counts are distinct reports as best I could tell from snippets; two snippets may
 | Affirm, analyst family (Analyst, Data Analyst, Risk, Credit Risk, Fraud) | about 8, plus 1 role page with stats | 0 | not searched | not searched | not searched | not searched | 2 1point3acres threads seen as titles, not read or linked | snippets only |
 | Affirm, client success family (Customer Success Manager, client success) | about 5, plus 1 role page with stats | 0 | not searched | not searched | not searched | not searched | 0 | snippets only |
 | American Forests (no data or tech roles) | about 4 to 5, plus the company page stats (7 ratings) | 0 | searched, none found | not searched | not searched | not searched | 0 | snippets only |
+
+Review 2026-12-23: the two Affirm rows are first-pass counts and are low. The second pass and the review found, for the analyst family, about 10 items on 1point3acres (5 of them first found in review, now linked by title, date and round names only) and 1 Blind post (2024-02-19); for the client success family, about 11 Glassdoor reports and still no Mandarin items. See the Review 2026-12-23 paragraphs in sections 3, 3a and 3b of this note and of the pass-2 note.
 
 Employer and news pages read in full on 2026-12-23: Acquia culture page, Acquia Experience guide PDF, two Acquia press releases; Adaption's Ashby board and site, Fortune, BetaKit and TechCrunch; Affirm's careers page and the fiscal Q1 2027 8-K; American Forests' About page, the Franz release and the Planning article. Everything else was a snippet.
 

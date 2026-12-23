@@ -5,33 +5,33 @@
 **Report:** [039](../reports/039-verisign-2026-12-18.md)
 **Tracker:** #39, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-18 (batch 1)
 **Researched:** 2026-12-23
-**Sources:** 21 to 22 Glassdoor reviews (search summaries, 2012 to 2026, none for SRE), 2 Blind posts (2021), 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (two searches, none found), 1 other candidate report (Taro, 2015), 11 employer pages, 10 news and other (24 to 25 candidate reports in all, 4 or 5 from 2025 or 2026, none for SRE or platform jobs). Not reachable: Reddit, Indeed, full Glassdoor text.
+**Sources:** 93 Glassdoor interview reports (all read in full on 2026-12-23, posted 2010 to 2026, none for SRE), 2 Blind posts (2021), 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (two searches, none found), 0 other candidate reports (the Taro page copies a 2015 Glassdoor report), 11 employer pages, 10 news and other (95 candidate reports in all, 10 posted in 2025 or 2026, none for SRE or platform jobs). Not reachable: Reddit, Indeed.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
-**Evidence strength:** Weak: no Verisign SRE or platform report exists; the steps come from software, analyst and intern loops, and the questions from the posting, its sister SRE postings and one DNS report with real follow-up depth.
-**Process in one line:** recruiter or HR screen, hiring manager, one or two technical rounds with engineers, a director, then checks after the offer; 3 to 5 conversations over about 3.5 weeks to 2 months [candidate reports only].
-**Study first:** [Kubernetes: how it works](../../site/subject.html?id=k8s), [Linux in short](../../site/subject.html?id=linux-short), [DNS](../../site/subject.html?id=dns)
+**Evidence strength:** Weak: none of 93 Glassdoor reports is for an SRE or platform job; the steps come from software, data, analyst and intern loops, and the questions from the posting and its sister SRE postings. No report goes past DNS basics.
+**Process in one line:** recruiter or HR screen, hiring manager, one or two technical rounds with engineers (a 2026 data loop added a pull request review), a director, then checks after the offer; 3 to 5 conversations over about 1 to 2 months, against Glassdoor's average of 20 days [candidate reports only].
+**Study first:** [Kubernetes: how it works](../../site/subject.html?id=k8s), [Linux in short](../../site/subject.html?id=linux-short), [Terraform](../../site/subject.html?id=terraform), [DNS](../../site/subject.html?id=dns)
 **Biggest risk:** Ansible is required and is not on your CV; build a small playbook before the screen.
 
 ## The 15-minute version (More important)
 
 - What decides this job: running a new team's on-premises AI and LLM platform on Kubernetes: clusters in development, QA and production, maintenance under change management, user onboarding and access, runbooks, CI/CD, Ansible automation (required) and alert response with other teams (as of 2026-12-23; [1]). The bar is lower than the sister Kubernetes SRE posting's: 2+ years and $89,900 to $121,700 base plus bonus, against 8+ years ([1], [3]).
-- No SRE report exists, so every step is borrowed from other Verisign roles (as of 2026-12-23; [18] to [26]) [candidate reports only]. Ask the recruiter for this team's rounds; one report says the process differs by department ([23]).
-- The one exercise to practice: the DNS chain. A Software Engineer II candidate on Verisign's DNS and Security Platform team was taken past DNS basics into zone transfers, DNSSEC, key rotation and caching behavior (undated, probably late 2024 or early 2025; [18]) [candidate reports only]. Practice it out loud: how a resolver finds an answer; what a zone transfer does and who may ask for one; a signed name returns SERVFAIL, so is it a signing fault or a resolver fault; what a key rollover changes and what breaks if a resolver misses it; how TTLs and negative caching keep a fix from showing [inferred from JD].
+- No SRE report exists among Verisign's 93 Glassdoor reports, so every step is borrowed from other roles (as of 2026-12-23; [31]) [candidate reports only]. Ask the recruiter for this team's rounds; a 2015 report says the process differs by department ([23]).
+- The one exercise to practice: fundamentals out loud. Reports asked how DNS or a resolver works (2016, 2020 and an intern in 2022), and a 2026 Reston security engineer got basic network security and Linux questions, ports and Kerberos among them, and advised reviewing the TCP handshake and OSI layers (as of 2026-12-23; [18], [24], [31]) [candidate reports only]. Practice: how a resolver finds an answer, from the root to the .com servers Verisign runs; then the deeper DNS chain no report shows but the employer invites: a zone transfer, a signed name that returns SERVFAIL, what breaks if a resolver misses a key rollover, how TTLs and negative caching hide a fix [inferred from JD].
 - Ansible: required ([1]) and not on your CV ([2]). Before the screen, write a playbook that sets up a RHEL node (users, packages, a systemd service, an SELinux context), run it in check mode, then twice to show the second run changes nothing. Answer: "Not at work yet. I ran Kubernetes with Helm at Volvo Cars and wrote Terraform on Azure, and I built this playbook to learn Ansible."
 - No citizenship, clearance or export-control wording appears in any of Verisign's 19 postings; checks come after an offer: references, criminal record and other background checks, and a credit check where the role needs it (as of 2026-12-23; [6], [7]).
 - Hybrid in Reston: the form requires living within 70 driving miles (as of 2026-12-23; [1]), and the 10-K says most staff are in the office at least two days a week (as of 2026-02-05; [10]). On-call: both Kubernetes SRE postings (Reston and Switzerland) name a 24x7 tier 2/3 rotation; this one names only alert response (as of 2026-12-23; [1], [3], [4]). Ask.
-- Timed coding: no reports either way for SRE; software, intern and campus loops from 2024 to 2026 used easy to medium LeetCode-style problems ([20], [21]) [candidate reports only]. Do one light session.
+- Timed coding: no reports either way for SRE; software, intern and campus loops from 2024 to 2026 used easy to medium LeetCode-style problems, and a 2026 data engineer loop added a pull request review for production readiness (as of 2026-12-23; [20], [21], [31]) [candidate reports only]. Do one light session.
 
 ## Interview steps, in order (More important)
 
-Typical: 3 to 5 conversations over about 3.5 weeks to 2 months for experienced hires; a 2024 university hire took about 3 months ([18] to [20], [22]) [candidate reports only]. Verisign publishes no hiring steps (as of 2026-12-23; [9]).
+Typical: 3 to 5 conversations over about 1 to 2 months for experienced hires (30 days for a 2024 software engineer, 60 days for a 2026 data engineer and a 2016 DDoS engineer); a 2024 university hire took about 3 months; Glassdoor's average across 93 reports is 20 days (as of 2026-12-23; [19], [20], [22], [31]) [candidate reports only]. Verisign publishes no hiring steps (as of 2026-12-23; [9]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter or HR screen | Call | Recruiter | Office days, the 70-mile rule, pay, Ansible, why Verisign | Analyst 2025 [21]; posting [1] |
-| 2 | Hiring manager | Online (July 2025, software) | Hiring manager | Platform work, onboarding, runbooks, change windows | [19] |
-| 3 | Technical, 1 or 2 rounds | Video or onsite | Engineers | Linux, Kubernetes, Ansible, networking, DNS; light coding possible | DNS chain [18]; an hour of networking, about 2016 [22] |
-| 4 | Director | Not reported | A director | Technical and behavioral mix, projects, judgment | July 2025 [19]; about 2016 [22] |
+| 2 | Hiring manager | Online (software engineer, interviewed July 2024) | Hiring manager | Platform work, onboarding, runbooks, change windows | [19] |
+| 3 | Technical, 1 or 2 rounds | Video or onsite | Engineers | Linux, Kubernetes, Ansible, networking, DNS; light coding or a pull request review possible | DNS basics, 2022 [18]; an hour of networking, 2016 [22]; a pull request review, 2026 [31] |
+| 4 | Director | Not reported | A director | Technical and behavioral mix, projects, judgment | 2024 [19]; 2016 [22] |
 | 5 | After the offer | Checks | None | References, criminal record, background, credit if required | Privacy notice [7] |
 
 ## What each round tests, and how to prepare (More important)
@@ -42,22 +42,22 @@ Typical: 3 to 5 conversations over about 3.5 weeks to 2 months for experienced h
 - The form asks required yes or no disclosure questions (past US government work; ties to a non-US government official or a state-owned company) and does not say how answers are used (as of 2026-12-23; [1]). They read like conflict-of-interest screening, not eligibility rules [inference]; if asked, answer plainly.
 
 ### Hiring manager (More important)
-- Reported: a July 2025 software loop began with an online hiring manager interview; wording not reported ([19]) [candidate reports only]. Older reports describe being drilled on the architecture of your most complex system ([24]) [candidate reports only]. Follow-up depth: why this design, then what broke, then how you knew, then what you would change [inferred from those reports].
+- Reported: a software engineer loop (interviewed July 2024, posted 2025) began with an online hiring manager interview; wording not reported ([19]) [candidate reports only]. A 2014 report describes being drilled on the architecture of your most complex system (older; [24]) [candidate reports only]. Follow-up depth: why this design, then what broke, then how you knew, then what you would change [inferred from those reports].
 - Likely questions [inferred from JD]: walk through the Kubernetes platform you ran; onboard a new engineer to an internal AI platform and remove access when they leave; what goes into a runbook; how you work inside change windows; how you report risks.
 - Stories: [Capacity] Platform capacity at Volvo Cars (the system to be drilled on); [Automation] Validation automation at Stampin' Up! (50% less validation time); [Deployment] Cancer-detection model on AWS.
 
 ### Technical rounds (More important)
-- Reported: the DNS chain in the 15-minute version ([18]); about an hour of networking questions from a senior engineer (about 2016, older source; [22]); how DNS works (2022 intern) and how a resolver works (older reports) ([23], [24]) [candidate reports only].
+- Reported: how DNS works (intern, interviewed 2022; [18]); how a resolver works (2016; [24]) and how name resolution works (2020; [31]); about an hour of networking questions, BGP among them, from a senior engineer (DDoS engineer, 2016, older; [22]); a coding round, then a pull request review for tests, design patterns and passwords in plain text (data engineer, Fribourg, 2026; [31]); network security and Linux basics (security engineer, Reston, 2026; [31]) [candidate reports only]. Follow-up depth past basics: not reported.
 - What they probe [inferred from JD]: Linux administration and production troubleshooting; Kubernetes and containers; Ansible; source control and CI/CD; foundational networking and access controls ([1]). The sister posting's house stack: bare-metal clusters across data centers, monthly patching in change windows, GitOps, Kyverno admission policies, Prometheus, Grafana and Splunk (as of 2026-12-23; [3]).
 - Likely chains [inferred from JD]:
   - "A pod asking for a GPU is stuck Pending": what the scheduler needs to see on the node; the node shows no GPUs, so check the driver, the device plugin and the node's logs; fix every node without touching each one (Ansible).
   - "Your playbook changes a file on every run": why that is a problem (idempotency); test it first (check mode, a test group); take it through the change window.
   - "A service will not start after patching": `systemctl status`, `journalctl`; SELinux denies it; roll back inside the window.
 - Elsewhere, 2025 and 2026 SRE loops favored troubleshooting real incidents and reviewing a pull request over live coding ([28]).
-- Timed algorithm test: no reports either way for SRE. Software and intern loops: an easy round, then an easy to medium round (2024; [20]); a Java question, then an easy to medium problem (intern, 2025; [21]); Codility, three problems in 90 minutes (2015, older; [26]) (format only) [candidate reports only]. The posting desires Python or Bash ([1]).
+- Timed algorithm test: no reports either way for SRE. Software and intern loops: an easy round, then an easy to medium round (2024; [20]); a resume-based technical round, then harder technical rounds (intern, 2025; [21]); general AI questions, then easy to medium problems in 30 minutes (intern, 2026; [31]); Codility, three problems in 90 minutes (2015, older; [26]) (format only) [candidate reports only]. The posting desires Python or Bash ([1]).
 
 ### Director (Less important)
-- Reported: the July 2025 software loop and the about-2016 loop ended with a director; the older one mixed technical and behavioral questions ([19], [22]) [candidate reports only]. A 2021 Blind thread is titled as a system design final (role not shown; [25]). Follow-up depth: not reported.
+- Reported: the 2024 software loop and the 2016 DDoS engineer loop ended with a director; the older one mixed technical and behavioral questions ([19], [22]) [candidate reports only]. An April 2021 Blind thread is titled as a system design final (role not shown; [25]). Follow-up depth: not reported.
 - Prepare: ownership and judgment stories, and a light design question, such as rolling a change across a fleet.
 
 ## Values and the behavioral round (Less important)

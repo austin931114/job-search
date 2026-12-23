@@ -268,7 +268,7 @@
       s: "pc-cap-ab pc-cap-stat" },
 
     { id: "c-income", group: "cases", imp: "less", title: "Reading an income statement",
-      why: "Row ST-107 (how does a theme park make money, asked of a data science manager, with season pass holders against single visitors) and ST-105 (estimate revenue, costs and profit for a new park). Our count: 2 rows, both at Capital One. Less important on its own, but every profit case uses its lines. [[aced-cap-ds pc-cap-ab]]",
+      why: "Rows ST-107 (how does a theme park make money, asked of a data science manager, with season pass holders against single visitors) and ST-105 (estimate revenue, costs and profit for a new park). Our count: 2 rows, both at Capital One. Less important on its own, but every profit case uses its lines. [[aced-cap-ds pc-cap-ab]]",
       what: "An income statement runs from the top line to the bottom line: revenue, minus cost of sales, gives gross profit; minus operating expenses, gives operating profit; minus interest and income tax, gives net income. [[sec-fs]]",
       more: [
         { title: "A made-up theme park, one year (worked out)", head: ["Line", "How it is built", "$ millions"], rows: [
@@ -355,7 +355,7 @@
       s: "cfpb pc-cap-stat pc-cap-ab" },
 
     { id: "c-churn", group: "cases", imp: "less", title: "A churn and lifetime value case",
-      why: "Row ST-068 (how do you measure retention, at Google), ST-079 (why retention differs by segment), and ST-125 and ST-126 (early signs that new users will stay, and which sign-up channels bring the most value, at Chime). Our count: 4 rows. Less important as a separate case; the metric definitions are in SaaS and finance metrics in the BI guide. [[aced-google pc-da pc-chime]]",
+      why: "Rows ST-068 (how do you measure retention, at Google), ST-079 (why retention differs by segment), and ST-125 and ST-126 (early signs that new users will stay, and which sign-up channels bring the most value, at Chime). Our count: 4 rows. Less important as a separate case; the metric definitions are in SaaS and finance metrics in the BI guide. [[aced-google pc-da pc-chime]]",
       what: "With a steady monthly churn rate, a customer stays 1 / churn months on average, so lifetime value is about the margin per month divided by the churn rate. Compare it with the cost to acquire a customer (CAC).",
       more: [
         { title: "Three channels, $10 a month of margin per customer (worked out)", head: ["Channel", "Monthly churn", "Lifetime value", "LTV / CAC"], rows: [

@@ -238,7 +238,7 @@
             "                except TimeoutError:",
             "                    rec['status'], rec['error'] = 'failed', 'timed out'",
             "                except asyncio.CancelledError:",
-            "                    if rec['status'] != 'cancelled':",
+            "                    if rec['status'] != 'cancelled' or asyncio.current_task().cancelling():",
             "                        raise               # the worker itself is being stopped",
             "                except Exception as e:",
             "                    rec['status'], rec['error'] = 'failed', repr(e)",
@@ -246,7 +246,7 @@
             "                rec['task'] = None",
             "                self.pending.task_done()"
           ].join("\n"),
-          note: "With a fake model call that sleeps, 2 workers and a 0.35-second limit, four jobs read pending, pending, pending, pending right after submitting; a moment later running, running, pending, cancelled; and at the end done, failed (timed out), failed (the model refused) and cancelled. A job cancelled while running ended as cancelled, an unknown id gave None, and the workers stopped cleanly (tested). `asyncio.Queue` is a first in, first out queue whose `task_done` and `join` tell you when all the work is finished. [[py-asyncio-queue]] `asyncio.timeout` cancels the call and raises `TimeoutError`, and the docs say to keep a reference to every task you create. [[py-asyncio-task]]" },
+          note: "With a fake model call that sleeps, 2 workers and a 0.35-second limit, four jobs read pending, pending, pending, pending right after submitting; a moment later running, running, pending, cancelled; and at the end done, failed (timed out), failed (the model refused) and cancelled. A job cancelled while running ended as cancelled, an unknown id gave None, and the workers stopped cleanly (tested). Without the `cancelling()` check, a worker stopped at the same moment as its job was cancelled swallowed its own stop and kept running (tested); `Task.cancelling()` is how the docs tell the two cases apart. `asyncio.Queue` is a first in, first out queue whose `task_done` and `join` tell you when all the work is finished. [[py-asyncio-queue]] `asyncio.timeout` cancels the call and raises `TimeoutError`, and the docs say to keep a reference to every task you create. [[py-asyncio-task]]" },
         { title: "Stream the result, and clean up when the client leaves (tested in Python 3.14)",
           code: [
             "async def events(prompt):                # what the endpoint streams",

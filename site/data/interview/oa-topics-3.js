@@ -144,21 +144,21 @@
       table: {
         head: ["Employer", "How the form is screened", "Tests the postings name"],
         rows: [
-          ["Fairfax County", "HR and the supervisor check minimum, special and preferred qualifications in about 10 business days, then refer the top 10 to 15 to panels of three or more [[ffx_hiring]]", "63 of 70 postings say the panel may include an exercise, 20 of them a practical exercise [[ffx_board]]"],
-          ["Loudoun County", "HR checks minimum qualifications, usually within 3 days of closing, and sends an eligible list to the manager [[loudoun_guide]]", "Assessments, technical tests or writing samples for certain positions. None named in 80 postings [[loudoun_board]]"],
-          ["Prince William County", "Only supplemental answers that the education and work sections verify are credited [[pwc_it]]", "A typing test of 30 words a minute and a software test, only where a job needs them [[pwc_faq]]"],
+          ["Fairfax County", "HR and the supervisor check minimum, special and preferred qualifications in about 10 business days. They usually refer 10 to 15 people to the hiring manager, who interviews at least half plus one, usually with a panel of three or more [[ffx_hiring]]", "67 of 71 open postings on 2026-12-23 say the panel may include an exercise, 21 of them a practical one [[ffx_board]]"],
+          ["Loudoun County", "HR checks minimum qualifications, usually within 3 days of closing, and sends an eligible list to the manager [[loudoun_guide]]", "Assessments, technical tests or writing samples for certain positions. None named in the 79 open postings on 2026-12-23 [[loudoun_board]]"],
+          ["Prince William County", "Only supplemental answers that the education and work sections verify are credited [[pwc_it]]", "Where a posting requires a typing test, only people invited to interview take it [[pwc_faq]]. On 2026-12-23 only a 911 center posting named one: 30 words a minute, plus a software skills test [[pwc_teletype]]"],
           ["City of Alexandria", "Supplemental answers decide first eligibility, and thin answers can make you ineligible [[alex_apply]]", "A writing sample in one parks posting"],
           ["Arlington County", "A person reviews every application, with no AI [[arl_careers]]", "Written exams only for sworn jobs"]
         ]
       },
       why: "Local government jobs are in your tracker: Fairfax, Loudoun (two), Prince William and Alexandria, and the Town of Vienna, added on 2026-12-23 and not yet checked. At each of the first five, the form is the first screen.",
       more: [
-        "**Count experience their way.** Fairfax counts 2,080 hours as a year, prorates part-time work, ignores hours over 40 a week, and needs dates to give credit. [[ffx_equiv]]",
-        "**Claim only what the history proves.** Fairfax checks answers against the application and can reject false statements [[ffx_ch5]]. When a supplemental question asks for years with a tool, the duties for each job must show it.",
+        "**Count experience their way.** Fairfax counts 2,080 hours as a year, prorates part-time work and ignores hours over 40 a week [[ffx_equiv]], and its tips page calls the dates of each job critical for credit [[ffx_tips]].",
+        "**Claim only what the history proves.** Fairfax compares your answers with your application [[ffx_tips]] and can reject false statements [[ffx_ch5]]. When a supplemental question asks for years with a tool, the duties for each job must show it.",
         "**Virginia state agencies.** Every posting must warn that a simulated exercise may be required, but validated scored tests are not used for most jobs. [[va_210]]"
       ],
       breaks: [
-        "\"See resume\" in a duties field. All 80 Loudoun postings say such applications are not considered. [[loudoun_board]]",
+        "\"See resume\" in a duties field. Every open Loudoun posting says such applications are not considered. [[loudoun_board]]",
         "Choosing a higher experience band than the history shows.",
         "Leaving out dates or hours a week.",
         "Forgetting to click Save while building a NEOGOV application at Prince William.",
@@ -182,17 +182,17 @@
       imp: "more",
       title: "The county panel and its practical exercise",
       terms: ["panel-interview", "structured-interview"],
-      what: "A county panel is usually three or more people who ask every candidate the same questions, and it may add a practical exercise. No candidate report on these exercises could be collected, so prepare each skill that the posting names, at the depth its class specification describes.",
+      what: "A Fairfax panel is usually three or more people [[ffx_hiring]], and Virginia's state agencies must ask every applicant the same questions [[va_210]]. A panel may add a practical exercise. No candidate report on these exercises could be collected, so prepare each skill that the posting names, at the depth its class specification describes.",
       table: {
         head: ["Job", "Skills the county names", "An exercise that fits (an inference)"],
         rows: [
-          ["Fairfax Statistical and Data Specialist II", "Large relational databases, validation queries, the analytics life cycle, requirements sessions and metric design. SAS, SPSS, SQL, ArcGIS and Power BI [[ffx_spec]]", "A set of SQL queries, a data cleaning task, a chart, and an explanation of the result"],
+          ["Fairfax Statistical and Data Specialist II", "Large relational databases, validation queries, the analytics life cycle, requirements sessions and help developing metrics. SAS, SPSS, SQL, ArcGIS and Power BI [[ffx_spec]]", "A set of SQL queries, a data cleaning task, a chart, and an explanation of the result"],
           ["Loudoun Data Analyst", "Excel, Power BI, SQL, data cleaning, dashboards, statistics and program evaluation [[loudoun_da]]", "Cleaning a data set in Excel and building a small dashboard"],
           ["Loudoun IT Technician II", "PCs, iPads, peripherals, operating system installs and work orders. ServiceNow, SharePoint and Teams preferred [[loudoun_it]]", "Troubleshooting a PC, network or account problem, and explaining the fix to a user"],
-          ["Prince William jobs that need it", "A typing test of 30 words a minute plus a software test, after an interview invitation [[pwc_faq]]", "Typing practice"]
+          ["Prince William jobs that require typing", "Only people invited to interview take the typing test [[pwc_faq]]. On 2026-12-23 only a 911 center posting named one: 30 words a minute, plus a software skills test [[pwc_teletype]]", "Typing practice, if a posting asks for it"]
         ]
       },
-      why: "Fairfax and Loudoun are in your tracker, and 63 of Fairfax's 70 open postings say the panel may include an exercise [[ffx_board]].",
+      why: "Fairfax and Loudoun are in your tracker, and 67 of Fairfax's 71 open postings on 2026-12-23 say the panel may include an exercise [[ffx_board]].",
       more: [
         "**Ask how it is run.** No county page says whether a skills test is taken at home or on site. Read the invitation, and ask HR whether it is proctored, and whether it is pass or fail or ranked.",
         "**If a vendor runs it.** eSkill, one vendor that sells such tests, recommends Chrome, a wired connection and closing other programs, and reports scores only to the employer. [[eskill]]",
@@ -230,14 +230,14 @@
           ["Federal USA Hire tests", "OPM sends them to applicants for jobs at more than 80 federal agencies, and no federal job is in your tracker [[usahire]]"],
           ["Police, sheriff and 911 exams", "Typing, skills and polygraph steps for public safety jobs, which are outside your target roles [[pwc_teletype]]"],
           ["A validated, scored state written test", "Virginia doesn't use these for most jobs. Prepare the simulated exercise instead [[va_210]]"],
-          ["IBM Kenexa Assess as its own platform", "Closed at the end of 2021. Its content now runs on SHL [[riotiq]]"],
+          ["IBM Kenexa Assess as its own platform", "Closed at the end of 2021, a secondary source says [[riotiq]]. Its content now runs on SHL, which still sells the Kenexa catalog [[shl_kx]]"],
           ["Indeed Assessments", "Ended in October 2024, according to a secondary source [[ophy_indeed]]"],
           ["Verbal practice aimed only at the UCAT", "The UCAT has no verbal part, though the CCAT does [[ucat]]"],
           ["Face, tone or background tricks for HireVue's AI", "The AI scores the transcript only [[hv_explain]]"],
-          ["Practice copies of HireVue's games", "HireVue says they can't be tried in advance. Read the directions instead [[hv_prep]]"],
+          ["Practice copies of HireVue's games", "HireVue says they can't be tried in advance. Read the directions instead [[hv_games_blog]]"],
           ["HireVue at Amazon in the US, and Amazon's software engineer test", "Amazon limits HireVue to some roles in Europe, the Middle East and Africa, and ties the software engineer test to software engineer roles [[amazon_faq]]"],
-          ["Leidos's Vervoe interview", "Reported only for Australian graduates. US analyst reports show no test [[leidos_us leidos_au]]"],
-          ["Cappfinity's 2026 platform", "Built for existing leaders, not applicants [[cappfinity]]"]
+          ["Leidos's Vervoe interview", "Reported only for Australian graduates, and US analyst reports show no test [[leidos_us leidos_au]]. Lumen's Vervoe test is a different matter: see the topic \"Vervoe: a skills test that mixes video, writing and code\""],
+          ["Cappfinity's 2026 platform", "Built for developing existing leaders. The release doesn't mention hiring [[cappfinity]]"]
         ]
       },
       why: "Tagged Can skip only where a source shows that a test doesn't reach you or doesn't cover the topic.",

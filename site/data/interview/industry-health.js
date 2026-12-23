@@ -50,6 +50,14 @@
     hc_hitrust: { g: REG, t: "HITRUST: Assessments and certifications, undated", u: "https://hitrustalliance.net/assessments-and-certifications" },
     hc_dea: { g: REG, t: "Federal Register: DEA special registrations for telemedicine, document 2026-24421, December 2, 2026", u: "https://www.federalregister.gov/api/v1/documents/2026-24421.json" },
     hc_telehealth: { g: REG, t: "CMS: Medicare telehealth FAQ, October 8, 2026", u: "https://www.cms.gov/files/document/telehealth-faq-updated-10-09-2026.pdf" },
+    hc_hti2: { g: REG, t: "Federal Register (GovInfo): HTI-2 final rule, issued by ASTP/ONC, December 16, 2024", u: "https://www.govinfo.gov/content/pkg/FR-2024-12-16/pdf/2024-29163.pdf" },
+    hc_part2: { g: REG, t: "Federal Register (GovInfo): Part 2 final rule on substance use disorder records, 89 FR 12472, February 16, 2024", u: "https://www.govinfo.gov/content/pkg/FR-2024-02-16/pdf/2024-02544.pdf" },
+    hc_834def: { g: REG, t: "GovInfo: 45 CFR 162.1501, the enrollment and disenrollment transaction, 2024 edition", u: "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec162-1501.xml" },
+    hc_834: { g: REG, t: "GovInfo: 45 CFR 162.1502, the enrollment standard (X12 834), 2024 edition", u: "https://www.govinfo.gov/content/pkg/CFR-2024-title45-vol2/xml/CFR-2024-title45-vol2-sec162-1502.xml" },
+    hc_netadq: { g: REG, t: "GovInfo: 42 CFR 422.116, Medicare Advantage network adequacy, 2024 edition", u: "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol3/xml/CFR-2024-title42-vol3-sec422-116.xml" },
+    hc_pdpm: { g: REG, t: "CMS: Patient Driven Payment Model (PDPM) page, updated October 6, 2026", u: "https://www.cms.gov/medicare/payment/prospective-payment-systems/skilled-nursing-facility-snf/patient-driven-model" },
+    hc_pdpmmds: { g: REG, t: "CMS: SNF PPS Patient Driven Payment Model presentation, February 2019 (older source, linked from the PDPM page)", u: "https://www.cms.gov/medicare/medicare-fee-for-service-payment/snfpps/downloads/mln_call_pdpm_presentation_508.pdf" },
+    hc_cmp: { g: REG, t: "CMS: Civil money penalty letter to UnitedHealthcare, December 17, 2026", u: "https://www.cms.gov/files/document/unitedhealthcmp12172026.pdf" },
     // Employers' own filings, pages and postings
     hc_unh10k: { g: OWN, t: "UnitedHealth Group: 2025 Form 10-K, March 2, 2026", u: "https://www.unitedhealthgroup.com/content/dam/UHG/PDF/investors/2025/UNH-Q4-2025-Form-10-K.pdf" },
     hc_unhq4: { g: OWN, t: "UnitedHealth Group: Fourth quarter and full year 2025 results, SEC exhibit 99.1, January 27, 2026", u: "https://www.sec.gov/Archives/edgar/data/731766/000073176626000025/a991unherq42025.htm" },
@@ -71,6 +79,12 @@
     hc_machinify_job: { g: OWN, t: "Machinify: Migration Discovery Analyst posting, updated December 18, 2026", u: "https://job-boards.greenhouse.io/machinifyinc/jobs/4559279009" },
     hc_inovalon_job: { g: OWN, t: "Inovalon: Cloud Operations Engineer posting, December 18, 2026", u: "https://jobs.ashbyhq.com/Inovalon/8c54d596-17c6-4872-97bc-aab0340526bb" },
     hc_therapynotes_job: { g: OWN, t: "TherapyNotes: Cloud Systems Engineer, Infrastructure posting, December 21, 2026", u: "https://apply.workable.com/j/E280D07E6D" },
+    hc_rvo_job: { g: OWN, t: "RVO Health: Data Analyst posting (Greenhouse), read December 18, 2026", u: "https://job-boards.greenhouse.io/rvohealth/jobs/4765429005" },
+    hc_unhsummit: { g: OWN, t: "UnitedHealth Group: Enterprise Summit book, December 16, 2026", u: "https://www.unitedhealthgroup.com/content/dam/UHG/PDF/investors/2026/unh-enterprise-summit-book-2026.pdf" },
+    hc_pcc: { g: OWN, t: "PointClickCare: About page, undated, read December 23, 2026", u: "https://pointclickcare.com/about/" },
+    hc_solera: { g: OWN, t: "Solera Health: Home page, undated, read December 23, 2026", u: "https://www.soleranetwork.com/" },
+    hc_maven: { g: OWN, t: "Maven Clinic: Home page, undated, read December 23, 2026", u: "https://www.mavenclinic.com/" },
+    hc_quest: { g: OWN, t: "Quest Analytics: About us page, updated November 23, 2026", u: "https://questanalytics.com/about-us/" },
     // Industry data and surveys
     hc_kffma: { g: DATA, t: "KFF: Medicare Advantage in 2026, enrollment update and key trends, June 5, 2026", u: "https://www.kff.org/medicare/medicare-advantage-in-2026-enrollment-update-and-key-trends/" },
     hc_kffdenials: { g: DATA, t: "KFF: Claims denials and appeals in ACA marketplace plans in 2024, March 24, 2026", u: "https://www.kff.org/private-insurance/claims-denials-and-appeals-in-aca-marketplace-plans-in-2024/" },
@@ -78,6 +92,8 @@
     hc_kffsubsidy: { g: DATA, t: "KFF: ACA marketplace premium payments would more than double if enhanced premium tax credits expire, September 30, 2025", u: "https://www.kff.org/affordable-care-act/aca-marketplace-premium-payments-would-more-than-double-on-average-next-year-if-enhanced-premium-tax-credits-expire/" },
     hc_kffenroll: { g: DATA, t: "KFF State Health Facts: Marketplace enrollment, 2014 to 2026, undated", u: "https://www.kff.org/affordable-care-act/state-indicator/marketplace-enrollment/" },
     hc_kffobbba: { g: DATA, t: "KFF: Health provisions in the 2025 federal budget reconciliation law, August 22, 2025", u: "https://www.kff.org/medicaid/health-provisions-in-the-2025-federal-budget-reconciliation-law/" },
+    hc_kffwork: { g: DATA, t: "KFF: 31 states have elected to delay enforcing Medicaid work requirements until June 30, 2027, December 11, 2026", u: "https://www.kff.org/quick-insights/31-states-have-elected-to-delay-enforcing-medicaid-work-requirements-until-june-30-2027/" },
+    hc_kffai: { g: DATA, t: "KFF: About six in ten surveyed hospitals used AI for billing or claims purposes in 2025, December 11, 2026", u: "https://www.kff.org/health-costs/about-six-in-ten-surveyed-hospitals-used-ai-for-billing-or-claims-purposes-in-2025/" },
     // News and trade press
     hc_hipaaj: { g: PRESS, t: "HIPAA Journal: HIPAA updates and HIPAA changes, November 17, 2026", u: "https://www.hipaajournal.com/hipaa-updates-hipaa-changes/" },
     hc_fines: { g: PRESS, t: "HIPAA Journal: HIPAA violation fines, undated, citing the January 28, 2026 adjustment", u: "https://www.hipaajournal.com/hipaa-violation-fines/" },
@@ -87,7 +103,11 @@
     hc_investor: { g: PRESS, t: "Healthcare Dive: UnitedHealth restructures pharmacy division amid scrutiny, December 17, 2026", u: "https://www.healthcaredive.com/news/unitedhealth-restructures-pharmacy-division-amid-scrutiny/886133/" },
     hc_workreq: { g: PRESS, t: "Healthcare Dive: 31 states opt to push back Medicaid work requirements (KFF), December 15, 2026", u: "https://www.healthcaredive.com/news/31-states-opt-to-push-back-medicaid-work-requirements-kff/877363/" },
     hc_aihosp: { g: PRESS, t: "Healthcare Dive: Most hospitals use AI for billing, sparking questions about healthcare costs (KFF), December 15, 2026", u: "https://www.healthcaredive.com/news/most-hospitals-use-ai-for-billing-sparking-questions-about-healthcare-cost/877371/" },
-    hc_extenders: { g: PRESS, t: "Healthcare Dive: Senate passes healthcare package in Congress' final hours, December 21, 2026", u: "https://www.healthcaredive.com/news/senate-passes-healthcare-package-congress-final-hours/886393/" }
+    hc_extenders: { g: PRESS, t: "Healthcare Dive: Senate passes healthcare package in Congress' final hours, December 21, 2026", u: "https://www.healthcaredive.com/news/senate-passes-healthcare-package-congress-final-hours/886393/" },
+    hc_extenders2: { g: PRESS, t: "AJMC: Year-end health care package clears Congress, awaits Trump signature, December 21, 2026", u: "https://www.ajmc.com/view/year-end-health-care-package-clears-congress-awaits-trump-signature" },
+    hc_dismiss2: { g: PRESS, t: "STAT: report on the dismissal of the Justice Department's Medicare Advantage case against UnitedHealth, December 15, 2026", u: "https://www.statnews.com/2026/12/15/medicare-advantage-lawsuit-dismissal-unitedhealth-justice-department/" },
+    hc_hfmawork: { g: PRESS, t: "HFMA: Medicaid work requirements, state decisions for 2027, December 15, 2026, updated December 22, 2026", u: "https://www.hfma.org/payment-reimbursement-and-managed-care/medicaid-work-requirements-state-decisions-2027/" },
+    hc_dea2: { g: PRESS, t: "HFMA: DEA telemedicine prescribing rule, December 2, 2026", u: "https://www.hfma.org/legal-and-regulatory-compliance/dea-telemedicine-prescribing-rule/" }
   });
 
 
@@ -97,7 +117,7 @@
     { imp: "more", t: "Healthcare: HIPAA basics first; the Security Rule overhaul is still proposed",
       d: "At least 7 of the 10 employers handle PHI for health plans or providers [[hc_def]], so know the basics in the subject Healthcare data and privacy rules first, such as the 60-day breach notice [[hc_breach]]. The Security Rule overhaul proposed on January 6, 2025 is still not final, and the federal agenda targets July 2027 [[hc_secprop hc_agenda]]. Privacy Rule changes published November 19, 2026 take effect January 19, 2027, with compliance due July 19, 2027 [[hc_privacy26]]." },
     { imp: "more", t: "Healthcare: January 1, 2027 brings FHIR APIs and Medicaid work rules",
-      d: "From January 1, 2027, Medicare Advantage, Medicaid and federal marketplace plans must run four FHIR APIs, including one for prior authorization, a plan's approval before care [[hc_cms57]]. Medicaid work requirements start no later than January 1, 2027, though 31 states are delaying them to June 30, 2027, and the extra ACA (Affordable Care Act) premium subsidies already ended with 2025 [[hc_medicaidifr hc_workreq hc_kffsubsidy]]. UnitedHealth Group enters 2027 restructured after its 2025 shock, with Optum Rx becoming a standalone division [[hc_investor]]." }
+      d: "From January 1, 2027, Medicare Advantage, Medicaid and federal marketplace plans must run four FHIR APIs, including one for prior authorization, a plan's approval before care [[hc_cms57]]. Medicaid work requirements start no later than January 1, 2027, though 30 states and D.C. will not enforce them before June 30, 2027 [[hc_medicaidifr hc_kffwork hc_hfmawork]], and the extra ACA (Affordable Care Act) premium subsidies already ended with 2025 [[hc_kffsubsidy]]. UnitedHealth Group enters 2027 restructured after its 2025 shock: on January 1, 2027 its home delivery, specialty and infusion pharmacies move from Optum Rx to Optum Health, leaving Optum Rx a pharmacy benefit manager (PBM), the company that runs health plans' drug benefits [[hc_unhsummit hc_investor]]." }
   );
 
   G.topics.push(
@@ -107,14 +127,15 @@
       imp: "more",
       title: "Healthcare money: who pays whom, and the key numbers",
       terms: ["medical-loss-ratio", "value-based-care", "risk-adjustment", "ehr"],
-      what: "Most money in US health care moves as **claims**: a **provider** (a doctor, hospital, lab or clinic) sends a bill, and a health plan or a government program pays it. By law, insurers spend at least 80% to 85% of premiums on care, so a small rise in medical costs swings their profit [[hc_mlr hc_mamlr]]. Seven of your 10 employers sell software, data or services that handle patient or member data for health plans and providers.",
+      what: "Most money in US health care moves as **claims**: a **provider** (a doctor, hospital, lab or clinic) sends a bill, and a **payer** (a health plan or a government program) pays it. **Members** pay premiums, plus deductibles and copays when they get care. An **employer** either buys **fully insured** coverage, paying an insurer premiums so the insurer carries the risk, or is **self-funded**: it pays its workers' claims itself, and pays an insurer or a TPA (third-party administrator) a monthly fee per employee to run them [[hc_unh10k]]. By law, insurers spend at least 80% to 85% of premiums on care, so a small rise in medical costs swings their profit [[hc_mlr hc_mamlr]]. Seven of your 10 employers sell software, data or services that handle patient or member data for health plans and providers.",
       why: "More important: all 10 healthcare employers in the tracker earn their money somewhere in this flow, with one application each [[count]]. Their postings name claims in 3 of 10, billing or revenue cycle in 3 and health plans in 3, but none names the medical loss ratio, value-based care or risk adjustment [[count]]. So learn the flow, and the four numbers in the table well enough to explain them, not to recite them.",
       table: {
         head: ["Metric", "Formula or meaning", "A real number with its date"],
         rows: [
           ["**Medical loss ratio (MLR)**", "Care and quality spending divided by premiums. The legal floor is 80% for individual and small group plans, and 85% for large group plans and Medicare Advantage [[hc_mlr hc_mamlr]]", "UnitedHealth's own version, the medical care ratio: 89.1% for 2025 and 88.4% in the third quarter of 2026 [[hc_unhq4 hc_unhq3]]"],
           ["**Member months** and **PMPM**", "Member months count each member once for each month enrolled. PMPM (per member per month) is a total cost divided by member months", "UnitedHealth had 48.3 million medical members on September 30, 2026: about 580 million member months a year at that size [[hc_unhq3]]"],
-          ["**Claim denial rate**", "Denied claims divided by claims submitted. Its mirror is the clean claim rate: claims accepted the first time, with no errors", "ACA marketplace plans (individual plans under the Affordable Care Act) denied 19% of in-network claims in 2024; under 1% of denials were appealed [[hc_kffdenials]]"],
+          ["**Fully insured or self-funded**", "Who carries the risk of a group's claims: the insurer, paid premiums, or the employer, which pays a fee per employee for administration (also called ASO, administrative services only). The medical loss ratio floor applies only to insurers [[hc_unh10k hc_mlr]]", "UnitedHealthcare at the end of 2025: 21.5 million commercial members in self-funded (fee-based) plans, 8.2 million fully insured [[hc_unh10k]]"],
+          ["**Claim denial rate**", "Denied claims divided by claims submitted. Its mirror is the clean claim rate: claims accepted the first time, with no errors", "ACA marketplace plans (individual plans under the Affordable Care Act) on HealthCare.gov received about 451 million in-network claims in 2024 and denied 19%, about 85 million; under 1% of denials were appealed [[hc_kffdenials]]"],
           ["**Prior authorization denial rate**", "Denied requests divided by requests. Prior authorization is a plan's approval before the care", "Medicare Advantage plans: nearly 53 million requests in 2024, 7.7% denied, and 80.7% of appealed denials overturned [[hc_kffpa]]"]
         ]
       },

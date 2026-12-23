@@ -85,7 +85,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       circleci: { g: OWN, t: "CircleCI: posting with its notice on AI scoring and the opt-out", u: "https://job-boards.greenhouse.io/circleci/jobs/8950379002" },
 
       // Laws and government hiring rules
-      ffx_board: { g: LAW, t: "Fairfax County job board: 63 of 70 open postings say the panel may include an exercise", u: GJ + "fairfaxcounty" },
+      ffx_board: { g: LAW, t: "Fairfax County job board: 67 of 71 open postings on 2026-12-23 say the panel may include an exercise", u: GJ + "fairfaxcounty" },
       ffx_hiring: { g: LAW, t: "Fairfax County HR: hiring process overview", u: "https://www.fairfaxcounty.gov/hr/hiring-process-overview" },
       ffx_tips: { g: LAW, t: "Fairfax County HR: job application guidelines and tips", u: "https://www.fairfaxcounty.gov/hr/job-application-guidelines-and-tips" },
       ffx_ch5: { g: LAW, t: "Fairfax County Personnel Regulations, Chapter 5 (PDF)", u: "https://www.fairfaxcounty.gov/hr/sites/hr/files/Assets/documents/HR/Chap5.pdf" },
@@ -267,7 +267,6 @@ window.INTERVIEW = window.INTERVIEW || {};
       // Video and AI interviewers
       hv_faq: { g: VEND, t: "HireVue: candidate FAQ", u: "https://www.hirevue.com/candidates/faq" },
       hv_explain: { g: VEND, t: "HireVue: AI explainability statement (2025, PDF)", u: "https://www.hirevue.com/wp-content/uploads/2025/10/HV_2025_AI-Explainability-Statement.pdf" },
-      hv_prep: { g: VEND, t: "HireVue blog: how to prepare for your HireVue assessment", u: "https://www.hirevue.com/blog/candidates/how-to-prepare-for-your-hirevue-assessment" },
       hv_games: { g: VEND, t: "HireVue: game-based assessments", u: "https://www.hirevue.com/platform/game-based-assessments" },
       hv_games_blog: { g: VEND, t: "HireVue blog: what game-based assessments are (2023-03-09)", u: "https://hirevue.com/blog/what-are-game-based-assessments" },
       hv_cheat: { g: VEND, t: "HireVue: cheating and fraud", u: "https://www.hirevue.com/platform/cheating-and-fraud" },

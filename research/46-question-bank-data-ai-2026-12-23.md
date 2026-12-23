@@ -76,9 +76,9 @@ Rows by bank and role group:
 
 ## 3. Covered, Shallow and Missing, before and after
 
-**Overall: 224 Covered, 307 Shallow, 63 Missing before; 581 Covered, 13 Shallow, 0 Missing after.** C/S/M in the tables below means Covered, Shallow, Missing.
+**Overall: 224 Covered, 307 Shallow, 63 Missing before; 584 Covered, 10 Shallow, 0 Missing after.** C/S/M in the tables below means Covered, Shallow, Missing.
 
-The fill ran in passes. "After the first fill" is the count in section 5 of each coverage file, taken after the four new guides were first built. Later passes then closed most of what was left.
+The fill ran in passes. "After the first fill" is the count in section 5 of each coverage file, taken after the four new guides were first built. Later passes then closed most of what was left, and a review on 2026-12-23 closed the last 3 BI rows (BI-102, BI-107, BI-140).
 
 | Bank | Scored | Before C/S/M | After the first fill C/S/M | Final C/S/M | Coverage file |
 |---|---|---|---|---|---|
@@ -87,8 +87,8 @@ The fill ran in passes. "After the first fill" is the count in section 5 of each
 | Statistics and cases | 125 | 31/81/13 | 108/17/0 | 125/0/0 | [coverage-stats-cases][c-st] |
 | Data engineering | 71 | 21/50/0 | 64/7/0 | 71/0/0 | [coverage-data-engineering][c-de] |
 | AI and LLM | 114 | 51/37/26 | 91/21/2 | 106/8/0 | [coverage-ai-llm][c-ai] |
-| BI, business analyst and employers | 105 | 50/46/9 | 65/37/3 | 102/3/0 | [coverage-bi-ba][c-bi] |
-| **All** | **594** | **224/307/63** | **460/129/5** | **581/13/0** | |
+| BI, business analyst and employers | 105 | 50/46/9 | 65/37/3 | 105/0/0 | [coverage-bi-ba][c-bi] |
+| **All** | **594** | **224/307/63** | **460/129/5** | **584/10/0** | |
 
 What each bank lacked before, and what closed it. The topic counts come from the topic ranking in [counts][counts].
 - **Python and coding was the thinnest bank: 19 of 93 Covered.** The site had algorithm patterns, but few practical builds (9 of 29 scored rows Covered before), no class design (0 of 14) and only 2 of 24 algorithm rows at the depth asked. Two more passes took it from 53 to 82, then to 91 Covered.
@@ -106,7 +106,7 @@ A row can count under several topics, so the row counts add up to more than 594.
 |---|---|---|---|---|---|---|---|
 | 1 | Business and profit cases | 44 | 6 | 33 | 0 | 11 | Covered |
 | 2 | AI-assisted coding rounds | 39 | 10 | 36 | 1 | 2 | PY-079 open |
-| 3 | Power BI, Tableau and dashboards | 35 | 13 | 29 | 2 | 4 | BI-102, BI-140 open |
+| 3 | Power BI, Tableau and dashboards | 35 | 13 | 31 | 0 | 4 | Covered |
 | 4 | SQL joins, NULLs, fan-out and dedup | 33 | 23 | 32 | 0 | 1 | Covered |
 | 5 | Metrics: define, diagnose a drop, product cases | 33 | 15 | 29 | 0 | 4 | Covered |
 | 6 | Practical builds (small service, API client, in-memory store, parser) | 30 | 9 | 28 | 1 | 1 | PY-002 open |
@@ -128,10 +128,10 @@ A row can count under several topics, so the row counts add up to more than 594.
 - **Where:** `coding#airound` (a timed round with an AI assistant allowed), `aitasks`, `debugrepo`, `review`, `stages`, `service`, `apibuild`, `classes`; drills `p66` to `p69` and `p72` to `p74`.
 - **Follow-ups:** how did you check the AI's code, then a new requirement or operator, then add tests and explain each change ([python-coding][b-py]). 34 of the 36 rows with this tag in the Python bank are software engineer rows.
 
-**3. Power BI, Tableau and dashboards.** 29 of 31 scored rows Covered. Two are Shallow:
-- **BI-102:** the follow-up "a Tableau visual that Power BI lacks" has no answer. The migration itself is covered by `dai-bi-15` and `bi#service`.
-- **BI-140:** no Excel item flags anomalies, for example with conditional formatting or a variance column. `dai-ex-11` and `bi#dashboard` cover the rest of that build.
-- **Where:** [the BI guide](../site/interview.html?guide=bi): `bi#powerbi`, `bi#service`, `bi#tableau`, `bi#dashboard`, each with new follow-ups; the quiz items `dai-bi-01` to `dai-bi-16`, `dai-ex-11` and `dai-ex-12`; `analytics#ba-leaders`; `dataeng#bridge`.
+**3. Power BI, Tableau and dashboards.** Covered: all 31 scored rows. A review on 2026-12-23 closed the last two:
+- **BI-102:** the follow-up "a Tableau visual that Power BI lacks" is answered in `bi#tableau`: the box plot, which Power BI has only as a custom visual. The migration itself is covered by `dai-bi-15` and `bi#service`.
+- **BI-140:** `dai-ex-14` flags anomalies with a variance column and a conditional formatting rule against a stated limit. `dai-ex-11` and `bi#dashboard` cover the rest of that build.
+- **Where:** [the BI guide](../site/interview.html?guide=bi): `bi#powerbi`, `bi#service`, `bi#tableau`, `bi#dashboard`, each with new follow-ups; the quiz items `dai-bi-01` to `dai-bi-16`, `dai-ex-11`, `dai-ex-12` and `dai-ex-14`; `analytics#ba-leaders`; `dataeng#bridge`.
 - **Follow-ups:** the Power BI data model, then DAX filter context. DAX is Power BI's formula language, and filter context is the set of filters a measure is computed under. Tableau rows ask about moving reports to Power BI. Dashboard rows ask what leaders need on one screen ([bi-ba-employers][b-bi]).
 
 **4. SQL joins, NULLs, fan-out and dedup.** Covered: all 32 scored rows. Fan-out is a join that multiplies rows because a key repeats; dedup means keeping one row per key.
@@ -187,7 +187,7 @@ A row can count under several topics, so the row counts add up to more than 594.
 - **Where:** `coding#bfs`, `heap`, `twoptr`, `window`, `intervals`, `backtrack`, `tree`, `greedy`, `hashmap`, `lru`; drills `p10`, `p11`, `p40`, `p44`, `p47`, `p48`, `p53`, `p56`, `p75`.
 - **Follow-ups:** the time and space cost, then a faster bound such as O(n log k) with a heap, then write it in SQL, then a bigger version of the same puzzle, such as more robots or a larger map ([python-coding][b-py]). An LRU cache (keep recent items, and drop the least recently used one when full) is the most repeated named problem.
 
-Topics 16 to 27 are fully Covered except two. LLM basics (20 rows) has 4 Shallow lab-only rows: AI-051, AI-056 (RoPE, the way some models encode word position), AI-085 (a custom attention variant with its cost) and AI-088. Excel (13 rows) has BI-107 Shallow. The others are fully Covered: stakeholders and numbers that disagree (24 rows), data models (23), SQL dates and retention (22), requirements and Agile (21), Python dicts and strings (19), SQL window functions (18), Python classes (15), data engineering take-homes and tools (14), debugging an existing repo (13), and AI product sense (12).
+Topics 16 to 27 are fully Covered except one. LLM basics (20 rows) has 4 Shallow lab-only rows: AI-051, AI-056 (RoPE, the way some models encode word position), AI-085 (a custom attention variant with its cost) and AI-088. Excel (13 rows) is Covered since the review on 2026-12-23 added `dai-ex-13` for BI-107 (blank IDs when you flag duplicates). The others are fully Covered: stakeholders and numbers that disagree (24 rows), data models (23), SQL dates and retention (22), requirements and Agile (21), Python dicts and strings (19), SQL window functions (18), Python classes (15), data engineering take-homes and tools (14), debugging an existing repo (13), and AI product sense (12).
 
 ## 5. What was added to the site
 
@@ -217,7 +217,7 @@ Items added to shared files:
 
 | File | New items | Roles | What they practice |
 |---|---|---|---|
-| `site/data/q/excel.js` | `dai-ex-01` to `dai-ex-12` | analyst, bi-ae | Lookups, duplicates, pivots, slicers, messy-data traps |
+| `site/data/q/excel.js` | `dai-ex-01` to `dai-ex-14` (the review added 13 and 14) | analyst, bi-ae | Lookups, duplicates, pivots, slicers, messy-data traps, flagging anomalies |
 | `site/data/q/bi.js` | `dai-bi-01` to `dai-bi-16` | analyst, bi-ae | Power BI models, DAX, the Power BI service, Tableau and migration |
 | `site/data/q/python.js` | `ana-py-01` to `ana-py-03` | analyst | pandas tasks of the kind analyst online tests use |
 | `site/data/scen/mc.js` | `ana-m07`, `ana-m08` | analyst | Bayes read off a bar chart; a weighted average and a mix shift read off a chart and a table |
@@ -242,7 +242,7 @@ The study map ([research/34][r34] explains it):
 | aieng topics | 28 | 11 | 0 |
 | **All 152 topics** | **95** | **57** | **0** |
 | Drills: analytics, coding, dataeng, aieng | 24, 37, 41, 43 | 39, 50, 13, 9 | 0 |
-| Excel quiz `dai-ex-01` to `dai-ex-12` | 7 for analyst | the same 7 for bi-ae; the other 5 for both roles | 0 |
+| Excel quiz `dai-ex-01` to `dai-ex-14` | 8 for analyst | the same 8 for bi-ae; the other 6 for both roles | 0 |
 | BI quiz `dai-bi-01` to `dai-bi-16` | 6 for bi-ae | the same 6 for analyst; the other 10 for both roles | 0 |
 | Python quiz `ana-py-01` to `ana-py-03` | none | all 3, analyst | 0 |
 | Subject `ai-biz` in `paths.js` | none | the bizops and ai-eng technical rounds | 0 |
@@ -324,7 +324,7 @@ Two items have changed since the coverage files were written. The `ana-sql` part
 1. **More important:** SQL. 11 data analyst rows in the SQL bank, and 9 of 13 analyst postings name it: `coding#fanout`, `coding#having`, `coding#dates`, then `coding#nth`.
 2. **More important:** business cases, for Capital One above all: `analytics#c-breakeven`, `c-cannibal`, `c-return`, `c-deals`, `rd-capone`, and `ana-m08`.
 3. **More important:** statistics read aloud. 16 data analyst rows in the statistics bank: `analytics#st-regression`, `st-pvalue`, `st-bayes`, then `ana-m07`.
-4. **More important:** Excel and one BI tool. A BI tool is named in 7 of 13 analyst postings and Excel in 4: quiz `dai-ex-01` to `dai-ex-12`, `bi#powerbi`, `bi#dashboard`.
+4. **More important:** Excel and one BI tool. A BI tool is named in 7 of 13 analyst postings and Excel in 4: quiz `dai-ex-01` to `dai-ex-14`, `bi#powerbi`, `bi#dashboard`.
 5. **More important:** stakeholders and numbers that disagree: `analytics#ba-push`, `analytics#ba-leaders`, `coding#reconcile`. Then **Less important:** pandas for online tests, through `coding#pandas` and `ana-py-01` to `ana-py-03`.
 
 **BI analyst and analytics engineer** (54 BI and 9 analytics engineer rows):

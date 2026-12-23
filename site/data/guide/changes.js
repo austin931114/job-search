@@ -478,7 +478,7 @@ window.GUIDE = (window.GUIDE || []).concat([
           "ACM has had ACME endpoints since June 2026, so standard ACME clients can get certificates from it; the ACME client, not ACM, renews those. AWS plans to stop issuing email-validated ACM certificates on March 31, 2027 and to stop renewing them on September 30, 2027, so move them to DNS validation.",
           "Let's Encrypt's default certificates last 90 days (as of December 2026). It plans 64 days from February 10, 2027 and 45 days from February 16, 2028, so a renewal timer fixed at 60 days will fail. \"On the way: certificates, DNS, CDNs, proxies and load balancers\" has the details.",
           "Since January 2026, Let's Encrypt offers 6-day certificates, also for IP addresses.",
-          "AWS load balancers offer post-quantum key exchange in the security policies with PQ in their name, on TLS 1.3 only. As of December 2026, a new HTTPS listener made in the console gets ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 (TLS 1.2 and 1.3), but one made with the CLI, CloudFormation or the CDK without a policy gets ELBSecurityPolicy-2016-08, which still allows TLS 1.0 and 1.1 and has no TLS 1.3."
+          "Since November 21, 2025, Application and Network Load Balancers offer post-quantum key exchange in the security policies with PQ in their name, on TLS 1.3 only. As of December 2026, a new HTTPS listener made in the console gets ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 (TLS 1.2 and 1.3), but one made with the CLI, CloudFormation or the CDK without a policy gets ELBSecurityPolicy-2016-08, which still allows TLS 1.0 and 1.1 and has no TLS 1.3."
         ],
         "tier": "less"
       }
@@ -503,7 +503,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Cloudflare Radar 2026 year in review", "url": "https://blog.cloudflare.com/radar-2026-year-in-review/", "why": "The share of post-quantum connections." },
       { "title": "Apple: post-quantum TLS and legacy servers", "url": "https://support.apple.com/en-us/122756", "why": "Why some old servers fail on the larger first message." },
       { "title": "Chrome Root Program policy", "url": "https://googlechrome.github.io/chromerootprogram/crp/policy", "why": "Server-only certificates from March 15, 2027." },
-      { "title": "Application Load Balancer: security policies", "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html", "why": "PQ policies, and the default policy in the console and in the CLI, CloudFormation and the CDK." }
+      { "title": "Application Load Balancer: security policies", "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html", "why": "PQ policies, and the default policy in the console and in the CLI, CloudFormation and the CDK." },
+      { "title": "AWS What's New: load balancers support post-quantum key exchange", "url": "https://aws.amazon.com/about-aws/whats-new/2025/11/network-load-balancers-post-quantum-key-exchange-tls", "why": "The launch on November 21, 2025." }
     ]
   },
   {
@@ -919,6 +920,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "CDK for Terraform repository", "url": "https://github.com/hashicorp/terraform-cdk", "why": "No more maintenance from December 10, 2025." },
       { "title": "HashiCorp: HCP Terraform's free tier", "url": "https://www.hashicorp.com/blog/continuing-hcp-terraform-s-enhanced-free-tier-experience", "why": "The legacy free plan's end on March 31, 2026." },
       { "title": "OpenTofu: supply chain advice", "url": "https://opentofu.org/blog/supply-chain-26-12-05/", "why": "Relying on lock files." },
+      { "title": "Terraform dependency lock file", "url": "https://developer.hashicorp.com/terraform/language/files/dependency-lock", "why": "The checksum check that fails a changed provider download." },
       { "title": "Terraform 1.16", "url": "https://www.hashicorp.com/blog/terraform-116-completes-actions-lifecycles-and-brings-imports-into-child-modules", "why": "Imports in child modules." }
     ]
   },
@@ -1303,23 +1305,35 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "dbt v2.0 (September 2026), its names (dbt, and dbt OSS for the Apache 2.0 build) and what each pip package installs are in \"dbt and analytics engineering\"; in an interview, say which one you used.",
-          "The Python line, dbt Core v1, is still supported, and dbt Labs says 1.13 will be its last minor release with meaningful new features (as of December 2026).",
-          "Fivetran and dbt Labs completed their merger on June 1, 2026, and Fivetran also bought Tobiko Data, the maker of SQLMesh and SQLGlot, in September 2025."
+          "dbt v2.0 (September 14, 2026) is the former Fusion engine, now just called dbt; its build made only of Apache 2.0 code is called dbt OSS. `pip install dbt` installs v2, but `pip install dbt-core` still installs v1 (1.12.8 as of December 2026, because dbt-core 2.0 is only a release candidate on PyPI). In an interview, say which one you used; \"dbt and analytics engineering\" has more.",
+          "The Python line, dbt Core v1, is still supported: 1.12 has active support until July 15, 2027, and dbt Labs says 1.13 will be its last minor release with meaningful new features (as of December 2026)."
         ],
         "tier": "more"
+      },
+      {
+        "h": "Good to know",
+        "ul": [
+          "Fivetran and dbt Labs completed their merger on June 1, 2026, and Fivetran also bought Tobiko Data, the maker of SQLMesh and SQLGlot, in September 2025."
+        ],
+        "tier": "less"
       }
     ],
     "check": [
       {
         "q": "A posting asks for dbt Fusion. What do you say about your experience?",
         "a": "Fusion is the engine that became dbt v2 in September 2026, now just called dbt. I'd name what I used, for example dbt Core 1.x with tests and incremental models, and say that the SQL and the project layout carry over."
+      },
+      {
+        "q": "A teammate runs `pip install dbt-core` in December 2026 and you run `pip install dbt`. Do you have the same dbt?",
+        "a": "No. `dbt-core` still installs dbt Core v1 (1.12.8), the Python engine, and `dbt` installs dbt v2, the former Fusion engine. Pin one in the project's requirements so everyone runs the same version."
       }
     ],
     "sources": [
       { "title": "dbt Fusion releases", "url": "https://docs.getdbt.com/docs/fusion/fusion-releases", "why": "dbt v2.0 and the current releases." },
       { "title": "Comparing dbt and dbt OSS", "url": "https://docs.getdbt.com/blog/comparing-dbt-and-dbt-oss", "why": "The new names, and 1.13 as the last v1 minor with new features." },
       { "title": "dbt-core on PyPI", "url": "https://pypi.org/project/dbt-core/#history", "why": "What `pip install dbt-core` installs." },
+      { "title": "dbt on PyPI", "url": "https://pypi.org/project/dbt/#history", "why": "What `pip install dbt` installs." },
+      { "title": "dbt Core versions", "url": "https://docs.getdbt.com/docs/dbt-versions/core", "why": "Support dates of 1.11 and 1.12." },
       { "title": "Fivetran and dbt Labs complete merger", "url": "https://www.fivetran.com/press/fivetran-dbt-labs-complete-merger-to-create-the-data-infrastructure-for-trusted-ai-agents", "why": "June 1, 2026." },
       { "title": "Fivetran acquires Tobiko Data", "url": "https://www.fivetran.com/press/fivetran-acquires-tobiko-data-to-power-the-next-generation-of-advanced-ai-ready-data-transformation", "why": "SQLMesh and SQLGlot, September 2025." }
     ]

@@ -304,7 +304,7 @@ No report exists for this role. ECRS reports (snippets; two of three are old) de
 - No report for this role; the skills test is unknown; the database platform is unknown; pay is not posted; no Glassdoor statistics seen.
 
 ### Review 2026-12-23
-- Names removed: the President's name and family tie, and the Chief Revenue Officer's name, under the repository's rule on naming staff below the CEO and the founders. The shared source entry S46 still carries a trade-press title and address with that name; it is outside this section, so it is reported to the coordinator, not edited here.
+- Names removed: the President's name and family tie, and the Chief Revenue Officer's name, under the repository's rule on naming staff below the CEO and the founders. The shared source entry S46 carried a trade-press title and address with that name; the review's coordinator removed both on 2026-12-23.
 - Changed under the repository rules: one line of posting terms on work authorization was removed from the steps.
 - De-escalation: the 2025 summary lists it, with past sales experience, among the questions of a process whose first two rounds HR and the customer care director ran; it does not say which round asked it [S45] [candidate reports only].
 - Candidate reports: 2 or 3, not 3; the second pass tied the 2011 interview to the 2015 review (see the second-pass note, section 4). Glassdoor still refuses automated reads, so neither summary could be checked again.
@@ -372,7 +372,7 @@ Few reports exist, and none for this role. Snippets suggest 2 or 3 steps over ab
 - No report for this role; the Glassdoor statistics are unverified; three pages were rate-limited (White House release, CTO release, Canada article); the exact date of the 60% outcomes release is unknown.
 
 ### Review 2026-12-23
-- Name removed: the CTO's name was removed from the leadership line under the repository's rule on naming staff below the CEO. The shared source entry S51 still carries the release title with that name; it is outside this section, so it is reported to the coordinator, not edited here.
+- Name removed: the CTO's name was removed from the leadership line under the repository's rule on naming staff below the CEO. The shared source entry S51 carried the release title with that name; the review's coordinator removed the title on 2026-12-23.
 - Asana: the product pages read on 2026-12-23 show AI Teammates with no beta label, on the Starter, Advanced, Enterprise and Enterprise+ plans, not the free Personal plan (https://asana.com/product/ai/ai-teammates), and AI Studio on the same paid plans in three tiers, Basic (included on every paid plan, with usage limits), Plus and Pro (https://asana.com/product/ai/ai-studio). So "which Asana still described as beta" is out of date; question 2 was reworded.
 - The posting was still open on 2026-12-23, $125,000 to $145,000, with 884 applicants (ADP public requisition data, read 2026-12-23).
 - Checked and confirmed on 2026-12-23: the six values and the AI roles on the careers page (https://www.ellkay.com/careers), the homepage reach figures and the Frost Radar claim (https://www.ellkay.com/), and the CEO release facts (https://www.ellkay.com/news/pr-ellkay-ajay-kapare-ceo-2025, 2025-03-03).
