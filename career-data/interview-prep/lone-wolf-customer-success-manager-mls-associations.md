@@ -12,7 +12,7 @@
 ## The 15-minute version (More important)
 
 - What decides this loop: whether you can own outcomes for a portfolio of MLS and REALTOR association customers: success plans with milestones, adoption measured from usage data, health and risk with documented recovery plans, and renewal readiness that follows each customer's board approvals, budget cycles and review timelines (as of 2026-11-11; [1]). An MLS (multiple listing service) is the shared database of homes for sale that agents in a region use; a REALTOR association is a membership body of agents, and many run an MLS.
-- Know who buys and who uses: associations and MLSs buy Lone Wolf products as a member benefit, and their agents use them. In May 2022, 76 associations offered Transactions (zipForm Edition) to more than 665,000 agents ([6]); in October 2025 the California Association of REALTORS signed a five-year deal giving 190,000+ members the Foundation suite (Transact, Relationships, Deal Tracker) ([5]). Success is "measured both" by the customer's own health and by the value it gives members ([1]).
+- Know who buys and who uses: associations and MLSs buy Lone Wolf products as a member benefit, and their agents use them. In May 2022, 76 associations offered Transactions (zipForm Edition) to more than 665,000 agents ([6]); in October 2025 the California Association of REALTORS signed a five-year deal giving 190,000+ members the Foundation suite (Transact, Relationships, Deal Tracker) ([5]). The posting says each customer's success is judged both by its own health and by the value it gives its members ([1]).
 - Likely loop: an HR screen, then the hiring manager with another manager, then a final round; a 2025 candidate for a key account implementation role went from HR screen to a next-day Zoom, was promised a final round and heard nothing more [candidate reports only, 1 of 3].
 - The one case to practice: "A statewide association renews in 6 months, and member logins fell 30% this year." Say: find the cause in usage data, check the customer's goals and board calendar, write a recovery plan (actions, owners, dates), run member training through the association, and give Sales an evidence-based view of renewal risk well before the board meets [inferred from JD].
 - Biggest gap: 3+ years in a SaaS customer success or account management role, a named portfolio, and renewals (report 176). Honest answer: "I have not held a customer success title. I have worked directly with clients as a consultant and solution engineer, diagnosed problems to the root cause, and built the dashboards that show usage and health."
@@ -20,7 +20,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: Lone Wolf publishes no steps (as of 2026-12-23; [1], [3]). Reports for other roles describe an HR call, then the hiring manager, then a final round; 3 to 4 rounds in a 2024 report; from 1 day to a few days between steps [candidate reports only, 3 of 3]. Hiring messages come only from Lever and @lwolf.com addresses, and Lone Wolf asks for no sensitive personal data before an official offer ([1]).
+Typical: Lone Wolf publishes no steps (as of 2026-12-23; [1], [3]). Reports for other roles describe an HR call, then the hiring manager, then a final round [candidate reports only, 2 of 3], and 3 to 4 rounds in a 2024 report [candidate reports only, 1 of 3]; the 2025 process ran 4 days before it went quiet [candidate reports only, 1 of 3]. Hiring messages come only from Lever and @lwolf.com addresses, and Lone Wolf asks for no sensitive personal data before an official offer ([1]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -70,7 +70,7 @@ Typical: Lone Wolf publishes no steps (as of 2026-12-23; [1], [3]). Reports for 
 - Stated values: no named list. The careers page describes "Earn, Learn, Grow", a remote-first company and a community focused on innovation, collaboration, flexibility and professional development ([3]). The posting asks for a "vocal team player and emerging leader" and a culture of accountability, learning, collaboration and continuous improvement ([1]). In 2025, 71% of employees called it a great place to work, against 57% at a typical US company ([9]).
 - Style: not reported.
 - Stories to have ready:
-  - [Leadership] Technical lead and product owner at Proptimal: speaking up and leading, the "emerging leader" line.
+  - [Leadership] Technical lead and product owner at Proptimal: speaking up and leading, as the posting's emerging leader line asks.
   - [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 to 301 rows): diagnosing a root cause and fixing it with a plan.
   - [Reporting] KPI dashboards for Aden: usage data that shows health.
   - [Efficiency] Support processing time at Volvo Cars (GPT classifier, 90%): improving a process for many users.
