@@ -142,7 +142,7 @@ Corrected (written for this file from rows V-80 and P-1):
 In 12 reports and sources for similar enablement jobs, two items lead, at 4 of 12 each. The 12 sources are review excerpts on Glassdoor and Reddit, which refuse automated reads, so the counts could not be checked again on 2026-12-23. Readable sources add no interview evidence: none of 11 enablement postings open on 2026-12-23 prints a teaching session, a teach-back or a presentation, but 8 of them include training other people. The two items:
 ```
 
-- **Tags:** the More important tags on lines 443 and 444 stand: row V-80 (again) finds that they follow the guide's quarter rule on these counts. Read their counts with the caveat above.
+- **Tags:** row V-80 (again) finds that the site's More important tag, which rests on these counts, follows the guide's quarter rule. The review proposes no change to the tags on lines 443 and 444; read their counts with the caveat above.
 - **Reason:** Row V-80 (again) (Partly right): The tag follows the guide's quarter rule on the note's own counts (4 of 12, 33%), as V-80 found. But the 12 sources are review excerpts on Glassdoor and Reddit, which refuse automated reads, so the counts could not be checked again. Readable sources add no interview evidence: 0 of 11 postings and 0 of 2 employer hiring pages print a teaching session, a teach-back or a presentation; OVHcloud's FAQ prints a practical assessment if the role needs one, without saying what it is. Readable postings do show that teaching is part of the job: 8 of 11 include training other people. The fde sheet sends every enablement title to this topic first, so More stays right for those readers; the why should add what the postings show (RX2-2). Row P-1 (Cannot verify): The counts match coverage_fde section 4, as V-75 found for the topic, but rest on the same unreadable excerpts. No readable source gives a length for this round: the only length in the notes is the 15 minutes from the Reddit thread, and the notes give no basis for 30 to 60 minutes. No fix is proposed, because no source gives a better number.
 - **Source:** https://careers.ovhcloud.com/en/faq/ ; the 11 posting URLs in section 1 ; https://github.com/austin931114/job-search/blob/main/site/data/paths.js; https://github.com/austin931114/job-search/blob/main/research_notes/Solutions%20and%20GTM%20prep%20verification/coverage_fde_implementation.md. The 11 postings are listed in section 1 of [enablement_roles_check.md](enablement_roles_check.md).
 
@@ -731,7 +731,7 @@ The count note [coverage_se_presales.md](../Solutions%20and%20GTM%20prep%20verif
 | Experiments | 17 of 30 | 56.7% | 10 of 20 | 50% |
 | Deliverability | 5 of 30 | 16.7% | 3 of 20 | 15% |
 
-The count note's claim on line 213, taken from a career site (GTME Pulse), that about 30% of GTM postings require Python or SQL conflicts with the recount: SQL is in 18 of 30 postings, and Python or JavaScript in 15 of 30. No site text uses that 30% figure: a search of the site files on 2026-12-23 found GTME Pulse cited only for its point that not tying the work to revenue is a common reason for a no.
+The count note's claim on line 213, taken from a career site (GTME Pulse), that about 30% of GTM postings require Python or SQL conflicts with the recount: SQL is named in 18 of 30 postings, and Python or JavaScript in 15 of 30. No site text uses that 30% figure: a search of the site files on 2026-12-23 found GTME Pulse cited only for its point that not tying the work to revenue is a common reason for a no.
 
 ### RX1-9: The GTM posting count, section 6
 

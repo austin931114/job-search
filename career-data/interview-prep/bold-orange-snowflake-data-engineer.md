@@ -5,22 +5,22 @@
 **Report:** [084](../reports/084-bold-orange-2026-12-22.md)
 **Tracker:** #84, score 3.5/5, status Applied (applied 2026-12-22; as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** 0 Glassdoor reviews with content (read as search summaries; only the titles of 3 reports for non-engineering roles were seen), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 7 employer pages, 2 news and other (1 press release, 1 Glassdoor statistics page), plus the local evaluation report (0 candidate reports with content)
+**Sources:** up to 5 Glassdoor reviews across two searches (read as search summaries, none read in full; some may be the same; for analyst, other non-engineering or unnamed roles, 2022 to 2025; 3 have a little content and none gives a question), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found, and these sites refuse direct reads), 0 other candidate reports, 7 employer pages (a careers page returned an error), 2 news and other (1 press release, 1 Glassdoor statistics page), plus the local evaluation report (3 candidate reports with content in all, 2 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, client-style presentation
-**Evidence strength:** Weak: Bold Orange publishes no interview steps and no candidate report exists for any engineering role; only the posting's duties and its no-AI rule are firm.
+**Evidence strength:** Weak: Bold Orange publishes no interview steps, and the three Glassdoor summaries with content (2022 and 2025, for analyst or unnamed roles) give only the shape of the process, with no questions; only the posting's duties and its no-AI rule are firm.
 
 ## The 15-minute version (More important)
 
 - The one firm rule: "AI is not invited to Bold Orange interviews". Any suspected use of AI to inform or assist you while you are in an interview ends your candidacy for the role (as of 2026-12-22; [1]). Every Bold Orange posting carries the same rule (as of 2026-12-23; [2]). Practice every answer out loud with no AI and no assistant notes, and ask whether the rule also covers a take-home and editor autocomplete.
-- Steps: none are published in the posting, on the careers page or in any of the 8 Bold Orange postings ([2] [3] [4]). Everything below about rounds is [inferred from JD]. Ask the recruiter for the steps, and whether there is a SQL test, a Snowflake or dbt exercise, or a take-home.
+- Steps: none are published in the posting, on the careers page or in any of the 8 Bold Orange postings ([2] [3] [4] [12]). One February 2025 candidate, role not shown, met four people over about 3 weeks [candidate reports only] ([11]), which fits the four steps below; everything else about rounds is [inferred from JD]. Ask the recruiter for the steps, and whether there is a SQL test, a Snowflake or dbt exercise, or a take-home.
 - The one thing to practice [inferred from JD]: explain a Snowflake build with no notes (ELT with dbt, Snowpipe, Streams and Tasks, role-based access, warehouse cost) and a RAG design on Snowflake (chunking, embeddings, Cortex Search, retrieval quality checks) ([1]).
 - Biggest gap: the required 1+ year of hands-on Snowflake is missing from cv.md, and so is dbt ([10]). Honest answer: "I have not used Snowflake or dbt in production. I built the same layers on Azure Synapse, BigQuery and SQL Server with Spark ETL and Great Expectations checks, and I will earn SnowPro Core within the 90 days the posting allows." The Lead Software Engineer, Data posting says Bold Orange supports and pays for certification (as of 2026-12-23; [2]).
 - Why Bold Orange: its Snowflake practice launched early in 2026, reached Snowflake's Select AI Data Cloud Service Partner tier on 2026-10-22 ([6]), and got a new Managing Director on 2026-11-18 ([5]). Your RAG and agent builds fit the posting's GenAI on Snowflake duty ([10]).
-- Where the evidence is thin: no candidate report exists for any Bold Orange engineering interview; Glassdoor shows only dated, unverified statistics and the titles of three non-engineering reports ([9]).
+- Where the evidence is thin: no candidate report exists for any Bold Orange engineering interview in two searches, in English or Mandarin ([14]); Glassdoor shows dated, unverified statistics and short summaries for analyst and unnamed roles, with no questions ([9] [11]). BOLD (bold.com) is a different company; leave out its Glassdoor pages and its data engineer guide ([13]).
 
 ## Interview steps, in order (More important)
 
-Typical: not reported. A Glassdoor overview described as dated shows about 42% of candidates rating the interview positive and difficulty 3 of 5; unverified, seen in a search snippet ([9]). Its reports are for an Account Supervisor, a Senior SEO Strategist and a Data Analyst (interviews in February 2025 and October 2023), with no content visible ([9]). Time from application to offer: not reported.
+Typical: not reported for engineering roles. A Glassdoor overview described as dated shows about 42% of candidates rating the interview positive and difficulty 3 of 5; unverified, seen in a search snippet ([9]). A first search saw only the titles of reports for an Account Supervisor, a Senior SEO Strategist and a Data Analyst (interviews in February 2025 and October 2023) ([9]). A second search (2026-12-23) saw a little more: a Data Analyst in Minneapolis applied online, rated the interview difficult and got no offer (January 2025 in this search, February 2025 in the first, so both dates are given); a February 2025 candidate, role not shown, came through a recruiter and met four people in about 3 weeks, with no offer; and a Senior Data Analyst rated it average and accepted an offer (July 2022) [candidate reports only] ([11]). No questions were found. Time from application to offer: about 3 weeks in the one report that gives it (role not shown).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -35,7 +35,7 @@ Typical: not reported. A Glassdoor overview described as dated shows about 42% o
 
 ### Recruiter screen (Less important)
 - What they probe: not reported. Likely why Bold Orange, travel and pay [inferred from JD]. Twin Cities hires work in the office 1 to 2 days a week, and remote hires travel to the Minneapolis office as requested; the posting says some travel is expected ([1]). How much: not public.
-- Follow-up depth: not reported.
+- Follow-up depth: none found (no engineering report in two searches).
 - What a strong answer shows: the form did not ask for pay; if the recruiter asks, use your standing answer, and know that the posted range is $95,000 to $130,000 ([1] [10]). For travel, answer with your own limit (see the evaluation report) and ask how often remote staff are asked to come to the office. Ask for the steps.
 
 ### Snowflake, dbt and SQL (More important)
@@ -46,7 +46,7 @@ Typical: not reported. A Glassdoor overview described as dated shows about 42% o
   - The Snowflake bill doubled last month. What do you check first?
   - Design roles so that analysts read only the data they need.
   - Model campaign and customer data from Salesforce and HubSpot as a star schema, and say what one row means.
-- Follow-up depth: not reported.
+- Follow-up depth: none found for engineering roles. The only signal is a Data Analyst rating the interview difficult (January 2025, or February 2025 in the first search) [candidate reports only] ([9] [11]).
 - What a strong answer shows:
   - Your own layers mapped onto Snowflake terms: Spark ETL into Azure Synapse and Azure Data Lake Storage, a SQL Server warehouse made 20% faster, BigQuery at CrowdStrike (cv.md; [10]).
   - Data quality you ran: parallel validation scripts and Great Expectations checks that cut validation time 50% (cv.md).
@@ -58,7 +58,7 @@ Typical: not reported. A Glassdoor overview described as dated shows about 42% o
   - Walk me through a RAG system you built. How did you chunk the text, and how did you know retrieval was good?
   - How would Cortex Search replace the vector store you used?
   - When would you call a Cortex AI function inside SQL instead of building a separate app?
-- Follow-up depth: not reported.
+- Follow-up depth: none found (no engineering report in two searches).
 - What a strong answer shows:
   - Your builds: the crypto AI agent on real-time market data APIs with an MCP server and RAG, and the tool-calling LLM agent at Proptimal with human approval (cv.md; [10]).
   - Measured cost: prompt caching cut uncached prompt tokens 69% per agent turn (cv.md).
@@ -66,7 +66,7 @@ Typical: not reported. A Glassdoor overview described as dated shows about 42% o
 
 ### Client-style or final round (Less important)
 - What it asks: not reported. The job makes you the day-to-day technical contact for client stakeholders (status, risks, recommendations), with presentations and demos, code and design review for junior engineers, pre-sales POCs and estimates on request, and reusable accelerators for the practice ([1]). A short presentation, demo or client scenario is possible [inferred from JD].
-- Follow-up depth: not reported.
+- Follow-up depth: none found (no engineering report in two searches).
 - What a strong answer shows: one client story with status, risk and recommendation, from freelance consulting for several clients since 2023 ([10]); requirements turned into specs as technical lead and product owner at Proptimal (cv.md; [10]).
 
 ## Values and the behavioral round (Less important)
@@ -123,6 +123,7 @@ In order of importance:
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the posting asks you to turn client requirements into designs and support pre-sales POCs.
 - More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, estimates, task breakdowns and Agile or Kanban work are named.
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: consulting, agency or project-based delivery is required, with estimates and recommendations to clients.
+- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting asks you to turn client business requirements into GenAI applications and to support pre-sales POCs, and the practice's accelerator sets use case priorities ([6]); it covers when an LLM is the wrong tool and how to rank use cases by value and risk.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: the posting names Salesforce and HubSpot as sources, where duplicate customer records are the usual problem.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: Java or Scala is a plus; it covers Java, not Scala.
 - Less important: [Git](../../site/subject.html?id=git) `git`: the posting names code review and CI/CD, but not Git itself.
@@ -130,7 +131,7 @@ In order of importance:
 Missing from the site:
 - Cortex Search and Cortex AI functions (search service setup, calling AI functions from SQL, checking retrieval quality): both are named in the posting's GenAI duties, and the site mentions Cortex only where its agents read a semantic view (`metrics` and `aidata`).
 - Streamlit in Snowflake (a small data app inside Snowflake, and how it reads tables and secrets): the posting asks you to build and deploy these apps, and no subject mentions Streamlit; `worktools` covers only how to answer about a tool you have not used.
-- Identity resolution and Customer 360 across MarTech sources (matching one customer across Salesforce, Adobe, HubSpot and Braze): the practice sells both, and `crm-data` covers duplicates inside one CRM only.
+- Identity resolution and Customer 360 for marketing data (one profile per person from email, device and loyalty IDs across Salesforce, Adobe, HubSpot and Braze, kept current for campaigns): the practice sells both; `crm-data` covers duplicates inside one CRM, and `design-connect` (its topic "Prove that two systems agree: matching and reconciliation") covers matching records across systems, but no subject covers a Customer 360 profile. (Narrowed on 2026-12-23.)
 - Data Vault basics (hubs, links, satellites, and when to use them instead of Kimball): the posting asks for Kimball or Data Vault, and the site covers only Kimball.
 - SnowPro Core exam scope (the topic areas, how the exam is taken, and a study plan): it is required within 90 days of hire, and no subject mentions it.
 
@@ -155,3 +156,7 @@ Missing from the site:
 8. PRWeb, "Beringer Capital makes second investment in Fund III, partnering with Bold Orange Company", https://www.prweb.com/releases/beringer-capital-makes-second-investment-in-fund-iii-partnering-with-bold-orange-company-302538574.html, 2025-08-26, read 2026-12-23. Press release.
 9. Glassdoor, Bold Orange interviews and overview, https://www.glassdoor.com/Interview/Bold-Orange-Interview-Questions-E1935736.htm and https://www.glassdoor.com/Overview/Working-at-Bold-Orange-EI_IE1935736.11,22.htm, dated page, read as search summaries 2026-12-23. Statistics.
 10. Local: career-data/reports/084-bold-orange-2026-12-22.md (2026-12-22), read 2026-12-23. Local file.
+11. Glassdoor, Bold Orange interview reviews, https://www.glassdoor.co.uk/Interview/Bold-Orange-Interview-E1935736-RVW100251237.htm, https://www.glassdoor.com/Interview/Bold-Orange-Interview-E1935736-RVW96077431.htm and https://www.glassdoor.com/Interview/Bold-Orange-Interview-E1935736-RVW67165168.htm, interviews dated July 2022, January 2025 and February 2025, read as search summaries 2026-12-23; the summary does not tie each date to a review. Candidate reports.
+12. Bold Orange, careers URL, https://boldorange.com/careers/, returned HTTP 404 on 2026-12-23. Employer page (error).
+13. Pages for BOLD (bold.com), a different company, left out: https://www.glassdoor.co.in/Interview/BOLD-Interview-E1202836-RVW67938710.htm and https://dataford.io/interview-guides/bold/data-engineer, read as search summaries 2026-12-23. Other company.
+14. Mandarin search results, 2026-12-23, about other companies, for example https://juejin.cn/post/7146151385707315213 and https://www.1point3acres.com/bbs/thread-335393-1-1.html, read as search summaries. No Bold Orange post found.

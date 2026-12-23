@@ -96,6 +96,24 @@
           basis: "frame",
           own: "An older Databricks guide (April 2025) names deals that you won and lost as a topic for the talk with the hiring manager. If you never sold anything, use a tool that your team did not choose, a project that was stopped, or a proposal that lost. Say it in the first sentence.",
           s: "dbx_pdf quota kore1"
+        },
+        {
+          id: "sq-s10",
+          imp: "less",
+          q: "Tell me about a time when you got people to put real effort into something that was not their job.",
+          a: "[Who] put [what effort] into [the work], and it was not part of their job. We needed it because [the reason, in one sentence], and I had no authority over them: they reported to [whom]. First I found out what they cared about, by asking [the question that you asked]. It turned out to be [what mattered to them]. So I made the work smaller and closer to that: I [the change, such as doing the dull part myself, or showing them the customer's message]. I also made their part visible: [how others saw it, such as their name on the result]. In the end [the result, with a number], and [what one of them said or did later]. What I do differently now: I ask what is in it for them before I ask for anything.",
+          basis: "frame",
+          own: "Good places to look: a colleague in another team who fixed data for you, a group project, or a customer's engineer who tested your fix. If you led nobody, say so, and tell how you won over a peer. Palantir names motivating others among the things that its interviews ask about.",
+          s: "pal_hired"
+        },
+        {
+          id: "sq-s11",
+          imp: "less",
+          q: "What are you passionate about, and where would we see it in your work?",
+          a: "I care about [the thing, in plain words, such as numbers that people can trust]. You can see it in what I do when nobody asks: [a habit, such as checking a report against its source before it goes out]. It started when [the moment, in one or two sentences, such as a wrong number that reached a customer]. The last time it mattered was [a recent example], and it [the result: what it saved, or who it helped]. In this job I think it would show in [a part of the job from the posting], because [the reason]. It has a cost too: I can spend too long on [the cost], so I [how you keep it in check].",
+          basis: "frame",
+          own: "Choose something that shows in your work, not a list of hobbies. One proof beats three adjectives. If it is a hobby, link it to a habit at work in one sentence. Palantir names this question among the things that its interviews ask about.",
+          s: "pal_hired"
         }
       ]
     },

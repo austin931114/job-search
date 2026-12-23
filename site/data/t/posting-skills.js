@@ -1,6 +1,8 @@
 // Term cards for skills that the saved job postings name: healthcare data (topic health) and Go (topic livecoding).
 // Written 2026-12-23 with the sections in data/guide/posting-skills.js; research/48-job-posting-skill-coverage-2026-12-23.md says why.
 // Fields: id, term, full, topic, topics, roles, match (aliases), short, more, ex, vs, test, see, from, imp.
+// The health cards are Less important for every role: they matter most at a healthcare employer (24 of the 170 saved postings
+// name healthcare, HIPAA by name only 5), and the study sheets list the subject for those jobs.
 window.GLOSSARY = (window.GLOSSARY || []).concat([
   {
     "topic": "health",
@@ -15,9 +17,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "bi-ae"
     ],
     "imp": {
-      "support": "more",
-      "solutions": "more",
-      "analyst": "more",
+      "support": "less",
+      "solutions": "less",
+      "analyst": "less",
       "data-ai": "less",
       "bi-ae": "less"
     },
@@ -53,9 +55,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "bi-ae"
     ],
     "imp": {
-      "support": "more",
-      "solutions": "more",
-      "analyst": "more",
+      "support": "less",
+      "solutions": "less",
+      "analyst": "less",
       "data-ai": "less",
       "bi-ae": "less"
     },
@@ -91,9 +93,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "bi-ae"
     ],
     "imp": {
-      "support": "more",
-      "solutions": "more",
-      "analyst": "more",
+      "support": "less",
+      "solutions": "less",
+      "analyst": "less",
       "data-ai": "less",
       "bi-ae": "less"
     },
@@ -129,9 +131,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "bi-ae"
     ],
     "imp": {
-      "support": "more",
-      "solutions": "more",
-      "analyst": "more",
+      "support": "less",
+      "solutions": "less",
+      "analyst": "less",
       "data-ai": "less",
       "bi-ae": "less"
     },
@@ -140,8 +142,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "full": "Health Level Seven, version 2",
     "match": [
       "HL7 v2",
-      "HL7v2",
-      "HL7"
+      "HL7v2"
     ],
     "short": "The older standard for messages between hospital systems, such as an admission or a lab result, sent as text split into segments and fields.",
     "more": "Most hospital interfaces still run on it. The newer FHIR standard uses REST APIs instead of messages.",
@@ -169,9 +170,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "bi-ae"
     ],
     "imp": {
-      "support": "more",
-      "solutions": "more",
-      "analyst": "more",
+      "support": "less",
+      "solutions": "less",
+      "analyst": "less",
       "data-ai": "less",
       "bi-ae": "less"
     },
@@ -184,7 +185,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "electronic health record",
       "electronic health records"
     ],
-    "short": "The system where a provider keeps patient records, such as Epic or Cerner.",
+    "short": "The system where a provider keeps patient records, such as Epic or Oracle Health (formerly Cerner).",
     "more": "Other systems usually reach it through HL7 v2 messages, a FHIR API or a file export.",
     "ex": "A health software product reads appointments from the clinic's EHR over its FHIR API.",
     "vs": "Claims data comes from billing and shows what was paid. EHR data shows what happened in care.",

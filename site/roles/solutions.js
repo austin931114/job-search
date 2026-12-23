@@ -750,5 +750,5 @@ window.ROLES.push({
     "interview"
   ],
   "interviewNote": "Solutions and forward deployed, Solution design",
-  "interviewLead": "The rounds one by one, nine stories to fill in, ten vague problems, objections, role-plays and practice questions. The second guide is only about the design round: how to answer, 41 topics, follow-up questions and 23 prompts."
+  "interviewLead": "The rounds one by one, nine stories to fill in, ten vague problems, objections, role-plays and practice questions. The second guide is only about the design round: how to answer, 43 topics, follow-up questions and 25 prompts."
 });

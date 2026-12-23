@@ -2,7 +2,7 @@
 
 The second pass on the light system design round. It adds real interview reports, employers' own exercises, and what people used to prepare. This note holds the evidence. The study material is on the site.
 
-**To study, open the [interview guide](../site/interview.html) with `?guide=design`.** It has 41 topics in three levels, 23 design prompts with model answers, and practice questions. The study plan of the role "Solutions" has two steps for it. [Guide 20](20-light-system-design-2026-12-22.md) is still the longest version of the first 12 topics. Where the tags or numbers differ, use the site and this note, because they rest on more evidence and a stricter count.
+**To study, open the [interview guide](../site/interview.html) with `?guide=design`.** It has 43 topics in three levels, 25 design prompts with model answers, and practice questions. The study plan of the role "Solutions" has two steps for it. [Guide 20](20-light-system-design-2026-12-22.md) is still the longest version of the first 12 topics. Where the tags or numbers differ, use the site and this note, because they rest on more evidence and a stricter count.
 
 ## The short version
 

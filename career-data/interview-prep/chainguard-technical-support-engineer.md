@@ -5,22 +5,22 @@
 **Report:** [036](../reports/036-chainguard-2026-12-18.md)
 **Tracker:** #36, score 3.9/5, status Applied (as of 2026-12-23); applied 2026-12-18 ([4])
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (read as search summaries: 2 for this job, 2 for other Chainguard jobs), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 7 employer pages, 4 news and other (4 candidate reports in all, 2 of them from 2025 or 2026); plus 4 source entries that are files in this repository
+**Sources:** about 15 Glassdoor reviews (read as search summaries: 2 for this job; the rest for other Chainguard jobs, mostly pooled and not tied to single reviews), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports, 8 employer pages, 5 news and other (about 15 candidate reports in all, at least 2 of them from 2025 or 2026); plus 4 source entries that are files in this repository
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
-**Evidence strength:** Weak: Chainguard publishes no interview steps, and the only reports for this job are 2 Glassdoor reviews from 2025, seen as search summaries, that stop before the in-depth technical round.
+**Evidence strength:** Weak: Chainguard publishes no interview steps, the only reports for this job are 2 Glassdoor reviews from 2025, seen as search summaries, that stop before the in-depth technical round, and pooled summaries for other roles add only the general shape of the loop.
 
 ## The 15-minute version (More important)
 
-- Evidence is thin. Two 2025 Glassdoor reviews for this job, read only as search summaries, describe a recruiter call, a hiring manager interview (behavioral with light technical questions) and a technical assessment, with an in-depth technical interview planned after it ([15], [16]) [candidate reports only, 2]. The assessment's format is not reported, so ask the recruiter.
+- Evidence is thin. Two 2025 Glassdoor reviews for this job, read only as search summaries, describe a recruiter call, a hiring manager interview (behavioral with light technical questions) and a technical assessment, with an in-depth technical interview planned after it ([15], [16]) [candidate reports only, 2]. Across other Chainguard roles, search summaries describe a recruiter, then the hiring manager, then a practical step (a take-home, a mock call or a technical assessment), sometimes a senior leader at the end, over two to six weeks ([19]) [candidate reports only]. The assessment's format is not reported, so ask the recruiter.
 - The one skill to practice: debugging containers built on minimal images that often have no shell [inferred from JD]. Cover CrashLoopBackOff after a base image switch (a non-root user, a missing library), ImagePullBackOff (registry sign-in, pull tokens, entitlements), and `kubectl debug` with an ephemeral container.
 - Biggest gaps: no support title against 3+ years supporting enterprise customers, and about 1 year 7 months of Kubernetes and Helm against 3+ years with Linux, Docker and Kubernetes (as of 2026-12-18; [3]). Honest answer: "I have no support title. I ran Kubernetes and Helm platforms and built the classifier that cut support processing time 90% at Volvo Cars, and your posting asks people who are close to apply."
 - Decide your on-call answer now: the job includes an after-hours, weekend and holiday rotation (as of 2026-11-24; [1]). Ask how often it comes around.
 - For "why us": Support and Engineering are one organization with one reporting chain, support engineers can read the whole codebase, and Support already makes 25% of the fixes that need engineering work ([1]).
-- Both reports complain about follow-up, so ask for a timeline at each step ([15], [16]) [candidate reports only, 2 of 2].
+- Both reports complain about follow-up, so ask for a timeline at each step ([15], [16]) [candidate reports only, 2 of 2]. A Glassdoor summary says 48% of Chainguard candidates, across all roles, rate their interview positive; seen only in search text and not checked on the page ([19]).
 
 ## Interview steps, in order (More important)
 
-Typical: not published. Together the two reports show at least 4 steps after the application ([15], [16]), and a possible values talk would make 5 [inferred from JD]; time to offer not reported; one candidate waited more than two weeks between steps (as of 2025-12; [15]) [candidate reports only, 2].
+Typical: not published. Together the two reports show at least 4 steps after the application ([15], [16]), and a possible values talk would make 5 [inferred from JD]; time to offer not reported; one candidate waited more than two weeks between steps (as of 2025-12; [15]) [candidate reports only, 2]. Across other roles the loop runs two to six weeks, and some loops end with a senior leader, which supports the possible fifth step ([19]) [candidate reports only]. No hiring page exists: the careers page, this posting and the first 10 postings in Chainguard's Greenhouse feed have no interview text (as of 2026-12-23; [5], [1], [20]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -28,11 +28,12 @@ Typical: not published. Together the two reports show at least 4 steps after the
 | 2 | Hiring manager interview | Behavioral with some light technical questions | The hiring manager | How you work; basic container knowledge | [15] candidate report |
 | 3 | Technical assessment | Not reported: a lab, a take-home or a quiz | Not reported | Container and Kubernetes troubleshooting [inferred from JD] | [15] candidate report |
 | 4 | In-depth technical interview | Planned in one report, never held | Probably support engineers or engineering [inferred from JD] | Deeper troubleshooting | [15] candidate report |
-| 5 | Values or leadership talk | Possible; not reported | Not reported | The four values | [inferred from JD] |
+| 5 | Values or leadership talk | Possible; not reported for this job | A senior leader, as in some loops for other roles | The four values | [inferred from JD]; [19] candidate reports (other roles) |
 
 - In the review posted 2025-12-24, the candidate passed the hiring manager interview and the assessment and was promised the in-depth technical interview; two weeks later the hiring manager had left the company, and nothing more came. Rated average, negative, no offer. Its stated interview date (January 2024) does not fit its post date ([15]) [candidate reports only].
 - In the March 2025 review, a recruiter call with questions about the candidate's background ended in a generic rejection email; rated easy, negative, no offer ([16]) [candidate reports only]. A session on 2026-12-22 also counted 2 Glassdoor reports for this job family ([18]).
-- Other Chainguard jobs: customer success had a peer interview with two CSMs, then the recruiter and the hiring manager, with no presentation or case and about one to two hours of talks in all; an enterprise solutions engineer was asked to explain Docker containers to a non-technical person, then to a technical one (search summaries, dates not shown; [17]) [candidate reports only, 2].
+- Other Chainguard jobs: customer success had a peer interview with two CSMs, then the recruiter and the hiring manager, with no presentation or case and about one to two hours of talks in all; an enterprise solutions engineer was asked to explain Docker containers to a non-technical person, then to a technical one (search summaries, dates not shown; [17]) [candidate reports only, 2]. Pooled summaries for solutions engineer, sales engineer and customer success jobs add questions on handling a disagreement with an account executive and on a deal you closed; one sales loop had five rounds with account research and a mock discovery call, another about four weeks with five interviews and a panel presentation; experiences were mixed, from clear communication to ghosting, rushed interviews and a hiring manager who left mid-process (dates mostly not shown; [19]) [candidate reports only].
+- dataford.io says its Chainguard guide rests on 45 interview reports, with role guides for account executive, customer success engineer, marketing analytics and solutions engineer, and none for support; the page refused reads, so this is search text only ([21]) [prep-site retelling].
 - The careers page describes no steps. It says recruiting email comes only from @chainguard.dev addresses, and that Chainguard never asks for money (as of 2026-12-23; [5]).
 
 ## What each round tests, and how to prepare (More important)
@@ -46,7 +47,7 @@ Typical: not published. Together the two reports show at least 4 steps after the
 ### Hiring manager interview (More important)
 - Reported: behavioral with some light technical questions ([15]) [candidate reports only]. A search summary ties the difference between a container and an image to this job's process ([15]) [candidate reports only].
 - Likely questions [inferred from JD]: owning a hard issue until it was fixed; when and how you escalate; how you rank your own queue; how you explain a fix to someone who is not technical; on-call.
-- Follow-up depth: not reported; the one report gives only the format ([15]).
+- Follow-up depth: not reported for support; the one report gives only the format ([15]). The nearest signal is the solutions engineer asked to explain containers first to a non-technical person, then to a technical one ([17]) [candidate reports only].
 - A strong answer explains a container and an image in two plain sentences each, then tells [Capacity] Platform capacity at Volvo Cars for Kubernetes depth and [Efficiency] Support processing time at Volvo Cars for the support side.
 
 ### Technical assessment and in-depth technical interview (More important)
@@ -71,7 +72,7 @@ Typical: not published. Together the two reports show at least 4 steps after the
 - A strong answer says the order of checks out loud, changes one thing at a time, and ends with a customer update and a knowledge base note. Practice on public Chainguard images first, and present it as practice, as the evaluation report suggests ([3]).
 
 ### Values or leadership talk (Less important)
-- Not reported. Use the four values below [inferred from JD].
+- Not reported for this job. Some Chainguard loops for other roles end with a senior leader ([19]) [candidate reports only]. Use the four values below [inferred from JD].
 - Follow-up depth: not reported; no reports either way.
 
 ## Values and the behavioral round (More important)
@@ -125,13 +126,15 @@ In order of importance:
 - More important: [Terraform](../../site/subject.html?id=terraform) `terraform`: named in the requirements.
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: bugs and feature requests passed on to Engineering with evidence.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`: Linux is a requirement; read its logs when a container will not start.
+- More important: [Inside Linux: signals, open files and tracing](../../site/subject.html?id=linux-inside) `linux-inside`: the posting asks for 3+ years of Linux; why `docker stop` waits 10 seconds when the app runs as PID 1, and strace and /proc to see which file a process looks for and cannot open.
 - More important: [Git](../../site/subject.html?id=git) `git`: GitHub is named in the posting.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about EKS, a vulnerability scanner or a knowledge base tool you have not used.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: frontier models are among the tools the posting names.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`: the usual rounds, since Chainguard publishes none.
+- Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: an image that runs on a laptop but not in the customer's cluster is the works-only-here shape; no reports either way, and the posting does not name it.
 
 Missing from the site:
-- Package management and dynamic linking in minimal images: glibc versus musl, a binary that will not start because a shared library is missing, and the -dev variants that add a shell and a package manager. The Senior TSE posting names package management and dynamic linking ([10]); no subject covers them.
+- Package management and dynamic linking in minimal images: glibc versus musl, a binary that will not start because a shared library is missing, and the -dev variants that add a shell and a package manager. The Senior TSE posting names package management and dynamic linking ([10]); `linux-inside` shows strace finding a file that a program cannot open, but no subject covers shared libraries, glibc versus musl, or the -dev variants.
 - Why two vulnerability scanners report different CVE counts for one image, and how to explain the difference to a customer: a likely ticket [inferred from JD]; `docker` covers what a scan finds and what a clean scan does not prove, not why two scanners disagree.
 
 ## Gaps and how to answer them (Less important)
@@ -144,7 +147,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md (researched 2026-12-23). Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so every Glassdoor claim rests on search-result text. A claimed change in Chainguard's image signing format appeared only in search text and could not be checked, so this card leaves it out.
+Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md and, for sources 19 to 21, pass-2-group-4-canvas-capital-one-carrot-chainguard-chooch.md in the same folder (both researched 2026-12-23). The second pass searched 1point3acres, Zhihu and Xiaohongshu, and the open web with Mandarin terms, and found nothing on Chainguard. Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so every Glassdoor claim rests on search-result text. A claimed change in Chainguard's image signing format appeared only in search text and could not be checked, so this card leaves it out.
 
 1. Chainguard, "Technical Support Engineer, AMER - East" (Greenhouse posting, Req ID POS-002071), https://job-boards.greenhouse.io/chainguard/jobs/4728655006, first published 2026-11-24, read 2026-12-23 through the saved copy in [2]. employer page
 2. Repository file: career-data/jds/036-2026-12-18_chainguard_technical-support-engineer.md (saved copy of [1], fetched 2026-12-18), read 2026-12-23.
@@ -164,3 +167,6 @@ Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-c
 16. Glassdoor, Chainguard Technical Support Engineer review from March 2025, https://www.glassdoor.co.uk/Interview/Chainguard-Interview-E8067937-RVW95797754.htm, search-result text only, seen 2026-12-23. candidate report
 17. Glassdoor, Chainguard interview questions page (2 reviews for other jobs: customer success and enterprise solutions engineer), https://www.glassdoor.com.hk/Interview/Chainguard-Interview-Questions-E8067937.htm, search-result text only, dates not shown, seen 2026-12-23. candidate reports
 18. Repository file: research_notes/Support infra prep verification/web-api.md (counted 2 Glassdoor reports for this job family, 2026-12-22).
+19. Glassdoor, Chainguard reviews pooled from second-pass searches (15 distinct review links, 2 of them [15] and [16]), for example https://www.glassdoor.com/Interview/Chainguard-Interview-E8067937-RVW87684104.htm, https://www.glassdoor.com/Interview/Chainguard-Interview-E8067937-RVW83666030.htm and https://www.glassdoor.ie/Interview/Chainguard-Interview-E8067937-RVW103660702.htm; search-result text only, claims not tied to single reviews, dates mostly not shown, seen 2026-12-23. candidate reports
+20. Chainguard job board on Greenhouse, public API, https://boards-api.greenhouse.io/v1/boards/chainguard/jobs?content=true, first 10 postings (all sales and sales engineering, updated 2026-10-26 to 2026-12-16), read 2026-12-23 (first 100,000 of 1,007,808 characters); no interview text. employer page
+21. dataford.io, Chainguard interview guide, https://dataford.io/interview-guides/chainguard, search-result text only; the page refused two reads (HTTP 429) on 2026-12-23. news and other (prep site)

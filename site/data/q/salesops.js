@@ -236,7 +236,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "85% is actual as a share of forecast, not the error.",
       "This drops the division."
     ],
-    "s": "https://otexts.com/fpp3/accuracy.html",
+    "s": "https://otexts.com/fpp3/toolbox.html#sec-accuracy",
     "from": [
       "analyst-prep:so-07"
     ]
@@ -331,7 +331,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       1
     ],
-    "e": "Pick the survivor (master record) by a written rule, such as best status first, then an active owner, then oldest. Then fill blank fields on the survivor from the record being merged. In a Salesforce merge, related records move to the main (master) record, and its values win, even blank ones. In code, copy the phone onto the main record before merging; on the merge screen, pick the value to keep.",
+    "e": "Pick the survivor (master record) by a written rule, such as best status first, then an active owner, then oldest. Then fill blank fields on the survivor from the record being merged. In a Salesforce merge, related records move to the main (master) record, and in Apex its values win, even blank ones. In code, copy the phone onto the main record before merging; on the merge screen, pick the value to keep.",
     "w": [
       "Newer is not better; the customer history lives on A.",
       "",

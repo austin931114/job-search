@@ -108,6 +108,14 @@ window.ROLES.push({
       "minutes": 15,
       "guide": "ae-met",
       "who": "Recidiviz, Onebrief, Hilton"
+    },
+    {
+      "id": "python",
+      "name": "Python and pandas for analysts",
+      "tier": "less",
+      "minutes": 20,
+      "guide": "dai-py",
+      "who": "Analyst jobs whose posting asks for Python: 3 of 13 analyst postings require it, most often in fraud and risk. Live tasks are in the SQL and Python rounds guide."
     }
   ],
   "related": [

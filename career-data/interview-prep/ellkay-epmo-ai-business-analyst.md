@@ -17,7 +17,7 @@
 - The one thing to practice: one intake workflow on paper: the form fields, the rules (trigger, condition, action), where an AI step sorts or drafts, where a person reviews the exceptions, and the baseline you measure before and after. It covers the evaluation's three predicted questions: automating intake with human review of exceptions, proving time saved against a baseline, and a dashboard you built and who used it (as of 2026-12-21; [2]).
 - Biggest gap: the posting requires workflows built on a no-code or low-code platform and prefers advanced Asana; neither is in your CV [1] [2]. Honest answer, as the evaluation suggests: "Asana AI Studio is new to me. I build the same logic in code: a tool-calling agent in which a person approves each proposed edit, and a multi-agent chatbot that validates internal processes." [2]
 - "Why us" fact: ELLKAY, a healthcare data company in business since 2002, is building up AI. Its homepage sells "AI-ready" data infrastructure, and its open roles on 2026-12-23 include a Senior AI Engineer for LLM and agentic workflows and a Director of AIML Engineering ([3] [5] [6]). This role partners with the enterprise AI and engineering teams [1].
-- Expect a quick pace and weak follow-up: one candidate said the process felt rushed and the recruiter stopped replying ([10] [candidate reports only, 1 of about 5]). Send a short recap after each round ([15]). The posting had 824 applicants by 2026-12-21 [1].
+- Expect a quick pace and weak follow-up: one candidate said the process felt rushed and the recruiter stopped replying ([10] [candidate reports only, 1 of about 6]). Send a short recap after each round ([15]). The posting had 824 applicants by 2026-12-21 [1].
 
 ## Interview steps, in order (More important)
 
@@ -32,7 +32,7 @@ Typical: 2 or 3 rounds; about 2 weeks in one 2021 report, and about 4 weeks for 
 | 5 | Director | Not reported | A director | Not reported | [10] candidate report |
 | 6 | Checks | Timing not reported | HR | The application asked for an attestation covering background verification, credit and criminal records included, and consent to a monthly healthcare sanctions check | [2] |
 
-- A project manager review dated 2026-01-28 reported a positive experience, an accepted offer and average difficulty; a 2021 applicant reported about 2 weeks, no offer and a negative experience ([10] [candidate reports only, 2 of about 5]).
+- A project manager review dated 2026-01-28 reported a positive experience, an accepted offer and average difficulty; a 2021 applicant reported about 2 weeks, no offer and a negative experience ([10] [candidate reports only, 2 of about 6]).
 - Likely steps for this role [inferred from JD]: a recruiter screen; the Senior Director, ePMO; possibly a working session or case on an Asana workflow or a dashboard; possibly a meeting with the enterprise AI or engineering team the role partners with [1].
 
 ## What each round tests, and how to prepare (More important)
@@ -68,10 +68,11 @@ Typical: 2 or 3 rounds; about 2 weeks in one 2021 report, and about 4 weeks for 
 - Not reported for this role. A 2021 Data Migration Engineer took a technical written test after a first round on work history; its topics were not shown ([16] [candidate reports only; old; different role]). Changed on 2026-12-23: this card said no test was reported at ELLKAY, which is no longer accurate. The report is old and for an engineering role, so it does not show that the analyst loop has a test, and the posting names none [1]; that is why the tag stays Less important. Ask the recruiter whether a test or exercise comes before the case.
 - Follow-up depth: not reported; the topics of the 2021 test are unknown [16].
 
-## Values and the behavioral round (Less important)
+## Values and the behavioral round (More important)
 
+- Changed on 2026-12-23 from Less important: a work-situation question is reported for a project manager (Sep 2024), and under the owner's rule a round that reported questions show is tested is More important ([10] [candidate reports only]).
 - Six values on the careers page: Better Together; Empowerment Through Learning; Celebrating Every Perspective; The Hybrid Advantage (outcomes over hours); 20 Years of Integrity; Technology with Purpose (as of 2026-12-23; [3]).
-- No scoring method is published (as of 2026-12-23; [15]). A project manager candidate was asked about a general work situation and project methods ([10] [candidate reports only, 1 of about 5]).
+- No scoring method is published (as of 2026-12-23; [15] [19]). Project manager candidates were asked about a general work situation and project methods ([10] [candidate reports only, 2 of about 6]).
 - Stories to have ready [inferred from JD]:
   - The Hybrid Advantage, a measured result rather than hours worked: "[Efficiency] Support processing time at Volvo Cars".
   - Technology with Purpose, AI with a person in control: "[Agentic] Human-in-the-loop LLM agent at Proptimal".
@@ -100,7 +101,8 @@ Typical: 2 or 3 rounds; about 2 weeks in one 2021 report, and about 4 weeks for 
 Study sheet for the job family: [Business, sales or revenue operations](../../site/prepare.html?job=bizops) (the site files business analyst titles here; its pipeline, territory and lead routing subjects are sales work, which this posting does not name). Less important: the [Program or project manager](../../site/prepare.html?job=pm) sheet, for the project office side.
 
 In order of importance:
-- More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: requirements, acceptance criteria and a backlog; its longer text uses this ELLKAY posting as its process-mapping example.
+- More important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: requirements, acceptance criteria and a backlog; which project method you use is reported for ELLKAY project managers (Sep 2024, Jan 2026); its longer text uses this ELLKAY posting as its process-mapping example.
+- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting requires knowing how generative AI supports business operations, and asks for a prioritized backlog of automation ideas, baselines, adoption and value, and review of exceptions; this ranks use cases by value and risk, measures a rollout and names the reviews a risky use needs.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: AI Teammates, and keeping risky actions behind a person.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: its longer text covers no-code automation (Zapier, Make and n8n: triggers, actions, failed steps, and no-code versus code), the required skill you lack.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the honest answer for Asana AI Studio and Power BI; its longer text covers Power Automate flows (triggers, actions, connectors).
@@ -114,11 +116,13 @@ In order of importance:
 - More important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: analyzing delivery metrics, which the posting names, and explaining a change.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: prompting and human review are preferred skills.
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`: strong problem-solving is required; for an open case such as "automate our project intake".
+- More important: [Program sense: plan from a vague brief](../../site/subject.html?id=program-sense) `program-sense`: the posting prefers leading cross-functional initiatives and translating strategy into measurable goals; this turns a one-line brief into goals, workstreams, phases, metrics and risks. Its hardware part does not apply.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA, PHI, HL7 and FHIR. ELLKAY is a healthcare data company, and the posting names healthcare technology experience as a plus.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: preferred, and not in your CV.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: a preferred analytics tool.
+- More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the work-situation question reported for a project manager (Sep 2024).
+- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: a 2021 data role's first round covered work history and the job's basics.
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: how project office interviews run at other employers.
-- Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the work-situation questions reported for project managers.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why a project office role, and why healthcare data.
 - Less important: [Thank-you notes and follow-up](../../site/subject.html?id=hire-follow) `hire-follow`: one candidate said the recruiter stopped replying, and 824 people applied.
 
@@ -141,16 +145,20 @@ From the evaluation report (as of 2026-12-21; [2]):
 
 1. ELLKAY, "ePMO - AI Business Analyst" (ADP Workforce Now job 9201884565329_123, requisition 1425), https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=5154a6eb-14d1-4663-b31c-c91a4fc4a51a&ccId=19000101_000001&lang=en_US&jobId=9201884565329_123, posted 2026-12-17, read 2026-12-21; saved copy `career-data/jds/063-2026-12-21_ellkay_epmo-ai-business-analyst.md`. employer page
 2. Evaluation report 063, `career-data/reports/063-ellkay-2026-12-21.md`, 2026-12-21 (status line updated 2026-12-22). local file
-3. ELLKAY, careers and values, https://www.ellkay.com/careers, read 2026-12-23. employer page
+3. ELLKAY, careers and values, https://www.ellkay.com/careers, read 2026-12-23, twice (listings through ADP; no hiring steps, timelines, tests or fraud warnings). employer page
 4. ELLKAY, news page, https://www.ellkay.com/news, no dates shown, read 2026-12-23. employer page
 5. ELLKAY, "ELLKAY Names Ajay Kapare CEO", https://www.ellkay.com/news/pr-ellkay-ajay-kapare-ceo-2025, published 2025-03-03, read 2026-12-23. employer release
 6. ELLKAY, homepage, https://www.ellkay.com/, read 2026-12-23. employer page
 7. Syndicated PR Newswire copy, "ELLKAY Appoints Lucky Singh as Chief Technology Officer", https://lifestyle.folsomlocalnews.com/?p=665570, dated 2026-05-13 in the search summary; page rate-limited 2026-12-23. employer release (search summary)
 8. ELLKAY, "ELLKAY President & CEO Joins White House Health IT Summit", https://www.ellkay.com/news/ellkay-president-ceo-joins-white-house-health-it-summit, dated 2025-07-31 in the search summary; page rate-limited 2026-12-23. employer release (search summary)
 9. Healthcare IT Today, "Trust and interoperability: how ELLKAY is connecting Canadian healthcare", https://www.healthcareittoday.com/2026/07/08/trust-and-interoperability-how-ellkay-is-connecting-canadian-healthcare/, published 2026-07-08; page rate-limited 2026-12-23. news (search summary)
-10. Glassdoor, ELLKAY interview pages seen as search summaries only, https://www.glassdoor.com/Interview/ELLKAY-Interview-Questions-E280682.htm (returned an error when fetched), https://www.glassdoor.ca/Interview/ELLKAY-Interview-E280682-RVW53493703.htm, https://www.glassdoor.fr/Entretien/ELLKAY-Entretien-E280682-RVW92451516.htm and https://www.glassdoor.ie/Interview/ELLKAY-Interview-E280682-RVW92292262.htm, seen 2026-12-23. candidate reports (search summaries)
-11. Dataford, ELLKAY project manager interview guide, https://dataford.io/interview-guides/ellkay/project-manager, seen as a search summary 2026-12-23. third-party guide (not counted as a candidate report)
+10. Glassdoor, ELLKAY interview pages seen as search summaries only, https://www.glassdoor.com/Interview/ELLKAY-Interview-Questions-E280682.htm (returned an error when fetched), https://www.glassdoor.ca/Interview/ELLKAY-Interview-E280682-RVW53493703.htm, https://www.glassdoor.fr/Entretien/ELLKAY-Entretien-E280682-RVW92451516.htm and https://www.glassdoor.ie/Interview/ELLKAY-Interview-E280682-RVW92292262.htm, seen 2026-12-23; a second search the same day also showed https://www.glassdoor.co.in/Interview/ELLKAY-Interview-Questions-E280682.htm and https://www.glassdoor.ie/Interview/ELLKAY-Interview-Questions-E280682.htm (the January 2026 project method question). candidate reports (search summaries)
+11. Dataford, ELLKAY project manager interview guide, https://dataford.io/interview-guides/ellkay/project-manager, 2026, seen as a search summary 2026-12-23 (it also suggests preparing on HIPAA and tools such as Jira or Trello, and the summary warned the page carries unrelated text). third-party guide (not counted as a candidate report)
 12. Asana, "Asana Announces New AI Teammates: Collaborative Agents That Deliver Results", https://asana.com/press/releases/pr/asana-announces-new-ai-teammates-collaborative-agents-that-deliver-results, no date on the page (2025-09-25 per a search summary), read 2026-12-23. vendor release
 13. Computerworld, "Asana puts AI teammate agents to work", https://www.computerworld.com/article/4063082/asana-puts-ai-teammate-agents-to-work.html, 2025, seen as a search summary 2026-12-23. news (search summary)
 14. Asana community forum, "Introducing AI Teammates", https://forum.asana.com/t/introducing-ai-teammates-collaborative-ai-agents-that-deliver-outcomes/1099059, seen as a search summary 2026-12-23. vendor forum (search summary)
 15. Research notes for this card, `research_notes/Employer interview cards Acquia to ELLKAY/group-6-coresite-dataiku-dune-ecrs-ellkay.md`, 2026-12-23. local file
+16. Glassdoor, ELLKAY Data Migration Engineer page (interviewed Dec 2021, through an employee referral, about 4 weeks; a first round on work history, then a technical written test), https://www.glassdoor.com.au/Interview/ELLKAY-Data-Migration-Engineer-Interview-Questions-EI_IE280682.0,6_KO7,30.htm, seen 2026-12-23. candidate report (search summary; old)
+17. ELLKAY, FAQ, https://www.ellkay.com/faq, read 2026-12-23 (product topics only; nothing on careers or interviews). employer page
+18. Prep pages, not counted as candidate reports: InterviewQuery, ELLKAY business analyst guide (dated 2025 in its title), https://www.interviewquery.com/interview-guides/ellkay-business-analyst (search summary; HTTP 429 on a direct read); AmbitionBox, https://ambitionbox.com/interviews/ellkay-interview-questions (search summary; one entry, a different role, updated Oct 2024); InterviewQuery's ELLKAY business intelligence and general guides and a 2026 PracHub software engineer guide (titles only). All seen 2026-12-23; nothing on this card rests on them. prep sites
+19. Second-pass research notes, `research_notes/Employer interview cards Acquia to ELLKAY/pass-2-group-6-coresite-dataiku-dune-ecrs-ellkay.md`, 2026-12-23 (reported questions, follow-up depth, the Mandarin search and the employer prep page search). local file

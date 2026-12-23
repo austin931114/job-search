@@ -5,13 +5,13 @@
 **Report:** [146](../reports/146-chooch-2026-12-22.md)
 **Tracker:** #146, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-23 with a cover note ([3], [4])
 **Researched:** 2026-12-23
-**Sources:** 1 Glassdoor review (read as a search summary; 2022, a different job), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 6 employer pages, 4 news and other (1 candidate report in all, 0 of them from 2025 or 2026); plus 3 source entries that are files in this repository
+**Sources:** 1 Glassdoor review (read as a search summary; an April 2022 interview for a different job, in a review that appears to be dated 2024-03-22), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports, 6 employer pages, 4 news and other (1 candidate report in all, 0 of them from 2025 or 2026); plus 3 source entries that are files in this repository
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
-**Evidence strength:** Weak: the posting lists no process, and the only candidate report is a 2022 Glassdoor review for an ML Ops job in Istanbul, read as a search summary.
+**Evidence strength:** Weak: neither this posting nor Chooch's 10 other Workable postings describe a process, and the only candidate report in English or Mandarin is a Glassdoor review of an April 2022 interview for an ML Ops job in Istanbul, read as a search summary.
 
 ## The 15-minute version (More important)
 
-- Evidence is thin. No candidate report exists for this job or for Chooch's current engineering team, and the posting lists no process (as of 2026-12-23; [1], [12]). Every step on this card is [inferred from JD].
+- Evidence is thin. No candidate report exists for this job or for Chooch's current engineering team, in English or Mandarin, and none of Chooch's 11 Workable postings describes interview steps (as of 2026-12-23; [1], [5], [12]). Every step on this card is [inferred from JD].
 - The job has two halves: take over an existing Django, React, Celery and PostgreSQL platform and ship on it with Helm releases on Kubernetes; and work directly with hospital supply-chain and IT staff on requirements, PAR and ERP integrations, and incidents (as of 2026-12-20; [1]).
 - Practice, from the evaluation report: reading a PostgreSQL query plan and adding an index; rolling out a change to one hospital tenant behind a feature flag; Django models, DRF serializers and migrations; a Celery scheduled job; and one production incident you wrote up ([3]).
 - Biggest gap: Django, DRF, Celery and TypeScript are not in your CV ([3]). Honest answer: "Django is new to me. I have used SQLAlchemy and Alembic for the ORM and migrations, which carry over, and my strength is the delivery half: Kubernetes, Helm, CI/CD and Azure."
@@ -20,7 +20,7 @@
 
 ## Interview steps, in order (More important)
 
-Typical: not published. The steps below are inferred, three to five rounds; time to offer not reported (as of 2026-12-23; [1]). The one candidate report, for a 2022 ML Ops job in Istanbul, describes a friendly process that felt like a conversation, about two weeks long, ending in an offer the candidate declined ([12]) [candidate reports only, 1; 2022 source, a different job, may not apply].
+Typical: not published. The steps below are inferred, three to five rounds; time to offer not reported (as of 2026-12-23; [1]). The one candidate report, for an ML Ops job in Istanbul, describes an April 2022 interview: a friendly process that felt like a conversation, about two weeks long, ending in an offer the candidate declined ([12]) [candidate reports only, 1; 2022 interview, a different job, may not apply]. Corrected on 2026-12-23: this card called it a 2022 review; a second search shows the review itself dated 2024-03-22, likely its posting date, for the April 2022 interview ([12]).
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
@@ -30,7 +30,7 @@ Typical: not published. The steps below are inferred, three to five rounds; time
 | 4 | Customer scenario | Not reported | Not reported | Requirements from a hospital supply-chain lead, or an incident | [inferred from JD] |
 | 5 | Leadership talk | Not reported | The CEO or another leader [inferred from JD] | Judgment and fit with a small company | [inferred from JD] |
 
-- Whether there is a live coding test, a take-home or a paid trial is not reported. The evaluation report notes that the posting mentions no coding test ([3]).
+- Whether there is a live coding test, a take-home or a paid trial is not reported. The evaluation report notes that the posting mentions no coding test ([3]), and none of Chooch's 11 Workable postings mentions interview steps, a coding test, a paid trial or background checks; this one is the only posting that mentions hiring at all, in its travel line (read 2026-12-23; [5]).
 - Chooch had 11 open jobs on Workable on 2026-12-23 ([5]):
   - this job; a Backend Software Engineer (Integrations), a DevOps / Cloud Engineer and a Frontend Engineer (Product UI), all remote US and posted 2026-12-17;
   - three on-site Field Deployment Technicians (San Francisco, Los Angeles, and Cary, NC) and a Healthcare Field Implementation Specialist (San Francisco);
@@ -121,6 +121,7 @@ In order of importance:
 - More important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: data migrations on a live database.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: taking over an existing codebase safely.
 - More important: [Release strategies and rollback](../../site/subject.html?id=release) `release`: staged rollouts with customer sign-off.
+- More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: the 90-day goal is to lead a customer rollout or integration, with customer sign-off and current onboarding notes; go or no-go criteria, cutover, rollback and hypercare.
 - More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: JavaScript, TypeScript and React basics, a must-have; your CV has React but no TypeScript project.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: how to answer about Django and Celery, which you have not used; Django is a must-have.
 - More important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: CI/CD is a must-have: GitHub Actions and preview builds.
@@ -139,12 +140,13 @@ In order of importance:
 - Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how FDE loops run elsewhere, since Chooch publishes none.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: ERP counts against Chooch's counts.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`: a talk with the CEO of a small company.
+- Less important: [Demand forecasting and S&OP](../../site/subject.html?id=demand) `demand`: the product flags replenishment needs, and its forecasts by item and location feed safety stock; the posting names replenishment only as a nice-to-have, and forecasting not at all.
 
 Missing from the site:
 - Django and Django REST Framework: models, serializers, views, the ORM and migration files. The backend is Django ([1]); `worktools` covers only how to answer about a tool you have not used, and `db-change` covers changing a big table, not Django's migrations.
 - Celery: workers, a message broker, beat schedules, retries and tasks that are safe to run twice. Daily rollups run on Celery schedules ([1]); `pipes` covers a daily load, not Celery itself.
 - An OpenAPI contract with generated TypeScript client types (drf-spectacular). The typed API contract is in the posting ([1]); `langs` now covers JavaScript, TypeScript and React basics, but no subject covers API contracts or generated clients.
-- Hospital supply chain basics: PAR and min/max levels, the ERP and MMIS as the system of record, and how a replenishment order flows. The customer round will use these ([7], [11]); `dc-supply` covers reorder points and freight, and `health` covers patient data rules, not hospital supply rooms.
+- Hospital supply chain basics: PAR and min/max levels, the ERP and MMIS as the system of record, and how a replenishment order flows. The customer round will use these ([7], [11]); `dc-supply` covers reorder points and freight, `demand` covers forecasts by item and location for replenishment, and `health` covers patient data rules, but none covers hospital supply rooms.
 - Computer vision in production: camera feeds, images taken on a schedule, model confidence, and why a camera count can disagree with a manual or ERP count. The product runs on this ([10]); no subject covers it.
 
 ## Gaps and how to answer them (Less important)
@@ -160,19 +162,19 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md (researched 2026-12-23). Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so the Glassdoor claim rests on search-result text.
+Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md and, for the re-checks of [5] and [12], pass-2-group-4-canvas-capital-one-carrot-chainguard-chooch.md in the same folder (both researched 2026-12-23). The second pass searched 1point3acres, Zhihu and Xiaohongshu, and the open web with Mandarin terms, and found nothing on Chooch. Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so the Glassdoor claim rests on search-result text.
 
 1. Chooch, "Forward Deployed Engineer - Inventory Control Tower" (Workable posting), https://apply.workable.com/chooch/j/9EB8AE3D06, published 2026-12-20, read 2026-12-23 through the saved copy in [2]. employer page
 2. Repository file: career-data/jds/146-2026-12-22_chooch_forward-deployed-engineer.md (saved copy of [1], fetched 2026-12-22 from Workable), read 2026-12-23.
 3. Repository file: career-data/reports/146-chooch-2026-12-22.md (evaluation report, 2026-12-22; status line 2026-12-23), read 2026-12-23.
 4. Repository file: career-data/data/applications.md, row 146 (tracker), read 2026-12-23.
-5. Workable, job data for Chooch (all open jobs), https://apply.workable.com/api/v1/widget/accounts/chooch?details=true, read 2026-12-23. employer page
+5. Workable, job data for Chooch (all 11 open jobs), https://apply.workable.com/api/v1/widget/accounts/chooch?details=true, read 2026-12-23 and read again in the second pass; no posting describes interview steps. employer page
 6. Henry Schein, "Henry Schein and Chooch AI Bring Full-Service AI Inventory Management to Health Systems" (press release PDF), https://s21.q4cdn.com/686911487/files/doc_news/2026/Oct/06/Henry_Schein_Press-Release_Chooch_10-6-26.pdf, 2026-10-06, read 2026-12-23. news and other (partner press release)
 7. Chooch, hospital inventory management page, https://chooch.com/solutions/hospital-inventory-management, read 2026-12-23. employer page
 8. AI Magazine (GlobeNewswire), "Chooch AI wins Decision Intelligence Innovation Award in 2026 AI Breakthrough Awards Program", https://aimagazine.com/globenewswire/3317689, 2026-06-25, search-result text only, seen 2026-12-23. employer page (press release)
 9. TechCrunch, "Computer vision startup Chooch.ai scores $20M Series A", https://techcrunch.com/2020/11/16/computer-vision-startup-chooch-ai-scores-20m-series-a/, 2020-11-16, search-result text only, seen 2026-12-23 (older source, fact unchanged). news
 10. Chooch, healthcare inventory management PDF, https://www.chooch.com/wp-content/uploads/2026/06/healthcare-inventory-management-v2.pdf, uploaded June 2026, search-result text only, seen 2026-12-23. employer page
 11. Chooch, product tour, https://www.chooch.com/product-tour/, search-result text only, seen 2026-12-23. employer page
-12. Glassdoor, Chooch interview review (ML Ops Engineer, Istanbul, 2022), https://www.glassdoor.com/Interview/Chooch-Interview-E4423806-RVW85596663.htm, search-result text only, seen 2026-12-23. candidate report
+12. Glassdoor, Chooch interview review (ML Ops Engineer, Istanbul; interview April 2022, review apparently dated 2024-03-22), https://www.glassdoor.com/Interview/Chooch-Interview-E4423806-RVW85596663.htm, and the questions page, https://www.glassdoor.ca/Interview/Chooch-Interview-Questions-E4423806.htm, search-result text only, seen 2026-12-23 in two searches. candidate report
 13. Marquis Who's Who press release on Chooch's CEO, https://markets.financialcontent.com/fourptsmedia.kutv/article/accwirecq-2025-7-29-marquis-whos-who-honors-anubhav-saxena-for-creating-a-global-impact-through-technology-and-purpose, 2025-07-29, search-result text only, seen 2026-12-23. news and other (press release)
 14. CB Insights, Chooch people page, https://www.cbinsights.com/company/chooch-intelligence-technologies/people, search-result text only, seen 2026-12-23 (lists a co-founder as CEO; likely out of date). news and other (aggregator)
