@@ -140,7 +140,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "Yes, Outreach tries any 5xx response again with growing pauses for 24 hours, so the events will arrive without any work on their side",
       "Yes, but only if the webhook was created with `payloadVersion: 2`",
       "No, Outreach does not retry on HTTP status codes, so the customer should re-read the changed records through the API",
-      "Yes, but each event is sent again only once, five minutes after the first try"
+      "No, and the changes from those 20 minutes cannot be recovered"
     ],
     "a": [
       2
@@ -150,7 +150,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "There is no status code retry, so nothing is resent after a 500.",
       "Payload version 2 adds the values before the change; it does not change retries.",
       "",
-      "Only network failures are tried again, with 4 attempts in all, one second apart. A 500 is not."
+      "The records still hold those changes, so reading them through the REST API fills the gap."
     ],
     "s": "https://developers.outreach.io/api/webhooks/",
     "from": [
@@ -325,7 +325,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "o": [
       "Affirm does not resend webhook events, so they should read the transactions through the API to update their system",
       "Affirm resends events automatically once the endpoint returns 200",
-      "Affirm resends the events of that hour if the merchant sends the checkout IDs to Merchant Help within 30 days of the outage",
+      "The events from that hour are lost, so the merchant must cancel those orders and ask each shopper to check out again",
       "Events are queued for 5 minutes and then resent once"
     ],
     "a": [
@@ -335,7 +335,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "w": [
       "",
       "There is no automatic resend; a later 200 does not bring back missed events.",
-      "There is no resend, with or without the IDs. The merchant reads each transaction through the API.",
+      "A missed webhook cancels nothing at Affirm. Reading each transaction through the API shows its current status.",
       "The 5 minute figure is the suggested age limit for rejecting old signed requests, not a resend queue."
     ],
     "s": "https://docs.affirm.com/developers/docs/webhook-best-practices",
