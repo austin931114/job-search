@@ -1,4 +1,4 @@
-Not submitted yet (prepared 2026-12-23 for the owner's batch 5).
+Submitted 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Lever: Application submitted! (thanks page).
 
 # Application draft: PointClickCare, Database Analyst, Data Operations (SQL Server), remote US
 

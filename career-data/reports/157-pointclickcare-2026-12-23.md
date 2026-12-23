@@ -13,7 +13,7 @@
 **Closing date:** not stated. Created on Lever 2026-12-22, listed on 2026-12-23.
 **PDF:** output/157-pointclickcare-db-analyst-cv-yong-nan-chang-2026-12-23.pdf
 **Batch ID:** 157
-**Status:** Evaluated 2026-12-23; not submitted yet.
+**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Lever
 
 **Apply.** A remote SQL Server data role on a small senior team that fixes and imports customer data for a health record product. Pay sits right on your target. Your SQL Server ETL and warehouse work at Yatta Ops, your data quality checks and your stakeholder work fit. The risks are a required screening question that asks for 3+ years of writing SQL in Microsoft SQL Server, no healthcare data, and an on-call rotation. Lowered from the quick 4.2 after reading that question.
 
