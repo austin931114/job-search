@@ -2,7 +2,7 @@
 
 Card file names are fixed here; write each card to career-data/interview-prep/{card}.md.
 
-| Group | Row | Applied | Company | Role | Score | Status | Report | Legitimacy | Card | URL |
+| Group | Row | Row date (evaluated; the Notes column has the applied date) | Company | Role | Score | Status | Report | Legitimacy | Card | URL |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | 148 | 2026-12-22 | Acquia | Cloud Financial Analyst (FinOps) | 3.5/5 | Applied | career-data/reports/148-acquia-2026-12-22.md | High Confidence | acquia-cloud-financial-analyst-finops | https://job-boards.greenhouse.io/acquia/jobs/8488139 |
 | 1 | 93 | 2026-12-22 | Adaption | GTM Engineer | 3.5/5 | Applied | career-data/reports/093-adaption-2026-12-22.md | High Confidence | adaption-gtm-engineer | https://jobs.ashbyhq.com/adaption/86d5de09-a990-4bbf-90df-ae8243d650a3 |
