@@ -90,7 +90,7 @@ Replace "the rule text could not be read" with section 4, sharpen the recruiter 
 - Recruiter question to replace question 5 (wording set in review on 2026-12-23): "Would this role take part in CMMC Level 2 assessments, and what background investigation would that need?" Basis: [32 CFR 170.9](https://www.law.cornell.edu/cfr/text/32/170.9).
 - The risk section can say: Tier 3 is a background investigation, not a security clearance, and the open question is whether the PM counts as taking part in Level 2 assessments.
 - New question for the card: a mistake you made and what you learned [candidate reports only] (section 3).
-- Built In lists a reposted junior Tevora PM job at $69K to $80K, date not shown; keep the card's pay from the current posting, $72,384 to $85,000 (search summary, 2026-12-23; [Built In](https://builtin.com/job/project-manager/7262813)).
+- Built In lists an earlier posting of the same Project Manager (Level 1) job, hybrid in Irvine or Fairfax, at $69K to $80K; Built In says it was removed on 2025-12-01. Keep the card's pay from the current posting, $72,384 to $85,000 (review, read 2026-12-23; [Built In](https://builtin.com/job/project-manager/7262813)).
 - Coverage line for the card: 1point3acres 0 (searched), Blind 0 interview posts (searched), LeetCode 0 (searched), Glassdoor about 2 new (none for a PM, none from 2025 or 2026), Reddit and Indeed not searched (blocked).
 
 ### Inferences

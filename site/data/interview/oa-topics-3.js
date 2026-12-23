@@ -27,7 +27,7 @@
           ["Capital One and ElevenLabs", "No published rule found. Ask before each round [[c1_expect]]"]
         ]
       },
-      why: "Most employers in your tracker that publish a rule ban AI unless a round allows it. The exceptions are Coinbase, whose engineering loop now expects AI at every stage, and Clipboard, which encourages it in its take-home [[cb_blog_ai clip_job]]. Where a penalty is stated, as at Twilio, Bold Orange and Micron, it is disqualification, while Snowflake, Appian and Navy Federal state none. A mistake here can end a candidacy, so it matters for every role.",
+      why: "Most employers in your tracker that publish a rule ban AI unless a round allows it. The exceptions are Coinbase, whose engineering loop now expects AI at every stage, Clipboard, which encourages it in its take-home [[cb_blog_ai clip_job]], and Sardine, which encouraged AI assistants in a coding interview format it was trying in 2025 [[sardine_blog]]. Where a penalty is stated, as at Twilio, Bold Orange and Micron, it is disqualification, while Snowflake, Appian and Navy Federal state none. A mistake here can end a candidacy, so it matters for every role.",
       more: [
         "**Outside your tracker, the same split.** Meta allows AI in one of its two onsite coding rounds since October 2025, Canva in an AI-assisted coding screen since June 2025, while Goldman Sachs bans any outside source, ChatGPT and Google included, in its HireVue interviews. [[meta_hi canva fortune_gs]]",
         "**In-person rounds are back.** Google, McKinsey and Cisco have added in-person rounds to check remote screens. [[entrepreneur heise]]"
@@ -236,13 +236,13 @@
           ["Face, tone or background tricks for HireVue's AI", "The AI scores the transcript only [[hv_explain]]"],
           ["Practice copies of HireVue's games", "HireVue says they can't be tried in advance. Read the directions instead [[hv_games_blog]]"],
           ["HireVue at Amazon in the US, and Amazon's software engineer test", "Amazon limits HireVue to some roles in Europe, the Middle East and Africa, and ties the software engineer test to software engineer roles [[amazon_faq]]"],
-          ["Leidos's Vervoe interview", "Reported only for Australian graduates, and US analyst reports show no test [[leidos_us leidos_au]]. Lumen's Vervoe test is a different matter: see the topic \"Vervoe: a skills test that mixes video, writing and code\""],
+          ["Leidos's Vervoe interview", "Reported only for Australian graduates [[leidos_au]]. US financial analyst reports describe a group case, and one from March 2026 an Excel question, but no online test [[leidos_us cards]]. Lumen's Vervoe test is a different matter: see the topic \"Vervoe: a skills test that mixes video, writing and code\""],
           ["Cappfinity's 2026 platform", "Built for developing existing leaders. The release doesn't mention hiring [[cappfinity]]"]
         ]
       },
       why: "Tagged Can skip only where a source shows that a test doesn't reach you or doesn't cover the topic.",
       more: [
-        "**Still in scope, though unreported:** any test at the about 35 employers from A to E that the search never reached, and the full depth of any test where you choose profiles or skill areas. A test that went unreported can still arrive."
+        "**Still in scope, though unreported:** any test that an employer sends without anybody having reported it, and the full depth of any test where you choose profiles or skill areas. The topic \"Test steps at your other employers, from their cards\" lists what the employer cards found. [[cards]]"
       ],
       breaks: [
         "Skipping a test because no candidate wrote about it.",

@@ -278,7 +278,7 @@ window.PATHS = {
         { id: 'recruiter', kind: 'recruiter' },
         { id: 'stats', name: 'Statistics and machine learning', what: 'Experiments, p-values, overfitting, precision and recall, and how you split data. Explain each one in plain words first.', more: ['stats', 'ml'], less: ['aieval', 'explain', 'rag', 'reconcile'], review: ['analytics', 'bi'] },
         { id: 'code', review: ['coding'], name: 'SQL and Python', what: 'Queries on a few tables, and a small task on a messy file.', more: ['sql', 'code-data'], less: ['code-puzzle', 'code-read', 'model'] },
-        { id: 'case', name: 'Case: a metric, a test or a model', short: 'Case', what: 'A number moved, or somebody wants a model. Split the question into parts before you name a method.', more: ['bizcase', 'metrics', 'stats'], less: ['dash', 'vague', 'credit', 'design-defend', ['ind-fin', 'For a bank, lender, payments or insurance employer.']], review: ['analytics', 'bi'] },
+        { id: 'case', name: 'Case: a metric, a test or a model', short: 'Case', what: 'A number moved, or somebody wants a model. Split the question into parts before you name a method.', more: ['bizcase', 'metrics', 'stats'], less: ['dash', 'vague', ['credit', 'More important for Capital One and other card lenders: all 5 card portfolio cases in research note 46 (rows ST-025 and ST-121 to ST-124) come from Capital One data scientist rounds.'], 'design-defend', ['ind-fin', 'For a bank, lender, payments or insurance employer.']], review: ['analytics', 'bi'] },
         { id: 'takehome', kind: 'takehome', less: ['stats', 'explain', 'quality'] },
         { id: 'final', kind: 'final' }
       ] },

@@ -152,12 +152,14 @@ More important, in order:
 - `rounds-pm` (Program manager interviews, employer by employer).
 - `plan` (Scope, schedule and critical path), `pm-risk` (Risk, issues and change control) and `pm-people` (Stakeholders and status reports): planning, risks, influence without authority, communications.
 - `pm-agile` (Agile, Scrum and requirements): the PDLC and requirements definition.
-- `vague` (Break down a vague problem): "bringing structure to ambiguity".
+- `vague` (Break down a vague problem): the posting asks for structure in ambiguous work.
 - `pilot` (Proof of concept, business case and questionnaires) and `bizcase`: business cases and evaluating opportunities.
 - `metrics` and `dash`: operational metrics for a product organization.
 - `health` (Healthcare data and privacy rules): healthcare is a required background.
+- `ind-health` (Healthcare: who pays whom, health data and the 2027 deadlines): how health plans, Quest's buyers, earn and spend money; nothing on network adequacy.
+- `hire-pay` (The pay question, Virginia's pay law and market pay): pay is not posted, and the form already asked for a figure (added 2026-12-23).
 - `takehome` and `explain`: a case or presentation is in the printed process.
-- `ai-tools` (AI tools, in the interview and at work) and `agents` (Agents that act, and their limits): "agentic AI" is named twice.
+- `ai-biz` (AI at work: use cases, value and rules), `ai-tools` (AI tools, in the interview and at work) and `agents` (Agents that act, and their limits): agentic AI is named twice.
 - `leader` (The talk with a founder or a senior leader): CPO and executive final.
 - `stories` and `why`.
 
@@ -172,26 +174,27 @@ Can skip: none. No report shows that a Quest round leaves any of these out.
 Missing from the site (grep of `site/data/`, 2026-12-23):
 - Product operations as a job: what product ops owns (planning cadence, tools, product data, roadmap communication, intake of client requests). "Product operations" appears nowhere.
 - The product development life cycle with stage gates (discovery, opportunity assessment, build, commercialization, post-launch review). "PDLC" appears nowhere.
-- Prioritization frameworks: RICE, WSJF, cost of delay, MoSCoW. None appears (the "RICE" hits are inside other words).
+- Prioritization frameworks: RICE does not appear (the "RICE" hits are inside other words). Since this note was first written, WSJF and cost of delay appear in the topic "Pushing back: urgent requests, conflicting dashboards, and Excel habits" (`pm-people`), and MoSCoW is a term card under `pm-agile` (checked 2026-12-23).
 - Portfolio reviews, quarterly planning and OKRs. "OKR" and "portfolio review" appear nowhere.
 - Network adequacy and provider data: Medicare Advantage time and distance standards, HSD tables, triennial reviews, Medicaid wait-time rules, provider directory accuracy. None appears; the `health` subject covers HIPAA and health data standards only.
-- Product investment math: NPV appears nowhere (payback does, in case material).
+- Product investment math: now covered by the topic "A required return, payback and NPV" in `bizcase` (checked 2026-12-23).
 
 ## 9. Risks for this candidate
 
 - Travel: in-person interviews, orientation and quarterly meetings in Overland Park, KS (form wording, report 200).
 - No healthcare, payer or provider background; the form asks about it twice (report 200).
 - 3+ years in product, operations or program roles is a gap; the candidate's product owner work is the closest match (report 200).
-- Pay not posted (report 200).
-- Long processes reported: at least 6 group rounds in one 2025 report [candidate reports only].
+- Pay not posted, and the form required a salary figure; for what was entered, check the tracker note (report 200; application form).
+- References: SkillSurvey checks come before the final (posting); one 2024 candidate needed five references, three of them former managers [candidate reports only; not re-read].
+- Long processes reported: at least 6 remote panels in one 2025 report, 28 days in a 2026 one [candidate reports only; not re-read].
 - AI-written interview summaries and resume matching are used; cameras must be on (posting).
 
 ## Coverage
 
-- Candidate reports counted: Glassdoor 5 Quest reports seen only as search-result summaries (2026: 1; 2025: 2; 2019: 2). Of these, 3 are from 2025 or 2026. Product operations reports at other employers: 2 items from a Glassdoor question collection (dates not shown). None of the Quest reports is for a product role.
+- Candidate reports counted: Glassdoor lists 18 Quest reports (2026: 2; 2025: 2; 2024: 2; 2023: 4; 2022 and earlier: 8), read 2026-12-23; 5 were first seen as search-result summaries; none was re-read through a search summary for the 2026-12-23 review, so all are not re-read. 4 are from 2025 or 2026. Product operations reports at other employers: 2 (Circles, posted 2025-05-13; Rightway, posted 2024-07-16; only the 45-minute case was re-checked, through a search summary). The only product-team report at Quest is the 2020 Product Designer's.
 - Mandarin sources: "Quest Analytics 面经" searched once; the result summarized the Glassdoor reports; no 1point3acres posts.
 - Not searched or not found: Blind, Reddit, LeetCode Discuss, Indeed, Comparably (not searched separately).
 - Employer pages read: careers, about, the Lever board, the posting, Affiliation Insights news.
-- Other sources: Vestar release; PR Newswire on the CMS contract; BioSpace (2018); Retail Banker International (the other Quest Analytics); YesPress timeline (aggregator); CMS Medicare Advantage guidance PDF (pages 1 to 6); Medicaid applicability chart; Georgetown CCF.
-- Sparse: any product role interview at Quest; the case format; which steps are in person; the 2025 buyer.
-- Missing site topics: product operations as a job; the PDLC with stage gates; prioritization frameworks; portfolio reviews, quarterly planning and OKRs; network adequacy and provider data; NPV for product investments.
+- Other sources: Vestar release; PR Newswire on the CMS contract; BioSpace (2018); Retail Banker International (the other Quest Analytics); YesPress timeline (aggregator); CMS Medicare Advantage guidance PDF (pages 1 to 6); eCFR 42 CFR 422.116 (through the eCFR API, 2026-12-23); Medicaid applicability chart; Georgetown CCF.
+- Sparse: any product operations or product manager interview at Quest; the case format; which steps are in person; the 2025 buyer.
+- Missing site topics: product operations as a job; the PDLC with stage gates; RICE; portfolio reviews, quarterly planning and OKRs; network adequacy and provider data.

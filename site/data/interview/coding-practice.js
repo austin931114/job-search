@@ -38,7 +38,7 @@
     { level: "easy", imp: "more", q: "A generator `g` yields 1, 2 and 3. What do `sum(g)` and then `sum(g)` again return?",
       a: "6, then 0. A generator is used up after one pass (tested). [[py-glossary]]" },
     { level: "easy", imp: "more", q: "Which HTTP responses should a client retry?",
-      a: "429 and the 5xx errors, plus timeouts, with growing waits and jitter, a cap and a limit on tries. Not 400 or 404, which fail the same way every time. [[aws-backoff]]" },
+      a: "429, 500, 502, 503 and 504, plus timeouts, with growing waits and jitter, a cap and a limit on tries. Not 400, 404 or 501, which fail the same way every time. [[aws-backoff]]" },
     // ---- medium
     { level: "medium", imp: "more", q: "Find customers who used all three payment types. Why is `HAVING COUNT(*) = 3` wrong?",
       a: "Use `HAVING COUNT(DISTINCT payment_type) = (SELECT COUNT(*) FROM payment_types)`. `COUNT(*) = 3` also passed a customer who paid once by card and twice by gift card (tested)." },
