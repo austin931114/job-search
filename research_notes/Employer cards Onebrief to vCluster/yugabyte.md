@@ -224,7 +224,7 @@ Study first: support rounds, written notes and handovers, the fault-finding meth
 ## 8. Risks for this candidate
 
 ### Takeaway
-No clearance, citizenship or on-site risk; the real risks are probable on-call and weekend work (an earlier US posting for this title required it), the variable share of the posted pay, a Central Time preference, no prior support title, distributed database depth, and a small chance of a coding test since Yugabyte's engineering loops use HackerRank.
+No clearance, citizenship or on-site risk; the real risks are probable on-call and weekend work (an earlier US posting for this title required it), the variable share of the posted pay, a Central Time preference, no prior support title, distributed database depth, and a possible coding test (no reports either way for support; Yugabyte's engineering loops use HackerRank).
 
 ### Cited Findings
 - No citizenship, clearance or public trust wording; the sponsorship paragraph covers only new H-1B visas and welcomes "other types of valid work authorization", so a green card holder is fine (as of 2026-12-23). [JD, Greenhouse](https://job-boards.greenhouse.io/yugabyte/jobs/4683728006)
@@ -246,6 +246,30 @@ No clearance, citizenship or on-site risk; the real risks are probable on-call a
 - Whether on-call is paid, how often it comes round, and whether the US seat takes weekends today are unknown.
 - Whether this role carries variable pay, and the base, are unknown.
 
+## 9. Reported questions and follow-up depth
+
+### Takeaway
+Only one Yugabyte support report exists (2021), and its snippet shows the opening questions (tell me about yourself, a project you are proud of, why Yugabyte) but not the technical ones or how deep they went [candidate reports only]. The closest peer, Cockroach Labs support (2020), shows the kind of scenario to expect: records are missing and the SQL tools cannot connect, which is the "something is taken away" pattern, plus a short take-home of support questions on SQL and database issues [candidate reports only, peer]. Engineering loops at Yugabyte are coding-heavy, but they say nothing about the support round either way. 1point3acres and Reddit could not be searched for this rule.
+
+### Cited Findings
+- Yugabyte Support Engineer, 2021: behavioral questions about motivation for joining Yugabyte, "tell me about yourself" and a project you are proud of, then technical questions whose content the snippet does not show; the reviewer advised reading the job description closely (older source, 2021; search snippet) [candidate reports only]. [Glassdoor, Yugabyte Support Engineer interviews](https://www.glassdoor.co.uk/Interview/Yugabyte-Support-Engineer-Interview-Questions-EI_IE2427869.0,8_KO9,25.htm)
+- Cockroach Labs Technical Support Engineer, October and November 2020: questions about past employment; a "tell me about a time" prompt; a troubleshooting scenario about missing records while SQL tools could not connect; in one report, a take-home of 3 support questions about SQL and database issues (older source, 2020; search snippets) [candidate reports only, peer]. [Glassdoor, Cockroach Labs TSE interviews](https://www.glassdoor.co.uk/Interview/Cockroach-Labs-Technical-Support-Engineer-Interview-Questions-EI_IE1168502.0,14_KO15,41.htm)
+- Yugabyte engineering roles, for contrast (not support): graph problems in coding rounds; one report said most questions were on the database's internals; C++ multithreading for senior engineers (dates not visible); an online test of 2 data structures and algorithms questions in 1 hour, then an interview on testing and the software development life cycle (2025, SDET); LeetCode-hard level questions on HackerRank (2025) (format and topic areas only) [candidate reports only]. [Glassdoor, Yugabyte Software Engineer](https://www.glassdoor.com/Interview/Yugabyte-Software-Engineer-Interview-Questions-EI_IE2427869.0,8_KO9,26.htm); [Glassdoor, Yugabyte interviews](https://www.glassdoor.com/Interview/YugaByte-Interview-Questions-E2427869.htm)
+- Employer-side pages: Yugabyte's careers page gives only the three steps in section 1; Cockroach Labs' page describes "exercise-based" team interviews, CoderPad for technical phone screens and a take-home that "typically takes 1-2 hours" in some processes (as of 2026-12-23). [Yugabyte careers](https://www.yugabyte.com/careers/); [Cockroach Labs, open interview](https://www.cockroachlabs.com/careers/open-interview/)
+- How follow-ups run in support interviews elsewhere (archetype): "Deeper each time" until the candidate reaches the end (3 of 15 accounts, plus three AWS sources); "Something is taken away", where the interviewer rules out the check you named (one Microsoft account, 2022) (as of 2026-12-22). [Research note 29](../../research/29-support-interview-experiences-2026-12-22.md)
+
+### Inferences
+- Example follow-up chains [inferred from JD]:
+  - "Replication lag is climbing on one node", then "Which tablets, and where are their leaders?", then "The node's disk and CPU look fine. What next?" (network between nodes, clock skew, a large compaction), then "The customer will not let you restart it. What do you do?", then "Write the escalation for database engineering."
+  - "Clients cannot connect after the weekend", then "How do you prove it is the certificate?" (the error text, the expiry date, the Health tab), then "Which certificate, node to node or client to node?", then "Can you rotate it without downtime on this version?".
+  - "Find every log file changed in the last hour that contains this error", then "Now count them per node", then "The logs rotated and the line is gone. Where else do you look?" (the support bundle, the `.out` and `.err` files).
+  - "A customer sees a read restart error", then "What does it mean?", then "Why would clock skew cause it?", then "What do you tell the customer to change?".
+- Recheck of topics marked not tested or skippable (2026-12-23): `code-puzzle` moved from Can skip to Less important; `sql` and `code-read` were added to More important; `net-short`, `tcp`, `linux-net`, `firewalls` and `aws-core` were added to Less important (section 7). Statements that no coding test exists now read "no reports either way" (sections 1, 2 and 8).
+
+### Gaps
+- The technical questions in the 2021 Yugabyte support report, and their depth.
+- 1point3acres ("Yugabyte 面经", "Yugabyte 面试", "YugabyteDB 面经") and Reddit: not searched, because the shared search budget was used up.
+
 ## Coverage
 
 - Candidate reports counted: 8 in total.
@@ -253,6 +277,7 @@ No clearance, citizenship or on-site risk; the real risks are probable on-call a
   - Blind, Yugabyte: 1 (2022, frontend).
   - Glassdoor, Cockroach Labs Technical Support Engineer (peer archetype): 2 (2020).
   - Reddit, Indeed, LeetCode Discuss: 0. One search found no Reddit thread; Indeed and LeetCode could not be searched after the shared search budget ran out.
+  - 1point3acres: 0 (not searched; the shared search budget was used up before the rule to search it arrived).
   - From 2025 or 2026: 2, both Yugabyte SDET or intern reports from India, not support. Zero support reports from 2025 or 2026 at Yugabyte or the peer.
 - Employer pages used: the live JD and its Greenhouse API record, the Greenhouse job list, the careers, about and news pages, a values blog post, the 2021 support agreement, two Built In copies of earlier Yugabyte support postings, and 11 YugabyteDB docs pages; plus the Cockroach Labs open interview page.
 - News used: StorageNewsletter (2026-09-17), DBTA (2026-06-26), Business Wire headlines (2020, 2025, 2026; some from search results only), HPCwire (search snippet only, page blocked).
@@ -264,3 +289,4 @@ No clearance, citizenship or on-site risk; the real risks are probable on-call a
   - Report 007 says the JD "does not state" weekend on-call. The earlier 2025 US posting for this title did state a global on-call rotation with weekend support, so on-call is more likely than report 007 implied.
   - The study site has nothing on Yugabyte, so there is no site claim to contradict. One nuance: the site's incident term says the incident lead does not debug; Yugabyte's JD has support engineers both run incident channels and investigate, so the card should not present the "lead does not debug" rule as Yugabyte's practice.
 - Missing site topics: distributed SQL basics (Raft per tablet, leaders, quorum, leaderless and under-replicated tablets); sharding and tablet splitting; hybrid logical clocks, clock skew and read restart errors; xCluster, read replicas and CDC; vendor support mechanics (severity and response targets, support bundles, escalations to engineering).
+- Recheck (2026-12-23): every topic once marked Can skip was rechecked under the rule that a missing report is not evidence (section 7 and section 9). The repository links in sections 1 and 7 were corrected to paths relative to this folder.
