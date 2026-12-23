@@ -647,6 +647,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "support": "more",
+      "solutions": "less",
       "devops": "more"
     },
     "from": [
@@ -1074,6 +1075,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "support": "less",
+      "dc-tech": "more",
       "devops": "less"
     },
     "from": [
@@ -2221,6 +2223,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "imp": {
       "support": "less",
+      "dc-tech": "more",
       "devops": "less"
     },
     "from": [

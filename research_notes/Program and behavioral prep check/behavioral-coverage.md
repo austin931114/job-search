@@ -92,30 +92,30 @@ How the count was made: each list or page counts once per question type if it as
 - Glassdoor analysis: Final Round AI read about 200,000 Glassdoor interview reviews at 179 US companies with more than 10,000 employees. The three most reported questions were "Why do you want to work here?", "Tell me about yourself" and strengths and weaknesses. No counts were published. [CNBC via NBC Bay Area, 2025-01-06](https://www.nbcbayarea.com/news/business/money-report/these-are-the-3-most-common-job-interview-questions-how-to-ace-them-according-to-experts/3752376)
 - Candidate reports already counted in this repository: support, 14 of 15 accounts had a round about the person and 9 of 15 asked why this role or why support ([research/29](../../research/29-support-interview-experiences-2026-12-22.md)); DevOps, 11 of 12 accounts had behavior, resume and "why this job?" questions ([research/30](../../research/30-devops-interview-experiences-2026-12-22.md)); solutions and forward deployed, behavioral questions were a real part of 21 of 76 reports, "why this company or this job?" was pressed hard in 6, and 5 of the 16 rejections that gave a reason named weak answers about the candidate, including a gap in the CV or why this company ([research/31](../../research/31-solutions-and-forward-deployed-interviews-2026-12-22.md)).
 
-Strength: **Strong** means at least 6 of 9 lists and at least two employers or the Glassdoor analysis. **Medium** means 3 to 5 lists, or one or two employers, or role-specific candidate counts. **Weak** means less than that.
+Strength: **Strong** means at least 6 of the 9 lists and at least two employer pages or the Glassdoor analysis. **Medium** means at least 5 lists, or at least one employer page or the Glassdoor analysis. **Weak** means less than that. Counts from candidate reports for one family are noted but do not change the level.
 
 | Rank | Question type | University lists (of 9) | Employer pages that name it | Other evidence | Strength |
 |---|---|---|---|---|---|
-| 1 | Why this role, why this company | 6 | Amazon says "Why Amazon?" is a common question ([loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop)) | Top question in the Glassdoor analysis; support 9 of 15; solutions 6 of 76 pressed hard | Strong |
-| 2 | A failure or a mistake | 9 | Amazon sample question on a risk, a mistake or a failure; Amazon PgM tips on owning shortfalls; Freddie Mac says to share what you learned even if a project failed | | Strong |
-| 3 | Working on a team (context row: the most common theme overall) | 9 | Amazon, Google, re:Work, Microsoft, Freddie Mac | | Strong |
-| 4 | A conflict with a coworker or a manager | 7 | Google asks how you would address a conflict with someone you work with; Freddie Mac's example is a challenging situation with a colleague | | Strong |
-| 5 | Leading something, or leading without the title | 6 | Amazon sample on taking the lead on a project; Google on helping a team succeed when you were not officially the leader; re:Work "emergent leadership" | | Strong |
-| 6 | A tight deadline or pressure | 8 | none | | Medium to strong |
-| 7 | Strengths and weaknesses | 3 | none | Third in the Glassdoor analysis | Medium to strong |
-| 8 | Influence without authority, persuading | 5 | Google on strategies to influence teammates; Capital One names influence | | Medium to strong |
-| 9 | Prioritizing competing work | 6 | Amazon's work simulations test prioritization ([assessments](https://atoz.amazon/en-us/jobs/hiring-process/assessments)) | | Medium |
-| 10 | Going above and beyond | 7 | none (Amazon's Ownership principle is related) | Lists are written for students | Medium |
-| 11 | A decision based on data | 2 | Amazon sample on using data; Google "Focus on data"; Capital One names problem solving | Strong for analyst, BI and program roles (inference from those pages) | Medium |
-| 12 | Learning something fast | 1 | Microsoft: learners who acquire new skills rapidly, and learning potential; Google: growing outside your comfort zone; Amazon PgM tips: skills outside your comfort zone | | Medium |
-| 13 | A difficult or angry customer | 4 | none name the question (Microsoft and Capital One name customer focus) | Support: customer handling in 6 of 15 accounts, the interviewer played the customer in 4 | Medium; strong for support and solutions |
-| 14 | Disagreeing with a decision or a manager | 4 | Amazon's Have Backbone principle | | Medium |
-| 15 | Adapting to change | 5 | Microsoft: how you adapted your approach | | Medium |
-| 16 | Handling ambiguity | 2 | Google: how you navigate complexity and ambiguity; re:Work suggests hypothetical questions for ambiguous challenges | | Medium |
-| 17 | Why the career change, or the gap after a layoff | 0 (student lists) | none | Solutions rejections above; LinkedIn's hiring manager survey below | Medium (frequency unknown) |
-| 18 | A change you led | 2 | Amazon PgM tips: how you improved processes | | Weak to medium |
+| 1 | Why this role, why this company | 6 | Amazon says "Why Amazon?" is a common question ([loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop)) | Top question in the Glassdoor analysis; support 9 of 15 accounts; solutions 6 of 76 reports pressed hard | Strong |
+| 2 | A failure or a mistake | 9 | Amazon's sample on a risk, a mistake or a failure; its program manager page asks for times you learned from your mistakes, and its TPM page for times you took responsibility for shortfalls or mistakes; Freddie Mac suggests sharing what you learned even if a project failed | | Strong |
+| 3 | Working on a team (context row) | 8 (5 ask about working in a team; 3 more about a difficult team member) | Amazon, Google, re:Work, Microsoft, Freddie Mac | | Strong |
+| 4 | A conflict with a coworker | 9 | Google asks how you would address a conflict with someone you work with; Freddie Mac's sample is a challenging situation with a colleague | | Strong |
+| 5 | Leading something, or leading without the title | 9 | Amazon's sample on taking the lead on a project; Google on helping a team succeed when you were not officially the leader; re:Work "emergent leadership" | | Strong |
+| 6 | Influence without authority, persuading | 6 | Amazon's program manager and TPM pages ask how you exercised influence without formal authority; Google on strategies to influence teammates; Capital One names influence | | Strong |
+| 7 | A tight deadline or pressure | 9 | Freddie Mac's sample on solving a complex problem under pressure | | Medium (on every list, one employer) |
+| 8 | Disagreeing with a decision or a manager | 7 (2 of them in one question with a coworker or a customer) | Amazon's Have Backbone; Disagree and Commit principle, and Amazon says every candidate is evaluated through the principles ([loop](https://atoz.amazon/en-us/jobs/hiring-process/interview-loop)) | | Medium |
+| 9 | Strengths and weaknesses | 5 | none | Third in the Glassdoor analysis | Medium |
+| 10 | Prioritizing competing work | 6 | Amazon says its work simulations test prioritization ([assessments](https://atoz.amazon/en-us/jobs/hiring-process/assessments)) | | Medium |
+| 11 | Going above and beyond | 7 | none (Amazon's Ownership principle is related) | The lists are written for students | Medium |
+| 12 | A difficult or angry customer | 5 | none name the question (Microsoft and Capital One name customer focus) | Support: customer handling in 6 of 15 accounts, the interviewer played the customer in 4 | Medium; strong for support and solutions |
+| 13 | A decision based on data | 2 | Amazon's sample on using data for a strategy or a decision; its program manager page on using data and analytics to make decisions; Google "Focus on data" | | Medium; strong for analyst, BI and program roles |
+| 14 | Learning something fast | 1 | Microsoft: true learners who acquire new skills rapidly, and learning potential; Google: how you push yourself to grow outside your comfort zone; Amazon's program manager page: skills learned outside your comfort zone | | Medium |
+| 15 | Handling ambiguity or missing information | 3 | Google: how you navigate complexity and ambiguity; re:Work suggests hypothetical questions to see how people handle new, ambiguous challenges | | Medium |
+| 16 | Adapting to change | 4 | Microsoft: how you adapted your approach | | Medium |
+| 17 | A change you led | 2 | Amazon's program manager page: ways you improved processes | | Medium (the thinnest evidence) |
+| 18 | Why the career change, or the gap after a layoff | 0 (student lists) | none | Solutions rejections above; LinkedIn's hiring manager survey below | Weak as a count; see Inferences |
 
-Note: "Tell me about yourself" is not behavioral, but it opens most interviews. It is second in the Glassdoor analysis and on 3 of the 9 lists. [CNBC via NBC Bay Area](https://www.nbcbayarea.com/news/business/money-report/these-are-the-3-most-common-job-interview-questions-how-to-ace-them-according-to-experts/3752376)
+Note: "Tell me about yourself" is not behavioral, but it opens most interviews. It is second in the Glassdoor analysis and on 5 of the 9 lists. [CNBC via NBC Bay Area](https://www.nbcbayarea.com/news/business/money-report/these-are-the-3-most-common-job-interview-questions-how-to-ace-them-according-to-experts/3752376)
 
 #### The layoff and career-change answer: what hiring guides say
 - SHRM's chief executive, answering a reader in 2020: if asked, be candid. Say you were laid off, that it was not your performance, and that you are ready to work. A short note on the resume is optional, and you should not dwell on the past. [SHRM: Ask HR, 2020-05-29](https://www.shrm.org/resourcesandtools/hr-topics/organizational-and-employee-development/pages/ask-hr-explaining-a-layoff-caused-by-covid-19.aspx)

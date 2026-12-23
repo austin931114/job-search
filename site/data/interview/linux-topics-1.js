@@ -225,7 +225,7 @@
       a: "I start with the service, not with the folders. Systemctl status shows me the service and its process. Systemctl cat shows the unit file, and there I find the program, its user and often the path of its settings. Then I look at the standard places. Settings are in /etc. Logs are in the journal or in /var/log. Data is usually below /var/lib. With df and lsblk I see which disks exist and what is mounted where. At the end I look at the recent changes: the last reboot and the last package updates. I like this order because it works on a server without any documentation. I use the command line every day, so finding my way on a new machine is not the hard part. The important thing is that I only read at first, and I change nothing before I understand it.",
       basis: "work", s: "m-hier m-systemctl" },
 
-    { id: "links", group: "disk", imp: "more", title: "Hard links and symbolic links",
+    { id: "links", group: "disk", imp: "less", title: "Hard links and symbolic links",
       what: "A symbolic link (also called soft link) is a small file that holds the path of another file. A hard link is a second name for the same file: both names lead to the same inode, the record with the owner, the rights, the size and the place of the data. [[n-symlink m-inode]]",
       breaks: [
         "The target was moved or deleted. The symbolic link is still there, but it leads nowhere. You get `No such file or directory` for a name that `ls` shows. [[n-symlink]]",

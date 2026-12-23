@@ -315,7 +315,7 @@
       ],
       cmds: [
         { c: "Get-WinEvent -FilterHashtable @{ LogName='System'; StartTime=(Get-Date).AddHours(-2) } -MaxEvents 50", m: "The newest 50 events of the last two hours in the System log. [[ps-winevent]]" },
-        { c: "Test-NetConnection db01 -Port 1433", m: "Can this machine open a TCP connection to that port? [[ps-tnc]]" }
+        { c: "Test-NetConnection web01 -Port 443", m: "Can this machine open a TCP connection to that port? [[ps-tnc]]" }
       ],
       q: "Our servers run Windows. How would you troubleshoot a service there, coming from Linux?",
       a: "I'd ask the questions I ask on Linux and change only the commands. First, is the service running? Get-Service shows that, for stopped services too. Second, what do the logs say? On Windows they're event logs, and Get-WinEvent reads the System and Application logs, newest first, so I'd filter them to the hour around the failure. Third, can the network reach it? Test-NetConnection with a port tells me if a TCP connection opens, and on the server Get-NetTCPConnection shows what's listening. The habit I'd change is how I read output. PowerShell passes objects, not text, so I filter by a field's name instead of cutting columns. Most of my work has been on Linux, so I'd say that openly, and in my first weeks I'd learn how the team connects to its servers and which tools it uses every day.",

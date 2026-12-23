@@ -166,7 +166,9 @@
       next: [
         { q: "How do you explain a technical risk to someone who isn't technical?",
           a: "With one picture from daily life and one number. \"You have one key to the shop. If it's lost, you're closed until a new one is made. That takes about two hours.\"" },
-        { q: "You were wrong in front of a leader. What do you do?", a: "Say it quickly, say what's right, and say what changes because of it." }
+        { q: "You were wrong in front of a leader. What do you do?", a: "Say it quickly, say what's right, and say what changes because of it." },
+        { q: "Their four-hour outage was last month, and the quarterly business review is next week. What do you bring?",
+          a: "Their goals first, then the outage told straight: what happened, what is fixed, what is still open, with dates. Then one risk they haven't asked about, and three actions with owners. GitLab's handbook calls its version a review of outcomes, not a renewal conversation, and follows up within one business day. [[gl_ebr]]" }
       ] },
     { id: "adv-hard", group: "people", imp: "more", title: "Angry customers, and requests you have to refuse", terms: ["workaround", "known-issue", "csat"],
       what: "An angry customer usually wants two things: to know that you understand what it costs them, and to see that something is happening. When you have to refuse a request, start from what they need, say why, and offer the nearest safe thing that you can do. [[z_lp]]",
@@ -214,6 +216,7 @@
           a: "The first two lines, then the four parts. And I'd try the steps myself before it goes out." }
       ] },
     { id: "adv-who", group: "people", imp: "less", title: "Who does what in Unified Operations",
+      why: "Less important for a support engineer, who works on many customers' cases. For a Technical Account Manager job it is More important, because a TAM is the person in the first row of the table.",
       what: "Unified Operations is AWS's top support plan, for customers with critical systems. A fixed team knows the customer, and specialists join when something breaks or something big is planned. [[uo_team uo_benefits]] Sources for the table: [[uo_team]]",
       table: { head: ["Role", "What they do"],
         rows: [
