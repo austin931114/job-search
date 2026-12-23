@@ -673,7 +673,7 @@
       why: "pandas questions are few but sit in analyst online tests (our count: 3 cleaning, 3 groupby, 1 merge): merge several CSV files, treat missing values as zero and roll up by month (PY-056, Capital One data analyst, prep site) [[p-c1-pandas]], success rates by group and the most common value with ties (PY-057) [[p-c1-groups]], and an unexpected pandas question in an Amazon data engineer screen (PY-063, a search extract). The site's pandas exercises cover the basics; this topic is the checks.",
       what: "Before a merge, check that the key is unique on the side that should be unique, and pass validate so pandas raises if it is not. Add indicator to see what did not match. Then group with named aggregations, and fill missing months with reindex.",
       more: [
-        { title: "Merge with checks, then roll up (tested with pandas 2.2.2 on Python 3.12.4)",
+        { title: "Merge with checks, then roll up (tested with pandas 3.1.2 and 2.2.2)",
           code: [
             "dups = customers['customer_id'].duplicated().sum()          # 1",
             "orders.merge(customers, on='customer_id', how='left', validate='m:1')",
@@ -700,9 +700,9 @@
           "`Series.mode` returns every tied value, sorted: jam and tea on the example (tested). [[pd-mode]]",
           "`reindex` with `fill_value=0` adds the missing months. [[pd-reindex]]",
           "Each order's share of its month: `m['amount'] / m.groupby('month')['amount'].transform('sum')` keeps one row per order (tested).",
-          "**pandas 3.** pandas 3.0 (January 2026) stores text in a new string type by default, shown as `str` instead of `object`, and every indexing step now behaves as a copy (copy on write), so chained assignment such as `df[df.x > 0]['y'] = 1` stops working. [[pd-3]] This topic's examples were run again in pandas 2.2.2 with both behaviors switched on (the `future.infer_string` and `mode.copy_on_write` options): every number, row and error was the same; only the text columns changed type, from `object` to a string type. None of the examples uses chained assignment. They were not run in pandas 3 itself."
+          "**pandas 3.** pandas 3.0 (January 2026) stores text in a new string type by default, shown as `str` instead of `object`, and every indexing step now behaves as a copy (copy on write), so chained assignment stops working. [[pd-3]] `df['y'][df.x > 0] = 1` changed `df` in pandas 2.2.2 with a warning; in pandas 3.1.2 it changed nothing and warned `ChainedAssignmentError`. Write `df.loc[df.x > 0, 'y'] = 1`, which works in both (tested). This topic's examples were run in pandas 3.1.2 and in pandas 2.2.2: every number and row was the same; the text columns changed type, from `object` to `str`, and pandas 3.1.2's `MergeError` also listed the repeated keys after the same first line. None of the examples uses chained assignment."
         ],
-        { title: "Less important: allocate units by expected value (tested with pandas 2.2.2 on Python 3.12.4)",
+        { title: "Less important: allocate units by expected value (tested with pandas 3.1.2 and 2.2.2)",
           code: [
             "import pandas as pd",
             "",
@@ -725,7 +725,7 @@
             "# r = rates(attempts); ev = (r['smoothed'] * value).to_dict(); allocate(ev, 10, cap=4)"
           ].join("\n"),
           note: "Made-up groups: east won 2 of 2 attempts, north 31 of 40, south 30 of 50 and west 9 of 20, and one success is worth 100, 100, 120 and 200. On raw rates east's expected value per unit (100) was the best, so with no cap all 10 units went to east on the strength of 2 attempts. Smoothing with one made-up win and one made-up loss pulled east to 0.75, and west (0.455 times 200, about 91) came first; with a cap of 4 per group the plan was west 4, north 4 and east 2 (tested, and the same with pandas 3's string type and copy on write switched on). Filling the best group first is right only while each extra unit is worth the same. If returns fall, give one unit at a time to the group whose next unit is worth most, as in Pattern: heaps for top k, top k per group and scheduling. [[p-c1-groups]]" },
-        { title: "Less important: the same groupby in pandas (tested with pandas 2.2.2 on Python 3.12.4) and in PySpark (checked against the docs, not run)",
+        { title: "Less important: the same groupby in pandas (tested with pandas 3.1.2 and 2.2.2) and in PySpark (checked against the docs, not run)",
           code: [
             "rows = [('ana', 'analyst', 2.0), ('bo', 'analyst', 4.0), ('cy', 'engineer', 3.0),",
             "        ('dee', 'engineer', None), ('eli', 'engineer', 7.0)]",

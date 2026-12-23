@@ -5,9 +5,12 @@
 **Report:** [146](../reports/146-chooch-2026-12-22.md)
 **Tracker:** #146, score 3.5/5, status Applied (as of 2026-12-23); applied 2026-12-23 with a cover note ([3], [4])
 **Researched:** 2026-12-23
-**Sources:** 1 Glassdoor review (read as a search summary; an April 2022 interview for a different job, in a review that appears to be dated 2024-03-22), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports, 6 employer pages, 4 news and other (1 candidate report in all, 0 of them from 2025 or 2026); plus 3 source entries that are files in this repository
+**Sources:** 1 Glassdoor review (read as a search summary; an April 2022 interview for a different job, in a review that appears to be dated 2024-03-22), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports, 7 employer pages, 4 news and other (1 candidate report in all, 0 of them from 2025 or 2026); plus 4 source entries that are files in this repository
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech
 **Evidence strength:** Weak: neither this posting nor Chooch's 10 other Workable postings describe a process, and the only candidate report in English or Mandarin is a Glassdoor review of an April 2022 interview for an ML Ops job in Istanbul, read as a search summary.
+**Process in one line:** not published, and no report exists for this job or the current team; expect (inferred) an intro call, a technical deep dive on Django, PostgreSQL and Helm, a practical exercise in an existing codebase, a customer scenario and a leadership talk; time to offer not reported (about two weeks for a 2022 interview for another job [candidate reports only, 1]).
+**Study first:** [Slow queries, plans and indexes](../../site/subject.html?id=db-slow), [Moves, upgrades and table changes](../../site/subject.html?id=db-change), [Read and repair code you did not write](../../site/subject.html?id=code-read)
+**Biggest risk:** Django, DRF, Celery and TypeScript are must-haves that your CV lacks, so build a small Django, DRF and Celery practice app before the technical round, and settle how often you would travel on the first call.
 
 ## The 15-minute version (More important)
 
@@ -16,7 +19,7 @@
 - Practice, from the evaluation report: reading a PostgreSQL query plan and adding an index; rolling out a change to one hospital tenant behind a feature flag; Django models, DRF serializers and migrations; a Celery scheduled job; and one production incident you wrote up ([3]).
 - Biggest gap: Django, DRF, Celery and TypeScript are not in your CV ([3]). Honest answer: "Django is new to me. I have used SQLAlchemy and Alembic for the ORM and migrations, which carry over, and my strength is the delivery half: Kubernetes, Helm, CI/CD and Azure."
 - Ask about travel on the first call: the posting leaves its frequency to the hiring process ([1]), and the tracker note says to withdraw if it is over about 30% ([4]).
-- For "why us": Chooch now sells one product, camera-based inventory tracking for hospital supply rooms, and Henry Schein began offering it to health systems in October 2026 ([6]).
+- For "why us": Chooch's home page now leads with camera-based inventory tracking for hospital supply rooms (as of 2026-12-23; [15]), and Henry Schein began offering it to health systems in October 2026 ([6]). Corrected on 2026-12-23 (review): this line said Chooch sells one product; its Solutions menu still lists vision AI for safety and security, manufacturing and remote patient monitoring ([15]).
 
 ## Interview steps, in order (More important)
 
@@ -40,7 +43,7 @@ Typical: not published. The steps below are inferred, three to five rounds; time
 
 ### Intro call (More important)
 - Travel first: the posting says travel frequency "will be confirmed during the hiring process" (as of 2026-12-20; [1]). Ask how often, and to which sites. The tracker note says to withdraw if it is over about 30% ([4]).
-- Pay: if asked, give the same number you gave on the form, if the form asked (see the tracker note); the posted base is $120,000 to $150,000 ([1]).
+- Pay: the Workable form had no salary question and no custom screening questions (as of 2026-12-22; [16]), so the first call may be the first time pay comes up; decide your answer before it. The posted base is $120,000 to $150,000 ([1]). Corrected on 2026-12-23 (review): this line pointed to a form answer, but the form asked none.
 - Likely questions [inferred from JD]: why a forward deployed job; your Kubernetes and Helm work; a customer you worked with directly.
 - Follow-up depth: not reported. No reports either way, so the tag follows the posting, which leaves travel to be settled during hiring.
 
@@ -92,7 +95,7 @@ Typical: not published. The steps below are inferred, three to five rounds; time
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it sells, and to whom: Inventory Control Tower, camera-based inventory tracking for hospital supply rooms, sold to the supply chain, IT and clinical operations staff of hospitals and health systems ([7]). It runs in production for several large healthcare customers, each with its own setup and integrations (as of 2026-12-20; [1]). No customer is named: the page shows "Innovation Partners" logos (Kaiser Permanente, NVIDIA, EY, Intel, Cisco) and a webinar with Duke Health in its title, and Chooch says it shares its client list in a walkthrough (as of 2026-12-23; [7]). Security claims: ISO 27001, SOC 2 Type II, HIPAA aligned, NIST 800-171 and ISO 9001:2015 ([7]).
+- (More important) What it sells, and to whom: Inventory Control Tower, camera-based inventory tracking for hospital supply rooms, sold to the supply chain, IT and clinical operations staff of hospitals and health systems ([7]). It runs in production for several large healthcare customers, each with its own setup and integrations (as of 2026-12-20; [1]). No customer is named: the page shows "Innovation Partners" logos (Kaiser Permanente, NVIDIA, EY, Intel, Cisco) and a webinar with Duke Health in its title, and Chooch says it shares its client list in a walkthrough (as of 2026-12-23; [7]). Security claims: ISO 27001, SOC 2 Type II, HIPAA aligned, NIST 800-171 and ISO 9001:2015 ([7]). The home page leads with hospital inventory, and its Solutions menu also lists vision AI for safety and security, manufacturing, remote patient monitoring and medical inventory (as of 2026-12-23; [15]).
 - (More important) The team: the FDE owns the product end to end and works with hospital supply-chain and IT teams, on site and remotely ([1]). Chooch is also hiring for integrations, DevOps, frontend, field deployment and implementation ([5]). Headcount: not reported.
 - (More important) News from 2025 and 2026:
   - 2026-10-06: a Henry Schein agreement. Chooch's inventory technology became part of Henry Schein's fully managed Supply Chain Services for health systems, medical offices and labs, and the two companies manage onboarding together ([6]).

@@ -5,7 +5,7 @@
 **Report:** [170](../reports/170-solera-health-2026-12-23.md)
 **Tracker:** #170, score 3.2/5, status Applied (as of 2026-12-23); applied 2026-12-23, batch 5 ([4])
 **Researched:** 2026-12-23
-**Sources:** 8 Glassdoor reviews (6 read in full, 2 seen only as search snippets), 0 Blind posts (not searched), 0 Reddit threads (not searched), 0 LeetCode Discuss posts (not searched), 0 1point3acres or other Mandarin posts (one search for "Solera Health 面经", nothing), 0 other candidate reports, 5 employer pages, 8 news and other (8 candidate reports in all, 4 of them from 2025 or 2026; none for this title); plus 4 repository files. Not searched or blocked: Indeed, Comparably, Blind, Reddit and RepVue (not searched); GlobeNewswire and Becker's (HTTP 403). Glassdoor mixes Solera Health with Solera Holdings, an unrelated auto claims software company; only Solera Health's own pages (employer id E1110548) are used.
+**Sources:** 8 Glassdoor reviews (all read in full by 2026-12-23), 0 Blind posts (not searched), 0 Reddit threads (not searched), 0 LeetCode Discuss posts (not searched), 0 1point3acres or other Mandarin posts (one search for "Solera Health 面经", nothing), 0 other candidate reports, 5 employer pages, 8 news and other (8 candidate reports in all, 5 of them from 2025 or 2026; none for this title); plus 4 repository files. Not searched or blocked: Indeed, Comparably, Blind, Reddit and RepVue (not searched); GlobeNewswire and Becker's (HTTP 403). Glassdoor mixes Solera Health with Solera Holdings, an unrelated auto claims software company; only Solera Health's own pages (employer id E1110548) are used.
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed
 **Evidence strength:** Weak: no report exists for this title; the closest is one 2025 report for Client Success Director, the job this role supports, plus 2025 and 2026 reports for other roles that agree on a short, conversational process.
 **Process in one line:** likely a recruiter screen, a hiring manager (a Client Success Director), a second leader or a small panel, then an offer and a background check; about 3 to 4 conversations over 2 to 4 weeks (company average 19 days).
@@ -28,7 +28,7 @@ Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health avera
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter screen | Phone; 30 minutes in one undated snippet | Recruiter or HR | Pay, remote work, start date | [9] [candidate reports only]; [inferred from JD] |
+| 1 | Recruiter screen | Phone; 30 minutes for a Senior Product Manager (October 2025) | Recruiter or HR | Pay, remote work, start date | [9] [candidate reports only]; [inferred from JD] |
 | 2 | Hiring manager | Video, about an hour (2025) | Likely a Client Success Director or the head of Client Success | Experience, challenging clients, organization | [12] [candidate reports only] |
 | 3 | Second leader, or a small panel | About an hour with the manager's boss on the company and the job (2025); several people across functions (2026) | A senior leader; Client Success and partner teams | Background, skills and fit | [12], [13], [14] [candidate reports only] |
 | 4 | Recruiter call on goals and logistics, then a second hiring manager talk | About two weeks after step 3 in 2025; the offer followed, in writing within two hours | Recruiter, hiring manager | Requirements, logistics, the offer | [12] [candidate reports only] |
@@ -41,11 +41,11 @@ Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health avera
 
 ### Recruiter screen (More important)
 - What they probe [inferred from JD]: pay, remote setup, start date, why health tech.
-- Reported: a 30-minute HR phone screen for a Senior Product Manager (date not shown; [9]); "Why was I looking to make a change?" for a Client Success Director (2022, older source; [12]) [candidate reports only]. Follow-up depth: not reported.
+- Reported: a 30-minute HR phone screen for a Senior Product Manager, then a 45-minute video interview with a VP and a 45-minute team panel, all behavioral and story-driven (interviewed October 2025, review dated 2025-11-12; [9]) [candidate reports only]; "Why was I looking to make a change?" for a Client Success Director (2022, older source; [12]) [candidate reports only]. Follow-up depth: not reported.
 - Your angle: ask their range first and, if it is lower than you need, say so plainly (`hire-pay`); then say in one sentence why client success in health tech.
 
 ### Hiring manager (More important)
-- Reported (1 report, 2025, Client Success Director): how you have overcome challenging clients and won them over; follow-ups not reported (as of 2025-10-23; [12]) [candidate reports only]. Reported (2022, older): how you manage competing priorities ([12]) [candidate reports only].
+- Reported (1 report, 2025, Client Success Director): how you have overcome challenging clients and won them over; follow-ups not reported (as of 2025-10-23; [12]) [candidate reports only]. Reported (2022, older): how you manage competing priorities, and what has worked for you when servicing clients ([10], [12]) [candidate reports only].
 - Likely questions [inferred from JD]:
   - The January 1 checklist (the one exercise). Follow-ups: which item slips, who you tell first, what you write to the client.
   - "A client wants an engagement and outcomes report by Friday." Follow-ups: how you check the numbers before sending, what you do when two data sources disagree, how you protect member data.
@@ -58,7 +58,7 @@ Typical: 3 to 4 conversations over 2 to 4 weeks. Glassdoor's Solera Health avera
 - Reported questions: where you see yourself in a few years (2025; [15]); your experience with revenue cycle management, the billing work from claim to payment (a senior partnerships job, 2026; [13]) [candidate reports only]. Follow-up depth: not reported.
 
 ### Possible skills test (Less important)
-- No reports either way for this job ([10], [11]). The posting requires strong PowerPoint and Excel ([1]), so have a sample deck and an Excel report you can describe; one snippet mentions a case study (role and date not shown; [9]) [candidate reports only].
+- No reports either way for this job ([10], [11]). The posting requires strong PowerPoint and Excel ([1]), so have a sample deck and an Excel report you can describe. The only case study mention found is a Senior Product Manager writing that the loop had "no case studies or technical assessment" (review dated 2025-11-12; [9]) [candidate reports only].
 
 ## Values and the behavioral round (More important)
 

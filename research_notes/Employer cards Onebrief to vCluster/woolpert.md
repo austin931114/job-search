@@ -91,7 +91,7 @@ Likely questions with follow-ups [inferred from JD]:
 Woolpert's about page names six values: Supportive, Focused, Progressive, Industry Leading, High Performing and Balanced. Its careers pages stress flexibility (Freedom to Work) and ownership (the Principal Program). No report describes behavioral questions, so prepare plain stories about supporting teammates, learning a new tool fast, and balancing several requests.
 
 ### Cited Findings
-- Values as named on the about page: Supportive, Focused, Progressive, Industry Leading, High Performing, Balanced. Two have short definitions there: Supportive is about respecting, trusting, developing and investing in one another; Progressive is about solving problems by joining design excellence with new geospatial services (as of 2026-12-23; [Woolpert about](https://woolpert.com/about-us/)).
+- Values as named and defined on the about page: Supportive (respecting, trusting, developing and investing in one another), Focused (aligned with the company's mission, vision and strategy), Progressive (solving problems by joining design excellence with new geospatial services), Industry Leading (people who excel in their industries), High Performing (financial success; yearly and long-term goals) and Balanced (weighing short- and long-term effects on clients, staff and company results) (as of 2026-12-23; [Woolpert about](https://woolpert.com/about/); round 1 found only two definitions, and the review on 2026-12-23 found all six).
 - Careers page: the Freedom to Work program lets staff choose where they work, from an office to home or on the move; the Principal Program gives staff who lead and innovate the chance to own shares in the firm; the culture is shown through staff stories about teamwork and learning (as of 2026-12-23; [Woolpert careers](https://woolpert.com/careers/)).
 - Posting: certified as a Great Place to Work; flexible paid time off; career development across industries (as of 2026-12-22; [Woolpert posting](https://job-boards.greenhouse.io/woolpert/jobs/4541376009)).
 - One older candidate found some interviewers condescending [candidate reports only] (year not visible; Glassdoor summary in section 1).
@@ -102,7 +102,7 @@ Story to value map (the candidate picks the stories):
 - Focused: finishing one deliverable under several competing requests.
 - Progressive: learning a new tool fast (the Power BI answer belongs here).
 - High Performing: a measurable result, such as a faster warehouse or less time spent on validation.
-- Balanced: working well when flexible and remote.
+- Balanced: a trade-off between short- and long-term effects, such as cost against quality.
 
 ### Gaps
 - No report lists Woolpert behavioral questions.
@@ -113,7 +113,7 @@ Story to value map (the candidate picks the stories):
 Woolpert is a global architecture, engineering and geospatial firm founded in 1911, with 3,500+ staff in 75+ locations, based in the Dayton, Ohio area. It has bought firms at a steady pace: Bluesky International and Dawood Engineering in 2025, UMC Architects in April 2026, and B-Global Tech (data centers) in November 2026. Staff can become owners through the Principal Program. The BI developer sits on the Data Analytics team, which serves Finance and operations.
 
 ### Cited Findings
-- What it does: architecture, engineering, geospatial, data and technology, and planning and consulting; industries include aviation, cities, defense, healthcare, maritime, national governments, surface transportation, and water, energy and resources; 3,500+ staff; 75+ locations; founded 1911 (as of 2026-12-23; [Woolpert about](https://woolpert.com/about-us/)). The news page calls it a top 50 Engineering News-Record design firm, a top 10 Building Design+Construction firm, and a top 100 geospatial company worldwide (as of 2026-12-23; [Woolpert news](https://woolpert.com/news/)).
+- What it does: architecture, engineering, geospatial, data and technology, and planning and consulting; industries include aviation, cities, corporate and institutional, data centers and advanced manufacturing, defense, healthcare, maritime, national governments, surface transportation, and water, energy and resources; 3,500+ staff; 75+ locations; founded 1911 (as of 2026-12-23; [Woolpert about](https://woolpert.com/about-us/)). The news page calls it a top 50 Engineering News-Record design firm, a top 10 Building Design+Construction firm, and a top 100 geospatial company worldwide (as of 2026-12-23; [Woolpert news](https://woolpert.com/news/)).
 - Ownership: the about page does not say who owns the firm; the careers page says staff can earn shares through the Principal Program (as of 2026-12-23; [Woolpert careers](https://woolpert.com/careers/)).
 - Base: the posting's location data names Dayton, Ohio (as of 2026-12-22; posting); a Dayton Daily News headline about the 2025 Bluesky deal calls it Beavercreek's Woolpert (headline only, date not read; [Dayton Daily News](https://www.daytondailynews.com/local/beavercreeks-woolpert-acquires-british-aerial-mapping-firm/QM5KYCUHF5COLKNLZZY6QFYX7Q)).
 - Acquisitions:
