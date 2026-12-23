@@ -41,7 +41,7 @@
       deep: [
         "One busy query on an 8-core server shows as about 12% CPU. So \"CPU is low\" doesn't prove that nothing is working. Look at the sessions.",
         "`pg_stat_statements` must be loaded at server start, so turning it on needs a restart. It keeps 5,000 statements by default. [[pg_stmt]]",
-        "AWS replaced Performance Insights with CloudWatch Database Insights in July 2026. Customers may still use the old name. [[rds_ins]]"
+        "AWS replaced the Performance Insights dashboard with CloudWatch Database Insights in mid-2026, and the Performance Insights API still works. Customers may still use the old name. [[rds_ins]]"
       ] },
     plans: {
       next: [

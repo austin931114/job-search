@@ -168,7 +168,7 @@
   ], [
     "`DeletionPolicy: Snapshot` takes a snapshot and then deletes the database. To keep the database itself, use `Retain`. [[a-del]]",
     "**A database that has to be replaced.** CloudFormation makes the new one first and deletes the old one only after the update has worked. Terraform destroys the old one first, unless you tell it not to. [[a-status2 a-rdsdb t-life]]",
-    "**Express mode** (added in 2026) ends a stack operation as soon as the settings are applied, without waiting until the resources are ready, and it turns rollback off by default. AWS meant it for development. For production, use the default mode. [[a-cfnexpress a-cfnfailopt]]"
+    "**Express mode** calls a resource done as soon as the call that creates or changes it succeeds, so a stack can say complete while a server is still starting. It also turns rollback off unless you turn it back on. AWS says to use it while you develop, and the default mode for production. [[a-express]]"
   ]);
 
   // ---------------------------------------------------------------- monitoring and incidents

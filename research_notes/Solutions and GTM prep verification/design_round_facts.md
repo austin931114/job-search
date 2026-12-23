@@ -238,18 +238,22 @@ Only the Partly right rows. No row is Wrong or Outdated. Each fix gives the text
    - Now: "The age of the oldest message, because it says how far behind we are. Amazon SQS leaves out messages that already came back three times, so I also count failed tries and the dead-letter queue."
    - Use: "The age of the oldest message, because it says how far behind we are. On a standard queue, Amazon SQS leaves out messages that came back three times or more, so I also count failed tries and the dead-letter queue."
    - Optional: add a source for it, the SQS metrics page https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-available-cloudwatch-metrics.html
+   - The research note behind it already says "On an SQS standard queue" (`research/20-light-system-design-2026-12-22.md`, line 843), so only the site text needs the change.
 
 2. D-31, `site/data/interview/design-topics-3.js`, topic `queue`, `deep[4]`.
    - Now: "**A trap with dead letters.** On an SQS standard queue, a message keeps its old age when it moves to the dead-letter queue. Give that queue a longer life, or the message is gone before anyone looks [[sqs_dlq]]."
    - Use: "**A trap with dead letters.** On an SQS standard queue, a message keeps its first send time when it moves to the dead-letter queue, and it expires by that time. The age metric of the dead-letter queue starts again at the move, so the message looks younger than it is. Give that queue a longer life, or the message is gone before anyone looks [[sqs_dlq]]."
+   - Same wording in `research/20-light-system-design-2026-12-22.md`, line 846 ("keeps its original age"). Change it there too.
 
 3. D-94, `site/data/interview/design-topics-1.js`, topic `graded`, `deep[3]`.
    - Now: "**A bar to pass.** Ramp treats engineering skill, design included, as a bar to pass and not as something to maximize. After that, drive, care for the customer and clear communication decide [[ramp]]."
    - Use: "**A bar to pass.** Ramp treats technical skill, system design included, as a bar to pass, and does not try to push it higher. It names drive first, as its best sign of how someone will do on the job, and also looks for care for the customer and clear communication [[ramp]]."
+   - Same claim in `research/33-design-rounds-second-pass-2026-12-22.md`, line 63 (the Ramp row: "Then drive, care for the customer..."). Change it there too, and in the private version of the guide if it carries the line.
 
 4. D-97, `site/data/interview/design-topics-4.js`, topic `debug`, `why`.
    - Now: "Cohere calls one of its rounds "System Design Debugging" [[gaij_cohere]]."
    - Use: "One candidate's account of a Cohere interview names a round "System Design Debugging" [[gaij_cohere]]."
+   - In the JS file the inner quotes are escaped (`\"System Design Debugging\"`); keep them escaped. The research notes do not carry this sentence.
 
 After a change, the repository rules ask for `node tools/subject-picks.js` and then `node check-data.js`, and for a search of `research/20-light-system-design-2026-12-22.md` and `research/33-design-rounds-second-pass-2026-12-22.md` for the same wording.
 

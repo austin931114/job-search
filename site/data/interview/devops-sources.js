@@ -1,7 +1,7 @@
 // Containers and pipelines interview guide, part 1: the title, and every source it cites. Each page here was opened and checked on 2026-12-22,
 // except the Glassdoor, Taro, Blind and PracHub pages. They block automated reading, so they were read through search results.
 // The pages added in the 2026-12-23 check (the group "Azure and Windows", and k-releases, k-patchrel, k-v138, k-kubeadmup,
-// d-buildkit, d-rn23, a-cfnexpress, a-cfnfailopt, a-eksupdate) were opened on 2026-12-23.
+// d-buildkit, d-rn23, a-eksupdate) were opened on 2026-12-23.
 // Load this file before the other devops-*.js files. In the texts, [[key]] points to one of these sources, and g names its group.
 window.INTERVIEW = window.INTERVIEW || {};
 window.INTERVIEW.devops = {
@@ -310,8 +310,6 @@ window.INTERVIEW.devops = {
     "aws-cd": { t: "What is continuous delivery?", g: "AWS", u: "https://aws.amazon.com/devops/continuous-delivery/" },
     "aws-ci": { t: "What is continuous integration?", g: "AWS", u: "https://aws.amazon.com/devops/continuous-integration/" },
     "ct-hist": { t: "Working with CloudTrail event history", g: "AWS", u: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html" },
-    "a-cfnexpress": { t: "Deploy CloudFormation stacks faster with express mode", g: "AWS", u: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-express-mode.html" },
-    "a-cfnfailopt": { t: "Choose how to handle failures when provisioning resources", g: "AWS", u: "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html" },
     "a-eksupdate": { t: "Update existing cluster to new Kubernetes version", g: "AWS", u: "https://docs.aws.amazon.com/eks/latest/userguide/update-cluster.html" },
     "az-aksver": { t: "Supported Kubernetes versions in AKS", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions" },
     "az-akspools": { t: "Use system node pools in AKS", g: "Azure and Windows", u: "https://learn.microsoft.com/en-us/azure/aks/use-system-pools" },

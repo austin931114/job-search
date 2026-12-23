@@ -101,14 +101,14 @@ Sources for the table: the 20 AWS support interview reports and 24 postings coun
 | Chainguard | 2 Glassdoor reports | A behavioral and light technical talk with the hiring manager, then a technical assessment ([Glassdoor](https://www.glassdoor.co.uk/Interview/Chainguard-Interview-E8067937-RVW95797754.htm)) | None named |
 | CircleCI | 2 Glassdoor reports for Support Engineer | Remote work, customer-facing experience ([Glassdoor](https://www.glassdoor.co.uk/Interview/CircleCI-Interview-E919755-RVW26197960.htm)); a take-home with Docker debugging was for a solutions engineer, not support | None named |
 | Spreedly | 0 for support; 1 of an unnamed role (July 2025) with a take-home coding task ([Glassdoor](https://www.glassdoor.com.au/Interview/Spreedly-Interview-Questions-E1362343.htm)) | The posting asks for SDK troubleshooting and API experience ([posting](https://wellfound.com/jobs/5194800-support-engineer)) | APIs and SDKs |
-| Yugabyte | 0 for support | Postings ask for relational database experience; support engineers act as incident commanders ([posting](https://job-boards.greenhouse.io/yugabyte/jobs/4596493006)) | None named |
+| Yugabyte | 0 for support | A Technical Support Engineer posting (removed November 2025) asks for a strong base in databases or distributed systems, plus cloud, Linux or scripting; PostgreSQL is a plus ([posting](https://builtin.com/job/technical-support-engineer/7038024)) | None named |
 | Canvas Medical | 0 | The support posting asks for REST API familiarity, SQL and the FHIR API ([posting](https://jobs.upfront.com/companies/canvas-medical/jobs/73239155-technical-support-specialist)) | REST APIs |
 | OpenX, Confiant | 0 for support (engineering reports only) | | |
 | Nash | Nothing found | | |
 
 ### Inferences
 
-- At the employers in the brief, the web and API questions most likely to come up are the ones their postings name: API and SDK troubleshooting (Spreedly, Canvas Medical), and databases (SingleStore, Yugabyte). Rate limits, retries and idempotency matter at a payments company like Spreedly even though postings rarely say it.
+- At the employers in the brief, the web and API questions most likely to come up are the ones their postings name: API and SDK troubleshooting (Spreedly, Canvas Medical), and databases and distributed systems (SingleStore, Yugabyte). Rate limits, retries and idempotency matter at a payments company like Spreedly even though postings rarely say it.
 - Expect the AWS general technical round to start from networks and the way from an address to a page, and to reach HTTP and TLS through follow-up questions. Sign-in comes up through the posting's preferred qualification.
 
 ### Gaps

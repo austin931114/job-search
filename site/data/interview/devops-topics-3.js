@@ -4,6 +4,7 @@
   G.topics = (G.topics || []).concat([
     // ---------------------------------------------------------------- Helm and GitOps
     { id: "helm", group: "helm", imp: "less", title: "Helm: charts, values and a failed release",
+      why: "Less important: Helm is named in about 15% of DevOps postings (24% in Northern Virginia), and the reports of real interviews seldom ask about it. If a posting names Helm or Argo CD, read this one and the next one.",
       what: "Helm fills in a set of Kubernetes files from your settings, installs them as one release, and numbers every version so you can go back. A chart is the set of files with placeholders. Values are the settings that fill them. [[h-using]]",
       breaks: [
         "**`another operation (install/upgrade/rollback) is in progress`.** A pipeline job was canceled in the middle, so the release still says `pending-upgrade`. Make sure nobody is deploying, then roll back to the last good revision. [[h-action h-status]]",
@@ -36,6 +37,7 @@
 
     // ---------------------------------------------------------------- pipelines
     { id: "pipe", group: "cicd", imp: "more", title: "A pipeline, step by step",
+      terms: ["ci-cd", "build-artifact", "image-digest", "canary-deployment", "dora-metrics"],
       what: "A pipeline takes every change through the same steps, so a release doesn't depend on who runs it. Build the image once and move that same image from staging to production. [[aws-once]] With **continuous delivery**, every good change is ready and a person approves production. With **continuous deployment**, it goes out by itself. [[aws-cd]]",
       table: { head: ["Stage", "What runs", "What it stops"], rows: [
         ["Pull request", "Style and type checks, unit tests, a test build [[aws-ci]]", "Broken code in the main branch"],
@@ -55,6 +57,7 @@
       basis: "work", own: "How long your pipeline took, and the one thing you'd improve in it.", s: "aws-ci aws-cd aws-once g-env" },
 
     { id: "failed", group: "cicd", imp: "more", title: "A failed build: sort it, then fix it",
+      terms: ["lock-file", "flaky-test", "pipefail", "image-digest"],
       what: "Read the first error, not the last one. Then put the failure in a group, because each group has a different first move.",
       table: { head: ["Group", "The clue", "First move"], rows: [
         ["The code", "The same test fails every time", "Run that test at that commit on your machine"],
@@ -106,6 +109,7 @@
       basis: "work", s: "g-syntax g-conc g-env g-oidc" },
 
     { id: "cisecret", group: "cicd", imp: "more", title: "Secrets in a pipeline, and OIDC",
+      terms: ["github-oidc", "secrets-manager", "least-privilege-agent", "secret-push-protection"],
       what: "The safest secret is the one you don't store. With OIDC (OpenID Connect), the job shows a signed token that says which repository and branch it comes from. The cloud checks it and gives access that runs out by itself. On AWS, that's a role that trusts your repository. [[g-oidc g-oidcaws]] What's left goes in the tool's secret store, for one environment only. [[g-env]]",
       breaks: [
         "**The secret is empty.** GitHub gives an empty text and no error. The run came from a fork or from Dependabot, or the secret belongs to an environment that the job doesn't name. [[g-secrets g-usesecrets]]",

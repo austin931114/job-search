@@ -284,7 +284,7 @@ AWS's order for RDS for PostgreSQL is sessions first, then bloat and autovacuum,
 - **MongoDB:** start with `db.currentOp()`, or with the `$currentOp` aggregation stage, which the documentation now recommends ([MongoDB: currentOp](https://www.mongodb.com/docs/manual/reference/method/db.currentOp/)). The profiler is off by default and treats an operation as slow at 100 ms ([MongoDB: profiler](https://www.mongodb.com/docs/manual/tutorial/manage-the-database-profiler/)).
 - **Snowflake:** `QUERY_HISTORY` separates time spent queued, blocked, compiling and running. The account-level view can be up to 45 minutes behind ([Snowflake: QUERY_HISTORY](https://docs.snowflake.com/en/sql-reference/account-usage/query_history)).
 - **DynamoDB:** there are no sessions to list. Start with the throttling reason in the error and its CloudWatch metric ([DynamoDB: throttling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/throttling-diagnosing-workflow.html)).
-- **RDS:** customers may still ask for Performance Insights. AWS ended it on 2026-07-31 in favor of CloudWatch Database Insights ([AWS: Database Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html)).
+- **RDS:** customers may still ask for Performance Insights. AWS replaced its dashboard with CloudWatch Database Insights in mid-2026 (AWS pages give both 2026-06-30 and 2026-07-31; checked 2026-12-23), and the Performance Insights API still works ([AWS: Performance Insights overview](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.Overview.html), [AWS: Database Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html)).
 
 ### Interview questions
 

@@ -23,6 +23,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "from": [
       "technician-prep:ethtool"
     ]
@@ -49,6 +52,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "from": [
       "technician-prep:ip-link"
     ]
@@ -76,6 +82,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "from": [
       "technician-prep:lspci"
     ]
@@ -103,6 +112,9 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "from": [
       "technician-prep:mdstat"
     ]

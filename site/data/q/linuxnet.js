@@ -11,6 +11,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "`ip link show eth0` prints `<NO-CARRIER,BROADCAST,MULTICAST,UP>` and `state DOWN`. What does this tell you?",
     "o": [
       "The interface is disabled in software",
@@ -42,6 +45,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "Which command shows a NIC's negotiated speed, duplex and \"Link detected\" status?",
     "o": [
       "`ethtool eth0`",
@@ -73,6 +79,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "You need to find which physical port is `eth3` on a server with eight ports. Which command helps?",
     "o": [
       "`ethtool -p eth3`",
@@ -104,6 +113,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "You suspect a dirty fiber is causing errors on a link that is up. Which ethtool option shows NIC counters such as CRC errors?",
     "o": [
       "`ethtool -S eth0`",
@@ -135,6 +147,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "Which ethtool option reads the plug-in optic's EEPROM, including optical power readings if the module supports them?",
     "o": [
       "`ethtool -m eth0`",
@@ -166,6 +181,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "After a drive swap, which command lists block devices with their size and tree of partitions, so you can see if the new drive appears?",
     "o": [
       "`lsblk`",
@@ -197,6 +215,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "A new NIC is installed but no new interface appears. Which command shows whether the operating system sees the card on the PCI bus?",
     "o": [
       "`lspci`",
@@ -228,6 +249,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "Which command shows kernel messages, such as a NIC link going down or disk I/O errors, from the current boot?",
     "o": [
       "`dmesg` or `journalctl -k`",
@@ -259,6 +283,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "You connect to a remote server's BMC with ipmitool. Which form does the man page describe for an IPMI v2.0 LAN connection?",
     "o": [
       "`ipmitool -I lanplus -H <bmc-address> -U <user> chassis power status`",
@@ -290,6 +317,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "less"
+    },
     "q": "You need the serial and part numbers of a server's boards and power supplies from the BMC. Which ipmitool command shows them?",
     "o": [
       "`ipmitool fru print`",
@@ -321,6 +351,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "dc-tech"
     ],
+    "imp": {
+      "dc-tech": "more"
+    },
     "q": "Which ipmitool command lists the system event log with sensor names added?",
     "o": [
       "`ipmitool sel elist`",
