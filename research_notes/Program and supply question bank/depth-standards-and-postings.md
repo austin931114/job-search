@@ -94,7 +94,26 @@ No outline names a vendor tool: PMI, ASCM, ISM, AACE, IISE and NCEES never menti
 
 ## 2. What do the saved job postings ask for?
 
-(in progress)
+(in progress: 19 of 31 postings read so far; per-posting notes below, counts to follow)
+
+### Per-posting notes (files in `career-data/jds/`)
+- 025 Eaton, Area Projects Operation Lead: 3+ years project coordination, field service admin, construction or data center; 3+ years Microsoft 365 including Excel. Preferred: basic Salesforce, advanced SAP, Procore, CxAlloy. Duties: weekly revenue and completion forecasts; reconcile revenue against SAP, purchase orders and invoices; vendor invoices against quotes; SOW against SAP purchasing records; material and schedule risk; closeout. No certification.
+- 026 Vultr, TPM Data Center Architecture: years not stated. Intake and prioritization for a shared team, resource and capacity planning across concurrent builds, scheduling design tasks, hardware BOMs. No tool or certification named.
+- 029 Align, Procore Administrator: 4 to 6 years of Procore administration. Construction accounting (job costing, WIP, commitments, retainage); Excel and data reconciliation; permission templates and the Tasks tool; AP, AR, budgeting, dashboards. Preferred: Sage Intacct, Agave, Avalara; Procore certifications (Project Manager, Financial Management, Portfolio Financials); CMA or construction accounting certification.
+- 031, 032, 033 Verizon, Program Manager AI Connect (control tower; budget and reporting; contract administration): 4+ years. Vendor management, reading engineering work orders and outside plant network applications, Google Workspace, supply planning and material and asset allocation, budgets (capital and expense in 033), estimates and proposals (031, 033), automation tools (032, 033). No certification.
+- 092 Hilton, Associate Global Capital Projects: 1 year office experience; basic project management and budgeting. Budget tracking, forecasting, invoices and purchase orders, business cases, capital approvals, vendor onboarding, bidding, contracts, occupancy and utilization analysis, dashboards. Preferred: a project or facilities management qualification (none named). No tool named.
+- 099 Microsoft, Site Procurement Manager (data center construction): bachelor's plus 1 year, or master's. Material management, RFI and RFP, supplier evaluation frameworks, contract and price negotiation, supplier scorecards and audits, purchase orders and change orders through workflow tools, SLAs, pricing and negotiation strategy. Preferred: Certified Purchasing Manager certification, active construction site experience. No software named.
+- 030 Snowflake, Implementation Engineer: 5+ years customer-facing technical work; OpenTelemetry, Splunk, ELK, Datadog, cloud; implementation plans, milestones, success criteria. Mostly a technical role.
+- 037 Fieldguide, Implementation Analyst: 2+ years consulting, onboarding or implementation; configuration, data migration, QA, testing cycles, go-live; spreadsheets and AI agents.
+- 046 Micron, New College Grad Industrial Engineer: bachelor's (new grad). SQL plus one language (C#, Python, JavaScript); Power BI or Tableau; simulation, optimization and statistics; capacity planning; cycle time, throughput, equipment utilization; scheduling and dispatching; queue time; root cause analysis; ETL.
+- 063 ELLKAY, ePMO AI Business Analyst: 3 to 5 years. Asana AI Studio and no-code workflows; KPIs, dashboards, baselines, success criteria; portfolio performance and resource utilization; Power BI and Excel; Lean or Six Sigma. Certifications a plus: PMP, PMI-PBA, Power BI, Lean Six Sigma.
+- 069 Alarm.com, Program Manager Corporate IT: years not stated. Agile, Scrum, Kanban, OKRs; Jira and Confluence; risk assessment and business impact analysis; KPIs and reports; ITSM, change control, capacity planning; SOX, SOC 2, ISO 27001. Preferred: ScrumMaster or PMI certification.
+- 071 MeridianLink, Implementation Analyst: 2 to 4 years; project management and configuration for client deployments; schedules; Microsoft tools.
+- 089 ECRS, Implementation Database Specialist: years not stated; advanced Excel; data through APIs; retail inventory or buyer experience preferred; supplier onboarding.
+- 094 Fieldwire, Deployment Specialist: 3+ years construction or construction technology; deployment plan with milestones; how parties on a project drive schedule and budget.
+- 095 Tevora, Project Manager (level 1): 3 to 5 years as a project coordinator preferred; intermediate to advanced Excel and MS Project; CAPM desirable.
+- 097 Nebius, Logistics Planning Specialist: years not stated. Supply and demand planning, rolling delivery forecast, forecast accuracy, lead times by lane and mode, international shipments; carriers, forwarders, OEM and ODM, 3PL; advanced Excel (pivot tables, VLOOKUP and XLOOKUP); ERP (SAP, Oracle, NetSuite or Dynamics); TMS, Project44, Jira; customs and trade compliance a plus.
+- 112 M.C. Dean, Project Controls Engineer 2: 2+ years with an engineering bachelor's. WBS, logic and lags, quantity take-offs, change orders, vendor quotes into the schedule, procurement schedule tracking, critical chain, baseline against actual, monthly narratives, recovery schedules, earned value metrics and forecasts. Preferred: Primavera P6.
 
 ## 3. Combined depth by topic
 

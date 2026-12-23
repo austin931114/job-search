@@ -117,7 +117,7 @@ const SKILLS = [
   ['GraphQL', /GraphQL/i, 'api'],
   ['Postman and API testing tools', /Postman|curl\b|API testing/i, 'api-fault'],
   ['Integrations between systems', /integrations?\b|connectors?\b|\biPaaS\b|MuleSoft|Boomi|Workato/i, 'design-connect'],
-  ['File transfer and EDI (SFTP, CSV feeds)', /\bSFTP\b|\bFTP\b|\bEDI\b|flat files?|CSV/, ''],
+  ['File transfer and EDI (SFTP, CSV feeds)', /\bSFTP\b|\bFTP\b|\bEDI\b|flat files?|CSV/, 'design-connect'],
   ['Healthcare data standards (HL7, FHIR)', /\bHL7\b|\bFHIR\b|\bEHRs?\b|electronic (health|medical) records?|DICOM|clinical data|claims data/, '', /HL7|FHIR|\bEHR\b|DICOM|clinical data|claims data/],
   ['Mobile apps (iOS, Android)', /\biOS\b|Android|mobile (app|SDK|development)/, 'mobile'],
   ['Browser developer tools', /DevTools|developer tools|browser|HAR file|Charles Proxy/i, 'browser'],
@@ -216,7 +216,7 @@ const SKILLS = [
   ['Business cases and ROI', /business cases?|\bROI\b|cost[- ]benefit|value realization|return on investment|value (assessments?|engineering)/i, 'bizcase pilot'],
   // ------------------------------------------------ communication and work habits
   ['Written and verbal communication', /communicat/i, 'explain writing', /communicat|plain words|explain/i],
-  ['Technical writing and documentation', /documentation|document(ing)? (processes|procedures|solutions|findings|issues)|technical writ|knowledge base|help (center|articles)|\bFAQs?\b/i, 'writing'],
+  ['Technical writing and documentation', /documentation|document(ing)? (processes|procedures|solutions|findings|issues)|technical writ|knowledge base|help (center|articles)|\bFAQs?\b/i, 'writing', /documentation|runbooks?|knowledge base|README|design doc|write-?up|written answers?/i],
   ['Explaining technical ideas to non-technical people', /non-?technical|technical concepts|translat(e|ing) (technical|complex)|complex (technical )?(concepts|ideas|topics)/i, 'explain', /plain (words|English|language)|non-?technical|without (the )?(jargon|technical detail)|layperson/i],
   ['Executive communication', /executives?|leadership (teams?|updates)|senior (leaders|stakeholders)|C-?(level|suite)/i, 'leader risk'],
   ['Stakeholder management', /stakeholders?/i, 'pm-people'],

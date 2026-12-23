@@ -1,7 +1,5 @@
 # Online assessments and screening tests sent by employers F to O (2025 and 2026)
 
-Scope: the 32 employers in the coordinator's list, for the role types named there. Research done on 2026-12-23. Plain-English notes for the report writer; every fact carries its source.
-
 ## 1. Which tests each employer sends, for which role type (the employer rows)
 
 ### Takeaway
@@ -10,6 +8,7 @@ Few of these employers publish their steps. Employers that say so themselves: Ho
 ### Cited Findings
 
 #### How the sources were read
+- Scope: the 32 employers in the coordinator's list, for the role types named there, researched on 2026-12-23. Every fact below carries its source.
 - Tags used below. [O]: opened on 2026-12-23. [S]: seen only in search results on 2026-12-23; the page itself was not opened. Glassdoor, Blind and LeetCode pages were not opened (Glassdoor usually refuses automated reading), so counts of candidate reports come from search snippets and may miss or double count. [R]: read on 2026-12-23 from the copy of the employer's posting that an earlier session saved in this repository (career-data/jds or career-data/reports), on the fetch date written in that file; the live page was not re-opened.
 - Posting feeds: on 2026-12-23 the public posting feeds of 14 job boards were downloaded and searched for wording about interview steps, assessments, take-homes, case studies, named test vendors and AI [O]. Greenhouse: Machinify, Honeycomb, Higher Logic, Keeper Security, Holder Construction, Nebius, Freestar, Hologram, Oddball, iManage. Ashby: Onebrief, Nash, Fieldguide, Kin. Example feeds: [Hologram](https://boards-api.greenhouse.io/v1/boards/hologram/jobs?content=true), [Kin](https://api.ashbyhq.com/posting-api/job-board/kin). OpenX and Lendistry were not found on either board service under those names.
 - Search budget: the web search allowance shared by all agents in this run (200 searches) ran out partway through. Nash, Nebius, NICE, NOVEC, Oddball, Onebrief, OpenX and OVHcloud got no search for candidate reports at all; Lendistry, MeridianLink, Machinify, Legrand, Hambleton Handyman and Freestar got one or two. Their rows rest mainly on employer pages and posting feeds.
