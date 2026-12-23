@@ -463,7 +463,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "The shrinking lifetimes (200 days from March 2026, 100 from 2027, 47 from 2029) are explained in \"On the way: certificates, DNS, CDNs, proxies and load balancers\"; since February 2026, ACM public certificates last 198 days (as of December 2026), and ACM starts renewing them 45 days before expiry.",
           "Let's Encrypt turned off OCSP in 2025, so revocation goes through CRLs (lists of revoked certificates), and it stopped expiry emails on June 4, 2025. Watching expiry is now the owner's job: automatic renewal, plus an alarm such as ACM's DaysToExpiry metric.",
-          "Post-quantum key exchange (X25519MLKEM768) protected nearly 73% of human HTTPS connections to Cloudflare at the end of 2026. Apple warns that some old servers fail because they can't read the larger first message, so a failure that hits only new clients points there."
+          "Post-quantum key exchange (X25519MLKEM768) protected nearly 73% of human HTTPS connections to Cloudflare by December 2026. Why some old servers then fail, so that only the newest clients can't connect, is explained in \"TLS and certificates\"."
         ],
         "tier": "more"
       },
@@ -474,10 +474,11 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Good to know",
         "ul": [
-          "Public certificates are becoming server-only: Let's Encrypt dropped client authentication from its default certificates in February 2026 and from all of them in July 2026, and Chrome requires server-only certificates issued from March 15, 2027. Mutual TLS, where the client also shows a certificate, then needs a private CA.",
+          "Public certificates are becoming server-only: Let's Encrypt dropped client authentication from its default certificates in February 2026 and from all of them in July 2026, and Chrome's root program allows only server-only certificates issued from March 15, 2027. Mutual TLS, where the client also shows a certificate, then needs a private CA.",
           "ACM has had ACME endpoints since June 2026, so standard ACME clients can get certificates from it; the ACME client, not ACM, renews those. AWS plans to stop issuing email-validated ACM certificates on March 31, 2027 and to stop renewing them on September 30, 2027, so move them to DNS validation.",
-          "Let's Encrypt's default certificates last 90 days (as of December 2026), 64 days from February 10, 2027 and 45 days from February 16, 2028, so a renewal timer fixed at 60 days will fail. \"On the way: certificates, DNS, CDNs, proxies and load balancers\" has the details.",
-          "Since January 2026, Let's Encrypt offers 6-day certificates, also for IP addresses."
+          "Let's Encrypt's default certificates last 90 days (as of December 2026). It plans 64 days from February 10, 2027 and 45 days from February 16, 2028, so a renewal timer fixed at 60 days will fail. \"On the way: certificates, DNS, CDNs, proxies and load balancers\" has the details.",
+          "Since January 2026, Let's Encrypt offers 6-day certificates, also for IP addresses.",
+          "AWS load balancers offer post-quantum key exchange in the security policies with PQ in their name, on TLS 1.3 only. As of December 2026, a new HTTPS listener made in the console gets ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09 (TLS 1.2 and 1.3), but one made with the CLI, CloudFormation or the CDK without a policy gets ELBSecurityPolicy-2016-08, which still allows TLS 1.0 and 1.1 and has no TLS 1.3."
         ],
         "tier": "less"
       }
