@@ -17,7 +17,7 @@ Where the evidence is:
 | Quick review ideas | 22 | 15 More important, 6 Less important, 1 Can skip |
 | Practice questions | 45 | 16 easy, 20 medium, 9 hard; 31 More important, 13 Less important, 1 Can skip |
 | Term cards | 20 | W2, 1099, corp-to-corp, contract-to-hire, right to represent, duplicate submission, VMS, bill rate, US person, Form I-9, E-Verify, contingent and exploding offers, sign-on clawback, vesting cliff, strike price, adverse action, pay transparency, salary history ban, knockout question |
-| Sources | 144 | 57 laws and government guidance, 8 government data, 23 employer and agency pages, 13 law firm summaries, 20 surveys, 23 guides and news. Each was opened on 2026-12-23 unless its entry below says otherwise |
+| Sources | 145 | 58 laws and government guidance, 8 government data, 23 employer and agency pages, 13 law firm summaries, 20 surveys, 23 guides and news. Each was opened on 2026-12-23 unless its entry below says otherwise |
 | Subjects | 12 new, 2 changed | The new group "First calls, agencies and offers"; the subjects "The recruiter call" and "Your questions to them" now read the new topics first |
 | Study sheets | 7 new, 3 changed | The job family `calls`, and the shared recruiter, hiring manager and final round sheets |
 
@@ -89,6 +89,7 @@ No survey counts how often each screening question is asked, so the tags are a j
 - DC's pay transparency rule started on June 30, 2024.
 - Apex Systems' parent ASGN renamed itself Everforth in April 2026; it is based in Glen Allen, Virginia. TEKsystems' headquarters in Hanover, Maryland was not confirmed: its parent, Allegis Group, is private and files nothing with the SEC. Kelly Services agreed to buy Motion Recruitment in May 2024.
 - The Labor Department's final rule of November 19, 2026 rescinds the 2024 independent contractor rule, in force January 22, 2027.
+- A permanent resident counts as a US person under the Justice Department's Data Security Program: 28 CFR 202.256 names lawful permanent residents (checked on 2026-12-23). The guide first cited the December 2026 Focus Taiwan report for TSMC's answer to the 2024 class action; that report is about a separate suit, so the guide now says so.
 
 ## Gaps
 
@@ -100,6 +101,7 @@ No survey counts how often each screening question is asked, so the tags are a j
 - No reliable 2025 or 2026 data on how many days an experienced hire gets to decide on an offer.
 - No Taiwanese or Chinese firm publishes its full US interview process; the guide uses postings, news and a few candidate descriptions.
 - The newest study of thank-you notes is from 2017.
+- The Mandarin term pairs come from Chinese Wikipedia's shared list of IT terms, a few company pages and one mainland news report. Taiwan's official term databases (NAER, the Ministry of Education's lists and termonline) were not queried, and no source documents Taiwanese or Chinese firms in the US asking about age or marriage. Interview lengths at TSMC, Lenovo and TikTok come from candidates' own reports.
 - The research ran out of web searches near the end, so some pages were seen only in search results. Those are marked in the research notes and are not used as the only source for any fact on the site, except the FTC's September 2025 non-compete notice, whose title is marked "not opened".
 
 ## Older sources, used for facts that have not changed
@@ -163,6 +165,7 @@ Each source below is cited by the guide. The research notes list about 300 more,
 - Labor Department Fact Sheet 17E: overtime and computer workers (August 2024). https://www.dol.gov/agencies/whd/fact-sheets/17e-overtime-computer
 - Commerce Department, BIS: deemed exports FAQ (July 2025). https://www.bis.gov/media/documents/deemed-exports-faqs.pdf
 - Justice Department: Data Security Program FAQ (September 24, 2025). https://www.justice.gov/nsd/media/1415006/dl
+- 28 CFR 202.256: who is a US person under the Data Security Program, including permanent residents (Cornell LII). https://www.law.cornell.edu/cfr/text/28/202.256
 - Maryland Department of Labor: wage range transparency FAQ. https://labor.maryland.gov/labor/wages/esswagerangefaq.shtml
 - DC Attorney General: advisory on wage transparency (July 23, 2025). https://oag.dc.gov/release/attorney-general-schwalb-issues-business-advisory
 - New York Department of Labor: pay transparency. https://dol.ny.gov/pay-transparency

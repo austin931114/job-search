@@ -173,6 +173,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       az_rageval: { g: AIS, t: "Azure: evaluating answers from retrieval", u: "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-llm-evaluation-phase" },
       az_doclevel: { g: AIS, t: "Foundry IQ (Azure AI Search): document permissions", u: "https://learn.microsoft.com/en-us/azure/search/search-document-level-access-overview" },
       az_search: { g: AIS, t: "Foundry IQ (Azure AI Search): what it is, with both names", u: "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search" },
+      g_agentplat: { g: AIS, t: "Google Cloud blog: Introducing Gemini Enterprise Agent Platform, the evolution of Vertex AI (April 22, 2026)", u: "https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform" },
       az_chunk: { g: AIS, t: "Azure AI Search: splitting documents", u: "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents" },
       claude_models: { g: AIS, t: "Claude: models and prices", u: "https://platform.claude.com/docs/en/models/overview" },
       claude_cache: { g: AIS, t: "Claude: prompt caching", u: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching" },

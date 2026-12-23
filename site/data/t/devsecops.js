@@ -244,7 +244,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "masked variables"
     ],
     "short": "A CI/CD variable whose value GitLab replaces with `[MASKED]` in job logs.",
-    "more": "The value must be one line with no spaces, at least 8 characters, and not the name of another variable. Since GitLab 18.3 new variables default to Masked. \"Masked and hidden\" also stops the value from being shown again in the UI, and can be set only when the variable is created.",
+    "more": "The value must be one line with no spaces, at least 8 characters, and not the name of another variable. Since GitLab 18.3 new variables default to Masked (still the default as of December 2026). \"Masked and hidden\" also stops the value from being shown again in the UI, and can be set only when the variable is created.",
     "ex": "`echo $API_KEY` prints `[MASKED]` in the job log, while the job still uses the real key.",
     "vs": "A protected variable limits which branches get the value. Masking only hides the value from logs.",
     "test": "Say plainly that masking is not a security boundary: a job that transforms or encodes the value can still print it.",
@@ -540,7 +540,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "container scanning"
     ],
     "short": "A scan that finds known vulnerabilities in the packages a project depends on, including transitive ones.",
-    "more": "It is an Ultimate feature. Dependency scanning using SBOM is the recommended method, and the Gemnasium-based analyzer is deprecated since GitLab 17.9. Container scanning is a separate scan, using Trivy, that checks container images for vulnerable operating system packages and is available on all tiers with extra features in Ultimate.",
+    "more": "It is an Ultimate feature. Dependency scanning using SBOM is the recommended method, and the Gemnasium-based analyzer is deprecated since GitLab 17.9 and, as of December 2026, proposed for removal in GitLab 20.0. Container scanning is a separate scan, using Trivy, that checks container images for vulnerable operating system packages and is available on all tiers with extra features in Ultimate.",
     "ex": "`requests 2.19.0` in `poetry.lock` matches a known advisory; the finding suggests upgrading to a fixed version.",
     "vs": "Dependency scanning reads your application's lock files. Container scanning reads the packages inside your built image.",
     "test": "Ask what the customer ships: libraries need dependency scanning, images also need container scanning.",
@@ -760,7 +760,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "local": true,
     "short": "GitLab's set of AI features, split into the agentic Duo Agent Platform and older non-agentic add-on features.",
-    "more": "The Agent Platform became generally available in GitLab 18.8 and is paid with GitLab Credits; it offers agents, flows such as Fix CI/CD Pipeline, and Agentic Chat. Non-agentic features such as Code Suggestions need Premium or Ultimate plus the Duo Pro or Duo Enterprise add-on. Root Cause Analysis needs Premium or Ultimate plus Duo Enterprise; Duo Pro does not include it.",
+    "more": "The Agent Platform became generally available in GitLab 18.8 and, as of December 2026, is paid with GitLab Credits; it offers agents, flows such as Fix CI/CD Pipeline, and Agentic Chat. Non-agentic features such as Code Suggestions need Premium or Ultimate plus the Duo Pro or Duo Enterprise add-on. Root Cause Analysis needs Premium or Ultimate plus Duo Enterprise; Duo Pro does not include it.",
     "ex": "A developer runs the Fix CI/CD Pipeline flow on a failed job and gets a proposed change to `.gitlab-ci.yml`.",
     "vs": "Duo Pro and Duo Enterprise are per-seat add-ons. The Agent Platform is billed by GitLab Credits used.",
     "test": "Say that Duo naming and packaging change often, and check the current docs before quoting a feature or price.",

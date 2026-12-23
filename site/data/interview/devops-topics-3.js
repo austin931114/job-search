@@ -251,9 +251,9 @@
       a: "Terraform stops and keeps what worked. CloudFormation goes back to the last version that worked. So after a failed apply, the environment is half done, and the next step is mine: fix the cause, plan again, apply. After a failed stack update, the environment is usually back where it was, and my work is to find out why, in the stack's events. Each one gets stuck in its own way. With Terraform, it's often a lock that was left behind, or something that exists but isn't in the state. With CloudFormation, it's the case where the way back fails too, often because someone changed or deleted a part by hand. Then I fix that part and let the rollback continue. Neither of them brings back rows in a table. To be open about it, I used Terraform on Azure at Volvo Cars, and I know CloudFormation from its documentation, so I'd say so if you asked for a detail I haven't seen.",
       basis: "bridge", s: "a-fail t-applytut a-cont" },
 
-    { id: "ansible", group: "iac", imp: "less", title: "Ansible: setting up servers",
+    { id: "ansible", group: "iac", imp: "more", title: "Ansible: setting up servers",
       terms: ["ansible", "configuration-management", "idempotent"],
-      why: "Less important overall, but common near Washington: about 23% of DevOps postings name Ansible, and 34% in Northern Virginia, mostly jobs that look after servers rather than containers. If a posting names it, learn the playbook and check mode well enough to explain them.",
+      why: "More important near Washington: about 23% of DevOps postings name Ansible, and 34% in Northern Virginia, mostly jobs that look after servers rather than containers. Three reported interviews from 2024 to 2026 asked about it, one of them a shared-screen session with many Ansible questions. Learn the inventory, the playbook, roles, handlers and check mode well enough to explain them.",
       what: "Terraform creates the servers. Ansible sets them up: packages, files, users, services. It needs no agent on the server. It logs in over SSH and runs a playbook, which is a YAML file with tasks. [[an-intro an-play]] **Idempotent** means that a second run changes nothing if everything is already right. [[an-gloss an-intro]]",
       ex: { label: "A small playbook", code: "- name: Web servers\n  hosts: web\n  become: true\n  tasks:\n    - name: Write the nginx settings\n      ansible.builtin.template:\n        src: nginx.conf.j2\n        dest: /etc/nginx/nginx.conf\n      notify: Restart nginx\n  handlers:\n    - name: Restart nginx\n      ansible.builtin.service:\n        name: nginx\n        state: restarted", note: "The handler at the end runs only if the file really changed. [[an-hand]]" },
       breaks: [
@@ -319,6 +319,31 @@
       ],
       q: "Our servers run Windows. How would you troubleshoot a service there, coming from Linux?",
       a: "I'd ask the questions I ask on Linux and change only the commands. First, is the service running? Get-Service shows that, for stopped services too. Second, what do the logs say? On Windows they're event logs, and Get-WinEvent reads the System and Application logs, newest first, so I'd filter them to the hour around the failure. Third, can the network reach it? Test-NetConnection with a port tells me if a TCP connection opens, and on the server Get-NetTCPConnection shows what's listening. The habit I'd change is how I read output. PowerShell passes objects, not text, so I filter by a field's name instead of cutting columns. Most of my work has been on Linux, so I'd say that openly, and in my first weeks I'd learn how the team connects to its servers and which tools it uses every day.",
-      basis: "bridge", s: "ps-getsvc ps-winevent ps-tnc ps-nettcp ps-pipe" }
+      basis: "bridge", s: "ps-getsvc ps-winevent ps-tnc ps-nettcp ps-pipe" },
+
+    // ---------------------------------------------------------------- added from the question bank map (2026-12-23)
+    { id: "azvm", group: "cloud", imp: "less", title: "An Azure VM: create it, and get in when Remote Desktop fails",
+      terms: ["rdp", "network-security-group", "managed-identity"],
+      why: "Less important for most DevOps jobs. Two reported Microsoft support interviews from 2024 asked how to deploy a VM and how to troubleshoot one you can't reach over Remote Desktop. Make it More important for an Azure support or cloud operations job.",
+      what: "A VM in Azure lives in a resource group, with a network interface (NIC), a private and usually a public IP address, and a **network security group** (NSG): the firewall rules on the NIC or the subnet. `az vm create` builds the VM and these parts in one step. On a new Windows VM, only Remote Desktop (RDP, port 3389) is open from outside. [[az-vmcli az-rdp]]",
+      breaks: [
+        "**Connect is grayed out in the portal.** The VM has no public IP, and there's no VPN or ExpressRoute into its network. [[az-rdp]]",
+        "**An NSG rule blocks port 3389,** on the subnet or on the NIC. IP flow verify in Network Watcher names the rule, and the effective security rules show both levels together. [[az-rdp]]",
+        "**Windows itself didn't come up.** The boot diagnostics screenshot shows what the screen of the VM shows. [[az-rdp]]",
+        "**Redeploy loses data.** It moves the VM to a new host, so the temporary disk is wiped and a dynamic IP address can change. Use it last. [[az-rdp]]"
+      ],
+      cmds: [
+        { c: "az group create --name RG --location centralus", m: "Makes the resource group that holds the VM and its parts. [[az-vmcli]]" },
+        { c: "az vm create --resource-group RG --name VM --image Win2022AzureEditionCore --public-ip-sku Standard --admin-username USER", m: "Creates a Windows Server 2022 VM with its network parts. It asks for the password. [[az-vmcli]]" },
+        { c: "az vm open-port --port 80 --resource-group RG --name VM", m: "Opens port 80 from outside, for a web server. [[az-vmcli]]" },
+        { c: "az vm run-command invoke -g RG -n VM --command-id RunPowerShellScript --scripts \"hostname\"", m: "Runs a PowerShell command inside the VM without logging in, which helps when Remote Desktop is the broken part. [[az-vmcli]]" }
+      ],
+      q: "A customer can't connect to their Windows VM in Azure over Remote Desktop. How do you work through it?",
+      a: "I'd go from the outside in, and change as little as I can at each step. First, is there a way in at all? If Connect is grayed out in the portal, the VM has no public IP, so they need a VPN or another path into the network. Then the network security group: IP flow verify in Network Watcher tells me if a rule blocks port 3389 from their address, and the effective rules show the subnet's and the NIC's rules together. Then the VM itself: Resource Health, and the boot diagnostics screenshot, which shows whether Windows came up at all. If the VM looks fine, Remote Desktop inside it may be broken, and the portal can reset its configuration without a login. After that come the heavier steps: reset the NIC, restart, and as a last step redeploy to a new host, which wipes the temporary disk and can change a dynamic IP. And I'd check their side too: their own firewall has to let port 3389 out.",
+      next: [
+        { q: "How would you deploy a VM, and make it repeatable?", a: "For one VM, the CLI: a resource group, then `az vm create` with the image, the size and the admin user. For anything that has to exist twice, the same thing in Bicep or Terraform, kept in Git and run by a pipeline. If the VM has to reach other Azure services, it gets a managed identity, not a stored key. [[az-vmcli az-bicep az-mi]]" },
+        { q: "The NSG allows 3389 and the VM is healthy, but it still fails.", a: "Then the path or the customer's side. Network Watcher's next hop shows whether traffic goes somewhere unexpected, such as a firewall appliance. The customer's own firewall has to let outbound 3389 through. And a reset of the password or the Remote Desktop settings from the portal fixes a wrong login or a broken setting inside Windows. [[az-rdp]]" }
+      ],
+      basis: "know", s: "az-rdp az-vmcli" }
   ]);
 })();

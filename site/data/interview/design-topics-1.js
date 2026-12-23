@@ -237,7 +237,7 @@
         "**Look at the slow ones.** An average hides pain. Say \"99 of 100 answers come within two seconds\". Amazon sets timeouts from such a percentile, not from the average [[bl_retries]].",
         "**Uptime.** 99.9% allows 43 minutes of downtime in 30 days, or 8 hours 45 minutes a year. 99.95% allows 4 hours 22 minutes a year [[aws_avail]].",
         "**Parts in a row.** If five parts must all work and each one is up 99.9% of the time, the whole is up 99.5%. That is 3.6 hours down in 30 days. A queue breaks the chain, because the front no longer waits for the back.",
-        "**Know a few sizes.** A plain page of 500 words is roughly 900 tokens on a current Claude model [[claude_models]]. A page of a PDF is 1,500 to 3,000, plus up to about 1,600 for its picture [[claude_pdf]]. A row in a table is often under 1 KB. A photo from a phone is a few megabytes. These are rules of thumb, so say \"roughly\".",
+        "**Know a few sizes.** A plain page of 500 words is roughly 900 tokens on a current Claude model (as of December 2026) [[claude_models]]. A page of a PDF is 1,500 to 3,000, plus up to about 1,600 for its picture [[claude_pdf]]. A row in a table is often under 1 KB. A photo from a phone is a few megabytes. These are rules of thumb, so say \"roughly\".",
         "**Check a number that you are given.** \"97% of our orders are on time\" can mean the hour, the day or the week. Ask how it is counted before you promise to move it."
       ],
       s: "postings accounts aws_avail",

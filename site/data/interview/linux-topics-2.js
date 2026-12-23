@@ -53,7 +53,7 @@
       basis: "work", s: "kc-dns vpc-dns u-dig2 m-resolvectl" },
 
     { id: "ports", group: "net", imp: "more", title: "Ports and listening services",
-      terms: ["port", "socket", "ss", "loopback-address", "connection-refused", "host-firewall"],
+      terms: ["port", "socket", "ss", "loopback-address", "connection-refused", "host-firewall", "listen-backlog"],
       what: "A port is a number that says which program on a server gets the traffic. The program must listen on the port, and on the right address: `127.0.0.1` takes only local connections, and `0.0.0.0` takes connections on every IPv4 address of the server. [[m-ip7 m-ss]]",
       breaks: [
         "The app listens only on `127.0.0.1`. It works on the server, and everybody else gets `Connection refused`. [[m-ip7 m-connect]]",
@@ -70,7 +70,8 @@
       next: [
         { q: "What happens when a TCP connection opens?", a: "Three packets: the client sends SYN, the server answers SYN and ACK, the client sends ACK. No answer to the SYN is a timeout. An answer with RST is \"refused\". [[n-rfc9293 m-connect]]" },
         { q: "`ss` shows thousands of CLOSE-WAIT. What does that mean?", a: "The other side has closed the connection, but our program has not. That is mostly a mistake in the program, and one day it runs out of open files. TIME-WAIT is different: it is normal after a connection closes. [[m-netstat n-rfc9293]]" },
-        { q: "A new connection sometimes needs a bit more than 1 second, or 2, or 3. What does this number tell you?", a: "The first packet got no answer. TCP sends it again after 1 second, and new kernels then try once every second. Kernels before 6.5 wait 1, then 2, then 4 seconds. So I look for lost packets, for a limit, or for a program that accepts new connections too slowly. [[k-ipsysctl x-tcp7 x-listen]]" }
+        { q: "A new connection sometimes needs a bit more than 1 second, or 2, or 3. What does this number tell you?", a: "The first packet got no answer. TCP sends it again after 1 second, and new kernels then try once every second. Kernels before 6.5 wait 1, then 2, then 4 seconds. So I look for lost packets, for a limit, or for a program that accepts new connections too slowly. [[k-ipsysctl x-tcp7 x-listen]]" },
+        { q: "A busy server drops new connections, but the CPU is fine. Which Linux limits do you check?", a: "First the listen queue: connections that finished the handshake wait there until the app calls `accept`. Its length is the backlog the app asked for, capped at `net.core.somaxconn`, which is 4096 on kernels since 5.4 and 128 before. When the queue is full, new connections are refused or ignored, and clients retry later. Next the open file limit of the app, because each connection is a file descriptor. On a server that opens many outgoing connections, also check the range of local ports, `net.ipv4.ip_local_port_range`, by default 32768 to 60999. [[x-listen k-ipsysctl v-proclimits]]" }
       ],
       deep: [
         "**A hundred users are connected to port 443. How does the server tell them apart?** By four values: the address and the port of the client, and the address and the port of the server. Every client has another address or another port. [[n-rfc9293]]"
@@ -307,7 +308,8 @@
       ],
       deep: [
         "**Why do many companies prefer it to SSH?** There are no keys to lose and no open port. IAM decides who may connect, and the sessions can be logged. [[ssm-sm]]",
-        "**The serial console wants a password, but no user has one. What can you do?** The runbook `AWSSupport-ResetLinuxUserPassword` sets one. It stops the instance, attaches its root volume to a temporary instance, sets the password, and puts the volume back. [[n-ssmpw]]"
+        "**The serial console wants a password, but no user has one. What can you do?** The runbook `AWSSupport-ResetLinuxUserPassword` sets one. It stops the instance, attaches its root volume to a temporary instance, sets the password, and puts the volume back. [[n-ssmpw]]",
+        "**And on Oracle Cloud (OCI)?** The ideas are the same, with other names. Traffic rules sit in security lists, which apply to every network card in a subnet, and in network security groups (NSGs), which apply only to the cards you put in them; a packet is allowed if any of them allows it. The default security list has no rule for ping, so a ping that fails proves little until you add one (ICMP type 8). When the network or the boot is broken, an instance console connection gives you the serial console, for example from Cloud Shell. [[oci-rules oci-console]]"
       ],
       q: "You can't use SSH to reach an instance. What other ways in do you have, and what does each one need?",
       a: "I have three other ways, and I choose by what is broken. If only port 22 is closed or the key is lost, Session Manager is my first choice. It needs the Systems Manager agent on the instance, an IAM role, and a way out on port 443, but no open port and no key. If I have no key file but port 22 is open, EC2 Instance Connect works: AWS puts a temporary public key on the instance for 60 seconds. If the network or the boot itself is broken, both are useless. Then I use the EC2 serial console, which works like a screen and keyboard on the machine. One thing must be prepared before: a Linux user with a password. The console is also off by default, but an admin can switch it on for the account at any time. If nothing works, I attach the root volume to a helper instance. I have set up an EC2 instance myself, but I have not needed the serial console in an emergency yet. So for a customer I would check these points before there is a problem.",

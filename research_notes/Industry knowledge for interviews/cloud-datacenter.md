@@ -11,7 +11,8 @@ Employer events in section 4.6 are More important for that employer's own interv
 
 Research limits in this run (read before reusing any figure):
 - Web search did not work for this whole run. The shared limit of 200 searches per turn was already used up, so no search snippets were used. Every fact below comes from a page opened directly on 2026-12-23: company investor pages and SEC filings, PJM, the Virginia SCC, Loudoun County, the Code of Virginia, standards bodies, TrendForce, government copies of tariff proclamations, and a few Wikipedia articles, which are marked as secondary.
-- Some sites refused automated reading: cbre.com, ashrae.org, iso.org, ferc.gov, americantower.com and vultr.com. NFPA pages showed only their titles. So several items are marked "not verified" instead of being filled from memory.
+- Some sites refused automated reading: ashrae.org, iso.org, ferc.gov, americantower.com and vultr.com, and one cbre.com address. NFPA pages showed only their titles. So several items are marked "not verified" instead of being filled from memory.
+- Other notes in this folder (construction and public sector) pointed to seven sources this run had missed: two Virginia court opinions, a Loudoun County news release, Virginia Executive Order 22, a CBRE report, a Code of Virginia section and a US Supreme Court ruling. Each was opened and read directly on 2026-12-23 before use. The three PDFs were read in full from their text.
 - The fetch tool summarizes long pages with a smaller model. Check the exact wording of a figure in its source before putting it on the site.
 
 ---
@@ -66,9 +67,8 @@ The 15 postings are CoreSite 1, Vantage 1, Vultr 3, Nebius 1, OVHcloud 2, Lumen 
 
 ### What the site gets wrong or cannot be confirmed
 1. **"CBRE reported Northern Virginia colocation vacancy at 0.24% in H1 2026, and all capacity delivering in 2026 was already committed"** (in `q/capacity.js`, `t/capacity.js` and `guide/dc-capacity.js`).
-   - Not confirmed: cbre.com refused every request in this run.
-   - The nearest verified figure is JLL's North American vacancy of 1% at midyear 2026, with most tenants signing now for 2028 delivery ([JLL midyear 2026](https://www.jll.com/en-us/insights/market-dynamics/north-america-data-centers)).
-   - Keep the CBRE figure only if someone opens the CBRE report and links it.
+   - Close, but not exact. The text of CBRE's H1 2026 report (August 27, 2026) says Northern Virginia's vacancy fell "to 0.2%". The 0.24% may come from a figure table that could not be read, so quote 0.2% unless someone checks the table ([CBRE H1 2026](https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026)).
+   - "All capacity delivering in 2026 was already committed" is not on the page. What CBRE says is that 80.4% of the capacity under construction in the primary markets is already committed, and that less than 1,500 MW of future capacity remains available, about six months of demand at the current pace ([CBRE H1 2026](https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026)). Reword the site's line to say that.
 2. **"Uptime Institute's 2026 survey put the industry average at 1.52 (1.54 in 2025)."**
    - The direction is confirmed: Uptime says average PUE showed little change for the sixth year in a row in 2025 ([Uptime 2025 survey release](https://www.uptimeinstitute.com/about-ui/press-releases/uptimes-15th-annual-global-data-center-survey-results-shows-both-commitment-and-hesitancy)) and improved slightly in 2026 ([Uptime 2026 survey release](https://www.uptimeinstitute.com/about-ui/press-releases/16th-annual-2026-global-data-center-survey-deployment-of-high-density-racks-rising-fast-operators-face-continued-recruiting-and-retention-pressures)).
    - The two numbers are only in gated PDFs, so confirm them before quoting.
@@ -88,7 +88,9 @@ The 15 postings are CoreSite 1, Vantage 1, Vultr 3, Nebius 1, OVHcloud 2, Lumen 
 - Northern Virginia power and policy:
   - PJM capacity prices, the price cap and the 2027 backstop purchase.
   - PJM's new rules for large data center loads.
-  - The Loudoun County change of March 18, 2025, and the 2026 state siting law.
+  - Dominion's GS-5 rate class for customers of 25 MW or more, which starts January 1, 2027.
+  - The Loudoun County change of March 18, 2025, the board's pause of November 17, 2026, and the 2026 state siting law.
+  - The Prince William Digital Gateway court rulings, and Virginia's Executive Order 22 on data centers.
   - Virginia DEQ's generator rule, the sales tax exemption, and Loudoun's noise and water facts.
   - The proposed NextEra and Dominion merger.
 - AI spending: hyperscaler capital spending, neocloud contracts and Stargate.
@@ -263,9 +265,9 @@ The money comes from long contracts (multi-year leases, take-or-pay supply deals
 | Metric | Plain meaning and formula | Typical number (date, source) | Tag |
 |---|---|---|---|
 | Price per kW per month | Monthly price per kW of reserved power. MRC (monthly recurring charge) = reserved kW x price | Wholesale about $150 to $250, retail about $200 to $400 per kW per month, from a 2026 CRE Finance Council primer citing KBRA and CBRE, as quoted on the site (not re-opened in this run). Worked example: 2 MW x $150 = $300,000 a month | **More important**: CoreSite and Vantage price this way, and the capacity analyst sells against it |
-| Vacancy rate | Vacant MW / total MW of inventory in a market | North America 1% at midyear 2026, the third year in a row ([JLL](https://www.jll.com/en-us/insights/market-dynamics/north-america-data-centers)). Northern Virginia: not verified (see section 0) | **Less important**: market-report language; quote only with its date |
-| Net absorption (MW leased) | MW newly leased and occupied in a period, minus MW vacated | No verified 2026 Northern Virginia figure | **Less important**: same reason |
-| MW under construction, preleased share | Preleased share = MW under construction already leased / MW under construction | More than 66 GW under construction in North America at midyear 2026 ([JLL](https://www.jll.com/en-us/insights/market-dynamics/north-america-data-centers)); 37.7 GW in the Americas in H1 2026 on a Cushman and Wakefield card ([Cushman](https://www.cushmanwakefield.com/en/insights/global-data-center-market-comparison)). The firms count differently, so name the firm | **Less important**: shows the pipeline; most new leases are for 2028 delivery |
+| Vacancy rate | Vacant MW / total MW of inventory in a market | Northern Virginia 0.2% in H1 2026; CBRE's primary markets 1.4%, a record low, down from 1.6% a year earlier ([CBRE H1 2026](https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026)). JLL puts North America at 1% at midyear 2026, the third year in a row ([JLL](https://www.jll.com/en-us/insights/market-dynamics/north-america-data-centers)). The two firms count different markets, so name the firm | **More important** for CoreSite (the capacity analyst sells into this market); **Less important** for the rest |
+| Net absorption (MW leased) | MW newly leased and occupied in a period, minus MW vacated | Northern Virginia 467.6 MW in H1 2026, the most of any primary market, on 4,496.5 MW of inventory; all primary markets 1,456.2 MW, up 11.7% ([CBRE H1 2026](https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026)) | **Less important**: market-report language; quote only with its date |
+| MW under construction, preleased share | Preleased share = MW under construction already leased / MW under construction | CBRE, H1 2026: Northern Virginia 2,420.2 MW under construction, up 16.5%; primary markets 7,481.1 MW, a record, with 80.4% already committed ([CBRE](https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026)). JLL counts more than 66 GW under construction in North America at midyear 2026 ([JLL](https://www.jll.com/en-us/insights/market-dynamics/north-america-data-centers)); a Cushman and Wakefield card shows 37.7 GW in the Americas ([Cushman](https://www.cushmanwakefield.com/en/insights/global-data-center-market-comparison)). The firms count very differently, probably because they cover different markets and kinds of buildings (my reading; the pages do not reconcile them), so name the firm | **Less important**: shows the pipeline; most new leases are for 2028 delivery |
 | Backlog (remaining performance obligations) | Revenue under signed contracts not yet earned | CoreWeave about $132.5 billion (Sept 30, 2026, [CoreWeave](https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/default.aspx)); Micron about $172 billion (Dec 2026, [Micron remarks](https://s25.q4cdn.com/621799436/files/doc_financials/2027/q1/Q1FY27-Prepared-Remarks.pdf)); Microsoft commercial $677 billion, up 73% (Oct 28, 2026, [Microsoft](https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1)) | **Less important**: proves demand is contracted; Nebius and Micron may raise it |
 | Churn | Monthly recurring revenue lost to cancellations and downgrades / monthly recurring revenue at the start of the period | Vantage says more than 99% of its customers stay each year, its own claim ([Vantage](https://vantage-dc.com/)). No CoreSite churn figure was found | **Less important**: colocation churn is low because moving servers is hard |
 | Net revenue retention (NRR) | Revenue this year from last year's customers / their revenue last year | Backblaze 105% overall, 115% for B2 (Q3 2026, [Backblaze](https://ir.backblaze.com/news/news-details/2026/Backblaze-Announces-Third-Quarter-2026-Financial-Results/default.aspx)); OVHcloud 103% (fiscal 2026, [OVHcloud](https://corporate.ovhcloud.com/sites/default/files/2026-10/ovh_cp_english_vdef.pdf)) | **Less important**: Backblaze and OVHcloud report it |
@@ -306,6 +308,12 @@ The money comes from long contracts (multi-year leases, take-or-pay supply deals
 **Loudoun Economic Development figures** ([Loudoun Economic Development](https://loudounpossible.com/data-centers)):
 - 53.3 million square feet in operation or under development, more than 3,500 tech company tenants, and more than 17,000 jobs.
 - The page is undated. Its square-foot figure differs from the dashboard's 58.3 million, probably because the dates differ.
+
+**Northern Virginia, from CBRE** ([CBRE H1 2026, August 27, 2026](https://www.cbre.com/insights/books/north-america-data-center-trends-h1-2026)):
+- Still the largest market by inventory: 4,496.5 MW in H1 2026.
+- It led all primary markets in net absorption, 467.6 MW, which cut its vacancy to 0.2%.
+- 2,420.2 MW was under construction, up 16.5%.
+- Across all primary markets, less than 1,500 MW of future capacity remains available, about six months of demand at the current pace. CBRE quotes its rents for requirements of 250 kW or more built to N+1 or Tier III; the page text shows only the changes in rent, not the rent levels.
 
 **North America** ([JLL midyear 2026](https://www.jll.com/en-us/insights/market-dynamics/north-america-data-centers)):
 - Vacancy was 1% at midyear 2026.
@@ -388,7 +396,7 @@ The money comes from long contracts (multi-year leases, take-or-pay supply deals
   - purchase orders to shipments to sites (Nebius, Microsoft, Legrand).
 
 ### Gaps
-- Northern Virginia inventory, vacancy, absorption and asking rent per kW per month for H2 2025 and H1 2026: CBRE refused, and JLL's page gives only North American figures.
+- Asking rent per kW per month in Northern Virginia: CBRE's page text gives only the change (up 1.5% for requirements of 10 MW or more), and its figure tables could not be read. CBRE's H2 2025 figures were not opened.
 - Equinix's interconnection share for 2025, a CoreSite churn rate, a typical WUE, the exact Uptime PUE averages, and sourced 2025 or 2026 lead times for transformers, switchgear and generators.
 - Alphabet's and Oracle's 2025 and 2026 capital spending: the Alphabet pages load by script, and Oracle was not attempted.
 - GPU utilization definitions (NVIDIA's DCGM and nvidia-smi documentation, the PaLM paper's MFU) were not re-opened in this run.

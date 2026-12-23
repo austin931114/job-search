@@ -1,0 +1,147 @@
+# Interview Intel: Bold Orange, Snowflake Data Engineer
+
+**URL:** https://jobs.lever.co/bold-orange/187d856b-a86c-4cb9-9763-cefe867dc87c
+**Legitimacy:** High Confidence (evaluation report, Block G): the employer's own Lever board, with posted pay ([10]).
+**Report:** [084](../reports/084-bold-orange-2026-12-22.md)
+**Tracker:** #84, score 3.5/5, status Applied (applied 2026-12-22; as of 2026-12-23)
+**Researched:** 2026-12-23
+**Sources:** 0 Glassdoor reviews with content (read as search summaries; only the titles of 3 reports for non-engineering roles were seen), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 7 employer pages, 2 news and other (1 press release, 1 Glassdoor statistics page), plus the local evaluation report (0 candidate reports with content)
+**Audiences covered:** recruiter-screen, hiring-manager, peer-tech, client-style presentation
+**Evidence strength:** Weak: Bold Orange publishes no interview steps and no candidate report exists for any engineering role; only the posting's duties and its no-AI rule are firm.
+
+## The 15-minute version (More important)
+
+- The one firm rule: "AI is not invited to Bold Orange interviews". Any suspected use of AI to inform or assist you while you are in an interview ends your candidacy for the role (as of 2026-12-22; [1]). Every Bold Orange posting carries the same rule (as of 2026-12-23; [2]). Practice every answer out loud with no AI and no assistant notes, and ask whether the rule also covers a take-home and editor autocomplete.
+- Steps: none are published in the posting, on the careers page or in any of the 8 Bold Orange postings ([2] [3] [4]). Everything below about rounds is [inferred from JD]. Ask the recruiter for the steps, and whether there is a SQL test, a Snowflake or dbt exercise, or a take-home.
+- The one thing to practice [inferred from JD]: explain a Snowflake build with no notes (ELT with dbt, Snowpipe, Streams and Tasks, role-based access, warehouse cost) and a RAG design on Snowflake (chunking, embeddings, Cortex Search, retrieval quality checks) ([1]).
+- Biggest gap: the required 1+ year of hands-on Snowflake is missing from cv.md, and so is dbt ([10]). Honest answer: "I have not used Snowflake or dbt in production. I built the same layers on Azure Synapse, BigQuery and SQL Server with Spark ETL and Great Expectations checks, and I will earn SnowPro Core within the 90 days the posting allows." The Lead Software Engineer, Data posting says Bold Orange supports and pays for certification (as of 2026-12-23; [2]).
+- Why Bold Orange: its Snowflake practice launched early in 2026, reached Snowflake's Select AI Data Cloud Service Partner tier on 2026-10-22 ([6]), and got a new Managing Director on 2026-11-18 ([5]). Your RAG and agent builds fit the posting's GenAI on Snowflake duty ([10]).
+- Where the evidence is thin: no candidate report exists for any Bold Orange engineering interview; Glassdoor shows only dated, unverified statistics and the titles of three non-engineering reports ([9]).
+
+## Interview steps, in order (More important)
+
+Typical: not reported. A Glassdoor overview described as dated shows about 42% of candidates rating the interview positive and difficulty 3 of 5; unverified, seen in a search snippet ([9]). Its reports are for an Account Supervisor, a Senior SEO Strategist and a Data Analyst (interviews in February 2025 and October 2023), with no content visible ([9]). Time from application to offer: not reported.
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Recruiter screen | not reported | not reported | not reported; likely why Bold Orange, travel to Minneapolis, pay [inferred from JD] | none found |
+| 2 | Technical interview | not reported | not reported; likely the practice lead or a senior engineer [inferred from JD] | Snowflake, dbt, SQL and one RAG build [inferred from JD] | [1] employer page |
+| 3 | Client-style round | not reported; the job asks for presentations and demos, so a short one is possible [inferred from JD] | not reported | Client communication [inferred from JD] | [1] employer page |
+| 4 | Culture conversation or final | not reported | not reported | Culture [inferred from JD] | [1] [3] employer pages |
+
+- Applications go through Lever ([2]). No AI help is allowed in any interview ([1]).
+
+## What each round tests, and how to prepare (More important)
+
+### Recruiter screen (Less important)
+- What they probe: not reported. Likely why Bold Orange, travel and pay [inferred from JD]. Twin Cities hires work in the office 1 to 2 days a week, and remote hires travel to the Minneapolis office as requested; the posting says some travel is expected ([1]). How much: not public.
+- What a strong answer shows: the form did not ask for pay; if the recruiter asks, use your standing answer, and know that the posted range is $95,000 to $130,000 ([1] [10]). For travel, answer with your own limit (see the evaluation report) and ask how often "as requested" has meant for remote staff. Ask for the steps.
+
+### Snowflake, dbt and SQL (More important)
+- What they probe [inferred from JD]: data modeling; ELT pipelines with dbt, Snowpipe, and Streams and Tasks; RBAC and security; performance and cost tuning; integrating Snowflake with Salesforce, Adobe and HubSpot as well as APIs, files and streams; SQL you can write, debug and optimize; strong Python; Kimball or Data Vault; data quality and CI/CD (as of 2026-12-22; [1]).
+- Context: Snowflake runs a SaaS platform Bold Orange operates and a growing share of its client data work, and the team also uses Redshift and Databricks (as of 2026-12-23; [2]).
+- Likely questions [inferred from JD]:
+  - Files land in cloud storage all day. Load them into Snowflake and process only the new rows (Snowpipe, then a stream and a task).
+  - The Snowflake bill doubled last month. What do you check first?
+  - Design roles so that analysts read only the data they need.
+  - Model campaign and customer data from Salesforce and HubSpot as a star schema, and say what one row means.
+- What a strong answer shows:
+  - Your own layers mapped onto Snowflake terms: Spark ETL into Azure Synapse and Azure Data Lake Storage, a SQL Server warehouse made 20% faster, BigQuery at CrowdStrike (cv.md; [10]).
+  - Data quality you ran: parallel validation scripts and Great Expectations checks that cut validation time 50% (cv.md).
+  - dbt models, tests, refs and sources explained correctly, with a plain statement that you have not used dbt in a job ([10]).
+
+### RAG and GenAI on Snowflake (More important)
+- What they probe [inferred from JD]: RAG and GenAI on Snowflake, including chunking strategy, embeddings, Cortex Search, Cortex AI functions and retrieval quality evaluation; Streamlit in Snowflake apps; React front ends on Snowflake APIs. At least one RAG or GenAI build is required, on Cortex or an equivalent stack ([1]).
+- Likely questions [inferred from JD]:
+  - Walk me through a RAG system you built. How did you chunk the text, and how did you know retrieval was good?
+  - How would Cortex Search replace the vector store you used?
+  - When would you call a Cortex AI function inside SQL instead of building a separate app?
+- What a strong answer shows:
+  - Your builds: the crypto AI agent on real-time market data APIs with an MCP server and RAG, and the tool-calling LLM agent at Proptimal with human approval (cv.md; [10]).
+  - Measured cost: prompt caching cut uncached prompt tokens 69% per agent turn (cv.md).
+  - All of it explained from memory, since AI help is not allowed ([1]).
+
+### Client-style or final round (Less important)
+- What it asks: not reported. The job makes you the day-to-day technical contact for client stakeholders (status, risks, recommendations), with presentations and demos, code and design review for junior engineers, pre-sales POCs and estimates on request, and reusable accelerators for the practice ([1]). A short presentation, demo or client scenario is possible [inferred from JD].
+- What a strong answer shows: one client story with status, risk and recommendation, from freelance consulting for several clients since 2023 ([10]); requirements turned into specs as technical lead and product owner at Proptimal (cv.md; [10]).
+
+## Values and the behavioral round (Less important)
+
+- Stated values: the posting describes a culture of curiosity, collaboration, proactivity and an outside, future-focused view for clients, with a playful tone and no hierarchy and no politics, just honest hard work and fun (as of 2026-12-22; [1]). It believes authentic human connections drive business and social progress, across acquisition, engagement and retention ([1]).
+- The Life at BOCO page names four traits (human-led, purposeful, brave, future focused) and the mantra "Stay Curious, Stay Bold, and Stay Brave"; it stresses transparency and accountability, equal value for technologists, creatives, client service, project managers, analysts and strategists, passion and purpose before process, and a flat structure (as of 2026-12-23; [3]).
+- Awards: Inc. 2025 Best Workplaces ([7]); Minneapolis/St. Paul Business Journal Best Place to Work 2026 (2026-10-19) and its Fast 50 list for the fifth year in a row (2026-10-27) ([4]).
+- Style of the behavioral round: not reported.
+- Stories to have ready:
+  - [Agentic] Human-in-the-loop LLM agent at Proptimal: the GenAI build the posting requires.
+  - [Automation] Validation automation at Stampin' Up!: pipelines that check themselves.
+  - [Leadership] Technical lead and product owner at Proptimal: requirements, specs and code review.
+  - [Performance] Warehouse performance at Yatta Ops: warehouse tuning with a number.
+  - [Community] Guiding the Aden/Hive open-source project: reviewing other people's code, close to mentoring junior engineers.
+
+## Company facts (Less important; first three bullets More important)
+
+- (More important) What it sells: customer experience strategy, creative work, and data and technology services for acquisition, growth and retention, on platforms such as Salesforce, Snowflake, Databricks, Movable Ink and Braze. Founded in Minneapolis in 2017 (a directory says 2018). Founder and CEO: Margaret Murphy (as of 2025-08-26; [8]).
+- (More important) The Snowflake practice: launched early in 2026; Select tier on 2026-10-22; it offers identity resolution, Customer 360, attribution and measurement, promotion and offer modeling, targeting and optimization, and a Snowflake CX Activation Accelerator (a mapping workshop, a data readiness check, use case priorities, activation of one or two use cases, documentation and training, a roadmap); target industries are retail and ecommerce, financial services, healthcare and manufacturing ([6]). On 2026-11-18 Bold Orange invested further and hired a Managing Director with 20+ years in data modernization; client examples include uplift models in Snowflake that raised a multi-location retailer's discounted visits by 50%, machine diagnostic data turned into service triggers for an equipment maker's dealers, and SAP and Salesforce data joined in Snowflake for a B2B software firm ([5]).
+- (More important) The team: Technology Services. Data engineers work alongside solution architects, other data engineers, project managers and client teams across several engagements at once. Open roles on 2026-12-23: 8, including this one, a Lead Software Engineer, Data (created 2026-09-11, $115,000 to $150,000, 8+ years) and a Senior Technical Product Owner Lead (as of 2026-12-23; [2]).
+- Ownership: on 2025-08-26 Beringer Capital, a Toronto private equity firm, made the second investment of its Fund III in Bold Orange, to expand technical capabilities and partnerships; the release calls it both an investment and an acquisition, and terms were not disclosed ([8]).
+- Other 2026 posts: BOCO Surface, a way to measure visibility in AI search (2026-10-15); a post on Snowflake's 2026 event for marketers (2026-11-11); 2027 predictions (2026-12-09) ([4]).
+
+## Five questions to ask (More important)
+
+1. The Snowflake practice launched this year, reached the Select tier in October and got a new Managing Director in November. How many engineers are in it now, and what would this hire build first? [the practice news, [5] [6]]
+2. Would this role deliver the Snowflake CX Activation Accelerator? How many weeks does an activation of one or two use cases take? [the accelerator, [6]]
+3. Which client work uses Cortex Search or Streamlit today, and how do you check retrieval quality for a client? [the GenAI duties, [1]]
+4. The Lead Software Engineer posting says Bold Orange supports and pays for certification. Does that cover SnowPro Core for this role, and is there study time in the first 90 days? [the 90-day requirement, [1]; the lead posting, [2]]
+5. For the recruiter: what are the steps, is there a SQL test, a Snowflake or dbt exercise or a take-home, and does the no-AI rule also cover a take-home and editor autocomplete in a live exercise? [the AI rule, [1]; no source reports the steps]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data-eng)
+
+In order of importance:
+- More important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: its topics cover Snowpipe, streams and tasks, dynamic tables and Snowflake access roles, and its study guide section names Bold Orange.
+- More important: [dbt](../../site/subject.html?id=dbt) `dbt`: required here and missing from cv.md.
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: write, debug and optimize complex queries.
+- More important: [Data modeling](../../site/subject.html?id=model) `model`: Kimball is named; say what one row means.
+- More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: chunking, embeddings and retrieval, the required GenAI build.
+- More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: ELT that reruns safely and loads that arrive late.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: you are the client's day-to-day technical contact, and you answer without AI help.
+- Less important: [Data quality](../../site/subject.html?id=quality) `quality`: test strategy, data validation and UAT support.
+- Less important: [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: retrieval quality evaluation is a named duty.
+- Less important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: Salesforce and HubSpot API limits and batches.
+- Less important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: duplicate customer records in a CRM.
+- Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: streaming sources, and your Spark work.
+- Less important: [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: DevOps and CI/CD practices are required.
+- Less important: [Git](../../site/subject.html?id=git) `git`: reviewing junior engineers' code.
+- Less important: [Agile, Scrum and requirements](../../site/subject.html?id=pm-agile) `pm-agile`: user stories, estimates and task breakdowns.
+- Less important: [The mock demo](../../site/subject.html?id=demo) `demo`: presentations and demos to clients.
+- Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: requirements from clients and pre-sales POCs.
+
+Missing from the site:
+- Cortex Search and Cortex AI functions (search service setup, calling AI functions from SQL, checking retrieval quality): both are named in the posting's GenAI duties, and no subject mentions them.
+- Streamlit in Snowflake (a small data app inside Snowflake, and how it reads tables and secrets): the posting asks you to build and deploy these apps, and no subject mentions Streamlit.
+- Identity resolution and Customer 360 across MarTech sources (matching one customer across Salesforce, Adobe, HubSpot and Braze): the practice sells both, and `crm-data` covers duplicates inside one CRM only.
+- Data Vault basics (hubs, links, satellites, and when to use them instead of Kimball): the posting asks for Kimball or Data Vault, and the site covers only Kimball.
+- SnowPro Core exam scope (the topic areas, how the exam is taken, and a study plan): it is required within 90 days of hire, and no subject mentions it.
+
+## Gaps and how to answer them (Less important)
+
+- 1+ year of hands-on Snowflake (required, missing; [10]): say so plainly, then map your Azure Synapse, BigQuery and SQL Server work onto Snowflake ideas (virtual warehouses, stages, Snowpipe, streams and tasks, roles).
+- dbt and a major cloud (partial; [10]): Azure, AWS and GCP are in cv.md, dbt is not. Learn models, tests, refs and sources before the first technical call, as the report suggests.
+- SnowPro Core within 90 days (partial; [10]): not held; say you will earn it in the window and ask about study time.
+- MarTech platforms and Streamlit (preferred, missing; [10]): React is in cv.md; Salesforce, Adobe, HubSpot and Streamlit are not. Say so, and show how you would learn a new source's API and data model.
+- Travel to Minneapolis (risk in the report; [10]): the amount is not public. Answer with your own limit (see the evaluation report).
+- The no-AI rule (risk in the report; [10]): rehearse without any AI tools, and close assistants before every call.
+
+## Sources (Can skip)
+
+1. Bold Orange, "Snowflake Data Engineer", Lever, https://jobs.lever.co/bold-orange/187d856b-a86c-4cb9-9763-cefe867dc87c, created 2026-12-22, live 2026-12-23, read 2026-12-23 (saved in career-data/jds/). Employer page.
+2. Bold Orange, Lever board API (8 postings, including "Lead Software Engineer, Data", https://jobs.lever.co/bold-orange/5ad3069a-ae5d-4c1e-85f8-54067033b28e, created 2026-09-11), https://api.lever.co/v0/postings/bold-orange?mode=json, read 2026-12-23. Employer page.
+3. Bold Orange, Life at BOCO, https://boldorange.com/life-at-boco/, read 2026-12-23. Employer page.
+4. Bold Orange, news index, https://boldorange.com/news/all-posts/, read 2026-12-23. Employer page.
+5. Bold Orange, "Bold Orange Further Invests in Snowflake Practice" (title shortened), https://boldorange.com/insights/bold-orange-further-invests-in-snowflake-practice-to-help-brands-turn-customer-data-into-growth/, 2026-11-18, read 2026-12-23. Employer page.
+6. Bold Orange, "Bold Orange Achieves Select AI Data Cloud Service Partner Tier with Snowflake", https://boldorange.com/insights/bold-orange-achieves-select-ai-data-cloud-service-partner-tier-with-snowflake/, 2026-10-22, read 2026-12-23. Employer page.
+7. Bold Orange, "Bold Orange Named One of Inc. Magazine's 2025 Best Workplaces in the Nation", https://boldorange.com/news/inc-magazine-best-workplace-2025/, 2025, read as a search summary 2026-12-23. Employer page.
+8. PRWeb, "Beringer Capital makes second investment in Fund III, partnering with Bold Orange Company", https://www.prweb.com/releases/beringer-capital-makes-second-investment-in-fund-iii-partnering-with-bold-orange-company-302538574.html, 2025-08-26, read 2026-12-23. Press release.
+9. Glassdoor, Bold Orange interviews and overview, https://www.glassdoor.com/Interview/Bold-Orange-Interview-Questions-E1935736.htm and https://www.glassdoor.com/Overview/Working-at-Bold-Orange-EI_IE1935736.11,22.htm, dated page, read as search summaries 2026-12-23. Statistics.
+10. Local: career-data/reports/084-bold-orange-2026-12-22.md (2026-12-22), read 2026-12-23. Local file.

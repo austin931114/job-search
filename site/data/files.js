@@ -207,7 +207,8 @@ window.DATA_FILES = {
     "data/q/design.js",
     "data/q/chains-deploy.js",
     "data/q/chains-web.js",
-    "data/q/chains-base.js"
+    "data/q/chains-base.js",
+    "data/q/chains-data.js"
   ],
   "scenarios": [
     "data/scen/calc.js",
@@ -337,6 +338,7 @@ window.DATA_FILES = {
     "data/guide/support-chains-deploy.js",
     "data/guide/support-chains-web.js",
     "data/guide/support-chains-base.js",
+    "data/guide/support-chains-data.js",
     "data/guide/posting-skills.js"
   ],
   "diagrams": [

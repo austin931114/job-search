@@ -83,7 +83,7 @@
           ["Sign-in for your users", "Cognito", "Entra External ID", "Identity Platform"],
           ["Passwords and keys", "Secrets Manager", "Key Vault", "Secret Manager"],
           ["Numbers and logs", "CloudWatch", "Azure Monitor", "Cloud Monitoring, Cloud Logging"],
-          ["Models by API", "Bedrock", "Foundry", "Model Garden"]
+          ["Models by API", "Bedrock", "Foundry", "Model Garden, in Gemini Enterprise Agent Platform (Vertex AI until April 2026) [[g_agentplat]]"]
         ]
       },
       ex: {

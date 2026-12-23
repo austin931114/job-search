@@ -220,7 +220,8 @@
       a: "Maybe, but I want to see the memory graph first. If it climbs without end and only drops at each restart, it's a leak. Then doubling the limit moves the crash from noon to midnight, and we still have the leak. If it reaches the same level every day at the same time, the limit is simply too low, and raising it is right. If it only happens with certain inputs, I'd look at the size of those inputs. Now, if customers are affected right now, I'd raise the limit first and look afterwards. I'd say clearly that it's temporary, and I'd write down who checks the graph and when. I'd also make sure that the node has room for it, because a Pod that asks for more memory may not find a place. Spark jobs have the same trap: one very large customer can fill one worker while the others are idle.",
       basis: "know", s: "k-mem k-res spark-k8s" },
 
-    { id: "scale", group: "k8s", imp: "less", title: "Autoscaling: more Pods, bigger Pods, more nodes",
+    { id: "scale", group: "k8s", imp: "more", title: "Autoscaling: more Pods, bigger Pods, more nodes",
+      why: "More important: four reported interviews from 2025 and 2026 ask about it, from the Cluster Autoscaler to Pods that start too slowly at the peak, and the CKA exam lists autoscaling.",
       what: "**HPA** (Horizontal Pod Autoscaler) changes the number of Pods. **VPA** (Vertical Pod Autoscaler) changes their requests and limits, and you install it separately. A **node autoscaler** adds machines when Pods don't fit. [[k-hpa k-vpa]] **The HPA's sum:** Pods wanted = Pods now x measured / target, rounded up. 4 Pods at 90% with a target of 60% gives 6. [[k-hpa]]",
       breaks: [
         "**`<unknown>` in place of a number.** metrics-server doesn't work, or a container has no CPU request, so there's no percentage. [[k-hpa k-metrics]]",
