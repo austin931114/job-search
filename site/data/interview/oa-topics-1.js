@@ -160,7 +160,7 @@
           ["PI Cognitive", "50 in 12 minutes", "14 seconds", "Only right answers count [[pi_score]]"],
           ["Criteria UCAT", "40 in 20 minutes", "30 seconds", "No verbal part [[ucat]]"],
           ["SHL Verify Deductive", "Up to 18 in 20 minutes", "67 seconds or more", "Adaptive, plus a verification test [[shl_ded]]"],
-          ["TestGorilla multiple choice", "About 10 minutes a test", "About 30 seconds", "A skip counts as wrong [[tg_guide]]"],
+          ["TestGorilla multiple choice", "12, 15 or 20 in about 10 minutes", "30 to 50 seconds", "A skip counts as wrong [[tg_guide tg_settings]]"],
           ["CodeSignal GCA", "4 tasks in 70 minutes", "About 17 minutes", "Only submitted code counts [[cs_gca_rules]]"],
           ["CodeSignal SQL Assessment", "4 tasks in 60 minutes", "About 15 minutes", "Tasks get harder [[cs_sql]]"],
           ["HackerRank SQL", "Set by the employer", "15, 30 or 45 to 60 minutes by level", "All or nothing by default [[hr_sqltime hr_db]]"],
@@ -523,13 +523,13 @@
       imp: "less",
       title: "TestGorilla: short tests where a skip counts as wrong",
       terms: ["hidden-test-case", "proctoring"],
-      what: "An employer picks up to 5 short tests from TestGorilla's library. Most multiple-choice tests take about 10 minutes, roughly 30 seconds a question, and coding tests 15 to 35 minutes. You can't go back, a wrong answer costs nothing, and a skipped one counts as wrong.",
+      what: "An employer picks up to 5 short tests from TestGorilla's library. Most multiple-choice tests have 12, 15 or 20 questions in about 10 minutes, so 30 to 50 seconds a question, and coding tests take 15 to 35 minutes. You can't go back, a wrong answer costs nothing, and a skipped one counts as wrong.",
       table: {
         head: ["Part", "What to know"],
         rows: [
-          ["Scoring", "No penalty for wrong answers, but a skip counts as wrong [[tg_guide]]. Coding scores the share of hidden cases passed, and an exception, a changed function signature or a timeout gives 0% [[tg_coding]]"],
-          ["Proctoring", "An honesty agreement that bans AI, full screen, webcam snapshots every 15 seconds [[tg_snap]], one display (a second monitor is blocked by default since late 2026) [[tg_notes]], and ID checks since December 2025 [[tg_dec25]]"],
-          ["Retakes", "Only if the employer allows them [[tg_retake]]"]
+          ["Scoring", "No penalty for wrong answers, but a skip counts as wrong [[tg_guide]]. Coding scores the share of hidden cases passed, and an exception or a timeout in any case gives 0% for the test. A changed function signature stops it compiling [[tg_coding]]"],
+          ["Proctoring", "An honesty agreement that bans AI, full screen, webcam snapshots every 15 seconds unless the employer turns them off [[tg_snap]], one display (a second monitor is blocked by default since late 2026) [[tg_notes]], and ID checks since December 2025 on the plan that includes them, when the employer turns them on [[tg_dec25]]"],
+          ["Time and retakes", "An employer can add up to 90% extra time to a test, so ask before you start if you need it [[tg_settings]]. The link works once, and a retake happens only if the employer allows it. At time-out only submitted answers are kept [[tg_retake]]"]
         ]
       },
       why: "No employer in your tracker is known to use it. Its tests are short and its rules are strict, so read this if an invitation names it. [[tg_library]]",
@@ -541,13 +541,14 @@
       ],
       checks: [
         "Answer every item. A skip is scored wrong and you can't go back.",
-        "Budget about 30 seconds a multiple-choice question.",
-        "Use the practice questions before each test. They don't count.",
+        "Budget 30 to 50 seconds a multiple-choice question, from the count and the time on the start screen. [[tg_settings]]",
+        "Use the practice questions where a test starts with them. They don't count.",
+        "Submit written answers before time runs out, because only submitted answers are kept.",
         "Guard coding answers against exceptions and timeouts, and never change the function signature.",
         "Write SQLite syntax in SQLite tests."
       ],
       q: "A TestGorilla question stumps you after 25 seconds. Do you skip it or guess?",
-      a: "I guess. On TestGorilla a skipped question counts as wrong, a wrong answer costs nothing extra, and I can't go back to it later. So a guess can only help. I rule out the options that I know are wrong, pick the most likely of the rest, and move on, because the next question has its own 30 seconds and may be easy. I don't move the mouse off the page to think, since the question hides and the timer keeps running. If it's a coding test instead, the logic is different: I make sure that my code never throws an exception and never times out on any case, and I don't touch the function signature, because any of those gives 0% for the whole test.",
+      a: "I guess. On TestGorilla a skipped question counts as wrong, a wrong answer costs nothing extra, and I can't go back to it later. So a guess can only help. I rule out the options that I know are wrong, pick the most likely of the rest, and move on, because the next question has its own time and may be easy. I don't move the mouse off the page to think, since the question hides and the timer keeps running. If it's a coding test instead, the logic is different: I make sure that my code never throws an exception and never times out on any case, and I don't touch the function signature, because any of those gives 0% for the whole test.",
       basis: "know",
       s: "tg_guide tg_coding"
     }

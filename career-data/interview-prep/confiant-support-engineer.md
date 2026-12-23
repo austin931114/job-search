@@ -154,3 +154,4 @@ Missing from the site (`adtech` covers the auction, header bidding with Prebid.j
 12. Tracker, ../data/applications.md, row 73 (Notes column), read 2026-12-23. local file
 13. Scoutify, Confiant interview page, https://scoutify.com/companies/confiant/interview/, seen as a search summary 2026-12-23. Not used: the site says its questions are inferred from Confiant's open roles and company profile, not reported by candidates. news and other (prep site)
 14. 1point3acres, Confiant interview list, https://www.1point3acres.com/interview/company/confiant, checked 2026-12-23: no such page (HTTP 404). Searches of Zhihu and Xiaohongshu the same day returned nothing. checked, no source
+15. Confiant, case studies page, https://www.confiant.com/case-studies, read 2026-12-23 (review): 13 items, one of them (PubMatic) a blog post. employer page
