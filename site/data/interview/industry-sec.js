@@ -92,14 +92,17 @@
           title: "One sentence for each employer",
           head: ["Employer", "What it sells", "A sentence for your answer"],
           rows: [
-            ["Ping Identity", "Sign-in and access software for large companies; owned by Thoma Bravo since 2022 [[sec_pymnts]]", "\"Your CSMs read support cases, surveys and renewal behaviors to spot risk early.\" [[sec_ping_job]]"],
+            ["Ping Identity", "Sign-in and access software for large companies; owned by Thoma Bravo since 2022, which merged ForgeRock into it in 2023 [[sec_pymnts sec_forgerock]]", "\"Your CSMs read support cases, surveys and renewal behaviors to spot risk early.\" [[sec_ping_job]]"],
             ["ArmorCode", "One platform that ranks findings from 400+ security tools [[sec_armor_job]]", "\"You work alongside a customer's existing tools, so integrations decide the renewal.\""],
             ["Chainguard", "Hardened container images, for customers such as OpenAI, Snowflake and Canva [[sec_cg_job]]", "\"Teams want images with far fewer known vulnerabilities, because patching later does not scale.\""],
             ["Tevora", "Security consulting and audits by the project; it claims 10k+ audits [[sec_tevora]]", "\"Clients face moving deadlines, like the CMMC pause, so each assessment needs a firm schedule.\" [[sec_tevora_job]]"],
-            ["Verisign", "The .com and .net registry, paid a fee for each name registered or renewed [[sec_dnw]]", "\"The base layer has to stay up while .com grows and .web launches.\""],
+            ["Verisign", "The .com and .net registry, paid a wholesale fee for each name registered or renewed: $10.97 a year per .com name since November 1, 2026, up from $10.26 [[sec_dnw sec_vrsn_q1]]", "\"The base layer has to stay up while .com grows and .web launches.\""],
             ["Exiger", "Supply chain and third-party risk software; FedRAMP authorized, per its posting [[sec_exiger_job]]", "\"Boards now treat suppliers as a security risk, and federal buyers need your certification.\""],
             ["Alarm.com", "Cloud security and video services, sold only through partner companies [[sec_alarm]]", "\"Two thirds of revenue is recurring software, so a bad release reaches every dealer's customers.\" [[sec_alarm_devops_job]]"],
-            ["Evolv", "Weapons screening for venues, on multi-year subscriptions, typically four years [[sec_evolv]]", "\"Venues renew when the data proves the screening works, and the 2024 FTC order requires that proof.\" [[sec_evolv_job]]"]
+            ["Evolv", "Weapons screening for venues, on multi-year subscriptions, typically four years [[sec_evolv]]", "\"Venues renew when the data proves the screening works, and the 2024 FTC order requires that proof.\" [[sec_evolv_job]]"],
+            ["Keeper Security", "Password manager and admin-access control software (KeeperPAM) for businesses, government and families [[sec_keeper]]", "\"An implementation succeeds when people actually move their passwords in, so adoption is what renews.\""],
+            ["Zero Networks", "Network segmentation: it learns connections for 30 days, then sets firewall rules and opens admin ports only after an MFA check [[sec_zero]]", "\"The hard part is moving from learning to enforcing without blocking a connection the business needs.\""],
+            ["Shift5", "Devices and software that read the data wiring inside aircraft, vehicles, ships and trains, to spot cyber threats and predict maintenance [[sec_shift5]]", "\"Customers run fleets, many in defense, so I'd learn how each contract and renewal is tracked.\""]
           ]
         }
       ],

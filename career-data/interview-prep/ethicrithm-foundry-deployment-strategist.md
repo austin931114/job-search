@@ -38,7 +38,7 @@ A Palantir option, not reported at Ethicrithm: a short recorded demo of a Foundr
 ## What each round tests, and how to prepare (More important)
 
 ### First calls (More important)
-- Ethicrithm: not reported. Likely: why a Palantir partner, your Foundry experience (the form asked), client stories, travel of about 5% in the US and Canada (as of 2026-12-22; [1]) [inferred from JD].
+- Ethicrithm: not reported. Likely: why a Palantir partner, your Foundry experience (the form asked), client stories, travel of about 5% in the US and Canada, which the posting says must need no visas or other documents with processing time (as of 2026-12-22; [1]) [inferred from JD]. The form asked about that travel too; answer as you did on the form (see the tracker note).
 - Palantir, not Ethicrithm, questions reported: why Palantir and what you believe in (as of 2025; [8]); behavioral and "why" questions in an entry-level screen (as of 2025; [10]) [candidate reports only].
 - Follow-up depth: not reported.
 - A strong answer: a 1-minute Foundry line said plainly, then two client delivery stories (the Aden solution engineer work, the UC Berkeley Haas consulting) with outcomes. Pay: answer as you did on the form (see the tracker note); ask for their range first.

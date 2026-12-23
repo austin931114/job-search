@@ -69,13 +69,33 @@
     build_wiki_ccpm: { g: PRESS, t: "Wikipedia (secondary): Critical chain project management, live article", u: "https://en.wikipedia.org/wiki/Critical_chain_project_management" },
     build_wiki_est: { g: PRESS, t: "Wikipedia (secondary): Cost estimate, citing AACE 17R-97, live article", u: "https://en.wikipedia.org/wiki/Cost_estimate" },
     build_wiki_emr: { g: PRESS, t: "Wikipedia (secondary): Experience modifier, live article", u: "https://en.wikipedia.org/wiki/Experience_modifier" },
-    build_wiki_pmbok: { g: PRESS, t: "Wikipedia (secondary): Project Management Body of Knowledge, live article", u: "https://en.wikipedia.org/wiki/Project_Management_Body_of_Knowledge" }
+    build_wiki_pmbok: { g: PRESS, t: "Wikipedia (secondary): Project Management Body of Knowledge, live article", u: "https://en.wikipedia.org/wiki/Project_Management_Body_of_Knowledge" },
+    build_fr36: { g: REG, t: "Federal Register: FAR overhaul proposed rule for Parts 14, 28, 36 and 52, published 2026-09-18", u: "https://www.federalregister.gov/documents/2026/09/18/2026-19158/federal-acquisition-regulation-revolutionary-federal-acquisition-regulation-overhaul-parts-14-28-36" },
+    build_agc_dbra: { g: DATA, t: "Associated General Contractors of America: Davis-Bacon expansion vacated by a federal court, 2026-06-24", u: "https://www.agc.org/news/2026/06/24/biden-era-effort-expand-davis-bacon-rules-beyond-construction-vacated-federal-court-after-agc-and" },
+    build_achr_dbra: { g: PRESS, t: "ACHR News: Federal court rolls back key Davis-Bacon expansion, 2026-06-25", u: "https://www.achrnews.com/articles/166365-federal-court-rolls-back-key-davisbacon-expansion-drawing-new-lines-around-construction-work" },
+    build_232_st25: { g: REG, t: "The White House: Proclamation adjusting imports of steel, signed 2025-02-10, effective 2025-03-12", u: "https://www.whitehouse.gov/presidential-actions/2025/02/adjusting-imports-of-steel-into-the-united-states/" },
+    build_232_al25: { g: REG, t: "The White House: Proclamation adjusting imports of aluminum, signed 2025-02-10, effective 2025-03-12", u: "https://www.whitehouse.gov/presidential-actions/2025/02/adjusting-imports-of-aluminum-into-the-united-states/" },
+    build_232_jun25: { g: REG, t: "The White House: Proclamation adjusting imports of aluminum and steel, signed 2025-06-03, effective 2025-06-04", u: "https://www.whitehouse.gov/presidential-actions/2025/06/adjusting-imports-of-aluminum-and-steel-into-the-united-states/" },
+    build_232_cu: { g: REG, t: "The White House: Proclamation adjusting imports of copper, signed 2025-07-30, effective 2025-08-01", u: "https://www.whitehouse.gov/presidential-actions/2025/07/adjusting-imports-of-copper-into-the-united-states/" },
+    build_232_apr26: { g: REG, t: "Federal Register: Proclamation 11021 on aluminum, steel and copper, signed 2026-04-02, effective 2026-04-06", u: "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06960.htm" },
+    build_232_jun26: { g: REG, t: "Federal Register: Proclamation 11032, further adjusting the tariffs on aluminum, steel and copper, signed 2026-06-01, effective 2026-06-08", u: "https://www.govinfo.gov/content/pkg/FR-2026-06-04/html/2026-11314.htm" },
+    build_bls_ppi: { g: REG, t: "US Bureau of Labor Statistics: Producer Price Index, steel mill products (WPU1017), November 2026 preliminary", u: "https://data.bls.gov/timeseries/WPU1017" },
+    build_bls_ppi_cu: { g: REG, t: "US Bureau of Labor Statistics: Producer Price Index, copper and brass mill shapes (WPU102502), November 2026 preliminary", u: "https://data.bls.gov/timeseries/WPU102502" },
+    build_aace18r: { g: REG, t: "AACE International: Recommended Practice 18R-97, estimate classes for the process industries, revision of 2011-11-29, copy posted by the Government of Canada", u: "https://canadabuys.canada.ca/documents/pub/att/2021/10/28/2305b22cf3ce2931a9ca532a8274cba4/appendix_e_-_annex_7.2_-_classification_system_cost_estimate_matrix.pdf" },
+    build_va_cm: { g: REG, t: "Code of Virginia, section 2.2-4382: design-build or construction management contracts for local public bodies, live text", u: "https://law.lis.virginia.gov/vacode/title2.2/chapter43.1/section2.2-4382/" },
+    build_woodmac25: { g: DATA, t: "Wood Mackenzie and American Clean Power: Making the connection, executive summary, September 2025, copy posted by POWER magazine", u: "https://www.powermag.com/wp-content/uploads/2026/01/making-the-connection-executive-summary-september-2025.pdf" },
+    build_bechtel: { g: OWN, t: "Bechtel: About us, undated", u: "https://www.bechtel.com/about-us/" },
+    build_dcma: { g: PRESS, t: "Deltek (secondary): DCMA 14-point assessment metric descriptions, Acumen 8.11 help, undated", u: "https://help.deltek.com/Product/Acumen/8.11/GA/DCMA%2014%20Point%20Assessment%20Metric%20Descriptions.html" },
+    build_bdc: { g: PRESS, t: "Building Design+Construction: The average US contractor has 8.6 months of work in the pipeline, 2026-12-18", u: "https://www.bdcnetwork.com/market-data/article/55426275/the-average-us-contractor-has-86-months-worth-of-construction-work-in-the-pipeline-as-of-november-2026" },
+    build_vabiz_steel: { g: PRESS, t: "Virginia Business: M.C. Dean and a steel fabricator launch a joint venture for data center parts, 2026-12-03", u: "https://virginiabusiness.com/m-c-dean-steel-fabricator-launch-jv-for-data-center-parts/" },
+    build_wtop_dg: { g: PRESS, t: "WTOP, from InsideNoVa: report that QTS withdrew its Digital Gateway appeals, 2026-07-02", u: "https://wtop.com/?p=29400462" },
+    build_vabiz_dg: { g: PRESS, t: "Virginia Business: Prince William Digital Gateway data center project officially dies, 2026-07-06", u: "https://virginiabusiness.com/prince-william-digital-gateway-data-center-project-officially-dies/" }
   });
 
   G.ideas.push(
     { imp: "less", t: "Construction: data center building nearly doubled in a year", d: "The Census Bureau put US data center construction at a seasonally adjusted annual rate of $105.186 billion in October 2026, up 93.9% from October 2025 [[build_census]]. Northern Virginia had 2,420.2 MW (megawatts) under construction in the first half of 2026, up 16.5% in a year [[build_cbre]]." },
     { imp: "less", t: "Construction: electrical gear and electricians set the pace", d: "Deloitte, citing Reuters, says some critical equipment takes about 150 weeks to procure, and owners now buy the longest-lead items, such as transformers, themselves [[build_deloitte]]. In a 2026 survey by the Associated General Contractors of America (AGC), 81% of firms with electrician openings had trouble filling them, the most of any craft [[build_agc_work]]. Primavera P6, the program that holds the schedule together, is named in 5 of the 9 saved postings [[count]]." },
-    { imp: "less", t: "Construction: costs are rising, and margins are thin", d: "From November 2025 to November 2026, AGC counted steel mill products up 38.9% and copper and brass mill shapes up 18.7% [[build_agc_prices]], and 40% of the firms in its outlook survey had raised bid prices because of tariffs [[build_agc_outlook]]. Listed US engineering and construction firms keep a net margin of about 6% [[build_nyu]]." }
+    { imp: "less", t: "Construction: costs are rising, and margins are thin", d: "From November 2025 to November 2026, AGC counted steel mill products up 38.9% and copper and brass mill shapes up 18.7%, figures that the Bureau of Labor Statistics' preliminary data match [[build_agc_prices build_bls_ppi build_bls_ppi_cu]], and 40% of the firms in its outlook survey had raised bid prices because of tariffs [[build_agc_outlook]]. Listed US engineering and construction firms keep a net margin of about 6% [[build_nyu]]." }
   );
 
   G.topics.push(
@@ -92,7 +112,7 @@
         head: ["Metric", "Formula or meaning", "A real number, with its date"],
         rows: [
           ["Net margin", "Profit after all costs and taxes, divided by revenue", "5.94% for 48 listed US engineering and construction firms, against 9.74% for the whole market (January 2026) [[build_nyu]]"],
-          ["Backlog", "Signed work not yet done, in months of revenue", "8.6 months in November 2026; 11.2 at firms with data center work, 8.1 at the rest [[build_abc_backlog]]"],
+          ["Backlog", "Signed work not yet done, in months of revenue", "8.6 months in November 2026; 11.2 at firms with data center work, 8.1 at the rest [[build_abc_backlog build_bdc]]"],
           ["Total recordable incident rate (TRIR) and DART rate", "Cases x 200,000 / hours worked (200,000 hours is 100 full-time workers for a year); DART counts only cases with days away, restricted work or a transfer [[build_bls_calc]]", "2024: construction 2.2 and 1.3, electrical contractors 1.8 and 1.1 [[build_bls_rates]]"]
         ]
       },

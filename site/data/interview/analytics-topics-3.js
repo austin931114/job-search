@@ -186,10 +186,11 @@
         { q: "R-squared is only 0.04. Is the model useless?", a: "Not for this question. R-squared is about predicting each user's spend. The test asks whether the page changed spend, and the random split answers that. [[psu-corr]]" },
         { q: "Region has three values. How did you put it in?", a: "As two 0 or 1 columns, South and West, with North as the reference. Each coefficient is that region's difference from North. [[psu-dummy]]" },
         { q: "Income and credit limit are highly correlated. What happens?", a: "Their standard errors grow and their coefficients can jump between samples, so I would not read them one by one. Check the VIF; drop or combine one if it is above 10. Predictions can still be good. [[psu-vif]]" },
-        { q: "To rank features, the smallest p-value or the largest coefficient?", a: "Neither alone. A coefficient depends on the units, and a p-value on the sample size. Put the inputs on the same scale first, or see how much the fit gets worse when each one is removed." }
+        { q: "To rank features, the smallest p-value or the largest coefficient?", a: "Neither alone. A coefficient depends on the units, and a p-value on the sample size. Put the inputs on the same scale first, or see how much the fit gets worse when each one is removed." },
+        { q: "Plan an analysis of flight delays, and say how you would cut them.", a: "Define the outcome first: minutes late on arrival, or the share of flights more than 15 minutes late. Compare delay rates by airline with a chi-square test and mean delay by hour band with ANOVA. Then fit a regression with hour bands, airline, airport and weather, so each effect is read with the others held fixed, and plot the residuals. If delays build up through the day, recommend more slack between afternoon flights, and test it on a few routes first. [[psu-dummy psu-chisq psu-anova]]" }
       ],
       terms: ["regression"],
-      s: "psu-corr psu-dummy psu-vif pc-cap-stat pc-cap-ab aced-cap-ds aced-st" },
+      s: "psu-corr psu-dummy psu-vif psu-chisq psu-anova pc-cap-stat pc-cap-ab aced-cap-ds aced-st" },
 
     { id: "st-logistic", group: "stats", imp: "more", title: "Logistic regression and odds",
       why: "Rows ST-025 (estimate the chance of default for a new card segment with logistic regression, at Capital One), ST-021 and ST-024 (models with a yes or no target), ST-033 (who will donate, to maximize expected net revenue) and ST-031 (explain precision and recall to a non-technical person, at Google). Our count: 5 rows, 4 at Capital One. [[pc-cap-stat pc-cap-ab pc-cap-ba aced-st]]",
@@ -280,7 +281,7 @@
           "Coincidence."
         ] },
         "One unusual point can change a correlation a lot: Penn State shows one point moving r from 0.73 to -0.96. Correlations of averages, such as by store or by city, overstate how closely individuals move together. [[psu-corr]]",
-        { title: "Correlation without a CORR function (tested in SQLite)", code: "with both as (\n  select ad_spend as x, sales as y from pairs\n  where ad_spend is not null and sales is not null\n),\nm as (\n  select avg(x) as mx, avg(y) as my, avg(x*y) as mxy,\n         avg(x*x) as mxx, avg(y*y) as myy\n  from both\n)\nselect round((mxy - mx*my) / (sqrt(mxx - mx*mx) * sqrt(myy - my*my)), 4) as r\nfrom m;", note: "On five made-up stores it returns 0.9843, the same as Python's statistics.correlation. Drop rows where either value is missing first, or the averages come from different rows." }
+        { title: "Correlation without a CORR function (tested in SQLite, DuckDB and PostgreSQL)", code: "with xy as (\n  select ad_spend as x, sales as y from pairs\n  where ad_spend is not null and sales is not null\n),\nm as (\n  select avg(x) as mx, avg(y) as my, avg(x*y) as mxy,\n         avg(x*x) as mxx, avg(y*y) as myy\n  from xy\n)\nselect (mxy - mx*my) / (sqrt(mxx - mx*mx) * sqrt(myy - my*my)) as r\nfrom m;", note: "On five made-up stores it gives the same r as Python's statistics.correlation. Drop rows where either value is missing first, or the averages come from different rows. Do not name the first step both: it is a reserved word in PostgreSQL and DuckDB. In SQL Server, AVG of whole-number columns returns a whole number, so write avg(1.0 * x) there." }
       ],
       breaks: [
         "**\"Stores that spend more on ads sell more, so ads work.\"** Big stores do both.",

@@ -32,7 +32,7 @@ I used 54 of the 55 WebSearch calls allowed; 1 was left unused. Queries, in the 
 24. `Boomi completes Rivery acquisition data integration`
 25. `Boomi layoffs 2025 OR 2026 employees`
 26. `Appfire "show us your craft" hiring`
-27. `Deepgram Singapore APAC headquarters EDBI "Ed Anuff" 2026`
+27. `Deepgram Singapore APAC headquarters EDBI` plus an executive's name and `2026` (the name, an executive below the CEO, removed on 2026-12-23 in review)
 28. `Deepgram recruiter OR "people operations" OR talent interview glassdoor`
 29. `Boomi data analyst OR "business intelligence" OR "data engineer" interview SQL assessment glassdoor 2025`
 30. `Databento 面经 OR 一亩三分地 OR 面试`
@@ -593,7 +593,7 @@ Web sources
 22. S22. Boomi, Careers, https://boomi.com/company/careers/, read in full. Employer page.
 23. S23. Boomi, market momentum release, https://boomi.com/resources/resources-library/boomi-market-momentum-enterprises-standardize-ai-activation-platform/, published 2026-02-04, read in full. Employer release.
 24. S24. Boomi, intent to acquire Lunar.dev, https://boomi.com/resources/resources-library/lunar-dev-boomi/, published 2026-05-13, read in full. Employer release.
-25. S25. Boomi, CFO Mike Hickman, https://boomi.com/resources/resources-library/boomi-cfo-mike-hickman/, published 2026-09-24, read in full. Employer release.
+25. S25. Boomi, release naming a new CFO, on boomi.com's resources library, published 2026-09-24, read in full. Employer release. Title and address left out on 2026-12-23 (review): both name the CFO, an executive below the CEO.
 26. S26. Constellation Research, Boomi acquires Elementary Data, https://www.constellationr.com/insights/news/boomi-acquires-elementary-data-adds-data-observability-quality-governance-layer, published 2026-10-19, read in full. News.
 27. S27. Wikipedia, Boomi, LP, https://en.wikipedia.org/wiki/Boomi,_LP, read in full (the article is flagged for promotional tone). Reference.
 28. S28. Francisco Partners job board, Boomi Sr. Data Engineer (closed; shown as "6+ months ago"), https://careers.franciscopartners.com/companies/boomi/jobs/66477935-sr-data-engineer, read in full. Old posting copy.
@@ -636,7 +636,7 @@ Web sources
 65. S65. Appfire, Careers (values and steps), https://appfire.com/careers, read as a search summary (HTTP 429 to WebFetch; a Vercel Security Checkpoint page to a plain download). Employer page.
 66. S66. Appfire, Culture, https://appfire.com/culture, read as a search summary. Employer page.
 67. S67. The Muse, Appfire profile (older values), https://www.themuse.com/profiles/appfire, read as a search summary. Profile.
-68. S68. PR Newswire, Appfire appoints Marc Gemassmer as Chief Revenue Officer, https://www.prnewswire.com/news-releases/appfire-appoints-marc-gemassmer-as-chief-revenue-officer-302730817.html, published 2026-04-01, read in full. Employer release.
+68. S68. PR Newswire, Appfire release naming a new Chief Revenue Officer, published 2026-04-01, read in full. Employer release. Title and address left out on 2026-12-23 (review): both name the Chief Revenue Officer, an executive below the CEO. Appfire's release list (https://www.prnewswire.com/news/appfire/) leads to it.
 69. S69. Appfire newsroom, the founder and board appoint Matt Dircks as CEO, https://appfire.com/newsroom/appfire-founder-randall-ward-and-board-of-directors-appoint-matt-dircks-as-ceo-to-lead-the-company-into-its-next-growth-chapter, dated 2025-01-16, read as a search summary. Employer release.
 70. S70. Glassdoor, Appfire Technologies interview page and reviews, https://www.glassdoor.com/Interview/Appfire-Technologies-Interview-Questions-E912880.htm, https://www.glassdoor.co.uk/Interview/Appfire-Technologies-Interview-E912880-RVW96850737.htm, https://www.glassdoor.com/Interview/Appfire-Technologies-Interview-E912880-RVW103439043.htm, https://www.glassdoor.ie/Interview/Appfire-Technologies-Interview-E912880-RVW104350000.htm and https://fr.glassdoor.ca/Entretien/Appfire-Technologies-Entretien-E912880-RVW104334974.htm, read as search summaries. Candidate reports.
 71. S71. Dataford, Appfire Technologies guide, https://dataford.io/interview-guides/appfire-technologies, read as a search summary. Third-party guide (not counted).

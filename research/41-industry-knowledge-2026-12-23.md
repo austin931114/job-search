@@ -506,7 +506,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `gov_ethic` | [Ethicrithm: home page, opened December 23, 2026](https://www.ethicrithm.com/) | December 23, 2026 |
 | `gov_ethic_job` | [Ethicrithm: Foundry Deployment Strategist posting, December 22, 2026](https://ethicrithm.bamboohr.com/careers/44) | December 22, 2026 |
 | `gov_af` | [American Forests: About Us, opened December 23, 2026](https://www.americanforests.org/about-us/) | December 23, 2026 |
-| `gov_af990` | [American Forests: Form 990 for the year October 1, 2023 to September 30, 2024 (PDF, copy on Candid)](https://docs.candid.org/990/530/530196544/530196544_2024_202531929349300508_990.pdf) | filed 2025 |
+| `gov_af990` | [American Forests: Form 990 for the year October 1, 2023 to September 30, 2024 (PDF, copy on Candid)](https://docs.candid.org/990/530/530196544/530196544_2024_202531929349300508_990.pdf) | year to September 30, 2024 |
 | `gov_af_job` | [American Forests: Data Systems Administrator posting, December 21, 2026](https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=f4cdd59b-bdcf-4e58-9e68-112518aa9a0a&ccId=19000101_000003&lang=en_US&jobId=9205323087549_45) | December 21, 2026 |
 | `gov_crfb26` | [Committee for a Responsible Federal Budget: Appropriations Watch, FY 2026, updated June 11, 2026](https://crfb.org/blogs/appropriations-watch-fy-2026) | June 11, 2026 |
 | `gov_crfb27` | [Committee for a Responsible Federal Budget: Appropriations Watch, FY 2027, updated December 14, 2026](https://www.crfb.org/blogs/appropriations-watch-fy-2027) | December 14, 2026 |

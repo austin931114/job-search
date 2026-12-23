@@ -185,6 +185,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       "aip-180": { g: DOC, t: "Google API Improvement Proposals: AIP-180, Backwards compatibility", u: "https://google.aip.dev/180" },
       "mdn-sse": { g: DOC, t: "MDN Web Docs: Using server-sent events", u: "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events" },
       "fa-custom": { g: DOC, t: "FastAPI documentation: Custom response (StreamingResponse)", u: "https://fastapi.tiangolo.com/advanced/custom-response/" },
+      "fa-sse": { g: DOC, t: "FastAPI documentation: Server-Sent Events (EventSourceResponse, added in 0.135.0)", u: "https://fastapi.tiangolo.com/tutorial/server-sent-events/" },
       "fa-sql": { g: DOC, t: "FastAPI documentation: SQL (relational) databases, with SQLModel", u: "https://fastapi.tiangolo.com/tutorial/sql-databases/" },
       "st-requests": { g: DOC, t: "Starlette documentation: Requests (is_disconnected)", u: "https://www.starlette.dev/requests/" },
       "pyd-models": { g: DOC, t: "Pydantic documentation: Models (defaults, extra data, ValidationError)", u: "https://pydantic.dev/docs/validation/latest/concepts/models/" },

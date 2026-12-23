@@ -441,6 +441,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "more"
+    },
     "q": "A cooling unit passes every test in its specification, but the operators find they cannot service it in the space it was given. Which check did it fail?",
     "o": [
       "Verification, because a test was missed",
@@ -473,6 +476,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "On a federal construction contract, who is responsible for controlling the quality of the work?",
     "o": [
       "The government's inspectors, who check each item",
@@ -505,6 +511,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "Under FAR 52.246-12, once the government has accepted construction work, when can it still reject it?",
     "o": [
       "Any time within one year, for any defect",
@@ -536,6 +545,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "Which three topics does the 2020 Scrum Guide set for Sprint Planning?",
     "o": [
       "What was done yesterday, what is next, and what is in the way",
@@ -567,6 +579,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "pm"
     ],
+    "imp": {
+      "pm": "less"
+    },
     "q": "NIST's glossary, quoting CNSSI 4009, lists the phases of the system development life cycle. Which list matches it?",
     "o": [
       "Plan, do, check, act",

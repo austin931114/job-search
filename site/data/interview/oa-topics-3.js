@@ -17,8 +17,7 @@
         rows: [
           ["Clipboard", "AI tools encouraged in the take-home [[clip_job]]"],
           ["Coinbase", "Engineering: an AI-assisted coding test since March 2026, and AI and documentation allowed in live coding [[cb_blog_ai]]"],
-          ["Appian", "Restricted in live interviews and assessments unless Appian says otherwise. Some assessments include AI by design, announced ahead [[appian_job]]"],
-          ["Appian's rule comes from a graduate posting", "That posting is for 2027 graduates, so ask whether it applies to your role [[appian_job]]"],
+          ["Appian", "In a posting for 2027 graduates: restricted in live interviews and assessments unless Appian says otherwise. Some assessments include AI by design, announced ahead [[appian_job]]"],
           ["Amazon", "No generative AI in interviews unless explicitly permitted, in internal guidance reported by the press in 2025 [[itpro]]. In January 2026 Amazon said its reimagined software engineer test lets candidates work with an AI assistant [[amazon_ai]]"],
           ["Twilio", "No AI tools that write or feed you answers in live interviews, including in hidden tabs or a shared screen. An assigned assessment should be done on your own. No AI avatars, deepfakes or third-party agents acting for you, and Twilio watches for tools that aren't allowed. Disclose AI that significantly shaped your writing, code or design; a short note is enough. Help that isn't allowed may lead to disqualification [[twilio_ai]]"],
           ["Navy Federal", "Asks you to avoid AI tools or other outside help in interviews, recorded video included, so it hears your own words. It states no penalty [[navy_int]]"],
@@ -28,7 +27,7 @@
           ["Capital One and ElevenLabs", "No published rule found. Ask before each round [[c1_expect]]"]
         ]
       },
-      why: "Every employer in your tracker that publishes a rule bans AI by default, and the penalty they publish is disqualification. A mistake here ends a candidacy, so it matters for every role.",
+      why: "Most employers in your tracker that publish a rule ban AI unless a round allows it. The exceptions are Coinbase, whose engineering loop now expects AI at every stage, and Clipboard, which encourages it in its take-home [[cb_blog_ai clip_job]]. Where a penalty is stated, as at Twilio, Bold Orange and Micron, it is disqualification, while Snowflake, Appian and Navy Federal state none. A mistake here can end a candidacy, so it matters for every role.",
       more: [
         "**Outside your tracker, the same split.** Meta allows AI in one of its two onsite coding rounds since October 2025, Canva in an AI-assisted coding screen since June 2025, while Goldman Sachs bans any outside source, ChatGPT and Google included, in its HireVue interviews. [[meta_hi canva fortune_gs]]",
         "**In-person rounds are back.** Google, McKinsey and Cisco have added in-person rounds to check remote screens. [[entrepreneur heise]]"
@@ -57,23 +56,23 @@
       imp: "less",
       title: "How tests detect outside help",
       terms: ["suspicion-score", "similarity-check", "proctoring"],
-      what: "Detection is layered. Platforms track pastes, tab switches, gaze, phones and code similarity, desktop apps close hidden helper apps, and people ask follow-up questions on custom problems. Every vendor says a person makes the decision, and flags go only to the employer that ran the test.",
+      what: "Detection is layered. Platforms track pastes, tab switches, gaze, phones and code similarity, desktop apps close or flag hidden helper apps, and people ask follow-up questions on custom problems. Vendors say a person reviews a flag, and flags go only to the employer that ran the test.",
       table: {
         head: ["Layer", "Examples"],
         rows: [
-          ["The browser", "Pastes and tab switches, tracked by default on HackerRank since October 2025, plus copying the question text and retyping on CodeSignal [[hr_proctor cs_suspicion]]"],
-          ["Camera and screen", "Webcam snapshots, phone and gaze detection, one monitor [[tg_snap hr_jan26]]"],
-          ["Desktop apps", "HackerRank's and Codility's apps name and close helper apps such as Cluely and InterviewCoder [[hr_desktop cod_cheatapps]]"],
-          ["The code itself", "Similarity checks against past submissions and AI-written solutions [[cod_integrity hr_plag]]"],
-          ["People", "Custom questions, follow-ups on your code, walkthroughs and in-person rounds [[iio]]"]
+          ["The browser", "Pastes and tab switches, tracked by default on HackerRank since October 2025 [[hr_oct25]], and since April 2026 a replay of the whole browser screen and flags on text typed and then deleted [[hr_apr26]]. CodeSignal also tracks copying the question text and retyping [[cs_suspicion]]"],
+          ["Camera and screen", "Webcam snapshots [[tg_snap]]. On HackerRank, phone detection since January 2026 and gaze detection since July 2026, in limited release [[hr_jan26 hr_jul26n]]. One monitor"],
+          ["Desktop apps", "HackerRank's app names and closes helper apps such as Cluely and Ultracode [[hr_desktop]], and Codility's flags apps such as Cluely and InterviewCoder [[cod_cheatapps]]"],
+          ["The code itself", "Similarity checks against past submissions [[cod_integrity]], and HackerRank's AI plagiarism model, which the employer turns on per test and which asks your consent [[hr_plag]]"],
+          ["People", "Custom questions [[iio]], walkthroughs of your own work [[clip_job]] and in-person rounds [[entrepreneur heise]]"]
         ]
       },
       why: "Less important: you pass detection by following each round's rules, not by knowing the detectors. Knowing them helps you avoid innocent habits that look like outside help.",
       more: [
-        "**People catch what software misses.** In interviewing.io's 32 mock interviews where candidates cheated with ChatGPT, no interviewer raised a concern, yet pass rates fell to 25% on custom questions, against 73% on verbatim LeetCode problems. [[iio]]",
-        "**False flags happen.** HackerRank warns that its detector may flag a legitimate fast coder [[hr_detect]], and 9 in 10 US employers think they may have rejected genuine applicants over suspected fakes [[hrdive_fakes]].",
-        "**Fraud is rising.** CodeSignal says the share of proctored attempts flagged for cheating or fraud rose from 16% in 2024 to 35% in 2025. [[cs_fraud]]",
-        "**An honesty prompt works on its own.** In Talogy's data, a pledge at the start of a test cut outside help from 28% to 13%. [[talogy]]"
+        "**Custom questions stopped cheating that interviewers missed.** In interviewing.io's 32 mock interviews where candidates cheated with ChatGPT, no interviewer raised a concern, yet pass rates fell to 25% on custom questions, against 73% on verbatim LeetCode problems. [[iio]]",
+        "**False flags happen.** An unsigned HackerRank marketing article warns that its detector may flag a legitimate fast coder [[hr_detect]]. In a Greenhouse survey reported by HR Dive, 9 in 10 US employers think they may have rejected real applicants whose applications looked fake or AI-written [[hrdive_fakes]].",
+        "**Fraud is rising.** CodeSignal's own data says the share of proctored attempts flagged for cheating or fraud rose from 16% in 2024 to 35% in 2025. [[cs_fraud]]",
+        "**An honesty prompt works on its own.** In Talogy's vendor data, a pledge at the start of a test cut outside help from 28% to 13%. [[talogy]]"
       ],
       breaks: [
         "Pasting your own code from a file.",
@@ -111,7 +110,7 @@
           ["An accessibility need", "Ask for an accommodation instead of using AI unannounced, as Salesforce and Twilio ask [[sf_tips twilio_ai]]"]
         ]
       },
-      why: "Amazon, GitLab, Twilio, Datadog and Elastic all publish disqualification as the penalty, whether misuse is caught live or found later [[itpro gitlab twilio_ai datadog elastic_ai]]. Disclosing allowed use costs nothing, and hiding it carries the full risk.",
+      why: "GitLab, Twilio, Datadog and Elastic publish that misuse may lead to disqualification, and Amazon's internal guidance, as reported in 2025, says the same. Elastic adds that misuse found after hire can lead to dismissal [[gitlab twilio_ai datadog elastic_ai itpro]]. Disclosing allowed use costs nothing, and hiding it carries the full risk.",
       more: [
         "**A disclosure also shows judgment.** The AI-allowed rounds that Meta and Canva describe judge how you read, test and fix output, so make the line about how you checked it specific. [[canva meta_hi]]"
       ],
