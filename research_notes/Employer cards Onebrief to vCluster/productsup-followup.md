@@ -39,10 +39,10 @@ No new report. One question from an older client success report is new detail.
 ## 3. Reported questions and follow-up depth
 
 ### Takeaway
-A customer-facing Productsup interview once asked: "If you had to explain what Productsup is to an 80-year-old, how would you explain it?" It is the only reported question from a customer-side role. Its year is not shown, and no follow-up is reported.
+A customer-facing Productsup interview once asked how you would "explain what Productsup is to an 80-year-old". It is the only reported question from a customer-side role. Its year is not shown, and no follow-up is reported.
 
 ### Cited Findings
-- "If you had to explain what Productsup is to an 80-year-old, how would you explain it?", listed on a Glassdoor page of client success representative questions; role and date not shown [candidate reports only] (seen as a search result title, 2026-12-23; [Glassdoor client success questions](https://static.glassdoor.at/Interview/client-success-representative-interview-questions-SRCH_KO0,29_IP235.htm)).
+- How would you "explain what Productsup is to an 80-year-old"? Listed on a Glassdoor page of client success representative questions; role and date not shown [candidate reports only] (seen as a search result title, 2026-12-23; [Glassdoor client success questions](https://static.glassdoor.at/Interview/client-success-representative-interview-questions-SRCH_KO0,29_IP235.htm)).
 - No new questions for any other Productsup role (section 1).
 
 ### Inferences

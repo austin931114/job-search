@@ -62,17 +62,17 @@ No support question is new. Engineering and testing loops lean on timed coding. 
 ### Takeaway
 Open item 1: 2025 and 2026 support reports. None found.
 
-Open item 2: on-call for the US job. Not settled. The current posting has no on-call, rotation or after-hours wording. It describes a Monday to Friday shift and says overnight issues are handed to offshore teams. But the 2025 posting for the same title did require a rotation with weekend support, and one job-board copy of the current posting still mentions weekends.
+Open item 2: on-call for the US job. Not settled. The current posting has no on-call, rotation or after-hours wording. It describes a Monday to Friday shift and says overnight issues are handed to offshore teams. But the 2025 posting for the same title did require a rotation with weekend support, the live India posting still names a "global on-call rotation", and one job-board copy of the US posting still mentions weekends.
 
 ### Cited Findings
 - Current posting (Greenhouse job 4683728006, first published 2026-05-22, updated 2026-11-19): "Shift: Monday-Friday"; "Location: Remote, Americas (Preference for Central Time)"; the words "on-call", "on call", "rotation" and "after-hours" do not appear; "weekend" appears once, in a line about a customer whose "weekend just got complicated"; "overnight" appears once: "Know that some issues need overnight support, so we prepare the offshore teams appropriately" (word check of the API text, 2026-12-23). [Greenhouse API, job 4683728006](https://boards-api.greenhouse.io/v1/boards/yugabyte/jobs/4683728006)
 - Built In's copy of the US posting (reposted about two months before 2026-12-23, USD 90,000 to 120,000) adds a line the Greenhouse text lacks: "a proactive approach to problem-solving, especially during weekends." (read 2026-12-23). [Built In copy](https://builtin.com/job/technical-support-engineer-us/9474203)
 - 2025 US posting for the same title (removed 2025-11-19): "Participate in a global on-call rotation, providing after-hours and weekend support when assigned", and align the workday with Central Time business hours (read 2026-12-23). [Built In, 2025 posting](https://builtin.com/job/technical-support-engineer/7038024)
-- India support postings require weekend coverage with two fixed, consecutive weekdays off, and one asks for EMEA business hours (search summaries, 2026-12-23). [Greenhouse, APJ posting](https://job-boards.greenhouse.io/yugabyte/jobs/4677134006)
+- The live India posting (Technical Support Engineer APJ, updated 2026-09-03) still has the rotation line: "Participate in a global on-call rotation, providing after-hours and Week-off support when assigned". It also sets early morning IST hours and says "This role requires weekend coverage", with "two fixed, consecutive weekdays off" (read 2026-12-23). [Greenhouse API, job 4677134006](https://boards-api.greenhouse.io/v1/boards/yugabyte/jobs/4677134006)
 - Yugabyte's live Greenhouse board lists 21 jobs; the only support roles are this one and the APJ role in India (as of 2026-12-23). [Greenhouse board API](https://boards-api.greenhouse.io/v1/boards/yugabyte/jobs)
 
 ### Inferences
-- The likely model: the US seat works the Americas weekday and hands nights and weekends to India, where weekend shifts are written into the job. Weekend or after-hours duty for the US seat is still possible, because the 2025 text required it and Severity One cases get round-the-clock effort under the support agreement round one cited.
+- The likely model: the US seat works the Americas weekday and hands nights and weekends to India, where weekend shifts are written into the job. Weekend or after-hours duty for the US seat is still possible: the rotation is called "global" in the live India posting, the 2025 US text required it, and Severity One cases get round-the-clock effort under the support agreement round one cited.
 - Ask it plainly in the first call: "Does this seat join an on-call or weekend rotation, how often, and is it paid?"
 
 ### Gaps
@@ -81,7 +81,7 @@ Open item 2: on-call for the US job. Not settled. The current posting has no on-
 ## 5. What changes the round-one notes
 
 ### Takeaway
-Soften the on-call risk from "probable" to "possible": the current posting dropped the 2025 rotation sentence and now says Monday to Friday with overnight hand-offs. Add the LeetCode posts and the separated 2025 testing reports to the counts.
+Soften the on-call risk from "probable" to "possible": the current US posting dropped the 2025 rotation sentence and now says Monday to Friday with overnight hand-offs, though the live India posting keeps a "global" rotation. Add the LeetCode posts and the separated 2025 testing reports to the counts.
 
 ### Cited Findings
 - Round one called on-call and weekend work "probable" and "more likely than report 007 implied" (2026-12-23). [yugabyte.md](yugabyte.md)

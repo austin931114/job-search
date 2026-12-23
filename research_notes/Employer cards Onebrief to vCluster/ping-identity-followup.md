@@ -45,7 +45,7 @@ One more CSM question is on record: "Do you know what CIAM is?" (London, 2023). 
 
 ### Cited Findings
 - CSM, London, 2023: besides "why do you want to leave" and "why do you want to work here", the candidate was asked "Do you know what CIAM is?". Follow-ups: not reported [candidate reports only] (search summary, 2026-12-23; [Glassdoor RVW18156209](https://www.glassdoor.sg/Interview/Ping-Identity-Interview-E380907-RVW18156209.htm)).
-- CSM, US, 2024: "Loosely defined interview process. Was originally told it was 2-3 interviews but it ended up being 4"; the VP-led second interview had no structured or behavioral questions [candidate reports only] (search summary, 2026-12-23; [Glassdoor CSM interviews](https://www.glassdoor.com/Interview/Ping-Identity-Customer-Success-Manager-Interview-Questions-EI_IE380907.0,13_KO14,38.htm)).
+- CSM, US, 2024: a "Loosely defined interview process"; the candidate was told 2 to 3 interviews and had 4; the VP-led second interview had no structured or behavioral questions [candidate reports only] (search summary, 2026-12-23; [Glassdoor CSM interviews](https://www.glassdoor.com/Interview/Ping-Identity-Customer-Success-Manager-Interview-Questions-EI_IE380907.0,13_KO14,38.htm)).
 - Technical Support Engineer, Melbourne, January 2025: a mock call with an irate customer plus a random scenario, which the candidate found well set up and a surprise [candidate reports only] (search summary, 2026-12-23; see section 2).
 - Another Melbourne review asked how the candidate had resolved customer issues in the past [candidate reports only] (same summary; role and year not shown).
 

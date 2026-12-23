@@ -37,7 +37,9 @@ Repository root: `/Users/zhangyongnan/Desktop/Tools/Job Finding/job-search`
 
 - The evaluation report for each job: `career-data/reports/NNN-....md` (role summary, CV match and gaps, pay, legitimacy in section G, interview plan in section F). Read it first: it names the team and the job's requirements.
 - The job description, when saved: `career-data/jds/` (search by company name).
-- Site subject ids and names: `/private/tmp/claude-501/s/277804118444/scratchpad/subject-ids.txt` (from `site/data/subjects.js`). A subject page is `site/subject.html?id=ID`.
+- Site subject ids and names: other sessions keep adding subjects to `site/data/subjects.js` (216 on 2026-12-23, up from 159 that morning, including `hire-auth`, `hire-mandarin`, `hire-pay`, `health`, `advise`, `worktools`, `langs` and `gcp`). Get a fresh list right before you write, and use only ids in it:
+  `cd "/Users/zhangyongnan/Desktop/Tools/Job Finding/job-search" && node -e 'global.window=global;require("./site/data/subjects.js");(function w(l){for(const x of l){if(x.id&&x.name&&!x.list)console.log(x.id+"\t"+x.name);if(x.list)w(x.list)}})(window.SUBJECTS)'`
+  A subject page is `site/subject.html?id=ID`.
 - Existing site text about some of these employers (grep the employer name): `site/data/guide/ai-rounds.js` (Optum, Sovos, vCluster, Twilio, Shopify), `site/data/guide/analyst.js` (Onebrief, RVO Health, Recidiviz), `site/data/interview/bi-*.js` (Onebrief, Woolpert), `site/data/interview/se-*.js` (Talkdesk, Shopify), `site/data/guide/support.js` (Verisign), `site/data/guide/dc-capacity.js` (Vantage). If the site already says something about this employer's rounds, check it against your sources and note any disagreement in your notes (do not edit the site).
 - The career-ops mode the card follows: `career-ops/modes/interview-prep.md` (Step 1 queries are a good search plan).
 
