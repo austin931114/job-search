@@ -53,7 +53,7 @@
         { q: "\"Do you even know what you're doing?\"", a: "\"I know this part well, and for the database I'm getting a colleague. Here's what I've found so far.\" Facts, not feelings." },
         { q: "What if the customer is wrong?", a: "\"The fact may be wrong. The damage is still real. I deal with the damage first, and correct the fact after that.\"" },
         { q: "A VIP or an executive calls in a panic: \"Everything is down!\"", a: "Calm them and move the fix in the same minute: \"I'm on it. What can't you do right now?\" Often everything is one thing, such as email on one laptop. Fix or work around that first, and give them a time. To visit an executive, you might book the slot through their assistant, so that you don't break into a meeting. That was the answer one candidate reported from a 2024 desktop support interview. [[r_qit]]" },
-        { q: "Is the customer always right? Do you put the customer or the product first?", a: "\"About what hurts, yes. About the cause, not always.\" Take the damage as true, test the cause like any other idea, and show the evidence. When the request would break a rule or a safety check, say no to the request and yes to the need: what's the nearest safe thing you can do today? A Microsoft question in 2024 asked whether you'd put the customer or the product first. [[r_qtsec]]" }
+        { q: "Is the customer always right? Do you put the customer or the product first?", a: "\"About what hurts, yes. About the cause, not always.\" Take the damage as true, test the cause like any other idea, and show the evidence. When the request would break a rule or a safety check, say no to the request and yes to the need: what's the nearest safe thing you can do today? A prep vendor's guide to Microsoft support interviews, from 2024, lists the question of the customer or the product first. [[r_qtsec]]" }
       ],
       deep: [
         "What to pass on about an unhappy customer: what the original problem was, whether it's technical, since when they've been annoyed, and why it's still open. The account's owner takes the relationship, you keep the technical part. [[j_quiet]]",
@@ -90,7 +90,7 @@
       basis: "know" },
 
     { id: "u-unsure", group: "customer", imp: "more", title: "When you don't know yet",
-      why: "More important since 2026-12-23. Atlassian and Microsoft questions from 2024 to 2026 ask what you do with a problem, a question or a product that you don't know. [[r_qtsea r_qtsec]]",
+      why: "More important since 2026-12-23. Four questions from 2024 to 2026, in prep vendor guides to Atlassian and Microsoft support interviews, ask what you do with a problem, a question or a product that you don't know. [[r_qtsea r_qtsec]]",
       what: "\"I don't know\" is fine. \"I don't know\" and nothing else isn't. Add what you do know, what you'll do next, and when they'll hear from you. The same three parts work in the interview when a question is too hard.",
       breaks: [
         "You guess, and the customer builds on it.",
@@ -107,7 +107,7 @@
       next: [
         { q: "\"So you don't know?\"", a: "\"Not yet. I know A and B for certain. By four o'clock I'll know whether it's C.\"" },
         { q: "\"Can you at least give me a guess?\"", a: "\"My best guess is C, and I'd call it a guess. Please don't change anything because of it yet.\"" },
-        { q: "A customer calls in five minutes about a product you've never used. What do you do?", a: "Use the five minutes for three things: read the ticket and its history, open the product's overview page for its main parts, and search for the error text. On the call, say it plainly: \"I'm new to this part, so I'll ask a few questions, and bring in a colleague if we need one.\" Then use the method: what's broken, since when, what changed. Microsoft asked this in a 2024 problem-solving round. [[r_qtsec]]" },
+        { q: "A customer calls in five minutes about a product you've never used. What do you do?", a: "Use the five minutes for three things: read the ticket and its history, open the product's overview page for its main parts, and search for the error text. On the call, say it plainly: \"I'm new to this part, so I'll ask a few questions, and bring in a colleague if we need one.\" Then use the method: what's broken, since when, what changed. A prep vendor places this question in the problem-solving round of Microsoft support interviews. [[r_qtsec]]" },
         { q: "Where do you start on an issue you know nothing about?", a: "With what the user sees, not with the product's insides: the exact error, the steps, the time. Then look for the same error in the known issues and the docs, and find out who owns that part. Tell the customer what you know, what you're checking, and when you'll be back." }
       ],
       deep: [
@@ -194,7 +194,7 @@
       basis: "know" },
 
     { id: "u-queue", group: "customer", imp: "more", title: "Several tickets at once",
-      why: "More important since 2026-12-23. Prioritizing is asked in 2024 to 2026 reports from Microsoft, Atlassian, Salesforce, Zendesk, Cloudflare and ServiceNow, and 14 of 32 saved postings ask for it. [[r_qtsea r_qtsec r_qtam r_depth]]",
+      why: "More important since 2026-12-23. Prioritizing is asked in 2024 to 2026 candidate reports and prep vendor guides for Microsoft, Atlassian, Salesforce, Zendesk, Cloudflare and ServiceNow, and 14 of 32 saved postings ask for it. [[r_qtsea r_qtsec r_qtam r_depth]]",
       what: "Sort by damage first, then by the promise you've made, then by age. Loud isn't the same as urgent. Teams set targets: PostHog aims for a first reply in 8 hours for its largest customers and 72 for the smallest. [[j_ph]] GitLab aims to answer at least 95% of priority tickets in time. [[j_glresp]]",
       breaks: [
         "You start with the easiest, because it feels good.",
@@ -333,7 +333,7 @@
       basis: "frame" },
 
     { id: "g-how", group: "ready", imp: "more", title: "How people who were hired prepared",
-      why: "More important since 2026-12-23, for its question: how you learn and keep up is asked in 2024 to 2026 reports from Atlassian, Elastic and IT employers, and 9 of 32 saved postings ask for it. The table of how people prepared is background. [[r_qtsea r_qtam r_qit r_depth]]",
+      why: "More important since 2026-12-23, for its question: how you learn and keep up is asked in 2024 to 2026 candidate reports and prep vendor guides for Atlassian, Elastic and IT employers, and 9 of 32 saved postings ask for it. The table of how people prepared is background. [[r_qtsea r_qtam r_qit r_depth]]",
       what: "Seven people who got the job wrote down what they did. Four of them practiced their answers, and three of those did it with other people. A fifth tells you to practice out loud, in front of a mirror.",
       table: { head: ["Who", "What they did"],
         rows: [
@@ -363,7 +363,7 @@
         { q: "How do you know that you've understood it?", a: "\"When I can answer the second question about it, or repair it after I've broken it.\"" },
         { q: "What have you learned in the last month?", a: "One thing, what for, and what you can do with it now." },
         { q: "How do you keep up with changes in this field?", a: "Two habits that you really have, and one thing they taught you lately: the release notes of a product you use, a status page or a newsletter you read, a lab you rebuild. Then one time you used it at work. A long list of sources sounds as if nobody reads them." },
-        { q: "What do you think of [a recent change in the industry]?", a: "Say what changed in one sentence, and only what you've checked. Then who it affects, what their customers would ask, and your view in one sentence. If you don't know the change, say so, and ask what they see from inside. A system administrator interview in 2024 asked about VMware after Broadcom bought it, and Elastic asked TAM candidates how customer expectations are changing. [[r_qit r_qtam]]" }
+        { q: "What do you think of [a recent change in the industry]?", a: "Say what changed in one sentence, and only what you've checked. Then who it affects, what their customers would ask, and your view in one sentence. If you don't know the change, say so, and ask what they see from inside. A system administrator interview in 2024 asked about VMware after Broadcom bought it, and a prep vendor's guide for Elastic TAM candidates asks how customer expectations are changing. [[r_qit r_qtam]]" }
       ],
       deep: [
         "Look at who's telling the story. The AWS account of 2025 is published by someone who sells interview coaching, and the person had taken that course. [[c_tamloop]] The hours of practice are real. The praise for the course is also an advertisement. The Meta story has no name on it, and that newsletter passes on stories from several people. [[c_meta]]",
@@ -410,7 +410,7 @@
       own: "Choose a real gap that the posting mentions. A made-up one is easy to hear." },
 
     { id: "g-day", group: "ready", imp: "more", title: "What the day looks like",
-      why: "More important since 2026-12-23. The typical day, shifts, onsite work and how you'd help the team are asked in 2024 to 2026 reports from Atlassian, Zendesk, Bloomberg and an IT employer, and 12 of 32 saved postings name shifts, weekends, on-call or handoffs across time zones. [[r_qtsea r_qsre r_qit r_depth]]",
+      why: "More important since 2026-12-23. The typical day, shifts, onsite work and how you'd help the team are asked in 2024 to 2026 candidate reports and prep vendor guides for Atlassian, Zendesk, Bloomberg and an IT employer, and 12 of 32 saved postings name shifts, weekends, on-call or handoffs across time zones. [[r_qtsea r_qsre r_qit r_depth]]",
       what: "Knowing the job helps with \"why support?\" and with your own decision. At MongoDB, engineers take cases from a queue, and most of the skill is in reproducing the customer's problem. [[j_mdb]] At Sonar, engineers assign tickets to themselves, and most contact is in writing, not in calls. [[j_sonar]] Redgate counted about 25 calls and 100 emails a month for each person, in 2017. [[j_redgate]] A former web developer at GitLab picked one part of the product to become the expert for. [[j_gldev]]",
       breaks: [
         "You picture a help desk with a script to read from. In AWS support it's closer to consulting: you may sit in a customer's meeting, one of you and ten of them. [[i_eason]]",

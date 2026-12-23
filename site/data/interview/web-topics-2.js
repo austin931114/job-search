@@ -29,7 +29,7 @@
         ] },
       breaks: [
         "**URL and stage.** A stage is a named, deployed copy of the API, such as `dev` or `prod`. In a REST API, a new method doesn't exist for callers until you deploy it to the stage. So GET works, and the new POST gives 403. [[a_deploy]]",
-        "**Headers.** Their total size has a limit: 20,480 bytes on a REST API. On an HTTP API it's 10,240 for the request line and headers together. A user with a very large cookie or token can fail while others work. [[a_limits a_httpq]]",
+        "**Headers.** Their total size has a limit (as of December 2026): 20,480 bytes on a REST API. On an HTTP API it's 10,240 for the request line and headers together. A user with a very large cookie or token can fail while others work. [[a_limits a_httpq]]",
         "**Body and size.** API Gateway takes up to 10 MB, but Lambda takes only 6 MB per call. A 7 MB upload can pass the first and fail at the second. [[a_limits l_limits]]",
         "**API keys, on REST APIs only.** An API key is a string in the `x-api-key` header that identifies a caller. No key, or a key that isn't in a usage plan for this stage, gives 403. One method can need a key while another doesn't. [[a_keysource a_plans a_types]]",
         "**IAM.** With IAM sign-in, the call must be signed with AWS keys, and a policy must allow this method and path. In the same account, the caller's policy or the API's own (REST APIs only) is enough. From another account, both must allow it. A policy that allows only `GET` fails on `POST`. [[i_sig a_authflow]]",

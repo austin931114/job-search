@@ -90,6 +90,14 @@
         "Network panel, Headers tab, or `curl -i` for the reply headers.",
         "Compare the same call with and without CloudFront. A header that's missing at the backend was dropped on the way."
       ],
+      next: [
+        { q: "What is the difference between `Accept` and `Content-Type`?",
+          a: "`Accept` says which formats the client can read in the reply, and the server picks one. `Content-Type` says what format a body really is, on a request or on a reply. If the server cannot read the format of your body, it answers 415. [[w_accept mdn_415]]" },
+        { q: "A user is signed out after every click. Which headers do you look at?",
+          a: "The `Set-Cookie` header in the reply that signs them in, and the `Cookie` header in the next request. If the cookie never comes back, read its settings: a `Domain` or `Path` that does not match, `Secure` on a page without https, or a `SameSite` rule that keeps it off cross-site calls. [[w_setcookie w_cookies]]" },
+        { q: "A token works in curl, but the browser call fails before it is even sent. Which header is to blame?",
+          a: "Often none of yours. For a call to another site, the browser first asks with OPTIONS, and the server's reply must carry the right `Access-Control-Allow` headers. If they are missing, the browser blocks the call and the server's log may show only the OPTIONS request. [[w_cors w_corserr]]" }
+      ],
       q: "An API works when you call it directly but returns 401 through CloudFront. Why?",
       a: "I'd suspect the `Authorization` header. By default CloudFront removes it from GET requests before it calls the server behind it. So the API gets a request with no token and says 401, even though the browser sent one. If GET fails and POST works, that's a strong sign, because a POST keeps the header. To prove it, I'd make the same call twice, once straight to the API and once through CloudFront, and compare which headers reach the API's log. The fix is to tell CloudFront to pass that header on: in the cache key, or in the policy that says what goes to the server. If that policy forwards everything and the server is API Gateway or Lambda, it must leave out the `Host` header. I'd also check that signed-in replies aren't cached and shared between users.",
       basis: "know" },
@@ -208,7 +216,9 @@
         { q: "Why shouldn't a mobile app hold a client secret?",
           a: "Anyone can take the app apart and read it. A secret in a million phones isn't a secret. [[rfc8252]]" },
         { q: "What's the difference between the ID token and the access token?",
-          a: "The ID token tells the app who signed in. The access token is for the API, and says what's allowed. [[j_oidc]]" }
+          a: "The ID token tells the app who signed in. The access token is for the API, and says what's allowed. [[j_oidc]]" },
+        { q: "What is today's best practice for OAuth?",
+          a: "RFC 9700, from January 2025. Don't use the implicit grant, the old flow that put the token in the address bar. Never use the password grant, where the app asks for the user's password itself. Use PKCE in every public client, meaning an app that can't keep a secret, such as a phone or browser app. OAuth 2.1, which gathers these rules, is still an IETF draft (draft 18, December 11, 2026). [[rfc9700 oauth21]]" }
       ] },
     { id: "web-cors", group: "web", imp: "more", title: "CORS, and why it fails",
       terms: ["origin-web", "cors", "preflight", "curl", "http-401"],
@@ -269,7 +279,9 @@
         { q: "What would you cache for a year, and what never?",
           a: "Files with a hash in their name can stay for a year. The HTML that names them must be checked each time. [[w_cache]]" },
         { q: "A page with private data got cached in the CDN. What now?",
-          a: "Clear it at once, send `Cache-Control: private, no-store` on such pages, and clear it once more. Then find out who saw it. In CloudFront, the minimum TTL must be 0 too, or it keeps them anyway. [[f_behavior]]" }
+          a: "Clear it at once, send `Cache-Control: private, no-store` on such pages, and clear it once more. Then find out who saw it. In CloudFront, the minimum TTL must be 0 too, or it keeps them anyway. [[f_behavior]]" },
+        { q: "What does the `Vary` header do?",
+          a: "It names the request headers that changed the reply, so a cache keeps a separate copy for each value of them. A site that sends another language or format depending on a header must list that header in `Vary`, or one user's version is served to everyone. Send the same `Vary` on every reply for that address. `Vary: *` means the reply cannot be reused at all. [[w_vary]]" }
       ] },
     { id: "web-rest", group: "web", imp: "more", title: "REST, and how SOAP differs",
       terms: ["rest-api", "soap-web", "http-status-code", "stateless-app"],
@@ -301,7 +313,9 @@
         { q: "PUT or PATCH?",
           a: "PUT replaces the whole record. PATCH changes only the fields you send. If a field disappears after an update, look for a PUT that didn't send it." },
         { q: "You must change a field that old app versions still read. How?",
-          a: "Add the new field and keep the old one. Watch how many calls still use it, and remove it when that number is zero. Or offer a second version, such as `/v2`." }
+          a: "Add the new field and keep the old one. Watch how many calls still use it, and remove it when that number is zero. Or offer a second version, such as `/v2`." },
+        { q: "What is the difference between an SDK and an API?",
+          a: "The API is the set of requests that a service accepts. An SDK is a library in your own language that builds those requests for you. On AWS it also signs each request, finds the credentials through a fixed chain of places, and retries some errors with growing waits. So when a call works in the SDK and fails with curl, the signature or the credentials are the first suspects. To see the raw request behind a failing command, run the AWS CLI again with `--debug`. [[sigv4 k_creds k_retry k_cli]]" }
       ] },
     { id: "web-styles", group: "web", imp: "less", title: "GraphQL and WebSocket next to REST",
       what: "REST gives each thing its own address and uses HTTP methods on it. GraphQL has one address where the app asks for exactly the fields it needs, and WebSocket keeps one connection open so both sides can send at any time. [[w_rest y_what w_ws]]",

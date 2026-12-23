@@ -172,5 +172,5 @@ Source quality: every source is a first-party AWS or Amazon page read on 2026-12
 
 - Areas A to G have no verified facts. What are the exact, sourced figures for the technical topics (for example DynamoDB RCU and WCU rules, Kinesis shard limits, RDS backup retention, Redshift distribution styles, SageMaker and Bedrock error causes, Linux and networking command behavior)?
 - What is the official wording of Leadership Principles 15 and 16, and what do Amazon's own pages say about the work style assessment, advice to candidates, and the STAR method?
-- Does the Unified Operations 5-minute target apply to every critical case or only to cases on workloads onboarded to Incident Detection and Response, and what does AWS publish about incident management roles and customer communication during an incident?
+- Does the Unified Operations 5-minute target apply to every critical case or only to cases on workloads onboarded to Incident Detection and Response, and what does AWS publish about incident management roles and customer communication during an incident? (First half answered 2026-12-23: see the update at the end of "Items resting on search summaries only" above.)
 - Where does AWS define MTTR, MTTD, SLA, SLO and SLI, and what does the Reliability pillar (REL12-BP02 and the game day practice) add beyond the Operational Excellence text?

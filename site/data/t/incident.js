@@ -273,7 +273,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    "Ops Agent",
    "DevOps Agent"
   ],
-  "short": "An AI agent from AWS that looks into incidents by itself and suggests a cause and a fix. It used to be called AWS DevOps Agent.",
+  "short": "An AI agent from AWS that looks into incidents by itself and suggests a cause and a fix. It was called AWS DevOps Agent until December 2, 2026.",
   "topics": [
    "support"
   ],

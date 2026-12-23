@@ -103,7 +103,7 @@
       own: "Choose news that was partly your fault. It shows more than news from somebody else." },
 
     { id: "y-reflect", group: "you", imp: "more", title: "Stories that end in what you learned: mistakes, feedback, growth mindset", terms: ["star-method", "star-r", "growth-mindset"],
-      what: "Some questions want the lesson more than the success: a time you were wrong, missed a target, got hard feedback, or had to change course. Microsoft's careers page asks candidates to answer in STAR(R) order: Situation, Task, Action, Result and Reflection. It names growth mindset among the traits it looks for, and describes it as true learners who pick up new skills fast. [[e_mstips]] In the reports collected for this site, questions like these came from Meta, Microsoft, Google, Capital One and an IT employer in 2024 to 2026. [[r_qsre r_qtam r_qdev r_qit]]",
+      what: "Some questions want the lesson more than the success: a time you were wrong, missed a target, got hard feedback, or had to change course. Microsoft's careers page asks candidates to answer in STAR(R) order: Situation, Task, Action, Result and Reflection. It names growth mindset among the traits it looks for, and describes it as true learners who pick up new skills fast. [[e_mstips]] In the reports and prep guides collected for this site, questions like these came up for Meta, Microsoft, Google, Capital One and an IT employer in 2024 to 2026. [[r_qsre r_qtam r_qdev r_qit]]",
       breaks: [
         "A mistake that was really someone else's, or one so small that it says nothing.",
         "The story ends at the result. The Reflection is what they listen for: what you've done differently since.",

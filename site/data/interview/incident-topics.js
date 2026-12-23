@@ -125,7 +125,7 @@
         { q: "The specialist says it isn't their service. What now?",
           a: "I don't pass the customer on. I ask what evidence made them say that, and I bring both teams into one call with the same facts." },
         { q: "The customer is very technical and the case is deep. When do you escalate?",
-          a: "Not later because they're technical. Use the same signals: the harm grows, you've had no new idea for about 20 minutes, the next step needs access or approval you don't have, or the code belongs to another team. Bring the specialist your six-line handover, and stay on as the customer's contact. Cloudflare support interviews ask when to escalate a highly technical issue. [[r_qtsea]]" }
+          a: "Not later because they're technical. Use the same signals: the harm grows, you've had no new idea for about 20 minutes, the next step needs access or approval you don't have, or the code belongs to another team. Bring the specialist your six-line handover, and stay on as the customer's contact. A prep vendor's guide to Cloudflare support interviews lists this question. [[r_qtsea]]" }
       ] },
     { id: "inc-review", group: "lead", imp: "more", title: "After the incident: the review", terms: ["post-incident-analysis", "coe", "five-whys", "blameless", "root-cause"],
       what: "A review after an incident asks why it happened, why it took time to see and to fix, and what will stop it next time. It looks for several causes that worked together, not for one root cause and not for a guilty person. [[wa_pia coe_why]] Sources for the table: [[wa_pia coe_doc]]",
