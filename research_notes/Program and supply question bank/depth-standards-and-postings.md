@@ -4,7 +4,7 @@ Scope: 31 saved postings in `career-data/jds/` (program, project, TPM, scheduler
 
 Depth levels used throughout: 1 know the term, 2 explain and compare, 3 calculate or do it by hand, 4 do it in the named tool, 5 judge trade-offs and defend a recommendation.
 
-How the outlines were read: the 2026 PMP outline, the PMBOK Guide 8th edition talk by PMI, GAO-16-89G, GAO-20-195G, the CPIM 8.0 Exam Content Manual (ECM), the ASCM 2026 module outlines for CPIM, CSCP and CLTD, the CSCP 5.0 ECM preview, the CLTD 2.0 ECM, the IISE Body of Knowledge (2026) and the NCEES PE and FE Industrial and Systems specifications were read in full as PDFs. pmi.org HTML pages return 403 to automated reads; ismworld.org redirects to a sign-in page, so no ISM primary document was read. Facts marked [snippet] come from search result text only, and facts marked [secondary] come from a third-party page.
+How the outlines were read: the 2026 PMP outline, the PMBOK Guide 8th edition talk by PMI, GAO-16-89G, GAO-20-195G, the CPIM 8.0 Exam Content Manual (ECM), the ASCM 2026 module outlines for CPIM, CSCP and CLTD, the CSCP 5.0 ECM preview, the CLTD 2.0 ECM, the IISE Body of Knowledge (2026) and the NCEES PE and FE Industrial and Systems specifications were read in full as PDFs by two research helpers working for this note (text extracted with pdftotext). pmi.org HTML pages return 403 to automated reads; ismworld.org redirects to a sign-in page, so no ISM primary document was read. Facts marked [snippet] come from search result text only, and facts marked [secondary] come from a third-party page.
 
 ## 1. What do the current outlines say?
 

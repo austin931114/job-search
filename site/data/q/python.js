@@ -627,5 +627,225 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "imp": {
       "bi-ae": "more"
     }
+  },
+  {
+    "id": "py-15",
+    "t": "python",
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "more"
+    },
+    "q": "Before a load, you run `merged = orders.merge(customers, on=\"customer_id\", how=\"outer\", indicator=True, validate=\"many_to_one\")`. It runs without an error, and `merged[\"_merge\"].value_counts()` counts `both` 950, `left_only` 40 and `right_only` 15. What does that tell you?",
+    "o": [
+      "40 orders have a customer id that `customers` doesn't have, 15 customers have no order, and no customer id repeats in `customers`.",
+      "40 customers have no order, and 15 orders have a customer id that `customers` doesn't have.",
+      "Some customer ids may still repeat in `customers`, because `validate` only prints a warning.",
+      "The merge lost 15 orders: the `right_only` rows are orders whose customer was deleted."
+    ],
+    "a": [
+      0
+    ],
+    "e": "`indicator=True` adds a column `_merge` that says where each row was found: `left_only` (only in the left table, `orders`), `right_only` (only in `customers`) or `both`. An outer merge, `how=\"outer\"`, keeps all three kinds, so one merge counts what a load would leave without a match on either side. `validate=\"many_to_one\"` checks that the keys of the right table are unique and raises `MergeError` when they are not, so a merge that ran proves that no customer id repeats. Together they check a load before you run it.",
+    "w": [
+      "",
+      "`left_only` means that the row was found only in the left table, the one before `.merge`, here `orders`. So the 40 are orders, and the 15 `right_only` rows are customers.",
+      "A failed `validate` check raises `MergeError` and stops the merge. A merge that ran means that each customer id appears once in `customers`.",
+      "`right_only` rows come only from `customers`: they are customers without an order. An outer merge loses no order; every order is in `both` or `left_only`."
+    ],
+    "s": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.merge.html",
+    "from": [
+      "data-ai-verify:py-15"
+    ]
+  },
+  {
+    "id": "py-16",
+    "t": "python",
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "more"
+    },
+    "q": "In a table of orders, `df[\"revenue\"].sum()` is 52,300, but `df.groupby(\"channel\")[\"revenue\"].sum().sum()` is 49,800. pandas showed no error and no warning. What explains the gap of 2,500, and how do you keep those rows in the result?",
+    "o": [
+      "Rows with no channel belong to no group. `groupby(\"channel\", dropna=False)` keeps them as a group of their own.",
+      "`sum` skips missing revenue values. `sum(skipna=False)` counts them.",
+      "`groupby` leaves out channels that have no rows. `observed=False` keeps them.",
+      "Sorting the groups drops the last one. `sort=False` keeps it."
+    ],
+    "a": [
+      0
+    ],
+    "e": "By default `groupby` uses `dropna=True`: a row whose key is missing (NaN, the value pandas uses for missing) belongs to no group, and pandas says nothing about it. With `dropna=False`, those rows form a group of their own, which pandas puts last, and the groups add up to the column again. Compare a grouped total with the total of the column whenever the key comes from data that people type or that a join filled in.",
+    "w": [
+      "",
+      "Missing revenue values are skipped by both sums, the column total and the group totals, so they can't explain a gap between the two. And `skipna=False` would make a total missing, not larger.",
+      "`observed` matters only when the key is categorical, a pandas type with a fixed list of values. And a channel with no rows has no revenue to lose.",
+      "`sort` changes only the order of the groups. Sorting never drops a group."
+    ],
+    "s": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html",
+    "from": [
+      "data-ai-verify:py-16"
+    ]
+  },
+  {
+    "id": "py-17",
+    "t": "python",
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "bi-ae": "less"
+    },
+    "q": "`sales` holds one row per day, with the day as its index, and one column per store. North has no number for one day. The files of south never arrived, so its whole column is empty. `sales.sum()` gives north 2305.5 and south 0.0, and the report shows south as a store that sold nothing. Which call keeps north's total and shows south's as missing?",
+    "x": "day,north,south\n2026-12-14,1200.50,\n2026-12-15,,\n2026-12-16,1105.00,\n\nsales = pd.read_csv(\"sales.csv\", index_col=\"day\")",
+    "o": [
+      "`sales.sum(min_count=1)`",
+      "`sales.sum(skipna=False)`",
+      "`sales.fillna(0).sum()`",
+      "`sales.sum(numeric_only=True)`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "By default the sum of a column without any real values is 0, the same as the sum of no values at all. `min_count` is the number of real values that a result needs; with `min_count=1`, a column with none gives NaN (missing), so the report can say that there is no data. North has two real values, so its total stays 2305.5. The pandas docs show the same case for a Series: `pd.Series([np.nan]).sum()` is 0.0, and with `min_count=1` it is nan.",
+    "w": [
+      "",
+      "With `skipna=False`, any missing value makes the result missing, so north becomes NaN too, because of the day it has no number for.",
+      "Filling with 0 first gives the same result as the default: south is still 0.0, and the missing files stay hidden.",
+      "`numeric_only=True` leaves out columns that don't hold numbers. Both columns hold numbers, even the empty one, so nothing changes."
+    ],
+    "s": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.sum.html",
+    "from": [
+      "data-ai-verify:py-17"
+    ]
+  },
+  {
+    "id": "py-18",
+    "t": "python",
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "more"
+    },
+    "q": "You want one row per week, one column per store, and the units sold in each cell. `pivot` stops with the error shown. A teammate's `sales.pivot_table(index=\"week\", columns=\"store\", values=\"units\")` runs. What does it show for Downtown in week W1, and how do you get the units sold?",
+    "x": "week,store,units\nW1,Downtown,40\nW1,Downtown,25\nW1,Airport,30\nW2,Downtown,20\nW2,Airport,15\n\n>>> sales.pivot(index=\"week\", columns=\"store\", values=\"units\")\nValueError: Index contains duplicate entries, cannot reshape",
+    "o": [
+      "32.5, the mean of 40 and 25. Add `aggfunc=\"sum\"` to get 65.",
+      "65, because `pivot_table` adds up the rows that share a cell.",
+      "40, the first of the two rows. Sort the rows so that the right one comes first.",
+      "25, the last of the two rows. Run `drop_duplicates()`, then `pivot`."
+    ],
+    "a": [
+      0
+    ],
+    "e": "`pivot` only reshapes: it puts each value in its cell, and when two rows share a week and a store it raises the error instead of choosing one. Its docs point you to `pivot_table` when you need to aggregate, that is, to combine several rows into one value. `pivot_table` takes the mean of each cell unless `aggfunc` names another function. Units and money almost always need `aggfunc=\"sum\"`, so name the function every time, and check that the table adds up to the column.",
+    "w": [
+      "",
+      "The default `aggfunc` of `pivot_table` is the mean, not the sum, so the cell shows 32.5.",
+      "`pivot_table` combines the rows of a cell with its `aggfunc`; it doesn't pick one. Picking one row would lose units either way.",
+      "`pivot_table` doesn't pick the last row. And `drop_duplicates()` keeps both rows, because they differ in `units`, so `pivot` would still stop."
+    ],
+    "s": "https://pandas.pydata.org/docs/reference/api/pandas.pivot_table.html",
+    "from": [
+      "data-ai-verify:py-18"
+    ]
+  },
+  {
+    "id": "py-19",
+    "t": "python",
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "imp": {
+      "data-ai": "more",
+      "bi-ae": "more"
+    },
+    "q": "In `countries.csv`, `NA` is the country code of Namibia, and an empty cell means that the country is unknown. After `pd.read_csv(\"countries.csv\")`, the Namibia row has a missing country, just like the unknown one. Which call keeps `NA` as text and still reads the empty cell as missing?",
+    "x": "country,orders\nUS,120\nNA,35\nDE,48\n,7",
+    "o": [
+      "`pd.read_csv(\"countries.csv\", keep_default_na=False, na_values=[\"\"])`",
+      "`pd.read_csv(\"countries.csv\", dtype={\"country\": str})`",
+      "`pd.read_csv(\"countries.csv\", na_values=[\"NA\"])`",
+      "`pd.read_csv(\"countries.csv\", na_filter=False)`"
+    ],
+    "a": [
+      0
+    ],
+    "e": "By default `read_csv` reads a list of 19 strings as missing, among them the empty string, `NA`, `N/A`, `NULL`, `NaN` and `None`. `keep_default_na=False` drops that list, and `na_values=[\"\"]` puts back only the empty string. Look at the default list whenever a column holds codes or short words: `NA` for Namibia and `None` as a survey answer are both read as missing.",
+    "w": [
+      "",
+      "The docs say that a dtype doesn't change how missing values are read. `NA` is still on the default list of missing values, so it is still read as missing.",
+      "`na_values` adds strings to the default list, and the list already holds `NA`. Without `keep_default_na=False`, nothing changes.",
+      "`na_filter=False` switches missing values off completely. `NA` stays text, but the empty cell becomes an empty string instead of a missing value."
+    ],
+    "s": "https://pandas.pydata.org/docs/reference/api/pandas.read_csv.html",
+    "from": [
+      "data-ai-verify:py-19"
+    ]
+  },
+  {
+    "id": "py-20",
+    "t": "python",
+    "topics": [
+      "python"
+    ],
+    "roles": [
+      "data-ai",
+      "bi-ae"
+    ],
+    "imp": {
+      "data-ai": "less",
+      "bi-ae": "less"
+    },
+    "q": "A cleaning step from an older notebook runs on pandas 3. Afterwards the `refund` column of `df` still has 3 missing values. Which line fills them?",
+    "x": "df[\"refund\"].fillna(0, inplace=True)\nprint(df[\"refund\"].isna().sum())   # prints 3",
+    "o": [
+      "`df[\"refund\"] = df[\"refund\"].fillna(0)`",
+      "None: the line already worked, and `isna()` reads an older copy of the column.",
+      "`df[\"refund\"].replace(np.nan, 0, inplace=True)`",
+      "`df = df.copy()`, and then the same line again"
+    ],
+    "a": [
+      0
+    ],
+    "e": "Since pandas 3.0, Copy-on-Write is the only mode: anything you select from `df`, such as `df[\"refund\"]`, behaves as a copy of its own. An inplace method called on it changes that copy, which nothing keeps, so `df` stays as it was. The pandas migration guide shows the same case with `replace`. Assign the result back to the column, or call the method on `df` itself, for example `df.fillna({\"refund\": 0}, inplace=True)`. This is a different trap from chained assignment, `df[\"refund\"][mask] = 0`, which sets values through two selections.",
+    "w": [
+      "",
+      "`isna()` reads `df` as it is now. The inplace call changed only the object that `df[\"refund\"]` returned, not `df`.",
+      "It is the same pattern with another method: in pandas 3, an inplace call on a selected column doesn't reach `df`.",
+      "A copy of `df` behaves the same way: selecting its column and filling that in place leaves the copy unchanged too."
+    ],
+    "s": "https://pandas.pydata.org/docs/user_guide/migration.html",
+    "from": [
+      "data-ai-verify:py-20"
+    ]
   }
 ]);

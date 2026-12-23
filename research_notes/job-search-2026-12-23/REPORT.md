@@ -256,7 +256,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 191 | Axiom Cloud | Software Engineer (Fully Remote) | 3.5 | JazzHR | Prepared |
 | 192 | Higher Logic | Technical Support Specialist | 3.9 | Greenhouse | Prepared |
 | 194 | Capital One | Associate Project Manager, Regulatory Affairs | 3.6 | Workday (sign-in) | Prepared |
-| 195 | Cordance | Onboarding Specialist | 3.6 | Greenhouse | Prepared |
+| 195 | Cordance | Onboarding Specialist | 3.6 | Greenhouse | Applied |
 | 196 | Best Friends Animal Society | National Operations Data Analyst | 3.6 | Workday (sign-in) | Prepared |
 | 197 | Town of Vienna | ERP Systems & Operations Specialist | 3.6 | governmentjobs (account) | Prepared |
 | 198 | Zero Networks | Customer Success Engineer | 3.6 | Comeet | Prepared |

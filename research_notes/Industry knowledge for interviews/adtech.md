@@ -509,6 +509,8 @@ All web pages below were opened or seen on 2026-12-23. "Opened" means I read the
 | OpenX unveils OpenXBuild (ExchangeWire) | https://www.exchangewire.com/blog/2026/01/06/openx-unveils-openxbuild-a-new-software-suite-for-building-better-advertising-solutions/ | 2026-01-06 |
 | Adtech Firm OpenX Accuses Google of 'Rigging' Ad Auctions (Adweek) | https://www.adweek.com/media/adtech-firm-openx-google-lawsuit-rigging-ad-auctions/ | 2025-08 |
 | Confiant company profile (CB Insights) | https://www.cbinsights.com/company/clarityad-inc | not dated |
+| Ogury page quoting Confiant's CEO (Ogury) | https://ogury.com/?p=6636 | not shown |
+| US digital ad revenue hits $294.6B in 2025 (PPC Land) | https://ppc.land/us-digital-ad-revenue-hits-294-6b-in-2025-social-and-video-lead-the-surge/ | not shown (covers the April 2026 report) |
 | AdPushup and Confiant strengthen the open web (Confiant) | https://www.confiant.com/news/adpushup-confiant-strengthen-the-open-web-with-secure-trustworthy-ad-experiences | 2025-10-01 |
 | Confiant news pages | https://www.confiant.com/news | 2026 posts |
 | Confiant mid-year 2025 MAQ report (PDF) | https://www.confiant.com/hubfs/maq-mY-2025.pdf | 2025 |
@@ -516,12 +518,12 @@ All web pages below were opened or seen on 2026-12-23. "Opened" means I read the
 | FreeWheel launches new partner portal (Business Wire) | https://www.businesswire.com/news/home/20260422922019/en/ | 2026-04-22 |
 | Productsup Help Center, January 2026 release notes | https://help.productsup.com/docs/help-center/release-notes/january-2026-release-notes | 2026-01 |
 | Inside the agentic commerce shift (Productsup tracker) | https://www.productsup.com/agentic-commerce-tracker/ | 2026 |
-| PPC Land OpenRTB explainer | https://ppc.land/openrtb/ | 2026 |
-| IAB Tech Lab ads.txt values to help buyers determine the owner and manager of inventory (PR Newswire) | https://prnewswire.com/news-releases/iab-tech-lab-adstxt-values-to-help-buyers-determine-the-owner-and-manager-of-inventory-301524355.html | 2022 |
-| IAB Tech Lab releases new specs for ad seller transparency: sellers.json and SupplyChain object (MarTech) | https://martech.org/iab-tech-lab-releases-new-specs-for-ad-seller-transparency-sellers-json-and-supplychain-object | 2019 |
+| PPC Land OpenRTB explainer | https://ppc.land/openrtb/ | not shown |
+| IAB Tech Lab ads.txt values to help buyers determine the owner and manager of inventory (PR Newswire) | https://prnewswire.com/news-releases/iab-tech-lab-adstxt-values-to-help-buyers-determine-the-owner-and-manager-of-inventory-301524355.html | not shown |
+| IAB Tech Lab releases new specs for ad seller transparency: sellers.json and SupplyChain object (MarTech) | https://martech.org/iab-tech-lab-releases-new-specs-for-ad-seller-transparency-sellers-json-and-supplychain-object | not shown |
 | Bid transparency with the SupplyChain object (Google Ad Manager Help) | https://support.google.com/admanager/answer/10368261 | living document |
 | IAB Tech Lab's VAST 4.4.1 puts interactive ad code inside the video tag (PPC Land) | https://ppc.land/iab-tech-labs-vast-4-4-1-puts-interactive-ad-code-inside-the-video-tag/ | 2026-12 |
-| IAB Tech Lab releases updates to SIMID 1.2 and VAST 4.3 for comment (Digital TV News) | https://www.digitaltvnews.net/?p=38761 | 2022 |
+| IAB Tech Lab releases updates to SIMID 1.2 and VAST 4.3 for comment (Digital TV News) | https://www.digitaltvnews.net/?p=38761 | not shown |
 | Serve video ads with VAST 4 on third-party supply (Amazon Ads) | https://advertising.amazon.com/resources/whats-new/serve-video-ads-with-vast-4-on-third-party-supply | 2026-09-02 |
 | US ad industry: fourth straight year of sub-1% IVT in TAG Certified Channels (PR Newswire) | https://prnewswire.com/news-releases/us-ad-industry-extends-success-in-fight-against-fraud-with-fourth-straight-year-of-sub-1-ivt-in-tag-certified-channels-302290249.html | 2024 |
 | TAG European Fraud Benchmark (PR Newswire) | https://prnewswire.com/news-releases/european-ad-fraud-study-shows-62-ivt-reduction-in-channels-with-tough-anti-fraud-standards-302176235.html | 2024 |
@@ -535,7 +537,7 @@ All web pages below were opened or seen on 2026-12-23. "Opened" means I read the
 | Concord Privacy News | https://www.concord.tech/blog/concord-privacy-news-6-30-26 | 2026-06-30 |
 | Children's Online Privacy Protection Rule (Federal Register) | https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule | 2025-04-22 |
 | Updated COPPA Rule requirements take effect April 22 (Toy Association) | https://www.toyassociation.org/PressRoom2/News/2026-News/updated-coppa-rule-requirements-take-effect-april-22.aspx | 2026 |
-| FTC prioritizes COPPA enforcement as new compliance obligations take effect (Davis Polk) | https://www.davispolk.com/insights/client-update/ftc-prioritizes-coppa-enforcement-new-compliance-obligations-take-effect | 2026 |
+| FTC prioritizes COPPA enforcement as new compliance obligations take effect (Davis Polk) | https://www.davispolk.com/insights/client-update/ftc-prioritizes-coppa-enforcement-new-compliance-obligations-take-effect | not shown |
 | Commission fines X 120 million euros under the Digital Services Act (European Commission) | https://digital-strategy.ec.europa.eu/en/news/commission-fines-x-eu120-million-under-digital-services-act | 2025-12-05 |
 | RIP, Google Privacy Sandbox (The Register) | https://www.theregister.com/2025/04/22/google_privacy_sandbox/ | 2025-04-22 |
 | France fines Apple $162 million over privacy tool ATT (Fortune) | https://fortune.com/europe/2025/03/31/france-fines-apple-162-million-over-privacy-tool-att-software/ | 2025-03-31 |
@@ -545,8 +547,8 @@ All web pages below were opened or seen on 2026-12-23. "Opened" means I read the
 | Tech Lab unveils framework for agentic media buying (MediaPost) | https://www.mediapost.com/publications/article/410696/iab-tech-lab-releases-first-framework-for-agentic.html | 2025-11 |
 | IAB Tech Lab agentic roadmap and AdCP (The Current) | https://www.thecurrent.com/data-privacy-iab-tech-lab-ai-agentic-roadmap-adcp | 2026-01 |
 | Agentic RTB Framework repository (IAB Tech Lab GitHub) | https://github.com/IABTechLab/agentic-rtb-framework | living document |
-| Amazon ad revenue growth drops to 11% after Prime Day moves to June (PPC Land) | https://ppc.land/amazon-ad-revenue-growth-drops-to-11-after-prime-day-moves-to-june/ | 2026-10 |
-| Microsoft picks Amazon DSP as preferred partner; Invest sunsets Feb 2026 (Windows Report) | https://windowsreport.com/microsoft-picks-amazon-dsp-as-preferred-partner-invest-sunsets-feb-2026/ | 2025-10 |
+| Amazon ad revenue growth drops to 11% after Prime Day moves to June (PPC Land) | https://ppc.land/amazon-ad-revenue-growth-drops-to-11-after-prime-day-moves-to-june/ | not shown (covers Q3 2026) |
+| Microsoft picks Amazon DSP as preferred partner; Invest sunsets Feb 2026 (Windows Report) | https://windowsreport.com/microsoft-picks-amazon-dsp-as-preferred-partner-invest-sunsets-feb-2026/ | not shown |
 | Google AI Overviews and online publishers (NPR, on Pew data; fetch timed out) | https://www.npr.org/2025/07/31/nx-s1-5484118/google-aioverview-online-publishers | 2025-07-31 |
 | Google search traffic to leading UK publishers set to halve by Q3 2027 (Press Gazette) | https://pressgazette.co.uk/comment-analysis/google-search-traffic-to-leading-uk-publishers-set-to-halve-by-q3-2027/ | 2026-07 |
 | Google blocked more ads but banned fewer advertisers as AI reshapes enforcement (TechCrunch) | https://www.techcrunch.com/2026/04/16/google-blocked-more-ads-but-banned-fewer-advertisers-as-ai-reshapes-enforcement/ | 2026-04-16 |
