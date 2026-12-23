@@ -448,7 +448,7 @@
       basis: "know", s: "n-sar n-kcatop ec2-metrics cwagent m-journalctl" },
 
     { id: "memory", group: "cpu", imp: "more", title: "Memory, cache and swap",
-      terms: ["free", "available-memory", "swap", "vmstat", "oom-killer"],
+      terms: ["free", "available-memory", "swap", "vmstat", "oom-killer", "page-cache", "swappiness", "transparent-huge-pages"],
       what: "Linux uses spare memory to keep copies of files (the cache), because memory is much faster than a disk, and it gives this memory back when programs need it. Swap is disk space that is used when memory is short, and it is slow. [[m-free k-oom]]",
       breaks: [
         "People see a low `free` value and worry. The important value is `available`: the memory that new programs can still get without swap. [[m-free]]",

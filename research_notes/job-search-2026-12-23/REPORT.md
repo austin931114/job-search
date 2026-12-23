@@ -277,4 +277,4 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 
 Deadlines: MWAA closes at 11:59 p.m. on 12-25, Alexandria on 12-29, Navy Federal at 12:55 a.m. on 12-30, Vienna on 2027-01-10.
 
-By the end of the open-form pass, 27 of the 48 were submitted (status Applied above). Section 3 lists what waits on the owner. Two form notes: Penn Foster's Dayforce CV reader marked both degrees "Not Completed", misspelled BYU and repeated the middle name; all three were fixed before submitting. Lattice's and NICE's 255-character boxes took the approved short versions.
+By the end of the open-form pass, 27 of the 48 were submitted (status Applied above). Section 3 lists what waits on the owner. Two form notes: Penn Foster's Dayforce CV reader marked both degrees "Not Completed", misspelled BYU and repeated the middle name; all three were fixed before submitting. Lattice's 255-character box took the draft's approved short version. NICE's answer lost three words ("large", a comma and "I") to fit its 255-character box; the meaning is unchanged.
