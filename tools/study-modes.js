@@ -86,6 +86,8 @@ function timeTopic(t) {
     // After. Quick review: the question, then (opened after saying it) the short answer, the follow-ups with their answers,
     // and the first 3 traps; the deep dive closed. Deep dive: what, why, how it works and the deeper points, then the test.
     quick: min(title + q + (t.short ? short : what) + nextW + traps3, SAY + FOLLOW * next),
+    // In a plan the quick review keeps the follow-ups closed: the block's last step says them, after its quiz.
+    quickPlan: min(title + q + (t.short ? short : what) + traps3, SAY),
     deep: min(title + what + wordsOf(t.why) + body + wordsOf(t.deep) + q + short + wordsOf(t.a) + nextW, SAY + FOLLOW * next)
   };
 }
@@ -93,9 +95,10 @@ function timeSection(sec) {
   const title = wordsOf(sec.title), all = wordsOf(sec.blocks || sec.html) + wordsOf(sec.summary), one = wordsOf(oneMinute(sec)), o = byPart(sec);
   const parts = o.short.length || o.points.length, nf = followCount(o.followups);
   const quick = parts ? wordsOf([o.short, o.points, o.who, o.followups, o.trap, o.other]) : one + wordsOf((sec.blocks || []).filter((b) => b.trap));
-  return { plan: min(title + one, one ? SAY : 0), whole: min(title + all, 0), quick: min(title + quick, (parts || one ? SAY : 0) + FOLLOW * nf), deep: min(title + all, (parts ? SAY : 0) + FOLLOW * nf) };
+  const quickPlan = parts ? wordsOf([o.short, o.points, o.who, o.trap, o.other]) : quick;
+  return { plan: min(title + one, one ? SAY : 0), whole: min(title + all, 0), quick: min(title + quick, (parts || one ? SAY : 0) + FOLLOW * nf), quickPlan: min(title + quickPlan, parts || one ? SAY : 0), deep: min(title + all, (parts ? SAY : 0) + FOLLOW * nf) };
 }
-function timePattern(p) { const w = wordsOf([p.name, p.ask, p.frame, p.word, p.table, p.qs]), m = min(w, SAY); return { plan: m, whole: m, quick: m, deep: m }; }
+function timePattern(p) { const w = wordsOf([p.name, p.ask, p.frame, p.word, p.table, p.qs]), m = min(w, SAY); return { plan: m, whole: m, quick: m, quickPlan: m, deep: m }; }
 
 // ---------------------------------------------------------------- every item that a subject reads
 function items(W) {
@@ -141,7 +144,7 @@ function jobs(W, list) {
       const it = byRef[ref];
       if (it && !got.has(ref) && (it.kind !== 'topic' || it.imp === 'more')) { got.add(ref); mine.push(it); }
     }));
-    const keys = ['plan', 'whole', 'quick', 'deep'], med = {}, sum = {};
+    const keys = ['plan', 'whole', 'quick', 'quickPlan', 'deep'], med = {}, sum = {};
     keys.forEach((k) => { med[k] = median(mine.map((it) => it.time[k])); sum[k] = Math.round(mine.reduce((a, it) => a + it.time[k], 0)); });
     const kinds = {}; mine.forEach((it) => { kinds[it.kind] = (kinds[it.kind] || 0) + 1; });
     // The plan's own time model per subject: quick review and deep dive minutes of learning.
@@ -173,8 +176,8 @@ if (require.main === module) {
   if (args.indexOf('--jobs') >= 0) jobs(W, list).forEach((j) => {
     if (j.missing) return console.log(j.name + ': no plan');
     console.log('\n' + j.name + ': ' + j.subjects + ' subjects in the 2-day plan, ' + j.items + ' items (' + Object.keys(j.kinds).map((k) => j.kinds[k] + ' ' + k + 's').join(', ') + ')');
-    console.log('  one item, median minutes: before, plan view ' + j.median.plan + ', whole ' + j.median.whole + '; after, quick review ' + j.median.quick + ', deep dive ' + j.median.deep);
-    console.log('  all items, minutes:       before, plan view ' + j.total.plan + ', whole ' + j.total.whole + '; after, quick review ' + j.total.quick + ', deep dive ' + j.total.deep);
+    console.log('  one item, median minutes: before, plan view ' + j.median.plan + ', whole ' + j.median.whole + '; after, quick review ' + j.median.quick + ' (in a plan ' + j.median.quickPlan + '), deep dive ' + j.median.deep);
+    console.log('  all items, minutes:       before, plan view ' + j.total.plan + ', whole ' + j.total.whole + '; after, quick review ' + j.total.quick + ' (in a plan ' + j.total.quickPlan + '), deep dive ' + j.total.deep);
     console.log('  the plan time model:      quick review ' + j.planQuick + ' min of learning, deep dive ' + j.planDeep);
     console.log('  ready: quick review ' + j.quickReady + ' of ' + j.items + ', deep dive ' + j.deepReady + ' of ' + j.items);
   });

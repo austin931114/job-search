@@ -163,14 +163,14 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 
 
 
-- [ ] https://jobs.ashbyhq.com/workyard/57145b03-30c4-4b2a-8be5-8f7f2609450b | workyard | Software Implementation Specialist (United States) | United States - Remote · San Francisco Bay Area | posted: 2026-12-23 | note: triage MARGINAL 3.0 (2026-12-23 sweep): $70,000-$80,000 base plus equity (the range reaches the floor); customer onboarding and escalated support for a construction workforce app; asks 5+ years of SaaS implementation (the CV shows about 2 years of client delivery); Central time business hours
-- [ ] https://wambi.bamboohr.com/careers/90 | wambi | DevOps Engineer | United States, Remote | posted: 2026-12-23 | note: triage PASS 3.5 (2026-12-23 sweep): $120,000-$180,000, remote US; 3-5 years of DevOps; CV matches Terraform, Kubernetes with Helm, Docker, GitHub Actions, Linux and Python; gaps: Amazon ECS and EKS, Argo CD, Terragrunt, on-call incident work, SOC 2
 - [ ] https://wambi.bamboohr.com/careers/91 | wambi | DevOps Engineer - Contract, Remote | United States, Remote | posted: 2026-12-23 | note: triage MARGINAL 3.2 (2026-12-23 sweep): contract version of Wambi's DevOps Engineer posting, same duties, pay not posted; prefer the full-time posting (careers/90)
 - [ ] https://recruiting.paylocity.com/Recruiting/Jobs/Details/4717540 | Classlink Inc | Agentic Data Engineer, IC3 | United States, Remote | posted: 2026-12-22 | note: OWNER CALL (2026-12-23 sweep): the title says IC3, but the text says "Senior Data Engineer" with 5+ years, leading and mentoring; fit about 3.4 if the owner allows it: Python, PostgreSQL, ETL/ELT, AWS, Terraform and AI coding tools match, SQLAlchemy and Alembic are not in the CV; pay not posted; remote with quarterly in-person strategy meetings
-- [ ] https://recruiting.paylocity.com/Recruiting/Jobs/Details/4751703 | Mindray North America | Associate Install Project Manager | Based Anywhere in U.S., Remote | posted: 2026-12-22 | note: triage MARGINAL 3.3 (2026-12-23 sweep): $80,000-$100,000; home-based field role anywhere in the US, travel 20-30% (inside the 30% limit); coordinates patient-monitor installs for hospitals; asks 1 year with external customers (met) and prefers 1 year of healthcare project management (not in the CV)
 
 ## Processed
 
+- [x] #205 | https://wambi.bamboohr.com/careers/90 | Wambi | DevOps Engineer | 3.5/5 | PDF ✅
+- [x] #206 | https://recruiting.paylocity.com/Recruiting/Jobs/Details/4751703 | Mindray North America | Associate Install Project Manager | 3.3/5 | PDF ✅
+- [x] #207 | https://jobs.ashbyhq.com/workyard/57145b03-30c4-4b2a-8be5-8f7f2609450b | Workyard | Software Implementation Specialist (United States) | 3.0/5 | PDF ✅
 - [x] #156 | https://job-boards.greenhouse.io/telnyx54/jobs/8240985003 | Telnyx | Forward Deployed Engineer, GTM (RevOps) | 4.2/5 | PDF ✅
 - [x] #157 | https://jobs.lever.co/pointclickcare/e4bde500-bef3-4e53-a52e-f4caf5e1b754 | PointClickCare | Database Analyst, Data Operations (SQL Server) | 4.0/5 | PDF ✅
 - [x] #158 | https://jobs.ashbyhq.com/Deepgram/dbf72159-6a8f-4825-ae7c-124cfda76de4 | Deepgram | People AI Operations Specialist | 4.2/5 | PDF ✅

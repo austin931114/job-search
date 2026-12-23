@@ -221,6 +221,226 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    ]
   },
   {
+   "id": "ginf-dbrelease-01",
+   "t": "sql",
+   "topics": [
+    "sql",
+    "databases"
+   ],
+   "roles": [
+    "analyst",
+    "data-ai"
+   ],
+   "imp": {
+    "analyst": "more",
+    "data-ai": "less"
+   },
+   "q": "This script runs with the default settings. The INSERT fails with a foreign key error, because ticket 9 is not in `dbo.Tickets`. What is in the database afterwards?",
+   "x": "BEGIN TRANSACTION;\nINSERT INTO dbo.fix_log (TicketId, OrderId, OldStatus)\nSELECT 9, OrderId, Status FROM dbo.Orders WHERE BatchId = 77;\nUPDATE dbo.Orders SET Status = 'Closed' WHERE BatchId = 77;\nCOMMIT TRANSACTION;",
+   "o": [
+    "Nothing changed: an error inside a transaction always rolls the whole transaction back",
+    "The orders are closed, and `dbo.fix_log` has no rows for them",
+    "The orders are closed, and `dbo.fix_log` has the rows, because the error came after they were written",
+    "The transaction stays open, waiting for someone to run ROLLBACK"
+   ],
+   "a": [
+    1
+   ],
+   "e": "With `SET XACT_ABORT OFF`, the default, some run-time errors such as a foreign key violation roll back only the failing statement, and the batch goes on, so COMMIT saves the UPDATE. Microsoft's example on the SET XACT_ABORT page shows exactly this. `SET XACT_ABORT ON` and TRY...CATCH make the whole transaction roll back.",
+   "w": [
+    "With XACT_ABORT OFF, a foreign key error ends only that statement; the other statements run and the transaction commits.",
+    "",
+    "The failing statement itself is rolled back, so none of its rows are there.",
+    "COMMIT still runs, because the batch goes on after a statement-level error."
+   ],
+   "s": "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-xact-abort-transact-sql?view=sql-server-ver17",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dbrelease-01"
+   ]
+  },
+  {
+   "id": "ginf-dbrelease-02",
+   "t": "sql",
+   "topics": [
+    "sql"
+   ],
+   "roles": [
+    "analyst",
+    "data-ai",
+    "bi-ae"
+   ],
+   "imp": {
+    "analyst": "more",
+    "data-ai": "less",
+    "bi-ae": "less"
+   },
+   "q": "The UPDATE changes exactly 3,120 rows, yet this script always rolls back. Why?",
+   "x": "BEGIN TRANSACTION;\nUPDATE dbo.StaffShift SET ShiftCode = 'D'\nWHERE FacilityId = 17 AND ImportBatchId = 9071 AND ShiftCode = 'N';\nPRINT 'Update finished';\nIF @@ROWCOUNT <> 3120\n    ROLLBACK TRANSACTION;\nELSE\n    COMMIT TRANSACTION;",
+   "o": [
+    "`@@ROWCOUNT` counts only the rows of the last SELECT",
+    "An UPDATE inside a transaction reports 0 rows until it commits",
+    "The ELSE branch can't run inside a transaction",
+    "PRINT resets `@@ROWCOUNT` to 0, so the check compares 0 with 3,120. Save it into a variable on the line after the UPDATE"
+   ],
+   "a": [
+    3
+   ],
+   "e": "Microsoft's @@ROWCOUNT page lists PRINT, SET, BEGIN TRANSACTION and COMMIT TRANSACTION among the statements that reset it to 0. Read it into a variable straight after the statement you want to count.",
+   "w": [
+    "It reports the rows of the last statement of any kind, and here that is PRINT.",
+    "It reports the rows affected at once, inside or outside a transaction.",
+    "IF...ELSE works the same inside a transaction.",
+    ""
+   ],
+   "s": "https://learn.microsoft.com/en-us/sql/t-sql/functions/rowcount-transact-sql?view=sql-server-ver17",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dbrelease-02"
+   ]
+  },
+  {
+   "id": "ginf-dbrelease-03",
+   "t": "databases",
+   "topics": [
+    "databases",
+    "sql"
+   ],
+   "roles": [
+    "analyst",
+    "data-ai"
+   ],
+   "imp": {
+    "analyst": "more",
+    "data-ai": "less"
+   },
+   "q": "A cleanup deletes 2 million old rows from a busy SQL Server table in one DELETE. Other sessions wait for minutes, and the log file keeps growing. Which change helps most?",
+   "o": [
+    "Delete in batches, for example `DELETE TOP (1000)` in a loop, so each transaction takes fewer locks and the log space can be reused between batches",
+    "Wrap the DELETE in an explicit BEGIN TRANSACTION so it finishes faster",
+    "Turn off lock escalation for the whole server with a trace flag",
+    "Shrink the log file while the DELETE runs"
+   ],
+   "a": [
+    0
+   ],
+   "e": "One statement that takes more than about 5,000 locks on a table can escalate to a table lock and block other sessions. Microsoft's fix is to break large operations into smaller transactions, as in its `DELETE TOP(1000)` loop. Smaller transactions also let log space be reused after a checkpoint or log backup.",
+   "w": [
+    "",
+    "A longer transaction holds its locks and its log space longer.",
+    "Microsoft calls the trace flags a workaround; the fix it gives is smaller transactions.",
+    "An open transaction delays log truncation, so the space is still in use; the fix is to commit smaller pieces."
+   ],
+   "s": "https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/resolve-blocking-problems-caused-lock-escalation",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dbrelease-03"
+   ]
+  },
+  {
+   "id": "ginf-dbrelease-04",
+   "t": "databases",
+   "topics": [
+    "databases"
+   ],
+   "roles": [
+    "data-ai",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "analyst": "less"
+   },
+   "q": "A developer edited changeset `data-team:billing-01` after it had run in test and production, to make `MeterRegion` `varchar(40)`. Now every `liquibase update` stops with `Validation Failed: 1 change sets check sum`. What is the safest fix?",
+   "o": [
+    "Run `liquibase clear-checksums` so Liquibase accepts the edited file",
+    "Delete the changeset's row from DATABASECHANGELOG so it runs again",
+    "Put billing-01 back as it was, and add a new changeset billing-04 that widens the column to `varchar(40)`",
+    "Rename the changeset id to billing-01b so Liquibase treats it as new"
+   ],
+   "a": [
+    2
+   ],
+   "e": "Liquibase knows a changeset by author, id and file, and compares its checksum with the stored one. After an edit, the database may differ from what the changelog says, so the update stops. The three ways Liquibase gives to clear the error (a null MD5SUM, `validCheckSum`, `clear-checksums`) only accept the new text; none of them runs it.",
+   "w": [
+    "Liquibase then stores the new checksum without running the changeset again, so databases that ran it keep `varchar(20)`.",
+    "It would try to add a column that already exists, and the record of what ran is lost.",
+    "",
+    "The new id runs the edited ADD COLUMN again, which fails because the column exists."
+   ],
+   "s": "https://docs.liquibase.com/community/user-guide-5-0-5/what-is-a-changeset-checksum",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dbrelease-04"
+   ]
+  },
+  {
+   "id": "ginf-dbrelease-05",
+   "t": "databases",
+   "topics": [
+    "databases"
+   ],
+   "roles": [
+    "data-ai"
+   ],
+   "imp": {
+    "data-ai": "more"
+   },
+   "q": "A pipeline agent was killed in the middle of `liquibase update`. Every run since sits waiting for the changelog lock. What do you do?",
+   "o": [
+    "Drop the DATABASECHANGELOGLOCK table, since Liquibase makes a new one",
+    "Check that no other Liquibase run is working on that database (the LOCKEDBY column says who took the lock), then run `liquibase release-locks`",
+    "Run `liquibase clear-checksums`, which also clears the lock",
+    "Wait, because the lock clears itself after an hour"
+   ],
+   "a": [
+    1
+   ],
+   "e": "DATABASECHANGELOGLOCK sets LOCKED to 1 while an update runs, so two runs never change the database at once. If Liquibase does not exit cleanly, the row can stay locked; `liquibase release-locks` runs `UPDATE DATABASECHANGELOGLOCK SET LOCKED=0`. Check first that nothing is still running.",
+   "w": [
+    "Too blunt: if another update is running, it loses its protection. Liquibase has a command for this.",
+    "",
+    "It clears the checksums in DATABASECHANGELOG, not the lock.",
+    "Liquibase's docs say the lock may be left locked after an unclean exit, and that `release-locks` clears it."
+   ],
+   "s": "https://docs.liquibase.com/community/user-guide-5-0-5/what-is-the-database-changelog-lock-table",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dbrelease-05"
+   ]
+  },
+  {
+   "id": "ginf-dbrelease-06",
+   "t": "bi",
+   "topics": [
+    "bi"
+   ],
+   "roles": [
+    "bi-ae",
+    "analyst"
+   ],
+   "imp": {
+    "bi-ae": "more",
+    "analyst": "less"
+   },
+   "q": "After a deployment from Test to Production, the Production report shows test data. Its semantic model connects to a SQL Server database by server and database name. What fixes it?",
+   "o": [
+    "Create a data source rule in the Development stage that points to the production server",
+    "Edit the connection by hand in Production after every deployment",
+    "Turn on Git integration for the Production workspace",
+    "As the model's owner, add a data source rule on the Production stage that points to the production database, then deploy again"
+   ],
+   "a": [
+    3
+   ],
+   "e": "A data source rule on the target stage switches the source to another of the same type, here SQL Server to SQL Server. Only the item's owner can create it, and a rule takes effect the next time you deploy to that stage.",
+   "w": [
+    "Rules can't be created in the development stage, and a rule belongs to the stage it is set on.",
+    "It is easy to forget, and it is the job deployment rules are for.",
+    "Git integration syncs a workspace with a branch; it doesn't switch data sources between stages.",
+    ""
+   ],
+   "s": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-dbrelease-06"
+   ]
+  },
+  {
    "id": "ginf-frontend-01",
    "t": "web",
    "topics": [
@@ -1469,6 +1689,200 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    ]
   },
   {
+   "id": "ginf-mcp-01",
+   "t": "llm",
+   "topics": [
+    "llm",
+    "aitools"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "analyst": "more"
+   },
+   "q": "Your MCP server speaks only version 2026-07-28. It receives the request below and replies with error -32602. What is wrong with the request?",
+   "x": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"tools/list\",\"params\":{}}",
+   "o": [
+    "`tools/list` needs a `cursor` parameter",
+    "The `id` must be a string, not a number",
+    "It has no `_meta` with the protocol version and the client's capabilities, which every request must carry",
+    "The client must send `notifications/initialized` first"
+   ],
+   "a": [
+    2
+   ],
+   "e": "Under 2026-07-28 each request carries `io.modelcontextprotocol/protocolVersion` and `io.modelcontextprotocol/clientCapabilities` in `params._meta`, and a server must reject a request that lacks them with -32602 (Invalid params).",
+   "w": [
+    "The cursor is optional; it asks for the next page of a long list.",
+    "An id may be a string or an integer; it must not be null.",
+    "",
+    "Version 2026-07-28 has no handshake; that notification belongs to the legacy `initialize` flow."
+   ],
+   "s": "https://modelcontextprotocol.io/specification/2026-07-28/basic",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-mcp-01"
+   ]
+  },
+  {
+   "id": "ginf-mcp-02",
+   "t": "llm",
+   "topics": [
+    "llm",
+    "aitools"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions"
+   ],
+   "imp": {
+    "data-ai": "less",
+    "solutions": "less"
+   },
+   "q": "Your client speaks both protocol eras. It starts a local server and sends `server/discover`. The reply is `{\"code\": -32601, \"message\": \"Method not found\"}`. What should the client do next?",
+   "o": [
+    "Treat it as a legacy server and fall back to the `initialize` handshake",
+    "Stop: a server without `server/discover` is broken",
+    "Send `server/discover` again with protocol version 2025-11-25 in `_meta`",
+    "Send the same request again with a new id"
+   ],
+   "a": [
+    0
+   ],
+   "e": "The stdio transport says a client that speaks both eras probes `server/discover` first. A discovery result or a recognized modern error, such as -32022 with a supported list, means a modern server. Any other error or a timeout means legacy, so fall back to `initialize`; the fallback must not depend on one error code.",
+   "w": [
+    "",
+    "Legacy servers, version 2025-11-25 and earlier, have no `server/discover`; the client should fall back, not give up.",
+    "Legacy versions do not read per-request `_meta`; they expect the `initialize` handshake.",
+    "A repeat gets the same answer, and the error already tells the client that the server is legacy."
+   ],
+   "s": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-mcp-02"
+   ]
+  },
+  {
+   "id": "ginf-mcp-03",
+   "t": "llm",
+   "topics": [
+    "llm",
+    "aitools"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "analyst": "more"
+   },
+   "q": "You are building a first MCP server so that a People team can ask an AI app about employee records in the HR system. Which design should you start with?",
+   "o": [
+    "One `run_api_request` tool that takes any HTTP method and path, with an admin API key",
+    "Read-only tools such as `find_employee` and `get_time_off_balance`, with a read-only service account, input checks and an audit log of each call",
+    "Put the employee data into the tool descriptions, so the model never has to call a tool",
+    "Read-write tools, all marked `readOnlyHint: true`, so that hosts do not interrupt users"
+   ],
+   "a": [
+    1
+   ],
+   "e": "Start narrow and read-only: each tool does one thing, the credential can only read, the server checks every input, and each call is logged. Tools that change data can come later, with a person approving each call.",
+   "w": [
+    "One tool with an admin key lets any steered model do anything the key can do.",
+    "",
+    "Descriptions go to every user's model and are not access-controlled, so this leaks the data.",
+    "Annotations are only hints; false ones defeat the host's checks, and the key can still write."
+   ],
+   "s": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-mcp-03"
+   ]
+  },
+  {
+   "id": "ginf-mcp-04",
+   "t": "llm",
+   "topics": [
+    "llm",
+    "aitools"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "analyst": "less"
+   },
+   "q": "Your MCP server runs as three copies behind a load balancer, on version 2026-07-28. A `start_export` tool begins a long export, and a later `get_export` call must return it. How should `get_export` find the export?",
+   "o": [
+    "Keep it in the memory of the copy that started it, and turn on sticky sessions at the load balancer",
+    "Look it up by the `Mcp-Session-Id` header",
+    "Have the model keep the export's contents in the conversation",
+    "Return an opaque `export_id` from `start_export`, store the export where every copy can read it, and take the ID as an argument of `get_export`"
+   ],
+   "a": [
+    3
+   ],
+   "e": "Version 2026-07-28 says a request must not rely on earlier ones. State lives behind an explicit handle that the tool returns and later calls pass back, and the server checks the caller's authorization on each call.",
+   "w": [
+    "Any copy may get the next call, and the protocol does not promise that requests stay together.",
+    "Version 2026-07-28 has no sessions, and servers ignore that header.",
+    "The model's context is neither storage nor access control.",
+    ""
+   ],
+   "s": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-mcp-04"
+   ]
+  },
+  {
+   "id": "ginf-mcp-05",
+   "t": "llm",
+   "topics": [
+    "llm",
+    "python"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "analyst": "more"
+   },
+   "q": "You want your Python MCP server, which runs over stdio, to log every tool call. Which change is safe?",
+   "o": [
+    "`print(f\"called {name}\")` at the top of each tool",
+    "`sys.stdout.write(f\"called {name}\\n\")` in the request loop",
+    "`logging.basicConfig(level=logging.INFO)` once, then `logging.info(\"called %s\", name)`",
+    "Add the log line to the text of every tool result"
+   ],
+   "a": [
+    2
+   ],
+   "e": "On stdio, stdout carries only MCP messages, and the spec lets the server write logs to stderr. Python's `logging.basicConfig()` sends records to stderr by default.",
+   "w": [
+    "`print()` writes to stdout, so the client reads the line as a broken message.",
+    "Same problem: anything on stdout must be a valid MCP message.",
+    "",
+    "The text reaches the model, wastes its context, and can leak details."
+   ],
+   "s": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-mcp-05"
+   ]
+  },
+  {
    "id": "ginf-windows-01",
    "t": "itsupport",
    "topics": [
@@ -2149,6 +2563,229 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
    "s": "https://docs.aws.amazon.com/securityhub/latest/userguide/cis-aws-foundations-benchmark.html",
    "from": [
     "gaps-infra-2026-12-23:ginf-vuln-06"
+   ]
+  },
+  {
+   "id": "ginf-patch-01",
+   "t": "itsupport",
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "support",
+    "data-ai",
+    "devops"
+   ],
+   "imp": {
+    "support": "more",
+    "data-ai": "more",
+    "devops": "less"
+   },
+   "q": "You are setting up update rings for 2,000 Windows laptops. Which pilot ring will tell you the most before the broad rollout?",
+   "o": [
+    "The 40 IT staff laptops, because IT can fix problems themselves.",
+    "About 200 laptops chosen to cover every hardware model, the key business apps and each site, used daily by ordinary staff.",
+    "The 200 newest laptops, because they are the most likely to take the update well.",
+    "A random 1% of laptops, picked again each month."
+   ],
+   "a": [
+    1
+   ],
+   "e": "Microsoft's deployment plan says the pilot (its Limited ring) needs a representative sample of devices and applications, used regularly enough to give data, and warns that the IT department, lab devices and users with the newest hardware usually do not have a representative set of apps and drivers.",
+   "w": [
+    "IT devices belong in the first test ring. They rarely have the apps and drivers ordinary users have.",
+    "",
+    "The newest hardware is what Microsoft names as not representative; older models and their drivers are where problems hide.",
+    "A random 1% of 2,000 is 20 laptops, which can miss a model or an app that only a few users have."
+   ],
+   "s": "https://learn.microsoft.com/en-us/windows/deployment/update/create-deployment-plan",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-patch-01"
+   ]
+  },
+  {
+   "id": "ginf-patch-02",
+   "t": "deployops",
+   "topics": [
+    "deployops",
+    "linux"
+   ],
+   "roles": [
+    "devops",
+    "support"
+   ],
+   "imp": {
+    "devops": "more",
+    "support": "less"
+   },
+   "q": "Last night a Patch Manager run of `AWS-RunPatchBaseline`, with `Operation` set to `Install` and `RebootOption` set to `NoReboot`, succeeded on 40 Linux nodes. This morning the compliance view shows all 40 as non-compliant. What is the most likely reason?",
+   "o": [
+    "The patches failed to install and were rolled back.",
+    "The nodes lost their SSM Agent after the update.",
+    "Compliance data takes a week to refresh after an install.",
+    "The patches are installed but wait for a restart, which Patch Manager reports as `INSTALLED_PENDING_REBOOT`, a non-compliant state."
+   ],
+   "a": [
+    3
+   ],
+   "e": "With `NoReboot`, Patch Manager installs the patches but does not restart, so they show as `INSTALLED_PENDING_REBOOT`, and the node counts as non-compliant until it restarts and a new scan runs. With the default, `RebootIfNeeded`, it restarts the node when it installed anything.",
+   "w": [
+    "A failed install shows as `FAILED`, and the run would not have succeeded.",
+    "Then the nodes would stop reporting, rather than report as non-compliant.",
+    "Compliance is a snapshot from the last scan or install, with its capture time; it does not wait a week.",
+    ""
+   ],
+   "s": "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-aws-runpatchbaseline.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-patch-02"
+   ]
+  },
+  {
+   "id": "ginf-patch-03",
+   "t": "itsupport",
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "support": "more",
+    "data-ai": "more"
+   },
+   "q": "On Wednesday afternoon the pilot ring reports that this month's update breaks the VPN client on one laptop model. The broad ring is set to be offered the update on Thursday. In Intune, what do you do first?",
+   "o": [
+    "Pause quality updates on the broad ring now, then use Uninstall on the pilot ring for the affected laptops.",
+    "Delete the update ring policies so no device gets the update.",
+    "Wait until Thursday to see whether the broad ring has the same problem.",
+    "Set the broad ring's deadline to 0 days so a fix arrives faster."
+   ],
+   "a": [
+    0
+   ],
+   "e": "A pause stops quality updates on a ring for up to 35 days and reaches devices at their next check-in, so set it before the broad ring is offered the update. Uninstall removes the latest update from devices that installed it, with a restart, and also pauses that ring.",
+   "w": [
+    "",
+    "That throws away the ring settings you need next month; a pause is Intune's documented way to stop a ring.",
+    "That turns a pilot problem into a fleet outage; stopping the rollout is the reason the pilot exists.",
+    "A shorter deadline forces the bad update faster, and there is no fix to deliver yet."
+   ],
+   "s": "https://learn.microsoft.com/en-us/intune/intune-service/protect/windows-10-update-rings",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-patch-03"
+   ]
+  },
+  {
+   "id": "ginf-patch-04",
+   "t": "linux",
+   "topics": [
+    "linux",
+    "deployops"
+   ],
+   "roles": [
+    "devops",
+    "support"
+   ],
+   "imp": {
+    "devops": "more",
+    "support": "less"
+   },
+   "q": "After `dnf upgrade --security` on a RHEL web server, a script must decide whether this server restarts in tonight's window. Which check answers that?",
+   "o": [
+    "`uptime`, because a server up for more than 30 days always needs a restart.",
+    "`systemctl status`, because failed services mean a restart is needed.",
+    "`needs-restarting -r`, which exits with 1 when a restart is needed and 0 when it is not.",
+    "`dnf history list`, because any new transaction means a restart."
+   ],
+   "a": [
+    2
+   ],
+   "e": "`needs-restarting -r` only reports whether a reboot is required, with exit code 1 for yes and 0 for no, so a script or a patch job can decide server by server.",
+   "w": [
+    "Uptime says how long since the last restart, not whether the updated packages need one.",
+    "Service status shows what is running now; it does not compare the installed packages with what is loaded.",
+    "",
+    "History lists what changed, but most package updates do not need a full restart."
+   ],
+   "s": "https://dnf-plugins-core.readthedocs.io/en/latest/needs_restarting.html",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-patch-04"
+   ]
+  },
+  {
+   "id": "ginf-patch-05",
+   "t": "itsupport",
+   "topics": [
+    "itsupport",
+    "deployops"
+   ],
+   "roles": [
+    "data-ai",
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "support": "more",
+    "devops": "less"
+   },
+   "q": "Your monthly report says 99% of laptops are compliant. A manager asks whether that is the whole fleet. Intune knows 2,000 laptops; 1,900 have checked in this month, and 1,881 of those run the current update. What do you report?",
+   "o": [
+    "99% compliant, since that is what the dashboard shows.",
+    "1,881 of 2,000, about 94%, with the 100 laptops that have not checked in listed separately so someone chases them.",
+    "100%, because laptops that have not checked in cannot be measured.",
+    "1,881 of 1,900, about 99%, after dropping the 100 silent laptops from the fleet count."
+   ],
+   "a": [
+    1
+   ],
+   "e": "Compliance counts against the whole fleet: 1,881 / 2,000 = 94.05%. The 100 laptops that have not checked in are unknown, not compliant, and they are often the ones in trouble, so they get their own line and an owner.",
+   "w": [
+    "The 99% is measured only over laptops that reported, so it hides the 100 that did not.",
+    "",
+    "A laptop you cannot see may be the one that is unpatched; unknown is not compliant.",
+    "Dropping laptops from the count makes the number look better and leaves them unpatched; they still exist and still connect."
+   ],
+   "s": "https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/monitor/windows-autopatch-windows-quality-and-feature-update-reports-overview",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-patch-05"
+   ]
+  },
+  {
+   "id": "ginf-patch-06",
+   "t": "itsupport",
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "less",
+    "devops": "less"
+   },
+   "q": "A county IT team approves Windows updates in WSUS on Windows Server 2022. Their manager read that WSUS was removed and wants it shut down this week. What is accurate as of December 2026?",
+   "o": [
+    "WSUS stopped receiving updates in 2025, so the PCs are already unpatched.",
+    "WSUS was renamed Windows Autopatch and now updates PCs by itself.",
+    "WSUS is still fully developed and gets new features every year.",
+    "WSUS is no longer actively developed, but its features and content are still available and supported on current Windows Server releases; the Windows Server 2028 preview removes the role, so plan a move without a rushed shutdown."
+   ],
+   "a": [
+    3
+   ],
+   "e": "Microsoft's Windows Server list says WSUS is no longer actively developed and that all existing capabilities and content continue to be available. Its Windows Server 2028 preview list removes the WSUS role and says WSUS stays supported in earlier releases, including Windows Server 2025, for each release's support lifecycle.",
+   "w": [
+    "Existing capabilities and content continue to be available, so WSUS still delivers updates.",
+    "Autopatch is a separate cloud service that runs rings through Intune; it is not WSUS renamed.",
+    "Microsoft lists it as no longer actively developed, so no new features are coming.",
+    ""
+   ],
+   "s": "https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server",
+   "from": [
+    "gaps-infra-2026-12-23:ginf-patch-06"
    ]
   },
   {

@@ -52,7 +52,7 @@ function drawSubject(R, log) {
   // The mode, and the state of the subject from the answer log and the answers said out loud (plan.js stateOf).
   var saved = P.load(), state = SP.stateOf(id, window.Learn ? window.Learn.states(log, { qstats: saved.qstats }) : {}, saved.said);
   var mode = pl ? SP.modeOf(pl, id) : saved.studyMode || (state === 'got' || state === 'learning' ? 'quick' : 'deep');
-  page.mode = mode;
+  page.mode = mode; page.plan = !!pl;
   function pen(g) { return pens[g] || (pens[g] = InterviewGuide.pen(IV[g], page)); }
 
   // ------------------------------------------------------------ what there is to read
@@ -62,7 +62,7 @@ function drawSubject(R, log) {
     if (i < 0) {
       var sec = (window.GUIDE || []).filter(function (y) { return y.id === ref; })[0];
       return sec && { id: ref, imp: '', kind: 'section', title: sec.title, from: 'Study guide', topic: (sec.topics || [])[0] || '', plain: !sec.blocks, html: function (deep) {
-        return '<h2 class="sec-title">' + esc(sec.title) + '</h2>' + (sec.sub ? '<p class="muted">' + fmt(sec.sub) + '</p>' : '') + Sections.body(sec, (sec.topics || [])[0], !P.inRole(sec), deep ? null : mode);
+        return '<h2 class="sec-title">' + esc(sec.title) + '</h2>' + (sec.sub ? '<p class="muted">' + fmt(sec.sub) + '</p>' : '') + Sections.body(sec, (sec.topics || [])[0], !P.inRole(sec), deep ? null : mode, !!pl);
       }, other: !P.inRole(sec), must: !!(sec.drill && R && (sec.roles || []).indexOf(R.id) >= 0 && /data-imp="more"/.test(sec.html || '')) };
     }
     var pattern = x.indexOf('p-') === 0, list = pattern ? IV[g].patterns : IV[g].topics, y = list.filter(function (t) { return (pattern ? 'p-' : '') + t.id === x; })[0];
@@ -108,10 +108,17 @@ function drawSubject(R, log) {
   // In a short plan, the last step of a block: what they ask next after each topic, and a story to tell for a subject about you.
   if (pl) {
     var G0 = M.groupOf(id), story = SP.split(window.PLANS.storyGroups).indexOf(G0 && G0.id) >= 0;
-    var follows = read.filter(function (p) { return p.kind === 'topic' && p.imp === 'more' && p.x.next && p.x.next.length; });
-    var say = follows.map(function (p) {
-      return '<div class="card"><h3>' + fmt(p.title) + '</h3><ol class="rows">' + p.x.next.map(function (x) {
-        return '<li class="item"><p class="ask">' + fmt(x.q) + '</p><details class="model"><summary>Say it, then open the answer</summary><p>' + pen(p.guide).txt(x.a) + '</p></details></li>';
+    // A section written in parts has its follow-ups in a block with part: followups, each "**Question?** Answer.".
+    var secFollows = function (p) {
+      var sec = p.kind === 'section' && (window.GUIDE || []).filter(function (y) { return y.id === p.id; })[0];
+      return sec ? [].concat.apply([], (sec.blocks || []).filter(function (b) { return b.part === 'followups'; }).map(function (b) { return b.ul || b.ol || []; })).map(function (x) {
+        var m = /^\*\*(.+?)\*\*\s*(.*)$/.exec(x); return { q: m ? m[1] : x, a: m ? m[2] : '', fmt: true };
+      }) : [];
+    };
+    var follows = read.map(function (p) { return { p: p, next: p.kind === 'topic' && p.imp === 'more' ? p.x.next || [] : secFollows(p) }; }).filter(function (x) { return x.next.length; });
+    var say = follows.map(function (f) {
+      return '<div class="card"><h3>' + fmt(f.p.title) + '</h3><ol class="rows">' + f.next.map(function (x) {
+        return '<li class="item"><p class="ask">' + fmt(x.q) + '</p><details class="model"><summary>Say it, then open the answer</summary><p>' + (x.fmt ? fmt(x.a) : pen(f.p.guide).txt(x.a)) + '</p></details></li>';
       }).join('') + '</ol></div>';
     }).join('') + (story ? '<div class="card"><h3>Tell it out loud</h3><p>' + esc(s.can) + '</p><p class="small muted">Time it. Then say it again, shorter.</p><p><a class="btn" href="' + esc(P.href('behavioral.html', '', pl.role)) + '">Your stories</a></p></div>' : '');
     if (say) section('say', 'Say it out loud', 'After the quiz. ' + (follows.length ? 'What they ask next: say each answer out loud, then open it.' : 'Say it as you would in the interview.'), say);

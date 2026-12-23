@@ -190,6 +190,17 @@ GD.forEach((s) => {
   if (!isStr(s.html) && !Array.isArray(s.blocks)) bad(w, 'no html and no blocks');
   const body = s.html || JSON.stringify(s.blocks || []);
   (s.blocks || []).forEach((b, i) => { if (b.tier != null && ['more', 'less', 'skip'].indexOf(b.tier) < 0) bad(w, 'block ' + i + ' tier must be more, less or skip'); });
+  // The parts of the two study modes (sections.js; the study modes format note): which part of a quick review or deep dive a block is.
+  (s.blocks || []).forEach((b, i) => { if (b.part != null && ['short', 'points', 'who', 'followups', 'trap', 'deep'].indexOf(b.part) < 0) bad(w, 'block ' + i + ' part must be short, points, who, followups, trap or deep'); });
+  const parted = (s.blocks || []).filter((b) => b.part);
+  if (parted.length) {
+    const nShort = parted.filter((b) => b.part === 'short').length;
+    if (nShort > 1) bad(w, 'more than one block with part short');
+    if (!nShort) bad(w, 'blocks in parts need one block with part short');
+    parted.filter((b) => b.part === 'points' || b.part === 'followups').forEach((b) => { if (!(b.ul || b.ol || []).length) bad(w, 'a block with part ' + b.part + ' needs a list (ul)'); });
+    parted.filter((b) => b.part === 'followups').forEach((b) => (b.ul || b.ol || []).forEach((x) => { if (!/^\*\*.+?\*\*/.test(x)) bad(w, 'a follow-up must start with its question in bold: ' + String(x).slice(0, 50)); }));
+  }
+  if (s.check != null && (!Array.isArray(s.check) || !s.check.every((c) => isStr(c.q) && isStr(c.a)))) bad(w, 'check needs q and a in every row');
   (body.match(/href=\\?"([^"\\]*)/g) || []).forEach((m) => checkLink(m.replace(/^href=\\?"/, ''), w));
   (body.match(/data-diagram=\\?"([^"\\]*)/g) || []).forEach((m) => { const k = m.replace(/^data-diagram=\\?"/, ''); if (!DIAG[k]) bad(w, 'missing diagram ' + k); });
   (body.match(/data-media=\\?"([^"\\]*)/g) || []).forEach((m) => { const k = m.replace(/^data-media=\\?"/, ''); if (!MEDIA[k]) bad(w, 'missing media list ' + k); });
@@ -260,6 +271,9 @@ Object.keys(IV).forEach((k) => {
       if (!(o.topics || []).some((y) => 't-' + y.id === at) && !(o.patterns || []).some((y) => 'p-' + y.id === at)) bad(w + ' ' + t.id, 'see points to a missing topic: ' + x);
     });
     if (!(t.next || []).every((x) => isStr(x.q) && isStr(x.a)) || !(t.deep || []).every(isStr)) bad(w + ' ' + t.id, 'next needs q and a in every row, and deep needs text');
+    // The quick review's own fields: a short answer to say in 30 seconds, and key points to tick after saying it.
+    if (t.short != null && !isStr(t.short)) bad(w + ' ' + t.id, 'short must be text');
+    if (t.points != null && (!Array.isArray(t.points) || t.points.length < 2 || t.points.length > 6 || !t.points.every(isStr))) bad(w + ' ' + t.id, 'points must be a list of 2 to 6 texts');
   });
   (g.scenarios || []).forEach((s) => {
     if (!isStr(s.says) || !isStr(s.fix) || (s.steps || []).length < 3 || !s.steps.every((x) => isStr(x) || (isStr(x.do) && isStr(x.tells)))) bad(w + ' ' + s.id, 'needs says, 3 or more steps (a sentence, or do and tells), and a fix');
@@ -366,7 +380,7 @@ const PL = W.PLANS || {}, CARDS = W.CARDS || [];
 run('plan.js');
 const SP = W.StudyPlan, kindIds = (PL.kinds || []).map((k) => k.id), groupIds = new Set((W.SUBJECTS || []).map((g) => g.id));
 if (kindIds.join(' ') !== 'recruiter test tech final') bad('data/plans.js', 'kinds must be recruiter, test, tech and final, in that order');
-if ((PL.times || []).map((t) => t.id).join(' ') !== '1h 4h 1d 2d') bad('data/plans.js', 'times must be 1h, 4h, 1d and 2d, in that order');
+if ((PL.times || []).map((t) => t.id).join(' ') !== '1h 4h 1d 2d all') bad('data/plans.js', 'times must be 1h, 4h, 1d, 2d and all, in that order');
 Object.keys(PL.set || {}).forEach((k) => { if (!(PL.set[k] > 0)) bad('data/plans.js', 'set.' + k + ' must be a number above 0'); });
 const subj = (ids, where) => SP.split(ids).forEach((id) => { if (!subjectIds.has(id)) bad(where, 'no subject ' + id); });
 PT.jobs.forEach((j) => {
@@ -413,17 +427,27 @@ try {
   const digest = require(path.join(ROOT, 'tools', 'card-digest.js')), old = digest.outOfDate(digest.files(digest.all()));
   if (old.length) notes.push('short plans: ' + old.length + ' card files are older than their cards (such as ' + old[0] + '): run node tools/card-digest.js');
 } catch (e) { notes.push('short plans: the cards in career-data/interview-prep could not be read (' + e.message + ')'); }
+// Each plan is built as a new owner gets it (no answers yet: quick reviews in 1 or 4 hours, deep dives in a day or more), and the
+// plans of a day or more also with every subject in a quick review, as for an owner who got everything right.
 let nPlans = 0;
 PT.jobs.map((j) => ({ job: j.id, name: j.id })).concat(CARDS.map((c) => ({ card: c.id, name: 'card ' + c.id }))).forEach((o) => kindIds.forEach((k) => (PL.times || []).forEach((t) => {
-  const w = 'plan ' + o.name + ' ' + k + ' ' + t.id, p = SP.build({ card: o.card, job: o.job, kind: k, time: t.id });
-  nPlans++;
-  if (!p) return bad(w, 'cannot be made');
-  if (!p.blocks.some((b) => b.type === 'learn')) bad(w, 'has nothing to learn');
-  if (t.study && p.study + p.breaks > t.study) bad(w, 'takes ' + (p.study + p.breaks) + ' minutes, more than ' + t.study);
-  if (t.days) p.days.forEach((d) => { const m = d.blocks.filter((b) => b.type !== 'break').reduce((a, b) => a + b.minutes, 0); if (m > PL.set.day) bad(w, 'day ' + (d.n || 'morning') + ' has ' + m + ' minutes of study, more than ' + PL.set.day); });
-  if (p.blocks[0].type !== (o.card ? 'card' : 'intro')) bad(w, 'does not start with the ' + (o.card ? 'card' : 'round'));
+  [undefined].concat(t.days ? ['quick'] : []).forEach((modes) => {
+    const w = 'plan ' + o.name + ' ' + k + ' ' + t.id + (modes ? ' (all quick review)' : ''), p = SP.build({ card: o.card, job: o.job, kind: k, time: t.id, modes: modes });
+    nPlans++;
+    if (!p) return bad(w, 'cannot be made');
+    if (!p.blocks.some((b) => b.type === 'learn')) bad(w, 'has nothing to learn');
+    if (t.study && p.study + p.breaks > t.study) bad(w, 'takes ' + (p.study + p.breaks) + ' minutes, more than ' + t.study);
+    if (t.days || t.all) p.days.forEach((d) => { const m = d.blocks.filter((b) => b.type !== 'break').reduce((a, b) => a + b.minutes, 0); if (m > PL.set.day) bad(w, 'day ' + (d.n || 'morning') + ' has ' + m + ' minutes of study, more than ' + PL.set.day); });
+    if (t.all && (p.left.length || p.part.length)) bad(w, 'leaves out ' + (p.left[0] || p.part[0]) + ', but a plan with no limit has every subject');
+    if (p.blocks[0].type !== (o.card ? 'card' : 'intro')) bad(w, 'does not start with the ' + (o.card ? 'card' : 'round'));
+  });
 })));
 notes.push('short plans: built ' + nPlans + ' plans for ' + PT.jobs.length + ' job families and ' + CARDS.length + ' employer cards');
+// The two study modes: how many items have every part of each. The rest is the work list: node tools/study-modes.js --md FILE.
+try {
+  const sm = require(path.join(ROOT, 'tools', 'study-modes.js')), c = sm.counts(sm.lacks(W));
+  notes.push('study modes: ' + c.items + ' items that subjects read; every part of a quick review: ' + c.quickReady + ', of a deep dive: ' + c.deepReady + '. The list: node tools/study-modes.js --md FILE');
+} catch (e) { notes.push('study modes: could not be counted (' + e.message + ')'); }
 
 // serve.js keeps an answer log for each role, so it has to know them all.
 const served = (/const ROLES = \[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT, 'serve.js'), 'utf8')) || ['', ''])[1];

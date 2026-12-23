@@ -407,6 +407,342 @@ window.GUIDE = (window.GUIDE || []).concat([
    ]
   },
   {
+   "id": "ginf-dbrelease",
+   "title": "Data fix scripts and database releases: SQL Server, Liquibase and Power BI",
+   "roles": [
+    "analyst",
+    "data-ai",
+    "bi-ae"
+   ],
+   "topics": [
+    "databases",
+    "sql",
+    "bi"
+   ],
+   "imp": {
+    "analyst": "more",
+    "data-ai": "more",
+    "bi-ae": "more"
+   },
+   "order": 75,
+   "from": "research/49-gaps-infra-2026-12-23.md#dbrelease",
+   "sub": "How to write a SQL Server data fix that is counted, recorded and can be undone, how Liquibase runs schema changes through a pipeline, how it compares with Flyway and dacpacs, and how Power BI content reaches production. For the PointClickCare, Vantage and Woolpert interviews.",
+   "when": "About 17 minutes",
+   "blocks": [
+    {
+     "part": "short",
+     "h": "Short answer",
+     "tier": "more",
+     "p": "**How do you change production data or a production schema safely, and how would you release the change?** A safe data fix in SQL Server counts the rows first, copies them to a backup table, and runs in a transaction with `SET XACT_ABORT ON` and TRY...CATCH. OUTPUT records old and new values in an audit table, `@@ROWCOUNT` is checked against the expected count, and big changes go in batches. Schema changes go through a tool such as Liquibase, through test and an approval. Power BI content moves through deployment pipeline stages, with a rule per stage for the data source."
+    },
+    {
+     "part": "points",
+     "h": "Key points",
+     "tier": "more",
+     "ul": [
+      "**Scope first.** A dry run counts the rows the WHERE clause matches; compare the count with the ticket before anything changes. Then copy those rows into a backup table with `SELECT ... INTO`.",
+      "**All or nothing.** `SET XACT_ABORT ON` makes a run-time error roll back the whole transaction; with the default OFF, a failed statement can be skipped while COMMIT saves the rest. TRY...CATCH with `THROW` stops the script and reports the error.",
+      "**Proof.** An `OUTPUT ... INTO` clause writes the old (`deleted`) and new (`inserted`) values to an audit table in the same statement. Save `@@ROWCOUNT` into a variable straight after the change, and roll back if it is above the expected count.",
+      "**Batches.** One statement that takes more than about 5,000 locks on a table can escalate to a table lock and block everyone. `UPDATE TOP (1000)` in a loop, one transaction per batch, keeps locks and log use small.",
+      "**Releases.** Liquibase runs each changeset once, in order, and records it in DATABASECHANGELOG with a checksum; a lock table stops two runs at once. The pipeline tests the rollback, shows the production SQL to an approver, tags, then updates."
+     ]
+    },
+    {
+     "part": "who",
+     "p": "Who needs this. Analyst: More important, PointClickCare Database Analyst: the posting asks for SQL scripts for data fixes, imports and other data changes in SQL Server, and every Database Analyst report found includes a SQL test (candidate reports). Data and AI: More important, Vantage Data Centers names approved schema changes and database deployments through change management and CI/CD, including Liquibase, with GitHub and Azure DevOps. BI and AE: More important, Woolpert BI Developer administers the Power BI service, including deployment pipelines, and prefers CI/CD for Power BI with Azure DevOps."
+    },
+    {
+     "part": "followups",
+     "h": "Follow-up questions",
+     "tier": "more",
+     "ul": [
+      "**The dry run finds more rows than the ticket says. What now?** Stop. Find the extra rows and ask the requester before changing the WHERE clause or the expected count.",
+      "**How do you undo a fix that already committed?** Join the audit table on the key and set the old values back, or use the backup table. Committed batches stay committed, so plan the undo before the fix runs.",
+      "**Why not one transaction for 2 million rows?** It holds its locks to the end, may escalate to a table lock, and delays log truncation. Batches release locks, and the log space can be reused after a checkpoint or log backup.",
+      "**What happens if someone edits a changeset that already ran?** Its checksum no longer matches the one in DATABASECHANGELOG, and the next update stops with a validation error. Put the text back and add a new changeset.",
+      "**Liquibase, Flyway or a dacpac?** Liquibase and Flyway replay ordered changes and record each one in a table. A dacpac describes the end state; SqlPackage works out the change each time and by default stops one that could lose data.",
+      "**How do you keep test data out of production with Liquibase?** Mark those changesets `context:test` and always pass `--context-filter`. With no filter, Liquibase runs every changeset, test ones included.",
+      "**How does a Power BI report reach production?** Through deployment pipeline stages, with deployment rules that switch the data source per stage, or from Git. Azure DevOps can run the deploy with the REST API or the Power BI automation tools extension."
+     ]
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**The UPDATE is between BEGIN TRAN and COMMIT, so any failure rolls everything back.** Not with `XACT_ABORT` OFF, the default: a foreign key error ends only that statement, and COMMIT saves the rest. Turn it ON and use TRY...CATCH."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Check `@@ROWCOUNT` at the end of the script.** PRINT, SET, BEGIN TRANSACTION and COMMIT all reset it to 0. Save it into a variable on the line right after the change."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Edit the applied changeset and run `clear-checksums` so the pipeline turns green.** Liquibase then accepts the new text without running it, so databases that ran the old one keep the old change. Add a new changeset."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**When a big fix fills the transaction log, shrink the log file.** An open transaction delays log truncation, so the space stays in use. Commit smaller batches instead."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**A deployment rule in Development will set Production's data source.** Rules can't be created in the development stage. The item's owner sets them on the Test and Production stages, then deploys again."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: what it is",
+     "tier": "more",
+     "p": "A data fix changes rows in production to correct a mistake, such as a bad import. A schema change alters tables, views or procedures. Both need the same habits: know the scope before you start, make the change all or nothing, keep a record of what changed, and have a way back. A release pipeline runs schema changes the same way in every environment, with a test, an approval and a rollback plan. Power BI content has its own path to production: deployment pipelines, Git and the REST APIs."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: why the job needs it",
+     "tier": "more",
+     "p": "PointClickCare's Database Analyst posting asks for scripts for data fixes, imports and other data changes in SQL Server, with transactions, error handling, backups, validation and batches, and every Database Analyst report found includes a SQL test. Vantage names approved schema changes through change management and CI/CD, including Liquibase, with GitHub and Azure DevOps. Woolpert names deployment pipelines and prefers CI/CD for Power BI with Azure DevOps. Moves, upgrades and table changes already covers PostgreSQL and MySQL table changes; this section is the SQL Server and release side."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: how it works, step by step",
+     "tier": "more",
+     "ol": [
+      "Read the ticket and write the WHERE clause. Run it as `SELECT COUNT(*)`, the dry run. If the count is not what the ticket expects, stop and ask.",
+      "Copy the matching rows into a backup table with `SELECT ... INTO`, and create a plain audit table for old and new values.",
+      "Run the change with `SET XACT_ABORT ON`, inside TRY...CATCH and a transaction, and write the audit rows with OUTPUT in the same statement.",
+      "Save `@@ROWCOUNT` straight after the change, and roll back if the total goes above the expected count.",
+      "For many rows, repeat in batches of about 1,000, one transaction each, until no rows match.",
+      "Check that the audit count equals the expected count and that no rows still match. Have a colleague read the script before it runs, and keep it with the ticket.",
+      "Schema changes go through the release pipeline instead: changesets in Git, a test run that also rolls back, the production SQL read by an approver, a tag, then the update."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: a worked example, a batched data fix with a dry run, a backup, an audit table and a row count check",
+     "tier": "more",
+     "p": "A made-up ticket: an import loaded 3,120 day shifts at one facility as night shifts. The script counts first, copies the rows, then fixes 1,000 rows per transaction. OUTPUT writes each old and new value into the audit table inside the same transaction, so a batch and its audit rows commit or roll back together. If more rows match than the ticket says, THROW stops the script and the current batch rolls back. Batches already committed stay changed, so the audit table lists exactly what changed, and the undo query uses it. Each batch changes `ShiftCode`, so fixed rows stop matching the WHERE clause; that ends the loop, and a rerun picks up where it stopped."
+    },
+    {
+     "part": "deep",
+     "code": "-- Ticket 58213: import batch 9071 loaded facility 17's day shifts as 'N' (night).\n-- The requester expects 3,120 rows to change from 'N' to 'D'.\n\n-- 1. Dry run: count only. Stop and ask if this is not 3,120.\nSELECT COUNT(*) AS rows_to_fix\nFROM dbo.StaffShift\nWHERE FacilityId = 17 AND ImportBatchId = 9071 AND ShiftCode = 'N';\n\n-- 2. Backup copy of exactly those rows.\nSELECT *\nINTO dbo.bak_StaffShift_58213\nFROM dbo.StaffShift\nWHERE FacilityId = 17 AND ImportBatchId = 9071 AND ShiftCode = 'N';\n\n-- 3. Audit table: no triggers, foreign keys or CHECK constraints,\n--    because OUTPUT INTO cannot write to a table that has them.\nCREATE TABLE dbo.fix_audit_58213 (\n    StaffShiftId int       NOT NULL,\n    OldShiftCode char(1)   NOT NULL,\n    NewShiftCode char(1)   NOT NULL,\n    BatchNo      int       NOT NULL,\n    ChangedAt    datetime2 NOT NULL DEFAULT SYSUTCDATETIME()\n);\nGO\n\n-- 4. The fix, 1,000 rows per transaction.\nSET XACT_ABORT ON;\n\nDECLARE @expected int = 3120, @batch int = 1000,\n        @rows int = 1, @total int = 0, @batchNo int = 0;\n\nWHILE @rows > 0\nBEGIN\n    BEGIN TRY\n        BEGIN TRANSACTION;\n        SET @batchNo += 1;\n\n        UPDATE TOP (@batch) dbo.StaffShift\n        SET ShiftCode = 'D'\n        OUTPUT deleted.StaffShiftId, deleted.ShiftCode, inserted.ShiftCode, @batchNo\n            INTO dbo.fix_audit_58213 (StaffShiftId, OldShiftCode, NewShiftCode, BatchNo)\n        WHERE FacilityId = 17 AND ImportBatchId = 9071 AND ShiftCode = 'N';\n\n        SET @rows = @@ROWCOUNT;     -- read it first: most statements reset it\n        SET @total += @rows;\n\n        IF @total > @expected\n            THROW 50001, 'More rows matched than the ticket expects. This batch was rolled back.', 1;\n\n        COMMIT TRANSACTION;\n    END TRY\n    BEGIN CATCH\n        IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;\n        THROW;\n    END CATCH;\nEND;\n\n-- 5. Check: expect 3,120 and 0.\nSELECT COUNT(*) AS rows_changed FROM dbo.fix_audit_58213;\nSELECT COUNT(*) AS still_wrong\nFROM dbo.StaffShift\nWHERE FacilityId = 17 AND ImportBatchId = 9071 AND ShiftCode = 'N';\n\n-- Undo, only if the requester asks for it:\n-- UPDATE s SET s.ShiftCode = a.OldShiftCode\n-- FROM dbo.StaffShift AS s\n-- JOIN dbo.fix_audit_58213 AS a ON a.StaffShiftId = s.StaffShiftId;"
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: common mistakes",
+     "tier": "more",
+     "ul": [
+      "Running the UPDATE before the dry run, or with a WHERE clause nobody else has read.",
+      "Leaving `XACT_ABORT` OFF, so a failed statement is skipped and COMMIT saves the rest.",
+      "Reading `@@ROWCOUNT` after a PRINT or SET, which resets it to 0.",
+      "One transaction for millions of rows: locks escalate and the log fills.",
+      "A batch loop whose UPDATE doesn't change the filtered column, so it picks the same rows forever.",
+      "Editing a Liquibase changeset that already ran, instead of adding a new one.",
+      "Running Liquibase in production with no context filter, which also runs the test-data changesets."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "A fix across several tables",
+     "tier": "more",
+     "p": "When a fix touches several tables, for example parent rows and their child rows, put all the statements in one transaction inside the same TRY block, in the order the foreign keys need: insert parents before children, and delete children before parents. With `XACT_ABORT ON`, an error in the second statement rolls back the first as well, and CATCH rolls back and rethrows. Give each table its own backup copy and audit rows, and check the counts for each table at the end. An uncommittable transaction (`XACT_STATE()` returns -1) can only be rolled back, so CATCH should not try to commit part of the work."
+    },
+    {
+     "part": "deep",
+     "h": "Batches, lock escalation and the log",
+     "tier": "more",
+     "p": "SQL Server locks rows or pages first. When one statement takes more than about 5,000 locks on a table, or lock memory runs high, it tries to swap them for one table lock, and other sessions then wait. Microsoft's fix is to break large operations into smaller transactions, as in its example that deletes old rows with `DELETE TOP(1000)` in a loop until fewer than 1,000 are left; turning escalation off with a trace flag is a workaround. Batches help the transaction log too. A long open transaction delays log truncation, so one huge change can fill the log, while committed batches let the space be reused after a checkpoint (simple recovery model) or a log backup (full recovery model). Truncation frees space inside the file; it doesn't make the file smaller. TOP in an UPDATE or DELETE picks rows in no particular order, which is fine for batches but wrong for picking specific rows. For a log that is already full, see The server under the database; for blocking and isolation levels, see Locks and transactions."
+    },
+    {
+     "part": "deep",
+     "h": "Liquibase: changelog, changesets and two tables",
+     "tier": "more",
+     "ul": [
+      "A changelog is the file, or tree of files, that lists changes in order. A changeset is one change in it, known by author and id (`--changeset data-team:billing-01`) plus the file path. By default each changeset runs once, as one transaction.",
+      "Liquibase creates two tables in each database. DATABASECHANGELOG has a row for every changeset that ran, with its checksum (MD5SUM), how it ran (EXECTYPE: EXECUTED, FAILED, SKIPPED, RERAN or MARK_RAN) and any tag. DATABASECHANGELOGLOCK holds one lock, so only one Liquibase runs against the database at a time; after an unclean exit, `liquibase release-locks` sets LOCKED back to 0.",
+      "`update` runs the changesets that haven't run. `update-sql` prints the SQL it would run, without checking that the SQL is correct. `status` lists what is pending. `tag` marks the current state, and `rollback --tag=...` goes back to it. `update-testing-rollback` updates, rolls the same changes back, then updates again.",
+      "Preconditions check the database before a changeset runs. `onFail` can be HALT (the default: stop the whole update), CONTINUE (skip it and try again next time), MARK_RAN (skip it and record it as run) or WARN.",
+      "Contexts tag a changeset with the environments it may run in, and the author chooses them. Labels group changesets, and the person deploying chooses which run with `--label-filter`. With no `--context-filter`, every changeset runs, test-only ones included.",
+      "Checksums: if a changeset that already ran is edited, the next update fails validation, because the database may no longer match the changelog. Leave applied changesets alone and add a new one; `runOnChange:true` is for views and procedures that should run again when their text changes.",
+      "As of December 2026, Liquibase Community 5.0 is under the FSL-1.1-ALv2 license: free to use, including in production, and each release becomes Apache 2.0 after two years. Settings come from the command line, `LIQUIBASE_COMMAND_...` environment variables or a properties file, in that order of priority."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "A changelog in formatted SQL",
+     "tier": "more",
+     "code": "--liquibase formatted sql\n\n--changeset data-team:billing-01\n--preconditions onFail:MARK_RAN\n--precondition-sql-check expectedResult:0 SELECT COUNT(*) FROM sys.columns WHERE object_id = OBJECT_ID('dbo.BillingLine') AND name = 'MeterRegion'\n--comment: Add the meter region to billing lines\nALTER TABLE dbo.BillingLine ADD MeterRegion varchar(20) NULL;\n--rollback ALTER TABLE dbo.BillingLine DROP COLUMN MeterRegion;\n\n--changeset data-team:billing-02 runOnChange:true\n--comment: Monthly totals; runs again whenever this text changes\nCREATE OR ALTER VIEW dbo.vBillingMonthly AS\nSELECT CustomerId, EOMONTH(BilledAt) AS BillMonth, SUM(Amount) AS Total\nFROM dbo.BillingLine\nGROUP BY CustomerId, EOMONTH(BilledAt);\n--rollback DROP VIEW dbo.vBillingMonthly;\n\n--changeset data-team:billing-03 context:test\n--comment: Sample rows for test databases only\nINSERT INTO dbo.BillingLine (CustomerId, BilledAt, Amount) VALUES (1, '2026-12-01', 10.00);\n--rollback DELETE FROM dbo.BillingLine WHERE CustomerId = 1 AND BilledAt = '2026-12-01';"
+    },
+    {
+     "part": "deep",
+     "h": "A database release in Azure Pipelines",
+     "tier": "more",
+     "code": "trigger:\n  branches:\n    include: [main]\n\npool:\n  name: db-agents                   # self-hosted agents with Java and Liquibase\n\nvariables:\n  LIQUIBASE_COMMAND_CHANGELOG_FILE: db/changelog.sql\n\nstages:\n- stage: Test\n  variables:\n  - group: billing-db-test          # LIQUIBASE_COMMAND_URL, LIQUIBASE_COMMAND_USERNAME, DbPassword (secret)\n  jobs:\n  - deployment: TestDb\n    environment: billing-db-test\n    strategy:\n      runOnce:\n        deploy:\n          steps:\n          - checkout: self            # a deployment job does not check out by itself\n          - script: |\n              liquibase validate\n              liquibase update-testing-rollback --context-filter=test\n            env:\n              LIQUIBASE_COMMAND_PASSWORD: $(DbPassword)   # secrets reach scripts only when mapped\n\n- stage: PlanProd\n  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))\n  variables:\n  - group: billing-db-prod\n  jobs:\n  - job: Preview\n    steps:\n    - script: |\n        liquibase status\n        liquibase --output-file=$(Build.ArtifactStagingDirectory)/prod.sql update-sql --context-filter=prod\n      env:\n        LIQUIBASE_COMMAND_PASSWORD: $(DbPassword)\n    - publish: $(Build.ArtifactStagingDirectory)/prod.sql\n      artifact: prod-sql              # the approver reads this file\n\n- stage: Prod\n  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))\n  variables:\n  - group: billing-db-prod\n  jobs:\n  - deployment: ProdDb\n    environment: billing-db-prod      # approval and exclusive lock are set on this environment\n    strategy:\n      runOnce:\n        deploy:\n          steps:\n          - checkout: self\n          - script: |\n              liquibase tag --tag=before-$(Build.BuildNumber)\n              liquibase update --context-filter=prod\n            env:\n              LIQUIBASE_COMMAND_PASSWORD: $(DbPassword)"
+    },
+    {
+     "part": "deep",
+     "h": "The rollback plan",
+     "tier": "more",
+     "ul": [
+      "Schema change: `liquibase rollback --tag=before-BUILD` runs the `--rollback` lines of the changesets deployed after that tag. Preview it with `rollback-sql`. Roll back before anyone edits a changeset, or the checksums no longer match.",
+      "Formatted SQL changesets roll back only if they have `--rollback` lines; `update-testing-rollback` in the test stage proves those lines work.",
+      "A rollback that reverses a DROP, DELETE or TRUNCATE can't bring the data back. Liquibase's docs say to keep the data yourself, so copy it or take a backup first.",
+      "Often the safer way back is forward: a new changeset that fixes the problem, through the same pipeline. Release strategies and rollback covers expand and contract.",
+      "Data fix: the audit table and the backup table are the way back."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Liquibase, Flyway and a dacpac",
+     "tier": "less",
+     "table": {
+      "head": [
+       "Question",
+       "Liquibase",
+       "Flyway",
+       "SQL project (SSDT) and SqlPackage"
+      ],
+      "rows": [
+       [
+        "What you write",
+        "Changesets in a changelog, in SQL, XML, YAML or JSON",
+        "Numbered SQL files such as `V001.002__add_region.sql`, plus repeatable `R__` files",
+        "The end state of every object, in a SQL project; the build makes a `.dacpac`"
+       ],
+       [
+        "What it records",
+        "A row per changeset in DATABASECHANGELOG, with a checksum",
+        "A row per migration in `flyway_schema_history`, with a checksum",
+        "Nothing to replay: each publish compares the dacpac with the live database"
+       ],
+       [
+        "Preview",
+        "`update-sql`",
+        "Dry Run Script (Teams and Enterprise editions)",
+        "`DeployReport` (XML) or `Script` (T-SQL)"
+       ],
+       [
+        "Way back",
+        "`rollback --tag`, using the rollback lines you wrote",
+        "`undo` (Teams edition), or a new migration",
+        "Publish the older dacpac; `BlockOnPossibleDataLoss`, on by default, stops any change that could lose data, even on an empty table"
+       ],
+       [
+        "Editing a change that already ran",
+        "Validation fails on the checksum; add a new changeset",
+        "`validate` fails; `repair` realigns checksums; add a new migration",
+        "Normal: edit the object, and the next publish works out the change"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Releasing Power BI content",
+     "tier": "more",
+     "ul": [
+      "Deployment rules make each stage use its own data. A data source rule switches the source to another of the same type, such as one SQL Server database to another; for other changes, use a parameter rule on a Power Query parameter. Semantic models and Gen1 dataflows take both kinds; paginated reports take data source rules only.",
+      "Only the item's owner can create a rule, and not in the development stage. A rule takes effect the next time you deploy to that stage, an invalid rule makes the deployment fail, and unassigning a workspace loses its rules.",
+      "Since February 12, 2026, deployment pipelines no longer support semantic models that haven't been upgraded to Enhanced Metadata.",
+      "Azure DevOps can run the deployment: a PowerShell step that signs in with `Connect-PowerBIServiceAccount` and calls the Deploy all or Selective deploy API with `Invoke-PowerBIRestMethod`, or the open source Power BI automation tools extension. Microsoft recommends a service principal. One deployment takes at most 300 items.",
+      "A service principal that deploys new semantic models or paginated reports becomes their owner, and Microsoft notes that a refresh can't be completed in that case. It also can't configure OAuth credentials or deploy dataflows.",
+      "Git is the other path, starting from Power BI project (PBIP) files, which the subject Power BI explains. Fabric describes four ways: a Git branch per stage; one release commit or tag on the main branch, deployed with fabric-cicd or the APIs; deployment pipelines with Git only in development; and a pattern for software vendors. fabric-cicd is Microsoft's open source Python library; it deploys everything each time and reads per-environment values from `parameter.yml`. As of December 2026, Git integration works with Azure DevOps (cloud only), GitHub and GitHub Enterprise (cloud only), and semantic models in Git are still in preview."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "SET XACT_ABORT (Transact-SQL), Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-xact-abort-transact-sql?view=sql-server-ver17",
+     "why": "ON rolls back the whole transaction; OFF lets a foreign key error end only one statement, with the example; updated 2026-09-21. Read 2026-12-23."
+    },
+    {
+     "title": "TRY...CATCH (Transact-SQL), Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql?view=sql-server-ver17",
+     "why": "What CATCH catches and what it doesn't; uncommittable transactions; updated 2026-10-19. Read 2026-12-23."
+    },
+    {
+     "title": "THROW (Transact-SQL), Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/language-elements/throw-transact-sql?view=sql-server-ver17",
+     "why": "Error numbers from 50000, the semicolon rule, THROW honors XACT_ABORT; updated 2026-11-02. Read 2026-12-23."
+    },
+    {
+     "title": "@@ROWCOUNT (Transact-SQL), Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/functions/rowcount-transact-sql?view=sql-server-ver17",
+     "why": "Which statements set it and which reset it to 0, PRINT and COMMIT included; updated 2026-11-02. Read 2026-12-23."
+    },
+    {
+     "title": "OUTPUT clause (Transact-SQL), Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql?view=sql-server-ver17",
+     "why": "OUTPUT INTO syntax and the limits on the target table (triggers, foreign keys, CHECK constraints); updated 2026-11-02. Read 2026-12-23."
+    },
+    {
+     "title": "TOP (Transact-SQL), Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql?view=sql-server-ver17",
+     "why": "With UPDATE or DELETE, TOP picks rows in no order; updated 2026-11-02. Read 2026-12-23."
+    },
+    {
+     "title": "Resolve blocking problems caused by lock escalation, Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/resolve-blocking-problems-caused-lock-escalation",
+     "why": "The 5,000-lock threshold, smaller transactions as the fix, the DELETE TOP(1000) loop; updated 2026-08-04. Read 2026-12-23."
+    },
+    {
+     "title": "The transaction log (SQL Server), Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/sql/relational-databases/logs/the-transaction-log-sql-server?view=sql-server-ver17",
+     "why": "Truncation after a checkpoint or log backup, delayed by long transactions, and not a shrink; updated 2026-11-18. Read 2026-12-23."
+    },
+    {
+     "title": "What is a changeset checksum? Liquibase Community 5.0.5",
+     "url": "https://docs.liquibase.com/community/user-guide-5-0-5/what-is-a-changeset-checksum",
+     "why": "The validation error, why it stops the update, and the three ways to clear it; last updated August 12, 2026. Read 2026-12-23."
+    },
+    {
+     "title": "What is the DATABASECHANGELOGLOCK table? Liquibase Community 5.0.5",
+     "url": "https://docs.liquibase.com/community/user-guide-5-0-5/what-is-the-database-changelog-lock-table",
+     "why": "One lock, LOCKED set to 1 during an update, release-locks after an unclean exit; last updated August 22, 2026. Read 2026-12-23."
+    },
+    {
+     "title": "rollback, Liquibase Community 5.0.5",
+     "url": "https://docs.liquibase.com/community/reference-guide-5-0-5/init-update-and-rollback-commands/rollback",
+     "why": "Rollback to a tag, rollback-sql, destructive changes, roll back before editing; last updated August 21, 2026. Read 2026-12-23."
+    },
+    {
+     "title": "What are contexts? Liquibase Community 5.0.5",
+     "url": "https://docs.liquibase.com/community/reference-guide-5-0-5/changelog-attributes/what-are-contexts",
+     "why": "Context filters, and every changeset runs when none is given; last updated August 12, 2026. Read 2026-12-23."
+    },
+    {
+     "title": "Commands, Redgate Flyway documentation",
+     "url": "https://documentation.red-gate.com/flyway/reference/commands",
+     "why": "Validate, Repair and Migrate in Community; Undo in Teams; updated 16 Dec 2026. Read 2026-12-23."
+    },
+    {
+     "title": "SqlPackage Publish, Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage-publish?view=sql-server-ver17",
+     "why": "Publish makes the target match the dacpac; BlockOnPossibleDataLoss is True by default; updated 2026-12-10. Read 2026-12-23."
+    },
+    {
+     "title": "SQL Server Data Tools (SSDT), Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/sql/ssdt/sql-server-data-tools?view=sql-server-ver17",
+     "why": "SSDT builds SQL projects in Visual Studio, and SqlPackage deploys them in CI/CD; SDK-style projects are in preview there; updated 2026-10-19. Read 2026-12-23."
+    },
+    {
+     "title": "Create deployment rules for Fabric's ALM, Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/create-rules",
+     "why": "Data source and parameter rules, the same-type limit, owner only, not in development, next deployment; updated 2026-09-29. Read 2026-12-23."
+    },
+    {
+     "title": "Automate your deployment pipeline by using APIs for Power BI items, Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/fabric/cicd/deployment-pipelines/pipeline-automation",
+     "why": "Deploy all, Selective and Backward deploy, the Azure DevOps extension, service principal limits, 300 items; updated 2026-11-24. Read 2026-12-23."
+    }
+   ]
+  },
+  {
    "id": "ginf-frontend",
    "title": "Frontend basics for an AI engineer: a streamed answer, Angular, React and Node.js",
    "roles": [
@@ -440,9 +776,9 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Key points",
      "tier": "more",
      "ul": [
-      "A single-page app (SPA) is one HTML page whose JavaScript draws each screen and calls a JSON API with `fetch`. Serve the page and the API from one origin, or proxy `/api` in development, and CORS never comes up.",
+      "A single-page app (SPA) is one HTML page whose JavaScript draws each screen and calls a JSON API with `fetch`. Serve the page and the API from one origin (the same scheme, host and port), or proxy `/api` in development, and CORS, the browser's check on calls to another origin, never comes up.",
       "Use `fetch` and read `res.body` as a stream when you must POST a JSON body or send an auth header. `EventSource` opens only a GET to a URL, and its only option is `withCredentials`, but it parses events and reconnects by itself.",
-      "A network chunk is not a message. Keep a text buffer and cut out each server-sent event at the blank line that ends it, or an event split across two chunks breaks `JSON.parse`.",
+      "A network chunk is not a message. A server-sent event is a few lines such as `data: ...` that end with a blank line, so keep a text buffer and cut out each event at that blank line, or an event split across two chunks breaks `JSON.parse`.",
       "Angular 22 is a full framework: standalone components, signals for state, services with dependency injection, a router, HttpClient and the `ng` CLI. React 19.3 is a UI library; routing and data loading come from a framework such as Next.js or React Router.",
       "Node.js: `npm run dev` runs a script from `package.json`, `\"type\": \"module\"` makes `.js` files ES modules, and `node --env-file=.env` loads settings into `process.env` on the server, where the model key belongs."
      ]
@@ -459,7 +795,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**Why not call the model API straight from the browser?** Anything the browser downloads can be read, so the key would leak. The backend keeps the key in an environment variable, limits the input size, and stops the model when the user leaves.",
       "**When is `EventSource` the better choice?** For a GET feed with no body and no custom headers, such as live job status. It parses events and reconnects on its own, and a `retry:` line in the stream sets the delay.",
       "**How does the Stop button work?** Pass `controller.signal` from an `AbortController` to `fetch`. `controller.abort()` makes the pending read reject with a `DOMException` named `AbortError`, and the server sees the connection close.",
-      "**What makes a zoneless Angular view update?** A change to a signal that the template reads, a template event handler running, and a few other notifications. Zoneless is the default since Angular 21, so keep UI state in signals.",
+      "**What makes a zoneless Angular view update?** Zoneless means Angular does not use the ZoneJS library to notice changes; it is the default since Angular 21. The view updates after a change to a signal that the template reads, a template event handler, and a few other notifications, so keep UI state in signals.",
       "**`ng serve` on port 4200 gets CORS errors from the API on port 3000. Fix?** Add `src/proxy.conf.json` that sends `/api/**` to `http://localhost:3000`, set it as `proxyConfig` on the serve target, and restart `ng serve`. The browser then sees one origin.",
       "**Does TypeScript check the JSON your API returns?** No. Types are removed when the code compiles, and a type assertion does no check at run time. Validate data at the boundary, or generate types from the API contract and still handle errors."
      ]
@@ -498,7 +834,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "deep",
      "h": "Deep dive: why the job needs it",
      "tier": "more",
-     "p": "Navy Federal's Associate AI Engineer posting asks for front-end and back-end work with React, Angular and Node.js, Django or Flask; its panel mixes technical and behavioral questions (card). Lumen's Software Engineer II, AI Native builds prototypes across frontend, backend and API, and its card expects a small build (inferred). Optum names React, Angular and Node.js, EverHealth small React UIs, and Chooch React, Vite and TypeScript. Canvas Medical has support read React and TypeScript code."
+     "p": "Navy Federal's Associate AI Engineer posting asks for front-end and back-end work with React, Angular and Node.js, Django or Flask. Lumen's Software Engineer II, AI Native builds prototypes across frontend, backend and API, and its card expects a small build (inferred). Optum names React, Angular and Node.js, EverHealth small React UIs, and Chooch React, Vite and TypeScript. Canvas Medical has support read React and TypeScript code."
     },
     {
      "part": "deep",
@@ -555,7 +891,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        ],
        [
         "Signal",
-        "A value that tells Angular when it changes: `count = signal(0)`, read with `count()`, change with `set` or `update`; `computed()` derives a read-only one. Zoneless is the default since v21, and a changed signal that a template reads triggers an update."
+        "A value that tells Angular when it changes: `count = signal(0)`, read with `count()`, change with `set` or `update`; `computed()` derives a read-only one. Since v21 apps are zoneless by default: Angular no longer uses the ZoneJS library to notice changes, and a changed signal that a template reads triggers an update."
        ],
        [
         "Service and dependency injection",
@@ -567,7 +903,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        ],
        [
         "HttpClient",
-        "Angular's HTTP service, injectable by default since v21 and built on `fetch` by default. It returns Observables of the response body, and no request goes out until you subscribe."
+        "Angular's HTTP service, injectable by default since v21 and built on `fetch` by default. It returns Observables (RxJS objects that deliver values to subscribers) of the response body, and no request goes out until you subscribe."
        ],
        [
         "Forms",
@@ -636,9 +972,9 @@ window.GUIDE = (window.GUIDE || []).concat([
      "h": "Node.js beyond the event loop",
      "tier": "more",
      "ul": [
-      "Versions: nodejs.org lists 26 (the newest), 24 and 22 as LTS in December 2026. From Node.js 27 on, every major version becomes LTS after six months as Current. Run an LTS line in production.",
+      "Versions: nodejs.org lists 26 (the newest), 24 and 22 as LTS (long-term support) lines in December 2026. From Node.js 27 on, every major version becomes LTS after six months as Current. Run an LTS line in production.",
       "Scripts: `npm run dev` runs the `dev` entry of `scripts` in `package.json`; `npm start` and `npm test` run theirs. `pre` and `post` scripts run around the script with the matching name, and npm puts `node_modules/.bin` on the PATH, so project tools such as `ng` run by name. `node --run dev` is faster but skips `pre` and `post` scripts on purpose.",
-      "ES modules: `\"type\": \"module\"` in `package.json` makes `.js` files ES modules (`import` and `export`); `.mjs` is always ESM and `.cjs` always CommonJS, the older `require` format. Set the field: without it Node.js guesses, which costs time.",
+      "ES modules: `\"type\": \"module\"` in `package.json` makes `.js` files ES modules (`import` and `export`); a `.mjs` file is always an ES module and a `.cjs` file always CommonJS, the older `require` format. Set the field: without it Node.js guesses, which costs time.",
       "Settings: `node --env-file=.env server.js` loads the file into `process.env` (no longer experimental since 24.10 and 22.21). A variable already set in the environment wins, a missing file is an error, and `--env-file-if-exists` skips it. Keep `.env` out of git.",
       "`node --watch server.js` restarts when the entry file or anything it imports changes; watch mode is stable since 22.0 and 20.13.",
       "A small backend: the built-in `node:http`, as in the example, or Express 5, which adds routing and middleware: `app.get('/', (req, res) => { res.send('Hello World!'); })`, then `app.listen(3000)`."
@@ -737,7 +1073,7 @@ window.GUIDE = (window.GUIDE || []).concat([
      "part": "short",
      "h": "Short answer",
      "tier": "more",
-     "p": "**A customer says one page of your Django app is slow and another shows a server error. Walk me through how a request moves through Django, and where you would look for each problem.** Django matches the URL against `urlpatterns`, runs the middleware, and calls the view; the view reads the database through the ORM and returns a template or JSON. When a page fails, I read the traceback from the bottom and find the last line in our own code. When it is slow, I count the queries: one query per row is the N+1 problem, fixed with `select_related` or `prefetch_related`. Schema changes go through migration files, and slow or scheduled work goes to Celery workers."
+     "p": "**A customer says one page of your Django app is slow and another shows a server error. Walk me through how a request moves through Django, and where you would look for each problem.** Django matches the URL against `urlpatterns`, runs the middleware, and calls the view; the view reads the database through the ORM, Django's object-relational mapper, and returns a template or JSON. When a page fails, I read the traceback from the bottom and find the last line in our own code. When it is slow, I count the queries: one query per row is the N+1 problem, fixed with `select_related` or `prefetch_related`. Schema changes go through migration files, and slow or scheduled work goes to Celery workers."
     },
     {
      "part": "points",
@@ -747,8 +1083,8 @@ window.GUIDE = (window.GUIDE || []).concat([
       "Request path: middleware runs top-down in `MIDDLEWARE` order, the resolver tries `urlpatterns` in order and calls the first match's view with the captured values, and the response goes back through the middleware in reverse.",
       "QuerySets are lazy: building one runs no SQL; looping over it or printing it does. A serializer that reads `order.customer.name` on each row turns one query into 1 + N.",
       "Migrations: `makemigrations` writes a file from model changes, `migrate` applies it, `showmigrations` lists what ran, and `sqlmigrate` prints the SQL for review.",
-      "DRF: a serializer validates input and turns models into JSON, a `ModelViewSet` gives list, retrieve, create, update and destroy, and a router makes the URLs. The default permission is `AllowAny`, so set your own.",
-      "Celery: the app puts task messages on a broker (Redis, RabbitMQ or SQS), workers run them, and one beat process sends scheduled tasks. Tasks can run twice, so make them idempotent."
+      "DRF (Django REST framework): a serializer validates input and turns models into JSON, a `ModelViewSet` gives list, retrieve, create, update and destroy, and a router makes the URLs. The default permission is `AllowAny`, so set your own.",
+      "Celery: the app puts task messages on a broker, a message queue such as Redis, RabbitMQ or SQS; workers run them, and one beat process sends scheduled tasks. Tasks can run twice, so make them idempotent: a second run changes nothing."
      ]
     },
     {
@@ -763,7 +1099,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       "**A page returns 500 for an order ID that does not exist. What do you check?** The traceback's last line. `Order.DoesNotExist: Order matching query does not exist.` means the view called `get()` on a missing row. `get_object_or_404` raises `Http404` instead, so the user gets a 404.",
       "**How do you prove a page has an N+1 problem?** Count the queries. With `DEBUG` on, `connection.queries` lists each SQL statement and its time; in a test, `assertNumQueries` fails when the count changes. Then `explain()` on the slow QuerySet shows its plan.",
       "**Why is `DEBUG = True` in production a problem?** Django's docs say never to deploy with it on: error pages show details of your code and settings, and Django keeps every SQL query it runs in memory. With `DEBUG` off, `ALLOWED_HOSTS` must be set.",
-      "**Two branches both added a migration 0004. What happens?** `migrate` stops with a `CommandError` about multiple leaf nodes in the migration graph and suggests `makemigrations --merge`. Run it, read the merge migration it writes, run the tests, and commit it.",
+      "**Two branches both added a migration 0004. What happens?** `migrate` stops with a `CommandError` about multiple leaf nodes (two latest migrations) in the migration graph and suggests `makemigrations --merge`. Run it, read the merge migration it writes, run the tests, and commit it.",
       "**When does DRF return 401, and when 403?** 403 when the user is known but not allowed. With no credentials, 401 only if the first authentication class sends a `WWW-Authenticate` header; otherwise 403.",
       "**What does `acks_late=True` change in Celery?** The worker acknowledges the message after the task finishes, not just before it starts, so a task cut off by a crash runs again. That is safe only if the task is idempotent."
      ]
@@ -2388,6 +2724,252 @@ window.GUIDE = (window.GUIDE || []).concat([
    ]
   },
   {
+   "id": "ginf-mcp",
+   "title": "Building an MCP server, as a hands-on drill",
+   "roles": [
+    "data-ai",
+    "solutions",
+    "analyst"
+   ],
+   "topics": [
+    "llm",
+    "aitools",
+    "python"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "analyst": "more"
+   },
+   "order": 75,
+   "from": "research/49-gaps-infra-2026-12-23.md#mcp",
+   "sub": "Build the smallest MCP server twice, with only the Python standard library and with the official SDK, and learn what sits underneath: JSON-RPC over stdio, the stateless requests of version 2026-07-28, tool schemas, tool errors versus protocol errors, and the security rules.",
+   "when": "About 13 minutes",
+   "blocks": [
+    {
+     "part": "short",
+     "h": "Short answer",
+     "tier": "more",
+     "p": "**Build the smallest MCP server you can, with one tool. Walk me through the messages, and tell me what you would do before giving it access to real data.** An MCP server is a program that offers tools, resources and prompts to an AI app over JSON-RPC 2.0. A local server runs over stdio (standard input and output): the host starts it, and they exchange one JSON message per line, so logs go to stderr. Under version 2026-07-28 every request carries its protocol version and capabilities in `_meta`, and a client starts with `server/discover`; older clients send `initialize`. Each tool has a name, a description and a JSON Schema for its input. Bad input comes back as a result with `isError: true`, so the model can fix it; an unknown tool is a protocol error."
+    },
+    {
+     "part": "points",
+     "h": "Key points",
+     "tier": "more",
+     "ul": [
+      "A server offers tools (functions the model can call, through `tools/list` and `tools/call`), resources (data the app can read) and prompts (templates a user picks).",
+      "JSON-RPC 2.0: a request has `jsonrpc`, `id`, `method` and `params`; the reply has the same `id` and either `result` or `error`; a notification has no `id` and never gets a reply.",
+      "Transports: stdio for a local process, newline-delimited, with nothing on stdout but MCP messages; Streamable HTTP for a remote server, one endpoint that takes POSTs. Streamable HTTP replaced the HTTP+SSE transport in version 2025-03-26.",
+      "Version 2026-07-28 is stateless: no session, each request names its version in `_meta`, and results carry `resultType: \"complete\"`, with caching hints (`ttlMs`, `cacheScope`) on lists. A dual-era server, one that serves old and new clients, also answers the legacy `initialize` handshake.",
+      "Tool descriptions and results reach the model as text, so give each tool least privilege, check every input on the server, and have the host ask a person before a tool changes data."
+     ]
+    },
+    {
+     "part": "who",
+     "p": "Who needs this. Data and AI: More important, Sovos builds MCP servers on its APIs and vCluster MCP connections to HR systems; EverHealth and RFA name MCP (postings). Solutions engineer: More important, Adaption builds with MCP servers every day; Telnyx names MCP servers and Honeycomb MCP (postings). Analyst: More important, Deepgram People AI Operations asks for hands-on building with tool calling, webhooks or MCP (posting)."
+    },
+    {
+     "part": "followups",
+     "h": "Follow-up questions",
+     "tier": "more",
+     "ul": [
+      "**Why must a stdio server never print to stdout?** stdout is the wire. The spec says the server must not write anything to it that is not a valid MCP message. In the drill below, one stray `print()` made every reply arrive one request late. Log to stderr.",
+      "**An argument fails your checks. Protocol error or tool error?** A tool execution error: a result with `isError: true` and a message the model can act on. Protocol errors are for an unknown tool, a malformed request or a server fault.",
+      "**What changed in the official Python SDK?** Version 2 (2.0.0 on 2026-07-28, 2.4.1 as of December 2026) imports `MCPServer` from `mcp.server`. Version 1 code imports `FastMCP` from `mcp.server.fastmcp`, and FastMCP is now a separate project.",
+      "**How do you test a server without an AI app?** MCP Inspector. `npx @modelcontextprotocol/inspector python3 ticket_server.py` opens a web UI, and `--cli` with `--method tools/list` scripts it for CI. With the SDK, `uv run mcp dev server.py` starts it.",
+      "**How does a remote server know who is calling?** Over HTTP it is an OAuth 2.1 resource server: without a token it answers 401 with a `WWW-Authenticate` header that points to its metadata, and it accepts only tokens issued for itself. A stdio server reads credentials from its environment.",
+      "**Why keep data-changing tools apart from read-only ones?** So the host can ask a person before a data-changing call, and so the read-only tools can use a read-only credential. The spec says a human should always be able to deny a tool call."
+     ]
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**`readOnlyHint: true` lets the host skip asking the user.** Annotations are hints, untrusted unless the server is trusted. What a tool can really do depends on the credentials the server holds."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Every MCP client starts with `initialize`.** Not under 2026-07-28: each request carries `_meta`, and a client that speaks both eras probes `server/discover` first and falls back to `initialize` only for a legacy server."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**My server keeps the user's cart in memory between calls.** A request must not rely on earlier ones. Return an explicit handle, such as `basket_id`, store the state where every copy of the server can read it, and take the handle back as an argument."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**I'll pass the user's token through to the API behind my server.** Token passthrough is forbidden. Accept only tokens issued for your server, and call the API behind it with the server's own credentials."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: what it is",
+     "tier": "more",
+     "p": "MCP (Model Context Protocol) connects AI apps to tools and data. The AI app is the host; for each server it runs a client, and the server offers tools, resources and prompts. The messages are JSON-RPC 2.0, carried over stdio for a local server or Streamable HTTP for a remote one. The site already explains what MCP is and how to vet an outside server; this section builds one. The current version is 2026-07-28 (as of December 2026), and it is stateless: every request stands alone."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: why the job needs it",
+     "tier": "more",
+     "p": "Sovos asks for internal agents and MCP servers on top of its APIs, and vCluster for MCP connections to its HR systems; both cards list building an MCP server as missing. Adaption expects building with Claude Code, agents and MCP servers every day. EverHealth names MCP servers that expose data to AI agents, Telnyx MCP servers, RFA MCP concepts, and Deepgram hands-on building with tool calling or MCP. Navy Federal was checked too: its posting does not name MCP."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: how it works, step by step",
+     "tier": "more",
+     "ol": [
+      "Pick one small, read-only tool with a clear input, such as `get_ticket_status(ticket_id)`.",
+      "Define it: a `name`, a `description` the model reads, and an `inputSchema`, a JSON Schema object with `required` and `additionalProperties: false`.",
+      "Read stdin line by line and parse each line as one JSON-RPC message. A message without an `id` is a notification: never reply to it.",
+      "Check each modern request's `_meta`: a missing protocol version or missing client capabilities is error -32602, and an unsupported version is error -32022 with the supported list.",
+      "Answer `server/discover`, `tools/list` and `tools/call`. Results carry `resultType: \"complete\"`; discovery and list results also carry `ttlMs` and `cacheScope`.",
+      "Check the arguments yourself. Bad input is a result with `isError: true`; an unknown tool is error -32602.",
+      "Write each reply as one line to stdout and flush; log to stderr; exit when stdin closes."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: a worked example, the drill, part 1: a server with only the Python standard library",
+     "tier": "more",
+     "p": "`ticket_server.py` serves version 2026-07-28 and also the legacy `initialize` flow of 2025-11-25, so older clients work too. A small driver script started it the way a host does, wrote each message as one line to its stdin, and read its stdout. The two transcripts after the code are the real output of that run; the field names follow the 2026-07-28 specification and, for the legacy flow, the 2025-11-25 lifecycle page."
+    },
+    {
+     "part": "deep",
+     "code": "\"\"\"ticket_server.py: a tiny MCP server, Python standard library only.\n\nSpeaks MCP 2026-07-28 over stdio (one JSON-RPC message per line on stdin and\nstdout). It also answers the legacy initialize handshake (2025-11-25), so\nolder clients work. Logs go to stderr: stdout carries only MCP messages.\n\"\"\"\nimport json, logging, re, sys\n\nlogging.basicConfig(stream=sys.stderr, level=logging.INFO, format=\"%(levelname)s %(message)s\")\nlog = logging.getLogger(\"ticket-server\")\n\nMODERN, LEGACY = [\"2026-07-28\"], \"2025-11-25\"\nP = \"io.modelcontextprotocol/\"\nSERVER_INFO = {\"name\": \"ticket-server\", \"version\": \"0.1.0\"}\nTICKETS = {\"T-1001\": {\"status\": \"open\", \"title\": \"Login fails with 401\"},\n           \"T-1002\": {\"status\": \"closed\", \"title\": \"Invoice PDF is blank\"}}\nTOOL = {\"name\": \"get_ticket_status\", \"title\": \"Get ticket status\",\n        \"description\": \"Read-only. Look up one support ticket by its ID, such as T-1001.\",\n        \"inputSchema\": {\"type\": \"object\", \"required\": [\"ticket_id\"], \"additionalProperties\": False,\n                        \"properties\": {\"ticket_id\": {\"type\": \"string\", \"description\": \"Like T-1001\"}}},\n        \"annotations\": {\"readOnlyHint\": True}}\nlegacy_session = False  # set by initialize; legacy clients only\n\n\nclass RpcError(Exception):\n    def __init__(self, code, message, data=None):\n        super().__init__(message)\n        self.code, self.message, self.data = code, message, data\n\n\ndef tool_error(text):  # a tool execution error: the model can read it and retry\n    return {\"content\": [{\"type\": \"text\", \"text\": text}], \"isError\": True}\n\n\ndef call_tool(params):\n    args = params.get(\"arguments\", {})\n    if not isinstance(params.get(\"name\"), str) or not isinstance(args, dict):\n        raise RpcError(-32602, \"Invalid params: name must be a string, arguments an object\")\n    if params[\"name\"] != TOOL[\"name\"]:\n        raise RpcError(-32602, f\"Unknown tool: {params['name']}\")\n    ticket_id = args.get(\"ticket_id\")\n    if not isinstance(ticket_id, str) or not re.fullmatch(r\"T-\\d{4}\", ticket_id):\n        return tool_error(f\"Invalid ticket_id {ticket_id!r}: use the form T-1234.\")\n    if ticket_id not in TICKETS:\n        return tool_error(f\"No ticket {ticket_id}. Check the ID with the customer.\")\n    data = {\"ticket_id\": ticket_id, **TICKETS[ticket_id]}\n    return {\"content\": [{\"type\": \"text\", \"text\": json.dumps(data)}],\n            \"structuredContent\": data, \"isError\": False}\n\n\ndef handle(method, params):\n    global legacy_session\n    meta = params.get(\"_meta\") if isinstance(params.get(\"_meta\"), dict) else {}\n    if P + \"protocolVersion\" in meta:  # modern: the request carries all it needs\n        if P + \"clientCapabilities\" not in meta:\n            raise RpcError(-32602, f\"Missing required _meta field {P}clientCapabilities\")\n        if meta[P + \"protocolVersion\"] not in MODERN:\n            raise RpcError(-32022, \"Unsupported protocol version\",\n                           {\"supported\": MODERN, \"requested\": meta[P + \"protocolVersion\"]})\n        if method == \"server/discover\":\n            result = {\"supportedVersions\": MODERN, \"capabilities\": {\"tools\": {}},\n                      \"ttlMs\": 3600000, \"cacheScope\": \"public\"}\n        elif method == \"tools/list\":\n            result = {\"tools\": [TOOL], \"ttlMs\": 300000, \"cacheScope\": \"public\"}\n        elif method == \"tools/call\":\n            result = call_tool(params)\n        else:\n            raise RpcError(-32601, f\"Method not found: {method}\")\n        return {\"resultType\": \"complete\", **result, \"_meta\": {P + \"serverInfo\": SERVER_INFO}}\n    if method == \"initialize\":  # legacy handshake (2025-11-25 and earlier)\n        legacy_session = True\n        return {\"protocolVersion\": LEGACY, \"capabilities\": {\"tools\": {}}, \"serverInfo\": SERVER_INFO}\n    if legacy_session and method == \"tools/list\":\n        return {\"tools\": [TOOL]}\n    if legacy_session and method == \"tools/call\":\n        return call_tool(params)\n    if legacy_session:\n        raise RpcError(-32601, f\"Method not found: {method}\")\n    raise RpcError(-32602, f\"Missing required _meta field {P}protocolVersion\")\n\n\ndef send(message):  # one message per line, no embedded newlines\n    sys.stdout.write(json.dumps(message, separators=(\",\", \":\")) + \"\\n\")\n    sys.stdout.flush()\n\n\ndef main():\n    log.info(\"ticket-server ready on stdio\")  # stderr, never stdout\n    for line in sys.stdin:  # the loop ends when the client closes stdin\n        if not line.strip():\n            continue\n        try:\n            msg = json.loads(line)\n        except json.JSONDecodeError:\n            send({\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32700, \"message\": \"Parse error\"}})\n            continue\n        if not isinstance(msg, dict) or msg.get(\"jsonrpc\") != \"2.0\" or not isinstance(msg.get(\"method\"), str):\n            send({\"jsonrpc\": \"2.0\", \"error\": {\"code\": -32600, \"message\": \"Invalid Request\"}})\n            continue\n        if \"id\" not in msg:  # a notification: never answer it\n            log.info(\"notification %s\", msg[\"method\"])\n            continue\n        params = msg.get(\"params\") or {}\n        try:\n            if msg[\"id\"] is None or not isinstance(params, dict):\n                raise RpcError(-32600, \"Invalid Request\")\n            send({\"jsonrpc\": \"2.0\", \"id\": msg[\"id\"], \"result\": handle(msg[\"method\"], params)})\n        except RpcError as e:\n            error = {\"code\": e.code, \"message\": e.message}\n            if e.data is not None:\n                error[\"data\"] = e.data\n            send({\"jsonrpc\": \"2.0\", \"id\": msg[\"id\"], \"error\": error})\n        except Exception:\n            log.exception(\"bug while handling %s\", msg[\"method\"])\n            send({\"jsonrpc\": \"2.0\", \"id\": msg[\"id\"], \"error\": {\"code\": -32603, \"message\": \"Internal error\"}})\n    log.info(\"stdin closed, exiting\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: common mistakes",
+     "tier": "more",
+     "ul": [
+      "A `print()` for debugging in a stdio server: the client reads it as a broken message.",
+      "Returning a protocol error for bad arguments, so the model never sees what to fix.",
+      "A vague description: the model reads the name, description and schema to decide when and how to call a tool.",
+      "One broad tool, such as `run_sql`, with a powerful credential, instead of narrow tools with least privilege."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Transcript: the modern flow (2026-07-28)",
+     "tier": "more",
+     "code": "# Run 2026-12-23 with Python 3.14.2: python3 -I drive.py modern\n# -> is a line the client wrote to the server's stdin; <- is a line the server wrote to its stdout.\n-> {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"drive.py\",\"version\":\"1.0.0\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}\n<- {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"resultType\":\"complete\",\"supportedVersions\":[\"2026-07-28\"],\"capabilities\":{\"tools\":{}},\"ttlMs\":3600000,\"cacheScope\":\"public\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"ticket-server\",\"version\":\"0.1.0\"}}}}\n-> {\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"drive.py\",\"version\":\"1.0.0\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}\n<- {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"resultType\":\"complete\",\"tools\":[{\"name\":\"get_ticket_status\",\"title\":\"Get ticket status\",\"description\":\"Read-only. Look up one support ticket by its ID, such as T-1001.\",\"inputSchema\":{\"type\":\"object\",\"required\":[\"ticket_id\"],\"additionalProperties\":false,\"properties\":{\"ticket_id\":{\"type\":\"string\",\"description\":\"Like T-1001\"}}},\"annotations\":{\"readOnlyHint\":true}}],\"ttlMs\":300000,\"cacheScope\":\"public\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"ticket-server\",\"version\":\"0.1.0\"}}}}\n-> {\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_ticket_status\",\"arguments\":{\"ticket_id\":\"T-1001\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"drive.py\",\"version\":\"1.0.0\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}\n<- {\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"resultType\":\"complete\",\"content\":[{\"type\":\"text\",\"text\":\"{\\\"ticket_id\\\": \\\"T-1001\\\", \\\"status\\\": \\\"open\\\", \\\"title\\\": \\\"Login fails with 401\\\"}\"}],\"structuredContent\":{\"ticket_id\":\"T-1001\",\"status\":\"open\",\"title\":\"Login fails with 401\"},\"isError\":false,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"ticket-server\",\"version\":\"0.1.0\"}}}}\n-> {\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/call\",\"params\":{\"name\":\"get_ticket_status\",\"arguments\":{\"ticket_id\":\"1001\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"drive.py\",\"version\":\"1.0.0\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}\n<- {\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"resultType\":\"complete\",\"content\":[{\"type\":\"text\",\"text\":\"Invalid ticket_id '1001': use the form T-1234.\"}],\"isError\":true,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"ticket-server\",\"version\":\"0.1.0\"}}}}\n-> {\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"tools/call\",\"params\":{\"name\":\"delete_ticket\",\"arguments\":{\"ticket_id\":\"T-1001\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"drive.py\",\"version\":\"1.0.0\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}\n<- {\"jsonrpc\":\"2.0\",\"id\":5,\"error\":{\"code\":-32602,\"message\":\"Unknown tool: delete_ticket\"}}\n-> {\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"tools/list\",\"params\":{}}\n<- {\"jsonrpc\":\"2.0\",\"id\":6,\"error\":{\"code\":-32602,\"message\":\"Missing required _meta field io.modelcontextprotocol/protocolVersion\"}}\n-> {\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"1900-01-01\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"drive.py\",\"version\":\"1.0.0\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}\n<- {\"jsonrpc\":\"2.0\",\"id\":7,\"error\":{\"code\":-32022,\"message\":\"Unsupported protocol version\",\"data\":{\"supported\":[\"2026-07-28\"],\"requested\":\"1900-01-01\"}}}\nserver stderr:\n   INFO ticket-server ready on stdio\n   INFO stdin closed, exiting\nserver exit code: 0"
+    },
+    {
+     "part": "deep",
+     "h": "Transcript: an older client (legacy initialize, 2025-11-25)",
+     "tier": "more",
+     "code": "# Run 2026-12-23 with Python 3.14.2: python3 -I drive.py legacy\n# -> is a line the client wrote to the server's stdin; <- is a line the server wrote to its stdout.\n-> {\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{},\"clientInfo\":{\"name\":\"old-client\",\"version\":\"0.9.0\"}}}\n<- {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"protocolVersion\":\"2025-11-25\",\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"ticket-server\",\"version\":\"0.1.0\"}}}\n-> {\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}\n-> {\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\"}\n<- {\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"tools\":[{\"name\":\"get_ticket_status\",\"title\":\"Get ticket status\",\"description\":\"Read-only. Look up one support ticket by its ID, such as T-1001.\",\"inputSchema\":{\"type\":\"object\",\"required\":[\"ticket_id\"],\"additionalProperties\":false,\"properties\":{\"ticket_id\":{\"type\":\"string\",\"description\":\"Like T-1001\"}}},\"annotations\":{\"readOnlyHint\":true}}]}}\n-> {\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_ticket_status\",\"arguments\":{\"ticket_id\":\"T-1002\"}}}\n<- {\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"ticket_id\\\": \\\"T-1002\\\", \\\"status\\\": \\\"closed\\\", \\\"title\\\": \\\"Invoice PDF is blank\\\"}\"}],\"structuredContent\":{\"ticket_id\":\"T-1002\",\"status\":\"closed\",\"title\":\"Invoice PDF is blank\"},\"isError\":false}}\nserver stderr:\n   INFO ticket-server ready on stdio\n   INFO notification notifications/initialized\n   INFO stdin closed, exiting\nserver exit code: 0"
+    },
+    {
+     "part": "deep",
+     "h": "The drill, part 2: the same tool with the official Python SDK (not run here)",
+     "tier": "more",
+     "code": "\"\"\"ticket_server_sdk.py: the same tool with the official MCP Python SDK, v2.\nNot run here (the SDK is not installed). Install: uv add \"mcp[cli]\"\nTry it in MCP Inspector: uv run mcp dev ticket_server_sdk.py\n\"\"\"\nimport logging\nimport re\nfrom typing import TypedDict\n\nfrom mcp.server import MCPServer\nfrom mcp.server.mcpserver.exceptions import ToolError\n\nlogging.basicConfig(level=logging.INFO)  # logs to stderr; on stdio, stdout is the wire\nmcp = MCPServer(\"ticket-server\")\n\nTICKETS = {\"T-1001\": {\"status\": \"open\", \"title\": \"Login fails with 401\"},\n           \"T-1002\": {\"status\": \"closed\", \"title\": \"Invoice PDF is blank\"}}\n\n\nclass Ticket(TypedDict):  # the return type becomes the tool's outputSchema\n    ticket_id: str\n    status: str\n    title: str\n\n\n@mcp.tool()\ndef get_ticket_status(ticket_id: str) -> Ticket:\n    \"\"\"Read-only. Look up one support ticket by its ID, such as T-1001.\"\"\"\n    if not re.fullmatch(r\"T-\\d{4}\", ticket_id):\n        raise ToolError(f\"Invalid ticket_id {ticket_id!r}: use the form T-1234.\")\n    if ticket_id not in TICKETS:\n        raise ToolError(f\"No ticket {ticket_id}. Check the ID with the customer.\")\n    return Ticket(ticket_id=ticket_id, **TICKETS[ticket_id])\n\n\nif __name__ == \"__main__\":\n    mcp.run()  # stdio by default"
+    },
+    {
+     "part": "deep",
+     "h": "What the SDK does for you",
+     "tier": "more",
+     "ul": [
+      "Version 2 of the `mcp` package needs Python 3.11 or later; install it with `uv add \"mcp[cli]\"`. It serves both protocol eras.",
+      "It reads the function's type hints and docstring to define the tool. A return type such as a `TypedDict` becomes the `outputSchema`, and results carry `structuredContent`.",
+      "`raise ToolError(\"...\")` gives a result with `is_error` true and the text `Error executing tool get_ticket_status:` plus your message. Any other exception gives only `Error executing tool get_ticket_status`, and the traceback goes to the server log.",
+      "For a protocol error, `raise MCPError(code=INVALID_PARAMS, message=\"...\")`. The SDK docs' test: could a smarter model have avoided this error? If yes, `ToolError`; if no, `MCPError`.",
+      "`mcp.run()` serves stdio, `mcp.run(transport=\"streamable-http\", port=3001)` serves HTTP, and `uv run mcp dev ticket_server_sdk.py` opens it in MCP Inspector."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "MCP Inspector: test without an AI app",
+     "tier": "less",
+     "code": "# Web UI: launches the server over stdio\nnpx @modelcontextprotocol/inspector python3 ticket_server.py\n\n# CLI, for scripts and CI\nnpx @modelcontextprotocol/inspector --cli python3 ticket_server.py --method tools/list\nnpx @modelcontextprotocol/inspector --cli python3 ticket_server.py \\\n  --method tools/call --tool-name get_ticket_status --tool-arg ticket_id=T-1001\n\n# A remote server over Streamable HTTP\nnpx @modelcontextprotocol/inspector --cli https://api.example.com/mcp --transport http\n\n# Needs Node.js 22.23.4+, 24.22.1+ or 26.12.1+. Not run here: this computer has Node.js 20."
+    },
+    {
+     "part": "deep",
+     "h": "Remote servers: Streamable HTTP and authorization",
+     "tier": "less",
+     "p": "Over HTTP the server has one endpoint, such as `/mcp`. The client POSTs each message with `Accept: application/json, text/event-stream` and the `MCP-Protocol-Version` and `Mcp-Method` headers, plus `Mcp-Name` on `tools/call`, `resources/read` and `prompts/get`; a notification gets `202 Accepted`. Check the `Origin` header and bind a local server to 127.0.0.1, so a web page cannot reach it. For authorization the server is an OAuth 2.1 resource server, the side that accepts tokens: with no token it answers 401 with `WWW-Authenticate: Bearer resource_metadata=\"...\"`, which points to its Protected Resource Metadata (RFC 9728). It checks that each token was issued for it, never passes a client's token on to another API, and reads the token only from the `Authorization` header, never the query string. The subject on sign-in covers OAuth itself."
+    },
+    {
+     "part": "deep",
+     "h": "Security for a server you build",
+     "tier": "more",
+     "ul": [
+      "Tool descriptions, annotations and tool results all reach the model as text, and text in the data can carry instructions. The subject on agents covers this prompt injection.",
+      "Least privilege: give the server a credential that can do only what its tools need, such as a read-only database user for read-only tools.",
+      "Split tools that read from tools that change data, and have the host ask a person before a data-changing call.",
+      "The spec puts these on the server: validate every input, check access on every call, rate-limit, and clean outputs. Log each call for audit, and keep secrets out of results and logs."
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "MCP specification 2026-07-28: Overview",
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+     "why": "Hosts, clients and servers; stateless requests; the security principles on tool safety and consent. Read 2026-12-23."
+    },
+    {
+     "title": "MCP 2026-07-28: Base protocol",
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic",
+     "why": "Request ids, resultType, the required _meta fields, error codes, statelessness. Read 2026-12-23."
+    },
+    {
+     "title": "MCP 2026-07-28: Versioning",
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning",
+     "why": "Modern, legacy and dual-era; error -32022 with the supported list; server/discover required. Read 2026-12-23."
+    },
+    {
+     "title": "MCP 2026-07-28: stdio transport",
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio",
+     "why": "Newline-delimited messages, nothing but MCP on stdout, logs on stderr, shutdown, the discover probe. Read 2026-12-23."
+    },
+    {
+     "title": "MCP 2026-07-28: Tools",
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
+     "why": "Tool fields, inputSchema, tools/call results, protocol errors versus tool execution errors, explicit handles, security. Read 2026-12-23."
+    },
+    {
+     "title": "MCP 2026-07-28: Caching",
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching",
+     "why": "ttlMs and cacheScope on discovery and list results; the server/discover page shows its result. Read 2026-12-23."
+    },
+    {
+     "title": "MCP 2026-07-28: Streamable HTTP transport",
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http",
+     "why": "One endpoint, the request headers, 202 for notifications, Origin checks. Read 2026-12-23."
+    },
+    {
+     "title": "MCP 2026-07-28: Authorization",
+     "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+     "why": "OAuth 2.1 resource server, Protected Resource Metadata, token audience, no token passthrough. Read 2026-12-23."
+    },
+    {
+     "title": "MCP 2025-11-25: Lifecycle",
+     "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
+     "why": "The legacy initialize request and result and the initialized notification. Read 2026-12-23."
+    },
+    {
+     "title": "JSON-RPC 2.0 Specification",
+     "url": "https://www.jsonrpc.org/specification",
+     "why": "Requests, notifications that get no reply, and the error codes -32700 to -32603. Read 2026-12-23."
+    },
+    {
+     "title": "MCP Python SDK: Handling errors",
+     "url": "https://py.sdk.modelcontextprotocol.io/servers/handling-errors/",
+     "why": "ToolError versus MCPError; the structured output page and PyPI (mcp 2.4.1) back the rest. Read 2026-12-23."
+    },
+    {
+     "title": "MCP Inspector",
+     "url": "https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector",
+     "why": "Web UI, CLI mode with --method, remote servers, Node.js versions. Read 2026-12-23."
+    }
+   ]
+  },
+  {
    "id": "ginf-windows",
    "title": "Windows administration: PowerShell scripts, Active Directory and Windows Server",
    "roles": [
@@ -2622,7 +3204,7 @@ window.GUIDE = (window.GUIDE || []).concat([
        [
         "Updates",
         "Not covered here",
-        "Patching has its own section"
+        "In Patch management: rings, pilots and compliance"
        ]
       ]
      }
@@ -3385,6 +3967,360 @@ window.GUIDE = (window.GUIDE || []).concat([
      "title": "AWS: CIS AWS Foundations Benchmark in Security Hub CSPM",
      "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/cis-aws-foundations-benchmark.html",
      "why": "Supported CIS versions and the control IDs and titles in the CSPM table. Read 2026-12-23."
+    }
+   ]
+  },
+  {
+   "id": "ginf-patch",
+   "title": "Patch management at scale: rings, pilot groups and compliance reports",
+   "roles": [
+    "devops",
+    "data-ai",
+    "support"
+   ],
+   "topics": [
+    "itsupport",
+    "deployops",
+    "linux"
+   ],
+   "imp": {
+    "devops": "more",
+    "data-ai": "more",
+    "support": "more"
+   },
+   "order": 75,
+   "from": "research/49-gaps-infra-2026-12-23.md#patch",
+   "sub": "The monthly patch cycle for Windows, Linux and Mac fleets: rings and pilot groups, deadlines, compliance reports, servers against laptops, and rollback; for TherapyNotes, Verisign, RFA and Sardine interviews.",
+   "when": "About 15 minutes",
+   "blocks": [
+    {
+     "part": "short",
+     "h": "Short answer",
+     "tier": "more",
+     "p": "**How would you patch 2,000 laptops and 300 servers every month without breaking the business?** I run it as a monthly cycle in rings. Microsoft's update lands on Patch Tuesday, the second Tuesday. A test ring of IT devices installs it that day, a pilot of about 10% of real users, covering every model and key app, the next day, and everyone else a day later. Deadlines force the install and restart, and a compliance report counts who is current. Servers patch in maintenance windows, one half of each cluster at a time. If a ring breaks, I pause it, roll back, and log the exception with an owner and an end date."
+    },
+    {
+     "part": "points",
+     "h": "Key points",
+     "tier": "more",
+     "ul": [
+      "**The cycle.** Microsoft releases its monthly security update on the second Tuesday, usually at 10:00 AM Pacific, and each one is cumulative, so a device needs only the latest. Linux has no fixed release day, so most teams patch Linux servers on their own monthly schedule, with urgent fixes in between.",
+      "**Rings and pilot groups.** A test ring of IT devices first, then a pilot that represents every hardware model, key app and site, then the broad ring, with the most critical machines last. Microsoft warns that IT and lab devices do not make a representative pilot.",
+      "**Deferrals, deadlines and grace periods.** A deferral delays the offer, a deadline forces the install, and a grace period is the last window before a forced restart. For monthly updates Microsoft advises a deferral under three days, a deadline of 0 or 1 day, and a grace period of 1 or 2 days.",
+      "**Compliant means installed and restarted.** A pending restart, a failed install and a device that has not reported are not compliant. Report the share by ring and by day, and list exceptions with an owner and an end date.",
+      "**Servers against laptops.** Laptops patch themselves on deadlines; servers patch in maintenance windows, a batch at a time, with a health check before the next batch. Rollback differs too: pause and uninstall on Windows, undo the package transaction or rebuild from the last good image on Linux."
+     ]
+    },
+    {
+     "part": "who",
+     "p": "Who needs this. DevOps: More important, TherapyNotes names patching and upgrades, and its card expects a question on patching Windows Server and RHEL without an outage; Verisign names maintenance under change management. Data and AI: More important, RFA names patching through Intune and RMM tools, and its card expects a rollout exercise with a pilot group, rings and rollback. Cloud support: More important, Sardine's IT helpdesk posting asks you to investigate failed updates and get Macs back into compliance in Jamf."
+    },
+    {
+     "part": "followups",
+     "h": "Follow-up questions",
+     "tier": "more",
+     "ul": [
+      "**Who goes in the pilot ring?** A representative sample: every hardware model, the key apps, each site, and people who use their devices every day. Microsoft says IT, lab devices and the newest hardware usually are not representative.",
+      "**The pilot reports that the update breaks the VPN client on one model. What now?** Pause the broad ring before it installs, uninstall the update on the affected pilot devices, and log the issue. In Intune a pause lasts up to 35 days and reaches devices at their next check-in, so a few may install first.",
+      "**How do you patch Linux servers without an outage?** In batches behind the load balancer: drain a batch, install the security updates, restart if `needs-restarting -r` says so, check health, then move on. For servers built from images, build a new image and replace them instead.",
+      "**A device shows non-compliant although the patch installed. Why?** It is waiting for a restart. AWS Patch Manager, for example, reports a patch installed without a restart as `INSTALLED_PENDING_REBOOT`, which stays non-compliant until the node restarts and is scanned again.",
+      "**Can servers skip restarts?** Partly. Windows hotpatch and Linux kernel live patching apply many security fixes in memory, but hotpatch still needs a baseline restart every three months, and live patches cover only some kernel fixes."
+     ]
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Put IT in the pilot ring; they can handle problems.** IT devices belong in the first test ring. The pilot must represent real hardware and apps, and Microsoft says IT and lab devices usually do not."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Installed means compliant.** Not until the device restarts. A pending restart leaves the old code running, and AWS Patch Manager, for one, counts it as non-compliant."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Pausing the ring rolls back the devices that already installed.** A pause stops new installs only. In Windows Autopatch, devices that installed are not rolled back; in Intune, Uninstall removes the update and also pauses the ring."
+    },
+    {
+     "part": "trap",
+     "h": "Trap",
+     "tier": "more",
+     "trap": "**Live patching means our servers never need to restart.** Live patches cover selected kernel fixes only. Ubuntu says Livepatch is not a replacement for rebooting, and Red Hat still advises updating the on-disk kernel as often as practical."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: what it is",
+     "tier": "more",
+     "p": "Patch management keeps every device and server on current security updates: learn what shipped, test it on a few machines, roll it out in rings, force the stragglers with deadlines, prove it with a compliance report, and undo it when an update breaks something. Rings (groups of devices that get an update in turn) and pilot groups (a small ring of real users that represents the fleet) limit the damage of a bad update. Windows accounts, PCs and the IT service desk covers Intune enrollment and change requests; this section covers the update cycle."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: why the job needs it",
+     "tier": "more",
+     "p": "TherapyNotes asks its cloud systems engineer to manage patching and upgrades; its card expects a question on patching Windows Server and RHEL without an outage, with follow-ups on images against patching in place, rolling order and rollback. Verisign asks for routine maintenance under change management, and its sister posting names monthly patching in change windows. RFA names patching through Intune and RMM tools (remote monitoring and management software for many client networks, such as NinjaOne); its card's exercise pushes a fix to 500 machines with a pilot group, rings and rollback. Sardine asks you to investigate failed updates and bring Macs back into compliance in Jamf. These rounds are inferred from the postings."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: how it works, step by step",
+     "tier": "more",
+     "ol": [
+      "**Know what shipped.** Microsoft's monthly security update comes on the second Tuesday, usually at 10:00 AM Pacific, and is cumulative; out-of-band updates come when a flaw cannot wait. On RHEL, `dnf updateinfo --list security` lists the security advisories that apply to a server.",
+      "**Sort the fleet into rings.** A test ring of IT devices first, a pilot ring that covers every hardware model, key app and site, then broad rings, with mission-critical machines last. Microsoft's own plan uses three: Preview, Limited (pilot and validation) and Broad.",
+      "**Set deferrals and deadlines per ring.** Windows Autopatch recommends, for monthly updates (deferral, deadline and grace period, in days): Test ring 0, 0, 0; Ring 1 1, 0, 1; Last ring 2, 1, 2. After the deadline and the grace period, the restart is forced.",
+      "**Watch the pilot, then advance.** Microsoft prefers a red button (the update flows until someone stops it) over a green button (each ring waits for sign-off), for speed. Set the stop rule in advance: a spike in crashes or tickets, or failed installs above a set share.",
+      "**Patch servers in maintenance windows.** One group at a time: drain it from the load balancer, install, restart, check health, return it. On AWS this is Patch Manager with a patch baseline (the rules for which patches are approved); on Azure, Update Manager.",
+      "**Report compliance.** Count devices installed and restarted on the current update, by ring and by day. Count a pending restart, a failed install and a device that has not reported as non-compliant, and list approved exceptions with an owner and an end date.",
+      "**Roll back when needed.** On Windows, pause the ring and use Intune's Uninstall on the affected devices. On RHEL, `dnf history undo` reverses a package transaction, and a bad kernel is skipped by booting the previous one. Image-built servers are replaced from the last good image.",
+      "**Close the month.** Record what was patched, what was excepted and why, and what broke. TherapyNotes' card lists patch records among the audit evidence for HIPAA and HITRUST, and the record shapes next month's rings."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: a worked example, one month for 2,000 laptops and 300 servers (practice numbers, made up)",
+     "tier": "more",
+     "p": "Day 0 is Patch Tuesday. The laptops run Windows 11 in Intune with Autopatch's recommended quality update settings, so nearly every laptop that is switched on has installed and restarted by day 5. The 300 servers, half RHEL and half Windows Server, patch in three windows of under 4 hours on days 2, 4 and 5; production is split in two halves so every clustered service keeps one side running. In each window servers go in batches of 10, and the run stops if 2 in a batch fail their health check. The day 7 report, in the table under \"The month in numbers (practice data)\": 1,912 of 2,000 laptops (95.6%) against a target of 95%, and 296 of 300 servers (98.7%). The 88 laptops: 51 have not checked in for 7 days, 22 wait for a restart, 9 failed to install, and 6 are lab devices with an approved exception that ends next month. The 4 servers: 2 database nodes wait for a restart that needs a planned failover, 1 failed because `/var` was full, and 1 vendor appliance has an exception until its vendor certifies the update. Had the pilot broken the VPN client on day 1, you would pause the broad ring before day 2, uninstall the update on the affected pilot laptops, and report day 7 as at most 240 of 2,000 (12%), with the reason."
+    },
+    {
+     "part": "deep",
+     "h": "Deep dive: common mistakes",
+     "tier": "more",
+     "ul": [
+      "A pilot ring made of IT staff only. It misses the hardware, drivers and apps that real users have.",
+      "Counting installed as compliant. A device waiting for a restart still runs the old code.",
+      "Patching every node of a cluster in the same window, so the service goes down with the last one.",
+      "No stop rule. Without a set threshold for failed installs or new tickets, a bad update reaches the broad ring before anyone decides to pause.",
+      "Exceptions with no owner or end date, and devices that never check in left out of the count. A report of 99% of reporting devices can hide 5% of the fleet."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "The month in numbers (practice data)",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Group",
+       "Size",
+       "Offered, and forced",
+       "Compliant on day 7"
+      ],
+      "rows": [
+       [
+        "Test ring: IT devices",
+        "40 laptops (2%)",
+        "Day 0; deadline 0, grace 0",
+        "40 of 40"
+       ],
+       [
+        "Pilot ring: every model, key apps, two sites",
+        "200 laptops (10%)",
+        "Day 1; deadline 0, grace 1",
+        "198 of 200"
+       ],
+       [
+        "Broad ring",
+        "1,760 laptops (88%)",
+        "Day 2; deadline 1, grace 2",
+        "1,674 of 1,760"
+       ],
+       [
+        "Dev and test servers",
+        "60 (30 RHEL, 30 Windows Server)",
+        "Window on day 2, 10 PM",
+        "60 of 60"
+       ],
+       [
+        "Production servers, half A",
+        "120 (one side of each cluster)",
+        "Window on day 4, 10 PM",
+        "118 of 120"
+       ],
+       [
+        "Production servers, half B",
+        "120 (the other side)",
+        "Window on day 5, 10 PM",
+        "118 of 120"
+       ],
+       [
+        "Total",
+        "2,000 laptops and 300 servers",
+        "Day 0 to day 5",
+        "1,912 laptops (95.6%); 296 servers (98.7%)"
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Windows: which tool does what, as of December 2026",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Tool",
+       "What it does",
+       "Worth knowing"
+      ],
+      "rows": [
+       [
+        "Windows Update client policies",
+        "Deferrals, deadlines and pauses set by policy; formerly called Windows Update for Business, and free with Pro, Education and Enterprise.",
+        "Quality updates can be deferred up to 30 days and feature updates up to 365; either can be paused for up to 35 days."
+       ],
+       [
+        "Intune update rings",
+        "Assign those settings to device groups, one ring per stage such as test, pilot and production; pause, resume, extend, or uninstall the latest update.",
+        "Uninstall also pauses the ring. Do not give Autopatch devices custom rings."
+       ],
+       [
+        "Windows Autopatch",
+        "Microsoft runs the rings for Windows, Microsoft 365 Apps, Edge and Teams. Each group has a Test ring and a Last ring that cannot be removed, and up to 15 rings.",
+        "Aims to keep at least 95% of up-to-date devices on the latest quality update. Since April 2025 it also comes with Business Premium and A3 or higher."
+       ],
+       [
+        "WSUS (Windows Server Update Services)",
+        "A server role that downloads updates once and lets admins approve them for their own network.",
+        "No longer actively developed but supported in Windows Server 2025; the Windows Server 2028 preview removes the role."
+       ],
+       [
+        "Hotpatch",
+        "Installs security updates in memory without a restart, on Windows 11 24H2 or later and on Windows Server 2025 in Azure or connected through Azure Arc.",
+        "A baseline update with a restart comes every three months, and there is no automatic rollback."
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Linux servers: the commands",
+     "tier": "more",
+     "code": "# RHEL and other dnf systems\ndnf updateinfo --list security       # security advisories that apply\ndnf upgrade --security               # install only security fixes\ndnf upgrade --advisory=ADVISORY_ID   # install one advisory\nneeds-restarting -r                  # exit code 1: restart needed; 0: not\ndnf history list                     # past package transactions\ndnf history undo TRANSACTION_ID      # reverse one transaction\n\n# Unattended security updates: /etc/dnf/automatic.conf\n[commands]\nupgrade_type = security\napply_updates = yes\nreboot = when-needed\n# then turn on the timer\nsystemctl enable --now dnf-automatic.timer\n\n# Ubuntu: /etc/apt/apt.conf.d/20auto-upgrades\nAPT::Periodic::Update-Package-Lists \"1\";\nAPT::Periodic::Unattended-Upgrade \"1\";\n# Ubuntu creates this file when a restart is needed\nls /var/run/reboot-required"
+    },
+    {
+     "part": "deep",
+     "h": "Servers in the cloud: AWS Patch Manager and Azure Update Manager",
+     "tier": "less",
+     "ul": [
+      "**`AWS-RunPatchBaseline`** runs a `Scan` or an `Install`. With `RebootOption` set to `RebootIfNeeded`, the default, it restarts the node whenever it installed something; with `NoReboot`, patches show as `INSTALLED_PENDING_REBOOT` and the node stays non-compliant until it restarts and is scanned again.",
+      "**Patch baselines:** AWS's default Red Hat and Windows baselines approve Critical and Important security updates 7 days after release, so a faster rollout needs a custom baseline. Compliance means matching your baseline, which AWS notes does not by itself mean secure.",
+      "**Patch policies** in Quick Setup are AWS's recommended way to patch across accounts and Regions.",
+      "**Azure Update Manager** assesses Azure and Arc-connected machines every 24 hours when periodic assessment is on, and installs in maintenance configurations of at most 3 hours 55 minutes, which can recur monthly, such as the second Tuesday plus up to 6 days. For Azure VMs, set patch orchestration to Customer Managed Schedules first."
+     ]
+    },
+    {
+     "part": "deep",
+     "h": "Rollback, by platform",
+     "tier": "more",
+     "table": {
+      "head": [
+       "Platform",
+       "How to undo",
+       "Watch out"
+      ],
+      "rows": [
+       [
+        "Windows with Intune",
+        "Pause the ring, then Uninstall the latest quality or feature update on the affected devices; they restart at once.",
+        "Devices install it again when the pause ends if it still applies, so fix or block it first."
+       ],
+       [
+        "Windows Autopatch",
+        "Pause the release for the affected groups.",
+        "A pause revokes approval but does not roll back devices that already installed, and can take up to eight hours to apply."
+       ],
+       [
+        "Hotpatch",
+        "No automatic rollback: uninstall the hotpatch and install the last baseline, with a restart.",
+        "Keep a normal restart window ready for that case."
+       ],
+       [
+        "RHEL",
+        "`dnf history undo` for packages; for a kernel, boot the previous one, since DNF keeps the last 3 kernels by default.",
+        "Undo refuses to run if the current package state makes it impossible."
+       ],
+       [
+        "Servers built from images",
+        "Replace the instances with ones built from the last good image.",
+        "Keep the previous image until the new one has run a full cycle."
+       ]
+      ]
+     }
+    },
+    {
+     "part": "deep",
+     "h": "Mac fleets: enforced updates in Jamf (Sardine #168)",
+     "tier": "more",
+     "p": "Macs take enforced updates through declarative device management (DDM, where the Mac gets the target and applies it itself): the management server sends a target version and a deadline in the device's local time. Before the deadline the user sees more and more notices, and in the last 24 hours Do Not Disturb no longer hides them. At the deadline macOS force quits all open apps, even with unsaved documents, and restarts; on Apple silicon it uses the bootstrap token (a key that authorizes updates) if one is available, or asks the user for their password. If the update does not finish, the Mac retries when it is back online. In Jamf Pro, managed software updates need macOS 14 or later to download and schedule an install, and a bootstrap token escrowed with Jamf to install without the user. Apple removed the old MDM software update commands and profile settings in macOS 27 (as of December 2026), and Jamf's blueprints replace them. For a Mac that failed its update, check that it is enrolled and checking in, open the Management tab of its inventory record to see the plan's status, and confirm that its bootstrap token is escrowed."
+    },
+    {
+     "part": "deep",
+     "h": "Deadlines by risk: the federal model as an SLA example",
+     "tier": "less",
+     "p": "A patch SLA is the time allowed from release to installed. CISA's BOD 26-04, issued June 10, 2026, revoked BOD 22-01 and sets each federal deadline by four variables: internet exposure, KEV status, whether exploitation can be fully automated, and whether it gives partial or total control. The shortest is three days, with forensic triage; the longest waits for the next major upgrade or rebuild. Taking an asset off the internet can extend a deadline, and a KEV addition shortens it. A company can copy the idea with its own numbers (made up): 3 days for a KEV flaw on an internet-facing system, 14 days for other critical updates, and the monthly cycle for the rest. Security and identity covers KEV and the federal deadlines."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Microsoft Learn: Update release cycle for Windows clients (updated 2026-09-29)",
+     "url": "https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle",
+     "why": "The second Tuesday release at 10:00 AM Pacific, cumulative updates, out-of-band updates. Read 2026-12-23."
+    },
+    {
+     "title": "Microsoft Learn: Create a deployment plan (updated 2025-12-09)",
+     "url": "https://learn.microsoft.com/en-us/windows/deployment/update/create-deployment-plan",
+     "why": "Preview, Limited and Broad rings; who goes in the pilot; red button and green button. Read 2026-12-23."
+    },
+    {
+     "title": "Microsoft Learn: Manage Windows Update Ring Policies, Intune (updated 2026-11-17)",
+     "url": "https://learn.microsoft.com/en-us/intune/intune-service/protect/windows-10-update-rings",
+     "why": "Rings for test, pilot and production; pause for 35 days; Uninstall; check-in timing. Read 2026-12-23."
+    },
+    {
+     "title": "Microsoft Learn: Update Rings Policy Settings, Intune (updated 2026-11-13)",
+     "url": "https://learn.microsoft.com/en-us/intune/device-updates/windows/ref-update-ring-settings",
+     "why": "Deferral, deadline and grace period ranges and Microsoft's recommended values. Read 2026-12-23."
+    },
+    {
+     "title": "Microsoft Learn: Windows Autopatch groups overview (updated 2026-10-28)",
+     "url": "https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/deploy/windows-autopatch-groups-overview",
+     "why": "Test and Last rings, up to 15 rings, recommended quality update settings per ring. Read 2026-12-23."
+    },
+    {
+     "title": "Microsoft Learn: Features Removed or No Longer Developed in Windows Server (updated 2026-11-20)",
+     "url": "https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server",
+     "why": "WSUS no longer actively developed; removed in the Windows Server 2028 preview. Read 2026-12-23."
+    },
+    {
+     "title": "Microsoft Learn: Hotpatch for Windows Server (updated 2026-09-08)",
+     "url": "https://learn.microsoft.com/en-us/windows-server/get-started/hotpatch",
+     "why": "Quarterly baselines, what hotpatch does not cover, Azure and Azure Arc, no automatic rollback. Read 2026-12-23."
+    },
+    {
+     "title": "AWS Systems Manager: AWS-RunPatchBaseline",
+     "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-aws-runpatchbaseline.html",
+     "why": "Scan and Install, RebootIfNeeded and NoReboot, pending restarts and compliance. Read 2026-12-23."
+    },
+    {
+     "title": "Microsoft Learn: Scheduling Recurring Updates in Azure Update Manager (updated 2026-11-29)",
+     "url": "https://learn.microsoft.com/en-us/azure/update-manager/scheduled-patching",
+     "why": "Maintenance configurations, the 3 hours 55 minutes limit, monthly offsets, Customer Managed Schedules. Read 2026-12-23."
+    },
+    {
+     "title": "DNF Command Reference",
+     "url": "https://dnf.readthedocs.io/en/latest/command_ref.html",
+     "why": "updateinfo, upgrade --security and --advisory, history list and undo. Read 2026-12-23."
+    },
+    {
+     "title": "DNF Automatic",
+     "url": "https://dnf.readthedocs.io/en/latest/automatic.html",
+     "why": "automatic.conf: upgrade_type, apply_updates, reboot, and the dnf-automatic timers. Read 2026-12-23."
+    },
+    {
+     "title": "Jamf Pro Documentation: Updating macOS Using Managed Software Updates",
+     "url": "https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Updating_macOS_Using_Managed_Software_Updates",
+     "why": "macOS 14 or later, the escrowed bootstrap token, MDM update commands removed in macOS 27. Read 2026-12-23."
     }
    ]
   },

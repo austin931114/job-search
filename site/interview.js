@@ -132,6 +132,11 @@
         return '<li class="item"><details class="model"><summary>' + fmt(x.q) + '</summary>' + oneLine(x.a) + '</details></li>';
       }).join('') + '</ol>' : '';
     }
+    // In a step of a plan the follow-ups are said in the block's last step, after its quiz, so the quick review keeps them closed.
+    function followsIn(next) {
+      if (!has(next) || !page.plan) return follows(next);
+      return '<details class="model more"><summary>' + fmt(say('next', 'Then they ask')) + ' <span class="how">' + next.length + (next.length === 1 ? ' follow-up' : ' follow-ups') + ', said after the quiz</span></summary>' + follows(next) + '</details>';
+    }
     // Traps: the first three, the rest closed.
     function traps(items, head) {
       if (!has(items)) return '';
@@ -149,7 +154,7 @@
       // the traps; and the deep dive of this topic closed at the end, one tap away.
       if (page.mode === 'quick') {
         var deep = '<p class="what">' + txt(t.what) + '</p>' + why() + keyTerms(t.terms) + parts(t, true) + (has(t.deep) ? '<h4>' + fmt(say('deep', 'Go deeper')) + '</h4>' + list(t.deep) : '') + alsoSee(t.see);
-        return head + recall(key, t.q, (short || '<p class="what">' + txt(t.what) + '</p>') + answer(t, 'The full answer'), t.points) + follows(t.next) + traps(t.breaks) +
+        return head + recall(key, t.q, (short || '<p class="what">' + txt(t.what) + '</p>') + answer(t, 'The full answer'), t.points) + followsIn(t.next) + traps(t.breaks) +
           '<details class="model more"><summary>Deep dive <span class="how">what it is, how it works, examples</span></summary>' + deep + '</details></article>';
       }
       // Deep dive: teach first (what it is, why it is asked, the terms, how it works, examples, what breaks, deeper points),
@@ -157,7 +162,7 @@
       if (page.mode === 'deep') {
         return head + '<p class="what">' + txt(t.what) + '</p>' + (t.why ? '<p class="whyjob"><b>Why it is asked:</b> ' + txt(t.why) + '</p>' : '') + keyTerms(t.terms) + parts(t) +
           (has(t.deep) ? '<h4>' + fmt(say('deep', 'Go deeper')) + '</h4>' + list(t.deep) : '') + alsoSee(t.see) +
-          '<div class="test-after"><h4>Now test yourself</h4>' + recall(key, t.q, short + answer(t, 'The answer'), t.points) + follows(t.next) + '</div></article>';
+          '<div class="test-after"><h4>Now test yourself</h4>' + recall(key, t.q, short ? short + answer(t, 'The full answer') : answer(t, 'The answer').replace('<details class="model">', '<details class="model" open>'), t.points) + followsIn(t.next) + '</div></article>';
       }
       return head + '<p class="what">' + txt(t.what) + '</p>' + why() + keyTerms(t.terms) + (G.answerFirst ? qa : '') + parts(t) +
         // Two more parts a topic may have: what they ask next, with short answers, and a deeper level that stays closed until tapped.

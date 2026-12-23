@@ -117,6 +117,9 @@ These were moved to Processed in `pipeline.md`:
   - Sign-ins, then the forms get filled: MWAA 177 first (closes 11:59 p.m. on 12-25), Alexandria 189 (12-29), Navy Federal 164 (12:55 a.m. on 12-30), Vienna 197 (2027-01-10), Equinix 165, Capital One 194, Best Friends 196, Merative 204 and 183, Cambium 171 and Exostar 182. Robert Half 188 needs an account and an email code.
   - Braid 180: the owner emails the CV or applies on Wellfound.
   - ISC 185: its form asks the applicant to certify that it was filled out without AI and without another person's input, so only the owner can fill it, or skip it.
+- From batch 6 (section 6), waiting on the owner:
+  - Wambi 205 is filled in its Chrome tab with the CV attached. The form shows an "I'm not a robot" box, so the owner ticks it and presses Submit Application.
+  - Mindray 206 is filled in its Chrome tab with the CV attached. Each work history entry needs the employer's phone number, which is not in the CV, and step 2 has a screening question with no standard answer, so the owner finishes it.
 - Held: Vultr 190. Vultr's form allows 2 applications in any 30 days, and 026 and 100 already count. Earliest retry about 2027-01-18.
 - Skipped: NOVEC 181 (owner, in the batch 5 approval).
 
@@ -298,3 +301,16 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 Deadlines: MWAA closes at 11:59 p.m. on 12-25, Alexandria on 12-29, Navy Federal at 12:55 a.m. on 12-30, Vienna on 2027-01-10.
 
 By the end of the open-form pass, 27 of the 48 were submitted (status Applied above). Section 3 lists what waits on the owner. Two form notes: Penn Foster's Dayforce CV reader marked both degrees "Not Completed", misspelled BYU and repeated the middle name; all three were fixed before submitting. Lattice's 255-character box took the draft's approved short version. NICE's answer lost three words ("large", a comma and "I") to fit its 255-character box; the meaning is unchanged.
+
+## 6. Batch 6
+
+The owner picked three jobs from the public-board sweep (section 4.6): Wambi's DevOps Engineer, Mindray's Associate Install Project Manager and Workyard's Software Implementation Specialist. The owner asked to submit each one that needs no owner step and to leave the rest. Three helpers prepared the packages: saved posting, report, 2-page CV, form draft and tracker row. None of the three employers has an earlier application in the tracker. The Wambi contract posting was not picked, and ClassLink still waits for the owner's answer on its Senior wording.
+
+| # | Company | Role | Score | Form | Status |
+|---|---|---|---|---|---|
+| 205 | Wambi | DevOps Engineer | 3.5 | BambooHR | Prepared (robot check) |
+| 206 | Mindray North America | Associate Install Project Manager | 3.3 | Paylocity | Prepared (owner step) |
+| 207 | Workyard | Software Implementation Specialist (United States) | 3.0 | Ashby | Applied |
+
+- Mindray's location: the page header shows a Chicago, IL metro tag, but Paylocity's own data names the location "Based Anywhere in U.S.", and the posting calls it a home-office role supporting installations across the US. Travel is 20-30%.
+- Workyard's pay is $70,000 to $80,000 plus equity, so the top of the range equals the $80,000 floor. The posting asks for 5+ years of SaaS implementation, which the CV does not show.

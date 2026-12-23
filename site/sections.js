@@ -63,18 +63,21 @@
     return o;
   }
   // "**Question?** answer" items: the question first, the answer on a tap.
-  function followList(bs) {
+  // plan: a step of a plan, where the follow-ups are said in the block's last step, after its quiz, so they stay closed here.
+  function followList(bs, plan) {
     var items = [].concat.apply([], bs.map(function (b) { return b.ul || b.ol || []; }));
-    return items.length ? '<h3>Then they ask</h3><ol class="rows follow">' + items.map(function (x) {
+    var ol = '<ol class="rows follow">' + items.map(function (x) {
       var m = /^\*\*(.+?)\*\*\s*(.*)$/.exec(x);
       return '<li class="item"><details class="model"><summary>' + P.fmt(m ? m[1] : x) + '</summary>' + (m && m[2] ? '<p>' + P.fmt(m[2]) + '</p>' : '') + '</details></li>';
-    }).join('') + '</ol>' : '';
+    }).join('') + '</ol>';
+    if (!items.length) return '';
+    return plan ? '<details class="model more"><summary>Then they ask <span class="how">' + items.length + (items.length === 1 ? ' follow-up' : ' follow-ups') + ', said after the quiz</span></summary>' + ol + '</details>' : '<h3>Then they ask</h3>' + ol;
   }
   function say(g, askHtml, inside, points) {
     var IG = window.InterviewGuide;
     return IG && IG.recallHtml ? IG.recallHtml('sec:' + g.id, askHtml, inside, points || []) : inside;
   }
-  function modeBody(g, topic, other, mode) {
+  function modeBody(g, topic, other, mode, plan) {
     var deep = mode === 'deep';
     if (!g.blocks) return g.html || '';
     var o = byPart(g), sh = o.short[0];
@@ -89,15 +92,15 @@
     var points = [].concat.apply([], o.points.map(function (b) { return b.ul || b.ol || []; })).map(P.fmt);
     if (deep) {
       return '<div class="card">' + o.deep.map(block).join('') + o.other.map(block).join('') + short + o.points.map(block).join('') + o.who.map(block).join('') + o.trap.map(block).join('') +
-        '<div class="test-after"><h3>Now test yourself</h3>' + (sh ? say(g, ask, short, points) : '') + followList(o.followups) + '</div></div>' + checkCard(g, topic, other) + sourcesCard(g);
+        '<div class="test-after"><h3>Now test yourself</h3>' + (sh ? say(g, ask, short, points) : '') + followList(o.followups, plan) + '</div></div>' + checkCard(g, topic, other) + sourcesCard(g);
     }
-    return '<div class="card">' + (sh ? say(g, ask, short, points) : o.points.map(block).join('')) + o.who.map(block).join('') + followList(o.followups) + o.trap.map(block).join('') + o.other.map(block).join('') +
+    return '<div class="card">' + (sh ? say(g, ask, short, points) : o.points.map(block).join('')) + o.who.map(block).join('') + followList(o.followups, plan) + o.trap.map(block).join('') + o.other.map(block).join('') +
       (o.deep.length ? '<details class="model more"><summary>Deep dive <span class="how">' + o.deep.length + (o.deep.length === 1 ? ' part' : ' parts') + '</span></summary>' + o.deep.map(block).join('') + '</details>' : '') + '</div>' +
       checkCard(g, topic, other) + sourcesCard(g);
   }
   // The text of a section, without its title. other: it belongs to another role than the current one. mode: 'quick' or
-  // 'deep' for the study modes; without it the section is drawn whole, as on the study guide page.
-  function body(g, topic, other, mode) { return mode ? modeBody(g, topic, other, mode) : g.blocks ? blocksBody(g, topic, other) : (g.html || ''); }
+  // 'deep' for the study modes; without it the section is drawn whole, as on the study guide page. plan: a step of a plan.
+  function body(g, topic, other, mode, plan) { return mode ? modeBody(g, topic, other, mode, plan) : g.blocks ? blocksBody(g, topic, other) : (g.html || ''); }
   // Plain links inside another role's section open the quiz or the exercises with every role's items.
   function widenLinks(root) {
     Array.prototype.forEach.call(root.querySelectorAll('a[href]'), function (a) {

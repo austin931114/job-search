@@ -280,6 +280,245 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ]
   },
   {
+   "id": "xact-abort",
+   "term": "SET XACT_ABORT",
+   "full": "",
+   "topic": "sql",
+   "match": [
+    "xact_abort",
+    "set xact_abort"
+   ],
+   "local": false,
+   "short": "A SQL Server setting: when ON, a run-time error ends the batch and rolls back the whole transaction.",
+   "more": "OFF is the default in T-SQL. Then some errors, such as a foreign key violation, roll back only the failing statement, the transaction goes on, and COMMIT saves the rest. Compile errors, such as a syntax error, are not affected. `THROW` honors the setting; `RAISERROR` does not.",
+   "ex": "`SET XACT_ABORT ON;` as the first line of every data fix script.",
+   "vs": "TRY...CATCH decides what runs after an error; XACT_ABORT decides how much is rolled back.",
+   "test": "With XACT_ABORT OFF, an INSERT fails on a foreign key and the next UPDATE succeeds. What does COMMIT save? (The UPDATE.)",
+   "see": [
+    "transaction"
+   ],
+   "topics": [
+    "sql",
+    "databases"
+   ],
+   "roles": [
+    "analyst",
+    "data-ai"
+   ],
+   "imp": {
+    "analyst": "more",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:xact-abort"
+   ]
+  },
+  {
+   "id": "output-clause",
+   "term": "OUTPUT clause (SQL Server)",
+   "full": "",
+   "topic": "sql",
+   "match": [
+    "output clause",
+    "output into",
+    "output deleted",
+    "output inserted"
+   ],
+   "local": false,
+   "short": "Part of an INSERT, UPDATE, DELETE or MERGE that returns the changed rows as they were before (`deleted`) and after (`inserted`).",
+   "more": "`OUTPUT ... INTO` a table writes them in the same statement, so audit rows commit or roll back with the change. The target table can't have enabled triggers, take part in a foreign key on either side, or have CHECK constraints. Columns left out of the list need a default or must allow NULL. The rows come back in no guaranteed order.",
+   "ex": "`OUTPUT deleted.ShiftCode, inserted.ShiftCode INTO dbo.fix_audit (OldCode, NewCode)`",
+   "vs": "A trigger records every change from any session; OUTPUT records only this statement's changes.",
+   "test": "Why can't the audit table have a foreign key to the table you fix? (An OUTPUT INTO target can't be on either side of a foreign key.)",
+   "see": [
+    "audit-log"
+   ],
+   "topics": [
+    "sql"
+   ],
+   "roles": [
+    "analyst",
+    "data-ai"
+   ],
+   "imp": {
+    "analyst": "more",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:output-clause"
+   ]
+  },
+  {
+   "id": "lock-escalation",
+   "term": "Lock escalation",
+   "full": "",
+   "topic": "databases",
+   "match": [
+    "lock escalation",
+    "lock escalations"
+   ],
+   "local": false,
+   "short": "SQL Server swapping many row or page locks for one table lock, to save memory.",
+   "more": "It starts when one statement takes more than about 5,000 locks on a table, or when lock memory runs high. The table lock then blocks other sessions. Microsoft's fix is smaller transactions, such as batches of 1,000 rows; turning escalation off with a trace flag is a workaround.",
+   "ex": "A single DELETE of 2 million rows escalates to a table lock, and the application waits.",
+   "vs": "A deadlock is two sessions each waiting for the other; escalation is one session taking a bigger lock.",
+   "test": "How do you avoid it in a big fix? (Batches with TOP in a loop, one transaction each.)",
+   "see": [
+    "transaction"
+   ],
+   "topics": [
+    "databases",
+    "sql"
+   ],
+   "roles": [
+    "analyst",
+    "data-ai"
+   ],
+   "imp": {
+    "analyst": "more",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:lock-escalation"
+   ]
+  },
+  {
+   "id": "liquibase-changeset",
+   "term": "Changeset (Liquibase)",
+   "full": "",
+   "topic": "databases",
+   "match": [
+    "changeset",
+    "changesets",
+    "liquibase changeset"
+   ],
+   "local": true,
+   "short": "One change in a Liquibase changelog, known by its author, id and file, that Liquibase runs once and records.",
+   "more": "By default a changeset runs as one transaction and never runs again, unless it has `runOnChange` or `runAlways`. Liquibase stores its checksum; if a changeset that already ran is edited, the next update stops with a validation error. Attributes such as `context:test` and `labels:` choose where and when it runs.",
+   "ex": "`--changeset data-team:billing-01` in a formatted SQL file, followed by one `ALTER TABLE` and its `--rollback` line.",
+   "vs": "Flyway's unit is a versioned file such as `V001.002__add_region.sql`; in Liquibase one file can hold many changesets.",
+   "test": "How does Liquibase know a changeset already ran? (Its row in DATABASECHANGELOG, by author, id and file.)",
+   "see": [
+    "db-migration"
+   ],
+   "topics": [
+    "databases"
+   ],
+   "roles": [
+    "data-ai",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "analyst": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:liquibase-changeset"
+   ]
+  },
+  {
+   "id": "databasechangelog",
+   "term": "DATABASECHANGELOG table",
+   "full": "",
+   "topic": "databases",
+   "match": [
+    "databasechangelog",
+    "databasechangeloglock"
+   ],
+   "local": false,
+   "short": "The table Liquibase creates in each database to record every changeset it has run, with a checksum.",
+   "more": "One row per changeset, by id, author and file name, with columns such as EXECTYPE (EXECUTED, FAILED, SKIPPED, RERAN, MARK_RAN), MD5SUM, TAG, CONTEXTS and LABELS. Its partner DATABASECHANGELOGLOCK sets LOCKED to 1 while an update runs, so two runs can't change the database at once; after an unclean exit, `liquibase release-locks` clears it.",
+   "ex": "`liquibase tag --tag=before-release` marks the current state here, and `liquibase rollback --tag=before-release` goes back to it.",
+   "vs": "Flyway keeps the same kind of record in `flyway_schema_history`.",
+   "test": "LOCKED is 1 but nothing is running. What happened? (A run didn't exit cleanly; check, then `release-locks`.)",
+   "see": [
+    "db-migration"
+   ],
+   "topics": [
+    "databases"
+   ],
+   "roles": [
+    "data-ai"
+   ],
+   "imp": {
+    "data-ai": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:databasechangelog"
+   ]
+  },
+  {
+   "id": "dacpac",
+   "term": "Dacpac and SqlPackage",
+   "full": "",
+   "topic": "databases",
+   "match": [
+    "dacpac",
+    "dacpacs",
+    "sqlpackage"
+   ],
+   "local": false,
+   "short": "A dacpac is the built form of a SQL project: the end state of a SQL Server database's objects. SqlPackage compares it with a database and makes the database match.",
+   "more": "The project is built in Visual Studio with SQL Server Data Tools (SSDT), or with the SDK-style `Microsoft.Build.Sql` project that Microsoft advises for new work. `/Action:Publish` changes the target to match, `DeployReport` lists the changes as XML, and `Script` writes the T-SQL without running it. `BlockOnPossibleDataLoss` is True by default and stops any change that could lose data, even when the table is empty.",
+   "ex": "`sqlpackage /Action:Publish /SourceFile:Billing.dacpac /TargetConnectionString:...` brings the target up to the project's state.",
+   "vs": "Liquibase and Flyway replay ordered changes; a dacpac describes the end state, and the tool works out the change each time.",
+   "test": "Why did a publish stop when a column was removed from the project? (Dropping a column could lose data, and `BlockOnPossibleDataLoss` is on by default.)",
+   "see": [
+    "db-migration"
+   ],
+   "topics": [
+    "databases"
+   ],
+   "roles": [
+    "data-ai",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "less",
+    "analyst": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:dacpac"
+   ]
+  },
+  {
+   "id": "deployment-rule",
+   "term": "Deployment rule (Fabric and Power BI)",
+   "full": "",
+   "topic": "bi",
+   "match": [
+    "deployment rule",
+    "deployment rules",
+    "data source rule",
+    "data source rules",
+    "parameter rule",
+    "parameter rules"
+   ],
+   "local": false,
+   "short": "A setting on one stage of a deployment pipeline that changes an item's data source or parameter when content is deployed to that stage.",
+   "more": "Data source rules switch to another source of the same type; parameter rules set a Power Query parameter. Semantic models and Gen1 dataflows take both; paginated reports take data source rules only. Only the item's owner can create a rule, not in the development stage, and it takes effect at the next deployment to that stage.",
+   "ex": "The Production stage's rule points the Billing model at the production SQL Server database, so a deployment from Test never brings test data along.",
+   "vs": "Git integration keeps item definitions in a branch; deployment rules change connections between pipeline stages.",
+   "test": "You added a rule but Production still shows test data. Why? (Rules take effect at the next deployment to that stage.)",
+   "see": [
+    "pbi-workspace-role"
+   ],
+   "topics": [
+    "bi"
+   ],
+   "roles": [
+    "bi-ae",
+    "analyst"
+   ],
+   "imp": {
+    "bi-ae": "more",
+    "analyst": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:deployment-rule"
+   ]
+  },
+  {
    "id": "server-sent-events",
    "term": "Server-sent events (SSE)",
    "full": "Server-sent events",
@@ -2024,6 +2263,226 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    ]
   },
   {
+   "id": "json-rpc",
+   "term": "JSON-RPC 2.0",
+   "full": "JSON remote procedure call, version 2.0",
+   "topic": "llm",
+   "match": [
+    "json-rpc",
+    "jsonrpc"
+   ],
+   "local": false,
+   "short": "A small standard for calling methods with JSON messages: requests, replies and notifications.",
+   "more": "A request has `jsonrpc: \"2.0\"`, an `id`, a `method` and `params`. The reply has the same `id` and either `result` or `error`, with codes such as -32700 (parse error), -32600 (invalid request), -32601 (method not found) and -32602 (invalid params). A notification has no `id`, and the receiver must not reply. MCP uses it for every message.",
+   "ex": "`{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",...}` gets back `{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{...}}`.",
+   "vs": "REST names resources by URL and uses HTTP methods; JSON-RPC names a method inside the message, so it works over stdio as well as HTTP.",
+   "test": "Ask how a client matches a reply to its request, or why a notification gets no answer.",
+   "see": [
+    "mcp",
+    "rest-api"
+   ],
+   "topics": [
+    "llm",
+    "api"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "analyst": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:json-rpc"
+   ]
+  },
+  {
+   "id": "stdio-transport",
+   "term": "stdio transport (MCP)",
+   "full": "",
+   "topic": "llm",
+   "match": [
+    "stdio transport",
+    "stdio"
+   ],
+   "local": true,
+   "short": "The way a local MCP server talks to its host: the host starts it as a child process and they exchange JSON lines over stdin and stdout.",
+   "more": "Each message is one line with no embedded newlines. The server must write nothing to stdout that is not an MCP message; it may log to stderr. To stop it, the host closes stdin, waits, and then sends SIGTERM and SIGKILL if needed. Credentials come from the environment, not from OAuth.",
+   "ex": "A stray `print(\"ready\")` makes the client read `ready` as a reply.",
+   "vs": "Streamable HTTP serves remote clients over the network; stdio serves one host on the same machine.",
+   "test": "Ask why a server's debug print breaks the client, or how a host shuts a server down.",
+   "see": [
+    "stdout-stderr",
+    "mcp",
+    "sigterm"
+   ],
+   "topics": [
+    "llm",
+    "aitools"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "analyst": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:stdio-transport"
+   ]
+  },
+  {
+   "id": "streamable-http",
+   "term": "Streamable HTTP (MCP)",
+   "full": "",
+   "topic": "llm",
+   "match": [
+    "streamable http",
+    "http+sse"
+   ],
+   "local": false,
+   "short": "The MCP transport for remote servers: one HTTP endpoint that takes each message as a POST.",
+   "more": "It arrived in version 2025-03-26 and replaced the older HTTP+SSE transport. The client sends `MCP-Protocol-Version` and `Mcp-Method` headers, plus `Mcp-Name` when a call names a tool, resource or prompt, and the reply is JSON or an SSE stream. The server must check `Origin`, should bind to 127.0.0.1 when local, and uses OAuth 2.1 for authorization.",
+   "ex": "`POST /mcp` with a `tools/call` body and `Accept: application/json, text/event-stream`.",
+   "vs": "The HTTP+SSE transport of 2024-11-05 opened with a long-lived GET for the server's messages; Streamable HTTP takes each message as a POST to one endpoint.",
+   "test": "Ask how a remote MCP server is reached and secured, or what replaced HTTP+SSE.",
+   "see": [
+    "mcp",
+    "loopback-address",
+    "oauth-2"
+   ],
+   "topics": [
+    "llm",
+    "aitools"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "analyst": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:streamable-http"
+   ]
+  },
+  {
+   "id": "server-discover",
+   "term": "server/discover",
+   "full": "",
+   "topic": "llm",
+   "match": [
+    "server/discover"
+   ],
+   "local": false,
+   "short": "The MCP request, new in version 2026-07-28, that tells a client which protocol versions and capabilities a server supports.",
+   "more": "Every server must answer it. The result has `supportedVersions`, `capabilities`, optional `instructions`, and caching hints (`ttlMs`, `cacheScope`). A client that speaks both eras sends it first: a discovery result or a recognized modern error means a modern server; any other error or a timeout means a legacy server, so the client falls back to `initialize`.",
+   "ex": "A reply with `\"supportedVersions\":[\"2026-07-28\"]` and `\"capabilities\":{\"tools\":{}}`.",
+   "vs": "The legacy `initialize` handshake agreed on a version once per connection; `server/discover` answers a question and keeps no state.",
+   "test": "Ask how a client learns what a server supports when there is no handshake.",
+   "see": [
+    "mcp"
+   ],
+   "topics": [
+    "llm"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "less",
+    "analyst": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:server-discover"
+   ]
+  },
+  {
+   "id": "input-schema",
+   "term": "inputSchema (MCP tool)",
+   "full": "",
+   "topic": "llm",
+   "match": [
+    "inputschema",
+    "input schema"
+   ],
+   "local": false,
+   "short": "The JSON Schema object in an MCP tool's definition that says which arguments the tool takes.",
+   "more": "It must be a valid JSON Schema object (dialect 2020-12 by default). A tool with no arguments should use `{\"type\":\"object\",\"additionalProperties\":false}`. List required fields and turn off extra properties so the model cannot invent arguments, and still check the input in your own code: the schema describes, the server enforces. An optional `outputSchema` describes the `structuredContent` of results.",
+   "ex": "`{\"type\":\"object\",\"required\":[\"ticket_id\"],\"properties\":{\"ticket_id\":{\"type\":\"string\"}},\"additionalProperties\":false}`.",
+   "vs": "A description tells the model when to use a tool; the input schema tells it how to call it.",
+   "test": "Ask how a model knows what to pass to a tool, or what the server must still check.",
+   "see": [
+    "tool-use",
+    "mcp",
+    "structured-outputs"
+   ],
+   "topics": [
+    "llm",
+    "aitools"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "analyst": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:input-schema"
+   ]
+  },
+  {
+   "id": "mcp-inspector",
+   "term": "MCP Inspector",
+   "full": "",
+   "topic": "aitools",
+   "match": [
+    "mcp inspector"
+   ],
+   "local": false,
+   "short": "The official tool for testing an MCP server by hand or in scripts, without an AI app.",
+   "more": "`npx @modelcontextprotocol/inspector` followed by the command that starts your server opens a web UI that lists tools and calls them. `--cli` with `--method tools/list` or `--method tools/call` gives machine-readable output for CI, and `--transport http` reaches a remote server. The Python SDK's `mcp dev` command starts it for you.",
+   "ex": "`npx @modelcontextprotocol/inspector --cli python3 ticket_server.py --method tools/list`.",
+   "vs": "An AI app decides when to call your tool; the Inspector lets you call it yourself and see the raw reply.",
+   "test": "Ask how you checked your server before connecting it to a model.",
+   "see": [
+    "mcp"
+   ],
+   "topics": [
+    "aitools",
+    "llm"
+   ],
+   "roles": [
+    "data-ai",
+    "solutions",
+    "analyst"
+   ],
+   "imp": {
+    "data-ai": "more",
+    "solutions": "more",
+    "analyst": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:mcp-inspector"
+   ]
+  },
+  {
    "id": "powershell-remoting",
    "term": "PowerShell remoting",
    "full": "",
@@ -2914,6 +3373,296 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
    },
    "from": [
     "gaps-infra-2026-12-23:purl"
+   ]
+  },
+  {
+   "id": "update-ring",
+   "term": "Update ring (deployment ring)",
+   "full": "",
+   "topic": "itsupport",
+   "match": [
+    "update ring",
+    "update rings",
+    "deployment ring",
+    "deployment rings"
+   ],
+   "local": false,
+   "short": "A group of devices that gets an update at its own time, so a bad update reaches a few devices before it reaches everyone.",
+   "more": "Rings run in order, for example test, pilot and broad. Each ring has its own deferral (how long before the update is offered), deadline (how long before the install is forced) and grace period (a last window before a forced restart). In Intune, an update ring policy holds these settings for a device group and can be paused for up to 35 days.",
+   "ex": "A test ring of 40 IT laptops on day 0, a pilot of 200 representative laptops on day 1, and the other 1,760 on day 2.",
+   "vs": "A canary deployment sends a small share of traffic to a new version of a service; an update ring sends an operating system update to a group of devices.",
+   "test": "Asked how you would patch a fleet safely, name the rings, who is in the pilot, what stops the rollout, and the deadlines.",
+   "see": [
+    "canary-deployment",
+    "bake-time",
+    "intune"
+   ],
+   "topics": [
+    "itsupport",
+    "deploy"
+   ],
+   "roles": [
+    "devops",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "devops": "less",
+    "data-ai": "more",
+    "support": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:update-ring"
+   ]
+  },
+  {
+   "id": "patch-tuesday",
+   "term": "Patch Tuesday",
+   "full": "",
+   "topic": "itsupport",
+   "match": [
+    "patch tuesday"
+   ],
+   "local": false,
+   "short": "The second Tuesday of each month, when Microsoft releases its monthly security update, usually at 10:00 AM Pacific.",
+   "more": "Each monthly security update is cumulative, so a device needs only the latest one. An optional preview update with no new security fixes comes in the fourth week, and out-of-band updates come when a flaw cannot wait. Most patch calendars count their days from Patch Tuesday.",
+   "ex": "Rings offered on Patch Tuesday (day 0), day 1 and day 2, with server windows on days 2, 4 and 5.",
+   "vs": "An out-of-band update is released outside the monthly schedule for an urgent problem; it is cumulative too.",
+   "test": "Asked when you patch, say the cycle starts on Patch Tuesday and give the day each ring and server group follows.",
+   "see": [
+    "update-ring"
+   ],
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "devops",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "devops": "less",
+    "data-ai": "more",
+    "support": "more"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:patch-tuesday"
+   ]
+  },
+  {
+   "id": "windows-autopatch",
+   "term": "Windows Autopatch",
+   "full": "",
+   "topic": "itsupport",
+   "match": [
+    "windows autopatch",
+    "autopatch"
+   ],
+   "local": false,
+   "short": "A Microsoft cloud service that runs update rings for Windows, Microsoft 365 Apps, Edge and Teams through Intune.",
+   "more": "Devices go into Autopatch groups; each group has a Test ring and a Last ring that cannot be removed, and up to 15 rings. Microsoft recommends deferrals and deadlines per ring and aims to keep at least 95% of up-to-date devices on the latest quality update. Since April 2025 it also comes with Microsoft 365 Business Premium and A3 or higher (as of December 2026).",
+   "ex": "Recommended quality update settings in days (deferral, deadline, grace): Test ring 0, 0, 0; Ring 1 1, 0, 1; Last ring 2, 1, 2.",
+   "vs": "Intune update rings are settings you manage yourself; Autopatch manages the rings and reports for you, and Microsoft says not to give Autopatch devices custom update rings.",
+   "test": "Expect: what Autopatch automates, and what you still own, such as group membership, pauses and exceptions.",
+   "see": [
+    "update-ring",
+    "intune"
+   ],
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "support",
+    "data-ai"
+   ],
+   "imp": {
+    "support": "less",
+    "data-ai": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:windows-autopatch"
+   ]
+  },
+  {
+   "id": "hotpatch",
+   "term": "Hotpatch (Windows)",
+   "full": "",
+   "topic": "itsupport",
+   "match": [
+    "hotpatch",
+    "hotpatches",
+    "hotpatching"
+   ],
+   "local": false,
+   "short": "A Windows security update that patches code in memory, so the device does not restart that month.",
+   "more": "Every three months a baseline update with a restart comes first; the two months after it are hotpatch months. Hotpatch covers security fixes only, not drivers, firmware or .NET. It runs on Windows 11 24H2 or later with the right license, and on Windows Server 2025 in Azure or connected through Azure Arc. There is no automatic rollback: uninstall it and install the last baseline, with a restart.",
+   "ex": "A server takes the January baseline with a restart, then the February and March hotpatches without one.",
+   "vs": "Kernel live patching on Linux also avoids restarts, but only for selected kernel fixes.",
+   "test": "Asked how to cut restarts on servers, mention hotpatch and its quarterly restart, and say what it does not cover.",
+   "see": [
+    "kernel-live-patching",
+    "patch-tuesday"
+   ],
+   "topics": [
+    "itsupport",
+    "deployops"
+   ],
+   "roles": [
+    "devops",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "devops": "less",
+    "data-ai": "less",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:hotpatch"
+   ]
+  },
+  {
+   "id": "kernel-live-patching",
+   "term": "Kernel live patching (kpatch, Livepatch)",
+   "full": "",
+   "topic": "linux",
+   "match": [
+    "kernel live patching",
+    "live patching",
+    "kpatch",
+    "livepatch"
+   ],
+   "local": false,
+   "short": "Applying a fix to the running Linux kernel without a restart; Red Hat's tool is kpatch, and Ubuntu's is Livepatch.",
+   "more": "Under the policy Red Hat announced in June 2024, live patches for Critical and Important kernel CVEs come for a year on selected kernels, about one per quarter, and they do not cover every fix, so keep updating the on-disk kernel. Ubuntu Livepatch covers critical and high kernel flaws, not user-space libraries such as OpenSSL or glibc, and Canonical says it is not a replacement for rebooting. Livepatch is part of Ubuntu Pro, free for up to 5 machines for personal use.",
+   "ex": "A database server takes a live patch for an urgent kernel flaw tonight, and the full kernel update in next month's window.",
+   "vs": "A Windows hotpatch updates Windows code in memory; a Linux live patch changes only the kernel.",
+   "test": "Asked whether live patching ends restarts, say no: it buys time for kernel fixes, and you still restart on a schedule.",
+   "see": [
+    "hotpatch"
+   ],
+   "topics": [
+    "linux"
+   ],
+   "roles": [
+    "devops",
+    "support"
+   ],
+   "imp": {
+    "devops": "less",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:kernel-live-patching"
+   ]
+  },
+  {
+   "id": "patch-baseline",
+   "term": "Patch baseline (AWS Systems Manager)",
+   "full": "",
+   "topic": "deployops",
+   "match": [
+    "patch baseline",
+    "patch baselines"
+   ],
+   "local": false,
+   "short": "The rules in AWS Systems Manager Patch Manager that decide which patches are approved for a set of nodes, and when.",
+   "more": "AWS provides a default baseline per operating system, and you can write custom ones with an auto-approval delay or cutoff date, rejected patches and a compliance severity. The default Red Hat baseline approves Critical and Important security fixes and bug fixes 7 days after release; the default Ubuntu baseline approves security patches at once. Compliance means a node matches its baseline, which AWS notes does not by itself mean it is secure.",
+   "ex": "A custom Windows baseline approves Critical and Important security updates after 2 days instead of the default 7, so the pilot servers get them in the first window.",
+   "vs": "A patch group (a tag on the node) picks which baseline applies; patch policies in Quick Setup are the newer way and do not use patch groups.",
+   "test": "Asked why a node shows compliant but missed this week's fix, check the baseline's auto-approval delay.",
+   "see": [
+    "systems-manager",
+    "run-command",
+    "state-manager"
+   ],
+   "topics": [
+    "deployops",
+    "linux"
+   ],
+   "roles": [
+    "devops",
+    "support"
+   ],
+   "imp": {
+    "devops": "less",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:patch-baseline"
+   ]
+  },
+  {
+   "id": "wsus",
+   "term": "WSUS (Windows Server Update Services)",
+   "full": "Windows Server Update Services",
+   "topic": "itsupport",
+   "match": [
+    "wsus",
+    "windows server update services"
+   ],
+   "local": false,
+   "short": "A Windows Server role that downloads Microsoft updates once and lets admins approve them for the computers on their own network.",
+   "more": "As of December 2026 Microsoft lists WSUS as no longer actively developed, with existing features and content still available and support in Windows Server 2025 for its lifecycle; the Windows Server 2028 preview removes the role. Critical out-of-band updates reach WSUS automatically, but noncritical ones only the Microsoft Update Catalog.",
+   "ex": "A county approves the monthly update in WSUS for a test group on Tuesday and for all PCs the next week.",
+   "vs": "Windows Update client policies and Intune rings control updates that devices download from Microsoft directly; WSUS keeps the approval and the download on your own server.",
+   "test": "Asked about WSUS, say what it does, that it still works but is no longer developed, and what you would move to.",
+   "see": [
+    "update-ring",
+    "patch-tuesday"
+   ],
+   "topics": [
+    "itsupport"
+   ],
+   "roles": [
+    "support",
+    "devops"
+   ],
+   "imp": {
+    "support": "less",
+    "devops": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:wsus"
+   ]
+  },
+  {
+   "id": "maintenance-window",
+   "term": "Maintenance window",
+   "full": "",
+   "topic": "deployops",
+   "match": [
+    "maintenance window",
+    "maintenance windows",
+    "change window",
+    "change windows"
+   ],
+   "local": true,
+   "short": "An agreed time slot when a system may be patched or restarted, so planned work does not surprise its users.",
+   "more": "Servers are patched in windows, one group at a time, usually under a change request. Tools enforce them: Azure Update Manager runs maintenance configurations of at most 3 hours 55 minutes and stops starting new updates near the end so the restart fits; AWS Systems Manager has maintenance windows and patch policies for the same job. Work that does not fit waits for the next window.",
+   "ex": "Production half A on day 4 after Patch Tuesday and half B on day 5, each from 10 PM and under 4 hours.",
+   "vs": "A change freeze bans changes for a period; a maintenance window is when planned changes are allowed.",
+   "test": "Asked how you patch without an outage, say which servers go in which window, in what order, and what you do if the window runs out.",
+   "see": [
+    "cab",
+    "patch-baseline"
+   ],
+   "topics": [
+    "deployops",
+    "itsupport"
+   ],
+   "roles": [
+    "devops",
+    "data-ai",
+    "support"
+   ],
+   "imp": {
+    "devops": "more",
+    "data-ai": "less",
+    "support": "less"
+   },
+   "from": [
+    "gaps-infra-2026-12-23:maintenance-window"
    ]
   },
   {
