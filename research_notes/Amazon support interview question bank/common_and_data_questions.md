@@ -300,7 +300,7 @@ Spark and Hadoop questions in reports are conceptual and internal (driver agains
 ## 5. Counts per topic, and the follow-up chains
 
 ### Takeaway
-DNS (10 reports), the URL path (7), slow systems or APIs (7), disk and storage (6), the TCP handshake (5) and the Linux boot process (5) are the most reported shared topics; HDFS (4) and Spark (3) lead the data topics but rest on older or undated reports. The follow-up chains show a common pattern: explain the thing, then a failure of it, then the next layer down, until the candidate stops.
+DNS (10 reports), the URL path (7), slow systems or APIs (7), disk and storage (6), the TCP handshake (5) and the Linux boot process (5) are the most reported shared topics. In the data profiles, 8 reports name some database item (but no single item more than once), HDFS has 4 and Spark 3, and nearly all of them are older or undated. The follow-up chains show a common pattern: explain the thing, then a failure of it, then the next layer down, until the candidate stops.
 
 ### Cited Findings
 
