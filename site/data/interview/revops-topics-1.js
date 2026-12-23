@@ -97,8 +97,10 @@
         "End the write-up with: what I assumed, what I would ask the business, and what I would do next."
       ],
       next: [
-        { q: "\"Why didn't you merge these two accounts?\"", a: "Say the rule you used, and the evidence on this pair. If you were unsure, say that you sent it to review on purpose." },
-        { q: "\"What would you do with another day?\"", a: "Name the one thing that would change the answer most, not the nicest feature." }
+        { q: "\"How long did the take-home take you?\"", a: "The true number. If it took longer than asked, say so, and say what you would cut next time." },
+        { q: "\"What did you leave out to finish in time?\"", a: "Name one or two things, why they mattered less for the question, and where the write-up says so." },
+        { q: "\"What would you do with another day?\"", a: "Name the one thing that would change the answer most, not the nicest feature. Often it is the close calls you sent to review." },
+        { q: "\"Why didn't you merge these two accounts?\"", a: "Say the rule you used, and the evidence on this pair. If you were unsure, say that you sent it to review on purpose." }
       ],
       q: "You get a file of 2,000 accounts and two hours. The question: \"Which accounts should the team call first?\" How do you spend the time?",
       a: "I'd spend the first fifteen minutes without code. I'd write the question in my own words, look at the columns, and decide what \"first\" means: likely to buy, large, or about to leave. Then I'd check the data: how many rows, how many look like the same account twice, which fields are empty. Duplicates matter here, because one account listed three times would get three calls. For the next hour I'd clean only what the answer needs, and build a simple score from two or three fields I can explain. I'd test it on a few accounts whose answer I can reason out by hand. In the last half hour I'd write the answer: the top accounts, why they're there, and what I assumed. I'd also list what I didn't fix and the questions I'd ask the sales team. If something took longer, I'd cut the extra chart, not the checks.",
