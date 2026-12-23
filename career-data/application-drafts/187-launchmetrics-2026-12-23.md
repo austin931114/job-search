@@ -1,4 +1,4 @@
-Not submitted yet (prepared 2026-12-23 for the owner's batch 5).
+Submitted 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Teamtailor (company career site): Thanks for applying. We have received your application.
 
 # Application draft: Launchmetrics, Customer Success Manager (talent pool)
 

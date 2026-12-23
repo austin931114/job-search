@@ -1,11 +1,11 @@
 # Interview Intel: BJAK, Applied AI Engineer - AI Finance Agent
 
 **URL:** https://jobs.ashbyhq.com/bjakcareer/b4b2a2a0-fe31-4ee8-9a41-dc4f87c62784
-**Legitimacy:** Proceed with Caution: BJAK is a real company, but this exact title is posted for 23 locations, the US alone has 9 AI Finance Agent postings, and no US posting shows pay, which points to talent pooling (as of 2026-12-23; [3] [18]).
+**Legitimacy:** Proceed with Caution: BJAK is a real company, but this exact title is posted for 23 locations, the US alone has 9 AI Finance Agent postings, and no US posting shows pay, which the evaluation report reads as talent pooling (as of 2026-12-23; [3] [18]).
 **Report:** [076](../reports/076-bjak-2026-12-22.md)
 **Tracker:** #76, score 3.7/5, status Applied (applied 2026-12-22; as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** about 9 Glassdoor reviews (read as search summaries, none read in full; some may overlap), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 5 employer pages, 7 news and other (about 9 candidate reports in all, all of them from 2025 or 2026)
+**Sources:** about 9 Glassdoor reviews (read as search summaries, none read in full; some may overlap), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 5 employer pages, 7 news and other (4 news, 1 set of employee reviews, 2 job aggregators), plus the local evaluation reports (about 9 candidate reports in all, all of them from 2025 or 2026)
 **Audiences covered:** online-test, peer-tech, founder-or-CEO (an HR call shows up in some candidate reports)
 **Evidence strength:** Medium: the posting prints the three steps; about 9 candidate reports exist, all Glassdoor search summaries for other titles and mostly other regions, none for an AI Finance Agent role or from the US.
 
@@ -13,10 +13,10 @@
 
 - The first step decides most outcomes: an online assessment or a practical task, and BJAK says candidates who finish assessments quickly are prioritized (as of 2026-12-21; [1]). Answer the link the day it arrives. Reports for AI roles describe a timed, proctored test, often on TestGorilla, with LeetCode-style problems plus AI, ML and PyTorch questions [candidate reports only, 5 of about 9] (as of 2025 to 2026; [10] to [14]). Practice easy to medium Python problems on hashing, heaps and graphs, timed and with no AI help [inferred from candidate reports].
 - What is different from the general Applied AI Engineer posting (row 62): this team builds the AI Finance Agent, not the AI Neobank app; its workflows add claims, renewals, payments and internal tools, while row 62 names KYC, risk review and document handling; it asks you to design evaluation, monitoring and fallback flows and to prototype with users or operators before you ship; it prefers Python and backend systems; it adds privacy and failure modes to the constraints and insurance to the plus list; and it has no section called The Bar (as of 2026-12-21; [1] [2]).
-- The technical call: live coding, system design and maybe your own code on screen [candidate reports only] ([13]). Lead with finance: the Proptimal financial modeling agent (the model proposes edits, a deterministic engine computes every number, a person approves) and the formula-driven Excel export checked against IronCalc ([18]).
+- The technical call: live coding, system design and maybe your own code on screen [candidate reports only] ([13]). Lead with finance: the Proptimal financial modeling agent (the model proposes edits, a deterministic engine computes every number, a person approves) and the formula-driven Excel export checked against IronCalc (cv.md; [18]).
 - Biggest gap: evaluation, accuracy, latency, cost and privacy are only partly shown. cv.md has prompt caching (69% fewer uncached prompt tokens per turn), measured accuracy (62% to 71%) and local LLMs for secure inference, but no evaluation framework ([18]). Honest answer: describe the measurements, then the test set and fallback you would build for a claims or renewal agent.
 - Why BJAK: about 7 million insurance users and 16 insurer partners, profit since 2019, and plans for Europe and an IPO (as of 2025-12-16; [6]), with a US AI Finance business being built: the board lists a CEO - AI Finance seat and 9 AI Finance Agent roles (as of 2026-12-23; [3]).
-- Where the evidence is thin: all reports are Glassdoor search summaries for other titles or regions; nothing public says what the CEO round asks; reports describe no feedback and missed interviews [candidate reports only] ([10] [13]). This is your second BJAK application, so BJAK may treat both as one candidacy [inferred from [3] and [18]].
+- Where the evidence is thin: all reports are Glassdoor search summaries for other titles or regions; nothing public says what the CEO round asks; reports describe no feedback and missed interviews [candidate reports only] ([10] [11] [13]). This is your second BJAK application, so BJAK may treat both as one candidacy [inferred from [3] and [18]].
 
 ## Interview steps, in order (More important)
 
@@ -38,7 +38,7 @@ No report covers an AI Finance Agent role or a US Applied AI Engineer. The detai
 - Which kind this role gets, how long it is, and whether AI tools are allowed: not reported. Ask the recruiter.
 - What a strong answer shows:
   - Python solutions explained as you go: the plan, the code, then the time and space cost; how a heap works inside and when to use `heapq`; breadth-first search for unweighted paths, Dijkstra with a heap for weighted ones [inferred from candidate reports].
-  - ML in plain words, and PyTorch refreshed (tensors, a training loop, the loss, the optimizer); PyTorch is in your CV skills list ([18]).
+  - ML in plain words, and PyTorch refreshed (tensors, a training loop, the loss, the optimizer); PyTorch is in your CV skills list (cv.md).
   - If it is a practical task: a small workflow that works, with a few test cases, a fallback when the model is unsure, and a note on what it does not do, since the posting asks for evaluation, monitoring and fallback flows (as of 2026-12-21; [1]).
 
 ### Technical interview (More important)
@@ -50,8 +50,8 @@ No report covers an AI Finance Agent role or a US Applied AI Engineer. The detai
   - How do you prototype with operators and decide what to productionize? What do you monitor after launch?
 - What a strong answer shows:
   - Evidence instead of claims: the posting rules out people who overclaim AI impact without evidence ([1]). Give the number and how you measured it.
-  - Your own code, ready on screen: the Proptimal agent's tool calls, streaming and approval step, and why numbers come from a deterministic engine ([18]).
-  - Privacy: the local LLMs you deployed for secure inference on long patent texts ([18]).
+  - Your own code, ready on screen: the Proptimal agent's tool calls, streaming and approval step, and why numbers come from a deterministic engine (cv.md; [18]).
+  - Privacy: the local LLMs you deployed for secure inference on long patent texts (cv.md; [18]).
 
 ### CEO or final round (More important)
 - What it asks: not reported. One summary says only that the last round was with the CEO [candidate reports only] ([13]).

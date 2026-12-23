@@ -13,7 +13,7 @@
 **Closing date:** not stated. Posted 2026-12-22.
 **PDF:** output/187-launchmetrics-csm-cv-yong-nan-chang-2026-12-23.pdf
 **Batch ID:** 187
-**Status:** Evaluated 2026-12-23; not submitted yet.
+**Status:** Applied 2026-12-23 (owner approved in chat, 2026-12-23 batch 5). Teamtailor (company career site); New York ticked as the only US office; required privacy consent ticked; future-jobs box and optional Connect profile left alone; voluntary EEO step skipped
 
 **Consider.** This is a talent pool: "Join our Talent Pool and we'll reach out to you as new opportunities arise in the Customer Success team." It is not one opening. The work (helping fashion, luxury and beauty brands use Launchmetrics' data and measurement in their reporting and decisions) fits your data and dashboard side. Customer success experience, media or brand data, Gainsight and upselling are not in cv.md, and pay is not posted.
 

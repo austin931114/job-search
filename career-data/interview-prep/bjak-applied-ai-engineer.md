@@ -1,11 +1,11 @@
 # Interview Intel: BJAK, Applied AI Engineer
 
 **URL:** https://jobs.ashbyhq.com/bjakcareer/a88550fb-d5ce-4ecf-ba8a-9583629a02d7
-**Legitimacy:** Proceed with Caution: BJAK is a real company, but this one role is posted for 23 locations on a board of 1,543 postings and no US posting shows pay, which points to talent pooling (as of 2026-12-23; [3] [18]).
+**Legitimacy:** Proceed with Caution: BJAK is a real company, but this one role is posted for 23 locations on a board of 1,543 postings and no US posting shows pay, which the evaluation report reads as talent pooling rather than one open seat (as of 2026-12-23; [3] [18]).
 **Report:** [062](../reports/062-bjak-2026-12-21.md)
 **Tracker:** #62, score 3.8/5, status Applied (applied 2026-12-22; as of 2026-12-23)
 **Researched:** 2026-12-23
-**Sources:** about 9 Glassdoor reviews (read as search summaries, none read in full; some may overlap), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 5 employer pages, 7 news and other (about 9 candidate reports in all, all of them from 2025 or 2026)
+**Sources:** about 9 Glassdoor reviews (read as search summaries, none read in full; some may overlap), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 5 employer pages, 7 news and other (4 news, 1 set of employee reviews, 2 job aggregators), plus the local evaluation reports (about 9 candidate reports in all, all of them from 2025 or 2026)
 **Audiences covered:** online-test, peer-tech, founder-or-CEO (an HR call shows up in some candidate reports)
 **Evidence strength:** Medium: the posting prints the three steps; about 9 candidate reports exist, all Glassdoor search summaries for other titles and mostly other regions, none from a US Applied AI Engineer.
 
@@ -16,7 +16,7 @@
 - The technical call: live coding and system design, and maybe your own code on screen (one candidate had to explain the async functions in their project) [candidate reports only] ([13]). Bring the Proptimal agent: the model proposes edits, a deterministic engine computes every number, a person approves, and prompt caching cut uncached prompt tokens 69% per turn ([18]).
 - Biggest gap: evaluations. cv.md shows measured results but names no evaluation framework ([18]). Honest answer: say how you measured (patent classification accuracy from 62% to 71%; every row of a rent roll read, 40 rows before and all 301 after), then how you would build a test set from real KYC or support cases, with a number that stops a launch.
 - Why BJAK: the founder told Bloomberg about 7 million users, 16 insurers, profit since 2019, Europe next and an IPO within two years (as of 2025-12-16; [6]), and this role builds the AI agents of the new AI Neobank app (as of 2026-12-21; [1]).
-- Where the evidence is thin: every candidate report is a Glassdoor search summary for another title or region, nothing public says what the CEO round asks, and reports describe no feedback and missed interviews [candidate reports only] ([10] [13]). Expect silence or a late test link.
+- Where the evidence is thin: every candidate report is a Glassdoor search summary for another title or region, nothing public says what the CEO round asks, and reports describe no feedback and missed interviews [candidate reports only] ([10] [11] [13]). Expect silence or a late test link.
 
 ## Interview steps, in order (More important)
 
@@ -39,7 +39,7 @@ No report covers a US Applied AI Engineer. The test and interview details come f
 - Which kind this role gets (a test or a practical build), how long it is, and whether AI tools are allowed: not reported. Ask the recruiter.
 - What a strong answer shows:
   - Python solutions explained as you go: the plan, the code, then the time and space cost. Know how a heap works inside (push, pop, heapify) and when to reach for `heapq`; breadth-first search for unweighted paths, Dijkstra with a heap for weighted ones [inferred from candidate reports].
-  - ML in plain words (overfitting, precision and recall, train and test splits). PyTorch is in your CV skills list, so refresh tensors, a training loop, the loss and the optimizer ([18]).
+  - ML in plain words (overfitting, precision and recall, train and test splits). PyTorch is in your CV skills list, so refresh tensors, a training loop, the loss and the optimizer (cv.md).
   - If it is a practical task: something small that works, with a few test cases and a note on what it does not do, since the posting rejects AI treated as demos (as of 2026-12-21; [1]).
 
 ### Technical interview (More important)
@@ -51,7 +51,7 @@ No report covers a US Applied AI Engineer. The test and interview details come f
   - Which step of a workflow should stay a rule or a human review? The posting asks for good judgement on what should not be automated (as of 2026-12-21; [1]).
 - What a strong answer shows:
   - Evidence instead of claims: the posting rules out people who "overclaim AI impact without evidence" ([1]). Give the number and how you measured it.
-  - Your own code, ready on screen: the Proptimal agent's streaming (SSE), tool calls and approval step, and why a deterministic engine computes every number ([18]).
+  - Your own code, ready on screen: the Proptimal agent's streaming (SSE), tool calls and approval step, and why a deterministic engine computes every number (cv.md; [18]).
   - Support automation as a second example: the GPT classifier at Volvo Cars cut support processing time 90% ([18]).
 
 ### CEO or final round (More important)

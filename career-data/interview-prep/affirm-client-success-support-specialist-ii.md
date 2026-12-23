@@ -118,7 +118,7 @@ Missing from the site:
 - 2+ years in account management, client success or a related client-facing role (required; partial; [2]): "My client-facing work is as a solution engineer and as an ML engineering consultant, not as an account manager. As a freelancer I have handled several clients at once."
 - A CRM such as Salesforce, and Google Workspace (required; missing; [2]): "I have not used Salesforce at work, and I would learn it first." Read crm-data before the interview so the words are familiar.
 - More technical than the role needs (risk; [2]): "I want to work closer to the merchant. I like solving client problems with data, and I can make support faster with automation."
-- The employer cap: this is the second Affirm application, the last one allowed until 2027-01-21 unless you say yes to more ([2]).
+- The employer cap: this is the second Affirm application, the last one allowed until 2027-01-21 unless you say yes to more ([2] [13]).
 
 ## Sources (Can skip)
 

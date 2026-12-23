@@ -327,7 +327,8 @@ window.DATA_FILES = {
     "data/guide/ai-rounds.js",
     "data/guide/support-chains-deploy.js",
     "data/guide/support-chains-web.js",
-    "data/guide/support-chains-base.js"
+    "data/guide/support-chains-base.js",
+    "data/guide/posting-skills.js"
   ],
   "diagrams": [
     "data/diagrams.js"

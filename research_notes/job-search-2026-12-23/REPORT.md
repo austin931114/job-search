@@ -249,7 +249,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 184 | NICE | Product Solution Consultant | 3.0 | Greenhouse | Applied |
 | 185 | ISC (Integrated Specialty Coverages) | Business Systems Analyst III | 3.0 | Greenhouse | Prepared; the form requires signing a no-AI statement |
 | 186 | Evio | Software Engineer (AWS / Python) | 2.8 | Greenhouse | Prepared |
-| 187 | Launchmetrics | Customer Success Manager (talent pool) | 3.0 | Teamtailor | Prepared |
+| 187 | Launchmetrics | Customer Success Manager (talent pool) | 3.0 | Teamtailor | Applied |
 | 188 | Robert Half (client: an energy company) | Systems Business Analyst (contract) | 3.0 | Robert Half (account) | Prepared |
 | 189 | City of Alexandria | HRIS Technician II | 3.0 | governmentjobs (account) | Prepared |
 | 190 | Vultr | Customer Reliability Engineer | 3.4 | Ashby | Prepared |
