@@ -265,7 +265,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "less"
     },
     "q": "A team runs its own DNS server on an EC2 instance. The service is running, and the security group allows inbound TCP port 53 from the VPC. Lookups from other instances time out. What is missing?",
     "o": [
@@ -300,7 +301,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "more"
+      "devops": "more",
+      "support": "more"
     },
     "q": "A client runs `curl` against a server and gets \"Connection refused\" right away. What does this usually mean?",
     "o": [
@@ -335,7 +337,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "more"
+      "devops": "more",
+      "support": "more"
     },
     "q": "A client gets \"Connection timed out\" when it connects to port 443 on an EC2 instance. Which cause fits best?",
     "o": [
@@ -370,7 +373,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "more"
+      "devops": "more",
+      "support": "more"
     },
     "q": "A customer says \"the website is down\". `ping` to the server works. `curl -v https://site` hangs at \"Trying 203.0.113.10:443...\". What have you learned?",
     "o": [
@@ -405,7 +409,8 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
       "devops"
     ],
     "imp": {
-      "devops": "less"
+      "devops": "less",
+      "support": "less"
     },
     "q": "Clients time out connecting to port 443 on a Linux instance. `tcpdump` on the instance shows each client SYN arriving, and nothing sent back. Where are the packets dropped?",
     "o": [
@@ -438,6 +443,9 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "roles": [
       "support"
     ],
+    "imp": {
+      "support": "less"
+    },
     "q": "A customer cannot connect to a new Windows instance with Remote Desktop: the client times out. The security group allows inbound TCP port 22 from the customer's IP address. What should they change?",
     "o": [
       "Add an inbound rule for TCP port 3389 from the customer's IP address",
