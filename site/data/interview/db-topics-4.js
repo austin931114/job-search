@@ -244,6 +244,7 @@
       deep: [
         "An AOF that was cut off at the end in a crash loads anyway, with `aof-load-truncated yes`, the default. Damage in the middle stops the start: keep a copy of the file, then run `redis-check-aof`, first without `--fix`. [[rd_pers]]",
         "Since Redis 7.0 the AOF is several files: a base file, incremental files, and a manifest that lists them. [[rd_pers]]",
+        "Memory is the usual next question. For one object, JSON costs the most memory, then a hash, then a plain string; JSON pays for reading and changing nested fields by path. Among the collections, a sorted set costs the most, because it keeps the order. [[rd_types]]",
         "For a lab task, one primary, one replica and three Sentinels can run on one computer. Write keys, stop the primary, and record which replica took over, how long it took, and whether the last writes survived. [[rd_sent]]"
       ] },
     mongo: {
