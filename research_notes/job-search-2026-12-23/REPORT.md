@@ -237,7 +237,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 172 | Maven Clinic | Client Success Operations Manager | 3.1 | Greenhouse | Applied |
 | 173 | Infinitive | Data Engineer (Temporal & Apache Kafka) | 3.2 | JazzHR | Prepared |
 | 174 | Cordance | Customer Support Specialist | 3.1 | Greenhouse | Applied |
-| 175 | Shift5 | Revenue Operations Specialist | 3.1 | Greenhouse | Prepared |
+| 175 | Shift5 | Revenue Operations Specialist | 3.1 | Greenhouse | Applied |
 | 176 | Lone Wolf Technologies | Customer Success Manager - MLS & Associations | 3.2 | Lever | Applied |
 | 177 | Metropolitan Washington Airports Authority | Public Safety Financial and Procurement Analyst | 3.1 | Workday (sign-in) | Prepared |
 | 178 | Lattice | GTM Engineer (Temporary) | 3.1 | Greenhouse | Prepared |

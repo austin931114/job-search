@@ -1,0 +1,151 @@
+# Interview Intel: Carrot, Business Intelligence Analytics Engineer
+
+**URL:** https://job-boards.greenhouse.io/carrotfertility/jobs/6144245004
+**Legitimacy:** High Confidence
+**Report:** [055](../reports/055-carrot-2026-12-21.md)
+**Tracker:** #55, score 4.4/5, status Applied (as of 2026-12-23); applied 2026-12-22 ([3], [4])
+**Researched:** 2026-12-23
+**Sources:** 4 Glassdoor reviews (read as search summaries; all for other Carrot jobs, none for BI or analytics engineering), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 9 employer pages, 9 news and other (4 candidate reports in all, 3 of them from 2025 or 2026); plus 4 source entries that are files in this repository
+**Audiences covered:** recruiter-screen, hiring-manager, panel-mixed, peer-tech
+**Evidence strength:** Medium: the posting prints this job's four steps and their lengths, but no candidate report covers a BI or analytics engineer job at Carrot, so what each round asks is inferred.
+
+## The 15-minute version (More important)
+
+- The loop is Carrot's own word: a 30-minute recruiter screen, a 45-minute hiring manager interview, 45-minute cross-functional panel interviews, and a 60-minute performance task (as of 2026-11-19; [1]). What each round asks is [inferred from JD]: no candidate report exists for a BI job at Carrot (as of 2026-12-23; [22]).
+- The task to practice: 60 minutes of SQL with joins, CTEs and window functions on a table shaped like members or claims, then a small chart and a short written summary [inferred from JD]. First ask whether it is live or take-home, which tools it uses, and whether AI is allowed; the posting's note on AI welcomes careful use of it ([1]).
+- What decides it: SQL models that are correct and reusable, dashboards that leaders trust, basic statistics, and clear explanations for non-technical partners. All are must-haves in the posting ([1]).
+- Biggest gap: dbt and healthcare data, both nice to have; Tableau is the only BI tool named in your CV (as of 2026-12-21; [3]). Honest answer: "I have not used dbt. I already write tested, documented SQL with data quality checks, which is the core of what dbt does, so I expect to learn it fast."
+- For "why us": BI serves a mission of wider access to fertility and family-building care ([1]), at a time when Carrot is adding AI products on its data: Carrot Intelligence in April 2026 and the Good Answers agent on 2026-12-01 ([9], [16]).
+- Follow up politely after each step: two of four Glassdoor reports for other Carrot jobs mention silence after interviews ([22]) [candidate reports only, 2 of 4].
+
+## Interview steps, in order (More important)
+
+Typical: 4 steps after the application, about 3 hours of live time; time from application to offer not reported (as of 2026-11-19; [1]). The order of the panel and the task is not stated, and the task may come before or after the panel [inferred from JD].
+
+| # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
+|---|------|--------------------------|--------------|---------------|----------|
+| 1 | Recruiter screen | 30 minutes | A recruiter | Mission fit, remote setup, pay [inferred from JD] | [1] employer page; [5] [6] employer pages |
+| 2 | Hiring manager interview | 45 minutes | The hiring manager | Data models you built, dashboards leaders used, how you check a metric [inferred from JD] | [1] employer page |
+| 3 | Cross-functional panel interviews | 45 minutes | Partners from teams that use reports [inferred from JD] | Conflicting requests, metric definitions, urgent analysis [inferred from JD] | [1] employer page |
+| 4 | Performance task | 60 minutes; live or take-home not stated | Not reported | SQL, a chart or small dashboard, a short summary [inferred from JD] | [1] employer page |
+
+- Carrot says it will share context on the team, business priorities, customers and what success looks like during the process (as of 2026-11-19; [1]).
+- Carrot's candidate FAQ says every process starts with a recruiter talk; other steps may include a hiring manager interview, a performance task, leadership and team interviews, and possibly a cross-functional interview (search summary; the page returned 404 on 2026-12-23; [5]). Other Carrot postings use the same format, for example a 30-minute recruiter screen and then a 30 or 45-minute hiring manager interview (search summary; [6]).
+- Glassdoor reports for other Carrot jobs (search summaries): a Data Engineer reached the hiring manager, then got a respectful rejection (June 2025); a candidate did a take-home and no final interview was set up (job and date not shown); a sales enablement candidate heard nothing after a follow-up call was offered (January 2026); one called the process OK, with a sour ending (July 2025) ([22]) [candidate reports only, 4].
+- Real messages come only from @get-carrot.com addresses ([1]). When you applied, Greenhouse said Carrot uses an AI talent matching tool (as of 2026-12-22; [3]).
+
+## What each round tests, and how to prepare (More important)
+
+### Recruiter screen (Less important)
+- What they probe: not reported. Likely why Carrot's mission, remote setup and pay [inferred from JD].
+- Pay: the application recorded no pay answer ([3]); the posted base is $98,000 to $125,000 plus equity, with no bonus (as of 2026-11-19; [1]).
+- Ask what the performance task looks like, and where it falls in the order.
+
+### Hiring manager interview (More important)
+- What they probe [inferred from JD]: a data model you built, a dashboard leaders used, and how you check a metric before it ships. The posting calls the job executional: gather requirements, answer ad hoc and recurring requests, and build the dashboards leaders rely on (as of 2026-11-19; [1]).
+- A strong answer says what one row of each table means, how you tested the totals, who used the dashboard, and which decision it changed. Stories: [Performance] Warehouse performance at Yatta Ops and [Reporting] KPI dashboards for Aden.
+
+### Cross-functional panel interviews (More important)
+- What they probe [inferred from JD]: partners from teams that use reports (finance, customer success, member or clinical operations) ask how you handle requests that conflict, how you define a metric, and how you deliver an urgent analysis.
+- Health data context: Carrot says Carrot Intelligence uses only grouped, de-identified data, and that individual conversations are never shared with employers (as of 2026-04; [9], [15]). Expect a question on reporting health data safely [inferred from JD].
+- A strong answer defines one metric so that two teams get the same number, explains how you rank or push back on requests, and hides small counts in reports that employers see.
+
+### Performance task (More important)
+- Format, tools and AI rules: not reported. Length: 60 minutes ([1]).
+- The must-haves it can test: intermediate to advanced SQL (joins, CTEs, window functions); a BI tool such as Tableau, Looker, DOMO or Power BI; basic statistics (experiment design, hypothesis testing, significance, probability, distributions) (as of 2026-11-19; [1]).
+- Practice, from the evaluation report: a window-function query (running totals, rank within a group), a reusable member or claims data model, and a simple A/B test with a judgment on significance, each with a short write-up under a timer ([3]). For BI rounds at other employers, see the repository study in [23].
+
+## Values and the behavioral round (Less important)
+
+- Stated values: Carrot's careers page lists none (as of 2026-12-23; [8]). Built In lists five names (Customer Obsessed, Change the Game, Own It, Grow Together, Add Humanity), but notes that some such pages are written by AI and not reviewed by the company (search summary; [20]). Unverified: do not name them as Carrot's values in an interview.
+- The posting's own culture words: mission-driven; collaborative, inclusive and values-driven; Flexible Time Off and time to recharge (as of 2026-11-19; [1]).
+- Built In's summaries of employee views mention repeated layoffs, leadership changes and shifting priorities. They come from a third party, may be machine-written, and are unverified; no layoff news was found ([20]).
+- Round style: not reported.
+- Stories to have ready:
+  - [Data Accuracy] Lost rows in the Proptimal extraction pipeline: owning a data problem from start to end.
+  - [Leadership] Technical lead and product owner at Proptimal: turning stakeholder needs into specs.
+  - [Automation] Validation automation at Stampin' Up!: data quality checks that people can trust.
+  - One honest sentence on why fertility and family care matters to you.
+
+## Company facts (Less important; the first three bullets More important)
+
+- (More important) What it sells, and to whom: fertility, pregnancy, hormonal health (menopause, low testosterone), adoption and surrogacy support, sold to employers and large health plans. Founded in 2016 by CEO Tammy Sun; COO Brooke Quinn since 2023; more than 500 employees in eight countries; care in 195+ countries (as of 2026-03-16; [13]). The posting counts more than a thousand employer, health plan and health system customers (as of 2026-11-19; [1]); 2026 launch material says more than 1,500 (search summary; [9]). The two figures conflict.
+- (More important) The team: BI is cross-functional, sits alongside Data Engineering, serves leaders across Carrot, and is building self-service BI (as of 2026-11-19; [1]). Carrot's data engineering postings name Snowflake, Fivetran, dbt, Prefect and AWS; none names the BI tool (search summary, as of 2026-12-23; [7]).
+- (More important) News from 2025 and 2026:
+  - 2025: virtual menopause care early in the year, and Sprints (metabolic health and fertility) in July ([13]); a partnership using Oura and Dexcom wearable data (2025-11-14; [19]).
+  - 2026-04-16: Carrot Intelligence, a proprietary AI platform, with a Global Price Monitoring System that runs AI over claims data to flag billing anomalies, price inflation and fraud ([9], [10], [14], [15]).
+  - Spring 2026: a pelvic floor therapy partnership with Origin (2026-04-30; [11]); OB/GYN visits for rural members (May 2026; [12]); Sprints widened to menopause and metabolic care (2026-05-14; [18]).
+  - 2026-12-01: Good Answers, an AI agent that finds and grades clinical evidence, starting with pregnancy and postpartum ([16], [17]).
+  - No funding round, acquisition or layoff was found for 2025 or 2026 (as of 2026-12-23).
+- Funding: about $114.9M in all through a Series C, per CB Insights ([21]); Healthcare Brew gives only a loose figure ([13]).
+- Business climate: the COO said tariffs hit some manufacturing clients, and federal policy changes made customers unsure (as of 2026-03-16; [13]).
+- Competitors and market context: not reported.
+
+## Five questions to ask (More important)
+
+1. For the recruiter: "What does the 60-minute performance task look like: SQL, a dashboard or a write-up? Which tools, and may I use AI, as your note on AI encourages?" [the posting; [1]]
+2. "Your data engineering postings name Snowflake, Fivetran, dbt and Prefect. Which BI tool does this team use, and who owns the dbt models, BI or Data Engineering?" [the BI tool is never named; [7], [1]]
+3. "Carrot Intelligence and the Global Price Monitoring System run on claims data. Does BI report on them, and how is de-identified data handled in dashboards?" [the April 2026 launch; [9], [10]]
+4. "Carrot now cites more than 1,500 employer and health plan customers. Which recurring customer reports take the most BI time?" [the customer count; [9], [1]]
+5. "How will you measure Good Answers, which launched this month?" [the 2026-12-01 launch; [16]]
+
+## Site topics to study for this job (More important)
+
+Study sheet for the job family: [Analytics engineer or BI engineer](../../site/prepare.html?job=analytics-eng)
+
+In order of importance:
+- More important: [SQL](../../site/subject.html?id=sql) `sql`: joins, CTEs and window functions, the first must-have.
+- More important: [Data modeling](../../site/subject.html?id=model) `model`: models built for correctness, clarity and reuse.
+- More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: dashboards that leaders trust and use.
+- More important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: one definition, the same number for every team.
+- More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the basic statistics must-have.
+- More important: [Data quality](../../site/subject.html?id=quality) `quality`: data quality and documentation are part of the job.
+- More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: the 60-minute performance task.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: results explained to non-technical partners.
+- Less important: [dbt](../../site/subject.html?id=dbt) `dbt`: nice to have, and named in the posting.
+- Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: two teams with two numbers.
+- Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: two of the BI tools the posting lists.
+- Less important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: another listed tool; go deeper only if Carrot uses it.
+- Less important: [Analytics and BI interviews, round by round](../../site/subject.html?id=rounds-data) `rounds-data`: timed tasks and the rules on AI at other employers.
+- Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: an ad hoc request about a number that moved.
+- Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: its de-identification and small cell terms fit health data.
+- Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: Snowflake is in Carrot's data engineering postings.
+
+Missing from the site:
+- Benefits and claims data for BI: members, eligibility, claims and plan sponsors, and per-member metrics in employer reports. Carrot sells to employers and health plans and runs AI over claims data ([1], [10]); no subject covers claims or eligibility data.
+
+## Gaps and how to answer them (Less important)
+
+- dbt (nice to have, missing; [3]): "I have not used dbt. My SQL work already has tests and documentation: my Great Expectations checks at Stampin' Up! cut validation time 50%. dbt is SQL plus tests and docs, so I would learn it fast." Read up on dbt models, tests, sources and docs before the panel.
+- Healthcare or regulated data (nice to have, missing; [3]): the closest is cybersecurity vulnerability (CVE) data at CrowdStrike. "I have not worked with health data. I would follow your rules on grouped, de-identified reporting from day one."
+- BI tools (partial; [3]): Tableau is in your skills, and you built KPI dashboards for Aden; no Looker, DOMO or Power BI. The posting never names Carrot's tool, so ask.
+- The 60-minute performance task (flag; [3]): practice a timed SQL and short write-up exercise.
+- High-growth experience (partial; [3]): a pre-launch startup (Proptimal) and an open-source AI company (Aden).
+
+## Sources (Can skip)
+
+Compiled from research_notes/Employer interview cards Acquia to ELLKAY/group-4-canvas-capital-one-carrot-chainguard-chooch.md (researched 2026-12-23). Glassdoor refused automated page reads (HTTP 403) on 2026-12-23, so every Glassdoor claim rests on search-result text.
+
+1. Carrot, "Business Intelligence Analytics Engineer" (Greenhouse posting), https://job-boards.greenhouse.io/carrotfertility/jobs/6144245004, updated 2026-11-19, read 2026-12-23 through the saved copy in [2]. employer page
+2. Repository file: career-data/jds/055-2026-12-21_carrot_business-intelligence-analytics-engineer.md (saved copy of [1], fetched 2026-12-21 from the Greenhouse API), read 2026-12-23.
+3. Repository file: career-data/reports/055-carrot-2026-12-21.md (evaluation report, 2026-12-21; status line 2026-12-22), read 2026-12-23.
+4. Repository file: career-data/data/applications.md, row 55 (tracker), read 2026-12-23.
+5. Carrot, Candidate FAQs, https://get-carrot.com/carrot-careers/candidate-faq, search-result text only; returned 404 when opened on 2026-12-23. employer page
+6. Carrot, job board on Greenhouse (other postings with the same step format), https://job-boards.greenhouse.io/carrotfertility, search-result text only, seen 2026-12-23. employer page
+7. Carrot, data engineering postings on Greenhouse, for example https://job-boards.greenhouse.io/carrotfertility/jobs/5686409004, search-result text only (stack named across several postings), seen 2026-12-23. employer page
+8. Carrot, careers page, https://get-carrot.com/company/careers, read 2026-12-23. employer page
+9. Carrot blog, "Carrot unveils Carrot Intelligence", https://web.get-carrot.com/blog/carrot-intelligence, April 2026, search-result text only, seen 2026-12-23. employer page
+10. Carrot blog, Global Price Monitoring System, https://www.get-carrot.com/blog/global-price-monitoring-system, 2026, search-result text only, seen 2026-12-23. employer page
+11. Carrot blog, Origin partnership, https://www.get-carrot.com/blog/carrot-partners-with-origin-to-deliver-integrated-pelvic-floor-therapy, 2026-04-30, search-result text only, seen 2026-12-23. employer page
+12. Carrot blog, rural OB/GYN care, https://www.get-carrot.com/blog/carrot-tackles-rural-americas-fertility-care-access-crisis, May 2026, search-result text only, seen 2026-12-23. employer page
+13. Healthcare Brew, interview with Carrot's COO, https://www.healthcare-brew.com/stories/2026/03/16/carrot-fertility-coo-fertility-benefits-company, 2026-03-16, read 2026-12-23. news
+14. HIT Consultant, Carrot Intelligence launch, https://hitconsultant.net/2026/04/16/carrot-intelligence-launch-ai-fertility-fraud-clinical-care/, 2026-04-16, search-result text only, seen 2026-12-23. news
+15. Fierce Healthcare, "Carrot launches proprietary AI platform", https://www.fiercehealthcare.com/digital-health/carrot-launches-proprietary-ai-platform-personalized-fertility-family-care, April 2026, search-result text only, seen 2026-12-23. news
+16. MedCity News, "Carrot launches AI agent to support pregnancy and postpartum", https://medcitynews.com/2026/12/01/carrot-launches-ai-agent-to-support-pregnancy-and-postpartum/, 2026-12-01, search-result text only, seen 2026-12-23. news
+17. HLTH, "Carrot launches evidence-graded AI agent for pregnancy and postpartum care", https://hlth.com/insights/news/carrot-launches-evidence-graded-ai-agent-for-pregnancy-and-postpartum-care, 2026-12-02, search-result title only, seen 2026-12-23. news
+18. HIT Consultant, Carrot Sprints for menopause and metabolic health, https://hitconsultant.net/2026/05/14/carrot-fertility-sprints-menopause-metabolic-health/, 2026-05-14, search-result text only, seen 2026-12-23. news
+19. HIT Consultant, "Carrot partners with Oura and Dexcom", https://hitconsultant.net/2025/11/14/carrot-partners-with-oura-and-dexcom-to-power-metabolic-fertility-health-with-biometric-data/, 2025-11-14, search-result title only, seen 2026-12-23. news
+20. Built In, Carrot Fertility culture and values page, https://builtin.com/company/carrot-fertility/faq/culture-values, search-result text only, seen 2026-12-23 (possibly machine-written, not reviewed by Carrot). news and other (third party)
+21. CB Insights, Carrot Fertility, https://www.cbinsights.com/company/carrot-fertility, search-result text only, seen 2026-12-23. news and other (aggregator)
+22. Glassdoor, Carrot Fertility interview reviews (4 reviews for other jobs, search-result text only), https://www.glassdoor.com/Interview/Carrot-Fertility-Interview-E2522490-RVW102167033.htm, https://www.glassdoor.com.hk/Interview/Carrot-Fertility-Interview-E2522490-RVW102072009.htm and https://www.glassdoor.com.mx/Entrevista/Carrot-Fertility-Entrevista-E2522490-RVW101999696.htm, seen 2026-12-23. candidate reports
+23. Repository files: research/32-bi-analytics-engineer-interviews-2026-12-22.md and research_notes/bi-ae-interviews-2026-12-22/accounts.tsv (BI and analytics engineer rounds across employers, 2026-12-22).

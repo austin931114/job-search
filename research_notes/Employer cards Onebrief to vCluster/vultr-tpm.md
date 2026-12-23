@@ -101,7 +101,7 @@ Vultr names three values: passion, collaboration and education. No rubric is pub
 
 ### Cited Findings
 - Values of passion, collaboration and education; a remote-first company (read in a browser on 2026-12-23; `employer-hiring-facts.md`, line 256; [Vultr careers](https://www.vultr.com/company/careers/)).
-- The site's program manager guide notes that most employers that publish their process use structured behavioral and hypothetical questions answered with real examples (`site/data/guide/pm.js`, "How these employers hire program managers"; Vultr is not among them).
+- The site's program manager guide sorts interview questions into three kinds (behavioral, hypothetical or situational, and knowledge or functional) and notes that Amazon and Google, which publish the most about their process, both ask for real examples in the STAR form (`site/data/guide/pm.js`, "How these employers hire program managers"; Vultr is not among the employers it covers).
 
 ### Inferences
 - Stories to prepare: intake and prioritization with more requests than people; keeping several teams aligned on one status; building a tracking system or process from nothing; learning a new technical domain fast enough to plan the work.
@@ -149,7 +149,7 @@ Ask about the intake sources, the architect pool, the tools, the handoff to deli
 Study program craft first (planning, stakeholders, risk, requirements), then the data center basics that let you schedule design work. Coding can be skipped on thin evidence. The data center design process itself is not on the site.
 
 ### Cited Findings
-- The site covers rack density, liquid and direct-to-chip cooling and bills of materials in its data center capacity and program guides, and RACI and kanban in the program guide (search of `site/data/` on 2026-12-23). It has no material on the design phases (basis of design, schematic design, design development, construction documents), and no mention of Smartsheet.
+- The site covers rack density, liquid and direct-to-chip cooling and bills of materials in its data center capacity guide, its program guide and its term lists, and RACI and kanban in the program guide (search of `site/data/` on 2026-12-23). It has no material on the design phases (no match for basis of design, schematic design, design development or construction documents), and no mention of Smartsheet.
 - Can skip evidence: one January 2026 Vultr report says the technical part had no puzzles [candidate reports only], and the posting asks for no coding.
 
 ### Inferences
