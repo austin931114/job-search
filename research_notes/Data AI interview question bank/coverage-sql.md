@@ -529,21 +529,19 @@ Suggested order of work, by what each row is worth:
 
 The coding guide had a second pass and now has 38 topics and 77 drills, with the new file `coding-topics-5.js`. The 7 rows that section 5 left Shallow were scored again against the files as they are now, with the same rules. No item that a Covered row relied on was removed (checked: the coding and dataeng topics named in section 5 and snow-07 are all still there).
 
-**Final counts, out of 86 scored rows (SQL-044 is not scored): 85 Covered, 1 Shallow, 0 Missing.** Before any new guide: 52, 31 and 3. After section 5: 79, 7 and 0.
+**Final counts, out of 86 scored rows (SQL-044 is not scored): 86 Covered, 0 Shallow, 0 Missing.** Before any new guide: 52, 31 and 3. After section 5: 79, 7 and 0. SQL-018 was scored last, after `dataeng#sfchange` gained the REVOKE material.
 
 | ID | Section 5 | Final | Item |
 |---|---|---|---|
 | SQL-007 | Shallow | Covered | coding#fanout (COUNT(1) = 5 beside COUNT(*) and COUNT(b.k), tested), and the new COUNT(1) drill in coding-practice.js |
 | SQL-013 | Shallow | Covered | coding#history (ROWS BETWEEN 3 PRECEDING AND 1 PRECEDING, judged only when the frame count is 3, NULL for an empty frame; follow-up on the dashboard) |
-| SQL-018 | Shallow | Shallow | snow-07 (granting only); no item for these roles covers REVOKE or auditing grants |
+| SQL-018 | Shallow | Covered | dataeng#sfchange (SHOW GRANTS ON TABLE, TO ROLE, OF ROLE, TO USER and SHOW FUTURE GRANTS; REVOKE on all tables and on future tables, then a test as a user with only that role; why someone can still read after a REVOKE: another role, PUBLIC, ownership, a future grant; a drill), and the same case as a practice item in dataeng-practice.js |
 | SQL-040 | Shallow | Covered | coding#history (today against the product's own earlier average, empty days as 0 or not, top 5 departments with RANK and ties) |
 | SQL-045 | Shallow | Covered | coding#history (LAG per copy, IS DISTINCT FROM for the first event, share by branch from the copies table, saved as a dbt singular test) |
 | SQL-051 | Shallow | Covered | coding#debug (the fourth fault: a filter on ts, or a function around the partition column, reads every partition; tested with EXPLAIN) |
 | SQL-062 | Shallow | Covered | coding#reconcile (one row per id with ROW_NUMBER on both sides, then a FULL OUTER JOIN with a status; refunds, cents, currency, month edge, tolerance) |
 
-Still not Covered:
-
-- **SQL-018 (Shallow).** Taking rights away is still not taught to the data roles. No item covers REVOKE, listing who holds what (SHOW GRANTS), or access that survives a revoke through another role, PUBLIC, ownership or a future grant. The fix in section 3, item 18 still applies: a quiz beside snow-07 in `site/data/q/cloud.js`, subject `warehouse`.
+Still not Covered: none. SQL-018 was the last row. `dataeng#sfchange` now teaches taking rights away and finding the path that still gives access. It is tagged for data-ai, the row's role. Keeping grants in code is the only part of section 3, item 18 that it does not cover. That was a natural next step, not a reported follow-up, so it does not count against the score.
 
 Also fixed in the second pass: the Hive wording in coding#debug noted in 5.5. It now says that from Hive 3.0.0 the PARTITION() clause may be left out and the partition columns still come last, which matches the Hive manual.
 
