@@ -10,7 +10,7 @@
 **Evidence strength:** Weak: the county publishes its hiring steps, but no candidate report covers an IT job at Loudoun; the questions here are inferred from the posting and from two Prince William County IT reviews.
 **Process in one line:** the posting was listed as Continuous but closed at 8:20 AM Eastern on 2026-12-21; by the county's guide, HR screens within about 3 days of a close and puts everyone who meets the minimum on the eligible list, the PRCS hiring manager may take up to two weeks after the close to pick whom to interview, some jobs add a phone screen, then one or more panels with PRCS staff, HR and stakeholders, then fingerprint, criminal, credit and DMV checks, 3 references and a formal offer (no candidate report covers an IT job at Loudoun).
 **Study first:** [County IT interviews: the application, the panel and the checks](../../site/subject.html?id=rounds-it), [Windows accounts, PCs and the IT service desk](../../site/subject.html?id=it-desk), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories)
-**Biggest risk:** the posting closed early, so the shortlist is drawn from applications already in, and report 052 lists internal IT support years, RecTrac and ServiceNow as gaps against a minimum of four years of related technical experience.
+**Biggest risk:** the posting closed five days after it opened, so the shortlist comes from applications already in, and a panel will probe the gaps report 052 lists: internal IT support years, RecTrac and ServiceNow.
 
 ## The 15-minute version (More important)
 

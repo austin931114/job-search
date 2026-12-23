@@ -837,7 +837,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "A popular action, tj-actions/changed-files, was compromised in March 2025 (CVE-2025-30066). It is the standard reason to pin each action to a full commit SHA instead of a tag, and since August 2025 admins can require that by policy.",
           "The block on `pull_request_target` in public repositories (December 2026) is in \"Secrets in a pipeline, and OIDC\"; since v7 (June 2026, backported in July 2026), `actions/checkout` also refuses a fork's code under that trigger.",
-          "For repositories created, renamed or transferred after July 15, 2026, the OIDC `sub` claim includes IDs; older repositories keep the old form unless an owner opts in. An AWS trust policy written for the old `repo:owner/name` pattern then stops matching, and the deploy fails with AccessDenied."
+          "For repositories created, renamed or transferred after July 15, 2026, the OIDC `sub` claim includes IDs. An AWS trust policy written for the old `repo:owner/name` pattern then stops matching, and the deploy fails with AccessDenied. Older repositories keep the old form unless an owner opts in."
         ],
         "tier": "more"
       },
@@ -1248,7 +1248,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "h": "Most likely to come up",
         "ul": [
-          "Spark 4.0 (May 2025) turned ANSI mode on by default: a bad cast, an overflow or an array index out of range now fails the job instead of returning null. \"Spark: how a job runs and why it fails\" covers how a Spark job fails. Spark 4.0 also needs Java 17 or 21 and Scala 2.13.",
+          "Spark 4.0 (May 2025) turned ANSI mode on by default: a bad cast, an overflow or an array index out of range now fails the job instead of returning null. Spark 4.0 also needs Java 17 or 21 and Scala 2.13. To read the failed job itself, see \"Spark: how a job runs and why it fails\".",
           "AWS Glue 6.0 (August 21, 2026) runs Spark 4.1.1 with Python 3.13, Java 17 and Scala 2.13, so a job moved from Glue 5 gets ANSI mode. Clean the data or use `try_cast`, and set `spark.sql.ansi.enabled=false` only as a short-term step. Glue 6.0 also removed EMRFS, so `s3://` paths go through S3A, and JARs built for Scala 2.12 must be rebuilt.",
           "Spark 4.1 (December 2025) added Spark Declarative Pipelines, the open-source framework that Databricks' Lakeflow pipelines (formerly Delta Live Tables) build on, and Real-time Mode for millisecond streaming; the old Continuous trigger is now legacy.",
           "Kafka 4.0 (March 2025) runs only in KRaft mode, with no ZooKeeper, and made the new consumer rebalance protocol (KIP-848) generally available. A consumer opts in with `group.protocol=consumer`, because the default is still `classic` (Kafka 4.4, as of December 2026). \"Kafka: partitions, consumer groups, lag and delivery\" has the details."
@@ -1270,6 +1270,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "After a move to Spark 4, a job that ran for years fails on a cast. Why?",
         "a": "Spark 4.0 turned ANSI mode on by default, so a bad cast or an overflow stops the job instead of giving null. Fix the data or use `try_cast`, and turn ANSI mode off only as a short-term step."
+      },
+      {
+        "q": "A customer moves a Glue job from Glue 5.1 to Glue 6.0, and it now fails with `NoSuchMethodError` from a custom JAR. What do you check?",
+        "a": "Glue 6.0 moved to Scala 2.13 and Spark 4.1, so a JAR built for Scala 2.12 fails; rebuild it for Scala 2.13 and Spark 4.1. Also remove EMRFS settings, because Glue 6.0 has only S3A, and look for ANSI mode errors in the SQL."
       }
     ],
     "sources": [
@@ -1349,15 +1353,15 @@ window.GUIDE = (window.GUIDE || []).concat([
     "when": "About 3 minutes",
     "summary": [
       "Snowflake blocks sign-in with a password alone from August to October 2026, account by account.",
-      "Delta Live Tables is now Lakeflow Spark Declarative Pipelines.",
+      "Delta Live Tables is now called Lakeflow pipelines.",
       "The Iceberg v3 spec is complete."
     ],
     "blocks": [
       {
         "h": "Most likely to come up",
         "ul": [
-          "Snowflake is ending sign-in with a password alone: from August to October 2026 it is blocked for all users, service users included, account by account. Tools should use key pairs, OAuth or SSO, so a nightly load that fails at sign-in may be using a password.",
-          "Delta Live Tables is now Lakeflow Spark Declarative Pipelines, as \"Cloud data platforms\" notes; the Python API is `from pyspark import pipelines as dp`, and old `import dlt` code still runs.",
+          "Snowflake is ending sign-in with a password alone, account by account from August to October 2026 (the dates may be extended). People then need MFA or SSO, and service users can't use a password at all: tools sign in with a key pair, OAuth, a programmatic access token or workload identity federation. So a nightly load that fails at sign-in may still be using a password.",
+          "Delta Live Tables is now called Lakeflow pipelines, and old code still runs. The new Python API is `from pyspark import pipelines as dp`, with `@dp.table` for streaming tables and `@dp.materialized_view` for materialized views; it matches Apache Spark Declarative Pipelines, which Lakeflow pipelines build on.",
           "The Iceberg v3 spec is complete: deletion vectors (deleted rows kept as a bitmap instead of extra delete files), row lineage, a variant type for semi-structured data and nanosecond timestamps. Version 4 is still being designed."
         ],
         "tier": "more"
@@ -1367,7 +1371,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "ul": [
           "A new Snowflake standard warehouse is Gen2 by default where Gen2 exists, as \"Query speed and warehouse cost\" says; existing warehouses stay Gen1.",
           "Databricks Lakebase, a managed Postgres, has been generally available on AWS since January 2026, and Community Edition gave way to the serverless Free Edition.",
-          "Delta Lake 4.0 (September 2025) runs on Spark 4.0 with a VARIANT type, and Apache Polaris, an Iceberg REST catalog, became a top-level Apache project in February 2026."
+          "Delta Lake 4.0 (June 2025) runs on Spark 4.0 with a VARIANT type, and Apache Polaris, an Iceberg REST catalog, became a top-level Apache project in February 2026."
         ],
         "tier": "less"
       }
@@ -1375,16 +1379,18 @@ window.GUIDE = (window.GUIDE || []).concat([
     "check": [
       {
         "q": "A dbt job against Snowflake fails at sign-in in September 2026. What is your first guess?",
-        "a": "The job's user signs in with a password alone, which Snowflake blocks from August to October 2026, account by account. Move it to key-pair authentication or OAuth."
+        "a": "The job's user signs in with a password alone, which Snowflake blocks from August to October 2026, account by account. Make it a service user that signs in with a key pair or OAuth."
       }
     ],
     "sources": [
       { "title": "Snowflake: MFA rollout", "url": "https://docs.snowflake.com/en/user-guide/security-mfa-rollout", "why": "The phases that end password-only sign-in." },
+      { "title": "Snowflake: overview of authentication", "url": "https://docs.snowflake.com/en/user-guide/security-authentication-overview", "why": "Which methods suit service-to-service sign-in." },
       { "title": "Snowflake 2026_03 bundle: Gen2 by default", "url": "https://docs.snowflake.com/en/release-notes/bcr-bundles/2026_03/bcr-2250", "why": "New standard warehouses are Gen2." },
       { "title": "Databricks: where is DLT", "url": "https://docs.databricks.com/aws/en/ldp/where-is-dlt", "why": "The rename and the new Python API." },
       { "title": "Apache Iceberg spec", "url": "https://iceberg.apache.org/spec/", "why": "What v3 adds." },
       { "title": "Databricks Lakebase release notes", "url": "https://docs.databricks.com/aws/en/release-notes/lakebase/", "why": "General availability on AWS." },
-      { "title": "Delta Lake 4.0", "url": "https://delta.io/blog/2025-09-25-delta-lake-40/", "why": "Spark 4.0 and VARIANT." }
+      { "title": "Delta Lake 4.0.0 release", "url": "https://github.com/delta-io/delta/releases/tag/v4.0.0", "why": "June 2025, built on Spark 4.0, with VARIANT." },
+      { "title": "Apache Polaris graduates", "url": "https://polaris.apache.org/blog/2026/02/19/apache-polaris-graduates-to-top-level-project/", "why": "Top-level project, February 19, 2026." }
     ]
   },
   {
@@ -1405,7 +1411,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Python 3.9 (October 2025) and 3.10 (October 2026) reached end of life. pandas 3.0 needs 3.11 or newer, and NumPy 2.5 supports only 3.12 to 3.14 (as of December 2026).",
-          "pandas 3.0 (January 2026) always uses Copy-on-Write, as \"Practical Python\" says: a chained assignment such as `df[mask][\"y\"] = 0` never changes `df` and warns with ChainedAssignmentError, so assign with one `.loc` call.",
+          "pandas 3.0 (January 2026) always uses Copy-on-Write, so a chained assignment such as `df[\"y\"][mask] = 0`, which changed `df` in pandas 2, now changes nothing and warns with ChainedAssignmentError, and SettingWithCopyWarning is gone. \"pandas for analyst tests: merge, groupby and the fan-out check\" shows the one-call `.loc` fix, tested in pandas 3.1.2 and 2.2.2.",
           "pandas 3.0 stores text in a new `str` dtype, with NaN for missing values, so code that looks for `object` dtype to find text columns needs a change."
         ],
         "tier": "more"
@@ -1414,7 +1420,7 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Good to know",
         "ul": [
           "The free-threaded build of Python, without the GIL (the lock that lets only one thread run Python code at a time), has been officially supported since 3.14 (October 2025); the normal build still has the GIL.",
-          "Python 3.15 (October 2026) added lazy imports and made UTF-8 the default text encoding.",
+          "Python 3.15 (October 2026) added explicit lazy imports, written with the new `lazy` keyword, and made UTF-8 the default text encoding.",
           "Polars 2.0 (October 2026) runs lazy queries on its streaming engine by default, and OpenAI announced in March 2026 that it will buy Astral, the maker of uv and Ruff."
         ],
         "tier": "less"
@@ -1422,8 +1428,8 @@ window.GUIDE = (window.GUIDE || []).concat([
     ],
     "check": [
       {
-        "q": "Old pandas code runs `df[df.status == \"late\"][\"flag\"] = 1` and nothing changes. Why?",
-        "a": "In pandas 3.0 Copy-on-Write is always on, so the first indexing returns a new object and the assignment never reaches df; pandas warns with ChainedAssignmentError. Write it as one call: `df.loc[df.status == \"late\", \"flag\"] = 1`."
+        "q": "Old pandas code runs `df[\"flag\"][df.status == \"late\"] = 1`. It worked in pandas 2, and in pandas 3 nothing changes. Why?",
+        "a": "In pandas 3.0 Copy-on-Write is always on, so `df[\"flag\"]` behaves as a new object and the assignment never reaches df; pandas warns with ChainedAssignmentError. Write it as one call: `df.loc[df.status == \"late\", \"flag\"] = 1`."
       }
     ],
     "sources": [
@@ -1431,7 +1437,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "What's new in Python 3.14", "url": "https://docs.python.org/3/whatsnew/3.14.html", "why": "The free-threaded build." },
       { "title": "What's new in Python 3.15", "url": "https://docs.python.org/3.15/whatsnew/3.15.html", "why": "Lazy imports and UTF-8." },
       { "title": "What's new in pandas 3.0.0", "url": "https://pandas.pydata.org/docs/whatsnew/v3.0.0.html", "why": "Copy-on-Write and the str dtype." },
-      { "title": "Announcing Polars 2", "url": "https://polars.io/posts/announcing-polars-2/", "why": "The streaming engine by default." },
+      { "title": "Release of Polars 2.0", "url": "https://polars.io/posts/release-polars-2/", "why": "October 6, 2026, with the streaming engine by default." },
       { "title": "OpenAI to acquire Astral", "url": "https://openai.com/index/openai-to-acquire-astral", "why": "The announcement, March 2026." }
     ]
   },

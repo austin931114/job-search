@@ -126,7 +126,7 @@
       see: "design#t-retries" },
 
     { id: "flaky", group: "pipes", imp: "less", title: "A task that fails in 10% of runs",
-      why: "Databricks, in Exponent's list (DE-013). [[b_aced_list]] One report, so Less important, but it tests the habit of measuring before fixing.",
+      why: "Databricks, in the question list from Aced, formerly Exponent (DE-013). [[b_aced_list]] One report, so Less important, but it tests the habit of measuring before fixing.",
       what: "A task that fails now and then has a cause that changes from run to run: a timeout, a resource limit, a clash with another job, or bad input on some days. Find which by comparing failed and good runs before you add retries.",
       q: "A nightly task fails in about 10% of runs. What do you do?",
       a: "First I make sure the failures do no harm while I look: the task is idempotent, and it has a few retries with a delay, so a rerun gives the right data. That is a patch, not a fix. Then I collect the last few months of runs, failed and successful, and compare them. I group the failures by error message, day of the week, start time, input size and worker. Each pattern points somewhere. If they cluster at the same hour, another job is competing for the same table or warehouse. If they follow large inputs, it is memory or a timeout, and the run time creeping up shows it before the failures do. If the error is a connection reset or a 503 from an API, the cause is on the other side, and backoff with a cap is right. If it fails only on certain days, some input on those days breaks a rule, and a data test should catch it before the task does. Then I fix the cause, and I keep an alert in case the failure rate rises again.",

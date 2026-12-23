@@ -1,8 +1,8 @@
-# 46. Data, analytics and AI question bank: the site now answers 581 of 594 reported questions at the depth asked, up from 224, 2026-12-23
+# 46. Data, analytics and AI question bank: the site now answers 584 of 594 reported questions at the depth asked, up from 224, 2026-12-23
 
 ## 1. The short version
 
-668 interview questions reported from 2024 to 2026 were collected for the data, analytics and AI job family, and 594 of them were matched to the study site and scored. The family covers data analyst, senior data analyst, BI analyst, analytics engineer, data engineer (Snowflake included), statistical and data specialist, technology product analyst, AI business analyst, the applied, associate, growth, agentic and enterprise enablement AI engineer titles, and software engineer II or L2. **Before this work the site had 224 Covered, 307 Shallow and 63 Missing. After it, the site has 581 Covered, 13 Shallow and 0 Missing.** The other 74 rows only describe a round, list an employer's topics, carry no date, or come from outside the US, so they were not scored.
+668 interview questions reported from 2024 to 2026 were collected for the data, analytics and AI job family, and 594 of them were matched to the study site and scored. The family covers data analyst, senior data analyst, BI analyst, analytics engineer, data engineer (Snowflake included), statistical and data specialist, technology product analyst, AI business analyst, the applied, associate, growth, agentic and enterprise enablement AI engineer titles, and software engineer II or L2. **Before this work the site had 224 Covered, 307 Shallow and 63 Missing. After it, the site has 584 Covered, 10 Shallow and 0 Missing.** The other 74 rows only describe a round, list an employer's topics, carry no date, or come from outside the US, so they were not scored.
 
 **To study, you don't need this note. Open [the start page](../site/index.html)** and choose the job and the round. The ranked lists are in [Study these first](#8-study-these-first).
 
@@ -364,13 +364,12 @@ Two items have changed since the coverage files were written. The `ana-sql` part
 
 ## 9. Still open
 
-**13 scored rows are still open, all Shallow.** They fall into 3 groups:
+**10 scored rows are still open, all Shallow.** They fall into 2 groups. A review on 2026-12-23 closed a third group, the single BI rows BI-102, BI-107 and BI-140, with a follow-up on `bi#tableau` and the quiz items `dai-ex-13` and `dai-ex-14`.
 
 | Group | Rows | What is asked | Why it is still open | What would close it |
 |---|---|---|---|---|
 | Model internals, lab only | AI-051, AI-052, AI-053, AI-056, AI-085, AI-088, AI-089, AI-090 | LoRA from first principles; quantization; speculative decoding; RoPE; a custom attention variant with its cost; debug a transformer and add a KV cache; batching on one GPU; an API for batched sampling | Asked only by model labs and an LLM core team; Less important for the target titles. `aieng#b-lab`, `b-kv` and `d-cost` give the outline, not the math or the code | Worked math and short code in `aieng#b-lab` and `b-kv`, only if the owner applies to such a team |
 | Single coding rows | PY-002, PY-079 | Drawing a route on a map in a Stripe build; a suffix or trie problem in a Meta AI-allowed round | 1 row each. PY-079 has a senior title, which the owner skips | A drawing step in `coding#apibuild`; a trie drill in `coding#hashmap` |
-| Single BI rows | BI-102, BI-107, BI-140 | A Tableau visual that Power BI lacks; blank IDs when you flag duplicates; flagging anomalies in an Excel dashboard | 1 vendor row each; the main skill is covered | A follow-up on `bi#tableau`; a blank-ID step in `dai-ex-05`; conditional formatting in `dai-ex-11` |
 
 **Left for other sessions** ([site-changes][changes]):
 - **The data verification session's facts and tags:** "WHERE cannot use an alias" in `ana-sql`; the evidence lines of `dai-sql` and `ana-stats`; `ana-pay` at Can skip; the wording on temperature and top-p; Snowflake Gen2 warehouses as the default. The tag proposals in [Tag changes](#6-tag-changes) belong to the same session.

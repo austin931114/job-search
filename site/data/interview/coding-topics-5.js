@@ -461,7 +461,7 @@
             "            if self.waiting_on[t] == 0:",
             "                heapq.heappush(self.ready, (self.prio[t], t))"
           ].join("\n"),
-          note: "Tasks fetch, build (needs fetch), lint (priority 1) and test (needs build) ran as fetch, build, docs, test, lint, where docs was added after build finished with a higher priority (tested). Two tasks that need each other, and a task that needs one never added, never became ready, and a check for tasks still waiting with nothing ready listed all three. `graphlib.TopologicalSorter` has `get_ready` and `done` for this loop, but it raised `ValueError` when a task was added after `prepare()`, so it fits only when every task is known at the start (tested). [[py-graphlib]]" },
+          note: "A smaller priority number runs first, and the default is 0. Tasks fetch, build (needs fetch), lint (priority 1) and test (needs build) ran as fetch, build, docs, test, lint, where docs was added after build finished with priority -1 (tested). Two tasks that need each other, and a task that needs one never added, never became ready, and a check for tasks still waiting with nothing ready listed all three. `graphlib.TopologicalSorter` has `get_ready` and `done` for this loop, but it raised `ValueError` when a task was added after `prepare()`, so it fits only when every task is known at the start (tested). [[py-graphlib]]" },
         { title: "Match records that share any key, with union-find (tested in Python 3.14)",
           code: [
             "import re",
@@ -497,6 +497,8 @@
           note: "crm-1 and shop-7 share an email once case and spaces are cleaned, and help-3 shares only a phone number with shop-7, so all three became one person; a dict keyed on email alone missed help-3 (tested). Union-find keeps a parent for each record: `find` follows parents up to a group's root, and a union points one root at the other. Which source wins each field (the newest, or the most trusted) is a rule to agree on, then a second pass." },
         { title: "Ranking by a key tuple, and the log search (tested in Python 3.14)",
           code: [
+            "from collections import Counter",
+            "",
             "RANKS = '23456789TJQKA'",
             "",
             "def hand_key(cards):                 # ['AS', 'KD', ...]; compare keys with < and ==",
@@ -521,7 +523,7 @@
             "        hits &= set(other)",
             "    return sorted(hits)"
           ].join("\n"),
-          note: "Two pair lost to three of a kind, A-2-3-4-5 lost to the 6-high straight, equal pairs with equal kickers tied, and kings with Q-J-9 beat kings with Q-J-8 (tested, with `from collections import Counter`). For the search, five made-up log lines gave lines 1 and 4 for payment and failed, in order; a version that walks the two sorted lists with two pointers gave the same lines and needs no sets (tested)." },
+          note: "Two pair lost to three of a kind, A-2-3-4-5 lost to the 6-high straight, equal pairs with equal kickers tied, and kings with Q-J-9 beat kings with Q-J-8 (tested). For the search, five made-up log lines gave lines 1 and 4 for payment and failed, in order; a version that walks the two sorted lists with two pointers gave the same lines and needs no sets (tested)." },
         { title: "Less important: a configurable logger, built by composition (tested in Python 3.14)",
           code: [
             "import sys",

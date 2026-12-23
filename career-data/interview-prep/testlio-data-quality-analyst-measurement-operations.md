@@ -5,7 +5,7 @@
 **Report:** [166](../reports/166-testlio-2026-12-23.md)
 **Tracker:** #166, score 3.3/5, status Applied (as of 2026-12-23); applied 2026-12-23 ([2] [3])
 **Researched:** 2026-12-23
-**Sources:** about 10 Glassdoor reviews (7 read directly on 2026-12-23; the rest only as search summaries), 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched), 0 1point3acres or other Mandarin posts ("Testlio 面经" searched once; it returned a Chinese summary of Glassdoor and Trustpilot material), 0 other candidate reports (tester reviews on Trustpilot were seen only through that summary and are not counted), 12 employer pages, 1 news and other (about 10 candidate reports in all, 2 of them from 2025 or 2026; none for a data quality, analytics QA or Dedicated to Client role). Not searched: Blind, Reddit, LeetCode Discuss, Indeed, Trustpilot directly. Also 4 local files and checks.
+**Sources:** about 10 Glassdoor reviews (7 read directly on 2026-12-23; the rest only as search summaries), 0 Blind posts, 0 Reddit threads and 0 LeetCode Discuss posts (none searched), 0 1point3acres or other Mandarin posts ("Testlio 面经" searched once; only a summary of Glassdoor and Trustpilot came back), 0 other candidate reports (Trustpilot tester reviews, seen only in that summary, are not counted), 12 employer pages, 1 news and other (about 10 candidate reports in all, 2 of them from 2025 or 2026; none for a data quality, analytics QA or Dedicated to Client role). Also not searched: Indeed, Trustpilot directly. Also 4 local files and checks.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Medium: Testlio prints its six steps and "3-4 weeks" in the posting, but its about 10 candidate reports (2 from 2025 or 2026) are for testing, engineering and management roles, none for analytics QA.
 **Process in one line:** printed in the posting: application, recruiter interview, hiring manager interview, stakeholder interview, reference checks, then offer and background check, which "typically takes 3-4 weeks"; no test is listed for this role, though two 2025 reports for other Testlio roles had online tests before the interviews.
@@ -15,7 +15,7 @@
 ## The 15-minute version (More important)
 
 - Read the terms first. The form and posting describe an hourly contractor seat: paid weekly in USD through PayPal or Payoneer; contractors pay their own taxes and get no benefits; you supply your own 2023 or newer MacBook plus a test device such as a Chromecast, iPhone or Android phone; the contract runs through 2027-12-31 with a possible extension; and "This is a future opportunity: we're building a pool of candidates for upcoming openings" (as of 2026-12-23; [1] [2] [17]). Pay is not posted, and the form asks an hourly rate.
-- What that means for you: you look for salaried jobs at $80,000 base or more, which is $38.46 an hour at 2,080 hours (as of 2026-12-23; [2]). A contractor also pays self-employment tax (15.3% on most net earnings, both halves of Social Security and Medicare) and their own health insurance ([15]), so a rate that matches your floor must be clearly above $38.46. The posting's benefits list (flexible paid time off, stock options, a learning stipend) seems to describe employees and conflicts with the form; ask which apply ([1]).
+- What that means for you: you look for salaried jobs at $80,000 base or more, which is $38.46 an hour at 2,080 hours (as of 2026-12-23; [2]). A contractor also pays self-employment tax (15.3%, both halves of Social Security and Medicare) and their own health insurance ([15]), so a rate that matches your floor must be clearly above $38.46. The posting's benefits list (flexible paid time off, stock options, a learning stipend) seems to describe employees and conflicts with the form; ask which apply ([1]).
 - What decides it, if you go on: proving that analytics events fire as specified on web, mobile and connected TV. The posting asks you to "Inspect network traffic and API calls with Charles Proxy, Postman, and browser dev tools", find "gaps, duplicates, and anomalies" in logs and session data and "trace each one to its root cause", and write bug reports "an engineer can reproduce without follow-up questions" (as of 2026-12-17; [1]).
 - How Testlio tests: six printed steps over "3-4 weeks", with no test listed ([1]). But two 2025 reports for other roles had tests early: a testing task due in 24 hours, then TestGorilla logic, reading and personality tests with a required score, before the manager interviews (as of 2025-10-09; [13]); and a proctored multi-step exam before any interview, which Testlio's reply called a skills exercise unrelated to the job (as of 2025-02-08; [14]) [candidate reports only].
 - The one exercise to practice: the iPhone "video start" check through Charles Proxy. Put the phone on the same Wi-Fi with the Mac as its proxy, install and trust the Charles root certificate, turn on SSL proxying for the analytics host, play a video, filter the calls, and check the event name, its parameters and that it fires once; then write the defect (title; device, OS and app version; steps; expected against actual; the request as evidence; how often; the metric affected) [inferred from JD]. Testlio's own example defect: a "Video_Start" call that arrived as "video_start" and undercounted unique viewers (undated page, read 2026-12-23; [7]).
@@ -38,9 +38,9 @@ Typical: "our interview process typically takes 3-4 weeks to complete" ([1]); re
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter interview (More important)
-- Reported across Testlio roles: past experience, a self-introduction, why you fit, and time management; depth not described ([14]) [candidate reports only].
-- Likely questions [inferred from JD]: your hourly rate; whether you own a 2023 or newer MacBook and a test device; US business hours; whether you accept contractor terms.
-- Your angle: ask questions 1 and 2 below here, before you invest in later rounds. Ask for the hourly band first; any rate you name should cover your salaried floor after self-employment tax, insurance and unpaid time off (see `hire-agency` and `hire-pay`).
+- Reported for a Software Test Engineer: past experience, a self-introduction, why you fit, and time management; depth not described (as of 2025-10-09; [13]) [candidate reports only].
+- Likely questions [inferred from JD]: your hourly rate, your MacBook and test device, US business hours, and the contractor terms.
+- Your angle: ask questions 1 and 2 here. Ask for the hourly band first; any rate you name should cover your floor after self-employment tax, insurance and unpaid time off (`hire-agency`, `hire-pay`).
 
 ### Hiring manager interview (More important)
 - Reported for other roles: testing assignments that need manual testing and bug-reporting knowledge (software tester, date not shown); a take-home, then a second technical interview "based on the take home assignment and task feedback" (software engineer, dated 2023-03-21) ([14]) [candidate reports only].
@@ -55,25 +55,23 @@ Typical: "our interview process typically takes 3-4 weeks to complete" ([1]); re
 - Your angle: speak to the client in plain words: the metric affected, the cause, and what you need from them.
 
 ### A possible test (Less important)
-- Not listed for this role ([1]). Format reported for a Software Test Engineer in Costa Rica, recruited in September 2025: a group information session, a testing task to finish in 24 hours, a recruiter interview, then TestGorilla logic, reading and personality tests with a required score, then manager interviews, references and a background check; content not described (as of 2025-10-09; [13]) [candidate reports only]. A software engineer was sent a multi-step proctored exam, with long questions on leadership and ethics, before any human contact (as of 2025-02-08; [14]) [candidate reports only]. An older report: a small online test, then a phone interview ([14]) [candidate reports only; older]. A Principal Software Architect posting lists a "Technical Exercise" step ([4]).
+- Not listed for this role ([1]). Reported for other roles in 2025: an information session, a 24-hour testing task and a recruiter interview, then TestGorilla logic, reading and personality tests with a required score before the manager interviews (as of 2025-10-09; [13]); and a proctored multi-step exam with leadership and ethics questions before any human contact (as of 2025-02-08; [14]) [candidate reports only]. Content was not described. A Principal Software Architect posting lists a "Technical Exercise" step ([4]).
 - Your angle: if the recruiter or an email names a test, ask its type, length, pass mark, and whether AI tools are allowed; on TestGorilla, a skipped question counts as wrong (as of 2026-12-23; [15]).
 
 ## Values and the behavioral round (Less important)
 
 - Testlio's six values: Be kind, Fuel the team, Foster inclusion, Make an impact, Give a damn, Challenge forward; and a culture framework called ROAR: Relentless, Open, Adaptive, Resilient (about page, as of 2026-12-23; [5]).
-- The posting's "human skills": "You write bug reports that an engineer can reproduce without follow-up questions"; "You explain technical data issues clearly in written and spoken English"; "You keep digging into a discrepancy until you find the root cause, not just the symptom"; "You manage your own priorities on a remote team and flag blockers as soon as you see them" (as of 2026-12-17; [1]). No report describes a values rubric ([14]).
-- Stories to have ready (story bank): [Data Accuracy] Lost rows in the Proptimal extraction pipeline (root cause, not symptom); [Automation] Validation automation at Stampin' Up! (faster, more reliable checks); [Finance] Excel export verified against IronCalc (checking against a second source); [Community] Guiding the Aden/Hive open-source project (clear written reviews on a remote, asynchronous team).
+- The posting's "human skills" include clear written and spoken English, digging "until you find the root cause, not just the symptom", and flagging blockers early on a remote team (as of 2026-12-17; [1]). No report describes a values rubric ([14]).
+- Stories to have ready (story bank): [Data Accuracy] Lost rows in the Proptimal extraction pipeline (root cause); [Automation] Validation automation at Stampin' Up!; [Finance] Excel export verified against IronCalc (a second source); [Community] Guiding the Aden/Hive open-source project (clear written reviews, remote).
 
 ## Company facts (Less important; the first three bullets More important)
 
-- (More important) What it does: managed crowdsourced testing, "a 100% remote company" whose full-time and freelance teams work in "over 150 countries", with 80,000+ vetted freelance testers (as of 2026-12-23; [5] [9]). The posting calls it "growing, profitable, and cash-strong", with "a 4.7 rating on G2" (as of 2026-12-17; [1]).
-- (More important) The team: the Greenhouse department is "200- Dedicated to Client (DTCs)", an embedded seat with "a major media and entertainment client whose streaming and digital products reach audiences worldwide"; the posting does not name the client, and this card does not guess (as of 2026-12-23; [1] [4]). The analytics service uses "bespoke parser technology" to check calls automatically, and tests geotargeted livestream ads on desktop, mobile and connected devices ([6]).
+- (More important) What it does: managed crowdsourced testing by "a 100% remote company" with teams in "over 150 countries" and 80,000+ vetted freelance testers (as of 2026-12-23; [5] [9]). The posting calls it "growing, profitable, and cash-strong", with "a 4.7 rating on G2" (as of 2026-12-17; [1]).
+- (More important) The team: the Greenhouse department is "200- Dedicated to Client (DTCs)", an embedded seat with "a major media and entertainment client whose streaming and digital products reach audiences worldwide"; the client is not named (as of 2026-12-23; [1] [4]). The analytics service checks calls automatically with "bespoke parser technology" and tests geotargeted livestream ads ([6]).
 - (More important) Leaders: founded in 2012 by Kristel Kruustük (Founder and Board Director) and Marko Kruustük (Founder, Board Observer) ([5]). Summer Weisberg was named CEO on 2026-02-03 after serving as Chief Operating Officer and then interim CEO; she joined in 2020, and her stated focus is growth, the AI-driven platform and human-in-the-loop testing (as of 2026-02-03; [8]).
-- Products: the LeoAI Engine (2025-09-09), built on 13+ years of testing data, with LeoMatch to match testers to projects ([10]); LeoInsights for QA reporting ([9]); end-to-end testing for AI products (2025-11-04; [11]); in 2026, testing for AI agents (2026-06-03), a new LeoCore platform (2026-07-20) and LeoSuccess, an AI copilot for test cases, plans and issues (2026-10-06) (as of 2026-12-23; [18]).
+- Products: the LeoAI Engine (2025-09-09), built on 13+ years of testing data, with LeoMatch to match testers to projects ([10]); LeoInsights for QA reporting ([9]); end-to-end testing for AI products (2025-11-04; [11]); in 2026, AI agent testing (2026-06-03), a new LeoCore platform (2026-07-20) and the LeoSuccess AI copilot (2026-10-06) (as of 2026-12-23; [18]).
 - Growth: 55% year-over-year bookings growth in the first half of 2026, and the first crowdsourced testing platform listed on the AWS and Microsoft marketplaces (as of 2026-07-29; [19]).
-- Clients named in a growth note: Paramount, PayPal, Clari, Strava, Whatnot and Merck; Hallmark+ is credited with about $1.34 million a year in savings (as of 2026-02-25; [9]).
-- Investors: Altos Ventures, Spring Lake Growth Equity Partners, Techstars Ventures and Vertex Ventures (as of 2026-12-23; [5]).
-- Not found: revenue, and the number of employees as opposed to freelancers (searched 2026-12-23).
+- Clients named in a growth note include Paramount, PayPal, Strava and Merck; Hallmark+ is credited with about $1.34 million a year in savings (as of 2026-02-25; [9]). Investors: Altos Ventures, Spring Lake Growth Equity Partners, Techstars Ventures and Vertex Ventures (as of 2026-12-23; [5]).
 
 ## Five questions to ask (More important)
 
@@ -82,7 +80,6 @@ Typical: "our interview process typically takes 3-4 weeks to complete" ([1]); re
 3. How is the work split between Testlio and the client's Measurement Operations team: who writes the tracking specification, who triages defects, and who signs off a release? [[1]]
 4. Which platforms take most of the time: web, iOS, Android, or connected TV such as Roku, Apple TV or Chromecast? [[1] [7]]
 5. Which analytics tools and debuggers does the client use, and does a parser already check calls automatically? [[6]]
-- Spare: how do you measure the validation team's quality: escaped defects, time to detect, coverage of the specification? [the posting asks for data quality reporting; [1]]
 
 ## Site topics to study for this job (More important)
 
@@ -97,29 +94,29 @@ Study sheet for the job family: [Data analyst](../../site/prepare.html?job=data-
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [How to search for a fault, out loud](../../site/subject.html?id=method) `method`: reproducible bug reports, and the root cause, not the symptom.
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: raw logs and session data, and AI in testing.
 - More important: [Staffing agency calls, contracts and rates](../../site/subject.html?id=hire-agency) `hire-agency`: hourly contractor terms; its "1099 contract" term covers self-employment tax and insurance ([15]).
-- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`, [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other` and [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: two 2025 reports for other Testlio roles had tests before the interviews, one of them TestGorilla logic, reading and personality tests with a required score ([13], [14]).
+- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`, [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other` and [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: two 2025 reports for other Testlio roles had tests before the interviews, including TestGorilla logic, reading and personality tests ([13], [14]).
 - Less important: [SQL](../../site/subject.html?id=sql) `sql` and [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: finding duplicates in session data at scale.
 - Less important: [It stops halfway, fails sometimes, or works only here](../../site/subject.html?id=patterns) `patterns`: events that fire only sometimes.
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics` and [Statistics and experiments](../../site/subject.html?id=stats) `stats`: what a dashboard drop means.
 - Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: an hourly rate is asked.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: no reports either way for this role; the 2025 logic and reading tests were TestGorilla's ([13]).
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`.
-- Less important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: CTV ad prices, the 24% of CTV spend that could not be measured in Q3 2026, video viewability and the Media Rating Council, for "What do you know about our industry?" at a media client (added to the site 2026-12-23).
+- Less important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: CTV ad prices, unmeasured CTV spend and video viewability, for "What do you know about our industry?" at a media client (added to the site 2026-12-23).
 - Can skip: none. No report shows that a Testlio round leaves any of these out.
 
 Missing from the site (site search, 2026-12-23; [16]):
-- Analytics tagging and event validation: tracking specifications, event names and parameters, case and spelling errors, missing calls, the expected order of video events. "Raw clickstream to dashboards" (`pipes`) now covers duplicate events (dedupe by event id) and a schema check, from the pipeline side.
+- Analytics tagging and event validation: tracking specifications, event names and parameters, case and spelling errors, missing calls, the expected order of video events. `pipes` covers duplicate events and a schema check only from the pipeline side.
 - Charles Proxy setup: SSL proxying, installing and trusting the root certificate on iOS and Android, throttling. Only the "Certificate pinning" term touches it.
-- Connected TV testing: Roku, Apple TV, Chromecast and Fire TV, and how to proxy them. "Connected TV" appears only in ad tech text (`adtech`, and `ind-ad` for CTV prices, unmeasured spend and consent dates), not in anything on testing.
+- Connected TV testing: Roku, Apple TV, Chromecast and Fire TV, and how to proxy them. "Connected TV" appears only in ad tech text (`adtech`, `ind-ad`), not in anything on testing.
 - Media analytics platforms: Adobe Analytics and its media analytics, Google Analytics 4, Segment, Amplitude, Nielsen. An outside reference: Adobe's "Test 1: standard playback" validation page ([12]).
 - Contractor pay through payment platforms such as PayPal and Payoneer: `hire-agency` covers W2, 1099 and self-employment tax, but not payment platforms.
 
 ## Gaps and how to answer them (Less important)
 
-- Analytics and measurement on web, mobile and connected TV (core duty; missing; [2]): "I have not tagged media analytics. I validate data for a living: I find where a count goes wrong and why."
-- Charles Proxy and network traffic (required; partial; [2]): Postman, Pytest, Playwright and Cypress are in your CV, and you build APIs with FastAPI; install Charles and run the exercise once before the hiring manager round.
+- Analytics and measurement (core duty; missing; [2]): "I have not tagged media analytics. I validate data for a living: I find where a count goes wrong and why."
+- Charles Proxy and network traffic (required; partial; [2]): install Charles and run the iPhone exercise once before the hiring manager round.
 - Raw logs or session data (required; partial; [2]): the lost-rows root cause, and Kubernetes services you ran with logging and metrics.
-- Your own 2023 or newer MacBook and a test device (required; unknown; [2]): say plainly what you have, and ask which test devices the client work needs.
+- Your own 2023 or newer MacBook and a test device (required; unknown; [2]): ask which test devices the client work needs.
 - Strengths to lead with ([2]): 4+ years with data validation (Great Expectations checks; validation time cut 50%), AI tools in daily work, clear written English in community code reviews, and automation scripts in C#, Bash and SQL.
 
 ## Sources (Can skip)

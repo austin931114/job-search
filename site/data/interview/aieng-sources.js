@@ -109,6 +109,8 @@ window.INTERVIEW = window.INTERVIEW || {};
       c_embed: { g: DOC, t: "Claude API: embeddings (Anthropic offers no embedding model of its own)", u: CL + "build-with-claude/embeddings" },
       c_latency: { g: DOC, t: "Claude API: reducing latency", u: CL + "test-and-evaluate/strengthen-guardrails/reduce-latency" },
       c_inject: { g: DOC, t: "Claude API: mitigate jailbreaks and prompt injections", u: CL + "test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" },
+      c_leak: { g: DOC, t: "Claude API: reduce prompt leak (no method is foolproof)", u: CL + "test-and-evaluate/strengthen-guardrails/reduce-prompt-leak" },
+      c_parallel: { g: DOC, t: "Claude API: parallel tool use (all results in one user message)", u: CL + "agents-and-tools/tool-use/parallel-tool-use" },
       c_prompt: { g: DOC, t: "Claude API: prompting best practices", u: CL + "build-with-claude/prompt-engineering/claude-prompting-best-practices" },
       c_promptov: { g: DOC, t: "Claude API: prompt engineering overview (what to have before you start)", u: CL + "build-with-claude/prompt-engineering/overview" },
       c_retention: { g: DOC, t: "Claude API: API and data retention", u: CL + "manage-claude/api-and-data-retention" },

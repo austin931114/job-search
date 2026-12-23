@@ -19,7 +19,7 @@ Still no Project Manager report from 2025 or 2026. The new sources add two older
 - None.
 
 ### Gaps
-- The FAQ answer that matters most for this candidate (section 4) stays unread.
+- The Defense Department FAQ answers (section 4) stay unread.
 
 ## 2. New candidate reports counted, by site and year
 
@@ -27,7 +27,8 @@ Still no Project Manager report from 2025 or 2026. The new sources add two older
 About 2 new Glassdoor accounts, neither for a Project Manager and neither from 2025 or 2026.
 
 ### Cited Findings
-- Glassdoor, Information Security Analyst, year not shown: 1 (search summary, 2026-12-23; [Glassdoor Tevora interviews](https://www.glassdoor.com.br/Entrevista/Tevora-Perguntas-entrevista-E966150.htm)).
+- Glassdoor, Information Security Analyst, year not shown: 1 (search summary, 2026-12-23; [Glassdoor Tevora interviews](https://www.glassdoor.com.br/Entrevista/Tevora-Perguntas-entrevista-E966150.htm)). Review, 2026-12-23: the report is dated 2022-08-16 on the [analyst interview page](https://www.glassdoor.com/Interview/Tevora-Information-Security-Analyst-Interview-Questions-EI_IE966150.0,6_KO7,35.htm), which also holds 2023 and 2015 analyst reports (the 2015 one asked about a mistake too).
+- Review addition (2026-12-23): two 2026 reports on the [RVW88512068 page](https://www.glassdoor.com/Interview/Tevora-Interview-E966150-RVW88512068.htm): a Winter 2027 SOC internship (dated 2026-12-11: a video interview, a take-home report of security findings and recommendations for a nontechnical client, then a video interview with the SOC director) and an Associate Developer 1 job (dated 2026-09-20: a recruiter check, an interview on AI use, a 4-hour take-home build, a talk with the IT director; about a month, no offer). [candidate reports only] With them the card counts about 15 reports, 3 from 2025 or 2026.
 - Glassdoor, Management Consulting Development Program, 2021: 1 (search summary, 2026-12-23; [Glassdoor program page](https://www.glassdoor.ca/Interview/Tevora-Management-Consulting-Development-Program-Interview-Questions-EI_IE966150.0,6_KO7,48.htm)).
 - A third account (a phone screen built on the job description and the resume; role and year not shown) may be new. A report of a writing question followed by silence matches the 2024 report the first round counted, so it is not counted again (search summary, 2026-12-23).
 - 1point3acres 0, Blind 0, LeetCode 0, Reddit and Indeed not searched.
@@ -74,12 +75,11 @@ Project Manager reports from 2025 or 2026: none found. The CMMC rule (32 CFR 170
 
 ### Inferences
 - Coordinating a Level 2 assessment (scheduling fieldwork, sending evidence requests, handling the client) could be read as "participating" or not. "This includes" names the team and quality assurance as examples, not as a closed list. Only Tevora can say how it reads it.
-- The CAICO's example ("for example a US citizen") suggests that people who are not U.S. citizens may not be eligible for Tier 3 itself and would go the "equivalent" route. Neither source says how a green card holder is treated. For this candidate (green card holder, Taiwan citizen), if the PM role is covered, the equivalent route would likely apply. No published list of equivalents was found, so that route may be slow or unclear in practice.
 - Some C3PAOs appear to require citizenship for assessors as their own policy. That is a company choice, not the rule.
 - The PM sits in a PMO that serves every practice (PCI, SOC, ISO and others), so Tevora may be able to keep a PM off CMMC assessments if needed.
 
 ### Gaps
-- The FAQ answer on non-U.S. citizens; the Defense Department's list of Tier 3 equivalents; how Tevora applies the rule to PMO staff.
+- The Defense Department FAQ answers; its list of Tier 3 equivalents; how Tevora applies the rule to PMO staff.
 
 ## 5. What changes in the first-round notes
 
@@ -88,14 +88,14 @@ Replace "the rule text could not be read" with section 4, sharpen the recruiter 
 
 ### Cited Findings
 - Rule facts: section 4.
-- Sharper recruiter question to replace question 5: "Would this PM role coordinate CMMC Level 2 certification assessments? If so, does Tevora count the PM as taking part under 32 CFR 170.9, and does it accept the Defense Department's Tier 3 equivalent for people who are not U.S. citizens?" Basis: [32 CFR 170.9](https://www.law.cornell.edu/cfr/text/32/170.9).
-- The risk section can say: the CMMC rule has no citizenship requirement, Tier 3 is not a clearance, and the open question is only whether the PM counts as taking part in Level 2 assessments.
+- Recruiter question to replace question 5 (wording set in review on 2026-12-23): "Would this role take part in CMMC Level 2 assessments, and what background investigation would that need?" Basis: [32 CFR 170.9](https://www.law.cornell.edu/cfr/text/32/170.9).
+- The risk section can say: Tier 3 is a background investigation, not a security clearance, and the open question is whether the PM counts as taking part in Level 2 assessments.
 - New question for the card: a mistake you made and what you learned [candidate reports only] (section 3).
 - Built In lists a reposted junior Tevora PM job at $69K to $80K, date not shown; keep the card's pay from the current posting, $72,384 to $85,000 (search summary, 2026-12-23; [Built In](https://builtin.com/job/project-manager/7262813)).
 - Coverage line for the card: 1point3acres 0 (searched), Blind 0 interview posts (searched), LeetCode 0 (searched), Glassdoor about 2 new (none for a PM, none from 2025 or 2026), Reddit and Indeed not searched (blocked).
 
 ### Inferences
-- The first round's call that the clearance risk looks low still holds for the posting itself.
+- The posting itself still names no clearance.
 
 ### Gaps
 - As in section 4.

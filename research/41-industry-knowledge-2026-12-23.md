@@ -100,7 +100,7 @@ These are the Quick review ideas of each industry on the site, word for word wit
 
 - **Data center building nearly doubled in a year** (Less important). The Census Bureau put US data center construction at a seasonally adjusted annual rate of $105.186 billion in October 2026, up 93.9% from October 2025. Northern Virginia had 2,420.2 MW (megawatts) under construction in the first half of 2026, up 16.5% in a year.
 - **Electrical gear and electricians set the pace** (Less important). Deloitte, citing Reuters, says some critical equipment takes about 150 weeks to procure, and owners now buy the longest-lead items, such as transformers, themselves. In a 2026 survey by the Associated General Contractors of America (AGC), 81% of firms with electrician openings had trouble filling them, the most of any craft. Primavera P6, the program that holds the schedule together, is named in 5 of the 9 saved postings.
-- **Costs are rising, and margins are thin** (Less important). From November 2025 to November 2026, AGC counted steel mill products up 38.9% and copper and brass mill shapes up 18.7%, and 40% of the firms in its outlook survey had raised bid prices because of tariffs. Listed US engineering and construction firms keep a net margin of about 6%.
+- **Costs are rising, and margins are thin** (Less important). From November 2025 to November 2026, AGC counted steel mill products up 38.9% and copper and brass mill shapes up 18.7%, figures that the Bureau of Labor Statistics' preliminary data match, and 40% of the firms in its outlook survey had raised bid prices because of tariffs. Listed US engineering and construction firms keep a net margin of about 6%.
 
 ## 4. How it sits on the site
 
@@ -535,7 +535,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `gov_fox5` | [FOX 5 DC: DOGE's official July 4 expiration date leaves a lasting legacy, July 5, 2026](https://www.fox5dc.com/news/doge-july-4-expiration) | July 5, 2026 |
 | `gov_onebrief_d` | [SiliconANGLE: report on Onebrief's $200 million Series D and its purchase of Battle Road Digital, January 13, 2026](https://siliconangle.com/2026/01/13/onebrief-raises-200m-2-15b-valuation-acquires-battle-road-digital) | January 13, 2026 |
 
-### Security and identity (27 sources)
+### Security and identity (48 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/security-identity.md` gives what each source supports.
 
@@ -547,27 +547,48 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `sec_cg_job` | [Chainguard: Technical Support Engineer, AMER East posting, saved December 18, 2026](https://job-boards.greenhouse.io/chainguard/jobs/4728655006) | December 18, 2026 |
 | `sec_tevora` | [Tevora: home page, opened December 23, 2026](https://www.tevora.com/) | December 23, 2026 |
 | `sec_tevora_job` | [Tevora: Project Manager posting, open December 22, 2026](https://jobs.lever.co/tevora/da5652da-afe8-4e3e-8a96-690a31dfe134) | December 22, 2026 |
-| `sec_vrsn` | [Verisign: third quarter 2026 results release on Morningstar, October 22, 2026 (seen only in a search summary)](https://www.morningstar.com/news/business-wire/20261022472995/verisign-reports-third-quarter-2026-results) | October 22, 2026 |
+| `sec_vrsn` | [Verisign: third quarter 2026 results release, filed with the SEC on Form 8-K, October 22, 2026](https://www.sec.gov/Archives/edgar/data/1014473/000101447326000038/q32026earningsrelease.htm) | October 22, 2026 |
+| `sec_vrsn_q1` | [Verisign: first quarter 2026 results release, filed with the SEC on Form 8-K, April 23, 2026](https://www.sec.gov/Archives/edgar/data/1014473/000101447326000019/q12026earningsrelease.htm) | April 23, 2026 |
+| `sec_vrsn_net` | [Verisign: Form 8-K on the .net registry price, August 27, 2026](https://www.sec.gov/Archives/edgar/data/1014473/000101447326000030/vrsn-20260827.htm) | August 27, 2026 |
 | `sec_vrsn_job` | [Verisign: Site Reliability Engineer, AI Platform posting, saved December 18, 2026](https://job-boards.greenhouse.io/verisign/jobs/8010830003) | December 18, 2026 |
 | `sec_exiger_job` | [Exiger: Technical Account Manager posting, December 21, 2026](https://www.exiger.com/careers/?gh_jid=6303893004) | December 21, 2026 |
 | `sec_alarm` | [Alarm.com: Form 8-K Exhibit 99.1, Alarm.com Reports Third Quarter 2026 Results, November 5, 2026](https://www.sec.gov/Archives/edgar/data/0001459200/000145920026000018/ex991earningsreleaseseptem.htm) | November 5, 2026 |
+| `sec_alarm_10k` | [Alarm.com: Form 10-K for 2025, filed February 19, 2026](https://www.sec.gov/Archives/edgar/data/1459200/000145920026000005/alrm-20251231.htm) | February 19, 2026 |
 | `sec_alarm_pm_job` | [Alarm.com: Program Manager, Corporate IT posting, December 9, 2026](https://job-boards.greenhouse.io/alarmcom/jobs/8967031002) | December 9, 2026 |
 | `sec_alarm_devops_job` | [Alarm.com: DevOps Engineer posting, December 2, 2026](https://job-boards.greenhouse.io/alarmcom/jobs/8936184002) | December 2, 2026 |
 | `sec_evolv` | [Evolv Technologies: Form 10-K for fiscal 2025, filed in 2026](https://www.sec.gov/Archives/edgar/data/1805385/000180538526000012/evlv-20251231.htm) | 2026 |
+| `sec_evolv_q3` | [Evolv Technologies: Form 10-Q for the third quarter of 2026, note on commitments and contingencies, filed November 10, 2026](https://www.sec.gov/Archives/edgar/data/1805385/000180538526000058/R19.htm) | November 10, 2026 |
 | `sec_evolv_job` | [Evolv Technology: Customer Success Manager, Sports and Entertainment posting, December 18, 2026](https://apply.workable.com/evolv-technology/j/761ECA3985) | December 18, 2026 |
 | `sec_fedramp15` | [FedRAMP: FedRAMP at 15, Same Mission, Brighter Path, December 9, 2026](https://www.fedramp.gov/2026-12-09-fedramp-at-15/) | December 9, 2026 |
-| `sec_kev` | [CISA: Known Exploited Vulnerabilities Catalog, live page, newest entry December 22, 2026](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | December 22, 2026 |
+| `sec_kev` | [CISA: Known Exploited Vulnerabilities Catalog, live page, 1,867 entries, newest added December 23, 2026](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | December 23, 2026 |
+| `sec_bod` | [CISA: Binding Operational Directive 26-04, Prioritizing Security Updates Based on Risk, June 10, 2026](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk) | June 10, 2026 |
 | `sec_pledge` | [CISA: Secure by Design Pledge, no date shown](https://www.cisa.gov/securebydesign/pledge) | no date on the page |
-| `sec_nvd` | [NIST: NIST updates NVD operations to address record CVE growth, April 2026 (seen only in a search summary)](https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth) | April 2026 |
-| `sec_drift` | [Google Threat Intelligence: Widespread Data Theft Targets Salesforce Instances via Salesloft Drift, August 26, 2025 (seen only in a search summary)](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift) | August 26, 2025 |
-| `sec_rf` | [Recorded Future: AI Is Both Target and Tool for Threat Actors, 2026 (seen only in a search summary)](https://www.recordedfuture.com/research/ai-cyber-threat-trends-2026) | 2026 |
+| `sec_nvd` | [NIST: NIST updates NVD operations to address record CVE growth, April 15, 2026, updated April 17, 2026](https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth) | April 15, 2026 |
+| `sec_drift` | [Google Threat Intelligence: Widespread Data Theft Targets Salesforce Instances via Salesloft Drift, August 26, 2025, updated August 28, 2025](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift) | August 26, 2025 |
+| `sec_rf` | [Recorded Future: AI Is Both Target and Tool for Threat Actors, no date shown, covering July 31, 2025 to July 31, 2026](https://www.recordedfuture.com/research/ai-cyber-threat-trends-2026) | no date on the page |
 | `sec_dnw` | [Domain Name Wire: Verisign sets another registration record, .web sunrise in December, October 22, 2026](https://domainnamewire.com/2026/10/22/verisign-sets-another-registration-record-web-sunrise-in-december/) | October 22, 2026 |
 | `sec_pymnts` | [PYMNTS: article on Thoma Bravo buying Ping Identity, August 4, 2022](https://www.pymnts.com/?p=1368726) | August 4, 2022 |
+| `sec_forgerock` | [ForgeRock: Form 8-K Exhibit 99.1, Thoma Bravo completes its purchase of ForgeRock and combines it into Ping Identity, August 23, 2023](https://www.sec.gov/Archives/edgar/data/1543916/000114036123040969/brhc20057813_ex99-1.htm) | August 23, 2023 |
 | `sec_cso` | [CSO Online: report on the renegotiated CVE contract, March 9, 2026](https://www.csoonline.com/article/4142600/) | March 9, 2026 |
 | `sec_recap` | [ChannelInsider: 2026 cybersecurity M&A recap, November 24, 2026](https://www.channelinsider.com/channel-business/mergers-and-acquisitions/news-2026-cybersecurity-acquisitions-recap/) | November 24, 2026 |
-| `sec_panw` | [Palo Alto Networks: Palo Alto Networks Completes Acquisition of CyberArk to Secure the AI Era, February 11, 2026 (seen only in a search summary)](https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-completes-acquisition-cyberark-secure--ai-era) | February 11, 2026 |
-| `sec_wiz` | [Google Cloud: Google completes acquisition of Wiz, March 11, 2026 (seen only in a search summary)](https://cloud.google.com/blog/products/identity-security/google-completes-acquisition-of-wiz) | March 11, 2026 |
-| `sec_sbom` | [Help Net Security: CISA sets a new SBOM baseline, July 30, 2026 (seen only in a search summary)](https://www.helpnetsecurity.com/2026/07/30/cisa-sbom-guidance-updated/) | July 30, 2026 |
+| `sec_panw` | [Palo Alto Networks: release on completing its CyberArk purchase, filed with the SEC on Form 8-K, February 11, 2026](https://www.sec.gov/Archives/edgar/data/1327567/000119312526045600/d40626dex991.htm) | February 11, 2026 |
+| `sec_panw_deal` | [Palo Alto Networks: Palo Alto Networks Announces Agreement to Acquire CyberArk, the Identity Security Leader, July 30, 2025](https://www.paloaltonetworks.com/company/press/2025/palo-alto-networks-announces-agreement-to-acquire-cyberark--the-identity-security-leader) | July 30, 2025 |
+| `sec_wiz` | [Google Cloud: Welcoming Wiz to Google Cloud, Redefining security for the AI era, March 11, 2026](https://cloud.google.com/blog/products/identity-security/google-completes-acquisition-of-wiz) | March 11, 2026 |
+| `sec_wiz_tc` | [TechCrunch: Google completes $32B acquisition of Wiz, March 11, 2026](https://techcrunch.com/2026/03/11/google-completes-32b-acquisition-of-wiz/) | March 11, 2026 |
+| `sec_sbom` | [CISA: CISA, U.S. Government and International Partners Release Updated Minimum Elements for a Software Bill of Materials, July 29, 2026](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/422a7eb) | July 29, 2026 |
+| `sec_iso` | [Irish National Accreditation Board: Transition Requirements for ISO/IEC 27001:2022 (NF38, PDF), March 2023](https://www.inab.ie/inab-documents/notifications/transition-requirements-for-iso-27001-2022.pdf) | March 2023 |
+| `sec_fedramp_rules` | [FedRAMP: Propelling Change, FedRAMP Launches Consolidated Rules for 2026, June 25, 2026](https://www.fedramp.gov/2026-06-25-propelling-change-fedramp-launches-consolidated-rules-for-2026/) | June 25, 2026 |
+| `sec_epss` | [FIRST: Exploit Prediction Scoring System (EPSS), no date shown](https://www.first.org/epss/) | no date on the page |
+| `sec_vex` | [CISA: Minimum Requirements for Vulnerability Exploitability eXchange (VEX) (PDF), April 2023](https://cisa.gov/sites/default/files/2023-04/minimum-requirements-for-vex-508c.pdf) | April 2023 |
+| `sec_redhat` | [Red Hat: A quickstart guide on vulnerability scanners, how they work and why they differ, September 18, 2023](https://www.redhat.com/en/blog/a-quickstart-guide-on-vulnerability-scanners-how-they-work-and-why-they-differ) | September 18, 2023 |
+| `sec_crfb` | [Committee for a Responsible Federal Budget: Appropriations Watch, FY 2027, updated December 14, 2026](https://www.crfb.org/blogs/appropriations-watch-fy-2027) | December 14, 2026 |
+| `sec_keeper` | [Keeper Security: About page, no date shown](https://keepersecurity.com/about) | no date on the page |
+| `sec_zero` | [Zero Networks: Network segmentation page, no date shown](https://zeronetworks.com/platform/network-segmentation) | no date on the page |
+| `sec_shift5` | [Shift5: Platform page, no date shown](https://shift5.io/platform) | no date on the page |
+| `sec_wht` | [webhosting.today: Verisign record 13.1 million new .com and .net names as growth speeds up, October 23, 2026](https://webhosting.today/2026/10/23/verisign-record-13-1-million-new-com-and-net-names-as-growth-speeds-up/) | October 23, 2026 |
+| `sec_cisa15_hunton` | [Hunton Andrews Kurth: House continuing resolution would extend CISA 2015 through March 2027 as NDAA proposes 10-year reauthorization, December 11, 2026](https://www.hunton.com/privacy-and-cybersecurity-law-blog/house-continuing-resolution-would-extend-cisa-2015-through-march-2027-as-ndaa-proposes-10-year-reauthorization) | December 11, 2026 |
+| `sec_ermer` | [Ermer and Suter: Cybersecurity Saturday 288, December 19, 2026](https://www.ermersuter.com/2026/12/19/cybersecurity-saturday-288/) | December 19, 2026 |
+| `sec_securecom` | [Secure.com: CISA KEV withdraws two PingIDM flaws after 13 days, keep the fix anyway, December 21, 2026](https://secure.com/news/cisa-kev-pingidm-cve-2026-80325-cve-2026-80326) | December 21, 2026 |
 
 ### Ad tech (58 sources)
 
@@ -634,7 +655,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `ad_launchmetrics_miv` | [Launchmetrics: What is MIV, edited June 9, 2026](https://www.launchmetrics.com/resources/blog/what-is-miv) | June 9, 2026 |
 | `ad_adx_judgment` | [AdExchanger: Google And The DOJ Filed Their Proposed Final Judgments In The Ad Tech Case, October 5, 2026](https://www.adexchanger.com/publishers/google-and-the-doj-filed-their-proposed-final-judgments-in-the-ad-tech-case-heres-what-theyre-still-arguing-about/) | October 5, 2026 |
 
-### Construction and engineering (63 sources)
+### Construction and engineering (83 sources)
 
 Every source was opened on 2026-12-23 unless its title says otherwise. "No date on the page" means the page shows none. The research note `research_notes/Industry knowledge for interviews/construction.md` gives what each source supports.
 
@@ -681,7 +702,7 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `build_abc_labor` | [Associated Builders and Contractors: Construction industry must attract 349,000 workers in 2026, 2026-01-15](https://www.abc.org/News-Media/News-Releases/abc-construction-industry-must-attract-349000-workers-in-2026-despite-macroeconomic-headwinds) | 2026-01-15 |
 | `build_abc_labor25` | [Associated Builders and Contractors: Construction industry must attract 439,000 workers in 2025, 2025-01-24](https://www.abc.org/News-Media/News-Releases/abc-construction-industry-must-attract-439000-workers-in-2025) | 2025-01-24 |
 | `build_agc_outlook` | [Associated General Contractors of America and Sage: 2026 construction outlook survey, 2026-01-08](https://www.agc.org/news/2026/01/08/contractors-have-dampened-expectations-2026-apart-data-centers-and-power-projects-amid-worries-about) | 2026-01-08 |
-| `build_agc_work` | [Associated General Contractors of America: 2026 workforce survey, 2026-09-03](https://www.agc.org/news/2026/09/03/construction-workforce-shortages-remain-acute-despite-soft-market-conditions-data-centers-strain) | 2026-09-03 |
+| `build_agc_work` | [Associated General Contractors of America and NCCER: 2026 Workforce Survey Analysis, survey of July and August 2026, released 2026-09-03](https://www.agc.org/sites/default/files/users/user21902/2026%20Workforce%20Survey%20Analysis%20(4).pdf) | 2026-09-03 (review 2026-12-23: the 81% electrician figure and the non-data-center wording of the 55% figure are in this PDF, not in the press release that was linked before) |
 | `build_agc_cancel` | [Associated General Contractors of America: Input costs climb 8.9% from August 2025 to August 2026, with a member survey, 2026-09-10](https://www.agc.org/news/2026/09/10/construction-input-costs-climb-89-between-august-2025-and-august-2026-association-survey-finds-war) | 2026-09-10 |
 | `build_agc_prices` | [Associated General Contractors of America: Construction input costs rise 11.5% from November 2025 to November 2026, 2026-12-15](https://www.agc.org/news/2026/12/15/construction-input-costs-rise-115-november-2025-november-2026-despite-declines-october-diesel-fuel) | 2026-12-15 |
 | `build_agc_metro` | [Associated General Contractors of America: Construction employment expands in 53 percent of metro areas, 2026-12-22](https://www.agc.org/news/2026/12/22/construction-employment-expands-53-percent-metro-areas-between-november-2025-last-month-association) | 2026-12-22 |
@@ -703,3 +724,23 @@ Every source was opened on 2026-12-23 unless its title says otherwise. "No date 
 | `build_wiki_est` | [Wikipedia (secondary): Cost estimate, citing AACE 17R-97, live article](https://en.wikipedia.org/wiki/Cost_estimate) | no date on the page |
 | `build_wiki_emr` | [Wikipedia (secondary): Experience modifier, live article](https://en.wikipedia.org/wiki/Experience_modifier) | no date on the page |
 | `build_wiki_pmbok` | [Wikipedia (secondary): Project Management Body of Knowledge, live article](https://en.wikipedia.org/wiki/Project_Management_Body_of_Knowledge) | no date on the page |
+| `build_fr36` | [Federal Register: FAR overhaul proposed rule for Parts 14, 28, 36 and 52, published 2026-09-18](https://www.federalregister.gov/documents/2026/09/18/2026-19158/federal-acquisition-regulation-revolutionary-federal-acquisition-regulation-overhaul-parts-14-28-36) | 2026-09-18 (added in review 2026-12-23) |
+| `build_agc_dbra` | [Associated General Contractors of America: Davis-Bacon expansion vacated by a federal court, 2026-06-24](https://www.agc.org/news/2026/06/24/biden-era-effort-expand-davis-bacon-rules-beyond-construction-vacated-federal-court-after-agc-and) | 2026-06-24 (added in review 2026-12-23) |
+| `build_achr_dbra` | [ACHR News: Federal court rolls back key Davis-Bacon expansion, 2026-06-25](https://www.achrnews.com/articles/166365-federal-court-rolls-back-key-davisbacon-expansion-drawing-new-lines-around-construction-work) | 2026-06-25 (added in review 2026-12-23) |
+| `build_232_st25` | [The White House: Proclamation adjusting imports of steel, signed 2025-02-10, effective 2025-03-12](https://www.whitehouse.gov/presidential-actions/2025/02/adjusting-imports-of-steel-into-the-united-states/) | 2025-02-10 (added in review 2026-12-23) |
+| `build_232_al25` | [The White House: Proclamation adjusting imports of aluminum, signed 2025-02-10, effective 2025-03-12](https://www.whitehouse.gov/presidential-actions/2025/02/adjusting-imports-of-aluminum-into-the-united-states/) | 2025-02-10 (added in review 2026-12-23) |
+| `build_232_jun25` | [The White House: Proclamation adjusting imports of aluminum and steel, signed 2025-06-03, effective 2025-06-04](https://www.whitehouse.gov/presidential-actions/2025/06/adjusting-imports-of-aluminum-and-steel-into-the-united-states/) | 2025-06-03 (added in review 2026-12-23) |
+| `build_232_cu` | [The White House: Proclamation adjusting imports of copper, signed 2025-07-30, effective 2025-08-01](https://www.whitehouse.gov/presidential-actions/2025/07/adjusting-imports-of-copper-into-the-united-states/) | 2025-07-30 (added in review 2026-12-23) |
+| `build_232_apr26` | [Federal Register: Proclamation 11021 on aluminum, steel and copper, signed 2026-04-02, effective 2026-04-06](https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06960.htm) | 2026-04-09 (added in review 2026-12-23) |
+| `build_232_jun26` | [Federal Register: Proclamation 11032, further adjusting the tariffs on aluminum, steel and copper, signed 2026-06-01, effective 2026-06-08](https://www.govinfo.gov/content/pkg/FR-2026-06-04/html/2026-11314.htm) | 2026-06-04 (added in review 2026-12-23) |
+| `build_bls_ppi` | [US Bureau of Labor Statistics: Producer Price Index, steel mill products (WPU1017), November 2026 preliminary](https://data.bls.gov/timeseries/WPU1017) | November 2026 data (added in review 2026-12-23) |
+| `build_bls_ppi_cu` | [US Bureau of Labor Statistics: Producer Price Index, copper and brass mill shapes (WPU102502), November 2026 preliminary](https://data.bls.gov/timeseries/WPU102502) | November 2026 data (added in review 2026-12-23) |
+| `build_aace18r` | [AACE International: Recommended Practice 18R-97, estimate classes for the process industries, revision of 2011-11-29, copy posted by the Government of Canada](https://canadabuys.canada.ca/documents/pub/att/2021/10/28/2305b22cf3ce2931a9ca532a8274cba4/appendix_e_-_annex_7.2_-_classification_system_cost_estimate_matrix.pdf) | 2011-11-29 (added in review 2026-12-23) |
+| `build_va_cm` | [Code of Virginia, section 2.2-4382: design-build or construction management contracts for local public bodies, live text](https://law.lis.virginia.gov/vacode/title2.2/chapter43.1/section2.2-4382/) | no date on the page (added in review 2026-12-23) |
+| `build_woodmac25` | [Wood Mackenzie and American Clean Power: Making the connection, executive summary, September 2025, copy posted by POWER magazine](https://www.powermag.com/wp-content/uploads/2026/01/making-the-connection-executive-summary-september-2025.pdf) | September 2025 (added in review 2026-12-23) |
+| `build_bechtel` | [Bechtel: About us, undated](https://www.bechtel.com/about-us/) | no date on the page (added in review 2026-12-23) |
+| `build_dcma` | [Deltek (secondary): DCMA 14-point assessment metric descriptions, Acumen 8.11 help, undated](https://help.deltek.com/Product/Acumen/8.11/GA/DCMA%2014%20Point%20Assessment%20Metric%20Descriptions.html) | no date on the page (added in review 2026-12-23) |
+| `build_bdc` | [Building Design+Construction: The average US contractor has 8.6 months of work in the pipeline, 2026-12-18](https://www.bdcnetwork.com/market-data/article/55426275/the-average-us-contractor-has-86-months-worth-of-construction-work-in-the-pipeline-as-of-november-2026) | 2026-12-18 (added in review 2026-12-23) |
+| `build_vabiz_steel` | [Virginia Business: M.C. Dean and a steel fabricator launch a joint venture for data center parts, 2026-12-03](https://virginiabusiness.com/m-c-dean-steel-fabricator-launch-jv-for-data-center-parts/) | 2026-12-03 (added in review 2026-12-23) |
+| `build_wtop_dg` | [WTOP, from InsideNoVa: report that QTS withdrew its Digital Gateway appeals, 2026-07-02](https://wtop.com/?p=29400462) | 2026-07-02 (added in review 2026-12-23) |
+| `build_vabiz_dg` | [Virginia Business: Prince William Digital Gateway data center project officially dies, 2026-07-06](https://virginiabusiness.com/prince-william-digital-gateway-data-center-project-officially-dies/) | 2026-07-06 (added in review 2026-12-23) |

@@ -49,9 +49,9 @@ window.INTERVIEW = window.INTERVIEW || {};
       // Employers' own pages
       amazon_de: { g: EMP, t: "Amazon: data engineer interview prep for university hires (read December 23, 2026)", u: "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/university/data" },
       // Candidate reports, read directly
-      b_aced_meta1: { g: CAND, t: "Exponent: a Meta data engineer (L4) onsite, product sense, data model, SQL and Python (likely 2025)", u: "https://www.aced.io/experiences/meta-facebook-data-engineer-interview-6679f7" },
-      b_aced_meta2: { g: CAND, t: "Exponent: Meta data engineer interview experiences, including an L5 report posted April 2026", u: "https://www.aced.io/guides/meta-data-engineer-interview/experiences" },
-      b_aced_amzn: { g: CAND, t: "Exponent: Amazon data engineer interview experiences, including a Staff interview of May 2026", u: "https://www.aced.io/guides/amazon-data-engineer-interview/experiences" },
+      b_aced_meta1: { g: CAND, t: "Aced (formerly Exponent): a Meta data engineer (L4) onsite, product sense, data model, SQL and Python (likely 2025)", u: "https://www.aced.io/experiences/meta-facebook-data-engineer-interview-6679f7" },
+      b_aced_meta2: { g: CAND, t: "Aced (formerly Exponent): Meta data engineer interview experiences, including an L5 report posted April 2026", u: "https://www.aced.io/guides/meta-data-engineer-interview/experiences" },
+      b_aced_amzn: { g: CAND, t: "Aced (formerly Exponent): Amazon data engineer interview experiences, including a Staff interview of May 2026", u: "https://www.aced.io/guides/amazon-data-engineer-interview/experiences" },
       b_ph_instacart: { g: CAND, t: "PracHub: an Instacart analytics engineer interview, March 2026 (published November 2026)", u: "https://prachub.com/interview-experiences/instacart-analytics-engineer-interview-experience-seven-sql-questions-in-an-hour-then-a-three-interview-final-loop" },
       // Candidate reports seen only as search summaries
       b_lc_amzn: { g: SUM, t: "LeetCode: an Amazon data engineer ETL round, 2026 (search summary only)", u: "https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/" },
@@ -73,7 +73,7 @@ window.INTERVIEW = window.INTERVIEW || {};
       b_gd_snowde: { g: SUM, t: "Glassdoor: data engineer (Snowflake) questions, clustering and query speed (search summary only)", u: GD + "data-engineer-snowflake-interview-questions-SRCH_KO0,23.htm" },
       b_gd_snowcons: { g: SUM, t: "Glassdoor: Snowflake consultant questions in the US, a features round (search summary only)", u: GD + "united-states-snowflake-consultant-interview-questions-SRCH_IL.0,13_KO14,34.htm" },
       // Prep sites that say a candidate reported it
-      b_aced_list: { g: VEND, t: "Exponent: top data engineering interview questions, with the employer for each (updated 2026)", u: "https://www.aced.io/blog/top-data-engineering-interview-questions" },
+      b_aced_list: { g: VEND, t: "Aced (formerly Exponent): top data engineering interview questions, with the employer for each (updated 2026)", u: "https://www.aced.io/blog/top-data-engineering-interview-questions" },
       b_dd_snow: { g: VEND, t: "DataDriven: Snowflake data engineer interview questions (updated September 23, 2026)", u: "https://datadriven.io/companies/snowflake/interview" },
       b_dd_amzn: { g: VEND, t: "DataDriven: Amazon data engineer interview questions (updated September 23, 2026)", u: "https://datadriven.io/companies/amazon/interview" },
       b_dd_meta: { g: VEND, t: "DataDriven: Meta data engineer interview questions (updated September 23, 2026)", u: "https://datadriven.io/companies/meta/interview" },

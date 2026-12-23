@@ -108,6 +108,7 @@ Missing from the site:
 - Change management for platform work: `it-desk` now covers change windows, approvals and a rollback plan, for IT desk changes ("Tickets, priorities and changes"); patch cycles, and the same steps for a platform, are still missing ([3]).
 - Bare-metal Kubernetes upkeep: `k8s` now has version upgrades ("Drains, upgrades and disruption budgets") and when to restore etcd from a snapshot (a follow-up in "Pods, Deployments and what happens after apply"); certificate rotation and admission policies such as Kyverno are still missing ([3]).
 - Access lifecycle for an internal platform: onboarding, access reviews, offboarding ([1]). The site has onboarding and offboarding only for company apps with single sign-on, in the case "Five thousand people, one sign-in" (`design-access`), and `ind-sec` only names access reviews as audit evidence.
+- Reviewing a pull request for production readiness (tests, design, secrets), which a 2026 Verisign data engineer loop used ([31]).
 - Registry and root zone primer: registry versus registrar (the site covers registrars only as where name servers are set, and `ind-sec` the registry's fee for each name), the root zone maintainer, KSK and ZSK, and the 2026 KSK rollover ([14], [15]).
 
 ## Gaps and how to answer them (Less important)
@@ -118,7 +119,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-All read 2026-12-23 unless stated; Glassdoor pages were read as search summaries.
+All read 2026-12-23 unless stated; Glassdoor reports were read in full from the list pages ([31]).
 
 1. Verisign (Greenhouse), "Site Reliability Engineer - AI Platform", Req ID 7889, https://job-boards.greenhouse.io/verisign/jobs/8010830003, and its API record with the form, https://boards-api.greenhouse.io/v1/boards/verisign/jobs/8010830003?questions=true; first published 2026-10-27, updated 2026-11-30. employer page
 2. Repository file: career-data/reports/039-verisign-2026-12-18.md (evaluation report, 2026-12-18). other
@@ -137,18 +138,19 @@ All read 2026-12-23 unless stated; Glassdoor pages were read as search summaries
 15. ICANN, root KSK rollover, https://www.icann.org/resources/pages/ksk-rollover. other
 16. Root server operators, https://root-servers.org/. other
 17. webhosting.today, Verisign's Q3 2026 results, https://webhosting.today/2026/10/23/verisign-record-13-1-million-new-com-and-net-names-as-growth-speeds-up/, 2026-10-23. news
-18. Glassdoor, Software Engineer II, DNS and Security Platform team, Reston (date not shown, probably late 2024 or early 2025), https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW93788374.htm. candidate report
-19. Glassdoor, Software Engineer, July 2025, Herndon, https://www.glassdoor.com/Interview/Verisign-Interview-E7492-RVW288103.htm. candidate report
+18. Glassdoor, Software Engineer Intern, Reston, interviewed April 2022, posted 2024-12-19 (two rounds, a background check, how DNS works), https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW93788374.htm. candidate report
+19. Glassdoor, Software Engineer, Herndon, interviewed July 2024, posted 2025-07-29, https://www.glassdoor.com/Interview/Verisign-Interview-E7492-RVW99024283.htm. candidate report
 20. Glassdoor, Software Engineer, 2024, Reston, https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW92655012.htm. candidate report
-21. Glassdoor, 2025 and 2026 reports: analyst, May 2025, https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW97727509.htm; intern, April 2025, RVW96889067; campus, 2026, RVW102074744. candidate report
-22. Glassdoor, networking-heavy loop (role not named, about 2016), https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW11788176.htm. candidate report
+21. Glassdoor, 2025 and 2026 reports: analyst, May 2025, https://www.glassdoor.co.in/Interview/Verisign-Interview-E7492-RVW97727509.htm; interns, January and April 2025, RVW95098989 and RVW96889067; campus interns, 2026, RVW102074744 and RVW103225689. candidate report
+22. Glassdoor, DDoS Engineer, networking-heavy loop, posted 2016-09-03, https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW11788176.htm. candidate report
 23. Glassdoor, Verisign Reston interviews, https://www.glassdoor.sg/Interview/Verisign-Reston-Interview-Questions-EI_IE7492.0,8_IL.9,15_IC1130404.htm. candidate report
-24. Glassdoor, older reports (systems engineer, 2017), https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW16695832.htm, and the Software Developer page, https://www.glassdoor.com/Interview/Verisign-Software-Developer-Interview-Questions-EI_IE7492.0,8_KO9,27.htm. candidate report
+24. Glassdoor, older reports (systems engineer, 2017), https://www.glassdoor.ie/Interview/Verisign-Interview-E7492-RVW16695832.htm; the architecture drill, 2014, RVW5193795; the resolver question, 2016, RVW12785632; and the Software Developer page, https://www.glassdoor.com/Interview/Verisign-Software-Developer-Interview-Questions-EI_IE7492.0,8_KO9,27.htm. candidate report
 25. Blind, Verisign company page, https://www.teamblind.com/company/Verisign/. candidate report
-26. Taro, Software Engineer IV, Switzerland, 2015, https://www.jointaro.com/interviews/companies/verisign/experiences/software-engineer-iv-switzerland-september-22-2015-accepted-offer-positive-7a94ec80. candidate report
+26. Taro, Software Engineer IV, Switzerland, 2015, https://www.jointaro.com/interviews/companies/verisign/experiences/software-engineer-iv-switzerland-september-22-2015-accepted-offer-positive-7a94ec80; the same report as Glassdoor RVW8038610 (posted 2015-09-22), counted once. candidate report
 27. Glassdoor, 2025 employee reviews (search summaries), https://www.glassdoor.com.hk/Reviews/Verisign-upper-management-Reviews-EI_IE7492.0,8_KH9,25.htm. other
 28. Repository file: research/30-devops-interview-experiences-2026-12-22.md. other
 29. Repository file: career-data/interview-prep/story-bank.md. other
 30. Repository file: site/data/guide/support.js (section sup-net). other
+31. Glassdoor, Verisign interview reports, all 93 read in full on 2026-12-23 (page updated 2026-10-28; average 20 days; 67.1% positive), https://www.glassdoor.com/Interview/Verisign-Interview-Questions-E7492.htm, including the 2026 reports RVW104512559 (Data Engineer, Fribourg), RVW106116843 (Sr Information Security Engineer, Reston) and RVW106132124 (Technology Intern, Reston), and the 2020 Research Engineer report RVW33882241. candidate report
 
 Searches with no result (2026-12-23): 1point3acres "Verisign 面经" and "Verisign 面试"; Glassdoor SRE and DevOps reports; LeetCode Discuss; Indeed.

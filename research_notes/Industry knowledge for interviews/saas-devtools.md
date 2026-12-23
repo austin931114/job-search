@@ -162,6 +162,8 @@ Each line says what the company sells. Where checked, it also gives how the comp
 
 ### Vertical and finance software
 
+(Review 2026-12-23: not all of these are software for one industry. On their own sites, Acquia sells a content platform to marketing and IT teams and Nash a logistics platform for many industries; RFA is an IT managed services firm for financial firms, YipitData an alternative data provider for investors, brands and retailers, Evio a company that works to lower high-cost drug spending for the six health plans that own it, and Torc a developer of self-driving trucks owned by Daimler Truck. Sources: https://www.acquia.com/, https://www.nash.ai/, https://www.rfa.com/, https://www.yipitdata.com/, https://www.evio.com/, https://torc.ai/. The guide now files them by kind.)
+
 - **Sovos (AI Growth Engineer)**
   - Sells tax compliance and e-invoicing software.
   - Launched its Compliance Network on June 2, 2026, bought Blue dot on September 15, 2026, and named a Chief AI Officer on November 11, 2026.
@@ -191,9 +193,11 @@ Each line says what the company sells. Where checked, it also gives how the comp
 - **RFA (Automation Engineer)**
   - The posting calls RFA a managed IT and security services provider.
   - A focus on financial firms was not verified in this pass.
+  - (Review 2026-12-23: verified now. rfa.com lists clients such as private equity, hedge funds and asset managers, and services such as managed IT, cybersecurity and cloud; https://www.rfa.com/.)
   - Verified: posting.
 - **Evio (Associate AI Software Engineer; Software Engineer, AWS and Python)**
   - A pharmacy solutions company owned by Blue Cross Blue Shield plans. The postings name HIPAA.
+  - (Review 2026-12-23: evio.com says it is wholly owned by six independent health plans, several of them Blue Cross Blue Shield companies; https://www.evio.com/.)
   - Verified: posting.
 - **Chooch (Forward Deployed Engineer)**
   - Sells computer vision AI, including inventory tracking for hospital supply rooms. The posting names HIPAA and SOC 2.
@@ -202,6 +206,7 @@ Each line says what the company sells. Where checked, it also gives how the comp
   - Builds self-driving software for heavy trucks. An independent subsidiary of Daimler Truck.
   - Aims at driverless commercial freight from 2027.
   - Verified: FreightWaves and TT News, search summary.
+  - (Review 2026-12-23: torc.ai, opened today, says Torc is commercializing self-driving trucks for long-haul freight as a separate company owned by Daimler Truck, and gives no launch year, so the 2027 date is still unchecked; https://torc.ai/.)
 
 ---
 
@@ -264,7 +269,7 @@ Why: it is the most common answer to the AI pricing question, and Salesforce, th
   - Flex Credits;
   - $2 per conversation;
   - a $5 per user per month Agentforce license that draws on Flex Credits;
-  - "headless platform access" pricing, published on December 2, 2026, for outside AI agents such as Claude, Copilot and ChatGPT that use Salesforce without a person on screen ([Salesforce Q3 FY2027 results](https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/), opened).
+  - "headless platform access" pricing, published on December 2, 2026, for outside AI agents such as Claude, Copilot and ChatGPT that use Salesforce without a person on screen (Review 2026-12-23: Salesforce's own pricing story says these agents reach it through MCP servers or APIs instead of its screens; an agent acting for one user comes with that user's seat up to a pooled monthly number of actions, a company-wide agent will pay $0.01 or $0.10 per action, and nothing is charged before 30 days' written notice; https://www.salesforce.com/news/stories/agents-pricing-packaging-update/, confirmed by Futurum on December 4, 2026, https://futurumgroup.com/insights/salesforce-agent-pricing-meters-outside-ai/) ([Salesforce Q3 FY2027 results](https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/), opened).
 
 **e) Outcome-based pricing.** Tag: More important for the customer experience employers (NICE, Talkdesk, ElevenLabs, Salesforce) and for support roles; Less important elsewhere.
 Why: it ties the vendor's revenue directly to support quality.
@@ -314,10 +319,10 @@ Why: partners are named in 12 of the 26 postings, but only two employers are mar
 | **Logo churn** (customer churn) | Customers lost in a period, divided by customers at the start. Example: 200 of 2,000 is 10% ([Stripe, updated April 13, 2026](https://stripe.com/resources/more/essential-saas-metrics)). | No reputable 2025 or 2026 survey figure found. | **Less important.** The site already covers the customer versus revenue difference. |
 | **Expansion** | Extra revenue from existing customers: upgrades, more seats, more usage, other products. | No separate benchmark. It is the part of NRR above GRR. | **Less important.** The site already covers it. |
 | **CAC** (customer acquisition cost) | Sales and marketing cost in a period, divided by new customers won in that period ([Stripe](https://stripe.com/resources/more/essential-saas-metrics)). | "New CAC ratio": the median company spent **$2.00** of sales and marketing to add $1.00 of new-customer ARR in 2024, up 14% ([Benchmarkit 2025](https://www.benchmarkit.ai/2025benchmarks)). | **Less important.** More important for sales ops (Clipboard) and GTM (Adaption). |
-| **CAC payback** | Months to earn back CAC. Simple: CAC divided by monthly revenue per new customer ([Stripe](https://stripe.com/resources/more/essential-saas-metrics)). On gross profit: CAC divided by (MRR x gross margin), which is longer (repo note). | Public software median **41 months** ([Clouded Judgement, December 18, 2026](https://cloudedjudgement.substack.com/p/clouded-judgement-121826-price-per); method not stated). Rule of thumb about 12 months, with the median up 12.5% since 2022 ([Benchmarkit 2025](https://www.benchmarkit.ai/2025benchmarks)). Older rules: best 5 to 7 months, weak beyond 12 ([Skok](https://www.forentrepreneurs.com/saas-metrics-2/)); targets under 12 months for small business, 18 for mid-market, 24 for enterprise ([Bessemer, 2021](https://www.bvp.com/atlas/scaling-to-100-million)). | **More important for sales ops, GTM and FinOps; Less for support.** It is the usual calculation question in those rounds. Always ask how it was computed. |
+| **CAC payback** | Months to earn back CAC. Simple: CAC divided by monthly revenue per new customer ([Stripe](https://stripe.com/resources/more/essential-saas-metrics)). On gross profit: CAC divided by (MRR x gross margin), which is longer (repo note). | Public software median **41 months** ([Clouded Judgement, December 18, 2026](https://cloudedjudgement.substack.com/p/clouded-judgement-121826-price-per); method not stated; Review 2026-12-23: the method is stated there, previous quarter's sales and marketing / (net new ARR in the quarter x gross margin) x 12, so it is on gross profit, for a whole company). Rule of thumb about 12 months, with the median up 12.5% since 2022 ([Benchmarkit 2025](https://www.benchmarkit.ai/2025benchmarks)). Older rules: best 5 to 7 months, weak beyond 12 ([Skok](https://www.forentrepreneurs.com/saas-metrics-2/)); targets under 12 months for small business, 18 for mid-market, 24 for enterprise ([Bessemer, 2021](https://www.bvp.com/atlas/scaling-to-100-million)). | **More important for sales ops, GTM and FinOps; Less for support.** It is the usual calculation question in those rounds. Always ask how it was computed. |
 | **LTV to CAC** | Lifetime value (a rough estimate of what a customer brings over its life) divided by CAC. | Old rule: above 3 ([Skok](https://www.forentrepreneurs.com/saas-metrics-2/), older source). Stripe's page writes the ratio the other way round (CAC to LTV), so say which way you mean. | **Less important.** |
 | **Rule of 40** | Revenue growth % plus profit margin % should be at least 40 ([Feld, February 3, 2015](https://feld.com/archives/2015/02/rule-40-healthy-saas-company/), older; he used EBITDA, and investors now often use free cash flow margin). Bessemer calls growth plus FCF margin the "efficiency score" ([2021](https://www.bvp.com/atlas/scaling-to-100-million)). | Public software medians on December 18, 2026: 13% expected growth and 22% FCF margin ([Clouded Judgement](https://cloudedjudgement.substack.com/p/clouded-judgement-121826-price-per)). Added, about 35, under 40. That is my arithmetic: medians of the parts do not add up exactly to the median of the sums. | **Less important.** More important for FinOps (Acquia) and sales ops. |
-| **Gross margin** | (Revenue minus cost of revenue) divided by revenue. Cost of revenue covers hosting, AI model calls, bought data, and the support and services staff who deliver the product ([Stripe](https://stripe.com/resources/more/essential-saas-metrics) for the formula). | Public software median **76%** ([Clouded Judgement, December 18, 2026](https://cloudedjudgement.substack.com/p/clouded-judgement-121826-price-per)). Fast-growing efficient AI startups ("Shooting Stars") about **60%**; the fastest ("Supernovas") about **25%**, sometimes below zero ([Bessemer, August 13, 2025](https://www.bvp.com/atlas/the-state-of-ai-2025)). | **More important.** Every AI employer in the group (ElevenLabs, NICE, Talkdesk, Salesforce, Dataiku, Chooch) faces it. |
+| **Gross margin** | (Revenue minus cost of revenue) divided by revenue. Cost of revenue covers hosting, AI model calls, bought data, and the support and services staff who deliver the product ([Stripe](https://stripe.com/resources/more/essential-saas-metrics) for the formula). | Public software median **76%** ([Clouded Judgement, December 18, 2026](https://cloudedjudgement.substack.com/p/clouded-judgement-121826-price-per)). Fast-growing efficient AI startups ("Shooting Stars") about **60%**; the fastest ("Supernovas") about **25%**, sometimes below zero (Review 2026-12-23: Bessemer's words are "often negative") ([Bessemer, August 13, 2025](https://www.bvp.com/atlas/the-state-of-ai-2025)). | **More important.** Every AI employer in the group (ElevenLabs, NICE, Talkdesk, Salesforce, Dataiku, Chooch) faces it. |
 | **Burn multiple** | Net burn (cash spent beyond cash received) divided by net new ARR in the same period ([Sacks, April 23, 2020](https://sacks.substack.com/p/the-burn-multiple-51a7e43cb200), older; formula unchanged). | Sacks: 2x is reasonable early, 3x or more raises product-market fit questions, 5x is terrible. Benchmarkit: below 1.0 by $25M to $50M ARR. | **Can skip.** Less important at startups such as Adaption, Fieldguide and Beam. |
 | **ACV** (annual contract value) | Total yearly contract value divided by number of customers ([Stripe](https://stripe.com/resources/more/essential-saas-metrics)). | Higher ACV goes with higher NRR and GRR ([SaaS Capital](https://www.saas-capital.com/research/saas-retention-benchmarks-for-private-b2b-companies/)). | **Less important.** ACV decides whether a product sells itself online or through a sales team (inference). |
 | **RPO and current RPO** (remaining performance obligation) | Revenue under signed contracts not yet recognized. Current RPO is the part expected within 12 months (repo note). | Salesforce at October 31, 2026: RPO $65.3B, up 10%; current RPO $33.6B, up 14% ([Salesforce, December 2, 2026](https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/)). | **Less important.** More important for the Salesforce interview. |
@@ -365,7 +370,7 @@ The site already covers CSAT, NPS, first response time, time to resolution, time
   - That is quality assurance work that support did not do before.
 - **Outside numbers:**
   - Gartner predicted on March 5, 2025 that by 2029 agentic AI will resolve 80% of common customer service issues without a person. Only the headline in the page address was seen; the page refused access: [Gartner](https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290).
-  - Zendesk's CX Trends 2027 report surveyed 7,560 people ([Zendesk](https://www.zendesk.com/cx-trends-report/), opened; publication date not shown):
+  - Zendesk's CX Trends 2027 report surveyed 7,560 people ([Zendesk](https://www.zendesk.com/cx-trends-report/), opened; publication date not shown; Review 2026-12-23: the page's own metadata gives a publication date of November 17, 2026, changed December 7, 2026, and the 85% figure is of "business leaders"):
     - 85% of leaders say vendors that cannot show return on investment per interaction will lose contracts.
     - 90% say coordinating AI agents, data and systems is essential.
     - 58% of consumers want a company's service to work with the AI assistant they already use.
@@ -567,6 +572,7 @@ Why: AI governance is named in 3 postings and AI agents in 11, and European cust
   - Council final adoption: June 29, 2026.
   - Official Journal: July 24, 2026, as Regulation (EU) 2026/1744. In force July 27, 2026.
   - Sources: Council press releases and EUR-Lex, search summary; the EUR-Lex page returned no readable text when opened. The agreed content is from [Gibson Dunn, May 27, 2026](https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/), opened.
+  - (Review 2026-12-23: EUR-Lex opened today confirms Regulation (EU) 2026/1744 of 8 July 2026, published July 24 and in force July 27, with Annex III high-risk duties from December 2, 2027, Annex I from August 2, 2028, and a four-month marking transition to December 2, 2026; https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/xhtml. The Council page refused access, so June 29 is still unchecked.)
 - **New dates:**
   - Stand-alone high-risk systems (Annex III, such as hiring and credit): **December 2, 2027**, instead of August 2, 2026.
   - High-risk AI built into regulated products (Annex I): **August 2, 2028**, instead of August 2, 2027.
@@ -654,6 +660,7 @@ Why: 0 postings name it, but it matters in Northern Virginia and for employers t
   - **Class D** is for the largest cloud platforms.
 - **Status:**
   - The Class A pipeline opened August 3, 2026; Classes B and C opened August 31, 2026 ([FedRAMP, "Choosing a Certification Path"](https://fedramp.gov/2026/providers/start/path/); [FedRAMP, July 30, 2026](https://www.fedramp.gov/2026-07-30-fedramp-certification-paths-are-heating-up/), opened).
+  - (Review 2026-12-23: the "Choosing a Certification Path" page shows the classes, not these dates or the Class A evidence. The dates and the 12-month move to Class B are in the July 30 post; the Class A evidence rule, a SOC 2 Type II, FedRAMP Rev5 (including Ready) or GovRAMP completed in the past 12 months, is in https://www.fedramp.gov/2026/reference/fedramp-certification/.)
   - The first Class A certification came on August 25, 2026, and the first full Class C on October 29, 2026 (search summary).
 
 ### 3.12 HIPAA. Tag: Less important; More important for Evio and Chooch
@@ -674,6 +681,7 @@ Why: it touches every seat-priced employer in the group (Salesforce, NICE, Talkd
 - **January 12, 2026:** Anthropic introduced Claude Cowork, an agent for professional office work ([The Batch](https://www.deeplearning.ai/the-batch/claude-cowork-plugins-trigger-a-saas-stock-selloff-but-partnerships-lead-to-slight-rebound), opened).
 - **January 30, 2026:** Anthropic released 11 open-source Cowork plugins, each aimed at one white-collar job.
   - Within four days the S&P Software & Services Index fell 4%, more than $285 billion of market value.
+  - (Review 2026-12-23: The Batch says "Four days later" the index dropped 4 percent, so it was a one-day fall; Reuters puts it on February 3, when the S&P 500 software and services index fell nearly 4%; https://www.thestar.com.my/tech/tech-news/2026/02/04/us-software-stocks-hit-by-anthropic-wake-up-call-on-ai-disruption.)
   - LegalZoom fell nearly 20% and Thomson Reuters 16% (The Batch, opened).
 - **January 12 to February 23, 2026:** the S&P Software & Services Index lost 25% (The Batch, opened).
   - Axios reported IGV (the iShares Expanded Tech-Software fund) down more than 14% over six trading days by February 3, after a 15% fall in January, its worst month since 2008 ([Axios, February 3, 2026](https://www.axios.com/2026/02/03/ai-software-anthropic-stock-market), search summary; the page refused access).
@@ -699,6 +707,7 @@ Why: pricing is the most likely "industry" question at Salesforce, NICE, Talkdes
 - **December 2, 2026, Salesforce:**
   - Published "headless platform access" pricing for outside AI agents.
   - Reported that premium licenses, led by Max Edition, grew nearly 30% in the quarter to about 6% of Sales and Service Cloud licenses ([Salesforce](https://www.salesforce.com/news/press-releases/2026/12/02/fy27-q3-earnings/), opened).
+  - (Review 2026-12-23: the release says the premium license mix grew nearly 30% "Q/Q", from the previous quarter.)
 - **Intercom Fin and Zendesk:**
   - Intercom: $0.99 per outcome (opened). Earlier marketing said "per resolution"; when the wording changed was not verified.
   - Zendesk: $1.50 or $2.00 per automated resolution (opened).
@@ -816,6 +825,7 @@ About 160 words, to say in about one minute:
 - **Customer experience and communications** (Talkdesk, NICE, ElevenLabs): "In customer experience, AI agents now take the simple calls and chats and vendors charge per resolution, and since August 2, 2026 the EU AI Act requires telling people in Europe when they are talking to an AI, so a good deployment must be accurate and open about being a machine."
 - **Go-to-market and revenue software** (UserGems, Adaption, Salesforce, Shopify, Appspace, Beam): "In go-to-market software, AI agents now do research and outreach that once needed more sales seats, so tools are judged by the pipeline and revenue they create, and clean CRM data is often what holds them back." (The second half is opinion, not a sourced fact.)
 - **Vertical and finance software** (Sovos, Fieldguide, Acquia, ECRS, Nash, YipitData, Torc): "In vertical software, the advantage is deep knowledge of one industry's rules, such as the e-invoicing mandates that began in Belgium in January 2026 and France in September 2026, so AI features must be accurate and easy to audit."
+  - (Review 2026-12-23: Acquia, Nash, YipitData and Torc are not software for one industry; see the correction under "Vertical and finance software" in section 1. The guide gives them their own sentences.)
 
 ---
 
@@ -953,7 +963,7 @@ The page itself, title, URL and publication date are given for each source. Ever
 | Salesforce, Salesforce Signs Definitive Agreement to Acquire Braze | https://www.salesforce.com/news/press-releases/2026/10/20/salesforce-signs-definitive-agreement-to-acquire-braze/ | 2026-10-20 |
 | Salesforce, Salesforce and OpenAI Introduce ChatGPTforce | https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/ | 2026-12-02 |
 | Salesforce, Press releases (list) | https://www.salesforce.com/news/press-releases/ | list as of 2026-12-23 |
-| The Batch (DeepLearning.AI), Claude Cowork plugins trigger a SaaS stock selloff, but partnerships lead to slight rebound | https://www.deeplearning.ai/the-batch/claude-cowork-plugins-trigger-a-saas-stock-selloff-but-partnerships-lead-to-slight-rebound | 2026, after February 24 (exact date not shown) |
+| The Batch (DeepLearning.AI), Claude Cowork plugins trigger a SaaS stock selloff, but partnerships lead to slight rebound | https://www.deeplearning.ai/the-batch/claude-cowork-plugins-trigger-a-saas-stock-selloff-but-partnerships-lead-to-slight-rebound | 2026, after February 24 (exact date not shown; Review 2026-12-23: the page says "Published Feb 27, 2026") |
 | Zendesk, CX Trends Report 2027 | https://www.zendesk.com/cx-trends-report/ | not shown |
 | Stripe, Essential SaaS metrics | https://stripe.com/resources/more/essential-saas-metrics | updated 2026-04-13 |
 | Brad Feld, The Rule of 40% For a Healthy SaaS Company | https://feld.com/archives/2015/02/rule-40-healthy-saas-company/ | 2015-02-03 (older; formula unchanged) |
@@ -1180,3 +1190,4 @@ Do not cite that page for these metrics. Use Sacks (2020) for the burn multiple.
 - **CircleCI's price for an extra user:** the page gives two figures, 25,000 credits or $15 a month.
 - **Netskope's first day:** a close up 18%, or a Bloomberg headline saying up 21%, probably an intraday figure.
 - **Public CAC payback:** the median of 41 months (Clouded Judgement) uses a method that is not stated, so do not compare it directly with the 12-month rule of thumb.
+  - (Review 2026-12-23: the method is stated in the same post: previous quarter's sales and marketing / (net new ARR in the quarter x gross margin) x 12. It is still a whole-company figure after losses, so compare with care.)

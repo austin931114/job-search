@@ -172,7 +172,7 @@ The posting has no citizenship or clearance requirement. The risks are a live SQ
 9 candidate reports used, 3 of them from 2025 or 2026, none for the Client Analysis team. Process facts rest on general data scientist reports and two third-party guides.
 
 ### Cited Findings
-- Glassdoor (search snippets only): 8 reports. 2025: 2 (November 2025 final round; 2025 PySpark screen). 2024: 1 (May 2024 panel and VP). Undated (2022 to 2025): 5 (four-round HR-first, two SQL plus Python, AUC and p-value, senior take-home, take-home comparing classification models).
+- Glassdoor (search snippets only): 8 reports. 2025: 2 (final round, dated November 2025 here but June 2025 on review; 2025 PySpark screen). 2024: 1 (May 2024 panel and VP). Undated (2022 to 2025): 5 (four-round HR-first, two SQL plus Python, AUC and p-value, senior take-home, take-home comparing classification models).
 - Review, 2026-12-23: the reviews were then read in full. Dates now known: the ML-case final is June 2025; the four-round report is February 2025; the PySpark screen is January 2025 (Senior Data Scientist); AUC is October 2024; p-value and regression is February 2022; the senior take-home with Python, R and shell questions is 2020. A newer data scientist review (September 2026) has recruiter, hiring manager, then a take-home promised to those who pass. See the review file in `research_notes/Employer cards Onebrief to vCluster review/`.
 - PracHub: 1 report with content from 2026-10; 4 more outcome-only summaries (2024-07, 2024-10, 2025-01, 2025-02) not counted separately because they may repeat Glassdoor reports.
 - Third-party guides, not counted as reports: PracHub (2026-09-24), Nora (2026-07-25, Big Data R&D team).

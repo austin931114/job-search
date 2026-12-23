@@ -8,7 +8,7 @@
 
   G.topics = (G.topics || []).concat([
     { id: "ba-story", group: "ba", imp: "more", title: "A user story with acceptance criteria you can test",
-      why: "User stories are the most asked business analyst topic in the bank: 9 rows covering about 16 reported interviews by our count (BI-114 to BI-117, BI-153, BI-155 to BI-157 and BI-160). Almost all of it comes from one prep vendor, MeetAssist, which counts the interviews that reported each question; we found few other reports, so treat the numbers as one source's. Business analyst postings at banks, such as Navy Federal's, ask for user stories and acceptance criteria. [[meet-ba meet-agile]]",
+      why: "User stories are the most asked business analyst topic in the bank: 9 rows covering about 16 reported interviews by our count (BI-114 to BI-117, BI-153, BI-155 to BI-157 and BI-160). Almost all of it comes from one prep vendor, MeetAssist, which counts the interviews that reported each question; we found few other reports, so treat the numbers as one source's. Business analyst postings at banks, such as Navy Federal's, ask for requirements and acceptance criteria for agile delivery teams. [[meet-ba meet-agile]]",
       what: "A user story says who wants what and why, in one sentence. Acceptance criteria turn it into checks a tester can mark pass or fail. Write them as Given, When, Then, and include the case the rule blocks and the boundary. [[aa-story]]",
       more: [
         "**Card, Conversation, Confirmation.** The story is a short card, the details come from a conversation, and the acceptance tests confirm it. [[aa-story]]",
@@ -145,8 +145,8 @@
       why: "Rows BI-121 (what a business analyst does in SAFe, 2 interviews), BI-123 (the Scrum events and the analyst's part in each) and BI-154 (a change request in the middle of a sprint, 4 interviews). Our count: 3 rows, all from MeetAssist. Agile against waterfall (BI-151) is in Agile, Scrum and requirements on this site. [[meet-ba meet-agile]]",
       what: "Scrum names three accountabilities, the Product Owner, the Scrum Master and the Developers, and no business analyst. An analyst usually works with the Product Owner on the backlog. SAFe runs many teams as one Agile Release Train that plans together at PI Planning. [[scrum safe-pi]]",
       more: [
-        { title: "The events, and the analyst's part [[scrum]]", head: ["Event", "What it is for", "The analyst's part"], rows: [
-          ["Refinement (ongoing)", "Breaking down and defining backlog items", "Write stories and criteria; answer questions"],
+        { title: "The events, refinement, and the analyst's part [[scrum]]", head: ["Event or activity", "What it is for", "The analyst's part"], rows: [
+          ["Refinement (an ongoing activity, not an event)", "Breaking down and defining backlog items", "Write stories and criteria; answer questions"],
           ["Sprint Planning", "Choosing work for the Sprint", "Bring stories that are ready"],
           ["Daily Scrum", "Inspecting progress toward the Sprint Goal", "Listen; clear up questions about requirements"],
           ["Sprint Review", "Inspecting the outcome and deciding what to adapt", "Show the work against the criteria; collect feedback"],
@@ -215,8 +215,8 @@
       terms: ["user-acceptance-test", "definition-of-done"],
       s: "uark-uat meet-ba" },
 
-    { id: "ba-push", group: "ba", imp: "less", title: "Pushing back: urgent requests, conflicting dashboards, and Excel habits",
-      why: "Rows BI-120 (every stakeholder says their item is urgent, 2 interviews), BI-144 (two stakeholders want conflicting things from one dashboard) and BI-091 (persuade a business to move a report from Excel to Power BI). Our count: 3 rows and 4 recorded interviews, all from MeetAssist, so tagged Less important. A KPI the data cannot support and a late sign-off are in When the data or the sign-off is not ready. [[meet-ba meet-da meet-pbi]]",
+    { id: "ba-push", group: "ba", imp: "more", title: "Pushing back: urgent requests, conflicting dashboards, and Excel habits",
+      why: "Rows BI-120 (every stakeholder says their item is urgent, 2 interviews), BI-144 (two stakeholders want conflicting things from one dashboard) and BI-091 (persuade a business to move a report from Excel to Power BI). Our count: 3 rows and 4 recorded interviews, all from MeetAssist. Tagged More important since the review of 2026-12-23, because the postings name it: 3 of the 13 analyst postings the owner saved ask to manage multiple priorities, one of them Affirm's, where row BI-033 reports \"how do you juggle priorities and keep stakeholders informed\", and Navy Federal's business analyst posting asks to prioritize with stakeholders (our count). A KPI the data cannot support and a late sign-off are in When the data or the sign-off is not ready. [[meet-ba meet-da meet-pbi]]",
       what: "Pushing back well means asking what decision or deadline sits behind a request, putting every request on one list, and letting the person who owns the priorities choose, with the trade-off written down. Cost of delay is the value lost for each week a piece of work waits. [[wiki-cod]]",
       more: [
         { title: "Three urgent requests, ranked by cost of delay (made up, tested in python3)", head: ["Request", "Cost of delay a week", "Weeks of work", "Cost of delay / weeks"], rows: [
@@ -224,7 +224,7 @@
           ["Fix to the month-end report for finance", "$6,000", "2", "3,000"],
           ["New territory dashboard for sales", "$10,000", "5", "2,000"]
         ] },
-        "Cost of delay divided by how long the work takes is sometimes called CD3, and it is how Weighted Shortest Job First (WSJF) orders work. [[wiki-cod]] Here it puts the small alert first. Adding up each request's cost of delay until it is done, this order costs $102,000; doing the biggest request first costs $124,000 (tested in python3). The estimates are rough, so use them to start the conversation, not to end it.",
+        "Cost of delay divided by how long the work takes is sometimes called CD3, and it is how Weighted Shortest Job First (WSJF) orders work. [[wiki-cod]] Here it puts the small alert first. Adding up each request's cost of delay until it is done, this order costs $102,000; doing them biggest first costs $124,000 (tested in python3). The estimates are rough, so use them to start the conversation, not to end it.",
         { title: "Two stakeholders want conflicting things from one dashboard (BI-144)", head: ["Level", "They ask", "A short answer"], rows: [
           ["Opening", "Sales wants bookings as the headline, finance wants recognized revenue. Same page. What do you do?", "Ask what decision each makes with it. Both numbers are valid, so give each its own clear name and definition, and never show two numbers under one name."],
           ["Then", "Both want theirs as the headline.", "The dashboard has one main audience, and its owner picks the headline. The other team gets its own page or a saved view, with the same definitions."],
@@ -299,8 +299,8 @@
       see: "bi#t-quality",
       s: "meet-ba meet-da" },
 
-    { id: "ba-leaders", group: "ba", imp: "less", title: "Explaining to leaders: one slide, a dashboard, a CEO's decision",
-      why: "Rows BI-124 (put your recommendation on one slide for a board, 2 interviews), BI-125 (help a CEO, not only a CIO, make the decision, 2 interviews) and BI-090 (present a dashboard to senior leaders). Our count: 3 rows and 5 recorded interviews, all from MeetAssist, so tagged Less important. [[meet-ba meet-pbi]]",
+    { id: "ba-leaders", group: "ba", imp: "more", title: "Explaining to leaders: one slide, a dashboard, a CEO's decision",
+      why: "Rows BI-124 (put your recommendation on one slide for a board, 2 interviews), BI-125 (help a CEO, not only a CIO, make the decision, 2 interviews), BI-090 (present a dashboard to senior leaders) and BI-149 (turn messy data into a story for leadership). Our count: 4 rows, all from MeetAssist. Tagged More important since the review of 2026-12-23, because the postings name it: 8 of the 13 analyst postings the owner saved ask for presenting or explaining findings to leaders, stakeholders, business partners or non-technical people, and Navy Federal's business analyst posting asks for executive summaries for senior stakeholders (our count). [[meet-ba meet-pbi]]",
       what: "Leaders want the decision first, then the one number behind it, the main risk and the cost. Bottom line first means the answer comes in the first sentence, and the detail waits for their questions.",
       more: [
         { title: "One slide for a board (our layout)", head: ["Part of the slide", "Example (made up)"], rows: [

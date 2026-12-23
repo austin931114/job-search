@@ -241,26 +241,28 @@
       title: "CodeSignal: the general coding test and the data tests",
       terms: ["suspicion-score", "retake-cooldown", "proctoring"],
       see: "coding#t-stages",
-      what: "CodeSignal's General Coding Assessment (GCA) turns written specifications into working code: 4 tasks in 70 minutes, the later ones harder. For your roles the test is often one of its data tests instead. Every version grades only code that you submit.",
+      what: "CodeSignal's General Coding Assessment (GCA) turns written specifications into working code: 4 tasks of varying difficulty in 70 minutes. For your roles the test is often one of its data tests instead. Every version grades only code that you submit.",
       table: {
         head: ["Part", "What to know"],
         rows: [
           ["Format", "4 tasks of varying difficulty, all open from the start, in any order, in CodeSignal's own editor [[cs_gca_structure]]"],
           ["Time", "70 minutes in one sitting, about 17 minutes a task. The clock never pauses [[cs_faq]]"],
-          ["Scoring", "200 to 600: 500 and up is Expert, 400 to 499 Advanced, 300 to 399 Intermediate [[cs_bands]]. Base points grow with each completed task in a module, bonus points need the whole module, and your highest-scoring submission of each task counts [[cs_score]]"],
-          ["Proctoring", "A face photo and a government photo ID, then camera, microphone and screen recorded [[cs_proctor]]. A Suspicion Score built from code similarity, pastes, language switches, copying the question text and retyping [[cs_suspicion]]"],
-          ["Attempts", "1, 2 or 3 in 180 days, depending on the test, never more than 2 in 30 days [[cs_cooldown]]"]
+          ["Scoring", "200 to 600: 500 and up is Expert, 400 to 499 Advanced, 300 to 399 Intermediate, 200 to 299 Developing [[cs_bands]]. Base points grow with each completed task in a module, bonus points need the whole module, and your highest-scoring submission of each task counts [[cs_score]]"],
+          ["Proctoring", "A face photo and a government photo ID, then camera, microphone and screen recorded [[cs_proctor]]. A Suspicion Score built from code similarity, pastes, language switches, copying the question text and retyping [[cs_suspicion]]. Only CodeSignal reviews the recordings [[cs_proctor]]"],
+          ["Attempts", "1, 2 or 3 in 180 days, depending on the test: 3 for the GCA, 2 for the Industry Coding and Data Analytics tests. Never more than 2 in 30 days. An attempt that CodeSignal rules a technical problem doesn't count [[cs_cooldown]]"],
+          ["Invitations", "Expire after 14 days by default, and the employer can reactivate an expired or declined one [[cs_invites]]"]
         ]
       },
       why: "Capital One names CodeSignal on its own page, and about 7 candidate reports agree. Coinbase named it in 2024 for product, engineering and design [[cb_blog]], and ElevenLabs is reported by one prep site. [[c1_aiml cs_customers eleven_aced]]",
       more: [
-        "**The data tests fit you better.** The SQL Assessment gives 4 tasks in 60 minutes, from basic SELECT to aggregations, nested queries and complex joins [[cs_sql]]. The Data Science and Data Engineering assessments give 4 tasks in 90 minutes [[cs_ds cs_de]]. The Data Analytics Assessment gives 1 coding task and 14 quiz questions in 70 minutes on downloaded files, which you may work in Excel, Sheets, R or Python [[cs_daa]].",
-        "**Capital One.** A data scientist reported four CodeSignal tasks in 90 minutes in August 2026: Python data handling, table work, feature engineering, and a classification or regression model on unbalanced data, judged by precision and recall [[c1_ds_report]]. Its page for AI and machine learning engineers describes a 70-minute test of four data structure and algorithm questions, graded pass or fail, open for 10 days but done in one sitting [[c1_aiml]].",
+        "**The data tests fit you better.** The SQL Assessment gives 4 tasks in 60 minutes, from basic SELECT to aggregations, nested queries and complex joins [[cs_sql]]. The Data Science and Data Engineering assessments give 4 tasks in 90 minutes [[cs_ds cs_de]]. The Data Analytics Assessment gives 1 coding task and 14 quiz questions in 70 minutes on downloaded data files. You may explore the files in Excel, Sheets, R or Python, but you write the coding answer in CodeSignal's editor, and outside coding tools are not allowed [[cs_daa]].",
+        "**AI-assisted versions have other formats.** The AI-assisted General Coding Assessment is 1 task in 1 hour, the AI-assisted Data Analytics and Data Science tests are 4 tasks in 90 minutes, and AI-assisted Data Engineering is 1 task in 1 hour [[cs_catalog]]. Since April 2026 agentic coding tests have you build with Claude Code, Cursor or Codex inside the test [[cs_agentic_ds]]. Ask which version the invitation is for.",
+        "**Capital One.** A data scientist reported four CodeSignal tasks in 90 minutes in August 2026: Python data handling, table work, feature engineering, and a classification or regression model on unbalanced data, judged by precision and recall [[c1_ds_report]]. Its page for AI and machine learning engineers describes a 70-minute test of four data structure and algorithm questions, graded pass or fail, with 10 days to start it but done in one sitting, and its live coding round runs on CodeSignal too [[c1_aiml]].",
         "**Coinbase.** Engineers described one problem in 4 levels, the format that CodeSignal calls the Industry Coding Assessment: 90 minutes, each level building on the last, and Level 4 forcing a refactor that keeps the earlier behavior working [[cs_ica]]. Coinbase's own post says that since March 2026 the first engineering test is an AI-assisted coding test, without naming the platform [[cb_blog_ai]]. A senior analytics engineer reported a screen of 4 SQL and 2 Python questions [[cb_blind]]."
       ],
       breaks: [
         "Leaving a task without submitting it. Unsubmitted code is lost.",
-        "Pressing Decline in the Assessment Hub, which can't be undone.",
+        "Pressing Decline in the Assessment Hub. You can't undo it, though the employer can reactivate the invitation.",
         "Spending one of only 1 to 3 attempts in 180 days on a test you haven't prepared for.",
         "Switching languages halfway, which raises the Suspicion Score.",
         "Expecting the clock to stop when the connection drops."
@@ -269,7 +271,8 @@
         "Read all four tasks first. Finish the ones that you can solve cleanly before the rest, because base points come per completed task and the bonus needs a whole module.",
         "Submit after every improvement and before every switch. Submissions are unlimited, and the best one is graded even if a later one breaks. [[cs_gca_rules]]",
         "Hold to about 17 minutes a task, and move on when stuck. CodeSignal says it doesn't expect everyone to solve every task. [[cs_prep]]",
-        "Rehearse in the practice area, which employers can't see and which mirrors the real test since October 2026. [[cs_practice cs_oct26]]",
+        "Rehearse in the practice area, which employers can't see and which has the same question types as the real test. [[cs_practice cs_oct26]]",
+        "If the connection drops, refresh the page to reconnect. If you're shut out, write at once to support@codesignal.com and to the employer. [[cs_interrupt cs_cooldown]]",
         "Look up syntax and type it in, don't paste it. Searching how a method works is allowed, searching for the logic of a solution isn't, and the standard GCA bans AI even for syntax. [[cs_search]]"
       ],
       next: [
@@ -277,7 +280,7 @@
         { q: "A test case fails and you can't see why?", a: "Check the edge cases in the task text first: empty input, ties, the largest size. Then submit what passes and move on." }
       ],
       q: "40 minutes into the GCA, tasks 1 and 2 are solved and submitted, task 3 is half done, and task 4 is unread. How do you spend the last 30 minutes?",
-      a: "First I read task 4 for two minutes, so that I know whether it's quicker than finishing task 3. Usually task 3 is the better bet, because a completed task adds base points, while task 4 is often the hardest algorithm task. So I spend about 20 minutes finishing task 3, and I submit each time a version passes more cases, because the best submission counts even if a later one breaks. If task 3 works with 8 minutes left, I submit it and try the simplest version of task 4, even a slow one, since a partly correct submission may still earn points and an empty one earns none. I don't paste code or switch languages, which would raise the Suspicion Score. In the last minute I make sure that everything I've written is submitted, because unsubmitted code is lost.",
+      a: "First I read task 4 for two minutes, so that I know whether it's quicker than finishing task 3. The tasks vary in difficulty, but usually task 3 is the better bet, because a completed task adds base points and I already know half of it. So I spend about 20 minutes finishing task 3, and I submit each time a version passes more cases, because the best submission counts even if a later one breaks. If task 3 works with 8 minutes left, I submit it and try the simplest version of task 4, even a slow one, since a partly correct submission may still earn points and an empty one earns none. I don't paste code or switch languages, which would raise the Suspicion Score. In the last minute I make sure that everything I've written is submitted, because unsubmitted code is lost.",
       basis: "know",
       s: "cs_gca_rules cs_score cs_suspicion"
     },

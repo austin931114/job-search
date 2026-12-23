@@ -44,7 +44,7 @@ The coordinator's list, written from the builders' reports and checked against `
   - ai-biz is Less important on the bizops and ai-eng technical rounds.
 - **roles/analyst.js:** a new topic tier, "Python and pandas for analysts". It is Less important and takes 20 minutes, because Python is required in 3 of 13 analyst postings.
 
-## Still open (13 scored rows, all Shallow)
+## Still open (10 scored rows, all Shallow)
 
 - **AI, 8 rows.** All are lab-only model internals, Less important for these roles:
   - AI-051: LoRA.
@@ -58,10 +58,10 @@ The coordinator's list, written from the builders' reports and checked against `
 - **Python, 2 rows:**
   - PY-002: drawing the route on a map.
   - PY-079: a suffix or trie problem. The title is senior level, which the owner skips.
-- **BI, 3 rows:**
-  - BI-102: a Tableau visual that Power BI lacks.
-  - BI-107: blank IDs when you flag duplicates.
-  - BI-140: flagging anomalies in an Excel dashboard.
+- **BI, none since a review on 2026-12-23.** It closed the last 3 rows:
+  - BI-102, a Tableau visual that Power BI lacks: a new follow-up on `bi#tableau`.
+  - BI-107, blank IDs when you flag duplicates: the quiz item `dai-ex-13`.
+  - BI-140, flagging anomalies in an Excel dashboard: the quiz item `dai-ex-14`.
 
 ## Left for other sessions
 

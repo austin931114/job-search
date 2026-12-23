@@ -38,7 +38,7 @@ Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own nu
 
 ### Recruiter screen (More important)
 - Reported (2021, older source): motivation for joining Yugabyte, "tell me about yourself", and a project you are proud of; the reviewer advised reading the job description closely ([25]) [candidate reports only]. In 2026, other roles were asked why Yugabyte and why a startup, and what Yugabyte does, in depth ([33]) [candidate reports only]. Follow-up depth: not reported.
-- What they probe [inferred from JD]: why support after engineering; Central Time preference and the Monday to Friday shift; pay of USD 90,000 to 120,000, which includes variable pay for some roles (as of 2026-12-23; [1]). The posting has no citizenship or clearance wording, and its sponsorship paragraph covers only new H-1B visas ([1]); settle work authorization at the first call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`). Built In's copy lists "Bilingual in English and Spanish" under skills, which Yugabyte's own text does not (as of 2026-12-23; [1], [4]); raise it only if the recruiter does.
+- What they probe [inferred from JD]: why support after engineering; Central Time preference and the Monday to Friday shift; the base pay, since the range includes variable pay for some roles ([1]). The posting has no citizenship or clearance wording, and its sponsorship paragraph covers only new H-1B visas ([1]); settle work authorization at the first call (see [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`). Built In's copy also lists "Bilingual in English and Spanish"; Yugabyte's text does not (as of 2026-12-23; [4]), so raise it only if the recruiter does.
 - A strong answer: a proud project in the posting's note shape: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (40 rows read to all 301).
 
 ### Behavioral or hiring manager (More important)
@@ -54,10 +54,10 @@ Typical: about 4 to 8 weeks from application, by arithmetic on Yugabyte's own nu
   - "Find every log file changed in the last hour that holds this error": then count per node; then the logs rotated, so look in the support bundle and the `.out` and `.err` files ([21]).
   - "A customer sees a read restart error": what it means; why clock skew causes it; what to change ([18]).
   - "A write timed out. Did it commit?": how the Raft leader decides; what in the logs proves it; what you tell the customer before you know (from an editor-written guide, not counted; [30]).
-- Timed algorithm test: no reports either way for US support. Engineering and testing loops, format only: in India in 2025, a 1-hour test with 2 data structures problems, hard LeetCode-style problems on HackerRank, up to 4 coding rounds ([26]); in the US, an unannounced pair-programming interview with a director, then a task to finish afterwards (site reliability engineer, 2023), and a hard dynamic programming problem (software engineer, 2026) ([33]); hour-long coding rounds for an SDE 2 (2024-05-31; [24]); a frontend exercise (2022; [27]) [candidate reports only]. The 2025 US posting asked for Python, Bash or Java ([5]).
+- Timed algorithm test: no reports either way for US support. Other roles, format only: India testing loops in 2025 (a 1-hour test with 2 data structures problems, HackerRank, up to 4 coding rounds; [26]); in the US, a pair-programming round with a task to finish afterwards (2023) and a hard dynamic programming problem (2026) ([33]); hour-long coding rounds for an SDE 2 (2024-05-31; [24]); a frontend exercise (2022; [27]) [candidate reports only]. The 2025 US posting asked for Python, Bash or Java ([5]).
 
 ### Written exercise, maybe (Less important)
-- Unconfirmed: the 2021 support review, read in full on 2026-12-23, mentions no take-home; its stage tags list a phone interview, a one-on-one interview, a presentation, an "IQ intelligence test" and a background check ([25]) [candidate reports only]. An earlier repository note's take-home of several hours is not in it. The posting calls notes the job ([1]).
+- Unconfirmed: the 2021 support review, read in full on 2026-12-23, mentions no take-home; its stage tags list a phone interview, a one-on-one interview, a presentation, an "IQ intelligence test" and a background check ([25]) [candidate reports only]. The posting calls notes the job ([1]).
 - Practice: the internal note after your first hour on a case, and a customer escalation (CE) to database engineering.
 - Follow-up depth: not reported.
 
@@ -96,7 +96,7 @@ Study sheet for the job family: [Support engineer at a software company](../../s
 In order of importance:
 - More important: [How to search for a fault, out loud](../../site/subject.html?id=method) `method` and [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: notes, handovers to offshore teams, escalations.
-- More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: support engineers here are incident commanders. The site says the lead does not debug ([32]); here they run the incident and also investigate.
+- More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: support engineers here are incident commanders. The site says the lead does not debug ([32]); here the lead also investigates.
 - More important: [Replicas, failover and backups](../../site/subject.html?id=db-copies) `db-copies`, [Slow queries, plans and indexes](../../site/subject.html?id=db-slow) `db-slow`, [Connections: refused, timed out, too many](../../site/subject.html?id=db-connect) `db-connect` and [SQL](../../site/subject.html?id=sql) `sql`: replication lag, PostgreSQL plans (YSQL reuses PostgreSQL's query layer), connection tickets.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`, [Linux in short](../../site/subject.html?id=linux-short) `linux-short` and [TLS and certificates](../../site/subject.html?id=tls) `tls`: find, grep, large logs, expiring certificates.
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories` and [Why this job, and why them?](../../site/subject.html?id=why) `why`.
@@ -104,13 +104,13 @@ In order of importance:
 - More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the range includes variable pay for some roles, so ask for the base.
 - Less important: [Locks and transactions](../../site/subject.html?id=db-locks) `db-locks` (isolation levels), [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change` (Voyager, PostgreSQL 11 to 15), [Database products: Redis and MongoDB](../../site/subject.html?id=db-products) `db-products`, `db-choose`, `db-server`, `disk`, `load`, `process`.
 - Less important: [Kubernetes: the four bad states](../../site/subject.html?id=k8s-bad) `k8s-bad` (crashing pods), [Zones, Regions and disaster recovery](../../site/subject.html?id=survive) `survive` (multi-region), `net-short`, `tcp`, `linux-net`, `firewalls` (port checks between nodes), `aws-core`.
-- Less important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro` (asked in 2021), [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit` (support after engineering titles), `hire-auth` (the H-1B paragraph), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (a 2026 intern was accused of using AI in a live round; [33]).
+- Less important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro` (asked in 2021), [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit` (support after engineering titles), `hire-auth` (the H-1B paragraph), [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (a 2026 intern was accused of using AI; [33]).
 - Less important: `postmortem`, `angry`, `explain`, `roleplay`, `scripts`, `recruiter`, `limit`, `questions`, `offer`.
 - Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle` and [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: no reports either way for US support; one light session, more if the recruiter names HackerRank.
 - Can skip: none with evidence. No report shows a support round that leaves a topic out; subjects the posting does not name are left off.
 
 Missing from the site:
-- Raft and quorum: each tablet is copied to as many nodes as the replication factor; one leader serves consistent reads and writes; a write is complete once a majority has it ([15], [17]). Leaderless and under-replicated tablets show up in the pre-checks ([21]). The site has quorums only in Cassandra's form ("Data on many machines: CAP, quorums and consistent hashing", `db-copies`), and Raft only as the base of Kafka's KRaft.
+- Raft and quorum: each tablet is copied to as many nodes as the replication factor; one leader serves consistent reads and writes; a write is complete once a majority has it ([15], [17]). Leaderless and under-replicated tablets show up in the pre-checks ([21]). The site has quorums only in Cassandra's form (`db-copies`), and Raft only as the base of Kafka's KRaft.
 - Sharding and tablets: hash sharding spreads rows over at most 64K tablets; range sharding keeps key order and splits as data grows ([16]). The site covers hashed and growing shard keys for MongoDB only (`db-choose`).
 - Time: hybrid logical clocks order transactions; clock skew can cause a read restart error; the three isolation levels match PostgreSQL's ([18]).
 - Cross-region replication: xCluster (asynchronous, one or two directions), read replicas and CDC ([17]). Read replicas (`db-copies`) and CDC (`pipes`) are on the site only in general form.
@@ -124,12 +124,12 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-All read 2026-12-23 unless stated; Glassdoor and LeetCode pages were read as search summaries.
+All read 2026-12-23 unless stated. Glassdoor reviews were read on the pages; the LeetCode post was read, with its date, through LeetCode's own data interface.
 
 1. Yugabyte (Greenhouse), "Technical Support Engineer", https://job-boards.greenhouse.io/yugabyte/jobs/4683728006, and its API record, https://boards-api.greenhouse.io/v1/boards/yugabyte/jobs/4683728006, first published 2026-05-22, updated 2026-11-19. employer page
 2. Repository file: career-data/reports/007-yugabyte-2026-12-16.md (evaluation report, 2026-12-16). other
 3. Yugabyte, Careers, https://www.yugabyte.com/careers/. employer page
-4. Built In, copy of the current US posting (adds a weekend line), https://builtin.com/job/technical-support-engineer-us/9474203. employer page
+4. Built In, copy of the current US posting (Built In's machine-written summary adds a weekend line, and its skills list adds "Bilingual in English and Spanish"; neither is in Yugabyte's text), https://builtin.com/job/technical-support-engineer-us/9474203. employer page
 5. Built In, copy of the 2025 US posting, https://builtin.com/job/technical-support-engineer/7038024, removed 2025-11-19. employer page
 6. Yugabyte (Greenhouse API), "Technical Support Engineer APJ", https://boards-api.greenhouse.io/v1/boards/yugabyte/jobs/4677134006, updated 2026-09-03. employer page
 7. Yugabyte, Greenhouse job list, https://boards-api.greenhouse.io/v1/boards/yugabyte/jobs. employer page
@@ -149,14 +149,15 @@ All read 2026-12-23 unless stated; Glassdoor and LeetCode pages were read as sea
 21. YugabyteDB docs, universe issues and support bundles, https://docs.yugabyte.com/stable/yugabyte-platform/troubleshoot/universe-issues/. employer page
 22. YugabyteDB docs, rotate certificates, https://docs.yugabyte.com/stable/yugabyte-platform/security/enable-encryption-in-transit/rotate-certificates/, search summary. employer page
 23. YugabyteDB docs, Voyager, https://docs.yugabyte.com/stable/yugabyte-voyager/. employer page
-24. LeetCode Discuss, Yugabyte SDE 2 (about 2024), https://leetcode.com/discuss/interview-experience/5234887/Yugabyte-or-SDE-2-or-Remote-or-Reject/. candidate report
-25. Glassdoor, Yugabyte Support Engineer interviews (2021), https://www.glassdoor.co.uk/Interview/Yugabyte-Support-Engineer-Interview-Questions-EI_IE2427869.0,8_KO9,25.htm. candidate report
-26. Glassdoor, Yugabyte interviews and SDET interviews (2025, India), https://www.glassdoor.com/Interview/YugaByte-Interview-Questions-E2427869.htm and https://www.glassdoor.com/Interview/Yugabyte-Software-Development-Engineer-In-Test-SDET-Interview-Questions-EI_IE2427869.0,8_KO9,51.htm. candidate report
-27. Blind, Yugabyte interview posts (a 2022 frontend exercise), https://www.teamblind.com/company/YugaByte/posts/yugabyte-interview. candidate report
-28. Glassdoor, Cockroach Labs Technical Support Engineer interviews (2020), https://www.glassdoor.co.uk/Interview/Cockroach-Labs-Technical-Support-Engineer-Interview-Questions-EI_IE1168502.0,14_KO15,41.htm. candidate report
+24. LeetCode Discuss, Yugabyte SDE 2, posted 2024-05-31, https://leetcode.com/discuss/interview-experience/5234887/Yugabyte-or-SDE-2-or-Remote-or-Reject/. candidate report
+25. Glassdoor, Yugabyte Support Engineer interview (one review, 2021-04-07, for a February 2021 interview; the .com page shows it, the .co.uk page shows none), https://www.glassdoor.com/Interview/Yugabyte-Support-Engineer-Interview-Questions-EI_IE2427869.0,8_KO9,25.htm. candidate report
+26. Glassdoor, Yugabyte SDET interviews (reviews dated 2025-05-30, 2025-09-21 and 2026-01-29, the last for a November 2025 interview in Bengaluru), https://www.glassdoor.com/Interview/Yugabyte-Software-Development-Engineer-In-Test-SDET-Interview-Questions-EI_IE2427869.0,8_KO9,51.htm. candidate report
+27. Blind, Yugabyte interview posts (a 2022-08-30 list of frontend exercises), https://www.teamblind.com/company/YugaByte/posts/yugabyte-interview. candidate report
+28. Glassdoor, Cockroach Labs Technical Support Engineer interviews (reviews dated 2020-10-22, 2020-11-08 and 2026-08-10), https://www.glassdoor.co.uk/Interview/Cockroach-Labs-Technical-Support-Engineer-Interview-Questions-EI_IE1168502.0,14_KO15,41.htm. candidate report
 29. Cockroach Labs, open interview process, https://www.cockroachlabs.com/careers/open-interview/. other
 30. techinterview.org, Yugabyte interview guide (editor-written, not counted as a report), https://www.techinterview.org/post/3233476967/yugabyte-interview-guide/. other
 31. Repository file: career-data/interview-prep/story-bank.md. other
 32. Repository file: site/data/t/incident.js (the incident lead term). other
+33. Glassdoor, Yugabyte interviews, all roles (33 interviews, average 26 days, page updated 2026-10-18; a 2023 site reliability engineer, 2026 software engineer and DevOps intern reports), https://www.glassdoor.ca/Interview/Yugabyte-Interview-Questions-E2427869.htm and page 5, https://www.glassdoor.ca/Interview/Yugabyte-Interview-Questions-E2427869_P5.htm. candidate report
 
-Searches with no result (2026-12-23): 1point3acres "Yugabyte 面经"; Glassdoor support reports after 2021; Cockroach Labs support reports from 2025 or 2026.
+Searches with no result (2026-12-23): 1point3acres "Yugabyte 面经"; Glassdoor support reports after 2021.

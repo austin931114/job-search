@@ -32,7 +32,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The US federal law whose Privacy, Security and Breach Notification Rules protect health information held by health plans, clearinghouses and providers that bill electronically, and by their business associates.",
     "more": "A vendor that creates, receives, keeps or sends PHI for one of those groups is a business associate, and needs a signed agreement before it touches the data.",
     "ex": "A company that hosts a clinic's patient records, and its support engineers, work under HIPAA.",
-    "vs": "GDPR protects any personal data of people in the EU. HIPAA protects health information held by the groups it names.",
+    "vs": "GDPR covers any personal data held by organizations in the EU, or by others that serve or track people there. HIPAA protects health information held by the groups it names.",
     "test": "Say who HIPAA applies to before you say what it requires.",
     "see": [
       "phi",
@@ -106,7 +106,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "FHIR"
     ],
     "short": "The HL7 standard that serves health data as resources, such as Patient or Observation, over a REST API.",
-    "more": "A search returns a Bundle of resources. The metadata call returns the CapabilityStatement, which says what the server supports. Errors come back as an OperationOutcome resource.",
+    "more": "A search returns a Bundle of resources. The metadata call returns the CapabilityStatement, which says what the server supports. Errors come back as HTTP status codes, usually with an OperationOutcome resource that gives the details.",
     "ex": "GET [base]/Patient?family=Smith returns a Bundle of the matching Patient resources.",
     "vs": "HL7 v2 is the older message format that systems inside a hospital still send each other.",
     "test": "Name the call that tells you what a FHIR server supports.",
@@ -145,7 +145,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "HL7v2"
     ],
     "short": "The older standard for messages between hospital systems, such as an admission or a lab result, sent as text split into segments and fields.",
-    "more": "Most hospital interfaces still run on it. The newer FHIR standard uses REST APIs instead of messages.",
+    "more": "Most hospital interfaces still run on it. The newer FHIR standard works mainly through REST APIs instead.",
     "ex": "The lab system sends a result message to the EHR when a test is done.",
     "vs": "FHIR serves data on request over an API. HL7 v2 pushes a message when something happens.",
     "test": "Say what you check when a message arrives but the record is not updated: which segment or field the receiving system rejected.",
@@ -188,7 +188,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "short": "The system where a provider keeps patient records, such as Epic or Oracle Health (formerly Cerner).",
     "more": "Other systems usually reach it through HL7 v2 messages, a FHIR API or a file export.",
     "ex": "A health software product reads appointments from the clinic's EHR over its FHIR API.",
-    "vs": "Claims data comes from billing and shows what was paid. EHR data shows what happened in care.",
+    "vs": "Claims data comes from billing and shows what was billed and paid. EHR data shows what happened in care.",
     "test": "Say how data leaves an EHR for a report: a message feed, an API or an export.",
     "see": [
       "fhir",

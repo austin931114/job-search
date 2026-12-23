@@ -126,8 +126,8 @@ All changes were made on 2026-12-23. "Fix" is a row from "Site fixes needed". "O
 
 | Note | Row | Reason |
 |---|---|---|
-| linux-network-web | Chrome 154 asks before it opens an HTTP page (`web-topics-1.js` or `t/webbase.js`) | The note gives the date as planned for October 2026, and nothing in it confirms the change shipped. Check before adding. |
-| linux-network-web | As-of item 3, `network-topics-3.js` news, 198 days | News table: its header already says "In December 2026", so the row needs no extra date. |
+| linux-network-web | Chrome 154 asks before it opens an HTTP page (`web-topics-1.js` or `t/webbase.js`) | The note gives the date as planned for October 2026, and nothing in it confirms the change shipped. Check before adding. Review of 2026-12-23: it shipped in Chrome 154, stable on 2026-09-22 ([release notes](https://developer.chrome.com/release-notes/154)); added to `chg-browser` (bullet and check). |
+| linux-network-web | As-of item 3, `network-topics-3.js` news, 198 days | News table: its header already says "In December 2026", so the row needs no extra date. Review of 2026-12-23: the header of that table says "Today", not "In December 2026", so the row now carries "(as of December 2026)". |
 | linux-network-web | As-of item 4, `web-topics-3.js` news, 198 days | Same reason. |
 | aws-services-limits | `web-topics-3.js` news: add the year to each month | The topic's text already says "A month without a year means 2026", and its header says "In December 2026". |
 | data-platforms | `db-topics-4.js` MySQL 8.4 versus 9.5 `EXPLAIN` output | The fact is a version rule that does not change. The suggested addition (MySQL 8.0 end of life in April 2026, 9.7 on 2026-04-21) rests on search summaries; the note says Oracle's blog returned 403. |

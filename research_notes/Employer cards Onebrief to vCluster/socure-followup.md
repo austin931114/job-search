@@ -84,7 +84,7 @@ Open item: a report naming Client Analysis, or analyst and data science reports 
 ## 5. What changes the round-one notes
 
 ### Takeaway
-Small changes: date the PySpark report to January 2025 and one SQL screen to April 2024; add the November 2025 LeetCode-medium plus PySpark plus SQL round; add the take-home size (2 hours billed, about 3 in practice); note the earlier 2026 opening of this title and its hub rule.
+Small changes: date the PySpark report to January 2025 and one SQL screen to March or April 2024; add the February 2025 LeetCode-medium plus PySpark plus SQL round (first written here as November 2025); the take-home size first added here (2 hours billed, about 3 in practice) is a 2021 Senior Data Engineer report and was taken out of the card on review, 2026-12-23; note the earlier 2026 opening of this title and its hub rule.
 
 ### Cited Findings
 - Round one dated the PySpark report only as "2025" and the SQL screens as undated (2026-12-23). [socure.md](socure.md)
