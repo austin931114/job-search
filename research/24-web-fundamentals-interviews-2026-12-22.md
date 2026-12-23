@@ -1197,7 +1197,7 @@ curl -i -H "Authorization: Bearer $TOKEN" https://api.example.com/orders
 - **Redirect addresses** must match exactly, except for port numbers on localhost in native apps ([RFC 9700][rfc9700]).
 - **Refresh tokens can die early.** Google gives an app in "Testing" status refresh tokens that expire in 7 days, unless it asks only for basic profile access. It also drops the oldest token when one account passes 100 for the same app ([Google][google-oauth]).
 - **Keys and people.** Google's docs put it well: "API keys are for projects, authentication is for users" ([Google Cloud][google-apikey]).
-- **OAuth 2.1** is still an IETF draft in December 2026 ([draft][oauth21]). RFC 9700 is the best-practice document to cite.
+- **OAuth 2.1** is still an IETF draft in December 2026 (draft 18, December 11, 2026) ([draft][oauth21]). RFC 9700 is the best-practice document to cite.
 
 ### Key terms
 

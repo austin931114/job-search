@@ -20,18 +20,18 @@
 
 ## Interview steps, in order (More important)
 
-Typical: about 4 to 5 steps after the application; time to offer not reported; one candidate waited more than two weeks between steps (as of 2025-12; [15]) [candidate reports only, 2 reports plus inference].
+Typical: not published. The two reports show at least 4 steps after the application, and a possible values talk would make 5; time to offer not reported; one candidate waited more than two weeks between steps (as of 2025-12; [15], [16]) [candidate reports only, 2].
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter call | About 30 minutes [inferred from JD] | A recruiter | Your background, basic fit | [16] candidate report |
+| 1 | Recruiter call | A call; length not reported | A recruiter | Your background, basic fit | [16] candidate report |
 | 2 | Hiring manager interview | Behavioral with some light technical questions | The hiring manager | How you work; basic container knowledge | [15] candidate report |
 | 3 | Technical assessment | Not reported: a lab, a take-home or a quiz | Not reported | Container and Kubernetes troubleshooting [inferred from JD] | [15] candidate report |
 | 4 | In-depth technical interview | Planned in one report, never held | Probably support engineers or engineering [inferred from JD] | Deeper troubleshooting | [15] candidate report |
 | 5 | Values or leadership talk | Possible; not reported | Not reported | The four values | [inferred from JD] |
 
-- In the review posted 2025-12-24, the candidate passed the hiring manager interview and the assessment and was promised the in-depth technical interview; two weeks later the hiring manager had left the company, and nothing more came. Its stated interview date (January 2024) does not fit its post date ([15]) [candidate reports only].
-- In the March 2025 review, a recruiter call with questions about the candidate's background ended in a generic rejection email; rated easy ([16]) [candidate reports only]. A session on 2026-12-22 also counted 2 Glassdoor reports for this job family ([18]).
+- In the review posted 2025-12-24, the candidate passed the hiring manager interview and the assessment and was promised the in-depth technical interview; two weeks later the hiring manager had left the company, and nothing more came. Rated average, negative, no offer. Its stated interview date (January 2024) does not fit its post date ([15]) [candidate reports only].
+- In the March 2025 review, a recruiter call with questions about the candidate's background ended in a generic rejection email; rated easy, negative, no offer ([16]) [candidate reports only]. A session on 2026-12-22 also counted 2 Glassdoor reports for this job family ([18]).
 - Other Chainguard jobs: customer success had a peer interview with two CSMs, then the recruiter and the hiring manager, with no presentation or case and about one to two hours of talks in all; an enterprise solutions engineer was asked to explain Docker containers to a non-technical person, then to a technical one (search summaries, dates not shown; [17]) [candidate reports only, 2].
 - The careers page describes no steps. It says recruiting email comes only from @chainguard.dev addresses, and that Chainguard never asks for money (as of 2026-12-23; [5]).
 
@@ -40,7 +40,7 @@ Typical: about 4 to 5 steps after the application; time to offer not reported; o
 ### Recruiter call (Less important)
 - Reported: questions about your background ([16]) [candidate reports only].
 - Pay: the application form had no salary question ([3]); the posted base is $100,000 to $120,000 (as of 2026-11-24; [1]).
-- Ask the AMER East working hours, how often on-call comes around and whether it is paid, and what the technical assessment includes ([3]).
+- Ask the AMER East working hours, and how often on-call comes around and whether it is paid, as the evaluation report suggests ([3]). Also ask what the technical assessment includes, since no report gives its format.
 
 ### Hiring manager interview (More important)
 - Reported: behavioral with some light technical questions ([15]) [candidate reports only]. A search summary ties the difference between a container and an image to this job's process ([15]) [candidate reports only].
@@ -49,7 +49,7 @@ Typical: about 4 to 5 steps after the application; time to offer not reported; o
 
 ### Technical assessment and in-depth technical interview (More important)
 - Format: not reported ([15]). Follow-up depth: not reported, because no report reached the in-depth round.
-- What the posting asks you to do: triage, investigate and reproduce complex customer issues with Chainguard Images; escalate to Engineering; keep SLAs; write up new issues and knowledge base articles; manage your own queue; send bugs and feature requests to Engineering and the go-to-market teams (as of 2026-11-24; [1]).
+- What the posting asks you to do: triage, investigate and reproduce complex customer issues with Chainguard Images; escalate to Engineering; keep SLAs; write up new issues and knowledge base articles; manage your own queue; send bugs and feature requests to Engineering and the sales and customer teams; explain issues to technical and non-technical people (as of 2026-11-24; [1]).
 - Requirements: Linux, Docker and Kubernetes; CI/CD, GitHub, Helm and Terraform; AWS, Azure or GCP, with EKS a plus; bonus points for supply chain security, vulnerability scanning, and a KCNA or CKA certification ([1]).
 - The Senior TSE posting lists runtime debugging: images without a shell, permissions, package management, dynamic linking and entrypoints (search summary, as of 2026-12-23; [10]).
 - Likely scenarios [inferred from JD]:

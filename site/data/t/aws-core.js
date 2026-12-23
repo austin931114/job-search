@@ -2472,11 +2472,11 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "match": [
       "Trusted Advisor"
     ],
-    "short": "An AWS service that inspects your account and recommends ways to save money, improve availability and performance, close security gaps, and stay within service quotas.",
-    "more": "Basic Support gets the service limit checks and selected security and fault tolerance checks. Business Support+, Enterprise Support and Unified Operations get all checks and the Trusted Advisor API.",
+    "short": "An AWS service that inspects your account and recommends ways to save money, improve availability and performance, close security gaps, stay within service quotas, and run operations by best practice.",
+    "more": "As of December 2026, Basic Support gets the service limit checks and selected security and fault tolerance checks. Business Support+, Enterprise Support and Unified Operations get all checks and the Trusted Advisor API.",
     "ex": "A customer wants to find idle load balancers and security groups open to the world across the account. Trusted Advisor's cost and security checks list them.",
     "vs": "CloudTrail records who called which API. Amazon Inspector scans workloads for software vulnerabilities. Trusted Advisor gives best-practice recommendations about the account.",
-    "test": "Who made an API call: CloudTrail, not Trusted Advisor. Trusted Advisor answers what could be improved in cost, security, fault tolerance, performance and service limits.",
+    "test": "Who made an API call: CloudTrail, not Trusted Advisor. Trusted Advisor answers what could be improved in cost optimization, performance, security, fault tolerance, service limits and operational excellence.",
     "see": [
       "amazon-inspector",
       "cloudtrail",
