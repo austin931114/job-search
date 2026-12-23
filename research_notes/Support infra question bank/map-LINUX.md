@@ -9,7 +9,7 @@ The before scores were written to this file before any site edit.
 - Rows scored: 46.
 - Before: 19 Covered, 24 Shallow, 3 Missing.
 - After: 45 Covered, 1 Shallow (TSEA-34), 0 Missing.
-- Chains added: 4 new interview topics, each with a model answer and 3 follow-ups. 7 existing topics got new follow-up rows (typels 3, zombie 3, lvm 3, load 2, memory 2, perms 1, ports 1). In all, 27 new `next` rows and 20 new `deep` items.
+- Chains added: 4 new interview topics, each with a model answer and 3 follow-ups. 8 existing topics got new follow-up rows (typels 3, zombie 3, lvm 3, distros 3, load 2, memory 2, perms 1, ports 1). In all, 30 new `next` rows and 20 new `deep` items. The 3 distros rows were added after the coordinator's follow-up, because distros was the last More important Linux topic without `next` rows.
 - Topics added: 4 (`signals`, `fds`, `vmstat`, `strace`), in a new topic group "Inside Linux: what SRE screens ask", in the new file `site/data/interview/linux-topics-3.js`.
 - Scenarios added: 2 (`sc-oldver`, `sc-gitlab`).
 - Practice questions added: 4. Drill rows added: 3.
@@ -115,6 +115,7 @@ Source keys are in `site/data/interview/linux-sources.js` unless the row says to
 | interview/linux-topics-1.js | linux#memory | Terms page-cache, swappiness, transparent-huge-pages; 2 next (process isolation with page tables and SIGSEGV; IPC); 3 deep (swappiness; THP with the MongoDB 7.0 vs 8.0 advice; dirty pages) | k-oom, m-signal, n-ipcs, n-unix7, n-svipc, k-vmsysctl, mdb-prod, k-thp, mdb-tcmalloc |
 | interview/linux-topics-2.js | linux#ports | Term listen-backlog; next on a busy server that drops new connections (listen queue, somaxconn 4096 since 5.4, open files, ip_local_port_range 32768 to 60999) | x-listen, k-ipsysctl, v-proclimits |
 | interview/linux-topics-2.js | linux#ways | Deep "And on Oracle Cloud (OCI)?": security lists vs NSGs (the union of their rules), no default ping rule, the instance console connection | oci-rules, oci-console |
+| interview/linux-topics-2.js | linux#distros | 3 next (follow-up from the coordinator): `crontab` missing after a move from Amazon Linux 2 to 2023 (cronie and crond, or a systemd timer); a script that works on Amazon Linux but fails on Ubuntu because `/bin/sh` is dash there; finding the package for a missing command (`dnf provides`, `dpkg -S`, `rpm -qf`) | al-crontimers, m-crontab5, z-ubsh, w-alimage, s-dnf, u-dpkg, m-rpm |
 | interview/linux-scenarios.js | sc-oldver | New scenario, group box, Less: one server still runs the old version (curl each server, readlink the release link, ps lstart, /proc/PID/exe `(deleted)`, systemctl Active, docker image) | m-curl, n-readlink, m-ps, n-procexe, n-proccwd, m-systemctl, d-inspect |
 | interview/linux-scenarios.js | sc-gitlab | New scenario, group service, Less: a self-managed GitLab shows 502 (gitlab-ctl status, nginx and Puma logs, the Puma memory limit, disk and memory, gitlab.rb and reconfigure, `gitlab-rake gitlab:check SANITIZE=true`, restarting one part) | gl-maint, gl-logs, gl-puma, gl-adminlogs, gl-req, m-free, y-oomkill, gl-config, gl-rake, gl-job |
 | interview/linux-practice.js | "What does `nice` do?" | imp skip to less | n-nice |
@@ -193,6 +194,8 @@ Test: in a scratch copy of the repository with changes 1 to 4 applied and picks.
 ```
 
 All three are the items proposed above. The other problems in that run belonged to other sessions (devops-topics-5.js, and network, devops, support and db items with no subject). Note line: `interview guide linux: 39 topics, 75 model answers, 42 scenarios, 60 practice questions, 436 sources`. The four new topics count once files.js lists their file.
+
+Later run, after the coordinator applied the shared changes and I added the distros rows: no problem in any Linux item. The 2 problems left were `data/interview/aieng-sources.js: not listed in data/files.js` and `interview db: source pg_versions is not used`, both from other sessions. Note line: `interview guide linux: 43 topics, 79 model answers, 42 scenarios, 60 practice questions, 445 sources`. `node tools/subject-picks.js --check` still says picks.js is out of date.
 
 `node tools/subject-picks.js --check`: `site/data/picks.js is out of date. Run: node tools/subject-picks.js`. That is expected after new quiz items, terms and scenarios, and step 5 fixes it.
 
