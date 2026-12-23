@@ -114,3 +114,47 @@ Format: file | id | old | new | source
 - scen/rank.js | dai-rk-s02 (Evaluate and ship a prompt change) | no imp | data-ai less | a talk about evals in 6 of 30 AI engineer reports (coverage-ai-eng.md); the scenario type rank is Less important for data-ai
 - roles/analyst.js | topic salesops who | "Cisco, sales operations" | "Clipboard, Kin, Leidos" | the Cisco posting is closed; the tracker lists Clipboard Sales Operations Analyst (at the assessment step), Kin Insurance Revenue Operations Analyst and Leidos Growth Operations Analyst (suggestion from the solutions session's handover note)
 - roles/analyst.js | plan step cs | "Cisco: sales operations" | "Sales and revenue operations: Clipboard, Kin, Leidos", the why text says the Cisco posting closed, and a link to interview.html?guide=revops is added
+
+## Third round (afternoon): tags on items that still had none for their data role
+Format: file | role | new tag | ids. Every one had no tag for that role before. Evidence: Python and LLM basics are More important for data-ai (Python in 6 of 11 data engineer reports and 7 of 8 target postings; RAG in 8 of 11 target AI postings; agents in 9 of 13 AI design rounds, coverage-ae-de.md and coverage-ai-eng.md); Spark and Kafka internals follow the Less important stream tier of the data-eng sheet, with Kafka and Flink operations Can skip; Azure cards follow the dai-ops section tiers (hierarchy, identity and monitoring Less important; networking, reliability and cost Can skip; Azure product plumbing in t/llm.js Can skip); analyst SQL, Excel lookup and pivot, grain and STAR cards are More important (SQL in every analyst process, Excel for Hilton and Fairfax, coverage-analyst.md); credit, sales, public sector, delivery and interest rate items follow their topic tiers.
+- t/python.js | data-ai | more | py-hash-lookup, py-counter, py-defaultdict, py-mutable-default, py-csv-dictreader, py-json-load, py-aware-datetime, pytest-parametrize, pandas-merge-validate, pandas-groupby-agg
+- t/python.js | data-ai | less | py-deque, py-sort-stability, py-generator, py-groupby, py-late-binding, py-shallow-copy, py-try-else-finally, py-logging, pytest-fixture, pandas-nullable-int, pandas-copy-on-write, py-gil
+- t/streaming.js | data-ai | more | batch-vs-streaming
+- t/streaming.js | data-ai | skip | kraft, kafka-transactions, kafka-log-compaction, flink-savepoint
+- t/streaming.js | data-ai | less | spark-lazy-evaluation, spark-shuffle, spark-stage, spark-shuffle-partitions, adaptive-query-execution, spark-broadcast-join, spark-cache, dai-spark-coalesce, pandas-udf, structured-streaming, streaming-trigger, streaming-output-mode, stream-watermark, streaming-checkpoint, exactly-once-semantics, kafka-partition, kafka-offset-commit, kafka-consumer-group, kafka-consumer-lag, kafka-acks, idempotent-producer, event-time, flink-window, kinesis-shard
+- t/bigdata.js | data-ai | less | spark-data-skew
+- t/llm.js | data-ai | more | llm-token, context-window, system-prompt, structured-outputs, rag-chunking, hybrid-search, security-trimming, tool-use, agentic-loop, indirect-prompt-injection, human-approval, least-privilege-agent, llm-as-judge
+- t/llm.js | data-ai | less | prompt-caching, bm25, rrf, semantic-ranker, parallel-tool-calls, mcp, groundedness-evaluator, retrieval-evaluator, continuous-evaluation, agent-tracing, microsoft-foundry, foundry-agent-service, tpm-quota, keyless-auth
+- t/llm.js | data-ai | skip | prompt-shields, foundry-guardrails, foundry-project, foundry-deployment-type
+- t/aiml.js | data-ai | more | embedding, rag, fine-tuning, hallucination
+- t/aiml.js | data-ai | less | temperature
+- t/analytics.js | data-ai | less | redshift-distribution-style, athena, parquet, driver-vs-executor
+- t/analytics.js | data-ai | skip | glue-crawler, iterator-age
+- t/ops.js | data-ai | less | azure-resource-manager, azure-management-group, azure-resource-group, azure-rbac, azure-policy, managed-identity, entra-service-principal, azure-key-vault, log-analytics-workspace, azure-action-group, azure-activity-log, arm-what-if
+- t/ops.js | data-ai | skip | network-security-group, azure-private-endpoint, azure-service-endpoint, azure-resource-health, dai-availability-zone, azure-budget
+- t/support.js | data-ai | less | blameless
+- q/bigdata.js | data-ai | less | bd-07
+- q/delivery.js | analyst | less | deliv-02, deliv-04
+- q/analysis.js | analyst | less | dcc-an-02
+- t/databases.js | analyst | more | sql-join, sql-null
+- t/vendors.js | analyst | more | acceptance-criteria
+- t/delivery.js | analyst | less | definition-of-done
+- t/sql.js | analyst | more | coalesce, left-join, group-by, having, window-function, row-number, cte
+- t/sql.js | analyst | less | sql-lag-lead
+- t/cs.js | analyst | more | star
+- t/cs.js | analyst | less | arr
+- t/modeling.js | analyst | more | star-schema, fact-grain
+- t/modeling.js | analyst | less | slowly-changing-dimension
+- t/analysis.js | analyst | more | xlookup, sumifs, pivot
+- scen/judge.js | analyst | more | ana-j01, ana-j02
+- scen/judge.js | analyst | less | ana-j03
+- scen/mc.js | analyst | more | ana-m02, ana-m05
+- scen/mc.js | analyst | less | ana-m01, ana-m03, ana-m04
+- scen/mc.js | analyst | skip | ana-m06
+- scen/rank.js | analyst | more | ana-r01
+- scen/rank.js | analyst | less | ana-r02
+- scen/sql.js | analyst | more | ana-q01, ana-q02, ana-q03, ana-q05
+- scen/sql.js | analyst | less | ana-q04, ana-q06
+- scen/write.js | analyst | more | ana-w02
+- scen/write.js | analyst | less | ana-w01
+- In all: 156 tags (data-ai 114, analyst 42). Left untagged on purpose: t/salesops.js (40 analyst cards, the solutions session's file) and t/hiring.js (20 cards for analyst and bi-ae, 17 for data-ai, a shared file).

@@ -27,7 +27,7 @@
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Application review | CV, a questionnaire and skills assessments; the record of your Breezy form mentions neither | Nobody | Basic fit | Solen [2]; evaluation report [12] |
+| 1 | Application review | CV, a questionnaire and skills assessments | Nobody | Basic fit | Solen [2] |
 | 2 | Recruiter conversation | Video; a Solen screen was 30 minutes on Microsoft Teams | Recruiter | Experience, pay, remote setup | Solen [2]; Solen recruiting job [10] |
 | 3 | Functional interview | Not reported | Likely someone from Trackit's support or implementation side | How you would do the job | Solen [2] |
 | 4 | Case study | An assignment you present; the brief for this job is not reported | Interviewers | Ownership, clear thinking | Solen [2]; Solen sourcing job [10] |
@@ -40,7 +40,7 @@ Typical: 4 conversations after the application review. Solen publishes no timeli
 
 ### Application review and recruiter conversation (More important)
 - Solen says it wants to know who you are before it asks to meet you (as of 2026-12-23; [2]). Only candidates selected for an interview are contacted. Official mail comes only from Solen's own company domain (solensoftwaregroup.com), and Solen never asks for payment or bank details (as of 2026-12-22; [1]).
-- The form's salary field was optional and left blank (as of 2026-12-23; [12]), so expect the pay question on the call. A separate skills assessment may still come by email [inferred].
+- Pay is not posted (as of 2026-12-22; [1]), so expect the pay question on the call: ask for the range first, then answer with a range of your own (`hire-pay`). A separate skills assessment may still come by email [inferred].
 - Reported (1 report, a Solen recruiting job, year not shown): a 30-minute Teams video call with basic questions: your experience in the field, the hardest role you had recruited for, and whether you had used a named recruiting tool; follow-ups: not reported (as of 2026-12-23; [10]) [candidate reports only]. For this job, expect the same shape: your support experience, your hardest case, the ticket tools you know [inferred].
 - Your angle: 60 seconds on why customer success after data and AI engineering, and a clear pay answer.
 

@@ -20,7 +20,7 @@
 - A possible test: 2 of 4 CSM reports had an emailed reasoning test. Only test-prep sellers name the Criteria CCAT (50 questions in 15 minutes); Ping's posting and pages name no test (as of 2026-12-23; [2], [15], [16], [20]) [candidate reports only]. It is timed reasoning, not an algorithm puzzle: practice one 15-minute set.
 - Biggest gap: 4 years in customer success and Salesforce or Gainsight are required, and you have neither (as of 2026-12-22; [1], [27]). Answer: "My customer work is as a consultant and solution engineer, and I built a support classifier that cut processing time 90% at Volvo Cars. I have not owned a CSM book or used Gainsight, so I would learn your health score and CRM first."
 - Why us: Ping is putting identity controls on AI agents; in December 2026 it extended Identity for AI to agents acting for consumers, such as a retailer choosing to allow, confirm or deny an agent's purchase (as of 2026-12-08; [10]). Your LLM agent with human approval is the link.
-- Confirm early: $76,000 to $95,000 plus variable, the low end of what you aim for ([27]); some after-hours or weekend coverage; occasional travel (as of 2026-12-22; [1]). 2026 reports for other roles describe weeks of silence, so follow up politely (as of 2026-06-08; [21]) [candidate reports only].
+- Confirm early: $76,000 to $95,000 plus variable, which the evaluation report scores 3.5 of 5 for pay ([27]); some after-hours or weekend coverage; occasional travel (as of 2026-12-22; [1]). 2026 reports for other roles describe weeks of silence, so follow up politely (as of 2026-06-08; [21]) [candidate reports only].
 
 ## Interview steps, in order (More important)
 

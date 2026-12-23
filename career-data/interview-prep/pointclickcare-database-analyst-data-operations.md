@@ -74,7 +74,7 @@ END CATCH;
 
 - For a large change, loop `UPDATE TOP (1000) ...` with the same `WHERE`, committing each batch, until `@@ROWCOUNT` is 0; rows already fixed no longer match, so a restart picks up where it stopped [inferred from JD].
 - Facts behind it: `TRY...CATCH` catches errors above severity 10 that do not close the connection, not compile errors, and `XACT_STATE()` returns 1 (can commit), -1 (must roll back) or 0 (no transaction) (as of 2026-10-19; [12]). The `OUTPUT ... INTO` target cannot have enabled triggers, foreign keys or CHECK constraints (as of 2026-11-02; [13]).
-- Your angle: say each step aloud as you write it; the 2017 report says they watch how you solve problems ([15]).
+- Your angle: say each step aloud as you write it; the 2017 report says they watch how you solve problems ([15]) [candidate reports only; older].
 
 ### Hiring manager (More important)
 - Reported: one undated report put the diagram-to-SQL task in the hiring manager round; a 2023 Junior DBA candidate advised preparing database management project examples ([15] [16]) [candidate reports only].

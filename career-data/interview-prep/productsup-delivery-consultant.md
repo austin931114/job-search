@@ -39,7 +39,7 @@ Typical: 3 to 4 rounds. The 2025 and 2026 reports took 2 weeks (sales) to 2 mont
 ### Talent acquisition screen (More important)
 - Reported (1 report, April 2026, Senior PHP Engineer): an elevator pitch; two behavioral questions on team communication, managing pushback and how peers see you; "What are your strengths?"; follow-ups: none, the call ended after about 15 minutes (as of 2026-05-29; [7]) [candidate reports only].
 - Reported (1 question, a customer-side role, year not shown): explain what Productsup is to an 80-year-old; follow-ups: not reported (as of 2026-12-23; [13]) [candidate reports only]. A plain answer: a shop has thousands of products, and every website it sells on wants the list in its own format; Productsup takes the list once, cleans it, and sends each site the version it accepts. One level deeper: what happens when a site rejects a product.
-- The pay range is given in this interview (as of 2026-12-22; [16]). Keep your answer consistent with the figure on your application, recorded in the tracker ([17]).
+- The pay range is given in this interview (as of 2026-12-22; [16]). Hear it first, then give a number inside it (`hire-pay`).
 - Your angle: a data engineer who turns messy data into clean, checked output for clients, now moving into delivery.
 
 ### Hiring manager (More important)
@@ -106,7 +106,7 @@ Missing from the site:
 - XSLT: use the answer in the first section, and write one small transform (CSV or XML to a Merchant Center feed) before the hiring manager round.
 - E-commerce feeds: "I have not run product feeds, but the pattern is the one I use in data pipelines: a source, a target schema, rules, checks, and a rejection report."
 - Over-qualified for IC1: a deliberate move into delivery with a clear path ([1]); you want to learn the platform from the tickets up.
-- Pay: the range comes in the first interview; listen first, then give your number ([16], [17]).
+- Pay: the range comes in the first interview (as of 2026-12-22; [16]); hear it first, then give a number inside it (`hire-pay`).
 
 ## Sources (Can skip)
 

@@ -20,7 +20,7 @@
 - Biggest gap: 2 to 4 years in customer success hitting metrics, and at least 1 year of Salesforce, are required; you have neither (as of 2026-12-22; [1], [18]). Answer: "I have not carried a retention number. I have built what customer teams use and measured it: KPI dashboards for Aden, and a support classifier that cut processing time 90% at Volvo Cars. I would learn Salesforce and your renewal motion in the first 30 days, as your ramp plan sets out."
 - The ROI language: customers are B2B sales and marketing teams, so value means pipeline sourced, meetings booked, win rate and cost. UserGems cites a median pipeline ROI of 47x and 3 to 4 weeks to value (as of 2026-12-23; [4]). Prepare the follow-up: how you would credit pipeline to UserGems when other tools touched the same deal [inferred].
 - Why us: UserGems is moving from signals to AI agents: an MCP server that works inside Claude and ChatGPT (2026-09) and Gem-E for ABM with A to D account and contact grades (2026-11-23) (as of 2026-12-23; [5], [6], [7]). Your LLM agent and chatbot work lets you explain these to customers.
-- Pay is on target: $100,000 to $125,000 (as of 2026-12-22; [1]). Ask whether part is variable and tied to retention; the posting does not say.
+- Pay: $100,000 to $125,000 posted (as of 2026-12-22; [1]). Ask whether part is variable and tied to retention; the posting does not say.
 
 ## Interview steps, in order (More important)
 

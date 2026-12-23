@@ -225,12 +225,29 @@ Each area's map lists every edit. The counts:
 
 The incident guide's chains also got rows: `inc-lead` 4, `inc-sev` 1, `inc-escalate` 1, `inc-review` 1. The TAM loop table in `support#a-role` compares 6 employers: Microsoft CSAM, Google TAM, Datadog, Elastic, MongoDB and GitLab.
 
+**A later pass** ([map-HANDED][m-handed]) did 3 things:
+- **It closed 6 rows that the Amazon audit ([research/43][r43]) handed to this family.** They are not among the 481 rows, so the counts above leave them out. Before: 2 Covered and 4 Shallow; after: all 6 Covered.
+  - The kernel against a user process: the new topic `linux#kernel` (The kernel and user space: system calls and kernel threads).
+  - LVM: 2 follow-ups on `linux#lvm`, building it from empty disks and snapshots.
+  - Slow NFS or SMB file sharing: 2 follow-ups on `linux#fstab`, and a slow SMB copy in `sup-osbasics`.
+  - Windows blue screens: a registry step in `it-pc`.
+  - Windows administration: an `it-accounts` block on domain controllers, DNS and Kerberos, plus Sysprep and NTFS "Access denied" steps.
+  - PowerShell basics: a Level 2 block in `sup-osbasics`.
+- **It closed 3 rows of this bank:** TSEC-17 (a slow Mac, in `it-pc`), TSEA-38 (a suspected account breach, in `sup-websec`), and SRE-94 (scored again against `devops#sre-metricsys`).
+- **It checked 4 network facts that the Amazon audit flagged**, each on the primary page:
+  - The Linux ephemeral port range was wrong. The kernel default is 32768 to 60999; AWS's network ACL page rounds it to 61000. Fixed in `network#ports`, a practice question, a term card and a research note.
+  - The 5-second JVM DNS cache that AWS recommends is right.
+  - Route 53's public DNS fallback for private zones was already named. Its limits were added to `network#phz`.
+  - The ALB 503 text was incomplete. A 503 means no registered targets; when every registered target is unhealthy, the ALB fails open and sends requests to all of them. Fixed in `network#5xx`.
+
 **Shared file changes** applied by the coordinator, checked in the files on 2026-12-23:
 - **4 new subjects** in `site/data/subjects.js`:
   - `tam-account`: Technical account manager rounds: accounts, reviews and presentations.
   - `linux-inside`: Inside Linux: signals, open files and tracing.
   - `db-products`: Database products: Redis and MongoDB.
   - `design-infra`: Infrastructure design for SRE rounds.
+
+  The later pass added `linux#kernel` first in `linux-inside`, with lin-82, lin-83 and the term `kernel-thread`; lin-84 and the term `nfs` to `disk`; and its-34 to `websec`.
 
   The read lists of existing subjects gained the new items. For example, `support#r-method` now comes first in the `method` subject, and `y-reflect`, `sp-22`, `star-r` and `growth-mindset` were added to `stories`.
 - **`site/data/files.js`** lists `data/interview/linux-topics-3.js` (after `linux-topics-2.js`) and `data/interview/devops-topics-5.js` (after `devops-topics-4.js`).
@@ -277,13 +294,14 @@ Every change of an existing tag in the maps. The rule ([brief][brief]): 3 or mor
 
 New items were tagged by the same rule when they were written:
 - **More important:**
-  - Interview topics: `usernet`, `ddagent`, `newrelic`, the Linux internals topics, and 7 of the 11 SRE coding and design topics.
+  - Interview topics: `usernet`, `ddagent`, `newrelic`, the Linux internals topics (`kernel` among them), and 7 of the 11 SRE coding and design topics.
   - IT guide blocks: blue screens, Outlook and Exchange, phishing, and remote help.
 - **Less important:**
   - `azvm`, `splunk`, `redis`, `mongo` and `cap`, each with a `why` line; `redis` and `mongo` are More important if the employer makes that database.
   - `sre-wildcard`, `sre-kv` and `sre-fleet`, which come from 1 report each.
   - `sre-shortener`, which no row asks for. It stays as a warm-up.
   - The Teams and Power Platform block.
+  - The `it-pc` block "A Mac that is slow" and the breach steps in `sup-websec`, 1 vendor row each. For an IT desk that supports Macs, treat the Mac block as More important.
 
 Some tags were left alone on purpose. `network#switch` and `network#arp` stay Less, because SRE-44 to SRE-49 come from 1 report. Ansible stays Less (2 rows).
 
@@ -319,7 +337,7 @@ Some tags were left alone on purpose. `network#switch` and `network#arp` stay Le
 | Rank | Topic | Rows | Where on the site |
 |---|---|---|---|
 | 1 | Troubleshooting out loud; named in 28 of 32 saved postings ([depth][depth]) | 65 | `support#r-method`, then `support#r-broken` and each guide's scenarios |
-| 2 | Linux under load, then Linux internals | 38 and 22 | `linux#load`, `linux#full`, `linux#commands`; then the subject `linux-inside` (`linux#signals`, `linux#fds`, `linux#vmstat`, `linux#strace`) |
+| 2 | Linux under load, then Linux internals | 38 and 22 | `linux#load`, `linux#full`, `linux#commands`; then the subject `linux-inside` (`linux#kernel`, `linux#signals`, `linux#fds`, `linux#vmstat`, `linux#strace`) |
 | 3 | Your resume and project, and stories that end in a Reflection | 37 and 33 | `support#y-resume`, `support#y-stories`, `support#y-reflect`; prompts sup-b18 to sup-b22 |
 | 4 | The employer's own product | 36 | `devops#ddagent`, `devops#newrelic`, `devops#splunk`, `db#redis`, `db#mongo`, `devops#azvm`; plus a free account or local install before the loop ([q-tsea][q-tsea], an inference there) |
 | 5 | Practical scripts | 35 | `devops#sre-files`, `devops#sre-bigdata`, the `sup-scripts` cards; tasks 1 to 7 in `labs/support/coding_tasks.py` |
@@ -351,7 +369,7 @@ Some tags were left alone on purpose. `network#switch` and `network#arp` stay Le
 **Site reliability engineer** (116 rows):
 1. Algorithm puzzles (22 SRE rows): `devops#sre-code`, `devops#sre-patterns`, tasks 8 to 15.
 2. Practical scripts (19 SRE rows): `devops#sre-files`, `devops#sre-bigdata`, tasks 1 to 7.
-3. Linux internals (19 SRE rows) and commands (17): `linux#signals`, `linux#typels`, `linux#zombie`, `linux#vmstat`, then `linux#strace`, `linux#load`.
+3. Linux internals (19 SRE rows) and commands (17): `linux#kernel`, `linux#signals`, `linux#typels`, `linux#zombie`, `linux#vmstat`, then `linux#strace`, `linux#load`.
 4. Infrastructure design (14 SRE rows): `devops#sre-nalsd`, `devops#sre-metricsys`, `devops#sre-logpipe`, `devops#sre-fleet`.
 5. Troubleshooting (13) and monitoring and incidents (12): `support#r-method`, `incident#inc-lead`, `devops#slo`.
 
@@ -364,7 +382,7 @@ Some tags were left alone on purpose. `network#switch` and `network#arp` stay Le
 
 ## 9. Still open
 
-**35 rows are still open after the fill: 21 Shallow and 14 Missing.** They fall into 8 groups:
+**32 rows are still open: 19 Shallow and 13 Missing.** They fall into 8 groups:
 
 | Group | Rows (status) | What is asked | Why it is still open | What would close it |
 |---|---|---|---|---|
@@ -372,10 +390,10 @@ Some tags were left alone on purpose. `network#switch` and `network#arp` stay Le
 | Programming basics | TSEA-23 (M), TSEA-24 (M), TSEC-44 (M) | Inheritance and polymorphism; overloading against overriding; "What is Java?" | Programming theory, asked by 2 employers; it belongs with the coding material | A short topic or term cards, if a developer support role comes up |
 | Other single-employer products and systems | IT-14 (S), IT-16 (M), TAM-25 (M), TAM-32 (S), TAM-44 (S), TSEC-60 (M), TSED-48 (S), SRE-97 (M) | Epic configuration; Workday security roles; Microsoft IoT, SaaS and on-premises products; Power Platform; Elastic partners; Oracle CX sales; a Redis lab; a low-latency network card brand | Each is 1 employer or 1 product. The Power Platform text covers environments and data policies, not licensing or customer use cases. For Redis the site gives a lab plan, not a written lab | Read the employer's product docs once an interview is booked. A Redis lab in `labs/support/` (1 primary, 1 replica, 3 Sentinels, a forced failover) would close TSED-48. TAM-44 belongs with `se#partner` in the solutions guide |
 | Harder and live coding | DEV-68 (S), DEV-70 (S), SRE-34 (S), SRE-89 (M), SRE-90 (M), TSEA-34 (S) | LeetCode medium to hard; 3 timed simulation tasks; a Robot Room Cleaner variant; write a transparent proxy, then a load balancer; the GitLab live bug-fix | The brief rules out a coding course, so the site stops at easy to medium tasks with tests and a tested key-value server. GitLab's bug-fix tasks are not public; `linux#sc-gitlab` covers the server side only | 3 simulation tasks with tests (a queue at a counter, an elevator, a rate limiter over time); a grid exploration task (depth-first search with backtracking); a proxy and balancer exercise built on `devops#sre-kv`, if live socket coding comes up |
-| Design depth | DEV-67 (S), SRE-93 (S), SRE-94 (S) | A self-scaling multi-tenant Kubernetes platform; low-level design patterns such as Factory; metrics ingestion at scale | DEV-67 and SRE-94 were scored against the older design topics; no primary source was checked for design patterns | Score SRE-94 again against `devops#sre-metricsys`; a worked platform design in the design guide; a checked card on common design patterns |
+| Design depth | DEV-67 (S), SRE-93 (S) | A self-scaling multi-tenant Kubernetes platform; low-level design patterns such as Factory | DEV-67 has only the building blocks in `devops#scale`; no primary source was checked for design patterns | A worked platform design in the design guide; a checked card on common design patterns |
 | AWS networking chain | DEV-13 (S), DEV-15 (S), DEV-16 (S) | A static and a dynamic site and the Route 53 record; 2 VPCs talking; is an instance public by default | The AWS-only network topics belong to another session, and 19 of them still lack a follow-up chain | Add `next` rows to `network#peer`, `network#subnet`, `network#eip` and the internet gateway topic |
-| Single-report networking and security | SRE-49 (S), TSED-52 (S), TSEA-38 (S) | How a switch deals with poor packet quality (a named protocol); WebNFS exposed on a public site; first steps on a suspected account breach | 1 report each. The site now explains CRC errors on a link, but the protocol the report names is unknown. No primary source was read for WebNFS. `sup-websec` covers stolen sign-ins only at a general level | Add a breach chain to `sup-websec`; leave the other 2 unless they come up again |
-| Other one-off questions | TSEC-17 (M), TSEC-14 (S), TSEC-15 (S), TSEC-56 (S), IT-12 (S), SRE-09 (M) | Slow macOS; backup strategy types (incremental, differential, synthetic full, active full); AI and ML theory with an NLP question; the VMware market after the Broadcom purchase; which Google SRE track to choose | Each is a single row. The site has no macOS material, no NLP in `sup-ml`, and only a frame in `support#g-how` for "what do you think of a recent change" | The Google SRE track answer is in section 7 of this note. Backup types are worth term cards, because 1 saved TAM posting is about backup and recovery ([depth][depth]) |
+| Single-report networking and security | SRE-49 (S), TSED-52 (S) | How a switch deals with poor packet quality (a named protocol); WebNFS exposed on a public site | 1 report each. The site now explains CRC errors on a link, but the protocol the report names is unknown. No primary source was read for WebNFS | Leave both unless they come up again |
+| Other one-off questions | TSEC-14 (S), TSEC-15 (S), TSEC-56 (S), IT-12 (S), SRE-09 (M) | Backup strategy types (incremental, differential, synthetic full, active full); AI and ML theory with an NLP question; the VMware market after the Broadcom purchase; which Google SRE track to choose | Each is a single row. The site has no NLP in `sup-ml`, and only a frame in `support#g-how` for "what do you think of a recent change" | The Google SRE track answer is in section 7 of this note. Backup types are worth term cards, because 1 saved TAM posting is about backup and recovery ([depth][depth]) |
 
 **Evidence gaps:**
 - **No 2024 to 2026 report named error budgets** or gave an SLO calculation or alert design with follow-ups ([q-sre][q-sre] 5.7).
@@ -398,9 +416,9 @@ Some tags were left alone on purpose. `network#switch` and `network#arp` stay Le
 
 ## 10. Sources
 
-**The bank.** Every row, with its source link, date, role and round, is in the 8 collection files. The scores and the site items for each row are in the 6 map files:
+**The bank.** Every row, with its source link, date, role and round, is in the 8 collection files. The scores and the site items for each row are in the 6 map files, and the later pass is in a 7th:
 - Collection files: [q-tse-api-devtools.md][q-tsea] (52 rows), [q-tse-cloud-vendors.md][q-tsec] (65), [q-tse-data-observability.md][q-tsed] (60), [q-tam.md][q-tam] (48), [q-devops-platform.md][q-dev] (93), [q-sre.md][q-sre] (101), [q-chinese-sources.md][q-zh] (15, SRE), [q-it-analyst-technician.md][q-it] (47).
-- Maps: [map-SUP][m-sup], [map-LINUX][m-linux], [map-CODE][m-code], [map-DEVOPS][m-devops], [map-ITDB][m-itdb], [map-NET][m-net].
+- Maps: [map-SUP][m-sup], [map-LINUX][m-linux], [map-CODE][m-code], [map-DEVOPS][m-devops], [map-ITDB][m-itdb], [map-NET][m-net]; later pass: [map-HANDED][m-handed].
 - Method and counts: [00-method.md][method], [01-map-and-fill-brief.md][brief], [02-counts.md][counts]; posting and certificate depth: [depth-certs-and-postings.md][depth].
 
 Source types ([counts][counts]):
@@ -462,6 +480,7 @@ Some sources are left out of this list because their links name a person; they a
 [m-devops]: ../research_notes/Support%20infra%20question%20bank/map-DEVOPS.md
 [m-itdb]: ../research_notes/Support%20infra%20question%20bank/map-ITDB.md
 [m-net]: ../research_notes/Support%20infra%20question%20bank/map-NET.md
+[m-handed]: ../research_notes/Support%20infra%20question%20bank/map-HANDED.md
 [r35]: 35-support-infra-verification-2026-12-23.md
 [r43]: 43-amazon-question-gap-audit-2026-12-23.md
 [gl-se]: https://handbook.gitlab.com/job-families/engineering/support-engineer

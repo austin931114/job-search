@@ -49,7 +49,7 @@ Typical: 2 to about 5 rounds in AI and ML reports (as of 2025 to 2026; [15] [16]
 
 ### Recruiter screen (More important)
 - UHG recruiters say to bring "prior work examples" for each responsibility and qualification in the posting (as of 2026-12-23; [3]).
-- Expect [inferred from JD]: your Java level; remote work; your pay range (stay consistent with your application); why healthcare; and, per report 047, why your last full-time role ended in March 2026 ([32]).
+- Expect [inferred from JD]: your Java level; remote work; why healthcare; and, per report 047, why your last full-time role ended in March 2026 ([32]). Pay: ask for the range at the recruiter screen and give a number inside the posted $77,000 to $137,600 (as of 2026-12-18; [5]; see [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`).
 - Ask: is requisition 2394474 still being filled, or is there a sister posting? Which test applies? May you use AI in any round? Follow-up depth: not reported.
 
 ### Technical: coding and your resume (More important)

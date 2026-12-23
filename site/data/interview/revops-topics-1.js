@@ -249,9 +249,9 @@
       group: "gtm",
       imp: "more",
       title: "GTM engineer rounds: founder, build, debrief, trial",
-      terms: ["gtm-engineer", "work-sample", "take-home"],
-      see: "se#t-takehome se#t-trial",
-      what: "A **GTM (go-to-market) engineer** builds the systems that find possible customers, add facts about them, rank them and reach them, often with Clay, APIs and AI. The interviews are hands-on and often led by a founder. In 8 loops that print their steps, none has a mock discovery call or a product demo. [[gtmcount]]",
+      terms: ["gtm-engineer", "work-sample", "take-home", "gtm-motion", "ideal-customer-profile", "mock-discovery"],
+      see: "se#t-takehome se#t-trial se#t-discovery",
+      what: "A **GTM (go-to-market) engineer** builds the systems that find possible customers, add facts about them, rank them and reach them, often with Clay, APIs and AI. The interviews are hands-on and often led by a founder. In 8 loops that print their steps, none lists a mock discovery call or a product demo, [[gtmcount]] but one review from February 2026 says Clay's own loop had a mock discovery call, where you play the seller. [[qb4_g_clay]]",
       table: {
         head: ["Round", "In 8 printed loops", "What it looks like"],
         rows: [
@@ -259,14 +259,20 @@
           ["Take-home or timed task", "4", "From a few hours of work to about 8 to 10 hours, handed in within 48 hours to 7 days [[bluejay_job lemlist_job lumana_job secfix_job]]"],
           ["Work trial", "3", "1 to 5 days with the team, paid at two of them [[hud_job weave_job folsom_job]]"],
           ["Live build", "3", "Live work while you think out loud: a systems problem at Bluejay, a 45-minute launch and video sprint at Reason, live coding in a 90-minute interview at Secfix [[bluejay_job folsom_job secfix_job]]"],
-          ["Debrief of the take-home", "2 say so", "Your choices, where it breaks and how it would scale; at Bluejay this shares a 30-minute round with a live problem [[bluejay_job lemlist_job]]"]
+          ["Debrief of the take-home", "2 say so", "Your choices, where it breaks and how it would scale; at Bluejay this shares a 30-minute round with a live problem [[bluejay_job lemlist_job]]"],
+          ["Mock discovery call", "0, but one review reports it at Clay [[qb4_g_clay]]", "You play the seller and question a pretend buyer. The topic The discovery round in the solutions guide covers it"]
         ]
       },
       why: "7 of the 8 printed loops have a take-home, a timed task or a multi-day trial, and 6 of 8 include a founder or the CEO. [[gtmcount]] The sample is small and comes from startups, so read it as a pattern, not a rule.",
       more: [
         "**The title means two jobs.** Often it is an internal builder. Adaption's posting asks for Clay enrichment across providers, SQL with Python or TypeScript, APIs and webhooks, daily building with an AI coding tool, and work measured in meetings booked, pipeline and hours saved. [[adaption_job]] At Clay, the title is also used for a customer-facing technical seller, and the posting for that team's manager names discovery methods, demo structures and qualification, so for that job prepare the solutions engineer material too. [[gtmcount]]",
         "**Clay's own hiring guide** suggests take-homes such as: find what drives reply rates in an outbound data set, build a campaign from GTM data in 60 minutes, form a hypothesis about target accounts and find matches, or find which inbound leads convert. Its red flags: tunnel vision, chasing new tools, ignoring deliverability or data quality, over-building, and no sense of the business. [[clay_hire]]",
-        "**Rules on AI differ.** Lumana forbids real-time AI help in interviews without permission. [[lumana_job]] A recruiter's guide for employers says to assume candidates use AI in take-homes, to say whether that is allowed, and to ask for a short account of the tools used. [[gtmsearch_ai]] Ask every time."
+        "**Rules on AI differ.** Lumana forbids real-time AI help in interviews without permission. [[lumana_job]] A recruiter's guide for employers says to assume candidates use AI in take-homes, to say whether that is allowed, and to ask for a short account of the tools used. [[gtmsearch_ai]] Ask every time.",
+        "**Clay's own loop.** In our later question bank, 6 of 51 GTM and operations rows come from Clay's GTM engineer loop, and 4 rows, at Clay and elsewhere, ask about Clay itself. [[qb4_bank]] Reports name a hiring manager who asks how you would start designing a go-to-market motion and how you would describe Clay to a customer, [[qb4_g_clay]] then an open-ended take-home built in Clay, where creativity and humor are welcome, [[qb4_taro_clay qb4_g_clay2]] and the mock discovery call. Each of these rests on one or two reports.",
+        "**Clay's take-home.** A prep vendor adds that it comes with a video walkthrough and a live presentation, and that people new to Clay report more than 40 hours on it. [[qb4_nora]] One reviewer says nobody reviewed it or gave feedback. [[qb4_g_clay2]] So learn the product before you start, set your own time limit, and say where you stopped.",
+        "**Clay asked by name elsewhere.** Improvado asked a GTM engineer candidate about their Clay experience (March 2026), and at Finout a candidate was told that having none could rule them out (January 2026). [[qb4_g_improvado qb4_g_finout]] If you haven't used it, say so, then show that you know how it works (the topic Enrichment, signals, scoring and routing describes it) and one small thing you built. The study guide section Tools in the posting that you have not used has the frame.",
+        "**Designing a GTM motion.** A **motion** is the repeatable way a company finds, reaches and wins one kind of customer. Start with the ideal customer profile (ICP): the companies most like your best customers. Then the buyer inside them, the trigger or signal that says now, the channel and the message, a small test on 100 to 200 accounts, and the one number that decides whether to scale it, such as meetings per 100 accounts reached.",
+        "**The shape of a build in Clay.** A source table of companies or people, a few enrichment columns in a waterfall, one AI research column with a fixed answer format, a score or a filter, and a last step that sends the good rows on, to the CRM or an email tool. Keep it to 20 to 50 rows you can check by hand, and write down the credits it used."
       ],
       breaks: [
         "A beautiful workflow with no link to meetings or pipeline.",
@@ -277,17 +283,21 @@
       checks: [
         "Do Clay's four sample tasks as practice, 60 to 90 minutes each, and write a one-page debrief for each.",
         "Prepare one automation story with three numbers: time saved, meetings or leads, and errors caught.",
-        "Learn the tools the posting names. Saying what you tried and what broke counts."
+        "Learn the tools the posting names. Saying what you tried and what broke counts.",
+        "Say the motion frame out loud for one product you know, in two minutes: ICP, buyer, trigger, channel and message, a small test, the deciding number.",
+        "If you can, build one small table in Clay itself: 20 companies, a waterfall of two providers, one AI column, and a note on the credits used."
       ],
       next: [
         { q: "\"Why GTM engineering, and not sales operations?\"", a: "You like to build the system, not only to report on it, and you want your work measured in pipeline." },
+        { q: "\"How well do you know Clay?\"", a: "Say exactly what you have done with it, or that you haven't. Then map what you built in code to its parts: a table of accounts, a waterfall of providers, an AI research column, a push to the CRM." },
+        { q: "\"Without Clay, why should we take the risk?\"", a: "Because the hard parts are not the tool: matching records, handling misses, keeping the cost down, and proving the work booked meetings. Show one of them, and say how fast you learned the last tool you picked up." },
         { q: "\"What would you build in your first two weeks?\"", a: "One small flow that saves the sales team time every day, measured before and after." }
       ],
       q: "\"Walk me through an automation you built, and how you knew it worked.\"",
       a: "At [company], [the people] spent [hours a week] on [the manual task, such as finding the right contact at each new account]. I built [what you built] with [tools]. It [the steps: pulls new accounts each night, looks them up in two sources, keeps the match only when the website domain agrees, and writes the result to a review sheet]. I tested it on [number] accounts whose right answer I already knew, and it was right on [number]. The misses were [the pattern, such as companies with several brands], so I [the fix, such as sending those to a person]. After a month, [the result: hours saved, more meetings, fewer wrong records]. What I'd do differently is [one honest change].",
       basis: "frame",
       own: "Any pipeline, scraper or report you automated in your data work fits this frame. Keep the three numbers.",
-      s: "gtmcount clay_hire"
+      s: "gtmcount clay_hire qb4_g_clay"
     },
     {
       id: "enrich",

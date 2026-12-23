@@ -31,7 +31,7 @@ Typical: six printed steps; reports for other Quest roles run from about 3 weeks
 | 1 | Application | Lever form: work authorization (citizen or green card), healthcare background (asked twice), the in-person requirement | Nobody | Fit, healthcare | [1] [2] |
 | 2 | Recruiter video interview | Video, cameras on; length not stated | A recruiter | Fit, logistics | [1] |
 | 3 | Hiring manager video interview | Video, cameras on | Probably the Chief Product Officer, whom the role reports to | Fit with the CPO's plans | [1]; [inferred from JD] |
-| 4 | Team and/or panel interviews | Possibly in Overland Park | Product managers, perhaps Engineering, Commercial and Client Services | Collaboration, influence | [1] [16] |
+| 4 | Team and/or panel interviews | Possibly in Overland Park | Product managers, perhaps Engineering, Commercial and Client Services | Collaboration, influence | [1] [2]; [inferred from JD] |
 | 5 | Assessment, presentation or case study, "if applicable" | Not stated | Not stated | Structure, business sense | [1] |
 | 6 | Reference checks via SkillSurvey | An online survey your references fill in | Your references | Track record | [1] |
 | 7 | Final interview with executive leadership | Not stated | Executives | Judgment, fit | [1] |
@@ -61,7 +61,7 @@ Typical: six printed steps; reports for other Quest roles run from about 3 weeks
 - Your angle: the planning exercise from the 15-minute version.
 
 ### Final with executive leadership (Less important)
-- Printed as the last step, after references ([1]); no report describes it.
+- Printed as the last step, after references (as of 2026-12-11; [1]); no report describes it.
 - Your angle: why product operations, why healthcare, why now (a new owner, a new CPO, the AI mandate).
 
 ## Values and the behavioral round (Less important)
