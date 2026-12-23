@@ -11,7 +11,7 @@ Process in one line: Yugabyte publishes only three steps (Application, Interview
 - Yugabyte's careers page lists "Steps to Join Us": Application ("The average response time is 7-14 business days"), Interview ("we'll explore your expertise and skills and get to know more about you"), Decision ("Decisions generally take less than 14 business days") (as of 2026-12-23). [Yugabyte careers](https://www.yugabyte.com/careers/)
 - The posting is still live: the Greenhouse API record exists with title "Technical Support Engineer", location "Remote, US", first_published 2026-05-22, updated_at 2026-11-19, requisition "SUPT25", department "Sales & Marketing" (as of 2026-12-23). [Greenhouse API, job 4683728006](https://boards-api.greenhouse.io/v1/boards/yugabyte/jobs/4683728006)
 - The only report found for a Yugabyte support role is one Glassdoor "Support Engineer" review from 2021: it opened with behavioral questions about motivation for joining Yugabyte ("tell me about yourself", a project you are proud of), then moved to technical questions, and the reviewer advised reading the job description closely (as of 2021; older source; read from a search snippet because Glassdoor returned HTTP 403) [candidate reports only]. [Glassdoor, Yugabyte Support Engineer interviews](https://www.glassdoor.co.uk/Interview/Yugabyte-Support-Engineer-Interview-Questions-EI_IE2427869.0,8_KO9,25.htm)
-- An earlier repo note recorded the same 2021 report as "behavioral then technical; take-home of several hours" (note dated 2026-12-22). The snippet seen today did not show the take-home part, so a take-home for this role is unconfirmed either way [candidate reports only]. [repo note](research_notes/database-troubleshooting-2026-12-22/interview-reports.csv)
+- An earlier repo note recorded the same 2021 report as "behavioral then technical; take-home of several hours" (note dated 2026-12-22). The snippet seen today did not show the take-home part, so a take-home for this role is unconfirmed either way [candidate reports only]. [repo note](../database-troubleshooting-2026-12-22/interview-reports.csv)
 - Other roles, not support: a Bengaluru SDET candidate who applied through a university in November 2025 reported 5 rounds, 4 of coding and 1 discussion with a VP (as of 2025-11) [candidate reports only; search snippet]. [Glassdoor, Yugabyte SDET interviews](https://www.glassdoor.com/Interview/Yugabyte-Software-Development-Engineer-In-Test-SDET-Interview-Questions-EI_IE2427869.0,8_KO9,51.htm)
 - Other roles, not support: another 2025 Bengaluru report describes an online data structures and algorithms test of 2 questions in 1 hour, then an interview on testing and the software development life cycle; a separate 2025 report mentions LeetCode-hard level questions on HackerRank (as of 2025; search snippets; report 007 also cites the HackerRank review) [candidate reports only]. [Glassdoor, Yugabyte interviews](https://www.glassdoor.com/Interview/YugaByte-Interview-Questions-E2427869.htm), [Glassdoor review cited in report 007](https://www.glassdoor.com/Interview/Yugabyte-Interview-E2427869-RVW102185093.htm)
 - Other roles, not support: Software Engineer reports describe several LeetCode-style coding rounds (graph problems), an HR round and some system design, and one said most questions were on the database's internals; Senior Software Engineer reports mention C++ multithreading and algorithms (dates not visible in the snippets) [candidate reports only]. [Glassdoor, Yugabyte Software Engineer](https://www.glassdoor.com/Interview/Yugabyte-Software-Engineer-Interview-Questions-EI_IE2427869.0,8_KO9,26.htm), [Glassdoor, Yugabyte Senior Software Engineer](https://www.glassdoor.com/Interview/Yugabyte-Senior-Software-Engineer-Interview-Questions-EI_IE2427869.0,8_KO9,33.htm)
@@ -23,7 +23,7 @@ Process in one line: Yugabyte publishes only three steps (Application, Interview
 ### Inferences
 - Likely order for this role: recruiter screen (motivation, hours, pay), then a hiring manager or behavioral conversation, then one or two technical rounds on troubleshooting (logs, Linux, SQL, replication, certificates), possibly a written exercise on notes or a customer reply, then a final with a support leader or executive. This rests on the 2021 support report, the JD's stress on notes, and the Cockroach Labs peer, not on any 2025 or 2026 Yugabyte support report.
 - Time to offer: the careers page implies 1.5 to 3 weeks to first contact plus interviews plus under 3 weeks to decide, so roughly 4 to 8 weeks from application. This is arithmetic on the employer's own numbers, not a candidate report.
-- The coding-heavy loops (HackerRank, LeetCode-hard, 4 coding rounds) are for SDET and engineering roles in India. They do not show a coding test for US support, but the recruiter should be asked.
+- The coding-heavy loops (HackerRank, LeetCode-hard, 4 coding rounds) are for SDET and engineering roles in India. They do not show a coding test for US support, and nothing shows its absence either: no reports either way. Ask the recruiter.
 
 ### Gaps
 - No 2025 or 2026 report for any Yugabyte support, solutions engineer or customer-facing role was found.
@@ -33,7 +33,7 @@ Process in one line: Yugabyte publishes only three steps (Application, Interview
 ## 2. What each round tests
 
 ### Takeaway
-The JD, two other Yugabyte support postings and the peer archetype all point to the same test areas: methodical troubleshooting out loud (logs, queries, replication, certificates), Linux file and log navigation (find and grep), basic SQL and PostgreSQL, written notes and escalations, calm customer and incident handling, and a learning mindset; no source shows a coding test for this support role.
+The JD, two other Yugabyte support postings and the peer archetype all point to the same test areas: methodical troubleshooting out loud (logs, queries, replication, certificates), Linux file and log navigation (find and grep), basic SQL and PostgreSQL, written notes and escalations, calm customer and incident handling, reading source code, and a learning mindset; no source shows a coding test for this support role, and none rules one out (no reports either way).
 
 ### Cited Findings
 - The live JD names the work: "Triage and own technical support tickets from enterprise customers"; "Investigate incidents methodically" by "reading logs, running queries, tracing replication issues" and "surface the root cause, not just the fix"; "Write clear internal notes and handover documentation" ("this is not optional; notes are the job"); "Attempt repros of customer issues and document the steps"; "Escalate to engineering when warranted, with enough evidence that they can act immediately"; contribute to the knowledge base (as of 2026-12-23). [JD, Greenhouse](https://job-boards.greenhouse.io/yugabyte/jobs/4683728006)
@@ -179,9 +179,9 @@ Ask about coverage (on-call, weekends, overnight hand-offs), the base versus var
 Study first: support rounds, written notes and handovers, the fault-finding method, leading an incident, replicas and lag, slow queries, logs, and TLS; the site has no distributed SQL internals at all (Raft, sharding, hybrid clocks, xCluster), which this job's tickets are built on.
 
 ### Cited Findings
-- The study site has no page that mentions YugabyteDB or "distributed SQL" (0 matches in `site/data/`), and "Raft" appears only as Kafka's KRaft in the streaming terms (checked 2026-12-23). [site/data/t/streaming.js](site/data/t/streaming.js)
-- The site covers replication lag (subject `db-copies`, term "Replication lag"), pg_stat_activity and EXPLAIN ANALYZE (database topics), expired certificates (`tls`, support guide), find and grep (Linux and scripts terms), and the incident lead role ("Some companies say incident commander") (checked 2026-12-23). [site/data/subjects.js](site/data/subjects.js), [site/data/t/incident.js](site/data/t/incident.js), [site/data/t/linux.js](site/data/t/linux.js)
-- The site's support paths note that "GitLab and Cockroach Labs use written exercises, such as replies to customers" (checked 2026-12-23). [site/data/paths.js](site/data/paths.js)
+- The study site has no page that mentions YugabyteDB or "distributed SQL" (0 matches in `site/data/`), and "Raft" appears only as Kafka's KRaft in the streaming terms (checked 2026-12-23). [site/data/t/streaming.js](../../site/data/t/streaming.js)
+- The site covers replication lag (subject `db-copies`, term "Replication lag"), pg_stat_activity and EXPLAIN ANALYZE (database topics), expired certificates (`tls`, support guide), find and grep (Linux and scripts terms), and the incident lead role ("Some companies say incident commander") (checked 2026-12-23). [site/data/subjects.js](../../site/data/subjects.js), [site/data/t/incident.js](../../site/data/t/incident.js), [site/data/t/linux.js](../../site/data/t/linux.js)
+- The site's support paths note that "GitLab and Cockroach Labs use written exercises, such as replies to customers" (checked 2026-12-23). [site/data/paths.js](../../site/data/paths.js)
 
 ### Inferences
 - More important:
@@ -195,6 +195,8 @@ Study first: support rounds, written notes and handovers, the fault-finding meth
   - `tls` (TLS and certificates): "certificates expiring in production".
   - `db-connect` (Connections: refused, timed out, too many): common database tickets; Connection Manager is new in 2026.1.
   - `stories` (Stories: mistakes, conflict, bad news) and `why` (Why this job, and why them?): the 2021 report's behavioral opening.
+  - `sql` (SQL): "running queries" is a duty, relational queries are the JD's nice to have, and the Cockroach Labs peer's support take-home was SQL questions [candidate reports only, peer].
+  - `code-read` (Read and repair code you did not write): support engineers "Dig into source code themselves when they need to understand why a validation is failing" (JD, added in the 2026-12-23 recheck).
 - Less important:
   - `db-locks` (Locks and transactions): isolation levels and retries.
   - `db-choose` (How a database works, and which kind to choose): basics of the engine.
@@ -205,7 +207,10 @@ Study first: support rounds, written notes and handovers, the fault-finding meth
   - `postmortem` (After the incident), `angry` (Angry customers, and saying no), `explain` (Explain it in plain words), `roleplay` (The interviewer plays the customer).
   - `scripts` (Log files and small scripts), `load` (CPU, memory and load), `process` (Processes, users and permissions).
   - `recruiter`, `limit` (When the questions go deeper than you know), `questions`, `offer`.
-- Can skip: `code-puzzle` (no coding test reported for support; revisit only if the recruiter names one), design subjects, AWS service subjects, data and BI subjects, business, program and data center subjects.
+  - `code-puzzle` (Algorithm puzzles and small functions): no reports either way for US support; the 2025 US posting asked for programming or scripting in Python, Bash or Java, and Yugabyte's engineering loops use HackerRank, so one light session, more if the recruiter names a test (moved from Can skip in the 2026-12-23 recheck).
+  - `net-short`, `tcp`, `linux-net` and `firewalls`: the docs' pre-checks include port connectivity between nodes, universes run on cloud VMs, and networking came up in 11 of 15 support accounts in research note 29 (added in the recheck).
+  - `aws-core` (AWS core services): lowest priority; the India posting lists cloud platforms (AWS, GCP, Azure), and Aeon and YugabyteDB Anywhere run on all three (added in the recheck).
+- Can skip (basis given for each): the design subjects (the JD does not name design work; no reports either way); AWS service subjects beyond `aws-core` such as `lambda`, `apigw` and `dynamo` (not in the JD; no reports either way); the data and BI subjects (not in the JD; no reports either way); the business, program and data center groups (not in the JD; no reports either way).
 - Not on the site yet:
   - Distributed SQL basics: Raft per tablet, leaders and followers, majority writes and replication factor, leader election, under-replicated and leaderless tablets.
   - Sharding and tablet splitting: hash versus range, hot tablets, balancing.
@@ -235,7 +240,7 @@ No clearance, citizenship or on-site risk; the real risks are probable on-call a
 - Central Time from Virginia means a 9 to 6 Eastern day, which is workable.
 - A seven-month-old requisition may be an evergreen seat that hires more than one person, or a hard-to-fill one; neither is proven.
 - The candidate has no support title, but the JD makes support experience a "may also have", so the gap is smaller here than at SingleStore or OpenX (report 007).
-- A timed algorithm test is unlikely for support but cannot be ruled out; one practice session on easy problems is cheap insurance only if the recruiter mentions HackerRank.
+- A timed algorithm test: no reports either way for US support. The engineering loops use HackerRank and the 2025 US posting asked for Python, Bash or Java, so one light practice session on easy problems is worth it, and more if the recruiter names HackerRank.
 
 ### Gaps
 - Whether on-call is paid, how often it comes round, and whether the US seat takes weekends today are unknown.
