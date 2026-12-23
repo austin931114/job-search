@@ -3865,6 +3865,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "p": "An undated question list asks the opening question. No report gives what comes next, so the follow-ups above are likely ones, not reported ones."
+      },
+      {
         "h": "Recover the time",
         "tier": "more",
         "p": "Start from the driving path to the milestone you care about. The moves are in the table Shortening the schedule in Scope, schedule and critical path: crash (add crews or shifts), fast-track (overlap work), split long activities, and remove lags or constraints that are not real. A new sequence is often the cheapest move, for example installing first the halls whose equipment has arrived. Price each option in cost and risk, and recommend one. Teams use two words for the result: a **recovery schedule** keeps the contract finish by changing the sequence or adding resources, while a **revised schedule** accepts a new finish date. Contracts use these words differently, so check yours."
@@ -4189,6 +4192,9 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Then:** A superintendent cannot see the budget tool. Why? **You say:** I check the permissions template on that project for that tool, then whether the tool is turned on in the project's settings, then whether the task needs a granular permission. If everyone in that role has the gap, I fix the template, not the one user.",
           "**Then:** How do you keep fifty projects set up the same way? **You say:** Every new job starts from a project template with the same tools, cost codes and workflows, and users get access only through role templates. When the standard changes, I change the template and the projects it feeds."
         ]
+      },
+      {
+        "p": "No candidate report asks about Procore permissions or project setup, but four Procore administrator postings name them. The follow-ups above are likely ones, not reported ones."
       },
       {
         "h": "A mock Procore demo for a construction team",

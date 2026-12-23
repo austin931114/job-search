@@ -1,7 +1,7 @@
 # Interview Intel: Spreedly, Support Engineer
 
 **URL:** https://ats.rippling.com/spreedly/jobs/8c5c8e73-8b1e-4777-ac0a-087540911861
-**Legitimacy:** Medium Confidence (report 056 could not open the employer page; the Rippling posting was read live on 2026-12-23)
+**Legitimacy:** High Confidence (report 056, corrected 2026-12-23: the Rippling posting was live when you applied on 2026-12-22 and was read live again on 2026-12-23)
 **Report:** [056](../reports/056-spreedly-2026-12-21.md)
 **Tracker:** #56, score 4.0/5, status Applied (as of 2026-12-23); applied 2026-12-22 (Top 10 batch; the tracker's date column shows 2026-12-21)
 **Researched:** 2026-12-23

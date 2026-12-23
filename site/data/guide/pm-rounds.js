@@ -2118,6 +2118,9 @@ window.GUIDE = (window.GUIDE || []).concat([
         ]
       },
       {
+        "p": "Steps 1, 2 and 4 were each reported, but not as one chain. Step 3 is a likely follow-up, not a reported one."
+      },
+      {
         "h": "Follow-up chain: the onboarding role-play",
         "tier": "more",
         "ol": [
@@ -2126,6 +2129,9 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Then:** Why does it take eight weeks, and what do you need from my team? **You say:** The dates hang on your tasks: the data export by week 2, admin access, the design sign-off, and testers in weeks 5 and 6. If those come sooner, it is shorter.",
           "**Then:** Your users resist the new system. How do you win them over? **You say:** Find out why, bring in a champion from each team early, train on their real tasks, measure use, and fix the first complaints fast."
         ]
+      },
+      {
+        "p": "Steps 1 and 2 come from one reported role-play, and step 4 was asked on its own. Step 3 is a likely follow-up, not a reported one."
       },
       {
         "h": "Say it in 60 seconds",
@@ -2358,6 +2364,9 @@ window.GUIDE = (window.GUIDE || []).concat([
           "**Then:** How do you review a contractor's bid? **You say:** Level the bids to one scope, list each exclusion and price it, then compare total cost, schedule and risk. A bid far below the others has usually missed scope.",
           "**Then:** How do you keep the contingency from being spent too early? **You say:** Track contingency left against risk left and percent complete, release it only for named risks with an approver, and report the drawdown every month."
         ]
+      },
+      {
+        "p": "Each of these four questions was reported on its own. No report asks them in this order."
       },
       {
         "h": "Follow-up chain: closeout",

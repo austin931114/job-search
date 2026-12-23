@@ -75,7 +75,7 @@ Typical: 3 to 5 rounds over about 2 weeks to 2 months; Interview Query's summary
 - Size and money: 100+ employees across five time zones, $185M in venture funding, headquarters at 1100 Wilson Blvd in Rosslyn (as of 2026-12-23; [4] [5]). The $75M Series C was led by Hedosophia, with Insight Partners, Booz Allen Ventures and AE Industrial (as of 2025-09-03; [9]).
 - NGC2: the $99M IDIQ (indefinite delivery, indefinite quantity) supports the Army's Next Generation Command and Control; Shift5 feeds vehicle and weapon-system data through Anduril's Lattice, under a direct contract with the Army after nine bids (as of 2026-10-16; [13] [14]).
 - Other 2026 items: a 12-month Army prototyping contract on predictive sustainment (with Gallatin AI and Chariot Defense), and partnerships with Raglan, Rune Technologies and Air (as of 2026-12-23; [7]).
-- Not found: revenue figures (searched 2026-12-23).
+- Not found: revenue figures, layoffs or an acquisition (searched 2026-12-23).
 
 ## Five questions to ask (More important)
 

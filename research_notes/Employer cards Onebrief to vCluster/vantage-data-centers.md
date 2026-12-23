@@ -25,6 +25,7 @@ Vantage publishes no interview steps. Glassdoor reports across roles describe a 
   - Some reports: a recruiter screen, then manager and team interviews. Some report poor communication or little feedback.
 - The evaluation report's own search found Glassdoor reviews describing an HR chat, a hiring manager talk, sometimes a technical screen, and questions about past work; none mention algorithm rounds; not confirmed for this role [candidate reports only] (as of 2026-12-15; [report 003](../../career-data/reports/003-vantage-data-centers-2026-12-15.md), section A).
 - The posting says applications stay open for at least a week and the team keeps the job open until it finds the right person; it invites people who do not meet every requirement to apply anyway (as of 2026-12-15; [Vantage posting](https://vantagedc.wd1.myworkdayjobs.com/Vantage/job/Denver-Colorado/Data-Infrastructure-and-Systems-Specialist--NA_R25648); saved copy in `career-data/jds/`).
+- Card review, 2026-12-23: the Workday job record (JSON) still accepts applications; posted 2026-12-15; primary location Denver (CO11) with VA11, OH11 and CA11; the same $110,000 to $115,000 base plus bonus on Colorado data and 3 days a week on site ([Workday job record](https://vantagedc.wd1.myworkdayjobs.com/wday/cxs/vantagedc/Vantage/job/Data-Infrastructure-and-Systems-Specialist--NA_R25648)).
 - The study site already says Vantage publishes no interview stages (as of 2026-12-16; `site/data/guide/dc-capacity.js`).
 
 ### Inferences
@@ -142,7 +143,7 @@ Vantage builds and runs large data center campuses for hyperscalers, cloud provi
 No. The posting says nothing about citizenship, clearances or sponsorship.
 
 ### Cited Findings
-- Work authorization is not an issue; the posting has no sponsorship, citizenship or clearance language (as of 2026-12-15; [report 003](../../career-data/reports/003-vantage-data-centers-2026-12-15.md), Work authorization and Dealbreaker gate).
+- The posting has no sponsorship, citizenship or clearance language (as of 2026-12-15; [report 003](../../career-data/reports/003-vantage-data-centers-2026-12-15.md), Work authorization and Dealbreaker gate).
 
 ### Inferences
 - Site access at a data center usually involves a background check and badge rules; no source read says what Vantage requires for this job.

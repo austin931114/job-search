@@ -1067,7 +1067,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     ],
     "local": true,
     "short": "Clay's AI agent. It takes inputs and instructions, researches public web pages, and writes a structured answer into a column, with its reasoning for each answer.",
-    "test": "Check a sample of its answers against the pages it cites before the results go to the CRM.",
+    "test": "It doesn't always say which page an answer came from, so before the results go to the CRM, open the web pages yourself for a sample of rows and check its answers.",
     "topics": [
       "salesops"
     ],

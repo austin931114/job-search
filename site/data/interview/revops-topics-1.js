@@ -384,7 +384,7 @@
       ],
       next: [
         { q: "\"Pipeline went up 30% after your project. Was it you?\"", a: "Compare with the control group or the same months last year, and check whether something else changed, such as a new seller or a price cut." },
-        { q: "\"Is outbound worth what it costs us?\"", a: "Work out the cost per meeting booked and per dollar of pipeline: tools, data and people's time, divided by the meetings. Then compare with other channels over the same months." },
+        { q: "\"Is outbound worth what it costs us?\"", a: "Work out the cost per meeting booked and per dollar of pipeline: add up tools, data and people's time, then divide by the meetings, and separately by the pipeline dollars. Then compare with other channels over the same months." },
         { q: "\"A sequence books meetings, but few turn into deals. Keep it?\"", a: "Follow those meetings to opportunities and wins. If the cost per won deal is above other channels, change the list or the message before sending more." }
       ],
       q: "\"Our reply rate fell from 6% to 3% last month. What do you check?\"",
@@ -578,7 +578,7 @@
       next: [
         { q: "\"A leader says the update is too long.\"", a: "Cut it to the headline and the decisions, and move the rest to a linked page." },
         { q: "\"Could that linked page be a CRM dashboard?\"", a: "Yes: open deals grouped by stage and by close month, filtered by owner, in four or five charts, each fed by one report. I'd check each chart's total against its report before I share it." },
-        { q: "\"Each manager should see only their own team.\"", a: "A Salesforce dashboard shows data the way its running user sees it. A dynamic dashboard uses whoever is logged in, so each manager sees their own team. [[qb4_th_reports]]" }
+        { q: "\"Each manager should see only their own team.\"", a: "A Salesforce dashboard shows data the way its running user sees it. A dynamic dashboard uses whoever is logged in, so each manager sees what their own access allows. If that is more than their team, also filter the source report to the viewer's team. [[qb4_th_reports]]" }
       ],
       q: "\"How would you automate our weekly pipeline update without making mistakes?\"",
       a: "I'd split it into the parts a machine is good at and the parts a person must check. First, one source: a saved export or report from the CRM that runs at the same time each week, so the numbers always come from the same place. Then a script or a spreadsheet works out what changed since last week: new pursuits, submissions, awards, losses and big changes in value or PWin. An approved AI tool can turn that list into a short draft with a headline. Before anything goes out, I check the totals against the CRM and, for awards, against Finance. I read every sentence that names a customer or an amount, because a fluent sentence can still carry a wrong number. I'd keep a short log of corrections, and if the same mistake shows up twice, I'd fix the step that makes it.",

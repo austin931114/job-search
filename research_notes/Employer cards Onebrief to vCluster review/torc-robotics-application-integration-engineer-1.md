@@ -33,7 +33,7 @@ Evidence strength: Weak to Weak: search summaries show only software, machine le
 | 24 | CEO Peter Vaughan Schmidt, who replaced Michael Fleming in 2022 | [6] | right | none |
 | 25 | Hiring: 28 roles, "mostly AI and autonomy ... safety" | Greenhouse board, read 2026-12-23 | partly wrong | now autonomy, data and simulation, fleet operations and validation |
 
-Public repository fixes: the export bullet ("Taiwan is not on it" and the green card line under the ITAR) and the scripted Gaps answer that stated the owner's status are replaced by the neutral `hire-auth` check; the four regulation sources behind them (old 19 to 22) are removed. In `torc-robotics.md`: the same Taiwan line, the new CFO's name and a Trucking Dive link whose address carries a staff member's name are removed.
+Public repository fixes: the export bullet and the scripted Gaps answer, which stated a work-authorization status, now give the posting facts and the neutral `hire-auth` check; the four regulation sources behind them (old 19 to 22) are removed. In `torc-robotics.md`: the same sentence in the takeaway, the new CFO's name and a Trucking Dive link whose address carries a staff member's name are removed.
 Study list fixes: `oa-start` and `oa-code` added (Less important); a duplicate `rounds-similar` line removed; order and link names checked.
 Length: 2997 words before Sources (was 3043); 15-minute version 545 words (was 549).
 Left open: rows 8 and 15. Early on 2026-12-23 this review read about 73 Glassdoor reviews with a script; the coordinator then ruled Glassdoor out, so the card keeps only facts that search summaries support and labels the rest. The holiday closure dates come only from the application records and the 2026-12-22 `REPORT.md`; nothing from Torc confirms them.

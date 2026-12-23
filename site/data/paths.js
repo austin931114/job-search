@@ -74,7 +74,7 @@ window.PATHS = {
           more: ['roleplay', 'incident', 'reply', 'writing', 'explain', 'angry', 'risk', 'survive'], less: ['postmortem', 'ready'], review: ['incident', 'support'] },
         { id: 'values', name: 'Leadership Principles', time: 'about half of the final round',
           what: 'Expect two to four of these questions in every interview, and a follow-up question on every number. One person who was hired had been told to prepare 12 to 16 stories. The same story twice costs points.',
-          more: [['stories', 'Start with the principle that you have no story for. For many people it is "Have Backbone; Disagree and Commit".'], 'why', ['ai-tools', 'All 48 open postings asked for AI in daily work. Have one true story ready.'], 'project', 'questions'], less: ['leader', 'offer', 'tests'],
+          more: [['stories', 'Start with the principle that you have no story for. For many people it is "Have Backbone; Disagree and Commit".'], 'why', ['ai-tools', 'All 48 open postings asked for AI in daily work. Have one true story ready.'], 'project', 'questions', ['hire-offer', 'The offer call can come within days of the final round. Practice the one ask for more pay before it does.']], less: ['leader', 'offer', 'tests'],
           links: [['Amazon prompts and your stories', 'behavioral.html?employer=amazon']], review: ['support'] }
       ] },
 
@@ -105,7 +105,7 @@ window.PATHS = {
         { id: 'customer', name: 'Role play or ticket exercise', short: 'Role play or tickets', time: '30 to 60 minutes, or a few days at home', what: 'In 4 of 15 reports the interviewer played the customer. GitLab and Cockroach Labs use written exercises, such as replies to customers.',
           more: ['roleplay', 'reply', 'writing', 'explain', 'angry'], less: ['incident', 'takehome', 'api'], review: ['support'] },
         { id: 'code', name: 'A small coding task', short: 'Small coding task', what: '4 of 15 people had one. Two say outright that there was none, so ask.', more: ['scripts', 'code-data', 'code-read'], less: ['sql', 'code-puzzle'] },
-        { id: 'manager', kind: 'manager', what: '14 of 15 reports had a round about the person, or a part of one. 9 people were asked why they want this role or support, and 10 about their own projects.', more: ['why', 'project'], less: ['practice', ['ind-saas', 'Most of these employers sell software as a service.']], review: ['support'] }
+        { id: 'manager', kind: 'manager', what: '14 of 15 reports had a round about the person, or a part of one. 9 people were asked why they want this role or support, and 10 about their own projects.', more: ['why', 'project', ['hire-offer', 'This is often the last round, and the offer call can come within days. Practice the one ask for more pay before it does.']], less: ['practice', ['ind-saas', 'Most of these employers sell software as a service.']], review: ['support'] }
       ] },
 
     { id: 'devops', name: 'DevOps, SRE or platform engineer', short: 'DevOps and SRE', role: 'devops',

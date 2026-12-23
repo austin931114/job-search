@@ -142,6 +142,6 @@ if (require.main === module) {
   stale(want).forEach((f) => { fs.unlinkSync(path.join(ROOT, f)); changed++; });
   const watch = [];
   cards.forEach((c) => [c.line, c.risk].concat(c.short, c.steps.notes, c.ask, c.steps.rows.map((r) => r.join(' | '))).forEach((x) => { if (WATCH.test(x)) watch.push(c.id + ': ' + x.slice(0, 160)); }));
-  console.log('Wrote ' + path.relative(ROOT, OUT) + ': ' + cards.length + ' cards, ' + cards.filter((c) => !c.job).length + ' without a job family, ' + cards.filter((c) => !c.short.length).length + ' without a 15-minute version.');
+  console.log(cards.length + ' cards (' + changed + ' files written or removed): ' + cards.filter((c) => !c.job).length + ' without a job family, ' + cards.filter((c) => !c.short.length).length + ' without a 15-minute version, ' + cards.filter((c) => !c.steps.rows.length).length + ' without interview steps.');
   if (watch.length) { console.log('\nLines that name citizenship, clearance, visas or sponsorship. Check that none is about the owner:'); watch.forEach((w) => console.log('  ' + w)); }
 }
