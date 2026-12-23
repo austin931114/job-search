@@ -168,7 +168,7 @@ No clearance or citizenship wording. The risks are pay (not posted; "possibly un
 ## 9. Coverage
 
 ### Takeaway
-This is the thinnest of the five: zero candidate reports, one employer hiring page, and three company pages. (Correction, 2026-12-23 review pass: the follow-up round found 3 Glassdoor reports for Solen's own jobs, dated 2025 and 2026; see `solen-trackit-followup.md`.)
+This is the thinnest of the five: zero candidate reports, one employer hiring page, and three company pages. (Correction, 2026-12-23 review pass: the follow-up round found 3 Glassdoor reports for Solen's own jobs, dated 2025 and 2026 in a tool read that is not re-read: blocked; see `solen-trackit-followup.md`.)
 
 ### Cited Findings
 - Candidate reports counted: 0 (Glassdoor 0, Blind 0, Reddit 0, Indeed 0, LeetCode Discuss 0, 1point3acres 0). These sources were not searched for Solen or Trackit because the shared web search budget ran out; a rerun should try "Solen Software Group interview", "Trackit Transit interview", "Solen Software Group 面经" and "Solen Software Group 面试". Employer's own interview prep page: 1 (Solen's six-step hiring process).

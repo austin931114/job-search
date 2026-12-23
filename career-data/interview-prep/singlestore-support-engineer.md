@@ -124,7 +124,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-All read 2026-12-23 unless stated. Glassdoor facts come from search summaries; dates and details marked not re-read were taken from the Glassdoor pages earlier and are not checked again. The LeetCode posts were read, with their dates, through LeetCode's own data interface.
+All read 2026-12-23 unless stated. Glassdoor facts come from search summaries; dates and details marked not re-read were taken from the Glassdoor pages earlier and are not checked again. The LeetCode post pages refuse automated fetches; their text and dates were read earlier through LeetCode's own data interface and are not re-read.
 
 1. SingleStore (Greenhouse API), Support Engineer, job 8230462, https://boards-api.greenhouse.io/v1/boards/singlestore/jobs/8230462, first published 2026-09-24. employer page
 2. SingleStore, Careers, https://www.singlestore.com/careers/. employer page

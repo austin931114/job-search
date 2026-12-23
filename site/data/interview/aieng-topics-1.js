@@ -69,7 +69,7 @@
       more: [
         "Write each tool description for a new colleague: what it does, when to use it, and what it does not return. Claude's tool docs call the description by far the most important factor in tool performance [[c_define]].",
         "A few sharp tools work better than one tool per API endpoint. Anthropic's example is a `search_contacts` tool instead of `list_contacts`, with pagination or filters on long results [[a_tools]].",
-        "Ask each step for structured output, so code can check it. OpenAI's structured outputs make a reply follow your JSON Schema, but your app still has to handle refusals [[o_struct]]."
+        "Ask each step for structured output, so code can check it. OpenAI's structured outputs make a reply follow your JSON Schema, but your app still has to handle refusals, replies cut off at the token limit, and API errors [[o_struct]]."
       ],
       breaks: [
         "One giant prompt that does everything. It is hard to test, and one change breaks other cases.",

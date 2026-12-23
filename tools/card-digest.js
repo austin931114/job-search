@@ -1,0 +1,123 @@
+// Turns the employer interview cards (career-data/interview-prep/*.md, one per applied job) into site/data/cards.js, so that
+// the study site can show them on an iPad: serve.js serves only site/, and the cards live outside it.
+//
+//   node tools/card-digest.js          writes site/data/cards.js
+//   node tools/card-digest.js --check  only says whether the file is out of date (exit 1 if it is)
+//   node tools/card-digest.js elevenlabs-forward-deployed-engineer   prints what one card gives
+//
+// Run it after any change to a card. check-data.js says so when it is due.
+//
+// What it takes from each card, and nothing else:
+//   the header       Tracker (number, score, status), Process in one line, Study first, Biggest risk
+//   the 15-minute version, the interview steps (the lead line, the table without its # and Evidence columns, the notes
+//   under it), the five questions to ask, and the study list (tier, subject ids, why) with its job family.
+// The values, company facts, gaps and sources stay on the card. Links to pages outside the site (reports, sources) keep
+// only their text, and citation numbers such as [3] are dropped, because the site has no source list for them. Tags such
+// as [candidate reports only] and [inferred from JD] stay: they say how far to trust a line.
+//
+// The repository is public, and so is every card, but the site must not show some things even so: recruiter names,
+// staff below the founders, the owner's citizenship, residency or clearance. The cards' own rules keep these out. This
+// script also prints every line that names citizenship, clearance, visas or sponsorship, so that a person can check it.
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..');
+const CARDS = path.join(ROOT, 'career-data', 'interview-prep');
+const OUT = path.join(ROOT, 'site', 'data', 'cards.js');
+const WATCH = /citizen|clearance|green card|\bvisa\b|sponsor|immigra|work authori/i;
+
+// ------------------------------------------------------------ text
+// Links keep their text. Citation numbers go: "(as of 2026-11; [3] [4])" becomes "(as of 2026-11)".
+function clean(s) {
+  return String(s || '')
+    .replace(/\[([^\]]*)\]\(([^)\s]*)\)/g, '$1')
+    .replace(/\s*\[\d+\](?:\s*[;,]?\s*\[\d+\])*/g, '')
+    .replace(/\(\s*;\s*/g, '(').replace(/;\s*\)/g, ')').replace(/\(\s*\)/g, '').replace(/\(\s*([;,]\s*)+/g, '(')
+    .replace(/\s+([,;.)])/g, '$1').replace(/\u2014/g, ', ').replace(/\u2013/g, ' to ')
+    .replace(/[ \t]+/g, ' ').trim();
+}
+function subjectIds(s) { const out = []; String(s).replace(/subject\.html\?id=([a-z0-9-]+)/g, (m, id) => { if (out.indexOf(id) < 0) out.push(id); return m; }); return out; }
+// The lines of one "## Heading (tag)" section, up to the next "## ".
+function section(lines, start) {
+  const i = lines.findIndex((l) => l.indexOf('## ' + start) === 0);
+  if (i < 0) return [];
+  const out = [];
+  for (let k = i + 1; k < lines.length && lines[k].indexOf('## ') !== 0; k++) out.push(lines[k]);
+  return out;
+}
+// Bullets, with their wrapped or indented lines joined to them.
+function bullets(lines) {
+  const out = [];
+  lines.forEach((l) => {
+    if (/^\s*[-*] /.test(l) || /^\s*\d+\. /.test(l)) out.push(l.replace(/^\s*([-*]|\d+\.) /, ''));
+    else if (l.trim() && out.length && !/^\s*\|/.test(l) && !/^#/.test(l)) out[out.length - 1] += ' ' + l.trim();
+  });
+  return out.map(clean).filter(Boolean);
+}
+function field(lines, name) {
+  const l = lines.filter((x) => x.indexOf('**' + name + ':**') === 0)[0];
+  return l ? l.slice(name.length + 5).trim() : '';
+}
+
+// ------------------------------------------------------------ one card
+function read(file) {
+  const text = fs.readFileSync(path.join(CARDS, file), 'utf8'), lines = text.split(/\r?\n/);
+  if (!/^# Interview Intel: /.test(lines[0])) return null;
+  const head = lines[0].replace(/^# Interview Intel: /, ''), comma = head.indexOf(', ');
+  const t = /#(\d+), score ([\d.]+)\/5, status (\w+)/.exec(field(lines, 'Tracker')) || [];
+  // The interview steps: the line that starts "Typical", the table, and the notes after it.
+  const st = section(lines, 'Interview steps'), rows = st.filter((l) => /^\s*\|/.test(l)).map((l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim()));
+  const table = rows.filter((r) => !r.every((c) => /^:?-{2,}:?$/.test(c) || c === ''));
+  const cols = table.length ? table[0].map((h, i) => (/^#$|^evidence$/i.test(h) ? -1 : i)).filter((i) => i >= 0) : [];
+  const lead = st.filter((l) => l.trim() && !/^\s*\|/.test(l) && !/^\s*[-*] /.test(l)).map(clean).filter(Boolean);
+  const after = st.slice(st.findIndex((l) => /^\s*\|/.test(l)) + 1).filter((l) => !/^\s*\|/.test(l));
+  // The study list: "- More important: [name](../../site/subject.html?id=x) `x`: why" (one line may name two subjects).
+  const topics = section(lines, 'Site topics to study'), study = [];
+  let job = '', missing = [];
+  topics.forEach((l, i) => {
+    const j = /prepare\.html\?job=([a-z0-9-]+)/.exec(l); if (j && !job) job = j[1];
+    const m = /^\s*-\s*(More important|Less important|Can skip):\s*(.*)$/.exec(l);
+    if (m) {
+      const ids = subjectIds(m[2]), why = clean(m[2].replace(/^.*`[a-z0-9-]+`\s*:?\s*/, ''));
+      if (ids.length) study.push({ tier: { 'More important': 'more', 'Less important': 'less', 'Can skip': 'skip' }[m[1]], ids, why });
+    }
+    if (/^Missing from the site/.test(l)) missing = bullets([l.replace(/^Missing from the site:\s*/, '- ')].concat(topics.slice(i + 1).filter((x) => !/^\s*-\s*(More|Less|Can)/.test(x)))).filter((x) => x && !/^none\.?$/i.test(x));
+  });
+  return {
+    id: file.replace(/\.md$/, ''), employer: comma > 0 ? head.slice(0, comma) : head, title: comma > 0 ? head.slice(comma + 2) : '',
+    tracker: Number(t[1]) || 0, score: t[2] || '', status: t[3] || '', job,
+    line: clean(field(lines, 'Process in one line')), risk: clean(field(lines, 'Biggest risk')), first: subjectIds(field(lines, 'Study first')),
+    short: bullets(section(lines, 'The 15-minute version')),
+    steps: { lead: lead.filter((x) => /^Typical/i.test(x)).join(' '), head: cols.map((i) => table[0][i]), rows: table.slice(1).map((r) => cols.map((i) => clean(r[i] || ''))), notes: bullets(after) },
+    ask: bullets(section(lines, 'Five questions to ask')).map((q) => q.replace(/\s*\[[^\]]*\]\s*$/, '')),
+    study, missing
+  };
+}
+
+function all() {
+  return fs.readdirSync(CARDS).filter((f) => f.endsWith('.md')).sort().map(read).filter(Boolean);
+}
+function draw(cards) {
+  return '// Written by tools/card-digest.js from the employer cards in career-data/interview-prep/. Do not edit by hand: change the card,\n' +
+    '// then run node tools/card-digest.js. One entry per card: employer, title, tracker number, score and status, the job family\n' +
+    '// (job, an id in data/paths.js), the process in one line, the biggest risk, the subjects to study first, the 15-minute version\n' +
+    '// (short), the interview steps (steps: lead, head, rows, notes), the questions to ask, the study list (study: tier and subject\n' +
+    '// ids, in the card\'s order) and what the site is missing for this job. Citation numbers are left out; the card has the sources.\n' +
+    'window.CARDS = [\n' + cards.map((c) => '  ' + JSON.stringify(c)).join(',\n') + '\n];\n';
+}
+
+module.exports = { read, all, draw, clean, OUT };
+
+if (require.main === module) {
+  const args = process.argv.slice(2), cards = all(), text = draw(cards);
+  if (args[0] === '--check') {
+    const now = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+    console.log(now === text ? 'site/data/cards.js is up to date.' : 'site/data/cards.js is out of date: run node tools/card-digest.js');
+    process.exit(now === text ? 0 : 1);
+  }
+  if (args.length) { args.forEach((id) => console.log(JSON.stringify(cards.filter((c) => c.id === id)[0] || 'no card ' + id, null, 2))); process.exit(0); }
+  fs.writeFileSync(OUT, text);
+  const watch = [];
+  cards.forEach((c) => [c.line, c.risk].concat(c.short, c.steps.notes, c.ask, c.steps.rows.map((r) => r.join(' | '))).forEach((x) => { if (WATCH.test(x)) watch.push(c.id + ': ' + x.slice(0, 160)); }));
+  console.log('Wrote ' + path.relative(ROOT, OUT) + ': ' + cards.length + ' cards, ' + cards.filter((c) => !c.job).length + ' without a job family, ' + cards.filter((c) => !c.short.length).length + ' without a 15-minute version.');
+  if (watch.length) { console.log('\nLines that name citizenship, clearance, visas or sponsorship. Check that none is about the owner:'); watch.forEach((w) => console.log('  ' + w)); }
+}

@@ -9,7 +9,7 @@ The new sources added almost nothing: no Mandarin posts, no Blind post with inte
 
 ### Cited Findings
 - 1point3acres and other Mandarin sources: searched ("Talkdesk 面经"). None found; the results were English pages (searched 2026-12-23).
-- Blind: searched once and read the interview tag page. Found 0 usable reports: 3 posts ask about Talkdesk interviews but give no detail (strategy roles, 2020-10-21; account executive, 2021-10-21; Talkdesk India, 2025-03-01), and a 2020 to 2025 referral thread holds no process detail (read 2026-12-23; [Blind, Talkdesk interview posts](https://www.teamblind.com/company/Talkdesk/posts/talkdesk-interview); [Blind referral thread](https://www.teamblind.com/post/Seeking-referral-for-Snowflake-Asana-Talkdesk-hYe2GQjz)).
+- Blind: searched once and read the interview tag page (before the coordinator's fetch rule; not re-read: blocked, see `talkdesk.md`, Review pass). Found 0 usable reports: 3 posts ask about Talkdesk interviews but give no detail (strategy roles, 2020-10-21; account executive, 2021-10-21; Talkdesk India, 2025-03-01), and a 2020 to 2025 referral thread holds no process detail (read 2026-12-23; [Blind, Talkdesk interview posts](https://www.teamblind.com/company/Talkdesk/posts/talkdesk-interview); [Blind referral thread](https://www.teamblind.com/post/Seeking-referral-for-Snowflake-Asana-Talkdesk-hYe2GQjz)).
 - Glassdoor: searched twice (summaries). One new detail: a May 2026 Porto review lists the CXA question (section 3).
 - LeetCode Discuss: searched (one query for Talkdesk and 5 other employers). None found (2026-12-23).
 - Reddit: not searched (blocked). Indeed: not searched (blocked). RepVue: HTTP 429, not read.

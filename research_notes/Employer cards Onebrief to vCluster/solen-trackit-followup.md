@@ -1,6 +1,6 @@
 # Solen Software Group (Trackit), Customer Success Representative: follow-up research (round 2, 2026-12-23)
 
-Read this next to `solen-trackit.md`. Web searches used: 4, plus a shared Blind search. Glassdoor facts first came from search-result summaries; the 2026-12-23 review pass read the Glassdoor page directly and corrected the counts, dates and roles below. Reddit and Indeed were blocked to every tool.
+Read this next to `solen-trackit.md`. Web searches used: 4, plus a shared Blind search. Glassdoor facts first came from search-result summaries; the 2026-12-23 review pass read the Glassdoor page once with a tool and changed the counts, dates and roles below. Under the review's rules no tool may read Glassdoor, so every fact marked "read directly" below is not re-read: blocked. A search summary of 2026-12-23 confirms the Toronto screen and its questions, the "Strike Zone" question and 3 ratings (50% positive, difficulty 2.5 of 5); it found no personality assessment or essay questions. Reddit and Indeed were blocked to every tool.
 
 ## 1. What was searched, and what each source gave
 
@@ -8,7 +8,7 @@ Read this next to `solen-trackit.md`. Web searches used: 4, plus a shared Blind 
 Glassdoor has a small page for Solen Software Group itself (4 interviews counted, 3 reviews shown: a Talent Acquisition Specialist, an intern and an Account Executive). Nothing exists for Trackit or for the other Solen companies searched.
 
 ### Cited Findings
-- Glassdoor: "Solen Software Group Interview Questions" page, updated 2026-06-26, "Based on 4 interviews", 3 reviews shown, dated 2025-09-05 (Talent Acquisition Specialist, Toronto), 2025-09-11 (intern, accepted the offer) and 2026-06-26 (Account Executive) (read directly 2026-12-23; [Glassdoor Solen interviews](https://www.glassdoor.com/Interview/Solen-Software-Group-Interview-Questions-E9696391.htm)).
+- Glassdoor: "Solen Software Group Interview Questions" page, updated 2026-06-26, "Based on 4 interviews", 3 reviews shown, dated 2025-09-05 (Talent Acquisition Specialist, Toronto), 2025-09-11 (intern, accepted the offer) and 2026-06-26 (Account Executive) (read directly 2026-12-23, not re-read: blocked; [Glassdoor Solen interviews](https://www.glassdoor.com/Interview/Solen-Software-Group-Interview-Questions-E9696391.htm)).
 - Trackit: searched for employee or interview reviews. None found; "GPS Trackit" on Glassdoor is a different company, and the Trackit hits on Capterra and Software Advice are customer reviews of the product (about 11, averaging 4.5 of 5) (search summary, 2026-12-23; [Capterra, Trackit](https://www.capterra.com/p/167841/Trackit-Manager/reviews/)).
 - Other Solen companies (ThingTech, Champ Software, Track Star, viaPeople, Teletask): one search, none found (2026-12-23).
 - 1point3acres and other Mandarin sources: searched ("Solen Software Group 面经 面试"). None found (2026-12-23).
@@ -19,7 +19,7 @@ Glassdoor has a small page for Solen Software Group itself (4 interviews counted
 - The first round's "none found" for Solen is now 3 Solen reports, none for Trackit.
 
 ### Gaps
-- The Glassdoor reviews' dates were not shown in the summary; the direct read of 2026-12-23 gives them (2025-09-05, 2025-09-11, 2026-06-26).
+- The Glassdoor reviews' dates were not shown in the summary; the direct read of 2026-12-23 gives them (2025-09-05, 2025-09-11, 2026-06-26), not re-read: blocked.
 
 ## 2. New candidate reports counted, by site and year
 
@@ -27,7 +27,7 @@ Glassdoor has a small page for Solen Software Group itself (4 interviews counted
 3 new reports, all for Solen's own jobs (recruiting, an intern, sales), dated 2025 and 2026.
 
 ### Cited Findings
-- Glassdoor: 3 shown of 4 counted (Solen holding-company roles; experience "Mostly negative"; difficulty Easy; 100% applied online; stages one on one 40%, skills test 20%, phone 20%, personality test 20%; updated 2026-06-26) (read directly 2026-12-23; [Glassdoor Solen interviews](https://www.glassdoor.com/Interview/Solen-Software-Group-Interview-Questions-E9696391.htm)). The search summary's "50% positive; difficulty 2.5 of 5" did not match the page.
+- Glassdoor: 3 shown of 4 counted (Solen holding-company roles; experience "Mostly negative"; difficulty Easy; 100% applied online; stages one on one 40%, skills test 20%, phone 20%, personality test 20%; updated 2026-06-26) (read directly 2026-12-23, not re-read: blocked; [Glassdoor Solen interviews](https://www.glassdoor.com/Interview/Solen-Software-Group-Interview-Questions-E9696391.htm)). The search summaries' "50% positive; difficulty 2.5 of 5" (seen twice on 2026-12-23) did not match that read; which one is current is not settled.
 - Trackit 0; Blind 0; 1point3acres 0.
 
 ### Inferences
@@ -42,10 +42,10 @@ Glassdoor has a small page for Solen Software Group itself (4 interviews counted
 Solen's published "case study" step shows up in a real report: a sourcing assignment an intern candidate presented, with a question on how a company fits Solen's "Strike Zone". One screen was a 30-minute video call on Microsoft Teams; a 2026 sales candidate also got a personality assessment and 5 essay questions.
 
 ### Cited Findings
-- An intern candidate (dated 2025-09-11, accepted the offer) was given Solen's criteria for target companies, completed a company sourcing assignment and presented it to the interviewer; one question was how the company fits Solen's "Strike Zone" [candidate reports only] (read directly 2026-12-23; [Glassdoor Solen interviews](https://www.glassdoor.com/Interview/Solen-Software-Group-Interview-Questions-E9696391.htm)).
-- A Talent Acquisition Specialist candidate in Toronto (dated 2025-09-05) had a 30-minute video interview on Teams with basic questions and no behavioral or situational ones: tell me about yourself, recruiting experience, the hardest role you have recruited for, and whether you have used LinkedIn Recruiter [candidate reports only] (same).
+- An intern candidate (dated 2025-09-11, accepted the offer) was given Solen's criteria for target companies, completed a company sourcing assignment and presented it to the interviewer; one question was how the company fits Solen's "Strike Zone" [candidate reports only] (read directly 2026-12-23, not re-read: blocked; a search summary that day confirms only the "Strike Zone" question; [Glassdoor Solen interviews](https://www.glassdoor.com/Interview/Solen-Software-Group-Interview-Questions-E9696391.htm)).
+- A Talent Acquisition Specialist candidate in Toronto (dated 2025-09-05) had a 30-minute video interview on Teams with basic questions and no behavioral or situational ones: tell me about yourself, recruiting experience, the hardest role you have recruited for, and whether you have used LinkedIn Recruiter [candidate reports only] (same; a search summary of 2026-12-23 confirms all of this except the date).
 - Candidate experience: that candidate said the company seemed great but the candidate experience was poor; a promised follow-up within one to two weeks never came [candidate reports only] (same).
-- An Account Executive candidate (dated 2026-06-26, no offer) had a phone screen, then the hiring manager, then a personality assessment and 5 essay questions, and heard nothing after; the one question listed was how to structure a go-to-market strategy [candidate reports only] (same).
+- An Account Executive candidate (dated 2026-06-26, no offer) had a phone screen, then the hiring manager, then a personality assessment and 5 essay questions, and heard nothing after; the one question listed was how to structure a go-to-market strategy [candidate reports only] (same; not re-read: blocked, and a search of 2026-12-23 found no such report).
 - Follow-ups: not reported.
 
 ### Inferences

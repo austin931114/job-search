@@ -124,7 +124,7 @@ Missing from the site:
 
 ## Sources (Can skip)
 
-All read 2026-12-23 unless stated. Glassdoor and Blind facts come from search summaries; those marked not re-read were taken from the Glassdoor pages earlier and are not checked again. The LeetCode post was read, with its date, through LeetCode's own data interface.
+All read 2026-12-23 unless stated. Glassdoor and Blind facts come from search summaries; those marked not re-read were taken from the Glassdoor pages earlier and are not checked again. The LeetCode post page refuses automated fetches; its date was read earlier through LeetCode's own data interface and is not re-read.
 
 1. Yugabyte (Greenhouse), "Technical Support Engineer", https://job-boards.greenhouse.io/yugabyte/jobs/4683728006, and its API record, https://boards-api.greenhouse.io/v1/boards/yugabyte/jobs/4683728006, first published 2026-05-22, updated 2026-11-19. employer page
 2. Repository file: career-data/reports/007-yugabyte-2026-12-16.md (evaluation report, 2026-12-16). other

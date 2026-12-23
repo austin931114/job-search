@@ -21,7 +21,7 @@
 - Recording: Talkdesk records and transcribes interviews with BrightHire, and its consent question on the form says "Declining will not affect your candidacy" (as of 2026-12-17; [21]). Do not run your own notetaker.
 - Best "why us" fact: Gartner named Talkdesk a Leader for contact center software (CCaaS) in 2025, its fifth time, and again in 2026 (as of 2025-09-10 and 2026-10-22; [5] [6]); in June 2026 it launched Agent Builder, which tests an agent before a human approves it for customers (as of 2026-06-23; [9]).
 - Region: the title says "(West)" and the posting says "Remote - United States" with no residence rule; the form asks whether you live in the hiring region or would relocate, and defines no region (as of 2026-12-23; [1] [21]). Ask the recruiter what that region covers, decide before the call which hours you can cover for a Western territory, and say it plainly.
-- Pay, test, travel and dates: OTE (on-target earnings, base plus commission or bonus) is $124,000 to $164,000 and the base is not posted; a common 70/30 to 80/20 split would put the base near $87,000 to $131,000, an estimate, not a Talkdesk figure (as of 2026-12-23; [1] [19]), so get the base before naming a number. No account from 2023 to 2026 mentions a coding or online test [candidate reports only] ([12] [13] [14]). Travel is as needed, with no percentage. There is no closing date: the posting went up in October 2026 and was still open on 2026-12-23 ([1]).
+- Pay, test, travel and dates: OTE (on-target earnings, base plus commission or bonus) is $124,000 to $164,000 and the base is not posted; a common 70/30 to 80/20 split would put the base near $87,000 to $131,000, an estimate, not a Talkdesk figure (as of 2026-12-23; [1] [19]), so get the base before naming a number. No account from 2023 to 2026 mentions a coding or online test [candidate reports only] ([12] [13] [14]). Travel is as needed, with no percentage. There is no closing date: posted in October 2026, still open on 2026-12-23 ([1]).
 
 ## Interview steps, in order (More important)
 
@@ -40,13 +40,13 @@ Typical: 4 to 5 conversations. Time to offer: 4 weeks in April 2023 ([12]) to mo
 ## What each round tests, and how to prepare (More important)
 
 ### Recruiter (More important)
-- What they probe: standard getting-to-know-you questions (February 2025, Montreal; [13]) [candidate reports only]. An undated Singapore review: your personal goals, why Talkdesk, why this role [candidate reports only] ([13]). Follow-up depth: not reported.
+- What they probe: standard getting-to-know-you questions (February 2025, Montreal); an undated Singapore review: your goals, why Talkdesk, why this role [candidate reports only] ([13]). Follow-ups: not reported.
 - Likely: why solutions engineering, why Talkdesk, and why an associate role with your years of experience; which hours you can cover for the West; travel [inferred from JD] (as of 2026-12-17; [1]).
 - Your angle: ask for the base and variable split of the posted OTE, and how often the target is met, before naming a number; then give a narrow range inside what they say (site topic `hire-pay`).
 
 ### Hiring manager and team (More important)
 - What they probe: "What do you understand about CXA?" came up in the early rounds in February 2025 (rated difficult) and in a May 2026 Porto review [candidate reports only] ([13]). Follow-ups: not reported in either.
-- Likely: tell us about a time you learned a new technology fast; feedback that changed how you work; explain an AI agent, or a model's limits, to a contact center director who is not technical; what would you write down after a discovery call? [inferred from JD] (the posting asks associates to help document requirements, objectives, integration needs, risks and next steps; as of 2026-12-17; [1]).
+- Likely: tell us about a time you learned a new technology fast; feedback that changed how you work; explain an AI agent to a contact center director who is not technical; what would you write down after a discovery call? [inferred from JD] (the posting asks associates to help document requirements, objectives, integration needs, risks and next steps; as of 2026-12-17; [1]).
 - A likely follow-up chain for CXA, not reported: how an agent differs from a scripted bot or a phone menu; how guardrails and the hand-off to a human work; how you would show the result in reporting [inferred from JD].
 - Your angle: the human-in-the-loop agent at Proptimal ([Agentic]) is your hand-off story; the Volvo Cars support story ([Efficiency]: processing time cut 90%) is a contact-center-like result.
 
@@ -55,7 +55,7 @@ Typical: 4 to 5 conversations. Time to offer: 4 weeks in April 2023 ([12]) to mo
 - Reported (1 report, 2026): the panel, playing the buyer, said its current system already integrates with Salesforce and asked why Talkdesk is better. Follow-ups: not reported [candidate reports only] ([13]).
 - Reported (1 report, April 2023, Solutions Engineer title): describe a complex deal and how you went about it. Follow-ups: not reported [candidate reports only] ([12]).
 - The posting's bar: demos that tie Talkdesk to measurable business outcomes, and technical ideas explained simply in business terms (as of 2026-12-17; [1]).
-- Prepare: when the panel is offered, ask for the brief, the length, the audience and whether you get a trial instance; ask for a dry run with a Solutions Engineer, as the 2023 candidate had. For the Salesforce objection, ask what the current setup cannot do today, then show only the piece that fills that gap [inferred from JD]. No scoring rubric has been published.
+- Prepare: when the panel is offered, ask for the brief, the length, the audience and whether you get a trial instance; ask for a dry run with a Solutions Engineer. For the Salesforce objection, ask what the current setup cannot do today, then show only the piece that fills that gap [inferred from JD]. No scoring rubric has been published.
 
 ### Director, VP or sales director (Less important)
 - What they probe: not reported.
@@ -80,9 +80,9 @@ Stories to have ready:
 - What Talkdesk sells now: CXA, launched 2025-06-11, replaces separate bots with coordinated AI agents on the Talkdesk Data Cloud, with guardrails, human oversight, an AI Gateway that sits on top of other contact center systems, and an agent for high-volume outbound calls; Talkdesk says more than half of its customers already use CXA, and CEO and founder Tiago Paiva is quoted at the launch (as of 2025-06-11; [4]). Its product menu also lists Autopilot, Navigator, Copilot, Agentic Outbound and Voyager (read 2026-12-23; [6]).
 - 2026 launches: Automation Flows and Autopilot for email (as of 2026-02-23; [7]); proactive agents that start conversations, which one publication questioned as close to AI spam calls (as of 2026-05-27; [8]); Agent Builder and the CXA Operations Center (as of 2026-06-23; [9]); a wider Microsoft partnership (September 10), Voyager for long customer journeys (November 12) and the Insights analytics product (December 10) (releases read 2026-12-23; [6]). The press page banner claims "$100M AI ARR for CXA", a company claim ([6]).
 - Market position: a Leader in Gartner's 2025 Magic Quadrant for CCaaS, its fifth time (as of 2025-09-10; [5]); a Leader again in 2026 (as of 2026-10-22; [6]).
-- Size: about 1,300 employees in 19 countries, "remote-friendly" (page published 2026-11-10; [3]); third-party estimates differ, for example about 1,050 (as of 2026-04-22; [18]).
-- History: three rounds of layoffs in under 14 months by September 2023, and a past valuation of $10 billion (older sources, 2023, still true as history; [10] [11]). No 2025 or 2026 layoff announcement was found.
-- This team: department "Solution Engineering & Shared Services"; associates work with SEs, AEs, Customer Success, Value Advisory, AI Solutions Engineering, Demo Engineering and others; duties include demos, AI workshops, deal reviews, demo assets and certifications (as of 2026-12-17; [1] [22]). A Commercial-segment sister posting, up from June to July 2026, showed the same OTE range (read 2026-12-23; [16] [17]).
+- Size: about 1,300 employees in 19 countries, "remote-friendly" (page published 2026-11-10; [3]); one third-party estimate is about 1,050 (as of 2026-04-22; [18]).
+- History: three rounds of layoffs in under 14 months by September 2023, and a past valuation of $10 billion (2023 sources; [10] [11]). No 2025 or 2026 layoff announcement was found.
+- This team: department "Solution Engineering & Shared Services"; associates work with SEs, AEs, Customer Success, Value Advisory and demo engineers; duties include demos, AI workshops, deal reviews, demo assets and certifications (as of 2026-12-17; [1] [22]). A Commercial-segment sister posting, up from June to July 2026, showed the same OTE range (read 2026-12-23; [16] [17]).
 - Posting age: first published 2026-10-13 and updated 2026-10-21, still open on 2026-12-23, which is why report 023 rates it Proceed with Caution (as of 2026-12-23; [1] [19]).
 
 ## Five questions to ask (More important)
@@ -101,7 +101,7 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 - More important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the demo must start from the client's pain; the site's clinic call center role-play fits.
 - More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`: the loop, including its junior SE part.
 - More important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: the Salesforce-integration objection and the competitors the posting names.
-- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: a stated requirement.
+- More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: the posting asks for it.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: CXA is agents, and the CXA question is asked.
 - More important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: the panel plays the client.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Walk me through your project](../../site/subject.html?id=project) `project` and [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the early rounds.
@@ -114,7 +114,7 @@ Study sheet for the job family: [Solutions engineer](../../site/prepare.html?job
 - Not on the list: networking, Linux, cloud and data center topics. They are outside the posting; there are no reports either way.
 
 Missing from the site:
-- Contact center basics: phone menus (IVR), queues and routing, workforce engagement, quality management, average handle time and first contact resolution. Every demo and discovery question uses these words. Only CSAT is defined on the site (`onboarding`, `roleplay`).
+- Contact center basics: phone menus (IVR), queues and routing, workforce engagement, quality management, average handle time and first contact resolution. Every demo uses these words. Only CSAT is defined (`onboarding`, `roleplay`).
 - Talkdesk's product map: CXA, Autopilot, Copilot, Agent Builder, Automation Flows, Navigator, Voyager, Data Cloud, AI Gateway and Insights.
 - How Genesys, NICE, Five9 and Amazon Connect compete: the posting names them and the panel raises competitors.
 - OTE for an associate SE: the site defines OTE and the usual base and variable splits, but not how an associate's variable pay and team quota are set.

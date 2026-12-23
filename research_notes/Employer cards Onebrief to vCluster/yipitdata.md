@@ -46,6 +46,7 @@ From the posting: making prospects trust the data, scoping a deal to what the da
 - Who fits: 1 to 4 years in "Sales Engineering, Client-Facing Data Analysis, Customer Success in a Technical Environment, or Sales/Account Management"; "committed to long term account health"; "eager to be in a highly customer facing role"; comfortable "at the intersection of revenue and data, troubleshooting with urgency and curiosity" (posting).
 - The posting names no tool and no test; report 060 notes "No coding test is mentioned" (report 060, section A).
 - Take-homes in other roles were graded on correct analysis and on "following the expected method"; one reviewer says a different method led to a no [candidate reports only] (`coverage_se_presales.md`, line 175).
+- Review, 2026-12-23 (search summaries only): the one-hour then week-long case text is a September 2020 review that 2026-dated pages repeat, so it is not a 2026 report; a March 2026 review lists a screening interview, a take-home, a technical interview and two HR interviews; one reviewer says take-home answers were flagged as AI-written; the "different method" and "15-page report" claims were not found in search summaries and were not re-read; the recording complaint is a 2026 review whose month was not re-read. See the review file in `research_notes/Employer cards Onebrief to vCluster review/`.
 
 ### Inferences
 - The hiring manager will likely test whether you can stand in front of a skeptical buyer and show, with numbers, why the data tracks reality and where it does not.

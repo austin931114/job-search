@@ -2,7 +2,7 @@
 
 Researched 2026-12-23. Inputs read: `career-data/reports/141-usergems-2026-12-22.md`, `career-data/jds/141-2026-12-22_usergems_customer-success-manager.md`. Posting: https://job-boards.greenhouse.io/usergems/jobs/5353624004 (remote, Americas and Europe; first published 2024-10-13, updated 2026-12-18). Status in the report: Applied 2026-12-23. The study site (`site/data/`) says nothing about UserGems (grep found no file).
 
-Note on method: Glassdoor list pages block automated fetches, so single reviews were read one by one in a browser without signing in. The shared web search budget ran out partway through, so 1point3acres (the owner's new Mandarin source rule), Reddit, Blind and RepVue (its page address was not found) were not covered. See Coverage.
+Note on method: Glassdoor list pages block automated fetches, so single reviews were read one by one in a browser without signing in. Review note (2026-12-23): under the review's rules no tool may read Glassdoor, so the Glassdoor facts below are not re-read: blocked, except where a search summary of 2026-12-23 supports them (the April 2025 agency screen on customer success experience, the "what would you change" question, the negative January 2026 CSM report). The shared web search budget ran out partway through, so 1point3acres (the owner's new Mandarin source rule), Reddit, Blind and RepVue (its page address was not found) were not covered. See Coverage.
 
 ## 1. Interview steps in order, number of rounds, time to offer
 
@@ -27,7 +27,7 @@ For the CSM job, 2024 to 2026 reports describe a recruiter or agency screen, a h
 - Budget real hours for the mock account review: the 2026 candidate called it laborious. Ask the recruiter for the expected length and format.
 
 ### Gaps
-- Two of the 5 Glassdoor CSM reports could not be read. (The 2026-12-23 review pass read the CSM page directly and found one of them: a CSM review dated 2024-08-10, Minneapolis, interviewed February 2024, through a recruiter, 2 days; the recruiter asked to record the first screening call, and the question was why the candidate was looking for a new job [candidate reports only] ([Glassdoor CSM interviews](https://www.glassdoor.com/Interview/UserGems-Customer-Success-Manager-Interview-Questions-EI_IE6791259.0,8_KO9,33.htm)).) No report says how long the mock account review should be or what data UserGems provides for it.
+- Two of the 5 Glassdoor CSM reports could not be read. (The 2026-12-23 review pass read the CSM page once with a tool and found one of them; under the review's rules that read is not re-read: blocked, and no search summary of 2026-12-23 mentions it: a CSM review dated 2024-08-10, Minneapolis, interviewed February 2024, through a recruiter, 2 days; the recruiter asked to record the first screening call, and the question was why the candidate was looking for a new job [candidate reports only] ([Glassdoor CSM interviews](https://www.glassdoor.com/Interview/UserGems-Customer-Success-Manager-Interview-Questions-EI_IE6791259.0,8_KO9,33.htm)).) No report says how long the mock account review should be or what data UserGems provides for it.
 - No report says whether the CSM loop now uses the recorded video screen; the 2024 CSM screen above was a live call the recruiter asked to record.
 
 ## 2. What each round tests
@@ -51,7 +51,7 @@ The screen checks real customer success experience. The hiring manager asks how 
 ## 3. Reported questions and follow-up depth
 
 ### Takeaway
-Few questions are reported, and none with follow-ups. The CSM reports name two questions (what you would change in your current CS team; why you are looking for a new job, added 2026-12-23) and two work samples. AE reports add the recorded-video prompts and a mock demo.
+Few questions are reported, and none with follow-ups. The CSM reports name two questions (what you would change in your current CS team; why you are looking for a new job, added 2026-12-23 from a read that is not re-read: blocked), a screen about customer success experience, and two work samples. AE reports add the recorded-video prompts and a mock demo.
 
 ### Cited Findings
 - "What would you change about the way you CS team works now?" (CSM, 2024). Follow-ups: not reported. [candidate reports only] ([Glassdoor review](https://www.glassdoor.com/Interview/UserGems-Interview-E6791259-RVW85822627.htm))
