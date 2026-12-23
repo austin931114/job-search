@@ -3764,6 +3764,11 @@ window.GUIDE = (window.GUIDE || []).concat([
         "why": "The two kinds of differing site conditions, notice before they are disturbed, the adjustment"
       },
       {
+        "title": "FAR Overhaul: Part 52 deviation text",
+        "url": "https://www.acquisition.gov/far-overhaul/far-part-deviation-guide/far-overhaul-part-52",
+        "why": "The overhaul text of 52.236-2, which agencies have used by class deviation since 2025: no adjustment without the notice, and no longer an extension by the contracting officer"
+      },
+      {
         "title": "FAR 52.248-3, Value Engineering, Construction",
         "url": "https://www.acquisition.gov/far/52.248-3",
         "why": "What a value engineering proposal is and contains, who decides, how savings are shared"
