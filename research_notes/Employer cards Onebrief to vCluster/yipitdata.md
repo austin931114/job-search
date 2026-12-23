@@ -12,6 +12,8 @@ Suggested card lines:
 - **Study first:** `excel`, `sql`, `reconcile`, then `quality` and `discovery`.
 - **Biggest risk:** alternative data is a new domain for the candidate, and in other YipitData roles the take-home was judged on following the expected method (one reviewer says a different method led to a no).
 - **Audiences covered:** recruiter-screen, hiring-manager, peer-tech (the take-home review), panel-mixed (only if the final day of 3 to 4 interviews seen in one other role applies).
+- **Sources:** 3 to 5 Glassdoor reviews (other YipitData roles, search snippets via repo notes), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 6 employer pages, 0 news (3 to 5 candidate reports in all, 1 or 2 of them from 2025 or 2026). Not searched: Blind, Reddit, LeetCode Discuss, Indeed and 1point3acres, because the search budget ran out.
+- **Evidence strength:** Weak: no report for this title; other data roles show a take-home and interviews that review it, and the form confirms reference calls.
 
 ## 1. Interview steps in order, number of rounds, time to offer
 

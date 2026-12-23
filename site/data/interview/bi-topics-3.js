@@ -77,13 +77,13 @@
       deep: [
         "**Context transition.** `CALCULATE` turns the current row into a filter. A measure used inside `SUMX` does this automatically. [[dax-calc]]",
         "**Variables** are worked out once. In Microsoft's example, that cut the query time by about half. [[dax-vars]]",
-        "**Date table rules:** unique dates, no blanks, no gaps, full years. Mark it as a date table for classic time intelligence, the kind used above. Microsoft now recommends the newer calendar-based kind, which mostly does not need the mark. [[pbi-date]]",
-        "**Size.** Imported data can shrink about 10 times. Shared capacity holds models up to 1 GB. Remove columns first, build columns in Power Query, and turn off auto date/time. [[pbi-size]]",
-        "**Refresh limits.** 8 scheduled refreshes a day on shared capacity and 48 on Premium or Fabric. A refresh must finish in 2 hours on shared and 5 hours on Premium. [[pbi-refresh]]",
+        "**Date table rules:** unique dates, no blanks, no gaps, full years. Mark it as a date table for classic time intelligence, the kind used above. Microsoft now recommends the newer calendar-based kind (still in preview in December 2026), which mostly does not need the mark. [[pbi-date]]",
+        "**Size.** Imported data can shrink about 10 times. Shared capacity holds models up to 1 GB (as of December 2026). Remove columns first, build columns in Power Query, and turn off auto date/time. [[pbi-size]]",
+        "**Refresh limits (as of December 2026).** 8 scheduled refreshes a day on shared capacity (Pro), and 48 on Premium Per User, Premium or Fabric capacity. A refresh must finish in 2 hours on shared and 5 hours on Premium. [[pbi-refresh]]",
         "**Incremental refresh** uses two parameters named exactly `RangeStart` and `RangeEnd`. [[pbi-incr]]",
         "**RLS applies only to Viewers.** Workspace Admins, Members and Contributors see everything. [[pbi-rls]] Put the rule on a dimension. That is often faster than a rule on the fact table, and the relationship carries it to the facts. It travels only along active relationships. [[pbi-rls2]]",
         "**One rule for everyone:** `[UserEmail] = USERPRINCIPALNAME()`. [[pbi-rls]]",
-        "**PL-300 exam weights since April 20, 2026:** prepare data 25 to 30%, model 25 to 30%, visualize 25 to 30%, manage and secure 15 to 20%. Passing is 700. [[pl300]]"
+        "**PL-300 exam weights since April 20, 2026 (checked December 2026):** prepare data 25 to 30%, model 25 to 30%, visualize 25 to 30%, manage and secure 15 to 20%. Passing is 700. [[pl300]]"
       ] },
     { id: "service", group: "tools", imp: "less", title: "Power BI service, Power Query and Excel",
       why: "Move it to More important if the title says Power BI. Power Query is in 9 of 25 BI postings, the Power BI service in 6, and row-level security in 5 (our count). None of the 21 analytics engineer postings ask for them. Woolpert wants someone who \"Administers the Power BI service (workspaces, deployment pipelines, row-level security, refresh schedules)\". [[j-woolpert]] In a vendor's count of 68 Power BI interviews, slow reports came up in at least six, row-level security in at least five, and gateways in three. [[v-ma-pbi]] Microsoft Fabric is in six BI postings. Excel is asked for in four. Older Microsoft tools are rare: SSIS and SSAS in three postings each, and SSRS in one (our count).",
@@ -101,7 +101,7 @@
             ["Gateways", "Standard mode is shared by many people. Personal mode serves one [[pbi-gate]]"],
             ["Pipelines", "2 to 10 stages. The default is three: development, test, production [[pbi-deploy]]"],
             ["Trust badges", "Promoted, Certified and Master data [[pbi-endorse]]"],
-            ["Usage report", "Covers the last 30 days. You need edit access to open it [[pbi-usage]]"]
+            ["Usage report", "Covers the last 30 days (as of December 2026). You need edit access to open it [[pbi-usage]]"]
           ] },
         { title: "Power Query in practice",
           items: [
@@ -165,14 +165,14 @@
       basis: "know",
       s: "pbi-pbip pbi-deploy pbi-gate pbi-rls pbi-apps pbi-usage",
       deep: [
-        "**Failed refreshes stop the schedule.** After four failures in a row, or an error such as an expired password, Power BI turns the refresh schedule off. You have to turn it on again. [[pbi-sched]]",
+        "**Failed refreshes stop the schedule.** As of December 2026, after four failures in a row, or an error such as an expired password, Power BI turns the refresh schedule off. You have to turn it on again. [[pbi-sched]]",
         "**Incremental refresh depends on folding.** Microsoft calls it important that the date filter folds back to the source. [[pbi-incr]] If it does not, Power Query pulls everything and filters afterward.",
         "**`Formula.Firewall` errors** come from Power Query's Data Privacy Firewall. One kind says a query reads a data source and also uses another query, which the firewall did not allow (some products now relax this rule). The other kind says one query combines sources whose privacy levels cannot be used together. [[pbi-firewall]]",
-        "**Projects in Git.** A Power BI project (PBIP) saves the model and the report as text files, so a teammate can review what changed. [[pbi-pbip]]",
+        "**Projects in Git.** A Power BI project (PBIP) saves the model and the report as text files, so a teammate can review what changed. [[pbi-pbip]] PBIP has been generally available since September 2026. The model is saved as TMDL files (a text format for models) and the report in PBIR, a text-based report format that Microsoft is making the default. The service rollout resumed in June 2026; the Desktop date was not announced as of December 2026. [[pbi-archive]]",
         "**`VLOOKUP` traps.** It returns the closest match unless you add `FALSE`, and it can only return columns to the right of the one it searches. [[xl-vlookup]] `XLOOKUP` looks for an exact match by default. [[xl-xlookup]]",
-        "**If the posting names Fabric,** learn three words. OneLake is the shared storage. A lakehouse is a set of files and tables in it that works like a database. [[fabric]] Direct Lake lets Power BI load those tables without a scheduled import. [[pbi-lake]]",
-        "**Older Microsoft tools: Can skip,** unless the posting names them. SSRS makes paginated reports, the kind made for printing. Starting with SQL Server 2025, Microsoft puts on-premises reporting under Power BI Report Server instead. [[ms-ssrs]] SSIS moves and cleans data. [[ms-ssis]] SSAS holds data models on a company's own server. Power BI's models run on the same engine, called Analysis Services. [[ms-ssas]]",
-        "**Ready-made tests are short.** One vendor's Power BI test takes 10 minutes. [[v-testgorilla]] Another has 40 multiple-choice questions in 50 minutes. [[v-mettl]]"
+        "**If the posting names Fabric,** learn three words. OneLake is the shared storage. A lakehouse is a set of files and tables in it that works like a database. [[fabric]] Direct Lake lets Power BI load those tables without a scheduled import. [[pbi-lake]] The PL-300 skills list dated April 20, 2026 includes Direct Lake too. [[pl300]]",
+        "**Older Microsoft tools: Can skip,** unless the posting names them. SSRS makes paginated reports, the kind made for printing. Starting with SQL Server 2025, Microsoft puts on-premises reporting under Power BI Report Server instead (as of December 2026). [[ms-ssrs]] SSIS moves and cleans data. [[ms-ssis]] SSAS holds data models on a company's own server. Power BI's models run on the same engine, called Analysis Services. [[ms-ssas]]",
+        "**Ready-made tests are short** (vendor pages as of December 2026). One vendor's Power BI test takes 10 minutes. [[v-testgorilla]] Another has 40 multiple-choice questions in 50 minutes. [[v-mettl]]"
       ] },
     { id: "tableau", group: "tools", imp: "less", title: "Tableau",
       why: "Move it up if the posting names Tableau. Tableau is in 20 of 46 postings, split evenly between title groups (our count). In larger counts it is in 49% of BI engineer ads, 42% of BI analyst ads and 25% of analytics engineer ads. [[b-skill-bie b-skill-bia b-skill-ae]] Tableau developers report questions on performance, joins and relationships, level of detail expressions, extracts and parameters [[c-exl c-deloitte-tab]] (candidate reports only). An analytics engineer candidate at Home Depot put Tableau at about 10 to 15% of the interview [[c-homedepot]] (candidate report only).",
@@ -238,7 +238,8 @@
       breaks: [
         "**\"Looker stores a copy of the data.\"** It queries your database and caches results. [[lk-cache]]",
         "**\"`relationship` is only a note for developers.\"** Looker needs it to calculate correct measures. [[lk-rel]]",
-        "**\"No error means the join is right.\"** Compare the total with and without the join."
+        "**\"No error means the join is right.\"** Compare the total with and without the join.",
+        "**\"Looker Studio is part of Looker.\"** It is a separate, free reporting tool. Since April 10, 2026 it is called Data Studio again. [[lk-datastudio]]"
       ],
       checks: [
         "**LookML:** Looker's language for describing tables, joins and calculations. [[lk-what]]",
@@ -330,7 +331,7 @@
         { q: "The VP likes the pie chart.",
           a: "Ask what they use it for. Show both versions with their own data. If they still prefer it, keep it and move on." },
         { q: "How do you know a dashboard is working?",
-          a: "People open it when the decision comes up, and they stop asking for the number by email. Look at use by person, not total views. Retire pages nobody has opened in a quarter, after telling the owner. Power BI's own usage report covers only the last 30 days, [[pbi-usage]] so write the numbers down every month." },
+          a: "People open it when the decision comes up, and they stop asking for the number by email. Look at use by person, not total views. Retire pages nobody has opened in a quarter, after telling the owner. Power BI's own usage report covers only the last 30 days (as of December 2026), [[pbi-usage]] so write the numbers down every month." },
         { q: "You can make one change. Which?",
           a: "The one that fixes a wrong or misleading number. If the numbers are right, add context to the main one." }
       ],

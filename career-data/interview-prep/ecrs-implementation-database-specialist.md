@@ -24,9 +24,9 @@ Typical: 3 or 4 conversations over about 4 to 6 weeks (2025: about 6 weeks from 
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | HR or phone screen | A phone interview (2015); HR in the first rounds (2025); length not reported | HR; in 2011 the EVP of HR | Your background; in 2025, past sales experience | [11] candidate reports |
-| 2 | Online test or exercise | Not reported | Not reported | Likely Excel and data handling [inferred from JD] | none found; [1] |
-| 3 | Department interview | In 2025 the first two rounds included the customer care director, and the candidate shadowed an employee during round 1; in 2015 an in-person interview, loosely structured, with probing questions | The department director or manager | The job itself; in 2025, de-escalation | [11] candidate reports |
+| 1 | HR or phone screen | A phone interview (2015); in 2025 HR joined the first two rounds; length not reported | HR; in 2011 the EVP of HR | In 2025 the first two rounds asked about past sales experience and de-escalation | [11] candidate reports |
+| 2 | Department interview | In 2025 the customer care director joined the first two rounds, and the candidate shadowed an employee during round 1; in 2015 an in-person interview, loosely structured, with probing questions | The department director or manager; in 2011 the department manager | See step 1; the job itself [inferred from JD] | [11] candidate reports |
+| 3 | Online test or exercise | Not reported | Not reported | Likely Excel and data handling [inferred from JD] | none found; [1] |
 | 4 | Take-home | Not reported | Not reported | Not reported | none found |
 | 5 | Lunch interview | In the 2015 report only, after the in-person interview | Not reported | Not reported | [11] candidate report (old) |
 | 6 | Final | In the 2025 report, a final interview with the CEO | The CEO | Not reported | [11] candidate report |
@@ -36,7 +36,7 @@ Typical: 3 or 4 conversations over about 4 to 6 weeks (2025: about 6 weeks from 
 ## What each round tests, and how to prepare (More important)
 
 ### HR or phone screen (More important)
-- Reported: in 2025, questions on past sales experience ([11] [candidate reports only, 1 of 3]).
+- Reported: in 2025 the first two rounds, with HR and the customer care director, asked about past sales experience and de-escalation ([11] [candidate reports only, 1 of 3]).
 - Likely questions [inferred from JD]: why this role, which the evaluation calls below your level; how you work with customers and suppliers by phone and email; whether you know CATAPULT or any point-of-sale system [1] [2].
 - A strong answer: one minute on data onboarding work: the PDF and spreadsheet extraction pipeline at Proptimal (rows read rose from 40 to all 301), the formula-driven Excel export (builds 35% faster), Spark ETL that loads JSON from OAuth REST APIs, and Great Expectations checks that cut validation time 50% [2]. Ask about pay here [2].
 
@@ -46,21 +46,18 @@ Typical: 3 or 4 conversations over about 4 to 6 weeks (2025: about 6 weeks from 
 - Context for answers: the UPD is a free, ECRS-hosted cloud database of digital content for hundreds of thousands of products (images, health attributes, ingredients, nutrition facts, ordering data, barcodes and descriptors) that retailers and suppliers both keep up to date; ECRS says it cuts the labor of entering items (page undated, read 2026-12-23; [6]). Gateway EDI reached 100 supplier integrations (Dec 2024, search summary; [7]). EDI Fast Track for supplier integrations launched on 2026-01-28; POS Data Bridge, which helps move historical data into CATAPULT, on 2025-11-04; updated third-party integration and API guidance on 2026-03-12 ([4]).
 - Database: the posting names no SQL or database product, and which database CATAPULT runs on is not known (as of 2026-12-23; [1] [13]). Ask.
 - A strong answer: a plan in steps: profile the file (row count, blank fields, duplicate UPCs, unit and price formats); fix it with written rules and a change log; send the open questions to the customer in one message; import only what the customer approved; then compare counts and totals with the source. Tie it to "[Data Accuracy] Lost rows in the Proptimal extraction pipeline".
+- Less important: de-escalation, which the 2025 customer care rounds asked about ([11] [candidate reports only, 1 of 3]). A likely version here [inferred from JD]: a customer upset that the install date may slip because their supplier data is late. Show that you own your part, give the time of the next update, and tell the project manager early.
 
 ### Excel or data exercise (More important)
 - Not reported at ECRS. Plausible because advanced Excel and data set management via API are required (as of 2026-12-21; [1]) [inferred from JD].
 - Practice [inferred from JD]: XLOOKUP between a supplier file and a customer item list; duplicate codes found with COUNTIF; a pivot table of items per department; codes that Excel has damaged. A UPC typed into a number cell loses its leading zeros and can show in scientific notation, so keep codes as text and say why.
 
-### Customer handling and de-escalation (Less important)
-- Reported: de-escalation and customer handling questions in the 2025 customer care interview ([11] [candidate reports only, 1 of 3]).
-- Likely [inferred from JD]: a customer upset that the install date may slip because their supplier data is late. Show that you own your part, give the time of the next update, and tell the project manager early.
+### Lunch interview (Can skip)
+- Only the 2015 report mentions one ([11] [candidate reports only, 1 of 3]). For a remote role it may not happen [inferred from JD].
 
 ### Final with a senior leader (Less important)
 - Reported: in 2025, a final interview with the CEO ([11] [candidate reports only, 1 of 3]). Founder Pete Catoe is CEO, and Caroline Catoe has run day-to-day operations as President since February 2022 ([9] [10]).
 - Prepare a short "why ECRS" answer tied to the values below and to clean item data feeding its AI features [inferred from JD].
-
-### Lunch interview (Can skip)
-- Only the 2015 report mentions one ([11] [candidate reports only, 1 of 3]). For a remote role it may not happen [inferred from JD].
 
 ## Values and the behavioral round (Less important)
 

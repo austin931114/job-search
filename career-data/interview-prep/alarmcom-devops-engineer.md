@@ -18,7 +18,7 @@ Same employer, other card: [Alarm.com, Program Manager, Corporate IT](alarmcom-p
 - The one test to practice: a short script, out loud. HackerRank appears in Alarm.com software and device engineer loops from 2019 to 2025, once as a timed 90-minute test rated difficult ([10], [13]) [candidate reports only]. No DevOps report confirms a test, so ask the recruiter, and practice parsing a log in Bash and in Python.
 - Biggest gap: Jenkins, Bamboo, ArgoCD, RKE2, Grafana, PowerShell and Windows Server are not in the CV (as of 2026-12-22; [17]). Honest answer: "I build CI/CD in GitHub Actions and run Kubernetes with Helm and Terraform on Azure. I have not run Jenkins or ArgoCD in production, and here is how what I know maps onto them."
 - Why us: there are two openings for this exact job, posted 2026-10-19 and 2026-12-02 ([2], [1]), so the Tooling Team is likely growing [inferred from JD]. The team serves 1,150 research and development staff (as of 2025-12-31; [4]), and the acquired businesses (OpenEye, CHeKT, CellGate) run on their own for now, with integration planned later ([6]).
-- The job is on-site in Tysons, office 4 days a week ([1]). The application already said Yes to the office rule (tracker note).
+- The job is based at the Tysons headquarters, in the office 4 days a week ([1]). The owner said Yes to the office rule before applying (tracker note).
 
 ## Interview steps, in order (More important)
 
@@ -141,7 +141,7 @@ Missing from the site:
 - Grafana is partial ([17]): you set up logging and metrics on Kubernetes, but Grafana is not named in the CV. Say exactly that.
 - Windows Server and PowerShell are partial or missing ([17]): Linux and Bash are in the CV, Windows Server is not. Say so, and say how you would learn the Windows side.
 - On-call after ramp-up (a risk in the evaluation; [17]): decide before the screen how you feel about it, and ask how the rotation works (question 4).
-- Office 4 days a week in Tysons: the application said Yes (tracker note). Keep the answer the same in every round.
+- Office 4 days a week in Tysons: the owner said Yes to it before applying (tracker note). Keep the answer the same in every round.
 
 ## Sources (Can skip)
 

@@ -5,7 +5,7 @@
 **Report:** [154](../reports/154-appian-2026-12-22.md)
 **Tracker:** #154, score 3.7/5, status Applied (as of 2026-12-23); applied 2026-12-23 in the owner-approved batch 4 of that day
 **Researched:** 2026-12-23
-**Sources:** about 20 Glassdoor reviews (the researcher's count, seen on the Glassdoor pages listed as sources 17 to 22), 0 Blind posts, 0 Reddit threads (1 search), 0 LeetCode Discuss posts (1 search), 2 other candidate reports (Jointaro), 10 employer pages, 9 news and other, including 1 aggregator guide that is not counted as a report (about 22 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor blocked full reading and Jointaro returned HTTP 429 on 2026-12-23.
+**Sources:** about 20 Glassdoor reviews (the researcher's count, seen on the Glassdoor pages listed as sources 17 to 22), 0 Blind posts, 0 Reddit threads (1 search), 0 LeetCode Discuss posts (1 search), 2 other candidate reports (Jointaro), 10 employer pages, 9 news and other, including 1 aggregator guide that is not counted as a report (about 22 candidate reports in all, at least 3 of them from 2025 or 2026). All candidate reports were read as search summaries: Glassdoor showed a sign-in wall or HTTP 403, and Jointaro and TechPrep HTTP 429, on 2026-12-23, so no page was read in full.
 **Audiences covered:** recruiter-screen, peer-tech, panel-mixed
 **Evidence strength:** Weak: no report exists for Customer Networking or for any Appian cloud team after 2019; the steps come from about 20 Appian software engineer reports, mostly interns and new grads from 2022 to 2026, all read as search summaries.
 
@@ -26,9 +26,9 @@ Typical: 3 to 4 steps over 3 to 8 weeks [inferred from JD and candidate reports]
 |---|------|--------------------------|--------------|---------------|----------|
 | 1 | Recruiter screen | A call; one candidate had a video interview with resume and HR questions plus one coding question | A recruiter | Background, why Appian, logistics | [17] [18] [candidate reports only] |
 | 2 | Online test | No Appian report names a platform; an aggregator guide says mid-level candidates usually get a remote live coding session, commonly on HackerRank (unverified) | An engineer, if live | Coding | [24] aggregator guide, not a candidate report |
-| 3 | Technical round(s) | 1 or 2 live coding rounds, 45 to 60 minutes, LeetCode easy to medium | Engineers | Algorithms, explaining your thinking | [17] [23] [candidate reports only] |
+| 3 | Technical round(s) | 1 or 2 live coding rounds at LeetCode easy to medium level; 45 minutes in the 2023 and 2025 reports | Engineers | Algorithms, explaining your thinking | [17] [23] [candidate reports only] |
 | 4 | Take-home | Not reported | | | none found |
-| 5 | Final round ("superday" or onsite) | 3 or 4 sessions, likely at the McLean office: more coding, a team talk on infrastructure and networking, a behavioral session, maybe a short talk with a senior leader | Engineers, a manager, an executive | Coding, STAR behavior, motivation; networking and live-change judgment [inferred from JD] | [17] [23] [candidate reports only]; [1] |
+| 5 | Final round ("superday" or onsite) | 3 or 4 sessions: coding, behavioral sessions and a short talk with an executive or founder (reported); at the McLean office, with a team talk on infrastructure and networking [inferred from JD] | Engineers and an executive or founder (reported); likely a team manager [inferred from JD] | Coding, STAR behavior, motivation; networking and live-change judgment [inferred from JD] | [17] [23] [candidate reports only]; [1] |
 
 ## What each round tests, and how to prepare (More important)
 

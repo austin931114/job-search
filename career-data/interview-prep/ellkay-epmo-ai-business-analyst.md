@@ -46,6 +46,7 @@ Typical: 2 or 3 rounds; about 2 weeks in a 2021 report ([10] [candidate reports 
 - What the posting asks (as of 2026-12-17; [1]): design, configure, test and deploy workflows with Asana AI Studio, AI Teammates, rules and integrations; automate project intake, risk identification, executive reporting and process compliance, with exceptions flagged for review; monitor accuracy, adoption and value; gather requirements, map workflows and find manual steps and bottlenecks; write functional requirements and acceptance criteria; keep a prioritized backlog; analyze portfolio performance, resource use, delivery metrics and risks; build dashboards and scorecards; set baselines (time saved, manual effort, throughput, costs avoided); set data quality rules and exception reports in Asana; manage access and oversight for AI workflows.
 - Likely questions [inferred from JD]: how you would automate project intake and send exceptions to a person; how you set a baseline and prove time saved; a dashboard you built and who used it; how you gather requirements when stakeholders disagree; how you control access and review for AI workflows [2] [15].
 - A strong answer: map the process as it runs today, count the manual steps and the time they take (the baseline), design the rules and the review step, pilot with one team, and report before and after numbers. Tie it to "[Agentic] Human-in-the-loop LLM agent at Proptimal" for review steps and to "[Reporting] KPI dashboards for Aden" for dashboards.
+- Less important, healthcare context: the role sits inside the project office, so deep clinical data questions are less likely ([15]) [inferred from JD]. Know what ELLKAY sells (see Company facts) and basic HIPAA awareness, which a third-party guide flags for ELLKAY project roles ([11], an aggregator).
 
 ### Case or working session (More important)
 - Not reported. Possibly a working session or case on an Asana workflow or a dashboard [inferred from JD].
@@ -55,9 +56,6 @@ Typical: 2 or 3 rounds; about 2 weeks in a 2021 report ([10] [candidate reports 
 ### Director round (Less important)
 - Reported: a director after the hiring manager, with nothing on its content ([10] [candidate reports only, 1 of about 5]).
 - Prepare [inferred from JD]: results, cost and risk in a few sentences, and one recommendation you made to senior leaders and what changed; the posting prefers experience presenting recommendations to senior leaders [1].
-
-### Healthcare context (Less important)
-- The role sits inside the project office, so deep clinical data questions are less likely ([15]) [inferred from JD]. Know what ELLKAY sells (see Company facts) and basic HIPAA awareness, which a third-party guide flags for ELLKAY project roles ([11], an aggregator).
 
 ### Online test (Can skip)
 - None reported (as of 2026-12-23; [10]).

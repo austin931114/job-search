@@ -526,6 +526,7 @@ window.INTERVIEW.network = {
     "man-wifiwin": { t: "Microsoft: fix Wi-Fi connection issues in Windows", u: "https://support.microsoft.com/en-us/windows/fix-wi-fi-connection-issues-in-windows-9424a1f7-6a3b-65a6-4d78-7f07eee84d2c" },
     "man-osiwin": { t: "Microsoft: Windows network architecture and the OSI model", u: "https://learn.microsoft.com/en-us/windows-hardware/drivers/network/windows-network-architecture-and-the-osi-model" },
     "rfc-6265": { t: "RFC 6265: cookies", u: "https://www.rfc-editor.org/rfc/rfc6265.html" },
+    "b-idem": { t: "Amazon Builders' Library: making retries safe with idempotent APIs", u: "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" },
     "man-usposting": { t: "AWS job posting: Support Engineer II (Seattle, Herndon, Dallas)", u: "https://atoz.amazon/en-us/jobs/job/10619181" },
     "man-webfarm": { t: "Microsoft: one app on several servers", u: "https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/web-farm" },
     "man-xtablesnft": { t: "iptables on top of nftables, manual", u: "https://man7.org/linux/man-pages/man8/xtables-nft.8.html" },

@@ -11,7 +11,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "sshd"
     ],
     "short": "The encrypted way to log in to a remote Linux shell: the `ssh` client talks to the `sshd` server on TCP port 22.",
-    "more": "The client checks the server's host key, then logs in, usually with a key pair. The user name depends on the image: `ec2-user` on Amazon Linux, `ubuntu` on Ubuntu, `admin` on Debian.",
+    "more": "The client checks the server's host key, then logs in, usually with a key pair. The user name depends on the image: `ec2-user` on Amazon Linux, `ubuntu` on Ubuntu, `admin` on Debian. OpenSSH 10.0 (April 2025) uses a post-quantum key exchange by default, one meant to resist future quantum computers, and dropped DSA keys. Since 10.1 (October 2025) the client warns when the server cannot do it; the fix is a newer OpenSSH on the server. Ubuntu 26.04 has OpenSSH 10.2.",
     "ex": "`ssh -v -i mykey.pem ec2-user@203.0.113.10` prints each step; where the output stops shows whether the network, the host key or the login failed.",
     "vs": "Session Manager, part of AWS Systems Manager, opens a shell with no inbound port and no SSH key.",
     "test": "`Connection timed out`: network path (security group, network ACL, route, public IP). `Connection refused`: `sshd` down or on another port. `Permission denied (publickey)`: user name, key or permissions. Host key warning: the server changed.",
@@ -3006,7 +3006,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "systemd journal"
     ],
     "short": "The part of systemd that collects the log messages of the kernel and of all services in one place, the journal.",
-    "more": "It limits its own size. On Amazon Linux 2023 and Ubuntu 24.04, the journal is only in memory if the folder `/var/log/journal` is missing, and then a reboot deletes it. Normally the folder exists. A service that writes too fast loses messages.",
+    "more": "It limits its own size. On Amazon Linux 2023 and Ubuntu 24.04, the journal is only in memory if the folder `/var/log/journal` is missing, and then a reboot deletes it. Normally the folder exists. On Ubuntu 26.04 (systemd 259) the journal stays on disk by default. A service that writes too fast loses messages.",
     "ex": "You read it with `journalctl`.",
     "test": "Nothing in `/var/log/messages` on Amazon Linux 2023 is normal: use `journalctl`.",
     "see": [
@@ -3103,7 +3103,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
       "control group"
     ],
     "short": "A group of processes with a budget: how much memory, CPU and disk traffic they may use together.",
-    "more": "The memory limit of a container is a cgroup limit. When the container needs more, the kernel ends a process inside it, even if the host has plenty of free memory.",
+    "more": "The memory limit of a container is a cgroup limit. When the container needs more, the kernel ends a process inside it, even if the host has plenty of free memory. New systems have only cgroup v2, the second version: systemd 258 (September 2025) removed v1, Ubuntu 26.04 has no v1, Amazon Linux 2023 uses v2, and since Kubernetes 1.35 the kubelet, the Kubernetes agent on each node, refuses to start on a v1 node by default.",
     "ex": "`docker run -m 512m` sets a memory limit. systemd puts every service into its own cgroup.",
     "vs": "Namespaces decide what a process sees. Cgroups decide how much it may use.",
     "test": "`Memory cgroup out of memory` in the kernel log: the group reached its own limit. The server may still have free memory.",

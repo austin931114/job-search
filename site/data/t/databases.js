@@ -3319,5 +3319,250 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "from": [
       "support-db:sql-exists"
     ]
+  },
+  {
+    "id": "redis-rdb",
+    "term": "RDB snapshot",
+    "full": "Redis Database file",
+    "topic": "databases",
+    "match": [
+      "RDB",
+      "RDB snapshot",
+      "dump.rdb"
+    ],
+    "short": "A Redis file that holds all the data as it was at one moment, written now and then by a background process.",
+    "more": "Rules such as `save 60 1000` take a snapshot after 1,000 changes in 60 seconds. The file is compact and quick to load, but a crash loses whatever changed after the last snapshot.",
+    "ex": "A cache that can be rebuilt from the database is fine with RDB alone.",
+    "vs": "The AOF log records every write and loses far less; RDB loses minutes.",
+    "test": "Know what is lost in a crash with RDB only.",
+    "see": [
+      "redis-aof"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:redis-rdb"
+    ]
+  },
+  {
+    "id": "redis-aof",
+    "term": "AOF",
+    "full": "Redis append only file",
+    "topic": "databases",
+    "match": [
+      "AOF",
+      "append only file",
+      "appendfsync"
+    ],
+    "short": "A Redis log of every write command, replayed at start to rebuild the data.",
+    "more": "`appendfsync` sets how often the log is flushed to disk: `always` (safest, slowest), `everysec` (the default, a crash loses about one second) or `no` (the operating system decides). Redis rewrites the log in the background when it grows too large.",
+    "ex": "With both AOF and RDB on, Redis loads the AOF at restart, because it is the more complete copy.",
+    "vs": "An RDB snapshot is smaller and faster to load, but loses more in a crash.",
+    "test": "Know the three `appendfsync` settings and which is the default.",
+    "see": [
+      "redis-rdb"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:redis-aof"
+    ]
+  },
+  {
+    "id": "redis-sentinel",
+    "term": "Redis Sentinel",
+    "topic": "databases",
+    "match": [
+      "Redis Sentinel"
+    ],
+    "short": "Processes that watch a Redis primary and its replicas, promote a replica when the primary fails, and tell clients the new address.",
+    "more": "Run at least three on separate machines. A quorum of Sentinels decides that the primary is down, and a majority must authorize the failover. Because copies are asynchronous, writes the old primary confirmed can be lost.",
+    "ex": "`SENTINEL get-master-addr-by-name mymaster` returns the address of the current primary.",
+    "vs": "Redis Cluster also fails over, and in addition splits the keys over several primaries.",
+    "test": "Know why three Sentinels and not two, and what asynchronous copies can lose.",
+    "see": [
+      "redis-hash-slot",
+      "asynchronous-replication"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:redis-sentinel"
+    ]
+  },
+  {
+    "id": "redis-hash-slot",
+    "term": "Hash slot",
+    "full": "Redis Cluster hash slot",
+    "topic": "databases",
+    "match": [
+      "hash slot",
+      "hash slots",
+      "hash tag"
+    ],
+    "short": "One of the 16,384 parts that Redis Cluster splits the keys into. Each primary owns a range of slots.",
+    "more": "A key's slot is CRC16 of the key, modulo 16,384. A command on several keys works only if they are in the same slot. A hash tag, the part of the key in braces, makes related keys share a slot.",
+    "ex": "`user:{123}:profile` and `user:{123}:account` are in the same slot, because only `123` is hashed.",
+    "test": "Know why a multi-key command can fail in a cluster, and how hash tags fix it.",
+    "see": [
+      "redis-sentinel",
+      "consistent-hashing"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:redis-hash-slot"
+    ]
+  },
+  {
+    "id": "mongodb-replica-set",
+    "term": "Replica set",
+    "full": "MongoDB replica set",
+    "topic": "databases",
+    "local": true,
+    "match": [
+      "replica set",
+      "replica sets"
+    ],
+    "short": "A group of MongoDB servers with the same data: one primary takes the writes, and the secondaries copy it.",
+    "more": "If the members lose contact with the primary for 10 seconds, they elect a new one, which needs votes from a majority. A set can have up to 50 members, of which 7 vote. Nothing is written until the election ends.",
+    "ex": "With three members, one can fail and the other two still form a majority.",
+    "test": "Know what triggers an election and why a majority is needed.",
+    "see": [
+      "mongodb-shard-key",
+      "failover"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:mongodb-replica-set"
+    ]
+  },
+  {
+    "id": "mongodb-shard-key",
+    "term": "Shard key",
+    "full": "MongoDB shard key",
+    "topic": "databases",
+    "match": [
+      "shard key"
+    ],
+    "short": "The field or fields that decide which shard of a MongoDB cluster holds each document.",
+    "more": "A good key has many different values, no very common value, and appears in most queries, which then go to one shard instead of all. A key that only grows, like a time, sends every insert to one shard; a hashed key spreads them. Since 5.0, `reshardCollection` changes the key.",
+    "ex": "Sharding orders by `created_at` puts all new orders on the last shard.",
+    "test": "Know the three qualities of a good shard key and why a growing key is bad.",
+    "see": [
+      "mongodb-replica-set",
+      "hot-partition"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:mongodb-shard-key"
+    ]
+  },
+  {
+    "id": "cap-theorem",
+    "term": "CAP theorem",
+    "full": "Consistency, availability, partition tolerance",
+    "topic": "databases",
+    "match": [
+      "CAP theorem"
+    ],
+    "short": "When the network splits the machines of a data system, it has to choose between answering every request and giving every reader the latest data.",
+    "more": "Eric Brewer stated it. In 2012 he wrote that the usual \"pick two of three\" is misleading: splits are rare, so the choice only applies while one lasts.",
+    "ex": "During a split, a bank balance should refuse a request rather than show an old value; a shopping cart can accept it and merge later.",
+    "test": "Explain it with one example of each choice.",
+    "see": [
+      "read-write-quorum",
+      "consistent-hashing"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:cap-theorem"
+    ]
+  },
+  {
+    "id": "consistent-hashing",
+    "term": "Consistent hashing",
+    "topic": "databases",
+    "match": [
+      "consistent hashing",
+      "token ring",
+      "virtual nodes"
+    ],
+    "short": "A way to place keys on servers so that adding or removing a server moves only a small part of the keys.",
+    "more": "Servers and keys get places on one ring of hash values, and each key belongs to the next server on the ring. With hash modulo the number of servers, adding one server moves nearly every key. Virtual nodes give each server many places, so the load spreads evenly.",
+    "ex": "Cassandra places its data on a token ring of this kind.",
+    "test": "Say why hash modulo N is a problem when N changes.",
+    "see": [
+      "cap-theorem",
+      "redis-hash-slot"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:consistent-hashing"
+    ]
+  },
+  {
+    "id": "read-write-quorum",
+    "term": "Quorum",
+    "full": "Read and write quorum",
+    "topic": "databases",
+    "local": true,
+    "match": [
+      "quorum",
+      "QUORUM"
+    ],
+    "short": "The number of copies a write must reach, or a read must ask, before it counts as done.",
+    "more": "With RF copies, a write that waits for W and a read that asks R overlap whenever W + R is more than RF, so the read sees the latest write. In Cassandra, `QUORUM` is a majority of the copies.",
+    "ex": "Three copies: write to two and read from two, and every read reaches at least one copy with the newest write.",
+    "test": "Work out W + R > RF for three copies.",
+    "see": [
+      "cap-theorem",
+      "replication"
+    ],
+    "topics": [
+      "databases"
+    ],
+    "roles": [
+      "support"
+    ],
+    "from": [
+      "infra-bank-2026-12-23:read-write-quorum"
+    ]
   }
 ]);

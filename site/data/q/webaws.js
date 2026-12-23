@@ -536,7 +536,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "a": [
    3
   ],
-  "e": "Lambda accepts at most 6 MB in a normal call, and a binary file grows by a third on its way there. The smallest limit on the path wins. Large files belong in S3, and the function gets only the name of the file.",
+  "e": "Lambda accepts at most 6 MB in a normal call and API Gateway 10 MB (both as of December 2026), and a binary file grows by a third on its way there. The smallest limit on the path wins. Large files belong in S3, and the function gets only the name of the file.",
   "w": [
    "The size limit of a call doesn't grow with memory.",
    "The call is refused because of its size, before time matters.",
@@ -1461,7 +1461,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   ],
   "e": "A new limit often has to be switched on. Here it's the topic's `MaximumMessageSize`. It can't go up while the topic has subscribers by email, SMS, push or web address. So ask what the customer has set, not only what the service allows.",
   "w": [
-   "That was true until September 2026. Now a topic can go up to 1 MiB.",
+   "That was true until September 2026. As of December 2026, a topic can go up to 1 MiB.",
    "AWS says that it's available in every Region where SNS is.",
    "",
    "That was the workaround before the change. Raising the topic's limit is simpler."

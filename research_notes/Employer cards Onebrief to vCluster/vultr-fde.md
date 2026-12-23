@@ -13,6 +13,8 @@ Suggested card lines:
 - **Study first:** `rounds-support`, `hw-diag`, `hw`, then `k8s` and `incident`.
 - **Biggest risk:** the job needs hands-on GPU server, BMC/IPMI and InfiniBand or RoCE skills the candidate does not have, on fixed shifts that include weekends and may include nights.
 - **Audiences covered:** recruiter-screen, hiring-manager, peer-tech.
+- **Sources:** 1 Glassdoor review (January 2026, role not named, a snippet via a repo note), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 4 employer pages, 3 news (1 candidate report in all, 1 of them from 2025 or 2026). Not searched: Blind, Reddit, LeetCode Discuss, Indeed and 1point3acres, because the search budget ran out.
+- **Evidence strength:** Weak: one candidate report that does not name its role; everything else comes from the posting and nearby Vultr postings.
 
 ## 1. Interview steps in order, number of rounds, time to offer
 

@@ -1578,7 +1578,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "a": [
       0
     ],
-    "e": "With the setting `Storage=auto`, which is the default here, journald writes to `/var/log/journal` only if this folder exists. Normally it does. If not, it writes to `/run/log/journal`, which is in memory. Create the folder or set `Storage=persistent`, and the next crash leaves its logs.",
+    "e": "With the setting `Storage=auto`, the default on Amazon Linux 2023 (systemd 252, as of December 2026), journald writes to `/var/log/journal` only if this folder exists. Normally it does. If not, it writes to `/run/log/journal`, which is in memory. Create the folder or set `Storage=persistent`, and the next crash leaves its logs. Since systemd 259 (December 2025) the default is `persistent`, as on Ubuntu 26.04, so the linked man page shows that newer default.",
     "w": [
       "",
       "It survives a reboot when it is on the disk.",

@@ -485,7 +485,7 @@
         { q: "What's the difference between a CSM and an account executive?", a: "The account executive owns the deal and the contract. The CSM or TAM owns the use of the product after the deal: adoption, health, and the case for the renewal. They plan the account together." }
       ],
       deep: [
-        "The solutions guide has a topic on the same job from the solutions side, \"Technical account managers and customer success\", with a model answer for a quiet customer. Read it with this one.",
+        "The solutions guide has a topic on the same job from the solutions side, \"Technical account manager and customer success\", with a model answer for a quiet customer. Read it with this one.",
         "Cloud vendors also have TAM roles inside their premium support plans. The AWS material on this site covers that version."
       ],
       basis: "frame", see: "se#t-tam" },
@@ -510,7 +510,7 @@
         { q: "The customer won't take your meetings.", a: "Try another way in: the person who files the tickets, a short written summary of what they're missing with one number, or an offer that costs them little, such as a 20-minute health check. Ask the account executive whom they know. Then tell your manager that the account is at risk, with what you've tried." },
         { q: "The customer is risk-averse and doesn't want to change anything.", a: "Make the first step small and reversible: one team, one feature, a test in a separate setup. Show what it costs them to stay as they are, with their own numbers. Let them choose the date." },
         { q: "Your champion left the company.", a: "Act that week. Ask the champion, if possible, who takes over. Meet that person and the sponsor, with a one-page summary of what the product does for them now. Then rebuild the plan with them, because the new person's goals may differ." },
-        { q: "They had a bad outage and say that they're looking at a competitor.", a: "Don't argue. Send the written review of what happened and what changed, offer a call with the engineering owner, and agree on how they'll see that it doesn't happen again. Then go back to their goals. The guide Incidents has a topic on talking with leaders after an incident." }
+        { q: "They had a bad outage and say that they're looking at a competitor.", a: "Don't argue. Send the written review of what happened and what changed, offer a call with the engineering owner, and agree on how they'll see that it doesn't happen again. Then go back to their goals. The guide Incidents has the topic \"Talk to leaders about risk and cost\" for that talk." }
       ],
       deep: [
         "GitLab's handbook on customer success describes health scores with weighted signs and the stages of a customer's life with the product. The solutions guide covers that in its section on customer success. [[e_glcsm]]",
@@ -559,11 +559,11 @@
       a: "I'd start with what we each know. The account executive knows the contract, the budget and the people who sign. I know how they use the product, their open problems, and what their teams say. Together we'd write one plan: the customer's goals for the year in their own words, the people and who decides what, the health of the account, the risks, and where it could grow, such as another team with the same problem. Each item gets an owner and a date. Then we'd check it with the customer, ideally with their sponsor, because a plan they haven't agreed to is only a guess. We'd meet every two weeks to update it, and before each meeting with the customer we'd agree on what each of us says, so they hear one voice. If the plan shows a risk, such as low use before a renewal, that comes first, before any talk of growth.",
       next: [
         { q: "How would you find a chance to upsell or cross-sell?", a: "From their goals and their use: a team that hits a limit, a project that needs a feature they don't have, a workaround they keep using. Bring it as a fix for their problem, with numbers, and let the account executive take the commercial part." },
-        { q: "The customer asks for a feature or a date that you can't give.", a: "Say no early and with the reason. Offer the nearest thing: a workaround, a later date, or a request to the product team with their case attached. Then tell them when they'll hear back. The topic \"An idea for the product\" in this guide shows how to pass a request on." },
+        { q: "The customer asks for a feature or a date that you can't give.", a: "Say no early and with the reason. Offer the nearest thing: a workaround, a later date, or a request to the product team with their case attached. Then tell them when they'll hear back." },
         { q: "How would you grow revenue in an account you inherit?", a: "Listen before you sell: meet the people, learn why they bought it and what's in the way. MongoDB's interview asked candidates to treat a use case as if they'd just inherited the account and say what they'd learn from the customer. [[e_mdbcs]] Growth follows when the first goal is met." }
       ],
       deep: [
-        "Objections about price, a competitor or security belong to the solutions side. The solutions guide has a topic \"Handling objections\". Read it if the loop includes a sales partner."
+        "Objections about price, a competitor or security belong to the solutions side. The solutions guide has the topic \"Objections and competitors\". Read it if the loop includes a sales partner."
       ],
       basis: "frame", see: "se#t-objections" },
 
@@ -589,7 +589,7 @@
         { q: "The panel interrupts every two minutes.", a: "That's part of the test. A customer success hiring guide says that panels interrupt on purpose. [[b_csinsider]] Answer the question, then say where you were: \"Good question. In short, yes. Back to the plan for next quarter.\"" }
       ],
       deep: [
-        "GitLab's handbook describes executive business reviews and success plans in detail. The guide Incidents has a topic on a business review after a bad incident. [[e_glcsm]]",
+        "GitLab's handbook describes executive business reviews and success plans in detail. [[e_glcsm]] For a review that comes after a bad incident, read the topic \"Talk to leaders about risk and cost\" in the guide Incidents.",
         "A delivery review, reported at Microsoft, is the same idea for a support contract: what the customer used, the cases and how they went, and what to change. [[r_qtam]]"
       ],
       basis: "frame" },
@@ -612,12 +612,12 @@
       a: "First I'd ask the recruiter who plays the customer, how long I have, and whether there's a prep call. If there is one, I'd take it and change the deck after it, because the feedback shows what they score. Then I'd build it like a real first meeting. One slide on why they bought it, in their words from the prompt. One on what success looks like at 30, 60 and 90 days, with a number for each. One on who does what, on their side and ours. Then a short demo of the first thing their team will do, because seeing it beats any slide. Then risks, such as a team that's busy with other work, and how we'd handle them. And last, the next three steps with dates. Where the prompt leaves gaps, I'd say my assumption out loud. I'd plan 20 minutes of talk for a 30-minute slot, and leave the rest for questions, because how I answer those is what they'll remember.",
       next: [
         { q: "We didn't give you enough information. What did you assume?", a: "Have the list ready, on its own slide. Say which assumption matters most, and what you'd ask the real customer to check it in the first call." },
-        { q: "\"This is too technical for me.\"", a: "Stop, ask what they'd like to see, and give the one-sentence version: what it does for their team. Then go on at that level. The topic \"Explaining in plain words\" in this guide has the method." },
+        { q: "\"This is too technical for me.\"", a: "Stop, ask what they'd like to see, and give the one-sentence version: what it does for their team. Then go on at that level. The pattern \"Explain it simply\" in this guide has the method." },
         { q: "Teach us something in ten minutes.", a: "Pick a topic that you know well and that has one clear idea, such as how a data pipeline catches bad rows. Use one example, check that they follow halfway, and end with a question to them." }
       ],
       deep: [
         "MongoDB says that its customer success challenge looks at passion for technology, a strategic mindset, adaptability and coachability. Coachability is why the prep call matters: show that you used the feedback. [[e_mdbcs22]]",
-        "A presentation for a sales engineer or solutions role is scored differently: more discovery and the product, less on the account. The solutions guide has a topic on presentations."
+        "A presentation for a sales engineer or solutions role is scored differently: more discovery and the product, less on the account. The solutions guide has the topic \"Presenting your own work\"."
       ],
       basis: "frame", see: "se#t-present" }
   ]);

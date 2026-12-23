@@ -573,7 +573,7 @@ A corrected fact can stand in several places. These lines carry the same wording
 
 ## Comparison with the earlier verdict files (read after the sections above were written)
 
-I read `revops_guide_verification.md`, `fixes_applied_revops_guide.md` and Part 2 of `revops_facts_and_salesops_check.md`, all in `research_notes/Solutions and GTM prep verification/`. The earlier check covered an older version of the text. Most of its findings on these 13 topics have since been fixed, and I found them fixed: R-63, R-70, R-73, R-74, R-76, R-77, R-81 (in part), R-84, R-87, R-89, R-91 and R-94.
+I read the rows on these 13 topics in `revops_guide_verification.md`, and the matching entries in both parts of `revops_facts_and_salesops_check.md`. Both files are in `research_notes/Solutions and GTM prep verification/`. I did not read `fixes_applied_revops_guide.md`. The earlier check covered an older version of the text. Most of its findings on these 13 topics have since been fixed, and I found them fixed: R-63, R-70, R-73, R-74, R-76, R-77, R-81 (in part), R-84, R-87, R-89, R-91 and R-94.
 
 Where I disagree with an earlier verdict:
 

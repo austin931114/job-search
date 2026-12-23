@@ -243,7 +243,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 178 | Lattice | GTM Engineer (Temporary) | 3.1 | Greenhouse | Applied |
 | 179 | Penn Foster Group | Client Success Manager, Veterinary Vertical | 3.1 | Dayforce | Prepared |
 | 180 | Braid Technologies | DevOps Engineer | 3.1 | email or Wellfound | Prepared, not confirmed on an employer page |
-| 181 | NOVEC | Network Engineer I | 2.8 | UKG Ready (sign-in) | Prepared |
+| 181 | NOVEC | Network Engineer I | 2.8 | UKG Ready (sign-in) | Skipped (owner) |
 | 182 | Exostar | Customer Success Manager | 3.0 | UKG (sign-in) | Prepared |
 | 183 | Merative | Technical Support Engineer I | 3.0 | Workday (sign-in) | Prepared |
 | 184 | NICE | Product Solution Consultant | 3.0 | Greenhouse | Applied |
@@ -252,7 +252,7 @@ Nine helpers prepared 48 packages: saved posting, report, 2-page CV, form draft 
 | 187 | Launchmetrics | Customer Success Manager (talent pool) | 3.0 | Teamtailor | Applied |
 | 188 | Robert Half (client: an energy company) | Systems Business Analyst (contract) | 3.0 | Robert Half (account) | Prepared |
 | 189 | City of Alexandria | HRIS Technician II | 3.0 | governmentjobs (account) | Prepared |
-| 190 | Vultr | Customer Reliability Engineer | 3.4 | Ashby | Prepared |
+| 190 | Vultr | Customer Reliability Engineer | 3.4 | Ashby | Held (Vultr limit: 2 in 30 days; retry about 2027-01-18) |
 | 191 | Axiom Cloud | Software Engineer (Fully Remote) | 3.5 | JazzHR | Prepared |
 | 192 | Higher Logic | Technical Support Specialist | 3.9 | Greenhouse | Prepared |
 | 194 | Capital One | Associate Project Manager, Regulatory Affairs | 3.6 | Workday (sign-in) | Prepared |

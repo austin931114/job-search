@@ -18,7 +18,7 @@ Same employer, other card: [Alarm.com, DevOps Engineer (JR106244)](alarmcom-devo
 - The one thing to practice: a 5-minute walk-through of how you would track several Corporate IT projects at once: a Jira board, a RAID log (risks, assumptions, issues, dependencies) and a one-page weekly executive update with a few KPIs [inferred from JD].
 - Biggest gap: no program manager title, no PMP or ScrumMaster certificate, and no Jira or Confluence in the CV (as of 2026-12-22; [17]). Honest answer: "I have run delivery as technical lead and product owner of a 4-engineer team: requirements into specs, assigning work, reviewing code, reporting to stakeholders. I have not held the program manager title, and this job is the step I want to make."
 - Why us: Alarm.com keeps buying companies and runs them on their own at first, with platform links planned later; CellGate, bought on 2026-10-30, will run that way, like OpenEye and CHeKT ([5]). On 2026-11-05 it raised its 2026 SaaS and license revenue guidance to about $756M ([4]). Corporate IT programs sit inside that growth.
-- The office rule: the posting says 4 days a week in Tysons, and the 10-K describes mandatory in-office days ([1], [3]), so expect it in the recruiter screen [inferred from JD]. The application already said Yes to it (tracker note).
+- The office rule: the posting says 4 days a week in Tysons, and the 10-K describes mandatory in-office days ([1], [3]), so expect it in the recruiter screen [inferred from JD]. The owner agreed to it before applying (tracker note).
 
 ## Interview steps, in order (More important)
 
@@ -144,7 +144,7 @@ Missing from the site:
 - Jira, Confluence and Scrum are not named in the CV ([17]): name the tools you really used to plan and track work, and say you would learn the team's Jira setup in the first weeks. Claim no more than you did.
 - No SOX, SOC 2 or ISO 27001 work ([17]): "I have not worked under those audits. I would expect audited changes to need an approval record, separation of duties and evidence, and I would learn your controls from the change process owners."
 - ITSM, change control and monitoring are partial ([17]): you ran logging and metrics on Kubernetes platforms, but no ITSM tool. Say so, and show how incident and change records would feed the KPIs.
-- Office 4 days a week in Tysons: the application said Yes (tracker note). Keep the answer the same in every round.
+- Office 4 days a week in Tysons: the owner agreed to it before applying (tracker note). Keep the answer the same in every round.
 
 ## Sources (Can skip)
 

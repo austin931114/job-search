@@ -709,6 +709,11 @@
         "`curl -v https://api.example.com/orders`",
         "`curl -v -X POST -H \"Content-Type: application/json\" -d '{\"test\": true}' https://api.example.com/orders`"
       ],
+      next: [
+        { q: "What is the difference between PUT, PATCH and POST?", a: "PUT sends the whole new version of the thing at that address, so sending it twice leaves the same result. PATCH sends only the changes to one part. POST hands data to the server to work on, often to create something new, so two POSTs can make two orders. [[rfc-9110 rfc-5789]]" },
+        { q: "A POST timed out. The client wants to send it again. What do you tell them?", a: "Not blindly, because the first one may have worked and only the answer got lost. A GET, PUT or DELETE may be repeated, a POST may not. Check first whether the order exists. Better still, the API takes a unique request ID from the client: a repeat with the same ID is seen as the same request, so it creates nothing new. EC2 calls this the ClientToken. [[rfc-9110 b-idem]]" },
+        { q: "What is a preflight request?", a: "A check that the browser makes before some calls to another site, for example a POST with JSON. It sends an OPTIONS request and asks if this method and these headers are allowed. If the answer lacks the right `Access-Control-Allow` headers, the browser blocks the real call. That is why curl works and the web page fails: curl makes no such check. [[man-cors]]" }
+      ],
       q: "Reading from an API works, but every POST fails. It is the same user and the same host. Where do you look?",
       a: "The name, the connection and the certificate are the same for both calls. So I do not start with the network. I look at what is different in a POST: the method, the body and the right to write. I run the failing call with curl and the v option, and I read the status and the text. If it works with curl and fails only in the browser, I look at CORS. Before a POST with JSON to another address, the browser sends an OPTIONS request, and the API must answer it. A 403 can come from several places. The CDN may let only GET through. A web firewall may not like the body. The user may read but not write. API Gateway says \"Missing Authentication Token\" when the path or the method does not exist, or when the call needs an AWS signature and has none. A 405 says it directly: this method is not allowed here. A 413 means that the body is too big. A 400 means that the server cannot read it. Then I check in the app's log if the POST arrived at all. One warning: a POST can create something each time. So after a timeout I check if the order already exists before I send it again.",
       basis: "know",
@@ -727,6 +732,11 @@
         "Layer 4 keeps one long connection on one server, so the load can be uneven."
       ],
       checks: ["`aws elbv2 describe-load-balancers --query \"LoadBalancers[].[LoadBalancerName,Type,State.Code]\" --output table`"],
+      next: [
+        { q: "How does a load balancer choose a server?", a: "The simple way is round robin: one after another, perhaps with weights so a bigger server gets more. Least connections sends the next request to the server with the fewest open connections, which helps when some requests take much longer than others. A hash on the client's address, or on another key, sends the same client to the same server each time. nginx offers all three. [[man-nginxup]]" },
+        { q: "How does it know that a server is broken?", a: "Two ways. An active check: it calls a path on each server again and again, and takes out a server that fails, which is how AWS target groups work. A passive check: it notices failed requests. In nginx, by default, one failure takes a server out for 10 seconds. [[alb-target-group-health-checks man-nginxup]]" },
+        { q: "What are sticky sessions, and what goes wrong with them?", a: "They keep one client on one server, so a session stored in that server's memory is found again. If that server dies, those users lose their session. The load can also become uneven: a whole office behind one address lands on one server, and nginx's `ip_hash` even uses only the first three parts of an IPv4 address. A shared store for sessions avoids both. [[man-nginxup]]" }
+      ],
       q: "When do you choose layer 4, and when layer 7?",
       a: "If the traffic is a website or an API, I choose layer 7. It can read the host name and the path. So it can send slash api to one group and slash images to another. It also gives clear errors, and it works with a web firewall. If the traffic is not HTTP, for example a database protocol, or if the customer needs fixed IP addresses, I choose layer 4. It does not read the content, it only forwards the connection. For support work the difference matters in the first minute. A 502 can only come from something that speaks HTTP. If the customer has a layer 4 load balancer and sees a 502, then the app or something else made it. The site I work on at Proptimal is behind Cloudflare's CDN, which also works at layer 7. It reads the request and can answer it alone.",
       basis: "work",
@@ -735,7 +745,7 @@
     {
       id: "proxy",
       group: "web",
-      imp: "less",
+      imp: "more",
       title: "Proxies",
       what: "A proxy is a server that passes on requests for someone else. A **forward proxy** stands in front of users, for example in a company network, and a **reverse proxy** stands in front of servers, like a load balancer or a CDN.",
       breaks: [
@@ -745,6 +755,12 @@
         "Behind a reverse proxy, the server's log shows only the proxy's address."
       ],
       checks: ["`env | grep -i proxy` shows proxy settings on Linux.", "`curl -v` prints which address it really connects to."],
+      next: [
+        { q: "A CDN such as Cloudflare is a reverse proxy. What does it do for the site?", a: "Users connect to the CDN, not to the site's own server, which is called the origin. The CDN can answer from its cache, close to the user. It filters attacks, including floods at layers 3, 4 and 7, which it detects and blocks by itself. And because the DNS name points to the CDN, the origin's own address stays hidden. [[man-cfddos man-cforigin]]" },
+        { q: "A site behind Cloudflare shows error 521, 522 or 524. What does each one tell you?", a: "All three mean that Cloudflare works and the trouble is between it and the origin. 521: the origin refused the connection, so the web server is down or blocks Cloudflare. 522: the connection never finished, for example no SYN-ACK within 19 seconds, most often because a firewall blocks Cloudflare's addresses. 524: the connection worked, but no answer came within 125 seconds, the default. A 525 means that the TLS handshake with the origin failed. [[man-cf5xx man-cf521 man-cf522 man-cf524 man-cf525]]" },
+        { q: "How do you stop attackers from going around the CDN, straight to the origin?", a: "Let the origin's firewall accept only the CDN's address ranges. Cloudflare adds that an address from its range does not prove that your own rules ran, so its guide puts more checks on top. Also make sure nothing gives the origin's address away: a DNS record that is not proxied, such as one for a mail server, can show it. [[man-cforigin]]" },
+        { q: "One report runs for five minutes and always ends in a 524. What do you suggest?", a: "Do not make the user wait on one request. Start the job, answer at once with an ID, and let the page ask for the status now and then. Cloudflare suggests that, or putting the long call on a subdomain that does not go through its proxy. On the Enterprise plan the timeout can also be raised. [[man-cf524]]" }
+      ],
       q: "At the office, a site opens in the browser. A script on the same laptop times out. What could a proxy have to do with it?",
       a: "The browser probably uses the company's proxy, and the script does not. The company blocks direct connections to the internet. So the browser gets out through the proxy, and the script runs into the firewall. I check it in two steps. I look at the proxy settings of the script, usually the variables http_proxy and https_proxy. I write them in small letters, because curl ignores HTTP_PROXY in capitals. Then I run curl once without and once with the proxy. If only the second one works, I have the cause. If I then get a certificate error, the proxy probably opens the encrypted traffic. The script must trust the company's own authority. At home, without the VPN, the same script may work. That is this pattern again: works here, fails there. At Volvo Cars I supported platform users with VPN and network problems. So my first question would be: where are you sitting right now?",
       basis: "work",

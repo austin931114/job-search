@@ -14,6 +14,8 @@ Suggested card lines:
 - **Study first:** `rounds-pm`, `plan`, `pm-people`, then `dc-build` and `dc-power`.
 - **Biggest risk:** the posting's first ideal-candidate line is a background in data center architecture, which the candidate does not have; the role sits beside the Director, Data Center Architecture, who will test whether you understand the designs well enough to schedule them.
 - **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed.
+- **Sources:** 1 Glassdoor review (January 2026, role not named, a snippet via a repo note), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 4 employer pages, 3 news (1 candidate report in all, 1 of them from 2025 or 2026). Not searched: Blind, Reddit, LeetCode Discuss, Indeed and 1point3acres, because the search budget ran out.
+- **Evidence strength:** Weak: one candidate report that does not name its role; the rest rests on the posting, six nearby Vultr postings and report 026.
 
 ## 1. Interview steps in order, number of rounds, time to offer
 
