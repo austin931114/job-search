@@ -2163,7 +2163,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "title": "PMI Lexicon of Project Management Terms",
         "url": "https://www.pmi.org/pmbok-guide-standards/lexicon",
-        "why": "Expected monetary value and Monte Carlo simulation, Version 4.0 (2024). A public copy: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
+        "why": "Expected monetary value and Monte Carlo simulation, Version 4.0 (2024); PMI has since published Version 5.0, which needs a sign-in and was not read. A public copy of 4.0: https://www.coloradocollege.edu/offices/its/pmi-lexicon-pm-terms-compressed.pdf"
       },
       {
         "title": "GAO Schedule Assessment Guide (GAO-16-89G)",
@@ -4380,7 +4380,7 @@ window.GUIDE = (window.GUIDE || []).concat([
       },
       {
         "h": "MEP coordination and clashes",
-        "tier": "more",
+        "tier": "less",
         "ul": [
           "**MEP** means mechanical, electrical and plumbing; on a data center it also covers the cooling plant, cable trays, busway and fire protection. The systems themselves are in MEP in one page, in The owner's side of capital projects.",
           "**Model, then check for clashes.** Each trade models its systems in 3D in the building information model (BIM). A clash run finds places where ducts, trays, pipes and structure take the same space, or leave no room to work or maintain.",

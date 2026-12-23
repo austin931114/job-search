@@ -121,7 +121,6 @@ Missing from the site:
 - MySQL: not in your CV; PostgreSQL and SQL Server are. "Any MySQL client connects to SingleStore, and I read plans in PostgreSQL and SQL Server; MySQL's EXPLAIN shows a full scan as type ALL."
 - Memory allocators: "I have not tuned one. I would start from which tables are rowstore and which queries use the most memory."
 - Kubernetes: a strength (Kubernetes and Helm with HA and autoscaling at Volvo Cars).
-- Hours and on-call: your call; ask early.
 
 ## Sources (Can skip)
 

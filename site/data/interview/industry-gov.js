@@ -130,6 +130,7 @@
         "Onebrief's posting asks for ARR, retention, unit economics and pricing analysis. Its own numbers are not public. [[gov_onebrief_job]]",
         "Leidos reports four business lines: Intelligence and Digital, Health, Homeland, and Defense. [[gov_leidos]]",
         "Loudoun's 27.3% is the FY2027 General Fund share of the computer equipment tax alone. Add the $417.7 million of real property tax on data centers and it is about $1.3 billion, or 40%; a share of the total budget or of local taxes comes out different. [[gov_ldn27]]",
+        "Loudoun keeps a Revenue Stabilization Fund for shortfalls in data center taxes, with a target of 10% of the real and business personal property tax that data centers pay. (Less important) [[gov_ldn27]]",
         "Revenue per employee at Leidos is about $362,000: the $18.1 billion midpoint of its 2026 revenue guidance divided by about 50,000 people. (Less important) [[gov_leidos]]"
       ]
     },
@@ -206,11 +207,11 @@
           ["October 1 to November 12, 2025", "The longest shutdown on record, 43 days [[gov_crfb26]]", "Every employer here (More important)"],
           ["December 2024 to December 2025", "Northern Virginia lost 12,400 federal jobs (13.1%); more than 260,000 federal employees left in 2025 [[gov_ffx gov_fox5]]", "Both counties and the contractors (More important)"],
           ["February 14 to April 30, 2026", "A DHS shutdown over funding for immigration enforcement and the border [[gov_crfb26]]", "Leidos's Homeland sector [[gov_leidos_job]]"],
-          ["April 30, 2026", "Executive Order 14402: a contract that is not fixed price needs agency head approval above $10 million, or $100 million at DoD [[gov_far16]]", "Leidos's bids"],
+          ["April 30, 2026", "Executive Order 14402: a contract that is not fixed price needs agency head approval at $10 million or more, or $100 million at DoD [[gov_far16]]", "Leidos's bids"],
           ["May 5, 2026", "Fairfax adopts FY2027 with 105 fewer positions [[gov_ffx]]", "Fairfax (More important)"],
           ["October 1, 2026", "SNAP administrative costs shift to states and localities under H.R. 1; with Medicaid renewals every six months, Fairfax expects more work [[gov_ffx]]", "Fairfax human services"],
-          ["November 17, 2026", "Loudoun pauses votes on 33 data center and substation applications for up to 12 months [[gov_ldnpause]]", "Loudoun (More important)"],
-          ["December 12, 2026", "A continuing resolution, H.R. 1520, funds most agencies through March 19, 2027 [[gov_crfb27]]", "Every federal seller (More important)"]
+          ["November 17, 2026", "Loudoun pauses votes on data center and substation applications for up to 12 months, which could affect 33 of them [[gov_ldnpause]]", "Loudoun (More important)"],
+          ["December 12, 2026", "A continuing resolution, H.R. 1520, funds most agencies through March 19, 2027 [[gov_crfb27 gov_hr1520]]", "Every federal seller (More important)"]
         ]
       },
       more: [
@@ -248,10 +249,10 @@
         "A short partial shutdown ran from January 31 to February 3, 2026, until H.R. 7148 funded Defense, Labor-HHS-Education and other bills. [[gov_crfb26]]",
         "**OneGov.** GSA's OneGov deals give every agency one price for AI and software. GSA says its AI deals reached about 3.5 million federal employees and $1.4 billion of its $1.68 billion in savings. On September 10, 2026 it announced a 27-month OpenAI offer, starting October 1, 2026, that state, local and tribal governments can use too. [[gov_gsa]]",
         "Virginia's Executive Order 22 of September 18, 2026 sets a Data Center Accountability Framework and creates an AI Task Force. It binds state agencies, not counties, but it touches Loudoun's largest taxpayers. [[gov_eo22]]",
-        "Leidos on November 3, 2026: Q3 revenue of $4.63 billion, up 4%. It lowered its 2026 revenue guidance to $18.0 to $18.2 billion and raised its earnings guidance. [[gov_leidos]]",
-        "Onebrief's own 2026 headlines: the $200 million Series D at a $2.15 billion valuation and the purchase of Battle Road Digital (January 23), authorizations up to Top Secret for AtomEngine (July 8), and an Army contract for the Next Generation Command and Control application ecosystem (October 19). [[gov_onebrief]]",
-        "Onebrief lists a FedRAMP \"Class D (High)\" authorization through Second Front Systems on July 23, 2026, but FedRAMP's own page starts the Class D pilot in January 2027. If it comes up, ask what the label means. [[gov_onebrief gov_phase4]]",
-        "Recidiviz in 2026: its Colorado partnership moved more than 16,000 release dates earlier, seven agencies launched its tool that drafts case notes, and it grew past 100 staff with a new forward-deployed engineering team. [[gov_rcdz26]]"
+        "Leidos on November 3, 2026: Q3 revenue of $4.63 billion, up 4%, or 0.6% without acquisitions such as ENTRUST Solutions, bought March 27, 2026. It lowered its 2026 revenue guidance to $18.0 to $18.2 billion after moving its Security Enterprise Solutions and Industrial Automation businesses into a joint venture with Altaris on October 5, and raised its earnings guidance. [[gov_leidos]]",
+        "Onebrief's 2026 headlines: the $200 million Series D at a $2.15 billion valuation and the purchase of Battle Road Digital, announced January 13 (Onebrief's own copy is dated January 23), authorizations up to Top Secret for AtomEngine (July 8), and an Army contract for the Next Generation Command and Control application ecosystem (October 19). [[gov_onebrief gov_onebrief_d]]",
+        "Onebrief lists a FedRAMP \"Class D (High)\" certification through Second Front Systems on July 23, 2026. Class D is FedRAMP's new name for the High level; the Class D pilot that starts in January 2027 is for the faster 20x path. [[gov_onebrief gov_fdrclass gov_phase4]]",
+        "Recidiviz in 2026: under Colorado's updated earned time policy, which Recidiviz supports with a course catalog in its app, more than 16,000 people's release dates moved earlier; seven state agencies launched its tool that drafts case notes; and it grew past 100 staff with a new forward-deployed engineering team. [[gov_rcdz26]]"
       ]
     }
   );

@@ -153,3 +153,5 @@ File paths are under `site/data/`. Line numbers are as of the end of this review
 - Open for the owner: whether ddagent and newrelic should stay More important for the DevOps role (Tag doubts above).
 - Row 65 (GitLab rejection for rushing) could not be checked: Glassdoor returns HTTP 403. It is weak, single-report evidence repeated in three places (devops-deep.js:287, devops-topics-4.js:210, devops-patterns.js:14).
 - The Splunk help and Lantern pages were rate-limited on the first try and read on the single retry, so they are checked.
+- Checked in passing, outside this slice (another session's change today): the Terraform S3 backend page shows v1.17.x as the latest docs, says "DynamoDB-based locking is deprecated and will be removed in a future minor version" without naming one, and gives `use_lockfile` a default of false. The site's 1.17 wording agrees.
+- The term card kube-proxy (t/k8s.js:903) now agrees with guide/changes.js:742 and research/23 line 691 on ipvs.

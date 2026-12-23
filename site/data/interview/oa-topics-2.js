@@ -425,20 +425,20 @@
       title: "AI interviewers: Chakra, Alex, Mercor and others",
       terms: ["ai-interviewer"],
       see: "hire#t-aiscreen",
-      what: "An AI interviewer holds the conversation itself: it asks questions, follows up and writes a scored summary for the employer. The vendors say people make the decisions. These conversations reward complete, specific answers, not long ones.",
+      what: "An AI interviewer holds the conversation itself: it asks questions, follows up and writes a scored summary for the employer. Most vendors say people make the decisions, but Mercor's AI interview is its only screen [[mercor]]. These conversations reward complete, specific answers, not long ones.",
       table: {
         head: ["Tool", "How it works", "Scoring, as the vendor describes it"],
         rows: [
-          ["HackerRank Chakra", "Generally available since October 2026, after more than 500,000 interviews [[techcrunch]]", "The same plan for every candidate. Specific examples count more, longer answers don't score higher, a follow-up doesn't mean an answer was wrong, and people decide [[hr_chakra]]"],
-          ["CodeSignal AI Interviewer", "About 15 minutes by phone or browser, one question at a time since September 2026 [[cs_aiint cs_sep26]]", "Scored 1 to 5"],
-          ["Alex, formerly Apriora", "Video, phone, text message or WhatsApp. A proctor feature watches eye movement and tab switching [[alex_llms]]", "People make every decision, and nothing is rejected automatically [[alex_faq]]"],
-          ["Mercor", "About 20 minutes, and the AI result is the only screen", "Up to 3 retakes across all applications, each visible to hiring managers. Interviews that are too short don't count [[mercor]]"]
+          ["HackerRank Chakra", "Generally available since October 2026, after more than 500,000 interviews [[techcrunch]]. It listens for signs that you are reading from another source, and a webcam check flags no face or a second face [[hr_ai]]", "The same plan for every candidate. Specific examples count more, longer answers don't score higher, a follow-up doesn't mean an answer was wrong, and people decide [[hr_chakra]]"],
+          ["CodeSignal AI Interviewer", "Typically 15 minutes, by phone or browser. Since September 2026, newly written conversation questions come one at a time [[cs_aiint cs_sep26]]", "Scored 1 to 5 [[cs_aiint]]"],
+          ["Alex, formerly Apriora", "Video, phone, text message or WhatsApp. A proctor feature watches eye movement and tab switching, and an identity check compares a government ID with a live selfie [[alex_llms]]", "People make every decision, and nothing is rejected automatically. You can restart a paused interview [[alex_faq]]"],
+          ["Mercor", "About 20 minutes, and the AI result is the only screen [[mercor]]", "Up to 3 retakes per interview, shared by every application that uses it, and hiring managers see the count. A too-short interview doesn't count, and redoing it uses a retake. Practice interviews are unlimited and don't affect applications [[mercor]]"]
         ]
       },
-      why: "None is confirmed at an employer in your tracker, but AI already screens at some: Oddball uses AI to review applications, CircleCI may use AI to score applications and offers an opt-out, and Talkdesk records interviews in BrightHire with consent that you can withdraw [[oddball circleci talkdesk]]. One Coinbase report describes an AI-run recruiter screen [[cb_blind]].",
+      why: "None is confirmed at an employer in your tracker, but AI already screens at some. Oddball's posting says it uses AI to review applications [[oddball]]. CircleCI's posting says it may use AI to score applications and gives a review by a person if you ask, and you can opt out of AI note-taking in interviews [[circleci]]. A Talkdesk posting says interviews may be recorded in BrightHire, now part of Zoom, with consent that you can withdraw [[talkdesk_job]]. One Coinbase report describes an AI-run recruiter screen [[cb_blind]].",
       more: [
-        "**Candidates are uneasy.** In Greenhouse's 2026 survey, 63% of US job seekers had faced an AI interview, 70% said it wasn't clearly disclosed, and 38% had withdrawn from a process because of one. [[greenhouse26]]",
-        "**Your rights depend on where the job is based.** Virginia has no AI hiring law, but it gives a right to a reasonable accommodation [[va_veto va_accom]]. The topic \"When the first interviewer is an AI\" in First calls and final steps covers the laws and the human path."
+        "**Candidates are uneasy.** In Greenhouse's 2026 survey of 2,950 job seekers in 5 countries, 63% of US job seekers had faced an AI interview, 70% of those who had one said it wasn't clearly disclosed beforehand, and 38% had withdrawn from a process because of one. [[greenhouse26]]",
+        "**Your rights depend on where the job is based.** Virginia has no AI hiring law: a 2025 bill was vetoed, and a 2026 bill on public employers died in committee [[va_veto va_hb1514]]. Virginia's law requires reasonable accommodation, with an interactive process for employees who ask. For a test while you apply, the federal disability law, the ADA, is the clearer right [[va_accom ada_ai]]. The topic \"When the first interviewer is an AI\" in First calls and final steps covers the laws and the human path."
       ],
       breaks: [
         "Long silences. Mercor's AI may cut in, so say that you weren't finished.",
@@ -452,6 +452,7 @@
         "Treat follow-ups as normal.",
         "Keep your eyes and cursor in the interview window.",
         "Use a connection of 10 Mbps or better.",
+        "Practice where the vendor offers it. Mercor's practice interviews don't count. [[mercor]]",
         "Where a human path exists, decide in advance whether to take it."
       ],
       q: "An AI interviewer asks, \"Walk me through how you would check a dashboard number that a stakeholder says is wrong,\" then follows up: \"What if the source data is correct?\" Answer both, briefly.",

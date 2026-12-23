@@ -102,7 +102,7 @@
       breaks: [
         "**An inner join for the manager list.** It drops the top boss.",
         "**Joining on `e.id = m.manager_id`.** That gives each person's reports, the other direction. Check one row by hand.",
-        "**A recursive CTE with no stop.** A loop in the data, such as two people managing each other, never ends. Add a depth limit."
+        "**A recursive CTE with no stop.** Started from the top boss, the chain ends, but two people who manage each other are never reached, so they drop out with no error (tested). Started from one of them, or walking up toward the boss, it never ends. Add a depth limit, and count the people the chain missed."
       ],
       checks: [
         "**Self join:** a join of a table to itself, with two aliases.",
@@ -122,8 +122,8 @@
       s: "c-amzn-bie-d c-visa p-aced-meta pg-with",
       terms: ["sql-recursive-cte", "left-join", "sql-exists"],
       see: "db#t-joins" },
-    { id: "debug", group: "sql", imp: "less", title: "Find and fix a broken query, and a failing INSERT ... SELECT",
-      why: "Debugging is 3 of 87 SQL questions, and explaining the order a query runs in 3 more (our count): fix a Hive daily active users query over a partitioned events table and explain why a Hive `INSERT` from a `SELECT` fails (SQL-051, SQL-053, TikTok, prep site) [[p-prachub-de2]], and explain why a multi-table query returned far fewer rows than expected (SQL-080, Home Depot). [[c-homedepot]]",
+    { id: "debug", group: "sql", imp: "more", title: "Find and fix a broken query, and a failing INSERT ... SELECT",
+      why: "Debugging is 3 of 87 SQL questions, and explaining the order a query runs in 3 more (our count): fix a Hive daily active users query over a partitioned events table and explain why a Hive `INSERT` from a `SELECT` fails (SQL-051, SQL-053, TikTok, prep site) [[p-prachub-de2]], and explain why a multi-table query returned far fewer rows than expected (SQL-080, Home Depot). [[c-homedepot]] The 6 come from analyst, BI engineer and data engineer rounds (SQL-004, SQL-052, SQL-079 are the other three), and BI and data engineer postings ask for debugging SQL that others wrote, so it is tagged More important.",
       what: "Read the query in the order the database runs it: FROM and joins, WHERE, GROUP BY and HAVING, SELECT, ORDER BY. Check the rows at each step. In INSERT ... SELECT, columns match by position, not by name.",
       more: [
         { title: "A broken daily active users query, and the fix, SQLite (tested)",

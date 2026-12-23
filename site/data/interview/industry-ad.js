@@ -128,7 +128,7 @@
       a: "Digital advertising is a marketplace that runs in a fraction of a second. When a web page, an app or a streaming show has an ad slot, the publisher's ad server and header bidding code such as Prebid offer it through supply-side platforms like OpenX. Demand-side platforms like The Trade Desk or Amazon bid for advertisers, and each company in the chain keeps a fee. By the IAB's count, programmatic buying reached about 162 billion dollars in 2025, and video, including connected TV, grew about 25 percent. Three changes matter now. In September 2026 a federal judge told Google to open its ad tools to Prebid and rival ad servers instead of selling AdX. Chrome kept third-party cookies, so privacy now runs through state laws and consent signals. And AI is changing how ads are bought, checked and found, while AI search sends publishers less traffic. For someone in data or support, that means following each number from the logs to the invoice and explaining any gap clearly.",
       own: "Name one log, SQL or reconciliation task you did, and the gap it explained.",
       basis: "sample",
-      s: "ad_iab ad_adx_remedy ad_privsandbox ad_chartbeat"
+      s: "ad_iab ad_adx_remedy ad_ps_apr25 ad_chartbeat"
     },
     {
       id: "ad-rules",
@@ -195,14 +195,14 @@
       },
       more: [
         "**OpenX v. Google:** on August 4, 2025 OpenX sued Google in the same court for triple damages; no later ruling was reported [[ad_ppc_openx]]. Stay neutral about it in an OpenX interview.",
-        "**EU:** the European Commission fined Google 2.95 billion euros on September 5, 2025 for favoring AdX, reported by Axios, not checked [[ad_eufine]].",
+        "**EU:** the European Commission fined Google 2.95 billion euros on September 5, 2025 for favoring AdX [[ad_eufine]]. Google's own filing rounds it to 3.0 billion and says Google appealed in November 2025; the appeal was still pending in October 2026 [[ad_goog10q]].",
         "**Buyers:** The Trade Desk's Q3 2026 revenue was $736 million, down 0.5% from a year earlier [[ad_ttd]]. Amazon showed an \"Amazon Ads Agent\" that plans campaigns from plain-language instructions [[ad_digiday_amazon]].",
         "**Ad safety:** Google blocked or removed 8.3 billion ads in 2025 and suspended 24.9 million advertiser accounts [[ad_google_safety]]. Confiant saw forced redirects with stolen Adobe and Google creatives hijack 59 million sessions [[ad_maq]].",
         "**Publisher traffic:** by Chartbeat's data, Google Search referrals to publishers fell 40.2% between July 2025 and July 2026, and AI chatbots sent 0.01% of publisher traffic [[ad_chartbeat]]. Fewer pageviews mean fewer impressions to sell.",
-        "**Standards and feeds:** OpenRTB 2.6-202611 (November 18, 2026) is the first release with SupplyChain 1.1, which lists every company that handled a bid request [[ad_schain]]. Productsup added AI channels (March 22, 2026) and AI Enrich, product details written for AI assistants (May 21, 2026) [[ad_productsup_ai ad_productsup_enrich]]."
+        "**Standards and feeds:** OpenRTB 2.6-202611 (November 18, 2026) is the first release with SupplyChain 1.1, which can list every company that handled a bid request, not only those in the payment chain [[ad_ortb_release ad_schain]]. Productsup added AI channels (March 22, 2026) and AI Enrich, product details written for AI assistants (May 21, 2026) [[ad_productsup_ai ad_productsup_enrich]]."
       ],
       breaks: [
-        "Saying Chrome dropped third-party cookies. Google kept them [[ad_privsandbox]].",
+        "Saying Chrome dropped third-party cookies. Google kept them [[ad_ps_apr25]].",
         "Saying the court ordered Google to sell AdX. It rejected a sale.",
         "Dating the liability ruling to 2024. It came on April 17, 2025.",
         "Taking a side on OpenX's lawsuit in an interview."
@@ -212,13 +212,13 @@
         "Prepare two sentences on what the remedies mean for a publisher that uses Prebid."
       ],
       next: [
-        { q: "\"Do the Google remedies help us?\"", a: "For a Prebid-based seller or an SSP, they could: AdX must work with Prebid and bid into rival ad servers [[ad_adx_remedy]]. An appeal may delay them." },
-        { q: "\"Is a cookieless web coming?\"", a: "Not in Chrome for now: Google kept third-party cookies [[ad_privsandbox]]. Privacy depends on state laws, consent strings and signals like GPC." }
+        { q: "\"Do the Google remedies help us?\"", a: "For a Prebid-based seller or an SSP, they could: AdX must work with Prebid and bid into rival ad servers [[ad_adx_remedy]]. The rules start 60 days after the judge signs the final judgment [[ad_adx_judgment]], which was not reported as signed by December 23, 2026, and Google says it will appeal then [[ad_goog10q]]." },
+        { q: "\"Is a cookieless web coming?\"", a: "Not in Chrome for now: Google kept third-party cookies [[ad_ps_apr25]]. Privacy depends on state laws, consent strings and signals like GPC." }
       ],
       q: "\"What changed in our industry this year?\"",
-      a: "The biggest change is the Google case. In April 2025 a federal judge in Virginia found that Google illegally kept monopoly power in publisher ad servers and ad exchanges. On September 2, 2026 the same judge chose not to force a sale of AdX. Instead, Google must make AdX work with Prebid, send its bids to rival ad servers, publish how its ad server picks a winner, and share bid data with publishers, under a court-appointed monitor for six years. Google is expected to appeal. Second, money is under pressure: in the third quarter only about 43 percent of programmatic spend reached a quality impression, and fees took 28.5 percent. Third, owners changed: Stagwell bought Freestar in October, and FreeWheel will move with NBCUniversal in 2027. For a data or support role, that means more partners in the chain and more numbers to reconcile.",
+      a: "The biggest change is the Google case. In April 2025 a federal judge in Virginia found that Google illegally kept monopoly power in publisher ad servers and ad exchanges. On September 2, 2026 the same judge chose not to force a sale of AdX. Instead, Google must make AdX work with Prebid, send its bids to rival ad servers, publish how its ad server picks a winner, and share bid data with publishers, under a court-appointed monitor for six years. Google says it will appeal once the final judgment is entered. Second, money is under pressure: in the third quarter only about 43 percent of programmatic spend reached a quality impression, and fees took 28.5 percent. Third, owners changed: Stagwell bought Freestar in October, and FreeWheel will move with NBCUniversal in 2027. For a data or support role, that means more partners in the chain and more numbers to reconcile.",
       basis: "sample",
-      s: "ad_reuters ad_techcrunch ad_adx_remedy ad_digiday ad_stagwell ad_adx_roundup"
+      s: "ad_reuters ad_techcrunch ad_adx_remedy ad_goog10q ad_digiday ad_stagwell ad_adx_roundup"
     }
   );
 
@@ -232,11 +232,11 @@
     { level: "easy", imp: "less", q: "Adtech: An advertiser pays $10.00 per 1,000 impressions. The DSP keeps 15%, and the SSP keeps 15% of what is left. What reaches the publisher?",
       a: "$10.00 x 0.85 = $8.50 after the DSP, and $8.50 x 0.85 = about $7.23 after the SSP. This is an illustration, not industry data. The ANA benchmark put transaction costs at 28.5% of programmatic spend in Q3 2026, before agency fees [[ad_digiday]]." },
     { level: "medium", imp: "less", q: "Adtech: What did the court order Google to do in September 2026, and why would an SSP or a Prebid-based company care?",
-      a: "No sale of AdX. Instead: AdX and DFP integrations with Prebid, AdX bids into rival publisher ad servers on functionally equivalent terms, published rules for how DFP picks a winner, bid data for publishers, and a court-appointed monitor for six years [[ad_adx_remedy ad_doj]]. That could let Prebid setups and rival exchanges compete with Google's demand on more equal terms, though an appeal may delay it." },
+      a: "No sale of AdX. Instead: AdX and DFP integrations with Prebid, AdX bids into rival publisher ad servers on functionally equivalent terms, published rules for how DFP picks a winner, bid data for publishers, and a court-appointed monitor for six years [[ad_adx_remedy ad_doj]]. That could let Prebid setups and rival exchanges compete with Google's demand on more equal terms, once the judge signs the final judgment; Google says it will appeal then [[ad_goog10q]]." },
     { level: "hard", imp: "less", q: "Adtech: A publisher reports that an ad on its site sends phones to a fake virus warning. What do you do?",
       a: "Collect the page address, device, location, time and a screenshot or a HAR capture, the browser's record of network calls. Reproduce it with DevTools or a proxy, follow the redirect chain through the ad code to the creative and the buyer, block the creative or its domain, and tell the SSP or DSP that served it. Record the case and check for false positives, which Confiant's posting names [[ad_confiant_job]]. In 2025 Confiant saw forced redirects using stolen Adobe and Google creatives hijack 59 million sessions [[ad_maq]]." },
     { level: "easy", imp: "less", q: "Adtech: Did Google get rid of third-party cookies?",
-      a: "No. Google kept third-party cookies in Chrome, and on October 17, 2025 it retired most of the tools meant to replace them, such as Topics and Protected Audience [[ad_privsandbox]]. Privacy now depends on state laws, consent strings such as GPP and TCF, and signals like GPC." },
+      a: "No. On April 22, 2025 Google decided to keep third-party cookies in Chrome [[ad_ps_apr25]], and on October 17, 2025 it said it would retire most of the tools meant to replace them, such as Topics and Protected Audience [[ad_privsandbox]]. Privacy now depends on state laws, consent strings such as GPP and TCF, and signals like GPC." },
     { level: "medium", imp: "less", q: "Adtech: How do you use an AI coding tool on revenue data without sharing a wrong number?",
       a: "Let it draft the SQL or the script, then check the result against a known total, check row counts and the grain of each join, test on a small date range, keep customer data out of tools that are not approved, and say what you confirmed. Freestar's posting asks for this habit [[ad_freestar_job]]. Do not use AI in a Bold Orange interview: its posting says AI is not welcome there [[ad_boldorange_job]]." }
   );

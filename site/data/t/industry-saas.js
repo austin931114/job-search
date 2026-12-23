@@ -41,7 +41,7 @@ window.GLOSSARY = (window.GLOSSARY || []).concat([
     "imp": { "solutions": "more", "support": "more", "analyst": "less", "data-ai": "less", "devops": "less", "bi-ae": "less" },
     "match": ["seat compression", "fewer seats"],
     "short": "Customers buying fewer user licenses, called seats, because AI agents now do part of the work those users did.",
-    "ex": "On that fear, the S&P Software & Services Index lost 25% between January 12 and February 23, 2026, after Anthropic released Claude Cowork and its plugins (The Batch).",
+    "ex": "On that fear, the S&P 500 Software & Services index lost 25% between January 12 and February 23, 2026, after Anthropic released Claude Cowork and its plugins (The Batch, February 27, 2026).",
     "vs": "License utilization measures how many of the bought seats are used. Seat compression is the customer buying fewer seats at renewal.",
     "test": "How do vendors answer it? By pricing agent actions and outcomes beside seats, such as Salesforce's 10 cents per agent action.",
     "see": ["license-utilization", "outcome-pricing", "contraction"], "from": ["industry-2026-12-23:seat-compression"] }

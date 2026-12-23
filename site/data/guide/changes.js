@@ -1193,14 +1193,15 @@ window.GUIDE = (window.GUIDE || []).concat([
         "h": "Most likely to come up",
         "ul": [
           "Airflow 2 reached end of life on April 22, 2026, so answer in Airflow 3 terms: assets, `schedule=`, the logical date and backfills run by the scheduler.",
-          "The changed defaults of Airflow 3 (April 2025), such as catchup off and assets in place of datasets, are in \"Pipelines, orchestration, and data quality\". Airflow 3 also removed SubDAGs and `execution_date`, and task code can no longer query the metadata database directly."
+          "Airflow 3 (April 2025) changed two defaults that change answers. Catchup is off, so a new DAG gets only its latest run unless you set `catchup=True` or run a backfill. A bare cron string now means `CronTriggerTimetable`, whose data interval starts and ends at the trigger time, so a query that filters on the interval can return no rows.",
+          "Airflow 3 removed SubDAGs (use TaskGroups), `schedule_interval`, `execution_date` and the other old date keys, and SLAs, and task code can no longer query the metadata database directly. \"Pipelines, orchestration, and data quality\" has a table of the changed defaults."
         ],
         "tier": "more"
       },
       {
         "h": "Good to know",
         "ul": [
-          "Deadline Alerts (3.1, September 2025) replace SLAs and are still marked experimental in 3.4.1 (as of December 2026).",
+          "Deadline Alerts (3.1, September 2025), which replace SLAs, are explained in \"Airflow: dependencies, sensors, retries and callbacks\"; they are still marked experimental in 3.4.1 (as of December 2026).",
           "Airflow 3.2 (April 2026) added asset partitions, and 3.4 (November 2026) needs Python 3.11 or later."
         ],
         "tier": "less"
@@ -1210,6 +1211,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       {
         "q": "How would you alert when a daily DAG finishes late in Airflow 3?",
         "a": "SLAs are gone in Airflow 3. I'd use a Deadline Alert, which came in 3.1 and is still marked experimental, or a last task that compares the time with a limit and sends the alert."
+      },
+      {
+        "q": "You deploy a new daily DAG on Airflow 3 with a start date six months back. How many runs do you get, and how do you load the past?",
+        "a": "One run, for the latest date, because catchup is off by default in Airflow 3. For the past I'd run `airflow backfill create --dag-id ... --from-date ... --to-date ...` with a low `--max-active-runs`, and make each run read only its own data interval, so reruns don't make duplicates."
       }
     ],
     "sources": [
@@ -1217,7 +1222,10 @@ window.GUIDE = (window.GUIDE || []).concat([
       { "title": "Upgrading to Airflow 3", "url": "https://airflow.apache.org/docs/apache-airflow/stable/installation/upgrading_to_airflow3.html", "why": "Removed features and new defaults." },
       { "title": "Airflow supported versions", "url": "https://airflow.apache.org/docs/apache-airflow/stable/installation/supported-versions.html", "why": "Airflow 2 end of life." },
       { "title": "Airflow Deadline Alerts", "url": "https://airflow.apache.org/docs/apache-airflow/stable/howto/deadline-alerts.html", "why": "The replacement for SLAs." },
-      { "title": "Airflow 3.4.0", "url": "https://airflow.apache.org/blog/airflow-3.4.0/", "why": "The Python 3.11 requirement." }
+      { "title": "Airflow DAG runs: catchup", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html", "why": "Catchup is off by default." },
+      { "title": "Airflow backfill", "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html", "why": "The backfill command and its options." },
+      { "title": "Airflow 3.2.0", "url": "https://airflow.apache.org/blog/airflow-3.2.0/", "why": "Asset partitions." },
+      { "title": "Airflow release notes", "url": "https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html", "why": "3.4.0 needs Python 3.11 or later." }
     ]
   },
   {
