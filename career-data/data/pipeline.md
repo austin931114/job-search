@@ -169,6 +169,13 @@ Paste job URLs below as `- [ ] {url}` then run `/career-ops pipeline`.
 - [ ] https://jobs.ashbyhq.com/Serval/89674c69-da44-4847-8f9a-b43bad312fee | Serval | Solutions Engineer, SLED | Remote, United States; travel to customer sites as needed (amount not stated) | posted: not shown | yrs: 5+ years solutions or sales engineering, including selling to SLED | note: triage MARGINAL 3.1 (2026-12-22): Public-sector pre-sales SE; lacks 5+ yrs SE and SLED sales. Federal sibling posts $300K OTE, so pay likely over ceiling.; pay not posted; clearance/citizenship: none found; src: career-ops directory sweep 2026-12-22
 - [ ] https://scopegroup.bamboohr.com/careers/337 | Scope Group | Supply Chain Specialist (USA) | Remote US; East Coast or Chicago area preferred; travel up to 5% | posted: not shown | yrs: 5+ in end-to-end supply chain | note: triage MARGINAL 3.2 (2026-12-22): Supply chain archetype fits IEOR degree, pay above floor; needs 5+ years hands-on supply chain, S&OP, ERP; pay $82,000 base; clearance/citizenship: none found; src: career-ops directory sweep 2026-12-22
 
+- [ ] https://coremanaged.applytojob.com/apply/Wt2gMSRFvF/Technical-Support-Specialist | Core Managed | Technical Support Specialist | Fairfax, VA | posted: 2026-10-16 | yrs: none stated | note: src: JazzHR sitemap 2026-12-23; posted 2026-10-16, past the 45-day window, open until 2027-01-14; added at the owner's request
+
+- [ ] https://axiomcloud.applytojob.com/apply/4KchornRQq/Software-Engineer-Fully-Remote | Axiom Cloud | Software Engineer (Fully Remote) | San Jose (Fully Remote), CA | yrs: 3+ | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://infinitive.applytojob.com/apply/Fdltw4mSb2/Consultant-Data-Engineer | Infinitive Inc | Consultant, Data Engineer | McLean, VA | posted: 2026-12-09 | yrs: 1-3 | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://assureddataprotection.applytojob.com/apply/HDjd9YVoZ9/Technical-Account-Manager | Assured Data Protection | Technical Account Manager | Herndon, VA | posted: 2026-11-25 | yrs: 3+ | note: src: JazzHR sitemap 2026-12-23
+- [ ] https://infinitive.applytojob.com/apply/RYdgwao3E1/Data-Engineer-Temporal-Apache-Kafka-Required | Infinitive Inc | Data Engineer (Temporal & Apache Kafka required) | McLean, VA | yrs: 4+ | note: src: JazzHR sitemap 2026-12-23
+
 ## Processed
 
 - [x] #149 | https://jobs.lever.co/rfa-2/865ae573-f2bb-457f-be9c-d2a62effd498 | RFA | Automation Engineer | 3.4/5 | PDF ✅
