@@ -202,9 +202,9 @@ The time-sensitive facts are in the payments, credit, NCUA and sales sections of
 - Current Power BI Pro, PPU and Fabric prices were not checked, because no assigned file states one.
 
 ### Totals
-- Claims checked: about 190 individual claims, in 124 OK lines, 8 FIX lines and 14 SOURCE lines (many OK lines cover several items, such as the Scrum, Looker and arithmetic lines). About 34 of them are arithmetic re-done by hand.
+- Claims checked: about 200 individual claims (an estimate), in 103 OK lines, 8 FIX lines and 14 SOURCE lines. Many OK lines cover several items, such as the Scrum, Looker and arithmetic lines. About 26 of the OK claims are arithmetic re-done by hand. Separately, all 84 source URLs were tested to see whether they load.
 - Wrong or misleading: 6 (ba-05 "with" versus "or"; ba-04 QRM sentence; ae-dash-06 color blindness figure; regression card units; Tableau row-level security names in ana-bi; research/11 OPM and STAR).
 - Outdated: 2 (Cisco RPO fiscal 2022 in ana-sales; PivotTable refresh in ana-excel and the pivot card).
 - Answer keys wrong: 0.
-- Sources replaced or added: 16 items (cs-02, ana-c01, ae-case-04, six old Excel links, st-07, ae-dash-06, ba-04, gv-03, ana-pay, ana-credit, ana-behav, ae-met-08), plus 2 items to mark as original instead of citing a blog (ae-case-01, ana-c04).
+- Sources replaced or added: 17 items (cs-02, ana-c01, ae-case-04, six old Excel links, st-07, ae-dash-06, ba-04, gv-03, ana-pay, ana-credit, ana-behav, ae-met-08), plus 2 items to mark as original instead of citing a blog (ae-case-01, ana-c04). Dead sources: 0.
 - Not reached: see the Gaps under question 1.
