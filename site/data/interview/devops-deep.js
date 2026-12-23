@@ -122,7 +122,10 @@
     "**On AKS,** Microsoft's managed NGINX in the application routing add-on got only critical security patches, and only through November 2026. Microsoft points to the Gateway API, the Istio add-on, or Application Gateway for Containers. [[az-nginx]]"
   ]);
   add('scale', [
-    { q: "The cloud bill for the cluster doubled. Where do you look?", a: "At what we reserve, before what we use. Nodes are bought for requests, so a request that's three times too high costs three nodes even when they sit idle. I'd compare requests with real use, and let the vertical autoscaler recommend numbers in its Off mode, where it changes nothing. Then I'd look for test clusters that run all night, and for the node autoscaler's lower limit. [[k-res k-vpa]]" }
+    { q: "The cloud bill for the cluster doubled. Where do you look?", a: "At what we reserve, before what we use. Nodes are bought for requests, so a request that's three times too high costs three nodes even when they sit idle. I'd compare requests with real use, and let the vertical autoscaler recommend numbers in its Off mode, where it changes nothing. Then I'd look for test clusters that run all night, and for the node autoscaler's lower limit. [[k-res k-vpa]]" },
+    { q: "The HPA wants more Pods, but they stay Pending. Who adds nodes?", a: "A node autoscaler, such as Cluster Autoscaler or Karpenter. It adds nodes when Pods can't be scheduled, and it removes nodes that are underused. It decides by the Pods' requests, not by what they really use, so Pods without requests mislead it. The HPA and the node autoscaler work as a pair. [[k-nodeauto]]" },
+    { q: "Why doesn't Cluster Autoscaler remove a node that looks empty?", a: "By default it looks at a node when the requests on it are below 50% of what it can hold, and removes it after 10 minutes of not being needed, but only if its Pods can move. A strict PodDisruptionBudget blocks it, and so do a Pod with no controller behind it, a Pod with local storage, or the annotation `cluster-autoscaler.kubernetes.io/safe-to-evict: \"false\"`. [[ca-faq]]" },
+    { q: "Why do new Pods take so long to start at the peak?", a: "Add up the steps. The HPA notices only after the metric has risen, a new node may have to be created first, the image has to be pulled onto that node, and the app has to start and pass its readiness probe before it gets traffic. Each step has a fix: scale on an earlier signal, keep a little room free, make the image smaller, and make the start faster. [[k-hpa k-nodeauto k-images k-probes]]" }
   ]);
   add('drain', [
     { q: "How often does a cluster need an upgrade?", a: "At least once a year. A minor version gets patches for about a year, then two more months of only critical fixes, and a new one comes out about every four months. 1.38 came out on December 16, 2026. [[k-releases k-patchrel k-v138 az-aksver]]" },
@@ -135,7 +138,8 @@
   // ---------------------------------------------------------------- Helm and pipelines
   add('helm', [
     { q: "How do you review what an upgrade will change?", a: "I compare `helm template` for the new version with `helm get manifest` for the running one. [[h-tmpl h-getman]]" },
-    { q: "An upgrade failed. What state is it in?", a: "Without the rollback flag, some parts are new, some are old, and the release says `failed`. With it, Helm goes back. [[h-up h-status]]" }
+    { q: "An upgrade failed. What state is it in?", a: "Without the rollback flag, some parts are new, some are old, and the release says `failed`. With it, Helm goes back. [[h-up h-status]]" },
+    { q: "Terraform or Helm?", a: "Both, for different layers. Terraform makes the cloud parts, such as the network, the cluster and the database, and keeps state about them. Helm packages what runs inside the cluster, and keeps a history of each release so you can roll one back. Many teams build the cluster with Terraform and deploy the apps with Helm or a GitOps tool. [[t-purpose h-using]]" }
   ], [
     "Every revision is stored as a Secret in the release's namespace. [[h-adv]]",
     "Helm 3 gets security fixes only until February 10, 2027, so ask which version a team uses. [[h-eol]]"

@@ -217,10 +217,10 @@
       basis: "sample",
       deep: [
         "**Real numbers.** HubSpot allows 110 requests in 10 seconds for marketplace apps [[hs_usage]]. Stripe allows 100 a second for a whole account in live mode, but 25 a second for most single endpoints [[stripe_rate]]. Salesforce counts per day and for all tools together [[sf_limits]].",
-        "**A minute limit can act like a second limit.** Anthropic says that 60 requests a minute may be enforced as 1 a second [[claude_rl]]. Spread the calls.",
-        "**Not every 429 is about speed.** On the Claude API, reaching the monthly spending cap of your tier also returns 429, and trying again keeps failing. A lower limit that you set yourself returns 400 [[claude_rl]].",
+        "**A minute limit can act like a second limit.** Anthropic says that 60 requests a minute may be enforced as 1 a second (as of December 2026) [[claude_rl]]. Spread the calls.",
+        "**Not every 429 is about speed.** As of December 2026, on the Claude API, reaching the monthly spending cap of your tier also returns 429, and trying again keeps failing. A lower limit that you set yourself returns 400 [[claude_rl]].",
         "**Ignoring the wait makes it worse.** Microsoft Graph keeps counting your calls while you are slowed down [[graph_throttle]].",
-        "**Overnight AI work.** Claude's batch service takes up to 100,000 requests at half price and usually finishes within an hour [[claude_batch]]. A big first load does not have to fight with your live users."
+        "**Overnight AI work.** As of December 2026, Claude's batch service takes up to 100,000 requests at half price and usually finishes within an hour [[claude_batch]]. A big first load does not have to fight with your live users."
       ],
       s: "celonis hs_usage claude_rl",
       own: "an API limit you worked with, and how you stayed under it.",
@@ -272,7 +272,7 @@
         "**A miss costs more than no cache.** It takes three trips: ask the cache, read the source, write the cache [[ec_strategies]].",
         "**Two expiry times.** After the soft one you try to refresh. After the hard one you stop using the copy. If the source is down in between, you keep serving the old answer [[bl_cache]].",
         "**Keep \"not found\" too**, for a short time. Otherwise a missing record is looked up again and again [[bl_cache]].",
-        "**Prompt caching at Claude.** The fixed start of a prompt stays for 5 minutes, and each use renews it. Writing costs 1.25 times the normal input price. Reading costs a tenth or less. A one-hour version exists, and writing that costs twice the input price [[claude_cache]]."
+        "**Prompt caching at Claude (as of December 2026).** The fixed start of a prompt stays for 5 minutes, and each use renews it. Writing costs 1.25 times the normal input price. Reading costs a tenth or less. A one-hour version exists, and writing that costs twice the input price [[claude_cache]]."
       ],
       s: "bl_cache az_aside",
       own: "something slow that you made faster, with the time before and after.",

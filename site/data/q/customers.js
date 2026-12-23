@@ -714,5 +714,211 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   "from": [
    "support-reports:sp-21"
   ]
+ },
+ {
+  "id": "sp-22",
+  "t": "customers",
+  "topics": [
+   "customers"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "q": "Microsoft's careers page asks candidates to answer in STAR(R) order. What does the last R add to Situation, Task, Action and Result?",
+  "o": [
+   "Reflection: what you learned, and what you've done differently since",
+   "A second Result, with more numbers than the first one",
+   "A Recommendation: what the company should change next",
+   "References: who can confirm that the story is true"
+  ],
+  "a": [
+   0
+  ],
+  "e": "The R is Reflection. Microsoft's tips also ask you to think about what you learned. Say it as one habit and one later time you used it, not as a feeling. Ending each story this way answers the most common follow-up before they ask it.",
+  "w": [
+   "",
+   "The Result is already in STAR. A second one adds length, not the lesson.",
+   "The story is about you. A suggestion for the company answers a different question.",
+   "Nobody checks references inside an answer. They come at the end of the process."
+  ],
+  "s": "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips.html",
+  "from": [
+   "sup-bank-2026-12-23:sp-22"
+  ]
+ },
+ {
+  "id": "sp-23",
+  "t": "customers",
+  "topics": [
+   "customers"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "q": "A scenario question names a task you've never done. Which approach do Microsoft's interview tips suggest?",
+  "o": [
+   "Ask clarifying questions, say your assumptions, and work through it out loud",
+   "Say that you haven't done it, and ask for a different question",
+   "Give the most detailed answer you can, so that you sound sure",
+   "Wait for the interviewer to give you the first step"
+  ],
+  "a": [
+   0
+  ],
+  "e": "The page says that Microsoft doesn't expect candidates to know everything, and that asking clarifying questions and stating assumptions helps. It's the same thing that works with a real customer: find out what's needed, then say what you'd do first.",
+  "w": [
+   "",
+   "Saying that you're new to it is fine. Refusing to try ends the question.",
+   "Sounding sure about things you don't know is the risk, not the strength.",
+   "They want to see how you start on your own."
+  ],
+  "s": "https://careers.microsoft.com/v2/global/en/hiring-tips/interview-tips.html",
+  "from": [
+   "sup-bank-2026-12-23:sp-23"
+  ]
+ },
+ {
+  "id": "sp-24",
+  "t": "customers",
+  "topics": [
+   "customers"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "q": "A customer success loop asks for a mock business review with the panel as the customer. Which outline fits best?",
+  "o": [
+   "Their goals, a few numbers and what they mean, problems and openings, and next steps",
+   "Every number from the account, so that nothing is missing",
+   "Only good news, so that the customer leaves happy",
+   "A product demo of the newest features, then questions"
+  ],
+  "a": [
+   0
+  ],
+  "e": "A guide for customer success candidates says that the mock business review is the most common presentation format, and that it recaps the goals, the key numbers and what they mean, the problems or openings, and the recommendations and next steps.",
+  "w": [
+   "",
+   "Leaders can't tell which number matters. Pick a few and say what each means.",
+   "They know about the bad month. Hiding it costs trust.",
+   "A demo may fit a different round. A review starts from their goals."
+  ],
+  "s": "https://csinsider.gitbook.io/csm-job-hunter-survival-guide/applying-and-interviewing/mastering-presentation-style-interviews",
+  "from": [
+   "sup-bank-2026-12-23:sp-24"
+  ]
+ },
+ {
+  "id": "sp-25",
+  "t": "customers",
+  "topics": [
+   "customers"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "q": "Before a mock onboarding presentation, the company offers you a prep call with someone from the team. What do you do?",
+  "o": [
+   "Take it, ask what they want to see, and change your slides after it",
+   "Skip it, so that the presentation shows only your own work",
+   "Take it, but keep the slides as they are, so that you stay consistent",
+   "Ask them to send the scoring sheet instead of a call"
+  ],
+  "a": [
+   0
+  ],
+  "e": "MongoDB describes this kind of challenge, with slides, a basic script and demo instructions supplied, and a prep call for feedback. It says the challenge looks at, among other things, adaptability and coachability. Using the feedback shows both.",
+  "w": [
+   "",
+   "The call is part of the process. Skipping it throws away the best hint you'll get.",
+   "If you don't use the feedback, the call shows the opposite of coachability.",
+   "Ask good questions on the call instead. A demand for the scoring sheet sounds like you want a shortcut."
+  ],
+  "s": "https://mongodb.com/blog/post/how-land-your-next-customer-success-role-mongodb",
+  "from": [
+   "sup-bank-2026-12-23:sp-25"
+  ]
+ },
+ {
+  "id": "sp-26",
+  "t": "customers",
+  "topics": [
+   "customers",
+   "support"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "more"
+  },
+  "q": "You've led an incident for two hours and hand it to a colleague. What makes the handoff clean?",
+  "o": [
+   "Say in so many words that they're now in charge, and wait until they agree",
+   "Post in the chat that you're leaving, and let them pick it up",
+   "Stay on the call too, so that both of you lead",
+   "Send them the whole chat log and log off"
+  ],
+  "a": [
+   0
+  ],
+  "e": "Google's SRE book says that the handoff of the incident commander role should be explicit, and gives an example of saying that the other person is now in charge and asking them to confirm. Then everyone on the call knows whom to ask.",
+  "w": [
+   "",
+   "Nobody knows whether they picked it up. For a while nobody leads.",
+   "Two leads give two sets of orders.",
+   "A log isn't a summary. Say the state, the next steps and the update time."
+  ],
+  "s": "https://sre.google/sre-book/managing-incidents/",
+  "from": [
+   "sup-bank-2026-12-23:sp-26"
+  ]
+ },
+ {
+  "id": "sp-27",
+  "t": "customers",
+  "topics": [
+   "customers",
+   "support"
+  ],
+  "roles": [
+   "support"
+  ],
+  "imp": {
+   "support": "less"
+  },
+  "q": "In the incident roles of Google's SRE book, who should change the system while the incident runs?",
+  "o": [
+   "Only the operations team, which works with the incident commander",
+   "Anyone on the call who sees a fix",
+   "The person who sends the updates to customers",
+   "Nobody, until the review afterwards"
+  ],
+  "a": [
+   0
+  ],
+  "e": "The book names separate roles: incident command, operations, communication and planning. The operations team should be the only group that changes the system during the incident, so that two people don't change things at once and nobody can tell which change helped.",
+  "w": [
+   "",
+   "That's how two changes collide, and the evidence is lost.",
+   "That person keeps everyone informed. Doing both means both get worse.",
+   "The harm has to stop now. Changes happen, but by one group, on purpose."
+  ],
+  "s": "https://sre.google/sre-book/managing-incidents/",
+  "from": [
+   "sup-bank-2026-12-23:sp-27"
+  ]
  }
 ]);
