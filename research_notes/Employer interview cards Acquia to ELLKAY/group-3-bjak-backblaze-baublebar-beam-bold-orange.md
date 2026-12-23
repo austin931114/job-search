@@ -43,7 +43,7 @@ BJAK prints one three-step template on almost all of its 1,543 postings: an onli
 
 #### The CEO or final round
 - No candidate report found says what the CEO round asks. One snippet only says the last round was with the CEO. [S11, snippet] [candidate reports only]
-- Which CEO is unclear. BJAK's founder is Wei Low (Bloomberg calls him founder; another outlet calls him founder and chief executive). [S5, 2025-12-16; S17, snippet, 2025-12] BJAK Malaysia has its own CEO, Ronald Lim, per a November 2025 press release. [S7, snippet, 2025-11-28] And on 2026-12-23 the board lists four open US "CEO" postings for business lines: AI Finance, AI Investing, AI Neobank and AI Stockbroking. The CEO - AI Finance posting owns the AI finance product strategy, P&L and team building. [S3, 2026-12-23]
+- Which CEO is unclear. BJAK's founder is Wei Low (Bloomberg calls him founder; another outlet calls him founder and chief executive). [S5, 2025-12-16; S17, snippet, 2025-12] BJAK Malaysia has its own chief executive, named in a November 2025 press release. [S7, snippet, 2025-11-28] And on 2026-12-23 the board lists four open US "CEO" postings for business lines: AI Finance, AI Investing, AI Neobank and AI Stockbroking. The CEO - AI Finance posting owns the AI finance product strategy, P&L and team building. [S3, 2026-12-23]
 
 #### Hiring practices and the mass posting
 - The board held 1,543 postings on 2026-12-23, all with a December 2026 publish date (BJAK republishes, so the date says little about age). By department: Engineering 667, Product 553, CEO Office 183, Creative and Marketing 81, Human Resources 50, Finance 8, Sales 1. [S3, 2026-12-23]

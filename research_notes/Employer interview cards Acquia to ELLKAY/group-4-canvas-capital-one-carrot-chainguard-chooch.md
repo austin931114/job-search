@@ -753,6 +753,15 @@ Tie the questions to the support model in the posting and to the 2026 product ch
 #### Gaps
 - None beyond those above.
 
+### Review 2026-12-23
+- The posting: still open on 2026-12-23 (https://boards-api.greenhouse.io/v1/boards/chainguard/jobs/4728655006). "AMER - East" is only in the title. The location is "United States - Remote", the offices are Remote - US and Remote - Canada, and the text names no time zone, working hours or shift; it does name an after-hours, weekend and holiday on-call rotation. Pay $100,000 to $120,000.
+- Support jobs: on 2026-12-23 the Greenhouse list (https://boards-api.greenhouse.io/v1/boards/chainguard/jobs) had 87 jobs, not 97, and five support jobs; the Senior TSE, AMER - East posting was gone. The five were first published from 2026-09-30 to 2026-11-24, so "six support jobs were posted at the same time" in 4.4, the inference after it and question 6 in 4.6 do not hold.
+- Senior pay: the open Senior TSE, AMER - West posting (https://boards-api.greenhouse.io/v1/boards/chainguard/jobs/4716831006, read 2026-12-23) pays $120,000 to $150,000, not $128,000 to $140,000, and asks 5+ years of support and 4+ years with Linux, containers and Kubernetes. Its runtime debugging line (shell-less images, permissions, package management, dynamic linking, entrypoints) is confirmed by that direct read.
+- Gartner: Chainguard's post [S77], read 2026-12-23, is dated 2026-06-18, not 2026-06-22, and does not itself say "first"; the Gartner page refused the read.
+- The TSE review RVW101963079 [S79] (search summaries, 2026-12-23): the same review carries the January 2024 interview date and the 2025-12-24 post date, so it is a late review of a January 2024 loop rather than a date error.
+- The note research_notes/Support infra prep verification/web-api.md (line 101) ties the hiring manager and assessment account to RVW95797754; in the summaries of 2026-12-23 that account belongs to RVW101963079, and RVW95797754 is the March 2025 recruiter-call review. That file is outside this section and was not changed.
+- Confirmed the same day: the four values and the @chainguard.dev and no-money lines on the careers page; the Assemble 2026 post (2026-03-17; eight early Commercial Builds partners); the December 2026 changelog entries; the $280M round (SiliconANGLE, 2025-10-23).
+
 ---
 
 ## 5. Chooch: Forward Deployed Engineer - Inventory Control Tower (row 146, score 3.5)

@@ -8,8 +8,11 @@
 **Sources:** 7 Glassdoor reviews (read as search summaries; the pages returned HTTP 403), 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 1 other candidate report (Indeed's summary), 12 employer pages, 7 news and other (8 candidate reports in all, 2 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, panel-mixed, case
 **Evidence strength:** Weak: Maven publishes no interview steps; 7 Glassdoor reports read as search summaries (2 dated 2025) and an Indeed summary, none for client success. Mandarin sources searched 2026-12-23, none found.
+**Process in one line:** Maven publishes no steps; one report (date not shown) gives a recruiter phone screen, a hiring manager video interview, then three cross-functional video interviews, about 30 days in all, and some loops for other roles add a case [candidate reports only].
+**Study first:** [Onboarding and customer success](../../site/subject.html?id=onboarding), [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics), [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data)
+**Biggest risk:** the posting asks for 5+ years in account management or customer success, a revenue target, and HubSpot and Salesforce, none of which you have held (report 172), so the hiring manager will test whether reporting and data work can stand in for them.
 
-**Location rule (read first):** remote staff within about 90 minutes of a hub city with more than 20 employees (currently Boston, DC, Chicago, Seattle and San Francisco) "are expected to attend" Maven-hosted Work Together Days; the posting does not say how often (as of 2026-12-10; [1]). For this role that means some days in the DC area. Ask the recruiter how often and where.
+**Location rule (read first):** remote staff within about 90 minutes of a hub city with more than 20 employees (currently Boston, DC, Chicago, Seattle and San Francisco) "are expected to attend" Maven-hosted Work Together Days; this posting does not say how often (as of 2026-12-10; [1]). Most other Maven postings say monthly: 24 of the 33 open on 2026-12-23 require staff in those five cities to attend "monthly Work Together Days", and 2 say quarterly for San Francisco and Seattle ([2], [25]). For this role that means some days in the DC area, probably monthly [inferred]. Ask the recruiter how often and where.
 
 ## The 15-minute version (More important)
 
@@ -25,11 +28,11 @@ Typical: Maven publishes no steps (as of 2026-12-23; [1], [3]). Reports for othe
 
 | # | Step | Format, length, platform | Who you meet | What it tests | Evidence |
 |---|------|--------------------------|--------------|---------------|----------|
-| 1 | Recruiter phone screen | Phone; length not reported | Recruiter | Background, why Maven, pay, location | [20], [23] candidate reports (dates not shown) |
-| 2 | Hiring manager | Video; length not reported | Hiring manager | Program ownership, reporting, commercial sense | [20] candidate report (date not shown) |
+| 1 | Recruiter phone screen | Phone; length not reported | Recruiter | Background, why Maven, pay, location | [20], [23] candidate reports (dates not shown) [candidate reports only] |
+| 2 | Hiring manager | Video; length not reported | Hiring manager | Program ownership, reporting, commercial sense | [20] candidate report (date not shown) [candidate reports only] |
 | 3 | Cross-functional interviews | Three separate video interviews | Partners; the posting names Sales, PMM, Wallet, Client Delivery Implementation and Analytics | Collaboration, data, communication | [20] candidate report (date not shown); [1] employer page (as of 2026-12-10) |
-| 4 | Case (possible) | A take-home case presented to a panel; or a forecast model (finance, 2025) | Panel | Analysis and presentation | [22], [23] candidate reports |
-| 5 | Offer | About 30 days in one report; 2 weeks to 2 months in others | | | [20], [21], [22], [24] (the dated ones from 2023 to 2025) |
+| 4 | Case (possible) | A take-home case presented to a panel; or a forecast model (finance, 2025) | Panel | Analysis and presentation | [22] candidate report (October 2025); [23] candidate report (date not shown) [candidate reports only] |
+| 5 | Offer | About 30 days in one report; 2 weeks to 2 months in others | | | [20], [21], [22], [24] (the dated ones from 2023 to 2025) [candidate reports only] |
 
 ## What each round tests, and how to prepare (More important)
 
@@ -82,7 +85,7 @@ Typical: Maven publishes no steps (as of 2026-12-23; [1], [3]). Reports for othe
 
 - (More important) What it sells: a virtual clinic for women and families. Maven Enterprise serves more than 2,300 employers and health plans across fertility and family building, maternity and newborn care, parenting and pediatrics, and menopause and midlife; there is also a consumer platform. Founded 2014 by CEO Kate Ryder; more than $425 million raised (as of 2026-12-10; [1]). 28 million covered lives (as of 2026-12-08; [16]).
 - (More important) The team and its tools: the Client Resources Team in the Client Success organization serves the whole book of employer clients at scale (as of 2026-12-10; [1]). Wallet is an employer-funded tool that reimburses family-building costs; employers choose the programs and amounts; Green members get reimbursement, and Gold members also get direct payment to fertility clinics (as of 2026-12-23, date read; [6], [7]). Employer Resource Hub files sit on Maven's HubSpot file host (as of 2026-12-23, date read; [8]), which suggests the hub runs in HubSpot [inferred].
-- (More important) Leadership: in June 2025 Maven named Stephanie Glenn Chief Commercial Officer over sales, marketing and client success (14 years at Salesforce) and Katie Rooney CFO, and said its client base had grown more than 170% in a year ([9]).
+- (More important) Leadership: in June 2025 Maven named a Chief Commercial Officer over sales, marketing and client success (14 years at Salesforce) and a new CFO, and said its client base had grown more than 170% in a year ([9]).
 - 2026 news: direct-to-consumer GLP-1 and hormone care (March; [13]); Maven Intelligence, an AI orchestration layer (2026-03-17; [10]); a Wellthy partnership for employers (2026-04-07; [11]); tools for employers as fertility benefit laws take shape ([12]); 32% fewer NICU admissions among high-risk pregnancies (2026-08-28; [14]); wider in-network access (2026-11-11; [15]); Fertility Navigator and Hypertension Pathway from the Maeve assistant (2026-12-08; [16]).
 - Funding and stability: no 2025 or 2026 round found; the last round on CB Insights is a Series F (as of 2026-12-23; [17]). Built In's unreviewed, AI-written summary mentions layoffs and reorganizations in late 2024 (as of 2026-01; [18]); no announced 2025 or 2026 layoff was found (search 2026-12-23).
 
@@ -92,7 +95,7 @@ Typical: Maven publishes no steps (as of 2026-12-23; [1], [3]). Reports for othe
 2. Which programs will the team push across the book in 2027: the Wellthy caregiving offer, the Fertility Navigator, the Hypertension Pathway? [[11], [16]]
 3. What are the top escalation themes with Wallet today, and which fix has worked before? [posting, [1]; Wallet pages, [6]]
 4. Does the Employer Resource Hub run in HubSpot, and how do you measure its traffic today? [posting, [1]; hub files, [8]]
-5. How often are the DC-area Work Together Days, and where are they held? [posting, [1]]
+5. Most Maven postings say Work Together Days are monthly. Is that so for remote staff near DC, and where are they held? [posting, [1]; other postings, [2], [25]]
 
 ## Site topics to study for this job (More important)
 
