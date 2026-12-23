@@ -281,7 +281,7 @@
       terms: ["temperature", "top-p"],
       table: { head: ["Setting", "What it does", "Use it for"], rows: [
         ["Greedy", "Always takes the most likely token", "Short, fixed outputs. It can repeat itself on long text [[hf_gen]]."],
-        ["Beam search", "Keeps several candidate sequences and picks the most likely whole one", "Short tasks such as translation in classic models [[hf_gen]]"],
+        ["Beam search", "Keeps several candidate sequences and picks the most likely whole one", "Tasks tied closely to the input, such as describing an image or speech recognition [[hf_gen]]"],
         ["Temperature", "Below 1 makes likely tokens more likely. Above 1 flattens the odds.", "Low for extraction, higher for brainstorming"],
         ["Top-p", "Samples only from the smallest set of tokens whose probabilities add up to p", "Cutting off odd, unlikely tokens"],
         ["Top-k", "Samples only from the k most likely tokens", "The same, with a fixed count"]
@@ -304,7 +304,7 @@
       a: "At each step the model gives every possible next token a probability. Temperature reshapes those odds before one is picked. A low temperature makes the most likely tokens even more likely, so answers become more repeatable and plain. A high one flattens the odds, so less likely words get picked more often, which gives more variety and more mistakes. Top-p and top-k cut off the unlikely tail first: top-k keeps a fixed number of tokens, and top-p keeps the smallest set whose probabilities add up to p.\n\nI would set it by task: low for extraction and classification, higher for brainstorming. But I would check the provider first, because the rules have changed. When I checked Claude's docs in December 2026, the newest API version did not accept these settings at all, and newer models on the older version accepted only fixed values. On those models I get variety or consistency through the prompt: ask for several options, or show examples of the exact format.",
       basis: "know",
       next: [
-        { q: "What is the difference between greedy decoding and beam search?", a: "Greedy takes the single most likely token at each step. Beam search keeps several partial answers and picks the most likely whole sequence, which can beat greedy on short tasks such as translation [[hf_gen]]." },
+        { q: "What is the difference between greedy decoding and beam search?", a: "Greedy takes the single most likely token at each step. Beam search keeps several partial answers and picks the one with the highest overall probability, which suits tasks tied closely to the input, such as describing an image or speech recognition [[hf_gen]]." },
         { q: "How would you make output more creative?", a: "Ask for several distinct options, give a style or a persona, show a varied example, and raise the temperature a little where the model allows it. Then judge the results on a small test set." }
       ],
       s: "c_sampling hf_gen tridiagonal"

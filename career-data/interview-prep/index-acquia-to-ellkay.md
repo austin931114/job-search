@@ -83,10 +83,10 @@ Each card ends its site topics with a "Missing from the site" list. These gaps c
 4. Crypto: exchanges, stablecoins, staking and custody (Coinbase, both jobs), and how onchain data looks as table rows (Dune).
 5. Fintech risk: fraud and identity types and how fraud loss is measured (Affirm, Analyst), and KYC and AML checks, that is, knowing who the customer is and screening for money laundering (BJAK, Applied AI Engineer).
 6. Feature engineering and model checks: encoding categories, fitting on the training data only, and multicollinearity. Capital One, Dataiku.
-7. Retail item and sales data: UPC and PLU codes (barcode and produce numbers), case packs, price batches and supplier EDI (files suppliers send in a standard format) (ECRS), and sell-through reports from retail partners (BaubleBar).
+7. Retail item and sales data: UPC and PLU codes (barcode and produce numbers), case packs, price batches and supplier EDI, the standard files that suppliers send (ECRS), and sell-through reports from retail partners (BaubleBar).
 8. Python web backends: Django, Django REST Framework and Celery. Canvas Medical, Chooch.
 9. Cloud and storage cost: cost allocation, commitments (Reserved Instances and Savings Plans), accruals and forecasts (Acquia), and egress (the fee for data leaving a cloud) and cost per TB (Backblaze).
-10. Snowflake beyond SQL, and data delivered as a warehouse share: Snowflake's AI functions (Cortex) and data apps (Streamlit) (Bold Orange), and Snowflake, BigQuery and Databricks shares (Dune).
+10. Snowflake beyond SQL, and data delivered as a warehouse share: Cortex AI functions and Streamlit data apps (Bold Orange), and Snowflake, BigQuery and Databricks shares (Dune).
 11. Control audits: SOX IT general controls (the change and access checks that a public company's auditors test), and SOC 1 and SOC 2 reports (an auditor's report on a provider's controls). Alarm.com (Program Manager), Coinbase (Custody).
 12. CI services other than GitHub Actions and Jenkins: CircleCI's own concepts (CircleCI) and Bamboo (Alarm.com, DevOps).
 13. Work tracking across a program: Jira and Confluence (Alarm.com, Program Manager) and Asana (ELLKAY).
