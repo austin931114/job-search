@@ -46,7 +46,7 @@ Almost all are right. Two claims go past their source: the Pink row adds "with t
 
 ### Gaps
 
-- No source names the six pursuit stages "identify, qualify, capture, proposal, submit, award". Row T-24 stays Cannot verify until one is found.
+- No source I found names the six pursuit stages "identify, qualify, capture, proposal, submit, award". Row T-24 stays Cannot verify until one is found.
 - No government source I found gives a typical time from submission to award; the PALT figures run from the solicitation (GAO) or from a complete acquisition package (Interior) to the award.
 
 ## Do the Leidos and other posting claims match the postings?

@@ -177,7 +177,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["networking"],
     "roles": ["support"],
     "imp": {"support": "less"},
-    "q": "A bucket policy denies every request where aws:SourceVpce is not vpce-0abc123. The endpoint ID in the policy was mistyped. Now every request is denied, from the console too. How can the account get back in?",
+    "q": "A bucket policy denies every request that does not come through the VPC endpoint vpce-0abc123 (the condition key aws:SourceVpce). The endpoint ID in the policy was mistyped. Now every request is denied, from the console too. How can the account get back in?",
     "o": [
       "The root user of the account that owns the bucket can still delete or replace the bucket policy",
       "An IAM user with AdministratorAccess can override the Deny",
@@ -298,7 +298,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     "topics": ["netdeep"],
     "roles": ["support"],
     "imp": {"support": "more"},
-    "q": "Office DNS servers forward internal.example.com to an inbound Resolver endpoint. Most lookups work, but names with large answers fail, and the office log shows the retry over TCP timing out. The endpoint's security group allows UDP 53 from the office. What is the fix?",
+    "q": "Office DNS servers forward internal.example.com to an inbound Route 53 Resolver endpoint. Most lookups work, but names with large answers fail, and the office log shows the retry over TCP timing out. The endpoint's security group allows UDP 53 from the office. What is the fix?",
     "o": [
       "Also allow TCP port 53 from the office in the endpoint's security group",
       "Raise the endpoint's limit of queries per second",

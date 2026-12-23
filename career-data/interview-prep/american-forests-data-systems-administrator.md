@@ -5,7 +5,7 @@
 **Report:** [088](../reports/088-american-forests-2026-12-22.md)
 **Tracker:** #88, score 3.8/5, status Applied, applied 2026-12-22 (as of 2026-12-23; [2] [16])
 **Researched:** 2026-12-23
-**Sources:** about 4 to 5 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 other candidate reports, 7 employer pages, 6 news and other (about 4 to 5 candidate reports in all, 1 of them from 2025 or 2026). Every candidate report was read as search summaries, because Glassdoor refused automated reads; the Glassdoor company page added figures from 7 ratings; Indeed was searched and had none; Blind, Reddit and LeetCode Discuss were not searched; none covers a data or technology role. Also 2 local files: the evaluation report and the tracker.
+**Sources:** about 4 to 5 Glassdoor reviews, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts (not searched), 0 other candidate reports, 7 employer pages, 6 news and other (about 4 to 5 candidate reports in all, 1 of them from 2025 or 2026). Every candidate report was read as search summaries, because Glassdoor refused automated reads; the Glassdoor company page added figures from 7 ratings; Indeed was searched and had none; Blind, Reddit and LeetCode Discuss were not searched; none covers a data or technology role. Also 2 local files: the evaluation report and the tracker.
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: Glassdoor holds only 7 interview ratings for American Forests, read as search summaries, and no report is for a data or technology role.
 
@@ -35,10 +35,12 @@ One candidate found HR disorganized and poor at communicating (May 2024), and a 
 
 ### Application (Can skip)
 - Already done: the ADP Workforce Now form, with the optional AI resume review left on (applied 2026-12-22; [2] [16]).
+- Follow-up depth: not applicable; no interviewer takes part in this step.
 
 ### Recruiter or HR screen (More important)
 - Reported: your interest in the role, your relevant experience and what DEI means to you (2024); short answers on technical skills; one New York report called it a relaxed conversation and rated it easy ([12]) [candidate reports only].
 - Pay: the budget range is $85,000 to $95,000 (as of 2026-12-21; [1]); the form had no salary question ([16]), so answer from the posted range if asked.
+- Follow-up depth: shallow in the one report that says: technical skills needed only short answers ([12]) [candidate reports only].
 - A strong answer gives a mission reason that is true for you, and one line on data you kept accurate for other people.
 
 ### Hiring manager and a colleague (More important)
@@ -50,14 +52,17 @@ One candidate found HR disorganized and poor at communicating (May 2024), and a 
   - Permissions and sensitive data: who sees what, and what never goes into an AI tool.
   - How you keep human review on AI-assisted cleaning and categorization, and how you document the logic.
   - How you train non-technical staff and handle requests for new fields and views.
+- Follow-up depth: not reported. In October 2025 the questions felt robotic at first, and the talk opened up once the candidate asked questions ([12]) [candidate reports only].
 - A strong answer says what one row means in each table, uses a join table for allocations that span agreements and projects, keeps one shared ID across systems, and runs a scheduled comparison that sends differences to one named person. Back it with your SQL Server and PostgreSQL work and the Great Expectations checks that cut validation time 50 percent ([2]).
 
 ### Practical exercise (Less important)
 - Not reported. If one comes, it is likely the base design above, built live, or a messy table to clean [inferred from JD].
+- Follow-up depth: not reported.
 - A strong answer states assumptions first, builds the smallest base that answers one grant report, and shows a check that catches a duplicate.
 
 ### Final talk with leadership (Less important)
 - Likely questions [inferred from JD] ([1]): when to keep, extend or replace Airtable (cost, scale, security, integrations, staff capacity), and how you would plan and test a migration; how you would help move data into a warehouse or lakehouse such as Databricks; how you would feed the public Impact Hub so that the numbers stay accurate and consistently defined.
+- Follow-up depth: not reported.
 - A strong answer gives two options with cost and risk and recommends one, in a few sentences.
 
 ## Values and the behavioral round (More important)
@@ -96,7 +101,8 @@ Study sheet for the job family: [Data engineer](../../site/prepare.html?job=data
 
 In order of importance:
 - More important: [Data modeling](../../site/subject.html?id=model) `model`: what one row means, and a bridge table for allocations across agreements and projects.
-- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keep Airtable, Unanet and Raiser's Edge in step and prove they agree.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Airtable, Unanet, Raiser's Edge, Zapier and Make are named, and none is on your CV; it shows how to answer for a tool you have not used.
+- More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: keep Airtable, Unanet and Raiser's Edge in step and prove they agree; its deeper reading covers Zapier, Make and n8n: triggers, failed steps, and when to write code instead.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: agreements, funding and impact must match across programs, finance and development.
 - More important: [Data quality](../../site/subject.html?id=quality) `quality`: scheduled checks so that Impact Hub numbers stay accurate.
 - More important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: de-duplication, data entry standards and safe bulk changes.
@@ -104,29 +110,28 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: AI with human review, and how you check its output.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: explain systems to non-technical staff and train them.
 - Less important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: data mapping, migration and testing with a way back.
-- Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: consolidation into a warehouse; it covers Snowflake, BigQuery and Redshift, not Databricks.
+- Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse`: consolidation into a warehouse or lakehouse; its deeper reading, Cloud data platforms, covers Delta Lake on Databricks and the lakehouse building blocks.
 - Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: scheduled imports and exports that can run twice without harm.
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: the Airtable API and webhooks in a sync.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: one definition for each impact number.
+- Less important: [Public sector data](../../site/subject.html?id=gov) `gov`: how to check a grant report's numbers before it goes out, when each funder defines its own measures.
 - Less important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`: grant reports and dashboards that staff use on their own.
 - Less important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: keep AI actions behind a person.
 - Less important: [Application analyst work: reports, audits, testing and records requests](../../site/subject.html?id=it-analyst) `it-analyst`: access reviews and testing a change before release.
 - Less important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python for data transformation is a nice-to-have.
-- Can skip: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: nothing in this job streams data.
-- Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no test or coding round is reported.
+- Less important: [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: no reports either way; the posting names Databricks, which runs on Spark, but no streaming work [inferred from JD].
+- Less important: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no reports either way; no test or coding round is reported, and the posting names none.
 
 Missing from the site:
-- Airtable itself: base design with linked records, lookups and rollups, views, interfaces, permissions and automations: the subject list has no match for Airtable, linked record or rollup.
-- Low-code integration tools: Zapier, Make and Airtable's own sync: no match for Zapier, low-code or no-code.
+- Airtable itself: base design with linked records, lookups and rollups, views, interfaces, permissions, automations and synced tables: worktools shows how to answer for a tool you have not used, but no subject teaches Airtable; the site has no match for Airtable, linked record or rollup.
 - Nonprofit systems of record: Raiser's Edge for fundraising and Unanet for finance, and the keys that tie them to program data: no match for Raiser's Edge, Unanet, fundraising or nonprofit.
-- Grant reporting and impact measurement: funding agreements, deliverables and deadlines, tree allocations split across funders, and impact numbers for a public page for funders: metrics covers consistent definitions, but there is no match for grant reporting or impact.
-- Databricks and the lakehouse: how data from several systems is structured, loaded and governed in one place: warehouse covers Snowflake, BigQuery and Redshift, and there is no match for Databricks or lakehouse.
+- Tracking funding agreements, deliverables and deadlines, tree allocations split across funders, and impact numbers for a public page for funders: gov covers checking a grant report's numbers before it goes out, and metrics covers consistent definitions, but nothing covers agreement tracking or impact measurement.
 
 ## Gaps and how to answer them (Less important)
 
 - Airtable: base design, linked records, formulas, views, interfaces and automations (listed; missing; [2]): "Airtable is new to me. I have built the same things in SQL and Python: linked tables, views and automations. I would learn Airtable's base design first."
 - Unanet, Raiser's Edge, Salesforce, grant reporting and nonprofit work (nice to have; missing; [2]): "I have not used these systems or worked at a nonprofit. I have joined data from separate systems with ETL and checks, and I would start by mapping what each system holds."
-- Zapier, Make or the Airtable API (listed; partial; [2]): "My integrations are in code, such as ETL from OAuth REST APIs, not in Zapier or Make."
+- Zapier, Make or the Airtable API (listed; partial; [2]): "My integrations are in code, such as ETL from OAuth REST APIs, not in Zapier or Make." The deeper reading of design-connect covers both.
 - The ADP job class says Senior Manager (an internal field; [1] [2]): if it comes up, say you applied to the posted title and duties.
 - Competition: 191 applicants a day after posting ([1] [2]), so make the first screen count.
 

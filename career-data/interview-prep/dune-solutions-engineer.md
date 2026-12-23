@@ -106,7 +106,7 @@ In order of importance:
 - More important: [The mock demo](../../site/subject.html?id=demo) `demo`: queries, dashboards and demos that prove a use case.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: fluent AI tool use is a must-have, and the GTM team is AI first.
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: feedback to Product as clear, prioritized themes, which the posting names, and a customer request beyond what a trial covers.
-- Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: clear writing is a must-have, coverage statements and long-form guides are duties, and its text now covers help articles and guides.
+- Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: clear writing is a must-have, coverage statements and long-form guides are duties, and its longer text now covers help articles, runbooks and READMEs.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when a customer's figure differs from Dune's.
 - Less important: [Proof of concept, business case and questionnaires](../../site/subject.html?id=pilot) `pilot`: trials and POCs with senior SEs and Account Executives.
 - Less important: [Discovery: what does the customer need?](../../site/subject.html?id=discovery) `discovery`: the first call with an institution.

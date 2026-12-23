@@ -53,7 +53,7 @@
           a: "Each one gets its own lead. Hand one over in so many words, so that nobody wonders who's in charge. Google's SRE book gives the example of saying that the other person is now the incident commander, and waiting for them to agree. [[sre_mi]] Then keep both customers on the same update times. A ServiceNow account role asked this in 2025. [[r_qtam]]" }
       ] },
     { id: "inc-sev", group: "lead", imp: "more", title: "How bad is it? Set the severity", terms: ["case-severity", "sev-business-critical-down", "sev-production-down", "first-response-target"],
-      what: "Severity says how much the customer's business is hurt, not how hard the problem is. It decides how fast people respond, so get it right in the first minutes. These are times for a first answer, not for a fix. [[sup_case]]",
+      what: "Severity says how much the customer's business is hurt, not how hard the problem is. It decides how fast people respond, so get it right in the first minutes. The table shows AWS's times for a first answer as of December 2026, not times for a fix. [[sup_case]]",
       table: { head: ["Severity", "What it means", "First answer within"],
         rows: [
           [
@@ -538,7 +538,7 @@
         { q: "When may an agent act alone?",
           a: "When the step is small, can be undone and is written down, such as collecting logs. Deleting, paying and changing access need a person." },
         { q: "AWS has its own agent for operations. What does it do?",
-          a: "AWS Ops Agent, which used to be called DevOps Agent, looks into incidents by itself and suggests a cause, a fix and improvements. It can also carry out the fix, step by step, but only after the customer's team has approved it. [[opsagent opsfaq]]" },
+          a: "AWS Ops Agent, which was called DevOps Agent until December 2, 2026, looks into incidents by itself and suggests a cause, a fix and improvements. It can also carry out the fix, step by step, but only after the customer's team has approved it. [[opsagent opsfaq]]" },
         { q: "How do you stop a trick text in a document from steering the agent?",
           a: "Treat everything it reads as data, not as orders. Limit what the agent can do, and let a person approve anything that matters." }
       ] }

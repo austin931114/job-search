@@ -2,7 +2,7 @@
 
 The first calls of a US hiring process in December 2026 mostly test limits, not skill: the recruiter screen checks work authorization, location, pay, timing and the story of the last two years, and only about **35% of candidates pass it** ([Ashby, 2026, vendor data](https://www.ashbyhq.com/talent-trends-report/reports/recruiting-operations-benchmarks-talent-trends?view=full)). For a green card holder the authorization answers are short ("yes" to authorization, "no" to sponsorship), but a citizenship or clearance question ends cleared and most federal work for good, while the export control rules (ITAR and the EAR) count a permanent resident as a **US person**, so the useful move is to ask early whether citizenship is truly required. The layoff, the freelance years and a move into a lower-paid job family are the hard questions: **63% of hiring managers want a gap explained, but only 12% call it a significant negative**, and the fears behind "overqualified" (salary above budget 47%, leaving soon 43%) are what a short, true answer has to settle ([Resume Genius, 2026-07-30, vendor survey](https://resumegenius.com/blog/job-hunting/hiring-trends-report-2026)). Since **July 1, 2026, Virginia requires a pay range in job postings and bars questions about pay history** ([Va. Code 40.1-28.7:12](https://law.lis.virginia.gov/vacode/title40.1/chapter3/section40.1-28.7:12/)), and Washington, DC area median pay for most of the target job families sits between about **$104,000 and $133,000**, with support roles lower and the closest codes for AI, solutions and data architecture work above $150,000. Staffing agency calls add their own arithmetic: an hourly W2 rate needs about **1.35 times** a salary's hourly figure to match it, a right to represent should name one job, and Social Security numbers, birth dates and ID copies belong after the offer, in a year when US job scam reports to the FBI showed **$362.9 million in losses** ([FBI IC3, 2026-04](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf)). At the end, **90% of new hires who negotiated gained something, yet only 30% tried** ([ZipRecruiter, Q4 2025 survey](https://www.ziprecruiter-research.org/new-hires-survey-2025-q4)); background checks and Form I-9 follow fixed legal steps, and Virginia bans non-competes only below **$1,507.01 a week (about $78,365 a year)** or in jobs that earn overtime. Mandarin is usually listed as "a plus" and checked by an unannounced switch into Chinese, where Taiwan and mainland usage differ most in core computing words such as data (資料 versus 数据).
 
-*How to read this report. Every source was opened on 2026-12-23 unless its citation says "not opened". "Older" marks a source dated before 2025. Text marked **Draft** is a model answer or script a researcher wrote for this report, not a quote from any source. Words in [brackets] are facts only the candidate can supply, and each one must be true before it is said. Study tags say how often an item comes up: **More important** (most processes), **Less important** (some processes, or only in certain job families), **Can skip** (rare, or handled by the employer). Surveys run by companies that sell hiring products are labeled "vendor". Nothing here is legal, tax or investment advice.*
+*How to read this report. Every source was opened on 2026-12-23 unless its citation says "not opened". "Older" marks a source dated before 2025. Text marked **Draft** is a model answer or script a researcher wrote for this report, not a quote from any source. Words in [brackets] are facts only the candidate can supply, and each one must be true before it is said. Study tags say how often an item comes up: **More important** (most processes), **Less important** (some processes, or only in certain job families), **Can skip** (rare, or handled by the employer). Surveys run by companies that sell hiring products are labeled "vendor". Laws and regulations are cited to their official text as read on 2026-12-23. Nothing here is legal, tax or investment advice.*
 
 ## Only 35% pass a recruiter screen built to check limits
 
@@ -506,3 +506,90 @@ Thank-you notes have weak, old evidence but low cost. In a 2017 survey, **80% of
 **Follow-up after the promised date (More important).**
 
 > **Draft:** "Hello [name], I wanted to follow up on my [role] interview on [date]. I'm still very interested in the role. Could you share an update on the timing? [Optional: I have another offer with a deadline of (date), and I'd like to hear from you first.]"
+
+## Mandarin is usually a plus, checked by an unannounced switch
+
+### Where Mandarin helps near Northern Virginia
+
+Large Taiwanese and Chinese-linked employers list Mandarin as a bonus, not a requirement. TSMC Arizona's December 2026 planning engineer posting calls spoken and written Mandarin "a plus", expects regular contact with headquarters in Taiwan, offers 6 to 12 months of training in Taiwan, and requires on-site work in Phoenix ([TSMC, 2026-12-19](https://ro.careers.tsmc.com/job/Phoenix-2026-Corporate-Planning-Engineer-AZ-85083/1331901566/)). Foxconn Industrial Internet posted a remote US full stack role (C#, .NET, SQL Server, React) with "Bi-lingual in Mandarin (preferred)" ([bilingualjobs.io copy of the posting, 2026-09-29](https://bilingualjobs.io/jobs/software-engineer-foxconn-industrial-internet-a47bb2cec3b53864)), while Foxconn's large hiring is on site in Wisconsin, where it plans about 700 production jobs ([Urban Milwaukee, 2026-09-23](https://urbanmilwaukee.com/2026/09/23/foxconn-claims-it-will-add-700-jobs-in-wisconsin/)). Foxconn, Quanta, Wistron and Wiwynn interviewed more than 1,200 people at a Los Angeles hiring fair in October 2025, mostly Taiwanese students ([CNA, 2025-10-27](https://www.cna.com.tw/news/afe/202510270013.aspx)). East West Bank calls professional working proficiency in Mandarin or Cantonese a plus for a senior business analyst, and a copy of one of its data analytics postings shows $90,000 to $150,000 in Pasadena ([East West Bank, no date, not opened](https://careers-eastwestbank.icims.com/jobs/12594/senior-business-analyst/job); [Dice, no date, not opened](https://www.dice.com/job-detail/dd2d9a1a-9a30-45bf-bc0f-9e50f2b25b24)). The clearest "Mandarin required" jobs near Loudoun County were technician and project roles at small Ashburn data center service firms serving Chinese clients, often with travel ([Monmouth University listing, expired, not opened](https://www.monmouth.edu/career-development/job/data-center-it-operations-technician/); [Handshake, no date, not opened](https://app.joinhandshake.com/public/jobs/11296191)). No office in Northern Virginia was verified for any of the large firms. The legal frame explains the soft wording: the EEOC allows a foreign language requirement only when the job needs it ([EEOC, 2016-11-18, older](https://www.eeoc.gov/laws/guidance/eeoc-enforcement-guidance-national-origin-discrimination)), and a class action against TSMC alleges that its US postings use Mandarin to favor Asian and Taiwanese workers, which TSMC disputes ([Howington v. TSMC complaint, 2024-08-22, older](https://storage.courtlistener.com/recap/gov.uscourts.cand.435057/gov.uscourts.cand.435057.1.0.pdf)).
+
+### How these firms interview, and what to ask them
+
+None of these companies publishes a full US interview process, and the evidence is anonymous candidate reports: a recruiter or HR screen, a hiring manager round, then technical or panel rounds. Reviewers describe a TikTok interview held entirely in Mandarin without warning, a Foxconn hiring manager interview held in Mandarin, and a Foxconn interviewer who asked the candidate to talk in Chinese ([Glassdoor, TikTok, not opened](https://www.glassdoor.co.in/Interview/TikTok-Interview-E2230881-RVW103328533.htm); [Glassdoor, Foxconn, not opened](https://www.glassdoor.ie/Interview/Foxconn-Interview-E42401-RVW103581155.htm)); TikTok's engineering process is described as two to three 45-minute technical interviews over 4 to 12 weeks ([Exponent, no date, not opened](https://www.tryexponent.com/blog/tiktok-interview-process)), and TSMC's as a recruiter screen, a one-hour technical interview with the hiring manager and sometimes a panel ([Glassdoor, TSMC, not opened](https://www.glassdoor.com.au/Interview/TSMC-Wet-Process-Engineer-Interview-Questions-EI_IE4130.0,4_KO5,25.htm)). Questions about age, marriage and family are routine in HR rounds in Taiwan and China but risky for the employer in a US interview, and US Chinese-language press has warned Taiwanese firms that Mandarin-only meetings and documents feature in discrimination suits ([World Journal, 2025-12-21](https://www.worldjournal.com/wj/story/122693/9216846); [Business Weekly, 2025-07-03, sponsored by a law firm](https://www.businessweekly.com.tw/international/indep/1005696)). Reports of long hours and late meetings across time zones recur in anonymous posts about TikTok ([Blind, no date, not opened](https://www.teamblind.com/post/how-is-it-as-a-us-based-tiktok-employee-working-with-employees-in-china-rgouf7u0)), so the questions worth asking at these firms are the meeting language, the overlap with headquarters' time zone, on-call duty and any training trips. The term 996 (9 a.m. to 9 p.m., six days a week) is worth recognizing if it comes up ([Chinese Wikipedia, 996, living page](https://zh.wikipedia.org/wiki/996%E5%B7%A5%E4%BD%9C%E5%88%B6)).
+
+### "Professional working proficiency" means about ILR level 3
+
+Job ads borrow their language levels from the US government's ILR scale, where level 2 is limited working proficiency, **level 3 is general professional proficiency**, level 4 advanced professional and level 5 functionally native ([ILR, no date](https://www.govtilr.org/Skills/ILRscale2.htm)). LinkedIn's five labels (elementary, limited working, professional working, full professional, native or bilingual) follow the same names ([Microsoft Learn, no date, not opened](https://learn.microsoft.com/en-us/linkedin/shared/references/fields/languages)), so "professional working proficiency" in an ad most likely means about ILR 3, and "native or bilingual" means ILR 5. Formal tests appear mainly for customer-facing roles; only Language Testing International issues official ACTFL ratings ([ACTFL, no date](https://www.actfl.org/use-of-actfl-proficiency-guidelines-and-issuing-of-official-actfl-tests)), and short AI-scored or online tests are sold to employers ([SHRM, no date, not opened](https://www.shrm.org/resourcesandtools/hr-topics/technology/pages/technology-is-changing-language-skills-assessments-training.aspx)). For professional roles the check is usually informal: the interviewer switches to Mandarin. For a fluent speaker, the weak spots are technical vocabulary after years of working in English, reading and writing the other script, and the other region's terms.
+
+### Taiwan and mainland terms differ most in core computing words
+
+Core computing words mostly differ between Taiwan usage (Traditional characters) and mainland usage (Simplified characters): data is 資料 zīliào in Taiwan and 数据 shùjù on the mainland, program is 程式 chéngshì against 程序 chéngxù, and project is 專案 zhuān'àn against 项目 xiàngmù ([Chinese Wikipedia, Module:CGroup/IT, living page, community source](https://zh.wikipedia.org/wiki/Module:CGroup/IT)). Supply chain and data center words mostly share characters, with splits such as UPS ([Delta Taiwan, no date](https://www.deltaww.com/zh-TW/products/27); [Delta mainland brochure, 2016, older](https://www.deltapowersolutions.com/media/download/Brochure-InfraSuite-and-UPS-zh-cn.pdf)). AI terms are still settling; mainland sources began using 词元 as a trial name for a model token in March 2026 ([Guangming Daily, 2026-03-26](https://m.gmw.cn/2026-03/26/content_38671137.htm)). Mixing English terms into Chinese speech (中英夾雜) is common in tech workplaces ([Chinese Wikipedia, living page](https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8B%B1%E5%A4%BE%E9%9B%9C)), so saying "API" or "log" in English is normal. The pairs below come from community conversion lists, not from official term databases (Taiwan's NAER and the mainland's termonline were not checked), so a native speaker of each variety should confirm them. Tag: **More important** at Taiwanese or Chinese firms, **Can skip** elsewhere.
+
+| English | Taiwan | Mainland |
+|---|---|---|
+| data | 資料 | 数据 |
+| database | 資料庫 | 数据库 |
+| data warehouse | 資料倉儲 | 数据仓库 |
+| program | 程式 | 程序 |
+| code | 程式碼 | 代码 |
+| algorithm | 演算法 | 算法 |
+| software | 軟體 | 软件 |
+| network | 網路 | 网络 |
+| server | 伺服器 | 服务器 |
+| cloud computing | 雲端運算 | 云计算 |
+| API | 應用程式介面 | 应用程序接口 |
+| debugging | 除錯, 偵錯 | 调试 |
+| log file | 紀錄檔 | 日志 |
+| AI | 人工智慧 | 人工智能 |
+| large language model | 大型語言模型 | 大语言模型, 大模型 |
+| AI agent | AI 代理, 代理程式 | 智能体 |
+| chip | 晶片 | 芯片 |
+| technical support | 技術支援 | 技术支持 |
+| project | 專案 | 项目 |
+| quality | 品質 | 质量 |
+| information | 資訊 | 信息 |
+| user | 使用者 | 用户 |
+| file | 檔案 | 文件 |
+| document | 文件 | 文档 |
+| optimization | 最佳化 | 优化 |
+| stakeholder | 利害關係人 | 利益相关者 |
+| data center | 資料中心 | 数据中心 |
+| UPS | 不斷電系統 | 不间断电源 |
+| cooling | 散熱 | 制冷 |
+
+Some words are the same in both and differ only in script, such as machine learning (機器學習 / 机器学习), fine-tuning (微調 / 微调), retrieval-augmented generation (檢索增強生成 / 检索增强生成), supply chain management (供應鏈管理 / 供应链管理), procurement (採購 / 采购), supplier (供應商 / 供应商), rack (機櫃 / 机柜) and root cause analysis (根本原因分析). Note the trap in the table: 文件 means "document" in Taiwan but "file" on the mainland.
+
+### Practice phrases in both varieties
+
+No published source of model Mandarin interview phrasing was found, so these are a researcher's drafts built from the vocabulary above; 〇 marks a blank to fill with a true fact. Use Taiwan wording by default with a Taiwanese firm, and switch the key words for a mainland-run team; a mainland accent is not needed.
+
+| Situation (tag) | Taiwan (Draft) | Mainland (Draft) |
+|---|---|---|
+| Self-introduction (More important) | 您好，我是〇〇。我有大約〇年的工作經驗，主要用 Python 和 SQL 處理資料，也做過雲端平台和大型語言模型的應用。 | 您好，我叫〇〇。我有〇年左右的工作经验，主要用 Python 和 SQL 做数据处理，也做过云平台和大模型相关的应用。 |
+| Describing a project (More important) | 我之前負責一個專案，目標是把每天的報表從手動改成自動化。我負責設計資料流程和寫程式，最後把處理時間從〇〇縮短到〇〇。 | 我之前负责过一个项目，目标是把每天的报表从手动改成自动化。我负责设计数据流程和写代码，最后把处理时间从〇〇缩短到〇〇。 |
+| Walking through a support case (More important for support) | 我會先確認客戶的環境和錯誤訊息，再看 log 找出根本原因，最後提出解決方法。 | 我会先确认客户的环境和错误信息，再看日志找到根本原因，最后给出解决方案。 |
+| Saying you have not done it (More important) | 這部分我還沒有實際做過，不過我的理解是……。如果真的遇到，我會先查官方文件，再跟團隊確認。 | 这部分我还没有实际做过，不过我的理解是……。如果真的遇到，我会先查官方文档，再跟团队确认。 |
+| Asking to answer technical parts in English (Less important) | 技術的部分我可以用英文回答嗎？有些專有名詞我比較習慣用英文。 | 技术部分我可以用英文回答吗？有些专业术语我更习惯用英文。 |
+| Asking about meeting language and time zones (More important) | 請問團隊平常開會用中文還是英文？跟台灣總部開會大概是美東時間幾點？ | 请问团队平时开会用中文还是英文？跟总部那边开会一般是美东时间几点？ |
+| Asking about hours, on-call and training trips (More important) | 想了解一下這個職位平常的工作時間，會需要輪值或配合時差開會嗎？需要到台灣受訓嗎？大概多久？ | 想了解一下这个职位平时的工作时间，会需要值班或者配合时差开会吗？需要去总部培训吗？大概多长时间？ |
+| Steering away from a personal question (More important) | 不好意思，這部分我想先保留。我可以多分享一下跟這個職位有關的經驗，例如我在〇〇專案做的事情。 | 不好意思，这个我想先保留。我可以多分享一下跟这个职位相关的经验，比如我在〇〇项目里做的事情。 |
+| Flagging a Taiwan word to a mainland interviewer (Less important) | 不好意思，我比較習慣台灣的說法，像「資料庫」就是「數據庫」。 | (same sentence) |
+
+### A green card holder is a US person for export and data rules
+
+At chip, AI and data firms with Chinese ties, a "US person" question can be lawful, and the answer favors a green card holder. The Commerce Department's deemed export rules apply to every foreign national except permanent residents, citizens and protected persons ([BIS, 2025-07](https://www.bis.gov/media/documents/deemed-exports-faqs.pdf)). The Justice Department's Data Security Program, which since April 2025 has limited access to bulk US sensitive personal data by countries of concern including China, excludes US persons from its automatic "covered person" categories ([DOJ NSD FAQ, 2025-09-24](https://www.justice.gov/nsd/media/1415006/dl)), and university summaries state that a US person there includes a lawful permanent resident ([Georgia Tech, no date, not opened](https://generalcounsel.gatech.edu/faqs-doj-sensitive-data-rule)). At TikTok it is worth asking which entity a role sits in, since US user data and the algorithm moved to the majority-American TikTok USDS Joint Venture in January 2026 ([TikTok USDS Joint Venture, 2026-01-23](https://newsroom.tiktok.com/announcement-from-the-new-tiktok-usds-joint-venture-llc?lang=en)). Rules that cut Chinese firms' US sales are a job stability question for a final round: the FCC banned new DJI drone models in December 2025 ([Wikipedia, DJI, living page](https://en.wikipedia.org/wiki/DJI)), and the House passed a chip export bill 331 to 0 on December 21, 2026, after the Senate, with signing not confirmed ([Wikipedia, US export controls on advanced computing, living page](https://en.wikipedia.org/wiki/United_States_New_Export_Controls_on_Advanced_Computing_and_Semiconductors_to_China)).
+
+| Item | Tag | How often it comes up |
+|---|---|---|
+| Self-introduction and one project story in Mandarin | More important | Any interview at a Taiwanese or Chinese firm |
+| Switching key terms between Taiwan and mainland usage | More important | Mainland-facing teams |
+| Reading and writing the other script | Less important | Written tests and documents |
+| Language level labels (ILR and LinkedIn) | Less important | Job ads and profiles |
+| Redirecting personal questions politely | More important | HR rounds at these firms |
+| US person status under export and data rules | Less important | Chip, AI and data security roles |
+
+## Conclusion
+
+The $80,000 to $150,000 band sits just above three lines that protect lower-paid workers: the $75,000 point where the FCRA's seven-year limit stops applying, Virginia's non-compete threshold of about $78,365, and the $27.63-an-hour overtime exemption for computer professionals. A candidate in this band therefore gets fewer automatic protections exactly where the paperwork gets heavier, which makes the background check consent, the non-compete, the invention clause and the overtime terms worth reading line by line; the one strong exception is that an overtime-eligible role cannot carry an enforceable non-compete at any pay. Nearly every Virginia protection discussed here (posted ranges, the pay history ban, sealed records, severance for non-competes) took effect on July 1, 2026, so recruiters trained before then, and agencies working from out-of-state scripts, may still ask the old questions; knowing the rule well enough to decline politely is a skill, not a confrontation.
+
+The profile's difficult points are mostly documentation problems, not judgment problems. Layoff wording must match what records and references will show, freelance work since 2023 needs invoices or tax records because the 2026 1099 threshold leaves gaps, and the only limit that no answer can change is citizenship for clearance work, while the ITAR and EAR rule quietly reopens export-controlled roles that recruiters often close by mistake. Mandarin adds the most value where a job talks to headquarters every day, and the skill to practice is switching vocabulary and script between Taiwan and mainland usage, not general fluency. Finally, the evidence is weakest where advice is loudest: how often specific screen questions are asked, whether thank-you notes change outcomes, and how long employers give experienced hires to decide all rest on old or vendor surveys, so preparation time is better spent on what law and large datasets support, which is the screen basics, the pay range, the agency math and the paperwork.
