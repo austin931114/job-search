@@ -8,6 +8,7 @@
 **Sources:** 3 Glassdoor reviews with dates (read as search summaries), plus a search summary of other Kin engineering and product reviews from 2019 to 2026 whose count was not shown, 0 Blind posts, 0 Reddit threads, 0 LeetCode Discuss posts, 0 1point3acres or other Mandarin posts, 0 other candidate reports, 9 employer pages, 4 news and other (3 dated candidate reports in all, 1 of them from 2025 or 2026)
 **Audiences covered:** recruiter-screen, hiring-manager, peer-tech, panel-mixed
 **Evidence strength:** Weak: the posting names the kinds of interviews and a skills assessment but not their order or content; no report covers revenue operations; the AI agent work is well described by Kin's posting and a vendor case study. Mandarin sources searched 2026-12-23, none found.
+**Closes:** 2027-01-11 (as of 2026-12-22; tracker note).
 
 ## The 15-minute version (More important)
 
@@ -105,8 +106,12 @@ In order of importance:
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: structured written summaries are required.
 - More important: [Tableau and Looker](../../site/subject.html?id=looker) `looker` and [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: Looker and the CRM are named.
 - More important: [Sales, revenue and growth operations interviews, round by round](../../site/subject.html?id=rounds-revops) `rounds-revops`: how these loops run elsewhere.
+- More important: [Before any online test: the rules, the setup and the pace](../../site/subject.html?id=oa-start) `oa-start`: the posting promises a skills assessment; ask which kind.
 - Less important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops`, [The sales operations case](../../site/subject.html?id=ops-case) `ops-case`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`, [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`; no reports either way.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: it has a sentence for Kin, the combined ratio and the NAIC bulletin on AI.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting asks for 0 to 2 years, so expect "why this level?"
+- Less important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: measuring an AI rollout, for the agent health numbers.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:

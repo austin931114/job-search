@@ -131,11 +131,15 @@ In order of importance:
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: first order to production.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`, [First reply, updates and handover](../../site/subject.html?id=reply) `reply` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: runbooks, Help Center articles, customer replies.
 - More important: [Solutions engineer interviews, round by round](../../site/subject.html?id=rounds-solutions) `rounds-solutions`.
+- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the 15-minute hiring manager intro, step 1 of 6.
+- More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: onboarding from first order to production is named; an onboarding plan.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: a fleet outage case; no reports either way.
 - Less important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag` and [Does the AI work? Test sets and graders](../../site/subject.html?id=aieval) `aieval`: for the AI support tooling.
 - Less important: [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [DNS](../../site/subject.html?id=dns) `dns`, [HTTP: methods, headers and status codes](../../site/subject.html?id=http) `http`.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
 - Less important: [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: the role is post-sales and the printed loop has no sales step, but the cross-team interview's team is not named, so a customer objection or a handoff with Sales could still come up; no reports either way (as of 2026-12-11; [1]).
+- Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: the posting does not say whether AI tools are allowed in the take-home; ask.
+- Less important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: for "why IoT connectivity now?" in the executive round.
 - Can skip: [The mock demo](../../site/subject.html?id=demo) `demo`: the printed loop has no demo step (as of 2026-12-11; [1]).
 
 Missing from the site:

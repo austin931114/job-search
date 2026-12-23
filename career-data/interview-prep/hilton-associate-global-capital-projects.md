@@ -102,15 +102,19 @@ In order of importance:
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: risks and changes on renovations.
 - More important: [Budget and earned value](../../site/subject.html?id=pm-budget) `pm-budget`: forecasting a budget; earned value itself is not in the posting.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: behavioral answers with numbers.
+- More important: [The owner's side of capital projects](../../site/subject.html?id=pm-capital) `pm-capital`: closeout is named in the posting; who signs what, and work in an occupied building.
+- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: why Hilton and a question about hospitality are reported at the recruiter prescreen.
 - Less important: [Change orders and cost reports](../../site/subject.html?id=changes) `changes`: contractor change orders on renovations; the posting does not name them.
 - Less important: [Construction bids and subcontracts](../../site/subject.html?id=bids) `bids`: comparing contractor bids fairly.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: invoices against purchase orders.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`: the one-way video some Hilton jobs use.
 - Less important: [Program manager interviews, employer by employer](../../site/subject.html?id=rounds-pm) `rounds-pm`: general program manager rounds; no Hilton entry.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the headquarters plan and the workplace ranking.
+- Less important: [Construction and engineering](../../site/subject.html?id=ind-build) `ind-build`: it has a sentence for this team's office projects; contract types and lead times.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no facilities, real estate, construction or procurement work yet.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no Hilton report mentions coding, and the posting asks for none.
 
-Missing from the site: office occupancy and utilization analysis (seats, peak and average use, desk ratios), a named duty; move management and closeout (punch list, move readiness, handoff to Workplace Services), named in the posting; how corporate real estate, workplace services and capital projects teams split the work.
+Missing from the site: office occupancy and utilization analysis (seats, peak and average use, desk ratios), a named duty; move management (move readiness, handoff to Workplace Services), named in the posting; how corporate real estate, workplace services and capital projects teams split the work. Now on the site: closeout and the punch list in [The owner's side of capital projects](../../site/subject.html?id=pm-capital).
 
 ## Gaps and how to answer them (Less important)
 

@@ -102,12 +102,16 @@ In order of importance:
 - More important: [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding`: driving user adoption, named in the posting.
 - More important: [Walk me through your project](../../site/subject.html?id=project) `project` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: the behavioral follow-ups.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: present to technical and non-technical people, named in the posting.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: the posting prefers Foundry or AIP, and the form asked about Foundry.
+- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting names AI solutions, adoption and measuring the value delivered.
 - Less important: [Data modeling](../../site/subject.html?id=model) `model`: the posting prefers modeling experience; no reports either way.
 - Less important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: deployment governance, surfacing risks.
 - Less important: [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde) `rounds-fde`: how Palantir-style loops run.
+- Less important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: one strategist owns a client's delivery end to end; no reports either way.
+- Less important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: the site files Ethicrithm here and gives it one sentence; the rest is public sector money.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
-Missing from the site: Palantir Foundry and AIP basics (how data, logic and apps fit together in Foundry); the site's "Foundry" pages are about Microsoft Foundry, a different product. Also no subject covers the learning round (learn an unfamiliar query language during the interview).
+Missing from the site: Palantir Foundry and AIP basics (how data, logic and apps fit together in Foundry). The site names them only in passing, in [Forward deployed interviews, round by round](../../site/subject.html?id=rounds-fde); its other "Foundry" pages are about Microsoft Foundry, a different product. Now on the site: the learning round (learn an unfamiliar query language during the interview) in [Explain it in plain words](../../site/subject.html?id=explain), with the exercise "A query language you have never seen".
 
 ## Gaps and how to answer them (Less important)
 

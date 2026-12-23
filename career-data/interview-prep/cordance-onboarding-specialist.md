@@ -5,7 +5,7 @@
 **Report:** [195](../reports/195-cordance-2026-12-23.md)
 **Tracker:** #195, score 3.6/5, status Applied, applied 2026-12-23 (as of 2026-12-23; [18] [19])
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (Cordance Group, all for other roles, all read as search summaries, none in full), Blind posts not searched, Reddit threads not searched, LeetCode Discuss posts not searched, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports (one Indeed search and one search for Aldrich Web Solutions on any site found none), 11 employer pages (4 Cordance, 7 Aldrich Web Solutions), 5 news and other (4 candidate reports in all, 3 of them from 2025 or 2026). Also 3 local sources: the evaluation report, the tracker and the research notes.
+**Sources:** 4 Glassdoor reviews (Cordance Group; none for onboarding, support or Aldrich; all read as search summaries, none in full), Blind posts not searched, Reddit threads not searched, LeetCode Discuss posts not searched, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports (one Indeed search and one search for Aldrich Web Solutions on any site found none), 11 employer pages (4 Cordance, 7 Aldrich Web Solutions), 5 news and other (4 candidate reports in all, 3 of them from 2025 or 2026). Also 3 local sources: the evaluation report, the tracker and the research notes.
 **Audiences covered:** recruiter-screen, hiring-manager, executive (all three seen only in other Cordance roles); peer and panel rounds not reported
 **Evidence strength:** Weak: neither Cordance nor Aldrich publishes interview steps, the only reports are 4 Glassdoor search summaries for other Cordance roles (3 from 2026, none for onboarding, implementation, support or Aldrich), and the business unit this job serves is an inference.
 
@@ -39,26 +39,27 @@ Typical: not published by Cordance or Aldrich (as of 2026-12-23; [4] [7]). Other
 
 ### HR or recruiter screen (More important)
 - What they probe: background and motivation, from the Cordance Group reports ([17]) [candidate reports only]; pay, because none is posted and the form asks for your expectations (as of 2026-12-23; [1]).
-- Reported, paraphrased: tell us about your background (Customer Success Manager, Boston, review dated 2026-06-09; [17]) [candidate reports only]. The April 2026 HR interviewer could say little beyond the company and the general role ([17]) [candidate reports only], so bring your own questions about the team and the product.
+- Reported, paraphrased: your background (Customer Success Manager, Boston, review dated 2026-06-09; the review does not say which round asked it; [17]) [candidate reports only]. The April 2026 HR interviewer could say little beyond the company and the general role ([17]) [candidate reports only], so bring your own questions about the team and the product.
+- Follow-up depth: not reported. The April 2026 report says only "no follow-up", which may mean no follow-up questions or no word after the call ([17]) [candidate reports only].
 - Employer prep pages: none; Cordance and Aldrich publish nothing about this round ([4] [7]).
-- Follow-up depth: not reported. The April 2026 report mentions no follow-up after the call ([17]) [candidate reports only].
 - Likely [inferred from JD]: why onboarding; which product (ask them); remote work with distributed teams, which the posting names ([1]).
 - A strong answer: a 60-second introduction that leads with implementation-type work: requirements turned into specs as technical lead and product owner, data imports and API integrations, and the AI work that fits the posting's AI literacy line ([18]).
 
 ### Hiring manager (More important)
-- Reported, paraphrased: your approach to customer success (probably the Customer Success Manager review dated 2026-06-09; [17]) [candidate reports only].
-- Likely [inferred from JD]: walk me through an implementation from requirements to go-live; how you run several at once; a data import that failed and how you found why; a change request outside the agreed scope; how you would measure launch readiness and customer satisfaction; how you check AI-generated technical steps before you advise a customer ([1] [18]).
-- Employer prep pages: none ([4] [7]).
+- Reported, paraphrased: your approach to customer success (Customer Success Manager, Boston, review dated 2026-06-09; the round is not stated, so it may come here or in the HR screen; [17]) [candidate reports only].
 - Follow-up depth: not reported.
+- Employer prep pages: none ([4] [7]).
+- Likely [inferred from JD]: walk me through an implementation from requirements to go-live; how you run several at once; a data import that failed and how you found why; a change request outside the agreed scope; how you would measure launch readiness and customer satisfaction; how you check AI-generated technical steps before you advise a customer ([1] [18]).
 - A strong answer:
   - Your approach in one line: agree on success criteria at kickoff, get the customer to first value early, and close with a post-launch review that hands the customer to support ([1]).
   - A data import story with a number: [Data Accuracy] Lost rows in the Proptimal extraction pipeline (from 40 rows read to all 301; [18]).
   - AI literacy: how you test AI output before anyone relies on it, from [Agentic] Human-in-the-loop LLM agent at Proptimal ([1] [18]).
 
 ### Executive talk or scenario (More important)
-- Reported, paraphrased: how you approach change management when teams are resistant or unsure (a President-level loop in Raleigh, through a hiring agency, date not shown; it ended with the COO; [17]) [candidate reports only]. Whether this role meets an executive is not reported.
-- Possible scenarios [inferred from JD]: a launch slipping in week 8 of 12 because the distributor's pricing data is not ready; a customer who asks for punchout to its purchasing system when the agreed scope does not include it ([1] [8]).
+- Reported, paraphrased: how you approach change management when teams are resistant or unsure (a President-level loop in Raleigh, through a hiring agency, date not shown; the loop ended with the COO, and the summary does not say which call asked it; [17]) [candidate reports only]. Whether this role meets an executive is not reported.
 - Follow-up depth: not reported.
+- Employer prep pages: none ([4] [7]).
+- Possible scenarios [inferred from JD]: a launch slipping in week 8 of 12 because the distributor's pricing data is not ready; a customer who asks for punchout to its purchasing system when the agreed scope does not include it ([1] [8]).
 - A strong answer [inferred from JD]: for resistance, find out why, bring in one respected user per team early, train on their real tasks, measure use, and fix the first complaints fast. For scope, write the request down, say what it costs in time, give options (a later phase, a change order, or a trade), and let the customer's sponsor decide.
 
 ### Prepare: a 12-week launch plan for a distributor (More important)
@@ -145,7 +146,7 @@ In order of importance:
 - Can skip: none; no source shows a round that leaves a topic out.
 
 Missing from the site (checked 2026-12-23 with a grep of site/data/subjects.js and the subject id list, and of the guide texts behind the subjects):
-- Distributor ecommerce tied to an ERP: a B2B web store that shows each buyer its own contract prices and live stock from the ERP, sends web orders into the ERP, and offers punchout and PIM product data. No match for punchout, PIM, distributor or B2B store; `products` covers ERP order-to-cash in SAP and NetSuite records, not the web store side.
+- Distributor ecommerce tied to an ERP: a B2B web store that shows each buyer its own contract prices and live stock from the ERP, sends web orders into the ERP, and offers punchout and PIM product data. No match for punchout, PIM or B2B store, and the 3 hits for distributor are about other things; `products` covers ERP order-to-cash in SAP and NetSuite records, not the web store side.
 - Epicor Prophet 21, TrulinX and Acumatica, the three ERPs Aldrich integrates with: no match for any of them.
 - Online invoice payment portals: paying open invoices online, partial payments, automated dunning emails for past-due invoices, and posting payments back to the ERP. No match for dunning or an invoice portal.
 - Asana and Monday.com, two of the three project tools the posting names: no match (`worktools` covers Jira).
@@ -157,7 +158,7 @@ Missing from the site (checked 2026-12-23 with a grep of site/data/subjects.js a
 - Salesforce, HubSpot or NetSuite (partial; [18]): "I've built backend APIs and Spark ETL from OAuth REST APIs, but not with these three. The steps carry over: map the fields, match on a key, load a test batch, and check the counts."
 - Asana, Jira or Monday.com (missing; [18]): say plainly that you have not used them, and that you would learn the team's tool in the first week.
 - PMP or CSM certificate (missing, a plus; [18]): you hold neither; there is nothing to study for the interview.
-- Pay is not posted, and onboarding roles at small vertical software businesses may pay below your floor ([18]): ask for the range in the first call.
+- Pay is not posted, and the evaluation warns that onboarding roles at small vertical software businesses may pay less ([18]): ask for the range in the first call.
 
 ## Sources (Can skip)
 

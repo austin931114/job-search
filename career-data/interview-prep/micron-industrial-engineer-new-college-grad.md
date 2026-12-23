@@ -106,15 +106,19 @@ In order of importance:
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: one programming language is required.
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash` and [Power BI](../../site/subject.html?id=powerbi) `powerbi`: dashboards and Power BI or Tableau are named.
 - More important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes`: ETL pipelines are named.
+- More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: one Micron IE online assessment had reasoning questions of the IQ test kind; a test-prep vendor claims SHL.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`: common in IE work; not named in the posting.
 - Less important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: agentic AI is a preferred skill.
 - Less important: [Data quality](../../site/subject.html?id=quality) `quality` and [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: for root cause work on 24/7 systems.
+- Less important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: a prep site says HackerRank, 60 to 90 minutes; Micron has not confirmed it, and SQL and Python are required.
+- Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: its table has a row for this Manassas job; for "why Micron".
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a new college grad job with work years behind you can bring "overqualified".
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
 - Discrete-event simulation of a tool group: the posting names simulation; `ie` covers tool counts, critical ratio and control charts, not building a simulation.
-- Queue-time limits and how a fab manages them: named in the posting; no subject covers them (keyword check, 2026-12-23).
-- Semiconductor memory basics (DRAM versus NAND, the front-end process flow): `fab` covers cleanrooms, wafers and tool installs only.
+- Now on the site: queue-time limits and how a fab manages them, a More important part of [Industrial engineering: bottlenecks, dispatching, lean and SPC](../../site/subject.html?id=ie).
+- Semiconductor memory basics (DRAM versus NAND, the front-end process flow): `fab` covers cleanrooms, wafers and tool installs only. Now on the site: what Manassas makes (DDR4 and LPDDR4) and why memory is scarce in 2026, in [Cloud, data centers and chips](../../site/subject.html?id=ind-dc).
 
 ## Gaps and how to answer them (Less important)
 

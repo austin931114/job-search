@@ -113,14 +113,18 @@ In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: preferred; no reports either way.
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: preferred; no reports either way.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: concrete examples, which Legrand asks for.
+- More important: [Supply chain cases out loud](../../site/subject.html?id=sc-case) `sc-case`: a case prepared and presented on site appears in 2 of 10 reports.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: why freight cost moved.
 - Less important: [Construction bids and subcontracts](../../site/subject.html?id=bids) `bids`: leveling bids before comparing, the same idea as carrier bid analysis.
 - Less important: [Delivery and capacity forecasts](../../site/subject.html?id=dc-forecast) `dc-forecast`: monthly forecasting and checking a forecast.
 - Less important: [MRP, shortages and expediting](../../site/subject.html?id=mrp) `mrp`: expedites and shortages from the plant side.
 - Less important: [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: the site's table includes Legrand.
+- Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: for "why Legrand": it has a sentence on Legrand's data center sales.
+- Less important: [Demand forecasting and S&OP](../../site/subject.html?id=demand) `demand`: monthly forecasting, and how to score a forecast.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no transportation job yet.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: none of 10 Legrand reports mentions coding, and the posting asks for no programming beyond SQL or Access.
 
-Missing from the site: how a TMS and a freight audit and payment provider structure the data (tender, rating, invoice, audit exceptions), named in the posting; a lane and mode optimization case (consolidation, the LTL to truckload break-even); fuel surcharge programs, named in the posting; carrier award scenarios in an RFP.
+Missing from the site: how a TMS and a freight audit and payment provider structure the data (tender, rating, invoice, audit exceptions), named in the posting. Now on the site: a lane and mode savings case (consolidation, LTL against truckload), fuel surcharges, and carrier bids with lane awards, in [Freight cost analysis](../../site/subject.html?id=freight).
 
 ## Gaps and how to answer them (Less important)
 

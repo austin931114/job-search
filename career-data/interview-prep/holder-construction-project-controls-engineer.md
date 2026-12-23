@@ -101,15 +101,19 @@ In order of importance:
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: the posting asks you to mind company and project risk.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: conflict with an outside party, calmly.
 - More important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: why construction is asked in most reports.
+- More important: [Cost forecasting, billing and month-end](../../site/subject.html?id=pm-forecast) `pm-forecast`: cost projections and owner billing are named; it works a cash flow check and over and under billing.
+- More important: [Construction and engineering](../../site/subject.html?id=ind-build) `ind-build`: why Holder and why construction are asked; it has a sentence for Holder and the data center market.
+- More important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a move into construction, and "why construction" comes up in most reports.
 - Less important: [Delays and recovery schedules](../../site/subject.html?id=delay) `delay`: late equipment and its cost.
 - Less important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: schedule basics for change time impact.
 - Less important: [Primavera P6 schedules](../../site/subject.html?id=p6) `p6`: Holder's schedulers use it; not named for this job; no reports either way.
 - Less important: [Construction bids and subcontracts](../../site/subject.html?id=bids) `bids`: how subcontracts are bought.
 - Less important: [Data center and colocation basics](../../site/subject.html?id=dc-basics) `dc-basics`: vocabulary for the MEP scope.
 - Less important: [Data center interviews](../../site/subject.html?id=rounds-dc) `rounds-dc`: what planners are asked elsewhere.
+- Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the drug test and background screening after the offer.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: no Holder report from 2009 to 2026 mentions coding (report 016).
 
-Missing from the site: Holder's change document names (COR, SCO, PCCO) and how they map to Procore change events, named in the sister posting; MEP manifest billing (what the manifest lists, how billing is checked), named in this posting; a worked cash flow discrepancy exercise, the one reported technical question.
+Missing from the site: Holder's change document names (COR, SCO, PCCO) and how they map to Procore change events, named in the sister posting; MEP manifest billing (what the manifest lists, how billing is checked), named in this posting. Now on the site: a worked cash flow discrepancy exercise, the one reported technical question, in [Cost forecasting, billing and month-end](../../site/subject.html?id=pm-forecast) (the worked example "one late delivery").
 
 ## Gaps and how to answer them (Less important)
 

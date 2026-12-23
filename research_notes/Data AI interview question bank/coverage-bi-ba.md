@@ -786,3 +786,140 @@ Ranked by Missing plus Shallow rows, with ties broken by Missing rows. The chain
 - Closed in full: section 2 (ba-user-stories), the BI-029 part of section 13 (new:metrics) and its BI-134 part (analysis-framing).
 - Closed except BI-159: section 6 (agile-jira).
 - Closed except BI-119: section 8 (ba-requirements).
+
+## 6. Final, after the second pass (2026-12-23)
+
+### What was checked
+
+The 40 rows that section 5 left not Covered (37 Shallow, 3 Missing) were scored again against the site files as they stood after the second pass. Nothing in `site/` was changed by this check.
+
+- **Read in full for this pass:**
+  - quiz items `dai-ex-01` to `dai-ex-12` at the end of `site/data/q/excel.js`;
+  - quiz items `dai-bi-01` to `dai-bi-16` at the end of `site/data/q/bi.js`;
+  - the follow-ups (next) of the bi guide topics powerbi, service, tableau and dashboard in `site/data/interview/bi-topics-3.js`;
+  - the analytics guide topics ba-push, ba-notready, ba-leaders and ba-process, and the gathering and workflow parts now in ba-jira, plus the velocity and capacity follow-up in ba-scrum.
+- **Rules:** the same as before. A row is Covered only if every follow-up it reports is answered.
+- **Role tags:** the new dai-ex and dai-bi items carry both analyst and bi-ae. The analytics guide carries analyst and data-ai, so the pooled rows it answers (BI-090, BI-091) now lack `bi-ae`.
+
+### Counts
+
+| Score | First pass | Section 5 | Final |
+|---|---|---|---|
+| Covered | 50 (48%) | 65 (62%) | 102 (97%) |
+| Shallow | 46 (44%) | 37 (35%) | 3 (3%) |
+| Missing | 9 (9%) | 3 (3%) | 0 |
+
+**Role tags, final:**
+
+| Tag status | Rows |
+|---|---|
+| Best item lacks `analyst` | 16 (38 in section 5): BI-073, 074, 078, 081, 087, 092, 096, 098, 101, 129, 131, 136, 139, 143, 147, 151 |
+| Best item lacks `bi-ae` | 2: BI-090 and BI-091 |
+| n/a | 2 |
+| No change needed | 85 |
+
+### The 40 rows section 5 left not Covered
+
+| ID | Section 5 | Final | Item |
+|---|---|---|---|
+| BI-043 | Shallow | Covered | IT bi#tableau (next: "Do you work mainly in Tableau or Power BI?", with scale) |
+| BI-066 | Shallow | Covered | Q dai-bi-05 (remove top rows, then promote headers, then check types), Q bi-01, Q bi-02 |
+| BI-071 | Shallow | Covered | IT bi#tableau (next: Power BI or Tableau for modeling), Q dai-bi-16 |
+| BI-072 | Shallow | Covered | IT bi#powerbi (next: fixed or dynamic RLS), Q dai-bi-08 (mapping table, security group, Test as role) |
+| BI-075 | Shallow | Covered | Q dai-bi-01 (a column showing the grand total, and context transition), IT bi#powerbi (next: percent of total with REMOVEFILTERS) |
+| BI-077 | Shallow | Covered | IT bi#service (next: gateway setup; personal or standard), Q dai-bi-12 (names must match) |
+| BI-079 | Shallow | Covered | Q dai-bi-06 (many-to-many at a higher grain, limited relationship, the fix), IT bi#powerbi (next: two-way filters), IT dataeng#bridge |
+| BI-080 | Shallow | Covered | Q dai-bi-07 (cardinality types, LEFT OUTER JOIN from the many side, the blank row) |
+| BI-082 | Missing | Covered | Q dai-bi-02 (calculation groups and SELECTEDMEASURE) |
+| BI-083 | Missing | Covered | Q dai-ex-12 (a calculated field works on sums), IT bi#powerbi (next: measure or calculated field) |
+| BI-084 | Shallow | Covered | IT bi#powerbi (next: TOTALMTD and DATESMTD), Q dai-bi-03 (a partial month against last year) |
+| BI-085 | Shallow | Covered | Q dai-bi-04 (RANKX within the region, ties, blanks and negative profits) |
+| BI-090 | Shallow | Covered | IT analytics#ba-leaders (presenting a dashboard to leaders, three levels) |
+| BI-091 | Shallow | Covered | IT analytics#ba-push (moving a report from Excel to Power BI, three levels) |
+| BI-097 | Shallow | Covered | Q dai-bi-09 (one dynamic role, dimension filter, security group, measuring the cost) |
+| BI-099 | Shallow | Covered | Q dai-bi-10 (Direct Lake fallback), IT bi#service (next: composite model), Q ae-bi-07 |
+| BI-100 | Shallow | Covered | Q dai-bi-11 (partition refresh through XMLA or the enhanced refresh API, folding), IT bi#service (next) |
+| BI-102 | Shallow | Shallow | Q dai-bi-15 (Tableau parameter to field parameter, migration steps), IT bi#service (migration). See below |
+| BI-103 | Shallow | Covered | Q dai-ex-01 (the column index, and why an inserted column breaks it), Q ex-01 |
+| BI-104 | Shallow | Covered | Q dai-ex-02 (the four areas), Q dai-ex-03 (Count instead of Sum) |
+| BI-106 | Shallow | Covered | Q dai-ex-04 (binary search with search_mode 2, version support) |
+| BI-107 | Shallow | Shallow | Q dai-ex-05 (a growing range flags only the extra copies). See below |
+| BI-108 | Shallow | Covered | Q dai-ex-06 (Trace Precedents, hidden rows, SUM ranges, totals against the source, Workbook Links) |
+| BI-109 | Missing | Covered | Q dai-ex-07 (FILTER with two multiplied tests, a duplicate shown, "Not found") |
+| BI-110 | Shallow | Covered | Q dai-ex-08 (COUNT, COUNTIF and COUNTIFS on one table) |
+| BI-112 | Shallow | Covered | Q dai-ex-09 (ISNUMBER, COUNT against COUNTA, DATEVALUE, refresh and recheck) |
+| BI-113 | Shallow | Covered | Q dai-ex-10 (refresh the query, then the PivotTable; background refresh) |
+| BI-119 | Shallow | Covered | IT analytics#ba-jira (gathering: interviews, workshops, observation, documents; confirming with the owner) |
+| BI-120 | Shallow | Covered | IT analytics#ba-push (one list, cost of delay, WSJF, the owner decides in writing) |
+| BI-122 | Shallow | Covered | IT analytics#ba-notready (late sign-off: dated options, start at risk on written assumptions) |
+| BI-124 | Shallow | Covered | IT analytics#ba-leaders (one slide for a board: decision, number, main risk, cost) |
+| BI-125 | Shallow | Covered | IT analytics#ba-leaders (the CEO decides, not the CIO) |
+| BI-128 | Shallow | Covered | IT analytics#ba-process (work against wait per step, rework, one change compared with a group without it) |
+| BI-130 | Shallow | Covered | IT analytics#ba-notready (a KPI the data cannot support: evidence, a proxy, what the exact one takes, agreed in writing) |
+| BI-137 | Shallow | Covered | IT analytics#ba-notready (next and the story frame: the rule, the number that passed every check, the check added) |
+| BI-140 | Shallow | Shallow | Q dai-ex-11 (slicer Report Connections, timeline, drill by double-click), IT bi#dashboard (next: an executive dashboard in Excel). See below |
+| BI-141 | Shallow | Covered | Q dai-bi-14 (the LOOKUP formula), IT bi#tableau (next: YoY, and why a year filter blanks it) |
+| BI-144 | Shallow | Covered | IT analytics#ba-push (conflicting asks for one dashboard, three levels) |
+| BI-148 | Shallow | Covered | Q dai-bi-13 (Edit interactions), IT bi#dashboard (next: two slicers that disagree, Sync slicers) |
+| BI-159 | Shallow | Covered | IT analytics#ba-jira (board, work types, a workflow of statuses and transitions, a priority rule), IT analytics#ba-scrum (next: velocity times capacity) |
+
+### Rows still not Covered
+
+| ID | What is still missing |
+|---|---|
+| BI-102 | The reported follow-up "a Tableau visual that Power BI lacks" has no answer anywhere. The migration itself is covered. |
+| BI-107 | The reported follow-up on blank IDs is not addressed. Both items on duplicates, Q dai-ex-05 and the COUNTIF row in IT bi#service, say nothing about how a blank ID should be treated. |
+| BI-140 | No Excel item flags anomalies, such as conditional formatting or a variance column against a stated limit, although the question asks for it. The build, slicers, drill-down and keeping the model intact are covered. |
+
+### Topic tags, final
+
+| Topic tag | Rows | Covered | Shallow | Missing |
+|---|---|---|---|---|
+| excel | 11 | 10 | 1 | 0 |
+| bi-powerbi-model | 9 | 9 | 0 | 0 |
+| bi-powerbi-dax | 9 | 9 | 0 | 0 |
+| ba-user-stories | 9 | 9 | 0 | 0 |
+| stakeholder-pushback | 7 | 7 | 0 | 0 |
+| bi-numbers-disagree | 7 | 7 | 0 | 0 |
+| agile-jira | 7 | 7 | 0 | 0 |
+| analysis-framing | 5 | 5 | 0 | 0 |
+| new:data-quality | 5 | 5 | 0 | 0 |
+| bi-dashboard-design | 5 | 4 | 1 | 0 |
+| new:metrics | 4 | 4 | 0 | 0 |
+| bi-rls-governance | 4 | 4 | 0 | 0 |
+| stakeholder-explain | 4 | 4 | 0 | 0 |
+| new:biz-case | 3 | 3 | 0 | 0 |
+| bi-tableau | 3 | 2 | 1 | 0 |
+| ba-requirements | 3 | 3 | 0 | 0 |
+| new:powerbi-perf | 3 | 3 | 0 | 0 |
+| ba-process-mapping | 2 | 2 | 0 | 0 |
+| new:sql | 1 | 1 | 0 | 0 |
+| bi-chart-critique | 1 | 1 | 0 | 0 |
+| new:powerbi-service | 1 | 1 | 0 | 0 |
+| ai-ba-usecase | 1 | 1 | 0 | 0 |
+| project-deep-dive | 1 | 1 | 0 | 0 |
+| **Total** | **105** | **102** | **3** | **0** |
+
+### Facts checked in this pass
+
+**One wording error:**
+
+- **Item:** Q dai-ex-11 says to open "Report Connections (PivotTable Connections in newer versions)".
+- **What Microsoft's slicer page says:** on Windows and Mac the button is Report Connections, on the Slicer tab (the Design tab in Excel 2016 and older). PivotTable Connections is a section of Slicer Settings in Excel for the web.
+- **Fix:** replace the parenthesis with "(in Excel for the web: Slicer Settings, then PivotTable Connections)".
+- **Source:** https://support.microsoft.com/en-us/office/use-slicers-to-filter-data-249f966b-a9d5-4b0f-b31a-12651785d29d
+
+The calendar-based time intelligence line flagged in the first pass now says "still in preview in December 2026", so that item is fixed.
+
+**Checked and correct:**
+
+| Claim on the site | Source |
+|---|---|
+| "Microsoft calls dynamic RLS the most common approach" (Q dai-bi-08, IT bi#powerbi) | Microsoft's RLS article at learn.microsoft.com/fabric/security/service-admin-row-level-security |
+| One role per user, filters on dimension tables, security groups mapped to roles, Performance Analyzer with View as, testing unexpected values (Q dai-bi-09) | https://learn.microsoft.com/en-us/power-bi/guidance/rls-guidance (updated 2026-12-16) |
+| Field parameters are created with Modeling, New parameter, Fields, and can't use implicit measures (Q dai-bi-15); the page no longer marks the feature preview | https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters (updated 2026-11-20) |
+| Power Query does not always detect headers in text files; Promote headers is on Home, Transform; duplicate names get a dot and a number (Q dai-bi-05) | https://learn.microsoft.com/en-us/power-query/table-promote-demote-headers |
+| Tableau relationships can link several fact tables since 2024.2 (Q dai-bi-16, IT bi#tableau) | https://tableau.com/blog/when-how-use-multi-fact-relationships-tableau and Tableau's help on multi-fact relationship models |
+| A slicer connects only to PivotTables that share a data source (Q dai-ex-11) | Microsoft's slicer page above |
+| Refresh limits (ba-push: 8 a day on Pro), Direct Lake fallback (Q dai-bi-10), and partition refresh through XMLA or the enhanced refresh API (Q dai-bi-11) | The Microsoft pages already cited above |
+| The worked numbers in ba-push ($102,000 against $124,000), ba-process (40 of 4,800 working minutes; a 3.5-day difference in differences), Q dai-bi-03 (9,900 against 9,000 is 10%) and Q dai-bi-14 (minus 10%) | Recomputed by this check |

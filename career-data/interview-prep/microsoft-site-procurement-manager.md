@@ -97,14 +97,18 @@ In order of importance:
 - More important: [Data center construction and commissioning](../../site/subject.html?id=dc-build) `dc-build`: what drives the build schedule and late equipment.
 - More important: [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk`: identifying risks to contract execution and escalating them is named.
 - More important: [Delays and recovery schedules](../../site/subject.html?id=delay) `delay`: communicating delays and running contingency measures is named.
+- More important: [Supply chain cases out loud](../../site/subject.html?id=sc-case) `sc-case`: a Microsoft sourcing panel asked "how would you handle this" scenarios; work the switchgear case in its order.
 - Less important: [Lead times, stock and freight](../../site/subject.html?id=dc-supply) `dc-supply`: continuity of supply; freight terms may come up.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel`: bid comparisons and scorecards are often built in Excel; not named in the posting.
 - Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: telling stakeholders about delays.
 - Less important: [Capex, opex and budget tracking](../../site/subject.html?id=capex) `capex` and [MRP, shortages and expediting](../../site/subject.html?id=mrp) `mrp`: budget and material planning context.
+- Less important: [The owner's side of capital projects](../../site/subject.html?id=pm-capital) `pm-capital`: Microsoft is the owner on these builds; who signs what, and the long-lead electrical gear.
+- Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: Microsoft is in its table, with about $170 billion of capital spending in 2026; for "why Microsoft".
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: why you are moving into procurement, a likely screening topic.
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- Owner-furnished versus contractor-furnished equipment on a datacenter build (who buys what, and how a site buyer tracks each): `bids` and `dc-build` cover bids and schedules, not this split.
+- Now on the site: owner-furnished against contractor-furnished equipment (OFCI and CFCI: who buys what, why the owner buys long-lead gear, and how a buyer tracks the confirmed ship date) in [Vendors, contracts and buying](../../site/subject.html?id=vendors).
 
 ## Gaps and how to answer them (Less important)
 

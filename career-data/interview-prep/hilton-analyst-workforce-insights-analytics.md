@@ -114,11 +114,15 @@ In order of importance:
 - More important: [Power BI](../../site/subject.html?id=powerbi) `powerbi`: preferred; a 2024 Hilton HR analyst report asked about DAX.
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: named in the posting; no reports either way.
 - More important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`: behavioral answers with numbers.
+- More important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: a one-way video (HireVue in three reports) opens some Hilton processes.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Oracle HCM, Oracle Recruiting Cloud and OTBI are preferred and new to you.
+- More important: [What do you know about our industry?](../../site/subject.html?id=ind-how) `ind-how`: the recruiter asks why Hilton and why hospitality.
 - Less important: [Application analyst work: reports, audits, testing and records requests](../../site/subject.html?id=it-analyst) `it-analyst`: OTBI subject areas, for the Oracle gap.
 - Less important: [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`: why turnover rose this month.
 - Less important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: trends and simple forecasts.
 - Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Tableau is accepted in place of Power BI.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why`: the 130,000 hires fact.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the evaluation says you may be seen as over-qualified.
 - Can skip: [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: none of 9 Hilton reports that describe the rounds mentions coding, and the posting names no programming language besides SQL.
 
 Missing from the site: recruiting funnel metrics (time to fill, offer acceptance, requisition aging), which the posting's recruiting reports need; workforce forecasting (headcount plan versus actual), named in the posting; rules for hiding small groups in HR reports; Oracle Recruiting Cloud basics.

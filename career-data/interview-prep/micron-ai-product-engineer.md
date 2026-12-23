@@ -117,17 +117,21 @@ In order of importance:
 - More important: [SQL](../../site/subject.html?id=sql) `sql`: a minimum qualification.
 - More important: [Practical code on messy data](../../site/subject.html?id=code-data) `code-data`: Python and data manipulation are named, and a short test is possible.
 - More important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: context engineering and vector databases are named.
+- More important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: the posting asks for semiconductor industry experience; why memory is scarce, and a sentence for this job.
+- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: adoption is named; the case to practice is an AI assistant for a business team, with a rollout plan.
 - Less important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata`: Snowflake and Cortex are preferred, not required.
 - Less important: [Metric definitions and SaaS numbers](../../site/subject.html?id=metrics) `metrics`: for adoption and outcome measures.
 - Less important: [Data pipelines: load, schedule, repair](../../site/subject.html?id=pipes) `pipes` and [Data quality](../../site/subject.html?id=quality) `quality`: you partner with data engineering on both.
 - Less important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: API design is named; this subject is more about using APIs.
 - Less important: [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`: Micron measures AI payback, so cost can come up.
 - Less important: [Semiconductor fab basics](../../site/subject.html?id=fab) `fab`: the posting asks for semiconductor or related experience, but this team serves business functions.
+- Less important: [CodeSignal and HackerRank](../../site/subject.html?id=oa-code) `oa-code`: a prep site says the online test is on HackerRank, 60 to 90 minutes; Micron has not confirmed it.
+- Less important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: a test-prep vendor claims SHL; not confirmed.
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- Semiconductor memory basics (DRAM, NAND, HBM, and what a fab's front end does): the posting asks for semiconductor industry experience, and `fab` covers only cleanrooms, wafers and tool installs.
-- Product owner work after launch for an internal AI tool (training, change management, adoption measures): named in the posting; no subject covers it.
+- Semiconductor memory basics (DRAM, NAND, HBM, and what a fab's front end does): the posting asks for semiconductor industry experience, and `fab` covers only cleanrooms, wafers and tool installs. Now on the site: why memory is scarce in 2026 and HBM is sold out for 2027, with a sentence for this job, in [Cloud, data centers and chips](../../site/subject.html?id=ind-dc).
+- Now on the site: product owner work after launch for an internal AI tool (training, rollout in waves, adoption measures) in [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz).
 
 ## Gaps and how to answer them (Less important)
 

@@ -123,6 +123,9 @@ In order of importance:
 - Less important: [AI and software engineer interviews, and the rules on AI tools](../../site/subject.html?id=rounds-ai) `rounds-ai`: how such loops run elsewhere; no Evio reports either way.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`, [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`, [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: not named in the posting; no reports either way.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: for "why Evio": health plans and who pays whom; Evio is owned by six Blue Cross plans.
+- Less important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: who may use what data in AI tools, for the approved data fields.
+- Less important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: the one-minute pitch for the recruiter call.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:

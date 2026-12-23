@@ -114,13 +114,17 @@ In order of importance:
 - More important: [Lead an incident](../../site/subject.html?id=incident) `incident`: escalation owner under SLAs.
 - More important: [Logs and scheduled jobs](../../site/subject.html?id=linux-logs) `linux-logs`: reading logs is required.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: non-technical audiences are named.
+- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the job title; technical account health at QBRs, and a first-90-days plan.
+- More important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: the phone screen tests industry knowledge; it has a sentence for Exiger and explains third-party risk.
+- More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the phone screen asks for salary expectations.
 - Less important: [Warehouses: speed and cost](../../site/subject.html?id=warehouse) `warehouse` (Snowflake), [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring` (ML monitoring), [Onboarding and customer success](../../site/subject.html?id=onboarding) `onboarding` (QBRs); no reports either way.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Work authorization and citizenship](../../site/subject.html?id=hire-auth) `hire-auth`: how to ask in the first call whether a government account needs US citizenship.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Supply chain and third-party risk basics: suppliers below the first tier, forced labor screening, software supply chain lists. Clients' data and questions use these words.
-- Government cloud rules such as FedRAMP appear only inside design topics; no subject explains what they mean for data access.
+- Suppliers below the first tier and forced labor screening. Clients' data and questions use these words. Now on the site: third-party risk basics and software supply chain lists (SBOM) in [Security and identity](../../site/subject.html?id=ind-sec).
+- What government cloud rules such as FedRAMP mean for data access. Now on the site: what FedRAMP is, and that a certification covers one product, in [Security and identity](../../site/subject.html?id=ind-sec).
 - Change orders and credential rotations as a client process (the site's `changes` subject is about construction change orders).
 
 ## Gaps and how to answer them (Less important)

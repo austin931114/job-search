@@ -120,15 +120,18 @@ In order of importance:
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: REST, GraphQL, webhooks and MCP servers.
 - More important: [Data for AI tools, and AI-written SQL](../../site/subject.html?id=aidata) `aidata` and [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: agentic engineering, and data served to AI agents.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: AWS Glue and MariaDB.
+- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: claims and revenue cycle data are named; it has a sentence for EverHealth and explains C-CDA.
+- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: one DrChrono process started with the hiring manager.
 - Less important: [Monitoring, targets and alerts](../../site/subject.html?id=monitoring) `monitoring`, [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline` and [Docker](../../site/subject.html?id=docker) `docker`: alerting is named; CI/CD and containers are nice to have.
 - Less important: [dbt](../../site/subject.html?id=dbt) `dbt` and [Spark, Kafka and Hadoop](../../site/subject.html?id=stream) `stream`: preferred, not required.
 - Less important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`: you build pipelines with agents, not agents themselves.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: not named; no reports either way for data engineers.
 - Less important: [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the first screen covers pay; give the number from the form.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Moving a clinic's records from one EHR to another: C-CDA documents, matching patients on name and date of birth, and loads that cannot be undone. `health` explains HIPAA, HL7 and FHIR, but no site text covers EHR-to-EHR data transfer.
+- Moving a clinic's records from one EHR to another: matching patients on name and date of birth, and loads that cannot be undone. `health` explains HIPAA, HL7 and FHIR, but no site text covers EHR-to-EHR data transfer. Now on the site: what a C-CDA document is, in [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health).
 
 ## Gaps and how to answer them (Less important)
 

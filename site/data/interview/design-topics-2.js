@@ -531,7 +531,7 @@
       group: "access",
       imp: "less",
       title: "Private access, and a version in the customer's own cloud",
-      why: "The customer's own cloud or data center is in 9% of the 269 postings, and private access is the heart of one of our 16 exercises and one of three parts in another [[postings accounts]]. The networking guide on this site has the details.",
+      why: "The customer's own cloud or data center is in 9% of the 269 postings, and private access is the heart of one of our 16 exercises and one of three parts in another [[postings accounts]]. The networking guide on this site has the details. A prep site lists a question for AWS solutions architects on laying out networks for production, staging and development [[qb3_prep_sa]].",
       what: "Some customers do not allow a connection over the public internet, or want the product to run in their own account. Ask what the rule really says, then take the lightest option that meets it.",
       terms: ["ip-allowlist", "privatelink", "external-id", "customer-cloud"],
       table: {
@@ -562,7 +562,9 @@
       next: [
         { q: "Why do they want it in their own account?", a: "I ask. Often the reason is one rule about one kind of data. Then a private connection or leaving out two fields may be enough." },
         { q: "What does it cost us?", a: "A second way to deliver: install, update, watch and support it without seeing it. I would only do it for a customer who pays for that." },
-        { q: "How do you update it?", a: "The same version as everyone else, as a container and a template. They choose the evening. We test it in a copy first." }
+        { q: "How do you update it?", a: "The same version as everyone else, as a container and a template. They choose the evening. We test it in a copy first." },
+        { q: "The team wants production, staging and development. How do you lay out the networks?", a: "One AWS account for each, or at least one VPC each, so that a mistake in development stays there [[qb6_accts]]. Address ranges planned up front that never overlap, because overlapping VPCs can't be peered later [[qb6_ipplan qb6_peer]]. No route from staging or development into production. And one template builds all three, with the range as a parameter [[qb6_cfn]]." },
+        { q: "All three need the shared tools, such as logging and the build server. How, without a path between them?", a: "A Transit Gateway with two route tables. The environment VPCs use one that has routes to the shared services VPC, and none to each other. The shared services VPC uses the second, which knows every environment. So all reach the tools, and a packet from staging to production finds no route and is blocked [[qb6_tgw]]." }
       ],
       q: "The customer says that no data may leave their network. What do you do?",
       a: "First I ask what the rule says, word for word, and who wrote it. \"No data\" often means one kind of data, or it means not over the public internet. The answers lead to three different designs. If they only mean the public internet, we use a private connection between their cloud account and ours. If some fields must stay, a small program on their side removes those fields before anything is sent. It only calls out, so they open no port. If really everything must stay, the product has to run in their own account. That is possible, and I tell them the price: they give us a place to install it, updates need a date, and support takes longer, because we can't look inside. I would offer the first two, with a drawing for their security team, before I talk about the third. Most of the work is finding out which of the three they mean.",
@@ -572,11 +574,14 @@
         "**A role and not a key.** For access to a customer's AWS account, they create a role that you may use. The external ID stops another customer from tricking your product into using that role. This is called the confused deputy problem. You make the ID, not the customer. It is not a secret, but it must be different for each customer [[iam_third]].",
         "**Test the lock.** AWS advises testing the role both with and without the right external ID. If it works without, do not store that role until they fix it [[iam_third]].",
         "**Compare honestly.** Set your way next to the others: an open port, a VPN, a relay, a private connection. For each: who can reach it, who runs it, what breaks.",
-        "**Keep one product.** One build, one template, settings per customer. The day a customer's version differs in code, you own two products."
+        "**Keep one product.** One build, one template, settings per customer. The day a customer's version differs in code, you own two products.",
+        "**Why accounts, not only VPCs.** An account is a hard line around permissions, costs and service quotas. AWS suggests separate accounts for production and the rest, so that a problem or a wrong setting in one stays there, and a test can't use up production's quota [[qb6_accts]].",
+        "**Plan the ranges with a tool.** AWS advises planning every range up front, by environment, Region or business unit, and preventing overlaps on purpose. Amazon VPC IP Address Manager (IPAM) can hand out ranges to new VPCs by such rules, across accounts and Regions [[qb6_ipplan]].",
+        "**One template, three environments.** CloudFormation's own advice: reuse one template for development, test and production, and change only what parameters, mappings and conditions allow, such as a cheaper instance type in development [[qb6_cfn]]."
       ],
       s: "privatelink iam_third",
       own: "a network rule that changed one of your designs.",
-      see: "network#t-ife network#t-s2s network#t-overlap"
+      see: "network#t-ife network#t-s2s network#t-overlap network#t-tgw network#t-vpc"
     }
   ]);
 })();

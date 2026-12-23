@@ -12,7 +12,7 @@
 ## The 15-minute version (More important)
 
 - What decides it: Appfire's join page lists six steps: a first conversation, meeting the hiring manager, "show us your craft", meeting the team, the background check and offer, and the first week (as of 2026-12-23; [2]). The page was seen only as a search summary, because a bot checkpoint blocked direct reads. What the craft step contains is not known: ask at the first call, and prepare a short presentation or an account exercise [inferred from JD].
-- What candidates report, 2025 and 2026 [candidate reports only]: about two weeks in all (a 2025 CSM); a talent acquisition screen, then customer success staff at several levels; one 2026 loop in Málaga added the VP of Partnerships and ended with a personal talk with the CRO. Reported questions: a time a customer was struggling and how you handled it, and what made you apply ([12]).
+- What candidates report, 2025 and 2026 [candidate reports only]: about two weeks in all (a 2025 CSM); in one 2026 loop in Málaga, a talent acquisition screen, customer success staff at several levels and the VP of Partnerships, ending with a personal talk with the CRO. Reported questions: a time a customer was struggling and how you handled it, and what made you apply ([12]).
 - The case to practice [inferred from JD]: a mid-market account still on Data Center, renewing in 90 days. Bring a renewal plan at 90, 60 and 30 days, its health signals, GRR, NRR and ARR with a worked example, and a path to Cloud before Atlassian's Data Center end of life on 2029-03-28 ([1] [8] [14]).
 - Biggest gap, and an honest answer: no customer success or account manager title, and no renewals, forecasting, Salesforce or Atlassian work ([14]). "I haven't owned renewals or a book of accounts. I've worked directly with clients as a solution engineer, and I've built dashboards that show problems early. I'd learn your renewal process and your Salesforce setup first."
 - Why Appfire: Atlassian takes no new Data Center subscriptions from new customers after 2026-03-30 and ends Data Center on 2029-03-28 ([8]), so Appfire's customers must plan their move to Cloud, and the posting asks the CSM to guide those moves ([1]); your technical depth fits that work ([14]). Since 2026-04-01 the CRO, Marc Gemassmer, has led sales, channel, customer success and revenue operations ([5]).
@@ -40,17 +40,17 @@ Typical: six steps on Appfire's join page (as of 2026-12-23; [2]). About two wee
 ## What each round tests, and how to prepare (More important)
 
 ### First conversation (More important)
-- Reported, paraphrased: what motivated you to apply (CSM, review dated 2025-04-22, through an employee referral; the summaries may merge two April 2025 reviews; [12]) [candidate reports only].
-- Employer prep pages: the join page names the step and promises no surprises, and says nothing more about it ([2]).
-- Likely [inferred from JD]: follow-ups on the form's questions above; the pay plan, since part of it is commission (base $71,925 to $102,750; on-target earnings $95,900 to $139,000; as of 2026-12-23; [1]).
+- Reported, paraphrased: what motivated you to apply (CSM, review dated 2025-04-22, through an employee referral; the review does not say which round asked it, and the summaries may merge two April 2025 reviews; [12]) [candidate reports only].
 - Follow-up depth: not reported.
+- Employer prep pages: the join page lists this step first and promises no surprises in the process, and says nothing more about it ([2]).
+- Likely [inferred from JD]: follow-ups on the form's questions above; the pay plan, since part of it is commission (base $71,925 to $102,750; on-target earnings $95,900 to $139,000; as of 2026-12-23; [1]).
 - A strong answer: one reason that fits your past (technical customers, developer tooling, data) and one Appfire fact (the Data Center deadline, or the CRO who now leads customer success), then say plainly that renewals and Salesforce would be new ([5] [8] [14]).
 
 ### Meet the hiring manager (More important)
-- Reported, paraphrased: a time a customer was struggling, and how you handled it (CSM, review dated 2025-04-22; [12]) [candidate reports only].
-- Likely [inferred from JD]: how you would run a mid-market portfolio; a renewal at risk; how you would build a weekly renewal forecast; GRR against NRR; a Data Center customer who is not ready to move; an upsell you would bring to Sales; a partner-led account ([1]).
-- Employer prep pages: the join page names the step only ([2]).
+- Reported, paraphrased: a time a customer was struggling, and how you handled it (CSM, review dated 2025-04-22; the review does not say which round asked it; [12]) [candidate reports only].
 - Follow-up depth: not reported.
+- Employer prep pages: the join page names the step only ([2]).
+- Likely [inferred from JD]: how you would run a mid-market portfolio; a renewal at risk; how you would build a weekly renewal forecast; GRR against NRR; a Data Center customer who is not ready to move; an upsell you would bring to Sales; a partner-led account ([1]).
 - A strong answer:
   - A customer story, told from the customer's problem first: [Efficiency] Support processing time at Volvo Cars (support processing 90% faster; [14]).
   - Data that shows risk early: [Reporting] KPI dashboards for Aden; name the signal you would watch for a renewal at risk ([14]).
@@ -58,14 +58,16 @@ Typical: six steps on Appfire's join page (as of 2026-12-23; [2]). About two wee
   - A worked example with made-up numbers: a book starts the year at $1,000,000 ARR; $80,000 churns, $20,000 is downgraded and $150,000 is added by expansion. GRR = (1,000,000 - 80,000 - 20,000) / 1,000,000 = 90%. NRR = (1,000,000 - 100,000 + 150,000) / 1,000,000 = 105%.
 
 ### Show us your craft (More important)
-- What it contains: not found on Appfire's pages or in any report ([2] [3] [12]). Ask at the first call: the format, the length, who the audience is, how much prep time you get, and whether AI tools are allowed.
+- Reported: nothing; no candidate report describes this step ([12]).
+- Follow-up depth: not reported.
+- Employer prep pages: the join page names the step, "show us your craft", and says nothing about what it contains ([2] [3]). Ask at the first call: the format, the length, who the audience is, how much prep time you get, and whether AI tools are allowed.
 - Prepare [inferred from JD]: a 15-minute account review or account plan for a mid-market customer on Data Center: their goals; three numbers (usage, open escalations, the renewal date); the risks; the path to Cloud and its timing; one expansion idea to bring to Sales; next steps with owners and dates. Put your assumptions on one slide.
 - The dates to use (Atlassian, as of 2025-09-08; [8]): no new Data Center subscriptions or apps for new customers after 2026-03-30; existing customers' last purchases of new licenses, apps and expansions on 2028-03-30; end of life on 2029-03-28, when Data Center licenses and their app licenses expire and become read-only. A June 2026 Appfire blog, seen in the same search summaries as the migration page, says most enterprise migrations take 12 to 24 months ([7]).
-- Follow-up depth: not reported.
 
 ### Meet the team, and a possible senior leader (More important)
-- Reported, paraphrased ([12]) [candidate reports only]: customer success people at several levels, then the VP of Partnerships, then the CRO, whose talk was about family and way of life more than business (Málaga, April 2026; one summary says May); professional interviewers and a positive experience.
+- Reported, paraphrased ([12]) [candidate reports only]: customer success people at several levels, then the VP of Partnerships, then the CRO, whose talk was about family and way of life more than business (Málaga, April 2026; one summary says May); professional interviewers and a positive experience. No questions from these rounds are reported.
 - Follow-up depth: not reported.
+- Employer prep pages: the join page names "meet the team" only; a talk with a senior leader is not on it ([2]).
 - A strong answer: values stories (below), and a question for the partnerships leader about channel accounts ([1]).
 
 ### Background check and offer (Less important)
@@ -135,7 +137,7 @@ In order of importance:
 - Can skip: none; no source shows a round that leaves a topic out.
 
 Missing from the site (checked 2026-12-23 with a grep of site/data/subjects.js and the subject id list, and of the guide texts behind the subjects):
-- The Atlassian ecosystem as a market: Marketplace apps, Data Center against Cloud, the dates up to end of life on 2029-03-28, and how app vendors move customers to Cloud (Jira Cloud Migration Assistant). No match for Marketplace app, Data Center end of life or cloud migration. Jira and Confluence themselves are covered in `worktools` (and Jira in `pm-agile`), and so is Sigma.
+- The Atlassian ecosystem as a market: Marketplace apps, Data Center against Cloud, the dates up to end of life on 2029-03-28, and how app vendors move customers to Cloud (Jira Cloud Migration Assistant). No match for Atlassian Marketplace, Data Center to Cloud, Jira Data Center or cloud migration; Atlassian appears on the site only as the maker of tools (Jira Service Management, Opsgenie, Rovo) and as a source for project guides. Jira and Confluence themselves are covered in `worktools` (and Jira in `pm-agile`), and so is Sigma.
 - Forecasting renewals each week: calling each renewal likely, at risk or lost, and a renewal plan at 90, 60 and 30 days. `salesops` covers forecast categories for new deals and `onboarding` gives one renewal timeline; no match for a renewal forecast.
 - Customer success through channel and solution partners: partner-led accounts, who owns the customer, and how renewal work is split with a partner. No match for channel partner or solution partner.
 - Appfire's flagship apps (JXL, Comala Document Management, 7Pace Time Tracker, Jira Misc Workflow Extensions, BigPicture): no subject, and the research notes do not describe them, so read their product pages before the craft step.
@@ -148,7 +150,7 @@ Missing from the site (checked 2026-12-23 with a grep of site/data/subjects.js a
 - Renewal cycles and expansion (missing; [14]): say so, and bring the 90, 60 and 30-day plan.
 - Salesforce and analytics tools (partial; [14]): "I've built KPI dashboards and written SQL and Tableau reports, but not in Salesforce or Sigma."
 - The Atlassian ecosystem (missing, a bonus; [14]): "I've worked in GitHub and CI/CD, not Atlassian." After `worktools`, describe Jira's model: issues, workflows and JQL.
-- Commission: part of the pay depends on renewals and growth, and the base midpoint is below your usual target ([14]). Ask how the commission plan works.
+- Commission: part of the pay is commission tied to renewals and growth ([14]), and the posting says actual earnings depend on performance ([1]). Ask how the commission plan works and how much of on-target earnings depends on renewals.
 
 ## Sources (Can skip)
 
@@ -158,13 +160,13 @@ Missing from the site (checked 2026-12-23 with a grep of site/data/subjects.js a
 4. Appfire, Culture, https://appfire.com/culture, seen as a search summary 2026-12-23. employer page
 5. PR Newswire, "Appfire appoints Marc Gemassmer as Chief Revenue Officer", https://www.prnewswire.com/news-releases/appfire-appoints-marc-gemassmer-as-chief-revenue-officer-302730817.html, 2026-04-01, read in full 2026-12-23. employer page (release)
 6. Appfire newsroom, founder Randall Ward and the board appoint Matt Dircks as CEO, https://appfire.com/newsroom/appfire-founder-randall-ward-and-board-of-directors-appoint-matt-dircks-as-ceo-to-lead-the-company-into-its-next-growth-chapter, dated 2025-01-16, seen as a search summary 2026-12-23. employer page (release)
-7. Appfire, migration page, https://appfire.com/migration, and the Cloud Advantage Alliance launch, https://appfire.com/newsroom/appfire-cloud-advantage-alliance-launch, seen as search summaries 2026-12-23 (the June 2026 blog on migration length came from the same summaries; its address was not given). employer page
+7. Appfire, migration page, https://appfire.com/migration, and the Cloud Advantage Alliance launch, https://appfire.com/newsroom/appfire-cloud-advantage-alliance-launch, seen as search summaries 2026-12-23 (the June 2026 blog on migration length came from the same summaries; the research notes give no separate address for it). employer page
 8. Atlassian developer blog, "From Data Center to Cloud: the next chapter for Marketplace apps", https://www.atlassian.com/blog/developer/from-data-center-to-cloud-the-next-chapter-for-marketplace-apps, 2025-09-08, read in full 2026-12-23. news and other (the platform owner's page)
 9. The Muse, Appfire profile (older values), https://www.themuse.com/profiles/appfire, seen as a search summary 2026-12-23. news and other (profile)
 10. DevOps Digest, "Appfire acquires Flow", https://devopsdigest.com/appfire-acquires-flow, February 2025, seen as a search summary 2026-12-23. news
 11. TA Associates, $100 million strategic investment in Appfire with Silversmith Capital Partners, https://www.ta.com/news/ta-associates-makes-a-100-million-strategic-investment-in-appfire-to-partner-with-silversmith-capital-partners-to-accelerate-companys-growth/, March 2021, seen as a search summary 2026-12-23. news and other (investor release) [2021 source]
-12. Glassdoor, Appfire Technologies interview page and reviews, https://www.glassdoor.com/Interview/Appfire-Technologies-Interview-Questions-E912880.htm, https://www.glassdoor.co.uk/Interview/Appfire-Technologies-Interview-E912880-RVW96850737.htm, https://www.glassdoor.com/Interview/Appfire-Technologies-Interview-E912880-RVW103439043.htm, https://www.glassdoor.ie/Interview/Appfire-Technologies-Interview-E912880-RVW104350000.htm and https://fr.glassdoor.ca/Entretien/Appfire-Technologies-Entretien-E912880-RVW104334974.htm; 6 reports (CSM, 2025-04-22; CSM, March 2026; Málaga, April 2026; Senior CSM, Barcelona, March 2026; one undated four-stage report; one April 2026 note of an accepted offer with no detail), seen as search summaries 2026-12-23, none in full, because Glassdoor refuses automated reads; the summaries did not tie each claim to one address. candidate report
+12. Glassdoor, Appfire Technologies interview page and reviews, https://www.glassdoor.com/Interview/Appfire-Technologies-Interview-Questions-E912880.htm, https://www.glassdoor.co.uk/Interview/Appfire-Technologies-Interview-E912880-RVW96850737.htm, https://www.glassdoor.com/Interview/Appfire-Technologies-Interview-E912880-RVW103439043.htm, https://www.glassdoor.ie/Interview/Appfire-Technologies-Interview-E912880-RVW104350000.htm and https://fr.glassdoor.ca/Entretien/Appfire-Technologies-Entretien-E912880-RVW104334974.htm; 6 reports (CSM, 2025-04-22; CSM, March 2026; Málaga, April 2026; Senior CSM, Barcelona, March 2026; one undated four-stage report; one April 2026 note of an accepted offer with no detail), seen as search summaries 2026-12-23, none in full, because Glassdoor refuses automated reads. candidate report
 13. Dataford, Appfire Technologies interview guide (Customer Success Engineer), https://dataford.io/interview-guides/appfire-technologies, seen as a search summary 2026-12-23. news and other (third-party guide; not counted as a candidate report)
 14. Evaluation report 202, ../reports/202-appfire-2026-12-23.md, 2026-12-23, read 2026-12-23. local file
 15. Tracker, ../data/applications.md, row 202 (Notes column), read 2026-12-23. local file
-16. Research notes, ../../research_notes/Employer interview cards Acquia to ELLKAY/group-7-deepgram-boomi-databento-cordance-appfire.md, section 6, the search log and the method notes, 2026-12-23. Searches with no result: a 2026 acquisition, layoffs, and Mandarin sources (one search covering Appfire and Cordance returned 1point3acres threads about other companies only; Zhihu and Xiaohongshu were not searched by name for Appfire). Comparably refused reads (HTTP 403). Blind, Reddit, Indeed and LeetCode Discuss were not searched. local file
+16. Research notes, ../../research_notes/Employer interview cards Acquia to ELLKAY/group-7-deepgram-boomi-databento-cordance-appfire.md, section 6, the search log and the method notes, 2026-12-23. Searches with no result: a 2026 acquisition, layoffs, and Mandarin sources (one search covering Appfire and Cordance returned 1point3acres threads about other companies only; Zhihu and Xiaohongshu were not searched by name for Appfire). Comparably refused automated reads (HTTP 403), so it gave nothing. Blind, Reddit, Indeed and LeetCode Discuss were not searched. local file

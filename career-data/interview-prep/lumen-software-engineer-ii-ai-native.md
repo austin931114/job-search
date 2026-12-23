@@ -104,15 +104,19 @@ In order of importance:
 - More important: [Read and repair code you did not write](../../site/subject.html?id=code-read) `code-read`: reviewing AI-written code; code quality and testing are named.
 - More important: [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api`: API work is named.
 - More important: [Agents that act, and their limits](../../site/subject.html?id=agents) `agents` and [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`: RAG and AI agents are named as preferred.
+- More important: [Recorded video and AI interviewers](../../site/subject.html?id=oa-video) `oa-video`: the Vervoe step mixes video answers with written and code tasks.
+- More important: [Languages in the posting that you do not use yet](../../site/subject.html?id=langs) `langs`: most reports ask Java basics and OOP, and the posting accepts Java, JavaScript or TypeScript.
 - Less important: [Git](../../site/subject.html?id=git) `git`: modern engineering tools are preferred.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: not reported, but a prototype task would fit the role.
 - Less important: [How to answer a design question](../../site/subject.html?id=design-how) `design-how`: for "how would you build it" questions.
 - Less important: [AWS core services](../../site/subject.html?id=aws-core) `aws-core` and [Azure operations](../../site/subject.html?id=azure) `azure`: a cloud platform is preferred, not required.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting asks for 0 to 2 years; say why this level and this work.
+- Less important: [Cloud, data centers and chips](../../site/subject.html?id=ind-dc) `ind-dc`: Lumen is in its table, selling fiber to businesses; for "why Lumen".
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- Recorded video answers (Vervoe, HireVue): no subject teaches answering to a camera in 60 to 90 seconds; `tests` lists the kinds of test.
-- Frontend basics for a full-stack prototype (React or TypeScript): the posting names frontend work; no subject covers building a user interface.
+- Now on the site: answering recorded video questions (90 seconds to 2 minutes, in STAR order, with clean sound) in [Recorded video and AI interviewers](../../site/subject.html?id=oa-video); it names HireVue and other one-way tools, not Vervoe.
+- Building a user interface for a full-stack prototype: the posting names frontend work; no subject covers it. Now on the site: what React and TypeScript are (components, props, state and types) in [Languages in the posting that you do not use yet](../../site/subject.html?id=langs).
 
 ## Gaps and how to answer them (Less important)
 

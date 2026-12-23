@@ -1127,7 +1127,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     ],
     "q": "An executive dashboard sheet has three PivotTables built from the same source table, and one Region slicer. Picking a region changes only one of them. What fixes it?",
     "o": [
-      "Select the slicer, open Report Connections (PivotTable Connections in newer versions), and tick all three PivotTables",
+      "Select the slicer, choose Report Connections on the Slicer tab (in Excel for the web: Slicer Settings, then PivotTable Connections), and tick all three PivotTables",
       "Add Region to the Filters area of each PivotTable",
       "Insert a timeline for Region",
       "Move the three PivotTables to one sheet each"

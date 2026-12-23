@@ -123,11 +123,15 @@ In order of importance:
 - More important: [Talk to leaders about risk and cost](../../site/subject.html?id=risk) `risk`: cost efficiency and governance.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`: the level and office questions come first.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Azure DevOps and PowerShell.
+- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager talk, which in one 2024 report became a technical interview.
 - Less important: [Find risks before they hurt](../../site/subject.html?id=ready) `ready` and [A web app that stays up](../../site/subject.html?id=design-cloud) `design-cloud`: governance reviews and resilient design.
 - Less important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Docker](../../site/subject.html?id=docker) `docker` and [ECS, ECR and EKS](../../site/subject.html?id=ecs-eks) `ecs-eks`: not named in this posting; Inovalon's developer postings name containers and Kubernetes [inferred].
 - Less important: [DevOps and platform interviews, round by round](../../site/subject.html?id=rounds-devops) `rounds-devops`: how such loops run elsewhere; no Inovalon reports either way.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests` and [Algorithm puzzles and small functions](../../site/subject.html?id=code-puzzle) `code-puzzle`: a test was reported only for an internship.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: for "why Inovalon": it has a sentence for Inovalon and the 2027 CMS FHIR deadline.
+- Less important: [Infrastructure design for SRE rounds](../../site/subject.html?id=design-infra) `design-infra`: the posting's body calls the person a Senior Software Reliability Engineer; no design round is reported.
+- Less important: [CoderPad, Karat, Codility and TestGorilla](../../site/subject.html?id=oa-code-other) `oa-code-other`: Codility was reported only for an internship.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:

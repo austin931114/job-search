@@ -119,10 +119,14 @@ In order of importance:
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise` and [Objections, competitors and salespeople](../../site/subject.html?id=objections) `objections`: product feedback, and upsell together with sales.
 - More important: [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`: the posting asks for thinking about system integration.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
+- More important: [The pay question, Virginia's pay law and market pay](../../site/subject.html?id=hire-pay) `hire-pay`: the People Ops intro call covers location and pay.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Gainsight is named in the posting and new to you.
 - Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: the posting names client risks, not angry clients.
 - Less important: [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`: Gainsight records are named, the cleanup work is not.
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: when a client's own numbers differ from yours.
 - Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`, [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: net revenue retention and renewals, for how a CSM is measured.
+- Less important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: implementations are named, done with the pre-sales team.
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:

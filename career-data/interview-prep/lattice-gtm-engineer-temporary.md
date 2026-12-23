@@ -120,10 +120,14 @@ In order of importance:
 - More important: [Improve a dashboard](../../site/subject.html?id=dash) `dash`, [Business cases: why did this number move?](../../site/subject.html?id=bizcase) `bizcase`, [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile` and [Data quality](../../site/subject.html?id=quality) `quality`: executive KPI reporting and anomaly detection.
 - More important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`.
 - More important: [Break down a vague problem](../../site/subject.html?id=vague) `vague`, [Walk me through your project](../../site/subject.html?id=project) `project` and [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: roadmaps, priorities and alignment.
+- More important: [AI at work: use cases, value and rules](../../site/subject.html?id=ai-biz) `ai-biz`: the posting names choosing use cases by business impact and defining success measures.
+- More important: [Staffing agency calls, contracts and rates](../../site/subject.html?id=hire-agency) `hire-agency`: a six-month contract at $68 to $75 an hour that may convert: the hourly rate and the conversion.
 - Less important: [GTM engineering: enrichment, scoring and outbound](../../site/subject.html?id=gtm-build) `gtm-build`: the sheet's core topic, but the posting names none of it; no reports either way.
 - Less important: [The sales operations case](../../site/subject.html?id=ops-case) `ops-case` and [Territories, lead routing and sales capacity](../../site/subject.html?id=routing) `routing`: territory and rep performance insights are named.
 - Less important: [Assistants over documents (RAG)](../../site/subject.html?id=rag) `rag`, [Which model, how fast, how much](../../site/subject.html?id=aicost) `aicost`, [Connect two systems](../../site/subject.html?id=design-connect) `design-connect`, [Queues, events and workflows](../../site/subject.html?id=messages) `messages` (orchestration).
 - Less important: [Tableau and Looker](../../site/subject.html?id=looker) `looker` (preferred), [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: a 2025 recruiter screen asked about SaaS experience; NRR and seat prices.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: your years are in AI and data engineering, not revenue operations.
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:

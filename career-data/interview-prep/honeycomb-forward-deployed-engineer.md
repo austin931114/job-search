@@ -109,6 +109,9 @@ In order of importance:
 - More important: [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s`, [Terraform](../../site/subject.html?id=terraform) `terraform` and [Pipelines: build, test, release](../../site/subject.html?id=pipeline) `pipeline`: Kubernetes, Terraform, Helm and CI/CD are named in the requirements; no reports either way.
 - Less important: [Walk me through your project](../../site/subject.html?id=project) `project`: the hiring manager talk.
 - Less important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: working sessions with customer managers.
+- Less important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: one report has talks with managers before the exercise.
+- Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: a prep site says AI is allowed in the exercise; ask.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: for "why Honeycomb": pricing by events, and why vendors hire forward deployed engineers.
 - Can skip: none. No source shows a round that leaves a listed topic out.
 
 Missing from the site: Refinery and dynamic sampling (the site has one line on head versus tail sampling); hands-on OpenTelemetry instrumentation (adding spans and attributes, semantic conventions); Honeycomb's own product (boards, triggers and its SLO feature).

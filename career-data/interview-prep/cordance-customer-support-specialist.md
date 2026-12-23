@@ -5,7 +5,7 @@
 **Report:** [174](../reports/174-cordance-2026-12-23.md)
 **Tracker:** #174, score 3.1/5, status Applied, applied 2026-12-23 (as of 2026-12-23; [18] [19])
 **Researched:** 2026-12-23
-**Sources:** 4 Glassdoor reviews (Cordance Group, all for other roles, all read as search summaries, none in full), Blind posts not searched, Reddit threads not searched, LeetCode Discuss posts not searched, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports (one Indeed search and one search for Aldrich Web Solutions on any site found none), 11 employer pages (4 Cordance, 7 Aldrich Web Solutions), 5 news and other (4 candidate reports in all, 3 of them from 2025 or 2026). Also 3 local sources: the evaluation report, the tracker and the research notes.
+**Sources:** 4 Glassdoor reviews (Cordance Group; none for support, onboarding or Aldrich; all read as search summaries, none in full), Blind posts not searched, Reddit threads not searched, LeetCode Discuss posts not searched, 0 1point3acres or other Mandarin posts (searched 2026-12-23; none found), 0 other candidate reports (one Indeed search and one search for Aldrich Web Solutions on any site found none), 11 employer pages (4 Cordance, 7 Aldrich Web Solutions), 5 news and other (4 candidate reports in all, 3 of them from 2025 or 2026). Also 3 local sources: the evaluation report, the tracker and the research notes.
 **Audiences covered:** recruiter-screen, hiring-manager, executive (all three seen only in other Cordance roles); peer, panel and support rounds not reported
 **Evidence strength:** Weak: neither Cordance nor Aldrich publishes interview steps, the only reports are 4 Glassdoor search summaries for other Cordance roles (3 from 2026, none for support, onboarding or Aldrich), and the product this team supports is an inference.
 
@@ -16,7 +16,7 @@
 - The promise behind the job: Aldrich's pricing page states a ticket turnaround of 30 minutes or less, help documentation and 24/7 site monitoring on every WebAlliance plan (as of 2026-12-23; [8]), and Aldrich sets its US-based support against Epicor's outsourced Prophet 21 support ([10]). Expect questions on speed, triage and follow-up [inferred from JD].
 - What to practice [inferred from JD]: triage five tickets out loud (urgency, impact, whom to escalate to); one root-cause story told for a non-technical customer; and a 10-minute remote training on one feature, such as online invoice payments ([1] [11] [18]). Reported at Cordance, in other roles: your background, your approach to customer success, and change management when teams resist ([17]) [candidate reports only].
 - Biggest gaps, both required: 3 or more years in a support role (your support work has been building support systems, not answering tickets) and a background in running customer training (not in your CV) ([18]). Honest answer: "My support work has been building the tools: support systems at Volvo Cars, including a support chatbot, that made support processing 90% faster. I haven't worked a ticket queue every day or run customer webinars. I present to executives and stakeholders, and I'd build a training the same way: one goal, a live example, and a check that people can do it themselves."
-- Both Cordance applications went to the same Aldrich group on the same day: this one and Onboarding Specialist, both applied 2026-12-23 ([19]). Decide before the call what you will say if asked why both, or which you prefer (a suggested answer is under the steps). Neither posting gives pay, and frontline support may pay less than your floor ([1] [18]).
+- Both Cordance applications went to the same Aldrich group on the same day: this one and Onboarding Specialist, both applied 2026-12-23 ([19]). Decide before the call what you will say if asked why both, or which you prefer (a suggested answer is under the steps). Neither posting gives pay, and the evaluation warns that frontline support often pays less ([1] [18]).
 
 ## Interview steps, in order (More important)
 
@@ -39,25 +39,27 @@ Typical: not published by Cordance or Aldrich (as of 2026-12-23; [4] [7]). Other
 
 ### HR or recruiter screen (More important)
 - What they probe: background and motivation, from the Cordance Group reports ([17]) [candidate reports only]; pay, because none is posted and the form asks for your expectations (as of 2026-12-23; [1]).
-- Reported, paraphrased: tell us about your background (Customer Success Manager, Boston, review dated 2026-06-09; [17]) [candidate reports only]. The April 2026 HR interviewer could say little beyond the company and the general role ([17]) [candidate reports only], so bring your own questions about the team and the product.
+- Reported, paraphrased: your background (Customer Success Manager, Boston, review dated 2026-06-09; the review does not say which round asked it; [17]) [candidate reports only]. The April 2026 HR interviewer could say little beyond the company and the general role ([17]) [candidate reports only], so bring your own questions about the team and the product.
+- Follow-up depth: not reported. The April 2026 report says only "no follow-up", which may mean no follow-up questions or no word after the call ([17]) [candidate reports only].
 - Employer prep pages: none; Cordance and Aldrich publish nothing about this round ([4] [7]).
-- Follow-up depth: not reported. The April 2026 report mentions no follow-up after the call ([17]) [candidate reports only].
 - Likely [inferred from JD]: why support; which product (ask them); support hours and time zone, which the posting does not state ([1] [20]).
 - A strong answer: lead with the support automation, the chatbot, root-cause troubleshooting and testing, and say plainly that you have not run customer webinars (report 174's strategy; [18]).
 
 ### Support manager (More important)
-- Reported, paraphrased: your approach to customer success (probably the Customer Success Manager review dated 2026-06-09; [17]) [candidate reports only]. No support question is reported at Cordance.
+- Reported, paraphrased: your approach to customer success (Customer Success Manager, Boston, review dated 2026-06-09; the round is not stated; [17]) [candidate reports only]. No support question is reported at Cordance.
+- Follow-up depth: not reported.
+- Employer prep pages: none ([4] [7]).
 - Likely [inferred from JD]: how you triage many tickets at once; a hard problem you traced to its root cause, and how you would explain it to a non-technical customer; documentation you wrote that cut repeat questions; how you would test a new release before customers see it; how you use AI tools and check their answers ([1] [18]). The posting lists "Foundational AI Literacy" as a competency but gives it no text ([1]).
 - Likely ticket types [inferred from the Aldrich product pages]: a customer-specific price on the site that does not match the ERP; inventory that has not synced; an online invoice payment that did not post to the ERP; an online order that did not reach the ERP; a missing ship-to; search or product data (PIM) problems; SalesRep app access ([9] [10] [11]).
-- Follow-up depth: not reported.
 - A strong answer: [Efficiency] Support processing time at Volvo Cars (support processing 90% faster) and [Data Accuracy] Lost rows in the Proptimal extraction pipeline (from 40 rows read to all 301), each told in plain words, with the customer's problem first ([18]).
 
 ### Mini training or mock ticket (More important)
-- Not reported at Cordance. The posting requires training delivery, so a short live demonstration is a fair way to test it [inferred from JD] ([1]).
+- Reported, paraphrased: no Cordance report mentions a training, a mock ticket or any other exercise ([17]). The closest reported question: how you approach change management when teams are resistant or unsure (a President-level loop in Raleigh, through a hiring agency, date not shown; the summary does not say which call asked it; [17]) [candidate reports only]. For support, think of a customer's staff who resist a new release.
+- Follow-up depth: not reported.
+- Employer prep pages: none ([4] [7]).
+- The posting requires training delivery, so a short live demonstration is a fair way to test it [inferred from JD] ([1]).
 - Practice a 10-minute remote training on online invoice payments in the Service & Invoice Portal: paying ahead on a schedule, paying with no login, and the automated dunning emails ([11]). Give an agenda, a live walk-through, one check that people follow, questions, and a short follow-up note that links a help article [inferred from JD].
 - Practice a mock ticket [inferred from the Aldrich product pages]: "A distributor says a buyer sees the wrong price for one item." First reply; questions (which customer account, which item, since when, did the price change in the ERP); checks (that customer's price in the ERP, the last sync); escalation; and the time of your next update ([10]).
-- The President-level loop asked how you approach change management when teams are resistant or unsure ([17]) [candidate reports only]; for support, think of a customer staff who resist a new release.
-- Follow-up depth: not reported.
 
 ### Prepare: support terms (More important)
 - Terms [general term]: an SLA (service level agreement) sets target times for the first reply and the fix; CSAT is a customer satisfaction score from a short survey; an escalation passes a case to a person or team who can do more; a knowledge base holds the help articles customers can read themselves; ITIL is a framework that names incidents, service requests, problems and changes. These come from general knowledge, not from a source, so check them in `it-desk` and `worktools`.
@@ -125,14 +127,14 @@ In order of importance:
 - Less important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: a price or an invoice that differs between the site and the ERP [inferred]; no reports either way.
 - Less important: [The browser: cookies, CORS and developer tools](../../site/subject.html?id=browser) `browser`: web store problems in a buyer's browser [inferred]; no reports either way.
 - Less important: [Lead an incident](../../site/subject.html?id=incident) `incident`: every plan has 24/7 site monitoring ([8]); no reports either way.
-- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: you are more technical than the role needs, and it may pay less ([18]); no reports either way.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: a support title is new to you, and the evaluation expects lower pay ([18]); no reports either way.
 - Less important: [Your questions to them](../../site/subject.html?id=questions) `questions`: no reports either way; start with which product the team supports.
 - Less important: [When the questions go deeper than you know](../../site/subject.html?id=limit) `limit`: for ERP detail you have not used; no reports either way.
 - Can skip: none; no source shows a round that leaves a topic out.
 
 Missing from the site (checked 2026-12-23 with a grep of site/data/subjects.js and the subject id list, and of the guide texts behind the subjects):
-- Running a live remote customer training or webinar of 30 to 60 minutes: an agenda, a hands-on part in Teams or Zoom, checks that people follow, questions, the recording and a follow-up note. `explain` has a three-minute "teach me something" and `tam-account` a ten-minute one; no subject covers a full session, and no match for webinar or training session.
-- Distributor ecommerce tied to an ERP, from the support side: why a buyer sees the wrong contract price, stock that did not sync, a web order missing in the ERP, a missing ship-to. No match for punchout, PIM, distributor or B2B store; `products` covers ERP order-to-cash in SAP, not the web store.
+- Running a live remote customer training or webinar of 30 to 60 minutes: an agenda, a hands-on part in Teams or Zoom, checks that people follow, questions, the recording and a follow-up note. `explain` has a three-minute "teach me something", `tam-account` a ten-minute one, and `demo` defines a hands-on workshop as a term; no subject explains how to plan and run a full session. The word webinar appears 6 times on the site, none about running one.
+- Distributor ecommerce tied to an ERP, from the support side: why a buyer sees the wrong contract price, stock that did not sync, a web order missing in the ERP, a missing ship-to. No match for punchout, PIM or B2B store, and the 3 hits for distributor are about other things; `products` covers ERP order-to-cash in SAP, not the web store.
 - Epicor Prophet 21, TrulinX and Acumatica, the ERPs behind the tickets: no match for any of them.
 - Online invoice payments and dunning: a payment that did not post to the ERP, partial payments, reminder emails for past-due invoices. No match for dunning or an invoice portal.
 - Not missing: Kayako has no match, but `worktools` covers Zendesk and Freshdesk, which work the same way.

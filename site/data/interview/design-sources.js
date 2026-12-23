@@ -318,7 +318,22 @@ window.INTERVIEW = window.INTERVIEW || {};
       qb3_dbxarch: { g: ARC, t: "Databricks: high-level architecture, and what runs in your account", u: "https://docs.databricks.com/aws/en/getting-started/overview" },
       qb3_fabric: { g: ARC, t: "Microsoft Fabric: overview", u: "https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview" },
       qb3_helm: { g: ARC, t: "Helm: the helm upgrade command", u: "https://helm.sh/docs/helm/helm_upgrade/" },
-      qb3_pricing: { g: AIS, t: "Claude: pricing, with the two Haiku 5.5 prices by prompt length", u: "https://platform.claude.com/docs/en/about-claude/pricing" }
+      qb3_pricing: { g: AIS, t: "Claude: pricing, with the two Haiku 5.5 prices by prompt length", u: "https://platform.claude.com/docs/en/about-claude/pricing" },
+      // Added in the second fix round of 2026-12-23. Each page was opened and checked that day.
+      qb6_accts: { g: SEC, t: "AWS whitepaper: why to use several AWS accounts, such as separate accounts for production and the rest", u: AWS + "whitepapers/latest/organizing-your-aws-environment/benefits-of-using-multiple-aws-accounts.html" },
+      qb6_ipplan: { g: SEC, t: "AWS whitepaper: networks of many VPCs, and planning address ranges that never overlap", u: AWS + "whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html" },
+      qb6_peer: { g: SEC, t: "Amazon VPC: how peering works, and why overlapping ranges can't be peered", u: AWS + "vpc/latest/peering/vpc-peering-basics.html" },
+      qb6_tgw: { g: SEC, t: "AWS Transit Gateway: how it works, with the example of isolated VPCs that share services", u: AWS + "vpc/latest/tgw/how-transit-gateways-work.html" },
+      qb6_cfn: { g: ARC, t: "AWS CloudFormation: best practices, such as one template reused for development, test and production", u: AWS + "AWSCloudFormation/latest/UserGuide/best-practices.html" },
+      qb6_anth: { g: PPL, t: "Candidate report: an Anthropic solutions architect HR screen mostly about AI safety and ethics (Taro, November 2026)", u: "https://www.jointaro.com/interviews/companies/anthropic/experiences/solutions-architect-united-states-november-12-2026-accepted-offer-positive-5bf6837c/" },
+      qb6_nist_rmf: { g: AIS, t: "NIST: AI Risk Management Framework 1.0 (NIST AI 100-1, PDF)", u: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf" },
+      qb6_nist_gai: { g: AIS, t: "NIST: the generative AI profile of the AI Risk Management Framework, with its 12 risks (NIST AI 600-1, PDF)", u: "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf" },
+      qb6_clarify: { g: AIS, t: "Amazon SageMaker Clarify: bias measures after training, such as the recall difference between groups", u: AWS + "sagemaker/latest/dg/clarify-measure-post-training-bias.html" },
+      qb6_pii: { g: AIS, t: "Amazon Bedrock Guardrails: block or mask personal data, and what masking does not reach", u: AWS + "bedrock/latest/userguide/guardrails-sensitive-filters.html" },
+      qb6_invlog: { g: AIS, t: "Amazon Bedrock: model invocation logging, which is off by default", u: AWS + "bedrock/latest/userguide/model-invocation-logging.html" },
+      qb6_abuse: { g: AIS, t: "Amazon Bedrock: abuse detection, and the models whose traffic is kept for up to 30 days", u: AWS + "bedrock/latest/userguide/abuse-detection.html" },
+      qb6_llm02: { g: AIS, t: "OWASP LLM02: sensitive information disclosure", u: "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/" },
+      qb6_awsrai: { g: AIS, t: "AWS Responsible AI Policy: uses that are not allowed, and human oversight for consequential decisions", u: "https://aws.amazon.com/ai/responsible-ai/policy/" }
     }
   };
 })();

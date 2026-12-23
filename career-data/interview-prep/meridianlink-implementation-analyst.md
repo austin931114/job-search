@@ -117,18 +117,21 @@ In order of importance:
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: strong skill with Microsoft systems is required.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [First reply, updates and handover](../../site/subject.html?id=reply) `reply`: proactive client communication.
 - More important: [Consulting, scope, and feedback to the product team](../../site/subject.html?id=advise) `advise`: best practice advice and client requests.
+- More important: [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin) `ind-fin`: a 2025 recruiter screen for another role asked why MeridianLink; it covers how lenders and MeridianLink earn money, and decline notices under Regulation B.
+- More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: client deployments through testing and go-live are the job.
 - Less important: [Angry customers, and saying no](../../site/subject.html?id=angry) `angry`: clients who miss deadlines or ask for too much.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: not named in the posting; common in implementation loops elsewhere (as of 2026-12-23; [19]).
 - Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: how such loops run elsewhere.
 - Less important: [The mock demo](../../site/subject.html?id=demo) `demo` and [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`: case sessions are possible; no reports either way.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: the background, credit and drug screens.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no lending work and no project manager title.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
 - Lending workflow basics: loan origination, indirect auto lending through dealer portals, stipulations, dealer reserve and funding. No site text mentions them.
-- Adverse action rules for lenders: Regulation B notices and reasons, and FCRA. The site covers adverse action only in hiring background checks.
-- Billable professional services: utilization targets and tracking time on client projects. No site text covers them.
+- Now on the site: adverse action rules for lenders (Regulation B notices and reasons, and FCRA) in [Fintech: payments, lending, identity and insurance](../../site/subject.html?id=ind-fin).
+- Billable professional services: utilization targets and tracking time on client projects. Now on the site: revenue and margin on a services project, including hours that cannot be billed, in [Budget and earned value](../../site/subject.html?id=pm-budget).
 
 ## Gaps and how to answer them (Less important)
 

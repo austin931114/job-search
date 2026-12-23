@@ -26,7 +26,7 @@ Mostly yes, after the fixes. Six checks on 2026-12-23 tested about 1,460 to 1,51
 - **llm-06** counts as a source, not a fact: its advice stood, and only the page named for it changed.
 - **Round numbers.** Three checks gave estimates: about 200 claims (analyst), about 470 distinct claims in about 570 statements (BI), and roughly 250 to 300 claims with 220 named one by one (data and AI). The 537 claims are in the seven data and AI guide sections that the data and AI fact check did not reach (dai-sql, dai-mod, dai-pipe, dai-dbt, dai-strm, dai-cloud, dai-ops), so they add to its claims and do not overlap them. Not counted: about 15 single facts that the data and AI worker re-checked before copying them into quiz and term files, and the facts behind new items, which each worker checked while writing.
 - **Sources.** The logs count in different ways: the analyst log by fix line (19 rows, a few of which change 2 or 3 links), the BI log by URL (30 URLs in 21 rows, leaving out 3 explanations that now name a second page and 3 items marked "our advice"), and the data and AI log by link (5 links, 1 page named in an explanation, 2 redirecting links in new items). So 58 is close, not exact.
-- **Tags added and tags changed.** A tag is added when the item, round or role page had no value for that role before, and changed when it had another value. Three logs call their additions "tags changed" (BI 228, data and AI 117, AI engineering 42); here they are tags added, because none had a value for that role before. Tags that new items carry from the start are not counted; those items count under items added.
+- **Tags added and tags changed.** A tag is added when the item, round or role page had no value for that role before, and changed when it had another value. The four worker logs head these lists "Tags changed" (analyst 109, BI 228, data and AI 117, AI engineering 42), but every one had no value for that role before, so here they are tags added. Tags that new items carry from the start are not counted; those items count under items added.
 - **Study sheet tags.** A subject that a round did not list before counts as added. A subject that moved between More important and Less important counts as changed. gov moved from the case round (Less important) to the new public sector panel round (More important) and counts as one change. project in the ai-eng final round had Less important from the round's kind and now has More important, so it counts as changed.
 - **60-second answers and Key terms lines** were counted in the four guide files on 2026-12-23 with a read-only script. The analyst, BI and AI rounds logs describe theirs as new. The data and AI log says every More important part has both after its rewrite but gives no count of what was there before, so its 28 may include a few older ones.
 
@@ -420,5 +420,150 @@ The SQL models were run on PostgreSQL 16 and, where it has the syntax, SQLite. T
 | t/livecoding.js | heap | data-ai and solutions: Less | heaps |
 
 One card was extended rather than added: t/llm.js prompt-caching now says OpenAI caches by default while Claude caching is opt-in. The analyst worker also corrected four card texts (regression, nev, rls, context-filter; see [Every fact fixed](#every-fact-fixed)).
+
+## Every tag change
+
+Tags added and tags changed are kept apart. A tag is added when the item, round or topic had no value for that role before; it is changed when it had another value. Ids are given in short form: "st-01, 02" means st-01 and st-02. Tags on the 171 new items are in [Every added topic and item](#every-added-topic-and-item) and are not repeated here.
+
+### Tags added on quiz questions, exercises and term cards (687)
+
+**Analyst worker: 109 tags for role analyst** (62 quiz questions, 43 term cards, 4 exercises; 6 of the quiz questions and 5 of the cards also gained the role).
+
+| File | More important | Less important | Can skip | Evidence |
+|---|---|---|---|---|
+| q/stats.js | st-01, 02, 04, 05, 07 | st-03, 06, 08, 09, 10, ae-st-03 | | reading a result is in the assessment framework and Capital One accounts; the rest goes beyond basic inference |
+| q/excel.js | ex-01, 02, 04, 07 | ex-05, 06, 08, ae-ex-01, ae-ex-02 | | Hilton and Fairfax postings |
+| q/bi.js | bi-01, 03 | bi-02, 04 to 08 | | model and measures; tool depth beyond the postings |
+| q/case.js | cs-01 to 05, ae-case-01, ae-case-04 | cs-06 to 08, ae-case-03 | | Capital One and Affirm cases |
+| q/credit.js | | cr-01, 02, 03, 05, 06, 14, 15 | cr-04, cr-07 to cr-13 | Freddie Mac jobs only; credit risk transfer, capital and model risk asked by no posting or account |
+| q/ba.js | | ba-02 | ba-04 to 06 | Scrum basics; NCUA rules, job 34692 closed |
+| q/govdata.js | gv-01 | gv-02 to 04 | | Fairfax hiring process |
+| scen/case.js | ana-c01 | ana-c03, ana-c04 | ana-c02 | Capital One case format; payments Can skip |
+| t/stats.js | p-value, confidence-interval, simpsons-paradox | type-i-error, power, confounder, sample-ratio-mismatch, regression | | as the quiz |
+| t/excel.js | absolute-reference | index-match | | as the quiz |
+| t/case.js | break-even, unit-economics, mix-shift, metric-tree | mece | | as the quiz |
+| t/ba.js | user-story | product-backlog | nev, alm | as the quiz |
+| t/govdata.js | referred-list | margin-of-error, acs, small-cell, de-identification | | as the quiz |
+| t/credit.js | | ltv, dti, fico, vintage, roll-rate, pd-lgd-ead, cecl | crt, model-risk | as the quiz |
+| t/metrics.js | metric-definition, ratio-metric | | | metric definitions at Recidiviz and Onebrief |
+| t/bi.js | fact-table, dimension-table, measure | calculate, filter-context, lod, rls, power-query | | as the quiz |
+
+**BI worker: 228 tags for role data-ai** (97 More important, 114 Less important, 17 Can skip). 142 copy the item's bi-ae tag, 69 were judged item by item, and 17 follow the reconcile rule of coverage-ae-de.md, which also added the role.
+
+| File | More important | Less important | Can skip | Evidence |
+|---|---|---|---|---|
+| q/cloud.js | cloud-01 to 05 | cloud-06 to 15 | cloud-16 | Snowflake in 6 of 8 target postings; in 122 saved postings, Delta Lake 0, Athena 1, Glue 2, BigQuery 7, ADLS 1 |
+| q/dbt.js | dbt-05 to 08, 13 | dbt-01 to 03, 09 to 12 | dbt-04, 14 | copied from bi-ae |
+| q/modeling.js | mod-01 to 04 | mod-05 to 07, 09 to 12, 14 | mod-08, 13 | copied from bi-ae |
+| q/pipelines.js | pipe-01, 12, 13 | pipe-02, 04 to 08, 10, 11, 14, 15 | pipe-03, 09 | Airflow 3 version details; Airflow in 3 of 8 postings |
+| q/reconcile.js | ae-rec-01 to 10 | | | a Coinbase data engineer SQL round was a reconciliation; Woolpert and Elliott Davis postings |
+| q/sql.js | dai-sql-01, 07, 08, 09; sql-04, 06, 12, 17, 18 | sql-07, 16; dai-sql-03, 05, 10, 11, 13, 14 | dai-sql-15 | live SQL first in data engineer loops |
+| scen/sql.js | dai-sql-s01 to s04 | dai-sql-s05 to s07 | | as the quiz |
+| t/cloud.js | snowflake-virtual-warehouse, snowflake-multi-cluster-warehouse, snowflake-micro-partition, snowflake-clustering-key, snowflake-time-travel, snowflake-stream, snowflake-flatten | snowflake-zero-copy-clone, snowflake-result-cache, snowflake-dynamic-table, snowpipe, delta-lake, delta-transaction-log, delta-vacuum, delta-optimize, delta-merge, delta-schema-evolution, liquid-clustering, medallion-architecture, unity-catalog, auto-loader, lakeflow-pipelines, apache-iceberg, avro, microsoft-fabric, bigquery-partitioned-table, bigquery-clustered-table | adls-hierarchical-namespace | as q/cloud.js; Avro Less, not Can skip, because 3 of 8 postings name streaming |
+| t/dbt.js | dbt-model, dbt-ref, dbt-source, dbt-dag, dbt-staging-layer, dbt-materialization, dbt-incremental-model, dbt-data-test, dbt-unit-test, dbt-build | dbt-ephemeral, dbt-unique-key, dbt-incremental-strategy, dbt-full-refresh, dbt-on-schema-change, dbt-contract, dbt-snapshot, dbt-graph-operators, dbt-slim-ci, dbt-jinja-macro, dbt-versions | dbt-microbatch, dbt-hard-deletes | copied from bi-ae; dbt in 6 of 8 postings |
+| t/modeling.js | star-schema, dimensional-four-step, fact-grain, transaction-fact-table, additive-fact, semi-additive-fact, non-additive-fact, surrogate-key, natural-key, date-dimension, conformed-dimension, slowly-changing-dimension, scd-type-2 | periodic-snapshot-fact, accumulating-snapshot-fact, factless-fact-table, degenerate-dimension, role-playing-dimension, bus-matrix, snowflake-dimension, bridge-table, late-arriving-fact, snapshot-type-2-columns | junk-dimension | modeling words in 8 of 8 postings |
+| t/pipelines.js | pipe-idempotency, pipe-elt, pipe-cdc, dq-checks, dq-freshness | airflow-dag, airflow-sensor, airflow-deferrable, airflow-data-interval, airflow-catchup, airflow-backfill, airflow-depends-on-past, airflow-trigger-rule, airflow-xcom, airflow-pool, airflow-asset, airflow-task-mapping, pipe-high-watermark, pipe-schema-evolution, dq-severity, dq-write-audit-publish, dq-expectations, dq-delta-constraint | airflow-timetable, airflow-deadline-alert, pipe-openlineage | data quality in 8 of 8 postings; OpenLineage in 0 of 122 saved postings |
+| t/reconcile.js | system-of-record, reconciliation, cut-off-rule, gross-net-amount, as-reported-restated, variance-bridge, reconcile-tolerance | | | the reconcile rule |
+| t/sql.js | left-join, count-star, having, window-function, row-number, sql-partition-by, sql-rank, dense-rank, sql-lag-lead, sql-logical-order, sql-anti-join, join-fan-out, three-valued-logic, sql-coalesce, conditional-aggregation | union-all, sql-window-frame, sql-rows-frame, sql-range-frame, sql-last-value, sql-qualify, sql-semi-join, sql-null-ordering, gaps-and-islands | sql-ntile, sql-recursive-cte | as q/sql.js |
+
+**Data and AI worker: 117 tags** (115 for role data-ai, 2 for role analyst). The 24 q/aiml.js and 19 q/livecoding.js items also gained role data-ai, and the 2 cards role analyst.
+
+| File | More important | Less important | Can skip | Evidence |
+|---|---|---|---|---|
+| q/llm.js | llm-01, 02, 04, 07 to 12, 14, 15, 17 | llm-03, 13, 16, 18 to 20 | llm-05, 06 | RAG and agents each in 8 of 11 target AI postings; llm-15 raised from the proposed Less, because it tests which half of a RAG pipeline to fix |
+| q/aiml.js | | ml-01 to 05, 18, 21, 22, 24, 25, 27, 28 | ml-07 to 09, 11 to 14, 20, 23, 26, 29, 30 | general ML Less; SageMaker and Bedrock product items Can skip (0 of 11 postings name Bedrock) |
+| q/livecoding.js | lc-01, 05, 07, 08, 10 to 14 | lc-02 to 04, 06, 09, 15 to 19 | | practical coding in 10 of 30 AI reports; puzzles More only before an online test |
+| q/streaming.js | | strm-01 to 04, 06 to 18 | | streaming in 3 of 8 target postings |
+| q/ops.js | | ops-01 to 10 | | the dai-ops section tiers |
+| q/python.js | py-01, 06, 08, 11, 13 | py-02, 03, 05, 07, 09, 10, 12, 14 | py-04 | Python in 7 of 8 postings and 6 of 11 data engineer reports |
+| scen/debug.js | dai-dbg-s01, s02, s05 | dai-dbg-s03, s04, s06 | | a wrong number, duplicates, late data or a failed load comes up in 3 data engineer reports; 429 errors are in a Less part |
+| scen/design.js | dai-des-s01, s02, s04, s05 | dai-des-s03 | | warehouse and pipeline design rounds; RAG in 8 of 11 postings; the streaming design is Less like the streaming topic |
+| t/aiml.js | | ml-precision, ml-recall (role analyst) | | the analyst guide now uses precision and recall |
+
+**AI engineering worker: 42 tags for role data-ai**, copied from the solutions or support value where one existed, and judged for the 7 eval cards that had none.
+
+| File | More important | Less important | Evidence |
+|---|---|---|---|
+| q/evals.js | ev-01, 02, 04, 06, 08, 10 | ev-03, 05, 07, 09, 11 | copied from solutions |
+| q/design.js | design-16, 28 to 33, 48 | design-18, 34 | copied from solutions; agents in 9 of 13 AI design rounds |
+| q/aitools.js | ait-01 to 05, 09, 11 | ait-06, 08, 10 | copied from support |
+| t/evals.js | eval-set, grader, rubric, outcome-check, regression-set | pass-at-k, passing-on | judged: the base of every eval talk; pass^k notation is a detail |
+| t/aitools.js | ai-agent, ai-overreliance, log-redaction | package-hallucination | copied from support |
+
+**Coordinator: 191 tags**, in three rounds.
+
+| Round | File | Role | More important | Less important | Can skip | Evidence |
+|---|---|---|---|---|---|---|
+| 1 | t/saas.js, t/cs.js, t/design.js | analyst | churn | customer-cohort, user-acceptance-test | | so the analyst guide's terms open for analysts (star gained the role with no tag) |
+| 1 | q/sql.js | analyst | sql-01, 02, 04, 05, 06, 08, 09, 10, 11, 15; dai-sql-08, 09 | sql-07, 13, 14 | | SQL in every analyst process; values copied from bi-ae |
+| 1 | q/payments.js, t/payments.js | analyst | | | pay-01 to 08; interchange, four-party, reg-ii, authorization | no current target job asks about card network economics |
+| 1 | q/design.js | data-ai, bi-ae, analyst | design-53 (all three roles) | | | take-homes in 6 of 30 AI reports and in the analyst and analytics engineer processes |
+| 2 | scen/rank.js | data-ai | dai-rk-s01 | dai-rk-s02 | | live SQL in 6 of 11 data engineer and 11 of 26 analytics engineer reports; evals talk in 6 of 30 AI reports |
+| 3 | t/python.js | data-ai | py-hash-lookup, py-counter, py-defaultdict, py-mutable-default, py-csv-dictreader, py-json-load, py-aware-datetime, pytest-parametrize, pandas-merge-validate, pandas-groupby-agg | py-deque, py-sort-stability, py-generator, py-groupby, py-late-binding, py-shallow-copy, py-try-else-finally, py-logging, pytest-fixture, pandas-nullable-int, pandas-copy-on-write, py-gil | | Python in 6 of 11 data engineer reports and 7 of 8 postings |
+| 3 | t/streaming.js, t/bigdata.js | data-ai | batch-vs-streaming | spark-lazy-evaluation, spark-shuffle, spark-stage, spark-shuffle-partitions, adaptive-query-execution, spark-broadcast-join, spark-cache, dai-spark-coalesce, pandas-udf, structured-streaming, streaming-trigger, streaming-output-mode, stream-watermark, streaming-checkpoint, exactly-once-semantics, kafka-partition, kafka-offset-commit, kafka-consumer-group, kafka-consumer-lag, kafka-acks, idempotent-producer, event-time, flink-window, kinesis-shard, spark-data-skew | kraft, kafka-transactions, kafka-log-compaction, flink-savepoint | the Less stream tier of the data engineer sheet; Kafka and Flink operations Can skip |
+| 3 | t/llm.js | data-ai | llm-token, context-window, system-prompt, structured-outputs, rag-chunking, hybrid-search, security-trimming, tool-use, agentic-loop, indirect-prompt-injection, human-approval, least-privilege-agent, llm-as-judge | prompt-caching, bm25, rrf, semantic-ranker, parallel-tool-calls, mcp, groundedness-evaluator, retrieval-evaluator, continuous-evaluation, agent-tracing, microsoft-foundry, foundry-agent-service, tpm-quota, keyless-auth | prompt-shields, foundry-guardrails, foundry-project, foundry-deployment-type | RAG in 8 of 11 target AI postings; agents in 9 of 13 AI design rounds; Azure product plumbing Can skip |
+| 3 | t/aiml.js | data-ai | embedding, rag, fine-tuning, hallucination | temperature | | as t/llm.js |
+| 3 | t/analytics.js | data-ai | | redshift-distribution-style, athena, parquet, driver-vs-executor | glue-crawler, iterator-age | |
+| 3 | t/ops.js | data-ai | | azure-resource-manager, azure-management-group, azure-resource-group, azure-rbac, azure-policy, managed-identity, entra-service-principal, azure-key-vault, log-analytics-workspace, azure-action-group, azure-activity-log, arm-what-if | network-security-group, azure-private-endpoint, azure-service-endpoint, azure-resource-health, dai-availability-zone, azure-budget | the dai-ops section tiers |
+| 3 | t/support.js, q/bigdata.js | data-ai | | blameless; bd-07 | | |
+| 3 | q/delivery.js, q/analysis.js | analyst | | deliv-02, 04; dcc-an-02 | | follow their topic tiers |
+| 3 | t/databases.js, t/vendors.js, t/delivery.js | analyst | sql-join, sql-null, acceptance-criteria | definition-of-done | | SQL in every analyst process; delivery items follow their topic tier |
+| 3 | t/sql.js, t/cs.js, t/modeling.js, t/analysis.js | analyst | coalesce, left-join, group-by, having, window-function, row-number, cte; star; star-schema, fact-grain; xlookup, sumifs, pivot | sql-lag-lead; arr; slowly-changing-dimension | | SQL, Excel lookup and pivot, grain and STAR cards are More important: SQL in every analyst process, Excel for Hilton and Fairfax |
+| 3 | scen/judge.js, scen/mc.js, scen/rank.js, scen/sql.js, scen/write.js | analyst | ana-j01, j02; ana-m02, m05; ana-r01; ana-q01, q02, q03, q05; ana-w02 | ana-j03; ana-m01, m03, m04; ana-r02; ana-q04, q06; ana-w01 | ana-m06 | follow their topic tiers |
+
+### Tags added in study sheet rounds (45, all in site/data/paths.js)
+
+| Family | Round | Added |
+|---|---|---|
+| data-analyst (7) | tech | pm-agile Less (product and technology analyst titles; Navy Federal posting 32243) |
+| | panel (new) | stories, explain More; writing, excel, reconcile Less |
+| | takehome | explain More (Capital One's data challenge is discussed on Power Day; Affirm slides 2 of 9) |
+| analytics-eng (6) | test (new) | sql, tests More; code-data, reconcile, excel Less |
+| | sql | code-read Less (finding errors in code; BaubleBar posting) |
+| data-eng (4) | test (new) | sql, code-data, tests More; code-puzzle Less |
+| bizops (1) | tech | pm-agile More (business analyst titles; OfferZen guide; ELLKAY posting) |
+| ai-eng (15) | test (new) | tests, code-data More; code-puzzle, sql Less |
+| | project (new) | project, design-defend, aieval More; stories, explain, limit Less |
+| | tech | discovery Less (customer-facing AI titles, NICE); pm-agile Less (Micron asks for user stories) |
+| | code | ai-tools More (ask first: Twilio and Navy Federal ban it, other employers build it in); api-fault Less (Handshake and Ramp reports) |
+| | recruiter | rounds-ai More |
+| swe (12) | test (new) | tests, code-puzzle More; code-data, sql Less |
+| | code | api Less (3 of 30; Twilio messaging L2) |
+| | existing (new) | code-read More; git, ai-tools, api-fault Less |
+| | web | tcp, net-tools Less (More for Appian Customer Networking, packet capture) |
+| | recruiter | rounds-ai More |
+
+### Tags added on role pages (7)
+
+| File | Topic or scenario type | Added | Evidence |
+|---|---|---|---|
+| roles/analyst.js | metrics (new topic) | Less important | Recidiviz, Onebrief, Hilton |
+| roles/data-ai.js | reconcile (new topic) | More important | Coinbase, Woolpert, Elliott Davis |
+| roles/data-ai.js | design, evals, livecoding, aitools (new topics) | Less important each | 82 data-ai quiz items had no topic on the page |
+| roles/data-ai.js | scenario type script ("Write the Python") | More important | 23 Python exercises showed under a generic label with no tier |
+
+### Tags changed (17)
+
+| File | Item, round or topic | Old | New | Evidence |
+|---|---|---|---|---|
+| q/aitools.js | ait-10 (an agent must never show one customer another's orders), data-ai | Less | More | agents in 14 of 30 AI reports and 9 of 13 AI design rounds |
+| paths.js | data-analyst test: tests | Less | More | 5 Capital One test accounts; Navy Federal names tests in postings |
+| paths.js | data-analyst test: code-data | Less | More | Recidiviz live SQL and pandas; Affirm Python 4 of 9 |
+| paths.js | data-analyst case: payments | Less | Can skip | no current target asks about card network economics |
+| paths.js | data-analyst gov: from the case round to the new panel round | Less | More | Fairfax hiring overview |
+| paths.js | analytics-eng sql: code-data | Less | More (for analytics engineer titles; Less for BI) | Python in 81% of analytics engineer postings; 7 of 26 reports |
+| paths.js | data-eng sqlpy: code-read | Less | More | 6 of 8 postings name debugging; Coinbase repo-based debugging |
+| paths.js | data-eng sqlpy: reconcile | Less | More | Coinbase reconciliation round; Woolpert and Elliott Davis |
+| paths.js | data-eng tech: dbt | Less | More "if the posting names it: 6 of 8 do" | posting counts |
+| paths.js | data-eng tech: stream | More | Less ("More important if the posting names Kafka, Spark or streaming: 3 of 8 do") | posting counts |
+| paths.js | data-eng takehome: pipes | Less | More | take-home guides check reruns first |
+| paths.js | data-eng takehome: code-data | Less | More | data engineer take-homes are Python and SQL builds |
+| paths.js | ai-eng tech: aicost | More | Less (More for BJAK) | cost or latency in 2 of 30 reports |
+| paths.js | ai-eng takehome: agents | Less | More | 2 of 6 take-homes were agent builds |
+| paths.js | ai-eng final: project | Less (from the round's kind) | More | 17 of 30 reports |
+| roles/analyst.js | topic case | Less | More (40 minutes, "Capital One, Affirm") | cases are 2 of 4 Power Day rounds in 4 accounts and in 4 of 9 Affirm accounts |
+| roles/data-ai.js | topic llm | Less | More | RAG and agents each in 8 of 11 target AI postings |
+
+Edits that are not counted as tags: the study times, who lines and one name on roles/analyst.js (stats 35 to 45 minutes, excel 20 to 30, credit 50 to 60 and renamed "Credit and fraud risk", ba 25 to 35, govdata 20 to 30; who lines for case, credit, payments, salesops, ba and govdata); reasons added in paths.js without a change of value (data-analyst credit; analytics-eng aidata; data-eng warehouse; bizops case pm-agile; ai-eng ml, aidata, code-puzzle, agents and design-blocks; swe code-puzzle and ai-tools); the new sure lines of five study sheets; the data analyst test round renamed "SQL, Excel or data test"; the ai-eng match pattern for "people engineer"; and the swe take-home text "Rare at this level: 1 of 30 reports". The business operations sheet keeps salesops More important on purpose, because it also covers sales and revenue operations titles; the analyst coverage note had proposed Less.
 
 <!-- NEXT -->

@@ -107,16 +107,20 @@ In order of importance:
 - More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: what an account manager loop asks.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain` and [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: employer communications and webinars.
 - More important: [The recruiter call](../../site/subject.html?id=recruiter) `recruiter`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`.
+- More important: [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account) `tam-account`: the posting names a whole book of clients, quarterly reporting and upsell leads.
+- More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: HubSpot campaigns and Salesforce data integrity are named duties.
 - Less important: [Take-home work and trial days](../../site/subject.html?id=takehome) `takehome`: a case appears in some Maven loops; no reports either way for this role.
 - Less important: [Excel](../../site/subject.html?id=excel) `excel` and [Tableau and Looker](../../site/subject.html?id=looker) `looker`: Looker is a helpful skill in the posting.
 - Less important: [Pipeline and forecast numbers](../../site/subject.html?id=salesops) `salesops` and [The sales operations case](../../site/subject.html?id=ops-case) `ops-case`: for the revenue target.
 - Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`, [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools` (automation), [Walk me through your project](../../site/subject.html?id=project) `project`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: Maven sells care programs to employers and health plans; who pays whom.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: the posting asks for 5+ years in account management or customer success, and your client work is consulting.
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- HubSpot marketing basics: lists and segments, workflows, and email campaign numbers (delivery, open, click, unsubscribe) and what each one misses. A word search of the site finds no "open rate".
+- HubSpot marketing basics: lists and segments, and email campaign numbers (delivery, open, click, unsubscribe) and what each one misses. A word search of the site finds no "open rate". Now on the site: HubSpot objects, properties and workflows in [Tools in the posting that you have not used](../../site/subject.html?id=worktools).
 - Employee benefits terms: eligibility files, enrollment and engagement rates, open enrollment, benefits brokers, and HR, Benefits and Finance buyers.
-- Whitespace and upsell analysis across a book of clients: which clients lack which programs, how a lead is qualified, and the handoff to Sales.
+- Whitespace and upsell analysis across a book of clients: which clients lack which programs, and how a lead is qualified. Now on the site: finding growth inside one account, and splitting the work with the account executive, who brings the commercial terms, in [Technical account manager rounds: accounts, reviews and presentations](../../site/subject.html?id=tam-account).
 
 ## Gaps and how to answer them (Less important)
 

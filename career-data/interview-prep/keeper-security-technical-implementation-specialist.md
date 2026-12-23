@@ -125,17 +125,21 @@ In order of importance:
 - More important: [Log files and small scripts](../../site/subject.html?id=scripts) `scripts`: Bash for diagnosis.
 - More important: [DNS](../../site/subject.html?id=dns) `dns` and [Security groups, network ACLs and flow logs](../../site/subject.html?id=firewalls) `firewalls`: DNS and firewalls are named requirements.
 - More important: [Explain it in plain words](../../site/subject.html?id=explain) `explain`: training admins and end users.
+- More important: [Speed reasoning tests: CCAT, Wonderlic, PI and SHL](../../site/subject.html?id=oa-speed) `oa-speed`: the timed cognitive test of about 50 questions, which may be PI's.
+- More important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the personality list of adjectives reported in 2025.
+- More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: the job runs the rollout through training and a clean handoff.
 - Less important: [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`, [Risk, issues and change control](../../site/subject.html?id=pm-risk) `pm-risk` and [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan`: milestones, owners, risks and decisions; no reports either way.
 - Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: runbooks and handoff notes.
 - Less important: [Attacks, encryption and hashing](../../site/subject.html?id=websec) `websec` and [Permissions: IAM, credentials and secrets](../../site/subject.html?id=iam) `iam`: encryption and secrets ideas behind the product.
 - Less important: [Network commands](../../site/subject.html?id=net-tools) `net-tools`, [TLS and certificates](../../site/subject.html?id=tls) `tls`, [Kubernetes: how it works](../../site/subject.html?id=k8s) `k8s` and [Terraform](../../site/subject.html?id=terraform) `terraform` (preferred).
 - Less important: [The interviewer plays the customer](../../site/subject.html?id=roleplay) `roleplay`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [Security and identity](../../site/subject.html?id=ind-sec) `ind-sec`: for "why security software": how security companies earn renewals.
 - Can skip: none. No source shows a round that leaves one of these out.
 
 Missing from the site:
-- Password managers and privileged access management: zero-knowledge encryption, vaults and shared folders, just-in-time access, session recording, secrets rotation. No subject covers them (a word search of the site finds no "password manager" or "privileged access").
-- LDAP and directory sync: binds, organizational units and groups as a sync tool reads them; the site mentions LDAP once.
-- Rolling out an endpoint app at scale: browser extensions and desktop apps by Group Policy or device management, in waves with a pilot group.
+- Password managers and privileged access management: zero-knowledge encryption, vaults and shared folders, just-in-time access, session recording, secrets rotation. No subject covers them (a word search of the site finds no "privileged access", and "password manager" only in a note on passkeys).
+- Directory sync: how a sync tool reads organizational units and groups. Now on the site: LDAP binds and searches, a term in [Sign-in: OAuth, OpenID Connect, SAML and tokens](../../site/subject.html?id=signin).
+- Rolling out an endpoint app at scale: browser extensions and desktop apps by Group Policy or device management. Now on the site: a rollout in steps, from a pilot group to everyone, in [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement).
 
 ## Gaps and how to answer them (Less important)
 

@@ -116,16 +116,20 @@ In order of importance:
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Claude and Copilot daily, and the rule against AI in interviews unless allowed.
 - More important: [Tools in the posting that you have not used](../../site/subject.html?id=worktools) `worktools`: Jira; Notion, Smartsheet and Miro.
 - More important: [Healthcare data and privacy rules](../../site/subject.html?id=health) `health`: HIPAA and claims data basics.
+- More important: [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health) `ind-health`: a 2025 Performant interview asked about claim denials; Machinify is in its table, and it explains why payment integrity is a business.
+- More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: the posting names data readiness, testing and go-live.
 - Less important: [Moves, upgrades and table changes](../../site/subject.html?id=db-change) `db-change`: migration plans with a way back.
 - Less important: [Scope, schedule and critical path](../../site/subject.html?id=plan) `plan` and [Stakeholders and status reports](../../site/subject.html?id=pm-people) `pm-people`: go-live dates and updates.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql` and [Excel](../../site/subject.html?id=excel) `excel`: not named in the posting; this site's implementation sheet counts SQL tests in 6 of 8 and Excel tests in 4 of 8 implementation analyst loops at other employers (as of 2026-12-23; [21]).
 - Less important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar` and [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: how such loops run elsewhere.
 - Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: background, drug, credit and exclusion list checks after an offer.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: your titles were in engineering, not analyst roles.
+- Less important: [AI tools, proctoring and disclosure in tests](../../site/subject.html?id=oa-ai) `oa-ai`: Machinify bars AI tools in interviews unless the interviewer allows it, and may use work samples.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- Payment integrity basics: DRG and APC audits, coordination of benefits and subrogation, and reading an EOB and its denial reasons (asked at Performant in 2025; [25]). No site text mentions them.
+- Payment integrity basics: DRG and APC audits, coordination of benefits and subrogation, and reading an EOB (asked at Performant in 2025; [25]). No site text explains them. Now on the site: common claim denial reasons and why payment integrity is a business for a health plan, in [Healthcare: who pays whom, health data and the 2027 deadlines](../../site/subject.html?id=ind-health).
 - Letters and the mail room: letter templates, print and mail readiness, and checking letters after go-live. No site text covers correspondence checks.
 - Discovery for a client migration after a merger: an inventory of how each client works on the legacy platform, mapped to the new one. `discovery` is about a first sales or customer talk, not a migration.
 

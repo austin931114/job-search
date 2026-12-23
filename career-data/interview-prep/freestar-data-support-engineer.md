@@ -109,14 +109,18 @@ In order of importance:
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: root cause write-ups for non-technical readers.
 - More important: [AI tools, in the interview and at work](../../site/subject.html?id=ai-tools) `ai-tools`: Claude Code with checked output is required.
 - More important: [Data modeling](../../site/subject.html?id=model) `model`, [APIs: pages, limits, retries and webhooks](../../site/subject.html?id=api) `api` and [Tableau and Looker](../../site/subject.html?id=looker) `looker`: data modeling, third-party API pulls and a BI tool are named.
+- More important: [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) `adtech`: the posting names ad tech, and every ticket is about ad revenue.
+- More important: [Google Cloud for an AWS person](../../site/subject.html?id=gcp) `gcp`: BigQuery and Dataflow are named.
 - Less important: [dbt](../../site/subject.html?id=dbt) `dbt`: named only as nice to have.
 - Less important: [Support interviews, round by round](../../site/subject.html?id=rounds-support) `rounds-support`, [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`; no reports either way.
+- Less important: [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad) `ind-ad`: for "why Freestar": who keeps how much of an ad dollar, the Google case and the Stagwell deal.
+- Less important: [Work style surveys, simulations and games](../../site/subject.html?id=oa-self) `oa-self`: the Culture Index Survey that the application asked about.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
-- The ad revenue chain: header bidding, Prebid, Google Ad Manager and AdX, SSPs and DSPs, key-values and line items. No subject mentions them.
+- Now on the site: the ad revenue chain (header bidding, Prebid, Google Ad Manager and AdX, SSPs and DSPs, key-values and line items) in [Ad tech: the auction, the impression and two counts that disagree](../../site/subject.html?id=adtech) and [Ad tech: fees, privacy signals and the Google case](../../site/subject.html?id=ind-ad).
 - Revenue share, payout and invoice reconciliation at month end with partners (`reconcile` is general).
-- Google Dataflow jobs: not mentioned anywhere on the site.
+- Now on the site: Google Dataflow in [Google Cloud for an AWS person](../../site/subject.html?id=gcp).
 
 ## Gaps and how to answer them (Less important)
 

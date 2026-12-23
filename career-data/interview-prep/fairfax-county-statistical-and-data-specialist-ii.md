@@ -107,13 +107,17 @@ In order of importance:
 - More important: [Statistics and experiments](../../site/subject.html?id=stats) `stats`: the posting names statistical analysis skills.
 - More important: [Excel](../../site/subject.html?id=excel) `excel`: named in the posting; the likeliest tool for an exercise.
 - More important: [When two numbers disagree](../../site/subject.html?id=reconcile) `reconcile`: "accurate, auditable reporting" for grants.
+- More important: [County and state applications and tests](../../site/subject.html?id=oa-gov) `oa-gov`: the posting names a panel that may include an exercise; supplemental answers are checked against your history.
+- More important: [Tell me about yourself](../../site/subject.html?id=hire-intro) `hire-intro`: "tell us about yourself" is reported at Fairfax panels for other jobs.
+- More important: [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov) `ind-gov`: grant reporting is named; county money, grants and a sentence for Fairfax.
 - Less important: [SQL](../../site/subject.html?id=sql) `sql`: the posting names data queries, not SQL by name.
 - Less important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing`: for a written exercise.
 - Less important: [Analyst interviews, employer by employer](../../site/subject.html?id=rounds-analyst) `rounds-analyst`: Fairfax's steps in short.
 - Less important: [Why this job, and why them?](../../site/subject.html?id=why) `why` and [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [From the offer to your first day](../../site/subject.html?id=hire-checks) `hire-checks`: 3 business days to accept, then criminal background and Child Protective Services Registry checks.
 - Can skip: none.
 
-Missing from the site: grant performance reporting for victim services (VAWA confidentiality and grant measures), because this job maintains grant reporting; SPSS and ArcGIS basics, because the posting names both.
+Missing from the site: grant performance reporting for victim services (VAWA confidentiality and grant measures), because this job maintains grant reporting; SPSS and ArcGIS basics, because the posting names both. Now on the site: grants in general (the funder sets the measures and the report dates) in [Public sector: budgets, contracts and deadlines](../../site/subject.html?id=ind-gov).
 
 ## Gaps and how to answer them (Less important)
 

@@ -109,8 +109,12 @@ In order of importance:
 - More important: [Many customers, sign-in and the security review](../../site/subject.html?id=design-access) `design-access`: the roles and access parts, since roles and permissions are named.
 - More important: [Written answers and ticket exercises](../../site/subject.html?id=writing) `writing` and [Explain it in plain words](../../site/subject.html?id=explain) `explain`: clear writing and client calls are named.
 - More important: [Architect, partner, account manager, implementation, integration, delivery and enablement interviews](../../site/subject.html?id=rounds-similar) `rounds-similar`: how implementation loops usually run.
+- More important: [Implementation delivery: test, go live, hand over](../../site/subject.html?id=pm-implement) `pm-implement`: testing cycles and go-live prep are named duties.
+- More important: [The hiring manager screen](../../site/subject.html?id=hire-manager) `hire-manager`: the hiring manager or team round, step 2.
 - Less important: [Online tests](../../site/subject.html?id=tests) `tests`, [CRM data: duplicates, clean records and safe bulk changes](../../site/subject.html?id=crm-data) `crm-data`, [Agents that act, and their limits](../../site/subject.html?id=agents) `agents`, [The talk with a founder or a senior leader](../../site/subject.html?id=leader) `leader`; no reports either way.
 - Less important: [Stories: mistakes, conflict, bad news](../../site/subject.html?id=stories) `stories`, [Why this job, and why them?](../../site/subject.html?id=why) `why`, [Your questions to them](../../site/subject.html?id=questions) `questions`.
+- Less important: [A new kind of job, less pay, or "overqualified"](../../site/subject.html?id=hire-fit) `hire-fit`: no implementation title and no audit work; "why implementation?" is a likely question.
+- Less important: [B2B SaaS: seats, usage and outcome prices](../../site/subject.html?id=ind-saas) `ind-saas`: the site files Fieldguide under software for one industry, and explains SOC 2 reports.
 - Can skip: none. No source shows a round that leaves a topic out.
 
 Missing from the site:
